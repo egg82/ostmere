@@ -1,5 +1,6 @@
 // The coming home, and the town while the server works through the time away (SC54, SC55).
 import assert from "node:assert/strict";
+import { BRIEF_MS } from "../../src/reset/shell/asitwas";
 import type { Wire } from "../../src/api/reset";
 import type { Reply } from "../../src/reset/shell/server";
 import { fakeDocument, type FakeEl } from "../fake-dom";
@@ -68,12 +69,14 @@ assert.equal(p.root.querySelector(".as-it-was"), null);
 
 // an open question survives a catching-up answer (any new view asks for a new pick)
 p = await page(["talk/hard"]);
+p.server.open = () => new Promise(() => undefined);
 const hard = payload<Shown>("talk/hard");
 one(p, ".question-row").click();
 one(p, "[data-answer]").click();
 const question = one(p, ".question-screen");
 p.held.take(up);
 p.held.take(half);
+await wait(BRIEF_MS + 50);
 assert.ok(p.root.querySelector(".as-it-was"), "the town isn't up");
 assert.equal(one(p, ".game").hidden, true);
 p.held.take(hard);
@@ -94,6 +97,7 @@ step.click();
 const edited = shares();
 assert.ok(edited.join() !== before.join(), "control: the step changed no share");
 p.held.take(up);
+await wait(BRIEF_MS + 50);
 p.held.take(mixes);
 assert.deepEqual(shares(), edited);
 
@@ -106,7 +110,7 @@ assert.equal(p.server.asked[0]?.action.kind, "scene_shown");
 p.held.take(up);
 assert.equal(p.root.querySelector(".as-it-was"), null, "the scene was taken from under the player");
 p.main().click();
-await wait(5);
+await wait(BRIEF_MS + 50);
 assert.ok(p.root.querySelector(".as-it-was"), "the town isn't up");
 
 // the server is told it was shown when the player goes on from it, by the button or by a link, and not before

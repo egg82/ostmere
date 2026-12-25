@@ -520,6 +520,11 @@ export interface components {
             times: number | null;
             /** @description How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over. */
             done_work: components["schemas"]["HandSeconds"] | null;
+            /**
+             * @description The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
+             *     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on.
+             */
+            work_a_day: components["schemas"]["HandSeconds"] | null;
         };
         /**
          * CardChange
@@ -783,11 +788,13 @@ export interface components {
         };
         /**
          * Ended
-         * @description A job that has just ended.
+         * @description News, in the order it happened: a job that has just ended, or the raids since the last look, which have lines and nothing else.
          */
         Ended: {
-            card: components["schemas"]["Id"];
-            name: components["schemas"]["Words"];
+            /** @description Null: raids. */
+            card: components["schemas"]["Id"] | null;
+            /** @description The card's. Null: raids. */
+            name: components["schemas"]["Words"] | null;
             /** @description Null for a job with one way to end, or where the sheets have no words for how it did. */
             result: components["schemas"]["Thing"] | null;
             /** Lines */
@@ -2081,6 +2088,27 @@ export interface components {
             name: components["schemas"]["Words"];
             level_units: components["schemas"]["Units"];
         };
+        /**
+         * StoreShares
+         * @description Holds once the store is over, or under, `share` of what it has room for at that moment, and goes on holding until it is back at `until_share`.
+         */
+        StoreShares: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "share";
+            store: components["schemas"]["Id"];
+            /** Over */
+            over: boolean;
+            share: components["schemas"]["Share"];
+            until_share: components["schemas"]["Share"];
+            /**
+             * @description As a store's level has it.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
+        };
         /** StoreUntil */
         StoreUntil: {
             /**
@@ -2118,6 +2146,11 @@ export interface components {
              * @description The page hasn't said it has shown it.
              */
             unheard: boolean;
+            /**
+             * Reply
+             * @description What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter.
+             */
+            reply: boolean;
         };
         /** TapEntry */
         TapEntry: {
@@ -2169,7 +2202,7 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            /** @description A store's level. No other kind is taken. */
+            /** @description A store's level, as an amount or a share. No other kind is taken. */
             when: components["schemas"]["When"];
             card: components["schemas"]["Id"];
             /**
@@ -2335,7 +2368,7 @@ export interface components {
             card: components["schemas"]["Id"];
             wasted: components["schemas"]["Rate"];
         };
-        When: components["schemas"]["StoreLevel"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];
+        When: components["schemas"]["StoreLevel"] | components["schemas"]["StoreShares"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];
         /**
          * Why
          * @enum {string}

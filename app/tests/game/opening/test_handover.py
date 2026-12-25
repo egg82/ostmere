@@ -22,7 +22,7 @@ from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
-from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, QueuedTap, StoreLevel, StoreShares, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -508,11 +508,11 @@ def test_a_rule_that_tapped_takes_a_mix_that_is_the_card_alone_or_gets_one() -> 
 def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends() -> None:
     """A store that is gone would read as empty, and hold the rule on for good."""
     all_of = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),))
-    stores = ("catch", "energy", "smoked", "roots")
+    stores, (was, share) = ("catch", "energy", "smoked", "roots"), [StoreShares(StoreId(s), False, 2500, 7500) for s in ("catch", "meat")]
     for taps in (False, True):
-        rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (at_most(s, 5, 9) for s in stores))
+        rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (*(at_most(s, 5, 9) for s in stores), was))
         now = over(with_rules(*rules, mixes=(all_of,))).economy
-        assert [r.when for r in now.days[PLAYER].rules] == [at_most(s, 5, 9) for s in ("meat", "smoked_strips", "roots")]
+        assert [r.when for r in now.days[PLAYER].rules] == [*(at_most(s, 5, 9) for s in ("meat", "smoked_strips", "roots")), share]
 
 
 @pytest.mark.parametrize("night", [False, True])

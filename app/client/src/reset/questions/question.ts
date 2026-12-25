@@ -110,7 +110,10 @@ class QuestionScreen implements Screen {
     this.picked = a;
     this.answers?.mark(a?.answer ?? null);
     this.chosen.replaceChildren();
-    if (a && this.asked) this.chosen.append(el("b", "", a.button), " ", el("span", "", costLine(this.ctx, a, isChange(this.asked))));
+    if (a && this.asked) {
+      const cost = costLine(this.ctx, a, isChange(this.asked));
+      this.chosen.append(el("b", "", a.button), ...(cost ? [" ", el("span", "", cost)] : []));
+    }
     this.chosen.hidden = this.confirm.hidden = a === null;
     this.node.classList.toggle("picked", a !== null);
     if (a) tapFeedback();

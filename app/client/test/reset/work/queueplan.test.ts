@@ -50,9 +50,9 @@ const open = async (change: (v: Wire["View"]) => Wire["View"] = start): Promise<
 
 // the button opens the mixes that haven't retired, and asking nothing yet
 let p = await open();
-assert.equal(one(p, ".plan-open").textContent, "+ Plan");
+assert.equal(one(p, ".plan-open").textContent, "+ Next mix");
 await press(p, ".plan-open");
-assert.equal(one(p, ".plan-title").textContent, "Plan");
+assert.equal(one(p, ".plan-title").textContent, "Next mix");
 assert.equal(one(p, ".plan-sub").textContent, "Run until…");
 assert.deepEqual(texts(p, ".plan-mix"), ["Weekdays", "Sundays"]);
 assert.equal(asked.length, 0);
@@ -85,6 +85,7 @@ for (const [sel, at, until] of picks) {
   await press(p, sel, at);
   assert.deepEqual(sent(p), { kind: "set_queue", queue: [kept, { kind: "mix", mix: "m1", until }], tapped: false });
   assert.equal(all(p, ".plan-goal").length, 0, "the picker stayed up");
+  await as(p, start);   // the answer's own view has too few mixes for the button
   assert.ok(buttonShown(p));
 }
 
@@ -99,6 +100,10 @@ await press(p, ".plan-close");
 assert.equal(all(p, ".plan-title").length, 0);
 assert.ok(buttonShown(p));
 answer = goals;
+
+// not with one mix: it comes with the second
+p = await open((v) => ({ ...start(v), mixes: [mixes[0]!, mixes[1]!] }));
+assert.ok(!buttonShown(p));
 
 // there with an empty queue; not with no mix to pick, and gone once the opening ends, the picker too
 p = await open((v) => ({ ...start(v), queued: [] }));

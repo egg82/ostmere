@@ -22,6 +22,7 @@ from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.views.choices import Party
+from ashfall_app.story.state import Result
 from tests.economy.cardlife.test_parties import A, B, walk
 from tests.economy.cardlife.test_odds_points import LIFT
 from tests.economy.small import DAY, HOUR
@@ -58,7 +59,7 @@ def test_it_stops_one_step_short_for_as_long_as_the_game_is_closed_and_finishes_
     seen = visit(away.save, game, 30 * DAY, True)
     state_then = state_of(gone.economy, WALK)
     assert done(seen.save) == 1 and out(seen.save) == ()
-    ended = [e.result.finish for e in seen.ended if e.result.finish.card == WALK]
+    ended = [e.result.finish for e in seen.ended if isinstance(e.result, Result) and e.result.finish.card == WALK]
     assert [r.outcome for r in ended] == [roll(gone.seed, WALK, state_then.turns, state_then.chances)]
     assert [r.at for r in ended] == [30 * DAY]
 

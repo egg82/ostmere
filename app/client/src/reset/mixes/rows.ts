@@ -4,9 +4,10 @@ import { el, keyed, setText } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import { hueOf } from "./bar";
 import { percent } from "./facts";
-import { heldWait, keyOf, PERCENT, typed, WHOLE, type Ref } from "./shares";
+import { nudge } from "./nudge";
+import { keyOf, PERCENT, typed, WHOLE, type Ref } from "./shares";
 
-export interface Row { ref: Ref; name: string; share: number; /** Its place on the bar. Null: it isn't in the mix. */ order: number | null; full: string | null; gone: boolean; finished: boolean; /** What it gave in the last edit. */ gave: number }
+export interface Row { ref: Ref; name: string; share: number; /** Its place on the bar. Null: it isn't in the mix. */ order: number | null; full: string | null; gone: boolean; finished: boolean; /** Nothing can take its share now. */ empty: boolean; /** What it gave in the last edit. */ gave: number }
 
 export interface Hooks {
   /** One press of plus or minus; `going` says that it is the same press as the last. */
@@ -67,8 +68,8 @@ function step(jobs: HTMLElement, e: KeyboardEvent): void {
 function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   const node = el("div", "mix-row");
   const name = el("span", "row-name"), word = el("span", ""), marks = el("span", "row-marks");
-  const less = pressed("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return share > 0; });
-  const more = pressed("+", "row-more", (going) => { on.nudge(ref, 1, going); return share < WHOLE; });
+  const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return share > 0; });
+  const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return share < WHOLE; });
   const field = el("label", "row-field"), number = el("input", "row-share");
   let share = 0;
   number.type = "text";
@@ -93,7 +94,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
       node.className = `mix-row ${hueOf(r.order!)}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${share === 0 ? " none" : ""}`;
       setText(word, r.name);
       marks.replaceChildren(
-        ...(r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word("mix_finished"))] : []),
+        ...(r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word(r.empty ? "mix_finished_idle" : "mix_finished"))] : []),
         ...(r.full === null ? [] : [el("span", "tile-mark full", ctx.word("full")), el("span", "heard-only", ` ${r.full}`)]),
         ...(r.gave === 0 ? [] : [" ", el("span", "tile-gave", `\u2212${percent(r.gave)}%`)]));
       less.setAttribute("aria-label", ctx.word("less_share", { card: r.name }));
@@ -118,23 +119,3 @@ function addTile(ref: Ref, on: Hooks): Made {
 }
 
 const exact = (share: number): string => String(share / PERCENT);
-
-/** A button that goes on while it is held, faster after a while, until `press` says there is no further to go. A click with no press
- * before it is a key's or a screen reader's. */
-function pressed(sign: string, className: string, press: (going: boolean) => boolean): HTMLButtonElement {
-  const button = el("button", `quiet-button row-nudge ${className}`, sign);
-  let timer = 0, times = 0;
-  button.type = "button";
-  const wait = (): void => { timer = window.setTimeout(again, heldWait(times)); };
-  const again = (): void => {
-    const further = press(times > 0);
-    times += 1;
-    if (further) wait();
-  };
-  const stop = (): void => { window.clearTimeout(timer); };
-  button.addEventListener("pointerdown", (e) => { stop(); times = 0; if (e.button === 0) wait(); });
-  for (const end of ["pointerup", "pointercancel", "pointerleave"] as const) button.addEventListener(end, stop);
-  button.addEventListener("click", (e) => { if (times === 0 || e.detail === 0) press(false); times = 0; });
-  button.addEventListener("contextmenu", (e) => { e.preventDefault(); });
-  return button;
-}

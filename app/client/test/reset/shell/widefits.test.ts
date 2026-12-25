@@ -83,6 +83,8 @@ assert.ok(/^ {2}\.strip > \.lines \{[^}]*overflow: hidden auto;/m.test(css), "a 
 assert.ok(/^ {2}\.panel \.chron-all \{ flex: 1 0 auto; height: 0; min-height: 14rem; \}$/m.test(css), "the chronicle ends where the panel does");
 assert.ok(css.includes('.head-tile[data-card="stores"][aria-expanded="false"] { display: none; }'), "the stores are named once");
 assert.ok(/^ {2}\.left \{[^}]*overflow: hidden auto;/m.test(css), "the stores can be reached under three needs and a camp level");
+assert.ok(css.includes(".stage > .scene-head:has(> .camp-bar:not([hidden])) { display: block; }"), "the camp's level stands with no need felt too");
+assert.ok(/^ {2}\.left > \.low \{ position: relative;/m.test(css), "what a row hides for a screen reader gives the column no scroll of its own");
 assert.ok(/^ {2}\.scene-head > \.felt > \.chip::before \{ content: none; \}/m.test(css), "a need has its shape once");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) \{ display: flex; \}$/m.test(css), "a question is one column in the panel");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) > \.question-text \{ position: static; max-height: none; \}$/m.test(css), "its text isn't a box of its own");

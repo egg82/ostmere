@@ -28,8 +28,6 @@ export class Kept {
   at: number | null = null;
   /** The chronicle is to be brought into view once the words are here. */
   goes = false;
-  /** What Back from the chronicle goes to (today.ts). */
-  home: (() => void) | null = null;
   private readonly turns = new Map<string, number>();
   private readonly shown = new Set<string>();
   /** The days asked for after they were over, which get no more lines. */

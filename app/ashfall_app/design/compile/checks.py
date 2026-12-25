@@ -48,9 +48,10 @@ def ruled(made: Catalogue) -> Iterator[str]:
 
 
 def stood(made: Catalogue) -> Iterator[str]:
-    """`seats` names a row of its picture, and every backdrop but the town has one (ruling 565). `heard` is of the `who`."""
+    """`seats` names a row of its picture, and every backdrop but the town has one (ruling 565). A beat's list of them is
+    two rows, each with room for half of its `who` (ruling 614). `heard` is of the `who`."""
     pictures = {s.id: s.fields.get("seats") for s in made.screens if s.kind == "pictures"}
-    rows = {(s.fields["picture"], s.id) for s in made.screens if s.kind == "spots"}
+    rows = {(s.fields["picture"], s.id): int(str(s.fields["holds"])) for s in made.screens if s.kind == "spots"}
     for name, spot in pictures.items():
         if spot is not None and (name, spot) not in rows:
             yield f"{name}: seats {spot}, which is no row of it"
@@ -58,8 +59,15 @@ def stood(made: Catalogue) -> Iterator[str]:
         for person in beat.heard:
             if person not in beat.who:
                 yield f"{beat.id}: heard {person}, who is not in its who"
-        if beat.seats is not None and (beat.backdrop, beat.seats) not in rows:
-            yield f"{beat.id}: seats {beat.seats}, which is no row of {beat.backdrop}"
+        across = isinstance(beat.seats, tuple)
+        named = beat.seats if isinstance(beat.seats, tuple) else (beat.seats,) if beat.seats is not None else ()
+        if across and (len(named) != 2 or len(set(named)) != 2):
+            yield f"{beat.id}: a list of seats is two rows"
+        for spot in named:
+            if (beat.backdrop, spot) not in rows:
+                yield f"{beat.id}: seats {spot}, which is no row of {beat.backdrop}"
+            elif across and rows[beat.backdrop, spot] < (len(beat.who) + 1) // 2:
+                yield f"{beat.id}: seats {spot}, which has no room for half of its who"
         if beat.backdrop != "town" and beat.backdrop in pictures and not (beat.seats or pictures[beat.backdrop]):
             yield f"{beat.id}: its backdrop {beat.backdrop} has no seats"
 

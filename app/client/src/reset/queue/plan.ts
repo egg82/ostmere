@@ -1,5 +1,6 @@
 // "+ Plan" under "Next": a mix picked, then what it could be ended by and when each lands, as the server foretells it run
-// from now; the goal picked puts it at the queue's end. It is there in the opening only, and needs no queue to be up.
+// from now; the goal picked puts it at the queue's end. It is there in the opening only, from the second mix on, and needs no queue to
+// be up.
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
 import { span } from "../shell/clock";
@@ -46,7 +47,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
   function redraw(): void {
     if (!view) return;
     const mixes = view.mixes.filter((m) => m.retired === null);
-    node.hidden = view.opened === null || mixes.length === 0;
+    node.hidden = view.opened === null || mixes.length < 2;
     if (node.hidden) {
       step = null;
       drawn = "";

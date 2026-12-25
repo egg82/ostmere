@@ -75,6 +75,7 @@ def test_the_wolves_by_night_stop_when_the_raids_begin(made: Catalogue) -> None:
 def test_what_was_taken_waits_to_be_told_and_is_told_once(made: Catalogue) -> None:
     after = nights(made, holding(smoked_strips=8), 10)[-1]
     assert after.raids.untold == tuple((PlaceId("town"), StoreId(STRIPS), units(n)) for n in (6, 2))
+    assert after.raids.last == 5 * DAY
     told = [apply(after, made, facts_of(made, GATE), (RaidsTold(n),)).economy.raids.untold for n in (1, 2)]
     assert told == [after.raids.untold[1:], ()]
 

@@ -13,7 +13,7 @@ from ...economy.hands.mixes import retired, retired_in, runs, share_to
 from ...economy.hands.people import getting_food, in_town
 from ...economy.shares import NONE
 from ...economy.stages import finished
-from ...economy.state import CardShare, Day, Mix, MixShare, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreLevel, TapRule
+from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..screen import ClaimView, DayBar
@@ -23,6 +23,8 @@ from .desk import Desk
 HOUR = 3600
 ALL = 10_000
 """A whole day, in basis points."""
+SAID = RATE_SCALE // 20
+"""The least waste that is told: the page says a rate to one place (client/src/reset/shell/amounts.ts, itemsRate), and less reads 0."""
 
 
 def mixes(d: Desk) -> tuple[Mix, ...]:
@@ -69,11 +71,11 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
     day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
-            and (not isinstance(rule.when, StoreLevel) or rule.when.store in d.catalogue.stores)}
+            and (not isinstance(rule.when, OnStore) or rule.when.store in d.catalogue.stores)}
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place),
-                   None if now.by is None else place.get(now.by), () if crew else _full(d, PersonId(who)),
+                   None if now.by is None else place.get(now.by), () if crew else full_waste(d, PersonId(who)),
                    doing)
 
 
@@ -128,15 +130,18 @@ def bar(d: Desk) -> DayBar:
     return DayBar(tuple(out), None, round(of.idle * ALL) if of else 0, unfilled(d.at.town, of) if of else ())
 
 
-def _full(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
-    """What this one's own work comes to that the full store has no room for. A need is no store to the player."""
+def full_waste(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
+    """What this one's own work comes to that the full store has no room for, where it is the first thing the card makes: the others are
+    by-products (SC43). A need is no store to the player."""
     table, shown, out = d.at.table, {c.id for c in d.cards}, list[tuple[CardId, StoreId, int]]()
     mine, full = table.each.get(who, {}), d.at.full & d.catalogue.shown_stores
+    first = {c.id: c.standing.makes[0][0] for c in d.cards if c.standing and c.standing.makes}
     for line in table.lines:
         card = CardId(line.source)
-        if card in shown and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
-            part = mine[card] / table.hands[card]
-            out.append((card, line.store, math.floor((line.want - line.gets) * part * RATE_SCALE)))
+        if card in shown and line.store == first.get(card) and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
+            wasted = math.floor((line.want - line.gets) * mine[card] / table.hands[card] * RATE_SCALE)
+            if wasted >= SAID:
+                out.append((card, line.store, wasted))
     return tuple(out)
 
 

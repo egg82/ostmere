@@ -1,4 +1,5 @@
 """The cards on screen, each at its place (SC22 to SC26, SC30)."""
+import math
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
@@ -13,16 +14,19 @@ from ...economy.cardlife.parties import why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.glow import glowing
+from ...economy.hands.hours import A_DAY
+from ...economy.hands.mixes import runs, shares_of
 from ...economy.hands.people import could_work
 from ...economy.hands.times import round_now, times_done
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.pools import left_standing
+from ...economy.limits.rule_lines import lines
 from ...economy.settling.spans import reaches
-from ...economy.stages import goes, mixable, reached, under_way
-from ...economy.state import CardState, Day, StoreLevel
+from ...economy.stages import by_level, goes, mixable, reached, under_way
+from ...economy.state import CardState, Day, OnStore
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
-from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ...engine.core.units import RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView
@@ -41,9 +45,28 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
     mine = could_work(d.at.town, PLAYER)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
-    glows = glowing(d.at.town, d.cards)
-    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready), glows=card.id == glows)
+    glows, a_day = glowing(d.at.town, d.cards), _work_a_day(d)
+    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready), glows=card.id == glows,
+                         work_a_day=a_day.get(card.id))
                  for card in d.cards)
+
+
+def _work_a_day(d: Desk) -> Mapping[CardId, int]:
+    """For each card under way by the hour that a running mix has: the seconds of work a day that go into it now, from all
+    whose hands are on it, at the pace of its skill. To the hour, under two hours to the half, and never to nought."""
+    if d.first_day:
+        return {}
+    town = d.at.town
+    on = [runs(town, who) for who in town.economy.days]
+    fed = {card for now in on if now.card is None for card, share in shares_of(town, now.mix).items() if share}
+    out = dict[CardId, int]()
+    for card, (rate, _) in paces(town, d.at.table.hands).items():
+        kind = town.plan.catalogue.cards[card]
+        if card in fed and d.at.table.hands.get(card) and not isinstance(kind.doer, ByParty) and not by_level(kind):
+            hours = rate * A_DAY
+            step = Fraction(1, 2) if hours < 2 else Fraction(1)
+            out[card] = int(max(Fraction(1, 2), math.floor(hours / step + Fraction(1, 2)) * step) * HOUR)
+    return out
 
 
 def _ready(d: Desk) -> Mapping[CardId, int]:
@@ -79,8 +102,8 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
     if cap is not None and need > cap:
         return None
     day = town.economy.days.get(PLAYER, Day(None))
-    on = [rule.when for i, rule in enumerate(day.rules) if i in day.on]
-    if any(isinstance(w, StoreLevel) and w.store == store and not w.over and w.until < need for w in on):
+    on = [(rule, rule.when) for i, rule in enumerate(day.rules) if i in day.on]
+    if any(isinstance(w, OnStore) and w.store == store and not w.over and lines(town, rule, w)[1] < need for rule, w in on):
         return None
     return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
 
@@ -128,9 +151,6 @@ def _upside(d: Desk, card: Card) -> str | None:
         return None
     for mark, by in zip(("{pct}", "{pct_b}"), _done_times(d, card.id), strict=False):
         said = said.replace(mark, change(by))
-    caps = [d.at.caps.get(store) for store, _ in card.standing.makes] if card.standing else []
-    if caps and caps[0] is not None:
-        said = said.replace("{cap}", str(caps[0] // QUANTITY_SCALE))
     return None if "{" in said else said
 
 

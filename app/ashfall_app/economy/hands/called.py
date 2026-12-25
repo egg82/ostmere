@@ -6,6 +6,7 @@ from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cards import Wait, started, state_of, waits
+from ..limits.rule_lines import moving_turns as moving_turns, turns
 from ..shares import Table
 from ..stages import finished, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -14,7 +15,7 @@ from .by_share import lent
 from .heads import controlling
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
-from .mixes import Runs, levels, queued_mix, retired, retired_in, runs, shares_of
+from .mixes import Runs, queued_mix, retired, retired_in, runs, shares_of
 from .tap_pace import paced
 from .until import done_turns, is_there
 
@@ -110,7 +111,7 @@ def _next(town: Town, table: Table) -> Economy:
 
 def marks(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
-    return [*levels(town.economy), *done_turns(town), *begin_turns(town)]
+    return [*turns(town), *done_turns(town), *begin_turns(town)]
 
 
 def called(town: Town) -> Economy:

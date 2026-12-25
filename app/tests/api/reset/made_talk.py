@@ -10,7 +10,7 @@ type Over = dict[str, object]
 
 
 def talked(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | None = None, links: list[w.Link] | None = None) -> w.TalkLine:
-    return w.TalkLine(**dict(line(i, text, voice, who, links=links)), unheard=True)
+    return w.TalkLine(**dict(line(i, text, voice, who, links=links)), unheard=True, reply=False)
 
 
 def home(part: HomePart, i: int | str, text: str, links: list[w.Link] | None = None) -> w.HomeLine:

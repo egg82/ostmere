@@ -1591,6 +1591,17 @@
               }
             ],
             "description": "How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over."
+          },
+          "work_a_day": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HandSeconds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to\nthe hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."
           }
         },
         "required": [
@@ -1629,7 +1640,8 @@
           "in_sight",
           "opens_at",
           "times",
-          "done_work"
+          "done_work",
+          "work_a_day"
         ],
         "title": "Card",
         "type": "object"
@@ -2329,13 +2341,29 @@
       },
       "Ended": {
         "additionalProperties": false,
-        "description": "A job that has just ended.",
+        "description": "News, in the order it happened: a job that has just ended, or the raids since the last look, which have lines and nothing else.",
         "properties": {
           "card": {
-            "$ref": "#/components/schemas/Id"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: raids."
           },
           "name": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The card's. Null: raids."
           },
           "result": {
             "anyOf": [
@@ -5966,6 +5994,51 @@
         "title": "StoreReached",
         "type": "object"
       },
+      "StoreShares": {
+        "additionalProperties": false,
+        "description": "Holds once the store is over, or under, `share` of what it has room for at that moment, and goes on holding until it is back at `until_share`.",
+        "properties": {
+          "kind": {
+            "const": "share",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "over": {
+            "title": "Over",
+            "type": "boolean"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          },
+          "until_share": {
+            "$ref": "#/components/schemas/Share"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "As a store's level has it."
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "over",
+          "share",
+          "until_share"
+        ],
+        "title": "StoreShares",
+        "type": "object"
+      },
       "StoreUntil": {
         "additionalProperties": false,
         "properties": {
@@ -6061,6 +6134,11 @@
             "description": "The page hasn't said it has shown it.",
             "title": "Unheard",
             "type": "boolean"
+          },
+          "reply": {
+            "description": "What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter.",
+            "title": "Reply",
+            "type": "boolean"
           }
         },
         "required": [
@@ -6073,7 +6151,8 @@
           "struck",
           "tap",
           "links",
-          "unheard"
+          "unheard",
+          "reply"
         ],
         "title": "TalkLine",
         "type": "object"
@@ -6167,7 +6246,7 @@
           },
           "when": {
             "$ref": "#/components/schemas/When",
-            "description": "A store's level. No other kind is taken."
+            "description": "A store's level, as an amount or a share. No other kind is taken."
           },
           "card": {
             "$ref": "#/components/schemas/Id"
@@ -6672,6 +6751,7 @@
           "mapping": {
             "otherwise": "#/components/schemas/Otherwise",
             "season": "#/components/schemas/SeasonIs",
+            "share": "#/components/schemas/StoreShares",
             "store": "#/components/schemas/StoreLevel"
           },
           "propertyName": "kind"
@@ -6679,6 +6759,9 @@
         "oneOf": [
           {
             "$ref": "#/components/schemas/StoreLevel"
+          },
+          {
+            "$ref": "#/components/schemas/StoreShares"
           },
           {
             "$ref": "#/components/schemas/SeasonIs"

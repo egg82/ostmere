@@ -22,7 +22,7 @@ from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
 from .nights.night import LIT, darkened, went_dark
-from .hands.called import begins, counted, full_at, marks
+from .hands.called import begins, counted, full_at, marks, moving_turns
 from .hands.claims import left_of, on_owed, worked
 from .hands.mixes import latched, order_now
 from .hands.people import hands_now, room_now
@@ -213,7 +213,7 @@ def events(at: Instant) -> list[int]:
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
     marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(at.town)]
-    out += cellar.turns(at.town, at.table)
+    out += [*cellar.turns(at.town, at.table), *moving_turns(at.town, at.table)]
     packed = cellar.left(at.town) is not None
     for store, rate in at.table.rates.items():
         there = amount_in(economy, store)
@@ -268,7 +268,7 @@ def _noted(at: Instant) -> Economy:
     tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n != NO_MEAL and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= kept(at.town, at.table)
-    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(economy), parted=frozenset(parted), cards={**economy.cards, **cards})
+    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
 
 
 def _an_hour(at: Instant, store: StoreId) -> int:

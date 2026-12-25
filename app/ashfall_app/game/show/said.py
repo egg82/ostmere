@@ -12,7 +12,8 @@ from ...economy.loop import Loop
 from ...economy.stages import finished, unlisted
 from ...story.lines import called as story_called
 from ...story.reading import Working
-from ...story.state import Said, Scene
+from ...story.state import RaidTold, Said, Scene
+from ...story.talk import ONCE_SHOWN
 from ..drawn import Light, Picture
 from ..town.telling import next_scene, told_later, waits
 from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TalkSpoken, TapOn, Voice
@@ -113,13 +114,19 @@ def ended(d: Desk) -> tuple[EndedView, ...]:
     """One that ended after a scene nobody has read is told after it (EN22). A card the page never lists is here for its words alone."""
     owed, out = set(d.real.page.unheard), list[EndedView]()
     for e in reversed(d.real.page.last.ended):   # an outcome's line is said each time, and is the newest one's to show
-        card = d.catalogue.cards.get(e.result.finish.card)
-        if waits(d.real.page, e, d.real.story.unshown) or not card or not (e.result.lines or not unlisted(card)):
+        if waits(d.real.page, e, d.real.story.unshown):
             continue
         lines = {s.line for s in e.result.lines}
+        if isinstance(e.result, RaidTold):
+            out.append(EndedView(None, None, all_spoken(d, e.result.lines), (), e.replaced, e.at, bool(owed & lines)))
+            owed -= lines
+            continue
+        card = d.catalogue.cards.get(e.result.finish.card)
+        if not card or not (e.result.lines or not unlisted(card)):
+            continue
         out.append(EndedView(e.result.finish.card, e.result.finish.outcome, all_spoken(d, e.result.lines),
                              tuple(HurtView(h.person, h.bed_until, h.work_until) for h in e.hurts), e.replaced,
-                             e.result.finish.at, bool(owed & lines), card.stages is not None and not finished(state_of(d.save.economy, card.id), card)))
+                             e.at, bool(owed & lines), card.stages is not None and not finished(state_of(d.save.economy, card.id), card)))
         owed -= lines
     return tuple(reversed(out))
 
@@ -131,7 +138,12 @@ def top_line(d: Desk) -> Spoken | None:
 
 def talk(d: Desk) -> tuple[TalkSpoken, ...]:
     owed = d.real.page.unheard | d.real.page.unseen
-    return () if d.held else tuple(TalkSpoken(**vars(spoken(d, s, d.facts)), unheard=s.line in owed) for s in d.real.page.last.talk)
+    return () if d.held else tuple(TalkSpoken(**vars(spoken(d, s, d.facts)), unheard=s.line in owed, reply=not _daily(d, s)) for s in d.real.page.last.talk)
+
+
+def _daily(d: Desk, said: Said) -> bool:
+    line = d.words.lines.get(said.line)
+    return line is not None and line.where in ONCE_SHOWN
 
 
 def notes(d: Desk) -> tuple[NoteView, ...]:

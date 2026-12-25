@@ -3,7 +3,7 @@ from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, Sto
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
-from ...game.work import CardShare, DayView, Mix, Named, Otherwise, QueueRow, RuleKind, SeasonIs, StoreLevel
+from ...game.work import CardShare, DayView, Mix, Named, Otherwise, QueueRow, RuleKind, SeasonIs, StoreLevel, StoreShares
 from . import around, days
 from .names import Names
 
@@ -24,13 +24,15 @@ def mix(n: Names, m: Mix, retired: CardId | None, finished: frozenset[CardId]) -
     )
 
 
-def _level(n: Names, k: StoreLevel) -> days.StoreLevel:
+def _level(n: Names, k: StoreLevel | StoreShares) -> days.StoreLevel | days.StoreShares:
+    if isinstance(k, StoreShares):
+        return days.StoreShares(kind="share", store=k.store, over=k.over, share=k.share_bp, until_share=k.until_bp, name=n(Named.STORE, k.store))
     return days.StoreLevel(kind="store", store=k.store, over=k.over, level_units=k.level, until_units=k.until, name=n(Named.STORE, k.store))
 
 
 def _when(n: Names, k: RuleKind) -> days.When:
     match k:
-        case StoreLevel():
+        case StoreLevel() | StoreShares():
             return _level(n, k)
         case SeasonIs(season):
             return days.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))

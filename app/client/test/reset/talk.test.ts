@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { noteBox, page, payload, pressed, set, upNote, wait, watching, type Page } from "./page";
+import { changed, noteBox, page, payload, pressed, set, upNote, wait, watching, type Page } from "./page";
 
 type Shown = Wire["Shown"];
 const hard = payload<Shown>("talk/hard");
@@ -35,7 +35,11 @@ await pressed();
 assert.equal(boxes(), 1);
 
 // the cross is named by the word, says so once, and the note stays gone in the next view
-p = await page(["talk/hard", "talk/hard"]);
+const cost: Wire["Price"] = { store: "s01", name: "pegs", one: "peg", need_units: 3_600_000, have_units: 36_000_000 };
+p = await page(["talk/hard", "talk/hard"], (s) => {
+  const open = s.open.bind(s);
+  s.open = async () => changed(await open(), (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, answers: q.answers.map((a) => ({ ...a, cost: [cost] })) })) }));
+});
 set(p, ".home-notes", 0, 100, 340, 0);
 await pressed();
 assert.equal(upNote(), "n4");

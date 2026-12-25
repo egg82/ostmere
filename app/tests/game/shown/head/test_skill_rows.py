@@ -53,7 +53,7 @@ def test_a_level_to_come_says_what_it_brings(made: Catalogue) -> None:
     lift = next(e for e in made.effects.values() if lift_of(e) == SCAVENGING and str(e.id).startswith("i-0/") and e.sized_hh and not e.same_pace)
     row = rows(made, "t_nail", learned=Learned(lifts=(lift.id,)))["scavenging"]
     assert row.level_to is not None and row.level_from == 0 < row.level_to and row.now.start_value == 0
-    assert row.brings == made_word(made, "state:skill_faster").replace("{n}", "2")
+    assert row.brings == made_word(made, "state:skill_faster").replace("{n}", "2").replace("{p}", "10")
 
 
 def made_word(made: Catalogue, key: str) -> str:

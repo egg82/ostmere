@@ -107,6 +107,17 @@ def _ordinal(n: Fraction) -> str:
     return f"{head}{dash}{ending}"
 
 
+def _over(n: Fraction) -> str:
+    if n.denominator == 1:
+        return digits(n)
+    close = min(PARTS, key=lambda p: abs(p - n)) if 0 < n < 1 else n.limit_denominator(12)
+    return f"{close.numerator}/{close.denominator}"
+
+
+def _count(n: Fraction, noun: str) -> str:
+    return f"{digits(n)} {noun if n == 1 else PLURALS.get(noun, f'{noun}s')}"
+
+
 def _noun(n: Fraction, noun: str) -> str:
     one = f"{'an' if noun.startswith(AN) else 'a'} {noun}"
     if n == 1:
@@ -118,7 +129,7 @@ def _noun(n: Fraction, noun: str) -> str:
 
 SAID: dict[str, Callable[[Fraction], str]] = {
     "words": words, "capital": words, "fraction": fraction, "roughly": _roughly, "times": _times, "again": _again,
-    "in every": _in_every, "days": _days, "ordinal": _ordinal,
+    "in every": _in_every, "days": _days, "ordinal": _ordinal, "over": _over,
     "share": lambda n: "all" if n == 1 else fraction(n), "article": lambda n: "a" if n == 1 else words(n)}
 
 
@@ -134,6 +145,8 @@ def said(answer: Answer, style: str, plain: Callable[[Fraction], str], left: str
         if not noun:
             raise NoNumber("a noun the sheet doesn't name")
         out = _noun(answer, noun)
+    elif style.startswith("count:"):
+        out = _count(answer, style.partition(":")[2])
     else:
         out = SAID[style](answer) if style else plain(answer)
     if out == "no" and zero == "none":

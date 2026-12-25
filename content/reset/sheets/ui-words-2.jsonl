@@ -165,11 +165,8 @@
 {"id": "feed=none", "kind": "value", "text": "Send none", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "can_leave", "kind": "state", "text": "If you leave this for more than a day, it's settled without you.", "where": "every question with a `left`, not when `again` asks it", "serves": "SC19", "from": "new"}
 {"id": "can_leave_soon", "kind": "state", "text": "Answer before you go, or it's settled without you.", "where": "every question with a `left` marked soon", "serves": "SC19", "from": "new"}
-{"id": "answer_cost", "kind": "state", "text": "Costs", "where": "questions", "serves": "SC17", "from": "new"}
-{"id": "answer_free", "kind": "state", "text": "Costs nothing", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.takes_nothing"}
 {"id": "have", "kind": "state", "text": "You have {n}", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
 {"id": "short_of", "kind": "state", "text": "Not enough {item}: {n} more needed", "where": "answers and cards; {item} is the plural or the mass noun", "serves": "SC18", "from": "new"}
-{"id": "answered", "kind": "state", "text": "You chose: {answer}", "where": "place and person pages", "serves": "SC20", "from": "new"}
 {"id": "change_for_now", "kind": "state", "text": "You can change this for now.", "where": "every answer with a `change`, while it can still be changed", "serves": "SC20", "from": "new"}
 {"id": "change_costs", "kind": "state", "text": "Changing it costs {cost}", "where": "questions", "serves": "SC20", "from": "new"}
 {"id": "change_free", "kind": "state", "text": "Changing it costs nothing", "where": "questions", "serves": "SC20", "from": "new"}
@@ -186,7 +183,6 @@
 {"id": "stage_of", "kind": "state", "text": "Stage {n} of {all}", "where": "cards", "serves": "SC25", "from": "new"}
 {"id": "stage_done", "kind": "state", "text": "Built", "where": "cards", "serves": "SC25", "from": "new"}
 {"id": "stage_next", "kind": "state", "text": "Next", "where": "cards", "serves": "SC25", "from": "new"}
-{"id": "stage_later", "kind": "state", "text": "Later", "where": "cards", "serves": "SC25", "from": "new"}
 {"id": "price_now", "kind": "state", "text": "Now {n}", "where": "cards", "serves": "SC26", "from": "new"}
 {"id": "price_after", "kind": "state", "text": "Then {n}", "where": "cards", "serves": "SC26", "from": "new"}
 {"id": "nobody_going", "kind": "state", "text": "Nobody picked yet", "where": "party board", "serves": "SC27", "from": "new"}
@@ -231,8 +227,11 @@
 {"id": "rule_when", "kind": "heading", "text": "When", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_until", "kind": "heading", "text": "Until", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_run", "kind": "heading", "text": "Use", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
-{"id": "rule_under", "kind": "state", "text": "Under {n} {store}, until {m}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.below_until"}
-{"id": "rule_over", "kind": "state", "text": "{n} or more {store}, until down to {m}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_until_down"}
+{"id": "rule_under", "kind": "state", "text": "Under {n}% {store}, until {m}%: {mix}", "where": "rules, opened from the mix bar; {n} and {m} are percents of what the store can hold, each with the amount beside it", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.below_until"}
+{"id": "rule_under_count", "kind": "state", "text": "Under {n} {store}, until {m}: {mix}", "where": "rules, opened from the mix bar, for a store with no limit; {n} and {m} are counts of the store", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.below_until"}
+{"id": "rule_need", "kind": "state", "text": "When {need}: {mix}, until it's met", "where": "rules, opened from the mix bar, while the needs last; {need} is the need's own word, and {mix} a mix or the card that meets the need", "serves": "SC75", "from": "new"}
+{"id": "rule_over", "kind": "state", "text": "{n}% {store} or more, until down to {m}%: {mix}", "where": "rules, opened from the mix bar; {n} and {m} are percents of what the store can hold, each with the amount beside it", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_until_down"}
+{"id": "rule_over_count", "kind": "state", "text": "{n} {store} or more, until down to {m}: {mix}", "where": "rules, opened from the mix bar, for a store with no limit; {n} and {m} are counts of the store", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_until_down"}
 {"id": "rule_reaches", "kind": "state", "text": "reaches", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_over", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_to"}
 {"id": "rule_falls", "kind": "state", "text": "is under", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_under", "serves": "SC75", "from": "new"}
 {"id": "rule_season", "kind": "state", "text": "{season}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
@@ -275,6 +274,8 @@
 {"id": "goes_on_here", "kind": "state", "text": "Work that goes on here: {n}", "where": "place pages, over the standing cards", "serves": "SC33", "from": "new"}
 {"id": "store_full", "kind": "state", "text": "Full: {item}", "where": "mix editor", "serves": "SC43", "from": "new"}
 {"id": "wasted", "kind": "state", "text": "{n} {item} an hour wasted", "where": "mix editor", "serves": "SC43", "from": "new"}
+{"id": "hands_wasted", "kind": "state", "text": "There's no room for more {item}, and somebody is still working on it.", "where": "the hands' row on Tasks, once however many stores are full, with the first of them in the mix's order; on a phone the slim row shows store_full there instead", "serves": "SC43", "from": "new"}
+{"id": "time_rests", "kind": "state", "text": "at {h} of work a day", "where": "beside the time left on every card under way that a mix feeds; on a phone, on the opened card only; {h} is a phrase, \"14 hours\" or \"1 hour\", as the mix stands now", "serves": "SC25", "from": "new"}
 {"id": "season_next", "kind": "state", "text": "{season} comes next, in {n} days at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
 {"id": "season_next_one", "kind": "state", "text": "{season} comes next, in a day at most.", "where": "head and stores", "serves": "SC45", "from": "new"}
 {"id": "season_open", "kind": "state", "text": "Nothing is counting down to the next season.", "where": "head and stores", "serves": "SC45", "from": "new"}
@@ -289,13 +290,10 @@
 {"id": "rate_rest", "kind": "state", "text": "Other changes", "where": "head and stores, the last row under a store's rate, for what the named rows don't add up to; not there when that is nothing", "serves": "SC46", "from": "new"}
 {"id": "not_counted", "kind": "state", "text": "Not counted yet", "where": "head and stores", "serves": "SC47", "from": "new"}
 {"id": "level", "kind": "state", "text": "level {n}", "where": "skill page", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
-{"id": "skill_faster", "kind": "state", "text": "Level {n}: its work goes a tenth faster", "where": "a skill's row on the town's page, what the next level brings; not shown for a level with `same_pace`", "serves": "SC3", "from": "new"}
-{"id": "skill_top", "kind": "state", "text": "As high as it goes for now", "where": "a skill's row on the town's page, at its top, in place of what the next level brings", "serves": "SC3", "from": "new"}
+{"id": "skill_faster", "kind": "state", "text": "Level {n}: work {p}% faster", "where": "a skill's row on the town's page, what the next level brings; not shown for a level with `same_pace`; {p} is how much faster than at the level before it", "serves": "SC3", "from": "new"}
+{"id": "skill_top", "kind": "state", "text": "max", "where": "a skill's row on the town's page, at its top, in place of what the next level brings", "serves": "SC3", "from": "new"}
 {"id": "skill_cards", "kind": "state", "text": "Goes up with {cards}", "where": "a skill's row on the town's page; {cards} is the names of the cards on screen that train it", "serves": "SC3", "from": "new"}
-{"id": "new_pages", "kind": "state", "text": "{n} new pages", "where": "Book", "serves": "SC51", "from": "new"}
-{"id": "new_page", "kind": "state", "text": "1 new page", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_entry", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
-{"id": "all_read", "kind": "state", "text": "You've read every page.", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "waiting_empty", "kind": "state", "text": "Nobody is waiting on you.", "where": "Waiting on you", "serves": "SC16", "from": "new"}
 {"id": "asked_by", "kind": "state", "text": "{person} asks", "where": "questions", "serves": "SC16", "from": "new"}
 {"id": "asked_by_many", "kind": "state", "text": "{people} ask", "where": "questions that several people ask together; {people} is their names, joined with commas and an \"and\"", "serves": "SC16", "from": "new"}
@@ -542,4 +540,5 @@
 {"id": "edge_goal", "kind": "state", "text": "Keep everybody fed until the next part of the story is ready.", "where": "the goal line past the end of the last open stretch, unless the one there asks for an answer", "serves": "EN159", "from": "new"}
 {"id": "hands", "kind": "state", "text": "Hands", "where": "the row over the cards that says what the hands are at", "serves": "SC41", "from": "new"}
 {"id": "wolves_every", "kind": "state", "text": "The wolves come every {d} nights, and take up to {n}.", "where": "the smoked strips' store where it is opened up, while i-4/r_raid_nights holds, once a raid on the closed gate has been told; {d} is that rate's nights and {n} what a raid would take tonight, less the lamps' share", "serves": "SC46", "from": "new"}
-{"id": "mix_finished", "kind": "state", "text": "Finished. Its share goes to the others.", "where": "mix editor, under the name of a job in the mix that is done", "serves": "SC43", "from": "new"}
+{"id": "mix_finished", "kind": "state", "text": "Finished. Its share goes to the others.", "where": "mix editor, under the name of a job in the mix that is done, while another job in the mix takes its share", "serves": "SC43", "from": "new"}
+{"id": "mix_finished_idle", "kind": "state", "text": "Finished. Its share is idle until you give it to another job.", "where": "the same place, while nothing in the mix can take its share", "serves": "SC43", "from": "new"}

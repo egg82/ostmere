@@ -55,7 +55,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "unheard": true
+    "unheard": true,
+    "reply": false
    },
    {
     "line": "xt2",
@@ -67,7 +68,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "unheard": true
+    "unheard": true,
+    "reply": false
    },
    {
     "line": "xt3",
@@ -79,7 +81,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "unheard": true
+    "unheard": true,
+    "reply": false
    }
   ],
   "notes": [
@@ -459,7 +462,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c01",
@@ -620,7 +624,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c02",
@@ -685,7 +690,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c03",
@@ -750,7 +756,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c04",
@@ -801,7 +808,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c05",
@@ -853,7 +861,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c06",
@@ -918,7 +927,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c07",
@@ -983,7 +993,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c08",
@@ -1048,7 +1059,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c09",
@@ -1118,7 +1130,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c10",
@@ -1183,7 +1196,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c11",
@@ -1248,7 +1262,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c12",
@@ -1313,7 +1328,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c13",
@@ -1378,7 +1394,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c14",
@@ -1450,7 +1467,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c15",
@@ -1507,7 +1525,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c16",
@@ -1572,7 +1591,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c17",
@@ -1637,7 +1657,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c18",
@@ -1702,7 +1723,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c19",
@@ -1767,7 +1789,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c20",
@@ -2062,7 +2085,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c21",
@@ -2127,7 +2151,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c22",
@@ -2192,7 +2217,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c23",
@@ -2257,7 +2283,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c24",
@@ -2322,7 +2349,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c25",
@@ -2387,7 +2415,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c26",
@@ -2452,7 +2481,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c27",
@@ -2517,7 +2547,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c28",
@@ -2560,7 +2591,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    },
    {
     "card": "c29",
@@ -2648,7 +2680,8 @@
     "in_sight": false,
     "opens_at": null,
     "times": null,
-    "done_work": null
+    "done_work": null,
+    "work_a_day": null
    }
   ],
   "stores": [
@@ -2949,7 +2982,7 @@
     },
     "level_from": 108000000,
     "level_to": 720000000,
-    "brings": "Level 5: its work goes a tenth faster",
+    "brings": "Level 5: work 10% faster",
     "raised_by": []
    }
   ],
@@ -4127,24 +4160,12 @@
     "text": "Answer before you go, or it's settled without you."
    },
    {
-    "word": "answer_cost",
-    "text": "Costs"
-   },
-   {
-    "word": "answer_free",
-    "text": "Costs nothing"
-   },
-   {
     "word": "have",
     "text": "You have {n}"
    },
    {
     "word": "short_of",
     "text": "Not enough {item}: {n} more needed"
-   },
-   {
-    "word": "answered",
-    "text": "You chose: {answer}"
    },
    {
     "word": "change_for_now",
@@ -4231,10 +4252,6 @@
     "text": "Could be started"
    },
    {
-    "word": "heading/stages",
-    "text": "Stages"
-   },
-   {
     "word": "ready_in",
     "text": "About {t} left"
    },
@@ -4265,10 +4282,6 @@
    {
     "word": "stage_next",
     "text": "Next"
-   },
-   {
-    "word": "stage_later",
-    "text": "Later"
    },
    {
     "word": "price_now",
@@ -4607,6 +4620,18 @@
     "text": "Finished. Its share goes to the others."
    },
    {
+    "word": "mix_finished_idle",
+    "text": "Finished. Its share is idle until you give it to another job."
+   },
+   {
+    "word": "time_rests",
+    "text": "at {h} of work a day"
+   },
+   {
+    "word": "hands_wasted",
+    "text": "There's no room for more {item}, and somebody is still working on it."
+   },
+   {
     "word": "heading/an_hour",
     "text": "an hour"
    },
@@ -4683,18 +4708,6 @@
     "text": "No notes yet."
    },
    {
-    "word": "new_pages",
-    "text": "{n} new pages"
-   },
-   {
-    "word": "new_page",
-    "text": "1 new page"
-   },
-   {
-    "word": "all_read",
-    "text": "You've read every page."
-   },
-   {
     "word": "journal_empty",
     "text": "You haven't written anything yet."
    },
@@ -4760,11 +4773,11 @@
    },
    {
     "word": "rule_under",
-    "text": "Under {n} {store}, until {m}: {mix}"
+    "text": "Under {n}% {store}, until {m}%: {mix}"
    },
    {
     "word": "rule_over",
-    "text": "{n} or more {store}, until down to {m}: {mix}"
+    "text": "{n}% {store} or more, until down to {m}%: {mix}"
    },
    {
     "word": "rule_season",
@@ -4928,7 +4941,7 @@
    },
    {
     "word": "queue_plan",
-    "text": "Plan"
+    "text": "Next mix"
    },
    {
     "word": "stint_run",

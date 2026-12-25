@@ -1,53 +1,92 @@
-// This visit's talk (SC48, SC49), said in the strip under the picture: a line at a press, once the strip's newest line has been on screen,
-// and none that would push out this visit's story. A note that waits for the strip goes first (notes.ts). In one column that has no
-// strip it is plain lines at the end of Tasks. The view says what is said, and a nag, a raid and a reply look like the rest.
+// What is said that is no news (SC48, SC49, ruling 612), in the strip under the picture. A reply comes at once. The nag and the chatter come a
+// line at a press, two a visit at most, once the strip's newest line has been read. A note that waits for the strip goes first (notes.ts).
+// In one column that has no strip they are plain lines at the end of Tasks, and all look alike.
 import { el } from "../../ui/dom";
 import { phone, wide } from "../frame/scroll";
 import type { Strip } from "../frame/strip";
 import { lineNode } from "../scene/saying";
 import type { ScreenContext, View } from "../shell/screen";
 
+type Line = View["talk"][number];
+
+/** The most of the nag and the chatter in one visit. */
+const DAILY = 2;
+
+/** What the page says of a visit's talk, in order: the replies, and as much of the rest as one visit has. */
+export function saidOf(view: View): Line[] {
+  const daily = view.talk.filter((l) => !l.reply).slice(0, DAILY);
+  return view.talk.filter((l) => l.reply || daily.includes(l));
+}
+
 export class Talk {
   /** The plain lines. */
   readonly node = el("div", "talk-end");
   private drawn = "";
   private view: View | null = null;
+  private telling = false;
   /** Said in the strip and still owed as far as the server has answered, and whether it has stood there in sight. */
   private readonly said = new Map<string, boolean>();
+  /** Replies that would have pushed out what came with them, or were pushed out unseen: each waits for a press, as talk does. */
+  private readonly late = new Set<string>();
 
   constructor(private readonly ctx: ScreenContext, private readonly strip: Strip) {
     this.node.hidden = true;
     // after what the press did, and after the notes have had their turn at it
     document.addEventListener("click", () => { window.setTimeout(() => { this.next(); }, 0); });
+    document.addEventListener("visibilitychange", () => { if (this.view && this.node.hidden) this.draw(this.view, this.telling); });
   }
 
-  draw(view: View): void {
+  /** `telling`: a scene is up over the strip. */
+  draw(view: View, telling: boolean): void {
     this.view = view;
+    this.telling = telling;
     for (const [id, seen] of this.said) {
-      if (!view.talk.some((l) => l.line === id && l.unheard) || (!seen && !this.strip.has(id))) this.said.delete(id);
+      const owed = view.talk.find((l) => l.line === id && l.unheard);
+      if (owed && (seen || this.strip.has(id))) continue;
+      this.said.delete(id);
+      if (owed?.reply) this.late.add(id);
     }
+    for (const id of this.late) if (!view.talk.some((l) => l.line === id && l.unheard)) this.late.delete(id);
     const plain = !wide() && !phone() && view.opened === null;
     this.node.hidden = !plain || view.talk.length === 0;
     if (plain) this.under(view);
-    else this.report(view);
+    else {
+      this.reply(view);
+      this.report(view);
+    }
+  }
+
+  private reply(view: View): void {
+    if (this.telling || !this.strip.standing()) return;
+    const now: Line[] = [];
+    for (const l of view.talk.filter((l) => l.reply && l.unheard && !this.said.has(l.line))) {
+      if (this.late.size === 0 && this.strip.takes([...now, l])) now.push(l);
+      else this.late.add(l.line);
+    }
+    for (const l of now) this.say(l);
+  }
+
+  private say(line: Line): void {
+    this.strip.add(line);
+    this.said.set(line.line, false);
+    this.late.delete(line.line);
   }
 
   private under(view: View): void {
-    const now = JSON.stringify(view.talk.map((l) => ({ ...l, unheard: null })));
+    const lines = saidOf(view), now = JSON.stringify(lines.map((l) => ({ ...l, unheard: null })));
     if (now !== this.drawn) {   // what the player is reading stays as it is
       this.drawn = now;
-      this.node.replaceChildren(...view.talk.map((l) => lineNode(this.ctx, l, false)));
+      this.node.replaceChildren(...lines.map((l) => lineNode(this.ctx, l, false)));
     }
-    this.ctx.sight.watch("talk", this.ctx.actions, new Map(view.talk.map((l, i) => [this.node.children[i]!, [l]])));
+    this.ctx.sight.watch("talk", this.ctx.actions, new Map(lines.map((l, i) => [this.node.children[i]!, [l]])));
   }
 
   private next(): void {
     const { view, ctx, strip } = this;
-    if (!view || view.scene || ctx.asking.current !== null || document.visibilityState === "hidden" || !ctx.notes.leaves(strip.node)) return;
-    const line = view.talk.find((l) => l.unheard && !this.said.has(l.line) && strip.hasRoom(view, l));
+    if (!view || this.telling || view.scene || ctx.asking.current !== null || document.visibilityState === "hidden" || !strip.read() || !ctx.notes.leaves(strip.node)) return;
+    const left = saidOf(view).filter((l) => l.unheard && !this.said.has(l.line)), line = left.find((l) => l.reply) ?? left[0];
     if (!line) return;
-    strip.add(line);
-    this.said.set(line.line, false);
+    this.say(line);
     this.report(view);
     ctx.turned();
   }

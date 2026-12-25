@@ -35,12 +35,11 @@ def _pages(d: Desk) -> Iterator[PageView]:
 
 
 def _notes(d: Desk) -> Iterator[PageView]:
-    """All on one page, the newest first. It is new with each note, until it is read or every note on it has been dismissed where it stood."""
+    """All on one page, the newest first. Never new: each was shown beside its thing, and the Book's mark counts what is there to read."""
     notes = [n for n in d.real.page.notes if not kept_back(d.real, n.said)]
     page = f"notes_{len(notes)}"
     if notes:
-        new = page not in d.real.page.looked.read and not all(n.dismissed for n in notes)
-        yield PageView(page, d.words.page.get("heading/notes", ""), new, all_spoken(d, (n.said for n in reversed(notes))), None, None, ())
+        yield PageView(page, d.words.page.get("heading/notes", ""), False, all_spoken(d, (n.said for n in reversed(notes))), None, None, ())
 
 
 def _done(d: Desk) -> Iterator[PageView]:

@@ -10,7 +10,7 @@ from ..economy.state import Finished
 from ..economy.steps import Forecast, Stop
 from ..engine.core.ids import CardId, LineKey
 from ..story import steps as story
-from ..story.state import Said, Scene
+from ..story.state import RaidTold, Said, Scene
 from ..story.steps import cards_seen
 from . import visits
 from .actions import Action, Refusal, SceneShown, Why
@@ -91,7 +91,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop |
         return Visit(came.save, False, 0, (), (), (), (), False)
     seen = _looked_in(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS)
     save, told_now = record.heard(seen.save, catalogue, Seam())
-    return Visit(save, seen.began, seen.away, seen.scenes, seen.home, seen.lines, _ended(seen), True, told_now)
+    said = _said(seen, catalogue)
+    return Visit(save, seen.began, seen.away, seen.scenes, said.coming_home, said.talk, said.ended, True, told_now)
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:
@@ -121,14 +122,17 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     """With what it told kept for the page, which an action's own answer has no room for."""
     save = replace(save, page=remembered(save.story, save.page, catalogue))
     seen = visits.visit(save, catalogue, now, asks, Seam())
-    page = told(seen.save.page, seen.began, LastVisit(seen.home, _ended(seen), seen.lines), seen.notes,
-                story.kept_lines(catalogue), story.raid_lines(catalogue))
+    page = told(seen.save.page, seen.began, _said(seen, catalogue), seen.notes, story.kept_lines(catalogue), story.raid_lines(catalogue))
     page = timed(page, seen.save.story.unread, catalogue, now)
     return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
 
 
-def _ended(seen: visits.LookedIn) -> tuple[Ended, ...]:
-    return tuple(Ended(result, ()) for result in seen.results)
+def _said(seen: visits.LookedIn, catalogue: Catalogue) -> LastVisit:
+    """A raid line is news and no talk (ruling 612)."""
+    raids, economy = story.raid_lines(catalogue), seen.save.economy
+    line = tuple(s for s in seen.lines if s.line in raids)
+    news = (RaidTold(line, economy.time if economy.raids.last is None else economy.raids.last),) if line else ()
+    return LastVisit(seen.home, tuple(Ended(result, ()) for result in (*seen.results, *news)), tuple(s for s in seen.lines if s.line not in raids))
 
 
 def look(save: Save, catalogue: Catalogue, now: int, look: Look, dismissed: frozenset[LineKey],

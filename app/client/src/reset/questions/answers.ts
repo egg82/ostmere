@@ -31,7 +31,7 @@ function button(a: Answer, p: Picking, told: HTMLElement[], seen: () => void = (
   const can = caseOf(a) === "open" && !(p.change && a.stands);
   node.type = "button";
   node.dataset.answer = a.answer;
-  node.setAttribute("aria-pressed", "false");
+  node.setAttribute("aria-pressed", String(a.stands));
   if (!can) node.setAttribute("aria-disabled", "true");
   told.forEach((t, i) => { t.id = `${a.answer}-${i}`; });
   node.setAttribute("aria-describedby", told.map((t) => t.id).join(" "));
@@ -43,14 +43,17 @@ function button(a: Answer, p: Picking, told: HTMLElement[], seen: () => void = (
   return node;
 }
 
-/** What is under an answer's text: that it stands, or its cost, and why it can't be picked. */
+/** What is under an answer's text: its cost, and why it can't be picked. */
 function terms(ctx: ScreenContext, a: Answer, change: boolean): HTMLElement[] {
-  const stands = a.stands ? [el("p", "stands", ctx.word("answered", { answer: a.button }))] : [];
-  return change && a.stands ? stands : [...stands, costNode(ctx, a), ...whyNot(ctx, a)];
+  if (change && a.stands) return [];
+  const cost = costNode(ctx, a);
+  return [...(cost ? [cost] : []), ...whyNot(ctx, a)];
 }
 
-function marker(buttons: HTMLButtonElement[]): Answers["mark"] {
-  return (answer) => { for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.answer === answer)); };
+/** With none picked, the one that stands is marked. */
+function marker(buttons: HTMLButtonElement[], answers: readonly Answer[]): Answers["mark"] {
+  const stands = answers.find((a) => a.stands)?.answer;
+  return (answer) => { for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.answer === (answer ?? stands))); };
 }
 
 function listed(ctx: ScreenContext, p: Picking): Answers {
@@ -64,7 +67,7 @@ function listed(ctx: ScreenContext, p: Picking): Answers {
     node.append(row);
     return b;
   });
-  return { node, mark: marker(buttons) };
+  return { node, mark: marker(buttons, p.answers) };
 }
 
 /** A row for each heading and a column for each answer. A phone shows one column, and the answers' buttons above it turn to theirs. */
@@ -93,7 +96,7 @@ function sideBySide(ctx: ScreenContext, p: Picking): Answers {
   const body = el("tbody");
   body.append(...headings.map((h) => row(h ?? "", (a) => a.sections.filter((s) => s.heading === h).map((s) => el("p", "answer-text", s.text)))));
   const under = new Map(p.answers.map((a) => [a.answer, terms(ctx, a, p.change)]));
-  body.append(row("", (a) => under.get(a.answer)!));
+  if ([...under.values()].some((u) => u.length > 0)) body.append(row("", (a) => under.get(a.answer)!));
   const top = el("tr");
   top.append(el("td", "corner"));
   const buttons = p.answers.map((a, i) => {
@@ -109,5 +112,5 @@ function sideBySide(ctx: ScreenContext, p: Picking): Answers {
   head.append(top);
   node.append(head, body);
   turn(0);
-  return { node, mark: marker(buttons) };
+  return { node, mark: marker(buttons, p.answers) };
 }

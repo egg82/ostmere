@@ -5,7 +5,7 @@
 {"id": "I1.5", "in": "I1", "seq": 5, "who": "lucy", "when": "always", "text": "Anybody going into the Ashwood takes smoked food, and doesn't go alone. It's a day there and back.", "from": "new"}
 {"id": "I1.6", "in": "I1", "seq": 6, "who": "thomasina", "when": "always", "text": "Thank you, Lucy. We'll have the bags ready by the door.", "from": "new"}
 {"id": "card_still.1", "in": "card:still_here", "seq": 1, "who": "telling", "when": "always", "text": "The Still", "from": "new"}
-{"id": "card_still.2", "in": "card:still_here", "seq": 2, "who": "telling", "when": "always", "text": "Fog, no wind, and ash in the air. Wood dries at half the pace, and nobody can see the pack coming.", "from": "new"}
+{"id": "card_still.2", "in": "card:still_here", "seq": 2, "who": "telling", "when": "always", "text": "Fog, no wind, and ash in the air. Wood dries 50% slower, and nobody can see the pack coming.", "from": "new"}
 {"id": "card_elk.1", "in": "card:walked_elk", "seq": 1, "who": "telling", "when": "always", "text": "A walked elk", "from": "new"}
 {"id": "card_elk.2", "in": "card:walked_elk", "seq": 2, "who": "telling", "when": "always", "text": "This elk died, and then it got up again with fungus growing in it. It's walking toward warm ground. People call that a walked elk.", "from": "path"}
 {"id": "card_walk_1.1", "in": "card:walk_1", "seq": 1, "who": "telling", "when": "always", "text": "Walk into the Ashwood", "from": "new"}
@@ -62,13 +62,13 @@
 {"id": "card_walked", "in": "card:o_walked", "seq": 1, "who": "telling", "when": "always", "text": "What should be done with the walked elk?", "from": "new"}
 {"id": "card_walked_told", "in": "card:o_walked", "seq": 2, "who": "telling", "when": "always", "text": "Mary will remember what you did with it. If nobody does anything for a day, it'll get up and go by itself.", "from": "new"}
 {"id": "btn_walked_burn", "in": "card:o_walked=burn", "seq": 1, "who": "telling", "when": "always", "text": "Burn it", "from": "new"}
-{"id": "card_walked_burn", "in": "card:o_walked=burn", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} dry wood. Nothing that's growing in it gets out.", "from": "new", "fills": {"n": "cost:o_walked.burn.dry_wood"}}
+{"id": "card_walked_burn", "in": "card:o_walked=burn", "seq": 2, "who": "telling", "when": "always", "text": "Nothing that's growing in it gets out.", "from": "new"}
 {"id": "btn_walked_walk", "in": "card:o_walked=walk", "seq": 1, "who": "telling", "when": "always", "text": "Let it walk", "from": "new"}
 {"id": "card_walked_walk", "in": "card:o_walked=walk", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing now. It'll go to warm ground and the fungus will grow there. Dust from it will blow about in the Ashwood, and that spoils food.", "from": "new"}
 {"id": "btn_walked_smoke", "in": "card:o_walked=smoke", "seq": 1, "who": "telling", "when": "always", "text": "Smoke it for the walks", "from": "new"}
 {"id": "card_walked_smoke", "in": "card:o_walked=smoke", "seq": 2, "who": "telling", "when": "always", "text": "About {n} strips, for people on walks and nobody else. Mary won't do it, so you'll have to ask somebody who will.", "from": "new", "fills": {"n": {"from": "smoke_walked pays", "example": "90"}}}
 {"id": "btn_walked_render", "in": "card:o_walked=render", "seq": 1, "who": "telling", "when": "always", "text": "Melt the fat down, and burn the rest", "from": "new"}
-{"id": "card_walked_render", "in": "card:o_walked=render", "seq": 2, "who": "telling", "when": "always", "text": "About {n} fat for lamps, melted down outside the kitchen, and {w} dry wood to burn the meat. Mary says the fat is safe in a lamp.", "from": "new", "fills": {"n": {"from": "o_walked.render gives", "example": "20"}, "w": "cost:o_walked.render.dry_wood"}}
+{"id": "card_walked_render", "in": "card:o_walked=render", "seq": 2, "who": "telling", "when": "always", "text": "About {n} fat for lamps, melted down outside the kitchen, and the meat is burned. Mary says the fat is safe in a lamp.", "from": "new", "fills": {"n": {"from": "o_walked.render gives", "example": "20"}}}
 {"id": "card_walked_render_grey", "in": "card:o_walked.grey", "seq": 1, "who": "telling", "when": "always", "text": "Melting the fat down takes a Renderer's kitchen.", "from": "new"}
 {"id": "o_walked_burn.1", "in": "o_walked=burn", "seq": 1, "who": "mary", "when": "always", "text": "Good. Would you put the wood under it, and not on top? I'll bring the fire out.", "from": "new"}
 {"id": "o_walked_walk.1", "in": "o_walked=walk", "seq": 1, "who": "mary", "when": "always", "text": "Then nobody goes near it until it's gone. I'll keep Ivo in.", "from": "new"}
@@ -121,7 +121,7 @@
 {"id": "I2.3.2", "in": "I2", "seq": 3, "who": "thomasina", "when": "cellar_use=roots & done:dig_cellar", "text": "Could it go down in the cellar? No, the roots are in there, and they'd make it damp.", "from": "new", "silent": true}
 {"id": "I2.4", "in": "I2", "seq": 4, "who": "mary", "when": "always", "text": "It'll wash off, if somebody does it every day. Or you could try moving the air. You can make a stone warm, so I thought you might be able to.", "from": "new"}
 {"id": "card_film", "in": "card:o_film", "seq": 1, "who": "telling", "when": "always", "text": "How should the meat be kept clean?", "from": "new"}
-{"id": "card_film_told", "in": "card:o_film", "seq": 2, "who": "telling", "when": "always", "text": "It'll be done every day of the Still without you being asked again, and you can change it on any day. Until you choose, {q} of what's on the racks goes bad.", "from": "new", "fills": {"q": {"from": "r_film_spoils", "example": "a quarter"}}}
+{"id": "card_film_told", "in": "card:o_film", "seq": 2, "who": "telling", "when": "always", "text": "It'll be done every day of the Still without you being asked again, and you can change it on any day. Until you choose, {q}% of what's on the racks goes bad.", "from": "new", "fills": {"q": {"from": "r_film_spoils, as a percent", "example": "25"}}}
 {"id": "btn_film_wash", "in": "card:o_film=wash", "seq": 1, "who": "telling", "when": "always", "text": "Wash it", "from": "new"}
 {"id": "card_film_wash", "in": "card:o_film=wash", "seq": 2, "who": "telling", "when": "edith_at=racks & edith_is=town", "text": "Edith does it with the rest of the meat, so it takes nobody else's time.", "from": "new"}
 {"id": "card_film_wash.2", "in": "card:o_film=wash", "seq": 2, "who": "telling", "when": "o_kitchen=smokehouse", "text": "About {n} hours of somebody's day, with the water to carry. Smoked meat comes clean more easily than raw.", "from": "new", "fills": {"n": {"from": "r_film_wash_smoke", "example": "8"}}}
@@ -174,8 +174,8 @@
 {"id": "fish_after.2", "in": "fish_after", "seq": 2, "who": "edward", "when": "done:fish_all", "text": "That'll do for a snare. It's good cord.", "from": "new"}
 {"id": "fish_after.2.2", "in": "fish_after", "seq": 2, "who": "edward", "when": "always", "text": "I'm only watching them. You can put the bowl down there.", "from": "new"}
 {"id": "card_warm_ground.1", "in": "card:warm_ground", "seq": 1, "who": "telling", "when": "always", "text": "Sow barley on warm ground", "from": "new"}
-{"id": "card_warm_ground.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "mary_digs=stream", "text": "New beds by the warm stream, from Mary's seed. Each one feeds a person, from the {d} day.", "from": "new", "fills": {"d": {"from": "r_warm_meals", "example": "fourth"}}}
-{"id": "card_warm_ground.2.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "always", "text": "New beds round the warm stone, from Mary's seed. Each one feeds a person, from the {d} day.", "from": "new", "fills": {"d": {"from": "r_warm_meals", "example": "fourth"}}}
+{"id": "card_warm_ground.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "mary_digs=stream", "text": "New beds by the warm stream, from Mary's seed. The beds give food from the {d} day.", "from": "new", "fills": {"d": {"from": "r_warm_meals", "example": "fourth"}}}
+{"id": "card_warm_ground.2.2", "in": "card:warm_ground", "seq": 2, "who": "telling", "when": "always", "text": "New beds round the warm stone, from Mary's seed. The beds give food from the {d} day.", "from": "new", "fills": {"d": {"from": "r_warm_meals", "example": "fourth"}}}
 {"id": "warm_ground_1", "in": "warm_ground@1", "seq": 1, "who": "telling", "when": "always", "text": "{n} new beds are dug, and the first of Mary's barley goes in.", "from": "new", "fills": {"n": {"from": "warm_ground pays", "example": "two"}}}
 {"id": "warm_ground_2", "in": "warm_ground@2", "seq": 1, "who": "telling", "when": "bag_way=sow", "text": "All three bags of Mary's barley are in the ground.", "from": "new"}
 {"id": "warm_ground_2.2", "in": "warm_ground@2", "seq": 1, "who": "telling", "when": "always", "text": "Both of Mary's last bags of barley are in the ground.", "from": "new"}
@@ -299,7 +299,7 @@
 {"id": "card_book_holds", "in": "card:o_book", "seq": 3, "who": "telling", "when": "always", "text": "This can wait as long as you like. Until then Sorrel has nothing to write in.", "from": "new"}
 {"id": "btn_book_give", "in": "card:o_book=give", "seq": 1, "who": "telling", "when": "always", "text": "Make the book", "from": "new"}
 {"id": "card_book_give.s", "in": "card:o_book=give", "seq": 2, "who": "telling", "when": "book_sewn", "text": "It's sewn already, and lying on the spoon shelf. It only has to be handed over.", "from": "new"}
-{"id": "card_book_give", "in": "card:o_book=give", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} cord and Edward's whole evening.", "from": "new", "fills": {"n": "cost:o_book.give.cord"}}
+{"id": "card_book_give", "in": "card:o_book=give", "seq": 2, "who": "telling", "when": "always", "text": "It takes Edward's whole evening.", "from": "new"}
 {"id": "btn_book_no", "in": "card:o_book=no", "seq": 1, "who": "telling", "when": "always", "text": "Not now", "from": "new"}
 {"id": "card_book_no", "in": "card:o_book=no", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing, and you can still change your mind.", "from": "new"}
 {"id": "o_book_give.1", "in": "o_book=give", "seq": 1, "who": "edward", "when": "always", "text": "I'll start after supper. Ask Alice if I can have her good needle.", "from": "new"}

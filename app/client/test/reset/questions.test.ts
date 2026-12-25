@@ -32,7 +32,7 @@ pick(p, "a1").click();
 pick(p, "a1").click();
 await wait(5);
 assert.equal(p.server.asked.length, 0);
-assert.equal(one(p, ".chosen").textContent, "Red Costs 4 buttons");
+assert.equal(one(p, ".chosen").textContent, "Red 4 buttons");
 p.main().click(); p.main().click();
 await until(() => p.server.asked.length > 0 && p.root.querySelector(".question-screen") === null);
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "answer", question: "q1", answer: "a1" }]);
@@ -48,9 +48,9 @@ assert.equal(p.lines().length, 1, "no reply");
 p.main().click();
 await until(() => rows(p).length === 2);
 assert.deepEqual(rows(p), ["q2", "q3"], "not back on the list it was opened from");
-like(one(p, ".given").textContent, /You chose: Red/);
+like(one(p, ".given").textContent, /^Out of the stores: 4 buttons/);
 one(p, ".foot-bar > .quiet-button").click();
-like(one(p, ".given").textContent, /You chose: Red.*Out of the stores: 4 buttons/);
+like(one(p, ".given").textContent, /^Out of the stores: 4 buttons/);
 
 // answered from the Book, it is told there and not on Tasks
 p = await page(["questions", "book/visit_words", "asked/reply", "asked/answered"]);
@@ -68,6 +68,18 @@ assert.equal(one(p, ".newest").hidden, false);
 assert.equal(p.root.querySelectorAll(".newest .question-row").length, 0, "the question's own row is on Tasks alone");
 tabOf("work").click();
 assert.equal(p.root.querySelectorAll(".given").length, 0, "told again on Tasks");
+
+// an answer that costs nothing shows no cost line at all, nor an empty one; a free change still says so
+p = await page(["questions"]);
+p.held.take(changed(shown, (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, answers: q.answers.map((a) => ({ ...a, cost: [], work_name: null, work_one: null })) })) })));
+await wait();
+one(p, ".all-waiting").click();
+one(p, '[data-question="q1"]').click();
+pick(p, "a1").click();
+assert.equal(one(p, ".chosen").textContent.trim(), "Red");
+assert.equal(pick(p, "a1").getAttribute("aria-pressed"), "true");
+assert.equal(one(p, ".chosen").children.length, 1, "an empty line beside it");
+assert.equal(p.root.querySelectorAll(".cost").length, 0);
 
 // the save moved on: nothing sent again, the same question with today's numbers, and a new pick to make
 p = await page(["questions", "asked/moved"]);
@@ -186,10 +198,20 @@ p = await page(["questions"]);
 one(p, ".all-waiting").click();
 one(p, '[data-question="q2"]').click();
 const long = shown.view.questions[1]!;
-assert.deepEqual(p.root.querySelectorAll("tbody th").map((t) => t.textContent), [...long.answers[0]!.sections.map((s) => s.heading), ""]);
+assert.deepEqual(p.root.querySelectorAll("tbody th").map((t) => t.textContent), [...long.answers[0]!.sections.map((s) => s.heading)], "neither costs anything: no row for it");
 for (const a of long.answers) for (const s of a.sections) assert.ok(one(p, ".sides").textContent.includes(s.text));
 pick(p, "a5").click();
-assert.deepEqual(p.root.querySelectorAll("tbody tr").map((r) => r.querySelectorAll("td").map((c) => c.className)), Array(4).fill(["", "on", ""]));
+assert.deepEqual(p.root.querySelectorAll("tbody tr").map((r) => r.querySelectorAll("td").map((c) => c.className)), Array(long.answers[0]!.sections.length).fill(["", "on", ""]));
+
+// the answer that stands is the one marked, until another is picked
+p = await page(["questions"]);
+p.held.take(changed(shown, (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, answers: q.answers.map((a, i) => ({ ...a, stands: i === 0 })) })) })));
+await wait();
+one(p, ".all-waiting").click();
+one(p, '[data-question="q1"]').click();
+const marked = (): string[] => p.root.querySelectorAll('.pick[aria-pressed="true"]').map((b) => b.dataset["answer"]!);
+const [stood] = shown.view.questions[0]!.answers;
+assert.deepEqual(marked(), [stood!.answer]);
 
 // a change is on its page and never in the list, and how things stand can't be picked again
 assert.deepEqual([changeableOn(shown.view, { person: "p00" }).length, changeableOn(shown.view, { place: "l1" }).length, changeableOn(shown.view, { place: "town" }).length], [1, 1, 0]);

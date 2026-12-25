@@ -45,6 +45,29 @@ def turns(town: Town, table: Table) -> Iterable[int | None]:
             yield _together(rates, now, more - _an_hour(town, table))
 
 
+def cap_falls(town: Town, table: Table, store: StoreId) -> Fraction:
+    """How fast the store's cap goes down as the other of the two fills the cellar. Below 0 as it empties."""
+    if store not in BOTH or not _room(town):
+        return NONE
+    other = STRIPS if store == MEAT else MEAT
+    rate, over = table.rates.get(other, NONE), amount_in(town.economy, other) - _own(town, other)
+    inside = 0 <= over < _room(town) if rate > 0 else 0 < over <= _room(town)
+    held = _own(town, store) + _room(town) - over
+    asked = _asked(town, store)
+    return rate if inside and (held > asked or held == asked and rate < 0) else NONE
+
+
+def cap_turns(town: Town, table: Table, store: StoreId) -> Iterable[int | None]:
+    """When a cap that moves comes down to the largest cost asked of its store, and stays there."""
+    other = STRIPS if store == MEAT else MEAT
+    left_there = _own(town, other) + _own(town, store) + _room(town) - _asked(town, store) - amount_in(town.economy, other)
+    yield reaches(table.rates.get(other, NONE), town.economy.time, left_there)
+
+
+def _asked(town: Town, store: StoreId) -> int:
+    return int(town.asked.get(store, NONE) * QUANTITY_SCALE)
+
+
 def held_to(town: Town, was: Mapping[StoreId, int], now: dict[StoreId, int], caps: Mapping[StoreId, int]) -> None:
     """Each at most at its cap, or where it was if that is more. Of the two, one's cap moves with the other, so they are held to the
     cellar's room between them: what the last second brought past it comes off what rose."""

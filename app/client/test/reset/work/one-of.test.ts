@@ -40,7 +40,7 @@ const work = (cost_work: number): string[] => takes({ ...answer, cost: [], cost_
 assert.deepEqual([3600, 3599, 3601, 10800].flatMap(work), ["1 hour of work", "1 hour of work", "1.1 hours of work", "3 hours of work"]);
 const words = payload<Wire["Shown"]>("scene_taps").view;
 const ctx = { word: (w: Parameters<typeof wordIn>[1], fills?: Record<string, string>) => wordIn(words, w, fills), asking: { gone: false, given: answer } } as ScreenContext;
-assert.deepEqual(Array.from(givenNode(ctx)[0]!.querySelectorAll("p"), (n) => n.textContent).slice(1), ["Out of the stores: 1 peg", "Out of the stores: 3 pegs"]);
+assert.deepEqual(Array.from(givenNode(ctx)[0]!.querySelectorAll("p"), (n) => n.textContent), ["Out of the stores: 1 peg", "Out of the stores: 3 pegs"]);
 
 // a full store's waste, by the rate as it is shown
 assert.equal(wastedText(ctx, { card: "c01", store: "s01", name: "pegs", one: "peg", wasted: Q / 3600 }), wordIn(words, "wasted", { n: "1", item: "peg" }));

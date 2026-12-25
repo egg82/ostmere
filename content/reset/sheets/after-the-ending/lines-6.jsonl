@@ -1,7 +1,7 @@
 {"id": "roll_lucy.1", "in": "roll_lucy", "seq": 1, "who": "lucy", "when": "always", "from": "new", "text": "I've had this wheel off twice, and I can't find what's wrong with it. You can hold the pin, if you're stopping."}
 {"id": "card_roll_lucy_told", "in": "card:o_roll_lucy", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Lucy wants to talk about somebody she's lost. She didn't give his name to the roll, so she can still remember his face."}
 {"id": "btn_roll_lucy_sit", "in": "card:o_roll_lucy", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "Sit with her"}
-{"id": "card_roll_lucy_sit", "in": "card:o_roll_lucy", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You hold what she hands you, and listen. It takes {n}% of your day, today only. One thing she tells you goes in the Book.", "fills": {"n": "cost:o_roll_lucy.sit.percent_of_your_day"}}
+{"id": "card_roll_lucy_sit", "in": "card:o_roll_lucy", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You hold what she hands you, and listen. It's for today only. One thing she tells you goes in the Book."}
 {"id": "btn_roll_lucy_not", "in": "card:o_roll_lucy", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_lucy_not", "in": "card:o_roll_lucy", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Lucy gets on with the wheel. She won't take it to Joan."}
 {"id": "o_roll_lucy_sit", "in": "o_roll_lucy=sit", "seq": 1, "who": "lucy", "when": "always", "from": "path", "text": "There was a man who used to load the cart with me. He'd have loaded this one the other way round. He was wrong every time, and I'd give him the rope and let him."}
@@ -12,7 +12,7 @@
 {"id": "roll_anne.1", "in": "roll_anne", "seq": 1, "who": "anne", "when": "always", "from": "new", "text": "I've lit it early, and it isn't for anybody. I'm going to stand here until it's properly dark. You could stand here as well."}
 {"id": "card_roll_anne_told", "in": "card:o_roll_anne", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Anne kept a name back from the roll, and she'd like to talk about him."}
 {"id": "btn_roll_anne_sit", "in": "card:o_roll_anne", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "Sit with her"}
-{"id": "card_roll_anne_sit", "in": "card:o_roll_anne", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You stay at the gate with her. It takes {n}% of your day, today only.", "fills": {"n": "cost:o_roll_anne.sit.percent_of_your_day"}}
+{"id": "card_roll_anne_sit", "in": "card:o_roll_anne", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You stay at the gate with her. It's for today only."}
 {"id": "btn_roll_anne_not", "in": "card:o_roll_anne", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_anne_not", "in": "card:o_roll_anne", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with her instead, and put it in a song."}
 {"id": "card_roll_anne_not.nojoan", "in": "card:o_roll_anne", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Kate will go out and stand with her instead."}
@@ -26,7 +26,7 @@
 {"id": "roll_nest.1", "in": "roll_nest", "seq": 1, "who": "nest", "when": "always", "from": "new", "text": "That's sound, that is. Whoever did it cut the ends off square. I used to know somebody who didn't, and I'd like to tell you about him, if you've got the evening."}
 {"id": "card_roll_nest_told", "in": "card:o_roll_nest", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Nest wants to tell you what somebody was like. She didn't give his name to the roll."}
 {"id": "btn_roll_nest_sit", "in": "card:o_roll_nest", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "Sit with her"}
-{"id": "card_roll_nest_sit", "in": "card:o_roll_nest", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You walk round the lanes with her and look at roofs. It takes {n}% of your day, today only.", "fills": {"n": "cost:o_roll_nest.sit.percent_of_your_day"}}
+{"id": "card_roll_nest_sit", "in": "card:o_roll_nest", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You walk round the lanes with her and look at roofs. It's for today only."}
 {"id": "btn_roll_nest_not", "in": "card:o_roll_nest", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_nest_not", "in": "card:o_roll_nest", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with her instead, and put it in a song."}
 {"id": "card_roll_nest_not.nojoan", "in": "card:o_roll_nest", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "She'll help Lucy carry the wood in, and tell her instead."}
@@ -41,7 +41,7 @@
 {"id": "roll_davy.1", "in": "roll_davy", "seq": 1, "who": "davy", "when": "always", "from": "new", "text": "I've asked Lucy four times if anything wants taking anywhere. Nothing does! Can I talk to you instead? I've eaten."}
 {"id": "card_roll_davy_told", "in": "card:o_roll_davy", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Davy never gave Kate any names for the roll. Tonight he wants to tell you about his people."}
 {"id": "btn_roll_davy_sit", "in": "card:o_roll_davy", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "Sit with him"}
-{"id": "card_roll_davy_sit", "in": "card:o_roll_davy", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You find somewhere to sit, and he tells you. It takes {n}% of your day, today only.", "fills": {"n": "cost:o_roll_davy.sit.percent_of_your_day"}}
+{"id": "card_roll_davy_sit", "in": "card:o_roll_davy", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You find somewhere to sit, and he tells you. It's for today only."}
 {"id": "btn_roll_davy_not", "in": "card:o_roll_davy", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_davy_not", "in": "card:o_roll_davy", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with him instead, and put it in a song."}
 {"id": "card_roll_davy_not.nojoan", "in": "card:o_roll_davy", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Catherine has a line of blankets to fold, and he can tell her while he holds the other end."}
@@ -56,7 +56,7 @@
 {"id": "roll_marian.1", "in": "roll_marian", "seq": 1, "who": "marian", "when": "always", "from": "new", "text": "I've sent them all in to supper. What I've got for you needs the whole yard."}
 {"id": "card_roll_marian_told", "in": "card:o_roll_marian", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Marian kept a name back from the roll. She'd like to tell you something he used to say."}
 {"id": "btn_roll_marian_sit", "in": "card:o_roll_marian", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "Sit with her"}
-{"id": "card_roll_marian_sit", "in": "card:o_roll_marian", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You stand where she tells you, and listen. It takes {n}% of your day, today only.", "fills": {"n": "cost:o_roll_marian.sit.percent_of_your_day"}}
+{"id": "card_roll_marian_sit", "in": "card:o_roll_marian", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You stand where she tells you, and listen. It's for today only."}
 {"id": "btn_roll_marian_not", "in": "card:o_roll_marian", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_marian_not", "in": "card:o_roll_marian", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with her instead, and put it in a song."}
 {"id": "card_roll_marian_not.nojoan", "in": "card:o_roll_marian", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Lucy's in the woodshed. Marian can tell her."}
@@ -73,7 +73,7 @@
 {"id": "roll_joan.1", "in": "roll_joan", "seq": 1, "who": "joan", "when": "always", "from": "new", "text": "They've all gone in, and I said I'd see to the pot. I've been going to tell you something about the song, and I haven't yet."}
 {"id": "card_roll_joan_told", "in": "card:o_roll_joan", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Joan kept a name back from the roll. It has to do with the line in the song that nobody sings."}
 {"id": "btn_roll_joan_sit", "in": "card:o_roll_joan", "seq": 2, "who": "telling", "when": "always", "from": "new", "text": "Sit with her"}
-{"id": "card_roll_joan_sit", "in": "card:o_roll_joan", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You sit down on the other side of the pot. It takes {n}% of your day, today only.", "fills": {"n": "cost:o_roll_joan.sit.percent_of_your_day"}}
+{"id": "card_roll_joan_sit", "in": "card:o_roll_joan", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You sit down on the other side of the pot. It's for today only."}
 {"id": "btn_roll_joan_not", "in": "card:o_roll_joan", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_joan_not", "in": "card:o_roll_joan", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "There's nobody to send Joan to. She'll sit on by the pot for a while."}
 {"id": "o_roll_joan_sit", "in": "o_roll_joan=sit", "seq": 1, "who": "joan", "when": "always", "from": "path", "text": "There's a line in that song that nobody sings. It was my sister's. She came in early on it, the whole of her life, and nobody could sing her out of it. That's why I leave it empty."}

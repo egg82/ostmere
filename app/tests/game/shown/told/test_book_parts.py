@@ -8,7 +8,7 @@ from ashfall_app.design.records import Screen
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, LineKey
 from ashfall_app.game.api import new_save, view, visit
-from ashfall_app.game.page import Look, Note, looked
+from ashfall_app.game.page import Note
 from ashfall_app.game.save import Save
 from ashfall_app.game.told import BookPart, PartView
 from ashfall_app.story.state import Said
@@ -42,17 +42,13 @@ def test_the_notes_have_a_page_of_their_own_newest_first_and_leave_the_journal()
     book = parts(noted(Note(OLD, True), Note(NEW)))
     assert BookPart.JOURNAL not in book
     [page] = book[BookPart.NOTES].pages
-    assert [x.text for x in page.lines] == ["Newer.", "Older."] and page.new
+    assert [x.text for x in page.lines] == ["Newer.", "Older."]
 
 
-def test_the_notes_are_new_until_their_page_is_read_or_every_one_is_dismissed_and_again_with_the_next():
-    [page] = parts(noted(Note(OLD)))[BookPart.NOTES].pages
-    save = noted(Note(OLD))
-    read = replace(save, page=looked(save.page, Look(read=frozenset({page.page}))))
-    assert not parts(read)[BookPart.NOTES].pages[0].new
-    assert not parts(noted(Note(OLD, True)))[BookPart.NOTES].pages[0].new
-    more = replace(read, page=replace(read.page, notes=(*read.page.notes, Note(NEW))))
-    assert parts(more)[BookPart.NOTES].pages[0].new
+def test_the_notes_never_count_as_new_dismissed_or_not():
+    for notes in ((Note(OLD),), (Note(OLD, True),), (Note(OLD, True), Note(NEW))):
+        [page] = parts(noted(*notes))[BookPart.NOTES].pages
+        assert not page.new
 
 
 def test_the_journal_holds_what_was_written_and_opens_with_it():

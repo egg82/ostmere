@@ -183,6 +183,10 @@ export class FakeEl {
   /** The node's scroll-margin-top at each of those calls. */
   readonly scrollMargins: string[] = [];
   scrollIntoView(options?: unknown): void { this.scrolls.push(options ?? null); this.scrollMargins.push(this.style["scrollMarginTop"] ?? ""); }
+  /** In the top layer, over everything and cut off by nothing. */
+  onTop = false;
+  showPopover(): void { this.onTop = true; }
+  hidePopover(): void { this.onTop = false; }
   modal = false;
   showModal(): void { if (this.open && !this.modal) throw new Error("InvalidStateError: the dialog is open and not modal"); this.open = this.modal = true; }
   close(): void { if (!this.open) return; this.open = this.modal = false; this.dispatchEvent(new FakeEvent("close")); }
@@ -298,7 +302,7 @@ export function install(): void {
     },
   };
   // getComputedStyle answers a node's own inline overflow-y: nothing cascades here
-  const win = { innerWidth: 360, innerHeight: 740, requestAnimationFrame: (f: () => void) => setTimeout(f, 0), addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
+  const win = { innerWidth: 360, innerHeight: 740, requestAnimationFrame: (f: () => void) => setTimeout(f, 0), addEventListener: (type: string, f: Listener) => { if (type === "popstate") popstate.push(f); }, removeEventListener: () => {}, matchMedia: () => ({ matches: false, addEventListener: () => {} }), setTimeout, clearTimeout,
     setInterval: () => 0, clearInterval: () => undefined,   // nothing ticks unless a test says so
     scrollY: 0, scrollTo: (_x: number, y: number) => { win.scrollY = y; },
     getComputedStyle: (n: FakeEl) => ({ overflowY: n.style["overflowY"] ?? "" }) };

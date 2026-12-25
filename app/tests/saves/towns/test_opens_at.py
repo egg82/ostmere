@@ -4,6 +4,7 @@ from typing import Any
 
 import pytest
 
+from ashfall_app.design.ids import PLAYER
 from ashfall_app.engine.core.ids import CardId
 from tests.saves.towns.conftest import Town
 from tests.saves.towns.test_queue_rules_http import QUEUE_GAME, Page
@@ -54,6 +55,18 @@ def test_a_card_waits_for_the_task_that_has_the_hands(town: Town) -> None:
     assert haul["ready_at"] is not None and haul["opens_at"] is None
     assert _card(page, "rack")["opens_at"] == haul["ready_at"]
     assert _card(page, "dig")["opens_at"] is None, "a line of the mix"
+
+
+@pytest.mark.parametrize(("until", "known"), [(9500, False), (10_000, True)])
+def test_a_rule_that_lets_go_at_a_share_of_the_room_there_is(town: Town, until: int, known: bool) -> None:
+    """`rack` takes 100 ore, which is all that there is room for."""
+    page = Page(town, 20)
+    assert next(s for s in page.view["stores"] if s["store"] == "ore")["cap"] == 100 * ORE
+    sent = _low(100)
+    sent["rules"][0]["when"] = {"kind": "share", "store": "ore", "over": False, "share": 9000, "until_share": until}
+    page.done(sent)
+    assert town.save().economy.days[PLAYER].on == (0,)
+    assert (_card(page, "rack")["opens_at"] is not None) is known
 
 
 @pytest.mark.parametrize(("until", "known"), [(95, False), (150, True)])

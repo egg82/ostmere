@@ -1,5 +1,5 @@
 // The chronicle (SC52): one running page, a heading for each day over its lines and what brought each, open at its end; the
-// days before fetched as its top comes near, with nothing on screen moved; and the way to it from the room at the top of Work.
+// days before fetched as its top comes near, with nothing on screen moved; and no way to it from the room at the top of Work.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FixtureServer } from "../../../fixtures/reset-server";
@@ -206,33 +206,15 @@ await open(p, BOOK);
 assert.equal(one(p, ".book-chronicle .book-empty").textContent, visit.view.own_words.find((w) => w.word === "happened_empty")!.text);
 assert.deepEqual(p.server.days, []);
 
-// the room at the top of Work leads to its end, by a tap on it and by its own button, and Back is Work again where it was
-for (const how of [".strip", ".said-open"]) {
-  h = held();
-  p = await start(h);
-  Object.assign(window, { scrollY: 240 });
-  one(p, how).focus();
-  await open(p, how);
-  await wait(10);
-  assert.ok(atEnd(p), how);
-  assert.equal(fakeDocument.activeElement, box(p), "the keyboard is on the page");
-  one(p, ".book-bar .quiet-button").click();
-  await wait(5);
-  assert.equal(all(p, ".work-page").length, 1, `back at Work (${how})`);
-  assert.equal(window.scrollY, 240, "where it was");
-  await open(p, BOOK);
-  assert.equal(all(p, ".book-bar .quiet-button").length, 0, "come to by its tab, there is nothing to go back to");
-}
-
-// before the Book has opened there is nowhere to go: no button, and the tap does nothing
-const closed = structuredClone(visit);
-closed.view.opened = { ...closed.view.opened!, open_parts: [] };
+// a tap on the room at the top of Work does nothing: it has no button of its own, and the page stays on Work (SC77)
 h = held();
-p = await start(h, closed);
+p = await start(h);
 assert.equal(all(p, ".said-open").length, 0);
 await open(p, ".strip");
 assert.equal(all(p, ".work-page").length, 1);
 assert.deepEqual([p.server.books, p.server.days], [[], []]);
+await open(p, BOOK);
+assert.equal(all(p, ".book-chronicle .book-bar").length, 0, "there is nowhere to go back to");
 
 // who says a line leads to where they are, as every name does (SC2)
 {
@@ -243,7 +225,7 @@ assert.deepEqual([p.server.books, p.server.days], [[], []]);
     s.book = () => Promise.resolve(words);
     s.day = ({ page_id }) => Promise.resolve({ kind: "day", page_id, said: [spoken] });
   });
-  await open(p, ".strip");
+  await open(p, BOOK);
   await wait(30);
   const name = one(p, ".chron-text .book-who .way");
   assert.equal(name.textContent, who.name);

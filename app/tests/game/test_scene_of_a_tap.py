@@ -42,7 +42,7 @@ def unread(save: Save) -> list[BeatId]:
 def test_the_answer_to_the_tap_has_the_scene(now: int, opened: bool) -> None:
     done = tapped(now, opened)
     assert [scene.beat for scene in done.scenes] == [MET] and unread(done.save) == [MET]
-    assert [ended.result.finish.card for ended in done.save.page.last.ended] == [CardId("stroll")]
+    assert [ended.result.finish.card for ended in done.save.page.last.ended if isinstance(ended.result, Result)] == [CardId("stroll")]
 
 
 def test_what_the_scene_opens_keeps_to_the_next_visit() -> None:

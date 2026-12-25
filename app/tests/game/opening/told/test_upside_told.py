@@ -8,7 +8,7 @@ from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.records import Screen
 from ashfall_app.game.api import view
 from tests.design.opening.opening_sheets import rows
-from tests.design.opening.test_opening_is_mains import main, old, words
+from tests.design.opening.test_opening_is_mains import old, words
 from tests.game.opening.player import begun, catalogue
 
 FIGURES = {"make_stool": ["+50%"], "build_fireback": ["-33.33%"], "build_lean_to": ["-25%"], "build_larder": ["+100%", "+200%"], "screen_fire": ["-25%"],
@@ -38,9 +38,8 @@ def test_an_upside_has_mains_words_and_figures(card: str) -> None:
 
 
 @pytest.mark.parametrize("card", ["weave_wattle", "n1_weave_wattle"])
-def test_one_that_names_what_a_store_holds_has_its_cap(card: str) -> None:
-    (store,) = [s for s in old("stores") if s["id"] == "wattle"]
-    assert told()[card] == words()[main()[2]["town_cards"][0]["upside_key"]].replace("{cap}", str(store["cap_items"]))
+def test_a_weave_says_nothing_of_its_worth(card: str) -> None:
+    assert told()[card] is None
 
 
 def test_one_that_changes_no_figure_says_nothing() -> None:

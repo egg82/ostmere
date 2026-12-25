@@ -8,18 +8,22 @@ from dataclasses import dataclass, field, replace
 from ..design.ids import BeatId, PersonId, PlaceId, StretchId
 from ..economy.state import Hurt
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
-from ..story.state import Result, Said
+from ..story.state import RaidTold, Result, Said
 
 
 @dataclass(frozen=True)
 class Ended:
-    """A job that ended, told once (SC31)."""
+    """News of a visit, told once: a job that ended (SC31), or the raids since the last look."""
 
-    result: Result
+    result: Result | RaidTold
     hurts: tuple[Hurt, ...]
     """Who was hurt as it ended, and until when."""
     replaced: bool = False
     """A scene's line or a later card's words have taken its place at the top of the work page (ruling 559)."""
+
+    @property
+    def at(self) -> int:
+        return self.result.at if isinstance(self.result, RaidTold) else self.result.finish.at
 
 
 @dataclass(frozen=True)
@@ -79,8 +83,8 @@ class Page:
     """Oldest first."""
     last: LastVisit = field(default_factory=LastVisit)
     unheard: frozenset[LineKey] = frozenset()
-    """The lines of `last` that the page hasn't said it has shown: the coming home's, those of `talk` that answered an action, and in
-    the opening those of jobs that ended. A new visit doesn't put them away."""
+    """The lines of `last` that the page hasn't said it has shown: the coming home's, those of `talk` that answered an action, and
+    those of `ended`. A new visit doesn't put them away."""
     unseen: frozenset[LineKey] = frozenset()
     """The lines of `last.talk` that go with their visit unless the page says it has shown them: every one a visit told, but
     those that wait, as `unheard` does. One of daily talk is then not said, and can be picked again (ruling 572a)."""
@@ -132,7 +136,7 @@ def told(page: Page, began: bool, more: LastVisit, notes: tuple[Said, ...] = (),
     ended, top = was.ended, page.top_line
     if any(_worded(e) for e in more.ended):
         ended, top = tuple(replace(e, replaced=True) for e in ended), None
-    last = LastVisit(more.coming_home or was.coming_home, tuple(sorted(ended + more.ended, key=lambda e: e.result.finish.at)), was.talk + more.talk)
+    last = LastVisit(more.coming_home or was.coming_home, tuple(sorted(ended + more.ended, key=lambda e: e.at)), was.talk + more.talk)
     said = (*more.coming_home, *(s for e in more.ended for s in e.result.lines), *more.talk)
     unkept = _still((*page.unkept, *(s.line for s in said if s.text)), last)
     return replace(page, last=last, top_line=top, unheard=unheard, unseen=unseen, unkept=unkept, notes=page.notes + tuple(Note(n) for n in notes))

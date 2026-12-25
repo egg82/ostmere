@@ -55,7 +55,7 @@ assert.equal(all(p, ".book-head .book-parts").length, 1);
 assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "journal");
 
 // how many are still new stands over the open page, and a part's list marks each of them by name
-assert.equal(one(p, ".book-tally").textContent, "4 new pages");
+assert.equal(p.root.querySelector(".book-tally"), null, "the parts' own counts say it");
 await open(p, '.book-part[data-part="people"]');
 assert.deepEqual(marked(p), ["f_p01", "f_p00"]);
 
@@ -79,7 +79,6 @@ assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "w1"]);
 assert.equal(mark(p), "");
 back(p);
 await wait(5);
-assert.equal(one(p, ".book-tally").textContent, "You've read every page.");
 assert.equal(all(p, ".first-new").length, 0);
 assert.deepEqual(marked(p), []);
 assert.ok(row);
@@ -147,7 +146,6 @@ assert.equal(mark(p), String(full.length));
 await tab(p);
 await open(p, '.book-part[data-part="people"]');
 assert.equal(all(p, ".book-row").length, 40);
-assert.equal(one(p, ".book-tally").textContent, `${full.length - 1} new pages`);
 assert.equal(p.server.books.length, 1);
 
 // the finished cards are a plain list of names, with nothing to tap
@@ -157,15 +155,13 @@ await open(p, '.book-part[data-part="done"]');
 assert.deepEqual(all(p, ".done-row").map((n) => n.textContent), words.chapters.find((c) => c.part === "done")!.pages.map((q) => q.title));
 assert.equal(all(p, ".book-body button").length, 0);
 
-// the notes are one running page, up as soon as their part is, read by being shown, and with no list to go back to
+// the notes are one running page, up as soon as their part is, never told as new, and with no list to go back to
 const notes = words.chapters.find((c) => c.part === "notes")!.pages[0]!;
-p = await book(undefined, (server) => { const real = server.open; server.open = async () => { const got = structuredClone(await real()) as Wire["Shown"]; got.view.book.new_page_ids = [notes.page]; return got; }; });
-await tab(p, "town");
-assert.equal(mark(p), "1");
+p = await book(undefined, (server) => { const real = server.open; server.open = async () => { const got = structuredClone(await real()) as Wire["Shown"]; got.view.book.new_page_ids = []; return got; }; });
 await tab(p);
-assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "notes", "the first new page");
+await open(p, '.book-part[data-part="notes"]');
 assert.deepEqual(all(p, ".book-line").map((n) => n.textContent), notes.lines.map((l) => l.text));
-assert.deepEqual(p.server.looked, [notes.page]);
+assert.deepEqual(p.server.looked, []);
 assert.equal(all(p, ".book-bar .quiet-button").length, 0);
 await open(p, '.book-part[data-part="happened"]');
 await open(p, '.book-part[data-part="notes"]');
