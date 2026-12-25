@@ -33,8 +33,7 @@ import { screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
 
-const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" | "rules" | "book" } =>
-  to.page === "card" || to.page === "skill" || to.page === "rules" || to.page === "book";
+const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" | "rules" | "book" } => ["card", "skill", "rules", "book"].includes(to.page);
 
 export class Shell {
   private readonly asking: Asking;
