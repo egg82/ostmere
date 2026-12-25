@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from ..design.effects import Target
-from ..design.ids import BillId, ConsumerId, EffectId, PlaceId, StateId
+from ..design.ids import BillId, ConsumerId, EffectId, PlaceId
 from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -13,7 +13,7 @@ from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, PartView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
 from .views.notes import NoteView
-from .work import DayView, GuardView, Named, QueueView, ScreenView
+from .work import DayView, GuardView, Named, QueueView, ScreenView, SettingView
 
 
 @dataclass(frozen=True)
@@ -109,15 +109,20 @@ class RaidView:
     """Where the next raid on one road would go, and never what the place is worth to it (EN67)."""
 
     road: PlaceId
-    place: PlaceId | None
+    place: str | None
+    """The word for where it goes: a place on the list, `fuel` for the cart of it, or where the bend or the camp is."""
     loses: tuple[tuple[StoreId, int], ...]
-    guards: tuple[StateId, ...]
+    guards: tuple[str, ...]
+    """The words for what stands at that place. Empty: unguarded."""
     guard_rows: tuple[GuardView, ...]
-    """Every guard the road can have, those in `guards` being on."""
+    """The guards of the road that are paid for, each with what it costs."""
     words: tuple[str, ...] = ()
     """What stands on the road's page."""
     forecast: bool = True
-    """Off where only the words are known: the four above say nothing then."""
+    """Off where only the words are known: the four above and `turned` say nothing then."""
+    turned: bool = False
+    setting: SettingView | None = None
+    """What is picked on the road's page."""
 
 
 @dataclass(frozen=True)

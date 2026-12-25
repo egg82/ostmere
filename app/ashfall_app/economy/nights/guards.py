@@ -16,6 +16,10 @@ TURNED = "raids:turned:"
 """A tally by place: the whole road's guards turned a raid away there in this paid period, and the others pass it by."""
 PINS = "pins:"
 """A tally by place: the raids that the pins there still turn away in this paid period. At 0 the others pass it by."""
+PINNED = "pins"
+"""The pins, among what stands at a place."""
+LINE_GUARD = StateId("guard_line")
+"""The whole road's guard."""
 
 
 def _standing(town: Town) -> frozenset[StateId]:
@@ -75,4 +79,8 @@ def turned_by_line(town: Town) -> Fraction:
 
 def patrolled(town: Town, leg: Leg) -> bool:
     """The guards of the whole road have a turn left, which they use where nothing at the place itself does. The larder is not on the road."""
-    return leg.within == LINE and not guarded(town, leg) and not pinned(town, leg) and sum(name.startswith(TURNED) for name in town.economy.tallies) < turned_by_line(town)
+    return leg.within == LINE and not guarded(town, leg) and not pinned(town, leg) and line_turns_left(town)
+
+
+def line_turns_left(town: Town) -> bool:
+    return sum(name.startswith(TURNED) for name in town.economy.tallies) < turned_by_line(town)

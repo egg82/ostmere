@@ -4,6 +4,7 @@ from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
 from .base import Amount, At, HandSeconds, Id, Motion, Rate, Share, Thing, Units, Wire, Words
 from .words import Beside
+from .work import Setting
 
 
 class Count(Wire):
@@ -107,6 +108,15 @@ class Guard(Wire):
     on: bool
     costs: list[Amount] | None
     """Null once the page leaves costs out."""
+    work: HandSeconds
+    """Hand-seconds, for a price in hours."""
+
+
+class Said(Wire):
+    """Something by its id, with its name where the sheets have one."""
+
+    id: Id
+    name: Words | None
 
 
 class Road(Wire):
@@ -114,14 +124,20 @@ class Road(Wire):
 
     road: Id
     name: Words
-    raids: Thing | None
-    """The place. Null: nowhere."""
+    raids: Said | None
+    """Where the next one goes. Null: nowhere."""
     loses: list[Amount]
     guards: list[Guard]
+    standing: list[Said]
+    """What stands at the place it goes for. Empty: unguarded."""
+    turned: Said | None
+    """It would be turned away there. Null: it would not."""
     posted: list[Words]
     """What the sheets say on the road's page."""
     forecast: bool
     """False: only `posted` is known, and nothing above says where a raid would go."""
+    settings: list[Setting]
+    """What is picked on this page. Empty: nothing is."""
 
 
 class NeedBar(Wire):

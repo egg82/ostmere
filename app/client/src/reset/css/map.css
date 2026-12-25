@@ -2,7 +2,7 @@
 .sheet-bar { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 1rem; }
 .sheet-tab { min-width: 2.75rem; min-height: 2.75rem; padding: .4rem .7rem; box-sizing: border-box; border: 0; border-radius: 2px; cursor: pointer; font: inherit; line-height: 1.3; color: var(--ink); background: var(--raise); }
 .sheet-tab[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); color: var(--ink-hi); }
-.drawn-map > h2.group-title { padding-inline: 1rem; }   /* under the tabs, on a wide page too, where a title has none (css/frame.css) */
+:is(.drawn-map, .road-page) > h2.group-title { padding-inline: 1rem; }   /* under the tabs, on a wide page too, where a title has none (css/frame.css) */
 .map-frame { position: relative; max-width: min(46rem, 66dvh); margin: 0 auto; }
 .map-frame > .picture { width: 100%; }
 .map-frame > .picture { background: #d9ccb0; }   /* the sheet itself, which is there before anything is drawn on it */
@@ -23,6 +23,7 @@
 .map-ways { padding: .6rem 1rem 0; border-bottom: 1px solid var(--rule); }
 .map-ways > .group-title { padding-left: 0; }
 .road-list { display: flex; flex-wrap: wrap; gap: .4rem; padding-bottom: .6rem; }
+.road-list:empty { display: none; }
 .map-ways > .to-rim { margin-bottom: .4rem; }
 :is(.sheet-tab, .map-name):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
@@ -32,6 +33,9 @@
 .road-guard > p { margin: 0; }
 .road-guard.on > .guard-name { color: var(--ink-hi); }
 .guard-cost { color: var(--ink-dim); }
+.road-row > span { display: block; }
+.road-what { color: var(--ink-dim); }
+.road-page > .settings { padding: 0 1rem .6rem; }
 .rim-first { color: var(--ink-hi); font-weight: 500; }
 .rim-bar { padding: .5rem 1rem .6rem; border-top: 1px solid var(--rule); }
 .rim-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .6rem; margin: 0 0 .35rem; color: var(--ink-hi); }

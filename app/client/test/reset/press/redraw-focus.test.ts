@@ -18,7 +18,7 @@ const view: View = {
   cards: hard.cards.map((c) => (c.card !== "c03" ? c : { ...c, in_sight: true, paragraphs: ["Ask at the quay first."], links: [link("l2", "the quay")],
     stages: [{ ...stage, stage: 1, done: false }, { ...stage, stage: 2, done: false }], stage: 1 })),
   needs: mapped.needs.map((n, i) => ({ ...n, place: `l${i + 1}` })),
-  roads: mapped.roads.map((r) => (r.raids ? { ...r, raids: { ...r.raids, id: "l1" } } : r)),
+  roads: mapped.roads.map((r) => ({ ...r, settings: payload<Shown>("map/road").view.roads[0]!.settings })),
   goal: { ...hard.goal!, leads: { to: "place", id: "l1" } },
   questions: [q1, ...asked.questions.slice(1)],
   changeable: [{ ...mine, question: "q4", place: "town", person: null }, { ...mine, question: "q5", place: "l1", person: null },
@@ -89,7 +89,7 @@ await stays("rim", ".rim-bar .way");
 await open();
 await press('.tab[data-tab="map"]');
 await press(".road-row");
-await stays("road", ".road-page .way");
+await stays("road", ".road-page .choice");
 await open();
 await press('.tab[data-tab="map"]');
 await press('.place-row[data-place="l1"]');

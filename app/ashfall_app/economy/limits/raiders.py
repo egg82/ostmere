@@ -35,6 +35,11 @@ def is_pins(e: Effect) -> bool:
     return e.on is On.RAIDS and e.op is Do.TAKE and e.per is Per.SEASON and len(e.each) == 1 and isinstance(e.each[0], CardTarget) and isinstance(e.amount, Fraction)
 
 
+def is_line_unread(e: Effect) -> bool:
+    """While it acts nobody reads the line, so a raid is seen only after it lands."""
+    return e.on is On.TIME and e.scope == "line unread"
+
+
 def is_line_guard(e: Effect) -> bool:
     """How many the guards of the whole road turn away in a season, wherever they come."""
     return e.on is On.RAIDS and e.op is Do.TAKE and e.per is Per.SEASON and e.reaches == (Flow.RAIDS,) and not e.within and not e.each
