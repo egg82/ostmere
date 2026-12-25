@@ -12,6 +12,7 @@ from ..design.gated import Gated
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
+from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
@@ -262,6 +263,10 @@ class Plan:
     @cached_property
     def builds(self) -> tuple[Card, ...]:
         return tuple(c for c in self.catalogue.cards.values() if c.standing is None and any(case.value for case in c.inputs))
+
+    @cached_property
+    def numbered(self) -> Mapping[CardId, int | None]:
+        return numbered(self.catalogue)
 
     @cached_property
     def measured(self) -> frozenset[StateId]:

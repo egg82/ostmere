@@ -16,7 +16,7 @@ from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
-from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, ends_before, next_begun, with_bars
+from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cards import finish, held_up, paces, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -63,7 +63,7 @@ NOW = Asks()
 
 
 class Loop:
-    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW) -> None:
+    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW, bar: SeenBar | None = None) -> None:
         self.asks, self.plan = asks, plan_of(catalogue)
         self.live = LiveFacts(self.plan, facts)
         self.economy = economy
@@ -81,8 +81,10 @@ class Loop:
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
         self._last: tuple[object, Instant] | None = None
         """The last instant that nothing more came of, and `live.stands` then. It holds for that very economy until a fact changes."""
-        self.bar: SeenBar | None = None
+        self.bar = bar
         """The bar that has just ended, while it may come round again."""
+        self.earlier: tuple[Finished, ...] = ()
+        """The finishes of the bars that `run` took in one step with the last one."""
         self._turns: list[int] = []
         """When something that was read since then, as the hands were free, would turn at the rates of that bar."""
 
@@ -179,43 +181,44 @@ class Loop:
                 if self.afresh:
                     return None
                 continue
-            done = next_finish(at)
+            finishes = finishes_at(at)
+            done = min(finishes, default=None)
             if self.economy.time == to and not (done and done[0] == to):
                 return None
-            until = self._moves(at, [to, *events(at), *([done[0]] if done else list[int]())], seen is None)
-            if done and done[0] == until:
+            ends = self._moves(at, [to, *events(at), *(when for when, _ in finishes)], seen is None)
+            if done and done[0] <= ends[-1]:
                 there, card = replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]]
                 if stops_short(there, card):
                     self.economy = held_up(self.economy, card.id)
                     continue
                 self.economy, told = finish(there, card)
+                self.earlier = earlier(told, ends)
                 return told
 
-    def _moves(self, at: Instant, stops: list[int], repeats: bool) -> int:
-        """To the first of `stops`, or by as many bars of the pattern as end before anything else."""
-        until, ends, was = min(stops), list[int](), self.bar
+    def _moves(self, at: Instant, stops: list[int], repeats: bool) -> list[int]:
+        """To the first of `stops`, or by as many bars of the pattern as end before anything else. When each of them ended."""
+        ends, was = [min(stops)], self.bar
         bar = bar_begun(at) if repeats else None
         if bar is not None:
             stops.remove(bar.ends)
             if was and was.again(bar, at, self.live.counts):
-                ends = ends_before(bar, min(*stops, *self._turns))
-            until = ends[-1] if ends else until
-        economy = after(at, until)
+                ends = ends_before(bar, at.town.economy, min(*stops, *self._turns)) or ends
+        economy = after(at, ends[-1])
         self.economy = with_bars(bar, economy, len(ends) - 1) if bar and len(ends) > 1 else economy
         self._turns = []
-        self.bar = SeenBar(bar, at.table, dict(self.live.counts), next_begun(bar, self.economy)) if bar and until < min(stops) else None
-        return until
+        self.bar = SeenBar(bar, at.table, dict(self.live.counts), next_begun(bar, self.economy)) if bar and ends[-1] < min(stops) else None
+        return ends
 
 
-def next_finish(at: Instant) -> tuple[int, CardId] | None:
-    """When the next stage finishes at these rates, and whose. `steps.run` rolls for what comes of it."""
+def finishes_at(at: Instant) -> list[tuple[int, CardId]]:
+    """When the stage under way of each card finishes at these rates. `steps.run` rolls for what comes of it."""
     economy = at.town.economy
     due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
     due += [(economy.time, card) for card, state in economy.cards.items() if state.held and state.lit]
     for card, (hands, left) in paces(at.town, at.table.hands).items():
         when = reaches(hands, economy.time, left) if left else economy.time
         due += [(when, card)] if when is not None else []
-    return min(due, default=None)
+    return due
 
 
 def events(at: Instant) -> list[int]:
