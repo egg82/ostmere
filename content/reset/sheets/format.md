@@ -289,7 +289,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   Work in town doesn't put anybody out. A crew does one of its cards at a time too, and the others wait.
 - `setting` is something the player sets on the card and can change on any visit: `{"state", "values"}`. It stands at the state's
   `start` until then. `play` leaves it there, and `check`'s random players move it now and then. A card with two things to set has a list of them.
-  `values` may be a list of `{"when", "values"}`, read as `slots` are, where something takes a value away.
+  `values` may be a list of `{"when", "values"}`, read as `slots` are, where something takes a value away. A setting with only one value to offer isn't on the card.
   While the card is on screen, a state whose value isn't offered now is set to the first value that is, once the card's own marks are done, and the card says so. It stays there until the player changes it, even if the old value is offered again. A state with no value is left alone, and so is every state whose card isn't on screen.
   A setting is read as the job, the trip or the stage starts, and stays as it was for that one. A change counts from the next.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.
