@@ -11,7 +11,7 @@ from ...engine.core.ids import CardId, MixId
 from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule
+from ..state import CardShare, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule
 from ..stores import Town, amount_in
 from .line_runs import can_begin
 
@@ -44,10 +44,19 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
                 passed.append(n)
         elif rule_holds(town, day, n):
             if not retired_in(town, rule.mix):
+                if isinstance(rule.when, Otherwise) and who == PLAYER and queued_mix(town):
+                    break
                 return Runs(rule.mix, tuple(passed), by=n)
             passed.append(n)
     head = queued_mix(town) if who == PLAYER else None
     return Runs(head.mix if head else day.active, tuple(passed))
+
+
+def before_next(town: Town, day: Day) -> Day:
+    """The day as Next sees it: an entry goes after every rule with a condition and before an Otherwise rule (679)."""
+    end = next((n for n, rule in enumerate(day.rules)
+                if isinstance(rule, MixRule) and isinstance(rule.when, Otherwise) and not retired_in(town, rule.mix)), len(day.rules))
+    return replace(day, rules=day.rules[:end], on=tuple(n for n in day.on if n < end))
 
 
 def controlling(town: Town) -> Queued | None:

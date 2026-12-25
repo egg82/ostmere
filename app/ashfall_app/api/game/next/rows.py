@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from .base import At, HandSeconds, Id, Price, Share, Units, Wire, Words
+from ..base import At, HandSeconds, Id, Price, Share, Units, Wire, Words
 
 
 class StoreReached(Wire):

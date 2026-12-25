@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import Day, MixRule, Otherwise, Queued, QueuedMix, Rule, StoreAt
+from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Queued, QueuedMix, Rule, StoreAt
 from ashfall_app.engine.core.ids import MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
 from tests.economy.hands.test_hands_queue import run
@@ -39,8 +39,12 @@ def test_one_whose_dry_card_the_players_own_mix_has_or_that_gives_it_no_share_go
         assert len(through(loop, 5 * HOUR).economy.orders.queue) == 1
 
 
+HOLDS = OnStore(StoreId("wood"), False, AmountMark(units(10**6)), AmountMark(units(2 * 10**6)))
+"""It holds whatever there is."""
+
+
 def test_one_that_a_rules_mix_holds_back_stays() -> None:
-    loop = through(lined(COOK, rules=(MixRule(Otherwise(), MixId("mine")),)), 30 * HOUR)
+    loop = through(lined(COOK, rules=(MixRule(HOLDS, MixId("mine")),)), 30 * HOUR)
     assert loop.economy.pauses and loop.economy.orders.queue == (COOK,)
 
 

@@ -6,7 +6,7 @@ from random import Random
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Queued, QueuedMix, QueuedRun, Rule, StoreAt, TapRule
+from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule, StoreAt, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
 from tests.economy.hands.test_hands_queue import REST, cutting, run
@@ -79,7 +79,8 @@ def rolled(seed: int) -> Played:
     rules: tuple[Rule, ...] = (
         TapRule(OnStore(WOOD, False, AmountMark(units(low)), AmountMark(units(high))), CardId("cut")),
         MixRule(OnStore(ROOTS, True, AmountMark(units(high)), AmountMark(units(low))), MixId("pot")),
-        MixRule(OnStore(ROOTS, False, AmountMark(units(low)), AmountMark(units(high))), MixId("cut")))
+        MixRule(OnStore(ROOTS, False, AmountMark(units(low)), AmountMark(units(high))), MixId("cut")),
+        MixRule(Otherwise(), MixId("cut")))
     return lined(*roll.sample(kinds, roll.randint(2, 6)), rules=tuple(roll.sample(rules, roll.randint(0, 2))), roots=roll.randint(0, 5))
 
 

@@ -10,7 +10,7 @@ from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.line_runs import has_hands, running
-from ...economy.hands.mixes import controlling, retired, retired_in, rule_holds, runs, share_to
+from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to
 from ...economy.hands.people import getting_food, in_town
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -136,7 +136,7 @@ def _ruled(d: Desk) -> bool:
     """A tap or a rule of the player's day is over the head of the queue: without them the head's mix is what runs."""
     economy = d.at.town.economy
     day = economy.days.get(PLAYER, Day(None))
-    bare = replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: replace(day, active=None)})
+    bare = replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: replace(before_next(d.at.town, day), active=None)})
     now = runs(replace(d.at.town, economy=bare), PLAYER)
     return now.mix is not None or now.card is not None
 

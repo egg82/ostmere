@@ -15,7 +15,7 @@ from .by_share import lent
 from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
-from .mixes import Runs, controlling, queued_mix, retired, retired_in, rule_holds, runs, shares_of
+from .mixes import Runs, before_next, controlling, queued_mix, retired, retired_in, rule_holds, runs, shares_of
 from .tap_pace import paced
 from .until import done_turns, is_there, queued_share
 
@@ -101,7 +101,7 @@ def _next(town: Town) -> Economy:
     if head is None or isinstance(head, QueuedMix):
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
-    now = _without_own(town, day)
+    now = _without_own(town, before_next(town, day))
     left_off = lent(state_of(town.economy, card.id), card, town.facts) if isinstance(head, QueuedTap) else rest_of(town.economy, card.id).done > 0
     if now.mix is not None and not left_off or now.card is not None and not card.passes:
         return town.economy

@@ -4,7 +4,8 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
-from . import around, days, queued
+from . import around, days
+from .next import rows
 from .convert_work import priced
 from .names import Names
 
@@ -53,25 +54,25 @@ def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
     return days.MixRule(kind="mix", when=_when(n, r.when), mix=r.mix)
 
 
-def row(n: Names, r: QueueRow) -> queued.TapRow | queued.RunRow | queued.MixRow:
+def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
     lacks = priced(n, ((s, need, have) for s, have, need in r.lacks), r.laid)
     match r.entry:
         case QueuedTap(card, until):
-            return queued.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until, lacks=lacks)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until, lacks=lacks)
         case QueuedRun(card, done):
-            return queued.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, lacks=lacks)
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, lacks=lacks)
         case QueuedMix(mix, until):
-            return queued.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
+            return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 
 
-def reached(n: Names, u: Until) -> queued.StoreReached | queued.ShareReached | queued.SkillReached:
+def reached(n: Names, u: Until) -> rows.StoreReached | rows.ShareReached | rows.SkillReached:
     match u:
         case StoreAt(store, level):
-            return queued.StoreReached(kind="store", store=store, name=n(Named.STORE, store), level_units=level)
+            return rows.StoreReached(kind="store", store=store, name=n(Named.STORE, store), level_units=level)
         case StoreShare(store, share_bp):
-            return queued.ShareReached(kind="share", store=store, name=n(Named.STORE, store), share=share_bp)
+            return rows.ShareReached(kind="share", store=store, name=n(Named.STORE, store), share=share_bp)
         case SkillAt(skill, level):
-            return queued.SkillReached(kind="skill", skill=skill, name=n(Named.SKILL, skill), level=level)
+            return rows.SkillReached(kind="skill", skill=skill, name=n(Named.SKILL, skill), level=level)
 
 
 def day(n: Names, d: DayView) -> days.Day:
