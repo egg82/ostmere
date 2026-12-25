@@ -1027,6 +1027,101 @@
         "title": "Block",
         "type": "object"
       },
+      "BookLine": {
+        "additionalProperties": false,
+        "description": "A line of a page of the Book.",
+        "properties": {
+          "line": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "voice": {
+            "$ref": "#/components/schemas/Voice"
+          },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The speaker, for `person` alone."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the speaker is called as this is said. It can change within a scene."
+          },
+          "face": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "struck": {
+            "description": "Drawn struck through, and a screen reader is told so.",
+            "title": "Struck",
+            "type": "boolean"
+          },
+          "tap": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TapOn"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: any tap goes on. \"Show the rest\" stops here otherwise."
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Of a note, where a tap on it goes (SC2). Null: nowhere, or it is no note."
+          }
+        },
+        "required": [
+          "line",
+          "text",
+          "voice",
+          "person",
+          "name",
+          "face",
+          "struck",
+          "tap",
+          "links",
+          "leads"
+        ],
+        "title": "BookLine",
+        "type": "object"
+      },
       "BookMarks": {
         "additionalProperties": false,
         "description": "What the page holds of the Book without its words, which are a request of their own (BookShown).",
@@ -1071,7 +1166,7 @@
           },
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/Line"
+              "$ref": "#/components/schemas/BookLine"
             },
             "title": "Lines",
             "type": "array"

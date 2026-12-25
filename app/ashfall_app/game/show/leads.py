@@ -2,7 +2,7 @@
 from collections.abc import Collection
 from dataclasses import dataclass
 
-from ...design.lead import Lead, LeadTo
+from ...design.parts.tap import Lead, LeadTo
 from ..drawn import PlaceView
 from ..told import Beside, LinkTo
 from ..views.choices import CardView, QuestionView
@@ -31,5 +31,5 @@ def on_screen(cards: tuple[CardView, ...], asked: tuple[QuestionView, ...], plac
     there: set[tuple[LinkTo, str]] = {(LinkTo.PLACE, p) for p in pages}
     there |= {(LinkTo.QUESTION, q.question) for q in asked}
     there |= {(LinkTo.CARD, c.card) for c in cards if c.group is not None or c.place in pages}
-    there |= {(LinkTo.TAB, s.screen) for s in screens}
+    there |= {(LinkTo.TAB, s.screen.value) for s in screens}
     return OnScreen(there)

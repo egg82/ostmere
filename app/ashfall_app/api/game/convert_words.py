@@ -3,6 +3,7 @@ from collections.abc import Iterable
 from hashlib import sha256
 
 from ...game import told
+from ...game.views.notes import NoteSpoken, NoteView
 from ...game.work import Named
 from . import words
 from .convert_drawn import picture
@@ -22,6 +23,10 @@ def line(s: told.Spoken) -> words.Line:
         line=s.line, text=s.text, voice=s.voice, person=s.person, name=s.name, face=s.face, struck=s.struck,
         tap=None if s.tap is None else words.TapOn(name=s.tap.name, x=s.tap.x, y=s.tap.y), links=[link(k) for k in s.links],
     )
+
+
+def book_line(s: told.Spoken) -> words.BookLine:
+    return words.BookLine(**dict(line(s)), leads=beside(s.leads) if isinstance(s, NoteSpoken) else None)
 
 
 def day_line(s: told.DaySpoken) -> words.DayLine:
@@ -57,14 +62,14 @@ def ended(n: Names, e: told.EndedView) -> words.Ended:
     )
 
 
-def note(x: told.NoteView) -> words.Note:
+def note(x: NoteView) -> words.Note:
     return words.Note(line=x.line, text=x.text, beside=beside(x.beside), links=[link(k) for k in x.links], leads=beside(x.leads))
 
 
 def chapter(p: told.PartView) -> words.Chapter:
     return words.Chapter(
         part=p.part, title=p.title,
-        pages=[words.BookPage(page=g.page, title=g.title, lines=[line(x) for x in g.lines], person=g.person,
+        pages=[words.BookPage(page=g.page, title=g.title, lines=[book_line(x) for x in g.lines], person=g.person,
                               sketch=g.sketch, gone=list(g.gone), day_ids=list(g.days), day_number=g.day_number,
                               decided=[words.Decided(question=q.question, paragraphs=list(q.asked), button=q.answer, change=q.change) for q in g.decided]) for g in p.pages],
     )

@@ -94,7 +94,8 @@ def test_the_books_words_are_a_reply_of_their_own_and_the_view_has_none(schemas:
     book = reached(components["schemas"], "BookShown")
     assert "BookPage" in book and "BookPage" not in schemas
     assert loose(book) == []
-    assert holders(book, "Line") == {x for x in LINES if x.startswith("BookPage.")}
+    assert holders(book, "BookLine") == {x for x in LINES if x.startswith("BookPage.")}
+    assert holders(book, "Line") == set[str]()
 
 
 def test_what_the_page_must_not_know_does_not_come_through():

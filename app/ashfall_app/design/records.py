@@ -9,9 +9,9 @@ from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
 from .conditions import ALWAYS, Cases, Condition, Value
 from .effects import Bound, CardTarget, Effect, PersonTarget
-from .lead import Lead
 from .ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from .parts.levels import Level
+from .parts.tap import Lead, Tap
 
 
 class StateKind(Enum):
@@ -162,14 +162,6 @@ class Blank:
     people: tuple[tuple[PersonId, Condition], ...] = ()
     """For a fill that counts people, in place of `sum`: each with what must hold for them to be one of those there. Whoever is
     out on a job isn't counted."""
-
-
-@dataclass(frozen=True)
-class Tap:
-    """What the player taps before the line goes on. Both are None where the sheet says only that it waits."""
-
-    name: str | None = None
-    spot: str | None = None
 
 
 @dataclass(frozen=True)

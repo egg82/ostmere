@@ -17,11 +17,12 @@ from ...story.state import RaidTold, Said, Scene
 from ...story.talk import ONCE_SHOWN
 from ..drawn import Light, Picture
 from ..town.telling import next_scene, told_later, waits
-from ..told import Beside, EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TalkSpoken, TapOn, Voice
+from ..told import Beside, EndedView, HomeSpoken, HurtView, SceneView, Spoken, TalkSpoken, TapOn, Voice
 from ..town import drawn, town_light
 from ..town.figures import face_of
 from ..town.guests import Staged
 from ..town.now import now_of
+from ..views.notes import NoteView
 from .before import before, kept_back
 from .leads import OnScreen
 from .desk import Desk
@@ -149,10 +150,10 @@ def _daily(d: Desk, said: Said) -> bool:
 
 
 def notes(d: Desk, on: OnScreen) -> tuple[NoteView, ...]:
-    return tuple(NoteView(n.said.line, n.said.text, d.words.beside.get(n.said.line), (), _note_leads(d, n.said.line, on)) for n in d.real.page.notes
+    return tuple(NoteView(n.said.line, n.said.text, d.words.beside.get(n.said.line), (), note_leads(d, n.said.line, on)) for n in d.real.page.notes
                  if not n.dismissed and not kept_back(d.real, n.said))
 
 
-def _note_leads(d: Desk, line: LineKey, on: OnScreen) -> Beside | None:
+def note_leads(d: Desk, line: LineKey, on: OnScreen) -> Beside | None:
     """A record's own `leads`, else what it stands beside, whose page the browser looks for."""
     return on.led(d.words.note_leads[line]) if line in d.words.note_leads else d.words.beside.get(line)

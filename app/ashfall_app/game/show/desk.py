@@ -10,7 +10,7 @@ from ...design.compile.leads import said_leads
 from ...design.conditions import ALWAYS, Case, Condition, Facts
 from ...design.facts import KeptFacts
 from ...design.ids import OPENING, PersonId, PlaceId, SumId
-from ...design.lead import Lead
+from ...design.parts.tap import Lead
 from ...design.records import Blank, Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers

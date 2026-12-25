@@ -7,11 +7,13 @@ from ...story.lines import versions
 from ...story.questions import shown
 from ...story.state import Said
 from ..told import BookPart, PageView, PartView
+from ..views.notes import NoteSpoken
 from .before import kept_back
 from .desk import Desk
+from .leads import OnScreen
 from .places.done import done
 from .people import people, said_page
-from .said import all_spoken
+from .said import all_spoken, note_leads
 
 TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "heading/journal_pages", BookPart.PEOPLE: "heading/people",
           BookPart.NOTES: "heading/notes", BookPart.WAITING: "heading/waiting_part",
@@ -19,10 +21,10 @@ TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "heading/jour
 """The page's own word for each part that opens, in their order. The long work's is the heading over it in "Done", not a part of its own."""
 
 
-def book(d: Desk) -> tuple[PartView, ...]:
+def book(d: Desk, on: OnScreen) -> tuple[PartView, ...]:
     """Each part from when it has something in it, and the chronicle and journal from the first."""
     parts = {BookPart.HAPPENED: tuple(_days(d)), BookPart.JOURNAL: tuple(_pages(d)), BookPart.DONE: tuple(_done(d)),
-             BookPart.PEOPLE: tuple(people(d)), BookPart.NOTES: tuple(_notes(d)), BookPart.WAITING: (), BookPart.LONG_WORK: tuple(_long_work(d))}
+             BookPart.PEOPLE: tuple(people(d)), BookPart.NOTES: tuple(_notes(d, on)), BookPart.WAITING: (), BookPart.LONG_WORK: tuple(_long_work(d))}
     there = {BookPart.HAPPENED, BookPart.JOURNAL, *(part for part, pages in parts.items() if pages), *((BookPart.WAITING,) if any(q.asked for q in shown(d.work)) else ()),
              *((BookPart.DONE,) if parts[BookPart.LONG_WORK] else ())}
     return tuple(PartView(part, d.words.page[word], parts[part]) for part, word in TITLES.items() if part in there and word in d.words.page)
@@ -38,12 +40,13 @@ def _pages(d: Desk) -> Iterator[PageView]:
             yield PageView(page, _title(d, dawn + 2), page not in d.real.page.looked.read, lines, None, None, ())
 
 
-def _notes(d: Desk) -> Iterator[PageView]:
+def _notes(d: Desk, on: OnScreen) -> Iterator[PageView]:
     """All on one page, the newest first. Never new: each was shown beside its thing, and the Book's mark counts what is there to read."""
     notes = [n for n in d.real.page.notes if not kept_back(d.real, n.said)]
     page = f"notes_{len(notes)}"
     if notes:
-        yield PageView(page, d.words.page.get("heading/notes", ""), False, all_spoken(d, (n.said for n in reversed(notes))), None, None, ())
+        lines = tuple(NoteSpoken(**vars(s), leads=note_leads(d, s.line, on)) for s in all_spoken(d, (n.said for n in reversed(notes))))
+        yield PageView(page, d.words.page.get("heading/notes", ""), False, lines, None, None, ())
 
 
 def _done(d: Desk) -> Iterator[PageView]:

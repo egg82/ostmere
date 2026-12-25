@@ -2,7 +2,7 @@
 from collections.abc import Iterator, Mapping
 
 from ..conditions import Atom, Condition, Fact, Join, Not
-from ..lead import Lead, LeadTo
+from ..parts.tap import Lead, LeadTo
 from ..records import HOME_SEQ, HomePart, Slot
 from .source import Json
 

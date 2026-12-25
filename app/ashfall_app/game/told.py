@@ -167,17 +167,6 @@ class EndedView:
     """The job has stages still to do, so it isn't finished (SC24)."""
 
 
-@dataclass(frozen=True)
-class NoteView:
-    """A note that nobody has dismissed (SC53)."""
-
-    line: LineKey
-    text: str
-    beside: Beside | None
-    links: tuple[Link, ...]
-    leads: Beside | None = None   # where a tap on it goes (SC2); None: nowhere
-
-
 class BookPart(Enum):
     HAPPENED = "happened"
     JOURNAL = "journal"

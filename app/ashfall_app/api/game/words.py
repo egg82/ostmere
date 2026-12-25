@@ -68,6 +68,13 @@ class Beside(Wire):
     id: Id
 
 
+class BookLine(Line):
+    """A line of a page of the Book."""
+
+    leads: Beside | None
+    """Of a note, where a tap on it goes (SC2). Null: nowhere, or it is no note."""
+
+
 class HomeLine(Line):
     """A line of the coming-home scene."""
 
@@ -172,7 +179,7 @@ class Decided(Wire):
 class BookPage(Wire):
     page: Id
     title: Words
-    lines: list[Line]
+    lines: list[BookLine]
     person: Id | None
     """Whose page it is."""
     sketch: Id | None

@@ -2,7 +2,7 @@
 from design_sheets import compiled
 from test_catalogue_fidelity import raw
 
-from ashfall_app.design.lead import Lead, LeadTo
+from ashfall_app.design.parts.tap import Lead, LeadTo
 from ashfall_app.design.records import Line, Slot
 
 

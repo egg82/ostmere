@@ -4,7 +4,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.design.lead import Lead, LeadTo
+from ashfall_app.design.parts.tap import Lead, LeadTo
 from ashfall_app.design.records import Slot
 from ashfall_app.game.api import view
 from ashfall_app.game.told import Beside, LinkTo

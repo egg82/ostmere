@@ -10,7 +10,7 @@ from ....design.effects import Do, Effect, On, StoreTarget
 from ....design.evaluate import holds
 from ....design.ids import EffectId, StateId, StretchId
 from ....design.parts.levels import Level
-from ....design.lead import Lead
+from ....design.parts.tap import Lead
 from ....design.records import Slot
 from ....design.saying.words import digits
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
