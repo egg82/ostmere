@@ -8,22 +8,28 @@ import pytest
 
 from ashfall_app.design.cards import Again, ByCrew, Card
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
-from ashfall_app.design.ids import OPENING, PLAYER
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact
+from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget, SkillTarget
+from ashfall_app.design.ids import OPENING, PLAYER, EffectId, StateId
+from ashfall_app.design.opening.needs import Need
+from ashfall_app.design.parts.levels import Level, Measures
+from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy import loop
 from ashfall_app.economy.bill import paying
 from ashfall_app.economy.settling.alike import Settled
-from ashfall_app.economy.state import CardShare, Day, Mix, Rule
+from ashfall_app.economy.state import AmountMark, CardShare, Day, Mix, MixRule, OnStore, Rule
 from ashfall_app.economy.stores import Town, put
-from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game import api
 from ashfall_app.game.save import Save, encode
-from tests.economy.small import HOUR, card, line, rate, small
+from tests.economy.small import DAY, HOUR, card, line, rate, small
 
 POT, DIG = CardId("pot"), CardId("dig")
 SPAN = HOUR // 4
+COLD = StateId("cold")
+FORAGING = SkillId("foraging")
+type Made = tuple[Catalogue, Save]
 
 
 def pot(inputs: Mapping[str, int], name: str = "pot") -> Card:
@@ -55,6 +61,38 @@ def begun(made: Catalogue, *rules: Rule, first_dawn: int = 20 * HOUR, **stores: 
     held = {**town.stores, **{StoreId(s): put(units(n), town.time) for s, n in stores.items()}}
     both = mix("both", pot=5000, dig=5000)
     return replace(save, economy=replace(town, stores=held, mixes=(both, mix("chop", chop=10_000)), days={**town.days, PLAYER: Day(both.id, rules)}))
+
+
+def crossing_a_mark() -> Made:
+    """The warmth falls through its mark at 402 s."""
+    made = cooking(rate("chill", On.NEED, "warmth", 60), rate("cap_warmth", On.CAP, "warmth", 10, Per.STANDING, Do.SET),
+                   rate("burn", On.STORE, "wood", -60, when=Atom(Fact.STATE, "cold")), stores=("warmth",))
+    cold = StateDef(COLD, StateKind.FLAG, (), None, None, measured=True, level=Level(Measures.NEED, "warmth", True, Fraction(33, 10), Fraction(9)))
+    made = replace(made, states={**made.states, COLD: cold}, needs=(Need(StoreId("warmth")),))
+    return made, begun(made, warmth=10, wood=100)
+
+
+def at_dusk() -> Made:
+    """At 401 s."""
+    made = cooking(rate("lamps", On.NEED, "lamp_nights", 12, Per.NIGHT), stores=("lamp_nights",))
+    return made, begun(made, first_dawn=DAY // 2 + 401, lamp_nights=50)
+
+
+def over_a_line() -> Made:
+    over = OnStore(StoreId("broth"), True, AmountMark(units(100)), AmountMark(units(50)))
+    made = cooking()
+    return made, begun(made, MixRule(over, MixId("chop")))
+
+
+def running_out() -> Made:
+    made = cooking(cooked=pot({"roots": 3, "salt": 1}), stores=("salt",))
+    return made, begun(made, salt=20)
+
+
+def learning() -> Made:
+    lift = Effect(EffectId("top"), On.TOP, "foraging", Do.ADD, Fraction(3), Per.ONCE, None, (SkillTarget(FORAGING),), (), ALWAYS, sized_hh=Fraction(1, 2))
+    made = cooking(lift, dug=replace(ROOTS, skill=(Case(ALWAYS, FORAGING),)))
+    return made, begun(made)
 
 
 @dataclass(frozen=True)
