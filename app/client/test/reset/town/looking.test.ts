@@ -76,6 +76,20 @@ come.view.picture!.figures.push({ ...figures[0]!, person: "newcomer" });
 p.held.take(come);
 assert.deepEqual(p.server.met, [...everybody, "newcomer"], "who comes while it is on screen is told, and alone");
 
+// on a wide page there is nothing to look round for: a later town is all in its box, and a mouse drags nothing
+Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => {} }) });
+const later = structuredClone(come);
+Object.assign(later.view.picture!, { width: 832, height: 448, drawing: `${seen.drawing}-later` });
+size(590, 288);
+p.held.take(later);
+assert.equal(art.style["height"], "288px");
+assert.equal(box.style["maxWidth"], `${832 * (288 / 448)}px`);
+assert.equal(box.dataset["whole"], "true");
+Object.assign(box, { scrollLeft: 0, scrollTop: 0 });
+box.dispatchEvent(new FakeEvent("pointerdown", { pointerType: "mouse", button: 0, clientX: 100, clientY: 100 }));
+box.dispatchEvent(new FakeEvent("pointermove", { pointerType: "mouse", clientX: 60, clientY: 60 }));
+assert.deepEqual([scrolled.scrollLeft, scrolled.scrollTop], [0, 0]);
+
 // missing drawings: a person stands as their initial, a piece and the ground are left out; a toned one is marked
 fakeDocument.body.replaceChildren();
 const picture = new Pictured(fixtureArt);
