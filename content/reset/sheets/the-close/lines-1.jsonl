@@ -2,7 +2,7 @@
 {"id": "fin_rim.1.alone", "in": "fin_rim", "seq": 1, "who": "telling", "when": "rim_is=alone", "text": "The dunes start at the town gate. Ivo has already been told to get down off the first one.", "from": "path"}
 {"id": "fin_rim.1.some", "in": "fin_rim", "seq": 1, "who": "telling", "when": "always", "text": "This season the ash stops at a line you can stand across, with one boot on bare ground and the other in up to the laces.", "from": "new"}
 {"id": "fin_rim.2.silent0", "in": "fin_rim", "seq": 2, "who": "telling", "when": "rim_edge=house | rim_edge=town", "text": "", "from": "new", "silent": true}
-{"id": "fin_rim.2.bank", "in": "fin_rim", "seq": 2, "who": "telling", "when": "rim_edge=bank", "text": "The dunes start at the city's north gate, and the first lamp on the north road is under one.", "from": "path"}
+{"id": "fin_rim.2.bank", "in": "fin_rim", "seq": 2, "who": "telling", "when": "rim_edge=bank", "text": "The dunes start on the far side of the water, and the city is out among them.", "from": "new"}
 {"id": "fin_rim.2.lamp", "in": "fin_rim", "seq": 2, "who": "telling", "when": "rim_edge=near | rim_edge=far", "text": "The dunes start at {lamp} on the north road.", "from": "path", "fills": {"lamp": {"from": "the last lamp the light reached, by number or by Maud's name", "example": "the sixth lamp"}}}
 {"id": "fin_rim.2.bend", "in": "fin_rim", "seq": 2, "who": "telling", "when": "rim_edge=bend", "text": "On the north road the dunes start at the last lamp before the lamp-house, so whoever takes the oil up walks the last stretch in ash.", "from": "new"}
 {"id": "fin_rim.2.house", "in": "fin_rim", "seq": 2, "who": "telling", "when": "always", "text": "The north road is clear as far as the lamp-house's front step.", "from": "new"}

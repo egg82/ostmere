@@ -9,7 +9,7 @@ from ashfall_app.design.compile.checks_names import names
 from ashfall_app.design.compile.maps import maps_of
 from ashfall_app.design.compile.source import Source
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Join, Not
-from ashfall_app.design.parts.maps import MapSheet, Shape
+from ashfall_app.design.parts.maps import MapSheet, RimEnd, Shape
 from ashfall_app.design.effect_sheets import known
 from ashfall_app.design.targets import Targets
 from tests.story import small
@@ -46,11 +46,23 @@ def test_a_place_may_change_and_end() -> None:
     ({"marks": [{"place": "mill", "at": [{"when": "seen:a", "at": [1, 1]}]}]}, "no at that always holds"),
     ({"ground": [{"id": "x", "what": "x", "when": "always"}]}, "x needs one of at, line and box"),
     ({"ground": [{"id": "x", "what": "x", "when": "always", "at": [1, 1], "box": [1, 1, 2, 2]}]}, "x needs one of at, line and box"),
+    ({"rim": [{"id": "x", "when": "always", "at": [1, 1], "line": [[1, 1], [2, 2]]}]}, "x needs one of at and line"),
+    ({"rim": [{"id": "x", "when": "always", "at": [1, 1], "to": "the_end"}]}, "'the_end' is not a valid RimEnd"),
     ({"marks": [HERE | {"colour": "red"}]}, "marks[].colour is neither carried nor dropped"),
 ])
 def test_a_sheet_with_a_fault_doesnt_compile(fields: dict[str, Any], fault: str) -> None:
     _, problems = compiled(**fields)
     assert len(problems) == 1 and fault in problems[0], problems
+
+
+def test_the_cairns_and_the_rim_are_carried() -> None:
+    (sheet,), problems = compiled(rim_from="seen:a", lamps={"when": "seen:b", "line": [[1, 1], [2, 2]]}, rim=[
+        {"id": "home", "when": "always", "at": [5, 5]}, {"id": "road", "when": "seen:a", "line": [[1, 1], [9, 9]], "to": "lamp_reached"}])
+    a, b = Atom(Fact.SEEN, "a"), Atom(Fact.SEEN, "b")
+    home, road = sheet.rim
+    assert not problems and sheet.rim_from == a and sheet.lamps is not None
+    assert (sheet.lamps.when, sheet.lamps.line) == (b, ((1, 1), (2, 2)))
+    assert (home.shape, home.to, road.shape, road.to, road.when) == (Shape.AT, None, Shape.LINE, RimEnd.LAMP_REACHED, a)
 
 
 def test_a_condition_on_a_sheet_names_what_is_there() -> None:

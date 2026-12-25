@@ -21,7 +21,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     for sheet in sheets:
         names.add(sheet)
         drawn |= {s["id"] for s in sheet["scene"]}
-        out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names))]
+        out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names), *_leads(sheet, places, names))]
     for page in pages:
         out += [f"page {page['place']}: {w}" for key, listed in (("name", None), ("picture", pictures)) for w in _cases(page[key], key, listed, names)]
     words = {w["id"] for w in shared(root, "ui-words")}
@@ -55,6 +55,15 @@ def _pages(sheet: Sheet, places: set[str], pictures: set[str]) -> Iterator[str]:
     for kind in ("beats", "offers", "play"):
         yield from (f"{kind} {r['id']}: no page called {r.get('place')}" for r in sheet[kind] if r.get("place") not in places)
     yield from (f"beats {b['id']}: no picture called {b.get('backdrop')}" for b in sheet["beats"] if b.get("backdrop") not in pictures)
+
+
+def _leads(sheet: Sheet, places: set[str], names: Names) -> Iterator[str]:
+    """What a goal, a waiting line or a note leads to is there."""
+    known = {"place": places, "card": names.by["stage"], "offer": names.by["open"], "tab": {"map"}}
+    for r in (*sheet["lines"], *sheet["screen"]):
+        to: Record | None = r.get("leads")
+        if to is not None and (len(to) != 1 or any(k not in known or v not in known[k] for k, v in to.items())):
+            yield f"{r['id']}: it can't lead to {to}"
 
 
 def _stands(sheet: Sheet, spots: set[str], drawn: set[str], names: Names) -> Iterator[str]:
@@ -105,7 +114,10 @@ def _map(drawn_map: Record, places: set[str], words: set[str], names: Names) -> 
         yield from _listed(name["text"], "word", words)
     ids = [thing["id"] for thing in drawn_map["ground"]]
     yield from (f"two things called {i}" for i in sorted({i for i in ids if ids.count(i) > 1}))
-    for thing in (*drawn_map["marks"], *drawn_map["names"], *drawn_map["ground"]):
+    if "rim" in drawn_map:
+        yield from names.wrong(drawn_map["rim_from"])
+    lamps = [{"id": "lamps", **drawn_map["lamps"]}] if "lamps" in drawn_map else []
+    for thing in (*drawn_map["marks"], *drawn_map["names"], *drawn_map["ground"], *lamps, *drawn_map.get("rim", [])):
         who = thing.get("id") or thing.get("place") or thing["text"]
         yield from (f"{who}: {w}" for w in _lies(thing, names))
 

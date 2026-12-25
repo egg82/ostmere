@@ -4,7 +4,7 @@ from typing import Any
 
 from ..conditions import ALWAYS, Cases, Condition, Not
 from ..ids import PlaceId
-from ..parts.maps import Ground, MapMark, MapName, MapSheet, Point, Points, Shape
+from ..parts.maps import Ground, Lamps, MapMark, MapName, MapSheet, Point, Points, RimEnd, RimPart, Shape
 from .source import Json, Source, both
 
 WIDE, HIGH = 960, 832
@@ -20,7 +20,20 @@ def _sheet(src: Source, r: Json) -> MapSheet:
         r["id"], _word(src, r["title"]), src.when(r["when"]), _cases(src, r["shows"], "shows", str),
         tuple(MapMark(_page(src, m["place"]), _when(src, m), _cases(src, m["at"], "at", _point)) for m in r["marks"]),
         tuple(MapName(_word(src, n["text"]), _when(src, n), _cases(src, n["at"], "at", _point)) for n in r["names"]),
-        tuple(_ground(src, g) for g in r["ground"]))
+        tuple(_ground(src, g) for g in r["ground"]),
+        _lamps(src, r["lamps"]) if "lamps" in r else None, tuple(_rim(src, p) for p in r.get("rim", ())),
+        src.when(r["rim_from"]) if "rim_from" in r else None)
+
+
+def _lamps(src: Source, r: Json) -> Lamps:
+    return Lamps(src.when(r["when"]), _points(Shape.LINE, r["line"]))
+
+
+def _rim(src: Source, r: Json) -> RimPart:
+    if "box" in r or ("at" in r) == ("line" in r):
+        raise ValueError(f"{r['id']} needs one of at and line")
+    part = _ground(src, r)
+    return RimPart(part.id, part.when, part.shape, part.points, RimEnd(r["to"]) if "to" in r else None)
 
 
 def _ground(src: Source, g: Json) -> Ground:

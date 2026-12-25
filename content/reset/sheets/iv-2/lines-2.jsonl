@@ -398,7 +398,7 @@
 {"id": "goal_street.v2", "in": "goal", "seq": 1, "who": "telling", "when": "seen:case_opens & first_case=warm & !street_way", "text": "Find the anchor in the stamp office street.", "from": "new"}
 {"id": "goal_watch", "in": "goal", "seq": 1, "who": "telling", "when": "seen:case_opens & !done:watch_footings", "text": "Put footings in for a watch at the gatehouse.", "from": "new"}
 {"id": "goal_watch.v2", "in": "goal", "seq": 1, "who": "telling", "when": "seen:case_opens", "text": "Keep everybody fed, and go on bringing the city's papers home.", "from": "new"}
-{"id": "goal_gate", "in": "goal", "seq": 1, "who": "telling", "when": "party:gate_walk>=1 & !sent:gate_walk=player & !done:gate_day", "text": "Keep everybody fed until the walkers are home.", "from": "new"}
+{"id": "goal_gate", "in": "goal", "seq": 1, "who": "telling", "when": "party:gate_walk>=1 & !sent:gate_walk=player & !done:gate_day", "text": "Keep everybody fed until the walkers are home.", "from": "new", "leads": null}
 {"id": "goal_gate.v2", "in": "goal", "seq": 1, "who": "telling", "when": "seen:gate_home | seen:gate_told", "text": "Come and hear what Kate's found in the papers.", "from": "new"}
 {"id": "goal_gate.v3", "in": "goal", "seq": 1, "who": "telling", "when": "seen:lucy_sum", "text": "Find somewhere over there to sleep.", "from": "path"}
 {"id": "goal_gate.v4", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep everybody fed.", "from": "new"}

@@ -344,8 +344,8 @@
 {"id": "goal_city.v11", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_hugh", "text": "Say whether to ask Hugh what's the matter.", "from": "new"}
 {"id": "goal_city.v12", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_pile", "text": "Say what should be done about the stone pile.", "from": "new"}
 {"id": "goal_city.v13", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_mark", "text": "Say what Lucy should cut on the board.", "from": "new"}
-{"id": "goal_city.v14", "in": "goal", "seq": 1, "who": "telling", "when": "party:city_walk>=1 & !done:city_day", "text": "Keep everybody fed until the walkers are home.", "from": "new"}
-{"id": "goal_city.v15", "in": "goal", "seq": 1, "who": "telling", "when": "party:street_walk>=1 & !done:street_back", "text": "Keep everybody fed until the walkers are home.", "from": "new"}
+{"id": "goal_city.v14", "in": "goal", "seq": 1, "who": "telling", "when": "party:city_walk>=1 & !done:city_day", "text": "Keep everybody fed until the walkers are home.", "from": "new", "leads": null}
+{"id": "goal_city.v15", "in": "goal", "seq": 1, "who": "telling", "when": "party:street_walk>=1 & !done:street_back", "text": "Keep everybody fed until the walkers are home.", "from": "new", "leads": null}
 {"id": "goal_city.v16", "in": "goal", "seq": 1, "who": "telling", "when": "!seen:board_up", "text": "Keep everybody fed. The causeway's finished, and somebody could walk to the city.", "from": "new"}
 {"id": "goal_city.v17", "in": "goal", "seq": 1, "who": "telling", "when": "party:city_walk<1", "text": "Walk to the city", "from": "path"}
 {"id": "goal_city.v18", "in": "goal", "seq": 1, "who": "telling", "when": "done:city_day & !seen:odd_word", "text": "Come and hear about the city.", "from": "new"}
