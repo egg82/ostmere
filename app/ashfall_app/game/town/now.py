@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, PersonId
-from ...economy.limits.held import EMPTY, gone_out
+from ...economy.limits.held import EMPTY, stopped
 from ...economy.loop import Instant
 from ...economy.stages import finished
 from ...engine.core.ids import CardId
@@ -26,6 +26,11 @@ class Now:
     """The rates that an empty store has stopped."""
 
 
+def burnt_out(at: Instant) -> frozenset[str]:
+    """The rates that an empty store has stopped."""
+    return frozenset(name for store in EMPTY for name in stopped(at.table, store))
+
+
 def now_of(catalogue: Catalogue, story: Story, at: Instant) -> Now:
     def newest(when: Since | None) -> tuple[int, int]:
         return (when.dawn, when.visited) if when else (-1, -1)
@@ -39,7 +44,7 @@ def now_of(catalogue: Catalogue, story: Story, at: Instant) -> Now:
     return Now(played.who if played else (), running,
                tuple(catalogue.questions[offer].who for offer, _ in asked if offer in catalogue.questions),
                tuple(sorted(built, key=lambda card: newest(story.since.get(card)), reverse=True)),
-               frozenset(name for store in EMPTY for name in gone_out(at.town, at.table, store)))
+               burnt_out(at))
 
 
 def focus(now: Now, figures: Sequence[FigureView], builds: Sequence[tuple[int, int]]) -> FocusView | None:

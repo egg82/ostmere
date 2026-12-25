@@ -26,6 +26,7 @@ from .screen import View
 from .views.choices import Party
 from .show.ahead import ahead, runs_to, skills_beside, tried
 from .show.happened import record
+from .show.sound.credits import credits as credits
 from .show.party import party as party_shown
 from .show.people import said_page
 from .show.desk import desk

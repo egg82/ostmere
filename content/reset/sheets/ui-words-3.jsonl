@@ -141,6 +141,7 @@
 {"id": "wasted_here", "kind": "state", "text": "{n} an hour wasted", "where": "the stores, a full store that is still being filled, in place of its rate", "serves": "SC46", "from": "new"}
 {"id": "stores_more", "kind": "button", "text": "{n} more stores", "where": "the stores on a phone: opens the ones that nothing changes", "serves": "SC46", "from": "new"}
 {"id": "rule_short", "kind": "button", "text": "Rule {n}", "where": "an opened store: a rule that names it, before what starts the rule", "serves": "SC46", "from": "new"}
+{"id": "run_by_rule", "kind": "state", "text": "{name} · rule {n}", "where": "what opens the list of mixes on a wide screen, and the first row of that list, while a rule has the hands: {name} is the job or the mix that it runs", "serves": "SC37", "from": "new"}
 {"id": "people_find", "kind": "state", "text": "Search", "where": "the town's list of people, in the empty box", "serves": "SC72", "from": "new"}
 {"id": "skill_from", "kind": "state", "text": "from {cards}", "where": "the town's page, a skill's row: the cards that raise it", "serves": "SC3", "from": "new"}
 {"id": "book_next_new", "kind": "button", "text": "Next new", "where": "Book, while a page is new", "serves": "SC51", "from": "new"}

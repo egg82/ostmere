@@ -63,7 +63,7 @@ export async function page(names: string[], change: (server: FixtureServer) => v
   const account = fixtureAccount();
   const held = new Held();
   const actions = new Actions(server, held);
-  new Shell(made, held, actions, fixtureArt, (text) => server.feedback(text), account, [], clock);
+  new Shell(made, held, actions, fixtureArt, server, account, [], clock);
   await actions.open();
   await wait(80);
   const one = (selector: string): FakeEl => {
@@ -75,7 +75,7 @@ export async function page(names: string[], change: (server: FixtureServer) => v
 }
 
 /** "More" as a phone has it: the sheet, pressed up from the tabs if it isn't, and the row `id` pressed in it. */
-export function openMore(root: FakeEl, id?: "feedback" | "notify" | "device"): FakeEl {
+export function openMore(root: FakeEl, id?: "feedback" | "notify" | "device" | "credits"): FakeEl {
   if (!fakeDocument.body.querySelector(".sm-sheet")) pressMore(root);
   const sheet = fakeDocument.body.querySelector(".sm-sheet")!;
   if (id) sheet.querySelector(`.sm-${id}-row > .sm-head`)!.click();

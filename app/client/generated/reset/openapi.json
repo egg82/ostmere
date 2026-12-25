@@ -67,6 +67,68 @@
         }
       }
     },
+    "/api/town/credits": {
+      "get": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Credits",
+        "description": "Asked for when \"Credits\" is opened. The names are the game's and the same for every town.",
+        "operationId": "read_credits",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credits"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/town": {
       "post": {
         "tags": [
@@ -2129,6 +2191,41 @@
           "of"
         ],
         "title": "Count",
+        "type": "object"
+      },
+      "Credit": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "licence": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "name",
+          "licence"
+        ],
+        "title": "Credit",
+        "type": "object"
+      },
+      "Credits": {
+        "additionalProperties": false,
+        "description": "Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.",
+        "properties": {
+          "credits": {
+            "items": {
+              "$ref": "#/components/schemas/Credit"
+            },
+            "title": "Credits",
+            "type": "array"
+          }
+        },
+        "required": [
+          "credits"
+        ],
+        "title": "Credits",
         "type": "object"
       },
       "Day": {

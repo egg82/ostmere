@@ -34,8 +34,13 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
 
 def gone_out(town: Town, table: Table, store: StoreId) -> tuple[str, ...]:
     """What on the list of an empty store wants some of it and gets none, in the order it went out."""
-    stopped = {str(line.source) for line in table.lines if line.store == store and line.want < 0 and not line.gets}
-    return tuple(name for name in first_out(town, store) if name in stopped)
+    none = stopped(table, store)
+    return tuple(name for name in first_out(town, store) if name in none)
+
+
+def stopped(table: Table, store: StoreId) -> frozenset[str]:
+    """What wants some of a store and gets none, whether or not its `goes_out` lists it."""
+    return frozenset(str(line.source) for line in table.lines if line.store == store and line.want < 0 and not line.gets)
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:

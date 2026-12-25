@@ -65,7 +65,7 @@ def bay() -> Image.Image:
 
 
 def shelter() -> Image.Image:
-    """The hide's pole frame under a gable of its own."""
+    """The pole frame under a gable of its own."""
     out = dayone_pieces.shelter()
     box = out.getchannel("A").getbbox()
     assert box is not None

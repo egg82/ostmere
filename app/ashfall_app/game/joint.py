@@ -92,5 +92,6 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     if handover.due(save, catalogue):
         moved = handover.hand_over(save, catalogue, lambda now: seam.town(now.economy, catalogue, facts_of(now, catalogue, seam)))
         return settled(moved, catalogue, seam)
+    save = handover.chosen_late(save, catalogue)
     level = seam.known(save.economy, catalogue).arcana()
     return replace(save, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, level))

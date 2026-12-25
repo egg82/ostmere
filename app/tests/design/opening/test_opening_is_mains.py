@@ -9,6 +9,7 @@ from typing import Any
 
 import pytest
 from tests.design.opening.opening_sheets import NEW_NAMES, OPENING, Row, rows
+from tests.design.opening.rewritten import CUT, GOES, REWRITTEN
 
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
@@ -58,7 +59,12 @@ def owed() -> set[tuple[str, str, str]]:
 def test_every_line_has_mains_words() -> None:
     texts = words()
     assert len(rows("lines")) > 60
+    ids = {line["id"] for line in rows("lines")}
+    assert REWRITTEN <= ids and not CUT & ids
     for line in rows("lines"):
+        if line["id"] in REWRITTEN:
+            assert line["text"] != texts.get(line["from"].removeprefix("old:")), line["id"]
+            continue
         if line["from"] == "new":
             assert line["in"] == "screen", line["id"]   # main had no note beside a thing to take these from (567)
             continue
@@ -183,7 +189,7 @@ def test_a_level_makes_work_faster_where_mains_does() -> None:
 
 
 def said(where: str) -> list[str]:
-    here = sorted((r for r in rows("lines") if r["in"] == where), key=lambda r: r["seq"])
+    here = sorted((r for r in rows("lines") if r["in"] == where and r["id"] not in GOES), key=lambda r: r["seq"])
     return [r["from"].removeprefix("old:") for r in here]
 
 
@@ -209,7 +215,7 @@ def test_a_card_says_its_lines_in_order() -> None:
         stages = [[key] for key in card.get("line_keys", ())]
         if stages:
             stages[-1] += card.get("finished", {}).get("line_keys", [])
-        assert [said(f"{name}@{n}") for n in range(1, len(stages) + 1)] == stages, card["id"]
+        assert [said(f"{name}@{n}") for n in range(1, len(stages) + 1)] == [[key for key in stage if key not in CUT] for stage in stages], card["id"]
         label = [card[k] for k in ("label_key", "stage_key", "upside_key") if k in card and ("cards", card["id"], k) not in owed()
                  and not (k == "upside_key" and card["id"] in {*upsides(), *STRUCK})]
         assert said(f"card:{name}") == label, card["id"]
@@ -372,7 +378,7 @@ def test_levels_are_mains() -> None:
     assert all(level.get("lifted_by") for level in camp_levels() if level.get("held"))
     for n, level in enumerate(camp_levels(), 1):
         assert levels[f"camp_level_{n}"]["level"] == level["at_items"]
-        assert said(f"camp_{n}") == level["line_keys"]
+        assert said(f"camp_{n}") == [key for key in level["line_keys"] if key not in CUT]
     asked = [t for r in (*old("cards"), *old("triggers")) for t in (r.get("when"), *r.get("requires", ()))
              if t and t["subject_kind"] in ("skill_level", "running")]
     assert asked

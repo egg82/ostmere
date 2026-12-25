@@ -131,9 +131,10 @@ def _says(value: Any) -> bool:
 
 
 def said(kind: str, record: dict[str, Any]) -> dict[str, Any]:
-    """A state's `values` and a sound's `ends` are lists of names, a note's `beside` names one thing, and a level's `ends` is a number, and not
+    """A state's `values` and a sound's `ends` are lists of names, a note's `beside` names one thing, a carried choice's `values` pairs answers
+    with values, and a level's `ends` is a number, and not
     the cases and the condition those words are elsewhere."""
-    names = {k: record[k] for k in ("values", "ends", "beside") if kind in ("states", "screen") and k in record}
+    names = {k: record[k] for k in ("values", "ends", "beside") if kind in ("states", "screen", "carried") and k in record}
     names |= {"ends": number(record["ends"])} if kind == "thresholds" else {}
     return full(normal({k: v for k, v in record.items() if k not in NOTES[kind].split() and k not in names}) | names)
 
