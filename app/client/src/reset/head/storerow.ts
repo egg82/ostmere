@@ -5,7 +5,7 @@ import { heldAt, itemsHeld, itemsRate, listed } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { rateWriter, type Store } from "./rates";
-import { changes, drawnOn, wasteAt } from "./storeorder";
+import { changes, drawnOn, fullAt, wasteAt } from "./storeorder";
 import { Why } from "./storewhy";
 
 const HOUR = 3600;
@@ -22,6 +22,8 @@ function saysOf(ctx: ScreenContext, view: View, s: Store): Says {
     const out = s.went_out.length > 0;
     return { when: out ? ctx.word("wood_out", { list: listed(s.went_out) }) : ctx.word("store_empty"), shape: "empty", rate: rate === 0 ? "" : written };
   }
+  // a full store's numbers say it; a time it was to be full by may still be on it
+  if (fullAt(s, now)) return { when: "", shape: "", rate: written };
   if (!s.untimed && s.empties_at !== null) return { when: ctx.word("empties", { d: span(s.empties_at - now) }), shape: "falling", rate: written };
   if (!s.untimed && s.fills_at !== null) return { when: ctx.word("fills", { d: span(s.fills_at - now) }), shape: "rising", rate: written };
   return { when: "", shape: "", rate: written };

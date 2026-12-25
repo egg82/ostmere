@@ -1,4 +1,4 @@
-// A store is one line (SC46): one that nothing moves says full or empty where its rate would be. Where the stores stand beside the
+// A full store says so by its numbers (SC46): no time until full, and one that nothing changes is its name and its numbers. Where the stores stand beside the
 // editor it has only those the edit changes, and Add goes while what could be added is listed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -14,7 +14,7 @@ Object.assign(full.now!, { rate: 0, limit: full.cap });
 shown.view.days[0]!.doing = "";
 const mix = shown.view.mixes.find((m) => m.mix === shown.view.days[0]!.active)!;
 mix.parts = mix.parts.slice(0, 1);
-const up = async (): ReturnType<typeof page> => {
+const up = async (shown: Wire["Shown"]): ReturnType<typeof page> => {
   const p = await page(["mixes/small"], (server) => {
     server.open = () => Promise.resolve(shown);
     Object.assign(window, { matchMedia: () => ({ get matches() { return wide; }, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined });
@@ -24,18 +24,24 @@ const up = async (): ReturnType<typeof page> => {
   return p;
 };
 
-let p = await up();
-const row = p.root.querySelector(`.low .store-row[data-store="${full.store}"]`)!;
-assert.ok(row.querySelector(".store-rate")!.textContent.startsWith("full"), "the word stands where the rate would");
-assert.ok(row.querySelector(".rate-words")!.classList.contains("full"), "with its mark");
-assert.equal(row.querySelector(".store-lasts")!.textContent, "", "and is said once");
+const row = (p: Awaited<ReturnType<typeof page>>) => p.root.querySelector(`.low .store-row[data-store="${full.store}"]`)!;
+// the time it was to be full by has not been asked for again yet
+assert.ok(full.fills_at !== null && full.sources.length > 0);
+let p = await up(shown);
+assert.equal(row(p).querySelector(".store-lasts")!.textContent, "", "a full store says no time until it is full");
+
+const still = structuredClone(shown);
+Object.assign(still.view.stores.find((s) => s.store === full.store)!, { sources: [], fills_at: null });
+p = await up(still);
+assert.equal(row(p).querySelector("button"), null);
+assert.equal(row(p).textContent, `${full.name}${full.cap! / 3600000} / ${full.cap! / 3600000}`);
 assert.equal(p.root.querySelectorAll(".effect-store").length, p.root.querySelectorAll(".effect-store.changed").length);
 const add = (): boolean => p.root.querySelectorAll(".mix-tools button").find((b) => b.textContent === "Add")!.hidden;
 assert.ok(p.root.querySelector(".mix-tile"), "what could be added is listed");
 assert.equal(add(), true);
 
 wide = false;
-p = await up();
+p = await up(shown);
 assert.ok(p.root.querySelectorAll(".effect-store").some((r) => !r.classList.contains("changed")), "a phone keeps them all");
 
 const css = readFileSync("src/reset/css/mixes.css", "utf8");

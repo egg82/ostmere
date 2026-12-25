@@ -75,7 +75,7 @@ for (const name of ["Bertrand Attercliffe", "The long fence"]) {
   await open(p, ".book-bar .main-button");
   assert.equal(title(p), name);
 }
-assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "w1"]);
+assert.deepEqual(p.server.looked, ["j3", "s07", "j4", "f_p00", "f_p01", "w1"]);
 assert.equal(mark(p), "");
 back(p);
 await wait(5);

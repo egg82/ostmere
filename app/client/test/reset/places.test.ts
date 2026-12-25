@@ -32,18 +32,21 @@ tab(p, "town").click();
 tab(p, "map").click();
 assert.equal(p.server.looked.filter((x) => x === "map").length, 1);
 
-// the town's page: who is there or has a day to set, the town's stores and what can still be changed. Its cards are on the work page
+// the town's page: who is there or has a day to set, every place's stores and what can still be changed. Its cards are on the work page
 tab(p, "town").click();
 assert.deepEqual(all(p, ".person-name").map((n) => n.textContent).sort(),
   [...here("town"), ...hard.people.filter((x) => x.at_place?.id !== "town" && hard.days.some((d) => d.owner === x.person)).map((x) => x.doing ?? x.name)].sort());
-assert.deepEqual(all(p, ".place-page .store-name").map((n) => n.textContent),
-  hard.stores.filter((s) => s.at_place === null).map((s) => s.name + (s.new ? " New" : "")));
+assert.deepEqual(all(p, ".place-page .store-name").map((n) => n.textContent).sort(),
+  hard.stores.map((s) => s.name).sort());
+assert.ok(hard.stores.some((s) => s.new && p.server.looked.includes(s.store)), "the New one was seen on the visit before");
 assert.ok(hard.cards.some((c) => c.at_place!.id === "town" && c.most === 0));
 assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place!.id === "town" && c.most > 0).length);
 assert.equal(all(p, ".decided_here .changeable").length, 1);
 assert.deepEqual(all(p, ".to-person").map((n) => n.dataset["owner"]), hard.days.slice(1).map((d) => d.owner));
 
-// the map's tab: every place and no page under them; a row opens the place's page over the tabs, and Back is the map as it was
+// the map's tab: every place and no page under them; a row opens the place's page over the tabs, and Back is the map as it was.
+// The town's page hasn't been up, so a place's new store is new on its own page
+p = await page(["place/hard"]);
 tab(p, "map").click();
 // those that are finished stand under the rest, so their whole line breaks no row of the others
 assert.deepEqual(all(p, ".place-row").map((r) => r.dataset["place"]), [false, true].flatMap((done) => hard.places.filter((x) => (x.became !== null) === done).map((x) => x.place)));

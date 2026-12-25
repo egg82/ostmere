@@ -90,20 +90,20 @@ assert.deepEqual(p.root.querySelectorAll(".store-group").map((g) => g.querySelec
 assert.equal(tile(p, "stores").querySelector(".tile-under")!.textContent, "red paint empty in 30 hours");
 assert.equal((await page(["head/bare"])).root.querySelector('.head-tile[data-card="stores"]')!.hidden, true);
 
-// each end a store can be at; one that nobody has counted has no number at all
+// each end a store can be at, the rows before the still ones; one that nobody has counted has no number at all
 p = await page(["head/ends"]);
 const rows = p.root.querySelectorAll(".store-row");
-const part = (s: string): string[] => rows.map((r) => { const n = r.querySelector(s)!; return n.hidden ? "" : n.textContent; });
-assert.deepEqual(part(".store-lasts"), ["empty", "full", "", "", "", "empty in 63 days", "Not counted yet",
-  "No dry wood. Out: the porch lamp, the stove, and the kiln. It all lights again as soon as there's some to burn."]);
-assert.deepEqual(part(".rate-words").slice(0, 6), ["\u22120.5 an hour", "+1.3 an hour", "steady", "steady", "+5 an hour", "\u22120.004 an hour"]);
-assert.deepEqual(part(".store-have"), ["0 / 40", "40 / 40", "7 / 40", "9 / 40", "1204", "6 / 40", "", "0 / 40"]);
-assert.ok([".store-have", ".store-rate", ".rate-list"].every((s) => rows[6]!.querySelector(s)!.hidden));
-assert.deepEqual(rows[2]!.querySelectorAll(".rate-list > li").map((n) => n.textContent), ["Nothing is changing it."]);
+const part = (s: string): string[] => rows.flatMap((r) => r.querySelectorAll(s).map((n) => n.textContent));
+assert.deepEqual(rows.map((r) => r.dataset["store"]), ["s00", "s08", "s05", "s01", "s04", "s03", "s02", "s06"]);
+assert.deepEqual(part(".store-lasts"), ["empty", "No dry wood. Out: the porch lamp, the stove, and the kiln. It all lights again as soon as there's some to burn.",
+  "empty in 63 days", "", "", ""]);
+assert.deepEqual(part(".store-rate"), ["\u22120.5 an hour", "", "\u22120.004 an hour", "+1.3 an hour", "+5 an hour", "steady"]);
+assert.deepEqual(part(".store-have"), ["0 / 40", "0 / 40", "6 / 40", "40 / 40", "1204", "9 / 40", "7 / 40", "Not counted yet"]);
+assert.ok(rows.slice(6).every((r) => r.querySelector("button") === null), "a still store is no button");
 
-// the whole row takes the tap, and its rate stays the one thing to stop on by keyboard
+// the whole row is the one button, and what it opens to stays open under a press
 const [row] = rows as [(typeof rows)[number]];
-const shut = (): boolean => row.querySelector(".rate-list")!.hidden;
+const shut = (): boolean => row.querySelector(".rate-list")?.hidden ?? true;
 assert.equal(row.querySelectorAll("button").length, 1);
 assert.ok(shut());
 row.querySelector(".store-name")!.click();
@@ -111,9 +111,9 @@ assert.ok(!shut(), "a tap on the name opens it");
 row.querySelector(".rate-list")!.click();
 assert.ok(!shut(), "a tap in what it opened leaves it open");
 row.querySelector(".store-rate")!.click();
-assert.ok(shut(), "the rate, which the keyboard presses, shuts it once");
-rows[6]!.querySelector(".store-name")!.click();
-assert.ok(rows[6]!.querySelector(".rate-list")!.hidden, "a store nobody has counted opens nothing");
+assert.ok(shut(), "a tap on the rate shuts it once");
+rows[7]!.querySelector(".store-name")!.click();
+assert.equal(rows[7]!.querySelector(".rate-list"), null, "a store nobody has counted opens nothing");
 
 // a full store that a mix still goes into is on the closed tile, though its rate is nought; one that nothing feeds isn't
 const under = async (fed: boolean): Promise<string | undefined> => {
@@ -130,7 +130,9 @@ assert.equal(await under(false), "", "a full store nothing goes into is no news"
 // what the named rows don't account for is a row with its figure and no name
 p = await page(["head/hard"]);
 tile(p, "stores").click();
-const list = p.root.querySelectorAll(".store-row")[3]!.querySelectorAll(".rate-list > li");
+const opened = p.root.querySelector('.stores-panel .store-row[data-store="s03"]')!;
+opened.querySelector(".store-top")!.click();
+const list = opened.querySelectorAll(".rate-source");
 assert.equal(list.length, 6);
 assert.equal(list[5]!.textContent, `Other changes ${list[5]!.querySelector(".source-rate")!.textContent}`);
 
