@@ -151,11 +151,11 @@
 {"id": "asked", "kind": "heading", "text": "Asked", "where": "Book, a person's page: what they asked and what was answered", "serves": "SC52", "from": "new"}
 {"id": "day_all", "kind": "button", "text": "All of day {n}", "where": "Book, a person's page: from what they said on a day to the whole day", "serves": "SC52", "from": "new"}
 {"id": "more_tab", "kind": "button", "text": "More", "where": "the row of tabs on a phone, last", "serves": "SC79", "from": "new"}
-{"id": "turn_on", "kind": "button", "text": "On", "where": "More: sound, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
-{"id": "turn_off", "kind": "button", "text": "Off", "where": "More: sound, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
+{"id": "turn_on", "kind": "button", "text": "On", "where": "the settings: sound, motion, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
+{"id": "turn_off", "kind": "button", "text": "Off", "where": "the settings: sound, motion, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
 {"id": "sound_muted", "kind": "state", "text": "Muted", "where": "the foot of the left column, in place of Sound while it is off", "serves": "SC65", "from": "new"}
-{"id": "unsent", "kind": "state", "text": "Draft", "where": "More, the row of Feedback: words that were not sent", "serves": "SC79", "from": "new"}
-{"id": "not_here", "kind": "state", "text": "Not here", "where": "More, the row of Notifications: this browser or server has none", "serves": "SC79", "from": "new"}
+{"id": "unsent", "kind": "state", "text": "Draft", "where": "the settings, the row of Feedback, and its button on a wide screen: words that were not sent", "serves": "SC79", "from": "new"}
+{"id": "not_here", "kind": "state", "text": "Not here", "where": "the settings, the row of Notifications: this browser or server has none", "serves": "SC79", "from": "new"}
 {"id": "reminders_set_hours", "kind": "button", "text": "Hours", "where": "notifications, beside Any time: lets the player pick two hours", "serves": "SC79", "from": "new"}
 {"id": "reminders_to", "kind": "state", "text": "to", "where": "notifications, between the two hours", "serves": "SC79", "from": "new"}
 {"id": "code_how", "kind": "state", "text": "Scan it, or open this site there and enter", "where": "another device, over the code", "serves": "SC79", "from": "new"}
@@ -212,3 +212,17 @@
 {"id": "map_thin", "kind": "heading", "text": "thin", "where": "the map", "serves": "SC34", "from": "new"}
 {"id": "hurt_open", "kind": "state", "text": "Hurt", "where": "cards and the party board, in place of `hurt` where nobody knows for how long", "serves": "SC27", "from": "new"}
 {"id": "at_work", "kind": "state", "text": "at work", "where": "Town, a person's row, and a tap on them in the picture: they are busy with something that has no words of its own, or that would tell of a scene not read yet", "serves": "SC60 SC72", "from": "new"}
+{"id": "reading", "kind": "heading", "text": "Reading", "where": "the settings, a row", "serves": "SC79", "from": "new"}
+{"id": "size_normal", "kind": "button", "text": "Normal", "where": "the settings, Reading: the text's size", "serves": "SC70", "from": "new"}
+{"id": "size_large", "kind": "button", "text": "Large", "where": "the settings, Reading: the text's size", "serves": "SC70", "from": "new"}
+{"id": "size_larger", "kind": "button", "text": "Larger", "where": "the settings, Reading: the text's size", "serves": "SC70", "from": "new"}
+{"id": "by_hand", "kind": "button", "text": "By hand", "where": "the settings, Reading: beside Your journal, written in that hand", "serves": "SC79", "from": "new"}
+{"id": "by_type", "kind": "button", "text": "Plain", "where": "the settings, Reading: beside Your journal", "serves": "SC79", "from": "new"}
+{"id": "motion", "kind": "state", "text": "Motion", "where": "the settings, Reading: On or Off", "serves": "SC68", "from": "new"}
+{"id": "level_music", "kind": "state", "text": "Music", "where": "the settings, Sound: a level", "serves": "SC65", "from": "new"}
+{"id": "level_others", "kind": "state", "text": "Other sounds", "where": "the settings, Sound: a level", "serves": "SC65", "from": "new"}
+{"id": "level_now", "kind": "state", "text": "{n}%", "where": "the settings, Sound: beside a level, and read out with it; at 0 it is Off", "serves": "SC65", "from": "new"}
+{"id": "music_plays", "kind": "state", "text": "Music plays", "where": "the settings, Sound: over Seldom, Sometimes and Often", "serves": "SC62", "from": "new"}
+{"id": "music_seldom", "kind": "button", "text": "Seldom", "where": "the settings, Sound: how often music plays", "serves": "SC62", "from": "new"}
+{"id": "music_sometimes", "kind": "button", "text": "Sometimes", "where": "the settings, Sound: how often music plays", "serves": "SC62", "from": "new"}
+{"id": "music_often", "kind": "button", "text": "Often", "where": "the settings, Sound: how often music plays", "serves": "SC62", "from": "new"}
