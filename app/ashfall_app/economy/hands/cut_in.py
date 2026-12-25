@@ -4,6 +4,7 @@ from dataclasses import replace
 from ...design.cards import Card
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
+from ..cardlife.parties import comes_off
 from ..cards import Wait, send, state_of, waits
 from ..needs.cures import cures_shown
 from ..stages import takes_hands
@@ -54,7 +55,9 @@ def ready(town: Town, card: Card) -> bool:
 
 def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     """`send`, after the card that is cut in on has given up the hands."""
-    return send(_cut(town, card) if not people and cuts_in(town, town.plan.catalogue.cards[card]) else town.economy, card, people)
+    job = town.plan.catalogue.cards[card]
+    stops = not people and job.stages is None and comes_off(town, job)
+    return send(_cut(town, card) if not people and cuts_in(town, job) else town.economy, card, people, stops)
 
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:

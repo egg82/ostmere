@@ -40,7 +40,8 @@ def picked(town: Town, card: Card, people: tuple[PersonId, ...]) -> Picked | Ref
         return Refusal(Why.BAD_SHAPE)
     if not set(people) <= set(could_go(card.doer)):
         return Refusal(Why.NOT_OFFERED)
-    was, economy = state_of(town.economy, card.id), send(town.economy, card.id, people)
+    stops = not people and card.stages is None and parties.comes_off(town, card)
+    was, economy = state_of(town.economy, card.id), send(town.economy, card.id, people, stops)
     named = replace(state_of(economy, card.id), trip=None)
     there = replace(town, economy=replace(economy, cards={**economy.cards, card.id: named}))
     now = parties.party_now(there, card)
@@ -56,16 +57,10 @@ def picked(town: Town, card: Card, people: tuple[PersonId, ...]) -> Picked | Ref
 
 
 def not_built(card: Card) -> bool:
-    """The economy doesn't send anybody on it yet: a crew's card with outcomes, one that lands with the light, one whose places a crew
-    fills, and one that is held or made up of other parties."""
+    """The economy doesn't send anybody on it yet: one that lands with the light, one whose places a crew fills, and one that is
+    held or made up of other parties."""
     doer = card.doer
-    return bool(card.outcomes) and not isinstance(doer, ByParty) or card.at_dawn or isinstance(doer, ByParty) and bool(doer.party_of or doer.held or doer.fill)
-
-
-def comes_off(town: Town, card: Card) -> bool:
-    """Naming nobody takes off those the player named (EN38). A card that goes once has nobody to take off once it is out."""
-    state = state_of(town.economy, card.id)
-    return bool(state.next_party) and not (state.trip and card.stages is not None)
+    return card.at_dawn or isinstance(doer, ByParty) and bool(doer.party_of or doer.held or doer.fill)
 
 
 def keeps(c: parties.Cant) -> CardId | StateId:
