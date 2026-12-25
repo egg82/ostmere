@@ -150,7 +150,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | Slot | Speaks |
 |---|---|
 | `goal` | the goal line; always one |
-| `chatter` | at most two a visit, the latest stretch's first, each once in a game |
+| `chatter` | at most two a visit, always with one that is ready left for the next, but a visit that plays no scene says one even if it's the last, the latest stretch's first, each once in a game |
 | `nag` | one a visit, each once, when a step has waited a week (GA3); its `when` says so with `visited:` |
 | `journal` | each once, when it becomes true |
 | `screen` | each once, as a note on screen |
