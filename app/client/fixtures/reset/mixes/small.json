@@ -113,7 +113,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s00"
+    ]
    },
    {
     "card": "c01",
@@ -179,7 +182,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s01"
+    ]
    },
    {
     "card": "c02",
@@ -245,7 +251,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s02"
+    ]
    },
    {
     "card": "c03",
@@ -311,7 +320,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s03"
+    ]
    },
    {
     "card": "c04",
@@ -377,7 +389,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s04"
+    ]
    },
    {
     "card": "c05",
@@ -443,7 +458,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s05"
+    ]
    }
   ],
   "stores": [

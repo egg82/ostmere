@@ -1629,6 +1629,14 @@
               }
             ],
             "description": "The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to\nthe hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."
+          },
+          "gives": {
+            "description": "The stores on screen that it makes.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Gives",
+            "type": "array"
           }
         },
         "required": [
@@ -1668,7 +1676,8 @@
           "opens_at",
           "times",
           "done_work",
-          "work_a_day"
+          "work_a_day",
+          "gives"
         ],
         "title": "Card",
         "type": "object"

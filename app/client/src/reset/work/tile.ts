@@ -92,11 +92,10 @@ function haveOf(ctx: ScreenContext, have: string): (Node | string)[] {
   return [pre, el("b", "need-have", have), post];
 }
 
-/** The stores it makes, of those the player has, as the mix editor finds them (`made_by`); each that is full says so, as does one
- *  whose overflow wastes its work. */
+/** The stores it makes, of those the player has; each that is full says so, as does one whose overflow wastes its work. */
 export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement[] {
   const wasting = new Set(fullOf(view, card.card).map((f) => f.store));
-  const made = view.stores.filter((s) => s.made_by.includes(card.card) || wasting.has(s.store));
+  const made = view.stores.filter((s) => card.gives.includes(s.store) || wasting.has(s.store));
   return made.flatMap((s, i) => {
     const name = el("span", "card-give", i === 0 ? `\u2192 ${s.name}` : s.name);
     return wasting.has(s.store) || lasts(ctx, s)?.shape === "full" ? [name, el("span", "card-full", ctx.word("full"))] : [name];

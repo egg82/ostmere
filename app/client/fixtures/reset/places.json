@@ -89,7 +89,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s01"
+    ]
    }
   ],
   "stores": [
