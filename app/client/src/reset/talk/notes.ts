@@ -25,6 +25,8 @@ const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [rol
 const NEVER = ".strip, .tabs, .trail-bar, .th-foot";
 /** The widths the box is tried at, the widest first. */
 const WIDTHS = [320, 240, 180];
+/** How far the box keeps from the screen's edges. */
+const MARGIN = 8;
 /** A scroll has come to rest when none has come for this long. */
 const REST_MS = 150;
 const RANK: Readonly<Record<Found["at"], number>> = { here: 0, above: 1, below: 1, tab: 2 };
@@ -165,7 +167,8 @@ export class Notes {
   private round(): Round {
     const all = (selector: string): HTMLElement[] => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((n) => !this.box.contains(n));
     const boxes = (nodes: HTMLElement[]): Box[] => nodes.map(rectOf).filter((r) => r.width > 0 && r.height > 0);
-    return { screen: seenScreen(), never: boxes(all(NEVER)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
+    const { left, top, width, height } = seenScreen();
+    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
   }
 
   private put(spot: Spot, by: Box, points: boolean): void {
@@ -188,11 +191,11 @@ export class Notes {
       const spot = { ...was.spot, left: was.spot.left + by.left - was.from.left, top: was.spot.top + by.top - was.from.top };
       if (may({ ...spot, ...this.size() }, by, round)) { this.put(spot, by, points); return true; }
     }
-    let best: { spot: Spot; covers: number; width: number } | null = null;
+    let best: { spot: Spot; cost: number; width: number } | null = null;
     for (const width of WIDTHS) {
       this.box.style.width = `${Math.min(width, round.screen.width)}px`;
       const found = placeBy(by, this.size(), round, EDGE[at]);
-      if (found && (!best || found.covers < best.covers)) best = { ...found, width };
+      if (found && (!best || found.cost < best.cost)) best = { ...found, width };
     }
     if (!best) { this.stood = null; return false; }
     this.box.style.width = `${Math.min(best.width, round.screen.width)}px`;

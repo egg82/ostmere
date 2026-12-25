@@ -1,5 +1,6 @@
 // Each lesson's thing on the page (SC53): where each kind is, and whether there is one to stand beside at all.
 import type { Wire } from "../../api/reset";
+import { phone } from "../frame/scroll";
 import { rulesOpen } from "../mixes/rules/ruleset";
 import { partOpen } from "../shell/parts";
 import type { View } from "../shell/screen";
@@ -33,6 +34,7 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
 const TAB: Readonly<Partial<Record<Beside, (id: string) => View["screens"][number]["screen"] | null>>> = {
   card: () => "work",
   skill: () => "town",
+  store: () => (phone() ? "town" : null),
   part: (id) => (id === "mix" ? "work" : null),
 };
 

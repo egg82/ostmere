@@ -30,8 +30,9 @@ function past(box: Box, down: boolean, never: readonly Box[]): Box {
   }
 }
 
-/** The best spot for a box of this size and how many things to tap it covers, or null where no side of the thing holds it. */
-export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES): { spot: Spot; covers: number } | null {
+/** The best spot for a box of this size and its cost: how many things to tap it covers, and more than all of them where it
+ *  stands past a bar and not right beside the thing. Null where no side holds it. */
+export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES): { spot: Spot; cost: number } | null {
   const { screen, never, taps } = round, { width, height } = size;
   const right = screen.left + screen.width - width, bottom = screen.top + screen.height - height;
   const lefts = [thing.left, thing.left + (thing.width - width) / 2, thing.left + thing.width - width].map((n) => within(n, screen.left, right));
@@ -42,11 +43,12 @@ export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Si
     right: () => [{ left: thing.left + thing.width + GAP, top: down, width, height }],
     left: () => [{ left: thing.left - width - GAP, top: down, width, height }],
   };
-  let best: { spot: Spot; covers: number } | null = null;
+  const gap = (box: Box): number => Math.max(box.top - thing.top - thing.height, thing.top - box.top - height);
+  let best: { spot: Spot; cost: number } | null = null;
   for (const side of sides) {
     for (const box of at[side]()) {
-      const covers = taps.filter((t) => over(box, t)).length;
-      if (may(box, thing, round) && (!best || covers < best.covers)) best = { spot: { left: box.left, top: box.top, side }, covers };
+      const cost = taps.filter((t) => over(box, t)).length + (gap(box) > GAP + 1 ? taps.length + 1 : 0);
+      if (may(box, thing, round) && (!best || cost < best.cost)) best = { spot: { left: box.left, top: box.top, side }, cost };
     }
   }
   return best;

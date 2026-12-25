@@ -13,7 +13,7 @@ import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from ".
   const size = { width: 100, height: 50 };
   const under = { left: 0, top: 250, width: 400, height: 150 }, above = { left: 0, top: 0, width: 400, height: 150 };
   const right = { left: 250, top: 150, width: 150, height: 100 }, left = { left: 0, top: 150, width: 150, height: 100 };
-  const at = (taps: Box[], never: Box[] = []): unknown => { const got = placeBy(thing, size, { screen, never, taps }); return got && [got.spot.left, got.spot.top, got.spot.side, got.covers]; };
+  const at = (taps: Box[], never: Box[] = []): unknown => { const got = placeBy(thing, size, { screen, never, taps }); return got && [got.spot.left, got.spot.top, got.spot.side, got.cost]; };
   assert.deepEqual(at([]), [150, 260, "under", 0]);
   assert.deepEqual(at([under]), [150, 90, "over", 0]);
   assert.deepEqual(at([under, above]), [260, 150, "right", 0]);
@@ -21,7 +21,9 @@ import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from ".
   assert.deepEqual(at([under, under, above, right, right, left, left]), [150, 90, "over", 1], "not the side with the fewest");
   assert.equal(at([], [under, above, right, left]), null, "it lies over what it never may");
   // a bar right under the thing: past it, not on it
-  assert.deepEqual(at([], [{ left: 0, top: 250, width: 400, height: 30 }, above, right, left]), [150, 290, "under", 0]);
+  const bar = { left: 0, top: 250, width: 400, height: 30 };
+  assert.deepEqual(at([], [bar, above, right, left]), [150, 290, "under", 1]);
+  assert.deepEqual(at([right], [bar, above, left]), [260, 150, "right", 1], "it stands past a bar with room beside its thing");
 }
 
 // A phone's page that is full: a pinned strip, cards from edge to edge, the bar over the tabs and the tabs. Wherever its thing is, the
@@ -162,7 +164,7 @@ assert.equal(upNote(), "a");
 
 // the light on its thing is outside the edge and never a line, which means picked; it holds still where motion is unwanted
 {
-  const css = readFileSync("src/reset/css/talk.css", "utf8"), light = css.split("\n").filter((l) => /^(@media[^{]*\{ )?\S*\.noted|^@keyframes noted/.test(l)).join("\n");
+  const css = readFileSync("src/reset/css/talk.css", "utf8"), light = css.split("\n").filter((l) => /^(@media[^{]*\{ )?\.noted|^@keyframes noted/.test(l)).join("\n");
   assert.ok(/box-shadow: 0 0 /.test(light) && !/outline|border|inset/.test(light), light);
   assert.ok(/prefers-reduced-motion: reduce\) \{ \.noted \{ animation: none;/.test(css));
 }
@@ -230,6 +232,15 @@ await wait(20);
 assert.equal(upNote(), "k");
 assert.deepEqual(ringed(), [one(p, '.skill-row[data-skill="k1"]')]);
 assert.ok(!p.server.looked.includes("k"), "opening the tab used it up");
+
+// the stores are on Town on a phone, and on every page of a wide one
+for (const phone of [true, false]) {
+  p = await open([note("s", "store", "s00")], { opened: { open_parts: ["ledger", "book"], open_skills: [] } }, phone);
+  for (const n of p.root.querySelectorAll(".store-row, .head-tiles")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+  set(p, town, 72, 690, 72, 50);
+  await pressed();
+  assert.equal(upNote(), phone ? "s" : null);
+}
 
 // no place for the first (ruling 634), with no strip on the page either: it holds nobody back. The next that has a place shows; the first is neither told
 // nor dismissed, has no ring meanwhile, and shows once there is room
