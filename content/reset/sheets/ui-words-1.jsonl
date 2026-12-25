@@ -100,7 +100,7 @@
 {"id": "line_blind", "kind": "screen", "text": "Nobody is reading the line today.", "where": "the line's page", "serves": "SC3", "from": "new"}
 {"id": "road_red", "kind": "screen", "text": "There's red light in the fog above the town.", "where": "town picture, screen reader", "serves": "SC3", "from": "new"}
 {"id": "glow_yard", "kind": "screen", "text": "The yard is lit red from the forge.", "where": "town picture, screen reader", "serves": "SC3", "from": "new"}
-{"id": "map_stair", "kind": "screen", "text": "Lamps on the deep stair: {n}", "where": "the mine's page", "serves": "SC3", "from": "new"}
+{"id": "map_stair", "kind": "screen", "text": "Lamps on the deep stair: {n}", "where": "the lift's page", "serves": "SC3", "from": "new", "fills": {"n": "stage:lampway"}}
 {"id": "party_four", "kind": "screen", "text": "There's room for a fourth person.", "where": "party board, deep walks", "serves": "SC3", "from": "new"}
 {"id": "post_quiet_line", "kind": "screen", "text": "If nobody sits up at the Ashwood post, raiders will go there first, and to the waystation next.", "where": "raid line", "serves": "SC3", "from": "new"}
 {"id": "hunt_wolf=won", "kind": "outcome", "text": "the wolf is killed", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}

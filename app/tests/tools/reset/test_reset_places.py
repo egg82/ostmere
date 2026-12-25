@@ -34,6 +34,25 @@ def test_somebody_who_stands_nowhere_is_found(change: Record, wrong: str) -> Non
     assert places.problems(sheets, ROOT) == [f"{sheets[AT].id}: lucy: {wrong}"]
 
 
+@pytest.mark.parametrize(("change", "wrong"), [
+    ({"reached": [{"when": "city_open", "text": "Over the causeway."}]}, "page post: no text that always holds"),
+    ({"became": [{"when": "seen:no_such", "text": "Shut."}]}, "page post: no seen called 'no_such' in 'seen:no_such'"),
+])
+def test_a_place_says_how_it_is_reached_and_what_it_became(tmp_path: Path, change: Record, wrong: str) -> None:
+    for name in ("pages", "pictures", "spots", "maps", "ui-words"):
+        records = [r | change if r.get("place") == "post" else r for r in shared(ROOT, name)]
+        (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+    assert places.problems(SHEETS, tmp_path) == [wrong]
+
+
+@pytest.mark.parametrize("page", ["barn", "road:barn"])
+def test_words_stand_only_on_a_page_that_is_there(page: str) -> None:
+    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
+    row = sheets[0]["screen"][0]
+    row["page"] = page
+    assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: {row['id']}: no page called {page}"]
+
+
 @pytest.mark.parametrize(("to", "wrong"), [({"card": "clay_hearth"}, []), (None, []), ({"card": "barn"}, ["it can't lead to {'card': 'barn'}"]), ({"person": "lucy"}, ["it can't lead to {'person': 'lucy'}"])])
 def test_a_line_leads_only_to_something_there(to: Record | None, wrong: list[str]) -> None:
     sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
