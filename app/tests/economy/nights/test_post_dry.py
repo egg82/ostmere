@@ -7,6 +7,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import EffectId
+from ashfall_app.design.parts.worked_out import counted
 from ashfall_app.economy.nights.post import post_dry
 from ashfall_app.economy.steps import town
 from ashfall_app.economy.stores import put
@@ -29,6 +30,11 @@ def test_what_the_town_makes_before_a_cart_leaves_is_counted(made: Catalogue, wa
     held = days(made, new(made, **{store: has}), HELD)[-1]
     held = replace(held, stores={**held.stores, StoreId("post_fuel"): put(units(at_post), held.time)})
     assert post_dry(town(held, made, facts_of(made, facts)), {StoreId(store): Fraction(an_hour)}) is dry
+
+
+def test_no_state_that_the_game_counts_is_answered_by_the_sheets_rule(made: Catalogue) -> None:
+    """The count wins. A rule left beside it answers in its place, and every settle takes the count for news."""
+    assert not [str(s.id) for s in made.states.values() if counted(s) and str(s.id) in made.rules]
 
 
 def test_the_rate_is_the_one_the_town_runs_at_now(made: Catalogue) -> None:
