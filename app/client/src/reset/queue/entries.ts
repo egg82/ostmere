@@ -56,3 +56,33 @@ export function goalWords(ctx: ScreenContext, goal: Goal): string {
 
 export const rowName = (ctx: ScreenContext, row: Row): string =>
   (row.kind === "mix" ? ctx.word("queue_until", { mix: row.name, goal: goalWords(ctx, row.until) }) : row.name);
+
+/** What each entry is, with a count where the same one is in the queue twice. */
+export function keysOf(rows: readonly Row[]): string[] {
+  const seen = new Map<string, number>();
+  return rows.map((r) => {
+    const what = r.kind === "tap" ? `tap ${r.card} ${r.until_stages}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
+    const n = (seen.get(what) ?? 0) + 1;
+    seen.set(what, n);
+    return `${what} ${n}`;
+  });
+}
+
+/** The entry of this key taken out, or null when it is gone. */
+export function withoutKey(rows: readonly Row[], key: string): SetQueue | null {
+  const at = whereNow(rows, key);
+  return at < 0 ? null : without(rows, at);
+}
+
+/** The entry of this key put at `to`, or null when it is gone or stands there. */
+export function placedKey(rows: readonly Row[], key: string, to: number): SetQueue | null {
+  const from = whereNow(rows, key);
+  return from < 0 || from === to ? null : placed(rows, from, to);
+}
+
+/** Where the entry of this key is now, or -1. Copies of one entry are the same thing, so the last one left stands in for another. */
+function whereNow(rows: readonly Row[], key: string): number {
+  const what = (k: string): string => k.slice(0, k.lastIndexOf(" "));
+  const keys = keysOf(rows), at = keys.indexOf(key);
+  return at >= 0 ? at : keys.reduce((last, k, i) => (what(k) === what(key) ? i : last), -1);
+}

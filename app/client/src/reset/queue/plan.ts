@@ -6,6 +6,7 @@ import { el, setText, tapFeedback } from "../../ui/dom";
 import { span } from "../shell/clock";
 import { whyNot } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
+import { wishes } from "../shell/turn/wishes";
 import { Forecast } from "../mixes/forecast";
 import { Doing } from "../work/doing";
 import { entryOf, goalWords, setQueue, untilOf } from "./entries";
@@ -24,6 +25,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
   let step: { mix: string } | null = null;
   let drawn = "";
   const doing = new Doing(ctx, () => { body.setAttribute("aria-busy", String(doing.busy)); });
+  const wish = wishes(ctx.actions, doing);
   const forecast: Forecast = new Forecast(ctx.actions, () => { redraw(); });
   node.append(body, doing.said);
 
@@ -41,10 +43,8 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
   }
 
   const pick = (mix: string, goal: Landing): void => {
-    if (!view || doing.busy) return;
-    const action = setQueue([...view.queued.map(entryOf), { kind: "mix", mix, until: untilOf(goal.until) }]);
     go(null);
-    void doing.ask(action);
+    wish((now) => setQueue([...now.queued.map(entryOf), { kind: "mix", mix, until: untilOf(goal.until) }]));
   };
 
   function redraw(): void {

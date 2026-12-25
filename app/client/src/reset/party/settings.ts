@@ -111,7 +111,7 @@ export function pickerPart(ctx: ScreenContext, asks: (setting: string, option: s
     if (doing.busy) return;
     for (let next = wishes.entries().next().value; next; next = wishes.entries().next().value) {
       const [setting, option] = next;
-      const got = await doing.ask(asks(setting, option));
+      const got = await doing.ask(asks(setting, option), ctx.actions.untold);
       if (got === null) return;   // no answer: the wish stands for another try
       if (got !== "done") wishes.clear();
       else if (wishes.get(setting) === option) wishes.delete(setting);
@@ -121,7 +121,7 @@ export function pickerPart(ctx: ScreenContext, asks: (setting: string, option: s
 
   function wish(s: Setting, option: string): void {
     const now = shown.find((x) => x.setting === s.setting)?.option;
-    if (!doing.busy && now === option) return;
+    if (!doing.busy && !ctx.actions.untold && now === option) return;
     tapFeedback();
     wishes.delete(s.setting);
     wishes.set(s.setting, option);
