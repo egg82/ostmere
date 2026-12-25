@@ -96,6 +96,11 @@ def looked_in(town: Town) -> Billed:
     return Billed(town.economy) if economy is None else take(replace(town, economy=economy), Due.TURN)
 
 
+def unsettled(economy: Economy) -> bool:
+    """Whether `settle` has a line to look at."""
+    return bool(economy.unpaid) or any(name.startswith(WAITS) for name in economy.tallies)
+
+
 def settle(town: Town) -> Billed:
     """At any instant: lines that are over, the end of the bill, and those whose question has gone from the screen unanswered."""
     waiting = tuple(line for line in town.plan.catalogue.bill if WAITS + line.id in town.economy.tallies)

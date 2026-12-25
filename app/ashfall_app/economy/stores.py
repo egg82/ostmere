@@ -41,7 +41,7 @@ SHARE_A_CELLAR = MEAT, STRIPS = StoreId("meat"), StoreId("smoked_strips")
 """One for one, under the cellar's cap on the first (format.md, "Rates"). No field of the cap's record names the second."""
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
-_AT_HAND = Same[frozenset[CardId]]()
+_AT_HAND, _ACTING = Same[frozenset[CardId]](), Same[dict[EffectId, bool]]()
 
 
 @dataclass(frozen=True)
@@ -118,8 +118,9 @@ def mouths(town: Town) -> int:
 
 
 def acts(town: Town, effect: Effect) -> bool:
-    """It holds, and nothing that holds has taken over (EN5)."""
-    return _holds(town, effect) and not any(_holds(town, e) for e in town.plan.overruled.get(effect.id, ()))
+    """It holds, and nothing that holds has taken over (EN5). An unpaid line of the bill is not among the facts."""
+    known = {} if town.economy.unpaid else _ACTING.of(town.facts.stands, dict[EffectId, bool])
+    return known[effect.id] if effect.id in known else known.setdefault(effect.id, _holds(town, effect) and not any(_holds(town, e) for e in town.plan.overruled.get(effect.id, ())))
 
 
 def _holds(town: Town, effect: Effect) -> bool:
