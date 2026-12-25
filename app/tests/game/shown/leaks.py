@@ -10,7 +10,8 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.evaluate import first as chosen
 from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Again, Sets, SetTo
-from ashfall_app.design.conditions import Condition, Fact, Facts
+from ashfall_app.design.conditions import Atom, Condition, Fact, Facts, Join
+from ashfall_app.design.parts.levels import Measures
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import OPENING, ROW_OF, EffectId, PersonId, PlaceId, StateId, person_slot
@@ -89,7 +90,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     doing = _doing(save, catalogue, facts, cards, met - {"player"}, held)
     known = (*_known(save, catalogue, met), *_worked(save, catalogue))
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
-               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *(x.text for x in known)}),
+               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *_store_needs(save, catalogue, cards | mixed | ended, stores | moved), *(x.text for x in known)}),
                frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing)
 
 
@@ -220,7 +221,22 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     newest = max((opened[x.stretch] for x in goals), default=0)
     first = next((x for x in goals if opened[x.stretch] == newest and facts.holds(x.when) and facts.holds(x.hush)), None)
     changed = _by_scenes(save, catalogue) if held else set[str]()
-    yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed))
+    then = facts_of(_was(save, catalogue), catalogue, Seam())   # one that held before the scenes was there before them
+    yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed and not then.holds(x.when)))
+
+
+def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str], stores: Set[str]) -> Iterator[str]:
+    """The line for a store that a card's next stage is short of, of a store that may be shown."""
+    words = {s.id: s.fields for s in catalogue.screens if s.kind == "ui-words" and "text" in s.fields}
+    for card in cards:
+        state = save.economy.cards.get(CardId(card))
+        needs = catalogue.cards[CardId(card)].needs.get((state.stage if state else 0) + 1)
+        for part in needs.parts if isinstance(needs, Join) and needs.every else (needs,):
+            record = catalogue.states.get(StateId(part.name)) if isinstance(part, Atom) and part.fact is Fact.STATE else None
+            level = record.level if record else None
+            if level and level.measures is Measures.STORE and level.of in stores:
+                asks, item = str(words["wait:store"]["text"]).replace("{n}", str(int(level.level))), words[f"item:{level.of}"]
+                yield from (asks.replace("{store}", str(item[k])) + str(words["wait:have"]["text"]) for k in ("text", "plural") if k in item)
 
 
 def _by_scenes(save: Save, catalogue: Catalogue) -> set[str]:
