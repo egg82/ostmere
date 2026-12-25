@@ -22,8 +22,7 @@ const p = await page(["mixes/small"], (server) => {
         job("y0", "Dig", { hour: hour([takes("damp", 6, 2)], [makes("roots", 6), makes("ash", 4)]) }),
         job("y1", "Rake", { hour: hour([takes("damp", 1, 2)], [makes("roots", 0.004)]) }),
         job("y2", "Mend", {}),
-        job("y3", "Dig", { hour: hour([], [makes("roots", 3)]) })],
-      days: v.days.map((d, i) => (i === 0 ? { ...d, left_out: ["y3"] } : d)),
+        job("y3", "Dig", { hour: hour([], [makes("roots", 3)]), crews_job: true })],
     };
   });
 });

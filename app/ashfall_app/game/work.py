@@ -133,8 +133,9 @@ class DayView:
     """The card that their own hands are on, whether a tap, a rule or the queue put them there."""
     and_waits: tuple[int, ...] = ()
     """The positions in `rules` of those that wait for the second of their two things alone."""
-    left_out: tuple[CardId, ...] = ()
-    """The jobs that aren't theirs to take into a mix: for the player, those of the crews they aren't in; for a crew, all but its own."""
+    may_add: tuple[CardId, ...] = ()
+    """The crews' jobs that are theirs to take into a mix: for a crew, its own; for anybody else, those of the player's crew, on top
+    of every job that no crew has (CardView.crews_job)."""
 
 
 @dataclass(frozen=True)

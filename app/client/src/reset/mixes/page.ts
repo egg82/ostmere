@@ -244,8 +244,8 @@ export class MixPage extends MixSends implements Screen {
     this.more.hidden = s.other.length === 0;
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });
-    const others = day.left_out, offers = offered(view, mix, draft.now, others).map((ref) => ({ ref, name: nameOf(view, mix, ref), hour: view.cards.find((c) => ref.kind === "card" && c.card === ref.id)?.hour }));
-    const shows = this.short === null ? this.adding ? offers : null : makersOf(view, this.short, others).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
+    const offers = offered(view, mix, draft.now, day).map((ref) => ({ ref, name: nameOf(view, mix, ref), hour: view.cards.find((c) => ref.kind === "card" && c.card === ref.id)?.hour }));
+    const shows = this.short === null ? this.adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
     this.plan.draw(view);
     const unanswered = this.retry !== null;

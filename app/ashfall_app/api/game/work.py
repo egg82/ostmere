@@ -254,6 +254,8 @@ class Card(Wire):
     """`unmet_need`, apart."""
     mixable: bool
     """save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it."""
+    crews_job: bool
+    """A crew has it: "Add job" offers it only on a row whose `may_add` names it."""
     queue_as: Queueing | None
     """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
     glows: bool

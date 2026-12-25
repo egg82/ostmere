@@ -573,6 +573,11 @@ export interface components {
              * @description save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.
              */
             mixable: boolean;
+            /**
+             * Crews Job
+             * @description A crew has it: "Add job" offers it only on a row whose `may_add` names it.
+             */
+            crews_job: boolean;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -829,10 +834,11 @@ export interface components {
             /** Full */
             full: components["schemas"]["Waste"][];
             /**
-             * Left Out
-             * @description The jobs that "Add job" leaves out on this row: on the player's, those of the crews they aren't in; on a crew's, all but its own.
+             * May Add
+             * @description The crews' jobs that "Add job" may offer on this row: on a crew's, its own; on anybody else's, those of the player's crew, on
+             *     top of every job whose card has `crews_job` false.
              */
-            left_out: components["schemas"]["Id"][];
+            may_add: components["schemas"]["Id"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
             doing: components["schemas"]["Words"] | null;
         };

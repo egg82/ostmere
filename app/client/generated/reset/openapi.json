@@ -1731,6 +1731,11 @@
             "title": "Mixable",
             "type": "boolean"
           },
+          "crews_job": {
+            "description": "A crew has it: \"Add job\" offers it only on a row whose `may_add` names it.",
+            "title": "Crews Job",
+            "type": "boolean"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1865,6 +1870,7 @@
           "unmet_link",
           "unmet_halves",
           "mixable",
+          "crews_job",
           "queue_as",
           "glows",
           "in_sight",
@@ -2376,12 +2382,12 @@
             "title": "Full",
             "type": "array"
           },
-          "left_out": {
-            "description": "The jobs that \"Add job\" leaves out on this row: on the player's, those of the crews they aren't in; on a crew's, all but its own.",
+          "may_add": {
+            "description": "The crews' jobs that \"Add job\" may offer on this row: on a crew's, its own; on anybody else's, those of the player's crew, on\ntop of every job whose card has `crews_job` false.",
             "items": {
               "$ref": "#/components/schemas/Id"
             },
-            "title": "Left Out",
+            "title": "May Add",
             "type": "array"
           },
           "doing": {
@@ -2409,7 +2415,7 @@
           "holding",
           "and_waits",
           "full",
-          "left_out",
+          "may_add",
           "doing"
         ],
         "title": "Day",

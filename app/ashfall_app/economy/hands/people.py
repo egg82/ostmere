@@ -219,9 +219,11 @@ def anothers(town: Town) -> frozenset[CardId]:
     return frozenset(card.id for crew, cards in folk.for_crew.items() if crew != folk.crew_of.get(PLAYER) for card in cards)
 
 
-def crews_own(town: Town, crew: CrewId) -> frozenset[CardId]:
-    """The jobs of one crew."""
-    return frozenset(card.id for card in _Folk(town).for_crew.get(crew, ()))
+def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], frozenset[CardId]]:
+    """The jobs of each crew, and those of the crew that the player is in."""
+    folk = _Folk(town)
+    by = {crew: frozenset(card.id for card in cards) for crew, cards in folk.for_crew.items()}
+    return by, by.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
 def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
