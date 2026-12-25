@@ -21,10 +21,21 @@ const TALL = 56;
 /** How far the mouse moves before it is a drag and not a tap. */
 const DRAG = 5;
 
-/** Who is under a point of the drawn picture (CSS px), where `scale` is CSS px to an art pixel. */
-export function under(figures: readonly Figure[], scale: number, at: Spot): Figure[] {
+/** How far round a finger a figure is within reach (CSS px). A mouse has to be on the figure. */
+const REACH = 22;
+
+/** Whose a press at a point of the drawn picture (CSS px) is: the figure whose middle is nearest among those within reach, or nobody's.
+ *  `scale` is CSS px to an art pixel. */
+export function nearest(figures: readonly Figure[], scale: number, at: Spot, finger: boolean): Figure | null {
   const tall = Math.max(THUMB, TALL * scale);
-  return figures.filter((f) => Math.abs(f.x * scale - at.x) <= THUMB / 2 && at.y <= f.y * scale && at.y >= f.y * scale - tall);
+  let best: Figure | null = null, least = Infinity;
+  for (const f of figures) {
+    const dx = at.x - f.x * scale, dy = at.y - (f.y * scale - tall / 2);
+    if (Math.hypot(Math.max(0, Math.abs(dx) - THUMB / 2), Math.max(0, Math.abs(dy) - tall / 2)) > (finger ? REACH : 0)) continue;
+    const far = Math.hypot(dx, dy);
+    if (far < least) { best = f; least = far; }
+  }
+  return best;
 }
 
 export class Looking {
@@ -41,7 +52,8 @@ export class Looking {
   /** Where the player has dragged to. Null: where the picture has its focus. */
   private at: Spot | null = null;
   private focus = "";
-  private chosen: string[] = [];
+  private chosen: string | null = null;
+  private finger = false;
   private drag: { from: Spot; scroll: Spot; moved: boolean } | null = null;
   private dragged = false;
   constructor(private readonly ctx: ScreenContext) {
@@ -55,6 +67,9 @@ export class Looking {
     this.box.addEventListener("scroll", () => { if (this.box.clientWidth > 0) this.at = { x: this.box.scrollLeft, y: this.box.scrollTop }; });
     this.box.addEventListener("pointerdown", (e) => this.press(e as PointerEvent));
     this.box.addEventListener("pointermove", (e) => this.move(e as PointerEvent));
+    // a press anywhere on the picture, on a button or beside one, is the nearest figure's, and a mouse over it is told the same
+    this.art.addEventListener("click", (e) => this.pointed(e as MouseEvent));
+    this.art.addEventListener("pointermove", (e) => this.name(e as PointerEvent));
     for (const end of ["pointerup", "pointercancel", "pointerleave"]) this.box.addEventListener(end, () => { this.drag = null; });
     this.node.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") this.close(); });
     // the box is held to its picture's size, so it doesn't change when the page grows: the window and the column are watched too
@@ -78,7 +93,7 @@ export class Looking {
       const button = el("button", "figure-tap");
       button.type = "button";
       button.dataset["person"] = f.person;
-      button.addEventListener("click", (e) => this.tap(f.person, e as MouseEvent));
+      button.addEventListener("click", (e) => { if (!(e as MouseEvent).detail) this.tap(f.person, true); });
       return { node: button };
     });
     for (const f of figures) this.buttons.get(f.person)!.node.setAttribute("aria-label", f.name);
@@ -119,6 +134,7 @@ export class Looking {
   /** A finger scrolls the box by itself; a mouse is given the same. */
   private press(e: PointerEvent): void {
     this.dragged = false;
+    this.finger = e.pointerType !== "mouse";
     if (e.pointerType !== "mouse" || e.button !== 0 || this.box.dataset["whole"] === "true") return;
     this.drag = { from: { x: e.clientX, y: e.clientY }, scroll: { x: this.box.scrollLeft, y: this.box.scrollTop }, moved: false };
   }
@@ -133,21 +149,35 @@ export class Looking {
     this.box.scrollTop = drag.scroll.y - y;
   }
 
-  /** A pointer's tap takes everybody under it, so two who stand close are both told. A key takes the one it is on. */
-  private tap(person: string, e: MouseEvent): void {
+  private who(e: MouseEvent): Figure | null {
+    const from = this.art.getBoundingClientRect();
+    return this.drawn ? nearest(this.drawn.figures, this.scale, { x: e.clientX - from.left, y: e.clientY - from.top }, this.finger) : null;
+  }
+
+  private name(e: PointerEvent): void {
+    this.finger = e.pointerType !== "mouse";
+    const who = this.finger ? null : this.who(e);
+    if (who) this.art.setAttribute("title", who.name);
+    else this.art.removeAttribute("title");
+    this.art.classList.toggle("on-one", who !== null);
+  }
+
+  private pointed(e: MouseEvent): void {
     if (this.dragged) { this.dragged = false; return; }
-    const from = e.detail > 0 ? this.art.getBoundingClientRect() : null;
-    const near = from && this.drawn ? under(this.drawn.figures, this.scale, { x: e.clientX - from.left, y: e.clientY - from.top }) : [];
-    const ids = near.map((f) => f.person);
-    this.chosen = ids.includes(person) ? ids : [person];
+    const who = e.detail ? this.who(e) : null;   // a key's click is its button's own
+    if (who) this.tap(who.person, false);
+  }
+
+  private tap(person: string, keys: boolean): void {
+    this.chosen = person;
     this.say();
-    if (e.detail === 0) this.card.focus();
+    if (keys) this.card.focus();
     else this.card.scrollIntoView({ block: "nearest" });
   }
 
   private close(): void {
-    const first = this.chosen[0];
-    this.chosen = [];
+    const first = this.chosen;
+    this.chosen = null;
     this.say();
     if (first) this.buttons.get(first)?.node.focus();
   }
@@ -162,7 +192,7 @@ export class Looking {
 
   private say(): void {
     const { view, drawn, ctx } = this;
-    const here = this.chosen.flatMap((id) => drawn?.figures.filter((f) => f.person === id) ?? []);
+    const here = drawn?.figures.filter((f) => f.person === this.chosen) ?? [];
     this.card.hidden = here.length === 0;
     if (!view || here.length === 0) { fill(this.card, [], () => []); return; }
     const paged = partOpen(view, "book") ? view.book.person_ids : [];
