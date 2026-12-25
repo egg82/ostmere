@@ -161,3 +161,14 @@ class Sound(Wire):
     """The sounds a `silence` leaves playing."""
     caption: Words | None
     """Shown with it, when nothing else on screen tells the player this."""
+
+
+class Credit(Wire):
+    name: Words
+    licence: Words
+
+
+class Credits(Wire):
+    """Whose sounds and music are heard, under CC BY: each once, A to Z. It says nothing of any sound."""
+
+    credits: list[Credit]

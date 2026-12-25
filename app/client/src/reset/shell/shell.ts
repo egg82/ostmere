@@ -68,12 +68,12 @@ export class Shell {
   private going: Where | null = null;
 
   constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, art: Art,
-    send: Server["feedback"], account: AccountServer, pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
+    server: Pick<Server, "feedback" | "credits">, account: AccountServer, pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done(), () => this.ctx.visited.tab);
     this.rows = screens(asking, { fits: (view, ends) => this.ctx.fits(view, ends), stood: (end) => this.ctx.stood(end) }, this.past, pages, (ctx) => homeScreen(ctx, this.frame));
     const press = new Press(clock);
     this.ctx = {
-      more: new More((id, blanks) => this.ctx.word(id, blanks), send, account),
+      more: new More((id, blanks) => this.ctx.word(id, blanks), server, account),
       actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), sight: new Sight(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");

@@ -2573,6 +2573,14 @@
     "text": "Recovery words"
    },
    {
+    "word": "heading/credits",
+    "text": "Credits"
+   },
+   {
+    "word": "credits_lead",
+    "text": "Some of the sounds and music are by these people."
+   },
+   {
     "word": "words_save",
     "text": "Save"
    },

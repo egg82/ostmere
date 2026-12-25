@@ -43,7 +43,7 @@ async function visit(given: Given[], path = "/new"): Promise<{ sent: Sent[]; roo
   const server = new Served();
   await enter({ way, begin, away, limited }, server, async () => {
     const held = new Held(), actions = new Actions(server, held);
-    new Shell(root, held, actions, fixtureArt, (text) => server.feedback(text), httpApi);
+    new Shell(root, held, actions, fixtureArt, server, httpApi);
     await actions.open();
   });
   return { sent, root, begin, away, limited, went };
