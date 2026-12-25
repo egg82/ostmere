@@ -14,7 +14,7 @@ from tests.story.small import line
 
 PAGE = line("written", Slot.JOURNAL)
 WORDS = tuple(Screen("ui-words", f"{kind}:{name}", ALWAYS, {"kind": kind, "text": text})
-              for kind, name, text in (("person", "journal", "the journal"), ("heading", "day_page", "Leaf {n}")))
+              for kind, name, text in (("heading", "journal_pages", "Journal"), ("heading", "day_page", "Leaf {n}")))
 
 
 def new_pages(town: Town) -> list[str]:
