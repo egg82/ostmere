@@ -51,7 +51,8 @@ def test_a_raid_under_the_covers_is_told_by_its_own_line(made: Catalogue) -> Non
     economy = apply(dawns(made, holding(meals=900, charwood=900), 7, COVERS)[-1], made, facts_of(made, facts), (RaidsTold(2),)).economy
     lines = [line for line in made.lines[Slot.RAID] if line.id in ("raid.1470", "raid.1471")]
     assert [line.id for line in lines if town(economy, made, facts_of(made, facts)).facts.holds(line.when)] == ["raid.1471"]
-    assert not any(town(economy, made, facts_of(made, {**facts, **SAFE})).facts.holds(line.when) for line in lines)
+    # also where the larder is safe by the visit (EN68)
+    assert [line.id for line in lines if town(economy, made, facts_of(made, {**facts, **SAFE})).facts.holds(line.when)] == ["raid.1471"]
 
 
 def test_it_takes_no_more_than_is_there(made: Catalogue) -> None:

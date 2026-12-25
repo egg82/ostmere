@@ -67,6 +67,14 @@ def test_the_forecast_says_the_fuel(made: Catalogue) -> None:
     assert alone is not None and (alone.place, dict(alone.takes)) == ("food", {CHARCOAL: units(96)})
 
 
+def test_raiders_weigh_the_fuel_on_the_cart_and_not_the_meals_in_store(made: Catalogue) -> None:
+    """It always sets out full, so its leg is worth all that one raid can take."""
+    for meals, charwood in ((0, 0), (1, 20)):
+        out = dawns(made, holding(meals=meals, charwood=charwood), 3, FUEL)[-1]
+        said = ahead(town(holding(meals=meals, charwood=charwood), made, facts_of(made, {**ROAD_TOWN, **FUEL})))
+        assert stolen(out) == [("food", "charcoal", 96)] and said is not None and said.place == "food"
+
+
 def test_a_fuel_cart_is_a_cart_on_the_line(made: Catalogue) -> None:
     up: Mapping[Name, Value] = {**FUEL, (Fact.SEEN, "carried_up"): True}
     assert measure(dawns(made, holding(meals=900), 3, up)[-1], made, facts_of(made, ROAD_TOWN))[StateId("cart_lost")]

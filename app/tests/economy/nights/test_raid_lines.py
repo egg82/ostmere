@@ -26,6 +26,7 @@ STONE: Mapping[Name, Value] = {**OPEN, (Fact.DONE, "wall_stone"): True}
 CASES: Mapping[str, tuple[Leg, Mapping[Name, Value], Mapping[Name, Value]]] = {
     "larder": (LARDER, Y8, Y8), "larder, half out": (LARDER, HALF, HALF), "larder, half out by the visit": (LARDER, Y8, HALF),
     "larder, burned": (LARDER, BURNED, BURNED), "larder, burned by the visit": (LARDER, HALF, BURNED),
+    "larder, finished by the visit": (LARDER, BURNED, {**BURNED, (Fact.STATE, "larder_kind"): "iron", (Fact.DONE, "latches"): True}),
     "yard": (YARD, OPEN, OPEN), "yard, hedge": (YARD, HEDGE, HEDGE), "yard, hedge by the visit": (YARD, OPEN, HEDGE),
     "yard, stakes by the visit": (YARD, OPEN, STAKES), "yard, wall by the visit": (YARD, OPEN, STONE),
 }

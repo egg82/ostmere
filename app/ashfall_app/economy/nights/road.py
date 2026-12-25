@@ -5,18 +5,18 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ...design.conditions import Fact
-from ...design.effects import Do, Flow, StoreTarget
+from ...design.effects import Do, Flow
 from ...design.ids import PlaceId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.raiders import FLATS, LARDER, LINE, counts_raids, is_fuel_cart, is_most
+from ..limits.raiders import FLATS, LARDER, LINE, counts_raids, is_most
 from ..shares import NONE
 from ..state import Economy
 from ..stores import Town, acts
 from .counted import CARTS_ROBBED, FUEL_ROBBED
 from .first import AT_BEND, BEND, COME, bound, come
 from .guards import GUARD, PINS, TURNED, guarded, passed_by, patrolled, pinned, posted
-from .places import FOOD, LEGS, Leg, full, set_to, worth
+from .places import FOOD, LEGS, Leg, fuel, full, set_to, worth
 from .raids import A_RAID, ROAD, without
 
 TENTH_DAY = 9
@@ -116,7 +116,7 @@ def _at(town: Town, leg: Leg, lost: Mapping[StoreId, int]) -> Economy:
         tallies = {**tallies, TURNED + leg.place: 1}
     elif lost and leg.within == LINE:
         tallies = _carts(town).tallies
-    if lost and leg == FOOD and _fuel(town):
+    if lost and leg == FOOD and fuel(town):
         tallies = {**tallies, FUEL_ROBBED: tallies.get(FUEL_ROBBED, 0) + 1}
         return _heard(replace(town, economy=replace(town.economy, tallies=tallies)), leg.place, lost)
     spent = raids.spent_guards | {leg.guard} if leg.guard and guarded(town, leg) else raids.spent_guards
@@ -134,15 +134,6 @@ def _heard(town: Town, place: PlaceId, lost: Mapping[StoreId, int]) -> Economy:
     return replace(town.economy, raids=replace(raids, untold=untold, last=town.economy.time))
 
 
-def _fuel(town: Town) -> Mapping[StoreId, int]:
-    """While the post is sent fuel, the cart going out carries that and no food (EN160). It is none of the town's."""
-    for rate in town.plan.catalogue.effects.values():
-        if is_fuel_cart(rate) and acts(town, rate):
-            assert isinstance(rate.amount, Fraction)
-            return {t.store: int(-rate.amount * QUANTITY_SCALE) for t in rate.reaches if isinstance(t, StoreTarget)}
-    return {}
-
-
 def _carts(town: Town) -> Economy:
     """One more cart is robbed, which counts from `carried_up`."""
     tallies = town.economy.tallies
@@ -155,7 +146,7 @@ def _takes(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
     if _stopped(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
         return {}
-    return leg == FOOD and _fuel(town) or _loads(town, leg)
+    return leg == FOOD and fuel(town) or _loads(town, leg)
 
 
 def _stopped(town: Town, leg: Leg) -> bool:
