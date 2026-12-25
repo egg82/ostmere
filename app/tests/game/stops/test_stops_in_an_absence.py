@@ -10,7 +10,7 @@ from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy import loop
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.hands.times import WORKED
-from ashfall_app.economy.state import CardShare, Day, Mix, Queued, QueuedRun, StoreLevel, StoreShares, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, Day, Mix, OnStore, Queued, QueuedRun, ShareMark, TapRule
 from ashfall_app.economy.stores import cap, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
@@ -25,7 +25,7 @@ HOUR = 3600
 REST, CUT, GATHER = CardId("rest"), CardId("woodcutting"), CardId("gather_wood")
 WOOD, STONES = StoreId("damp_wood"), StoreId("stones")
 """A bar of the rest is ten seconds, and one of the wood four."""
-ALWAYS_ON = StoreLevel(STONES, False, units(10_000), units(10_000))
+ALWAYS_ON = OnStore(STONES, False, AmountMark(units(10_000)), AmountMark(units(10_000)))
 
 
 @pytest.fixture(scope="module")
@@ -77,7 +77,7 @@ def test_the_rest_in_a_mix(made: Catalogue, young: Save, stops: list[int]) -> No
 
 
 def test_a_run_over_a_full_store(made: Catalogue, young: Save, stops: list[int]) -> None:
-    town = left_with(full_of(young, made, WOOD), TapRule(StoreShares(WOOD, True, 7000, 4000), CUT), queue=(QueuedRun(CUT), QueuedRun(CUT)))
+    town = left_with(full_of(young, made, WOOD), TapRule(OnStore(WOOD, True, ShareMark(7000), ShareMark(4000)), CUT), queue=(QueuedRun(CUT), QueuedRun(CUT)))
     after = api.advance(town, made, 2 * HOUR).save
     assert after.economy.tallies[WORKED + CUT] > 500 * 4000 and not after.economy.orders.queue
     assert 0 < len(stops) <= 110, "53 as this was written"
