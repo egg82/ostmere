@@ -4161,10 +4161,6 @@
     "text": "Costs"
    },
    {
-    "word": "answer_free",
-    "text": "Costs nothing"
-   },
-   {
     "word": "have",
     "text": "You have {n}"
    },

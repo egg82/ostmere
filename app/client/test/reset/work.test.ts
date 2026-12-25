@@ -57,6 +57,10 @@ head(p, "c20").click();
 assert.deepEqual(card(p, "c20").querySelectorAll(".price-both").map((n) => n.textContent), ["Now 6 red paint", "Then 9 red paint"]);
 head(p, "c04").click();
 assert.ok(card(p, "c04").textContent.includes("1.6 marbles an hour wasted"));
+// one that takes nothing has no price, not an empty one
+p.held.take(changed(p.held.latest!, (v) => ({ ...v, cards: v.cards.map((c) => (c.card === "c04" ? { ...c, price: [], work: 0, price_if_tapped: null, stages: [] } : c)) })));
+await wait();
+assert.equal(card(p, "c04").querySelectorAll(".price-title, ul.price").length, 0);
 
 // opened is looked at, at once; the mark stays while the player is on the page, and one that was only seen is told on leaving
 assert.deepEqual(p.server.looked, ["c01"]);
