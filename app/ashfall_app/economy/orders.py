@@ -6,6 +6,7 @@ from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.cut_in import queued
 from .hands.mixes import delete_mix
+from .nights.counted import sized
 from .state import Day, Economy, Mix, PartyRule, Queued, Rule
 from .stores import Town
 
@@ -66,7 +67,14 @@ class PartiesRuled:
     """All of them: the one for every job with one place, and any job's own."""
 
 
-type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet
+@dataclass(frozen=True)
+class CartsSized:
+    """Which carts run on the line, as its page sets them. The big ones run until it says otherwise."""
+
+    small: bool
+
+
+type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet | CartsSized
 
 
 def ordered(town: Town, order: Order) -> Economy:
@@ -94,6 +102,8 @@ def ordered(town: Town, order: Order) -> Economy:
             return replace(economy, orders=replace(economy.orders, parties=rules))
         case BillOrdered(lines):
             return replace(economy, orders=replace(economy.orders, bill=lines))
+        case CartsSized(small):
+            return sized(economy, small)
         case StoreSplit(store, parts):
             splits = {s: p for s, p in economy.orders.splits.items() if s != store}
             return replace(economy, orders=replace(economy.orders, splits={**splits, store: parts} if parts else splits))
