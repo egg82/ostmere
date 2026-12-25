@@ -2463,7 +2463,7 @@ export interface components {
             /** @description A store's two marks, a need, or beside one of those a season. No other kind is taken. */
             when: components["schemas"]["When"];
             /**
-             * @description As a MixRule's. Of two things one is a store or a need, and the card meets each need among them.
+             * @description As a MixRule's. Of two things one is a store or a need.
              * @default null
              */
             and_when: components["schemas"]["AndWhen"] | null;

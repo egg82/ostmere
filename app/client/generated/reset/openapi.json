@@ -6840,7 +6840,7 @@
               }
             ],
             "default": null,
-            "description": "As a MixRule's. Of two things one is a store or a need, and the card meets each need among them."
+            "description": "As a MixRule's. Of two things one is a store or a need."
           },
           "card": {
             "$ref": "#/components/schemas/Id"

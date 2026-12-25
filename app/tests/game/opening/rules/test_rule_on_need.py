@@ -163,12 +163,12 @@ WET, FULL, EMPTY = SeasonIs("wet"), OnStore(StoreId("dry_wood"), True, AmountMar
 
 @pytest.mark.parametrize(("rule", "taken"), [
     (TapRule(TIRED, NAP, EMPTY), True), (TapRule(EMPTY, NAP, TIRED), True), (TapRule(EMPTY, MEAL, HUNGRY), True),
-    (TapRule(TIRED, MEAL, EMPTY), False), (TapRule(EMPTY, MEAL, TIRED), False), (TapRule(TIRED, MEAL), True), (MixRule(TIRED, DOZING.id, HUNGRY), True),
+    (TapRule(TIRED, MEAL, EMPTY), True), (TapRule(EMPTY, MEAL, TIRED), True), (TapRule(TIRED, MEAL), True), (MixRule(TIRED, DOZING.id, HUNGRY), True),
     (MixRule(TIRED, DOZING.id, TIRED), False), (MixRule(EMPTY, DOZING.id, FULL), False), (MixRule(Otherwise(), DOZING.id, TIRED), False),
     (MixRule(TIRED, DOZING.id, NeedIs(StateId("nothing"))), False), (MixRule(TIRED, DOZING.id, WET), False)],
-    ids=["meets it", "meets the second", "hungry", "not the first", "not the second", "a need alone", "two needs", "a need twice", "a store twice", "beside otherwise",
+    ids=["meets it", "meets the second", "hungry", "meets neither, first", "meets neither, second", "a need alone", "two needs", "a need twice", "a store twice", "beside otherwise",
          "no such need", "no such season"])
-def test_two_things_are_taken_that_differ_and_a_card_meets_the_need_among_them(rule: Rule, taken: bool) -> None:
+def test_two_things_are_taken_that_differ_whatever_the_card_meets(rule: Rule, taken: bool) -> None:
     catalogue = made()
     got = act(save := begun(catalogue), catalogue, 0, SetRules(PLAYER, (rule,)), save.actions)
     assert isinstance(got, Done) if taken else isinstance(got, Refusal) and got.why is Why.BAD_SHAPE

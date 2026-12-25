@@ -56,7 +56,7 @@ class TapRule(Wire):
     when: When
     """A store's two marks, a need, or beside one of those a season. No other kind is taken."""
     and_when: AndWhen | None = None
-    """As a MixRule's. Of two things one is a store or a need, and the card meets each need among them."""
+    """As a MixRule's. Of two things one is a store or a need."""
     card: Id
     name: Words | None = None
     """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
