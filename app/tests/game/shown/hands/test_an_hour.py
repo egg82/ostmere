@@ -35,7 +35,7 @@ def lines_in(save: Save, made: Catalogue) -> list[Card]:
 
 
 def says(card: Card) -> bool:
-    return bool(card.price or card.makes or card.hour and (card.hour.takes or card.hour.makes))
+    return bool(card.price or card.makes or card.hour and (card.hour.price or card.hour.makes))
 
 
 def test_every_line_says_a_round_or_an_hour(made: Catalogue, late: Save, kept: tuple[Save, ...]) -> None:
@@ -86,7 +86,7 @@ def test_the_hour_is_what_the_stores_move_in_an_hour_of_all_the_players_day(made
         done = on(line, share)
         [card] = [c for c in wire_view(view(done, made)).cards if c.card == line]
         assert card.hour
-        said = {**{p.store: -p.need_units for p in card.hour.takes}, **{m.store: m.units for m in card.hour.makes}}
+        said = {**{p.store: -p.need_units for p in card.hour.price}, **{m.store: m.units for m in card.hour.makes}}
         before, after = moved(on(line, 0), line), moved(done, line)
         for store, rate in after.items():
             assert rate - before.get(store, 0) == pytest.approx(said[store] * share / 10_000, abs=7_200), (line, store)   # a rate is whole units a second

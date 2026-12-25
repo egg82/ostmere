@@ -1057,8 +1057,8 @@ export interface components {
          *     one who can work it where the player can't. For a card that works by itself, what it does in an hour.
          */
         Hour: {
-            /** Takes */
-            takes: components["schemas"]["Price"][];
+            /** Price */
+            price: components["schemas"]["Price"][];
             /** Makes */
             makes: components["schemas"]["Amount"][];
         };

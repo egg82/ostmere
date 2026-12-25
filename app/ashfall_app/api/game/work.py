@@ -185,7 +185,7 @@ class Hour(Wire):
     """What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
     one who can work it where the player can't. For a card that works by itself, what it does in an hour."""
 
-    takes: list[Price]
+    price: list[Price]
     makes: list[Amount]
 
 

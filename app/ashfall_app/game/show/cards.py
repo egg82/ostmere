@@ -171,7 +171,7 @@ def _hour(d: Desk, card: Card, state: CardState) -> Hour | None:
     if said is None:
         return None
     takes, makes = said
-    return Hour(tuple((store, _towards(d.at.town, state, store), n) for store, n in takes.items()),
+    return Hour(tuple((store, _towards(d.at.town, state, store), n) for store, n in takes.items() if store in d.stores),
                 tuple((store, n) for store, n in makes.items() if store in d.stores))
 
 

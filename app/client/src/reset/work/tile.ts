@@ -53,7 +53,7 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
-  const hour = card.hour?.takes.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p)) ?? [];
+  const hour = card.hour?.price.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p)) ?? [];
   if (handsOn(view, card)) return [...rows, ...hour];
   // what the job's pile holds all of is said by the opened card alone
   const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => {

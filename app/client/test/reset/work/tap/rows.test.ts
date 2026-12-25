@@ -71,7 +71,7 @@ assert.deepEqual(order(), ["x0", "x1", "x2"]);
 // what it needs, have and need where it is short, and what it gives, with the store's mark when that is full
 const stores = [store("dry wood", 2), store("wattle", 18), store("damp wood", 9)];
 p = await up(at([{ price: [price("damp wood", 7, 9)], gives: ["dry wood", "wattle"], upside: "Warmer nights." }, { price: [price("roots", 3, 0)], upside: "Warmer nights." }], { stores }));
-for (const id of ["x0", "x1"]) assert.equal(row(p, id).querySelector(".card-upside")!.hidden, false, `${id}: beside what it gives, or what is short, the upside stays`);
+assert.deepEqual(["x0", "x1"].map((id) => row(p, id).querySelector(".card-upside")!.hidden), [true, false], "gone from a row that gives to a store, kept beside what is short");
 const facts = (id: string, on: string): string[] => row(p, id).querySelectorAll(on).map((n) => n.textContent);
 assert.deepEqual(facts("x0", ".card-need"), ["damp wood now 9 →  after 2"]);
 assert.deepEqual(facts("x0", ".card-need b"), ["2"]);

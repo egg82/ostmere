@@ -3022,11 +3022,11 @@
         "additionalProperties": false,
         "description": "What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of\none who can work it where the player can't. For a card that works by itself, what it does in an hour.",
         "properties": {
-          "takes": {
+          "price": {
             "items": {
               "$ref": "#/components/schemas/Price"
             },
-            "title": "Takes",
+            "title": "Price",
             "type": "array"
           },
           "makes": {
@@ -3038,7 +3038,7 @@
           }
         },
         "required": [
-          "takes",
+          "price",
           "makes"
         ],
         "title": "Hour",
