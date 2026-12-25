@@ -18,11 +18,11 @@ type Line = tuple[int, Fraction]
 
 
 def lines(town: Town, rule: Rule, when: OnStore) -> Lines:
-    on, until = _of(rule, when, cap(town, when.store), NONE)
+    on, until = moving_lines(rule, when, cap(town, when.store), NONE)
     return on[0], until[0]
 
 
-def _of(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple[Line, Line]:
+def moving_lines(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple[Line, Line]:
     """A rule that taps comes on at its mark, and one with a mix past it. Nothing is past full, so there a mark is reached as the store is full.
     It lets go at `until`, or a whole thing past the mark it comes on at where `until` is nearer than that or on the wrong side:
     any nearer, and it would turn on and off every second. Never under empty or past full."""
@@ -42,8 +42,8 @@ def _of(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple[Line, Li
     return line(at, at_it), line(until, 0)
 
 
-def _kinks(when: OnStore) -> set[int]:
-    """The rooms at which a line of `_of` starts to move another way."""
+def bend_rooms(when: OnStore) -> set[int]:
+    """The rooms at which a line of `moving_lines` starts to move another way."""
     marks = (when.at, when.until)
     amounts = {mark.units + by for mark in marks if isinstance(mark, AmountMark) for by in (-QUANTITY_SCALE, 0, QUANTITY_SCALE)}
     shares = [mark.share_bp for mark in marks if isinstance(mark, ShareMark)]
@@ -69,7 +69,7 @@ def moving_turns(town: Town, table: Table, queued: StoreShare | None) -> Iterabl
         if falls := cellar.cap_falls(town, table, when.store):
             yield from cellar.cap_turns(town, table, when.store)
             now, room = town.economy.time, cap(town, when.store)
-            kinks = [at for kink in _kinks(when) if (at := reaches(falls, now, room - kink)) is not None and at > now]
+            kinks = [at for kink in bend_rooms(when) if (at := reaches(falls, now, room - kink)) is not None and at > now]
             yield from kinks
             for which in (0, 1):
                 yield _crosses(town, table, (rule, when), falls, which, min(kinks, default=None))
@@ -83,9 +83,9 @@ def _crosses(town: Town, table: Table, ruled: tuple[Rule, OnStore], falls: Fract
 
     def past(at: int) -> int:
         """How far the store is over the line, below 0 for under it."""
-        return there + moved(rate, now, at) - _of(rule, when, room - moved(falls, now, at), falls)[which][0] - when.over
+        return there + moved(rate, now, at) - moving_lines(rule, when, room - moved(falls, now, at), falls)[which][0] - when.over
 
-    closing, over = rate - _of(rule, when, room, falls)[which][1], past(now) >= 0
+    closing, over = rate - moving_lines(rule, when, room, falls)[which][1], past(now) >= 0
     way = -1 if over else 1
     if closing * way <= 0:
         return None
