@@ -68,7 +68,7 @@ def few() -> Pages:
     book.add(BookPart.HAPPENED, "said_1", "Day 3", day_number=3)
     book.add(BookPart.DONE, "done_c1", "Paint the mill door")
     book.add(BookPart.NOTES, "notes_2", "Notes", "The second coat goes on when the first is dry.", "Tap a tin to open it.")
-    book.add(BookPart.LONG_WORK, "w1", "The long fence", "Forty boards done. Nobody has counted what's left.", new=True)
+    book.add(BookPart.LONG_WORK, "long_work", "The town's long work", "Forty boards done. Nobody has counted what's left.")
     return book
 
 
@@ -84,8 +84,7 @@ def full() -> Pages:
                gone=["Something you knew about them is gone from this page."] if i == 9 else [])
     for i in range(90):
         book.add(BookPart.HAPPENED, f"said_{i}", f"Day {i + 2}", day_number=i + 2)
-    for i in range(24):
-        book.add(BookPart.LONG_WORK, f"w{i}", f"Board {i + 1}", "One more board.", new=i >= 20)
+    book.add(BookPart.LONG_WORK, "long_work", "The town's long work", "One more board.", LONG, "Nobody has counted the nails.")
     return book
 
 

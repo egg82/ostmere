@@ -31,3 +31,8 @@ KNOWN_OF = "person:"
 
 def person_slot(person: PersonId) -> str:
     return f"{KNOWN_OF}{person}"
+
+
+LONG_WORK = "long_work:"
+"""With a row after it: where the lines play that say how one row of the town's long work stands (SC52)."""
+LONG_WORK_ROWS = ("dead", "paper", "road", "record", "north")

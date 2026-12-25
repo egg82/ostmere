@@ -6,7 +6,7 @@ from typing import Any
 from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not, Op, Value
 from ..effects import Effect
-from ..ids import KNOWN_OF, OPENING, BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
+from ..ids import KNOWN_OF, LONG_WORK, OPENING, BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from ..parts.levels import Level
 from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
                        Tap)
@@ -103,7 +103,7 @@ class Lines:
             when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()))
             if slot in TALK or slot is Slot.RETURN and r["seq"] != HOME_SEQ[HomePart.WAITING]:  # what is waiting is all of the coming home that plays under a hush (EN12)
                 hush = both(*self.src.silence)
-        elif r["in"].startswith(KNOWN_OF):   # known for good, so it doesn't go when its stretch is over
+        elif r["in"].startswith((KNOWN_OF, LONG_WORK)):   # said from when its stretch opens, and it doesn't go when that is over
             when = both(Atom(Fact.OPENED, self.src.stretches[at].id), when)
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
@@ -143,7 +143,7 @@ def by_place(src: Source, lines: list[Line]) -> dict[Slot | str, tuple[Line, ...
     for line in lines:
         found.setdefault(line.where, []).append(line)
     def key(line: Line) -> tuple[Fraction, int, Fraction]:
-        turned = isinstance(line.where, Slot) or line.where.startswith("built:")
+        turned = isinstance(line.where, Slot) or line.where.startswith(("built:", LONG_WORK))
         first = line.seq if line.where is Slot.RETURN or not turned else Fraction(0)
         return first, -src.stretches[line.stretch].order if turned else 0, line.seq
 
