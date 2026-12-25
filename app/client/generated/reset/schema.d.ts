@@ -761,7 +761,7 @@ export interface components {
         };
         /**
          * Credits
-         * @description Whose sounds and music are heard, under CC BY: each once, A to Z. It says nothing of any sound.
+         * @description Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.
          */
         Credits: {
             /** Credits */

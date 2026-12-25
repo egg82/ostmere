@@ -12,8 +12,8 @@ def _is_who(value: object) -> TypeGuard[Mapping[str, str]]:
 
 
 def credits(catalogue: Catalogue) -> tuple[tuple[str, str], ...]:
-    """Each name under CC BY once, A to Z, with its licence. A piece of music is a sound too."""
+    """Each name once, A to Z, with its licence. A piece of music is a sound too."""
     said = (who for s in catalogue.screens if s.kind == "pieces" and s.fields.get("kind") == "sound"
             for who in listed(s.fields.get("by")) if _is_who(who))
-    found = {(who["name"], who["licence"]) for who in said if who["licence"].startswith("CC BY")}
+    found = {(who["name"], who["licence"]) for who in said}
     return tuple(sorted(found, key=lambda pair: (pair[0].casefold(), pair[1])))
