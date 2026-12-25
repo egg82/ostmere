@@ -13,6 +13,8 @@ type Mark = Sheet["marks"][number];
 /** How far from its mark a name is tried, in pixels, nearest first. */
 const GAPS = [2, 16, 36];
 const DOT = 14;
+/** How far a hide's own edge comes in from the drawing's, in the sheet's pixels (tools/scene/charts/hide.py). */
+const EDGE = 38;
 
 /** Where a name of this size may stand by its dot: right, left, below, above, then corner to corner, each pushed back onto the sheet. */
 function beside(dot: Box, w: number, h: number, sheet: { w: number; h: number }): Box[] {
@@ -22,6 +24,12 @@ function beside(dot: Box, w: number, h: number, sheet: { w: number; h: number })
     return ([[right, y], [left, y], [x, below], [x, above], [right, below], [left, below], [right, above], [left, above]] as const)
       .map(([bx, by]) => ({ x: Math.max(0, Math.min(sheet.w - w, bx)), y: Math.max(0, Math.min(sheet.h - h, by)), w, h }));
   });
+}
+
+/** Where the middle of something this long goes, so that all of it is on the sheet and clear of its edge. */
+export function within(middle: number, long: number, room: number, edge: number): number {
+  const half = long / 2 + edge;
+  return half * 2 > room ? room / 2 : Math.max(half, Math.min(room - half, middle));
 }
 
 /** A name that leads nowhere: writing on the sheet, and no button. */
@@ -45,6 +53,7 @@ export class DrawnMap {
   private names = new Map<string, { node: HTMLButtonElement }>();
   private on: string | null = null;
   private marks: Mark[] = [];
+  private words: Sheet["names"] = [];
   private lamps: Sheet["lamps"] = [];
   private size = { width: 1, height: 1 };
   private view: View | null = null;
@@ -104,6 +113,7 @@ export class DrawnMap {
     this.picture.draw(picture, null);   // a sheet on a wall has no time of day
     mapOver(this.lines, sheet);
     this.lamps = sheet.lamps;
+    this.words = sheet.names;
     this.written.replaceChildren(...sheet.names.map((n) => written(n, picture)));
     // the order they are read in: from the top, then from the left
     this.marks = sheet.marks.filter((m) => pageOf(view, { to: "place", id: m.place, words: m.name }) ?? view.roads.some((r) => r.road === m.place))
@@ -147,6 +157,11 @@ export class DrawnMap {
       node.style.left = node.style.top = "0";
     }
     const words = Array.from(this.written.children) as HTMLElement[];   // placed by their middles (css/map.css)
+    this.words.forEach((name, i) => {
+      const node = words[i]!, edge = (w * EDGE) / this.size.width;
+      node.style.left = `${within((w * name.x) / this.size.width, node.offsetWidth, w, edge)}px`;
+      node.style.top = `${within((h * name.y) / this.size.height, node.offsetHeight, h, edge)}px`;
+    });
     const lamps = this.lamps.map((l) => ({ x: (w * (l.x - LAMP)) / this.size.width, y: (h * (l.y - LAMP)) / this.size.height, w: (w * 2 * LAMP) / this.size.width, h: (h * 2 * LAMP) / this.size.height }));
     const taken: Box[] = [...dots.values(), ...lamps, ...words.map((n) => ({ x: n.offsetLeft - n.offsetWidth / 2, y: n.offsetTop - n.offsetHeight / 2, w: n.offsetWidth, h: n.offsetHeight }))];
     for (const m of this.marks) {

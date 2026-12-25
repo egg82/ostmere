@@ -2,6 +2,8 @@
 
     python tools/scene/pieces/files.py OUT/manifest.json [...]   # of several, a later one's piece wins
 
+The map's rows come last, from the sheets themselves (charts/build.py).
+
 A state is one side of somebody (`sitting` is sitting_front.png) or a loop (`smoke` is smoke_1.png to smoke_8.png, and
 smoke_still.png for whoever wants no movement).
 """
@@ -13,6 +15,7 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+from charts import build as charts   # the path is set on the line above
 from pieces import build, poses   # the path is set on the line above
 
 SIDES = ("front", "right", "left", "back")
@@ -48,6 +51,7 @@ def main(manifests: list[str]) -> int:
         return 1
     table = rows({p: list(m["states"]) for p, m in pieces.items()}, {p for p, m in pieces.items() if m["kind"] == "person"},
                  build.todays()["uses"])
+    table += charts.rows()
     (HERE / "files.jsonl").write_text("".join(json.dumps(row) + "\n" for row in table))
     print(f"event=files_written pieces={len(pieces)} rows={len(table)} loops={sum(row['frames'] is not None for row in table)}")
     return 0
