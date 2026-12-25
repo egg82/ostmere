@@ -28,6 +28,8 @@ class Use:
     """What it makes is what other needs don't ask for, and nothing that comes in."""
     carries: tuple[StoreId, StoreId] | None = None
     """What it brings out of a heap, and the heap."""
+    wastes: bool = False
+    """No full store slows it, and what there is no room for is lost."""
 
 
 @dataclass(frozen=True)

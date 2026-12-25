@@ -6,9 +6,10 @@ from fractions import Fraction
 
 from ...design.effects import On
 from ...engine.core.ids import CardId, StoreId
+from ..limits.rooms import running_now
 from ..plan import NIGHTFALL
 from ..shares import NONE, Held, Table, Use, Worker
-from ..stores import Town, acts, amounts, uses
+from ..stores import Town, acts, amounts
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
 """What a table is settled from."""
@@ -45,7 +46,7 @@ def a_day(town: Town, asked: Asked, settle: Callable[[Asked], Table], store: Sto
         if dark is (now >= town.economy.dusk):
             running = asked[0]
         else:
-            running = uses(replace(town, economy=replace(town.economy, dusk=now if dark else now + 1)), workers)
+            running = running_now(replace(town, economy=replace(town.economy, dusk=now if dark else now + 1)), workers)
         table = settle((running, workers, held, room))
         draws += HALF * table.draws(store)
         comes += HALF * sum((line.gets for line in table.lines if line.store == store and line.want > 0), NONE)
