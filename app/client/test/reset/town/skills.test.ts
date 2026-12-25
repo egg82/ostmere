@@ -63,12 +63,15 @@ tab(p, "work").click();
 tab(p, "town").click();
 assert.equal(fill(rowOf(p)), "scaleX(1)");
 
-// at the top there is no bar
-p = await game((v) => { Object.assign(v.skills[0]!, { level_to: null, brings: "No higher", raised_by: [] }); });
+// at the top: the name, the level and the word on one line, with no bar, no cards and nothing about what raises it
+const has = (sel: string): boolean => !rowOf(p).querySelector(sel)!.hidden;
+p = await game(() => undefined);
 tab(p, "town").click();
-assert.equal(rowOf(p).querySelector(".skill-track")!.hidden, true);
-assert.ok(rowOf(p).textContent.includes("No higher"));
-assert.equal(rowOf(p).querySelector(".skill-cards")!.hidden, true);
+assert.deepEqual([rowOf(p).classList.contains("at-top"), has(".skill-track"), has(".skill-cards")], [false, true, true]);
+p = await game((v) => { Object.assign(v.skills[0]!, { level_to: null, brings: "max" }); });
+tab(p, "town").click();
+assert.deepEqual([rowOf(p).classList.contains("at-top"), has(".skill-track"), has(".skill-cards")], [true, false, false]);
+assert.equal(rowOf(p).textContent.replace(/\s+/g, " ").trim(), `${skill.name} level ${skill.level} max`);
 
 // the level a card asks for goes to the row, and back
 ms = 0;

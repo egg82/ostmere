@@ -1023,11 +1023,20 @@
             },
             "title": "New Page Ids",
             "type": "array"
+          },
+          "person_ids": {
+            "description": "Whose pages the Book holds (SC52). A tapped person in a picture links to theirs (SC60).",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Person Ids",
+            "type": "array"
           }
         },
         "required": [
           "revision",
-          "new_page_ids"
+          "new_page_ids",
+          "person_ids"
         ],
         "title": "BookMarks",
         "type": "object"

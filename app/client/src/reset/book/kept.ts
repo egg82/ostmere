@@ -15,8 +15,10 @@ export class Kept {
   /** The part that is up, and the page that is open over it. */
   part: Part | null = null;
   page: string | null = null;
-  /** The tab's mark was tapped before the words came. */
-  wantsFirst = false;
+  /** The page asked for before the words came, and whether a link asked. */
+  wanted: { id: string; linked: boolean } | null = null;
+  /** The page a link led to, whose Back leaves the Book. */
+  linked: string | null = null;
   /** How far down the list was when the page was opened from it. */
   listAt = 0;
   lost = false;
@@ -37,6 +39,12 @@ export class Kept {
   private waiting: Promise<void> | null = null;
 
   constructor(private readonly actions: Actions) {}
+
+  /** Where the player is in it, to be put back. */
+  keep(): () => void {
+    const { part, page, listAt, linked } = this;
+    return () => { Object.assign(this, { part, page, listAt, linked, wanted: null }); };
+  }
 
   /** The pages not yet shown, in the Book's order. */
   unread(view: View): string[] {
@@ -108,9 +116,10 @@ export class Kept {
     return this.book?.chapters.find((c) => c.part === this.part) ?? this.book?.chapters[0] ?? null;
   }
 
-  find(page: string): { chapter: Chapter; page: BookPage } | null {
+  /** By a page's id, or by whose page it is. */
+  find(id: string): { chapter: Chapter; page: BookPage } | null {
     for (const chapter of this.book?.chapters ?? []) {
-      const found = chapter.pages.find((p) => p.page === page);
+      const found = chapter.pages.find((p) => p.page === id || p.person === id);
       if (found) return { chapter, page: found };
     }
     return null;

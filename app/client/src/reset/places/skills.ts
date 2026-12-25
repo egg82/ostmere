@@ -1,4 +1,5 @@
 // Each skill's row on the town's page, under the stores (SC3): its level, the bar to the next, what that brings and what raises it.
+// At its top it is one line: the name, the level and the word for the top.
 import { el, keyed, setText } from "../../ui/dom";
 import { heldAt, listed } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
@@ -38,7 +39,7 @@ class SkillRow {
     this.node.tabIndex = 0;
     this.track.setAttribute("role", "progressbar");
     this.track.append(this.fill);
-    this.node.append(this.name, " ", this.level, this.track, this.brings, " ", this.cards);
+    this.node.append(this.name, " ", this.level, " ", this.track, this.brings, " ", this.cards);
   }
 
   draw(skill: Skill, view: View): void {
@@ -46,7 +47,9 @@ class SkillRow {
     this.node.dataset["skill"] = skill.skill;
     setText(this.name, skill.name);
     setText(this.level, ctx.word("level", { n: String(skill.level) }));
-    this.track.hidden = skill.level_to === null;
+    const top = skill.level_to === null;
+    this.node.classList.toggle("at-top", top);
+    this.track.hidden = top;
     if (skill.level_to !== null) {
       const done = Math.min(1, Math.max(0, (heldAt(skill.now, ctx.now()) - skill.level_from) / (skill.level_to - skill.level_from)));
       this.fill.style.transform = `scaleX(${done})`;
@@ -57,7 +60,7 @@ class SkillRow {
     }
     this.brings.hidden = skill.brings === null;
     setText(this.brings, skill.brings ?? "");
-    const names = skill.raised_by.map((id) => view.cards.find((c) => c.card === id)!.name);
+    const names = top ? [] : skill.raised_by.map((id) => view.cards.find((c) => c.card === id)!.name);
     this.cards.hidden = names.length === 0;
     setText(this.cards, names.length === 0 ? "" : ctx.word("skill_cards", { cards: listed(names) }));
   }

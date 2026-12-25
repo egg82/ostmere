@@ -762,6 +762,12 @@
     "f_p00",
     "f_p01",
     "w1"
+   ],
+   "person_ids": [
+    "p00",
+    "p01",
+    "p02",
+    "p03"
    ]
   },
   "sounds": [],
@@ -872,18 +878,6 @@
    {
     "word": "short_of",
     "text": "Not enough {item}: {n} more needed"
-   },
-   {
-    "word": "change_for_now",
-    "text": "You can change this for now."
-   },
-   {
-    "word": "change_costs",
-    "text": "Changing it costs {cost}"
-   },
-   {
-    "word": "change_free",
-    "text": "Changing it costs nothing"
    },
    {
     "word": "waiting_empty",

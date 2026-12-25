@@ -15,6 +15,8 @@ interface Visit {
   /** What it was opened over: the home screen, the waiting list, or a question by its id. */
   readonly over: string;
   readonly screen: Screen;
+  /** The page itself, without its Back: a trail back to it opens it as it was left. */
+  readonly inner: Screen;
   readonly layer: Layer;
 }
 
@@ -28,8 +30,8 @@ export class Visits {
   }
 
   /** What is open, the first opened first. */
-  get all(): { to: Visited; over: string }[] {
-    return this.stack.map(({ to, over }) => ({ to, over }));
+  get all(): { to: Visited; over: string; inner: Screen }[] {
+    return this.stack.map(({ to, over, inner }) => ({ to, over, inner }));
   }
 
   /** The page on top of this, if one is. */
@@ -38,13 +40,13 @@ export class Visits {
     return last && last.over === over ? last.screen : null;
   }
 
-  open(to: Visited, over: string): void {
+  open(to: Visited, over: string, inner: Screen = this.inner(to)): void {
     const last = this.stack.at(-1);
     const key = `${to.page}/${to.id}`;
     if (last?.key === key && last.over === over) return;
     if (to.page === "place") this.ctx.visited.place = to.id;   // the map's tab has it a tap away (SC1)
     const layer = new Layer(() => { this.drop(layer); this.redraw(); });
-    this.stack.push({ key, to, over, layer, screen: this.page(to, key, layer) });
+    this.stack.push({ key, to, over, layer, inner, screen: this.page(inner, key, layer) });
     layer.set(true);
     this.redraw();
   }
@@ -65,9 +67,8 @@ export class Visits {
     layer.set(false);
   }
 
-  private page(to: Visited, key: string, layer: Layer): Screen {
+  private page(inner: Screen, key: string, layer: Layer): Screen {
     const node = el("main", "visit-page");
-    const inner = this.inner(to);
     const bar = el("div", "foot-bar");
     const back = el("button", "quiet-button");
     back.type = "button";
