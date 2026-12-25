@@ -14,7 +14,7 @@ from ..bill.first_day import held as held_back
 from ..bill.paying import Billed, take
 from ..cardlife.hurts import healed
 from ..changes import held, shift
-from ..feeding import relit
+from ..working.feeding import relit
 from ..hands.claims import owe
 from ..live import LiveFacts
 from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT

@@ -11,10 +11,10 @@ from ..design.evaluate import first
 from ..design.ids import PLAYER, StateId
 from ..design.records import Question
 from ..design.until_change.same import Same
-from ..design.worked_out import counted as is_counted
+from ..design.parts.worked_out import counted as is_counted
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
-from .feeding import FED, gets
+from .working.feeding import FED, gets
 from .hands.bar import is_full
 from .limits import levels
 from .nights.counted import COUNTED

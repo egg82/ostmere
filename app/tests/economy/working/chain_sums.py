@@ -7,7 +7,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import StateId
-from ashfall_app.economy.chain import SETTINGS
+from ashfall_app.economy.working.chain import SETTINGS
 from tests.economy.towns import Told
 
 SHEETS = Path(__file__).parents[4] / "content/reset/sheets"

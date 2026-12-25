@@ -2,16 +2,16 @@
 from collections.abc import Mapping
 from dataclasses import replace
 
-from ..design.conditions import Fact, Value
-from ..design.effects import StoreTarget
-from ..design.ids import StateId
-from ..engine.core.ids import StoreId
-from ..engine.core.units import QUANTITY_SCALE
+from ...design.conditions import Fact, Value
+from ...design.effects import StoreTarget
+from ...design.ids import StateId
+from ...engine.core.ids import StoreId
+from ...engine.core.units import QUANTITY_SCALE
 from .chain import FED, FEEDS, SETTINGS, STANDS, Chain, chain_of, exact, rates_of
-from .changes import shift
-from .limits.floors import spare
-from .state import Economy
-from .stores import Town, acts
+from ..changes import shift
+from ..limits.floors import spare
+from ..state import Economy
+from ..stores import Town, acts
 
 
 def _settings(town: Town) -> dict[StateId, Value]:

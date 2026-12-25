@@ -8,7 +8,7 @@ from ..design.ids import PLAYER, BeatId, PersonId, StateId
 from ..design.records import Beat, Line, Move, OnInstant, OnStage
 from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to, of_the_whole
-from ..design.worked_out import counted
+from ..design.parts.worked_out import counted
 from ..engine.core.ids import CardId, StoreId
 from .dropping import stage_done
 from .lines import fill, versions
