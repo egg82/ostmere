@@ -88,7 +88,7 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
     yield from marks(town)
     yield from ((pause.store, pause.resume_at) for pause in town.economy.pauses)
     yield from ((b.reserve, math.ceil(b.floor * QUANTITY_SCALE) + 1) for b in open_backings(town))
-    yield from ((store, left + floor(town, store)) for (_, store), left in at.wants.items())
+    yield from ((store, left + floor(town, store)) for (_, store), left in (*at.wants.items(), *at.lacks.items()))
     for store, top in at.caps.items():
         hour = an_hour(at, store)
         yield from ((store, line) for line in (1, floor(town, store) + 1, hour, top - hour, top, top + 1))
@@ -99,8 +99,9 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
 
 
 def _moved(at: Instant, was: Economy, economy: Economy) -> Instant:
-    wants = {(card, store): left + _pile(was, card).get(store, 0) - _pile(economy, card).get(store, 0) for (card, store), left in at.wants.items()}
-    return replace(at, town=replace(at.town, economy=economy), wants=wants)
+    wants, lacks = ({(card, store): left + _pile(was, card).get(store, 0) - _pile(economy, card).get(store, 0) for (card, store), left in of.items()}
+                    for of in (at.wants, at.lacks))
+    return replace(at, town=replace(at.town, economy=economy), wants=wants, lacks=lacks)
 
 
 def _pile(economy: Economy, card: CardId) -> Mapping[StoreId, int]:
@@ -135,7 +136,7 @@ def _same_cards(known: Known, was: Economy, now: Economy) -> bool:
         return False
     plan = known.ways[0][1].town.plan
     return all(state is (other := now.cards[card]) or _same_card(plan, card, state, other, was) for card, state in was.cards.items()) and all(
-        _same_want(known, was, now, card, store) for _, at in known.ways for card, store in at.wants) and all(
+        _same_want(known, was, now, card, store) for _, at in known.ways for card, store in {**at.wants, **at.lacks}) and all(
         there == now.cards[card].pile[store] or all((card, store) in at.wants for _, at in known.ways)
         for card, state in was.cards.items() for store, there in state.pile.items())
 
@@ -160,12 +161,13 @@ def _past_count(plan: Plan, ident: CardId, stage: int, economy: Economy) -> bool
 def _same_want(known: Known, was: Economy, now: Economy, card: CardId, store: StoreId) -> bool:
     """What a pile still wants moves as the pile does, so the store is held against each one's own."""
     for before, at in known.ways:
-        if (left := at.wants.get((card, store))) is None:
-            continue
-        whole, least = left + _pile(before, card).get(store, 0), floor(at.town, store)
-        a, b = (whole - _pile(of, card).get(store, 0) for of in (was, now))
-        if a <= 0 or b <= 0 or (amount_in(was, store) >= a + least) != (amount_in(now, store) >= b + least):
-            return False
+        for left in (of.get((card, store)) for of in (at.wants, at.lacks)):
+            if left is None:
+                continue
+            whole, least = left + _pile(before, card).get(store, 0), floor(at.town, store)
+            a, b = (whole - _pile(of, card).get(store, 0) for of in (was, now))
+            if a <= 0 or b <= 0 or (amount_in(was, store) >= a + least) != (amount_in(now, store) >= b + least):
+                return False
     return True
 
 

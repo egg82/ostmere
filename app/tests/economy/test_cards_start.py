@@ -4,6 +4,8 @@ from dataclasses import replace
 from fractions import Fraction
 from typing import Any
 
+import pytest
+
 from ashfall_app.design.cards import ByCrew, ByParty, Card, Outcome, Setting
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget, StoreTarget
@@ -81,6 +83,21 @@ def test_food_and_price_from_one_store_are_paid_together() -> None:
         loop = begun(send(holding(strips=stock), JOB, (A,)), small(*FOOD, cards=(walk,)), way("near"), out=12)
         assert loop.run(1) is None
         assert (state_of(loop.economy, JOB).trip is not None) is goes and there(loop.economy, "strips") == (0 if goes else stock)
+
+
+@pytest.mark.parametrize(("price", "leaves"), ((0, 6), (34, 40)))
+def test_a_party_leaves_the_second_its_food_is_there_however_the_time_is_cut(price: int, leaves: int) -> None:
+    """The second case's price and food are more than the store holds, so some of it has to come by the pile."""
+    walk = replace(WALK, inputs=(Case(ALWAYS, {StoreId("strips"): Fraction(price)}),))
+    made = small(*FOOD, cards=(walk, line("dig", {"strips": HOUR})), stores=("strips",))
+    for stops in ((600,), range(1, 601)):
+        loop = begun(send(holding(), JOB, (A,)), made, way("near"), hands={"dig": 1}, out=12)
+        for stop in stops:
+            loop.run(stop)
+            loop = begun(loop.economy, made, way("near"), hands={"dig": 1}, out=12)
+        loop.now()
+        trip = state_of(loop.economy, JOB).trip
+        assert trip is not None and trip.left_at == leaves
 
 
 def test_a_rate_that_sets_the_food_stands_in_for_the_price() -> None:

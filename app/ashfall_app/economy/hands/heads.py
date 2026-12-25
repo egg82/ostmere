@@ -1,10 +1,12 @@
 """What keeps an entry of the queue from starting now. One that can't is passed over and keeps its place (mixes.controlling)."""
 from collections.abc import Mapping
 
-from ...engine.core.ids import StoreId
+from ...design.cards import ByParty, Card
+from ...engine.core.ids import CardId, StoreId
 from ..cards import WAITS, Wait, asks, goes_now, is_open, state_of
 from ..limits.floors import floor
-from ..stages import under_way
+from ..food import is_food
+from ..stages import between, under_way
 from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town
 from .line_runs import can_begin, has_hands
@@ -27,9 +29,23 @@ def cant_start(town: Town, entry: Queued) -> bool:
 
 def tap_takes(town: Town, entry: QueuedTap) -> Mapping[StoreId, int]:
     """What the stores must still hold for its next stage, less what is in its pile. Nothing for one that is under way."""
-    card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
-    if under_way(state):
-        return {}
+    card = town.plan.catalogue.cards[entry.card]
+    return {} if under_way(state_of(town.economy, card.id)) else _lacks(town, card)
+
+
+def fed_lacks(town: Town) -> dict[tuple[CardId, StoreId], int]:
+    """What a party that has yet to leave still lacks in the stores, food and all. The piles hold the price alone."""
+    out: dict[tuple[CardId, StoreId], int] = {}
+    for ident, effects in town.plan.with_card.items():
+        if ident in town.at_hand and (card := town.plan.catalogue.cards.get(ident)) and isinstance(card.doer, ByParty):
+            state = state_of(town.economy, ident)
+            if state.trip is None and between(state, card) and any(is_food(card, e) for e in effects) and is_open(town, card):
+                out |= {(ident, store): left for store, left in _lacks(town, card).items()}
+    return out
+
+
+def _lacks(town: Town, card: Card) -> dict[StoreId, int]:
+    state = state_of(town.economy, card.id)
     return {store: left for store, n in asks(town, card, goes_now(town, card)).items() if (left := n - state.pile.get(store, 0)) > 0}
 
 
