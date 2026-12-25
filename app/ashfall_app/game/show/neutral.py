@@ -7,7 +7,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E5": ("days of a crew by its people",),
     "E9": ("season.next", "a line's blanks", "home's lost part"),
     "S": ("stores.place", "stores.split", "needs", "orders.chain", "orders.carts", "rim_top", "rim_under"),
-    "S1": ("raids' forecasts",),
     "P9c": ("scene.picture", "faces", "town"),
     "the close": ("end",),
     "a field or words the sheets lack": ("sources that are effects", "a stage's waits", "links", "questions.about",

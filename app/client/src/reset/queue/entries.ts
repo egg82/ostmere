@@ -42,6 +42,12 @@ export function withCard(view: View, card: Wire["Card"], underWay: boolean): Set
   return setQueue([...rows, { kind: "tap", card: card.card, until_stages: Math.max(card.stage - 1 + (underWay ? 1 : 0), ...before) + 1 }]);
 }
 
+/** The same entry before all others: a start that came too late for the hands goes next. */
+export function cardFirst(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
+  const { queue = [] } = withCard(view, card, underWay) ?? {};
+  return queue.length > 0 ? setQueue([...queue.slice(-1), ...queue.slice(0, -1)]) : null;
+}
+
 export function goalWords(ctx: ScreenContext, goal: Goal): string {
   if (goal.kind === "store") return ctx.word("queue_store", { store: goal.name, n: itemsNeeded(goal.level_units) });
   if (goal.kind === "share") return ctx.word("queue_share", { store: goal.name, n: String(goal.share / 100) });

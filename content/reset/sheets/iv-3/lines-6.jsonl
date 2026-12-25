@@ -151,7 +151,7 @@
 {"id": "entry_quiet.11.2", "in": "entry_quiet", "seq": 11, "who": "prudence", "when": "o_reader=left & prudence_is=town", "text": "Then it was a no. Thank you.", "from": "new"}
 {"id": "entry_quiet.11.3", "in": "entry_quiet", "seq": 11, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "journal_iv3_form", "in": "journal", "seq": 9207, "who": "journal", "when": "seen:B40 & o_entry", "text": "Kate read me a form out of the registry. It says I offered. It's my tick.", "from": "new", "silent": true}
-{"id": "journal_iv3_snares", "in": "journal", "seq": 9208, "who": "journal", "when": "seen:snares", "text": "Bridget was out at the snares in the dark. I held the lamp for her.", "from": "new", "silent": true}
+{"id": "journal_iv3_snares", "in": "journal", "seq": 9208, "who": "journal", "when": "seen:snares", "text": "Bridget was out at the snares in the dark. I held the lamp for her.", "from": "new", "silent": true, "mark": "soot"}
 {"id": "journal_iv3_told.6", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_night & seen:entry_quiet & lucy_told & ulric_is=town", "text": "Kate's read it out to everybody. Ulric moved his bowl.", "from": "new"}
 {"id": "journal_iv3_told.7", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_night & seen:entry_quiet & lucy_told", "text": "Kate's read it out to everybody.", "from": "new"}
 {"id": "journal_iv3_told", "in": "journal", "seq": 9209, "who": "journal", "when": "seen:entry_night & ulric_is=town", "text": "Kate's read it out to everybody. Ulric moved his bowl. Lucy's taken my name off the top of the board.", "from": "new"}

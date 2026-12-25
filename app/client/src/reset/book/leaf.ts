@@ -1,6 +1,7 @@
 // One page of the Book: its title, its words with every name that leads somewhere, its sketch if it has one, whose it is
 // and what has gone from it (SC52, SC73).
 import type { Wire } from "../../api/reset";
+import { PageMarks } from "../../marks/layer";
 import { el, tapFeedback } from "../../ui/dom";
 import { changeableOn, decidedRow } from "../questions/changeable";
 import { face } from "../scene/face";
@@ -74,6 +75,18 @@ export interface Leaf {
   draw?(view: View): void;
 }
 
+/** A journal page's words on a paper of their own, with its marks over it (design 84). A mark's place is seeded by the
+ * page's day, which a page that gets another line keeps, unlike the end of its id. */
+function marked(node: HTMLElement, page: BookPage): void {
+  const paper = el("div", "leaf-paper");
+  paper.append(...node.childNodes);
+  const marks = new PageMarks(paper, { words: ".leaf-title, .book-new, .book-line", blocks: ".book-sketch, .book-gone" });
+  paper.append(marks.layer);
+  node.append(paper);
+  const day = page.page.slice(0, page.page.lastIndexOf("_"));
+  marks.show(page.stains.map((kind) => ({ kind, key: `marks|${day}|${kind}` })));
+}
+
 /** The title takes the focus, so a reader starts at the top of the page. */
 export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage, fresh: boolean, kept: Kept): Leaf {
   const node = el("article", part === "journal" ? "book-leaf hand" : "book-leaf");
@@ -93,6 +106,7 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
   }
   const asked = givenOn(view, page);
   if (asked.length > 0) node.append(under(ctx, "asked", "leaf-decided", asked.map((d) => decidedRow(ctx, d))));
+  if (part === "journal") marked(node, page);
   if (page.person === null || page.day_ids.length === 0) return { node };
   const days = theirDays(ctx, kept, { page: page.page, person: page.person, day_ids: page.day_ids });
   node.append(under(ctx, "talked", "leaf-days", [days.node]));

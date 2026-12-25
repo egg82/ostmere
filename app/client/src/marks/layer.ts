@@ -1,27 +1,38 @@
-// The marks layer over a journal page (docs/design/journal.md, "Marks on the page"): it loads the marks' manifest
-// once, when the journal is made (so turning to a page sends nothing, as contract/'s JOURNAL asks), measures the
-// words, headings and drawings the page shows, and draws each mark game/book/pagemarks.ts places. It is redrawn when the page
-// is, when the fonts arrive and when its size changes, since a place depends on where the words lie. A manifest or an
-// image that fails to load draws no marks and is reported once.
-import { placeMarks, type Box, type MarkManifest, type Wanted } from "../../game/book/pagemarks";
-import { reportError } from "../../telemetry";
-import { el } from "../dom";
+// The marks layer over a journal page (docs/design/journal.md, "Marks on the page"): it loads the marks' manifest once,
+// measures what the page shows, and draws each mark place.ts places. It is redrawn when the page is, when the fonts arrive
+// and when its size changes, since a place depends on where the words lie. A manifest or an image that fails to load draws no
+// marks and is reported once.
+import { reportError } from "../telemetry";
+import { el } from "../ui/dom";
+import { placeMarks, type Box, type MarkManifest, type Wanted } from "./place";
 
 const MARKS = "/assets/journal/marks/";
-/** What a mark keeps clear of; the words are measured line by line, so the room beside a short line stays open. */
-const BLOCKS = ".journal-day, .journal-sketch, .journal-note-sketch, .journal-numbers:not([hidden])";
+let asked: Promise<MarkManifest> | null = null;
+let reported = false;
+/** The layers that are in the document are drawn again as the hand's face arrives, which moves every line. */
+const drawn = new WeakMap<Element, () => void>();
+let fonts = false;
+
+/** What a mark keeps clear of. `words` are measured line by line, so the room beside a short line stays open. */
+export interface Kept {
+  words: string;
+  blocks: string;
+}
 
 export class PageMarks {
   readonly layer = el("div", "journal-marks");
   private manifest: MarkManifest | null = null;
-  private reported = false;
   private wanted: readonly Wanted[] = [];
 
   /** `page`: the element whose words, headings and drawings the marks keep clear of. */
-  constructor(private readonly page: HTMLElement) {
+  constructor(private readonly page: HTMLElement, private readonly kept: Kept) {
     this.layer.setAttribute("aria-hidden", "true");
     new ResizeObserver(() => this.draw()).observe(this.layer);
-    document.fonts?.addEventListener("loadingdone", () => this.draw());   // the hand's face arriving moves every line
+    drawn.set(this.layer, () => this.draw());
+    if (!fonts && document.fonts) {
+      fonts = true;
+      document.fonts.addEventListener("loadingdone", () => document.querySelectorAll(".journal-marks").forEach((l) => drawn.get(l)?.()));
+    }
     // a drawing arriving moves the words beside and below it; a mark's own image moves nothing
     page.addEventListener("load", (e) => { if (!this.layer.contains(e.target as Node)) this.draw(); }, true);
     this.load();
@@ -33,10 +44,10 @@ export class PageMarks {
     this.draw();
   }
 
+  /** The manifest is asked for once while the app is open. */
   private load(): void {
-    fetch(`${MARKS}manifest.json`)
-      .then((r) => (r.ok ? r.json() as Promise<MarkManifest> : Promise.reject(new Error(`status ${r.status}`))))
-      .then((m) => { this.manifest = m; this.draw(); })
+    asked ??= fetch(`${MARKS}manifest.json`).then((r) => (r.ok ? r.json() as Promise<MarkManifest> : Promise.reject(new Error(`status ${r.status}`))));
+    asked.then((m) => { this.manifest = m; this.draw(); })
       .catch((e: unknown) => this.report(`journal marks manifest failed to load: ${String(e)}`));
   }
 
@@ -64,12 +75,12 @@ export class PageMarks {
   /** The boxes the marks keep clear of, in the layer's own pixels: each line of words, and every heading and drawing. */
   private blocked(at: DOMRect): Box[] {
     const rects: DOMRect[] = [];
-    for (const words of Array.from(this.page.querySelectorAll(".journal-words"))) {
+    for (const words of Array.from(this.page.querySelectorAll(this.kept.words))) {
       const range = document.createRange();
       range.selectNodeContents(words);
       rects.push(...Array.from(range.getClientRects()));
     }
-    for (const b of Array.from(this.page.querySelectorAll(BLOCKS))) rects.push(b.getBoundingClientRect());
+    for (const b of Array.from(this.page.querySelectorAll(this.kept.blocks))) rects.push(b.getBoundingClientRect());
     return rects.filter((r) => r.width > 0 && r.height > 0)
       .map((r) => ({ x: r.left - at.left, y: r.top - at.top, w: r.width, h: r.height }));
   }
@@ -77,8 +88,8 @@ export class PageMarks {
   private report(message: string): void {
     this.layer.replaceChildren();
     this.manifest = null;
-    if (this.reported) return;
-    this.reported = true;
+    if (reported) return;
+    reported = true;
     reportError("error", message, "journal");
   }
 }

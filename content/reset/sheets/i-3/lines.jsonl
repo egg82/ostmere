@@ -257,7 +257,7 @@
 {"id": "journal.209.2", "in": "journal", "seq": 209, "who": "journal", "when": "seen:B10 & o_gate=no", "text": "Five people came to the gate, and I said no. They're all inside it now.", "from": "new", "silent": true}
 {"id": "journal.209.3", "in": "journal", "seq": 209, "who": "journal", "when": "seen:B10 & o_gate=left", "text": "Five people came to the gate, and I didn't say anything. Lucy did.", "from": "new", "silent": true}
 {"id": "journal.210", "in": "journal", "seq": 210, "who": "journal", "when": "lone_went=wolf_killed & sent:hunt_lone=player", "text": "I went out for one wolf, and I came back with it. It weighed less than an armful of wood.", "from": "new", "silent": true}
-{"id": "journal.211", "in": "journal", "seq": 211, "who": "journal", "when": "lone_went=got_away & sent:hunt_lone=player", "text": "I lay in the ash half the night for one wolf. It heard me anyway.", "from": "new", "silent": true}
+{"id": "journal.211", "in": "journal", "seq": 211, "who": "journal", "when": "lone_went=got_away & sent:hunt_lone=player", "text": "I lay in the ash half the night for one wolf. It heard me anyway.", "from": "new", "silent": true, "mark": "soot"}
 {"id": "goal.201", "in": "goal", "seq": 201, "who": "telling", "when": "seen:B10", "text": "Find somewhere for Thomasina's family to sleep.", "from": "new"}
 {"id": "goal.201.15", "in": "goal", "seq": 201, "who": "telling", "when": "seen:at_gate & o_gate & !seen:B10", "text": "You've given your answer at the gate. Come back before long, and see what came of it.", "from": "new"}
 {"id": "goal.201.2", "in": "goal", "seq": 201, "who": "telling", "when": "seen:at_gate", "text": "There are people at the gate. Tell them if they can come in.", "from": "new"}

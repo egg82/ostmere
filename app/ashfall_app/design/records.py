@@ -11,6 +11,7 @@ from .conditions import ALWAYS, Cases, Condition, Value
 from .effects import Bound, CardTarget, Effect, PersonTarget
 from .ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from .parts.levels import Level
+from .parts.marks import LineMark
 from .parts.tap import Lead, Tap
 
 
@@ -186,6 +187,8 @@ class Line:
     """Of a card's stage or outcome: it plays after the scenes that stage brought, and by itself if none of them plays (EN22)."""
     leads: Lead | None = None
     """Where a goal or a waiting line of the coming home leads (SC2); None: nowhere."""
+    mark: LineMark | None = None
+    """A journal line's alone."""
 
 
 @dataclass(frozen=True)
