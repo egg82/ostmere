@@ -19,7 +19,7 @@
 .queue > .refused { padding: .5rem 1rem; margin: 0; }
 
 /* in the foot's band, as today's When ready */
-.card-queue { position: absolute; z-index: 1; right: 0; bottom: 0; min-height: 44px; padding: 0 .7rem; font-size: var(--t-meta); }
+.card-queue { position: absolute; z-index: 1; right: .8rem; bottom: .15rem; min-height: 44px; padding: 0 .7rem; font-size: var(--t-meta); }
 .card-queue[aria-disabled="true"] { color: var(--ink-dim); background: none; box-shadow: none; cursor: default; }
 .card-said > .refused:empty { display: none; }
 .card-said > .refused { margin: 0; padding: 0 1rem .5rem; }
