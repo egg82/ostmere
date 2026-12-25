@@ -120,7 +120,8 @@ def _map(drawn_map: Record, places: set[str], words: set[str], names: Names) -> 
     ids = [thing["id"] for thing in drawn_map["ground"]]
     yield from (f"two things called {i}" for i in sorted({i for i in ids if ids.count(i) > 1}))
     if "rim" in drawn_map:
-        yield from names.wrong(drawn_map["rim_from"])
+        for key in ("rim_from", "rim_dunes"):
+            yield from names.wrong(drawn_map.get(key, "always"))
     lamps = [{"id": "lamps", **drawn_map["lamps"]}] if "lamps" in drawn_map else []
     for thing in (*drawn_map["marks"], *drawn_map["names"], *drawn_map["ground"], *lamps, *drawn_map.get("rim", [])):
         who = thing.get("id") or thing.get("place") or thing["text"]
