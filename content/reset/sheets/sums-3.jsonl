@@ -14,7 +14,6 @@
 {"stretch": "v-3", "from": "r_piece_cauk over scarp_walk's pays", "source": "rate:v-3/r_piece_cauk / pays:scarp_walk.cauk"}
 {"stretch": "v-3", "from": "r_piece_claim", "source": "rate:v-3/r_piece_claim"}
 {"stretch": "v-3", "from": "r_press_down", "source": "rate:v-3/r_press_down"}
-{"stretch": "v-3", "from": "r_press_mark, without its sign", "source": "abs(rate:v-3/r_press_mark)"}
 {"stretch": "v-3", "from": "r_press_oil, without its sign", "source": "abs(rate:v-3/r_press_oil)"}
 {"stretch": "v-3", "from": "r_stay_go", "source": "rate:v-3/r_stay_go"}
 {"stretch": "v-3", "from": "r_stay_hand, without its sign", "source": "abs(rate:v-3/r_stay_hand)"}
@@ -40,8 +39,6 @@
 {"stretch": "v-4", "from": "r_dinner_food", "source": "abs(rate:v-4/r_dinner_food)", "as": "noun:load"}
 {"stretch": "v-4", "from": "r_dinner_lamps", "source": "abs(rate:v-4/r_dinner_lamps) / 100", "as": "fraction"}
 {"stretch": "v-4", "from": "r_house_down", "source": "rate:v-4/r_house_down"}
-{"stretch": "v-4", "from": "r_house_hurt", "source": "rate:v-4/r_house_hurt"}
-{"stretch": "v-4", "from": "r_house_hurt_guard", "source": "rate:v-4/r_house_hurt_guard"}
 {"stretch": "v-4", "from": "r_house_lives", "source": "rate:v-4/r_house_lives"}
 {"stretch": "v-4", "from": "r_house_loads", "source": "rate:v-4/r_house_loads"}
 {"stretch": "v-4", "from": "r_house_second", "source": "rate:v-4/r_house_second"}
@@ -52,7 +49,6 @@
 {"stretch": "v-4", "from": "r_shell_warm", "source": "rate:v-4/r_shell_warm"}
 {"stretch": "v-4", "from": "r_stray_bench", "source": "rate:v-4/r_stray_bench"}
 {"stretch": "v-4", "from": "r_stray_food", "source": "rate:v-4/r_stray_food"}
-{"stretch": "v-4", "from": "r_stray_oil_beacon", "source": "rate:v-4/r_stray_oil_beacon", "as": "fraction"}
 {"stretch": "v-4", "from": "r_stray_oil_carry", "source": "rate:v-4/r_stray_oil_carry"}
 {"stretch": "v-4", "from": "r_stray_oil_plain", "source": "rate:v-4/r_stray_oil_plain"}
 {"stretch": "v-4", "from": "r_unpick_nights less r_ring_nights, and never less than one", "source": [{"when": "ring_known & !crossings_lost", "source": "max(1, rate:v-4/r_unpick_nights + rate:v-2/r_ring_nights)"}, {"when": "always", "source": "rate:v-4/r_unpick_nights"}]}
@@ -63,15 +59,12 @@
 {"stretch": "v-4", "from": "the days looked in on before the crew digs instead: trip_2's rule", "source": "2"}
 {"stretch": "v-4", "from": "the days looked in on before the crew digs instead: trip_3's rule", "source": "4"}
 {"stretch": "v-4", "from": "the days of William's walk west and back, on the party board", "source": "game:william_walk_days"}
-{"stretch": "v-4", "from": "the odds on the card", "source": "odds:crack_1.whoever_goes_down_comes_home_hurt"}
 {"stretch": "v-4", "from": "the season card's count", "source": "game:season_card_count"}
 {"stretch": "v-4", "from": "who went down the crack", "source": "game:crack_walker"}
-{"stretch": "v-4", "from": "work_hh of the card", "source": "work:book_fund"}
 {"stretch": "v-5", "from": "away", "source": "away"}
 {"stretch": "v-5", "from": "carts that reached the watch in seven days", "source": "game:carts_watch_week"}
 {"stretch": "v-5", "from": "carts the town has", "source": "game:carts_town"}
 {"stretch": "v-5", "from": "causeway_dark", "source": "causeway_dark"}
-{"stretch": "v-5", "from": "cost:o_gut.trade.ruddle", "source": "cost:o_gut.trade.ruddle"}
 {"stretch": "v-5", "from": "days until the five courses are up, with every place fed", "source": "game:days_courses_up"}
 {"stretch": "v-5", "from": "days until william_eve is nine days gone, with the word day or days", "source": "game:days_william_eve_left"}
 {"stretch": "v-5", "from": "half loads among them", "source": "game:half_loads"}
@@ -96,10 +89,8 @@
 {"stretch": "v-5", "from": "r_hold_roll", "source": "rate:v-5/r_hold_roll"}
 {"stretch": "v-5", "from": "r_hold_roll and r_hold_piece together", "source": "rate:v-5/r_hold_roll + rate:v-5/r_hold_piece"}
 {"stretch": "v-5", "from": "r_kate_records", "source": "rate:v-5/r_kate_records"}
-{"stretch": "v-5", "from": "r_new_claim", "source": "rate:v-3/r_new_claim"}
 {"stretch": "v-5", "from": "r_partner", "source": "rate:v-5/r_partner"}
 {"stretch": "v-5", "from": "r_piece_cauk", "source": "rate:v-3/r_piece_cauk"}
-{"stretch": "v-5", "from": "r_piece_claim", "source": "rate:v-3/r_piece_claim"}
 {"stretch": "v-5", "from": "r_signed_day", "source": "rate:v-5/r_signed_day"}
 {"stretch": "v-5", "from": "r_sorrel_fall", "source": "rate:v-5/r_sorrel_fall"}
 {"stretch": "v-5", "from": "r_sorrel_hands", "source": "rate:v-5/r_sorrel_hands"}
@@ -107,8 +98,6 @@
 {"stretch": "v-5", "from": "r_wait_burn", "source": "rate:v-5/r_wait_burn"}
 {"stretch": "v-5", "from": "r_wait_stack", "source": "rate:v-5/r_wait_stack"}
 {"stretch": "v-5", "from": "r_way_open", "source": "rate:v-5/r_way_open"}
-{"stretch": "v-5", "from": "stage:hearth, in whole fifths", "source": "down(stage:hearth / 3)"}
-{"stretch": "v-5", "from": "stages of roll_pages", "source": "stages:roll_pages"}
 {"stretch": "v-5", "from": "the names Lawrence wrote down", "source": "game:names_written"}
 {"stretch": "v-5", "from": "the pale ash in the store", "source": "store:pale_ash"}
 {"stretch": "v-5", "from": "the sum in last_course's inputs", "source": "input:last_course.pale_ash"}
@@ -156,14 +145,8 @@
 {"stretch": "the-close", "from": "trade_least", "source": "game:trade_least"}
 {"stretch": "the-close", "from": "trade_most", "source": "game:trade_most"}
 {"stretch": "after-the-ending", "from": "away", "source": "away"}
-{"stretch": "after-the-ending", "from": "build_floor's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_floor / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_oven's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_oven / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_room's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_room / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_seat's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_seat / 24", "as": "days"}
-{"stretch": "after-the-ending", "from": "build_wash's work_hh for one stage, at 24 hand-hours a day", "source": "work:build_wash / 24", "as": "days"}
 {"stretch": "after-the-ending", "from": "days since the season turned, counting the first as one, as an ordinal", "source": "game:days_season_turned"}
 {"stretch": "after-the-ending", "from": "everything in the stores, with its count", "source": "game:stores_list"}
-{"stretch": "after-the-ending", "from": "find_strings's work_hh for one stage, at 24 hand-hours a day", "source": "work:find_strings / 24", "as": "days"}
 {"stretch": "after-the-ending", "from": "hours_out of walk_glow, in days", "source": "there:walk_glow / 24", "as": "words"}
 {"stretch": "after-the-ending", "from": "hours_out of walk_south, in days", "source": "there:walk_south / 24", "as": "words"}
 {"stretch": "after-the-ending", "from": "hours_out of walk_west, in days", "source": "there:walk_west / 24", "as": "words"}
@@ -219,7 +202,6 @@
 {"stretch": "after-the-ending", "from": "the places standing outside the Rim, as their cards name them", "source": "game:places_outside"}
 {"stretch": "after-the-ending", "from": "the player's own name", "source": "game:player_name"}
 {"stretch": "after-the-ending", "from": "the r_on_ rate of the skill picked", "source": "1"}
-{"stretch": "after-the-ending", "from": "the rate r_bed_oil", "source": "rate:after-the-ending/r_bed_oil", "as": "fraction"}
 {"stretch": "after-the-ending", "from": "the rate r_cart_1, or r_cart_1_high", "source": [{"when": "oliver_high", "source": "rate:after-the-ending/r_cart_1_high"}, {"when": "always", "source": "rate:after-the-ending/r_cart_1"}]}
 {"stretch": "after-the-ending", "from": "the rate r_cart_2, or r_cart_2_high", "source": [{"when": "oliver_high", "source": "rate:after-the-ending/r_cart_2_high"}, {"when": "always", "source": "rate:after-the-ending/r_cart_2"}]}
 {"stretch": "after-the-ending", "from": "the rate r_cart_3, or r_cart_3_high", "source": [{"when": "oliver_high", "source": "rate:after-the-ending/r_cart_3_high"}, {"when": "always", "source": "rate:after-the-ending/r_cart_3"}]}
@@ -238,16 +220,10 @@
 {"stretch": "after-the-ending", "from": "the rate r_rim_need_wool_clear", "source": "rate:after-the-ending/r_rim_need_wool_clear"}
 {"stretch": "after-the-ending", "from": "the rate r_rim_need_wool_still", "source": "rate:after-the-ending/r_rim_need_wool_still"}
 {"stretch": "after-the-ending", "from": "the season now, by its name", "source": "say:season"}
-{"stretch": "after-the-ending", "from": "the stages of bed_far_end", "source": "stages:bed_far_end"}
-{"stretch": "after-the-ending", "from": "the stages of bed_lamp", "source": "stages:bed_lamp"}
-{"stretch": "after-the-ending", "from": "the work_hh of clear_road, at 24 hand-hours a day", "source": "work:clear_road / 24"}
-{"stretch": "after-the-ending", "from": "the work_hh of the wall, at 24 hand-hours a day", "source": "work:wall_post / 24"}
-{"stretch": "after-the-ending", "from": "the work_hh of west_davy, both stages", "source": "work:west_davy * stages:west_davy"}
 {"stretch": "after-the-ending", "from": "whose page it is, the first of the two. Their trade, as 'the cook', where it's the name that has gone", "source": "game:page_first_name"}
 {"stretch": "after-the-ending", "from": "whose page it is, the second of the two. Their trade, as 'the singer', where it's the name that has gone", "source": "game:page_second_name"}
 {"stretch": "after-the-ending", "from": "work and crossing of walk_city as one sum", "source": "out:walk_city / 24"}
 {"stretch": "after-the-ending", "from": "work_hh of lead_hall", "source": "work:lead_hall"}
 {"stretch": "after-the-ending", "from": "work_hh of lead_roof", "source": "work:lead_roof"}
 {"stretch": "after-the-ending", "from": "work_hh of shelf_use", "source": "work:shelf_use"}
-{"stretch": "after-the-ending", "from": "work_hh of teach_on", "source": "work:teach_on"}
 {"stretch": "after-the-ending", "from": "work_hh of worst_lesson", "source": "work:worst_lesson"}
