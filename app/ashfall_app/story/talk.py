@@ -44,14 +44,14 @@ class _Pass:
 
 
 def talk(work: Working, raids: tuple[Raid, ...], began: bool, with_scene: bool) -> Talked:
-    """A visit that `began` has chatter, a nag and, if there were raids, one line for them all. Pages and notes are written whenever the story moves."""
+    """A visit that `began` has chatter, a nag and, if there were raids, one line (`_in_one_line`). Pages and notes are written whenever the story moves."""
     chatter = _say(work, _chatter(work, with_scene)) if began else ()
     nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
     notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
     told = _say(work, _raid_line(work)) if began and raids else ()
     if told:
-        work.change(replace(work.story, raid_waits=RaidSaid(told[0].line, len(raids))))
+        work.change(replace(work.story, raid_waits=RaidSaid(told[0].line, _in_one_line(raids))))
     once = frozenset(x.line for x in (*chatter, *nags, *notes))
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
@@ -137,6 +137,11 @@ def _say(work: Working, lines: list[Line]) -> tuple[Said, ...]:
         if not (line.text and line.where in ONCE_SHOWN):
             work.put(line.sets)
     return spoken
+
+
+def _in_one_line(raids: Sequence[Raid]) -> int:
+    """How many of them it tells, the oldest first: one on the road, or all on the closed gate that came before the next on the road."""
+    return next((n for n, (place, _, _) in enumerate(raids) if place != "town"), len(raids)) or 1
 
 
 def _raid_line(work: Working) -> list[Line]:

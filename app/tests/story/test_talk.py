@@ -176,6 +176,13 @@ def test_en68_one_line_of_the_latest_stretch_that_holds_tells_every_raid() -> No
     assert said(look(with_states(save, late=True), made, 2)) == []
 
 
+@pytest.mark.parametrize(("places", "told"), [(("food", "wood"), 1), (("town", "town", "food"), 2), (("town", "town"), 2), (("food", "town"), 1)])
+def test_a_line_tells_one_raid_on_the_road_or_all_that_came_to_the_gate_before_it(places: tuple[str, ...], told: int) -> None:
+    made = catalogue(lines=(line("any", Slot.RAID),))
+    waits = look(raided(new(made), *places), made, 2).save.story.raid_waits
+    assert waits is not None and waits.raids == told
+
+
 def test_the_raid_lines_of_the_latest_stretch_that_holds_take_turns() -> None:
     lines = (line("old", Slot.RAID), line("new.1", Slot.RAID, 2, at=TWO_ID), line("new.2", Slot.RAID, 3, when=flag("late"), at=TWO_ID),
              line("new.3", Slot.RAID, 4, at=TWO_ID))

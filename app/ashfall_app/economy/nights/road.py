@@ -13,7 +13,7 @@ from ..limits.raiders import LARDER, LINE, counts_raids, is_guard, is_most, is_w
 from ..shares import NONE
 from ..state import Economy
 from ..stores import Town, acts
-from .raids import A_RAID, ROAD, in_reach
+from .raids import A_RAID, ROAD, in_reach, without
 
 TENTH_DAY = 9
 """Dawns from the day a season turned to its tenth day, the first of the periods that guards and raids are paid for."""
@@ -87,8 +87,18 @@ def _raided(town: Town) -> Economy:
     leg, raids = _where(town), town.economy.raids
     if leg is None:
         return town.economy
+    lost = _takes(town, leg)
     spent = raids.spent_guards | {leg.guard} if leg.guard and _guarded(town, leg) else raids.spent_guards
-    return replace(town.economy, raids=replace(raids, spent_guards=spent, untold=(*raids.untold, (leg.place, None, 0)), last=town.economy.time))
+    untold = (*raids.untold, (leg.place, leg.store if lost else None, lost))
+    economy = without(town, {leg.store: lost}) if lost else town.economy
+    return replace(economy, raids=replace(raids, spent_guards=spent, untold=untold, last=economy.time))
+
+
+def _takes(town: Town, leg: Leg) -> int:
+    """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
+    if _guarded(town, leg) or leg.within == LARDER and not _set_to(town, is_most, leg):
+        return 0
+    return min(int(_set_to(town, is_most, None)), _there(town, leg)) * QUANTITY_SCALE
 
 
 def _where(town: Town) -> Leg | None:
