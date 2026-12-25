@@ -96,7 +96,7 @@ def _opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool)
     if lacking is None or others - {Wait.PILE}:
         return None
     if not others:
-        return ready.get(lacking.card) if lacking.card else None
+        return _done_at(d, lacking.card, ready)
     pile = state_of(town.economy, card.id).pile
     times = [_there(d, store, n - pile.get(store, 0)) for store, n in asks(town, card, None).items() if n - pile.get(store, 0) > spare(town, store)]
     known = [t for t in times if t is not None]
@@ -107,9 +107,8 @@ def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int |
     """When the card that has the hands lets them go: a line's run as its bar is full."""
     if card is None:
         return None
-    if (now := bar_now(d.at.town.economy)) and now.card == card:
-        return full_at(d.at.town, d.at.table.each)
-    return ready.get(card)
+    end = full_at(d.at.town, d.at.table.each)
+    return ready.get(card) if end is None else end
 
 
 def _there(d: Desk, store: StoreId, takes: int) -> int | None:
