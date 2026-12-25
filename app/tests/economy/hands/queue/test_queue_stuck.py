@@ -14,8 +14,8 @@ from ashfall_app.economy.state import CardState, Day, Queued, QueuedMix, QueuedR
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
-from tests.economy.hands.test_hands_queue import DEAR, ONCE, REST, run
-from tests.economy.hands.test_queue_runs import LINES
+from tests.economy.hands.queue.test_hands_queue import DEAR, ONCE, REST, run
+from tests.economy.hands.queue.test_queue_runs import LINES
 from tests.economy.levels.test_levels import leveled
 from tests.economy.small import HOUR, OPEN, Played, rate, small, there, through
 from tests.economy.towns import units

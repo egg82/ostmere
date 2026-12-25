@@ -8,7 +8,7 @@ from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.state import AmountMark, MixRule, OnStore, QueuedRun
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import mix, on
-from tests.economy.hands.test_queue_runs import FED, MADE, ONE, POTS, lined
+from tests.economy.hands.queue.test_queue_runs import FED, MADE, ONE, POTS, lined
 from tests.economy.small import HOUR, Played, there, through
 from tests.economy.towns import units
 

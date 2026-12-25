@@ -4,8 +4,8 @@ import pytest
 
 from ashfall_app.economy.state import AmountMark, MixRule, OnStore, Otherwise, Queued, QueuedTap, Rule
 from ashfall_app.engine.core.ids import CardId, MixId
-from tests.economy.hands.test_hands_queue import cutting, run
-from tests.economy.hands.test_queue_passed_over import ROOTS, WOOD, has, lined
+from tests.economy.hands.queue.test_hands_queue import cutting, run
+from tests.economy.hands.queue.test_queue_passed_over import ROOTS, WOOD, has, lined
 from tests.economy.small import HOUR, through
 from tests.economy.towns import units
 
