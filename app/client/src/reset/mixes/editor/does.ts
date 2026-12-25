@@ -84,9 +84,9 @@ const fullMark = (ctx: ScreenContext): Node => el("span", "tile-mark full", ctx.
 /** A store while the edit's answer is out: each figure as it was, and a gap for what it will be. */
 function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | null, short: boolean): Line {
   const was = sides.was === null ? null : side(ctx, store, sides.was);
-  const waste = card === null ? null : wasteIn(sides, sides.was, card);
+  const waste = card === null || short ? null : wasteIn(sides, sides.was, card);
   if (waste && waste.store === store.store) {
-    const wasted = short ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, itemsRate(waste.wasted * HOUR), NOT_YET)).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
+    const wasted = around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, itemsRate(waste.wasted * HOUR), NOT_YET)).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
     return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
   }
   const until = was?.until;
@@ -95,7 +95,7 @@ function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | n
     : until.word === "" ? [] : [change(ctx, ctx.word(until.word), NOT_YET)];
   return {
     left: [said.length > 0 ? `${store.name}, ` : store.name, ...said],
-    right: [change(ctx, was && rateWriter(store, was.rate)(was.rate), NOT_YET), ` ${ctx.word("heading/an_hour")}`],
+    right: short && until?.word === "full" ? [] : [change(ctx, was && rateWriter(store, was.rate)(was.rate), NOT_YET), ` ${ctx.word("heading/an_hour")}`],
     name: store.name, under: said,
   };
 }

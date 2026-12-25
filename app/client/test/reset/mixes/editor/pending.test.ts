@@ -2,10 +2,11 @@
 // last edit fills it in. A job's store, its goal, and a falling store that no row makes.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../../src/api/reset";
-import { page, payload, wait } from "../../page";
+import { changed, page, payload, wait } from "../../page";
 import { nudge, one, press, rows } from "./helpers";
 
-const { view } = payload<Wire["Shown"]>("mixes/small");
+const shown = payload<Wire["Shown"]>("mixes/small");
+const { view } = shown;
 const given = payload<Wire["Preview"]>("mixes/small_after");
 const goal = view.cards.find((c) => c.card === "c01")!;
 /** An answer in which s00 and s02 go at these rates and the goal lands in this many hours. */
@@ -17,6 +18,8 @@ const answer = (s00: number, s02: number, hours: number): Wire["Preview"] => ({
 const asSaved = answer(1250, -50, 9);
 const asked: ((got: Wire["Preview"]) => void)[] = [];
 const p = await page(["mixes/small", "mixes/small_after"], (server) => {
+  // the job with a closed row fills a full store
+  server.open = () => Promise.resolve(changed(shown, (v) => ({ ...v, days: v.days.map((d) => ({ ...d, full: [{ store: "s04", name: "marbles", one: "marble", card: "c04", wasted: 900 }] })) })));
   server.preview = (request) => (request.trying.some((a) => a.kind === "save_mix") ? new Promise((done) => { asked.push(done); }) : Promise.resolve(asSaved));
 });
 press(one(p, ".th-edit"));
@@ -32,6 +35,8 @@ const answered = async (got: Wire["Preview"], which = asked.length - 1): Promise
 nudge(p, 0, "less");
 await wait();
 const out = reads();
+const closed = (): string => rows(p)[2]!.querySelector(".mt-tap > small")!.textContent;
+assert.ok(closed().endsWith("after \u2026"), `a full store on a closed row: ${closed()}`);
 assert.ok(out[0]!.endsWith("after \u2026 an hour"), out[0]);
 assert.ok(out[1]!.endsWith("after \u2026 an hour"), out[1]);
 await answered(answer(1100, -80, 7));
