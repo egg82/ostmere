@@ -13,9 +13,9 @@ export function partOpen(view: View, part: Part): boolean {
   return part === "mix" && (view.mixes.length > 0 || view.orders.length > 0);
 }
 
-/** Whether Town's page has more on it than its title (SC3): its picture where the page is one column, and on a wide page, which has that
- * beside it, somebody other than the player. Once the player has opened it, it stays. */
-export const townOpen = (view: View): boolean => view.opened === null || view.people.length > 0 || view.screens.some((s) => s.screen === "town" && !s.new) || (!wide() && view.picture !== null);
+/** Whether Town's page, as the window is now, has more on it than its title (SC3): somebody other than the player, who isn't among the
+ * people. One column has its picture there too, and keeps the tab the player has opened; a wide page has the picture beside it. */
+export const townOpen = (view: View): boolean => view.opened === null || view.people.length > 0 || (!wide() && (view.picture !== null || view.screens.some((s) => s.screen === "town" && !s.new)));
 
 /** Hours, places and carts have an amount and no rate. What is left of them stands on what asks for it, and they are no store. */
 export const realStores = (view: View): Store[] => view.stores.filter((s) => s.rated);
