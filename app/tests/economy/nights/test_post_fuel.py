@@ -75,14 +75,54 @@ def test_between_the_hold_and_the_news_one_night_burns(made: Catalogue) -> None:
 def test_each_order_feeds_the_post_the_day_after(made: Catalogue, way: str, left: list[int]) -> None:
     """The last night without carts would be short, and waits."""
     facts = {**NEWS, **state(fuel_way=way)}
-    held = days(made, new(made, charcoal=900), HELD)[-1]
+    held = days(made, new(made, charcoal=900, peat=900), HELD)[-1]
     out = days(made, held, *[facts] * 4)
     assert fuel(out) == left and said(made, held, facts) == (3, way == "none")
+    assert there(out[-1], "charcoal") == {"one": 516, "two": 132, "peat": 900, "none": 900}[way]
     assert [said(made, e, facts)[0] for e in out] == [min(4, n // 160) for n in left]
 
 
+@pytest.mark.parametrize(("way", "has", "left", "sent"), [("one", 900, 804, 96), ("one", 40, 0, 40), ("two", 900, 708, 192),
+                                                          ("two", 100, 0, 100)])
+def test_a_cart_is_filled_out_of_the_towns_charcoal_as_it_leaves(made: Catalogue, way: str, has: int, left: int, sent: int) -> None:
+    facts = {**NEWS, **state(fuel_way=way)}
+    held = days(made, new(made, charcoal=has), HELD)[-1]
+    gone = apply(held, made, facts_of(made, facts), (Firing(), Firing())).economy
+    assert there(gone, "charcoal") == left and [load.amount for load in gone.loads] == [units(sent)]
+
+
+@pytest.mark.parametrize(("has", "left", "brings"), [(900, 804, 58), (96, 0, 58), (40, 0, 24), (0, 0, 0)])
+def test_a_cart_of_peat_costs_the_town_the_peat_it_carries(made: Catalogue, has: int, left: int, brings: int) -> None:
+    facts = {**NEWS, **state(fuel_way="peat")}
+    held = days(made, new(made, peat=has), HELD)[-1]
+    gone = apply(held, made, facts_of(made, facts), (Firing(),)).economy
+    assert there(gone, "peat") == left and sum(load.amount for load in gone.loads) == units(brings)
+
+
+def test_the_towns_peat_goes_with_the_cart_and_not_by_the_hour(made: Catalogue) -> None:
+    held = days(made, new(made, peat=900), HELD)[-1]
+    known = facts_of(made, {**NEWS, **state(fuel_way="peat")})
+    gone = apply(held, made, known, (Firing(),)).economy
+    assert there(run(gone, made, known, gone.time + DAY // 2, 1).economy, "peat") == 804
+
+
+def test_a_robbed_cart_is_lost_to_the_town_and_the_raid_takes_nothing_more(made: Catalogue) -> None:
+    held = days(made, new(made, charcoal=900), HELD)[-1]
+    one = day(made, held, NEWS, robbed=True)
+    assert there(one, "charcoal") == 804 and there(one, "post_fuel") == 352
+
+
+@pytest.mark.parametrize(("way", "has", "dry"), [("one", {"charcoal": 900}, False), ("one", {"charcoal": 100}, True),
+                                                 ("peat", {"peat": 900}, False),
+                                                 ("peat", {"peat": 96}, True), ("two", {"charcoal": 192}, False)])
+def test_no_cart_is_looked_for_that_the_town_cant_fill(made: Catalogue, way: str, has: Mapping[str, int], dry: bool) -> None:
+    facts = {**NEWS, **state(fuel_way=way)}
+    held = days(made, new(made, **has), HELD)[-1]
+    assert said(made, held, facts) == (3, dry)
+
+
 def test_a_cart_on_the_road_gets_there_though_the_order_is_stopped(made: Catalogue) -> None:
-    held = days(made, new(made), HELD)[-1]
+    held = days(made, new(made, charcoal=96), HELD)[-1]
     left = apply(held, made, facts_of(made, NEWS), (Firing(),)).economy
     stopped = {**NEWS, **state(fuel_way="none")}
     assert fuel(days(made, left, *[stopped] * 3)) == [448, 288, 128] and said(made, left, stopped) == (3, True)
@@ -92,7 +132,7 @@ def test_a_cart_that_was_taken_never_comes(made: Catalogue) -> None:
     held = days(made, new(made, charcoal=900), HELD)[-1]
     one = day(made, held, NEWS, robbed=True)
     two = day(made, one, NEWS, robbed=True)
-    assert fuel([one, two]) == [352, 192] and there(two, "charcoal") == 900
+    assert fuel([one, two]) == [352, 192] and there(two, "charcoal") == 708
     assert [said(made, e, NEWS) for e in (one, two)] == [(2, False), (1, True)]
 
 

@@ -30,6 +30,8 @@ FOOD = frozenset(StoreId(s) for s in ("meals", "roots", "meat", "smoked_strips")
 """What people live on."""
 NIGHTFALL = 12 * 3_600
 """Seconds from a dawn to the dusk after it, and from that to the next dawn (format.md, "Rates")."""
+CART_PEAT = EffectId("iii-5/r_cart_peat_home")
+"""What a cart of peat takes of the town's, as it leaves (655) and not by the hour. No field of its says so."""
 AMOUNTS = {On.STORE, On.NEED, On.YIELD}
 """The kinds that put something in a store or take it out."""
 CAPS = {Per.STANDING, Per.ONCE}
@@ -50,7 +52,7 @@ class Plan:
     @cached_property
     def even(self) -> tuple[Effect, ...]:
         """Amounts that run by the hour, day or week."""
-        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1 and e not in self.at_post)
+        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1 and e not in self.at_post and e.id != CART_PEAT)
 
     @cached_property
     def nightly(self) -> tuple[Effect, ...]:

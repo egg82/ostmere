@@ -8,13 +8,16 @@ from ...design.effects import Do, On, Per
 from ...design.ids import EffectId, PlaceId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..changes import shift
 from ..limits.floors import spare
-from ..plan import NIGHTFALL, POST_FUEL, town_stores
+from ..plan import CART_PEAT, NIGHTFALL, POST_FUEL, town_stores
 from ..shares import NONE
 from ..state import Economy, Load
 from ..stores import Town, acts, amount_in, amounts, cap, put
 
 POST, CHARCOAL = PlaceId("post"), StoreId("charcoal")
+PEAT_WORTH = EffectId("iii-1/r_peat_iron")
+"""The share of charcoal's good that peat has, which a cart short of peat is counted by."""
 EATEN_THERE = frozenset({EffectId("iii-5/r_post_clamp_cold"), EffectId("iii-6/r_relit_clamp")})
 """What the cold clamp makes, which the fire has before anything of the store and which is never kept. No field of theirs says so."""
 FIRST_NIGHT, NIGHTS, A_NIGHT, WENT_OUT, CART = "post:first", "post:nights", "post:night", "post:out", "post:cart"
@@ -32,9 +35,12 @@ def sent_fuel(town: Town) -> Economy:
         return economy
     if FIRST_NIGHT not in economy.tallies:
         economy = _first(town)
-    load = _cart(town)
-    if not load or economy.tallies.get(CART) == economy.dusk:
+    if economy.tallies.get(CART) == economy.dusk:
         return economy
+    filled, load = _loaded(replace(town, economy=economy))
+    if not load:
+        return economy
+    economy = filled
     cart = Load(POST, POST_FUEL, load, economy.time, economy.dusk + NIGHTFALL)
     return replace(economy, loads=(*economy.loads, cart), tallies={**economy.tallies, CART: economy.dusk})
 
@@ -95,11 +101,15 @@ def post_dry(town: Town) -> bool:
     if WENT_OUT in economy.tallies:
         return True
     there, need, most = amount_in(economy, POST_FUEL), _night(town), cap(town, POST_FUEL)
-    comes = sum(load.amount for load in economy.loads if load.place == POST) + (_cart(town) if economy.tallies.get(CART) != economy.dusk else 0)
+    comes, later = sum(load.amount for load in economy.loads if load.place == POST), town
+    if economy.tallies.get(CART) != economy.dusk:
+        later, more = _after(later)
+        comes += more
     for _ in range(MOST - economy.tallies.get(NIGHTS, 0)):
         if there < need:
             return True
-        there, comes = min(there - need + comes, most), _cart(town)
+        there = min(there - need + comes, most)
+        later, comes = _after(later)
     return False
 
 
@@ -119,10 +129,34 @@ def _night(town: Town) -> int:
     return int(max(NONE, fire - _sum(town, dict.fromkeys(EATEN_THERE, True))) * QUANTITY_SCALE)
 
 
-def _cart(town: Town) -> int:
-    """What the order sends out in a day. Two of the rates name the town's charcoal as what the cart is filled `from`. Nothing is taken
-    there for them until design has said that it is."""
-    return int(_sum(town, {rate.id: rate.per is Per.DAY and rate.id not in EATEN_THERE for rate in town.plan.at_post}) * QUANTITY_SCALE)
+def _loaded(town: Town) -> tuple[Economy, int]:
+    """The day's cart as the order stands: the town's economy once it is filled, and what it brings the post, in engine units (655). It
+    carries what is there of what it is filled with, if that is less than its load."""
+    economy, load = town.economy, 0
+    for rate in town.plan.at_post:
+        if rate.per is Per.DAY and rate.id not in EATEN_THERE and acts(town, rate):
+            size = int(_sum(town, {rate.id: True}) * QUANTITY_SCALE)
+            if rate.out_of:
+                size = min(size, spare(replace(town, economy=economy), rate.out_of))
+                economy = shift(replace(town, economy=economy), rate.out_of, -size)
+            load += size
+    peat = town.plan.catalogue.effects.get(CART_PEAT)
+    if peat and acts(town, peat):
+        for store, n in amounts(town, peat):
+            want = int(-n * QUANTITY_SCALE)
+            took = min(want, spare(replace(town, economy=economy), store))
+            economy = shift(replace(town, economy=economy), store, -took)
+            if took < want:
+                worth = town.plan.catalogue.effects[PEAT_WORTH].amount
+                assert isinstance(worth, Fraction)
+                load = round(Fraction(took, QUANTITY_SCALE) * worth) * QUANTITY_SCALE
+    return economy, load
+
+
+def _after(town: Town) -> tuple[Town, int]:
+    """For looking ahead: no load is counted that what the town has now can't fill."""
+    economy, load = _loaded(town)
+    return replace(town, economy=economy), load
 
 
 def _sum(town: Town, of: Mapping[EffectId, bool]) -> Fraction:
