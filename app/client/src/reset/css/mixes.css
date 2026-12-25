@@ -48,6 +48,7 @@
 .mt.plain { grid-template-columns: minmax(0, 1fr) auto; background: none; }
 .mt small > span { white-space: nowrap; }
 .mt .tile-mark { margin-left: 0.35em; white-space: nowrap; }
+.mt.finished .tile-mark { white-space: normal; }   /* a sentence, not a word */
 .mt-goal { display: flex; justify-content: space-between; padding: 0.3rem 0.5rem 0.4rem 0.9rem; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .mt-goal b { color: var(--ink-hi); }
 .mt-goal { flex-wrap: wrap; align-items: center; column-gap: 0.5rem; }
