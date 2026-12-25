@@ -1,7 +1,7 @@
-// What stands on a card's tile, in today's classes and nesting (src/ui/cards/cardrow.ts, css/cards.css): how many times, what it asks
-// for, and the time. Nothing here is a control.
+// What stands on a card's row: its stages, what it asks for, what it gives, and the time. Nothing here is a control.
 import { el } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { lasts } from "../head/rates";
 import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
@@ -42,7 +42,7 @@ function changed(ctx: ScreenContext, change: Change): HTMLElement {
 export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Change>): (Node | string)[] {
   const text = card.stages.length > 1
     ? ctx.word("amount", { n: String(card.stages.filter((s) => s.done).length), cap: String(card.stages.length) })
-    : card.times ? String(card.times) : "";
+    : "";
   return [text, ...(changes.has("new_stage") ? [changed(ctx, "new_stage")] : [])];
 }
 
@@ -51,14 +51,14 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
-  for (const f of fullOf(view, card.card)) rows.push(el("span", "card-need full", ctx.word("store_full", { item: f.name })));
   if (runOf(view, card)) return rows;
   const price = card.price.map((p) => {
-    const row = el("span", "card-need", ctx.word("wait/store", { store: p.name, n: itemsNeeded(p.need_units) }));
-    if (shortBy(p) > 0) {
-      row.classList.add("short");
-      if (p.have_units !== null) row.append(...haveOf(ctx, itemsHeld(p.have_units)));
-    }
+    const short = shortBy(p) > 0, need = itemsNeeded(p.need_units);
+    const n = short && p.have_units !== null ? ctx.word("amount", { n: itemsHeld(p.have_units), cap: need }) : need;
+    const [pre = "", post = ""] = ctx.word("wait/store", { store: p.name, n: MARK }).split(MARK);
+    const row = el("span", "card-need");
+    row.append(pre, el("b", "need-have", n), post);
+    row.classList.toggle("short", short);
     return row;
   });
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
@@ -83,11 +83,24 @@ function stepOf(ctx: ScreenContext, card: Card, words: string): HTMLElement {
   return row;
 }
 
-/** " · have 4", with the number set apart wherever the word has it. */
+/** Stands for the number in a word, to set it apart wherever the word has it. */
+const MARK = "\u0001";
+
+/** " · have 4". */
 function haveOf(ctx: ScreenContext, have: string): (Node | string)[] {
-  const MARK = "\u0001";
   const [pre = "", post = ""] = ctx.word("wait/have", { have: MARK }).split(MARK);
   return [pre, el("b", "need-have", have), post];
+}
+
+/** The stores it makes, of those the player has, as the mix editor finds them (`made_by`); each that is full says so, as does one
+ *  whose overflow wastes its work. */
+export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement[] {
+  const wasting = new Set(fullOf(view, card.card).map((f) => f.store));
+  const made = view.stores.filter((s) => s.made_by.includes(card.card) || wasting.has(s.store));
+  return made.flatMap((s, i) => {
+    const name = el("span", "card-give", i === 0 ? `\u2192 ${s.name}` : s.name);
+    return wasting.has(s.store) || lasts(ctx, s)?.shape === "full" ? [name, el("span", "card-full", ctx.word("full"))] : [name];
+  });
 }
 
 /** What is left while it is under way, else how long it takes. */

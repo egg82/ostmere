@@ -53,7 +53,7 @@ const card = (id: string): FakeEl => all(p, ".work-card").find((c) => c.querySel
 const way = (id: string): FakeEl | null => { const b = card(id).querySelector(".card-queue"); return b && !b.hidden ? b : null; };
 const empty = as((v) => ({ ...v, queued: [], queued_on: null }));
 await (async () => { p = await page(["largest_mix"]); })();
-assert.equal(way("c01")!.textContent, "in Next");
+assert.equal(way("c01")!.textContent, "Next 1");
 assert.equal(way("c00"), null);
 await empty(p);
 assert.equal(one(p, ".queue").hidden, true);

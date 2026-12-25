@@ -16,32 +16,71 @@
 .group-title { margin: 0; padding: .75rem 1rem .4rem; font: 400 var(--t-story)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-hi); }
 .group-n { font: 400 var(--t-meta)/1.2 "Alegreya Sans", system-ui, sans-serif; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 .price, .stage-list, .on-it { list-style: none; margin: 0; padding: 0; }
-/* The tile is today's (../../css/cards.css). Ours are the mark at its corner, in the room its head keeps clear, and the lines under it. */
-.card-list { list-style: none; margin: 0; padding: 0 1rem; }
+/* A card is a row (SC23), the same on a phone and on a wide page. Only what a press starts stands up from the page: raised, the row is
+   one button; filled, it is being done; flat, it can't start, and "When ready" is all there is to press. */
+.card-list { display: block; margin: 0; padding: 0 .5rem; list-style: none; container-type: inline-size; }
 .card-list:empty { display: none; }
-.work-card { flex-wrap: wrap; }
-.work-card > .card-tap { flex: 1 1 100%; font: inherit; color: inherit; }
-.card-more { position: absolute; z-index: 1; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: var(--ink-dim); background: transparent; }
+.work-card { --edge: color-mix(in srgb, var(--ink-dim) 42%, transparent); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; align-items: stretch; margin-bottom: 4px; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.work-card > .card-tap { grid-area: 1 / 1 / 2 / 3; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 .6rem; box-sizing: border-box; min-width: 0; min-height: 49px; padding: .3rem .7rem; overflow: hidden; border: 0; border-radius: 2px; background: none; color: inherit; font: inherit; text-align: left; cursor: default; }
+.work-card:has(> .card-queue:not([hidden])) > .card-tap { grid-column: 1; }
+.card-tap > .card-head { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; padding: 0; }
+.card-title { overflow-wrap: anywhere; }
+.card-count { margin-left: .4rem; }
+.card-tap > .card-facts { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; font-size: var(--t-meta); overflow-wrap: anywhere; }
+.card-facts > :is(.card-result, .card-upside) { display: block; }
+.card-needs, .card-gives { display: inline; }
+.card-need, .card-give, .card-full { display: inline-block; margin-right: .7em; color: var(--ink); }
+.card-give:has(+ .card-full) { margin-right: .35em; }
+.card-need b { font-weight: 700; color: var(--ink-hi); }
+.card-full::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
+.card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; min-height: 0; justify-content: flex-end; color: var(--ink-hi); white-space: nowrap; }
+.card-tap > .card-track { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
+.card-more { grid-area: 1 / 3; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: var(--ink-dim); background: transparent; }
 .card-more::before { content: "\22EF"; }
-.card-more:hover { color: var(--ink-hi); }
-.card-more:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.card-said, .card-why { flex: 1 1 100%; min-width: 0; }
-.card-why { padding: 0 1rem .5rem; }
+.card-said, .card-why, .card-place { grid-column: 1 / -1; min-width: 0; }
+.card-why { padding: 0 .7rem .5rem; }
 .card-why > p { margin: 0; }
 .card-why > p + p { margin-top: .4rem; }
+/* raised */
+.work-card.ready > .card-tap, .work-card > .card-queue { background: var(--press); box-shadow: var(--drop), inset 0 0 0 1px var(--edge); cursor: pointer; }
+.work-card.ready > .card-tap:active, .work-card.ready.pressed > .card-tap { transform: translateY(2px); box-shadow: inset 0 0 0 1px var(--edge); }
+/* being done: the ground is dark on both sides of the fill's soft end, so the words over it never lose their contrast */
+.work-card.running > .card-tap { background: var(--track); }
+.work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
+.work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.work-card.running .card-foot:empty::before { display: none; }
+/* can't start: flat, and its time leads the second line */
+.work-card:is(.unready, .busy) > .card-tap { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 0 .7em; }
+.work-card:is(.unready, .busy) .card-head { flex: 0 0 100%; }
+.work-card:is(.unready, .busy) .card-title { color: var(--ink); font-weight: 400; }
+.work-card:is(.unready, .busy) :is(.card-facts, .card-needs, .card-gives) { display: contents; }
+.work-card:is(.unready, .busy) :is(.card-need, .card-give, .card-full, .card-upside, .card-result) { order: 2; margin-right: 0; font-size: var(--t-meta); }
+.work-card:is(.unready, .busy) .card-give:has(+ .card-full) { margin-right: -.35em; }
+.work-card:is(.unready, .busy) .card-foot { order: 1; color: var(--ink); }
+.work-card:is(.unready, .busy) .card-foot:empty { display: none; }
+.work-card > .card-tap [hidden] { display: none; }
+.work-card > .card-queue { grid-area: 1 / 2; position: static; align-self: center; box-sizing: border-box; min-width: 5.6rem; min-height: 44px; margin: 0; padding: 0 .6rem; font-size: var(--t-meta); }
+.work-card > .card-queue[aria-pressed="true"] { background: none; box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink-hi); }
+.work-card > .card-queue[hidden] { display: none; }
+.work-card :is(.card-tap, .card-more, .card-queue):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+@media (hover: hover) {
+  .work-card.ready > .card-tap:hover, .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
+  .card-more:hover { color: var(--ink-hi); }
+}
+/* large text: too few letters to a line for the time beside them */
+@container (max-width: 17em) {
+  .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
+  .work-card > .card-tap > .card-foot { grid-area: auto / 1; justify-content: flex-start; }
+}
 /* greyed as a card that waits, but for its reason, which is what it is there for */
 .work-card.goal .card-title { color: var(--ink-dim); }
-.work-card.goal > .card-tap { min-height: 0; cursor: default; }
 .work-card.goal :is(.card-track, .card-foot) { display: none; }   /* it has no time to show */
 .work-card.goal > .card-why { color: var(--ink-hi); }
-.card-place { flex: 1 1 100%; padding: 0 .8rem 0 .9rem; font-size: var(--t-meta); color: var(--ink-dim); }
+.work-card > .card-place { padding: 0 .7rem; font-size: var(--t-meta); color: var(--ink-dim); }
 :is(.card-place, .sheet-at):empty { display: none; }
-/* a box of its own and no reach past it: talk.css's would take taps from the tile above and the button below */
+/* a box of its own and no reach past it: talk.css's would take taps from the row above */
 :is(.card-place, .sheet-at) > .way { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 :is(.card-place, .sheet-at) > .way::after { content: none; }
-/* a named place and "When ready" share the row under the tile, so neither lies on the other */
-.work-card > .card-place:not(:empty):has(~ .card-queue:not([hidden])) { flex: 1 1 0; min-width: 0; }
-.card-place:not(:empty) ~ .card-queue { position: static; margin: 0 .8rem .15rem 0; }
 .part-new::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .35em; vertical-align: middle; background: var(--ink-hi); }
 /* after a name: no break before it, which an inline-block would allow (the content is a word joiner) */
 .card-title > .part-new::before { content: "\2060"; display: inline; width: auto; height: auto; margin: 0; padding-left: calc(6px + .35em); background: linear-gradient(var(--ink-hi), var(--ink-hi)) right center / 6px 6px no-repeat; }
@@ -50,9 +89,11 @@
 html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen still itself */
 .work-card.over { opacity: .55; }   /* over, and standing until no finger is near */
 
-.card-fill { display: block; height: 100%; background: var(--ember); transform-origin: 0 0; animation: card-fill var(--left) linear both; }
-@keyframes card-fill { from { transform: scaleX(var(--from)); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .card-fill { animation: none; transform: scaleX(var(--done)); } }
+/* the fill: a tint that fades over its last stretch, with a sharp bar under it for the exact place */
+.card-tap .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); animation: card-fill var(--left) linear both; }
+.card-tap .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
+@keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .card-tap .card-fill { animation: none; } }
 /* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end
    of the third with a mark. A block of its own would stop the clamp. */
 .strip { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; margin: .9rem 1rem .5rem; }
@@ -127,30 +168,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
   .card-start > button { width: auto; min-width: 9rem; }
 }
 
-/* A phone held upright: a card is a row as wide as the screen (SC23), the tile's own nodes set side by side. */
 :is(.sheet-upside, .sheet-tally) { margin: 0 0 .6rem; }
+/* a phone held upright has no room for a place's name in its row: the sheet has it */
 @media (max-width: 63.99rem) and (orientation: portrait) {
-  .card-list { display: block; padding: 0; container-type: inline-size; }
-  .work-card { align-items: center; min-height: 0; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
-  .work-card.unready { box-shadow: none; }
-  .work-card > .card-tap { order: -2; flex: 1 1 calc(100% - 44px); display: grid; grid-template-columns: minmax(0, 1fr) fit-content(40%); align-content: center; gap: 0 .6rem; position: relative; min-height: 3.25rem; padding: .25rem .25rem .3rem .9rem; line-height: 1.3; }
-  .card-tap > .card-head { grid-column: 1; padding: 0; }
-  .card-tap > :is(.card-upside, .card-needs) { grid-column: 1; display: block; position: relative; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .card-tap > [hidden], .card-tap > .card-needs:not(:has(.short, .full)), .card-needs > .card-need:not(.short, .full), .card-tap:has(.card-need:is(.short, .full)) > .card-upside:not(.idle) { display: none; }
-  .card-needs > .card-need { margin-right: .7em; }
-  .card-tap > .card-result { grid-column: 1; }
-  .card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-content: flex-end; min-height: 0; text-align: right; }
-  .card-tap > .card-track { position: absolute; left: 0; right: -44px; bottom: 0; }
-  .work-card > .card-more { order: -1; flex: 0 0 44px; align-self: stretch; position: static; height: auto; }
-  /* the rings stay inside the screen's edges */
-  .work-card.glow::after { inset: 0; }
-  .work-card > .card-tap:focus-visible { outline-offset: -2px; }
-  .work-card > .card-place { display: none; }   /* its sheet has it */
-  .sheet-actions > .card-queue { position: static; }
-}
-/* large text: too few letters to a line to cut any off, so the row grows */
-@container (max-width: 17em) {
-  .card-tap > :is(.card-upside, .card-needs) { white-space: normal; overflow-wrap: anywhere; }
-  .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
-  .work-card > .card-tap > .card-foot { grid-area: auto / 1; justify-content: flex-start; text-align: left; }
+  .work-card > .card-place { display: none; }
 }
