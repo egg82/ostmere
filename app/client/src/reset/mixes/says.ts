@@ -1,7 +1,6 @@
 // What the row of the player's day says, apart from how it is drawn, so that each width can draw it its own way. A tap on the
 // row opens `owner`'s day. What a card's own tile shows is not said again.
 import type { ScreenContext, View } from "../shell/screen";
-import { fullOf } from "../work/facts";
 import type { Drafts } from "./drafts";
 import { dayLines, idleIn, nameOf } from "./facts";
 import { PERCENT, refOf } from "./shares";
@@ -21,17 +20,6 @@ export interface DaySays {
   /** How much of the day nothing in the mix can take. */
   idle: string;
   stopped: string;
-  /** The first full store, in the mix's order, that somebody in the running mix still works for: its item. */
-  full: string;
-}
-
-function wasting(view: View, parts: View["mixes"][number]["parts"], seen: readonly string[]): string | undefined {
-  for (const p of parts) {
-    const inside = p.kind === "card" || seen.includes(p.mix) ? [] : view.mixes.find((m) => m.mix === p.mix)?.parts ?? [];
-    const found = p.kind === "card" ? fullOf(view, p.card)[0]?.name : wasting(view, inside, [...seen, p.mix]);
-    if (p.share > 0 && found) return found;
-  }
-  return undefined;
 }
 
 export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays | null {
@@ -53,6 +41,5 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
     over: dayLines(ctx, view.bar).words.find((w) => w.over)?.text ?? "",
     idle: idle.some ? `${ctx.word("idle")} ${Math.round(idle.idle / PERCENT)}%` : "",
     stopped: running?.retired ? ctx.word("retired_mix", { card: running.retired.name }) : "",
-    full: day.running === null ? "" : wasting(view, running?.parts ?? [], []) ?? "",
   };
 }

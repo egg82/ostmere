@@ -8,7 +8,7 @@
 }
 /* a phone's editor has the whole screen (SC37): what stands over and under the page is away while it is open */
 @media (max-width: 1023px) and (orientation: portrait) {
-  .game:has(.mix-page) :is(.goal-bar, .coming-line, .felt, .camp-bar, .strip, .low-line, .head-tiles, .head-panel, .tabs, .foot, .hands-row, .trail-bar) { display: none; }
+  .game:has(.mix-page) :is(.goal-bar, .coming-line, .felt, .camp-bar, .strip, .low-line, .head-tiles, .head-panel, .tabs, .foot, .th-foot, .trail-bar) { display: none; }
   .game .mix-page { height: 100dvh; margin-bottom: 0; padding-top: env(safe-area-inset-top); padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
 }
 .mix-page > * { flex: none; }
@@ -147,41 +147,29 @@ button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; bac
 .mix-page > .refused:not(:empty) { margin: 0; }
 .mix-body > .plan { padding: 4px 0; }
 
-/* "Rules" stands in the mix's row, on one line with "Edit" */
-.mix-entry { display: flex; border-bottom: 1px solid var(--rule); }
-.mix-entry[hidden] { display: none; }
-.mix-entry > .to-day { flex: 1; min-width: 0; border-bottom: 0; }
-.mix-entry > .quiet-button { flex: none; align-self: flex-end; margin: 0 .75rem .6rem -.5rem; padding: 0 .8rem; font-size: var(--t-meta); }
-/* today's hands row (css/panel.css, ".hands"), as one button: what is raised in it is drawn, not pressed by itself */
-.to-day { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; min-height: 4.6rem; padding: .7rem 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: none; }
-.to-day:hover { background: var(--raise); }
-.to-day:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.to-day .hands-label { font-size: var(--t-meta); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
-.to-day .hands-body { display: block; min-width: 0; }
-.to-day .hands-offer, .to-day .offer-names { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
-.to-day .hands-offer { gap: .6rem; }
-.to-day .offer-name { padding: .15rem .5rem; border-left: 4px solid var(--hue); background: var(--raise); }
-.to-day .offer-name, .to-day .hands-mix-name { color: var(--ink-hi); overflow-wrap: anywhere; }
-.to-day .offer-both, .to-day .hands-edit { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 .9rem; border-radius: 2px; box-shadow: var(--drop); }
-.to-day .offer-both { font-weight: 500; color: var(--on-ember); background: var(--ember); }
-/* both hang the same way from the foot of the mix's bar, however the words beside them wrap */
-.to-day:has(.hands-edit) { position: relative; align-content: start; }
-.to-day .hands-edit { position: absolute; top: var(--edit-top); right: 0; background: var(--raise); }
-.to-day .hands-meta { min-height: 2.4rem; padding-right: 4.5rem; }
-.mix-entry { --edit-top: calc(.7rem + 10px + .3rem + 4px); }
-.mix-entry:has(.hands-edit) > .to-rules { align-self: flex-start; height: 2.4rem; min-height: 2.4rem; margin: var(--edit-top) .75rem 0 .5rem; }
-.to-day .twice-strip { display: flex; height: 10px; }
-.to-day .hands-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: calc(.3rem + 4px); font-size: var(--t-meta); }
-.to-day .hands-mix-name { font-weight: 500; }
-.to-day .hands-draft { color: var(--ink-dim); }
-.to-day .hands-more { display: block; font-size: var(--t-meta); }
-.to-day .hands-offer .hands-more:not(:empty) { width: 100%; }
-.to-day.waits .twice-strip { opacity: .4; }
-.to-day.greyed .twice-strip { filter: saturate(.15) brightness(.6); }
+/* the wide head of the work column (mixes/entry.ts): the split, the mix's name, which is the list of mixes, and Edit */
+.th-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: .8rem 1rem; background: var(--raise); border-bottom: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.2; }
+.th-head[hidden], .th-head [hidden] { display: none; }
+.th-split, .th-parts, .th-says, .th-head > .refused, .th-head > .first { grid-column: 1 / -1; }
+.th-split { display: flex; gap: 1px; height: 6px; background: var(--track); }
+.th-split > span { background: var(--hue); }
+.th-split > .empty { opacity: .35; }
+.th-head.waits .th-split { opacity: .4; }
+.th-head.greyed .th-split { filter: saturate(.15) brightness(.6); }
+.th-parts { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin: 0 0 .3rem; padding: 0; list-style: none; font-size: var(--t-meta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.th-parts > li::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--hue); }
+.th-parts b { font-weight: 500; color: var(--ink-hi); }
+.th-head .quiet-button { min-height: 44px; padding: 0 .8rem; background: var(--press); font-size: var(--t-body); }
+.th-head .th-mix { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.th-head > .first { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; }
+.th-head > .first > .offer-both { font-weight: 500; }
+.hands-draft { color: var(--ink-dim); }
+.th-says { display: flex; flex-wrap: wrap; gap: 0 .75rem; margin: 0; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+.th-head > .refused:empty { display: none; }
+.th-head > .refused { margin: 0; }
 
 @media (min-width: 1024px) {
-  .panel-lead .mix-entry { margin: 0 -1.2rem; }
-  .panel-lead .to-day { padding: .7rem 1.2rem; }
+  .panel-lead .th-head { margin: 0 -1.2rem; padding: .8rem 1.2rem; }
 }
 
 @media (min-width: 48rem) {

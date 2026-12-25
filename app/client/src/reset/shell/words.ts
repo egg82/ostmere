@@ -27,7 +27,7 @@ export const WORDS = [
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
   "rules", "rule_under", "rule_over", "rule_season", "rule_need", "rule_else", "rule_passed", "rule_on", "delete_rule", "heading/rule_when", "heading/rule_until",
   "new_rule", "rules_how", "rules_full", "heading/rule_run", "rule_reaches", "rule_falls",
-  "edit", "hands", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
+  "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
   "level", "skill_cards",
   "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_cancel", "feedback_thanks", "feedback_later",

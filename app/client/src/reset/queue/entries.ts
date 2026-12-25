@@ -26,12 +26,10 @@ export const setQueue = (rows: readonly Entry[], tapped = false): SetQueue => ({
 
 export const without = (rows: readonly Row[], at: number): SetQueue => setQueue(rows.filter((_, i) => i !== at).map(entryOf));
 
-/** Null: there is nothing on that side to move past. */
-export function moved(rows: readonly Row[], at: number, step: -1 | 1): SetQueue | null {
-  const next = rows.map(entryOf), other = next[at + step], mine = next[at];
-  if (!other || !mine) return null;
-  next[at + step] = mine;
-  next[at] = other;
+/** The entry at `from` taken out and put back at `to`. */
+export function placed(rows: readonly Row[], from: number, to: number): SetQueue {
+  const next = rows.map(entryOf);
+  next.splice(to, 0, ...next.splice(from, 1));
   return setQueue(next);
 }
 

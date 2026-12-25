@@ -1,4 +1,4 @@
-// "+ Plan" under "Next": a mix picked, then what it could be ended by and when each lands, as the server foretells it run
+// "Next mix" at the foot of "Next": a mix picked, then what it could be ended by and when each lands, as the server foretells it run
 // from now; the goal picked puts it at the queue's end. It is there in the opening only, from the second mix on, and needs no queue to
 // be up.
 import type { Wire } from "../../api/reset";
@@ -9,6 +9,9 @@ import type { ScreenContext, View } from "../shell/screen";
 import { Forecast } from "../mixes/forecast";
 import { Doing } from "../work/doing";
 import { entryOf, goalWords, setQueue, untilOf } from "./entries";
+
+/** Whether a mix could be added to the queue: in the opening, from the second mix on. */
+export const canPlan = (view: View): boolean => view.opened !== null && view.mixes.filter((m) => m.retired === null).length > 1;
 
 type Landing = Wire["Preview"]["goals"][number];
 const MARKS = { 2500: "mark_quarter", 5000: "mark_half", 7500: "mark_three_quarters", 10000: "full" } as const;
@@ -47,7 +50,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
   function redraw(): void {
     if (!view) return;
     const mixes = view.mixes.filter((m) => m.retired === null);
-    node.hidden = view.opened === null || mixes.length < 2;
+    node.hidden = !canPlan(view);
     if (node.hidden) {
       step = null;
       drawn = "";
@@ -62,7 +65,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
     if (what === drawn) return;
     drawn = what;
     if (step === null) {
-      body.replaceChildren(button("quiet-button plan-open", `+ ${ctx.word("queue_plan")}`, () => { go({ mix: "" }); }));
+      body.replaceChildren(button("quiet-button plan-open", ctx.word("queue_plan"), () => { go({ mix: "" }); }));
       return;
     }
     const head = el("div", "plan-head");
