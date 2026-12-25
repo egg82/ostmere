@@ -45,4 +45,17 @@ for (const row of rows(needy).slice(0, 2)) {
 
 // why a rule on a store isn't on: behind an earlier one that runs, or what the store holds, in the unit of its first mark
 const behind = await rulesPage(withRules([OLD, TAP, { ...TAP, when: onStore("s01", true, share(90), share(10), RED) }], { rule_on: 0, holding: [0, 1] }));
-assert.deepEqual(rows(behind).slice(0, 3).map((r) => atRest(r)[4]), ["on now", "rule 1 first", "now 21%"]);
+assert.deepEqual(rows(behind).slice(0, 3).map((r) => atRest(r)[4]), ["on now", "rule 1 first", "now 20%"]);
+
+// a share is rounded down, as the amount is: only a full store reads as full
+const nearly = await rulesPage((v) => withRules([{ ...TAP, when: onStore("s01", false, share(25), share(75), RED) }])(withCaps({ s01: 41.2 })(v)));
+assert.equal(atRest(rows(nearly)[0]!)[4], "now 99%");
+
+// the mix for otherwise is not on while a job of the player's has the hands, or the queue's mix the day
+for (const day of [{ job: "c01" }, { running: "m2" }]) {
+  const busy = await rulesPage(withRules([OLD], { active: "m1", running: "m1", ...day }));
+  assert.ok(!rows(busy).at(-1)!.classList.contains("on"));
+  assert.equal(atRest(rows(busy).at(-1)!)[4], "");
+}
+const free = await rulesPage(withRules([OLD], { active: "m1", running: "m1" }));
+assert.equal(atRest(rows(free).at(-1)!)[4], "on now");

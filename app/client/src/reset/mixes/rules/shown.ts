@@ -26,7 +26,7 @@ function reason(ctx: ScreenContext, { view, day }: Shown, rule: Draft, n: number
   const held = heldIn(ctx, view, when.store);
   if (held === null) return named;
   const cap = capOf(view, when.store);
-  const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${percent(Math.round((held / cap) * 100) * 100)}%` : itemsHeld(held) });
+  const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsHeld(held) });
   return named ? `${named} ${now}` : now;
 }
 
@@ -53,14 +53,16 @@ function heldIn(ctx: ScreenContext, view: View, store: string): number | null {
 export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }: Entry, open: number | null, set: (slot: Slot) => boolean): RuleShown {
   const { view, day } = seen, { when, and_when } = rule;
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
+  // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
+  const rest = day.rule_on === null && day.job === null && day.running === day.active;
   return {
     rule, number, marks: (on: StoreRule) => ruleMarks(ctx, on),
     thing: when ? thingOf(ctx, view, when) : { name: "", store: null },
     also: and_when ? thingOf(ctx, view, and_when) : null,
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: id === DRAFT ? "" : id === FALLBACK ? (day.rule_on === null ? ctx.word("rule_on") : "") : reason(ctx, seen, rule, n),
-    on: id === FALLBACK ? day.rule_on === null : n >= 0 && day.rule_on === n,
+    why: id === DRAFT ? "" : id === FALLBACK ? (rest ? ctx.word("rule_on") : "") : reason(ctx, seen, rule, n),
+    on: id === FALLBACK ? rest : n >= 0 && day.rule_on === n,
     passed: day.passed.includes(n),
     open: open === id,
     draft: id === DRAFT,

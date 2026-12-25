@@ -10,8 +10,8 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
 from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
-from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, NeedIs, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule
+from ..stages import finished, under_way
+from ..state import CardShare, CardState, Day, Economy, MixShare, NeedIs, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule
 from ..stores import Town, amount_in
 from .days import only, waits_of
 from .line_runs import can_begin
@@ -44,7 +44,7 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
         elif rule_holds(town, day, n):
-            if not retired_in(town, rule.mix):
+            if not retired_in(town, rule.mix) and any(_to_do(town, card) for card in shares_of(town, rule.mix)):
                 return Runs(rule.mix, tuple(passed), by=n)
             passed.append(n)
     head = queued_mix(town.economy) if who == PLAYER else None
@@ -83,6 +83,12 @@ def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
     """The cards in it that are gone for good, and nothing stands in for. They are all that keeps a rule's mix from running: one that only
     waits for its store still runs."""
     return tuple(card for card in shares_of(town, mix) if retired(town, card))
+
+
+def _to_do(town: Town, card: CardId) -> bool:
+    """One that only waits for its store still counts."""
+    job = town.plan.catalogue.cards[card]
+    return town.facts.holds(job.when) and not finished(town.economy.cards.get(card, CardState()), job)
 
 
 def retired(town: Town, card: CardId) -> bool:
