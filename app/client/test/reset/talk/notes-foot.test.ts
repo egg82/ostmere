@@ -1,0 +1,56 @@
+// A note about nothing on the page stands on a wide page at the foot of the strip's room, where that holds it whole, and a caption goes above
+// it (SC53, SC64).
+import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
+import { RAIL, UPRIGHT } from "../../../src/ui/layout";
+import { captions } from "../../../src/reset/sound/caption";
+import type { FakeEl } from "../../fake-dom";
+import { noteBox, page, payload, pressed, set, upNote, type Page } from "../page";
+
+type Shown = Wire["Shown"];
+const quiet = payload<Shown>("quiet");
+const loose: Wire["Note"] = { line: "a", text: "About nothing here.", beside: { to: "part", id: "mix" }, links: [], leads: null };
+let clock = 0;
+
+async function open(shape: string): Promise<Page> {
+  const view = { ...structuredClone(quiet.view), notes: [loose], questions: [], days: [], top_line: { line: "x1", voice: "telling" as const, person: null, name: null, face: null, text: "A line.", links: [], leads: null, struck: false, tap: null } };
+  return page(["quiet"], (s) => {
+    s.open = () => Promise.resolve({ ...structuredClone(quiet), view });
+    Object.assign(window, { matchMedia: (q: string) => ({ matches: q === shape, addEventListener: () => undefined }) });
+  }, () => (clock += 10_000));
+}
+/** The strip from 500 to 790, its last line ending at `said`, and the loose note's own place high in the panel. */
+async function laid(shape: string, said: number): Promise<Page> {
+  const p = await open(shape);
+  Object.assign(document.documentElement, { clientWidth: 1280 });
+  Object.assign(window, { innerHeight: 800 });
+  if (shape === RAIL) set(p, ".game > .panel", 800, 0, 480, 800);
+  set(p, ".home-notes", 850, 100, 300, 0);
+  set(p, ".strip", 200, 500, 500, 290);
+  set(p, ".strip > .lines", 228, 509, 444, 270);
+  set(p, ".strip > .lines > *", 228, said - 20, 444, 20);
+  await pressed();
+  assert.equal(upNote(), "a");
+  return p;
+}
+const at = (): number[] => [parseFloat(noteBox().style["left"]!), parseFloat(noteBox().style["top"]!)];
+
+await laid(RAIL, 600);
+assert.deepEqual(at(), [228, 790 - 8 - 60], "at the foot of the strip's room");
+
+await laid(RAIL, 740);
+assert.equal(at()[1], 110, "no room under the last line: where it stood before");
+
+await laid(UPRIGHT, 600);
+assert.equal(at()[1], 110, "one column is as it was");
+
+// a caption goes above it
+await laid(RAIL, 600);
+noteBox().rect = { left: 228, top: 600, width: 320, height: 60, right: 548, bottom: 660 };   // with room under it for the caption
+Object.assign(document.documentElement, { clientHeight: 790 });
+Object.assign(globalThis, { addEventListener: () => undefined });
+const c = captions();
+document.body.append(c.node);
+(c.node as unknown as FakeEl).rect = { left: 300, top: 0, width: 300, height: 30, right: 600, bottom: 30 };
+c.show("a stick breaks");
+assert.ok(parseFloat(c.node.style["top"]!) + 30 <= 600, `the caption lies on the note: ${c.node.style["top"]}`);
