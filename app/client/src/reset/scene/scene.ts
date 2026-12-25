@@ -141,9 +141,9 @@ class SceneScreen implements Screen {
   }
 
   private close(): void {
-    this.saying.moved((this.play?.moved ?? []).map((a) => {
+    this.saying.moved((this.play?.moved ?? []).flatMap((a) => {
       const n = (a.units < 0 ? itemsNeeded : itemsHeld)(a.units);
-      return { out: a.units < 0, text: this.ctx.word(a.units < 0 ? "spent" : "gained", { n, item: nameFor(a, n) }) };
+      return n === "0" ? [] : [{ out: a.units < 0, text: this.ctx.word(a.units < 0 ? "spent" : "gained", { n, item: nameFor(a, n) }) }];
     }));
     this.buttons();
   }
