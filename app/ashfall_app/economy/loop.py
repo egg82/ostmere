@@ -15,7 +15,7 @@ from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
-from .cardlife.rounds import GO_ON, Back, Over as Over, unnoticed
+from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cards import finish, held_up, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -160,22 +160,12 @@ class Loop:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
         for the story to look. Without, nobody is listening. `seen` is shown every instant on the way."""
         self.now()
-        begun, back = self.settled.hit, None
-        for _ in range(GO_ON):
-            done = self._to_a_finish(to, watched, seen)
-            if done is None:
-                return self._gone_back(back) if back else None
-            if seen is not None or not unnoticed(self.over, begun, self.live.stands, self.economy, self.plan.catalogue, done):
-                return done
-            back = Back(self.economy, done, self.earlier, dict(self.live.counts), self.stood, self.left, self.bar)
+        begun = self.settled.hit
+        while (done := self._to_a_finish(to, watched, seen)) is not None and seen is None and len(self.earlier) < GO_ON:
+            if not unnoticed(self.over, begun, self.live.stands, self.economy, self.plan.catalogue, done):
+                break
             self.earlier = (*self.earlier, done)
-        return self._gone_back(back) if back else None
-
-    def _gone_back(self, back: Back) -> Finished:
-        self.economy, self.earlier, self.stood, self.left, self.bar = back.economy, back.earlier, back.stood, back.left, back.bar
-        self.live.count(back.counts)
-        self.sets, self.afresh, self.turned = (), (), False
-        return back.finished
+        return done
 
     def _to_a_finish(self, to: int, watched: frozenset[StateId] | None, seen: Callable[[Instant], None] | None) -> Finished | None:
         before = {state: self.live.counts[state] for state in (watched or frozenset()) & self.live.counts.keys()}

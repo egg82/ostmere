@@ -108,7 +108,7 @@ class Step:
     piled: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """The part of `moved` that went into those piles. Never below 0, and absent for none."""
     earlier: tuple[Finished, ...] = ()
-    """From `run`: finishes before `finished` that are nothing to the story but a count. The economy has them already, and the story needn't."""
+    """From `run`: finishes before `finished`, or before it stopped for another reason, that are nothing to the story but a count. The economy has them already, and the story needn't."""
     over: Over | None = None
     """From `run`: `finished` and its bar, for the next `run` if the story made nothing of it."""
 

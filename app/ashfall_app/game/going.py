@@ -14,7 +14,7 @@ from ..economy.state import Finished
 from ..economy.steps import Dawn, Step, Stop, Watched
 from ..economy.went import went
 from ..story import steps
-from ..story.state import Finish
+from ..story.state import Finish, Story
 from ..story.watching import watched
 from . import blanks, calendar
 from .calendar import next_dawn, since
@@ -41,9 +41,9 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
     while True:
         due = next_dawn(save.calendar)
         step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, watched_in(save, catalogue), over)
-        was, save = save, kept(replace(save, economy=step.economy), catalogue, step, seam)
+        was, save = save, kept(replace(save, economy=step.economy, story=_counted(save.story, step)), catalogue, step, seam)
         over = _unnoticed(was, step, save)
-        finished += [*step.earlier, step.finished] if step.finished else []
+        finished += [*step.earlier, *([step.finished] if step.finished else [])]
         if not step.stopped:
             if due > to:
                 return Gone(save, tuple(finished), True)
@@ -63,8 +63,17 @@ def _unnoticed(was: Save, step: Step, now: Save) -> Over | None:
     done, owed = step.finished, was.story.owed
     if done is None or not owed:
         return None
-    told = replace(was.story, owed=(*owed[:-1], replace(owed[-1], stage=done.stage, at=done.at)))
-    return step.over if now == replace(was, economy=step.economy, story=told) else None
+    return step.over if now == replace(was, economy=step.economy, story=_with_last(was.story, done)) else None
+
+
+def _counted(story: Story, step: Step) -> Story:
+    """With the last of the finishes that the economy went on from, where it stopped for something else."""
+    return _with_last(story, step.earlier[-1]) if step.earlier and not step.finished else story
+
+
+def _with_last(story: Story, done: Finished) -> Story:
+    """One more of the finish that waits to be told, of which nothing came."""
+    return replace(story, owed=(*story.owed[:-1], replace(story.owed[-1], stage=done.stage, at=done.at)))
 
 
 def here(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
