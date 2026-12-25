@@ -36,7 +36,7 @@ export function moveRow(ctx: ScreenContext, view: View, m: Move, row: HTMLElemen
   if (m.goes?.now) {
     const { under = [], right } = storeLine(ctx, { view, owner: "player", was: "view", after: null }, m.goes, null, false);
     const goes = el("span", "price-goes");
-    for (const said of [under, right].filter((s) => s.length > 0)) {
+    for (const said of [under, m.goes.now.rate === 0 ? [] : right].filter((s) => s.length > 0)) {
       const part = el("span");
       part.append(...said);
       goes.append(part);
