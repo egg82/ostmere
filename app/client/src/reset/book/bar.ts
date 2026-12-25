@@ -59,7 +59,7 @@ export function bar(ctx: ScreenContext, nextNew: () => void): { readonly node: H
       next.hidden = !more;
       way.hidden = out.hidden && !turns;
       node.hidden = way.hidden && !more;
-      setText(next, ctx.word("next"));
+      setText(next, ctx.word("book_next_new"));
       back.setAttribute("aria-label", ctx.word("back"));
       on.setAttribute("aria-label", ctx.word("next"));
       back.setAttribute("aria-disabled", String(shows?.back === null));
@@ -67,7 +67,7 @@ export function bar(ctx: ScreenContext, nextNew: () => void): { readonly node: H
       if (shows?.kind === "page") setText(outName, shows.to);
       if (shows?.kind === "turns") setText(at, shows.at);
       if (shows?.kind === "days") {
-        setText(days, ctx.word("day"));
+        setText(days, ctx.word("book_days"));
         fold.className = shows.open ? "bf-mark bf-down" : "bf-mark bf-up";
         which.setAttribute("aria-expanded", String(shows.open));
       }

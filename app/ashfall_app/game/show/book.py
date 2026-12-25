@@ -12,8 +12,8 @@ from .names import card_name
 from .people import people, said_page
 from .said import all_spoken
 
-TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "journal", BookPart.PEOPLE: "heading/people",
-          BookPart.NOTES: "heading/notes", BookPart.WAITING: "heading/waiting",
+TITLES = {BookPart.HAPPENED: "heading/happened", BookPart.JOURNAL: "heading/journal_pages", BookPart.PEOPLE: "heading/people",
+          BookPart.NOTES: "heading/notes", BookPart.WAITING: "heading/waiting_part",
           BookPart.DONE: "heading/done_cards"}
 """The page's own word for each part that opens, in their order. The others are neutral.py's."""
 

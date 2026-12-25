@@ -15,7 +15,8 @@ from ashfall_app.story.state import Said
 from tests.saves.towns.conftest import GAME
 
 WORDS = {"heading:happened": "Chronicle", "voice:journal": "Journal", "heading:done_cards": "Done", "heading:notes": "Notes",
-         "heading:waiting": "Waiting on you", "heading:day_page": "Day {n}"}
+         "heading:waiting": "Waiting on you", "heading:journal_pages": "Journal", "heading:waiting_part": "Waiting",
+         "heading:day_page": "Day {n}"}
 MADE = replace(GAME, screens=(*GAME.screens, *(Screen("ui-words", i, ALWAYS, {"kind": "heading", "text": t}) for i, t in WORDS.items())))
 OLD, NEW = Said(LineKey("n_old"), "Older.", 0), Said(LineKey("n_new"), "Newer.", 2)
 
@@ -34,13 +35,13 @@ def noted(*notes: Note) -> Save:
     return replace(save, page=replace(save.page, notes=notes))
 
 
-def test_a_book_with_nothing_in_it_has_the_chronicle_alone():
-    assert list(parts(quiet())) == [BookPart.HAPPENED]
+def test_a_book_with_nothing_in_it_has_the_chronicle_and_the_journal():
+    assert list(parts(quiet())) == [BookPart.HAPPENED, BookPart.JOURNAL]
 
 
 def test_the_notes_have_a_page_of_their_own_newest_first_and_leave_the_journal():
     book = parts(noted(Note(OLD, True), Note(NEW)))
-    assert BookPart.JOURNAL not in book
+    assert book[BookPart.JOURNAL].pages == ()
     [page] = book[BookPart.NOTES].pages
     assert [x.text for x in page.lines] == ["Newer.", "Older."]
 

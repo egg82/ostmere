@@ -21,6 +21,8 @@ export class Kept {
   linked: string | null = null;
   /** How far down the list was when the page was opened from it. */
   listAt = 0;
+  /** The day whose lines are open on a person's page, and that page. */
+  said: { of: string; day: string } | null = null;
   lost = false;
   /** The chronicle's lines by day, as last answered, and the days whose last asking got no answer. */
   readonly days = new Map<string, Said>();
@@ -48,8 +50,8 @@ export class Kept {
 
   /** Where the player is in it, to be put back. */
   keep(): () => void {
-    const { part, page, listAt, linked, from, at, to } = this;
-    return () => { Object.assign(this, { part, page, listAt, linked, from, at, to, wanted: null }); };
+    const { part, page, listAt, said, linked, from, at, to } = this;
+    return () => { Object.assign(this, { part, page, listAt, said, linked, from, at, to, wanted: null }); };
   }
 
   /** The pages not yet shown, in the Book's order. */

@@ -9,6 +9,7 @@ import type { View } from "../shell/screen";
 import { bar, type BarShows } from "./bar";
 import { Chronicle } from "./chronicle";
 import { days } from "./days";
+import { faces } from "./faces";
 import { front } from "./front";
 import { head } from "./head";
 import { keptOf, type BookPage, type Kept, type Part } from "./kept";
@@ -24,6 +25,7 @@ class BookTab implements Tab {
   private readonly chronicle: Chronicle;
   private readonly front: ReturnType<typeof front>;
   private readonly over: ReturnType<typeof over>;
+  private readonly faces: ReturnType<typeof faces>;
   private readonly lost: ReturnType<typeof lost>;
   private readonly frame = el("div", "bf");
   private readonly page = el("div", "bf-page");
@@ -34,7 +36,8 @@ class BookTab implements Tab {
     const kept = this.kept = keptOf(ctx.actions);
     this.head = head(ctx, kept, (part) => { this.toPart(part); });
     this.chronicle = new Chronicle(ctx, kept, () => { this.sayLost(); this.drawWay(); });
-    this.front = front(ctx, kept, (page) => { this.open(page); });
+    this.front = front(ctx, kept);
+    this.faces = faces(ctx, kept, (page) => { this.open(page); });
     this.over = over(ctx, kept, () => { this.close(); },
       (by) => { this.turn(by); }, () => { this.render(); this.ctx.recount(); },
       () => this.led());
@@ -46,7 +49,7 @@ class BookTab implements Tab {
     });
     this.bar = bar(ctx, () => { if (this.view) this.open(kept.unread(this.view)[0] ?? null); });
     this.page.append(this.lost.node, this.chronicle.node, this.front.node, this.over.node);
-    this.frame.append(this.head.node, this.days.node, this.page, this.bar.node);
+    this.frame.append(this.head.node, this.days.node, this.faces.node, this.page, this.bar.node);
     this.node.append(this.frame);
     this.node.addEventListener("keydown", (e) => {
       const by = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : null;
@@ -117,7 +120,7 @@ class BookTab implements Tab {
       this.ctx.recount();
       return;
     }
-    if (this.kept.page === null) this.kept.listAt = this.page.scrollTop;
+    if (this.kept.page === null) this.kept.listAt = this.faces.node.scrollTop;
     if (this.kept.part !== found.chapter.part) this.kept.listAt = 0;
     this.kept.part = found.chapter.part;
     this.kept.page = found.page.page;
@@ -149,7 +152,7 @@ class BookTab implements Tab {
     this.layer.set(false);
     this.render();
     scrollPage(0);
-    this.page.scrollTop = this.kept.listAt;
+    this.faces.node.scrollTop = this.kept.listAt;
     // The keyboard goes back to the page's row, or to the part where the list has none for it.
     const to = (name: string): HTMLElement | null => this.node.querySelector<HTMLElement>(name);
     if (inHand) (to(`.book-row[data-page="${closed}"]`) ?? to(".book-part[aria-pressed=\"true\"]"))?.focus({ preventScroll: true });
@@ -170,8 +173,13 @@ class BookTab implements Tab {
     this.head.draw(view);   // after the page, which is read by being drawn
     this.over.node.hidden = !up;
     this.chronicle.node.hidden = !runs;
-    this.front.node.hidden = up || runs;
+    const people = chapter?.part === "people" && chapter.pages.length > 0;
+    this.faces.node.hidden = !people;
+    this.front.node.hidden = up || runs || people;
+    this.frame.classList.toggle("faces", people && !kept.lost);
+    this.frame.classList.toggle("person-up", people && up);
     if (runs) this.chronicle.draw(view);
+    else if (people) this.faces.draw(view);
     else if (!up) this.front.draw(view);
     this.sayLost();
     if (runs && kept.goes) this.arrive();
@@ -189,7 +197,7 @@ class BookTab implements Tab {
     const { kept } = this, pages = this.dayPages(), runs = !this.chronicle.node.hidden;
     const many = runs && pages.length >= 8, marked = many ? this.chronicle.marked() : null;
     if (!many) kept.sheet = false;
-    this.frame.classList.toggle("three", many);
+    this.frame.classList.toggle("three", many || !this.faces.node.hidden);
     this.frame.classList.toggle("sheet-up", kept.sheet);
     const shown = !this.days.node.hidden;
     this.days.node.hidden = !many;

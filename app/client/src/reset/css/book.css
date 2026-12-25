@@ -8,14 +8,21 @@
 .book-count { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ember-hot); }
 .book-empty { color: var(--ink-dim); }
 
-.book-list { margin: 0; padding: 0; list-style: none; }
-.book-row { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3rem; padding: .35rem .5rem; box-sizing: border-box; cursor: pointer; font: inherit; font-size: var(--t-story); line-height: 1.3; text-align: left; color: var(--ink); background: none; border: 0; box-shadow: inset 0 -1px 0 var(--rule); }
-.book-row:hover { background: var(--press); }
+/* the people: a face and a name, four to a phone's row */
+.bf-people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.book-row { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 5rem; padding: .45rem .15rem .35rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-meta); line-height: 1.2; text-align: center; color: var(--ink); background: none; overflow-wrap: anywhere; }
 .book-row.new { color: var(--ink-hi); background: var(--raise); }
-.done-row { padding: .7rem 0; font-size: var(--t-story); line-height: 1.3; color: var(--ink); box-shadow: inset 0 -1px 0 var(--rule); overflow-wrap: anywhere; }
-.row-title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.book-row:hover { background: var(--press); }
+.book-row[aria-pressed="true"] { color: var(--ink-hi); background: var(--press); box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.book-row > .face { width: 2.5rem; height: 2.5rem; margin-bottom: .3rem; }
+.row-title { max-width: 100%; }
+/* the finished cards, their names in columns */
+.bf-cards { columns: 2 8rem; column-gap: 1.25rem; max-width: 34rem; margin: 0; padding: 0; list-style: none; }
+.done-row { break-inside: avoid; padding: .5rem 0; font-size: var(--t-story); line-height: 1.3; color: var(--ink); box-shadow: inset 0 -1px 0 var(--rule); overflow-wrap: anywhere; }
 .book-new { flex: none; font-size: var(--t-meta); font-weight: 500; color: var(--ember-hot); }
 :is(.book-part, .book-row):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.book-body { padding-top: .6rem; padding-bottom: .6rem; }
+.book-body > .waiting-list { max-width: 34rem; padding: 0; }
 
 /* the chronicle, on today's look: a stretch of the spine a day, the newest bright, and each line over what brought it */
 .book-chronicle { height: 100%; }
@@ -47,8 +54,14 @@
 .leaf-part { max-width: 40rem; margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
 .leaf-sub { margin: 0; font-weight: 500; font-size: var(--t-body); color: var(--ink-dim); }
 .leaf-part > div { margin-top: .5rem; }
-.leaf-days { display: flex; flex-wrap: wrap; gap: .5rem; }
-.leaf-days .quiet-button { min-height: 44px; }
+.leaf-head > .face { width: 3rem; height: 3rem; font-size: var(--t-display); }
+.bf-ask { margin: 0 0 .7rem; font-size: var(--t-story); line-height: 1.4; color: var(--ink-hi); overflow-wrap: anywhere; }
+.bf-ask > span { display: block; color: var(--ink); }
+/* a person's few days keep a ground of their own, and under them what they said on the one pressed */
+.leaf-days .bf-day { background: var(--raise); }
+.leaf-days .bf-day:hover { background: var(--press); }
+.bf-said { margin-top: .8rem; padding-left: .8rem; border-left: 1px solid var(--ink-dim); }
+.bf-said .chron-text { margin: 0 0 .5rem; }
 .book-gone { margin-top: 1rem; padding-left: .75rem; border-left: 3px dashed var(--ink-dim); font-style: italic; color: var(--ink-dim); }
 .book-gone > p { margin: .35rem 0; }
 .book-leaf.hand { padding: .75rem 1rem 1rem; border-radius: 2px; background: var(--parchment); box-shadow: var(--drop); }
@@ -63,18 +76,20 @@
    itself. The measure is the width today's page takes its spread from (css/desktop-frame.css). */
 .spread-measure { height: 0; overflow: hidden; }
 .spread-measure > div { width: 40rem; }
-.book-spread { --page-h: max(20rem, calc(100dvh - var(--goal-h, 0px) - var(--bar-h, 0px) - 12rem)); display: flex; width: min(100% - 2rem, var(--page-h) * 1200 / 780); height: var(--page-h); margin: .75rem auto 1rem; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4)); }
+.book-spread { display: flex; width: min(100% - 2rem, var(--page-h) * 1200 / 780); height: var(--page-h); margin: .75rem auto 1rem; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4)); }
 .book-spread > .book-leaf { flex: 1 1 0; min-width: 0; margin: 0; overflow-y: auto; box-shadow: none; }
 .book-spread > .book-leaf:first-child { background: linear-gradient(to left, rgba(43, 36, 28, .12), transparent 3rem), var(--parchment); }
 .book-spread > .book-leaf:last-child { background: linear-gradient(to right, rgba(43, 36, 28, .12), transparent 3rem), var(--parchment); }
 .book-spread > .book-leaf:focus-visible { outline: 2px solid var(--hand-pencil); outline-offset: -2px; }
 
 .book-lost { padding: 0 1rem; }
+/* a link led here: the frame leaves the Back under it its room (.trail-bar of work.css) */
+.game:has(.trail-bar:not([hidden])) .bf { --under: calc(3.95rem + 1px); }
 /* days by number; the marked one framed */
 .bf-days { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 2px; margin: 0; padding: 0; list-style: none; }
 .bf-day { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; background: none; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
 .bf-day:hover { background: var(--press); }
-.bf-day[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.bf .bf-day[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
 :is(.bf-day, .bf-bar > * > button, .bf-next):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 .bf-mark { width: .5em; height: .5em; display: inline-block; box-sizing: border-box; border: solid currentcolor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
@@ -84,7 +99,7 @@
 .bf-mark.bf-right { transform: rotate(-45deg); }
 .bf-back > .bf-mark { margin-right: .35em; }
 .bf-way { display: flex; align-items: center; gap: 4px; }
-.bf-way > button, .bf-next { min-width: 44px; min-height: 44px; }
+.bf-way > button, .bf-next { min-width: 44px; min-height: 44px; font-size: var(--t-body); }
 .bf-way > .bf-turn { width: 44px; padding: 0; }
 .bf-way > [aria-disabled="true"] { opacity: .4; background: none; box-shadow: none; cursor: default; }
 .bf-at { min-width: 5rem; text-align: center; font-variant-numeric: tabular-nums; }
@@ -92,7 +107,7 @@
 @media (max-width: 1023px) {
   /* the goal, the needs, the camp's level and the foot step aside in the Book */
   .game[data-tab="book"] :is(.foot, .coming-line, .goal-bar, .felt, .camp-bar) { display: none; }
-  .bf { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-h, 0px)); }
+  .bf { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-h, 0px) - var(--under, 0px)); }
   .bf-side { flex: none; }
   /* the tab says Book already: the parts have its room, each of them in sight */
   .bf-side > .screen-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -107,11 +122,16 @@
   .bf.sheet-up > .bf-index { display: block; flex: 1 1 0; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain; padding: .6rem 1rem; }
   .bf.sheet-up > .bf-page { display: none; }
   .bf-index > .bf-days { justify-content: space-between; }
+  .bf > .bf-faces:not([hidden]) { display: block; flex: 1 1 0; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain; padding: .6rem 1rem; }
+  .bf.faces:not(.person-up) > .bf-page, .bf.person-up > :is(.bf-faces:not([hidden]), .bf-side) { display: none; }
+  .book-open:has(> div > .book-leaf.hand) { display: flex; flex-direction: column; min-height: 100%; }
+  .book-open > div:has(> .book-leaf.hand) { flex: 1; display: flex; flex-direction: column; }
+  .book-open > div > .book-leaf.hand { flex: 1; }
   .bf-bar { flex: none; display: flex; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; border-top: 1px solid var(--rule); }
   .bf-next { margin-left: auto; }
 }
 @media (min-width: 1024px) {
-  .bf { display: grid; grid-template-columns: 10rem minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 2rem; height: calc(100dvh - 2.8rem); }
+  .bf { display: grid; grid-template-columns: 10rem minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 2rem; height: calc(100dvh - 2.8rem - var(--under, 0px)); }
   .bf.three { grid-template-columns: 10rem 15.3rem minmax(0, 1fr); }
   .bf-side { grid-area: 1 / 1; }
   .bf-side > .screen-title { margin: 0; padding: .1rem 0 .6rem; }
@@ -128,5 +148,8 @@
   .bf-way[hidden], .bf-way:has(> .bf-which:not([hidden])) { display: none; }
   .bf-index { grid-area: 1 / 2 / -1 / 3; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-right: 1px solid var(--rule); padding-right: .5rem; }
   .bf-index[hidden] { display: none; }
+  .bf-faces > .bf-people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bf.faces .bf-way { display: none; }
+  .book-spread { --page-h: max(20rem, calc(100dvh - 8rem)); }
   .bf-page { grid-row: 1 / 4; grid-column: -2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 }
