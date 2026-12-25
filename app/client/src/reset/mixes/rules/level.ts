@@ -81,7 +81,8 @@ export function typedMark(text: string, unit: Unit): Mark | null {
 const items = (n: number): Mark => ({ kind: "units", units: n * UNITS_PER_ITEM });
 const share = (bp: number): Mark => ({ kind: "share", share: bp });
 
-/** Where each "until" starts in a rule that waits on two things: this far past the mark that starts it, and one thing at least. */
+/** Where each "until" starts in a rule that waits on two things: this far past the mark that starts it. That a rule lets go no nearer
+ * than one whole thing is the engine's to see to; a store with no limit takes the same part of the number, one thing at least. */
 const APART = 1000;
 
 function untilFrom(over: boolean, at: Mark, cap: Cap): Mark {
@@ -92,7 +93,7 @@ function untilFrom(over: boolean, at: Mark, cap: Cap): Mark {
   }
   if (cap === null) return at;
   const start = at.kind === "share" ? at.share : (at.units / cap) * WHOLE;
-  const to = start + way * Math.max(APART, (UNITS_PER_ITEM / cap) * WHOLE);
+  const to = start + way * APART;
   // to a whole percent, on the far side
   const whole = (over ? Math.floor(to / 100 + 1e-6) : Math.ceil(to / 100 - 1e-6)) * 100;
   return share(Math.min(WHOLE, Math.max(0, whole)));

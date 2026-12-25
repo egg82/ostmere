@@ -11,7 +11,7 @@ const NEEDS: View["rule_needs"] = [
   { need: "n02", name: "cold", met_by: [] },
 ];
 /** c01 and c03 make the first store, and c03 the second as well. */
-const world = (rules: Rule[] = [OTHER]) => (v: View): View => withCaps({ s00: 100, s01: 100 })({
+const world = (rules: Rule[] = [OTHER], caps = { s00: 100, s01: 100 }) => (v: View): View => withCaps(caps)({
   ...withRules(rules)(v), rule_needs: NEEDS,
   cards: v.cards.map((c) => ({ ...c, queue_as: c.queue_as ?? "tap" as const, gives: c.card === "c01" ? ["s00"] : c.card === "c03" ? ["s00", "s01"] : [] })),
 });
@@ -62,7 +62,8 @@ assert.equal(picked(row, "and"), "");
 
 // the owner's rule, with "until" never touched, in both orders of the two things: at or over 50 until 40, under 10 until 20
 const owners = async (catchFirst: boolean): Promise<unknown[]> => {
-  const page = await rulesPage(world());
+  // the opening's own limits, 6 and 4, where one thing is more than the ten points
+  const page = await rulesPage(world([OTHER], { s00: 6, s01: 4 }));
   const made = make(page);
   if (catchFirst) {
     pick(made, "when", "store s00");
