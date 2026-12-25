@@ -106,7 +106,9 @@ def _next(town: Town) -> tuple[PlaceId | None, Mapping[StoreId, int]]:
 
 
 def _at(town: Town, leg: Leg, lost: Mapping[StoreId, int]) -> Economy:
-    """One that went by the worths."""
+    """One that went by the worths. Where it finds no way in, nobody hears of it."""
+    if not lost and not _stopped(town, leg):
+        return town.economy
     raids, tallies = town.economy.raids, town.economy.tallies
     if pinned(town, leg) and not guarded(town, leg):
         tallies = {**tallies, PINS + leg.place: tallies[PINS + leg.place] - 1}
@@ -135,9 +137,13 @@ def _carts(town: Town) -> Economy:
 
 def _takes(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
-    if guarded(town, leg) or pinned(town, leg) or patrolled(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
+    if _stopped(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
         return {}
     return _loads(town, leg)
+
+
+def _stopped(town: Town, leg: Leg) -> bool:
+    return guarded(town, leg) or pinned(town, leg) or patrolled(town, leg)
 
 
 def _loads(town: Town, leg: Leg) -> Mapping[StoreId, int]:

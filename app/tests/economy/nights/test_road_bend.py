@@ -110,7 +110,7 @@ def test_the_next_raid_is_where_it_was_forecast(made: Catalogue, more: Mapping[N
         new = now.raids.untold[len(economy.raids.untold):]
         if now.raids.due_part.get(ROAD, 0) < economy.raids.due_part.get(ROAD, 0):
             place = "food" if said.place == "road_bend" else said.place
-            told = said.place not in (None, "camp") and (said.place != "road_bend" or bool(said.takes))
+            told = said.place not in (None, "camp") and (said.place not in ("road_bend", "larder") or bool(said.takes))
             assert new == (((place, *next(iter(said.takes.items()), (None, 0))),) if told else ())
             assert {s: int((there(economy, s) - there(now, s)) * QUANTITY_SCALE) for s in stores} == {s: said.takes.get(StoreId(s), 0) for s in stores}
             seen.append(said.place)
