@@ -40,8 +40,8 @@ export function orderPart(ctx: ScreenContext): Part {
   const again = el("button", "quiet-button");
   const picked = new Map<string | null, Pick | null>();
   let card: { id: string; one: boolean; every: boolean } | null = null;
-  let view: View | null = null;
-  const rows = (): Pick[] => (view ? withPicked(held(view), picked) : []);
+  // the last answer's rules, though the page may not have been told it: else what is sent would put back what it changed
+  const rows = (): Pick[] => (ctx.actions.view ? withPicked(held(ctx.actions.view), picked) : []);
   const mine = (): Pick | undefined => rows().find((r) => r.card === card?.id);
   const forAll = (): Pick | undefined => rows().find((r) => r.card === null);
   const shown = (): Pick | undefined => mine() ?? (card?.every ? forAll() : undefined);
@@ -84,7 +84,7 @@ export function orderPart(ctx: ScreenContext): Part {
     if (doing.busy) return;
     while (picked.size > 0) {
       const sent = new Map(picked);
-      const got = await doing.ask({ kind: "set_order", which: "parties", ids: [], picks: rows() });
+      const got = await doing.ask({ kind: "set_order", which: "parties", ids: [], picks: rows() }, ctx.actions.untold);
       if (got === null) return;   // no answer: what was picked stands for another try
       if (got !== "done") picked.clear();
       else for (const [key, row] of sent) if (picked.get(key) === row) picked.delete(key);
@@ -103,7 +103,6 @@ export function orderPart(ctx: ScreenContext): Part {
     said: doing.said,
     draw: (drawn) => {
       card = { id: drawn.card.card, one: drawn.card.one_place, every: drawn.card.every_job };
-      view = drawn.view;
       doing.draw(drawn.view);
       if (!doing.busy && !doing.unanswered) picked.clear();
       show();

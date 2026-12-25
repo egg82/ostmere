@@ -98,6 +98,9 @@ export class Actions {
   /** An answer has come that the page hasn't been told yet (Held.tellWhen). */
   get untold(): boolean { return this.held.view !== this.held.told; }
 
+  /** The last view there was, told yet or not: what a tap that waited its turn is worked out from. */
+  get view(): Wire["View"] | null { return this.held.view; }
+
   /** Settles once all that has been asked for so far is held, or won't come. */
   answered(): Promise<unknown> { return this.last; }
 

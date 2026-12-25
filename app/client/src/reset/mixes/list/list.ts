@@ -2,6 +2,7 @@
 // it to work, Edit beside it and New mix at the foot. It opens from the button it is given.
 import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
+import { wishes } from "../../shell/turn/wishes";
 import { Doing } from "../../work/doing";
 import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
@@ -65,7 +66,8 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
   const held = drop(handle, on.className, on.place);
   const list = el("ul", "tq-rows"), foot = el("div", "tq-foot");
   const doing = new Doing(ctx, () => { handle.setAttribute("aria-busy", String(doing.busy)); });
-  let rows = new Map<string, Row>(), owner = "", view: View | null = null;
+  const wish = wishes(ctx.actions, doing);
+  let rows = new Map<string, Row>(), owner = "";
   const button = (className: string, press: () => void): HTMLButtonElement => {
     const b = el("button", `quiet-button ${className}`);
     b.type = "button";
@@ -87,7 +89,8 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     pick: (mix: string): void => {
       tapFeedback();
       shut();
-      if (view && mix !== (view.days.find((d) => d.owner === owner) ?? view.days[0])?.active) void doing.ask({ kind: "run_mix", owner, mix });
+      const whose = owner;
+      wish((view) => (mix === (view.days.find((d) => d.owner === whose) ?? view.days[0])?.active ? null : { kind: "run_mix", owner: whose, mix }));
     },
     edit: (mix: string): void => { shut(); on.edit(owner, mix); },
   };
@@ -97,7 +100,6 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     said: doing.said,
     shut: () => { held.popup.shut(); },
     draw: (next, whose) => {
-      view = next;
       owner = whose;
       doing.draw(next);
       const day = next.days.find((d) => d.owner === whose);
