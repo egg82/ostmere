@@ -107,7 +107,8 @@ def _own(src: Source, sums: _Sums) -> dict[str, SumId]:
     """Fills that are their own sum: a count or a choice by name, `stage:`, `input:`, `cost:`; `built` is the list of what ended."""
     kinds = {r["id"]: r["kind"] for _, r in src.rows["states"]}
     out: dict[str, SumId] = {}
-    fills = {f for _, r in src.rows["lines"] for f in r.get("fills", {}).values() if isinstance(f, str)}
+    fills = {f for kind in ("lines", "ui-words")
+             for _, r in src.rows[kind] for f in r.get("fills", {}).values() if isinstance(f, str)}
     for fill in sorted(fills):
         try:
             out[fill] = BUILT if fill == "built" else sums.add(f"say:{fill}" if kinds.get(fill) == "choice" else fill)
