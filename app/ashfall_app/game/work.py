@@ -12,7 +12,7 @@ from ..economy.state import Queued, Rule, Until
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
-from ..economy.state import StoreLevel as StoreLevel
+from ..economy.state import StoreLevel as StoreLevel, StoreShares as StoreShares
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 
 

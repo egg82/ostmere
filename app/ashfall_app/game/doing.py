@@ -18,7 +18,7 @@ from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.skills.tops import lift_of
 from ..economy.stages import between, finished, mixable, taps
-from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule, Until
+from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShares, StoreShare, TapRule, Until
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, MixId
@@ -84,7 +84,7 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
                 return Refusal(Why.GONE)
             return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(who, mix)
         case SetRules():
-            return _rules(catalogue, town, action)
+            return _rules(town, action)
         case SetQueue():
             return _queue(catalogue, town, action)
         case PlacePerson(person, crew):
@@ -216,14 +216,14 @@ def _uncounted(entry: Queued) -> Queued:
     return replace(entry, done=0) if isinstance(entry, QueuedRun) else entry
 
 
-def _rules(catalogue: Catalogue, town: Town, action: SetRules) -> Change | Refusal:
+def _rules(town: Town, action: SetRules) -> Change | Refusal:
     was = town.economy.days.get(action.who)
     added = _added(action.rules, was.rules if was else ())
     if not _here(town, action.who) or not all(isinstance(rule, TapRule) or _has(town, rule.mix) for rule in added):
         return Refusal(Why.GONE)
     if why := next((why for rule in added if isinstance(rule, TapRule) and (why := _shut(town, rule.card, action.who))), None):
         return Refusal(why)
-    if not all(_rule_fits(catalogue, rule) for rule in added):
+    if not all(_rule_fits(town, rule) for rule in added):
         return Refusal(Why.BAD_SHAPE)
     return orders.RulesSet(action.who, action.rules)
 
@@ -272,8 +272,12 @@ def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
     return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE
 
 
-def _rule_fits(catalogue: Catalogue, rule: Rule) -> bool:
+def _rule_fits(town: Town, rule: Rule) -> bool:
+    catalogue = town.plan.catalogue
     match rule.when:
+        case StoreShares(store, over, share, until):
+            return (store in catalogue.shown_stores and store not in town.plan.uncapped and max(share, until) <= WHOLE
+                    and min(share, until) >= 0 and (until <= share if over else until >= share))
         case StoreLevel(store, over, level, until):
             return store in catalogue.shown_stores and min(level, until) >= 0 and (until <= level if over else until >= level)
         case SeasonIs(season):

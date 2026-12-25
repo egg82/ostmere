@@ -7,10 +7,11 @@ from ...design.cards import Card
 from ...design.conditions import Fact, Facts
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
-from ...engine.core.ids import CardId, MixId, StoreId
+from ...engine.core.ids import CardId, MixId
+from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, StoreLevel, TapRule
+from ..state import CardShare, Day, Economy, MixShare, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, StoreLevel, StoreShares, TapRule
 from ..stores import Town, amount_in
 from .line_runs import can_begin
 
@@ -57,7 +58,7 @@ def queued_mix(economy: Economy) -> QueuedMix | None:
 
 def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:
     match when:
-        case StoreLevel():
+        case StoreLevel() | StoreShares():
             return on
         case SeasonIs(season):
             return facts.value((Fact.STATE, "season")) == season
@@ -123,32 +124,22 @@ def order_now(town: Town) -> tuple[Card, ...]:
     return tuple(sorted(town.plan.jobs, key=lambda card: place.get(card.id, len(place))))
 
 
-def latched(economy: Economy) -> Mapping[PersonId | CrewId, Day]:
+def latched(town: Town) -> Mapping[PersonId | CrewId, Day]:
     """Each day with the rules on that a store's level has set off and not yet let go, and with the tap whose bar is
     still filling, or whose line a rule or an entry of the queue still runs."""
-    lines = {entry.card for entry in economy.orders.queue if isinstance(entry, QueuedRun)}
-    return {who: replace(day, tap=day.tap if day.tap is not None and (day.tap in lines or day.tap in day.bars or day.tap in economy.cards and under_way(economy.cards[day.tap])) else None,
-                         on=tuple(n for n, rule in enumerate(day.rules) if _on(economy, rule, n in day.on)))
+    economy = town.economy
+    runs_out = {entry.card for entry in economy.orders.queue if isinstance(entry, QueuedRun)}
+    return {who: replace(day, tap=day.tap if day.tap is not None and (day.tap in runs_out or day.tap in day.bars or day.tap in economy.cards and under_way(economy.cards[day.tap])) else None,
+                         on=tuple(n for n, rule in enumerate(day.rules) if _on(town, rule, n in day.on)))
             for who, day in economy.days.items()}
 
 
-def _on(economy: Economy, rule: Rule, was: bool) -> bool:
+def _on(town: Town, rule: Rule, was: bool) -> bool:
     when = rule.when
-    if not isinstance(when, StoreLevel):
+    if not isinstance(when, OnStore):
         return False
-    there, line = amount_in(economy, when.store), when.until if was else _comes_on(rule, when)
+    there, line = amount_in(town.economy, when.store), lines(town, rule, when)[was]
     return there > line if when.over else there < line
-
-
-def _comes_on(rule: Rule, when: StoreLevel) -> int:
-    """The line a store has to be past. A rule that taps comes on at its level, and one with a mix past it."""
-    return when.level + (-1 if when.over else 1) * isinstance(rule, TapRule)
-
-
-def levels(economy: Economy) -> list[tuple[StoreId, int]]:
-    """What a store crosses as a rule comes on or lets go, as measures.Turn."""
-    whens = [(rule, rule.when) for day in economy.days.values() for rule in day.rules if isinstance(rule.when, StoreLevel)]
-    return [(when.store, line + when.over) for rule, when in whens for line in (_comes_on(rule, when), when.until)]
 
 
 def delete_mix(economy: Economy, mix: MixId) -> Economy:

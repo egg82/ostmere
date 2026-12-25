@@ -44,6 +44,19 @@ class StoreLevel:
 
 
 @dataclass(frozen=True)
+class StoreShares:
+    """A StoreLevel whose two levels are parts of what the store has room for at that moment. Basis points."""
+
+    store: StoreId
+    over: bool
+    share_bp: int
+    until_bp: int
+
+
+OnStore = StoreLevel | StoreShares
+
+
+@dataclass(frozen=True)
 class SeasonIs:
     season: str
     """A value of the state `season`."""
@@ -54,7 +67,7 @@ class Otherwise:
     """Always holds."""
 
 
-type RuleKind = StoreLevel | SeasonIs | Otherwise
+type RuleKind = StoreLevel | StoreShares | SeasonIs | Otherwise
 
 
 @dataclass(frozen=True)
@@ -70,7 +83,7 @@ class TapRule:
     """While `when` holds, the card is tapped each time it can start, and a line of the mix has all of the hands. Only for the opening's
     cards (ruling 462). It holds at `level` too, as main's do."""
 
-    when: StoreLevel
+    when: StoreLevel | StoreShares
     card: CardId
 
 
@@ -140,7 +153,7 @@ class Day:
     active: MixId | None
     rules: tuple[Rule, ...] = ()
     on: tuple[int, ...] = ()
-    """The positions in `rules` of the StoreLevel rules that are latched on."""
+    """The positions in `rules` of the rules on a store that are latched on."""
     tap: CardId | None = None
     """The opening's card that was tapped, or the line that a rule or an entry of the queue runs. It has all of the hands until its bar is full."""
     bars: Mapping[CardId, int] = field(default_factory=dict[CardId, int])

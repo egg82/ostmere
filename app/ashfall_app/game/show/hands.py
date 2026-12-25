@@ -13,7 +13,7 @@ from ...economy.hands.mixes import retired, retired_in, runs, share_to
 from ...economy.hands.people import getting_food, in_town
 from ...economy.shares import NONE
 from ...economy.stages import finished
-from ...economy.state import CardShare, Day, Mix, MixShare, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreLevel, TapRule
+from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..screen import ClaimView, DayBar
@@ -71,7 +71,7 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
     day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
-            and (not isinstance(rule.when, StoreLevel) or rule.when.store in d.catalogue.stores)}
+            and (not isinstance(rule.when, OnStore) or rule.when.store in d.catalogue.stores)}
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place),
