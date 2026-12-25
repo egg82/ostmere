@@ -10,6 +10,7 @@ from ....design.effects import Do, Effect, On, StoreTarget
 from ....design.evaluate import holds
 from ....design.ids import EffectId, StateId, StretchId
 from ....design.parts.levels import Level
+from ....design.lead import Lead
 from ....design.records import Slot
 from ....design.saying.words import digits
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
@@ -27,7 +28,7 @@ from ..kept import asked_skills
 from .store import raid_said, store_view
 
 
-def goal(d: Desk) -> str | None:
+def goal(d: Desk) -> tuple[str | None, Lead | None]:
     """The first that holds, from the latest stretch to have opened of those with any. None: none does. Past the end of the last open stretch it is
     the edge's own, unless that one asks for an answer (EN159)."""
     order = {s.id: s.order for s in d.catalogue.stretches if s.id in d.save.story.opened}
@@ -35,8 +36,9 @@ def goal(d: Desk) -> str | None:
     latest = max((line.stretch for line in wrote), key=lambda s: order[s], default=None)
     said = next((line for line in wrote if line.stretch == latest and speaks(line, d.facts)), None)
     if _past_edge(d) is not None and (said is None or all(fact is not Fact.OPEN for fact, _ in said.when.reads)):
-        return d.words.own["state:edge_goal"]
-    return None if said is None else d.text(said) or None
+        return d.words.own["state:edge_goal"], None
+    text = None if said is None else d.text(said) or None
+    return text, said.leads if said and text else None
 
 
 def _past_edge(d: Desk) -> StretchId | None:

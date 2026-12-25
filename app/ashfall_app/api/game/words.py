@@ -63,11 +63,18 @@ class TalkLine(Line):
     """What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter."""
 
 
+class Beside(Wire):
+    to: LinkTo
+    id: Id
+
+
 class HomeLine(Line):
     """A line of the coming-home scene."""
 
     home_part: HomePart
     """Which part of it the line is, for the heading over the part."""
+    leads: Beside | None
+    """Of what is waiting, where a tap on it goes (SC2). Null: nowhere."""
 
 
 class Scene(Wire):
@@ -125,11 +132,6 @@ class Ended(Wire):
     """The job has stages still to do, so it isn't finished."""
 
 
-class Beside(Wire):
-    to: LinkTo
-    id: Id
-
-
 class Note(Wire):
     """Stays until it is dismissed (LookRequest). Its words are on a page of the Book from when it is first sent, where they are
     read again once it is dismissed (SC53): a dismissal brings no new view, so the page doesn't ask for the Book again."""
@@ -139,6 +141,8 @@ class Note(Wire):
     beside: Beside | None
     """What it is about, if that is on screen."""
     links: list[Link]
+    leads: Beside | None
+    """Where a tap on it goes (SC2). Null: nowhere."""
 
 
 class BookMarks(Wire):

@@ -14,7 +14,7 @@ const change = (got: View): View => {
   view.stores = view.stores.filter((s) => s.at_place === null).map((s) => Object.assign(s, { sources: [], wants: [], went_out: [], fills_at: null, empties_at: null, new: false,
     now: { ...s.now!, value: 3600000, rate: 0, limit: null } }));
   view.stores.at(-1)!.new = true;
-  view.goal = { text: "g", links: [{ to: "store", id: view.stores.at(-1)!.store, words: "g" }], tallies: [] };
+  view.goal = { text: "g", leads: { to: "store", id: view.stores.at(-1)!.store }, tallies: [] };
   return view;
 };
 

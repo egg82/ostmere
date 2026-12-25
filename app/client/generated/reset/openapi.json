@@ -2685,12 +2685,16 @@
           "text": {
             "$ref": "#/components/schemas/Words"
           },
-          "links": {
-            "items": {
-              "$ref": "#/components/schemas/Link"
-            },
-            "title": "Links",
-            "type": "array"
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC44). Null: nowhere."
           },
           "tallies": {
             "items": {
@@ -2702,7 +2706,7 @@
         },
         "required": [
           "text",
-          "links",
+          "leads",
           "tallies"
         ],
         "title": "Goal",
@@ -2842,6 +2846,17 @@
           "home_part": {
             "$ref": "#/components/schemas/HomePart",
             "description": "Which part of it the line is, for the heading over the part."
+          },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Of what is waiting, where a tap on it goes (SC2). Null: nowhere."
           }
         },
         "required": [
@@ -2854,7 +2869,8 @@
           "struck",
           "tap",
           "links",
-          "home_part"
+          "home_part",
+          "leads"
         ],
         "title": "HomeLine",
         "type": "object"
@@ -3114,6 +3130,7 @@
           "skill",
           "road",
           "book_page",
+          "tab",
           "screen",
           "part"
         ],
@@ -3740,13 +3757,25 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2). Null: nowhere."
           }
         },
         "required": [
           "line",
           "text",
           "beside",
-          "links"
+          "links",
+          "leads"
         ],
         "title": "Note",
         "type": "object"

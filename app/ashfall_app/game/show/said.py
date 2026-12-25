@@ -3,6 +3,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 from fractions import Fraction
 
+from ...engine.core.ids import LineKey
 from ...design.conditions import Facts
 from ...design.ids import PLAYER, PersonId
 from ...design.records import HOME_SEQ, Beat, HomePart
@@ -16,12 +17,13 @@ from ...story.state import RaidTold, Said, Scene
 from ...story.talk import ONCE_SHOWN
 from ..drawn import Light, Picture
 from ..town.telling import next_scene, told_later, waits
-from ..told import EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TalkSpoken, TapOn, Voice
+from ..told import Beside, EndedView, HomeSpoken, HurtView, NoteView, SceneView, Spoken, TalkSpoken, TapOn, Voice
 from ..town import drawn, town_light
 from ..town.figures import face_of
 from ..town.guests import Staged
 from ..town.now import now_of
 from .before import before, kept_back
+from .leads import OnScreen
 from .desk import Desk
 
 VOICES = {"telling": Voice.TELLING, "journal": Voice.JOURNAL}
@@ -100,13 +102,13 @@ def scene_lines(d: Desk, playing: Scene) -> tuple[Spoken, ...]:
     return tuple(out)
 
 
-def home(d: Desk) -> tuple[HomeSpoken, ...]:
+def home(d: Desk, on: OnScreen) -> tuple[HomeSpoken, ...]:
     out = list[HomeSpoken]()
     for said in d.real.page.last.coming_home:
         line = d.words.lines.get(said.line)
         part = PARTS.get(line.seq) if line is not None else None
         if part is not None:
-            out.append(HomeSpoken(**vars(spoken(d, said, d.facts)), home_part=part))
+            out.append(HomeSpoken(**vars(spoken(d, said, d.facts)), home_part=part, leads=on.led(line.leads) if line else None))
     return tuple(out)
 
 
@@ -146,6 +148,11 @@ def _daily(d: Desk, said: Said) -> bool:
     return line is not None and line.where in ONCE_SHOWN
 
 
-def notes(d: Desk) -> tuple[NoteView, ...]:
-    return tuple(NoteView(n.said.line, n.said.text, d.words.beside.get(n.said.line), ()) for n in d.real.page.notes
+def notes(d: Desk, on: OnScreen) -> tuple[NoteView, ...]:
+    return tuple(NoteView(n.said.line, n.said.text, d.words.beside.get(n.said.line), (), _note_leads(d, n.said.line, on)) for n in d.real.page.notes
                  if not n.dismissed and not kept_back(d.real, n.said))
+
+
+def _note_leads(d: Desk, line: LineKey, on: OnScreen) -> Beside | None:
+    """A record's own `leads`, else what it stands beside, whose page the browser looks for."""
+    return on.led(d.words.note_leads[line]) if line in d.words.note_leads else d.words.beside.get(line)

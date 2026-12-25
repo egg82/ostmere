@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -84,7 +81,8 @@
      "to": "card",
      "id": "c01"
     },
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "n2",
@@ -93,7 +91,8 @@
      "to": "store",
      "id": "s01"
     },
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "n3",
@@ -102,7 +101,8 @@
      "to": "question",
      "id": "q3"
     },
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "n4",
@@ -114,7 +114,8 @@
       "id": "l1",
       "words": "The mill"
      }
-    ]
+    ],
+    "leads": null
    }
   ],
   "questions": [

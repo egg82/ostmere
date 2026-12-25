@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Get the mill door painted, both sides and the edges, before the rain comes in off the quay and somebody has to stand there holding a blanket over it again.",
-   "links": [
-    {
-     "to": "card",
-     "id": "c01",
-     "words": "the mill door painted"
-    }
-   ],
+   "leads": {
+    "to": "card",
+    "id": "c01"
+   },
    "tallies": []
   },
   "season": {

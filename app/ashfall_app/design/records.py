@@ -9,6 +9,7 @@ from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
 from .conditions import ALWAYS, Cases, Condition, Value
 from .effects import Bound, CardTarget, Effect, PersonTarget
+from .lead import Lead
 from .ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from .parts.levels import Level
 
@@ -190,6 +191,7 @@ class Line:
     """That no `hushes` state holds (EN12), for daily talk and a return but for what is waiting. Apart from `when`, which
     reads nothing of a later stretch."""
     after_scene: bool = False
+    leads: Lead | None = None   # of a goal and of what is waiting of the coming home (SC2); None: nowhere
     """Of a card's stage or outcome: it plays after the scenes that stage brought, and by itself if none of them plays (EN22)."""
 
 

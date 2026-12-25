@@ -219,7 +219,7 @@ def lines() -> Iterable[Pair]:
     assert len(got) == len(raw()["lines"])
     for at, r in raw()["lines"]:
         want, made = said("lines", r), back.line(got[r["id"]])
-        want.pop("leads", None)  # census.py drops it until its item reads it (#949)
+        want.pop("leads", None)  # worked out where it isn't written: test_catalogue_leads.py
         for name, fill in r.get("fills", {}).items():
             if isinstance(fill, dict) and "people" in fill:
                 want["fills"][name] = counted(fill["people"])

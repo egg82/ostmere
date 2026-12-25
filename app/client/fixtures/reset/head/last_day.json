@@ -6,7 +6,7 @@
   "town": "Lower Example",
   "goal": {
    "text": "Get the mill door painted, both sides and the edges, before the rain comes in off the quay and somebody has to stand there holding a blanket over it again.",
-   "links": [],
+   "leads": null,
    "tallies": []
   },
   "season": {

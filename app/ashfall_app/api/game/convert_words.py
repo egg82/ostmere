@@ -9,6 +9,10 @@ from .convert_drawn import picture
 from .names import Names
 
 
+def beside(b: told.Beside | None) -> words.Beside | None:
+    return None if b is None else words.Beside(to=b.to, id=b.id)
+
+
 def link(k: told.Link) -> words.Link:
     return words.Link(to=k.to, id=k.id, words=k.words)
 
@@ -29,7 +33,7 @@ def talk_line(s: told.TalkSpoken) -> words.TalkLine:
 
 
 def home_line(s: told.HomeSpoken) -> words.HomeLine:
-    return words.HomeLine(**dict(line(s)), home_part=s.home_part)
+    return words.HomeLine(**dict(line(s)), home_part=s.home_part, leads=beside(s.leads))
 
 
 def scene(n: Names, s: told.SceneView) -> words.Scene:
@@ -54,7 +58,7 @@ def ended(n: Names, e: told.EndedView) -> words.Ended:
 
 
 def note(x: told.NoteView) -> words.Note:
-    return words.Note(line=x.line, text=x.text, beside=None if x.beside is None else words.Beside(to=x.beside.to, id=x.beside.id), links=[link(k) for k in x.links])
+    return words.Note(line=x.line, text=x.text, beside=beside(x.beside), links=[link(k) for k in x.links], leads=beside(x.leads))
 
 
 def chapter(p: told.PartView) -> words.Chapter:

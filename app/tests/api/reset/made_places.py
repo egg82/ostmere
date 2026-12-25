@@ -45,7 +45,7 @@ def hard() -> dict[str, object]:
                                  answers=[answer(1, "Red", "Two coats."), answer(2, "Green", "As it was.")], told="Somebody will remember.",
                                  asked_at=NOW - DAY, new=True, again=False, holds=None, soon=False,
                                  links=[link(LinkTo.PLACE, MILL, "the mill")])],
-        "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[w.Link(to=LinkTo.PLACE, id=MILL.id, words="the mill door")], tallies=[]),
+        "goal": a.Goal(text="Paint the mill door before the rain comes.", leads=w.Beside(to=LinkTo.PLACE, id=MILL.id), tallies=[]),
     }
 
 

@@ -20,6 +20,8 @@ class LinkTo(Enum):
     SKILL = "skill"
     ROAD = "road"
     BOOK_PAGE = "book_page"
+    TAB = "tab"
+    """A screen of the page, by its name."""
     SCREEN = "screen"
     PART = "part"
     """A part of a screen that a note stands beside: `mix`, `rules`, `coming` or `settings`."""
@@ -86,10 +88,19 @@ class DaySpoken(Spoken):
 
 
 @dataclass(frozen=True)
+class Beside:
+    """The thing a note stands beside. Nothing of the note's text is tapped for it, so it has no words."""
+
+    to: LinkTo
+    id: str
+
+
+@dataclass(frozen=True)
 class HomeSpoken(Spoken):
     """A line of the coming-home scene."""
 
     home_part: HomePart
+    leads: Beside | None = None   # of what is waiting, where a tap on it goes (SC2); None: nowhere
 
 
 @dataclass(frozen=True)
@@ -157,14 +168,6 @@ class EndedView:
 
 
 @dataclass(frozen=True)
-class Beside:
-    """The thing a note stands beside. Nothing of the note's text is tapped for it, so it has no words."""
-
-    to: LinkTo
-    id: str
-
-
-@dataclass(frozen=True)
 class NoteView:
     """A note that nobody has dismissed (SC53)."""
 
@@ -172,6 +175,7 @@ class NoteView:
     text: str
     beside: Beside | None
     links: tuple[Link, ...]
+    leads: Beside | None = None   # where a tap on it goes (SC2); None: nowhere
 
 
 class BookPart(Enum):

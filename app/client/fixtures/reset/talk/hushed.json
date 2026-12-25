@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -47,7 +44,8 @@
       "words": "The mill door"
      }
     ],
-    "home_part": "waiting"
+    "home_part": "waiting",
+    "leads": null
    }
   ],
   "scene": null,

@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -71,13 +68,15 @@
      "to": "card",
      "id": "c01"
     },
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "x91",
     "text": "The kettle has been on since before anybody was up, and the painter is still explaining why the green door has to be red. He says a green door looks shut even when it's open. She says it looked open enough to him on Tuesday, when he walked through it with both hands full of her best biscuits and said nothing about the paint at all. Somebody at the back asks whether there are any biscuits left. There aren't, and nobody will say who had the last one, though two people look at the floor.",
     "beside": null,
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "x92",
@@ -89,7 +88,8 @@
       "id": "l1",
       "words": "The mill"
      }
-    ]
+    ],
+    "leads": null
    }
   ],
   "questions": [],

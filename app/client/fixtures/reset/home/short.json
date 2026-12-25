@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -41,7 +38,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "opener"
+    "home_part": "opener",
+    "leads": null
    },
    {
     "line": "xh2",
@@ -59,7 +57,8 @@
       "words": "something to ask you"
      }
     ],
-    "home_part": "waiting"
+    "home_part": "waiting",
+    "leads": null
    }
   ],
   "scene": null,

@@ -19,7 +19,7 @@ const view: View = {
     stages: [{ ...stage, stage: 1, done: false }, { ...stage, stage: 2, done: false }], stage: 1 })),
   needs: mapped.needs.map((n, i) => ({ ...n, place: `l${i + 1}` })),
   roads: mapped.roads.map((r) => (r.raids ? { ...r, raids: { ...r.raids, id: "l1" } } : r)),
-  goal: { ...hard.goal!, links: [link("l1", "one"), link("l2", "two")] },
+  goal: { ...hard.goal!, leads: { to: "place", id: "l1" } },
   questions: [q1, ...asked.questions.slice(1)],
   changeable: [{ ...mine, question: "q4", place: "town", person: null }, { ...mine, question: "q5", place: "l1", person: null },
     { ...mine, question: "q6", place: "l1", person: "p01" }, { ...mine, question: "q7", place: "town", person: "p05" }],
@@ -74,8 +74,10 @@ await stays("tile", ".work-card .way");
 await press('.card-more[data-card="c03"]');
 for (const sel of [".card-words .way", ".stages .way", ".on-it .way", ".sheet-at .way"]) await stays("sheet", sel, () => openSheetOf(p));
 
-// the goal's ways
+// the goal's way, a button of its own once the line is too long
 await open();
+Object.assign(one(".goal-text"), { scrollWidth: 900, clientWidth: 300 });
+await draw(structuredClone(view));
 await press(".goal-line");
 await stays("goal", ".goal-way");
 

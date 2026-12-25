@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -41,7 +38,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "opener"
+    "home_part": "opener",
+    "leads": null
    },
    {
     "line": "xh2",
@@ -53,7 +51,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "finished"
+    "home_part": "finished",
+    "leads": null
    },
    {
     "line": "xh3",
@@ -65,7 +64,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "finished"
+    "home_part": "finished",
+    "leads": null
    },
    {
     "line": "xh5",
@@ -83,7 +83,8 @@
       "words": "something to ask you"
      }
     ],
-    "home_part": "waiting"
+    "home_part": "waiting",
+    "leads": null
    },
    {
     "line": "xh6",
@@ -101,7 +102,8 @@
       "words": "What colour, then?"
      }
     ],
-    "home_part": "waiting"
+    "home_part": "waiting",
+    "leads": null
    },
    {
     "line": "xh7",
@@ -119,7 +121,8 @@
       "words": "The south shed"
      }
     ],
-    "home_part": "waiting"
+    "home_part": "waiting",
+    "leads": null
    },
    {
     "line": "xh8",
@@ -142,7 +145,8 @@
       "words": "the shed"
      }
     ],
-    "home_part": "waiting"
+    "home_part": "waiting",
+    "leads": null
    },
    {
     "line": "xh9",
@@ -160,7 +164,8 @@
       "words": "marbles"
      }
     ],
-    "home_part": "waiting"
+    "home_part": "waiting",
+    "leads": null
    },
    {
     "line": "xh4",
@@ -172,7 +177,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "lost"
+    "home_part": "lost",
+    "leads": null
    }
   ],
   "scene": {

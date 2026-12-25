@@ -12,6 +12,7 @@ from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Lin
                        Tap)
 from ..sets import read_sets
 from ..targets import exact, whole
+from .leads import line_leads
 from .page import WHERE
 from .source import Json, Source, both
 
@@ -99,6 +100,7 @@ class Lines:
     def line(self, at: str, r: Json) -> Line:
         slot = Slot(r["in"]) if r["in"] in Slot else None
         when, hush = self.src.when(r["when"]), ALWAYS
+        leads = line_leads(r, when)
         if slot is not None:
             when = self.src.opened(at, when, *(self.src.quiet.get(at, ()) if slot in TALK else ()))
             if slot in TALK or slot is Slot.RETURN and r["seq"] != HOME_SEQ[HomePart.WAITING]:  # what is waiting is all of the coming home that plays under a hush (EN12)
@@ -108,7 +110,7 @@ class Lines:
         return Line(LineKey(r["id"]), StretchId(at), slot or r["in"], exact(r["seq"]), r["who"], when, r["text"],
                     {k: self.blank(at, f) for k, f in r.get("fills", {}).items()}, read_sets(r.get("sets", {})),
                     r.get("silent", False), self.tap(r.get("tap")),
-                    r.get("struck", False), hush, r.get("after_scene", False))
+                    r.get("struck", False), hush, r.get("after_scene", False), leads)
 
     def tap(self, tap: Any) -> Tap | None:
         return None if not tap else Tap() if tap is True else Tap(tap["name"], tap["spot"])

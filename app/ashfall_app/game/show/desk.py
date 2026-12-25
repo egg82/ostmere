@@ -6,9 +6,11 @@ from functools import cached_property, lru_cache
 
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
+from ...design.compile.leads import said_leads
 from ...design.conditions import Condition, Facts
 from ...design.facts import KeptFacts
 from ...design.ids import OPENING, PersonId, PlaceId
+from ...design.lead import Lead
 from ...design.records import Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
@@ -79,6 +81,11 @@ class Words:
             for kind, name in parts(s.fields["beside"]).items()
             for line in listed(s.fields.get("lines"))}
         """What each note's line stands beside (SC53)."""
+        self.note_leads: Mapping[LineKey, Lead | None] = {
+            LineKey(str(line)): said_leads(parts(s.fields["leads"]) or None)
+            for s in catalogue.screens if s.kind == "screen" and "leads" in s.fields
+            for line in listed(s.fields.get("lines"))}
+        """Of the notes whose record says where they lead (SC2); the rest lead to what they stand beside."""
 
 
 class _ById:

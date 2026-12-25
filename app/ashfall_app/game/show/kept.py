@@ -37,12 +37,21 @@ def kept_words(d: Desk, refusals: Iterable[Refusal], short_of: int | None = None
             out[Named.PERSON, person] = called(d, person, d.facts)
             if by != r.why.value:
                 out[Named.KEEPS, by] = next(iter(d.texts(f"card:{by}")), "") or _word(d, _why(by), None)
+        out |= _hurt_open(d, r)
     return out
 
 
 def halves(d: Desk, refusals: Iterable[Refusal]) -> Mapping[CardId, tuple[Asked, ...]]:
     """The need lines of `kept_words`, each apart, in the same order."""
     return {r.card: tuple(w.asked for w in waited_on(d, r.card)) for r in refusals if r.card is not None}
+
+
+def _hurt_open(d: Desk, r: Refusal) -> Mapping[tuple[Named, str], str]:
+    """Somebody down by what a state says has no record that counts their days, so no end is known."""
+    counted = {h.person for h in d.save.economy.hurts}
+    if not any(by == Why.HURT.value and person not in counted for person, by in r.people):
+        return {}
+    return {(Named.KEEPS, Why.HURT.value): d.words.own.get("state:hurt_open", "")}
 
 
 def _why(by: str) -> Why:

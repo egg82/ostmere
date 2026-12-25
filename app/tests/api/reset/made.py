@@ -41,7 +41,7 @@ def view(**over: object) -> r.Shown:
     """An ordinary visit with nothing waiting, and `over` on top."""
     base: dict[str, object] = {
         "at": NOW, "actions": 312, "town": TOWN.name, "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "talk": [],
-        "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")], tallies=[a.Count(have=1, of=3)]),
+        "goal": a.Goal(text="Paint the mill door before the rain comes.", leads=w.Beside(to=LinkTo.PLACE, id=MILL.id), tallies=[a.Count(have=1, of=3)]),
         "season": a.Season(season_id="dry", next_id=None, name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
@@ -302,9 +302,9 @@ def forty_people() -> r.Shown:
     return view(
         people=people(40), picture=picture(figures=40), talk=[talk.talked(1, "Has anyone seen my good brush?", Voice.PERSON, PIM),
                                                               talk.talked(2, "It's in the soup.", Voice.PERSON, SUNNIVA)],
-        notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=w.Beside(to=LinkTo.CARD, id="c01"), links=[]),
-               w.Note(line="x91", text=LONG, beside=None, links=[]),
-               w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")])],
+        notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=w.Beside(to=LinkTo.CARD, id="c01"), links=[], leads=None),
+               w.Note(line="x91", text=LONG, beside=None, links=[], leads=None),
+               w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")], leads=None)],
         sounds=[p.Sound(sound=s, plays=how, recordings=files, place=at, keeps=["y1"] if how is Plays.SILENCE else [], caption=c)
                 for s, how, files, at, c in sounds])
 

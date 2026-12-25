@@ -28,7 +28,7 @@ type Shown = Wire["Shown"];
 const quiet = payload<Shown>("quiet");
 const card = quiet.view.cards[0]!.card;
 const CARD = `[data-card="${card}"]`;
-const note = (line: string, to: "card" | "part" | "store", id: string, text = `About ${line}.`): Wire["Note"] => ({ line, text, beside: { to, id }, links: [] });
+const note = (line: string, to: "card" | "part" | "store", id: string, text = `About ${line}.`): Wire["Note"] => ({ line, text, beside: { to, id }, links: [], leads: null });
 
 let view = {} as Wire["View"];
 let clock = 0;

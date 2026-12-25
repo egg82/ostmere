@@ -11,6 +11,7 @@ from ...save import Save
 from ...told import Cause, DaySpoken, Spoken
 from .. import said
 from ..desk import desk
+from ..leads import NOWHERE
 from . import causes
 
 
@@ -34,7 +35,7 @@ def heard(save: Save, catalogue: Catalogue, seam: Seam) -> tuple[Save, tuple[Kep
     if not unkept:
         return save, ()
     d, last = desk(save, catalogue, seam), save.page.last
-    there = [x for x in (*said.home(d), *(x for e in said.ended(d) for x in e.lines), *said.talk(d)) if x.text]
+    there = [x for x in (*said.home(d, NOWHERE), *(x for e in said.ended(d) for x in e.lines), *said.talk(d)) if x.text]
     all_said = (*last.coming_home, *(s for e in last.ended for s in e.result.lines), *last.talk)
     hidden = Counter(s.line for s in all_said if s.text) - Counter(x.line for x in there)
     wanted = unkept - hidden   # what is held back is the newest of its kind

@@ -63,7 +63,7 @@ assert.equal(all(p, ".given").length, 0);
 
 // loose notes are up one at a time, the next when one is dismissed
 const quiet = payload<Shown>("talk/quiet");
-const two: Shown = { ...quiet, view: { ...quiet.view, notes: [...quiet.view.notes, { line: "n9", text: "A second note.", beside: null, links: [] }] } };
+const two: Shown = { ...quiet, view: { ...quiet.view, notes: [...quiet.view.notes, { line: "n9", text: "A second note.", beside: null, links: [], leads: null }] } };
 p = await page(["talk/quiet"], (s) => { s.open = () => Promise.resolve(two); });
 const loose = async (): Promise<string | null> => { set(p, ".home-notes", 0, 100, 340, 0); await pressed(); return upNote(); };
 const off2 = async (): Promise<void> => { noteBox().querySelector(".cross")!.click(); await wait(1600); };

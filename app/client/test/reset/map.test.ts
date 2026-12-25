@@ -140,7 +140,7 @@ p = await rim("map/rim_full", (server) => {
   server.open = async () => {
     const got = await open();
     if (got.kind !== "view") return got;
-    return { ...got, view: { ...got.view, notes: [{ line: "x1", text: got.view.rim_top[0]!, beside: null, links: [] }] } };
+    return { ...got, view: { ...got.view, notes: [{ line: "x1", text: got.view.rim_top[0]!, beside: null, links: [], leads: null }] } };
   };
 });
 assert.equal(all(p, ".rim-page").length, 1);

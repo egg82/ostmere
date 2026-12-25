@@ -1,10 +1,8 @@
-// The goal: one line, opened in full on a tap if it doesn't fit, and the way to the place or card it waits on (SC44).
+// The goal: one line, opened in full on a tap if it doesn't fit, and the way to what it leads to (SC44).
 import { el, setText } from "../../ui/dom";
 import { fill } from "../places/townsrow";
-import type { ScreenContext, View, Where } from "../shell/screen";
-import { pageOf } from "../talk/leads";
-
-interface Way { to: Where; words: string }
+import type { ScreenContext, View } from "../shell/screen";
+import { leads } from "../talk/leads";
 
 export class GoalLine {
   readonly node = el("div", "goal-bar");
@@ -14,7 +12,8 @@ export class GoalLine {
   private readonly count = el("span", "goal-count");
   private line: HTMLElement = el("p", "goal-line");
   private readonly ways = el("div", "goal-ways");
-  private to: Way[] = [];
+  private go: (() => void) | null = null;
+  private led: NonNullable<View["goal"]>["leads"] = null;
   private long = false;
   private open = false;
 
@@ -25,15 +24,16 @@ export class GoalLine {
     if ("fonts" in document) void document.fonts.ready.then(() => this.fit());
   }
 
-  /** `leads`: the player can go to what it names from here. */
-  draw(view: View, leads: boolean): void {
+  /** `whole`: the player can go to what it leads to from here. */
+  draw(view: View, whole: boolean): void {
     this.node.hidden = view.goal === null;
     const text = view.goal?.text ?? "";
     if (this.text.textContent !== text) this.open = false;
     setText(this.label, `${this.ctx.word("heading/goal")}: `);
     setText(this.text, text);
     setText(this.count, view.goal?.tallies.map((c) => `${c.have}/${c.of}`).join(" ") ?? "");
-    this.to = leads && view.goal ? view.goal.links.flatMap((l) => way(view, l)) : [];
+    this.led = view.goal?.leads ?? null;
+    this.go = whole && this.led ? leads(this.ctx, view, this.led) : null;
     this.fit();
   }
 
@@ -44,16 +44,16 @@ export class GoalLine {
   }
 
   private arrange(): void {
-    const opens = this.long || this.to.length > 1;
-    this.open &&= opens;
+    this.open &&= this.long;
     this.node.classList.toggle("open", this.open);
-    const tag = opens || this.to.length > 0 ? "button" : "p";
+    const tag = this.long || this.go ? "button" : "p";
     if (this.line.tagName.toLowerCase() !== tag) this.remake(tag);
-    this.line.classList.toggle("goes", !opens && this.to.length > 0);
-    if (opens) this.line.setAttribute("aria-expanded", String(this.open));
+    this.line.classList.toggle("goes", !this.long && this.go !== null);
+    if (this.long) this.line.setAttribute("aria-expanded", String(this.open));
     else this.line.removeAttribute("aria-expanded");
-    const apart = opens && (this.open || this.to.length === 1);
-    fill(this.ways, [apart, this.open, this.to], () => (apart ? this.to.map((w) => this.wayNode(w)) : []));
+    // one that is too long for its line opens on a tap, so its arrow is a button of its own
+    const go = this.long ? this.go : null;
+    fill(this.ways, [go && this.led, this.text.textContent], () => (go ? [this.wayNode(go)] : []));
   }
 
   private remake(tag: "button" | "p"): void {
@@ -66,21 +66,15 @@ export class GoalLine {
   }
 
   private tapped(): void {
-    if (this.long || this.to.length > 1) { this.open = !this.open; this.arrange(); }
-    else if (this.to[0]) this.ctx.goTo(this.to[0].to);
+    if (this.long) { this.open = !this.open; this.arrange(); }
+    else this.go?.();
   }
 
-  private wayNode(w: Way): HTMLElement {
+  private wayNode(go: () => void): HTMLElement {
     const node = el("button", "goal-way");
     node.type = "button";
-    node.append(el("span", this.open ? "" : "heard-only", w.words));
-    node.addEventListener("click", () => this.ctx.goTo(w.to));
+    node.setAttribute("aria-label", this.text.textContent ?? "");
+    node.addEventListener("click", go);
     return node;
   }
-}
-
-/** A link to what isn't on any page leads nowhere. */
-function way(view: View, link: NonNullable<View["goal"]>["links"][number]): Way[] {
-  const to = pageOf(view, link);
-  return to ? [{ to, words: link.words }] : [];
 }

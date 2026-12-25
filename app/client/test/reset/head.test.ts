@@ -176,3 +176,15 @@ p = await page(["scene_taps"], (server) => {
   server.open = async () => changed(await open(), (v) => ({ ...v, felt: view("first_day").felt }));
 });
 assert.ok(one(p, ".felt").hidden, "a scene has the goal alone");
+
+// a goal that leads to a tab turns to it, and one that leads to what isn't on screen is no button (SC44)
+const led = async (id: string): Promise<Page> => page(["quiet"], (s) => {
+  const open = s.open;
+  s.open = async () => changed(await open(), (v) => ({ ...v, goal: { ...v.goal!, leads: { to: "tab", id } } }));
+});
+p = await led(view("quiet").screens.at(-1)!.screen);
+assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "button");
+assert.ok(one(p, ".goal-line").classList.contains("goes"));
+one(p, ".goal-line").click();
+p = await led("no_such_tab");
+assert.equal(one(p, ".goal-line").tagName.toLowerCase(), "p");

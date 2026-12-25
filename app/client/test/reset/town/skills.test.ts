@@ -42,7 +42,7 @@ assert.ok(fill(rowOf(p)).startsWith("scaleX(0.25"), fill(rowOf(p)));
 assert.ok(rowOf(p).closest(".skill-list"), "the row is in the list");
 {
   const noted = await game((view) => {
-    view.notes = [{ line: "sk1", text: "t", beside: { to: "skill", id: view.skills[0]!.skill }, links: [] }];
+    view.notes = [{ line: "sk1", text: "t", beside: { to: "skill", id: view.skills[0]!.skill }, links: [], leads: null }];
     view.questions = [];
   });
   tab(noted, "town").click();

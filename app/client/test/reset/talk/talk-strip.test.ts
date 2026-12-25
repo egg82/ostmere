@@ -146,7 +146,7 @@ assert.deepEqual(strip(p), []);
 
 // a note that waits for the strip goes first, and talk comes once it has gone
 const card = base.cards.find((c) => c.group !== null)!.card;
-p = await up(view({ notes: [{ line: "n", text: "A note.", beside: { to: "card", id: card }, links: [] }] }));
+p = await up(view({ notes: [{ line: "n", text: "A note.", beside: { to: "card", id: card }, links: [], leads: null }] }));
 set(p, `[data-card="${card}"]`, 0, 80, 360, 660);
 await press(p);
 assert.deepEqual([upNote(), strip(p)], ["n", []]);
