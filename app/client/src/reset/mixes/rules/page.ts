@@ -26,5 +26,5 @@ export function rulesTab(ctx: TabContext): Tab {
     list.draw(view, day);
   }
 
-  return { node, draw, showDay: show, left: () => { owner = ""; } };
+  return { node, draw, showDay: show, showRule: list.show, left: () => { owner = ""; } };
 }

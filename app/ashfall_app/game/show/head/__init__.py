@@ -1,6 +1,6 @@
 """The head of the page: the goal, the season, the player's own needs and the stores (SC44 to SC46)."""
 import math
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import replace
 from fractions import Fraction
 from itertools import accumulate
@@ -248,13 +248,28 @@ def _cause(d: Desk, source: str) -> str:
             return ""
 
 
+def _by_row(d: Desk, shown: set[CardId], rates: Iterable[tuple[str, Fraction]]) -> dict[str | None, Fraction]:
+    """A card on screen is its own row, another source its cause's, and None is what has no name for the player."""
+    of: dict[str | None, Fraction] = {}
+    for source, by in rates:
+        row = str(source) if source in shown else _cause(d, str(source)) or None
+        of[row] = of.get(row, Fraction(0)) + by
+    return of
+
+
+def _wants(d: Desk, store: StoreId, shown: set[CardId]) -> tuple[tuple[str | None, int], ...]:
+    """Of an empty store that somebody goes short of, what each taker would take of it."""
+    takes = [line for line in d.at.table.lines if line.store == store and line.want < 0]
+    if all(line.gets <= line.want for line in takes):
+        return ()
+    of = _by_row(d, shown, ((line.source, line.want) for line in takes))
+    return tuple((row, math.floor(by * RATE_SCALE)) for row, by in of.items())
+
+
 def _store(d: Desk, store: StoreId) -> StoreView:
     economy, shown = d.save.economy, {c.id for c in d.cards}
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
-    of: dict[str | None, Fraction] = {}
-    for line in lines:
-        row = str(line.source) if line.source in shown else _cause(d, str(line.source)) or None
-        of[row] = of.get(row, Fraction(0)) + line.gets
+    of = _by_row(d, shown, ((line.source, line.gets) for line in lines))
     rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
     named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
@@ -272,7 +287,7 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     limit = None if not whole else max(cap, there) if whole > 0 and cap is not None else 0 if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), cap, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
-                     untimed=store in d.untimed)
+                     untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else ())
 
 
 def _limit(d: Desk, store: StoreId) -> int | None:

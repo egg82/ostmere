@@ -44,6 +44,8 @@ class StoreView:
     """Its rate is about to change (`Desk.untimed`), so the page says no time of it."""
     raid: str | None = None
     """How often raids come and what one tonight would take of it. No part of its rate."""
+    wants: tuple[tuple[str | None, int], ...] = ()
+    """An empty store that somebody goes short of: each taker, by row as `sources`, with what it would take (SC46)."""
 
 
 @dataclass(frozen=True)

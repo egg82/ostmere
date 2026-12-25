@@ -3,7 +3,7 @@ import type { Wire } from "../../../api/reset";
 import { heldAt, itemsHeld } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { percent } from "../facts";
-import { capOf, markText, valueOf } from "./level";
+import { capOf, ruleMarks } from "./level";
 import type { RuleShown } from "./row";
 import { useGroups, useId, waitGroups, waitId } from "./rulechoices";
 import { onStore, type Rule, type StoreRule } from "./ruleset";
@@ -38,9 +38,8 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const store = onStore(when) ? when.store : "";
   const cap = onStore(when) ? capOf(view, store) : null;
   const held = onStore(when) ? heldIn(ctx, view, store) : null;
-  const marks = (on: StoreRule): string => ctx.word(on.over ? "rule_over" : "rule_under", { n: markText(on.comes_on.kind, valueOf(on.comes_on)), m: markText(on.lets_go.kind, valueOf(on.lets_go)) });
   return {
-    rule, number, cap, marks,
+    rule, number, cap, marks: (on: StoreRule) => ruleMarks(ctx, on),
     waits: when.kind === "otherwise" ? ctx.word("rule_else") : when.name ?? view.stores.find((s) => s.store === store)?.name ?? view.rule_needs.find((r) => when.kind === "need" && r.need === when.need)?.name ?? "\u2014",
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "",
     why: id === DRAFT ? "" : id === FALLBACK ? (day.rule_on === null ? ctx.word("rule_on") : "") : reason(ctx, seen, rule, n),

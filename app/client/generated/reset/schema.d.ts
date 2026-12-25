@@ -2142,6 +2142,11 @@ export interface components {
              */
             sources: components["schemas"]["Source"][];
             /**
+             * Wants
+             * @description Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.
+             */
+            wants: components["schemas"]["Source"][];
+            /**
              * Made By
              * @description The cards on screen that make it.
              */

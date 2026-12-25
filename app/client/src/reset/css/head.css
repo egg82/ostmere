@@ -5,7 +5,7 @@ html { scroll-padding-top: var(--goal-h, 0px); }
 :is(.goal-bar, .coming-line, .felt, .camp-bar, .head-tiles, .head-panel) { width: 100%; max-width: 46rem; margin: 0 auto; box-sizing: border-box; }
 .goal-bar { position: sticky; z-index: 4; top: 0; display: flex; align-items: stretch; padding-top: env(safe-area-inset-top); background: var(--bg); border-bottom: 1px solid var(--rule); }
 .goal-line { position: relative; display: flex; align-items: center; flex: 1 1 0; min-width: 0; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border: 0; text-align: left; font: inherit; font-style: italic; line-height: 1.35; color: var(--ink-hi); background: transparent; }
-button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
+button.goal-line, .goal-way, .head-tile { cursor: pointer; }
 .goal-text { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .goal-count { flex: none; padding-left: .5rem; font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink-dim); }
 .goal-count:empty { display: none; }
@@ -61,48 +61,63 @@ button.goal-line, .goal-way, .head-tile, .store-rate { cursor: pointer; }
 @media (max-width: 30rem) {
   .head-tiles > .head-back { flex: 1 0 100%; border-left: 0; border-top: 1px solid var(--rule); }
 }
-.stores-panel { container-type: inline-size; }
-.store-list, .rate-list { list-style: none; margin: 0; padding: 0; }
+/* the stores (SC46): a store that something changes is a row, all of it one button; a still one is its name and numbers */
+.stores-panel { container-type: inline-size; font-variant-numeric: tabular-nums; }
+.store-list, .store-still, .rate-list { list-style: none; margin: 0; padding: 0; }
 .store-group > .group-title { padding-top: .9rem; }
-.store-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". . rate" "name name rate" "have how rate" ". . rate" "why why why"; align-items: baseline; column-gap: .6rem; padding-left: 1rem; border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
-.store-name { grid-area: name; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); }
-.store-have { grid-area: have; color: var(--ink); }
-.store-lasts { grid-area: how; color: var(--ink-dim); }
-.store-row:has(> .store-rate[hidden]) { min-height: 3rem; }
-.store-have[hidden] + .store-lasts { grid-column: 1 / 3; }
+.store-list > .store-row { position: relative; border-top: 1px solid var(--rule); }
+.store-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto .6rem; column-gap: .6rem; align-content: center; align-items: baseline; width: 100%; min-height: 54px; box-sizing: border-box; margin: 0; padding: .4rem 1rem .45rem; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--t-meta); line-height: 1.3; text-align: left; cursor: pointer; }
+.store-top > .store-name { grid-column: 1; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); overflow-wrap: anywhere; }
+.store-top > .store-have { grid-column: 2; font-size: var(--t-body); color: var(--ink-hi); text-align: right; }
+.store-have > i, .store-still .store-have > i { font-style: normal; color: var(--ink-dim); }
+.store-top::after { content: ""; grid-area: 1 / 3 / 3 / 4; align-self: center; width: .45em; height: .45em; margin-top: -.2em; box-sizing: border-box; border: solid var(--ink-dim); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.store-top[aria-expanded="true"]::after { margin-top: .2em; transform: rotate(225deg); }
+.store-lasts { grid-column: 1; min-width: 0; color: var(--ink-dim); }
+.store-rate { grid-column: 2; text-align: right; color: var(--ink-hi); }
+.store-name > .news { margin-left: .1rem; white-space: nowrap; }
 .store-lasts:is(.empty, .full, .falling) { color: var(--ink-hi); }
-/* the state's shape, as a card has it (css/work.css), and an arrow for the way a store is going */
+.store-lasts:is(.empty, .full) { font-weight: 700; }
+/* the state's shape, as a card has it (css/work.css); the stores mark only the two that are wrong */
 .lasts-words::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; box-sizing: border-box; }
 .empty > .lasts-words::before { border: 2px solid var(--alarm); border-radius: 50%; }
 .full > .lasts-words::before { background: var(--alarm); }
 .falling > .lasts-words::before { background: var(--ink-hi); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .rising > .lasts-words::before { background: var(--ink-dim); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.store-rate { grid-area: rate; align-self: stretch; display: flex; align-items: center; justify-content: flex-end; min-width: 2.75rem; min-height: 3rem; padding: 0 1rem; box-sizing: border-box; border: 0; font: inherit; color: var(--ink-hi); background: transparent; }
-.store-rate::after { content: ""; width: .45em; height: .45em; margin: -.2em 0 0 .6em; box-sizing: border-box; border: solid var(--ink-dim); border-width: 0 1px 1px 0; transform: rotate(45deg); }
-.store-rate[aria-expanded="true"]::after { margin-top: .25em; transform: rotate(225deg); }
+.store-lasts:is(.falling, .rising) > .lasts-words::before { display: none; }
+/* how full: the row's own bottom edge */
+.store-level { position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 2px; background: linear-gradient(var(--ink-dim), var(--ink-dim)) 0 0 / var(--full) 100% no-repeat var(--track); }
+/* opened: what changes it, its figures under the row's rate; a job and a rule lead somewhere, the rest is read */
+.rate-list { padding: 2px 0 8px; font-size: var(--t-meta); line-height: 1.3; }
+.rate-list > li, .rate-go { display: grid; grid-template-columns: minmax(0, 1fr) auto .6rem; column-gap: .6rem; align-items: center; box-sizing: border-box; color: var(--ink); overflow-wrap: anywhere; }
+.rate-list > li { min-height: 28px; padding: 0 1rem; }
+.rate-list > li.to { display: block; padding: 0; }
+.rate-go { width: 100%; min-height: 44px; margin: 0; padding: 0 1rem; border: 0; background: none; color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
+.rate-go::after { content: ""; grid-area: 1 / 3; justify-self: end; width: .45rem; height: .45rem; box-sizing: border-box; border: solid var(--ink-dim); border-width: 1px 1px 0 0; transform: rotate(45deg); }
+.rate-list i { margin-left: .1rem; font-style: normal; color: var(--ink-dim); }
+.source-rate { font-weight: 500; color: var(--ink-hi); text-align: right; }
+.rate-list > .rate-raid { display: block; padding-block: .3rem; }
+.rate-list > .rate-new { display: block; }
+/* the still ones: two across */
+.store-still { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.9rem, 1fr)); grid-auto-flow: dense; column-gap: 1.25rem; padding: 0 1rem; border-top: 1px solid var(--rule); }
+.store-still > .store-row:not(.turned), .store-turn { display: flex; justify-content: space-between; align-items: center; gap: .6rem; min-height: 44px; font-size: var(--t-meta); line-height: 1.3; color: var(--ink); }
+.store-still .store-name { min-width: 0; overflow-wrap: anywhere; }
+.store-still .store-have { flex: none; margin-left: auto; }
+/* one that starts to move keeps its place and becomes a button there; its list opens under its line, full width */
+.store-still > .turned { display: contents; }
+.store-turn { position: relative; width: auto; margin: 0 -.4rem; padding: 0 .4rem; border: 0; background: none; font: inherit; font-size: var(--t-meta); color: var(--ink-hi); text-align: left; cursor: pointer; }
+.store-turn:is(.up, .down) > .store-have::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--ink-hi); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.store-turn.up > .store-have::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.store-turn[aria-expanded="true"] { background: var(--press); }
+.store-still .rate-list { grid-column: 1 / -1; margin: 0 -1rem; }
+.store-more { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin: 0; padding: 0 1rem; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: var(--t-body); text-align: left; cursor: pointer; }
+.store-more::after { content: ""; width: .4rem; height: .4rem; margin-top: -.2rem; border: solid var(--ink-dim); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.store-more[aria-expanded="true"]::after { margin-top: .2rem; transform: rotate(225deg); }
+.store-more[hidden], .store-still[hidden] { display: none; }
+:is(.store-top, .rate-go, .store-turn, .store-more):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+:is(.store-top, .rate-go, .store-turn, .store-more):active { background: var(--press); }
+@media (hover: hover) { :is(.store-top, .rate-go, .store-turn, .store-more):hover { background: var(--press); } }
 .head-tile:hover, .goal-way:hover, button.goal-line:hover { background: var(--press); }
-/* a row opens from anywhere on it, so all of it answers, and the ring is round all of it */
-.store-row:has(> .store-rate:not([hidden])) { position: relative; cursor: pointer; }
-.store-row:has(> .store-rate:not([hidden])):hover { background: var(--press); }
-.store-row > .store-rate:focus-visible { outline: 0; }
-.store-row:has(> .store-rate:focus-visible) { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.store-row > .rate-list { cursor: auto; }
-.rate-list { grid-area: why; margin: 0 1rem .7rem 0; padding-left: .7rem; border-left: 2px solid var(--ink-dim); }
-.rate-source { display: flex; justify-content: space-between; gap: 1rem; padding: .15rem 0; }
-.source-rate { flex: none; color: var(--ink-hi); }
-.rate-raid { padding: .15rem 0; }
 :is(.goal-line, .goal-way, .head-tile):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-
-/* twice the text on a phone: the rate goes under what it is the rate of */
-@container (max-width: 17rem) {
-  .store-row { grid-template-rows: auto; grid-template-areas: "name name name" "have have have" "how how how" "rate rate rate" "why why why"; padding-top: .5rem; }
-  .store-rate { justify-content: flex-start; padding-left: 0; }
-  .rate-source { flex-wrap: wrap; justify-content: flex-start; column-gap: .6rem; }
-}
-@media (min-width: 48rem) {
-  .store-list { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
-  .store-row:nth-child(even) { border-left: 1px solid var(--rule); }
-}
 
 /* the camp's level (head/camp.ts): its level, the next thing and the bar to it. It is warm, being the player's, and no control. */
 .camp-bar { padding: .4rem 1rem .5rem; font-size: var(--t-meta); line-height: 1.3; background: var(--bg); border-bottom: 1px solid var(--rule); }

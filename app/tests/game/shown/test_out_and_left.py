@@ -104,3 +104,15 @@ def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue) -> Non
     claims = {s.id.removeprefix("item:") for s in made.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "claim"}
     assert {s.store for s in stores if not s.rated} == claims & {s.store for s in stores} >= {"hand_hours", "cart_days"}
     assert any(s.rated for s in stores)
+
+
+def test_an_empty_store_says_what_each_taker_would_take_of_it(made: Catalogue) -> None:
+    dry = replace(made, cards={name: card for name, card in made.cards.items() if name != WALL})   # nothing brings any
+    save = fires(dry)
+    held = replace(save.economy, stores={**save.economy.stores, WOOD: Segment(save.economy.time, 0, 0)})
+    [store] = [s for s in wire_view(view(replace(save, economy=held), dry)).stores if s.store == WOOD and s.at_place is None]
+    assert store.now is not None and store.now.rate == 0
+    assert store.wants and all(taker.rate < 0 for taker in store.wants)
+    wet = replace(save.economy, stores={**save.economy.stores, WOOD: Segment(save.economy.time, 100 * QUANTITY_SCALE, 0)})
+    [full] = [s for s in wire_view(view(replace(save, economy=wet), dry)).stores if s.store == WOOD and s.at_place is None]
+    assert full.wants == []

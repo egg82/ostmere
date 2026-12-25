@@ -1,5 +1,5 @@
 // A rule's two marks on a store (SC75): each an amount or a share of what the store can hold, by itself, as the server keeps them.
-import type { View } from "../../shell/screen";
+import type { ScreenContext, View } from "../../shell/screen";
 import { itemsSet, UNITS_PER_ITEM } from "../../shell/amounts";
 import { percent } from "../facts";
 import { STEP, WHOLE } from "../shares";
@@ -32,6 +32,10 @@ export function markIn(mark: Mark, unit: Unit, cap: Cap): number | null {
 
 /** A mark as it is read. An amount past the limit reads 100% as a share, and itself as an amount. */
 export const markText = (kind: Unit, value: number): string => (kind === "units" ? itemsSet(value) : `${percent(value)}%`);
+
+/** A rule's two marks, as its row says them. */
+export const ruleMarks = (ctx: ScreenContext, on: StoreRule): string =>
+  ctx.word(on.over ? "rule_over" : "rule_under", { n: markText(on.comes_on.kind, valueOf(on.comes_on)), m: markText(on.lets_go.kind, valueOf(on.lets_go)) });
 
 /** Whether the mark can be this: inside the store, above nothing where it starts a rule that waits under, and on its own side of the other. */
 export function fits(when: StoreRule, which: Which, mark: Mark, cap: Cap): boolean {

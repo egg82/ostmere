@@ -4,11 +4,12 @@
 // the room goes to the work (css/phone.css): the strip is pinned over the cards, and "Something new" is under the last of them.
 import { el } from "../../ui/dom";
 import { LOW_UNDER_SCENE, RAIL, UPRIGHT } from "../../ui/layout";
-import { StoreGroup } from "../head/stores";
+import { Stores } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
 import { storesShown } from "../shell/parts";
+import { placeOf } from "../head/storeorder";
 import type { ScreenContext, View } from "../shell/screen";
 import { Talk } from "../talk/talk";
 import { phone, wide } from "./scroll";
@@ -31,7 +32,7 @@ export class Frame {
   private readonly low = el("div", "low");
   private readonly panel = el("div", "panel");
   private readonly picture: Looking;
-  private readonly stores: StoreGroup;
+  private readonly stores: Stores;
   private readonly skills: SkillList;
   /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
   private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
@@ -52,7 +53,7 @@ export class Frame {
     this.strip = new Strip(ctx, this.node);
     this.talk = new Talk(ctx, this.strip);
     this.picture = new Looking(ctx);
-    this.stores = new StoreGroup(ctx);
+    this.stores = new Stores(ctx, true);
     this.skills = new SkillList(ctx);
     this.box.append(this.picture.node);
     this.low.append(this.stores.node);
@@ -165,11 +166,12 @@ export class Frame {
     const picture = this.pictureOf(view, place);
     this.box.hidden = picture === null;
     if (picture) this.picture.draw(view, picture);
-    const held = storesShown(view).filter((s) => (s.at_place?.id ?? TOWN) === place);
+    // the town's page has every place's, each under its name; a place's has its own
+    const held = storesShown(view).filter((s) => place === TOWN || placeOf(s) === place);
     this.low.hidden = held.length === 0;
     const at = `${tab}/${place}`;
     if (at !== this.at) { this.at = at; this.stores.left(); }
-    this.stores.draw("", false, held);
+    this.stores.draw(view, held);
     // in front of the player, so each is New until another tab or place is up
     if (tab !== null && !WIDE_TABS.includes(tab) && !this.telling && window.matchMedia(LOW_UNDER_SCENE).matches) this.ctx.fresh.openAll(held.map((s) => [s.store, s.new]));
     this.skills.draw(view);

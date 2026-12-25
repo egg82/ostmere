@@ -258,6 +258,7 @@
       "rate": 1250
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1633,6 +1634,14 @@
    {
     "word": "rate_none",
     "text": "Nothing is changing it."
+   },
+   {
+    "word": "wasted_here",
+    "text": "{n} an hour wasted"
+   },
+   {
+    "word": "stores_more",
+    "text": "{n} more stores"
    },
    {
     "word": "wood_out",

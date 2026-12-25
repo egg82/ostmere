@@ -6069,6 +6069,14 @@
             "title": "Sources",
             "type": "array"
           },
+          "wants": {
+            "description": "Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Wants",
+            "type": "array"
+          },
           "made_by": {
             "description": "The cards on screen that make it.",
             "items": {
@@ -6124,6 +6132,7 @@
           "fills_at",
           "empties_at",
           "sources",
+          "wants",
           "made_by",
           "split",
           "rated",

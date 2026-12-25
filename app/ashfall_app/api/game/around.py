@@ -65,6 +65,8 @@ class Store(Wire):
     empties_at: At | None
     sources: list[Source]
     """Everything that changes the rate, adding up to it."""
+    wants: list[Source]
+    """Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing."""
     made_by: list[Id]
     """The cards on screen that make it."""
     split: list[Split]

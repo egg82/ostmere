@@ -5,7 +5,7 @@ import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { found, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
 import { canMake, waitGroups, waitId, waitsOn } from "./rulechoices";
-import { ruleRow } from "./rulerow";
+import { ruleRow, type RuleRow } from "./rulerow";
 import { setRules, type Rule } from "./ruleset";
 import { DRAFT, entries, shownOf } from "./shown";
 
@@ -35,7 +35,9 @@ function offeredStill(ctx: ScreenContext, list: List, view: View, day: Wire["Day
   if (!list.draft) list.open = null;
 }
 
-export function ruleList(ctx: ScreenContext, toDay: ToDay): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
+type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: { rule?: number; store?: string }): void };
+
+export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const node = el("section", "mix-rules");
   const ol = el("ol", "rule-list");
   const make = el("div", "rule-new");
@@ -51,17 +53,32 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): { node: HTMLElement;
   make.append(start, full);
   node.append(ol, make, doing.said);
 
-  start.addEventListener("click", () => {
-    tapFeedback();
+  /** A new rule that waits on `value`, or on the first thing there is, with what it runs still to be picked. */
+  function begin(value?: string): RuleRow | undefined {
     const { view, day } = list.now!;
-    const first = waitGroups(ctx, view)[0]?.choices[0];
-    if (!first) return;
-    list.draft = waitsOn(view, day, { kind: "mix", when: { kind: "otherwise" }, mix: view.mixes[0]?.mix ?? "" }, first.id, true);
+    const waits = value ?? waitGroups(ctx, view)[0]?.choices[0]?.id;
+    if (!waits) return undefined;
+    list.draft = waitsOn(view, day, { kind: "mix", when: { kind: "otherwise" }, mix: view.mixes[0]?.mix ?? "" }, waits, true);
     list.open = DRAFT;
     list.redraw();
-    const row = rowOf(list, DRAFT)!;
-    row.when.open(() => { row.use.open(); });
+    return rowOf(list, DRAFT);
+  }
+
+  start.addEventListener("click", () => {
+    tapFeedback();
+    const row = begin();
+    row?.when.open(() => { row.use.open(); });
   });
+
+  function show({ rule, store }: { rule?: number; store?: string }): void {
+    if (!list.now) return;
+    if (store !== undefined) { begin(`store ${store}`)?.focus(); return; }
+    if (rule === undefined || !list.now.day.rules[rule]) return;
+    list.draft = null;
+    list.open = idAt(list, rule);
+    list.redraw();
+    rowOf(list, list.open)?.focus();
+  }
 
   function draw(view: View, day: Wire["Day"]): void {
     doing.draw(view);
@@ -87,5 +104,5 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): { node: HTMLElement;
     setText(full, ctx.word("rules_full"));
   }
 
-  return { node, draw };
+  return { node, draw, show };
 }

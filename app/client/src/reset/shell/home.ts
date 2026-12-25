@@ -38,6 +38,8 @@ export interface Tab extends Screen {
   showSkill?(skill: string): void;
   /** Turns to this person's day. The tab is open. */
   showDay?(owner: string): void;
+  /** Opens this rule of the day that is up, or a new one that waits on the store. */
+  showRule?(at: Pick<Where, "rule" | "store">): void;
   /** Opens the Book on this page, or on this person's. The tab is open. `linked`: from a link, so Back leaves the Book. */
   showPage?(id: string, linked: boolean): void;
   /** The player tapped its button, whether or not it was up. */
@@ -113,7 +115,8 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   /** Only a card, a skill, a day's rules or a page of the Book: a place opens over the page, and a store above it. */
   function goTo(to: Where): void {
     day.close();
-    if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); return; }
+    if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
+    if (to.page === "day") { toDay(to.id, to.mix); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
     go(to.page === "skill" ? "town" : "work");
