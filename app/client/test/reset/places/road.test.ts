@@ -1,9 +1,9 @@
 // A road's page (SC35) and the roads under the map, on their payloads.
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { pageOf } from "../../src/reset/talk/leads";
-import type { FakeEl } from "../fake-dom";
-import { changed, page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { pageOf } from "../../../src/reset/talk/leads";
+import type { FakeEl } from "../../fake-dom";
+import { changed, page, payload, wait, type Page } from "../page";
 
 type Road = Wire["View"]["roads"][number];
 
