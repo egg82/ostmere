@@ -1,9 +1,9 @@
 // A draft whose mix was changed elsewhere since: both are drawn, and nothing can be saved until the player has picked one.
-import { el } from "../../ui/dom";
-import type { ScreenContext } from "../shell/screen";
-import { hueOf } from "./bar";
-import { percent } from "./facts";
-import { WHOLE, type Part } from "./shares";
+import { el } from "../../../ui/dom";
+import type { ScreenContext } from "../../shell/screen";
+import { hueOf } from "../bar";
+import { percent } from "../facts";
+import { WHOLE, type Part } from "../shares";
 
 export function conflict(ctx: ScreenContext, on: { take(): void; keep(): void }): { node: HTMLElement; draw(both: { saved: readonly Part[]; mine: readonly Part[] } | null): void } {
   const node = el("section", "mix-twice");

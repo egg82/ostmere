@@ -22,11 +22,13 @@
   },
   "landings": [],
   "season": {
+   "season_id": "dry",
    "name": "The dry weeks",
    "effects": [
     "Paint dries in half the time."
    ],
    "next": null,
+   "next_id": null,
    "days_left": null
   },
   "home": [],
@@ -2092,6 +2094,10 @@
     "text": "Needs"
    },
    {
+    "word": "heading/rule_seasons",
+    "text": "Seasons"
+   },
+   {
     "word": "heading/rule_mixes",
     "text": "Mixes"
    },
@@ -2406,6 +2412,34 @@
    {
     "word": "more_tab",
     "text": "More"
+   },
+   {
+    "word": "share_out",
+    "text": "Out"
+   },
+   {
+    "word": "add_job",
+    "text": "Add job"
+   },
+   {
+    "word": "mix_more",
+    "text": "More"
+   },
+   {
+    "word": "share_was",
+    "text": "was {n}%"
+   },
+   {
+    "word": "mix_on_now",
+    "text": "{mix} on now"
+   },
+   {
+    "word": "mix_draft",
+    "text": "draft"
+   },
+   {
+    "word": "other_stores",
+    "text": "Stores ({n})"
    },
    {
     "word": "turn_on",

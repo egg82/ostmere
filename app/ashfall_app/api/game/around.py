@@ -29,11 +29,14 @@ class Landing(Wire):
 
 
 class Season(Wire):
+    season_id: Id
     name: Words | None
     """Null: the sheets have no word for it."""
     effects: list[Words]
     next: Words | None
     """Null before the sign."""
+    next_id: Id | None
+    """With `next`."""
     days_left: int | None
     """At most. Null: nothing is counting, and the card says so."""
 

@@ -42,7 +42,7 @@ def view(**over: object) -> r.Shown:
     base: dict[str, object] = {
         "at": NOW, "actions": 312, "town": TOWN.name, "landings": [], "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "talk": [],
         "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")], tallies=[a.Count(have=1, of=3)]),
-        "season": a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
+        "season": a.Season(season_id="dry", next_id=None, name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
@@ -242,7 +242,7 @@ def preview(bar: d.DayBar, wasted: int) -> r.Preview:
     waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=wasted)
     return r.Preview(kind="preview", until_at=NOW + 14 * DAY, bar=bar, rows_full=[r.RowFull(owner=day(0).owner, full=[waste])], stores_after=[
         r.StoreAfter(store=s.store, rate=s.now.rate + 150, fills_at=None if s.fills_at is None else s.fills_at - 900, empties_at=s.empties_at)
-        for s in stores() if s.now], landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals(), skill_levels=skill_lines())
+        for s in stores() if s.now], whole=True, landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 2 * DAY, short_of=STORES[1])], goals=mix_goals(), skill_levels=skill_lines())
 
 
 def skill_lines() -> list[r.SkillAhead]:
@@ -290,7 +290,7 @@ def places() -> r.Shown:
                a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None)])],
         needs=[a.NeedBar(row=i, name=t.name, place=t.id, needs_units=90 * Q, arrived_units=(40 + 9 * i) * Q, on_road_units=12 * Q,
                          short_at=None if i else NOW + 4 * DAY) for i, t in enumerate((MILL, QUAY, lane))],
-        season=a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next="Rain, by the look of the hill.", days_left=6),
+        season=a.Season(season_id="dry", next_id="rain", name="The dry weeks", effects=["Paint dries in half the time."], next="Rain, by the look of the hill.", days_left=6),
         bill=a.BillCard(due_at=NOW + 6 * DAY, rows=[a.Bill(line="z1", name="Whitewash", costs=[amount(1, 20)], work=0, unpaid=False),
                                                     a.Bill(line="z2", name="Sweeping", costs=[], work=9 * 3600, unpaid=True)]),
         orders=[d.OrderRows(which=OrderList.CARTS, things=[MILL, QUAY]),
@@ -315,7 +315,7 @@ def forty_people() -> r.Shown:
 
 def close_end() -> r.Shown:
     return view(end=w.End(lines=[line(1, "Every door on the street is red."), line(2, "Thank you for the paint.")], button="Go on", title=None, edge=None),
-                season=a.Season(name="The long evening", effects=["Nothing dries, and nothing needs to."], next=None, days_left=None))
+                season=a.Season(season_id="evening", next_id=None, name="The long evening", effects=["Nothing dries, and nothing needs to."], next=None, days_left=None))
 
 
 def edge_end() -> r.Shown:

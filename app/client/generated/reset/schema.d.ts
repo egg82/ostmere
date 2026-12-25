@@ -533,8 +533,8 @@ export interface components {
              */
             in_sight: boolean;
             /**
-             * @description When it could be tapped, for a card the queue takes as `tap` that can't be yet: its price is in the stores, or the task that has the
-             *     hands is done, as things go now. Null: it can be now, or nobody can say when.
+             * @description When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is
+             *     done, as things go now. Null: it can be now, it is being worked on, or nobody can say when.
              */
             opens_at: components["schemas"]["At"] | null;
             /**
@@ -542,7 +542,7 @@ export interface components {
              * @description How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.
              */
             times: number | null;
-            /** @description How much of `work` is done in the round that the player's mix is on, which ends at `ready_at`. Null: the mix isn't on it, or the opening is over. */
+            /** @description How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither. */
             done_work: components["schemas"]["HandSeconds"] | null;
             /**
              * @description The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
@@ -1576,6 +1576,11 @@ export interface components {
             kind: "preview";
             /** @description How far ahead it looked. */
             until_at: components["schemas"]["At"];
+            /**
+             * Whole
+             * @description It looked as far as it ever does, so what isn't in it never comes. False: it was cut short.
+             */
+            whole: boolean;
             /** Stores After */
             stores_after: components["schemas"]["StoreAfter"][];
             /** Landings */
@@ -1607,6 +1612,12 @@ export interface components {
             after: number;
             /** Trying */
             trying: components["schemas"]["Action"][];
+            /**
+             * As Saved
+             * @description The mix editor's look at the mix as saved. It and the look at the mix as edited don't cut each other short.
+             * @default false
+             */
+            as_saved: boolean;
         };
         /**
          * Price
@@ -1839,12 +1850,15 @@ export interface components {
         ScreenKind: "work" | "town" | "map" | "book" | "mixes" | "rules" | "stores" | "skills" | "party" | "roads" | "needs" | "bill" | "orders";
         /** Season */
         Season: {
+            season_id: components["schemas"]["Id"];
             /** @description Null: the sheets have no word for it. */
             name: components["schemas"]["Words"] | null;
             /** Effects */
             effects: components["schemas"]["Words"][];
             /** @description Null before the sign. */
             next: components["schemas"]["Words"] | null;
+            /** @description With `next`. */
+            next_id: components["schemas"]["Id"] | null;
             /**
              * Days Left
              * @description At most. Null: nothing is counting, and the card says so.

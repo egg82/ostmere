@@ -13,7 +13,8 @@ const asksFirst = (card: Card): boolean => card.settings.length > 0 || card.most
 const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
 
 function startOf(view: View, card: Card): Action | null {
-  if (card.blocked !== null || asksFirst(card)) return null;
+  // taking up what was left asks nothing again: its settings were read as the stage started
+  if (card.blocked !== null || asksFirst(card) && !card.nobody_on) return null;
   return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);
 }
 

@@ -2,6 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
+import type { Choice } from "../../shell/pick/picker";
 import type { Group } from "./choose";
 import { capOf, firstMarks, fits } from "./level";
 import { onStore, type Rule } from "./ruleset";
@@ -11,9 +12,23 @@ export const waitId = (when: Rule["when"]): string =>
 
 export const useId = (rule: Rule): string => (rule.kind === "tap" ? `tap ${rule.card}` : rule.mix === "" ? "" : `mix ${rule.mix}`);
 
+/** The one the head's season card shows, the one it names next, and any that a rule already names, once each (SC75). */
+export function seasons(view: View): Choice[] {
+  const { season } = view;
+  const card = season ? [{ id: season.season_id, text: season.name }, { id: season.next_id, text: season.next }] : [];
+  const ruled = view.days.flatMap((d) => d.rules.flatMap((r) => (r.when.kind === "season" ? [{ id: r.when.season_id, text: r.when.name }] : [])));
+  const found = new Map<string, string>();
+  for (const { id, text } of [...card, ...ruled]) if (id && text && !found.has(id)) found.set(id, text);
+  return [...found].map(([id, text]) => ({ id: `season ${id}`, text }));
+}
+
+/** What a new rule starts on: a need or a store, and a season only where there is neither. */
+export const firstWait = (groups: readonly Group[]): Choice | undefined => (groups.find((g) => g.id !== "seasons") ?? groups[0])?.choices[0];
+
 export function waitGroups(ctx: ScreenContext, view: View): Group[] {
   return [
     { id: "needs", title: ctx.word("heading/rule_needs"), choices: view.rule_needs.map((n) => ({ id: `need ${n.need}`, text: n.name })) },
+    { id: "seasons", title: ctx.word("heading/rule_seasons"), choices: seasons(view) },
     { id: "stores", title: ctx.word("heading/stores"), choices: realStores(view).map((s) => ({ id: `store ${s.store}`, text: s.name })) },
   ].filter((g) => g.choices.length > 0);
 }
@@ -47,6 +62,10 @@ export function waitsOn(view: View, day: Wire["Day"], rule: Rule, value: string,
     if (rule.kind === "tap" && need.met_by.some((c) => c.id === rule.card)) return { ...rule, when };
     if (!draft && rule.kind === "mix") return { ...rule, when };
     return met ? { kind: "tap", when, card: met.id, name: met.name } : { kind: "mix", when, mix: draft ? "" : anyMix };
+  }
+  if (kind === "season") {
+    const when: Rule["when"] = { kind: "season", season_id: id, name: seasons(view).find((s) => s.id === value)!.text };
+    return { kind: "mix", when, mix: (rule.kind === "mix" && rule.mix) || anyMix };
   }
   const cap = capOf(view, id), was = rule.when;
   const over = onStore(was) && was.over;

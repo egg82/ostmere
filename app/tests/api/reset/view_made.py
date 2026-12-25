@@ -43,7 +43,7 @@ def made_view() -> View:
         (Named.SOURCE, "c1"): "Mixing", (Named.KEEPS, "secret_state"): "In bed.", (Named.CARD, "c9"): "secret_name",
     }
     return View(
-        at=9, actions=2, goal="Paint the gate.", season=SeasonView("Dry", (), None, None),
+        at=9, actions=2, goal="Paint the gate.", season=SeasonView("Dry", (), None, None, "dry", None),
         stores=(StoreView(STORE, None, Segment(9, 1, 0), 10, (("c1", 0),), (CARD,), (), None, None, False),), skills=(), cards=(card,),
         questions=(question,), day=DayBar((), None, 0, ()), mixes=(Mix(MixId("m1"), "Days", (CardShare(CARD, 5000),)),),
         orders=Orders((), (StateId("secret_state"),), (), (), (), {}), bill=None, raids=(), needs=(),

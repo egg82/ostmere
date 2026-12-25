@@ -9,14 +9,14 @@ import { type Card, fullOf, handsOn, held, leftText, runOf, shortBy, whenText, w
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
-export const STATES = ["ready", "unready", "busy", "running"] as const;
 /** How many of the things it asks for a tile has room for (ruling 587). */
 const MOST_ASKED = 4;
 
-/** `can`: a tap starts it, or opens what it asks first. */
-export function stateOf(view: View, card: Card, can: boolean): (typeof STATES)[number] {
-  if (worked(view, card)) return "running";
-  return can ? "ready" : held(view, card) ? "busy" : "unready";
+/** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; a row that is neither is flat, and "busy"
+ *  where only the hands keep it. `can`: a tap starts it, takes it up again, or opens what it asks first. */
+export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
+  const running = worked(view, card), flat = !running && !can, busy = flat && held(view, card);
+  return { running, ready: can, busy, unready: flat && !busy };
 }
 
 /** The player's mix has the hands on this line. */
@@ -104,6 +104,7 @@ export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement
 
 /** What is left while it is under way, else how long it takes. */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
+  if (card.nobody_on) return "";   // the row shows it: no fill, and a bar that stands still
   const run = runOf(view, card);
   if (run) return leftText(ctx, view.at + run.work - run.done_work - ctx.now());
   return whenText(ctx, card) ?? (card.work > 0 ? span(card.work) : "");

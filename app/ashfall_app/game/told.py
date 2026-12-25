@@ -289,3 +289,6 @@ class SeasonView:
     """From the sign on."""
     days_left: int | None
     """At most. None: nothing is counting, and the card says so."""
+    season_id: str
+    next_id: str | None
+    """With `next`."""

@@ -314,10 +314,12 @@ def test_the_season_is_shown_once_its_card_opens():
     made = book()
     met = replace(made, screens=tuple(replace(s, when=small.flag("met")) if s is SEASON_CARD else s for s in made.screens))
     save = begun(met)
-    later = replace(save, story=replace(save.story, states={**save.story.states, StateId("met"): True}))
+    later = replace(save, story=replace(save.story, states={**save.story.states, StateId("met"): True, StateId("season"): "still"}))
     before, after = view(save, met), view(later, met)
     assert (before.season, wire_view(before).season) == (None, None)
     assert after.season and wire_view(after).season
+    shown = wire_view(after).season
+    assert shown and (shown.season_id, shown.next_id) == ("still", None), "what a rule would wait on"
 
 
 def test_a_missing_word_is_none_and_the_wire_takes_it():

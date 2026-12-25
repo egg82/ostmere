@@ -4,7 +4,7 @@ import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { found, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
-import { canMake, waitGroups, waitId, waitsOn } from "./rulechoices";
+import { canMake, firstWait, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow } from "./rulerow";
 import { setRules, type Rule } from "./ruleset";
 import { DRAFT, entries, shownOf } from "./shown";
@@ -31,7 +31,8 @@ function ids(before: ReadonlyMap<string, number>[], rules: readonly Rule[], next
 function offeredStill(ctx: ScreenContext, list: List, view: View, day: Wire["Day"], rule: Rule): void {
   const offered = waitGroups(ctx, view).flatMap((g) => g.choices);
   if (offered.some((c) => c.id === waitId(rule.when))) return;
-  list.draft = offered[0] ? waitsOn(view, day, rule, offered[0].id, true) : null;
+  const first = firstWait(waitGroups(ctx, view));
+  list.draft = first ? waitsOn(view, day, rule, first.id, true) : null;
   if (!list.draft) list.open = null;
 }
 
@@ -54,7 +55,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): { node: HTMLElement;
   start.addEventListener("click", () => {
     tapFeedback();
     const { view, day } = list.now!;
-    const first = waitGroups(ctx, view)[0]?.choices[0];
+    const first = firstWait(waitGroups(ctx, view));
     if (!first) return;
     list.draft = waitsOn(view, day, { kind: "mix", when: { kind: "otherwise" }, mix: view.mixes[0]?.mix ?? "" }, first.id, true);
     list.open = DRAFT;
