@@ -53,6 +53,11 @@ def face_shuts(town: Town) -> bool:
     return shut < whole
 
 
+def face_fell(economy: Economy) -> bool:
+    """A face shut by itself for the oil, and the player hasn't set it since (EN126)."""
+    return any(NIGHT_FACE in state.fell for state in economy.cards.values())
+
+
 def darkened(town: Town) -> Economy:
     """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Item S3 brings how
     many lamps the road has, the far pair's own tank (EN130), and what `oil_low` means after `where_house`."""
