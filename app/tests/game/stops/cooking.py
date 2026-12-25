@@ -107,7 +107,7 @@ def away(monkeypatch: pytest.MonkeyPatch, save: Save, made: Catalogue, seconds: 
     """Fails unless the save and what finished are the same to the byte."""
     quick, looks = _gone(monkeypatch, save, made, seconds)
     with monkeypatch.context() as patch:
-        patch.setattr(Settled, "like", _never)
+        patch.setattr(Settled, "like", misses)
         patch.setattr(loop, "unnoticed", _never)
         slow, every = _gone(patch, save, made, seconds)
     assert (encode(quick.save), quick.finished) == (encode(slow.save), slow.finished)
@@ -117,6 +117,11 @@ def away(monkeypatch: pytest.MonkeyPatch, save: Save, made: Catalogue, seconds: 
 def around(gone: Away, at: int) -> bool:
     """Something was reused before that instant and after it."""
     return any(t < at for t in gone.passed_over) and any(t > at for t in gone.passed_over)
+
+
+def misses(settled: Settled, *_: object) -> None:
+    """As the real one does where nothing fits. A hit left standing would pass over what is due."""
+    settled.hit = None
 
 
 def _never(*_: object) -> None:

@@ -17,6 +17,7 @@ from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game import api
 from ashfall_app.game.save import Save, encode
 from tests.design.design_sheets import compiled
+from tests.game.stops.cooking import misses
 
 HOUR = 3600
 COOK, FORAGE = CardId("cook_roots"), CardId("forage")
@@ -49,7 +50,7 @@ def runs(monkeypatch: pytest.MonkeyPatch) -> list[int]:
 def anew(monkeypatch: pytest.MonkeyPatch) -> None:
     def never(*_: object) -> None:
         return None
-    monkeypatch.setattr(Settled, "like", never)
+    monkeypatch.setattr(Settled, "like", misses)
     monkeypatch.setattr(loop, "unnoticed", never)
 
 
