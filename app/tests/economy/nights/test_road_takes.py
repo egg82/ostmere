@@ -6,10 +6,11 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import StateId
+from ashfall_app.design.records import Slot
 from ashfall_app.economy.steps import RaidsTold, apply, town
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from tests.economy.nights.road import ROAD_TOWN, dawns
-from tests.economy.nights.test_road_where import BOTH, FOOD, WOOD
+from tests.economy.nights.test_road_where import BOTH, BURNED, FOOD, SAFE, WOOD
 from tests.economy.small import there
 from tests.economy.towns import facts_of, holding
 
@@ -25,6 +26,31 @@ def test_a_raid_takes_a_full_one_off_the_store_where_it_goes(
     """Nothing goes from the larder before Y8."""
     last = dawns(made, holding(meals=900, charwood=900), count, more)[-1]
     assert (there(last, "meals"), there(last, "charwood")) == (meals, charwood)
+
+
+COVERS: Mapping[Name, Value] = {**BOTH, **BURNED, (Fact.OPENED, "ii-6"): True}
+
+
+@pytest.mark.parametrize(("more", "took"), [
+    (BOTH, [0, 0]), (TRIED, [48, 48]), (COVERS, [48, 48]), ({**COVERS, (Fact.DONE, "carry_half"): True}, [48, 48]), ({**COVERS, **SAFE}, [])])
+def test_the_larder_before_y8_after_it_after_the_fire_and_once_it_is_safe(made: Catalogue, more: Mapping[Name, Value], took: list[int]) -> None:
+    """Both carts are guarded, so the last two of four go there."""
+    untold = dawns(made, holding(meals=900, charwood=900), 8, more)[-1].raids.untold
+    assert [n // QUANTITY_SCALE for place, _, n in untold if place == "larder"] == took
+
+
+def test_all_the_food_under_the_covers_is_in_reach(made: Catalogue) -> None:
+    """A third of a full raid is left, and all of it goes."""
+    before, last = dawns(made, holding(meals=20, charwood=900), 7, COVERS)[-2:]
+    assert 0 < there(before, "meals") < 48 and int(there(last, "meals")) == 0
+
+
+def test_a_raid_under_the_covers_is_told_by_its_own_line(made: Catalogue) -> None:
+    facts = {**ROAD_TOWN, **COVERS}
+    economy = apply(dawns(made, holding(meals=900, charwood=900), 7, COVERS)[-1], made, facts_of(made, facts), (RaidsTold(2),)).economy
+    lines = [line for line in made.lines[Slot.RAID] if line.id in ("raid.1470", "raid.1471")]
+    assert [line.id for line in lines if town(economy, made, facts_of(made, facts)).facts.holds(line.when)] == ["raid.1471"]
+    assert not any(town(economy, made, facts_of(made, {**facts, **SAFE})).facts.holds(line.when) for line in lines)
 
 
 def test_it_takes_no_more_than_is_there(made: Catalogue) -> None:

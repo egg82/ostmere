@@ -7,7 +7,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.economy.state import Economy
-from ashfall_app.economy.steps import SeasonTurned, apply
+from ashfall_app.economy.steps import SeasonTurned, VisitBegan, apply
 from tests.economy.nights.road import CLEAR, ROAD_TOWN, STILL, dawns
 from tests.economy.towns import facts_of, holding
 
@@ -15,6 +15,8 @@ FOOD: Mapping[Name, Value] = {(Fact.STATE, "guard_food"): "escort", (Fact.STATE,
 WOOD: Mapping[Name, Value] = {(Fact.STATE, "guard_food"): "none", (Fact.STATE, "guard_wood"): "escort"}
 BOTH: Mapping[Name, Value] = {(Fact.STATE, "guard_food"): "dust", (Fact.STATE, "guard_wood"): "escort"}
 BURNED: Mapping[Name, Value] = {(Fact.STATE, "larder_burned"): True}
+
+SAFE: Mapping[Name, Value] = {(Fact.OPENED, "ii-6"): True, (Fact.STATE, "larder_kind"): "iron", (Fact.DONE, "latches"): True}
 
 
 def went(economy: Economy) -> list[str]:
@@ -36,7 +38,8 @@ def test_where_nothing_is_there_to_take_none_is_told_of(made: Catalogue) -> None
 
 @pytest.mark.parametrize(("guards", "places"), [
     ({}, ["wood"] * 4), (FOOD, ["wood"] * 4), (WOOD, ["wood", "food", "food", "food"]), (BOTH, ["wood", "food", "larder", "larder"]),
-    ({**BOTH, **BURNED}, ["wood", "food"])])
+    ({**BOTH, **BURNED}, ["wood", "food", "larder", "larder"]),
+    ({**BOTH, **BURNED, **SAFE}, ["wood", "food"])])
 def test_a_guarded_place_turns_one_away_and_the_others_pass_it_by(made: Catalogue, guards: Mapping[Name, Value], places: list[str]) -> None:
     assert went(dawns(made, holding(meals=900, charwood=900), 8, guards)[-1]) == places
 
@@ -58,6 +61,32 @@ def test_one_moved_after_a_raid_guards_in_name_only(made: Catalogue) -> None:
 def test_a_second_guard_has_its_own_turn_though_the_first_has_used_its(made: Catalogue) -> None:
     used = dawns(made, holding(meals=900, charwood=900), 3, WOOD)[-1]
     assert dawns(made, used, 2, BOTH)[-1].raids.spent_guards == {"guard_wood", "guard_food"}
+
+
+def test_a_guard_paid_for_again_turns_one_away_again(made: Catalogue) -> None:
+    """The first of four takes its turn, the next three pass it by, and so it goes in the period after the payment."""
+    out = dawns(made, holding(meals=900, charwood=900), 15, WOOD, paid=frozenset({7, 14}))
+    assert went(out[-1]) == ["wood", "food", "food", "food"] * 2
+    assert went(dawns(made, holding(meals=900, charwood=900), 15, WOOD)[-1]) == ["wood", *["food"] * 7]
+
+
+def test_a_raid_on_the_last_night_of_a_period_meets_the_guard_of_that_period(made: Catalogue) -> None:
+    out = dawns(made, holding(meals=900, charwood=900), 8, WOOD, paid=frozenset({7}))
+    assert went(out[-1])[-1] == "food" and not out[-1].raids.spent_guards
+
+
+def test_one_not_paid_for_again_lapses(made: Catalogue) -> None:
+    """The bill has put it at `none` by the next dawn."""
+    paid = dawns(made, holding(meals=900, charwood=900), 8, WOOD, paid=frozenset({7}))[-1]
+    assert went(dawns(made, paid, 7)[-1])[4:] == ["wood"] * 4 and went(dawns(made, paid, 7, WOOD)[-1])[4:] == ["wood", "food", "food", "food"]
+
+
+def test_a_bill_that_waits_for_its_scene_leaves_the_guards_as_they_are(made: Catalogue) -> None:
+    used = dawns(made, holding(meals=900, charwood=900), 3, WOOD)[-1]
+    held = replace(used, tallies={**used.tallies, "bill:held:first": 1})
+    assert dawns(made, held, 1, WOOD, paid=frozenset({0}))[-1].raids.spent_guards == {"guard_wood"}
+    visit = apply(held, made, facts_of(made, {**ROAD_TOWN, **WOOD}), (VisitBegan(),)).economy
+    assert not visit.raids.spent_guards
 
 
 def test_the_turn_of_a_season_gives_each_guard_its_turn_again(made: Catalogue) -> None:

@@ -13,6 +13,7 @@ from ..design.scenes.moves import Held
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .again import afresh, turned
 from .bill import paying
+from .bill.first_day import held as held_back
 from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
 from .cardlife.odds import Odds, odds_now
@@ -195,11 +196,12 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = chosen(town.economy, card, setting)
             case SeasonTurned(by):
                 billed = paying.season_turned(town, by, lambda at: turned(at, True, night=False)[0])
-                after, sets = rested(billed.economy), [*sets, *billed.sets]
+                after, sets = billed.economy if held_back(billed.economy) else rested(billed.economy), [*sets, *billed.sets]
                 names += turned(town, True, night=False)[1]
             case VisitBegan():
                 billed = paying.looked_in(town)
-                after, sets = billed.economy, [*sets, *billed.sets]
+                waited = held_back(town.economy) and not held_back(billed.economy)
+                after, sets = rested(billed.economy) if waited else billed.economy, [*sets, *billed.sets]
             case paying.Paid(name):
                 billed = paying.pay(town, name)
                 after, sets = billed.economy, [*sets, *billed.sets]
