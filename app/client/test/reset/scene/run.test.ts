@@ -27,7 +27,11 @@ assert.deepEqual([await button(p), up(p)], [LAST, false]);
 
 // by the ground too, but never out: at the end a tap there does nothing at all
 ({ p, asked } = await run(two));
-for (let i = 0; i < 3; i++) await ground(p);
+for (let i = 0; i < 3; i++) {
+  p.root.querySelector(".saying")!.focus();   // as a browser does when it is tapped
+  await ground(p);
+  assert.equal(fakeDocument.activeElement, p.main(), "the keyboard was left on the box");
+}
 assert.deepEqual([ids(p), p.main().textContent], [["s1", "s2", "t1", "t2"], LAST]);
 const shape = (): string => p.root.querySelectorAll(".scene-screen, .scene-screen *").map((n) => n.className).join("|");
 const before = shape();

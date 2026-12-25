@@ -91,6 +91,7 @@ class SceneScreen implements Screen {
   private tapped(e: Event): void {
     if ((e.target as Element).closest("button")) return;
     if (window.getSelection?.()?.type === "Range") return;   // words being picked out, not a tap
+    this.main.focus({ preventScroll: true });   // the tap has put it on the box of lines
     if (this.saying.pageOn()) return;
     if (this.waits) for (const node of [this.picture.marked, this.main]) pulse(node, "here");
     else if (!this.finished || this.next()) this.press(false);
