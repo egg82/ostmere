@@ -25,7 +25,7 @@ from ...economy.stages import by_level, goes, mixable, reached, under_way
 from ...economy.state import CardState, Day, StoreLevel
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
-from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ...engine.core.units import RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView
@@ -150,9 +150,6 @@ def _upside(d: Desk, card: Card) -> str | None:
         return None
     for mark, by in zip(("{pct}", "{pct_b}"), _done_times(d, card.id), strict=False):
         said = said.replace(mark, change(by))
-    caps = [d.at.caps.get(store) for store, _ in card.standing.makes] if card.standing else []
-    if caps and caps[0] is not None:
-        said = said.replace("{cap}", str(caps[0] // QUANTITY_SCALE))
     return None if "{" in said else said
 
 

@@ -185,6 +185,10 @@ def said(where: str) -> list[str]:
     return [r["from"].removeprefix("old:") for r in here]
 
 
+STRUCK = {"weave_wattle"}
+"""Cards whose line of main's the page no longer says."""
+
+
 def upsides() -> dict[str, str]:
     """Those with a figure in them, which the page's own words hold."""
     return {r["id"]: r["from"].partition("#")[2] for r in rows("ui-words") if r["kind"] == "upside"}
@@ -193,7 +197,7 @@ def upsides() -> dict[str, str]:
 def test_an_upside_with_a_figure_is_the_cards_own() -> None:
     (weave,) = main()[2]["town_cards"]
     of = {c["id"]: c["upside_key"] for c in old("cards") if "upside_key" in c} | {weave["id"].format(lane="n1"): weave["upside_key"]}
-    assert len(upsides()) == 10
+    assert len(upsides()) == 8
     assert upsides() == {i: of[i] for i in upsides()}
 
 
@@ -205,7 +209,7 @@ def test_a_card_says_its_lines_in_order() -> None:
             stages[-1] += card.get("finished", {}).get("line_keys", [])
         assert [said(f"{name}@{n}") for n in range(1, len(stages) + 1)] == stages, card["id"]
         label = [card[k] for k in ("label_key", "stage_key", "upside_key") if k in card and ("cards", card["id"], k) not in owed()
-                 and not (k == "upside_key" and card["id"] in upsides())]
+                 and not (k == "upside_key" and card["id"] in {*upsides(), *STRUCK})]
         assert said(f"card:{name}") == label, card["id"]
 
 
