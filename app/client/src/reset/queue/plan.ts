@@ -2,7 +2,7 @@
 // from now; the goal picked puts it at the queue's end. It is there in the opening only, from the second mix on, and needs no queue to
 // be up.
 import type { Wire } from "../../api/reset";
-import { el, tapFeedback } from "../../ui/dom";
+import { el, setText, tapFeedback } from "../../ui/dom";
 import { span } from "../shell/clock";
 import { whyNot } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
@@ -61,8 +61,12 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
     const goals = mix ? forecast.after?.goals ?? [] : [];
     const times = goals.map((g) => span(g.lands_at - ctx.now()));
     const refused = mix && forecast.refused ? whyNot(ctx, forecast.refused) : "";
-    const what = JSON.stringify([step, mixes.map((m) => [m.mix, m.name]), goals.map((g) => g.until), times, refused]);
-    if (what === drawn) return;
+    const what = JSON.stringify([step, mixes.map((m) => [m.mix, m.name]), goals.map((g) => g.until), refused]);
+    if (what === drawn) {
+      const timed = times.filter((_, i) => goals[i]!.until.kind !== "share");
+      body.querySelectorAll(".plan-time").forEach((n, i) => { setText(n, timed[i]!); });
+      return;
+    }
     drawn = what;
     if (step === null) {
       body.replaceChildren(button("quiet-button plan-open", ctx.word("queue_plan"), () => { go({ mix: "" }); }));

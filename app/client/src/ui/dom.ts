@@ -78,6 +78,12 @@ export function place(parent: Element, nodes: HTMLElement[]): void {
   }
 }
 
+/** `parent` holds `nodes` and nothing else. What goes is taken out first, so that nothing that stays is moved and loses its focus. */
+export function only(parent: Element, nodes: HTMLElement[]): void {
+  for (const n of Array.from(parent.children)) if (!nodes.includes(n as HTMLElement)) n.remove();
+  place(parent, nodes);
+}
+
 /** The event a control sends when it did what it is for, however it was pressed: one that acts on pointerup is redrawn
  * before a click could follow. The lesson runner (ui/lessons/lessons.ts) hears it as it hears a click. */
 export const ACTED = "acted";

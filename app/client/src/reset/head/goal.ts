@@ -1,5 +1,6 @@
 // The goal: one line, opened in full on a tap if it doesn't fit, and the way to the place or card it waits on (SC44).
 import { el, setText } from "../../ui/dom";
+import { fill } from "../places/townsrow";
 import type { ScreenContext, View, Where } from "../shell/screen";
 import { pageOf } from "../talk/leads";
 
@@ -52,7 +53,7 @@ export class GoalLine {
     if (opens) this.line.setAttribute("aria-expanded", String(this.open));
     else this.line.removeAttribute("aria-expanded");
     const apart = opens && (this.open || this.to.length === 1);
-    this.ways.replaceChildren(...(apart ? this.to.map((w) => this.wayNode(w)) : []));
+    fill(this.ways, [apart, this.open, this.to], () => (apart ? this.to.map((w) => this.wayNode(w)) : []));
   }
 
   private remake(tag: "button" | "p"): void {

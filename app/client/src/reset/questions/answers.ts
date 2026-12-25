@@ -10,6 +10,8 @@ export interface Answers {
   readonly node: HTMLElement;
   /** Marks the one that is picked. */
   mark(answer: string | null): void;
+  /** The same answers with what they cost and lack as it is now, their buttons kept. False: what stands here can't show these. */
+  update(answers: Answer[]): boolean;
 }
 
 export interface Picking {
@@ -26,21 +28,35 @@ export function answersOf(ctx: ScreenContext, all: Picking): Answers {
   return headed ? sideBySide(ctx, shown) : listed(ctx, shown);
 }
 
-function button(a: Answer, p: Picking, told: HTMLElement[], seen: () => void = () => undefined): HTMLButtonElement {
-  const node = el("button", "pick", a.button);
-  const can = caseOf(a) === "open" && !(p.change && a.stands);
+/** Those that have a button, if they are the ones there were. */
+function sameShown(was: readonly Answer[], answers: readonly Answer[]): Answer[] | null {
+  const now = answers.filter((a) => caseOf(a) !== "hidden");
+  return now.map((a) => a.answer).join() === was.map((a) => a.answer).join() ? now : null;
+}
+
+function button(first: Answer, p: Picking, seen: () => void = () => undefined): { node: HTMLButtonElement; set(a: Answer, told: HTMLElement[]): void } {
+  const node = el("button", "pick", first.button);
+  let a = first, can = false, told: HTMLElement[] = [];
   node.type = "button";
   node.dataset.answer = a.answer;
   node.setAttribute("aria-pressed", String(a.stands));
-  if (!can) node.setAttribute("aria-disabled", "true");
-  told.forEach((t, i) => { t.id = `${a.answer}-${i}`; });
-  node.setAttribute("aria-describedby", told.map((t) => t.id).join(" "));
   node.addEventListener("click", () => {
     seen();
     if (can) p.pick(a);
     else for (const t of told.filter((x) => x.className === "why-not")) pulse(t, "here");
   });
-  return node;
+  return {
+    node,
+    set: (now, says) => {
+      a = now;
+      told = says;
+      can = caseOf(a) === "open" && !(p.change && a.stands);
+      if (can) node.removeAttribute("aria-disabled");
+      else node.setAttribute("aria-disabled", "true");
+      told.forEach((t, i) => { t.id = `${a.answer}-${i}`; });
+      node.setAttribute("aria-describedby", told.map((t) => t.id).join(" "));
+    },
+  };
 }
 
 /** What is under an answer's text: its cost, and why it can't be picked. */
@@ -58,16 +74,28 @@ function marker(buttons: HTMLButtonElement[], answers: readonly Answer[]): Answe
 
 function listed(ctx: ScreenContext, p: Picking): Answers {
   const node = el("div", "answers");
-  const buttons = p.answers.map((a) => {
+  const rows = p.answers.map((a) => {
     const row = el("div", "answer");
     const text = a.sections.flatMap((s) => [...(s.heading === null ? [] : [el("h3", "", s.heading)]), el("p", "answer-text", s.text)]);
     const under = terms(ctx, a, p.change);
-    const b = button(a, p, [...text, ...under]);
-    row.append(b, ...text, ...under);
+    const b = button(a, p);
+    b.set(a, [...text, ...under]);
+    row.append(b.node, ...text, ...under);
     node.append(row);
-    return b;
+    return { row, b, text, under };
   });
-  return { node, mark: marker(buttons, p.answers) };
+  const update = (answers: Answer[]): boolean => {
+    const now = sameShown(p.answers, answers);
+    now?.forEach((a, i) => {
+      const r = rows[i]!;
+      for (const old of r.under) old.remove();
+      r.under = terms(ctx, a, p.change);
+      r.row.append(...r.under);
+      r.b.set(a, [...r.text, ...r.under]);
+    });
+    return now !== null;
+  };
+  return { node, mark: marker(rows.map((r) => r.b.node), p.answers), update };
 }
 
 /** A row for each heading and a column for each answer. A phone shows one column, and the answers' buttons above it turn to theirs. */
@@ -96,14 +124,16 @@ function sideBySide(ctx: ScreenContext, p: Picking): Answers {
   const body = el("tbody");
   body.append(...headings.map((h) => row(h ?? "", (a) => a.sections.filter((s) => s.heading === h).map((s) => el("p", "answer-text", s.text)))));
   const under = new Map(p.answers.map((a) => [a.answer, terms(ctx, a, p.change)]));
-  if ([...under.values()].some((u) => u.length > 0)) body.append(row("", (a) => under.get(a.answer)!));
+  const priced = [...under.values()].some((u) => u.length > 0);
+  if (priced) body.append(row("", (a) => under.get(a.answer)!));
   const top = el("tr");
   top.append(el("td", "corner"));
   const buttons = p.answers.map((a, i) => {
     const th = el("th");
     th.scope = "col";
-    const b = button(a, p, under.get(a.answer)!, () => turn(i));
-    th.append(b);
+    const b = button(a, p, () => turn(i));
+    b.set(a, under.get(a.answer)!);
+    th.append(b.node);
     heads.push(th);
     top.append(th);
     return b;
@@ -112,5 +142,14 @@ function sideBySide(ctx: ScreenContext, p: Picking): Answers {
   head.append(top);
   node.append(head, body);
   turn(0);
-  return { node, mark: marker(buttons, p.answers) };
+  const update = (answers: Answer[]): boolean => {
+    const now = sameShown(p.answers, answers), next = now?.map((a) => terms(ctx, a, p.change));
+    if (!now || !next || next.some((u) => u.length > 0) !== priced) return false;
+    now.forEach((a, i) => {
+      if (priced) cells[i]!.at(-1)!.replaceChildren(...next[i]!);
+      buttons[i]!.set(a, next[i]!);
+    });
+    return true;
+  };
+  return { node, mark: marker(buttons.map((b) => b.node), p.answers), update };
 }
