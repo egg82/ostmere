@@ -32,7 +32,8 @@ class Counts:
     pruned: int = 0
 
 
-def run(engine: Engine, sender: Sender, clock: Clock) -> Counts:
+def run(engine: Engine, sender: Sender, clock: Clock, off: tuple[str, ...] = ()) -> Counts:
+    """`off`: the kinds this job doesn't send, named on the run's last line."""
     started = time.perf_counter()
     logs.info(log, "reminders.start")
     now = clock()
@@ -53,5 +54,5 @@ def run(engine: Engine, sender: Sender, clock: Clock) -> Counts:
         pruned = store.delete_unvisited_before(conn, now - RETENTION, PRUNE_BATCH)
     counts = Counts(len(ready), sent, gone, failed, pruned)
     logs.info(log, "reminders.run", due=counts.due, sent=sent, gone=gone, failed=failed, pruned=pruned,
-              ms=int((time.perf_counter() - started) * 1000))
+              ms=int((time.perf_counter() - started) * 1000), **({"off": ",".join(off)} if off else {}))
     return counts

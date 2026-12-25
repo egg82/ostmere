@@ -4,7 +4,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import Connection, select, update
+from sqlalchemy import CTE, Connection, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from .tables import town_said, towns
@@ -50,11 +50,11 @@ def begin(conn: Connection, account_id: int, new: Written, now: datetime) -> boo
     return made.first() is not None
 
 
-def replace(conn: Connection, account_id: int, rev: int, new: Written, now: datetime) -> bool:
-    """False: the row isn't the one that was read as `rev`, and nothing was written."""
-    done = conn.execute(update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev)
-                        .values(rev=rev + 1, written_at=now, **vars(new)))
-    return done.rowcount == 1
+def replace(conn: Connection, account_id: int, rev: int, new: Written, now: datetime, visit: CTE | None = None) -> bool:
+    """False: the row isn't the one that was read as `rev`, and the town is as it was. `visit` is a write that rides the same statement
+    (reminders.visit), whichever it answers."""
+    q = update(towns).where(towns.c.account_id == account_id, towns.c.rev == rev).values(rev=rev + 1, written_at=now, **vars(new))
+    return conn.execute(q if visit is None else q.add_cte(visit)).rowcount == 1
 
 
 def keep(conn: Connection, account_id: int, lines: list[tuple[int, str]]) -> None:

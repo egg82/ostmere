@@ -124,7 +124,8 @@ def test_one_window_serves_both_kinds_and_the_last_one_sent_stands(game: GameCli
     assert game.client.put("/api/reminders", json=on(window=later)).json() == later | {"story": False}
     [row] = rows(game)
     assert (row["after_hours"], row["send_from_hour"], row["send_until_hour"]) == (None, 6, 6)
-    assert game.client.put("/api/reminders", json=on(window=wraps)).json() == wraps | {"hands_free": False, "story": False}
+    alone = game.client.put("/api/reminders", json=on(window=wraps) | {"hands_free": False}).json()
+    assert alone == wraps | {"hands_free": False, "story": False}
 
 
 def test_a_put_that_names_hours_apart_or_turns_nothing_on_is_refused(game: GameClient):
