@@ -37,7 +37,7 @@ export function sayRuled(node: HTMLElement, by: Ruled): void {
   if (node.textContent !== by.name + by.rule || node.children.length === 0) node.replaceChildren(by.name, el("small", "th-by", by.rule));
 }
 
-/** The first row while a rule has the hands: what it runs, which is no mix to pick. A press opens the rule. */
+/** The first row while a rule runs a job, which is no mix to pick. A press opens the rule. A mix that a rule runs says so in its own row. */
 function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; draw(by: Ruled): void } {
   const node = el("li", "tq-row on"), pick = el("button", "tq-pick"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note");
   const tick = el("i");
@@ -104,7 +104,7 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       const runs = day?.running ?? day?.active;
       const mixes = [...next.mixes].sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
       const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
-      const by = day ? ruled(ctx, next, day) : null;
+      const by = day && day.job !== null ? ruled(ctx, next, day) : null;
       if (by) { at = by.at; top.draw(by); }
       rows = keyed<Mix | null, Row | typeof top>(list, by ? [null, ...mixes] : mixes, (m) => m?.mix ?? "", rows, (m) => (m ? row(ctx, drafts, hooks) : top)) as Map<string, Row>;
       for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose);
