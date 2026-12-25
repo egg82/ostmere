@@ -164,12 +164,12 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
 
 
 def _asks(sheet: Sheet, offer: Record) -> bool:
-    """Whether its card has a line of its own, besides those that the record names."""
+    """Whether its card has a line of its own that always holds, besides those that the record names."""
     answers = [*offer["answers"], *change_of(offer)["answers"]]
     named = {offer["told"], offer.get("holds"), *(i for a in answers for i in [*a["card"], *greys_of(a, "line")])}
     own = [line for line in sheet["lines"] if line["in"] == f"card:{offer['id']}"]
     taken = {line["seq"] for line in own if line["id"] in named}
-    return any(line["seq"] not in taken for line in own)
+    return any(line["seq"] not in taken and line["when"] == "always" and line["text"] for line in own)
 
 
 def _beats(sheet: Sheet, names: Names) -> Iterator[str]:
