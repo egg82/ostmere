@@ -1,0 +1,116 @@
+// What a store's row opens to (SC46): everything that changes it, each with its own rate, the rules that name it, what is written of it and "New rule".
+import { el, keyed } from "../../ui/dom";
+import { percent } from "../mixes/facts";
+import { ruleMarks } from "../mixes/rules/level";
+import { canMake } from "../mixes/rules/rulechoices";
+import { onStore, rulesOpen } from "../mixes/rules/ruleset";
+import { keyOf, refOf, WHOLE } from "../mixes/shares";
+import { fill } from "../places/townsrow";
+import { span } from "../shell/clock";
+import type { ScreenContext, View, Where } from "../shell/screen";
+import { rateWriter, type Store } from "./rates";
+import { emptyAt, wasteAt } from "./storeorder";
+
+/** A card's share of a mix, inside other mixes too. */
+function shareIn(view: View, mix: string | null, card: string, seen: string[]): number {
+  if (mix === null || seen.includes(mix)) return 0;
+  return (view.mixes.find((m) => m.mix === mix)?.parts ?? []).reduce((sum, p) =>
+    sum + (p.kind === "card" ? (p.card === card ? p.share : 0) : p.kind === "mix" ? (p.share * shareIn(view, p.mix, card, [...seen, mix])) / WHOLE : 0), 0);
+}
+
+/** Whose job it is, the player's own day first. Null: nobody does it. */
+function doneBy(view: View, card: string): { share: number; to: Where } | null {
+  for (const day of view.days) {
+    const share = shareIn(view, day.running, card, []);
+    // the job's own row, or the row of the mix inside that holds it
+    const held = view.mixes.find((m) => m.mix === day.running)?.parts.map(refOf) ?? [];
+    const row = held.find((r) => (r.kind === "card" ? r.id === card : shareIn(view, r.id, card, [day.running!]) > 0));
+    if (share > 0) return { share, to: { page: "day", id: day.owner, mix: day.running!, part: row && keyOf(row) } };
+  }
+  const day = view.days.find((d) => d.job === card);
+  return day ? { share: 0, to: { page: "day", id: day.owner } } : null;
+}
+
+interface Line { key: string; cls: string; says: (Node | string)[]; to: Where | null }
+
+const text = (tag: "span" | "b" | "i", words: string, cls = ""): HTMLElement => el(tag, cls, words);
+
+function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
+  const write = rateWriter(store);
+  const takes = store.wants.length > 0 ? [...store.sources.filter((s) => s.rate > 0), ...store.wants] : store.sources;
+  const rows: { source: string | null; name: string; rate: string }[] = takes.map((s) => ({ source: s.source, name: s.name, rate: write(s.rate) }));
+  // a job whose whole make is wasted changes nothing, and is listed for its share
+  for (const w of wasteAt(view, store, ctx.now())) {
+    const card = view.cards.find((c) => c.card === w.card);
+    if (card && !rows.some((r) => r.source === w.card)) rows.push({ source: w.card, name: card.name, rate: "" });
+  }
+  const lines = rows.map((r) => {
+    const job = r.source !== null && view.cards.some((c) => c.card === r.source) ? doneBy(view, r.source) : null;
+    const name = text("span", r.name);
+    if (job && job.share > 0) name.append(" ", text("i", `${percent(job.share)}%`));
+    return { key: `source ${r.source ?? ""}`, cls: "rate-source", says: [name, " ", text("b", r.rate, "source-rate")], to: job?.to ?? null };
+  });
+  return lines.sort((a, b) => Number(b.to !== null) - Number(a.to !== null));
+}
+
+function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
+  if (!rulesOpen(view) || store.at_place !== null) return [];
+  return view.days.flatMap((day) => day.rules.flatMap((rule, n) => {
+    const { when } = rule;
+    if (!onStore(when) || when.store !== store.store) return [];
+    const who = view.days.length > 1 ? `${day.name}, ` : "";
+    return [{ key: `rule ${day.owner} ${n}`, cls: "rate-rule", says: [text("span", `${who}${n + 1}. ${store.name} ${ruleMarks(ctx, when)}`)], to: { page: "rules" as const, id: day.owner, rule: n } }];
+  }));
+}
+
+/** A store that started to move says first when it is out or full, and its rate. */
+function ownLine(ctx: ScreenContext, store: Store): Line {
+  const now = ctx.now(), write = rateWriter(store), rate = store.now!.rate;
+  const at = store.untimed || emptyAt(store, now) && rate <= 0 ? null : store.empties_at ?? store.fills_at;
+  const when = at === null ? "" : ctx.word(store.empties_at !== null ? "empties" : "fills", { d: span(at - now) });
+  return { key: "own", cls: "rate-own", says: [text("span", when), " ", text("b", ctx.word("per_hour", { n: write(rate) }))], to: null };
+}
+
+function linesOf(ctx: ScreenContext, view: View, store: Store, turned: boolean): Line[] {
+  const lines = [...(turned && store.now!.rate !== 0 ? [ownLine(ctx, store)] : []), ...sourceLines(ctx, view, store), ...ruleLines(ctx, view, store)];
+  if (store.wolves !== null) lines.push({ key: "raid", cls: "rate-raid", says: [store.wolves], to: null });
+  if (rulesOpen(view) && store.at_place === null && canMake(view)) {
+    lines.push({ key: "new", cls: "rate-new", says: [ctx.word("new_rule")], to: { page: "rules", id: view.days[0]!.owner, store: store.store } });
+  }
+  return lines;
+}
+
+/** One line of the list. What can be pressed stays the same button through every draw. */
+class WhyRow {
+  readonly node: HTMLLIElement;
+  private readonly body: HTMLElement;
+  private to: Where | null = null;
+
+  constructor(ctx: ScreenContext, cls: string, pressed: boolean) {
+    this.node = el("li", `${cls}${pressed ? " to" : ""}`);
+    if (!pressed) { this.body = this.node; return; }
+    const button = el("button", cls === "rate-new" ? "quiet-button" : "rate-go");
+    button.type = "button";
+    button.addEventListener("click", () => { if (this.to) ctx.goTo(this.to); });
+    this.node.append(button);
+    this.body = button;
+  }
+
+  draw(line: Line): void {
+    this.to = line.to;
+    fill(this.body, line.says.map((n) => (typeof n === "string" ? n : `${(n as Element).className} ${n.textContent}`)), () => line.says);
+  }
+}
+
+export class Why {
+  readonly node = el("ul", "rate-list");
+  private rows = new Map<string, WhyRow>();
+
+  constructor(private readonly ctx: ScreenContext) {}
+
+  draw(view: View, store: Store, turned: boolean): void {
+    const lines = linesOf(this.ctx, view, store, turned);
+    this.rows = keyed(this.node, lines, (l) => `${l.key} ${l.to ? "to" : ""}`, this.rows, (l) => new WhyRow(this.ctx, l.cls, l.to !== null));
+    for (const l of lines) this.rows.get(`${l.key} ${l.to ? "to" : ""}`)!.draw(l);
+  }
+}

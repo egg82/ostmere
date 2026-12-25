@@ -1,6 +1,8 @@
 // Somebody's row on the town's page: a face, the name and what they are at. Where the player sets their day the row is a button to it.
 import { el, place } from "../../ui/dom";
+import { hueOf } from "../mixes/bar";
 import { dayName } from "../mixes/entry";
+import { WHOLE } from "../mixes/shares";
 import { changeableOn, decidedRow } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
@@ -25,6 +27,32 @@ export function fill(node: HTMLElement, says: readonly unknown[], make: () => (N
   node.replaceChildren(...make());
 }
 
+/** The mix a day is on: its name, and its split under it. */
+function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
+  return view.mixes.find((m) => m.mix === (day.running ?? day.active));
+}
+
+/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. */
+export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[]): void {
+  const mix = mixOf(view, day), split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
+  fill(button, [says, mix?.name, split, whose], () => {
+    const nodes = [...lead()];
+    if (mix) {
+      const at = el("span", "person-mix"), bar = el("span", "mix-split");
+      bar.setAttribute("aria-hidden", "true");
+      bar.append(...split.map((share, i) => {
+        const part = el("span", hueOf(i));
+        part.style.flexGrow = String(share / WHOLE);
+        return part;
+      }));
+      at.append(mix.name, bar);
+      nodes.push(at);
+    }
+    nodes.push(el("span", "heard-only", whose));
+    return nodes;
+  });
+}
+
 export class TownsRow {
   readonly node = el("li", "place-person");
   private main: HTMLElement = el("div", "person-main");
@@ -38,8 +66,9 @@ export class TownsRow {
     this.pin.addEventListener("click", turn);
   }
 
-  /** `day`: theirs, where the player can set it. `food`: what their day says of itself. `pinned` is null where a pin is no use. */
-  draw(view: View, p: Person, says: { doing: string; food: string; away: boolean; pinned: boolean | null }, day: Day | undefined, open: (owner: string) => void): void {
+  /** `day`: theirs, where the player can set it. `food`: what their day says of itself. `pinned` is null where a pin is no use, and its star
+   *  shows only while `pinning`. */
+  draw(view: View, p: Person, says: { doing: string; food: string; away: boolean; pinned: boolean | null; pinning: boolean }, day: Day | undefined, open: (owner: string) => void): void {
     const { ctx } = this;
     if (this.taps !== (day !== undefined)) {
       this.taps = day !== undefined;
@@ -47,19 +76,21 @@ export class TownsRow {
       this.main = day ? dayButton(day.owner, open) : el("div", "person-main");
     }
     const at = says.away ? p.at_place?.name ?? null : null;
-    fill(this.main, [p.name, p.face, p.kept, at, says, day && dayName(ctx, day)], () => {
+    const lead = (): Node[] => {
       const said = el("span", "person-said");
       said.append(el("span", "person-name", says.doing || p.name));
       if (says.food) said.append(" ", el("span", "person-does", says.food));
       if (at !== null) said.append(" ", el("span", "person-at", at));
       if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
-      if (day) said.append(" ", el("span", "heard-only", dayName(ctx, day)));
       return [face(ctx.art, this.id, p.face, p.name), said];
-    });
+    };
+    const shown = [p.name, p.face, p.kept, at, says];
+    if (day) fillDay(ctx, view, this.main, day, shown, lead);
+    else fill(this.main, shown, lead);
     this.pin.textContent = says.pinned ? "★" : "☆";
     this.pin.setAttribute("aria-label", p.name);
     this.pin.setAttribute("aria-pressed", String(says.pinned === true));
-    this.pin.hidden = says.pinned === null;
+    this.pin.hidden = says.pinned === null || !says.pinning;
     this.answers.replaceChildren(...changeableOn(view, { person: this.id }).map((c) => decidedRow(ctx, c)));
     this.answers.hidden = this.answers.childElementCount === 0;
     place(this.node, [this.main, this.pin, this.answers]);

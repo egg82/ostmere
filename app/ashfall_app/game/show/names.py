@@ -28,7 +28,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     rows = bill.rows if bill else ()
     mixes = [m for m in d.save.economy.mixes]
     shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
-    of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in s.sources if k} | {
+    of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in (*s.sources, *s.wants) if k} | {
         c for s in stores for c in s.made_by} | {r.card for day in days for r in day.rules if isinstance(r, TapRule)} | {
         e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
@@ -52,10 +52,10 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         out[Named.ONE_OF, WORK] = d.words.one_of.get(WORK, "")
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
-    out |= {(Named.SOURCE, k): card_name(d, CardId(k)) for s in stores for k, _ in s.sources if k}
-    out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k, _ in s.sources if k in d.words.causes}
-    out |= {(Named.SOURCE, k): called(d, k, d.facts) for s in stores for k, _ in s.sources if k and k in d.catalogue.people}
-    if any(k is None for s in stores for k, _ in s.sources):
+    out |= {(Named.SOURCE, k): card_name(d, CardId(k)) for s in stores for k, _ in (*s.sources, *s.wants) if k}
+    out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k, _ in (*s.sources, *s.wants) if k in d.words.causes}
+    out |= {(Named.SOURCE, k): called(d, k, d.facts) for s in stores for k, _ in (*s.sources, *s.wants) if k and k in d.catalogue.people}
+    if any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
         out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
     out |= {(Named.MIX, m.id): m.name or _made(d, m) for m in mixes}

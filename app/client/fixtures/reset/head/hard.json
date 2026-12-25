@@ -897,6 +897,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -930,6 +931,7 @@
       "rate": -1900
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -958,6 +960,7 @@
       "rate": 1060
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1011,6 +1014,7 @@
       "rate": -620
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1039,6 +1043,7 @@
       "rate": 1720
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1072,6 +1077,7 @@
       "rate": -1900
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1105,6 +1111,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1133,6 +1140,7 @@
       "rate": 2710
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1161,6 +1169,7 @@
       "rate": 3040
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1199,6 +1208,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1227,6 +1237,7 @@
       "rate": 3700
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1255,6 +1266,7 @@
       "rate": 4030
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1288,6 +1300,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1321,6 +1334,7 @@
       "rate": -1900
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1349,6 +1363,7 @@
       "rate": 5020
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1385,6 +1400,7 @@
       "rate": 0
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1421,6 +1437,7 @@
       "rate": -350
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1457,6 +1474,7 @@
       "rate": -700
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1493,6 +1511,7 @@
       "rate": -1050
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1529,6 +1548,7 @@
       "rate": 0
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1565,6 +1585,7 @@
       "rate": -350
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1601,6 +1622,7 @@
       "rate": -700
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1637,6 +1659,7 @@
       "rate": -1050
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -3022,6 +3045,14 @@
     "text": "Nothing is changing it."
    },
    {
+    "word": "wasted_here",
+    "text": "{n} an hour wasted"
+   },
+   {
+    "word": "stores_more",
+    "text": "{n} more stores"
+   },
+   {
     "word": "wood_out",
     "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
@@ -3128,6 +3159,14 @@
    {
     "word": "skill_cards",
     "text": "Goes up with {cards}"
+   },
+   {
+    "word": "pin",
+    "text": "Pin"
+   },
+   {
+    "word": "people_find",
+    "text": "Search"
    },
    {
     "word": "feedback_open",

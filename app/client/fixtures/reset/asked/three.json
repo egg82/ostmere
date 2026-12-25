@@ -653,6 +653,7 @@
       "rate": 1250
      }
     ],
+    "wants": [],
     "made_by": [
      "c00"
     ],
@@ -688,6 +689,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [
      "c01"
     ],
@@ -723,6 +725,7 @@
       "rate": -1500
      }
     ],
+    "wants": [],
     "made_by": [
      "c02"
     ],
@@ -753,6 +756,7 @@
       "rate": 1550
      }
     ],
+    "wants": [],
     "made_by": [
      "c03"
     ],
@@ -788,6 +792,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [
      "c04"
     ],
@@ -823,6 +828,7 @@
       "rate": -1500
      }
     ],
+    "wants": [],
     "made_by": [
      "c05"
     ],
@@ -856,6 +862,7 @@
       "rate": 1850
      }
     ],
+    "wants": [],
     "made_by": [
      "c06"
     ],
@@ -905,6 +912,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [
      "c07"
     ],
@@ -2292,6 +2300,14 @@
     "text": "Nothing is changing it."
    },
    {
+    "word": "wasted_here",
+    "text": "{n} an hour wasted"
+   },
+   {
+    "word": "stores_more",
+    "text": "{n} more stores"
+   },
+   {
     "word": "wood_out",
     "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
@@ -2398,6 +2414,14 @@
    {
     "word": "skill_cards",
     "text": "Goes up with {cards}"
+   },
+   {
+    "word": "pin",
+    "text": "Pin"
+   },
+   {
+    "word": "people_find",
+    "text": "Search"
    },
    {
     "word": "feedback_open",

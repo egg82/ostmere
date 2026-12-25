@@ -279,6 +279,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -307,6 +308,7 @@
       "rate": 1250
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -329,6 +331,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -362,6 +365,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -390,6 +394,7 @@
       "rate": 5000
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -418,6 +423,7 @@
       "rate": -4
      }
     ],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -435,6 +441,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -457,6 +464,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": false,
@@ -479,6 +487,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "wants": [],
     "made_by": [],
     "split": [],
     "rated": true,
@@ -1868,6 +1877,14 @@
     "text": "Nothing is changing it."
    },
    {
+    "word": "wasted_here",
+    "text": "{n} an hour wasted"
+   },
+   {
+    "word": "stores_more",
+    "text": "{n} more stores"
+   },
+   {
     "word": "wood_out",
     "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
@@ -1974,6 +1991,14 @@
    {
     "word": "skill_cards",
     "text": "Goes up with {cards}"
+   },
+   {
+    "word": "pin",
+    "text": "Pin"
+   },
+   {
+    "word": "people_find",
+    "text": "Search"
    },
    {
     "word": "feedback_open",

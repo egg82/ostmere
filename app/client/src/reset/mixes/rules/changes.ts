@@ -61,7 +61,8 @@ function add(list: List): void {
   const rules = list.now!.day.rules, at = rules.findIndex((r) => r.when.kind === "otherwise");
   const next = at < 0 ? [...rules, draft] : [...rules.slice(0, at), draft, ...rules.slice(at)];
   list.draft = list.open = null;
-  void send(list, next).then(() => { rowOf(list, idAt(list, at < 0 ? next.length - 1 : at))?.focus(); });
+  // refused, or no answer: the list has not grown
+  void send(list, next).then(() => { if (list.now!.day.rules.length > rules.length) rowOf(list, idAt(list, at < 0 ? next.length - 1 : at))?.focus(); });
 }
 
 /** What one row can ask for. */

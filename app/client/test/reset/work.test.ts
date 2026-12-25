@@ -69,7 +69,7 @@ watching.at(-1)!.sees(head(p, "c00"));
 watching.at(-1)!.sees(head(p, "c02"));
 assert.deepEqual(p.server.looked, ["c01"]);
 tab(p, "town").click();
-assert.deepEqual(p.server.looked, ["c01", "c00"], "only news is told");
+assert.deepEqual(p.server.looked, ["c01", "c00", "s07"], "only news is told");
 assert.ok(p.root.querySelector(".place-page"));
 tab(p, "work").click();
 assert.equal(p.root.querySelectorAll(".marked").length, 0);
