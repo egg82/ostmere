@@ -25,11 +25,12 @@
 .work-card:has(> .card-queue:not([hidden])) > .card-tap { grid-column: 1; }
 .card-tap > .card-head { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; padding: 0; }
 .card-title { overflow-wrap: anywhere; }
+.work-card > .new-dot { left: .2rem; top: .2rem; }
 .card-count { margin-left: .4rem; }
 .card-tap > .card-facts { grid-column: 1; display: block; position: relative; z-index: 1; min-width: 0; font-size: var(--t-meta); overflow-wrap: anywhere; }
-.card-facts > :is(.card-result, .card-upside) { display: block; }
+.card-facts > .card-result { display: block; }
 .card-needs, .card-gives { display: inline; }
-.card-need, .card-give, .card-full { display: inline-block; margin-right: .7em; color: var(--ink); }
+.card-need, .card-give, .card-full, .card-upside { display: inline-block; margin-right: .7em; color: var(--ink); }
 .card-give:has(+ .card-full) { margin-right: .35em; }
 .card-need b { font-weight: 700; color: var(--ink-hi); }
 .card-full::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }

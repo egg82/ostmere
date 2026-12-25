@@ -109,8 +109,6 @@ export class CardRow {
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
-    // what it gives, or what is short, says more than its upside, which its sheet has
-    if (!this.result.hidden || !this.gives.hidden || this.needs.querySelector(".short")) this.upside.hidden = true;
     // that nobody is on it stands under the name, and the sheet has it whole
     const idle = card.nobody_on;
     if (idle) { setText(this.upside, ctx.word("nobody_on")); this.upside.hidden = false; }
