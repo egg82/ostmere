@@ -15,7 +15,7 @@ FIELDS = {
     "thresholds": "state measures of set level ends source",
     "needs": "need source fill fill.rate fill.card fill.amount fill.times fill.times.when fill.times.by slows slows.state slows.when slows.hands "
              "told told.state told.opens told.tone told.rate",
-    "carried": "keeps id to amount back leaves until",
+    "carried": "keeps id to amount back leaves until values stands",
 }
 HEAD = ("second_day", "light")
 """The fields that stretch.json has for the opening alone."""
@@ -27,7 +27,7 @@ MEASURES = {"store": "store", "skill": "skill", "practice": "skill", "need": Non
 TONES = ("cold", "hungry", "tired")
 KEEPS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "state": (("state",), ()), "count": (("state", "store"), ()), "store": (("store",), ("store",)), "card": (("card",), ()),
-    "share": (("card",), ("card",)), "build": (("card",), ()), "outlives": (("card", "rate", "scene"), ("card",)),
+    "share": (("card",), ("card",)), "build": (("card",), ()), "choice": (("state",), ("state",)), "outlives": (("card", "rate", "scene"), ("card",)),
 }
 """What a carried `id` names, and what its `to` does."""
 NOT_WITH_PASSES = ("who", "crew", "hours_out", "at_share", "kind", "lands", "at_once")
@@ -73,7 +73,7 @@ def _opening(sheet: Sheet, names: Names, ids: Ids, root: Path) -> Iterator[str]:
     for kind, name, check in (("opens", "id", _opens), ("thresholds", "state", _level), ("needs", "need", _need), ("carried", "id", _carried)):
         for record in sheet[kind]:
             where = f"{kind} {record.get(name)}"
-            unknown = [p for p in dict.fromkeys(_paths(record)) if p not in FIELDS[kind].split()]
+            unknown = [p for p in dict.fromkeys(_paths(record)) if p not in FIELDS[kind].split() and not p.startswith("values.")]
             yield from (f"{where}: no field {p}" for p in unknown)
             try:
                 yield from (f"{where}: {w}" for w in check(record, sheet, names, ids))

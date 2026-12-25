@@ -96,13 +96,14 @@ IRON_EDGE = (40, 41, 46)
 
 
 def iron_stool() -> Image.Image:
-    """The stool with an iron foot under its short side: a dark plate under its left edge, standing a grain proud of it."""
+    """The stool with an iron foot under its short leg, filling what the leg is short by."""
     out = stool()
     box = out.getchannel("A").getbbox()
     assert box is not None
     x0, _, _, y1 = box
-    for x in range(x0 - 2, x0 + 10):
+    for x in range(x0, x0 + 8):
         out.putpixel((x, y1 - 1), (*IRON_EDGE, 255))
         out.putpixel((x, y1 - 2), (*IRON, 255))
         out.putpixel((x, y1 - 3), (*IRON, 255))
+        out.putpixel((x, y1 - 4), (*IRON, 255))
     return out

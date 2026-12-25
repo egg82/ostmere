@@ -9,7 +9,7 @@ import { ledTo, prose } from "../talk/leads";
 import { settingsPart } from "../party/settings";
 import type { Card } from "./facts";
 import type { Change } from "./looked";
-import { stagesPart } from "./stages";
+import { stagesPart } from "./opened/stages";
 import { tapPart } from "./tap";
 import { whoPart } from "./who";
 

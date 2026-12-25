@@ -97,7 +97,7 @@ class Pages:
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
         if (kind, key) == ("ui-words", "fills"):
             return {blank: sum_of(self.src, fill) for blank, fill in value.items()}
-        if (kind, key) == ("scene", "fire_of"):
+        if key == "fire_of":
             return tuple(self.rate(str(n)) for n in value)
         if key in NAMES.get(kind, ()):
             return tuple(self.names(kind, at, str(n)) for n in value) if is_list(value) else self.names(kind, at, str(value))

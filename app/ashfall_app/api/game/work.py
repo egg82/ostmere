@@ -200,6 +200,7 @@ class Card(Wire):
     stages: list[Stage]
     """Empty for a card that goes on for as long as it has a share."""
     price: list[Price]
+    """What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started."""
     price_if_tapped: list[Amount] | None
     """What the next tap would change the price to. Null: it wouldn't."""
     ready_at: At | None
@@ -260,3 +261,6 @@ class Card(Wire):
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""
     gives: list[Id]
     """The stores on screen that it makes."""
+    makes: list[Amount]
+    """What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
+    that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure."""

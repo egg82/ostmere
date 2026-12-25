@@ -4,7 +4,7 @@
 // marks and is reported once.
 import { reportError } from "../telemetry";
 import { el } from "../ui/dom";
-import { placeMarks, type Box, type MarkManifest, type Wanted } from "./place";
+import { placeMarks, type Box, type Fold, type MarkManifest, type Wanted } from "./place";
 
 const MARKS = "/assets/journal/marks/";
 let asked: Promise<MarkManifest> | null = null;
@@ -17,6 +17,8 @@ let fonts = false;
 export interface Kept {
   words: string;
   blocks: string;
+  /** Where the page is folded now; without it, nowhere. */
+  fold?(): Fold | null;
 }
 
 export class PageMarks {
@@ -54,7 +56,7 @@ export class PageMarks {
   private draw(): void {
     const at = this.layer.getBoundingClientRect();
     if (this.manifest === null || at.width === 0 || at.height === 0) return;
-    const placed = placeMarks(this.wanted, this.manifest, { w: at.width, h: at.height }, this.blocked(at));
+    const placed = placeMarks(this.wanted, this.manifest, { w: at.width, h: at.height }, this.blocked(at), this.kept.fold?.() ?? null);
     this.layer.replaceChildren(...placed.map((p) => {
       const img = el("img", `journal-mark mark-${p.kind}`);
       img.alt = "";

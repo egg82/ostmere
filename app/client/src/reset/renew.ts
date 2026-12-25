@@ -36,7 +36,7 @@ export function renewing(server: Server, account: AccountServer): { server: Serv
     server: {
       open: counted(() => server.open()), act: counted((r) => server.act(r)), party: counted((r) => server.party(r)),
       preview: counted((r) => server.preview(r)), book: counted(() => server.book()), day: counted((r) => server.day(r)),
-      look: counted((r) => server.look(r)), feedback: counted((t) => server.feedback(t)),
+      look: counted((r) => server.look(r)), feedback: counted((t) => server.feedback(t)), credits: counted(() => server.credits()),
     },
     account: {
       me: counted(() => account.me()), makeCode: counted(() => account.makeCode()), makeWords: counted(() => account.makeWords()),

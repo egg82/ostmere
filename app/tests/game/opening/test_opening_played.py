@@ -4,6 +4,7 @@ from collections.abc import Iterator
 
 import pytest
 
+from tests.design.opening.rewritten import CUT
 from tests.game.opening import plays
 from tests.game.opening.compare import Row, compared
 from tests.game.opening.player import Player, begun, catalogue, stops
@@ -59,9 +60,11 @@ def held(rows: list[Row]) -> list[Row]:
 @pytest.mark.timeout(60)
 def test_every_row_that_waits_for_nothing_comes_in_order_and_within_its_bar(beside: list[Row]) -> None:
     rows = held(beside)
-    assert len(rows) == 196 and [r["n"] for r in rows if r["played"] is None] == []
-    assert [r["played"] for r in rows] == sorted(r["played"] for r in rows)
-    assert [r["n"] for r in rows if abs(r["off"]) > r["bar"]] == []
+    said = [r for r in rows if r["id"] not in CUT]
+    assert len(rows) == 196 and [r["n"] for r in said if r["played"] is None] == []
+    assert [r["n"] for r in rows if r["played"] is None] == [278]   # a line that is cut (tests/design/opening/rewritten.py)
+    assert [r["played"] for r in said] == sorted(r["played"] for r in said)
+    assert [r["n"] for r in said if abs(r["off"]) > r["bar"]] == []
 
 
 @in_parts

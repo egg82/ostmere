@@ -16,4 +16,6 @@ export interface Server {
   look(request: Wire["LookRequest"]): Promise<void>;
   /** What the player wrote for the maker (POST /api/feedback). */
   feedback(text: string): Promise<void>;
+  /** Whose sounds and music are heard. Asked for when "Credits" is opened. */
+  credits(): Promise<Wire["Credits"]>;
 }

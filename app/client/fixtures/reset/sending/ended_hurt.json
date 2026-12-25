@@ -73,6 +73,7 @@
    }
   ],
   "top_line": null,
+  "stood": [],
   "talk": [],
   "notes": [],
   "questions": [],
@@ -877,7 +878,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c21",
@@ -928,7 +930,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c22",
@@ -979,7 +982,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c23",
@@ -1031,7 +1035,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c24",
@@ -1084,7 +1089,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c25",
@@ -1136,7 +1142,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c26",
@@ -1185,7 +1192,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    }
   ],
   "stores": [
@@ -2580,6 +2588,10 @@
     "text": "Tasks"
    },
    {
+    "word": "tab_stores",
+    "text": "Stores"
+   },
+   {
     "word": "tab_town",
     "text": "Town"
    },
@@ -3474,6 +3486,14 @@
    {
     "word": "heading/words_heading",
     "text": "Recovery words"
+   },
+   {
+    "word": "heading/credits",
+    "text": "Credits"
+   },
+   {
+    "word": "credits_lead",
+    "text": "Some of the sounds and music are by these people."
    },
    {
     "word": "words_save",

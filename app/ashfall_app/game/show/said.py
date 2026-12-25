@@ -134,6 +134,10 @@ def ended(d: Desk) -> tuple[EndedView, ...]:
     return tuple(reversed(out))
 
 
+def stood(d: Desk) -> tuple[Spoken, ...]:
+    return all_spoken(d, d.real.page.stood)
+
+
 def top_line(d: Desk) -> Spoken | None:
     line = d.real.page.top_line
     return None if line is None else spoken(d, line, d.facts)

@@ -7,7 +7,7 @@ export const WORDS = [
   "next", "show_rest", "scene_close", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
   "heading/waiting", "heading/happened", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "have",
   "short_of", "waiting_empty", "changed", "dismiss", "new_entry",
-  "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
+  "tab_work", "tab_stores", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
   "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start",
   "ready_in", "out_until", "waiting_for", "wait/store", "wait/have", "stage_of", "stage_done", "stage_next",
   "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_beyond",
@@ -37,7 +37,7 @@ export const WORDS = [
   "order_me", "order_me=never", "order_me=dark", "order_me=any", "order_nobody", "order_last", "order_you",
   "ask_keep", "devices_signs_out", "devices_signs_out_this",
   "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",
-  "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading",
+  "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_lead",
   "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_this", "devices_list_seen", "devices_list_remove",
   "heading/reminders_heading", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_any_time", "reminders_install", "reminders_denied", "reminders_failed",
 ] as const;

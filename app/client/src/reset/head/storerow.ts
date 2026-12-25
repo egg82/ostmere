@@ -4,7 +4,7 @@ import { el, place, setText } from "../../ui/dom";
 import { heldAt, itemsHeld, itemsRate, listed } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { rateWriter, type Store } from "./rates";
+import { writeRate, type Store } from "./rates";
 import { changes, drawnOn, fullAt, wasteAt } from "./storeorder";
 import { Why } from "./storewhy";
 
@@ -14,10 +14,10 @@ interface Says { when: string; shape: "empty" | "full" | "falling" | "rising" | 
 
 /** The line under the name, and the rate. A store that is wasting says that where its rate would stand, and nothing says what the numbers show. */
 function saysOf(ctx: ScreenContext, view: View, s: Store): Says {
-  const now = ctx.now(), rate = s.now!.rate, write = rateWriter(s);
+  const now = ctx.now(), rate = s.now!.rate;
   const wasted = wasteAt(view, s, now).reduce((sum, w) => sum + w.wasted, 0);
   if (wasted > 0) return { when: "", shape: "full", rate: ctx.word("wasted_here", { n: itemsRate(wasted * HOUR) }) };
-  const written = rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(rate) });
+  const written = rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: writeRate(rate) });
   if (drawnOn(s, now)) {
     const out = s.went_out.length > 0;
     return { when: out ? ctx.word("wood_out", { list: listed(s.went_out) }) : ctx.word("store_empty"), shape: "empty", rate: rate === 0 ? "" : written };
@@ -74,6 +74,18 @@ export class StoreRow {
     this.button.setAttribute("aria-expanded", String(this.open));
     this.why.node.hidden = !this.open;
     if (this.open) this.why.draw(view, store, this.turned);
+  }
+
+  /** Opens it, where there is something to open, on screen and with the keyboard on it. */
+  show(): void {
+    const { view, store } = this.shown!;
+    const top = this.button.parentNode ? this.button : this.node;
+    if (top === this.button) {
+      this.open = true;
+      this.fold(view, store);
+    } else this.node.tabIndex = -1;
+    this.node.scrollIntoView({ block: "nearest" });
+    top.focus({ preventScroll: true });
   }
 
   draw(view: View, store: Store, isNew: boolean): void {

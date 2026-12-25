@@ -22,6 +22,9 @@ STEPS: Mapping[int, Step] = {}
 
 SAVE_FORMAT = 1 + len(STEPS)
 
+ALONE = frozenset({"drying_wall"})
+"""The jobs that work by themselves. A mix could hold one before design's ruling 676, and a step reads no catalogue."""
+
 
 def upgraded(doc: dict[str, Json], steps: Mapping[int, Step], newest: int) -> dict[str, Json]:
     """The document in the newest format. Its `format` must be a whole number from 1 to `newest`."""
@@ -45,6 +48,8 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(economy := doc.get("economy"), dict) and isinstance(orders := economy.get("orders"), dict):
         unset: dict[str, Json] = {"placed": None, "feeds_asked": 0, "feeds_paid": 0}
         doc = {**doc, "economy": {**economy, "orders": unset | orders}}
+    if isinstance(economy := doc.get("economy"), dict) and isinstance(mixes := economy.get("mixes"), list):
+        doc = {**doc, "economy": {**economy, "mixes": [_hands_only(mix) for mix in mixes]}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(days := economy.get("days"), dict):
         doc = {**doc, "economy": {**economy, "days": {who: _marks_named(day) for who, day in days.items()}}}
     page = doc.get("page")
@@ -59,8 +64,27 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
         kept: list[Json] = [before | e | {"result": _job(e.get("result"))} if isinstance(e, dict) else e for e in ended]
         page["last"] = {**last, "ended": kept}
     page = {"top_line": None} | page
-    page = {"unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
+    page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
     return {**doc, "page": page}
+
+
+def _hands_only(mix: Json) -> Json:
+    """The mix without the jobs no hands go to: their share goes to the rest of it in proportion, or to idle where nothing is left."""
+    if not isinstance(mix, dict) or not isinstance(parts := mix.get("parts"), list):
+        return mix
+    rest = [p for p in parts if isinstance(p, dict) and p.get("card") not in ALONE]
+    if len(rest) == len(parts):
+        return mix
+    shares = [_share(p) for p in rest]
+    total, kept = sum(_share(p) for p in parts if isinstance(p, dict)), sum(shares)
+    given = [share * total // kept for share in shares] if kept else shares
+    spare = total - sum(given) if kept else 0
+    return {**mix, "parts": [{**p, "share_bp": share + (n < spare)} for n, (p, share) in enumerate(zip(rest, given, strict=True))]}
+
+
+def _share(part: dict[str, Json]) -> int:
+    share = part.get("share_bp")
+    return share if isinstance(share, int) else 0
 
 
 def _marks_named(day: Json) -> Json:

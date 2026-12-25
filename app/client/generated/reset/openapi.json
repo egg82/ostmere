@@ -67,6 +67,68 @@
         }
       }
     },
+    "/api/town/credits": {
+      "get": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Credits",
+        "description": "Asked for when \"Credits\" is opened. The names are the game's and the same for every town.",
+        "operationId": "read_credits",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credits"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/town": {
       "post": {
         "tags": [
@@ -1439,6 +1501,7 @@
             "type": "array"
           },
           "price": {
+            "description": "What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started.",
             "items": {
               "$ref": "#/components/schemas/Price"
             },
@@ -1708,6 +1771,14 @@
             },
             "title": "Gives",
             "type": "array"
+          },
+          "makes": {
+            "description": "What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar\nthat is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure.",
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Makes",
+            "type": "array"
           }
         },
         "required": [
@@ -1752,7 +1823,8 @@
           "times",
           "done_work",
           "work_a_day",
-          "gives"
+          "gives",
+          "makes"
         ],
         "title": "Card",
         "type": "object"
@@ -2119,6 +2191,41 @@
           "of"
         ],
         "title": "Count",
+        "type": "object"
+      },
+      "Credit": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "licence": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "name",
+          "licence"
+        ],
+        "title": "Credit",
+        "type": "object"
+      },
+      "Credits": {
+        "additionalProperties": false,
+        "description": "Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.",
+        "properties": {
+          "credits": {
+            "items": {
+              "$ref": "#/components/schemas/Credit"
+            },
+            "title": "Credits",
+            "type": "array"
+          }
+        },
+        "required": [
+          "credits"
+        ],
+        "title": "Credits",
         "type": "object"
       },
       "Day": {
@@ -4994,6 +5101,10 @@
               }
             ],
             "description": "None: nobody has counted."
+          },
+          "laid_units": {
+            "$ref": "#/components/schemas/Units",
+            "description": "How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer."
           }
         },
         "required": [
@@ -5001,7 +5112,8 @@
           "name",
           "one",
           "need_units",
-          "have_units"
+          "have_units",
+          "laid_units"
         ],
         "title": "Price",
         "type": "object"
@@ -7044,6 +7156,14 @@
             ],
             "description": "The last scene's last line, while it came after every job's words. The opening's work page shows it in their place."
           },
+          "stood": {
+            "description": "The newest lines that have been in the strip (SC77), oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Stood",
+            "type": "array"
+          },
           "talk": {
             "description": "Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question.",
             "items": {
@@ -7305,6 +7425,7 @@
           "end",
           "ended",
           "top_line",
+          "stood",
           "talk",
           "notes",
           "questions",

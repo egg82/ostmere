@@ -11,7 +11,8 @@ def carry(src: Source, at: str, r: Json) -> Carry:
     until = r.get("until")
     return Carry(StretchId(at), Keeps(r["keeps"]), r["id"], r.get("to"), exact(r["amount"]) if "amount" in r else None,
                  tuple(StoreId(s) for s in r.get("back", ())), StateId(r["leaves"]) if "leaves" in r else None,
-                 None if until is None else src.when(until))
+                 None if until is None else src.when(until),
+                 tuple(r.get("values", {}).items()), r.get("stands", False))
 
 
 def unknown(row: Carry, ids: Mapping[str, Collection[str]]) -> tuple[str, ...]:
@@ -21,6 +22,7 @@ def unknown(row: Carry, ids: Mapping[str, Collection[str]]) -> tuple[str, ...]:
         Keeps.STORE: [(row.id, ("store",)), (row.to or "", ("store",))], Keeps.CARD: [(row.id, ("card",))],
         Keeps.SHARE: [(row.id, ("card",)), (row.to or "", ("card",))],
         Keeps.BUILD: [(row.id, ("card",)), *((s, ("store",)) for s in row.back)],
+        Keeps.CHOICE: [(row.id, ("state",)), (row.to or "", ("state",))],
         Keeps.OUTLIVES: [(row.id, ("card", "rate", "scene")), *(((row.to, ("card",)),) if row.to else ())],
     }
     left = [(row.leaves, ("state",))] if row.leaves else []

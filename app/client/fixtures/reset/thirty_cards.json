@@ -32,6 +32,7 @@
   "end": null,
   "ended": [],
   "top_line": null,
+  "stood": [],
   "talk": [],
   "notes": [],
   "questions": [],
@@ -75,7 +76,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -110,7 +112,8 @@
     "work_a_day": null,
     "gives": [
      "s00"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c01",
@@ -237,14 +240,16 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 7200000
+      "have_units": 7200000,
+      "laid_units": 0
      },
      {
       "store": "s05",
       "name": "rope",
       "one": null,
       "need_units": 7200000,
-      "have_units": 7200000
+      "have_units": 7200000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -279,7 +284,8 @@
     "work_a_day": null,
     "gives": [
      "s01"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c02",
@@ -317,7 +323,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -352,7 +359,8 @@
     "work_a_day": null,
     "gives": [
      "s02"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c03",
@@ -390,7 +398,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -425,7 +434,8 @@
     "work_a_day": null,
     "gives": [
      "s03"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c04",
@@ -449,7 +459,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -484,7 +495,8 @@
     "work_a_day": null,
     "gives": [
      "s04"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c05",
@@ -544,7 +556,8 @@
     "work_a_day": null,
     "gives": [
      "s05"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c06",
@@ -582,7 +595,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -617,7 +631,8 @@
     "work_a_day": null,
     "gives": [
      "s06"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c07",
@@ -655,7 +670,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -690,7 +706,8 @@
     "work_a_day": null,
     "gives": [
      "s07"
-    ]
+    ],
+    "makes": []
    },
    {
     "card": "c08",
@@ -728,7 +745,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -761,7 +779,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c09",
@@ -799,7 +818,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -837,7 +857,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c10",
@@ -875,7 +896,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -908,7 +930,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c11",
@@ -946,7 +969,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -979,7 +1003,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c12",
@@ -1017,7 +1042,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1050,7 +1076,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c13",
@@ -1088,7 +1115,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1121,7 +1149,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c14",
@@ -1159,14 +1188,16 @@
       "name": "sheets of hand-pressed blotting paper",
       "one": "sheet of hand-pressed blotting paper",
       "need_units": 43200000,
-      "have_units": 0
+      "have_units": 0,
+      "laid_units": 0
      },
      {
       "store": "s01",
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1199,7 +1230,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c15",
@@ -1262,7 +1294,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c16",
@@ -1300,7 +1333,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1333,7 +1367,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c17",
@@ -1371,7 +1406,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1404,7 +1440,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c18",
@@ -1442,7 +1479,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1475,7 +1513,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c19",
@@ -1513,7 +1552,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1546,7 +1586,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c20",
@@ -1584,7 +1625,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": [
@@ -1847,7 +1889,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c21",
@@ -1885,7 +1928,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1918,7 +1962,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c22",
@@ -1956,7 +2001,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -1989,7 +2035,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c23",
@@ -2027,7 +2074,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -2060,7 +2108,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c24",
@@ -2098,7 +2147,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -2131,7 +2181,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c25",
@@ -2169,7 +2220,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -2202,7 +2254,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c26",
@@ -2240,7 +2293,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -2273,7 +2327,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c27",
@@ -2311,7 +2366,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -2344,7 +2400,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c28",
@@ -2393,7 +2450,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c29",
@@ -2487,7 +2545,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    }
   ],
   "stores": [
@@ -3470,6 +3529,10 @@
     "text": "Tasks"
    },
    {
+    "word": "tab_stores",
+    "text": "Stores"
+   },
+   {
     "word": "tab_town",
     "text": "Town"
    },
@@ -4364,6 +4427,14 @@
    {
     "word": "heading/words_heading",
     "text": "Recovery words"
+   },
+   {
+    "word": "heading/credits",
+    "text": "Credits"
+   },
+   {
+    "word": "credits_lead",
+    "text": "Some of the sounds and music are by these people."
    },
    {
     "word": "words_save",

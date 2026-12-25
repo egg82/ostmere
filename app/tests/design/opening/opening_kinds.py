@@ -21,7 +21,7 @@ def gated(at: str, rows: Rows, text: str) -> Any:
 def carried(rows: Rows, made: Catalogue, _stretches: Rows) -> Iterable[Pair]:
     for (at, r), c in zip(rows, made.carried, strict=True):
         got = {"stretch": c.stretch, "keeps": c.keeps.value, "id": c.id, "to": c.to, "amount": c.amount, "back": list(c.back), "leaves": c.leaves,
-               "until": c.until and back.when(c.until)}
+               "until": c.until and back.when(c.until), "values": dict(c.values), "stands": c.stands}
         want = said("carried", {k: v for k, v in r.items() if k != "leaves"}) | {"stretch": at, "leaves": r.get("leaves")}
         yield f"{at}/{c.id}", full(want), full(got)
 

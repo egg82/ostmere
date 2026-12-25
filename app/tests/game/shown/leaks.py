@@ -4,6 +4,7 @@ import re
 from collections.abc import Iterable, Iterator, Mapping, Set
 from dataclasses import dataclass, fields, is_dataclass, replace
 from enum import Enum
+from functools import lru_cache
 from typing import TypeGuard
 
 from ashfall_app.design.catalogue import Catalogue
@@ -161,7 +162,7 @@ def _told(save: Save, held: bool) -> list[Said]:
     first = min((s.dawn for x in save.story.unshown for s in x.lines), default=save.calendar.days + 1)
     book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if s.dawn < first]
     top = (save.page.top_line,) if save.page.top_line else ()
-    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *top, *(() if held else last.talk), *book]
+    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *top, *save.page.stood, *(() if held else last.talk), *book]
 
 
 def _done(save: Save, catalogue: Catalogue, card: CardId) -> bool:
@@ -271,6 +272,12 @@ def _versions(catalogue: Catalogue, facts: Facts, key: LineKey, held: bool) -> l
     return [x.text for x in there if facts.holds(x.when) and facts.holds(x.hush)][:1]
 
 
+@lru_cache(maxsize=None)
+def _blanked(text: str) -> re.Pattern[str]:
+    """The text with anything in its blanks. The sheets' own, so each is made once in a run."""
+    return re.compile(BLANK.sub(".+", re.escape(text)))
+
+
 def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     """Each thing in the view that `may` doesn't have, as where it is and its id."""
     ok = may(save, catalogue)
@@ -280,7 +287,7 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]
     out += [f"person {p.person}" for p in got.people if p.person not in ok.doing]
     out += [f"doing of {p.person}" for p in got.people if p.doing is not None
-            and not any(re.fullmatch(BLANK.sub(".+", re.escape(t)), p.doing) for t in ok.doing.get(p.person, ()))]
+            and not any(_blanked(t).fullmatch(p.doing) for t in ok.doing.get(p.person, ()))]
     out += [f"card {c.card}" for c in got.cards if c.card not in ok.cards]
     out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
     out += [f"asker of {q.question}: {p}" for q in got.questions for p in q.asks if p not in ok.people]

@@ -15,6 +15,9 @@ import type { WordId } from "./words";
 
 export type View = Wire["View"];
 
+/** A tab: one of the server's screens, or a wide page's stores (SC46). */
+export type TabId = View["screens"][number]["screen"] | "stores";
+
 /** What is told in the picture's column: a scene, or the screen at the end of them. */
 export type Column = "scene" | "end";
 
@@ -22,6 +25,8 @@ export type Column = "scene" | "end";
 export interface Where {
   readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
   readonly id: string;
+  /** Of a store: whose it is. Left out: the first of its name, the town's before an outpost's. */
+  readonly at?: string;
   /** Of a day: the mix it opens on, and the row of it that has the keyboard, by its `keyOf`. */
   readonly mix?: string;
   readonly part?: string;
@@ -63,7 +68,7 @@ export interface ScreenContext {
   /** Where the server is told of what has been in the player's view. */
   readonly sight: Sight;
   /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
-  readonly visited: { place: string | null; tab: View["screens"][number]["screen"] | null; day: string | null };
+  readonly visited: { place: string | null; tab: TabId | null; day: string | null };
   /** Whether a finger is at the page. */
   readonly press: Press;
   /** The way back from a link that changed page. */
@@ -77,7 +82,7 @@ export interface ScreenContext {
   /** The screen has turned to another of its pages without a new view. */
   turned(): void;
   /** Leaves whatever is over the tabs, for this one. */
-  toTab(tab: View["screens"][number]["screen"]): void;
+  toTab(tab: TabId): void;
   /** Closes what is over the town and goes to a card, a place or a store, once no scene is in front of it. */
   goTo(to: Where): void;
   /** Whether the strip holds what these ended jobs said, whole. */

@@ -5,6 +5,8 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.cards import ByParty
+from ashfall_app.economy.cards import state_of
+from ashfall_app.economy.stages import mixable
 from ashfall_app.economy.state import CardShare
 from ashfall_app.engine.core.ids import MixId
 from ashfall_app.game.actions import Refusal, SaveMix
@@ -33,3 +35,8 @@ def test_a_card_is_mixable_where_a_new_mix_of_it_is_saved(saves: tuple[Save, Sav
             assert card.mixable is not isinstance(got, Refusal), card.card
             said.add(card.mixable)
     assert said == {True, False}, "both kinds are among them"
+
+
+def test_a_job_that_goes_on_by_itself_takes_no_share(saves: tuple[Save, Save]) -> None:
+    alone = [card for card in catalogue()[0].cards.values() if card.standing and card.standing.by_itself]
+    assert alone and not any(mixable(state_of(saves[0].economy, card.id), card) for card in alone)

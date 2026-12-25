@@ -50,7 +50,7 @@ def test_a_tap_at_a_full_store_is_refused_and_the_card_says_so() -> None:
 def test_the_wire_says_that_it_cannot_go_now() -> None:
     catalogue = made()
     seen = view(there(catalogue, 10), catalogue)
-    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}, (Named.STORE, "ore"): "ore"}))
+    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}, (Named.STORE, "ore"): "ore", (Named.STORE, "planks"): "planks"}))
     blocked = {c.card: card(names, c).blocked for c in seen.cards if c.card in (SAW, DIG)}
     assert (said := blocked[SAW]) and (said.reason, said.short) == ("Not now", []) and blocked[DIG] is None
 
@@ -59,7 +59,7 @@ def test_the_wire_says_that_it_cannot_go_now() -> None:
 def test_the_wire_says_which_waits_for_room(planks: int, takes: bool, waits: bool) -> None:
     catalogue = made(takes)
     seen = view(there(catalogue, planks), catalogue)
-    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}, (Named.STORE, "ore"): "ore"}))
+    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}, (Named.STORE, "ore"): "ore", (Named.STORE, "planks"): "planks"}))
     assert {c.card: card(names, c).no_room for c in seen.cards if c.card in (SAW, DIG)} == {SAW: waits, DIG: False}
 
 

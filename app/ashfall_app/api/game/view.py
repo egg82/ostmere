@@ -36,6 +36,8 @@ class View(Wire):
     ended: list[Ended]
     top_line: Line | None
     """The last scene's last line, while it came after every job's words. The opening's work page shows it in their place."""
+    stood: list[Line]
+    """The newest lines that have been in the strip (SC77), oldest first."""
     talk: list[TalkLine]
     """Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question."""
     notes: list[Note]

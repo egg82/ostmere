@@ -39,17 +39,21 @@ def road(save: Save, made: Catalogue) -> RaidView:
 def test_the_raid_that_comes_is_the_one_on_the_page(made: Catalogue) -> None:
     save = raided_town(made)
     said = road(save, made)
-    for n in range(1, 9):
-        after = advance(save, made, n * DAY).save
-        if after.economy.raids.untold:
-            break
-    else:
-        raise AssertionError("no raid came")
-    before = road(advance(save, made, (n - 1) * DAY).save, made)
+    eve, after, n = _to_the_raid(save, made)
+    before = road(eve, made)
     assert (before.place, before.loses[:1]) == (said.place, said.loses[:1])
     (place, store, lost) = after.economy.raids.untold[0]
     assert (place, ((store, lost),)) == (said.place, said.loses[:1])
-    assert after.economy.raids.untold == advance(advance(save, made, DAY).save, made, n * DAY).save.economy.raids.untold
+    assert after.economy.raids.untold == advance(save, made, n * DAY).save.economy.raids.untold, "a day at a time and in one go"
+
+
+def _to_the_raid(save: Save, made: Catalogue) -> tuple[Save, Save, int]:
+    """The save a day before a raid came, the one after, and that day's number."""
+    for n in range(1, 9):
+        eve, save = save, advance(save, made, n * DAY).save
+        if save.economy.raids.untold:
+            return eve, save, n
+    raise AssertionError("no raid came")
 
 
 def test_a_guard_that_stands_turns_it_away_and_has_its_cost(made: Catalogue) -> None:
