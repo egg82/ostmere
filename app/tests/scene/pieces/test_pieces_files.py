@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 
 from tests.scene.pieces.blank import SCENE, build, drawings
+from charts import build as charts   # tools/scene, on the path from blank.py
 from pieces import files   # tools/scene, on the path from blank.py
 
 ROW: dict[str, Any] = {"piece": "a", "state": "sitting", "file": "sitting_front", "frames": None, "ms": None}
@@ -21,7 +22,7 @@ def test_the_table_is_what_the_builds_drawings_give(made: dict[str, set[str]]):
     people = {r["id"] for r in build.rows() if r["kind"] == "person"}
     table = [json.loads(line) for line in (SCENE / "pieces/files.jsonl").read_text().splitlines()]
     assert len(made) > 250 and len(people) > 60
-    assert table == files.rows(made, people, build.todays()["uses"])
+    assert table == files.rows(made, people, build.todays()["uses"]) + charts.rows()
 
 
 def test_every_state_the_other_tables_name_is_a_file(made: dict[str, set[str]]):
