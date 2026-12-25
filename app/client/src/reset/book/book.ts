@@ -30,7 +30,8 @@ class BookTab implements Tab {
     this.chronicle = new Chronicle(ctx, kept, () => { this.sayLost(); });
     this.front = front(ctx, kept, (page) => { this.open(page); });
     this.over = over(ctx, kept, () => { this.close(); }, () => { if (this.view && kept.page !== null) this.open(kept.next(this.view, kept.page)); },
-      (by) => { this.turn(by); }, () => { this.render(); this.ctx.recount(); });
+      (by) => { this.turn(by); }, () => { this.render(); this.ctx.recount(); },
+      () => this.led());
     this.lost = lost(ctx, () => {
       const words = kept.lost;
       kept.lost = false;

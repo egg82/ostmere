@@ -55,11 +55,12 @@ await open(p, '.tab[data-tab="town"]');
 await follow(p, () => one(p, ".place-page > .looking"));
 assert.equal(all(p, ".book-screen").length, 0, "the town is up again");
 
-// the page's own Back is the same step
+// the Back under the page is the same step, and the only one
 tap(one(p, ".place-page > .looking"), theirs);
 links(one(p, ".place-page > .looking"))[0]!.click();
 await wait(10);
-await open(p, ".book-bar .quiet-button");
+assert.equal(all(p, ".book-bar .quiet-button").length, 0, "one Back");
+await open(p, ".trail-bar .quiet-button");
 assert.equal(all(p, ".place-page > .looking").length, 1);
 
 // on a place's own page, too
