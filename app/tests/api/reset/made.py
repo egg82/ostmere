@@ -41,7 +41,7 @@ def own_words() -> list[Word]:
 def view(**over: object) -> r.Shown:
     """An ordinary visit with nothing waiting, and `over` on top."""
     base: dict[str, object] = {
-        "at": NOW, "actions": 312, "town": TOWN.name, "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "talk": [],
+        "at": NOW, "actions": 312, "town": TOWN.name, "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "stood": [], "talk": [],
         "goal": a.Goal(text="Paint the mill door before the rain comes.", leads=w.Beside(to=LinkTo.PLACE, id=MILL.id), tallies=[a.Count(have=1, of=3)]),
         "season": a.Season(season_id="dry", next_id=None, name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),

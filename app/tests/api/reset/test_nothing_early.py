@@ -18,6 +18,7 @@ LINES = {
     "View.home": "played as the page opens", "Scene.lines": "the one scene being played", "End.lines": "on screen",
     "Ended.lines": "this visit's results", "View.talk": "this visit's talk", "BookPage.lines": "written already",
     "View.top_line": "the last line of a scene read to its end",
+    "View.stood": "lines that have been on screen",
 }
 type Json = dict[str, Json] | list[Json] | str | int | float | bool | None
 STRINGS = {"Id", "SceneId", "Words"}

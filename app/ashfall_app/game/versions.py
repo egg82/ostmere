@@ -59,7 +59,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
         kept: list[Json] = [before | e | {"result": _job(e.get("result"))} if isinstance(e, dict) else e for e in ended]
         page["last"] = {**last, "ended": kept}
     page = {"top_line": None} | page
-    page = {"unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
+    page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
     return {**doc, "page": page}
 
 

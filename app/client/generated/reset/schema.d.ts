@@ -2507,8 +2507,12 @@ export interface components {
             end: components["schemas"]["End"] | null;
             /** Ended */
             ended: components["schemas"]["Ended"][];
-            /** @description The last scene's last line, while it came after every job's words. The opening's work page shows it in their place. */
             top_line: components["schemas"]["Line"] | null;
+            /**
+             * Stood
+             * @description The newest lines that have been in the strip (SC77), oldest first.
+             */
+            stood: components["schemas"]["Line"][];
             /**
              * Talk
              * @description Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question.

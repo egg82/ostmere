@@ -6935,8 +6935,15 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "The last scene's last line, while it came after every job's words. The opening's work page shows it in their place."
+            ]
+          },
+          "stood": {
+            "description": "The newest lines that have been in the strip (SC77), oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            },
+            "title": "Stood",
+            "type": "array"
           },
           "talk": {
             "description": "Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question.",
@@ -7199,6 +7206,7 @@
           "end",
           "ended",
           "top_line",
+          "stood",
           "talk",
           "notes",
           "questions",
