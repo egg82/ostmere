@@ -17,6 +17,7 @@ from ..stages import price
 from ..state import CardState, Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
+from .standing import Unfilled, fills, rule_for
 
 HOUR = 3600
 SECONDS = {"hours": HOUR, None: 24 * HOUR, "days": 24 * HOUR, "nights": 24 * HOUR}
@@ -62,10 +63,12 @@ class Party:
     """It waits for the player to send somebody."""
     missing: tuple[Cant, ...]
     """Those it can't leave without."""
+    unfilled: Unfilled | None = None
+    """Why the rule that is to fill it picks nobody."""
 
     @property
     def goes(self) -> bool:
-        return not self.unsent and not self.missing and self.least <= len(self.people) <= self.places
+        return not self.unsent and not self.missing and self.unfilled is None and self.least <= len(self.people) <= self.places
 
 
 def on_it(catalogue: Catalogue, state: CardState) -> tuple[PersonId, ...]:
@@ -98,7 +101,7 @@ def away(town: Town, person: PersonId) -> bool:
 
 def party_now(town: Town, card: Card) -> Party:
     """Those the player picked, whole or not at all, but for the dead and whoever has gone, whose places stand empty (answer 393). With nobody picked, as many of the card's own as there are places for, once
-    nobody has to be sent."""
+    nobody has to be sent, or whoever the player's rule picks (EN44)."""
     doer, state = card.doer, state_of(town.economy, card.id)
     assert isinstance(doer, ByParty)
     places = first(doer.slots, town.facts.holds) or 0
@@ -110,10 +113,14 @@ def party_now(town: Town, card: Card) -> Party:
     missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
     alone = doer.least == 0 and state.tapped and state.next_party is not None
     by_itself = state.next_party == () and not alone and not town.facts.holds(doer.waits)
-    people = picked or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself else ())
+    rule = rule_for(town, card) if not picked and not alone and state.next_party is not None else None
+    ruled = fills(town, card, rule, tuple(p for p in could if p not in cant)) if rule else None
+    unfilled = ruled if isinstance(ruled, Unfilled) else None
+    by_rule = () if ruled is None or isinstance(ruled, Unfilled) else (ruled,)
+    people = picked or by_rule or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself and not rule else ())
     least = 1 if len(people) == 1 and people[0] in doer.alone else doer.least
     along = tuple(p for p in asked if p not in people and all(c.person != p for c in kept_from))
-    return Party(people, along, least, places, tuple(cant.values()), not (picked or alone or by_itself), tuple(missing))
+    return Party(people, along, least, places, tuple(cant.values()), not (picked or alone or by_itself or rule), tuple(missing), unfilled)
 
 
 def comes_off(town: Town, card: Card) -> bool:

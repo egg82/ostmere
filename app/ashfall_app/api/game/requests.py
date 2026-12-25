@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
 
+from ...economy.state import Me, Pick
 from ...game.actions import OrderList
 from ...game.calendar import DAY
 from .base import Id, SceneId, Share, Wire, Words
@@ -91,7 +92,9 @@ class PlacePerson(Wire):
 
 
 class PartyPick(Wire):
-    choice: Id
+    who: Pick
+    twice: bool
+    me: Me
     card: Id | None
 
 

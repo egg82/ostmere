@@ -143,13 +143,32 @@ class Load:
     lands_at: int
 
 
+class Pick(Enum):
+    HAND = "hand"
+    RESTED = "rested"
+    """Whoever has been home longest since a job."""
+    BEST = "best"
+
+
+class Me(Enum):
+    """Whether a rule can pick the player."""
+
+    NEVER = "never"
+    DARK = "dark"
+    """Not for a job that would start while it is dark."""
+    ANY = "any"
+
+
 @dataclass(frozen=True)
 class PartyRule:
-    """The player's rule for who fills a job with one place."""
+    """The player's rule for who fills a job with one place. All of it holds at once (EN44)."""
 
-    choice: str
+    who: Pick
     card: CardId | None
     """None for every such job."""
+    twice: bool = False
+    """Whoever went on the job last time isn't picked for it."""
+    me: Me = Me.NEVER
 
 
 @dataclass(frozen=True)

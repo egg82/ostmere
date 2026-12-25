@@ -1531,6 +1531,22 @@
             "$ref": "#/components/schemas/HandSeconds",
             "description": "In each stage, or in a round of a card with no stages. 0: it takes none."
           },
+          "one_place": {
+            "description": "It has one place, so it can have a rule of its own once `party_order` has any.",
+            "title": "One Place",
+            "type": "boolean"
+          },
+          "unfilled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Unfilled"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the rule that is to fill it sends nobody, as the page's own words name it."
+          },
           "nobody_on": {
             "description": "It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place\nof its end time.",
             "title": "Nobody On",
@@ -1700,6 +1716,8 @@
           "count",
           "links",
           "work",
+          "one_place",
+          "unfilled",
           "nobody_on",
           "no_room",
           "one_tap",
@@ -3438,6 +3456,16 @@
         "title": "Matters",
         "type": "string"
       },
+      "Me": {
+        "description": "Whether a rule can pick the player.",
+        "enum": [
+          "never",
+          "dark",
+          "any"
+        ],
+        "title": "Me",
+        "type": "string"
+      },
       "Mix": {
         "additionalProperties": false,
         "description": "The shares add up to 10000 at most; the rest is idle.",
@@ -4181,8 +4209,16 @@
       "PartyChoice": {
         "additionalProperties": false,
         "properties": {
-          "choice": {
-            "$ref": "#/components/schemas/Id"
+          "who": {
+            "$ref": "#/components/schemas/Pick"
+          },
+          "twice": {
+            "description": "Whoever went last time isn't picked.",
+            "title": "Twice",
+            "type": "boolean"
+          },
+          "me": {
+            "$ref": "#/components/schemas/Me"
           },
           "only_card": {
             "anyOf": [
@@ -4197,7 +4233,9 @@
           }
         },
         "required": [
-          "choice",
+          "who",
+          "twice",
+          "me",
           "only_card"
         ],
         "title": "PartyChoice",
@@ -4206,8 +4244,15 @@
       "PartyPick": {
         "additionalProperties": false,
         "properties": {
-          "choice": {
-            "$ref": "#/components/schemas/Id"
+          "who": {
+            "$ref": "#/components/schemas/Pick"
+          },
+          "twice": {
+            "title": "Twice",
+            "type": "boolean"
+          },
+          "me": {
+            "$ref": "#/components/schemas/Me"
           },
           "card": {
             "anyOf": [
@@ -4221,7 +4266,9 @@
           }
         },
         "required": [
-          "choice",
+          "who",
+          "twice",
+          "me",
           "card"
         ],
         "title": "PartyPick",
@@ -4389,6 +4436,15 @@
         ],
         "title": "Person",
         "type": "object"
+      },
+      "Pick": {
+        "enum": [
+          "hand",
+          "rested",
+          "best"
+        ],
+        "title": "Pick",
+        "type": "string"
       },
       "Picture": {
         "additionalProperties": false,
@@ -6634,6 +6690,16 @@
           "tired"
         ],
         "title": "Tone",
+        "type": "string"
+      },
+      "Unfilled": {
+        "description": "Why nobody goes on a job that a rule is to fill. The values are the page's own words for it.",
+        "enum": [
+          "order_nobody",
+          "order_last",
+          "order_you"
+        ],
+        "title": "Unfilled",
         "type": "string"
       },
       "Units": {
