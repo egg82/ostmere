@@ -64,4 +64,4 @@ def test_the_real_openings_three() -> None:
     save = advance(low(begun(made).save, "warmth", "fullness", "energy"), made, 1).save
     assert view(save, made).felt == (HUNGRY, TIRED), "nobody has lit the fire, so cold hasn't opened"
     lit = replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("strike_fire"): CardState(stage=1)}))
-    assert view(lit, made).felt == (replace(COLD, need_out=FeltOutView("the fire's out: no dry wood", None)), HUNGRY, TIRED)
+    assert view(lit, made).felt == (replace(COLD, need_out=FeltOutView("the fire's out: it takes 6 dry wood to light", None)), HUNGRY, TIRED)

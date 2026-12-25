@@ -1,6 +1,7 @@
 """What cures a need that a burning store fills, and the line that says the store is out."""
 from dataclasses import replace
 from fractions import Fraction
+from math import ceil
 
 import pytest
 
@@ -26,7 +27,7 @@ from tests.game.opening.test_handover import before, made
 from tests.story import small
 
 LAY = CardId("lay_to_dry")
-OUT = "the fire's out: no dry wood"
+OUT = "the fire's out: it takes {} dry wood to light"
 
 
 @pytest.fixture(scope="module")
@@ -46,6 +47,12 @@ def cold(seen: View) -> tuple[CardId, ...]:
     return next(n.cards for n in seen.rule_needs if n.state == "cold")
 
 
+def takes(save: Save) -> int:
+    """How much dry wood the fire waits for."""
+    amount, = {p.resume_at for p in save.economy.pauses if p.store == "dry_wood"}
+    return ceil(Fraction(amount, QUANTITY_SCALE))
+
+
 def lines(seen: View) -> dict[str, tuple[str, str | None] | None]:
     """Each chip's line under its cost."""
     return {f.state: f.need_out and (f.need_out.text, f.need_out.leads and f.need_out.leads.id) for f in seen.felt}
@@ -57,8 +64,17 @@ def test_cold_is_met_by_the_job_that_gives_what_the_fire_burns_whether_it_can_ru
 
 
 def test_while_the_fire_is_out_the_need_has_a_line_that_leads_to_it(sheets: Catalogue) -> None:
-    seen = view(town(sheets, dry_wood=0, warmth=0, damp_wood=18), sheets)
-    assert lines(seen) == {"cold": (OUT, LAY), "hungry": None, "tired": None}
+    save = town(sheets, dry_wood=0, warmth=0, damp_wood=18)
+    assert takes(save) > 1 and lines(view(save, sheets)) == {"cold": (OUT.format(takes(save)), LAY), "hungry": None, "tired": None}
+
+
+@pytest.mark.parametrize("short", [1, 0])
+def test_the_line_stands_until_there_is_what_it_says_the_fire_takes(sheets: Catalogue, short: int) -> None:
+    out = town(sheets, dry_wood=0, warmth=0, damp_wood=18)
+    at, needs = out.economy.time, takes(out)
+    had = {**out.economy.stores, StoreId("dry_wood"): Segment(at, (needs - short) * QUANTITY_SCALE, 0, None)}
+    got = lines(view(advance(replace(out, economy=replace(out.economy, stores=had)), sheets, at + 1).save, sheets))["cold"]
+    assert (got and got[0]) == (OUT.format(needs) if short else None)
 
 
 def test_while_the_fire_burns_there_is_no_line(sheets: Catalogue) -> None:

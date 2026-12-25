@@ -71,14 +71,17 @@ def _felt(d: Desk) -> Iterator[FeltView]:
 
 
 def _out(d: Desk, need: Need, told: NeedTold) -> FeltOutView | None:
-    """Said while the rate that fills the need is paused on its store, with the way to the first job that gives some of it."""
+    """Said while the rate that fills the need is paused on its store, with how much of it starts it again and the way to the first job that gives some of it."""
     text = d.words.own.get(f"need_out:{told.state}")
     fill = need.fill
-    if text is None or fill is None or fill.rate is None or all(str(p.runner) != str(fill.rate) for p in d.at.town.economy.pauses):
+    if text is None or fill is None or fill.rate is None:
+        return None
+    paused = next((p for p in d.at.town.economy.pauses if str(p.runner) == str(fill.rate)), None)
+    if paused is None:
         return None
     rate = d.catalogue.effects[fill.rate]
     card = next((c.id for c in d.cards if queues_as(c, d.facts) and gives_burned(c, rate, d.facts.holds)), None)
-    return FeltOutView(text, None if card is None else Beside(LinkTo.CARD, card))
+    return FeltOutView(text.replace("{n}", str(math.ceil(Fraction(paused.resume_at, QUANTITY_SCALE)))), None if card is None else Beside(LinkTo.CARD, card))
 
 
 def change(times: Fraction) -> str:
