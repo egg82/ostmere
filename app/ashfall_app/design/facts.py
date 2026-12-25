@@ -1,7 +1,7 @@
 """Facts over a save: states with a rule are worked out (EN8), and every worked-out answer is kept until a name it read
 changes. Nothing kept here is saved."""
 from collections.abc import Callable, Mapping
-from typing import Protocol, cast
+from typing import Protocol
 
 from ..engine.core.ids import CardId
 from .conditions import Cases, Condition, Fact, Name, Value
@@ -49,8 +49,8 @@ class KeptFacts:
         """What each of those was read from."""
         self._held: dict[_Key, Condition] = {}
         """The condition that an int key is the `id` of, so that no other can take the id while there is an answer under it."""
-        self._same: dict[object, object] = {}
-        """What `same` was asked, until a name changes."""
+        self.stands = object()
+        """Another one after every change. While it is the same, so is every answer."""
         self.evaluations = 0
         """How many conditions, rules and waits have been worked out rather than remembered."""
 
@@ -82,13 +82,7 @@ class KeptFacts:
 
     def holding[T: HasWhen](self, among: Gated[T]) -> tuple[T, ...]:
         """Those whose `when` holds, in their order."""
-        return self.same(among, lambda: tuple(r for r in among.past(self.value) if self.holds(r.when)))
-
-    def same[T](self, key: object, work: Callable[[], T]) -> T:
-        """What `work` makes, kept until a name changes. It may read nothing but these facts and what never changes, and a key is for one work."""
-        if key not in self._same:
-            self._same[key] = work()
-        return cast(T, self._same[key])
+        return among.holding.of(self.stands, lambda: tuple(r for r in among.past(self.value) if self.holds(r.when)))
 
     def _keep(self, key: _Key, work: Callable[[], Value], read: Callable[[], frozenset[Name]]) -> Value:
         if key in self._answers:
@@ -109,7 +103,7 @@ class KeptFacts:
     def changed(self, *names: Name) -> None:
         """Forget every answer read from these, and what was read from those."""
         if names:
-            self._same.clear()
+            self.stands = object()
         for name in names:
             self._answers.pop(name, None)
         kinds = {fact for fact, ident in names if not ident}

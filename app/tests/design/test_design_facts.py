@@ -1,6 +1,7 @@
 """The kept facts: after any change, what is remembered equals what a fresh reading gives, and a change works out again
 only what read the thing changed."""
 import random
+from dataclasses import dataclass
 
 import pytest
 
@@ -9,12 +10,18 @@ from ashfall_app.design.conditions import Case, Cases, Condition, Fact, Name, Va
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.facts import DAWNED, LOOKED_IN, KeptFacts
 from ashfall_app.design.ids import PersonId
+from ashfall_app.design.until_change.gated import Gated
 from ashfall_app.engine.core.ids import CardId
 from tests.design.design_sheets import Design, design
 from tests.design.worlds import Domain, OfRun, make_run
 
 CHANGES = 20
 ASKED = 2500
+
+
+@dataclass(frozen=True)
+class Waiting:
+    when: Condition
 
 
 class Held:
@@ -147,3 +154,13 @@ def test_kept_answers_equal_fresh_ones_after_random_changes(sheets: tuple[Design
     assert [facts.holds(tree) for tree in asked] == [fresh.holds(tree) for tree in asked]
     print(f"seed {seed}: {first} evaluations at first; over {CHANGES} changes {again} more, {most} at most")
     assert 0 < again < CHANGES * first / 10, (first, again)
+
+
+def test_those_that_hold_are_kept_until_a_name_changes():
+    source, facts = made_up()
+    among = Gated((Waiting(parse.parse("n>=2")), Waiting(parse.parse("a"))))
+    first = facts.holding(among)
+    assert first == (Waiting(parse.parse("a")),) and facts.holding(among) is first
+    source.values[state("n")] = 2
+    facts.changed(state("n"))
+    assert [w.when for w in facts.holding(among)] == [parse.parse("n>=2"), parse.parse("a")]
