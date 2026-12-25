@@ -15,6 +15,7 @@ from ashfall_app.design.records import Line, Screen, Slot
 from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.engine.core.ids import LineKey
 from ashfall_app.game.save import decode, encode
+from ashfall_app.story.state import Result
 from tests.economy.small import DAY, HOUR
 from tests.saves.towns.conftest import GAME, NO, SHOWN, Town
 from tests.story.small import flag, line, state
@@ -214,7 +215,7 @@ def test_a_second_telling_of_a_line_waits_for_its_scene_and_then_goes_in(town: T
     save = town.save()
     (told,) = [e for e in save.page.last.ended if e.result.lines]
     scene_at = save.page.happened[BeatId("built_scene")]
-    assert told.result.finish.at > scene_at
+    assert isinstance(told.result, Result) and told.result.finish.at > scene_at
     before = replace(told, result=replace(told.result, finish=replace(told.result.finish, at=scene_at)))
     last = replace(save.page.last, ended=(before, *save.page.last.ended))
     again = replace(save, page=replace(save.page, last=last, unkept=(*save.page.unkept, LineKey("walked"))))

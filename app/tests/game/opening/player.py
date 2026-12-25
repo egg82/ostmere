@@ -20,6 +20,7 @@ from ashfall_app.game.api import Advanced, Done, act, advance, new_save, view, v
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.story.state import Result
 from tests.design.design_sheets import compiled_found
 from tests.design.opening.opening_sheets import NEW_NAMES, first_two
 from tests.economy.small import DAY, HOUR
@@ -180,7 +181,7 @@ class Player:
         for done in came.finished:
             self.note(done.at, "done", str(done.card), stage=done.stage)
         got = visit(came.save, self.made, to, False)
-        ended = {(str(e.result.finish.card), e.result.finish.stage): e.result.lines for e in got.ended}
+        ended = {(str(e.result.finish.card), e.result.finish.stage): e.result.lines for e in got.ended if isinstance(e.result, Result)}
         for done in came.finished:
             for said in ended.get((str(done.card), done.stage), ()):
                 self.note(done.at, "line", str(said.line))

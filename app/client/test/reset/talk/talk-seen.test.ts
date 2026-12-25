@@ -10,7 +10,7 @@ type View = Wire["View"];
 const base = payload<Wire["Shown"]>("talk/hard").view;
 const all = base.talk.map((l) => l.line);
 /** As the server answers: every line a new object, owed or not. */
-const answered = (owed: boolean): View => ({ ...base, talk: base.talk.map((l) => ({ ...l, unheard: owed })) });
+const answered = (owed: boolean): View => ({ ...base, talk: base.talk.map((l) => ({ ...l, reply: true, unheard: owed })) });
 
 const told: string[][] = [];
 let answer = (): Promise<void> => Promise.resolve();

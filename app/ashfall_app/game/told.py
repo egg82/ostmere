@@ -98,6 +98,8 @@ class TalkSpoken(Spoken):
 
     unheard: bool
     """The page hasn't said it has shown it."""
+    reply: bool
+    """What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter (ruling 612)."""
 
 
 @dataclass(frozen=True)
@@ -137,9 +139,10 @@ class HurtView:
 
 @dataclass(frozen=True)
 class EndedView:
-    """A job this visit tells of (SC31)."""
+    """News of this visit: a job that ended (SC31), or the raids since the last look."""
 
-    card: CardId
+    card: CardId | None
+    """None: raids."""
     outcome: OutcomeId | None
     lines: tuple[Spoken, ...]
     hurts: tuple[HurtView, ...]

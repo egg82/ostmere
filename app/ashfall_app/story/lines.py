@@ -69,12 +69,12 @@ def _said(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
 
 def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int], built: tuple[CardId, ...],
           before: str) -> str:
-    """`before` is the line up to the blank. Raises NoNumber."""
+    """`before` is the line up to the blank. Raises NoNumber, also where daily talk would count nothing and has no `zero` words (ruling 615)."""
     shown = line.where in FIGURED or str(line.where).startswith(CARD)
     plain = digits if shown and line.who == TELLING else words
     if blank.people:
         there = sum(work.facts.holds(when) and work.facts.busy(person) is None for person, when in blank.people)
-        return said(Fraction(there), blank.style, plain, before, blank.zero)
+        return said(_counted(line, blank, Fraction(there)), blank.style, plain, before, blank.zero)
     which = first(blank.sum, work.facts.holds)
     if which is None:
         raise NoNumber(f"{line.id}: none of its cases holds")
@@ -90,7 +90,13 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
         if not blank.never:
             raise
         return said(blank.never, "", plain, before)
-    return said(answer, blank.style, plain, before, blank.zero)
+    return said(_counted(line, blank, answer), blank.style, plain, before, blank.zero)
+
+
+def _counted(line: Line, blank: Blank, answer: Answer) -> Answer:
+    if answer == 0 and not blank.zero and line.where in (Slot.CHATTER, Slot.NAG):
+        raise NoNumber(f"{line.id}: there is nothing to count")
+    return answer
 
 
 def _moves(work: Working, line: Line, ref: Ref, moved: Mapping[StoreId, int]) -> Answer:

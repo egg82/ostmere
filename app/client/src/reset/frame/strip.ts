@@ -1,5 +1,5 @@
 // The strip under the picture (SC77): what finished jobs said, short scenes (SC5) and the last line of a longer one, the newest at the
-// bottom, as many as fit whole, and between them this visit's talk (talk/talk.ts). Its room is set by css/frame.css, and what it says never changes it.
+// bottom, as many as fit whole, and between them replies and this visit's talk (talk/talk.ts). Its room is set by css/frame.css, and what it says never changes it.
 import { el, setText } from "../../ui/dom";
 import { hasBook, openToday } from "../book/today";
 import { told } from "../party/ended";
@@ -12,8 +12,8 @@ type Line = NonNullable<View["top_line"]>;
 
 /** More than any strip has room for. */
 const KEPT = 40;
-/** Whose words a scene's are. */
-const SCENE = "scene";
+/** How long a line stands before talk may push it out (ruling 612). */
+const READ_MS = 4000;
 
 export class Strip {
   readonly node = el("div", "strip");
@@ -21,10 +21,10 @@ export class Strip {
   /** The strip's own button, for a keyboard and a screen reader: a tap anywhere else in it does the same. */
   private readonly toBook = el("button", "said-open");
   private readonly said = new Set<string>();
-  /** What stands here, and whose words they are: a job's by its key, a scene's, or neither. */
-  private readonly from = new Map<Element, { line: Line; of: string | null }>();
-  /** The last scene's line as the page opened, which was read before. */
-  private before: string | null | undefined;
+  /** What stands here, since when it has been on screen (null: it isn't), and whether it was before, here or on a screen of its own. */
+  private readonly from = new Map<Element, { line: Line; at: number | null; stood: boolean }>();
+  /** What was on screen for the first time with the last view. */
+  private fresh: readonly Line[] = [];
   private view: View | null = null;
   /** What the player has gone past elsewhere: the scenes, and the jobs whose words had one (shell.ts). */
   private past: ReadonlySet<string> = new Set();
@@ -45,7 +45,7 @@ export class Strip {
       const own = (e.target as Element).closest("button");
       if (this.view && (own === null || own === this.toBook)) openToday(ctx, this.view);
     });
-    document.addEventListener("visibilitychange", () => { this.report(); });
+    document.addEventListener("visibilitychange", () => { this.stamp(); this.report(); });
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { this.trim(); }).observe(this.node);
   }
 
@@ -83,14 +83,13 @@ export class Strip {
   /** Says the scene that is next, if it is a short one of the picture that is up. In one column that isn't a phone's every scene has the page. */
   take(view: View, past: Set<string>, drawing: string | null): void {
     this.past = past;
-    if (this.before === undefined) this.before = view.top_line?.line ?? null;
     const owed = owedBy(view, past);
     const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))])) : null;
     if (!scene) return;
     this.sayEnds(view, owed);   // they came before it, and after it they would push it out
     past.add(scene.key);
     this.owed.push(scene.sceneId!);
-    for (const l of scene.lines) this.say(l.line, l, SCENE);
+    for (const l of scene.lines) this.say(l.line, l);
   }
 
   /** `open`: it is on the page, and not under the Map or the Book. */
@@ -101,8 +100,9 @@ export class Strip {
     if (!this.toBook.hidden) setText(this.toBook, this.ctx.word("heading/happened"));
     const owed = view.opened === null ? owedBy(view, this.past) : [];
     this.sayEnds(view, owed);
-    if (view.top_line) this.say(view.top_line.line, view.top_line, view.top_line.line === this.before ? null : SCENE, true);
+    if (view.top_line) this.say(view.top_line.line, view.top_line, true);
     this.trim();
+    this.stamp();
     const short = view.opened === null ? owed : view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
     this.ctx.sight.watch("room", this.ctx.actions, new Map([[this.node, this.node.hidden ? [] : short]]));
     if (open && document.visibilityState !== "hidden" && short.length > 0 && !this.covered(view)) for (const e of short) this.stood.add(endKey(e));
@@ -117,22 +117,22 @@ export class Strip {
   /** The last line of each job, or all of one that is `owed`, which had no scene. */
   private sayEnds(view: View, owed: View["ended"]): void {
     for (const e of told(view).filter((e) => (!e.replaced || (e.unheard && view.opened === null)) && e.lines.length > 0)) {
-      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l, endKey(e)); });
-      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, endKey(e), e.lines.length > 1 && !owed.includes(e));
+      if (owed.includes(e)) e.lines.slice(0, -1).forEach((l, i) => { this.say(`${e.card} ${e.at} ${i}`, l); });
+      this.say(`${e.card} ${e.at}`, e.lines.at(-1)!, e.lines.length > 1 && !owed.includes(e));
     }
   }
 
   /** `heard`: a scene's own screen read it out, so it isn't read out again here. */
-  private say(key: string, line: Line, of: string | null, heard = false): void {
+  private say(key: string, line: Line, heard = false): void {
     if (this.said.has(key)) return;
     this.said.add(key);
-    this.put(line, of, heard);
+    this.put(line, heard);
   }
 
-  private put(line: Line, of: string | null, heard: boolean): void {
+  private put(line: Line, heard: boolean): void {
     const node = lineNode(this.ctx, line, false);
     if (heard) node.setAttribute("aria-live", "off");
-    this.from.set(node, { line, of });
+    this.from.set(node, { line, at: null, stood: heard });
     this.lines.append(node);
   }
 
@@ -141,17 +141,42 @@ export class Strip {
     return Array.from(this.lines.children).some((n) => this.from.get(n)?.line.line === line);
   }
 
-  /** Whether a line of talk fits whole, with this visit's story that stands here and what has come after it. */
-  hasRoom(view: View, line: Line): boolean {
-    const here = Array.from(this.lines.children, (n) => this.from.get(n)!);
-    const story = here.findIndex(({ of }) => of === SCENE || view.ended.some((e) => endKey(e) === of));
-    return this.holds([...(story < 0 ? [] : here.slice(story).map((h) => h.line)), line]);
+  /** Whether these can be said at once: they push out nothing that came with the same view. */
+  takes(lines: readonly Line[]): boolean {
+    return this.fresh.length + lines.length === 1 || this.holds([...this.fresh, ...lines]);
   }
 
-  /** Says a line of talk. */
+  /** It is on screen, under no screen of its own. */
+  standing(): boolean {
+    return this.open && !this.node.hidden && document.visibilityState !== "hidden" && this.view !== null && !this.covered(this.view);
+  }
+
+  /** Its newest line has been on screen long enough to be read, and with it all the others. */
+  read(): boolean {
+    const newest = this.lines.lastElementChild, at = newest ? this.from.get(newest)!.at : 0;
+    return at !== null && (newest === null || performance.now() - at >= READ_MS);
+  }
+
+  /** Says a line of talk or a reply. */
   add(line: Line): void {
-    this.put(line, null, false);
+    this.put(line, false);
     this.trim();
+    this.stamp();
+  }
+
+  private stamp(): void {
+    if (!this.standing()) return this.covers();
+    const here = [...this.from.values()], now = performance.now();
+    this.fresh = here.filter((h) => !h.stood).map((h) => h.line);
+    for (const h of here) {
+      h.at ??= now;
+      h.stood = true;
+    }
+  }
+
+  /** It is out of sight, and what stands in it isn't being read. */
+  covers(): void {
+    for (const h of this.from.values()) h.at = null;
   }
 
   /** The oldest go until the rest fit. The newest stays. */

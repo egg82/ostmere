@@ -77,7 +77,7 @@ export class Deck {
     this.rows = next;
     for (const g of this.groups) {
       const mine = stand.get(g.group)!;
-      g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => !next.has(e.card)) }) : []));
+      g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => e.card !== null && !next.has(e.card)) }) : []));
       const n = mine.length + g.gone.childElementCount;
       g.title.replaceChildren(...(g.word ? [ctx.word(g.word), " ", el("span", "group-n", String(n))] : []));
       g.title.hidden = opening || g.word === null;

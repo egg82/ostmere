@@ -174,6 +174,8 @@ class RaidState:
     spent_guards: frozenset[StateId]
     untold: tuple[tuple[PlaceId, StoreId | None, int], ...]
     """Raids nobody has heard of, oldest first: where, what went, how much. A RaidsTold takes the oldest off."""
+    last: int | None = None
+    """When the newest of `untold` came, in seconds since the save began. None: not known."""
 
 
 @dataclass(frozen=True)

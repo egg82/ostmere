@@ -68,7 +68,7 @@ def _robbed(town: Town, place: PlaceId) -> Economy:
     if lost:
         raids = town.economy.raids
         untold = (*raids.untold, *((place, store, n) for store, n in lost.items()))
-        return replace(_without(town, lost), raids=replace(raids, untold=untold))
+        return replace(_without(town, lost), raids=replace(raids, untold=untold, last=town.economy.time))
     facts = _with_pelts(town, True)
     acting = [{r.id for r in town.plan.raiding if acts(replace(town, facts=f), r)} for f in (_with_pelts(town, False), facts)]
     if cellar_room(town, MEAT) <= 0 or acting[0] == acting[1]:

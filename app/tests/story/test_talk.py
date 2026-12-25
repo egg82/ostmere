@@ -51,7 +51,7 @@ def visits(made: Catalogue, save: Save, many: int) -> list[list[str]]:
 
 def test_en72_a_visit_has_two_chatter_lines_and_one_nag_the_latest_stretch_first_and_each_once() -> None:
     made = two_stretches(chat("old.1"), chat("old.2", 2), chat("new.1", at=TWO_ID), nag("nag.1"), nag("nag.2", 2))
-    assert visits(made, with_states(new(made), on=True), 3) == [["new.1", "old.1", "nag.1"], ["old.2", "nag.2"], []]
+    assert visits(made, with_states(new(made), on=True), 3) == [["nag.1", "new.1", "old.1"], ["nag.2", "old.2"], []]
 
 
 def test_en71_once_one_version_of_a_line_is_said_no_other_plays() -> None:
@@ -207,3 +207,21 @@ def test_en72_over_the_readers_visits_nobody_hears_a_line_twice_or_too_many(made
         slots = Counter(once[x][2] for x in visit_told)
         assert slots[Slot.CHATTER] <= 2 and slots[Slot.NAG] <= 1, slots
     assert {Slot.CHATTER, Slot.JOURNAL} <= {x[2] for x in all_told}
+
+
+@pytest.mark.parametrize(("slot", "zero", "says"), (
+    (Slot.CHATTER, "", False), (Slot.NAG, "", False), (Slot.CHATTER, "none", True), (Slot.NAG, "none", True), (Slot.JOURNAL, "", True)))
+def test_daily_talk_that_would_count_nothing_waits_and_is_not_used_up(slot: Slot, zero: str, says: bool) -> None:
+    """Ruling 615."""
+    known = counted()
+    counts = replace(known.lines[Slot.JOURNAL][0], where=slot, blanks={"n": Blank((Case(ALWAYS, SumId("it")),), "", zero)})
+    made = replace(known, lines={slot: (counts,)})
+
+    def told(got: LookedIn) -> int:
+        return len((*got.lines, *got.save.story.journal))
+
+    none = look(with_states(new(made), sacks=0, told=True), made, 1)
+    assert told(none) == int(says) and bool(none.save.story.said or none.save.story.journal) == says
+    assert told(look(with_states(new(made), sacks=3, told=True), made, 1)) == 1
+    if not says:
+        assert told(look(with_states(none.save, sacks=3), made, 1)) == 1

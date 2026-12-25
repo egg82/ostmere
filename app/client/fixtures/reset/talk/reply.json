@@ -45,7 +45,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "unheard": true
+    "unheard": true,
+    "reply": false
    }
   ],
   "notes": [],

@@ -15,6 +15,7 @@ from ashfall_app.game.actions import (Action, ChangeSetting, DeleteMix, GiveAnsw
                                       SceneShown, Send, SetOrder, SetRules, SplitStore, Why)
 from ashfall_app.game.api import Done, act, advance, visit
 from ashfall_app.game.save import Save
+from ashfall_app.story.state import Result
 from tests.economy.small import DAY, HOUR, there
 from tests.game.joined import FIRST, book, job, stands, start
 from tests.story.questions.asking import costs, question, reply
@@ -93,7 +94,7 @@ def test_the_first_action_after_a_dawn_begins_a_visit_and_what_it_tells_is_kept(
 def test_a_visit_comes_first_and_its_scenes_are_told() -> None:
     got = act(start(MADE), MADE, NOON, SaveMix(A, ALL, "a"), 0)
     assert isinstance(got, Done) and [s.beat for s in got.scenes] == ["built_scene"]
-    assert [e.result.finish.stage for e in got.save.page.last.ended] == [1, 2]
+    assert [e.result.finish.stage for e in got.save.page.last.ended if isinstance(e.result, Result)] == [1, 2]
 
 
 def test_a_mix_is_saved_run_ruled_and_deleted() -> None:

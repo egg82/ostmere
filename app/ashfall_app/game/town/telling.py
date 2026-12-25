@@ -6,7 +6,7 @@ from math import inf
 from ...design.catalogue import Catalogue
 from ...design.ids import BeatId
 from ...design.records import OnStage
-from ...story.state import Said, Scene
+from ...story.state import Result, Said, Scene
 from ..page import Ended, Page
 
 
@@ -33,7 +33,8 @@ def told_later(page: Page, unread: tuple[Scene, ...], scene: Scene) -> tuple[Sce
 
 def waits(page: Page, ended: Ended, unread: Iterable[Scene]) -> bool:
     """A scene nobody has read happened before this job ended, or is the one these words of it come after."""
-    return any(ended.result.after == s.beat or ended.result.finish.at > when(page, s.beat) for s in unread)
+    after = ended.result.after if isinstance(ended.result, Result) else None
+    return any(after == s.beat or ended.at > when(page, s.beat) for s in unread)
 
 
 def timed(page: Page, unread: tuple[Scene, ...], catalogue: Catalogue, now: int) -> Page:
@@ -46,7 +47,7 @@ def _brought(page: Page, catalogue: Catalogue, name: BeatId, now: int) -> int:
     lands = beat.lands if beat is not None else None
     if not isinstance(lands, OnStage):
         return now
-    done = [f.at for e in page.last.ended if (f := e.result.finish).card == lands.card and f.stage == lands.stage]
+    done = [f.at for e in page.last.ended if isinstance(e.result, Result) and (f := e.result.finish).card == lands.card and f.stage == lands.stage]
     return max(done, default=now)
 
 
@@ -65,6 +66,6 @@ def read(page: Page, scene: Scene, unread: tuple[Scene, ...]) -> Page:
 
 def _since(ended: Ended, scene: BeatId, at: float) -> Ended:
     """As `scene`, which happened `at` then, has been read. The words that come after it have waited for no more than that."""
-    if ended.result.after == scene:
+    if isinstance(ended.result, Result) and ended.result.after == scene:
         return replace(ended, replaced=False, result=replace(ended.result, after=None))
-    return replace(ended, replaced=ended.result.finish.at <= at)
+    return replace(ended, replaced=ended.at <= at)

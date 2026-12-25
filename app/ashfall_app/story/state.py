@@ -142,6 +142,15 @@ class Progress:
 
 
 @dataclass(frozen=True)
+class RaidTold:
+    """The raids since the last look, as the visit tells them: in one line, among the jobs that ended."""
+
+    lines: tuple[Said, ...]
+    at: int
+    """When the last of them came, in seconds since the save began."""
+
+
+@dataclass(frozen=True)
 class RaidSaid:
     """A raid line that has been picked and not yet been on screen."""
 

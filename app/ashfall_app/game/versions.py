@@ -35,10 +35,13 @@ def upgraded(doc: dict[str, Json], steps: Mapping[int, Step], newest: int) -> di
 
 def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     """A save from before the raid lines took turns counts none of them, and one from before a job was told ahead of its scene has told none so. A save from before the page kept the top of the work page (ruling 559) has neither of its two fields, and one from before the end screen (EN159) says
-    nothing of it, or of the talk it hasn't shown (ruling 572a), or of when its unread scenes happened. No step: nothing is released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
+    nothing of it, or of the talk it hasn't shown (ruling 572a), or of when its unread scenes happened. One from before raids were news (ruling 612) doesn't say when the last came, nor that what ended was a job. No step: nothing is released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
     if isinstance(story := doc.get("story"), dict):
         unsaid: dict[str, Json] = {"raid_turns": {}, "raid_waits": None, "worded": []}
         doc = {**doc, "story": unsaid | story}
+    if isinstance(economy := doc.get("economy"), dict) and isinstance(raids := economy.get("raids"), dict):
+        unknown: dict[str, Json] = {"last": None}
+        doc = {**doc, "economy": {**economy, "raids": unknown | raids}}
     page = doc.get("page")
     if not isinstance(page, dict):
         return doc
@@ -46,13 +49,15 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(looked := page.get("looked"), dict):
         lacking: dict[str, Json] = {"ends": []}
         page["looked"] = lacking | looked
-    if "top_line" not in page:
-        last = page.get("last")
-        if isinstance(last, dict) and isinstance(ended := last.get("ended"), list):
-            kept: list[Json] = [{"replaced": False} | e if isinstance(e, dict) else e for e in ended]
-            last = dict(last)
-            last["ended"] = kept
-            page["last"] = last
-        page["top_line"] = None
+    if isinstance(last := page.get("last"), dict) and isinstance(ended := last.get("ended"), list):
+        before: dict[str, Json] = {} if "top_line" in page else {"replaced": False}
+        kept: list[Json] = [before | e | {"result": _job(e.get("result"))} if isinstance(e, dict) else e for e in ended]
+        page["last"] = {**last, "ended": kept}
+    page = {"top_line": None} | page
     page = {"unkept": [], "days": [], "unseen": [], "happened": {}} | page
     return {**doc, "page": page}
+
+
+def _job(result: Json) -> Json:
+    job: dict[str, Json] = {"is": "result"}
+    return job | result if isinstance(result, dict) else result
