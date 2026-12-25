@@ -10,7 +10,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import Do, Effect, On, Per
 from ashfall_app.design.ids import PLAYER, StateId
 from ashfall_app.design.parts.levels import Level, Measures
-from ashfall_app.economy.state import Day, NeedIs, Queued, QueuedRun, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, Day, NeedIs, OnStore, Queued, QueuedRun, Rule, TapRule
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import DIG, mix, on, town
@@ -39,8 +39,8 @@ def weaving(*effects: Effect, takes: Mapping[str, Number] | None = None, makes: 
                  cards=(lasting(DIG, 1), lasting(woven, 1), lasting(line("saw", {"planks": 1}), 1)))
 
 
-ALWAYS_FEW = StoreLevel(WATTLE, False, units(20), units(20))
-"""More than there is room for, so the rule never lets go."""
+ALWAYS_FEW = OnStore(StoreId("wood"), False, AmountMark(units(1000)), AmountMark(units(1000)))
+"""Nothing makes wood, so the rule never lets go."""
 FILL, SAW = TapRule(ALWAYS_FEW, WEAVE), TapRule(ALWAYS_FEW, CardId("saw"))
 
 
