@@ -20,6 +20,7 @@ from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from ..plan import NIGHTFALL, town_stores
 from .raids import raided
 from .places import worn
+from .post import burned, landed
 from .road import on_road, rested
 from ..settling.day import brought
 from ..shares import NONE
@@ -135,11 +136,12 @@ def passed(dawned: Dawned) -> Billed:
     counted = _days_counted(dawned.town)
     night = replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL)
     town = _brought(_owed(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted)))))
+    town = replace(town, economy=burned(town))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
     town = replace(town, economy=raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited))
-    economy = on_road(town, dawned.seen_week, dawned.first_days)
+    economy = landed(replace(town, economy=on_road(town, dawned.seen_week, dawned.first_days)))
     economy = worn(replace(town, economy=economy)) if dawned.turn else economy
     return Billed(rested(economy) if dawned.turn or dawned.bill and not held_back(town.economy) else economy, paid.sets)
 

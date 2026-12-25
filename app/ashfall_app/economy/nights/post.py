@@ -1,0 +1,146 @@
+"""The post's own store of fuel (EN117 to EN119): its nights, the carts that go out to it, and how long it lasts."""
+from collections.abc import Mapping
+from dataclasses import replace
+from fractions import Fraction
+
+from ...design.conditions import Fact
+from ...design.effects import Do, On, Per
+from ...design.ids import EffectId, PlaceId
+from ...engine.core.ids import StoreId
+from ...engine.core.units import QUANTITY_SCALE
+from ..limits.floors import spare
+from ..plan import NIGHTFALL, POST_FUEL, town_stores
+from ..shares import NONE
+from ..state import Economy, Load
+from ..stores import Town, acts, amount_in, amounts, cap, put
+
+POST, CHARCOAL = PlaceId("post"), StoreId("charcoal")
+EATEN_THERE = frozenset({EffectId("iii-5/r_post_clamp_cold"), EffectId("iii-6/r_relit_clamp")})
+"""What the cold clamp makes, which the fire has before anything of the store and which is never kept. No field of theirs says so."""
+FIRST_NIGHT, NIGHTS, A_NIGHT, WENT_OUT, CART = "post:first", "post:nights", "post:night", "post:out", "post:cart"
+"""Tallies: the night between the hold and the news has burned; the nights since the news; what the last one took, in engine units; one of
+them was short; and the dusk of the last day that a cart left on."""
+MOST = 4
+"""What `nights_left` never goes over, and the nights after the news that `post_dry` is about (EN117)."""
+
+
+def sent_fuel(town: Town) -> Economy:
+    """Today's cart leaves as soon as there is an order for one. A later change of the order doesn't call it back. A save that had
+    the news before there was a store has the night before it burned now."""
+    economy = town.economy
+    if not (_news(town) and _held(town)):
+        return economy
+    if FIRST_NIGHT not in economy.tallies:
+        economy = _first(town)
+    load = _cart(town)
+    if not load or economy.tallies.get(CART) == economy.dusk:
+        return economy
+    cart = Load(POST, POST_FUEL, load, economy.time, economy.dusk + NIGHTFALL)
+    return replace(economy, loads=(*economy.loads, cart), tallies={**economy.tallies, CART: economy.dusk})
+
+
+def robbed(economy: Economy, lost: int) -> Economy:
+    """Raiders have had this much off what was on its way since the day before."""
+    out = list[Load]()
+    for load in economy.loads:
+        gone = min(lost, load.amount) if _due(economy, load) else 0
+        lost -= gone
+        out.append(replace(load, amount=load.amount - gone))
+    return replace(economy, loads=tuple(out))
+
+
+def landed(town: Town) -> Economy:
+    economy = town.economy
+    if not (here := [load for load in economy.loads if _due(economy, load)]):
+        return economy
+    there = min(amount_in(economy, POST_FUEL) + sum(load.amount for load in here), max(cap(town, POST_FUEL), amount_in(economy, POST_FUEL)))
+    return replace(_with(economy, POST_FUEL, there), loads=tuple(load for load in economy.loads if load not in here))
+
+
+def burned(town: Town) -> Economy:
+    """The night that this dawn ends (EN118). One that would leave the fire out waits until the player has been told."""
+    economy = town.economy
+    if not _held(town):
+        return economy
+    if not _news(town):
+        return economy if FIRST_NIGHT in economy.tallies else _first(town)
+    need, there = _night(town), amount_in(economy, POST_FUEL)
+    if not need or town.facts.value((Fact.OPEN, "o_far")) or town.facts.value((Fact.STATE, "far_pending")):
+        return economy
+    fed = any(acts(town, rate) for rate in town.plan.town_feeds)
+    if need > there and not fed and not town.facts.value((Fact.SEEN, "last_night")):
+        return economy
+    tallies = {**economy.tallies, NIGHTS: economy.tallies.get(NIGHTS, 0) + 1, A_NIGHT: need}
+    if need > there and not fed:
+        tallies[WENT_OUT] = 1
+    economy = replace(_with(economy, POST_FUEL, max(0, there - need)), tallies=tallies)
+    if need > there and fed:
+        economy = _with(economy, CHARCOAL, amount_in(economy, CHARCOAL) - min(need - there, spare(town, CHARCOAL)))
+    return economy
+
+
+def nights_left(town: Town) -> int | None:
+    """Whole nights that the store lasts with no more carts. Its people may have walked home, and then it goes by the last night."""
+    if not _news(town) or not town.facts.value((Fact.STATE, "post_short")):
+        return None
+    need = _night(town) or town.economy.tallies.get(A_NIGHT, 0)
+    return min(MOST, amount_in(town.economy, POST_FUEL) // need) if need else MOST
+
+
+def post_dry(town: Town) -> bool:
+    """On the order as it stands, one of the first nights after the news is short."""
+    economy = town.economy
+    if not town.facts.value((Fact.STATE, "kept")):
+        return False
+    if WENT_OUT in economy.tallies:
+        return True
+    there, need, most = amount_in(economy, POST_FUEL), _night(town), cap(town, POST_FUEL)
+    comes = sum(load.amount for load in economy.loads if load.place == POST) + (_cart(town) if economy.tallies.get(CART) != economy.dusk else 0)
+    for _ in range(MOST - economy.tallies.get(NIGHTS, 0)):
+        if there < need:
+            return True
+        there, comes = min(there - need + comes, most), _cart(town)
+    return False
+
+
+def _first(town: Town) -> Economy:
+    need = _night(town)
+    economy = _with(town.economy, POST_FUEL, max(0, amount_in(town.economy, POST_FUEL) - need))
+    return replace(economy, tallies={**economy.tallies, FIRST_NIGHT: 1, A_NIGHT: need})
+
+
+def _night(town: Town) -> int:
+    """What one night takes of the store: the fire's, less what the clamp made that day."""
+    fire = -_sum(town, {rate.id: rate.per is Per.NIGHT for rate in town.plan.at_post})
+    for rate in town.plan.scaling:
+        if rate.on is On.NEED and rate.op is Do.TIMES and POST_FUEL in town_stores(rate) and acts(town, rate):
+            assert isinstance(rate.amount, Fraction)
+            fire *= rate.amount
+    return int(max(NONE, fire - _sum(town, dict.fromkeys(EATEN_THERE, True))) * QUANTITY_SCALE)
+
+
+def _cart(town: Town) -> int:
+    """What the order sends out in a day. Two of the rates name the town's charcoal as what the cart is filled `from`. Nothing is taken
+    there for them until design has said that it is."""
+    return int(_sum(town, {rate.id: rate.per is Per.DAY and rate.id not in EATEN_THERE for rate in town.plan.at_post}) * QUANTITY_SCALE)
+
+
+def _sum(town: Town, of: Mapping[EffectId, bool]) -> Fraction:
+    return sum((n for rate in town.plan.at_post if of.get(rate.id) and acts(town, rate) for _, n in amounts(town, rate)), NONE)
+
+
+def _due(economy: Economy, load: Load) -> bool:
+    return load.place == POST and load.sent_at < economy.time and load.lands_at <= economy.time
+
+
+def _with(economy: Economy, store: StoreId, amount: int) -> Economy:
+    stores = {**economy.stores, store: put(amount, economy.time)}
+    return replace(economy, stores={s: stores[s] for s in sorted(stores)})
+
+
+def _held(town: Town) -> bool:
+    return town.facts.value((Fact.STATE, "seam")) == "held" and POST_FUEL in town.economy.stores
+
+
+def _news(town: Town) -> bool:
+    return bool(town.facts.value((Fact.SEEN, "news")))

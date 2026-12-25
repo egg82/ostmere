@@ -43,7 +43,9 @@ def test_the_compile_refuses_a_name_that_is_no_count(name: str) -> None:
 
 
 def test_the_sheets_say_what_scavenge_carries_out_of(made: Catalogue) -> None:
-    assert {name: (heap.start, heap.makes) for name, heap in made.heaps.items()} == {"heap": (264, "stones"), "near_roots": (400, None)}
+    """What the post keeps for itself is a heap too, and nobody carries out of it."""
+    assert {name: (heap.start, heap.makes) for name, heap in made.heaps.items()} == {
+        "heap": (264, "stones"), "near_roots": (400, None), "post_fuel": (672, None), "post_meals": (105, None)}
 
 
 def test_a_card_retired_by_the_count_it_carries_out_of_passes_its_share_on() -> None:

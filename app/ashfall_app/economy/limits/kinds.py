@@ -1,4 +1,6 @@
 """Which kind of rate an effect is, by its own words alone. plan.py sorts a catalogue's by these."""
+from collections.abc import Iterable
+
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
 from ...engine.core.ids import StoreId
 from ..hands.hours import HAND_HOURS
@@ -16,6 +18,15 @@ def fires(effect: Effect) -> bool:
     if effect.per is Per.EACH:
         return bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
     return effect.per is Per.ONCE or effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
+
+
+def by_store(rates: Iterable[Effect]) -> dict[StoreId, tuple[Effect, ...]]:
+    """By each store that they reach, in their order."""
+    out: dict[StoreId, tuple[Effect, ...]] = {}
+    for rate in rates:
+        for store in town_stores(rate):
+            out[store] = (*out.get(store, ()), rate)
+    return out
 
 
 def starts(effect: Effect) -> bool:

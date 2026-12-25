@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from ..design.compile.heaps import on_heap
 from ..design.conditions import ALWAYS, Fact
 from ..design.effects import Effect, Per, StateTarget
 from ..design.records import Move
@@ -57,6 +58,7 @@ def move(town: Town, change: Move) -> tuple[Economy, Moved]:
 
 def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
     """One firing of a cost or a gift. One that economy/owners.py has an item for comes to nothing until then."""
+    effect = on_heap(effect, town.plan.catalogue.heaps)
     if effect.on not in AMOUNTS or not town_stores(effect):
         return claimed(town, effect), {}
     economy, moved = town.economy, dict[StoreId, int]()

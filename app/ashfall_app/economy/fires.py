@@ -14,6 +14,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .food import is_food
 from .limits.kinds import starts
+from .nights.post import sent_fuel
 from .plan import town_stores
 from .settling.signs import signed
 from .shares import WHOLE
@@ -30,6 +31,7 @@ class Firing:
 
 def fired(town: Town) -> Economy:
     """All that is due now. A take stops at what is there, and a gift at the room there is."""
+    town = replace(town, economy=sent_fuel(town))
     for effect in town.plan.at_once:
         if effect.id not in town.economy.spent and acts(town, effect):
             town = _by(town, effect)
