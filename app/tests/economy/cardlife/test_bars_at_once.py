@@ -9,7 +9,7 @@ import pytest
 from ashfall_app.design.cards import Again, ByCrew, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
-from ashfall_app.design.effects import Do, Effect, On, Per, PersonTarget
+from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy import loop
 from ashfall_app.economy.cards import state_of
@@ -75,6 +75,12 @@ class Watch:
 
     def same(self, made: Catalogue, save: Save, hours: int = HOURS) -> Save:
         """The town so long after, however it is left."""
+        after, few = self.alike(made, save, hours)
+        assert 0 < few < self.stops / 3, "many bars were taken in one step"
+        return after
+
+    def alike(self, made: Catalogue, save: Save, hours: int = HOURS) -> tuple[Save, int]:
+        """The same, and how often the loop stopped for the town that was left to itself."""
         self.stops = 0
         whole = advance(save, made, hours * HOUR)
         few, self.stops = self.stops, 0
@@ -84,8 +90,8 @@ class Watch:
             parts, finished = piece.save, [*finished, *piece.finished]
         assert whole.save == parts
         assert whole.finished == tuple(finished)
-        assert 0 < few < self.stops / 3, "many bars were taken in one step"
-        return whole.save
+        assert few > 0
+        return whole.save, few
 
 
 @pytest.fixture
@@ -162,3 +168,13 @@ def test_they_stop_as_another_rules_line_can_begin(watch: Watch) -> None:
     made = game(rate("came", On.STORE, "roots", 7), room("meals", 1000))
     after = watch.same(made, town(made, while_few("meals", POT), while_few("stone", REST))).economy
     assert (there(after, "meals"), state_of(after, REST.id).stage) == (10, 80)
+
+
+def test_a_card_that_something_fires_with_ends_one_by_one(watch: Watch) -> None:
+    """Each finish takes the least there is of a store, and that much comes in once in two bars or three. A bar in which none came looks as
+    if the finish took nothing."""
+    least = Fraction(1, units(1))
+    takes = replace(rate("took", On.STORE, "roots", least, Per.EACH, Do.TAKE), each=(CardTarget(REST.id),))
+    made = game(rate("came", On.STORE, "roots", 12 * least), takes)
+    after = watch.alike(made, town(made, while_few("stone", REST), roots=0))[0].economy
+    assert (state_of(after, REST.id).stage, there(after, "roots")) == (90, 0)
