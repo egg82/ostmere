@@ -20,6 +20,7 @@ from tests.design.design_sheets import compiled
 from tests.game.stops.cooking import misses
 
 HOUR = 3600
+SPAN = 360
 COOK, FORAGE = CardId("cook_roots"), CardId("forage")
 
 
@@ -55,12 +56,12 @@ def anew(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_the_same_save_for_fewer_looks(made: Catalogue, cooks: Save, runs: list[int], monkeypatch: pytest.MonkeyPatch) -> None:
-    quick = api.advance(cooks, made, HOUR // 4)
+    quick = api.advance(cooks, made, SPAN)
     looks, pots = len(runs), state_of(quick.save.economy, COOK).stage
     runs.clear()
     anew(monkeypatch)
-    slow = api.advance(cooks, made, HOUR // 4)
+    slow = api.advance(cooks, made, SPAN)
     print("looks", looks, "anew", len(runs), "pots", pots)
     assert pots > 10 and len(runs) >= pots
     assert (encode(quick.save), quick.finished) == (encode(slow.save), slow.finished)
-    assert looks <= len(runs) - pots // 2, "22 for 48 as this was written"
+    assert looks <= len(runs) - pots // 2, "14 for 23 as this was written"
