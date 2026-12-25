@@ -21,6 +21,7 @@ import "./css/work.css";
 import "./css/queue.css";
 import "./css/party.css";
 import "./css/mixes.css";
+import "./css/rules.css";
 import "./css/places.css";
 import "./css/map.css";
 import "./css/talk.css";

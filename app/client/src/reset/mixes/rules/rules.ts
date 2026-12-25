@@ -1,86 +1,224 @@
-// The day's rules, first to last (SC75): when each holds, what it sets or taps, which is on, whether it is passed over, and the changes to the list.
+// The day's rules, first to last (SC75): what each says and why it is or isn't on, which one is open, the new one, and the changes to the list.
 import type { Wire } from "../../../api/reset";
-import { el, keyed } from "../../../ui/dom";
+import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
+import { heldAt, itemsHeld } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
-import { itemsSet } from "../../shell/amounts";
 import { percent } from "../facts";
-import { capOf, sharesOf, type Pair } from "./level";
-import { canMake, newRule } from "./rulenew";
-import { ruleRow, SLOTS, type RuleRow } from "./rulerow";
-import { onStore, setRules, type Mark, type Rule, type StoreRule } from "./ruleset";
+import { capOf, firstMarks, markText, valueOf } from "./level";
+import { ruleRow, type Hooks, type RuleRow, type RuleShown } from "./rulerow";
+import { canMake, picked, useGroups, useId, waitGroups, waitId, waitsOn } from "./rulechoices";
+import { moved, onStore, setRules, type Rule, type StoreRule } from "./ruleset";
 
-function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SLOTS): string {
-  if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
-  if (when.kind === "season") return ctx.word("rule_season", { season: when.name ?? "\u2014", mix });
-  if (when.kind === "need") return ctx.word("rule_need", { need: when.name ?? "\u2014", mix });
-  return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n, m, mix });
-}
+/** api/game/requests.py, MOST_ROWS. */
+const MOST_RULES = 200;
 
-/** A rule's marks as they are, where there is no limit to read an amount against. */
-const inItems = (shape: string, when: StoreRule): string => {
-  const set = (mark: Mark): string => (mark.kind === "units" ? itemsSet(mark.units) : `${percent(mark.share)}%`);
-  return shape.replace(/\u0001%?/, () => set(when.at)).replace(/\u0002%?/, () => set(when.until));
-};
+/** The row of a rule that isn't in the list yet, and of the mix for otherwise where no rule says it. */
+const DRAFT = -1;
+const FALLBACK = -2;
 
-/** The sentence as it is heard. */
-const said = (shape: string, levels: Pair | null, mix: string): string =>
-  shape.replace(SLOTS.n, () => percent(levels?.share ?? 0)).replace(SLOTS.m, () => percent(levels?.until_share ?? 0)).replace(SLOTS.mix, () => mix);
-
-/** What each rule is about, whatever its levels, with a count where two are about the same: a row lives through its own changes. */
-function keysOf(rules: readonly Rule[]): string[] {
-  const seen = new Map<string, number>();
-  return rules.map((r) => {
-    const on = onStore(r.when) ? `store ${r.when.store} ${r.when.over}` : r.when.kind === "season" ? `season ${r.when.season_id}` : r.when.kind === "need" ? `need ${r.when.need}` : r.when.kind;
-    const what = `${r.kind === "tap" ? r.card : r.mix} ${on}`;
-    const n = (seen.get(what) ?? 0) + 1;
-    seen.set(what, n);
-    return `${what} ${n}`;
+/** A number for each rule that its row lives by through changes and moves: an unchanged one keeps its own, a changed one that of its place. */
+function ids(before: ReadonlyMap<string, number>[], rules: readonly Rule[], next: () => number): ReadonlyMap<string, number>[] {
+  const signs = rules.map((r) => JSON.stringify(setRules("", [r])));
+  const free = new Set(before.map((_, i) => i));
+  const same = signs.map((sign) => {
+    const at = [...free].find((i) => before[i]!.has(sign));
+    if (at !== undefined) free.delete(at);
+    return at;
+  });
+  return signs.map((sign, n) => {
+    const at = same[n] ?? (free.delete(n) ? n : undefined);
+    return new Map([[sign, at === undefined ? next() : [...before[at]!.values()][0]!]]);
   });
 }
 
-export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string, made?: (mix: string) => void) => void): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
+interface Shown { view: View; day: Wire["Day"] }
+
+export function ruleList(ctx: ScreenContext, toDay: (owner: string, mix: string, made?: (mix: string) => void) => void): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
   const node = el("section", "mix-rules");
   const list = el("ol", "rule-list");
+  const make = el("div", "rule-new");
+  const start = el("button", "quiet-button rule-make");
+  const full = el("p", "rule-full");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
   let rows = new Map<string, RuleRow>();
-  let owner = "";
-  /** `focus` is the place in the new list the keyboard goes to, to that rule's handle if `onHandle`; past its end, to "New rule". */
-  const send = (rules: Rule[], focus?: number, onHandle?: boolean): Promise<void> => {
-    const asked = owner;
-    return doing.ask(setRules(asked, rules)).then((got) => {
-      if (got !== "done" || focus === undefined || owner !== asked) return;
-      const row = list.children[focus] as HTMLElement | undefined;
-      if (row) (onHandle ? row.querySelector<HTMLElement>(".rule-handle")! : row).focus();
-      else make.focus();
+  let now: Shown | null = null;
+  let known: ReadonlyMap<string, number>[] = [];
+  let made = 0;
+  /** The id of the rule that is open, one at a time. */
+  let open: number | null = null;
+  let draft: Rule | null = null;
+  start.type = "button";
+  make.append(start, full);
+  node.append(list, make, doing.said);
+
+  const redraw = (): void => { if (now) draw(now.view, now.day); };
+  const idAt = (n: number): number => [...known[n]!.values()][0]!;
+  const rowOf = (id: number): RuleRow | undefined => rows.get(`${now!.day.owner} ${id}`);
+  const send = (rules: Rule[]): Promise<void> => doing.ask(setRules(now!.day.owner, rules)).then(() => undefined);
+
+  /** The rule of this id as the list has it now, and its place. */
+  function found(id: number): { rule: Rule; n: number } | null {
+    if (id === DRAFT) return draft && { rule: draft, n: DRAFT };
+    const n = known.findIndex((_, i) => idAt(i) === id);
+    const rule = now!.day.rules[n];
+    return rule ? { rule, n } : null;
+  }
+
+  function change(id: number, to: Rule): Promise<void> {
+    if (id === DRAFT) { draft = to; redraw(); return Promise.resolve(); }
+    if (id === FALLBACK) {
+      if (to.kind !== "mix") return Promise.resolve();
+      return doing.ask({ kind: "run_mix", owner: now!.day.owner, mix: to.mix }).then(() => undefined);
+    }
+    const at = found(id);
+    return at ? send(now!.day.rules.map((r, i) => (i === at.n ? to : r))) : Promise.resolve();
+  }
+
+  function newMix(id: number): void {
+    const owner = now!.day.owner;
+    toDay(owner, "", (mix) => {
+      const at = now?.day.owner === owner ? found(id) : null;
+      const when = id === FALLBACK ? { kind: "otherwise" as const } : at?.rule.when;
+      if (when) void change(id, { kind: "mix", when, mix });
     });
-  };
-  const make = newRule(ctx, (rules, focus) => { void send(rules, focus); }, (of, made) => { open(of, "", made); });
-  node.append(list, make.node, doing.said);
-  return {
-    node,
-    draw: (view, day) => {
-      doing.draw(view);
-      if (owner !== day.owner) { doing.forget(); make.close(); }
-      owner = day.owner;
-      make.node.hidden = !canMake(view);
-      if (!make.node.hidden) make.draw(view, day);
-      const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
-      const keys = keysOf(day.rules);
-      const before = rows;
-      rows = keyed(list, day.rules.map((rule, at) => ({ rule, at })), ({ at }) => `${owner} ${keys[at]!}`, rows, ({ rule }) => ruleRow(ctx, { send, busy: () => doing.busy }, rule.kind === "mix" ? (mix) => { open(owner, mix); } : null));
-      for (const [key, row] of before) if (rows.get(key) !== row) row.shut();
-      day.rules.forEach((rule, at) => {
-        const sets = rule.kind === "tap" ? rule.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "";
-        const { when } = rule;
-        const cap = onStore(when) ? capOf(view, when.store) : null;
-        const levels = onStore(when) ? sharesOf(when, cap) : null;
-        const shape = onStore(when) && !levels ? inItems(lineOf(ctx, when, SLOTS), when) : lineOf(ctx, when, SLOTS);
-        rows.get(`${owner} ${keys[at]!}`)!.draw({
-          rules: day.rules, at, line: said(shape, levels, sets), shape, mix: sets, cap, passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
+  }
+
+  function add(): void {
+    if (!draft || useId(draft) === "") return;
+    const rules = now!.day.rules, at = rules.findIndex((r) => r.when.kind === "otherwise");
+    const next = at < 0 ? [...rules, draft] : [...rules.slice(0, at), draft, ...rules.slice(at)];
+    draft = open = null;
+    void send(next).then(() => { rowOf(idAt(at < 0 ? next.length - 1 : at))?.focus(); });
+  }
+
+  function hooks(id: number): Hooks {
+    const rule = (): Rule => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, mix: now!.day.active! } : found(id)!.rule);
+    return {
+      busy: () => doing.busy,
+      change: (to) => change(id, to),
+      toggle: (on) => {
+        draft = null;
+        open = on ? id : null;
+        redraw();
+        rowOf(id)?.focus();
+      },
+      pickWhen: (value) => { void change(id, waitsOn(now!.view, rule(), value, id === DRAFT)); },
+      pickUse: (value) => {
+        if (value === "new") newMix(id);
+        else void change(id, picked(rule(), value));
+      },
+      side: (over) => {
+        const at = rule();
+        if (!onStore(at.when) || at.when.over === over) return;
+        void change(id, { ...at, when: { ...at.when, over, ...firstMarks(over, capOf(now!.view, at.when.store)) } });
+      },
+      move: (by) => {
+        const at = found(id);
+        const next = at && moved(now!.day.rules, at.n, by);
+        if (next) void send(next);
+      },
+      remove: () => {
+        const at = found(id);
+        if (!at) return;
+        open = null;
+        void send(now!.day.rules.filter((_, i) => i !== at.n)).then(() => {
+          const next = now!.day.rules.length > at.n ? rowOf(idAt(at.n)) : undefined;
+          if (next) next.focus();
+          else start.focus();
         });
-      });
-      if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
-    },
-  };
+      },
+      add,
+      back: () => { draft = open = null; redraw(); start.focus(); },
+      openMix: (mix) => { toDay(now!.day.owner, mix); },
+    };
+  }
+
+  start.addEventListener("click", () => {
+    tapFeedback();
+    const first = waitGroups(ctx, now!.view)[0]?.choices[0];
+    if (!first) return;
+    draft = waitsOn(now!.view, { kind: "mix", when: { kind: "otherwise" }, mix: now!.view.mixes[0]?.mix ?? "" }, first.id, true);
+    open = DRAFT;
+    redraw();
+    const row = rowOf(DRAFT)!;
+    row.when.open(() => { row.use.open(); });
+  });
+
+  /** Why it is or isn't on. */
+  function reason({ view, day }: Shown, rule: Rule, n: number): string {
+    if (day.rule_on === n) return ctx.word("rule_on");
+    if (day.passed.includes(n)) return ctx.word("rule_passed");
+    if (day.holding.includes(n)) return day.rule_on !== null && day.rule_on < n ? ctx.word("rule_behind", { n: String(day.rule_on + 1) }) : "";
+    const { when } = rule;
+    if (!onStore(when)) return "";
+    const held = heldIn(view, when.store);
+    if (held === null) return "";
+    const cap = capOf(view, when.store);
+    return ctx.word("rule_now", { n: when.at.kind === "share" && cap !== null ? `${percent(Math.round((held / cap) * 100) * 100)}%` : itemsHeld(held) });
+  }
+
+  function heldIn(view: View, store: string): number | null {
+    const at = view.stores.find((s) => s.store === store)?.now;
+    return at ? heldAt(at, ctx.now()) : null;
+  }
+
+  function shownOf(seen: Shown, rule: Rule, id: number, n: number, number: string): RuleShown {
+    const { view, day } = seen, { when } = rule;
+    const store = onStore(when) ? when.store : "";
+    const cap = onStore(when) ? capOf(view, store) : null;
+    const held = onStore(when) ? heldIn(view, store) : null;
+    const marks = (at: StoreRule): string => ctx.word(at.over ? "rule_over" : "rule_under", { n: markText(at.at.kind, valueOf(at.at)), m: markText(at.until.kind, valueOf(at.until)) });
+    return {
+      rule, number, cap, marks,
+      waits: when.kind === "otherwise" ? ctx.word("rule_else") : when.name ?? view.stores.find((s) => s.store === store)?.name ?? view.rule_needs.find((r) => when.kind === "need" && r.need === when.need)?.name ?? "\u2014",
+      runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "",
+      why: id === DRAFT ? "" : id === FALLBACK ? (day.rule_on === null ? ctx.word("rule_on") : "") : reason(seen, rule, n),
+      on: id === FALLBACK ? day.rule_on === null : n >= 0 && day.rule_on === n,
+      passed: day.passed.includes(n),
+      open: open === id,
+      draft: id === DRAFT,
+      fixed: id === FALLBACK,
+      first: n <= 0,
+      last: n === day.rules.length - 1,
+      when: { groups: waitGroups(ctx, view), value: waitId(when) },
+      use: { groups: useGroups(ctx, view, day, when), value: useId(rule) },
+      held: held === null ? "" : cap === null ? ctx.word("rule_now", { n: itemsHeld(held) }) : ctx.word("rule_now_of", { n: itemsHeld(held), cap: itemsHeld(cap) }),
+    };
+  }
+
+  /** The list's rows in order: the rules, the new one before otherwise, and otherwise's mix where no rule says it. */
+  function entries(seen: Shown): { rule: Rule; id: number; n: number; number: string }[] {
+    const { rules, active } = seen.day;
+    const out = rules.map((rule, n) => ({ rule, id: idAt(n), n }));
+    const other = rules.findIndex((r) => r.when.kind === "otherwise");
+    if (draft) out.splice(other < 0 ? out.length : other, 0, { rule: draft, id: DRAFT, n: DRAFT });
+    if (other < 0 && active !== null) out.push({ rule: { kind: "mix", when: { kind: "otherwise" }, mix: active }, id: FALLBACK, n: FALLBACK });
+    return out.map((e, at) => ({ ...e, number: e.rule.when.kind === "otherwise" ? "" : String(at + 1) }));
+  }
+
+  function draw(view: View, day: Wire["Day"]): void {
+    doing.draw(view);
+    if (now && now.day.owner !== day.owner) {
+      doing.forget();
+      draft = open = null;
+      known = [];
+    }
+    const seen = now = { view, day };
+    known = ids(known, day.rules, () => ++made);
+    if (open !== null && open >= 0 && !found(open)) open = null;
+    const holds = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+    const before = rows;
+    const all = entries(seen);
+    rows = keyed(list, all, (e) => `${day.owner} ${e.id}`, rows, (e) => ruleRow(ctx, hooks(e.id)));
+    for (const [key, row] of before) if (rows.get(key) !== row) row.shut();
+    for (const e of all) rowOf(e.id)!.draw(shownOf(seen, e.rule, e.id, e.n, e.number));
+    if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
+    start.hidden = draft !== null || day.rules.length >= MOST_RULES || !canMake(view);
+    full.hidden = day.rules.length < MOST_RULES;
+    setText(start, ctx.word("new_rule"));
+    setText(full, ctx.word("rules_full"));
+  }
+
+  return { node, draw };
 }

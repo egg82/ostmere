@@ -1,7 +1,7 @@
 // Hours of work, places and carts have an amount and no rate, and are no store (format.md, `comes_by`): no list of stores has them.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { canMake } from "../../../src/reset/mixes/rules/rulenew";
+import { canMake } from "../../../src/reset/mixes/rules/rulechoices";
 import { changed, page, payload } from "../page";
 
 type View = Wire["View"];

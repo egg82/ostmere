@@ -1,45 +1,75 @@
-// A rule's two levels as parts of what its store can hold (SC75), in basis points, as the server keeps them.
+// A rule's two marks on a store (SC75): each an amount or a share of what the store can hold, by itself, as the server keeps them.
 import type { View } from "../../shell/screen";
-import { itemsSet } from "../../shell/amounts";
+import { itemsSet, UNITS_PER_ITEM } from "../../shell/amounts";
+import { percent } from "../facts";
 import { STEP, WHOLE } from "../shares";
 import type { Mark, StoreRule } from "./ruleset";
 
 /** What the store can hold, in engine units. Null: it has no limit, or it isn't on screen. */
 export type Cap = number | null;
-export interface Pair { share: number; until_share: number }
+export type Unit = Mark["kind"];
+export type Which = "at" | "until";
 
 // A store that isn't there or holds nothing has no percent.
 export const capOf = (view: View, store: string): Cap => view.stores.find((s) => s.store === store)?.cap || null;
 
-/** The rule's levels as shares. An amount is read against today's limit, and as full past it. Null: there is none to read it against. */
-export function sharesOf(when: StoreRule, cap: Cap): Pair | null {
-  const part = (mark: Mark): number | null => {
-    if (mark.kind === "share") return mark.share;
-    return cap === null ? null : Math.min(WHOLE, (mark.units / cap) * WHOLE);
-  };
-  const share = part(when.at), until = part(when.until);
-  return share === null || until === null ? null : { share, until_share: until };
+export const valueOf = (mark: Mark): number => (mark.kind === "units" ? mark.units : mark.share);
+const markOf = (kind: Unit, value: number): Mark => (kind === "units" ? { kind, units: value } : { kind, share: value });
+
+/** Where a mark stands in the store, in engine units. An amount past the limit counts as full. Null: a share with no limit to take it of. */
+function amountOf(mark: Mark, cap: Cap): number | null {
+  if (mark.kind === "units") return cap === null ? mark.units : Math.min(mark.units, cap);
+  return cap === null ? null : (mark.share / WHOLE) * cap;
 }
 
-/** The two marks of a pair, as they are sent. */
-export const marksOf = (pair: Pair): Pick<StoreRule, "at" | "until"> => ({ at: { kind: "share", share: pair.share }, until: { kind: "share", share: pair.until_share } });
-
-/** What a share comes to in items, or nothing where the limit isn't known. */
-export const amountText = (share: number, cap: Cap): string => (cap === null ? "" : `(${itemsSet(Math.round((share * cap) / WHOLE))})`);
-
-/** The next step up or down from a share, or null at the end. */
-export function levelStep(share: number, way: 1 | -1): number | null {
-  if (way > 0 ? share >= WHOLE : share <= 0) return null;
-  return Math.min(WHOLE, way > 0 ? (Math.floor(share / STEP) + 1) * STEP : (Math.ceil(share / STEP) - 1) * STEP);
+/** The mark as one unit says it: the kept one as it is set, the other in whole percents or in tenths of an item. */
+export function markIn(mark: Mark, unit: Unit, cap: Cap): number | null {
+  if (mark.kind === unit) return valueOf(mark);
+  const amount = amountOf(mark, cap);
+  if (amount === null || cap === null) return null;
+  return unit === "share" ? Math.min(WHOLE, Math.round((amount / cap) * 100) * 100) : Math.round(amount / (UNITS_PER_ITEM / 10)) * (UNITS_PER_ITEM / 10);
 }
 
-/** The pair with one level set. Where it lets go is never on the wrong side of where it starts: the other follows. */
-export function withLevel(pair: Pair, over: boolean, which: keyof Pair, to: number): Pair {
-  const whole = (share: number): number => Math.min(WHOLE, Math.round(share));
-  const next = { share: whole(pair.share), until_share: whole(pair.until_share), [which]: to };
-  const crossed = over ? next.until_share > next.share : next.until_share < next.share;
-  return crossed ? { share: to, until_share: to } : next;
+/** A mark as it is read. An amount past the limit reads 100% as a share, and itself as an amount. */
+export const markText = (kind: Unit, value: number): string => (kind === "units" ? itemsSet(value) : `${percent(value)}%`);
+
+/** Whether the mark can be this: inside the store, above nothing where it starts a rule that waits under, and on its own side of the other. */
+export function fits(when: StoreRule, which: Which, mark: Mark, cap: Cap): boolean {
+  const value = valueOf(mark);
+  if (!Number.isFinite(value) || value < 0 || (mark.kind === "share" ? value > WHOLE : cap !== null && value > cap)) return false;
+  if (which === "at" && !when.over && value <= 0) return false;
+  const a = amountOf(mark, cap), b = amountOf(which === "at" ? when.until : when.at, cap);
+  if (a === null || b === null) return true;
+  return !when.over === (which === "at") ? a < b : a > b;
 }
 
-/** Where a new rule starts, as today's do (game/condition/storerule.ts, defaultRule): under a quarter until three quarters, or full until half. */
-export const firstLevels = (over: boolean): Pair => (over ? { share: WHOLE, until_share: 5000 } : { share: 2500, until_share: 7500 });
+/** The next step of a mark, an item or five percent, or null where it can go no further. */
+export function stepped(when: StoreRule, which: Which, way: 1 | -1, cap: Cap): Mark | null {
+  const mark = when[which], by = mark.kind === "units" ? UNITS_PER_ITEM : STEP;
+  // one past the limit steps down from the limit, which is what it counts as
+  const from = mark.kind === "units" && cap !== null && way < 0 ? Math.min(mark.units, Math.ceil(cap / by) * by) : valueOf(mark);
+  const next = markOf(mark.kind, way > 0 ? (Math.floor(from / by) + 1) * by : (Math.ceil(from / by) - 1) * by);
+  return fits(when, which, next, cap) ? next : null;
+}
+
+/** The same place kept as the other unit. */
+export function turned(mark: Mark, unit: Unit, cap: Cap): Mark | null {
+  const value = markIn(mark, unit, cap);
+  return value === null ? null : markOf(unit, value);
+}
+
+/** What was typed, as a mark of this unit, or null where it isn't a number. */
+export function typedMark(text: string, unit: Unit): Mark | null {
+  const n = Number(text.trim().replace(/%$/, "").replace(",", "."));
+  if (text.trim() === "" || !Number.isFinite(n)) return null;
+  return markOf(unit, Math.round(n * (unit === "units" ? UNITS_PER_ITEM : 100)));
+}
+
+const items = (n: number): Mark => ({ kind: "units", units: n * UNITS_PER_ITEM });
+const share = (bp: number): Mark => ({ kind: "share", share: bp });
+
+/** Where a new rule starts: under 1 until 100%, or at or over 100% until 50%. A store with no limit has numbers alone. */
+export function firstMarks(over: boolean, cap: Cap): Pick<StoreRule, "at" | "until"> {
+  if (cap === null) return over ? { at: items(2), until: items(1) } : { at: items(1), until: items(2) };
+  return over ? { at: share(WHOLE), until: share(5000) } : { at: items(1), until: share(WHOLE) };
+}

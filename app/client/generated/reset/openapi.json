@@ -2106,6 +2106,14 @@
             "description": "The position in `rules`, from 0, of the one that sets what runs now. Null: none does.",
             "title": "Rule On"
           },
+          "holding": {
+            "description": "The positions in `rules`, from 0, of those that hold now, whatever they run.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Holding",
+            "type": "array"
+          },
           "full": {
             "items": {
               "$ref": "#/components/schemas/Waste"
@@ -2134,6 +2142,7 @@
           "rules",
           "passed",
           "rule_on",
+          "holding",
           "full",
           "doing"
         ],

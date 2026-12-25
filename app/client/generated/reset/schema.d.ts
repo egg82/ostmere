@@ -723,6 +723,11 @@ export interface components {
              * @description The position in `rules`, from 0, of the one that sets what runs now. Null: none does.
              */
             rule_on: number | null;
+            /**
+             * Holding
+             * @description The positions in `rules`, from 0, of those that hold now, whatever they run.
+             */
+            holding: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */

@@ -9,7 +9,7 @@ from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
-from ...economy.hands.mixes import retired, retired_in, runs, share_to
+from ...economy.hands.mixes import retired, retired_in, rule_holds, runs, share_to
 from ...economy.hands.people import getting_food, in_town
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -77,7 +77,8 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place),
-                   None if now.by is None else place.get(now.by), () if crew else full_waste(d, PersonId(who)),
+                   None if now.by is None else place.get(now.by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
+                   () if crew else full_waste(d, PersonId(who)),
                    doing)
 
 
