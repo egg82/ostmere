@@ -57,6 +57,7 @@
 .skill-track[hidden] { display: none; }
 .skill-fill { display: block; height: 100%; transform-origin: left; background: var(--ember); }
 .skill-brings, .skill-cards { display: block; }
+.skill-row.at-top .skill-brings { display: inline; margin-left: .35rem; }
 .skill-brings { color: var(--ink); }
 .skill-cards { color: var(--ink-dim); }
 .skill-brings[hidden], .skill-cards[hidden] { display: none; }
