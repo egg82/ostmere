@@ -2,7 +2,7 @@
 // rest of the page stands as it is till the server has answered, and is drawn once. An answer that is still catching up leaves it too.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { BRIEF_MS } from "../../../src/reset/shell/shell";
+import { BRIEF_MS } from "../../../src/reset/shell/asitwas";
 import type { Reply } from "../../../src/reset/shell/server";
 import { FakeEl, fakeDocument } from "../../fake-dom";
 import { page, payload, pressed, set, upNote, wait, type Page } from "../page";

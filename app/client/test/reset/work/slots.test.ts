@@ -1,7 +1,7 @@
 // SC22: while the player stays on the work page no card on it changes group or order; the groups are made afresh when it is opened or
 // come back to; a card comes or goes only with no finger down and 1.5 seconds after the last press.
 import assert from "node:assert/strict";
-import { BRIEF_MS } from "../../../src/reset/shell/shell";
+import { BRIEF_MS } from "../../../src/reset/shell/asitwas";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, FakeEvent } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";

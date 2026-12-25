@@ -1,6 +1,6 @@
 // The coming home, and the town while the server works through the time away (SC54, SC55).
 import assert from "node:assert/strict";
-import { BRIEF_MS } from "../../src/reset/shell/shell";
+import { BRIEF_MS } from "../../src/reset/shell/asitwas";
 import type { Wire } from "../../src/api/reset";
 import type { Reply } from "../../src/reset/shell/server";
 import { fakeDocument, type FakeEl } from "../fake-dom";

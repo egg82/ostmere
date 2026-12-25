@@ -12,7 +12,7 @@ import { Asking } from "../questions/asking";
 import { Sight } from "../talk/sight";
 import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
-import { AsItWas } from "./asitwas";
+import { Cover } from "./asitwas";
 import type { Art } from "./art";
 import type { Server } from "./server";
 import { Last } from "../work/last";
@@ -31,9 +31,6 @@ import { scrolled, scrollPage, wide } from "../frame/scroll";
 import { screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
-
-/** How long the server may be catching up before the page that is up gives way to the town as it was. */
-export const BRIEF_MS = 2000;
 
 const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" | "rules" } => to.page === "card" || to.page === "skill" || to.page === "rules";
 
@@ -65,14 +62,11 @@ export class Shell {
   /** The scene beside it. */
   private telling: Screen | null = null;
   private mountedAt: string | Screen = "";
-  /** Up while the server works through the time away. The screen that was up is hidden under it, and what is unsaved on it stays. */
-  private asItWas: AsItWas | null = null;
-  /** Runs while the server is catching up and the page still stands. */
-  private lasting: number | undefined;
+  private readonly cover: Cover;
   /** Where the player asked to go, while a scene is still in front of it. */
   private going: Where | null = null;
 
-  constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
+  constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, art: Art,
     send: Server["feedback"], account: AccountServer, pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done(), () => this.ctx.visited.tab);
     this.rows = screens(asking, { fits: (view, ends) => this.ctx.fits(view, ends), stood: (end) => this.ctx.stood(end) }, this.past, pages, (ctx) => homeScreen(ctx, this.frame));
@@ -100,6 +94,7 @@ export class Shell {
         else this.arrive();
       },
     };
+    this.cover = new Cover(root, art, () => { this.goUnder(); }, () => { this.comeBack(); });
     this.visits = new Visits(this.ctx, () => this.ctx.done());
     this.frame = new Frame(this.ctx);
     root.replaceChildren(this.frame.node);
@@ -122,20 +117,8 @@ export class Shell {
   private changed(sent: Sent): void {
     if (this.up?.screen.holding?.()) return;
     if (sent.kind === "view") this.show(sent.view);
-    else if (this.asItWas || !this.shown) this.showTownAsItWas(sent);
-    else this.standWhile(this.held.view!);
-  }
-
-  /** The server is catching up and a view is up: most often that is over at once, so the page stays, and only gives way if it lasts. */
-  private standWhile(view: View): void {
-    const { lasting } = this;
-    this.lasting = undefined;
-    this.show(view);
-    this.lasting = lasting ?? window.setTimeout(() => {
-      this.lasting = undefined;
-      const now = this.held.latest;
-      if (now?.kind === "catching_up" && !this.up?.screen.holding?.()) this.showTownAsItWas(now, 0);
-    }, BRIEF_MS);
+    else if (this.cover.up || !this.shown) this.cover.draw(sent);
+    else this.cover.wait(() => this.show(this.held.view!), () => (this.up?.screen.holding?.() ? null : this.held.latest));
   }
 
   /** Goes on to where the player asked to go, if no scene is in front of it. A card and a skill are on the home screen's tabs. */
@@ -196,7 +179,7 @@ export class Shell {
 
   private show(sent: View): void {
     const was = this.shown;
-    this.uncover();
+    this.cover.off();
     const from = this.drawnFrom(sent), { view } = from;
     this.shown = view;
     this.shownAt = from.at;
@@ -300,32 +283,16 @@ export class Shell {
     this.under.clear();
   }
 
-  private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>, saidAfter?: number): void {
-    if (!this.asItWas) {
-      shutSheet();
-      this.asItWas = new AsItWas(this.art, sent, saidAfter);
-      if (this.mounted) this.scrolls.set(this.mounted, scrolled());
-      this.hide(true);
-      this.mounted?.away?.();
-      this.root.prepend(this.asItWas.node);
-      this.root.setAttribute("aria-busy", "true");
-      scrollPage(0);
-    }
-    this.asItWas.draw(sent);
+  /** The page goes under the town as it was: hidden, and what is unsaved on it stays. */
+  private goUnder(): void {
+    shutSheet();
+    if (this.mounted) this.scrolls.set(this.mounted, scrolled());
+    this.frame.node.hidden = true;
+    this.mounted?.away?.();
   }
 
-  private uncover(): void {
-    window.clearTimeout(this.lasting);
-    this.lasting = undefined;
-    if (!this.asItWas) return;
-    this.asItWas.end();
-    this.asItWas = null;
-    this.hide(false);
-    this.root.removeAttribute("aria-busy");
+  private comeBack(): void {
+    this.frame.node.hidden = false;
     if (this.mounted) scrollPage(this.scrolls.get(this.mounted) ?? 0);
-  }
-
-  private hide(hidden: boolean): void {
-    this.frame.node.hidden = hidden;
   }
 }
