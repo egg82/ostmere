@@ -8,14 +8,14 @@ import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
 import { counter } from "./count";
 import { Deck } from "./deck";
-import type { Card } from "./facts";
+import { tasksOf, type Card } from "./facts";
 import { Looked, newsOf, toldAlready } from "./looked";
 import { queueList } from "../queue/list";
 
 const TICK_MS = 30_000;
 
 /** The cards the player hasn't looked at since they changed. */
-export const newCards = (view: View): number => view.cards.filter((c) => newsOf(c, view.opened !== null).length > 0 && !toldAlready(c)).length;
+export const newCards = (view: View): number => tasksOf(view).cards.filter((c) => newsOf(c, view.opened !== null).length > 0 && !toldAlready(c)).length;
 
 export function workPage(ctx: TabContext): Tab {
   const node = el("div", "work-page");
@@ -41,9 +41,10 @@ export function workPage(ctx: TabContext): Tab {
     }
     shown = sent;
     const view = ctx.last.of(sent, node.isConnected && document.visibilityState !== "hidden"), opening = view.opened !== null;
-    looked.take(view.cards, opening);
-    const steady = deck.draw(view);
-    drawStanding(ctx, view, standing, places);
+    const tasks = tasksOf(view);
+    looked.take(tasks.cards, opening);
+    const steady = deck.draw(tasks);
+    drawStanding(ctx, tasks, standing, places);
     empty.textContent = standing.hidden && deck.boxes.every((box) => box.hidden) ? ctx.word("work_empty") : "";
     empty.hidden = empty.textContent === "";
     const over = wide() ? ctx.lead : node;   // a wide page has it over everything in the panel, as today's hands row
@@ -76,7 +77,7 @@ export function workPage(ctx: TabContext): Tab {
     ctx.recount();
   });
   const fresh = (view: View, up: boolean): number => {
-    if (!up) looked.takeClosed(view.cards, view.opened !== null);
+    if (!up) looked.takeClosed(tasksOf(view).cards, view.opened !== null);
     return looked.fresh((card) => deck.shows(card));
   };
   return { node, draw, fresh, showCard: (card) => deck.row(card)?.bring(), away: () => deck.forget(), left: () => { deck.forget(); looked.left(); } };
