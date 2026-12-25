@@ -74,7 +74,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -151,7 +152,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    },
    {
     "card": "c28",
@@ -189,7 +191,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -331,7 +334,8 @@
     "times": null,
     "done_work": null,
     "work_a_day": null,
-    "gives": []
+    "gives": [],
+    "makes": []
    }
   ],
   "stores": [

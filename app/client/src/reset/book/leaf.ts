@@ -80,7 +80,8 @@ export interface Leaf {
 function marked(node: HTMLElement, page: BookPage): void {
   const paper = el("div", "leaf-paper");
   paper.append(...node.childNodes);
-  const marks = new PageMarks(paper, { words: ".leaf-title, .book-new, .book-line", blocks: ".book-sketch, .book-gone" });
+  const marks = new PageMarks(paper, { words: ".leaf-title, .book-new, .book-line", blocks: ".book-sketch, .book-gone",
+    fold: () => !node.parentElement?.classList.contains("book-spread") ? null : node.nextElementSibling ? "right" : "left" });
   paper.append(marks.layer);
   node.append(paper);
   const day = page.page.slice(0, page.page.lastIndexOf("_"));

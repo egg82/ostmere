@@ -5,6 +5,7 @@ from ...engine.core.ids import CardId
 from ..cards import Card
 from ..catalogue import Catalogue
 from ..conditions import Condition, Fact, Facts, Name
+from ..effects import CardTarget, Effect, Per
 from ..evaluate import reads
 from ..ids import StateId
 from ..records import Beat, OnStage
@@ -64,3 +65,10 @@ def _rule_reads(catalogue: Catalogue, name: Name) -> Iterator[Name]:
     if state is not None:
         for case in state.rule or ():
             yield from reads(case.when)
+
+
+def falls_due(card: Card, effect: Effect, stage: int | None, at: int, last: bool) -> bool:
+    """What is paid for each of the card's own stages comes with every one, and all else at the stage named or the last."""
+    if stage is not None:
+        return stage == at
+    return last or effect.per is Per.EACH and CardTarget(card.id) in effect.each

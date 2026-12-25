@@ -35,7 +35,7 @@ await pressed();
 assert.equal(boxes(), 1);
 
 // the cross is named by the word, says so once, and the note stays gone in the next view
-const cost: Wire["Price"] = { store: "s01", name: "pegs", one: "peg", need_units: 3_600_000, have_units: 36_000_000 };
+const cost: Wire["Price"] = { store: "s01", name: "pegs", one: "peg", need_units: 3_600_000, have_units: 36_000_000, laid_units: 0 };
 p = await page(["talk/hard", "talk/hard"], (s) => {
   const open = s.open.bind(s);
   s.open = async () => changed(await open(), (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, answers: q.answers.map((a) => ({ ...a, cost: [cost] })) })) }));

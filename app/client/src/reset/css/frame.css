@@ -29,7 +29,7 @@
   .panel > .coming-line { width: auto; margin: .35rem -.6rem 0; padding: .35rem .6rem; }   /* a note rings it: the ring keeps clear of the words */
 
   /* the goal over the picture, and the speaker at the end of its row */
-  .goal-bar { position: relative; flex: none; margin: 0; padding: .3rem 1.1rem 0; border: 0; }
+  .goal-bar { position: relative; flex: none; max-width: none; margin: 0; padding: .3rem 1.1rem 0; border: 0; }
   .goal-bar > .goal-line { min-height: 2rem; padding: 0 .65rem; font-size: var(--t-meta); }
   .goal-text { white-space: normal; }
   .stage > .scene-head { display: block; padding: 0 1.75rem; background: var(--bg); }   /* one ground with the goal over it, from edge to edge */

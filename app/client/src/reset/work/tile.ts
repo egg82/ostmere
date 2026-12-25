@@ -1,8 +1,8 @@
 // What stands on a card's row: its stages, what it asks for, what it gives, and the time. Nothing here is a control.
 import { el } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
-import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { type Card, fullOf, handsOn, held, leftText, runOf, shortBy, whenText, worked } from "./facts";
@@ -46,19 +46,17 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
   return [text, ...(changes.has("new_stage") ? [changed(ctx, "new_stage")] : [])];
 }
 
-/** What it asks for, a line each: a store with what there is while it is short, then what else it waits for. Past four the short
+/** What it asks for, a line each: a store with what there is now and after, or of what is asked while it is short, then what else it waits for. Past four the short
  *  ones go first, and a last line says how many others there are. That other work has the hands is said by its grey alone. None while the player's hands are on it. */
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
   if (handsOn(view, card)) return rows;
   const price = card.price.map((p) => {
-    const short = shortBy(p) > 0, need = itemsNeeded(p.need_units);
-    const n = short && p.have_units !== null ? ctx.word("amount", { n: itemsHeld(p.have_units), cap: need }) : need;
     const [pre = "", post = ""] = ctx.word("wait/store", { store: p.name, n: MARK }).split(MARK);
     const row = el("span", "card-need");
-    row.append(pre, el("b", "need-have", n), post);
-    row.classList.toggle("short", short);
+    row.append(pre, taken(ctx, view, p), post);
+    row.classList.toggle("short", shortBy(p) > 0);
     return row;
   });
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
@@ -92,14 +90,21 @@ function haveOf(ctx: ScreenContext, have: string): (Node | string)[] {
   return [pre, el("b", "need-have", have), post];
 }
 
-/** The stores it makes, of those the player has; each that is full says so, as does one whose overflow wastes its work. */
+/** The stores it makes, of those the player has, with those whose overflow wastes its work. */
+export function madeBy(view: View, card: Card): View["stores"] {
+  const wasting = fullOf(view, card.card);
+  return view.stores.filter((s) => card.gives.includes(s.store) || wasting.some((f) => f.store === s.store));
+}
+
+/** The stores it makes, of those the player has, now and after where it is sure how much comes; each that is full says so, as does one whose overflow wastes its work. */
 export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement[] {
-  const wasting = new Set(fullOf(view, card.card).map((f) => f.store));
-  const made = view.stores.filter((s) => card.gives.includes(s.store) || wasting.has(s.store));
+  const wasting = new Set(fullOf(view, card.card).map((f) => f.store)), made = madeBy(view, card);
   const waits = card.no_room && !worked(view, card);
   return made.flatMap((s, i) => {
-    const name = el("span", "card-give", i === 0 ? `\u2192 ${s.name}` : s.name);
-    return wasting.has(s.store) || lasts(ctx, s)?.shape === "full" ? [name, el("span", waits ? "card-full no-room" : "card-full", ctx.word("full"))] : [name];
+    const full = wasting.has(s.store) || lasts(ctx, s)?.shape === "full", moved = full ? null : given(ctx, view, card, s);
+    const name = el("span", "card-give", moved || i > 0 ? s.name : `\u2192 ${s.name}`);
+    if (moved) name.append(" ", ...moved);
+    return full ? [name, el("span", waits ? "card-full no-room" : "card-full", ctx.word("full"))] : [name];
   });
 }
 
