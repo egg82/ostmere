@@ -95,9 +95,10 @@ def test_the_first_rule_that_holds_has_the_hands(rules: tuple[Rule, ...], stage:
     assert (state.stage if state else 0) == stage
 
 
+@pytest.mark.parametrize("and_when", [None, OnStore(StoreId("stone"), False, AmountMark(units(1)), AmountMark(units(3)))])
 @pytest.mark.parametrize("cut", [1, 1800, HOUR, 2 * HOUR, 2 * HOUR + 1, 3 * HOUR, 7 * HOUR])
-def test_cut_anywhere_the_save_is_the_same(cut: int) -> None:
+def test_cut_anywhere_the_save_is_the_same(cut: int, and_when: OnStore | None) -> None:
     def begun() -> Played:
-        return ruled(tap("rack"), tap("cut"), tap("rest"))
+        return ruled(tap("rack"), replace(tap("cut"), and_when=and_when), tap("rest"))
     whole, parts = through(begun(), 8 * HOUR), through(through(begun(), cut), 8 * HOUR)
     assert whole.now().town.economy == parts.now().town.economy

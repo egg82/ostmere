@@ -22,12 +22,12 @@ async function read(card: Partial<Card>, ...stores: View["stores"]): Promise<str
 assert.deepEqual(await read({ price: [taken("roots", 3, 11)], ...made("smoked", 2) }, store("roots", 11, 24), store("smoked", 2, 12)), ["roots 11 → 8", "smoked 2 → 4 / 12"]);
 assert.deepEqual(await read({ price: [taken("roots", 12, 5)] }, store("roots", 5, 24)), ["roots 5 / 12"], "short: what there is of what it asks, and no after");
 assert.deepEqual(await read(made("smoked", 5), store("smoked", 9, 12)), ["smoked 9 → 12 / 12"], "no more than there is room for");
-assert.deepEqual(await read(made("smoked", 5), store("smoked", 12, 12)), ["→ smoked", "full"]);
+assert.deepEqual(await read(made("smoked", 5), store("smoked", 12, 12)), ["smoked", "full"], "a full store has no arrow before it");
 assert.deepEqual(await read(made("beds", 1), store("beds", 2, null)), ["beds 2 → 3"], "nothing limits it");
 assert.deepEqual(await read({ gives: ["smoked"], makes: [] }, store("smoked", 2, 12)), ["→ smoked"], "how much isn't sure");
 // what lies by the job was taken from the store before
 assert.deepEqual(await read({ price: [taken("wood", 7, 25, 5)] }, store("wood", 20, 20)), ["wood 20 → 18"]);
-assert.deepEqual(await read({ price: [taken("wood", 5, 25, 5)] }, store("wood", 20, 20)), ["wood ✓"], "all of it lies by the job: nothing more is taken");
+assert.deepEqual(await read({ price: [taken("wood", 5, 25, 5)] }, store("wood", 20, 20)), [], "all of it lies by the job: the closed row leaves it to the opened card");
 assert.deepEqual(await read({ price: [taken("wood", 5, 9)] }), ["wood 9 → 4"], "no row of its own for that store");
 assert.deepEqual(await read({ price: [{ ...taken("wood", 5, 9), have_units: null }] }, store("wood", null, null)), ["wood 5"], "nobody has counted");
 

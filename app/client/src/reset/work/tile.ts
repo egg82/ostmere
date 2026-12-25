@@ -1,11 +1,13 @@
 // What stands on a card's row: its stages, what it asks for, what it gives, and the time. Nothing here is a control.
+import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
 import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
+import { itemsRate, underWritten } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { type Card, fullOf, handsOn, held, leftText, runOf, shortBy, whenText, worked } from "./facts";
+import { atHour, type Card, endsOf, fullOf, handsOn, held, runOf, shortBy, whenText, worked } from "./facts";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -15,7 +17,7 @@ const MOST_ASKED = 4;
 /** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; a row that is neither is flat, and "busy"
  *  where only the hands keep it. `can`: a tap starts it, takes it up again, or opens what it asks first. */
 export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
-  const running = worked(view, card), flat = !running && !can, busy = flat && held(view, card);
+  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, busy = flat && held(view, card);
   return { running, ready: can, busy, unready: flat && !busy };
 }
 
@@ -51,17 +53,14 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
-  if (handsOn(view, card)) return rows;
-  const price = card.price.map((p) => {
-    const [pre = "", post = ""] = ctx.word("wait/store", { store: p.name, n: MARK }).split(MARK);
-    const row = el("span", "card-need");
-    row.append(pre, taken(ctx, view, p), post);
-    row.classList.toggle("short", shortBy(p) > 0);
-    return row;
-  });
+  const done = atHour(view, card);
+  const hour = card.hour?.price.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p, done)) ?? [];
+  if (handsOn(view, card)) return [...rows, ...hour];
+  // what the job's pile holds all of is said by the opened card alone
+  const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => priceOf(ctx, view, p));
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
-  const waits = new Set([...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
-  const asked = [...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
+  const waits = new Set([...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.unfelt ? [ctx.word("rule_not", { what: card.blocked.unfelt })] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
+  const asked = [...hour, ...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
   const short = (row: HTMLElement): boolean => row.classList.contains("short");
   const shown = asked.length <= MOST_ASKED ? asked : [...asked.filter(short), ...asked.filter((r) => !short(r))].slice(0, MOST_ASKED);
   if (asked.length > shown.length) shown.push(el("span", "card-need others", `+${asked.length - shown.length}`));
@@ -69,6 +68,23 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   // the need that was met has gone: its mark stands with what else is asked for, and by itself the card's own says it
   if (changes.has("need_met") && shown.length > 0) shown.push(changed(ctx, "need_met"));
   return [...rows, ...shown];
+}
+
+/** A store that is asked for: what there is now and after, or of what is asked while it is short, which is red. */
+export function priceOf(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLElement {
+  const [pre = "", post = ""] = ctx.word("wait/store", { store: p.name, n: MARK }).split(MARK);
+  const row = el("span", "card-need");
+  row.append(pre, taken(ctx, view, p), post);
+  row.classList.toggle("short", shortBy(p) > 0);
+  return row;
+}
+
+/** "roots −6 an hour". */
+function hourTaken(ctx: ScreenContext, p: Wire["Price"], done: boolean): HTMLElement {
+  const row = el("span", "card-need");
+  row.append(`${p.name} `, el("b", "need-have", ctx.word("per_hour", { n: `\u2212${itemsRate(p.need_units)}` })));
+  row.classList.toggle("short", !done && shortBy(p) > 0);
+  return row;
 }
 
 /** One thing it waits for. Where the need came apart, the number there is stands out. */
@@ -102,18 +118,21 @@ export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement
   const waits = card.no_room && !worked(view, card);
   return made.flatMap((s, i) => {
     const full = wasting.has(s.store) || lasts(ctx, s)?.shape === "full", moved = full ? null : given(ctx, view, card, s);
-    const name = el("span", "card-give", moved || i > 0 ? s.name : `\u2192 ${s.name}`);
-    if (moved) name.append(" ", ...moved);
+    const units = full ? 0 : card.hour?.makes.find((m) => m.store === s.store)?.units ?? 0;
+    const rate = units && !underWritten(units) ? [el("b", "", ctx.word("per_hour", { n: `+${itemsRate(units)}` }))] : null;
+    const name = el("span", "card-give", full || moved || rate || i > 0 ? s.name : `\u2192 ${s.name}`);
+    if (moved ?? rate) name.append(" ", ...(moved ?? rate)!);
     return full ? [name, el("span", waits ? "card-full no-room" : "card-full", ctx.word("full"))] : [name];
   });
 }
 
-/** What is left while it is under way, else how long it takes. */
+/** What is left while it is under way, else how long it takes: the time alone. A line with no bar has none. */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
-  if (card.nobody_on) return "";   // the row shows it: no fill, and a bar that stands still
-  const run = runOf(view, card);
-  if (run) return leftText(ctx, view.at + run.work - run.done_work - ctx.now());
-  return whenText(ctx, card) ?? (card.work > 0 ? span(card.work) : "");
+  if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
+  if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
+  const ends = endsOf(view, card);
+  if (ends !== null) return span(ends - ctx.now());
+  return card.work > 0 ? span(card.work) : "";
 }
 
 // The one steady ring, on the card that the engine says is the next to tap. A question that waits has the page's one outline, so it hides this.

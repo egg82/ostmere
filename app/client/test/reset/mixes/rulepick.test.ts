@@ -7,13 +7,13 @@ import type { Page } from "../page";
 import { wait } from "../page";
 import { all, offered, onScreen, open, pick, picked, press, rows, rulesPage, sent, withRules, type Rule, type View } from "./rules";
 
-const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const NEEDS: View["rule_needs"] = [
   { need: "n01", name: "damp", met_by: [{ id: "c02", name: "Repaint the long fence" }] },
   { need: "n02", name: "cold", met_by: [{ id: "c03", name: "Repaint the boat" }] },
   { need: "n03", name: "dull", met_by: [] },
 ];
-const WET: Rule = { kind: "mix", when: { kind: "season", season_id: "dry", name: "Season one" }, mix: "m1" };
+const WET: Rule = { kind: "mix", and_when: null, when: { kind: "season", season_id: "dry", name: "Season one" }, mix: "m1" };
 /** c01 and c03 make the first store, and no card makes the second. */
 const world = (rules: Rule[] = [OTHER], needs = NEEDS) => (v: View): View => ({
   ...withRules(rules)(v), rule_needs: needs,
@@ -25,7 +25,7 @@ const make = (p: Page): FakeEl => {
 };
 const adds = (row: FakeEl): string | null => row.querySelector(".rule-add")!.getAttribute("aria-disabled");
 const add = (p: Page, row: FakeEl): Promise<unknown[]> => sent(p, () => { press(row.querySelector(".rule-add")!); });
-const marked = (row: FakeEl): number => row.querySelectorAll(".mix-tile").filter((t) => t.getAttribute("aria-pressed") === "true").length;
+const marked = (row: FakeEl): number => row.querySelectorAll(".mix-tile").filter((t) => t.getAttribute("data-value") !== "" && t.getAttribute("aria-pressed") === "true").length;
 /** The groups of Use, each with its heading and its values. */
 const groups = (row: FakeEl): [string, string[]][] => row.querySelector(".rule-use")!.parentNode!.querySelectorAll("section")
   .map((s) => [s.querySelector(".group-title")!.textContent, s.querySelectorAll(".mix-tile").map((t) => t.getAttribute("data-value")!)]);
@@ -91,7 +91,7 @@ assert.deepEqual([picked(row, "when"), adds(row)], ["", "true"]);
 assert.deepEqual(await add(p, row), []);
 pick(row, "when", "need n01");
 assert.equal(adds(row), "false");
-assert.deepEqual(await add(p, row), all([{ kind: "mix", when: { kind: "need", need: "n01", name: null }, mix: view.mixes[0]!.mix }, OTHER]));
+assert.deepEqual(await add(p, row), all([{ kind: "mix", and_when: null, when: { kind: "need", need: "n01", name: null }, mix: view.mixes[0]!.mix }, OTHER]));
 
 // a need that goes while a new rule waits on it leaves When unpicked again
 row = make(p);
@@ -103,7 +103,7 @@ await wait();
 assert.deepEqual([picked(row, "when"), picked(row, "use")], ["", mixes[0]]);
 
 // a rule that is there keeps what it runs, and its Use recommends as a new one's does
-const listed = await rulesPage(world([{ kind: "tap", when: { kind: "need", need: "n01", name: "damp" }, card: "c01", name: "Job one" }, WET, OTHER]));
+const listed = await rulesPage(world([{ kind: "tap", and_when: null, when: { kind: "need", need: "n01", name: "damp" }, card: "c01", name: "Job one" }, WET, OTHER]));
 row = rows(listed)[0]!;
 open(row);
 assert.deepEqual(uses(row)[0], ["tap c02"]);

@@ -827,6 +827,27 @@
         "title": "AmountMark",
         "type": "object"
       },
+      "AndWhen": {
+        "discriminator": {
+          "mapping": {
+            "need": "#/components/schemas/NeedIs",
+            "season": "#/components/schemas/SeasonIs",
+            "store": "#/components/schemas/OnStore"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OnStore"
+          },
+          {
+            "$ref": "#/components/schemas/SeasonIs"
+          },
+          {
+            "$ref": "#/components/schemas/NeedIs"
+          }
+        ]
+      },
       "Answer": {
         "additionalProperties": false,
         "description": "One that can't be picked and has no reason to show isn't sent at all.",
@@ -1037,7 +1058,7 @@
       },
       "Block": {
         "additionalProperties": false,
-        "description": "Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.",
+        "description": "Why something can't be done now. At least one of the three or `unfelt` is given, but on an answer that stands and has nothing to say why.",
         "properties": {
           "reason": {
             "anyOf": [
@@ -1081,6 +1102,17 @@
             },
             "title": "Waits For",
             "type": "array"
+          },
+          "unfelt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name of a need that the card meets and nobody has. `reason` is null then, and the page says this instead."
           }
         },
         "required": [
@@ -1088,7 +1120,8 @@
           "unmet",
           "halves",
           "short",
-          "waits_for"
+          "waits_for",
+          "unfelt"
         ],
         "title": "Block",
         "type": "object"
@@ -1719,6 +1752,11 @@
             "title": "In Sight",
             "type": "boolean"
           },
+          "may_queue": {
+            "description": "\"When ready\" is offered: it can't be tapped now, and waits for nothing but stores or the hands. False too while it is being worked on.",
+            "title": "May Queue",
+            "type": "boolean"
+          },
           "opens_at": {
             "anyOf": [
               {
@@ -1728,7 +1766,7 @@
                 "type": "null"
               }
             ],
-            "description": "When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is\ndone, as things go now. Null: it can be now, it is being worked on, or nobody can say when."
+            "description": "When it could be tapped, where `may_queue`: its price is in the stores, or the task that has the hands is done, as things go now.\nNull: nobody can say when, or it may not be queued."
           },
           "times": {
             "anyOf": [
@@ -1779,6 +1817,17 @@
             },
             "title": "Makes",
             "type": "array"
+          },
+          "hour": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Hour"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists\nare empty while the line is closed."
           }
         },
         "required": [
@@ -1819,12 +1868,14 @@
           "queue_as",
           "glows",
           "in_sight",
+          "may_queue",
           "opens_at",
           "times",
           "done_work",
           "work_a_day",
           "gives",
-          "makes"
+          "makes",
+          "hour"
         ],
         "title": "Card",
         "type": "object"
@@ -2310,6 +2361,14 @@
             "title": "Holding",
             "type": "array"
           },
+          "and_waits": {
+            "description": "The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "And Waits",
+            "type": "array"
+          },
           "full": {
             "items": {
               "$ref": "#/components/schemas/Waste"
@@ -2340,6 +2399,7 @@
           "passed",
           "rule_on",
           "holding",
+          "and_waits",
           "full",
           "doing"
         ],
@@ -3102,6 +3162,32 @@
         ],
         "title": "HomePart",
         "type": "string"
+      },
+      "Hour": {
+        "additionalProperties": false,
+        "description": "What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of\none who can work it where the player can't. For a card that works by itself, what it does in an hour.",
+        "properties": {
+          "price": {
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Price",
+            "type": "array"
+          },
+          "makes": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Makes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "price",
+          "makes"
+        ],
+        "title": "Hour",
+        "type": "object"
       },
       "Hurt": {
         "additionalProperties": false,
@@ -3898,6 +3984,18 @@
           },
           "when": {
             "$ref": "#/components/schemas/When"
+          },
+          "and_when": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AndWhen"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The rule holds while this does too, by its own two marks. Not the store, need or season of `when` again, and none beside otherwise."
           },
           "mix": {
             "$ref": "#/components/schemas/Id"
@@ -5178,8 +5276,10 @@
             ],
             "description": "What follows from answering. Null: nothing is said of it."
           },
-          "asked_at": {
-            "$ref": "#/components/schemas/At"
+          "asked_days": {
+            "description": "Days since it was asked, 0 on the day itself.",
+            "title": "Asked Days",
+            "type": "integer"
           },
           "new": {
             "title": "New",
@@ -5221,7 +5321,7 @@
           "paragraphs",
           "answers",
           "told",
-          "asked_at",
+          "asked_days",
           "new",
           "again",
           "holds",
@@ -5580,6 +5680,14 @@
           "work": {
             "$ref": "#/components/schemas/HandSeconds",
             "description": "The whole of the run."
+          },
+          "lacks": {
+            "description": "As on a tap's row.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Lacks",
+            "type": "array"
           }
         },
         "required": [
@@ -5587,7 +5695,8 @@
           "card",
           "name",
           "done_work",
-          "work"
+          "work",
+          "lacks"
         ],
         "title": "RunRow",
         "type": "object"
@@ -6982,13 +7091,22 @@
             "description": "Stages of the card done in all.",
             "title": "Until Stages",
             "type": "integer"
+          },
+          "lacks": {
+            "description": "The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Lacks",
+            "type": "array"
           }
         },
         "required": [
           "kind",
           "card",
           "name",
-          "until_stages"
+          "until_stages",
+          "lacks"
         ],
         "title": "TapRow",
         "type": "object"
@@ -7004,7 +7122,19 @@
           },
           "when": {
             "$ref": "#/components/schemas/When",
-            "description": "A store's two marks, or a need that the card meets. No other kind is taken."
+            "description": "A store's two marks, a need, or beside one of those a season. No other kind is taken."
+          },
+          "and_when": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AndWhen"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "As a MixRule's. Of two things one is a store or a need."
           },
           "card": {
             "$ref": "#/components/schemas/Id"
@@ -7253,6 +7383,11 @@
             "description": "The place in `queued` of the entry that the hands are on. Null: on none.",
             "title": "Queued On"
           },
+          "queued_can": {
+            "description": "An entry of the queue can start now, so Next has a turn coming.",
+            "title": "Queued Can",
+            "type": "boolean"
+          },
           "orders": {
             "items": {
               "$ref": "#/components/schemas/OrderRows"
@@ -7438,6 +7573,7 @@
           "mixes",
           "queued",
           "queued_on",
+          "queued_can",
           "orders",
           "party_order",
           "bill",

@@ -1,4 +1,4 @@
-// "When ready" on a card's row: puts it at the queue's end, while Card.opens_at says when it could be tapped. Once in, the button says
+// "When ready" on a card's row: puts it at the queue's end, while Card.may_queue says that it may. Once in, the button says
 // its place in Next, and a second press takes the card out.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
@@ -35,7 +35,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
       shown = { card, view };
       doing.draw(view);
       const first = view.queued.findIndex((_, n) => mine(view, card, n)), queued = first >= 0;
-      button.hidden = !queued && (card.queue_as === null || card.opens_at === null);
+      button.hidden = !queued && !card.may_queue;
       if (button.hidden) return;
       // its place among those waiting: what the hands are on is not one of them
       const at = first + (view.queued_on !== null && view.queued_on < first ? 0 : 1);

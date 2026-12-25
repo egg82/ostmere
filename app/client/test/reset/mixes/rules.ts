@@ -57,7 +57,7 @@ export function atRest(row: FakeEl): string[] {
 }
 export const open = (row: FakeEl): void => { press(row.querySelector(".rule-tap")!); };
 
-type Which = "when" | "use";
+type Which = "when" | "use" | "and";
 const sheet = (row: FakeEl, which: Which): FakeEl[] => row.querySelector(`.rule-${which}`)!.parentNode!.querySelectorAll(".mix-tile");
 export const offered = (row: FakeEl, which: Which): string[] => sheet(row, which).map((t) => t.getAttribute("data-value")!);
 export const picked = (row: FakeEl, which: Which): string => row.querySelector(`.rule-${which}`)!.getAttribute("data-value")!;

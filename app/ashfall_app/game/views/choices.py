@@ -47,7 +47,8 @@ class QuestionView:
     place: PlaceId
     about: PersonId | None
     """Whose page a changeable answer is on. None: the place's (SC20)."""
-    asked_at: int
+    asked_days: int
+    """Days since it was asked, 0 on the day itself: only the day is kept (SC16)."""
     new: bool
     again: bool
     holds: str | None
@@ -90,6 +91,13 @@ class Party:
     """The need lines that `names` holds for a card, each apart."""
     along: tuple[str, ...] = ()
     """Those who go along with `people`, by name, each as said in the middle of a sentence."""
+
+
+@dataclass(frozen=True)
+class Hour:
+    takes: tuple[tuple[StoreId, int | None, int], ...]
+    """Each with what there is of it, as `CardView.inputs` has it."""
+    makes: tuple[tuple[StoreId, int], ...]
 
 
 @dataclass(frozen=True)
@@ -149,6 +157,7 @@ class CardView:
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None
+    may_queue: bool = False
     opens_at: int | None = None
     glows: bool = False
     in_sight: bool = False
@@ -165,3 +174,5 @@ class CardView:
     """How much of `inputs` lies in the pile already, and won't come out of the store."""
     makes: tuple[tuple[StoreId, int], ...] = ()
     """What the round puts in those, in engine units, where that is sure as things are now, before there is room for it or not."""
+    hour: Hour | None = None
+    """What an hour of work takes and makes, for a line with no round. None: it has a round."""

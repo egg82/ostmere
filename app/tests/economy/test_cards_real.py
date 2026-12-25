@@ -44,6 +44,17 @@ def test_a_walk_without_end_goes_again_with_the_same_people(made: Catalogue) -> 
     assert off.run(40 * DAY) is None
 
 
+def test_a_card_that_is_there_to_be_read_sends_nobody(made: Catalogue) -> None:
+    read = [c for c in made.cards.values() if isinstance(c.doer, ByParty) and c.standing is None and c.stages is None and c.hours_out is None and not c.at_dawn
+            and not any(case.value for case in (*c.work_hh, *c.inputs))]
+    assert len(read) == 3
+    for card in read:
+        assert isinstance(card.doer, ByParty)
+        only, _ = alone(made, card.id)
+        loop = begun(send(holding(), card.id, card.doer.if_empty), only)
+        assert loop.run(DAY) is None and loop.economy.time == DAY, card.id
+
+
 def test_a_setting_that_isnt_offered_falls(made: Catalogue) -> None:
     only, (burn,) = alone(made, "burn_1")
     setting = burn.settings[0]

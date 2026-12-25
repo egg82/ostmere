@@ -19,6 +19,37 @@ export const whole = (bp: number): number => (bp > 0 ? Math.max(1, Math.round(bp
 export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
   (day.rule_on === null ? [] : [ctx.word("mix_by_rule", { n: String(day.rule_on + 1) })]);
 
+/** Stands for the name in the word, so that the rule after it can be set small. */
+const MARK = "\u0001";
+
+interface Ruled { name: string; rule: string; at: number }
+
+/** What a rule runs while it has the hands, a job or a mix, by name, with the rule's number to stand small after it (SC37). */
+export function ruled(ctx: ScreenContext, view: View, day: View["days"][number]): Ruled | null {
+  if (day.rule_on === null) return null;
+  const name = day.job !== null ? view.cards.find((c) => c.card === day.job)?.name : view.mixes.find((m) => m.mix === day.running)?.name;
+  if (name === undefined) return null;
+  const [pre = "", post = ""] = ctx.word("run_by_rule", { name: MARK, n: String(day.rule_on + 1) }).split(MARK);
+  return { name: pre + name, rule: post, at: day.rule_on };
+}
+
+export function sayRuled(node: HTMLElement, by: Ruled): void {
+  if (node.textContent !== by.name + by.rule || node.children.length === 0) node.replaceChildren(by.name, el("small", "th-by", by.rule));
+}
+
+/** The first row while a rule has the hands: what it runs, which is no mix to pick. A press opens the rule. */
+function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; draw(by: Ruled): void } {
+  const node = el("li", "tq-row on"), pick = el("button", "tq-pick"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note");
+  const tick = el("i");
+  pick.type = "button";
+  tick.setAttribute("aria-hidden", "true");
+  words.append(name, " ", note);
+  pick.append(tick, words);
+  node.append(pick);
+  pick.addEventListener("click", press);
+  return { node, draw: (by) => { sayRuled(name, by); setText(note, ctx.word("rule_on")); } };
+}
+
 interface Row { node: HTMLElement; draw(mix: Mix, view: View, owner: string): void }
 
 export interface MixList {
@@ -42,6 +73,8 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
     return b;
   };
   const shut = (): void => { held.popup.shut(); handle.focus(); };
+  let at = 0;
+  const top = ruleRow(ctx, () => { shut(); ctx.goTo({ page: "rules", id: owner, rule: at }); });
   const added = button("mix-new", () => { shut(); on.edit(owner, ""); });
   const close = button("tq-close", shut);
   foot.append(added, close);
@@ -71,7 +104,9 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       const runs = day?.running ?? day?.active;
       const mixes = [...next.mixes].sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
       const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
-      rows = keyed(list, mixes, (m) => m.mix, rows, () => row(ctx, drafts, hooks));
+      const by = day ? ruled(ctx, next, day) : null;
+      if (by) { at = by.at; top.draw(by); }
+      rows = keyed<Mix | null, Row | typeof top>(list, by ? [null, ...mixes] : mixes, (m) => m?.mix ?? "", rows, (m) => (m ? row(ctx, drafts, hooks) : top)) as Map<string, Row>;
       for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose);
       if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
       held.panel.setAttribute("aria-label", ctx.word("heading/which_mix"));

@@ -127,6 +127,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -134,7 +135,8 @@
     "gives": [
      "s00"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c01",
@@ -202,6 +204,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -209,7 +212,8 @@
     "gives": [
      "s01"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c02",
@@ -277,6 +281,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -284,7 +289,8 @@
     "gives": [
      "s02"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [
@@ -615,6 +621,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    }
@@ -651,6 +658,7 @@
   ],
   "queued": [],
   "queued_on": null,
+  "queued_can": false,
   "orders": [],
   "party_order": [],
   "bill": null,
@@ -1891,8 +1899,20 @@
     "text": "rule {n}"
    },
    {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
+   },
+   {
     "word": "rule_behind",
     "text": "rule {n} first"
+   },
+   {
+    "word": "rule_after",
+    "text": "after {job}"
+   },
+   {
+    "word": "rule_not",
+    "text": "not {what}"
    },
    {
     "word": "rule_now",
@@ -1941,6 +1961,14 @@
    {
     "word": "heading/rule_until",
     "text": "Until"
+   },
+   {
+    "word": "heading/rule_and",
+    "text": "And"
+   },
+   {
+    "word": "rule_and_none",
+    "text": "Nothing else"
    },
    {
     "word": "new_rule",

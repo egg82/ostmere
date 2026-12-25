@@ -16,33 +16,31 @@ from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
-from ...economy.hands.cut_in import busy_with, line_held
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
-from ...economy.hands.line_runs import bar_now, full_at, price_of
+from ...economy.hands.line_runs import bar_now, full_at
 from ...economy.hands.mixes import runs, shares_of
-from ...economy.hands.people import could_work
+from ...economy.hands.people import anothers, could_work
 from ...economy.hands.times import round_now, times_done
-from ...economy.limits.floors import floor, spare
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
-from ...economy.limits.rule_lines import lines
 from ...economy.needs.cures import gives
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, mixable, reached, under_way
-from ...economy.state import CardState, Day, OnStore
+from ...economy.stages import by_level, goes, mixable, only_read, reached, under_way
+from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
-from ..views.choices import CardView
+from ..views.choices import CardView, Hour
 from .party import if_empty
 from .picked import lacks, not_built
 from .seen import could_start
-from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
+from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, queues_as
 from .desk import Desk
 from .kept import found_at, waited_on
+from .next.opens import may_queue, opens_at
 from .head import change
 
 HOUR = 3600
@@ -50,11 +48,12 @@ HOUR = 3600
 
 def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
-    mine = could_work(d.at.town, PLAYER)
+    mine, theirs = could_work(d.at.town, PLAYER), anothers(d.at.town)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
     glows, a_day = glowing(d.at.town, d.cards), _work_a_day(d)
-    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready, card.id in idle), glows=card.id == glows,
-                         work_a_day=a_day.get(card.id))
+    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), may_queue=may_queue(d.at.town, card, card.id in idle),
+                         opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id),
+                         queue_as=None if card.id in theirs else queues_as(card, d.facts))
                  for card in d.cards)
 
 
@@ -85,56 +84,6 @@ def _ready(d: Desk) -> Mapping[CardId, int]:
     return out
 
 
-def _opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool) -> int | None:
-    """When a card of the opening that can't be tapped yet could be, as things go now: a card's "When ready" is offered on it (SC22).
-    That is a line of the mix, or a card left under way, once what has the hands is done. None for one that can be tapped now or is being
-    worked on, for a line that only lacks room, and where nobody can say."""
-    town, kind = d.at.town, queues_as(card, d.facts)
-    if kind is None:
-        return None
-    if kind is Queueing.RUN:
-        held = line_held(town, card)
-        return _done_at(d, held, ready) if held or lacks(town, card) is None else _paid_at(d, price_of(town, card.id))
-    state = state_of(town.economy, card.id)
-    if under_way(state):
-        return _done_at(d, busy_with(town), ready) if nobody_on and not (lent(state, card, town.facts) and lacks(town, card) is None) else None
-    lacking, others = lacks(town, card), set(waits(town, card)) - {Wait.TAP}
-    if lacking is None or others - {Wait.PILE}:
-        return None
-    if not others:
-        return _done_at(d, lacking.card, ready)
-    pile = state_of(town.economy, card.id).pile
-    return _paid_at(d, {store: n - pile.get(store, 0) for store, n in asks(town, card, None).items()})
-
-
-def _paid_at(d: Desk, takes: Mapping[StoreId, int]) -> int | None:
-    """When the stores hold all of it that they are short of now."""
-    times = [_there(d, store, n) for store, n in takes.items() if n > spare(d.at.town, store)]
-    known = [t for t in times if t is not None]
-    return max(known) if known and len(known) == len(times) else None
-
-
-def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int | None:
-    """When the card that has the hands lets them go: a line's run as its bar is full."""
-    if card is None:
-        return None
-    end = full_at(d.at.town, d.at.table.each)
-    return ready.get(card) if end is None else end
-
-
-def _there(d: Desk, store: StoreId, takes: int) -> int | None:
-    """When the store can pay that. None: it doesn't rise, has no room for it, or a rule that is on lets go of it before then."""
-    town, cap = d.at.town, d.at.caps.get(store)
-    need = takes + floor(town, store)
-    if cap is not None and need > cap:
-        return None
-    day = town.economy.days.get(PLAYER, Day(None))
-    on = [(rule, rule.when) for i, rule in enumerate(day.rules) if i in day.on]
-    if any(isinstance(w, OnStore) and w.store == store and not w.over and lines(town, rule, w)[1] < need for rule, w in on):
-        return None
-    return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))
-
-
 def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
@@ -142,14 +91,14 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     running, trip = under_way(state) or state.trip is not None, state.trip
     wants, laid = one_round.takes(town, card), one_round.laid(town, card)
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
-    party = card.doer if isinstance(card.doer, ByParty) else None
+    party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) else None
     lacking = lacks(town, card) if Wait.TAP in why or card.standing or lent(state, card, town.facts) else None
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
-        inputs=tuple((store, _towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
+        inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, in_sight=card.on_tasks, group=_group(card, running, why, changes), changes=changes,
         matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else None, unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
@@ -158,11 +107,21 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         one_place=one_place(town, card), every_job=by_every_job(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card),
-        mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
+        mixable=mixable(state, card) and not card.on_tasks,
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
         gives=tuple(store for store in d.stores if gives(card, store, d.facts.holds)),
-        makes=tuple((store, n) for store, n in one_round.makes(town, card).items() if store in d.stores))
+        makes=tuple((store, n) for store, n in one_round.makes(town, card).items() if store in d.stores),
+        hour=_hour(d, card, state))
 
+
+
+def _hour(d: Desk, card: Card, state: CardState) -> Hour | None:
+    said = one_round.an_hour(d.at.town, card)
+    if said is None:
+        return None
+    takes, makes = said
+    return Hour(tuple((store, one_round.towards(d.at.town, state, store), n) for store, n in takes.items() if store in d.stores),
+                tuple((store, n) for store, n in makes.items() if store in d.stores))
 
 
 def _left_at(state: CardState, ready: int | None) -> int | None:
@@ -208,11 +167,6 @@ def _done_times(d: Desk, card: CardId) -> tuple[Fraction, ...]:
     rates = [e.amount for e in d.catalogue.effects.values()
              if e.op is Do.TIMES and isinstance(e.amount, Fraction) and (e.when == done or isinstance(e.when, Join) and e.when.every and done in e.when.parts)]
     return (*rates, *(case.value for need in d.catalogue.needs if need.fill for case in need.fill.times if case.when == done))
-
-
-def _towards(town: Town, state: CardState, store: StoreId) -> int | None:
-    pile = state.pile.get(store, 0)
-    return pile + spare(town, store) if pile or store in town.economy.stores else None
 
 
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:

@@ -104,6 +104,7 @@
     "queue_as": null,
     "glows": true,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -111,7 +112,8 @@
     "gives": [
      "s01"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c02",
@@ -183,7 +185,8 @@
        "units": 14400000
       }
      ],
-     "waits_for": []
+     "waits_for": [],
+     "unfelt": null
     },
     "unmet_need": null,
     "unmet_link": null,
@@ -192,6 +195,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -199,7 +203,8 @@
     "gives": [
      "s02"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c03",
@@ -278,7 +283,8 @@
      "short": [],
      "waits_for": [
       "needs"
-     ]
+     ],
+     "unfelt": null
     },
     "unmet_need": null,
     "unmet_link": null,
@@ -287,6 +293,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": 0,
     "done_work": null,
@@ -294,7 +301,8 @@
     "gives": [
      "s03"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c04",
@@ -362,6 +370,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": 8,
     "done_work": null,
@@ -369,7 +378,8 @@
     "gives": [
      "s04"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [
@@ -700,6 +710,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    }
@@ -736,6 +747,7 @@
   ],
   "queued": [],
   "queued_on": null,
+  "queued_can": false,
   "orders": [],
   "party_order": [],
   "bill": null,
@@ -2022,8 +2034,20 @@
     "text": "rule {n}"
    },
    {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
+   },
+   {
     "word": "rule_behind",
     "text": "rule {n} first"
+   },
+   {
+    "word": "rule_after",
+    "text": "after {job}"
+   },
+   {
+    "word": "rule_not",
+    "text": "not {what}"
    },
    {
     "word": "rule_now",
@@ -2072,6 +2096,14 @@
    {
     "word": "heading/rule_until",
     "text": "Until"
+   },
+   {
+    "word": "heading/rule_and",
+    "text": "And"
+   },
+   {
+    "word": "rule_and_none",
+    "text": "Nothing else"
    },
    {
     "word": "new_rule",

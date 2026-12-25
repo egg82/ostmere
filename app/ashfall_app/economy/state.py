@@ -13,7 +13,7 @@ from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule
                          Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedRun as QueuedRun,
                          QueuedTap as QueuedTap,
                          Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, SkillAt as SkillAt,
-                         StoreAt as StoreAt, StoreShare as StoreShare, TapRule as TapRule, Until as Until)
+                         StoreAt as StoreAt, StoreShare as StoreShare, TapRule as TapRule, Until as Until, Waits as Waits)
 
 
 @dataclass(frozen=True)

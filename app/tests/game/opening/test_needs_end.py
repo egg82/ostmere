@@ -3,7 +3,7 @@ import pytest
 
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.hands.people import fit
+from ashfall_app.economy.hands.pace import fit
 from ashfall_app.game.api import advance, view
 from ashfall_app.game.calendar import DAY
 from ashfall_app.game.joint import facts_of

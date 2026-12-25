@@ -1,4 +1,6 @@
-"""What one round of a card takes and gives, for its row on Tasks (SC23): a stage of a job, or the bar of a line."""
+"""What a card takes and gives, for its row on Tasks (SC23): in one round, a stage of a job or the bar of a line, or for a line with
+no bar in an hour."""
+import math
 from collections.abc import Mapping
 
 from ...design.cards import Card
@@ -6,9 +8,13 @@ from ...design.scenes.landing import falls_due, last_stage
 from ..cards import asks, goes_now, state_of
 from ..changes import gain
 from ..fires import comes_with
-from ..hands.line_runs import makes_of, price_of, rest_of
+from ..limits.floors import spare
+from ..needs.felt import by_hand
+from ..hands.line_runs import makes_of, price_of, rest_of, whole
+from ..hands.people import hour_on
 from ..stages import under_way
-from ..stores import Town
+from ..state import CardState
+from ..stores import Town, acts, line_use
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 
@@ -27,6 +33,12 @@ def laid(town: Town, card: Card) -> Mapping[StoreId, int]:
     return {store: min(n, pile[store]) for store, n in takes(town, card).items() if pile.get(store)}
 
 
+def towards(town: Town, state: CardState, store: StoreId) -> int | None:
+    """What the pile and the store hold towards it. None: nobody has counted."""
+    pile = state.pile.get(store, 0)
+    return pile + spare(town, store) if pile or store in town.economy.stores else None
+
+
 def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
     """In engine units, before the room there is limits it: what is sure to come as the round ends, as things are now. What hangs on
     how it ends, or on who comes back, isn't in it."""
@@ -39,3 +51,19 @@ def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
         for store, n in more.items():
             out[store] = out.get(store, 0) + n
     return {store: n for store, n in out.items() if n > 0}
+
+
+def an_hour(town: Town, card: Card) -> tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None:
+    """What an hour of work takes and makes, in engine units, or for a card that works by itself what it does in one. It goes by no share
+    of a mix. None for a card that has a round, and nothing while the line is closed."""
+    if card.standing is None or whole(card, town.facts):
+        return None
+    use = line_use(town, card, True)
+    if use is None:
+        return {}, {}
+    hands = hour_on(town, card.id) if use.worked else 1
+    made = dict(use.makes)
+    for store, n in by_hand(e for e in town.plan.catalogue.by_hand.get(card.id, ()) if use.worked and acts(town, e)):
+        made[store] = made.get(store, 0) + n
+    takes = {store: math.ceil(n * hands * QUANTITY_SCALE) for store, n in use.takes if n}
+    return takes, {store: int(n * hands * QUANTITY_SCALE) for store, n in made.items() if n}

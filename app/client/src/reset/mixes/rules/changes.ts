@@ -1,10 +1,10 @@
 // The changes a row can ask of the list (SC75), and the list's own state that they read and set.
 import type { Ahead } from "./ahead";
-import { capOf, firstMarks } from "./level";
+import { capOf, firstMarks, marked, untouched } from "./level";
 import type { Hooks } from "./row";
 import type { RuleRow } from "./rulerow";
-import { picked, waitsOn } from "./rulechoices";
-import { isRule, moved, onStore, type Draft, type Rule } from "./ruleset";
+import { andOn, close, picked, waitsOn } from "./rulechoices";
+import { isRule, moved, onStore, type Draft, type Rule, type Slot } from "./ruleset";
 import { DRAFT, FALLBACK, type Shown } from "./shown";
 
 export type ToDay = (owner: string, mix: string, made?: (mix: string) => void) => void;
@@ -23,12 +23,17 @@ export interface List {
   /** The id of the rule that is open, one at a time. */
   open: number | null;
   draft: Draft | null;
+  /** The "until" marks the player set, each by its rule's id and which of its two things. */
+  own: Set<string>;
   redraw(): void;
 }
 
 export const idAt = (list: List, n: number): number => [...list.known[n]!.values()][0]!;
 export const rowOf = (list: List, id: number): RuleRow | undefined => list.rows.get(`${list.now!.day.owner} ${id}`);
 const send = (list: List, rules: Rule[]): void => { list.ahead.rules(list.now!.day.owner, rules); };
+
+export const isSet = (list: List, id: number) => (slot: Slot): boolean => list.own.has(`${id} ${slot}`);
+const SLOTS: readonly Slot[] = ["when", "and_when"];
 
 /** The rule of this id as the list has it now, and its place. */
 export function found(list: List, id: number): { rule: Draft; n: number } | null {
@@ -54,8 +59,8 @@ function newMix(list: List, id: number): void {
   const owner = list.now!.day.owner;
   list.toDay(owner, "", (mix) => {
     const at = list.now?.day.owner === owner ? found(list, id) : null;
-    const rule = id === FALLBACK ? { when: { kind: "otherwise" as const } } : at?.rule;
-    if (rule) change(list, id, { kind: "mix", when: rule.when, mix });
+    const rule = id === FALLBACK ? { when: { kind: "otherwise" as const }, and_when: null } : at?.rule;
+    if (rule) change(list, id, { kind: "mix", when: rule.when, and_when: rule.and_when, mix });
   });
 }
 
@@ -66,29 +71,44 @@ function add(list: List): void {
   const next = at < 0 ? [...rules, draft] : [...rules.slice(0, at), draft, ...rules.slice(at)];
   list.draft = list.open = null;
   send(list, next);
-  rowOf(list, idAt(list, at < 0 ? next.length - 1 : at))?.focus();
+  const made = idAt(list, at < 0 ? next.length - 1 : at);
+  for (const slot of SLOTS) if (list.own.delete(`${DRAFT} ${slot}`)) list.own.add(`${made} ${slot}`);
+  rowOf(list, made)?.focus();
 }
 
 /** What one row can ask for. */
 export function rowHooks(list: List, id: number): Hooks {
-  const rule = (): Draft => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, mix: list.now!.day.active! } : found(list, id)!.rule);
+  const rule = (): Draft => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: list.now!.day.active! } : found(list, id)!.rule);
+  const near = (to: Draft): Draft => close(list.now!.view, to, isSet(list, id));
   return {
-    change: (to) => { change(list, id, to); },
     toggle: (on) => {
       list.draft = null;
       list.open = on ? id : null;
       list.redraw();
       rowOf(list, id)?.focus();
     },
-    pickWhen: (value) => { change(list, id, waitsOn(list.now!.view, list.now!.day, rule(), value, id === DRAFT)); },
+    pickWhen: (value) => { change(list, id, near(waitsOn(list.now!.view, list.now!.day, rule(), value, id === DRAFT))); },
+    pickAnd: (value) => {
+      if (value === "") list.own.delete(`${id} and_when`);
+      change(list, id, near(andOn(list.now!.view, rule(), value, id === DRAFT)));
+    },
     pickUse: (value) => {
       if (value === "new") newMix(list, id);
       else change(list, id, picked(rule(), value));
     },
-    side: (over) => {
-      const at = rule();
-      if (!onStore(at.when) || at.when.over === over) return;
-      change(list, id, { ...at, when: { ...at.when, over, ...firstMarks(over, capOf(list.now!.view, at.when.store)) } });
+    side: (slot, over) => {
+      const at = rule(), when = at[slot];
+      if (!onStore(when) || when.over === over) return;
+      list.own.delete(`${id} ${slot}`);
+      change(list, id, near({ ...at, [slot]: { ...when, over, ...firstMarks(over, capOf(list.now!.view, when.store)) } }));
+    },
+    mark: (slot, which, to) => {
+      const at = rule(), when = at[slot];
+      if (!onStore(when)) return;
+      const cap = capOf(list.now!.view, when.store);
+      const follows = !!at.and_when && !isSet(list, id)(slot) && untouched(when, cap);
+      if (which === "lets_go") list.own.add(`${id} ${slot}`);
+      change(list, id, { ...at, [slot]: marked(when, which, to, cap, follows) ?? { ...when, [which]: to } });
     },
     move: (by) => {
       const at = found(list, id);

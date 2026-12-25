@@ -1,8 +1,12 @@
 """Both, on the compiled sheets."""
+from dataclasses import replace
+
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.stages import goes, only_read
 from ashfall_app.economy.steps import Forecast
 from ashfall_app.game.api import advance, forecast, new_save, party, visit
 from ashfall_app.game.views.choices import Party
@@ -30,11 +34,13 @@ def test_what_it_says_of_a_new_game_is_what_then_happens(made: Catalogue) -> Non
 
 
 def test_every_party_card_on_the_late_saves_screen_can_be_asked_about(made: Catalogue) -> None:
+    jobs = [c for c in made.cards.values() if isinstance(c.doer, ByParty) and goes(c) and c.stages is None]
+    made = replace(made, cards={**made.cards, **{c.id: replace(c, when=ALWAYS) for c in jobs}})
     save = late_save(Ids.of(made))
     d = desk(save, made, Seam())
     there = {PLAYER, *in_town(d.at.town)}
-    asked = [c for c in d.cards if isinstance(c.doer, ByParty) and not c.at_share][:6]
-    assert asked
+    asked = [c for c in d.cards if isinstance(c.doer, ByParty) and not only_read(c) and not c.at_share]
+    assert len(asked) > 5
     for card in asked:
         got = party(save, made, card.id, ())
         come = set(card.doer.come if isinstance(card.doer, ByParty) else ())

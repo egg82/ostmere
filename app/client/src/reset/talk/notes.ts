@@ -6,13 +6,14 @@
 // the page to themselves.
 import type { Wire } from "../../api/reset";
 import { bringIntoView, el } from "../../ui/dom";
+import { wide } from "../frame/scroll";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
 import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
-import { type Box, edgeOf, may, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
+import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
 import { covered, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
 
@@ -182,9 +183,28 @@ export class Notes {
     return { width: this.box.offsetWidth, height: this.box.offsetHeight };
   }
 
+  /** A note about nothing stands at the foot of a wide page's strip, over the store's line, where the room under the strip's last
+   *  line holds it whole. The box of a tapped person lies in that room too (places/looking.ts). */
+  private atFoot({ screen, taps }: Round): boolean {
+    const strip = document.querySelector<HTMLElement>(".left > .strip"), lines = strip?.querySelector<HTMLElement>(":scope > .lines");
+    if (!strip || !lines) return false;
+    const room = rectOf(lines), last = lines.lastElementChild, card = document.querySelector<HTMLElement>(".scene-box .who-card");
+    this.box.style.width = `${Math.min(WIDTHS[0]!, room.width)}px`;
+    const spot: Spot = { left: room.left, top: rectOf(strip).top + rectOf(strip).height - this.size().height - MARGIN, side: "over" };
+    const box = { ...spot, ...this.size() };
+    if (spot.top < (last ? rectOf(last).top + rectOf(last).height : room.top) + MARGIN || spot.top + box.height > screen.top + screen.height
+      || [...taps, ...(card && !card.hidden ? [rectOf(card)] : [])].some((t) => over(box, t))) return false;
+    this.put(spot, box, false);
+    this.box.classList.add("at-foot");
+    this.stood = null;
+    return true;
+  }
+
   /** It stays on the side it is on for as long as it may, and is else placed afresh. */
   private place(due: Due): boolean {
     const { thing, at } = due, round = this.round(), rect = rectOf(thing), points = !thing.matches(".home-notes");
+    this.box.classList.remove("at-foot");
+    if (!points && wide() && this.atFoot(round)) return true;
     const by = at === "above" || at === "below" ? edgeOf(rect, seenFor(thing, round.screen), at) : rect;
     const was = this.stood;
     if (was && was.due.n.line === due.n.line && was.due.at === at) {

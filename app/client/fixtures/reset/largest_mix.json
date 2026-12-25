@@ -104,6 +104,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -111,7 +112,8 @@
     "gives": [
      "s00"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c01",
@@ -179,6 +181,7 @@
     "queue_as": "tap",
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -186,7 +189,8 @@
     "gives": [
      "s01"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c02",
@@ -254,6 +258,7 @@
     "queue_as": "run",
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -261,7 +266,8 @@
     "gives": [
      "s02"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c03",
@@ -329,6 +335,7 @@
     "queue_as": "tap",
     "glows": false,
     "in_sight": false,
+    "may_queue": true,
     "opens_at": 17285400,
     "times": null,
     "done_work": null,
@@ -336,7 +343,8 @@
     "gives": [
      "s03"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c04",
@@ -404,6 +412,7 @@
     "queue_as": "tap",
     "glows": false,
     "in_sight": false,
+    "may_queue": true,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -411,7 +420,8 @@
     "gives": [
      "s04"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c05",
@@ -479,6 +489,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -486,7 +497,8 @@
     "gives": [
      "s05"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c06",
@@ -554,6 +566,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -561,7 +574,8 @@
     "gives": [
      "s06"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c07",
@@ -629,6 +643,7 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
@@ -636,7 +651,8 @@
     "gives": [
      "s07"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c08",
@@ -704,12 +720,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c09",
@@ -777,12 +795,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c10",
@@ -850,12 +870,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c11",
@@ -923,12 +945,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c12",
@@ -996,12 +1020,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c13",
@@ -1069,12 +1095,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c14",
@@ -1142,12 +1170,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c15",
@@ -1215,12 +1245,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c16",
@@ -1288,12 +1320,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c17",
@@ -1361,12 +1395,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c18",
@@ -1434,12 +1470,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c19",
@@ -1507,12 +1545,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c20",
@@ -1580,12 +1620,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c21",
@@ -1653,12 +1695,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c22",
@@ -1726,12 +1770,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c23",
@@ -1799,12 +1845,14 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [
@@ -2170,6 +2218,7 @@
        },
        "name": "red paint"
       },
+      "and_when": null,
       "mix": "m2"
      },
      {
@@ -2179,6 +2228,7 @@
        "season_id": "wet",
        "name": "The long wet"
       },
+      "and_when": null,
       "mix": "m1"
      },
      {
@@ -2186,6 +2236,7 @@
       "when": {
        "kind": "otherwise"
       },
+      "and_when": null,
       "mix": "m1"
      },
      {
@@ -2204,6 +2255,7 @@
        },
        "name": "red paint"
       },
+      "and_when": null,
       "card": "c01",
       "name": "Repaint the north shed (2)"
      }
@@ -2211,6 +2263,7 @@
     "passed": [],
     "rule_on": 0,
     "holding": [],
+    "and_waits": [],
     "full": [
      {
       "store": "s04",
@@ -2233,6 +2286,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    },
@@ -2247,6 +2301,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    },
@@ -2261,6 +2316,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    }
@@ -2469,14 +2525,25 @@
     "kind": "tap",
     "card": "c01",
     "name": "Repaint the north shed (2)",
-    "until_stages": 2
+    "until_stages": 2,
+    "lacks": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "one": null,
+      "need_units": 21600000,
+      "have_units": 86400000,
+      "laid_units": 0
+     }
+    ]
    },
    {
     "kind": "run",
     "card": "c02",
     "name": "Repaint the long fence behind the bakery (3)",
     "done_work": 3600,
-    "work": 7200
+    "work": 7200,
+    "lacks": []
    },
    {
     "kind": "mix",
@@ -2491,6 +2558,7 @@
    }
   ],
   "queued_on": 1,
+  "queued_can": true,
   "orders": [],
   "party_order": [],
   "bill": null,
@@ -3731,8 +3799,20 @@
     "text": "rule {n}"
    },
    {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
+   },
+   {
     "word": "rule_behind",
     "text": "rule {n} first"
+   },
+   {
+    "word": "rule_after",
+    "text": "after {job}"
+   },
+   {
+    "word": "rule_not",
+    "text": "not {what}"
    },
    {
     "word": "rule_now",
@@ -3781,6 +3861,14 @@
    {
     "word": "heading/rule_until",
     "text": "Until"
+   },
+   {
+    "word": "heading/rule_and",
+    "text": "And"
+   },
+   {
+    "word": "rule_and_none",
+    "text": "Nothing else"
    },
    {
     "word": "new_rule",

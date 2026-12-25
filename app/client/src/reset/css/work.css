@@ -102,6 +102,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 @keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .card-tap .card-fill { animation: none; } }
 .card-tap .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
+.card-tap .card-fill.whole { width: 100%; animation: none; background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }   /* a line with no bar, being done */
+.card-tap .card-fill.whole::after { content: none; }
 /* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end
    of the third with a mark. A block of its own would stop the clamp. */
 .strip { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; margin: .9rem 1rem .5rem; }

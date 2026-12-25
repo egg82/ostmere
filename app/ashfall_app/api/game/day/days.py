@@ -1,11 +1,13 @@
 """Mixes, rules, claims and the lists the player puts in order."""
 from typing import Annotated, Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, model_validator
 
-from ...economy.state import Me, Pick
-from ...game.actions import OrderList
-from .base import At, Counted, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
+from ....economy.state import Me, Pick
+from ....game.actions import OrderList
+from ..base import Counted, Id, Rate, Share, Thing, Units, Wire, Words
+from .waits import (AmountMark as AmountMark, AndWhen as AndWhen, Mark as Mark, NeedIs as NeedIs, OnStore as OnStore, Otherwise as Otherwise,
+                    SeasonIs as SeasonIs, ShareMark as ShareMark, When as When)
 
 
 class CardPart(Wire):
@@ -37,62 +39,13 @@ class Mix(Wire):
     """A card in it that is gone: the mix is greyed and names it."""
 
 
-class AmountMark(Wire):
-    kind: Literal["units"]
-    units: Units
-
-
-class ShareMark(Wire):
-    kind: Literal["share"]
-    share: Share
-
-
-type Mark = Annotated[AmountMark | ShareMark, Field(discriminator="kind")]
-
-
-class OnStore(Wire):
-    """Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`; never nearer than one thing past `comes_on`."""
-
-    kind: Literal["store"]
-    store: Id
-    over: bool
-    comes_on: Mark
-    lets_go: Mark
-    name: Words | None = None
-    """The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
-
-
-class SeasonIs(Wire):
-    kind: Literal["season"]
-    season_id: Id
-    name: Words | None = None
-    """The season's, as a store's is: shown with the rule and never sent. Null when shown: the game has no word for it."""
-
-
-class NeedIs(Wire):
-    """Holds while the need does, from its own level to its own end."""
-
-    kind: Literal["need"]
-    need: Id
-    """As in RuleNeed and Felt."""
-    name: Words | None = None
-    """The need's, as a season's is: shown with the rule and never sent."""
-
-
-class Otherwise(Wire):
-    """Always holds."""
-
-    kind: Literal["otherwise"]
-
-
-type When = Annotated[OnStore | SeasonIs | NeedIs | Otherwise, Field(discriminator="kind")]
-
-
 class MixRule(Wire):
     """While `when` holds, `mix` runs. The first rule that holds and whose mix can run wins."""
 
     kind: Literal["mix"]
     when: When
+    and_when: AndWhen | None = None
+    """The rule holds while this does too, by its own two marks. Not the store, need or season of `when` again, and none beside otherwise."""
     mix: Id
 
 
@@ -101,17 +54,18 @@ class TapRule(Wire):
 
     kind: Literal["tap"]
     when: When
-    """A store's two marks, or a need that the card meets. No other kind is taken."""
+    """A store's two marks, a need, or beside one of those a season. No other kind is taken."""
+    and_when: AndWhen | None = None
+    """As a MixRule's. Of two things one is a store or a need."""
     card: Id
     name: Words | None = None
     """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
-    @field_validator("when")
-    @classmethod
-    def _a_level_or_a_need(cls, when: When) -> When:
-        if not isinstance(when, OnStore | NeedIs):
+    @model_validator(mode="after")
+    def _a_level_or_a_need(self) -> "TapRule":
+        if isinstance(self.when, Otherwise) or not isinstance(self.when, OnStore | NeedIs) and not isinstance(self.and_when, OnStore | NeedIs):
             raise ValueError("a rule that taps holds by a store's level or a need")
-        return when
+        return self
 
 
 type Rule = Annotated[MixRule | TapRule, Field(discriminator="kind")]
@@ -171,61 +125,6 @@ class MixEntry(Wire):
 type Queued = Annotated[TapEntry | RunEntry | MixEntry, Field(discriminator="kind")]
 
 
-class StoreReached(Wire):
-    kind: Literal["store"]
-    store: Id
-    name: Words
-    level_units: Units
-
-
-class ShareReached(Wire):
-    kind: Literal["share"]
-    store: Id
-    name: Words
-    share: Share
-
-
-class SkillReached(Wire):
-    kind: Literal["skill"]
-    skill: Id
-    name: Words
-    level: int
-
-
-class TapRow(Wire):
-    kind: Literal["tap"]
-    card: Id
-    name: Words
-    until_stages: int
-    """Stages of the card done in all."""
-
-
-class RunRow(Wire):
-    kind: Literal["run"]
-    card: Id
-    name: Words
-    done_work: HandSeconds
-    work: HandSeconds
-    """The whole of the run."""
-
-
-class MixRow(Wire):
-    kind: Literal["mix"]
-    mix: Id
-    name: Words
-    until: Annotated[StoreReached | ShareReached | SkillReached, Field(discriminator="kind")]
-
-
-class MixGoal(Wire):
-    """What a mix in the queue could be ended by."""
-
-    until: Annotated[StoreReached | ShareReached | SkillReached, Field(discriminator="kind")]
-    lands_at: At
-
-
-type QueueRow = Annotated[TapRow | RunRow | MixRow, Field(discriminator="kind")]
-
-
 class Waste(Counted):
     """A card in the running mix whose store is full."""
 
@@ -252,6 +151,8 @@ class Day(Wire):
     """The position in `rules`, from 0, of the one that sets what runs now. Null: none does."""
     holding: list[int]
     """The positions in `rules`, from 0, of those that hold now, whatever they run."""
+    and_waits: list[int]
+    """The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`."""
     full: list[Waste]
     doing: Words | None
     """Not null while the pot is dry and they are getting food: said in place of what they usually do."""

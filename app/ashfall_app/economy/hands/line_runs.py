@@ -16,8 +16,9 @@ from ..limits.rooms import has_room, room_turns
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
-from ..state import Day, Economy, OnStore, Queued, QueuedRun, TapRule
+from ..state import Day, Economy, Queued, QueuedRun, TapRule
 from ..stores import Town, amount_in, line_use
+from .days import stores_on
 
 HOUR = 3600
 type Each = Mapping[PersonId, Mapping[CardId, Fraction]]
@@ -44,6 +45,10 @@ def bar_now(economy: Economy) -> QueuedRun | None:
     """The run the hands are on that no entry of the queue counts."""
     day = economy.days.get(PLAYER)
     return QueuedRun(day.tap, day.bars[day.tap]) if day and day.tap is not None and day.tap in day.bars else None
+
+
+def has_hands(economy: Economy, card: CardId) -> bool:
+    return economy.days.get(PLAYER, Day(None)).tap == card
 
 
 def _run_now(economy: Economy) -> QueuedRun | None:
@@ -140,7 +145,7 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What each store crosses as an entry can begin, or the line of a rule that is on or goes by no store, as measures.Turn. The line that
     has the hands has begun: what its rest takes falls with the store, so its mark would be crossed each second."""
     day = town.economy.days.get(PLAYER, Day(None))
-    ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and (n in day.on or not isinstance(rule.when, OnStore))]
+    ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and stores_on(day, n)]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
     waiting = [card for card in dict.fromkeys(lines) if card != day.tap]

@@ -8,7 +8,7 @@ const CONTROLS = "button, a[href], input, select, textarea, summary, [role=butto
 /** What sticks to the bottom: covering any of one is worse than covering a control. */
 const FEET = ".tab-bar, .th-foot, .party-foot, .foot-bar, .mt-under";
 const FOOT_WEIGHT = 1000;
-/** The store's line and the strip's newest words are never covered: any control gives way first. Finite, as nought times
+/** The store's line, the strip's newest words are never covered, nor a note at its foot: any control gives way first. Finite, as nought times
  * Infinity is no number. */
 const WORDS_WEIGHT = 1e9;
 const PICTURE = ".scene-screen > .picture:not([hidden]), .end-screen > .picture:not([hidden])";
@@ -65,8 +65,10 @@ export function captions(): Captions {
     node.style.right = picture ? `${document.documentElement.clientWidth - picture.right}px` : "";
     node.style.maxHeight = picture ? `${picture.height}px` : "";
     const box = node.getBoundingClientRect();
+    // a note at the strip's foot counts as reaching the window's foot, so that a caption goes above it
+    const noted = boxes(all(".note.at-foot:not([hidden])"), 0, WORDS_WEIGHT).map((n) => ({ ...n, bottom: document.documentElement.clientHeight }));
     node.style.top = `${picture ? Math.max(picture.top, picture.bottom - box.height - STEP)
-      : gapFor(box.height, box, document.documentElement.clientHeight, [...boxes(all(CONTROLS), RING, 1), ...boxes(all(FEET), 0, FOOT_WEIGHT),
+      : gapFor(box.height, box, document.documentElement.clientHeight, [...noted, ...boxes(all(CONTROLS), RING, 1), ...boxes(all(FEET), 0, FOOT_WEIGHT),
         ...boxes([...all(".low-line"), ...all(".strip > .lines").flatMap((l) => l.lastElementChild ?? [])], 0, WORDS_WEIGHT)])}px`;
   };
   // the screen under it lays itself out, scrolls and changes while the caption is up

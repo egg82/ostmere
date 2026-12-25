@@ -29,7 +29,7 @@ from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
 from .stages import between, price
-from .state import CardState, Economy, Trip
+from .state import CardState, Economy, Queued, Trip
 
 OPENS_WITH = Fraction(36)
 """What a store holds before a rate says otherwise (content/reset/sheets/format.md, "Rates")."""
@@ -69,6 +69,7 @@ class Town:
     lesser_heat: Callable[["Town"], bool]
     order: Callable[["Town"], tuple[Card, ...]]
     billed: Callable[["Town"], Mapping[StoreId, Fraction]]
+    cant_start: Callable[["Town", Queued], bool]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:
@@ -91,11 +92,6 @@ class Town:
     def stopped(self) -> frozenset[str]:
         """Rates and cards that an unpaid line of the season's bill keeps from counting."""
         return stopped(self.economy.unpaid, self.plan.catalogue)
-
-
-def lesser_heat_now(town: Town) -> bool:
-    """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
-    return False
 
 
 def shut(town: Town, card: Card) -> bool:

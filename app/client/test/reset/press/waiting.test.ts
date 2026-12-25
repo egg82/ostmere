@@ -21,8 +21,8 @@ const pressable = (node: FakeEl): string[] => node.querySelectorAll("button")
   .filter((b) => !b.hidden && !b.closest(".card-sheet, dialog") && !b.classList.contains("card-more") && b.getAttribute("aria-disabled") !== "true")
   .map((b) => b.textContent!);
 
-const none = { reason: null, unmet: ["Stairs 2 · have 0"], halves: [], short: [], waits_for: [] };
-const waits = { blocked: none, at_place: null, unmet_need: null, settings: [], most: 0, one_tap: null, opens_at: 100_000 } satisfies Partial<Card>;
+const none = { reason: null, unmet: ["Stairs 2 · have 0"], halves: [], short: [], waits_for: [], unfelt: null };
+const waits = { blocked: none, at_place: null, unmet_need: null, settings: [], most: 0, one_tap: null, may_queue: true, opens_at: 100_000 } satisfies Partial<Card>;
 for (const [how, change] of [["a tap's", { queue_as: "tap" as const }], ["the mix's", { queue_as: "run" as const, done_work: 5 }]] as const) {
   const node = await row({ ...waits, ...change });
   assert.deepEqual(has(node), ["unready"], `${how} job that waits is flat`);

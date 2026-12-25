@@ -1,5 +1,6 @@
 /* The rules page (SC75): a rule at rest is a row, and opened, its controls in its place. */
 .rules-page { max-width: 46rem; margin: 0 auto; }
+@media (min-width: 1024px) { .rules-page { padding-top: .25rem; } }   /* clear of "Something new" and its ring, as on Tasks */
 .rules-page > .own-pick, .rules-page > span { display: flex; padding: .5rem 1rem; }
 .rules-page .head-pick { width: 100%; }
 .rule-list { list-style: none; margin: 0; padding: 0; }
@@ -33,6 +34,11 @@
 .rule-close { display: grid; place-items: center; width: 2.75rem; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .rule-close > .rule-chev { margin-top: .25em; transform: rotate(225deg); }
 .rule-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .4rem min(1rem, 16px) .7rem min(2.5rem, 40px); }
+.rule-also { margin-top: .25rem; }
+.rule-second { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rule-second > .rule-lab { flex: 0 0 auto; }
+.rule-second > .rule-choose { flex: 1 1 8rem; }
+.rule-second[hidden] { display: none; }
 .rule-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .rule-bar > :is(.choice, .quiet-button, .main-button) { min-height: 44px; font-size: var(--t-body); }
 .rule-held { margin-left: auto; font-size: var(--t-meta); color: var(--ink); }
@@ -53,11 +59,14 @@
 .rule-bar .queue-tools > :is(.queue-up, .queue-down) { width: 44px; padding: 0; }
 .rule-bar .queue-tools > :is(.queue-up, .queue-down)::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border: solid currentcolor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
 .rule-bar .queue-tools > .queue-down::before { transform: translateY(-2px) rotate(225deg); }
+.rule-next .tq-line { padding-inline: 1rem; }
+.rule-next .tq-first { white-space: normal; font-size: var(--t-meta); color: var(--ink); }
 .rule-new { padding: .6rem 1rem; }
 .rule-new > .quiet-button { min-height: 44px; font-size: var(--t-body); }
 .rule-new > [hidden] { display: none; }
 .rule-full { margin: 0; color: var(--ink-dim); }
 .rule-sheet .group-title { padding: .6rem 0 .3rem; }
+.rule-sheet .group-title:empty { display: none; }
 .rule-sheet .mix-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 40%)), 1fr)); gap: 4px; padding: 0; }
 .rule-sheet .mix-tile { background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
 .rule-sheet .mix-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ember-hot); }

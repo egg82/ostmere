@@ -12,7 +12,7 @@ import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
 import { PARTS, type Part } from "./parts";
-import { countOf, footOf, givesOf, mixHue, needsOf, ring, statesOf } from "./tile";
+import { countOf, footOf, givesOf, madeBy, mixHue, needsOf, ring, statesOf } from "./tile";
 
 export class CardRow {
   readonly node = el("li", "work-card");
@@ -96,6 +96,8 @@ export class CardRow {
       setText(line, card.upside ?? "");
       line.hidden = card.upside === null;
     }
+    // on the row what it gives says what it is good for
+    this.upside.hidden ||= madeBy(view, card).length > 0;
     const tally = card.times ? ctx.word("times_done", { n: String(card.times) }) : "";
     setText(this.tally, tally);   // a row has no line for it
     this.tally.hidden = tally === "";

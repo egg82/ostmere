@@ -11,7 +11,8 @@ from ..cards import all_day
 from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
 from .mixes import runs, shares_of
-from .people import fit, in_town
+from .pace import fit
+from .people import in_town
 
 LEAST_IDLE = Fraction(1, 100)
 """Less than this of the day isn't said to be idle."""

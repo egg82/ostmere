@@ -7,7 +7,7 @@ import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
 import { named } from "./hands";
-import { byRule, mixList, whole } from "./list/list";
+import { mixList, ruled, sayRuled, whole } from "./list/list";
 import { daySays, type DaySays } from "./says";
 import { refOf, WHOLE } from "./shares";
 
@@ -84,8 +84,11 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       mix.hidden = edit.hidden = says.mix === null;
       setText(offer, ctx.word("new_mix"));
       setText(draft, says.draft);
-      const rule = day.job !== null ? byRule(ctx, day)[0] : undefined;   // a rule runs a job: it stands where the mix does
-      named(ctx, mix, mixName, rule ?? runs?.name ?? "");
+      const by = ruled(ctx, view, day);
+      if (by) {
+        sayRuled(mixName, by);
+        mix.setAttribute("aria-label", `${ctx.word("heading/which_mix")}: ${by.name}${by.rule}`);
+      } else named(ctx, mix, mixName, runs?.name ?? "");
       setText(edit, ctx.word("edit"));
       edit.setAttribute("aria-label", `${ctx.word("edit")}: ${runs?.name ?? ""}`);
       node.classList.toggle("waits", says.waits);
@@ -93,7 +96,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       drawParts(says.mix === null
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, empty: false }))
         : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, empty: says.mix!.parts[i]?.empty ?? false })));
-      drawState(says, inHand(view)?.name ?? "");
+      drawState(says, by ? "" : inHand(view)?.name ?? "");
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();
     },

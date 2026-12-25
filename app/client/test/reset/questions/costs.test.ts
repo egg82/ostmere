@@ -43,7 +43,7 @@ p = await up([hours, { ...hours, cost: [wood] }]);
 assert.deepEqual([over(p), under(p)], [["2 hours of work"], [[], ["wood 11 → 8"]]]);
 
 // a store that is short says so in its row alone, wherever that stands
-const lacks = { reason: null, unmet: [], halves: [], waits_for: [], short: [{ store: "rope", name: "rope", one: null, units: 3 * ITEM }] };
+const lacks = { reason: null, unmet: [], halves: [], waits_for: [], unfelt: null, short: [{ store: "rope", name: "rope", one: null, units: 3 * ITEM }] };
 p = await up([{ cost: [rope], blocked: lacks }, { cost: [rope, wood], blocked: lacks }]);
 assert.deepEqual([over(p), under(p)], [["rope 2 / 5"], [[], ["wood 11 → 8"]]]);
 assert.equal(p.root.querySelectorAll(".cost.shared .price.short").length, 1);

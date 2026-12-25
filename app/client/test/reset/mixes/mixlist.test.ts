@@ -31,25 +31,25 @@ assert.deepEqual(rows(p)[1]!.querySelector(".tq-jobs")!.children.map((n) => n.te
 
 // a rule runs another: it goes first with the edge, the tick stays on the player's, which says "otherwise"
 p = await up("n");
-assert.deepEqual(said(p), [["Night", true, "false", "on now, rule 2"], ["Main", false, "true", "Otherwise"]]);
-await press(rows(p)[1]!.querySelector(".tq-side")!);
-assert.deepEqual(p.root.querySelectorAll(".mix-head .tq-row").map((r) => [r.querySelector(".tq-name")!.textContent, r.querySelector(".tq-note")!.textContent]), [["Night", "on now, rule 2"], ["Main", "Otherwise"]], "the editor's list says so too");
+assert.deepEqual(said(p), [["Night · rule 2", true, null, "on now"], ["Night", true, "false", "on now, rule 2"], ["Main", false, "true", "Otherwise"]]);
+await press(rows(p)[2]!.querySelector(".tq-side")!);
+assert.deepEqual(p.root.querySelectorAll(".mix-head .tq-row").map((r) => [r.querySelector(".tq-name")!.textContent, r.querySelector(".tq-note")!.textContent]), [["Night · rule 2", "on now"], ["Night", "on now, rule 2"], ["Main", "Otherwise"]], "the editor's list says so too");
 p = await up("n");
-assert.deepEqual(rows(p).map((r) => r.querySelector(".tq-pick")!.children[0]!.textContent), ["", "\u2713"]);
+assert.deepEqual(rows(p).map((r) => r.querySelector(".tq-pick")!.children[0]!.textContent), ["", "", "\u2713"]);
 
 // a press puts the mix to work and shuts; the one already chosen asks nothing
 await press(handle(p));
 assert.equal(handle(p).getAttribute("aria-expanded"), "true");
-await press(rows(p)[1]!.querySelector(".tq-pick")!);
+await press(rows(p)[2]!.querySelector(".tq-pick")!);
 assert.equal(handle(p).getAttribute("aria-expanded"), "false");
 assert.deepEqual(asked, []);
 await press(handle(p));
-await press(rows(p)[0]!.querySelector(".tq-pick")!);
+await press(rows(p)[1]!.querySelector(".tq-pick")!);
 assert.deepEqual(asked.map((a) => (a as { action: unknown }).action), [{ kind: "run_mix", owner: day.owner, mix: "n" }]);
 
 // Edit opens that mix, and New mix an empty one
 await press(handle(p));
-await press(rows(p)[1]!.querySelector(".tq-side")!);
+await press(rows(p)[2]!.querySelector(".tq-side")!);
 assert.equal(p.root.querySelectorAll(".mix-page li.mt[data-part]").length, main.parts.length);
 p = await up("m");
 await press(handle(p));

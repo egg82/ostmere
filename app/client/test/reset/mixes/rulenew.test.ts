@@ -4,8 +4,8 @@ import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { wait, type Page } from "../page";
 import { all, mark, nudge, offered, onScreen, onStore, open, pick, picked, press, reads, rows, rulesPage, sent, share, units, withCaps, withRules, type Rule } from "./rules";
 
-const WET: Rule = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
-const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const WET: Rule = { kind: "mix", and_when: null, when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
+const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const bareWet = { ...WET, when: { ...WET.when, name: null } };
 
 /** Taps "New rule" and gives the rule that is being made. */
@@ -33,7 +33,7 @@ assert.deepEqual(both(row), [["200", "100%", "share"], ["100", "50%", "share"]])
 press(row.querySelector(".rule-under")!);
 assert.deepEqual(both(row), [["1", "1%", "units"], ["200", "100%", "share"]]);
 assert.deepEqual([".rule-add", ".rule-back", ".rule-out", ".queue-up", ".rule-close"].map((c) => onScreen(row.querySelector(c)!)), [true, true, false, false, false]);
-assert.deepEqual(await add(p, row), all([bareWet, { kind: "mix", when: onStore(first!, false, units(1), share(100)), mix: view.mixes[0]!.mix }, OTHER]));
+assert.deepEqual(await add(p, row), all([bareWet, { kind: "mix", and_when: null, when: onStore(first!, false, units(1), share(100)), mix: view.mixes[0]!.mix }, OTHER]));
 assert.ok(rows(p).every((r) => !r.classList.contains("open")), "it is a row like the others");
 assert.equal(fakeDocument.activeElement, rows(p)[1]!.querySelector(".rule-tap"), "with the keyboard on it");
 
@@ -44,7 +44,7 @@ pick(row, "when", `store ${second}`);
 press(row.querySelector(".rule-over")!);
 pick(row, "use", "tap c01");
 const added = await add(p, row) as { rules: unknown[] }[];
-assert.deepEqual(added[0]!.rules[2], { kind: "tap", when: onStore(second!, true, share(100), share(50)), card: "c01", name: null });
+assert.deepEqual(added[0]!.rules[2], { kind: "tap", and_when: null, when: onStore(second!, true, share(100), share(50)), card: "c01", name: null });
 
 // Back puts it away, with nothing sent, and the next one starts afresh
 row = onFirst(p, first!);
@@ -58,7 +58,7 @@ assert.deepEqual(reads(onFirst(p, first!), "at"), ["1", "1%", "units"]);
 const none = await rulesPage(withRules([]));
 row = onFirst(none, first!);
 nudge(row, "at", "more");
-assert.deepEqual(await add(none, row), all([{ kind: "mix", when: onStore(first!, false, units(2), share(100)), mix: view.mixes[0]!.mix }]));
+assert.deepEqual(await add(none, row), all([{ kind: "mix", and_when: null, when: onStore(first!, false, units(2), share(100)), mix: view.mixes[0]!.mix }]));
 
 // a store with no limit has numbers alone, and starts at under 1 until 2
 const loose = await rulesPage((v) => withCaps({ [first!]: null })(withRules([])(v)));

@@ -11,7 +11,6 @@ from ...story import questions
 from ...story.questions import Choice, Shown
 from ..actions import Refusal
 from ..answers import refused
-from ..calendar import DAY
 from ..views.book import Decided
 from ..views.choices import AnswerView, QuestionView
 from .desk import Desk
@@ -56,7 +55,7 @@ def _question(d: Desk, shown: Shown) -> QuestionView:
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
         question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told) if q.told else None, change=on is None,
-        asks=tuple(p for p in q.who if p in d.met), place=q.place, about=None, asked_at=max(0, d.save.calendar.first_dawn + (first - 1) * DAY),
+        asks=tuple(p for p in q.who if p in d.met), place=q.place, about=None, asked_days=d.save.calendar.days - first,
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=(),
         row_line=_row(d, q) if on is None else None, in_full=_whole(d, q) if on is None else ())

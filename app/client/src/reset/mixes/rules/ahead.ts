@@ -83,5 +83,5 @@ export function marksOn(day: Wire["Day"], theirs: Wire["Day"], now: readonly num
   const at = (n: number): number => now.indexOf(was[n]!);
   const all = (places: readonly number[]): number[] => places.map(at).filter((n) => n >= 0);
   const on = theirs.rule_on === null ? -1 : at(theirs.rule_on);
-  return { ...day, rule_on: on < 0 ? null : on, passed: all(theirs.passed), holding: all(theirs.holding) };
+  return { ...day, rule_on: on < 0 ? null : on, passed: all(theirs.passed), holding: all(theirs.holding), and_waits: all(theirs.and_waits) };
 }

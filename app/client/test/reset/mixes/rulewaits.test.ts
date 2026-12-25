@@ -4,7 +4,7 @@ import type { FakeEl } from "../../fake-dom";
 import { wait, choose, type Page } from "../page";
 import { all, mark, offered, onScreen, open, pick, picked, press, rows, rulesPage, sent, withCaps, withRules, type Rule, type View } from "./rules";
 
-const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const NEEDS: View["rule_needs"] = [
   { need: "n01", name: "damp", met_by: [{ id: "c02", name: "Repaint the long fence" }, { id: "c03", name: "Repaint the boat" }] },
   { need: "n02", name: "cold", met_by: [{ id: "c04", name: "Repaint the green door" }] },
@@ -40,13 +40,13 @@ assert.deepEqual(offered(row, "use").sort(), [...mixes, "new", ...taps].sort());
 pick(row, "use", "tap c01");
 pick(row, "when", "need n01");
 pick(row, "use", mixes[0]!);
-assert.deepEqual(await add(p, row), all([{ kind: "mix", when: waits("n01"), mix: view.mixes[0]!.mix }, OTHER]));
+assert.deepEqual(await add(p, row), all([{ kind: "mix", and_when: null, when: waits("n01"), mix: view.mixes[0]!.mix }, OTHER]));
 
 row = make(p);
 pick(row, "when", "need n02");
 pick(row, "use", "tap c04");
 const second = await add(p, row) as { rules: unknown[] }[];
-assert.deepEqual(second[0]!.rules[1], { kind: "tap", when: waits("n02"), card: "c04", name: null });
+assert.deepEqual(second[0]!.rules[1], { kind: "tap", and_when: null, when: waits("n02"), card: "c04", name: null });
 
 // a need that goes while a rule on it is being made is to be picked again
 row = make(p);
@@ -74,16 +74,16 @@ assert.deepEqual([offered(row, "use"), picked(row, "use")], [[...mixes, "new"], 
 assert.equal(row.querySelector(".rule-add")!.getAttribute("aria-disabled"), "true");
 assert.deepEqual(await add(theirs, row), []);
 pick(row, "use", mixes[0]!);
-assert.deepEqual(await add(theirs, row), all([{ kind: "mix", when: waits("n01"), mix: view.mixes[0]!.mix }], "w01"));
+assert.deepEqual(await add(theirs, row), all([{ kind: "mix", and_when: null, when: waits("n01"), mix: view.mixes[0]!.mix }], "w01"));
 
 // a rule on a need moves like any other
-const tap: Rule = { kind: "tap", when: { kind: "need", need: "n01", name: "damp" }, card: "c02", name: "Repaint the long fence" };
+const tap: Rule = { kind: "tap", and_when: null, when: { kind: "need", need: "n01", name: "damp" }, card: "c02", name: "Repaint the long fence" };
 const listed = await rulesPage(needy(NEEDS, [OTHER, tap]));
 open(rows(listed)[1]!);
 assert.deepEqual(await sent(listed, () => { press(rows(listed)[1]!.querySelector(".queue-up")!); }), all([{ ...tap, when: waits("n01"), name: null }, OTHER]));
 
 // a rule in the list keeps the job it runs when what it waits on changes; only one that was there to meet another need gives way
-const stored: Rule = { kind: "tap", when: { kind: "store", store: stores[0]!.slice(6), over: false, comes_on: { kind: "units", units: 3_600_000 }, lets_go: { kind: "share", share: 10_000 }, name: null }, card: "c01", name: "Paint" };
+const stored: Rule = { kind: "tap", and_when: null, when: { kind: "store", store: stores[0]!.slice(6), over: false, comes_on: { kind: "units", units: 3_600_000 }, lets_go: { kind: "share", share: 10_000 }, name: null }, card: "c01", name: "Paint" };
 const keeps = await rulesPage(needy(NEEDS, [stored, OTHER]));
 open(rows(keeps)[0]!);
 pick(rows(keeps)[0]!, "when", "need n01");

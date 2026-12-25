@@ -19,7 +19,7 @@ export function questionScreen(ctx: ScreenContext): Screen {
 /** All that the text and the answers say and lead to, but for who asks, whether it is new, and what an answer costs and lacks. */
 function shapeOf(q: Asked, view: View): string {
   return JSON.stringify([ledTo(view, isChange(q) ? [] : q.links),
-    { ...q, asks: null, asked_at: null, new: null, answers: q.answers.map((a) => ({ ...a, cost: null, blocked: null })) }]);
+    { ...q, asks: null, asked_days: null, new: null, answers: q.answers.map((a) => ({ ...a, cost: null, blocked: null })) }]);
 }
 
 function askersOf(q: Asked, view: View): string {
@@ -110,7 +110,7 @@ class QuestionScreen implements Screen {
   private askers(q: Wire["Question"], view: View): void {
     const who = askersOf(q, view), line = this.text.querySelector<HTMLElement>(".asks")!;
     if (who !== this.who) line.replaceWith(whoAsks(this.ctx, q, view, true));
-    else setText(line.querySelector(".since-when")!, since(q.asked_at, view.at));
+    else setText(line.querySelector(".since-when")!, since(q.asked_days));
     this.who = who;
   }
 
