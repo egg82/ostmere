@@ -1,9 +1,9 @@
 // What can be tapped stays the same node, with the focus it had, when the page is drawn again: with the same view, and with one
 // whose clock has moved (SC22).
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { fakeDocument, type FakeEl } from "../fake-dom";
-import { openSheetOf, page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { fakeDocument, type FakeEl } from "../../fake-dom";
+import { openSheetOf, page, payload, wait, type Page } from "../page";
 
 type Shown = Wire["Shown"];
 type View = Wire["View"];
