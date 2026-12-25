@@ -63,7 +63,8 @@
 .bf-said .chron-text { margin: 0 0 .5rem; }
 .book-gone { margin-top: 1rem; padding-left: .75rem; border-left: 3px dashed var(--ink-dim); font-style: italic; color: var(--ink-dim); }
 .book-gone > p { margin: .35rem 0; }
-.book-leaf.hand { padding: .75rem 1rem 1rem; border-radius: 2px; background: var(--parchment); box-shadow: var(--drop); }
+.book-leaf.hand > .leaf-paper { box-sizing: border-box; min-height: 100%; padding: .75rem 1rem 1rem; }
+.book-leaf.hand { border-radius: 2px; background: var(--parchment); box-shadow: var(--drop); }
 .hand :is(.leaf-title, .book-gone) { color: var(--hand-ink); }
 .hand .book-line { font: 400 1.5rem/1.3 "Reenie Beanie", "Segoe Print", cursive; color: var(--hand-ink); }
 .hand .book-new { color: var(--hand-ink); }

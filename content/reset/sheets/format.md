@@ -19,7 +19,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from`, `heard` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
-| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene` |
+| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene`, `mark` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
@@ -141,6 +141,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 - `who` is a person, `telling` (the game's own voice, in second person and full sentences) or `journal` (the player).
 - A line with `tap` waits until the player taps the thing it's about. `"tap": {"name", "spot"}` gives the words on its button and the spot in the backdrop that is marked. The name never says what is found there. `play` doesn't wait: it shows the scene's lines in order.
 - `"struck": true` shows a line struck through, as words somebody wrote and crossed out. `play` prints it plain.
+- `"mark"`: `blood`, `soot`, `water` or `mud`, on a journal line, on the version it fits: its page may carry it (`app/ashfall_app/game/show/marks.py`, where the rates are). Never worked out from a card or a scene.
 - `from` is `path` (settled, copied exactly), `old:<key>` (from the old game, reworded) or `new`.
 - A `{blank}` is filled from the run. `fills` says with what: a state, `stage:<card>`, `input:<card>.<item>`,
   `cost:<offer>.<answer>.<item>`, or `{"from": "what is counted", "example": "six"}` for a number only the real game knows,

@@ -28,6 +28,7 @@ import "./css/talk.css";
 import "./css/sound.css";
 import "./css/pick.css";
 import "./css/book.css";
+import "../marks/marks.css";
 import "./css/foot.css";
 import "../reminders.css";
 import "./css/frame.css";

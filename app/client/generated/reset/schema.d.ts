@@ -369,6 +369,11 @@ export interface components {
              * @description The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.
              */
             day_number: number | null;
+            /**
+             * Stains
+             * @description The stains on a journal page, two at most; none on a page of another part.
+             */
+            stains: components["schemas"]["PageMark"][];
         };
         /**
          * BookPart
@@ -1477,6 +1482,12 @@ export interface components {
              */
             kind: "otherwise";
         };
+        /**
+         * PageMark
+         * @description A line's `mark`, or what a page with none may have: the charcoal's own.
+         * @enum {string}
+         */
+        PageMark: "blood" | "soot" | "water" | "mud" | "smudge" | "ink";
         /**
          * PagePart
          * @description A part of the page, by the id of the opening's `screen` record that says when it opens.

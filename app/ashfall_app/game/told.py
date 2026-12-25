@@ -5,6 +5,7 @@ from enum import Enum
 from ..design.ids import BeatId, OutcomeId, PersonId, StateId, StretchId
 from ..design.opening.needs import Tone
 from ..design.opening.opens import PagePart
+from ..design.parts.marks import PageMark
 from ..design.records import HomePart
 from ..engine.core.ids import CardId, LineKey, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
@@ -210,6 +211,8 @@ class PageView:
     """The pages of the days they spoke, oldest first."""
     day_number: int | None = None
     """The number of a chronicle day's page, as its heading says it."""
+    stains: tuple[PageMark, ...] = ()
+    """The stains on a journal page (design 84)."""
 
 
 @dataclass(frozen=True)

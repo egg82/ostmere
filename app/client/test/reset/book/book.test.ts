@@ -116,7 +116,7 @@ back(p);
 assert.equal(all(p, "img.book-sketch").length, 1);
 back(p);
 assert.equal(all(p, ".book-sketch").length, 0);
-assert.deepEqual(one(p, ".book-leaf").children.map((c) => c.className), ["leaf-head", "book-line"], "room kept for a sketch there isn't");
+assert.deepEqual(one(p, ".leaf-paper").children.map((c) => c.className), ["leaf-head", "book-line", "journal-marks"], "room kept for a sketch there isn't");
 
 // a part that hasn't opened isn't shown
 p = await book(undefined, (server) => { server.book = () => Promise.resolve({ ...words, chapters: words.chapters.filter((c) => c.part !== "waiting") }); });

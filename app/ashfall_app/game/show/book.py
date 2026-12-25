@@ -11,6 +11,7 @@ from ..views.notes import NoteSpoken
 from .before import kept_back
 from .desk import Desk
 from .leads import OnScreen
+from .marks import page_marks
 from .places.done import done
 from .people import people, said_page
 from .said import all_spoken, note_leads
@@ -37,7 +38,7 @@ def _pages(d: Desk) -> Iterator[PageView]:
         lines = all_spoken(d, (s for s in d.real.story.journal if s.dawn == dawn and not kept_back(d.real, s)))
         page = f"day_{dawn}_{len(lines)}"
         if lines:
-            yield PageView(page, _title(d, dawn + 2), page not in d.real.page.looked.read, lines, None, None, ())
+            yield PageView(page, _title(d, dawn + 2), page not in d.real.page.looked.read, lines, None, None, (), stains=page_marks(d, dawn))
 
 
 def _notes(d: Desk, on: OnScreen) -> Iterator[PageView]:
