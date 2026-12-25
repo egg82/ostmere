@@ -225,6 +225,8 @@
 {"id": "new_rule", "kind": "button", "text": "New rule", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_when", "kind": "heading", "text": "When", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_until", "kind": "heading", "text": "Until", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_and", "kind": "heading", "text": "And", "where": "rules, opened from the mix bar: the second thing a rule waits on; before it in lower case in a row at rest", "serves": "SC75", "from": "new"}
+{"id": "rule_and_none", "kind": "state", "text": "Nothing else", "where": "rules, opened from the mix bar: first in the list of the second thing a rule waits on", "serves": "SC75", "from": "new"}
 {"id": "rule_run", "kind": "heading", "text": "Use", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_under", "kind": "state", "text": "under {n} until {m}", "where": "rules, opened from the mix bar, under the store's name; each of {n} and {m} is a number or a percent with its sign", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.below_until"}
 {"id": "rule_over", "kind": "state", "text": "at or over {n} until {m}", "where": "rules, opened from the mix bar, under the store's name; each of {n} and {m} is a number or a percent with its sign", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_until_down"}
