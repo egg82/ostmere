@@ -75,7 +75,7 @@ def test_one_that_is_turned_away_takes_no_fuel(made: Catalogue, more: Mapping[Na
 
 
 def test_the_forecast_names_what_stands_before_the_fuel_and_that_it_turns_it_away(made: Catalogue) -> None:
-    said = ahead(town(holding(meals=900), made, facts_of(made, {**ROAD_TOWN, **FUEL, **LINE, **guard("escort")})))
+    said = ahead(town(aboard(holding(meals=900), 96), made, facts_of(made, {**ROAD_TOWN, **FUEL, **LINE, **guard("escort")})))
     assert said is not None and (said.standing, said.turned, said.fuel) == (("escort",), True, True) and not said.takes
 
 

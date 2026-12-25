@@ -10,7 +10,8 @@ from ..economy.steps import Forecast as Forecast
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, PartView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
+from .views.book import PartView
+from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
 from .views.notes import NoteView
 from .work import DayView, GuardView, Named, QueueView, ScreenView, SettingView

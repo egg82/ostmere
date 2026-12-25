@@ -12,7 +12,7 @@ from ...story.questions import Choice, Shown
 from ..actions import Refusal
 from ..answers import refused
 from ..calendar import DAY
-from ..told import Decided
+from ..views.book import Decided
 from ..views.choices import AnswerView, QuestionView
 from .desk import Desk
 

@@ -1137,6 +1137,14 @@
             ],
             "description": "The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.",
             "title": "Day Number"
+          },
+          "stains": {
+            "description": "The stains on a journal page, two at most; none on a page of another part.",
+            "items": {
+              "$ref": "#/components/schemas/PageMark"
+            },
+            "title": "Stains",
+            "type": "array"
           }
         },
         "required": [
@@ -1148,7 +1156,8 @@
           "gone",
           "decided",
           "day_ids",
-          "day_number"
+          "day_number",
+          "stains"
         ],
         "title": "BookPage",
         "type": "object"
@@ -4192,6 +4201,19 @@
         ],
         "title": "Otherwise",
         "type": "object"
+      },
+      "PageMark": {
+        "description": "A line's `mark`, or what a page with none may have: the charcoal's own.",
+        "enum": [
+          "blood",
+          "soot",
+          "water",
+          "mud",
+          "smudge",
+          "ink"
+        ],
+        "title": "PageMark",
+        "type": "string"
       },
       "PagePart": {
         "description": "A part of the page, by the id of the opening's `screen` record that says when it opens.",

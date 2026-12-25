@@ -6,7 +6,7 @@ from ...design.scenes.landing import falls_due, last_stage
 from ..cards import asks, goes_now, state_of
 from ..changes import gain
 from ..fires import comes_with
-from ..hands.line_runs import makes_of, needs_of, rest_of
+from ..hands.line_runs import makes_of, price_of, rest_of
 from ..stages import under_way
 from ..stores import Town
 from ...engine.core.ids import StoreId
@@ -17,7 +17,7 @@ def takes(town: Town, card: Card) -> Mapping[StoreId, int]:
     """In engine units. Of a bar that is begun, what is left to take. Nothing for a job under way, which paid as it started, and for a line
     whose record has no work for a bar."""
     if card.standing:
-        return {store: n for store, n in (needs_of(town, rest_of(town.economy, card.id)) or {}).items() if n}
+        return {store: n for store, n in price_of(town, card.id).items() if n}
     return {} if under_way(state_of(town.economy, card.id)) else asks(town, card, goes_now(town, card))
 
 
