@@ -63,7 +63,7 @@ def season(d: Desk) -> SeasonView | None:
         return None
     now = d.facts.value((Fact.STATE, "season"))
     left = None if d.held else season_left(d.save)
-    return SeasonView(d.words.own.get(f"season:{now}"), (), None, left)
+    return SeasonView(d.words.own.get(f"season:{now}"), (), None, left, str(now), None)
 
 
 def felt(d: Desk) -> tuple[FeltView, ...]:

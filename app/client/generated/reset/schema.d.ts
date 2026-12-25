@@ -1839,12 +1839,15 @@ export interface components {
         ScreenKind: "work" | "town" | "map" | "book" | "mixes" | "rules" | "stores" | "skills" | "party" | "roads" | "needs" | "bill" | "orders";
         /** Season */
         Season: {
+            season_id: components["schemas"]["Id"];
             /** @description Null: the sheets have no word for it. */
             name: components["schemas"]["Words"] | null;
             /** Effects */
             effects: components["schemas"]["Words"][];
             /** @description Null before the sign. */
             next: components["schemas"]["Words"] | null;
+            /** @description With `next`. */
+            next_id: components["schemas"]["Id"] | null;
             /**
              * Days Left
              * @description At most. Null: nothing is counting, and the card says so.
