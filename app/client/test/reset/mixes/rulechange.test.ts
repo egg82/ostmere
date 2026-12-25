@@ -1,5 +1,6 @@
 // The day's rules changed in place (SC75): opened one at a time, moved, taken out and their marks set, each by one action with the whole list
 // and no name. A store holds 200. The first rule is from an old save and has amounts.
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, wait, type Page } from "../page";
@@ -32,6 +33,22 @@ assert.deepEqual([openRows(p), fakeDocument.activeElement], [[], part(p, 1, ".ru
 open(rows(p)[1]!);
 press(part(p, 1, ".rule-close"));
 assert.deepEqual(openRows(p), []);
+
+// Escape in a sheet is the sheet's: the rule behind it stays open, and the platform still gets the key that shuts the dialog
+open(rows(p)[1]!);
+for (const which of [".rule-when", ".rule-use"]) {
+  press(part(p, 1, which));
+  const gone = Object.assign(new FakeEvent("keydown"), { key: "Escape" });
+  part(p, 1, which).parentNode!.querySelector(".mix-tile")!.dispatchEvent(gone);
+  assert.deepEqual([openRows(p), gone.defaultPrevented], [[1], false], which);
+  part(p, 1, which).parentNode!.querySelector("dialog")!.close();
+}
+press(part(p, 1, ".rule-close"));
+
+// up and down say which way they go
+const styled = readFileSync("src/reset/css/rules.css", "utf8");
+assert.match(styled, /:is\(\.queue-up, \.queue-down\)::before \{ content: ""/);
+assert.match(styled, /\.queue-down::before \{[^}]*rotate\(225deg\)/);
 
 // moved and deleted, the whole list each time. The one that moved stays open, with the keyboard on the button that moved it
 open(rows(p)[0]!);
