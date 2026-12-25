@@ -22,7 +22,7 @@ from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
-from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, Otherwise, QueuedTap, StoreLevel, StoreShares, TapRule
+from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, Otherwise, QueuedTap, StoreLevel, StoreShares, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -513,6 +513,14 @@ def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends(
         rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (*(at_most(s, 5, 9) for s in stores), was))
         now = over(with_rules(*rules, mixes=(all_of,))).economy
         assert [r.when for r in now.days[PLAYER].rules] == [*(at_most(s, 5, 9) for s in ("meat", "smoked_strips", "roots")), share]
+
+
+def test_a_rule_on_a_need_goes_with_the_needs() -> None:
+    """With a card and with a mix that both go on, and the rule after them stays."""
+    all_of, tired = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired"))
+    now = over(with_rules(TapRule(tired, CardId("forage")), MixRule(tired, all_of.id), MixRule(Otherwise(), all_of.id), mixes=(all_of,)))
+    assert now.economy.days[PLAYER].rules == (MixRule(Otherwise(), all_of.id),)
+    assert view(now, made()).rule_needs == ()
 
 
 @pytest.mark.parametrize("night", [False, True])

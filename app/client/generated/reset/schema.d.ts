@@ -1195,6 +1195,24 @@ export interface components {
             short_at: components["schemas"]["At"] | null;
         };
         /**
+         * NeedIs
+         * @description Holds while the need does, from its own level to its own end.
+         */
+        NeedIs: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "need";
+            /** @description As in RuleNeed and Felt. */
+            need: components["schemas"]["Id"];
+            /**
+             * @description The need's, as a season's is: shown with the rule and never sent.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
+        };
+        /**
          * Note
          * @description Stays until it is dismissed (LookRequest). Its words are on a page of the Book from when it is first sent, where they are
          *     read again once it is dismissed (SC53): a dismissal brings no new view, so the page doesn't ask for the Book again.
@@ -1626,6 +1644,19 @@ export interface components {
             full: components["schemas"]["Waste"][];
         };
         Rule: components["schemas"]["MixRule"] | components["schemas"]["TapRule"];
+        /**
+         * RuleNeed
+         * @description A need that a rule can wait on, whether it is felt now or not.
+         */
+        RuleNeed: {
+            need: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /**
+             * Cards
+             * @description Those that meet it now and that a rule can tap. A rule on this need takes no other card.
+             */
+            cards: components["schemas"]["Thing"][];
+        };
         /**
          * RunEntry
          * @description A line of the mix, run once. The game keeps the count of what is done.
@@ -2202,7 +2233,7 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            /** @description A store's level, as an amount or a share. No other kind is taken. */
+            /** @description A store's level, as an amount or a share, or a need that the card meets. No other kind is taken. */
             when: components["schemas"]["When"];
             card: components["schemas"]["Id"];
             /**
@@ -2313,6 +2344,11 @@ export interface components {
              */
             felt: components["schemas"]["Felt"][];
             /**
+             * Rule Needs
+             * @description The needs that a rule can wait on. Empty once the needs are gone.
+             */
+            rule_needs: components["schemas"]["RuleNeed"][];
+            /**
              * Needs
              * @description What places need, for the Rim screen.
              */
@@ -2368,7 +2404,7 @@ export interface components {
             card: components["schemas"]["Id"];
             wasted: components["schemas"]["Rate"];
         };
-        When: components["schemas"]["StoreLevel"] | components["schemas"]["StoreShares"] | components["schemas"]["SeasonIs"] | components["schemas"]["Otherwise"];
+        When: components["schemas"]["StoreLevel"] | components["schemas"]["StoreShares"] | components["schemas"]["SeasonIs"] | components["schemas"]["NeedIs"] | components["schemas"]["Otherwise"];
         /**
          * Why
          * @enum {string}

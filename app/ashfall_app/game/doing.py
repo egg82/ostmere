@@ -16,9 +16,10 @@ from ..economy.hands.by_share import lent
 from ..economy.hands.cut_in import line_held
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
+from ..economy.needs.cures import cures, opened
 from ..economy.skills.tops import lift_of
 from ..economy.stages import between, finished, mixable, taps
-from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShares, StoreShare, TapRule, Until
+from ..economy.state import CardShare, Mix, MixShare, NeedIs, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShares, StoreShare, TapRule, Until
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, MixId, StoreId
@@ -286,6 +287,8 @@ def _rule_fits(town: Town, rule: Rule) -> bool:
             return _has_room(town, store) and min(level, until) >= 0 and (until <= level if over else until >= level)
         case SeasonIs(season):
             return SEASON in catalogue.states and season in catalogue.states[SEASON].values
+        case NeedIs(state):
+            return any(told.state == state and (not isinstance(rule, TapRule) or cures(town, need, catalogue.cards[rule.card])) for need, told in opened(town))
         case Otherwise():
             return True
 

@@ -3,7 +3,7 @@ from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, Sto
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
-from ...game.work import CardShare, DayView, Mix, Named, Otherwise, QueueRow, RuleKind, SeasonIs, StoreLevel, StoreShares
+from ...game.work import CardShare, DayView, Mix, Named, NeedIs, Otherwise, QueueRow, RuleKind, SeasonIs, StoreLevel, StoreShares
 from . import around, days
 from .names import Names
 
@@ -36,13 +36,15 @@ def _when(n: Names, k: RuleKind) -> days.When:
             return _level(n, k)
         case SeasonIs(season):
             return days.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
+        case NeedIs(state):
+            return days.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
         case Otherwise():
             return days.Otherwise(kind="otherwise")
 
 
 def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
     if isinstance(r, TapRule):
-        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_level(n, r.when))
+        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_when(n, r.when))
     return days.MixRule(kind="mix", when=_when(n, r.when), mix=r.mix)
 
 

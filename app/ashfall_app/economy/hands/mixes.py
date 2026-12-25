@@ -4,14 +4,14 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ...design.cards import Card
-from ...design.conditions import Fact, Facts
+from ...design.conditions import Atom, Fact, Facts
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
 from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, StoreLevel, StoreShares, TapRule
+from ..state import CardShare, Day, Economy, MixShare, NeedIs, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, StoreLevel, StoreShares, TapRule
 from ..stores import Town, amount_in
 from .line_runs import can_begin
 
@@ -38,11 +38,11 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
         return Runs(None, (), day.tap)
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
-            if n in day.on and town.plan.catalogue.cards[rule.card].standing:
+            if rule_holds(town, day, n) and town.plan.catalogue.cards[rule.card].standing:
                 if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card) and can_begin(town, rule.card):
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
-        elif _holds(rule.when, n in day.on, town.facts):
+        elif rule_holds(town, day, n):
             if not retired_in(town, rule.mix):
                 return Runs(rule.mix, tuple(passed), by=n)
             passed.append(n)
@@ -56,12 +56,19 @@ def queued_mix(economy: Economy) -> QueuedMix | None:
     return head if isinstance(head, QueuedMix) else None
 
 
+def rule_holds(town: Town, day: Day, n: int) -> bool:
+    """Whether the rule at that position of the day holds now, whatever it runs and whether or not that can run."""
+    return _holds(day.rules[n].when, n in day.on, town.facts)
+
+
 def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:
     match when:
         case StoreLevel() | StoreShares():
             return on
         case SeasonIs(season):
             return facts.value((Fact.STATE, "season")) == season
+        case NeedIs(state):
+            return facts.holds(Atom(Fact.STATE, state))
         case Otherwise():
             return True
 

@@ -3502,6 +3502,39 @@
         "title": "NeedBar",
         "type": "object"
       },
+      "NeedIs": {
+        "additionalProperties": false,
+        "description": "Holds while the need does, from its own level to its own end.",
+        "properties": {
+          "kind": {
+            "const": "need",
+            "title": "Kind",
+            "type": "string"
+          },
+          "need": {
+            "$ref": "#/components/schemas/Id",
+            "description": "As in RuleNeed and Felt."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The need's, as a season's is: shown with the rule and never sent."
+          }
+        },
+        "required": [
+          "kind",
+          "need"
+        ],
+        "title": "NeedIs",
+        "type": "object"
+      },
       "Note": {
         "additionalProperties": false,
         "description": "Stays until it is dismissed (LookRequest). Its words are on a page of the Book from when it is first sent, where they are\nread again once it is dismissed (SC53): a dismissal brings no new view, so the page doesn't ask for the Book again.",
@@ -4769,6 +4802,33 @@
             "$ref": "#/components/schemas/TapRule"
           }
         ]
+      },
+      "RuleNeed": {
+        "additionalProperties": false,
+        "description": "A need that a rule can wait on, whether it is felt now or not.",
+        "properties": {
+          "need": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "cards": {
+            "description": "Those that meet it now and that a rule can tap. A rule on this need takes no other card.",
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Cards",
+            "type": "array"
+          }
+        },
+        "required": [
+          "need",
+          "name",
+          "cards"
+        ],
+        "title": "RuleNeed",
+        "type": "object"
       },
       "RunEntry": {
         "additionalProperties": false,
@@ -6246,7 +6306,7 @@
           },
           "when": {
             "$ref": "#/components/schemas/When",
-            "description": "A store's level, as an amount or a share. No other kind is taken."
+            "description": "A store's level, as an amount or a share, or a need that the card meets. No other kind is taken."
           },
           "card": {
             "$ref": "#/components/schemas/Id"
@@ -6545,6 +6605,14 @@
             "title": "Felt",
             "type": "array"
           },
+          "rule_needs": {
+            "description": "The needs that a rule can wait on. Empty once the needs are gone.",
+            "items": {
+              "$ref": "#/components/schemas/RuleNeed"
+            },
+            "title": "Rule Needs",
+            "type": "array"
+          },
           "needs": {
             "description": "What places need, for the Rim screen.",
             "items": {
@@ -6668,6 +6736,7 @@
           "camp",
           "coming",
           "felt",
+          "rule_needs",
           "needs",
           "picture",
           "people",
@@ -6749,6 +6818,7 @@
       "When": {
         "discriminator": {
           "mapping": {
+            "need": "#/components/schemas/NeedIs",
             "otherwise": "#/components/schemas/Otherwise",
             "season": "#/components/schemas/SeasonIs",
             "share": "#/components/schemas/StoreShares",
@@ -6765,6 +6835,9 @@
           },
           {
             "$ref": "#/components/schemas/SeasonIs"
+          },
+          {
+            "$ref": "#/components/schemas/NeedIs"
           },
           {
             "$ref": "#/components/schemas/Otherwise"
