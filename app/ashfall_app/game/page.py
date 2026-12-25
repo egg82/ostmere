@@ -101,6 +101,9 @@ class Page:
     """The days that have a page of what happened, oldest first. Their lines are no part of the save."""
     spoke: Mapping[PersonId, tuple[int, ...]] = field(default_factory=dict[PersonId, tuple[int, ...]])
     """Those of `days` with a line of each person's, oldest first."""
+    met_order: tuple[PersonId, ...] | None = None
+    """Those met, in the order a request first found them so, the player among them. No record of who is met, which is met()'s
+    to say. None: a save that no request has put in order."""
 
 
 def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), shown: frozenset[LineKey] = frozenset()) -> Page:

@@ -35,7 +35,8 @@ def now_of(catalogue: Catalogue, story: Story, at: Instant) -> Now:
     running = {person: tuple(card for card in hands if card in catalogue.cards and card not in out) for person, hands in at.table.each.items() if hands}
     built = [card for card, state in economy.cards.items() if card in catalogue.cards and finished(state, catalogue.cards[card])]
     asked = sorted(reversed([*story.asked.items()]), key=lambda one: newest(one[1].first), reverse=True)
-    return Now(catalogue.beats[story.unshown[0].beat].who if story.unshown else (), running,
+    played = catalogue.beats.get(story.unshown[0].beat) if story.unshown else None
+    return Now(played.who if played else (), running,
                tuple(catalogue.questions[offer].who for offer, _ in asked if offer in catalogue.questions),
                tuple(sorted(built, key=lambda card: newest(story.since.get(card)), reverse=True)),
                frozenset(name for store in EMPTY for name in gone_out(at.town, at.table, store)))
