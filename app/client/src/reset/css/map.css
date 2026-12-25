@@ -7,6 +7,7 @@
 .map-frame > .picture { width: 100%; }
 .map-frame > .picture { background: #d9ccb0; }   /* the sheet itself, which is there before anything is drawn on it */
 .map-frame > .picture:has(.ground) { background: none; }   /* a hide has an edge, and the page is seen past it */
+.map-frame .wash { display: none; }   /* no light falls on it, and past its edge the wash would show */
 .map-frame .picture-drawn > img { image-rendering: auto; }   /* drawn by hand, not in pixels: made small it is smoothed */
 .map-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .rim-part { fill: none; stroke-linecap: round; stroke-linejoin: round; }
