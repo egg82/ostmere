@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait, type Page } from "../page";
-import { add, all, button, edit, fromMore, headName, listed, names, nudge, one, press, save as saveButton } from "./editor";
+import { add, adding, all, button, edit, fromMore, headName, listed, names, nudge, one, press, save as saveButton } from "./editor";
 import { offered, pick, picked, reads, rows as ruleRows, type } from "./rules";
 
 const NEW = "New mix";
@@ -48,6 +48,7 @@ press(button(p, "\u2039"));
 press(one(p, ".mix-new"));
 assert.ok(editing(p));
 assert.deepEqual(names(p), [], "no cards");
+assert.ok(adding(p), "what could be added is listed unasked");
 assert.equal(headName(p), NEW);
 assert.equal(saveButton(p).hidden, true, "nothing to save yet");
 add(p);
@@ -72,6 +73,7 @@ assert.ok(listed(p).includes(headName(p)), "the row opens the mix at work again"
 const was = headName(p);
 press(one(p, ".mt-mix"));
 press(one(p, ".mix-head .mix-new"));
+assert.ok(adding(p), "from the editor's own list too");
 add(p);
 await save(p);
 assert.ok(editing(p));
