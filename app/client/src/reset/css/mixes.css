@@ -124,7 +124,7 @@
 .mix-tiles:empty { display: none; }
 .mix-page .mix-tile > [hidden] { display: none; }
 .mix-tile { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .2rem .5rem; box-sizing: border-box; border: 0; border-radius: 2px; cursor: pointer; text-align: left; font: inherit; line-height: 1.12; color: var(--ink); background: var(--raise); }
-.mix-tile:hover { background-color: var(--press); }
+@media (hover: hover) { .mix-tile:hover { background-color: var(--press); } }
 .tile-plus { font-size: var(--t-body); color: var(--ink-hi); }
 .mix-tile > .tile-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .tile-mark { font-weight: 700; color: var(--ink-hi); }

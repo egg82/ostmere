@@ -9,7 +9,7 @@
 .note-words { display: flow-root; margin: 0; line-height: 1.35; color: var(--ink-hi); }
 .note-words::before { content: ""; float: right; width: calc(52px - .8rem); height: calc(44px - .3rem); }
 .cross { position: absolute; top: 0; right: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; line-height: 1; color: var(--ink); background: var(--raise); box-shadow: var(--drop); }
-.cross:hover { background: var(--press); }
+@media (hover: hover) { .cross:hover { background: var(--press); } }
 
 /* a name to tap in a text: underlined, and a thumb tall without pushing the lines apart */
 .way { position: relative; display: inline; margin: 0; padding: 0; border: 0; cursor: pointer; font: inherit; text-align: left; color: inherit; text-decoration: underline; text-underline-offset: .2em; background: transparent; }
@@ -18,7 +18,7 @@
 /* the coming home: each part under its heading, and what is waiting is a row to tap */
 .home-part { margin: 1.1rem 0 .4rem; font: 400 var(--t-story)/1.2 "IM Fell English SC", Georgia, serif; letter-spacing: .02em; color: var(--ink-dim); }
 .said > .goes { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 2.75rem; padding: .35rem .75rem; box-sizing: border-box; border: 0; cursor: pointer; text-align: left; font: inherit; font-size: var(--t-story); line-height: 1.35; color: var(--ink-hi); background: var(--raise); border-radius: 2px; box-shadow: var(--drop); }
-.said > .goes:hover { background: var(--press); }
+@media (hover: hover) { .said > .goes:hover { background: var(--press); } }
 .said > .goes::after { content: "\203A"; margin-left: auto; font-size: var(--t-story); line-height: 1; }
 
 .as-it-was > .away-said { display: flex; align-items: center; min-height: 2.75rem; margin: 0; padding: .3rem 1rem; box-sizing: border-box; border-bottom: 1px solid var(--rule); line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink-hi); }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fixtureArt } from "../../../fixtures/reset-art";
 import { Pictured } from "../../../src/reset/scene/picture";
-import { under } from "../../../src/reset/places/looking";
+import { nearest } from "../../../src/reset/places/looking";
 import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
 import { page, payload, type Page } from "../page";
 
@@ -14,10 +14,17 @@ const seen = view.picture!;
 const figures = seen.figures;
 const pair = figures.slice(0, 3);   // 22 art pixels apart, side by side
 
-// who is under a point: two who stand close are both found, one further off isn't
-assert.deepEqual(under(pair, 1, { x: figures[0]!.x + 11, y: figures[0]!.y - 20 }).map((f) => f.person), ["p00", "p01"]);
-assert.deepEqual(under(pair, 2, { x: figures[0]!.x * 2, y: figures[0]!.y * 2 - 20 }).map((f) => f.person), ["p00"]);
-assert.deepEqual(under(pair, 1, { x: figures[0]!.x, y: figures[0]!.y + 5 }), []);
+// whose a press is: the one whose middle is nearest of those within reach. A figure is 56 tall here and 44 wide, its feet at its foot.
+const whose = (x: number, y: number, finger: boolean, scale = 1): string | null => nearest(pair, scale, { x, y }, finger)?.person ?? null;
+const [first, second] = [figures[0]!, figures[1]!];
+assert.equal(whose(first.x + 10, first.y - 20, false), "p00");
+assert.equal(whose(first.x + 12, first.y - 20, false), "p01", "the nearer, though the one behind is under the point too");
+assert.equal(whose(first.x - 30, first.y - 28, false), null, "a mouse reaches the figure itself");
+assert.equal(whose(first.x - 30, first.y - 28, true), "p00", "a finger reaches 22 px round");
+assert.equal(whose(first.x - 45, first.y - 28, true), null);
+assert.equal(whose(first.x, first.y + 20, true), "p00");
+assert.equal(whose(first.x, first.y + 20, false), null);
+assert.equal(whose(second.x * 2, second.y * 2 - 20, true, 2), "p01", "in the picture's own scale");
 
 const p = await page(["forty_people"]);
 const everybody = figures.map((f) => f.person);
@@ -62,14 +69,24 @@ assert.equal(card.querySelector(".person-kept")!.textContent, bertrand.kept);
 one(p, ".who-close").click();
 assert.equal(card.hidden, true);
 
-// a finger between two who stand close says both
-const two = all(p, ".figure-tap").find((b) => b.dataset["person"] === "p01")!;
-two.dispatchEvent(new FakeEvent("click", { detail: 1, clientX: figures[0]!.x * scale + 5, clientY: figures[0]!.y * scale - 20 }));
-const said = all(p, ".who-card .person-name").map((n) => n.textContent);
-assert.deepEqual(said, under(figures, scale, { x: figures[0]!.x * scale + 5, y: figures[0]!.y * scale - 20 })
-  .map((f) => view.people.find((x) => x.person === f.person)?.doing ?? f.name));
-assert.equal(view.people.find((x) => x.person === figures[0]!.person)!.doing, null, "one who is on no card goes by the name alone");
-assert.ok(said.includes(figures[0]!.name));
+// a press goes to the one whose middle is nearest, whichever button is on top; a mouse over the picture names them the same way
+const top = all(p, ".figure-tap").find((b) => b.dataset["person"] === "p00")!;
+const at = { detail: 1, clientX: first.x * scale + 8, clientY: first.y * scale - 20 };
+assert.equal(nearest(figures, scale, { x: at.clientX, y: at.clientY }, false)!.person, "p01");
+top.dispatchEvent(new FakeEvent("click", at));
+assert.deepEqual(all(p, ".who-card .person-name").map((n) => n.textContent),
+  [view.people.find((x) => x.person === "p01")!.doing], "one is told, and it is the nearer");
+art.dispatchEvent(new FakeEvent("pointermove", { pointerType: "mouse", ...at }));
+assert.equal(art.getAttribute("title"), second.name);
+art.dispatchEvent(new FakeEvent("pointermove", { pointerType: "mouse", clientX: 4000, clientY: 4000 }));
+assert.equal(art.getAttribute("title"), null);
+// a finger beside a figure, on no button, still reaches it
+one(p, ".who-close").click();
+art.dispatchEvent(new FakeEvent("pointerdown", { pointerType: "touch", button: 0 }));
+art.dispatchEvent(new FakeEvent("pointerup", { pointerType: "touch", button: 0 }));
+art.dispatchEvent(new FakeEvent("click", { detail: 1, clientX: first.x * scale - 30, clientY: first.y * scale - 10 }));
+assert.equal(card.hidden, false);
+assert.equal(all(p, ".who-card .person-name").length, 1);
 
 const come = structuredClone(p.held.latest!) as Wire["Shown"];
 come.view.picture!.figures.push({ ...figures[0]!, person: "newcomer" });

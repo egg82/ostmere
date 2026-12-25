@@ -113,6 +113,10 @@ export class DrawnMap {
       const at = this.view?.places.some((p) => p.place === id);
       this.ctx.goTo({ page: at ? "place" : "road", id });
     });
+    // the mark on the sheet is the pin's too: the pair lights under a mouse (css/lit.css)
+    const mark = (is: boolean): void => { this.frame.querySelector(`.map-dot[data-place="${id}"]`)?.classList.toggle("lit", is); };
+    button.addEventListener("pointerenter", () => mark(true));
+    button.addEventListener("pointerleave", () => mark(false));
     return { node: button };
   }
 
@@ -142,8 +146,9 @@ export class DrawnMap {
 
   private dots(at: ReadonlyMap<string, Box>): void {
     for (const old of Array.from(this.frame.querySelectorAll(".map-dot"))) old.remove();
-    for (const box of at.values()) {
+    for (const [place, box] of at) {
       const dot = el("i", "map-dot");
+      dot.dataset["place"] = place;
       dot.setAttribute("aria-hidden", "true");
       dot.style.left = `${box.x}px`;
       dot.style.top = `${box.y}px`;

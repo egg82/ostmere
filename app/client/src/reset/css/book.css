@@ -12,7 +12,6 @@
 .bf-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
 .book-row { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 5rem; padding: .45rem .15rem .35rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-meta); line-height: 1.2; text-align: center; color: var(--ink); background: none; overflow-wrap: anywhere; }
 .book-row.new { color: var(--ink-hi); background: var(--raise); }
-.book-row:hover { background: var(--press); }
 .book-row[aria-pressed="true"] { color: var(--ink-hi); background: var(--press); box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .book-row > .face { width: 2.5rem; height: 2.5rem; margin-bottom: .3rem; }
 .row-title { max-width: 100%; }
@@ -24,7 +23,6 @@
 .bf-cards { columns: 2 8rem; column-gap: 1.25rem; max-width: 34rem; margin: 0; padding: 0; list-style: none; }
 .done-row { break-inside: avoid; padding: .5rem 0; font-size: var(--t-story); line-height: 1.3; color: var(--ink); box-shadow: inset 0 -1px 0 var(--rule); overflow-wrap: anywhere; }
 .book-new { flex: none; font-size: var(--t-meta); font-weight: 500; color: var(--ember-hot); }
-:is(.book-part, .book-row):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .book-body { padding-top: .6rem; padding-bottom: .6rem; }
 .book-body > .waiting-list { max-width: 34rem; padding: 0; }
 
@@ -63,7 +61,6 @@
 .bf-ask > span { display: block; color: var(--ink); }
 /* a person's few days keep a ground of their own, and under them what they said on the one pressed */
 .leaf-days .bf-day { background: var(--raise); }
-.leaf-days .bf-day:hover { background: var(--press); }
 .bf-said { margin-top: .8rem; padding-left: .8rem; border-left: 1px solid var(--ink-dim); }
 .bf-said .chron-text { margin: 0 0 .5rem; }
 .book-gone { margin-top: 1rem; padding-left: .75rem; border-left: 3px dashed var(--ink-dim); font-style: italic; color: var(--ink-dim); }
@@ -92,9 +89,8 @@
 /* days by number; the marked one framed */
 .bf-days { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 2px; margin: 0; padding: 0; list-style: none; }
 .bf-day { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; background: none; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
-.bf-day:hover { background: var(--press); }
 .bf .bf-day[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
-:is(.bf-day, .bf-bar > * > button, .bf-next):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+:is(.bf-bar > * > button, .bf-next):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 .bf-mark { width: .5em; height: .5em; display: inline-block; box-sizing: border-box; border: solid currentcolor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .bf-which > .bf-mark { margin: 0 0 .2em .35em; }
@@ -144,7 +140,6 @@
   .bf-parts .book-part { padding: 0 .7rem; border-radius: 2px; }
   .bf-parts .part-name { float: left; }
   .bf-parts .book-count { float: right; }
-  .bf-parts .book-part:hover { background: var(--raise); }
   .bf-parts .book-part[aria-pressed="true"] { background: var(--raise); box-shadow: inset 2px 0 0 var(--ink-hi); }
   .bf-bar, .bf-bar[hidden] { display: contents; }
   .bf-next { grid-area: 2 / 1; justify-self: start; margin-top: 1rem; }

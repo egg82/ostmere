@@ -12,7 +12,7 @@
 .rule-n, .rule-to { color: var(--ink-dim); }
 .rule-tap { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-hi); font: inherit; line-height: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
 .rule-tap::after { content: ""; position: absolute; inset: 0; }
-.rule-tap:hover::after { background: color-mix(in srgb, var(--ink-hi) 4%, transparent); }
+@media (hover: hover) { .rule-tap:hover::after { background: color-mix(in srgb, var(--ink-hi) 4%, transparent); } }
 .rule-tap:focus-visible { outline: none; }
 .rule-tap:focus-visible::after { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .rule-waits { display: block; font-weight: 400; overflow-wrap: anywhere; }
@@ -21,7 +21,7 @@
 .rule-run > small { display: block; font-size: var(--t-meta); color: var(--ink-dim); }
 .rule-row.on .rule-run > small { color: var(--ink-hi); }
 .rule-mix { position: relative; z-index: 1; min-width: 44px; padding: .8rem 0; margin: -.8rem 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-dim); text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
-.rule-mix:hover { text-decoration-color: currentcolor; }
+@media (hover: hover) { .rule-mix:hover { text-decoration-color: currentcolor; } }
 .rule-row.passed :is(.rule-tap, .rule-tap > small, .rule-run) { color: var(--ink-dim); }
 .rule-chev { width: .45em; height: .45em; margin-top: -.2em; box-sizing: border-box; border: solid currentcolor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .rule-row.open .rule-line { grid-template-columns: 1.1rem minmax(0, 1fr) 1.1rem minmax(0, 1fr) 2.75rem; padding-top: .5rem; padding-right: .4rem; }
@@ -43,7 +43,7 @@
 .rule-mark > [aria-disabled="true"] { opacity: .4; }
 .rule-two { display: flex; background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 .rule-unit { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-width: min(4.4rem, 22vw); min-height: 44px; padding: 0 .4rem; box-sizing: border-box; border: 0; background: none; color: var(--ink-dim); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
-.rule-unit:hover { background: var(--press); }
+@media (hover: hover) { .rule-unit:hover { background: var(--press); } }
 .rule-unit[hidden] { display: none; }
 .rule-unit[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .rule-type { width: min(4.4rem, 22vw); height: 44px; text-align: center; color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); cursor: text; }
