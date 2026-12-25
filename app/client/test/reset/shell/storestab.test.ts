@@ -9,8 +9,10 @@ const [a, b] = got.stores.filter((s) => s.rated && !s.at_place);
 const view: View = { ...got, scene: null, stores: got.stores.map((s) => ({ ...s, new: s === a || s === b })) };
 assert.ok(a && b, "the fixture has two stores in town");
 
+const ticks: (() => void)[] = [];
 const up = (wide: boolean, v = view): Promise<Page> => page(["map/all"], (s) => {
-  Object.assign(window, { matchMedia: () => ({ matches: wide, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined });
+  Object.assign(window, { matchMedia: () => ({ matches: wide, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined,
+    setTimeout: (f: () => void, ms: number) => (ms === 5000 ? ticks.push(f) : setTimeout(f, ms)) });
   const { open } = s;
   s.open = async () => changed(await open.call(s), () => v);
 });
@@ -39,3 +41,12 @@ assert.equal(p.root.querySelector('.head-tile[data-card="stores"]')!.hidden, tru
 assert.equal(tab(await up(true, { ...view, stores: [] }), "stores").hidden, true, "no store, no tab");
 const narrow = await up(false);
 assert.deepEqual([tab(narrow, "stores").hidden, narrow.root.querySelector('.head-tile[data-card="stores"]')!.hidden], [true, false], "one column has its tile");
+
+// an open tab's rows go with the clock, as the line under the strip does
+const drains = { ...a, cap: null, untimed: false, empties_at: got.at + 7200, fills_at: null, now: { ...a.now!, value: 7200 * 1000, rate: -1000 } };
+const q = await up(true, { ...view, stores: [drains] });
+await go(q, "stores");
+const says = (): string => q.root.querySelector(".stores-page .store-lasts")!.textContent, before = says(), real = performance.now.bind(performance);
+Object.defineProperty(performance, "now", { value: () => real() + 3600 * 1000, writable: true, configurable: true });
+for (const tick of ticks.splice(0)) tick();
+assert.ok(says() !== before, before);

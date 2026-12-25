@@ -21,7 +21,7 @@
   .game { --rail-w: min(14rem, 22vw); --panel-w: clamp(min(28rem, 40vw), 34vw, 40rem); }   /* the vw: at twice the text size the middle keeps its room */
   .left > .stage { padding: 0; }
   .game:is([data-tab="map"], [data-tab="book"]) > .panel > .home-screen { display: flex; }   /* today's sheet knows its own parts of these two and hides the rest */
-  .left { position: relative; overflow: hidden auto; }   /* at twice the text size what stands over the picture can push the stores off */
+  .left { position: relative; overflow: hidden auto; }   /* at twice the text size what stands over the picture can push the strip off */
   .panel { padding: 0 1.2rem 1.6rem; }
   .panel > *, .home-screen, .home-screen > * { max-width: none; }
   .home-screen, .question-screen, .waiting-screen { min-height: 0; padding: 0; }
@@ -37,33 +37,21 @@
   .scene-head > .felt > .chip::before { content: none; }   /* today's sheet draws the shape too */
   .scene-head > .felt, .scene-head > .camp-bar { padding: .2rem 0 .3rem; border: 0; }
 
-  /* the picture across the column, as tall as the drawing, and never so tall that the strip and the stores have no room */
+  /* the picture across the column, as tall as the drawing, and never so tall that the strip has no room. Nothing under it or beside it changes its size */
   .scene-box { padding: .6rem 1rem 1rem; }
   .scene-box > .looking { width: 100%; }
   .scene-box .looking-box { margin-inline: auto; outline: 4px solid #4a4754; outline-offset: -4px; }   /* as today's .scene-frame */
   .game .main-button:not([aria-disabled="true"]) { color: var(--on-ember); }   /* today's sheet has every button take the text's colour */
   .scene-box .looking-box { height: min(60vw, max(100vh - 24rem, 30vh)); }
-  .left:has(> .low .many) .looking-box { height: min(60vw, max(100vh - 32rem, 22vh)); }   /* a big town's stores: the picture gives them room */
-  @media (max-width: 1151px) { .left:has(> .low .many) .looking-box { height: min(60vw, max(100vh - 37rem, 20vh)); } }   /* where the middle is narrow, rows wrap and take more */
 
-  /* the strip has what the picture and the stores leave (SC77), from the picture down as today's, the newest last */
+  /* the strip has what the picture leaves (SC77), from the picture down as today's, the newest last */
   .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: min(8.6rem, 22vh); height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; }
   .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden auto; display: flex; flex-direction: column; justify-content: flex-start; }   /* auto: at twice the text size the newest alone can be taller */
     .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
   .strip.probe > .said { display: flow-root; }   /* as tall as its face, as a line of the column is */
 
-  /* the stores under the picture: they scroll by themselves and a place's name stays. Its rows stand in two lists, the first top left and
-     the second top right, so that an opened one moves only its half */
-  .left > .low { position: relative; flex: 0 1 auto; min-height: min(6rem, 15vh); height: auto; padding: 0 1rem .5rem; overflow: hidden auto; }
-  .low .store-two { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: 1.25rem; }
-  .low .store-list > .store-row:first-child { border-top: 0; }
-  .low .store-top { min-height: 48px; padding-inline: 0; }
-  .low .store-level { left: 0; right: 0; }
-  .low .rate-list > li:not(.to), .low .rate-go, .low .rate-list > li.rate-new, .low .store-still { padding-inline: 0; }
-  .low .store-still .rate-list { margin-inline: 0; }
-  .low .store-still > .store-row:not(.turned), .low .store-turn { min-height: 28px; }
-  .low .store-turn::after { content: ""; position: absolute; inset: -8px 0; }
-  .low .group-title { position: sticky; z-index: 2; top: 0; margin: 0; padding: .4rem 0 .3rem; background: var(--bg); }
+  /* a store that runs out: the strip gives its line the height */
+  .left > .low-line { flex: none; max-width: none; padding: 0 1.75rem; border-top: 1px solid var(--rule); border-bottom: 0; }
 
   /* a question is one column, as the panel is narrow, and its bar is at the panel's foot */
   .panel > .question-screen:not(.wide) { display: flex; }
@@ -86,7 +74,7 @@
   .game[data-tab="cards"] .place-page > :is(.looking, .stores_here, .skill-list) { display: none; }
 
   /* a scene that isn't short has the picture's column (SC5) */
-  .telling > .left > :is(.stage, .strip, .low) { display: none; }
+  .telling > .left > :is(.stage, .strip, .low-line) { display: none; }
   .telling :is(.scene-screen, .end-screen) { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-width: none; margin: 0; padding: 0 1rem; }
   .telling > :is(.rail, .panel) { opacity: .6; }
 }

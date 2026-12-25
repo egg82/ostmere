@@ -1,16 +1,14 @@
 // Today's desktop frame (docs/design/opening-screen/layout.md, css/desktop-frame.css) with the new game's parts in it: the rail (tabs,
-// skills, foot), the middle (goal, needs, camp level, picture, strip, stores) and the panel, where every screen stands. The middle is
+// skills, foot), the middle (goal, needs, camp level, picture, strip, the line for a store) and the panel, where every screen stands. The middle is
 // the place the player looks at: the town, until a place's page is open. Under 1024 px it is one column (css/frame.css), and on a phone
 // the room goes to the work (css/phone.css): the strip is pinned over the cards, and "Something new" is under the last of them.
 import { el } from "../../ui/dom";
 import { RAIL, UPRIGHT } from "../../ui/layout";
-import { bringRow, Stores } from "../head/stores";
+import { bringRow } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
 import { pastWith } from "../scene/play";
-import { storesShown } from "../shell/parts";
-import { placeOf } from "../head/storeorder";
 import type { ScreenContext, View } from "../shell/screen";
 import { Talk } from "../talk/talk";
 import { phone, wide } from "./scroll";
@@ -30,10 +28,11 @@ export class Frame {
   private readonly head = el("div", "scene-head");
   private readonly stage = el("div", "stage");
   private readonly box = el("div", "scene-box");
-  private readonly low = el("div", "low");
+  /** The line for a store that runs out: under the strip on a wide page, over the tiles in one column. */
+  private line: HTMLElement = el("p");
+  private tiles: HTMLElement | null = null;
   private readonly panel = el("div", "panel");
   private readonly picture: Looking;
-  private readonly stores: Stores;
   private readonly skills: SkillList;
   /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
   private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
@@ -45,8 +44,6 @@ export class Frame {
   private scene: HTMLElement | null = null;
   /** Whose picture is up in the middle, once one has been drawn. */
   private place: string | null = null;
-  /** The tab and the place that the stores under the picture were last drawn beside. */
-  private at = "";
   /** The newest view. The strip is drawn from it when the rest of the page still stands at the one before (shell.ts). */
   private newest: View | null = null;
 
@@ -54,10 +51,8 @@ export class Frame {
     this.strip = new Strip(ctx, this.node);
     this.talk = new Talk(ctx, this.strip);
     this.picture = new Looking(ctx);
-    this.stores = new Stores(ctx, true);
     this.skills = new SkillList(ctx);
     this.box.append(this.picture.node);
-    this.low.append(this.stores.node);
     this.stage.append(this.head);
     this.left.append(this.stage);
     this.node.append(this.left, this.panel);
@@ -65,12 +60,15 @@ export class Frame {
     for (const shape of [RAIL, UPRIGHT]) window.matchMedia(shape).addEventListener("change", () => { this.stand(); this.ctx.done(); });
   }
 
-  /** Where the head's parts go: the goal, what stands over the picture, the countdown, and what stands over the cards. */
-  fill(goal: HTMLElement, over: readonly HTMLElement[], coming: HTMLElement, top: readonly HTMLElement[]): void {
+  /** Where the head's parts go: the goal, what stands over the picture, the countdown, the line for a store, and what stands over the cards. */
+  fill(goal: HTMLElement, over: readonly HTMLElement[], coming: HTMLElement, line: HTMLElement, top: readonly [HTMLElement, ...HTMLElement[]]): void {
     this.left.prepend(goal);
     this.head.append(...over);
     this.coming = coming;
     this.panel.prepend(this.lead, coming, ...top);
+    this.line = line;
+    this.tiles = top[0];
+    this.stand();
   }
 
   /** The foot stands under `page`, the tabs last. */
@@ -80,13 +78,15 @@ export class Frame {
     this.home = { node, page, tabs, foot };
   }
 
-  /** The rail, the picture and the stores are a wide page's. In one column a scene has the page, and the screen under it goes. */
+  /** The rail and the picture are a wide page's. In one column a scene has the page, and the screen under it goes. */
   private stand(): void {
     if (wide()) {
       this.stage.append(this.box);
-      this.left.append(this.low);
       this.node.prepend(this.rail);
-    } else for (const part of [this.rail, this.box, this.low]) part.remove();
+    } else {
+      for (const part of [this.rail, this.box]) part.remove();
+      this.tiles?.before(this.line);
+    }
     if (!wide() && this.scene) {
       this.screen?.remove();
       this.strip.node.remove();
@@ -94,6 +94,7 @@ export class Frame {
     }
     if (this.screen && this.screen.parentNode !== this.panel) this.panel.append(this.screen);
     if (this.strip.node.parentNode !== this.left) this.stage.after(this.strip.node);
+    if (wide()) this.strip.node.after(this.line);
   }
 
   private seat(up: boolean): void {
@@ -138,7 +139,7 @@ export class Frame {
     const tab = home && !this.telling ? this.ctx.visited.tab ?? "work" : "work";
     this.node.dataset["tab"] = WIDE_TABS.includes(tab) ? tab : "cards";   // as today's stylesheet names them
     this.lead.hidden = !home || tab !== "work";
-    this.drawBeside(view, place, tab);
+    this.drawBeside(view, place);
     this.node.dataset["over"] = home && !this.telling ? tab : "";
     // in one column the strip is the opening's room over the cards, and a phone has it after that too
     const here = home && (phone() ? STRIP_TABS.includes(tab) : tab === "work" && view.opened !== null);
@@ -148,10 +149,10 @@ export class Frame {
     this.talk.draw(view, this.telling);
   }
 
-  /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture and the stores leave. */
+  /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture leaves. */
   say(view: View, past: Set<string>): void {
     this.newest = view;
-    if (this.place === null) this.drawBeside(view, TOWN, null);
+    if (this.place === null) this.drawBeside(view, TOWN);
     this.strip.take(view, past, this.drawing(view));
   }
 
@@ -169,19 +170,13 @@ export class Frame {
     return place === TOWN ? view.picture : view.places.find((p) => p.place === place)?.picture ?? null;
   }
 
-  /** What only a wide page has room for. A place's page shows the same where it doesn't. `tab`: null before any is up. */
-  private drawBeside(view: View, place: string, tab: string | null): void {
+  /** What only a wide page has room for. A place's page shows the same where it doesn't. */
+  private drawBeside(view: View, place: string): void {
     if (!wide()) return;
     this.place = place;
     const picture = this.pictureOf(view, place);
     this.box.hidden = picture === null;
     if (picture) this.picture.draw(view, picture);
-    // the town's page has every place's, each under its name; a place's has its own
-    const held = storesShown(view).filter((s) => place === TOWN || placeOf(s) === place);
-    this.low.hidden = held.length === 0;
-    const at = `${tab}/${place}`;
-    if (at !== this.at) { this.at = at; this.stores.left(); }
-    this.stores.draw(view, held);
     this.skills.draw(view);
   }
 

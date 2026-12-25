@@ -26,6 +26,8 @@ export interface Folded {
 }
 
 const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ id: "season", make: seasonCard }, { id: "stores", make: storesCard }];
+/** Whether this page has the line for a store (SC78). */
+const lined = (): boolean => phone() || wide();
 const TICK_MS = 5000, SECOND_MS = 1000;
 
 export class Head {
@@ -50,7 +52,7 @@ export class Head {
     this.goal = new GoalLine(ctx);
     this.felt = new FeltRow(ctx);
     this.coming = new ComingLine(ctx);
-    this.low = new LowLine(ctx, (id) => { this.toStore(id); });
+    this.low = new LowLine(ctx, (id, at) => { if (wide()) ctx.goTo({ page: "store", id, at }); else this.toStore(id); });
     this.cards = FOLDED.map(({ id, make }) => {
       const card = make(ctx), tile = el("button", "head-tile");
       tile.type = "button";
@@ -62,7 +64,7 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    frame.fill(this.goal.node, [this.felt.node, this.camp.node], this.coming.node, [this.low.node, this.tiles, ...this.cards.map((c) => c.card.panel)]);
+    frame.fill(this.goal.node, [this.felt.node, this.camp.node], this.coming.node, this.low.node, [this.tiles, ...this.cards.map((c) => c.card.panel)]);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
@@ -85,7 +87,7 @@ export class Head {
     this.coming.draw(view, whole);
     this.felt.draw(view, whole);
     this.camp.draw(view, whole, this.ctx.now());
-    this.low.draw(view, whole && phone());
+    this.low.draw(view, whole && lined());
     this.tiles.hidden = !whole;
     if (!whole) { this.below = null; this.unfold(null); }
     this.drawCards(view);
@@ -152,7 +154,7 @@ export class Head {
     if (document.visibilityState === "hidden" || !this.goal.node.isConnected || !this.shown?.whole) return;   // an open is a visit (SC79), and keep.ts asks once the page is back in sight
     const { view } = this.shown;
     if (this.asked !== view && turned(view, this.ctx.now())) { this.asked = view; void this.ctx.actions.open(); }
-    else { this.camp.draw(view, true, this.ctx.now()); this.low.draw(view, phone()); this.drawCards(view); }
+    else { this.camp.draw(view, true, this.ctx.now()); this.low.draw(view, lined()); this.drawCards(view); }
   };
 
   private readonly second = (): void => {
@@ -163,9 +165,9 @@ export class Head {
   /** The screens under it are as tall as what it leaves (css/head.css). */
   private measure(): void {
     const tall = (node: HTMLElement): number => node.getBoundingClientRect().height, style = document.documentElement.style;
-    const beside = wide() ? 0 : tall(this.goal.node) + tall(this.felt.node) + tall(this.camp.node);   // over the picture on a wide page
+    const beside = wide() ? 0 : tall(this.goal.node) + tall(this.felt.node) + tall(this.camp.node) + tall(this.low.node);   // over the picture on a wide page
     const strip = phone() ? tall(this.frame.strip.node) : 0, coming = phone() ? 0 : tall(this.coming.node);
     style.setProperty("--goal-h", `${wide() ? 0 : phone() ? strip : tall(this.goal.node)}px`);
-    style.setProperty("--head-h", `${beside + coming + strip + tall(this.low.node) + tall(this.tiles)}px`);
+    style.setProperty("--head-h", `${beside + coming + strip + tall(this.tiles)}px`);
   }
 }

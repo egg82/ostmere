@@ -91,15 +91,14 @@ assert.equal(size(".looking-box", "maxWidth"), size(".looking-art", "width"));
 const css = readFileSync("src/reset/css/frame.css", "utf8");
 assert.ok(/^ {2}\.goal-text \{ white-space: normal; \}$/m.test(css), "the goal wraps");
 const head = readFileSync("src/reset/css/head.css", "utf8");
-assert.ok(/^ {2}\.low \.store-two \{[^}]*grid-template-columns: 1fr 1fr;/m.test(css) && /^\.store-top \{[^}]*grid-template-columns: minmax\(0, 1fr\)/m.test(head)
+assert.ok(/^\.store-top \{[^}]*grid-template-columns: minmax\(0, 1fr\)/m.test(head)
   && /^\.store-top > \.store-name \{[^}]*overflow-wrap: anywhere;/m.test(head), "a store's row is no wider than its column");
 assert.ok(/^ {2}\.strip > \.lines \{[^}]*overflow: hidden auto;/m.test(css), "a line taller than the strip can be read to its end");
 const book = readFileSync("src/reset/css/book.css", "utf8");
 assert.ok(/^ {2}\.bf \{ display: grid;[^}]*height: calc\(100dvh - [^}]*\}$/m.test(book), "the Book ends where the panel does");
 assert.equal(p.root.querySelector('.head-tile[data-card="stores"]')!.hidden, true, "the stores are named once");
-assert.ok(/^ {2}\.left \{[^}]*overflow: hidden auto;/m.test(css), "the stores can be reached under three needs and a camp level");
+assert.ok(/^ {2}\.left \{[^}]*overflow: hidden auto;/m.test(css), "the strip can be reached under three needs and a camp level");
 assert.ok(css.includes(".stage > .scene-head:has(> .camp-bar:not([hidden])) { display: block; }"), "the camp's level stands with no need felt too");
-assert.ok(/^ {2}\.left > \.low \{ position: relative;/m.test(css), "what a row hides for a screen reader gives the column no scroll of its own");
 assert.ok(/^ {2}\.scene-head > \.felt > \.chip::before \{ content: none; \}/m.test(css), "a need has its shape once");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) \{ display: flex; \}$/m.test(css), "a question is one column in the panel");
 assert.ok(/^ {2}\.panel > \.question-screen:not\(\.wide\) > \.question-text \{ position: static; max-height: none; \}$/m.test(css), "its text isn't a box of its own");

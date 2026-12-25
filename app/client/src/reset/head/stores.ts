@@ -12,8 +12,6 @@ import { StoreRow } from "./storerow";
 
 /** More still stores than this in one place fold into one line on a phone. */
 const MOST_STILL = 12;
-/** This many stores, and a wide page's picture gives them room. */
-const MANY = 11;
 
 export function storesCard(ctx: ScreenContext): Folded {
   const stores = new Stores(ctx);
@@ -49,17 +47,15 @@ export class Stores {
   readonly node = el("div", "stores-panel");
   private groups = new Map<string, StoreGroup>();
 
-  /** `two`: the rows stand in two lists, dealt across. */
-  constructor(private readonly ctx: ScreenContext, private readonly two = false) {}
+  constructor(private readonly ctx: ScreenContext) {}
 
   left(): void { for (const g of this.groups.values()) g.left(); }
 
   draw(view: View, stores: Store[]): void {
     const places = new Map(stores.map((s) => [placeOf(s), s.at_place?.name ?? view.town]));
     const ids = Array.from(places.keys());
-    this.groups = rekey(ids, (id) => id, this.groups, () => new StoreGroup(this.ctx, this.two));
+    this.groups = rekey(ids, (id) => id, this.groups, () => new StoreGroup(this.ctx));
     place(this.node, ids.map((id) => this.groups.get(id)!.node));
-    this.node.classList.toggle("many", stores.length >= MANY);
     for (const [id, name] of places) this.groups.get(id)!.draw(view, name, places.size > 1, stores.filter((s) => placeOf(s) === id));
   }
 
@@ -92,8 +88,7 @@ export function bringRow(root: ParentNode, id: string): boolean {
 class StoreGroup {
   readonly node = el("section", "store-group");
   private readonly title = el("h2", "group-title");
-  private readonly two = el("div", "store-two");
-  private readonly lists: HTMLElement[];
+  private readonly list = el("ul", "store-list");
   private readonly still = el("ul", "store-still");
   private readonly more = el("button", "store-more");
   private rows = new Map<string, StoreRow>();
@@ -106,16 +101,14 @@ class StoreGroup {
   private readonly news = new Set<string>();
   private last: [View, string, boolean, Store[]] | null = null;
 
-  constructor(private readonly ctx: ScreenContext, two: boolean) {
-    this.lists = Array.from({ length: two ? 2 : 1 }, () => el("ul", "store-list"));
-    this.two.append(...this.lists);
+  constructor(private readonly ctx: ScreenContext) {
     this.more.type = "button";
     this.more.addEventListener("click", () => {
       this.unfolded = !this.unfolded;
       this.draw(...this.last!);
       if (this.unfolded) ctx.fresh.openAll(this.last![3].map((s) => [s.store, s.new]));
     });
-    this.node.append(this.title, this.two, this.more, this.still);
+    this.node.append(this.title, this.list, this.more, this.still);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") this.order = null; });
   }
 
@@ -146,7 +139,7 @@ class StoreGroup {
     for (const [list, own] of [[this.rows, rows], [this.stills, still]] as const) {
       for (const k of own) list.get(k)!.draw(view, by.get(k)!, this.news.has(by.get(k)!.store));
     }
-    this.lists.forEach((list, at) => { place(list, rows.filter((_, i) => i % this.lists.length === at).map((k) => this.rows.get(k)!.node)); });
+    place(this.list, rows.map((k) => this.rows.get(k)!.node));
     place(this.still, still.map((k) => this.stills.get(k)!.node));
     this.fold(still.map((k) => by.get(k)!));
   }
