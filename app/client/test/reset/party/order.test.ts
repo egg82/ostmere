@@ -13,7 +13,7 @@ const board = payload<Wire["Shown"]>("sending/board").view;
 const word = (id: string): string => board.own_words.find((w) => w.word === id)!.text;
 const ALL: Choice = { who: "hand", twice: false, me: "never", only_card: null };
 const view = (rows: Choice[], one: Partial<View["cards"][number]> = {}): View =>
-  ({ ...board, party_order: rows, cards: board.cards.map((c) => (c.card === "c21" ? { ...c, one_place: true, ...one } : c)) });
+  ({ ...board, party_order: rows, cards: board.cards.map((c) => (c.card === "c21" ? { ...c, one_place: true, every_job: true, ...one } : c)) });
 
 let p!: Page;
 let now: View;
@@ -56,16 +56,20 @@ await start(view([]));
 await open("c20");
 assert.equal(rule().hidden, true);
 
+// a card with more places has nothing of the rule on its board
+await start(view([ALL]));
+await open("c20");
+assert.equal(rule().hidden, true);
+
 // the rule for every job stands at the head of the board, its three parts in the page's own picker, and one tap changes one
 await start(view([ALL]));
-const c20 = await open("c20");
+const c21 = await open("c21");
 assert.equal(rule().hidden, false);
-const order = c20.querySelector(".card-body")!.children;
-assert.ok(order.indexOf(rule()) < order.indexOf(c20.querySelector(".party-board")!), "the rule heads the board");
+const order = c21.querySelector(".card-body")!.children;
+assert.ok(order.indexOf(rule()) < order.indexOf(c21.querySelector(".party-board")!), "the rule heads the board");
 assert.equal(rule().querySelector(".part-title")!.textContent, word("heading/order_all"));
 assert.deepEqual(values(), ["hand", "off", "never"]);
 assert.deepEqual(pickerAt(p, ".order-who").offered, ["hand", "rested", "best"]);
-assert.equal(rule().querySelector(".order-own")!.hidden, true, "a card with more places has no rule of its own");
 await pick("who", "rested");
 await pick("twice", "on");
 assert.deepEqual(sent(), [picks(["rested", false, "never", null]), picks(["rested", true, "never", null])]);
@@ -103,6 +107,33 @@ held.shift()?.();
 await wait(10);
 assert.deepEqual(sent()[1], picks(["rested", false, "dark", null]));
 assert.deepEqual(values(), ["rested", "off", "dark"]);
+
+// a job that waits for the player shows no rule for all, only the button that gives it its own, which starts with the player picking
+const parts = (): boolean[] => [".part-title", ".order-who", ".order-twice", ".order-me"].map((c) => {
+  let at: FakeEl = rule().querySelector(c)!;
+  while (at !== rule() && !at.hidden) at = at.parentElement!;
+  return at.hidden;
+});
+await start(view([{ ...ALL, who: "rested" }], { every_job: false, if_empty: null }));
+await open("c21");
+assert.deepEqual([rule().hidden, parts(), own().hidden, own().textContent], [false, [true, true, true, true], false, word("order_own")]);
+const line = (): FakeEl => openSheetOf(p).querySelector(".party-empty")!;
+assert.deepEqual([line().hidden, line().textContent], [false, word("waits_sent")]);
+own().click();
+await wait(10);
+assert.deepEqual(sent(), [picks(["rested", false, "never", null], ["hand", false, "never", "c21"])]);
+assert.deepEqual([parts(), values(), own().textContent], [[true, false, false, false], ["hand", "off", "never"], word("order_none")]);
+assert.deepEqual([line().hidden, line().textContent], [false, word("waits_sent")]);
+
+// with a rule of its own that picks, the line that nobody goes unless sent is gone, and why the rule sends nobody still shows
+for (const who of ["rested", "best"] as const) {
+  await start(view([ALL, { ...ALL, who, only_card: { id: "c21", name: "c21" } as Choice["only_card"] }], { every_job: false, if_empty: null }));
+  await open("c21");
+  assert.equal(line().hidden, true, who);
+}
+await start(view([ALL, { ...ALL, who: "best", only_card: { id: "c21", name: "c21" } as Choice["only_card"] }], { every_job: false, if_empty: null, unfilled: "order_you" }));
+await open("c21");
+assert.deepEqual([line().hidden, line().textContent], [false, word("order_you")]);
 
 // the rule is there to change while the job is out
 await start(view([ALL], { out: [{ ...board.cards.find((c) => c.card === "c21")!.at_place!, id: "p05", name: "Somebody" }], back_at: board.at + 3600 }));

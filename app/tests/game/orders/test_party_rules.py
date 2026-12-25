@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Atom, Fact, Not, Op
 from ashfall_app.design.ids import BeatId
 from ashfall_app.economy.cardlife.standing import Unfilled
 from ashfall_app.economy.state import Me, PartyRule, Pick
@@ -56,6 +57,20 @@ def test_a_job_the_rule_cannot_fill_says_which_of_the_reasons_it_is() -> None:
     mine = made(one("walk", "player"))
     after = put(begun(mine), mine, ALL)
     assert isinstance(after, Save) and shown(after, mine).unfilled is Unfilled.YOU
+
+
+def test_the_rule_for_every_job_leaves_a_job_alone_only_while_it_waits() -> None:
+    until = Not(Atom(Fact.SEEN, "later", Op.TRUE))
+    game = made(replace(one("walk"), doer=replace(one("walk").doer, waits=until)), walk("other"))
+    save = begun(game)
+    waiting = put(save, game, ALL)
+    assert isinstance(waiting, Save) and not out(waiting)
+    assert [shown(waiting, game, c).every_job for c in (WALK, OTHER)] == [False, False]
+    own = put(save, game, ALL, PartyRule(Pick.RESTED, WALK))
+    assert isinstance(own, Save) and out(own) and not shown(own, game).every_job
+    later = replace(save, story=replace(save.story, seen={**save.story.seen, BeatId("later"): since(save.calendar)}))
+    sent = put(later, game, ALL)
+    assert isinstance(sent, Save) and out(sent) and shown(sent, game).every_job
 
 
 def test_a_rule_is_refused_before_the_scene_twice_over_and_for_a_card_with_more_places() -> None:

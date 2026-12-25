@@ -128,6 +128,8 @@ class CardView:
     one_tap: CardTap | None
     one_place: bool
     """It has one place, so a rule can fill it (EN44)."""
+    every_job: bool
+    """The rule for every such job is for this one too."""
     unfilled: Unfilled | None
     """Why the rule that is to fill it sends nobody."""
     nobody_on: bool

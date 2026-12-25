@@ -1,5 +1,6 @@
-// The head of the party board (SC27, EN44): who the rule sends on a job with one place. It is the rule for every such job, or the card's
-// own, which one tap makes and gives up. What is picked while the last is on its way is sent after it. It stays while the job is out.
+// The head of the party board (SC27, EN44): who the rule sends on a job with one place. It is the card's own rule, which one tap makes
+// and gives up, or else the rule for every such job, but not while the job waits for the player. What is picked while the last is on its
+// way is sent after it. It stays while the job is out.
 import type { Wire } from "../../api/reset";
 import { el, setText, tapFeedback } from "../../ui/dom";
 import { picker } from "../shell/pick/picker";
@@ -38,11 +39,12 @@ export function orderPart(ctx: ScreenContext): Part {
   const own = el("button", "quiet-button order-own");
   const again = el("button", "quiet-button");
   const picked = new Map<string | null, Pick | null>();
-  let card: { id: string; one: boolean; most: number } | null = null;
+  let card: { id: string; one: boolean; every: boolean } | null = null;
   let view: View | null = null;
   const rows = (): Pick[] => (view ? withPicked(held(view), picked) : []);
-  const mine = (): Pick | undefined => (card?.one ? rows().find((r) => r.card === card!.id) : undefined);
-  const shown = (): Pick | undefined => mine() ?? rows().find((r) => r.card === null);
+  const mine = (): Pick | undefined => rows().find((r) => r.card === card?.id);
+  const forAll = (): Pick | undefined => rows().find((r) => r.card === null);
+  const shown = (): Pick | undefined => mine() ?? (card?.every ? forAll() : undefined);
   const pickers = PARTS.map(({ part, word, values }) => {
     const row = el("div", "order-row");
     const one = picker(`order-pick order-${part}`, (value) => { const rule = shown(); if (rule) wish(rule.card, withValue(rule, part, value)); }, "order-label");
@@ -54,23 +56,26 @@ export function orderPart(ctx: ScreenContext): Part {
   });
   const show = (): void => {
     const rule = shown();
-    node.hidden = !card || card.most === 0 || !rule;
+    node.hidden = !card?.one || !forAll();   // no rows: no rule can be set yet
     again.hidden = !doing.unanswered;
     if (doing.unanswered) setText(again, ctx.word("try_again"));
-    if (node.hidden || !rule) return;
-    title.hidden = rule.card !== null;
+    if (node.hidden) return;
+    title.hidden = rule?.card !== null;
     setText(title, ctx.word("heading/order_all"));
-    for (const p of pickers) p.draw(rule);
-    own.hidden = !card!.one;
-    setText(own, ctx.word(rule.card === null ? "order_own" : "order_none"));
+    for (const p of pickers) {
+      p.row.hidden = !rule;
+      if (rule) p.draw(rule);
+    }
+    setText(own, ctx.word(mine() ? "order_none" : "order_own"));
   };
   const doing = new Doing(ctx, show);
   own.type = again.type = "button";
   own.addEventListener("click", () => {
-    const rule = shown();
-    if (!rule || !card) return;
+    const all = forAll();
+    if (!card || !all) return;
     tapFeedback();
-    wish(card.id, rule.card === null ? { ...rule, card: card.id } : null);
+    // Its own starts as what happens to the job now, so the tap alone sends nobody.
+    wish(card.id, mine() ? null : { ...all, who: card.every ? all.who : "hand", card: card.id });
   });
   again.addEventListener("click", () => { void send(); });
   node.append(title, ...pickers.map((p) => p.row), own, doing.said, again);
@@ -97,7 +102,7 @@ export function orderPart(ctx: ScreenContext): Part {
     node,
     said: doing.said,
     draw: (drawn) => {
-      card = { id: drawn.card.card, one: drawn.card.one_place, most: drawn.card.most };
+      card = { id: drawn.card.card, one: drawn.card.one_place, every: drawn.card.every_job };
       view = drawn.view;
       doing.draw(drawn.view);
       if (!doing.busy && !doing.unanswered) picked.clear();
