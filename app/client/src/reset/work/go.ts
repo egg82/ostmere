@@ -3,7 +3,7 @@ import { tapFeedback } from "../../ui/dom";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
-import { type Card, going, runOf, shortBy } from "./facts";
+import { type Card, going, handsOn, shortBy } from "./facts";
 import { runOnce } from "./run";
 
 /** Who goes, or a setting, comes before the start. */
@@ -21,8 +21,8 @@ const stuck = (view: View, card: Card): boolean =>
   card.blocked !== null || card.unmet_need !== null || going(view, card) || card.price.some((p) => shortBy(p) > 0);
 
 /** Whether the card is one button: a tap starts it, or opens what it asks first. A job the mix is doing is one too, where a tap takes
- *  the hands to it; the job a tap is running is not. */
-export const canTap = (view: View, card: Card): boolean => runOf(view, card) === null && !waits(view, card) && (startOf(view, card) !== null || !stuck(view, card));
+ *  the hands to it; the job the hands are on is not. */
+export const canTap = (view: View, card: Card): boolean => !handsOn(view, card) && !waits(view, card) && (startOf(view, card) !== null || !stuck(view, card));
 
 /** `open` shows what is asked first; `started` is told of a tap that starts it. A card that is no button keeps its node, out of the
  *  tab order, so the focus stays through the change. */

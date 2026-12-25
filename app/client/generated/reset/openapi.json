@@ -2087,6 +2087,17 @@
             ],
             "description": "The mix that runs now, which a rule may have put over it."
           },
+          "job": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The card that their own hands are on, whoever put them there. `rule_on` says which rule, if one did."
+          },
           "rules": {
             "items": {
               "$ref": "#/components/schemas/Rule"
@@ -2147,6 +2158,7 @@
           "is_crew",
           "active",
           "running",
+          "job",
           "rules",
           "passed",
           "rule_on",
