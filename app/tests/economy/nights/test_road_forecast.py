@@ -17,7 +17,7 @@ from tests.economy.nights.test_road_takes import TRIED
 from tests.economy.nights.test_road_where import BOTH, FOOD, WOOD
 from tests.economy.towns import facts_of, holding
 
-ROADS = (PlaceId("food"), PlaceId("wood"), PlaceId("larder"))
+ROADS = (PlaceId("food"), PlaceId("wood"), PlaceId("larder"), PlaceId("gap"))
 
 
 def forecast(made: Catalogue, economy: Economy, more: Mapping[Name, Value]) -> Ahead | None:
@@ -34,7 +34,7 @@ def test_the_next_raid_does_what_was_forecast(made: Catalogue, more: Mapping[Nam
         assert said is not None
         if new := after.raids.untold[len(economy.raids.untold):]:
             raids += 1
-            assert new == ((said.place, said.store if said.takes else None, said.takes),)
+            assert new == ((said.place, *next(iter(said.takes.items()), (None, 0))),)
         elif after.raids.due_part.get(ROAD, 0) < economy.raids.due_part.get(ROAD, 0):
             assert said.place is None
         economy = after
@@ -43,8 +43,8 @@ def test_the_next_raid_does_what_was_forecast(made: Catalogue, more: Mapping[Nam
 
 def test_it_says_what_guards_each_place_and_what_would_go(made: Catalogue) -> None:
     start = holding(meals=900, charwood=900)
-    assert forecast(made, start, FOOD) == Ahead(ROADS[1], StoreId("charwood"), units(48), dict(zip(ROADS, ("escort", None, None))))
-    assert forecast(made, start, BOTH) == Ahead(ROADS[1], StoreId("charwood"), 0, dict(zip(ROADS, ("dust", "escort", None))))
+    assert forecast(made, start, FOOD) == Ahead(ROADS[1], {StoreId("charwood"): units(48)}, dict(zip(ROADS, ("escort", None, None, None))))
+    assert forecast(made, start, BOTH) == Ahead(ROADS[1], {}, dict(zip(ROADS, ("dust", "escort", None, None))))
 
 
 def test_a_guard_moved_after_its_turn_is_shown_as_none(made: Catalogue) -> None:

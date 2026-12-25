@@ -15,7 +15,7 @@ from ..state import Economy
 from ..stores import Town, acts
 from .counted import CARTS_ROBBED
 from .guards import GUARD, PINS, TURNED, guarded, passed_by, patrolled, pinned, posted
-from .places import LEGS, Leg, set_to, there, worth
+from .places import LEGS, Leg, full, set_to, worth
 from .raids import A_RAID, ROAD, without
 
 TENTH_DAY = 9
@@ -59,9 +59,8 @@ class Ahead:
 
     place: PlaceId | None
     """None where there is nothing for one to take."""
-    store: StoreId | None
-    takes: int
-    """In engine units. None of it where the raid would be turned away, or can't get in."""
+    takes: Mapping[StoreId, int]
+    """In engine units. Nothing where the raid would be turned away, or can't get in."""
     guards: Mapping[PlaceId, str | None]
     """What guards each place on the list, by its answer. None for nothing, or for a guard that was moved after its turn was used."""
     pins: PlaceId | None = None
@@ -75,7 +74,7 @@ def ahead(town: Town) -> Ahead | None:
     town = posted(town)
     leg = _where(town)
     guards = {at.place: str(town.facts.value((Fact.STATE, at.guard))) if at.guard and guarded(town, at) else None for at in LEGS}
-    return Ahead(leg and leg.place, leg and leg.store, _takes(town, leg) if leg else 0, guards,
+    return Ahead(leg and leg.place, _takes(town, leg) if leg else {}, guards,
                  next((at.place for at in LEGS if PINS + at.place in town.economy.tallies), None))
 
 
@@ -99,16 +98,15 @@ def _raided(town: Town) -> Economy:
         tallies = {**tallies, CARTS_ROBBED: tallies.get(CARTS_ROBBED, 0) + 1}
     town = replace(town, economy=replace(town.economy, tallies=tallies))
     spent = raids.spent_guards | {leg.guard} if leg.guard and guarded(town, leg) else raids.spent_guards
-    untold = (*raids.untold, (leg.place, leg.store if lost else None, lost))
-    economy = without(town, {leg.store: lost}) if lost else town.economy
-    return replace(economy, raids=replace(raids, spent_guards=spent, untold=untold, last=economy.time))
+    untold = (*raids.untold, (leg.place, *next(iter(lost.items()), (None, 0))))
+    return replace(without(town, lost), raids=replace(raids, spent_guards=spent, untold=untold, last=town.economy.time))
 
 
-def _takes(town: Town, leg: Leg) -> int:
+def _takes(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
     if guarded(town, leg) or pinned(town, leg) or patrolled(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
-        return 0
-    return min(int(set_to(town, is_most, None)), there(town, leg)) * QUANTITY_SCALE
+        return {}
+    return {store: n * QUANTITY_SCALE for store, n in full(town, leg).items()}
 
 
 def _where(town: Town) -> Leg | None:

@@ -8,6 +8,7 @@ from ..story import steps
 from ..story.reading import SEASON
 from ..story.state import Progress, Result, Said, Scene
 from ..story.steps import Arrival, Told
+from ..story.talk import NO_CART
 from . import blanks
 from .calendar import LONG_AWAY, Asks, look_in, since
 from .going import here, kept, landed, stopped_short
@@ -55,6 +56,8 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     if save.story.season.turns != turns:
         by = next((s.beat for t in reversed(told) for s in t.scenes if SEASON in catalogue.beats[s.beat].sets), None)
         save = _applied(save, catalogue, (SeasonTurned(by),), seam)
+    if look.began and save.economy.raids.took in NO_CART and save.story.raid_waits is None:   # no line names it, and the next raid mustn't wait
+        save = raids_told(save, catalogue, 1, seam)
     save = _shown(save, catalogue, seam)
     return LookedIn(save, look.began, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
                     tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines),
