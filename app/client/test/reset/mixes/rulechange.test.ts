@@ -87,7 +87,7 @@ assert.equal(p.root.querySelector(".mix-rules > .refused")!.textContent, "The ga
 // a store's rule is one line: its levels are typed where they are read, and what is heard is the sentence
 const line = await opened();
 const first = line.root.querySelector(".rule-row")!;
-assert.equal(first.querySelector(".heard-only")!.textContent, "Under 1 red paint, until 2: Sundays");
+assert.equal(first.querySelector(".heard-only")!.textContent, "Under 1% red paint, until 2%: Sundays");
 assert.ok(first.querySelector(".rule-line .rule-level") && first.querySelector(".rule-line .rule-until") && first.querySelector(".rule-line .rule-head"));
 assert.equal(first.querySelectorAll(".rule-line i").every((i) => i.getAttribute("aria-hidden") === "true"), true);
 
