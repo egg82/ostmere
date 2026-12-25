@@ -222,10 +222,11 @@ export class FakeEl {
   }
 }
 
-/** One compound selector: tag, .classes, [attr] / [attr="v"], :scope, :checked. */
+/** One compound selector: tag, .classes, [attr] / [attr="v"], :scope, :checked, :not([hidden]). */
 function matchCompound(n: FakeEl, sel: string, scope?: FakeEl): boolean {
   if (sel === ":scope") return n === scope;
   if (sel === "*") return true;
+  if (sel.endsWith(":not([hidden])")) return !n.hidden && matchCompound(n, sel.slice(0, -":not([hidden])".length), scope);
   const m = /^([a-z][\w-]*)?((?:\.[\w-]+|\[[^\]]+\]|:scope|:checked)*)$/i.exec(sel);
   if (!m) throw new Error(`fake-dom: selector not understood: ${sel}`);
   if (m[1] && n.tagName !== m[1]) return false;
@@ -233,7 +234,7 @@ function matchCompound(n: FakeEl, sel: string, scope?: FakeEl): boolean {
     if (part === ":scope") { if (n !== scope) return false; continue; }
     if (part === ":checked") { if (!n.checked) return false; continue; }
     if (part.startsWith(".")) { if (!n.classList.contains(part.slice(1))) return false; continue; }
-    const a = /^\[([\w-]+)(?:="([^"]*)")?\]$/.exec(part);
+    const a = /^\[([\w-]+)(?:="?([^"\]]*)"?)?\]$/.exec(part);
     if (!a) throw new Error(`fake-dom: attribute selector not understood: ${part}`);
     const v = n.attr(a[1]!);
     if (v === undefined || (a[2] !== undefined && v !== a[2])) return false;

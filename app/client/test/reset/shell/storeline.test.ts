@@ -23,7 +23,11 @@ const up = async (shown: Wire["Shown"]): ReturnType<typeof page> => {
   return p;
 };
 
-const row = (p: Awaited<ReturnType<typeof page>>) => p.root.querySelector(`.low .store-row[data-store="${full.store}"]`)!;
+/** Its row on the Stores tab, which leaves the editor. */
+const row = (p: Awaited<ReturnType<typeof page>>) => {
+  p.root.querySelector('.tab[data-tab="stores"]')!.click();
+  return p.root.querySelector(`.stores-page .store-row[data-store="${full.store}"]`)!;
+};
 // the time it was to be full by has not been asked for again yet
 assert.ok(full.fills_at !== null && full.sources.length > 0);
 let p = await up(shown);
@@ -34,6 +38,7 @@ Object.assign(still.view.stores.find((s) => s.store === full.store)!, { sources:
 p = await up(still);
 assert.equal(row(p).querySelector("button"), null);
 assert.equal(row(p).textContent, `${full.name}${full.cap! / 3600000} / ${full.cap! / 3600000}`);
+p = await up(still);
 // the full store moves in nobody's hands now: no line of its own past the rows, and nothing behind "Stores (n)"
 assert.ok(!p.root.querySelectorAll(".mt.plain").some((r) => r.textContent.startsWith(full.name)));
 assert.equal(p.root.querySelector(".mt-stores")!.hidden, true);

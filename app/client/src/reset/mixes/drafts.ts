@@ -1,6 +1,7 @@
 // Edits that aren't saved: the steps undo goes back through, and what is kept when the player leaves. A draft remembers the saved mix
 // it was made from, so that one changed elsewhere since is never written over unasked.
-import { alike, type Part } from "./shares";
+import type { View } from "../shell/screen";
+import { alike, keyOf, refOf, type Part } from "./shares";
 
 const MOST_STEPS = 60;
 const KEY = "ostmere.mix-drafts";
@@ -22,6 +23,17 @@ export function stepped(d: Draft, now: readonly Part[], going: boolean): Draft {
 }
 
 export const undone = (d: Draft): Draft => (d.steps.length === 0 ? d : { ...d, now: d.steps.at(-1)!, steps: d.steps.slice(0, -1) });
+
+/** Without these: their share goes to the rest in proportion, or to the idle time where nothing is left (versions.py _hands_only). */
+function without(parts: readonly Part[], out: (p: Part) => boolean): readonly Part[] {
+  const rest = parts.filter((p) => !out(p));
+  if (rest.length === parts.length) return parts;
+  const sum = (of: readonly Part[]): number => of.reduce((n, p) => n + p.share, 0);
+  const total = sum(parts), had = sum(rest);
+  const given = rest.map((p) => (had ? Math.floor(p.share * total / had) : p.share));
+  const spare = had ? total - given.reduce((n, s) => n + s, 0) : 0;
+  return rest.map((p, i) => ({ ...p, share: given[i]! + (i < spare ? 1 : 0) }));
+}
 
 type Store = Pick<Storage, "getItem" | "setItem">;
 
@@ -65,6 +77,17 @@ export class Drafts {
   has(mix: string): boolean {
     const d = this.by.get(mix);
     return d !== undefined && edited(d);
+  }
+
+  /** Drops from each draft a job that no mix can take in any more and the saved mix hasn't got. */
+  fit(view: Pick<View, "cards" | "mixes">): void {
+    const shut = new Set(view.cards.filter((c) => !c.mixable).map((c) => c.card));
+    for (const [mix, d] of this.by) {
+      const saved = new Set(view.mixes.find((m) => m.mix === mix)?.parts.map((p) => keyOf(refOf(p))));
+      const fitted = (parts: readonly Part[]) => without(parts, (p) => p.kind === "card" && shut.has(p.card) && !saved.has(keyOf(refOf(p))));
+      const next = { from: fitted(d.from), steps: d.steps.map(fitted), now: fitted(d.now) };
+      if (JSON.stringify(next) !== JSON.stringify(d)) this.keep(mix, next);
+    }
   }
 
   keep(mix: string, d: Draft): void {

@@ -16,10 +16,6 @@
   .strip .who > .face { width: 1.35em; height: 1.35em; margin: 0 .4rem 0 0; font-size: var(--t-body); }
   .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
 
-  .low-line { display: flex; align-items: center; gap: .5em; width: 100%; max-width: 46rem; min-height: 2.75rem; margin: 0 auto; padding: 0 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; font: inherit; font-size: var(--t-meta); text-align: left; color: var(--ink-hi); background: transparent; }
-  .low-line > .lasts-words { flex: none; }
-  .low-line::after { content: "\203A"; margin-left: auto; font-size: var(--t-story); line-height: 1; }
-  .low-line:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
   /* the stores are on Town, and the season with them; a store that is opened from a link has the way back over it */
   .game[data-over]:not([data-over=""], [data-over="town"]) .head-tiles:not(.unfolded), .game[data-over="town"] .head-tile[data-card="stores"] { display: none; }

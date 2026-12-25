@@ -179,7 +179,7 @@ assert.deepEqual([listed(p), headName(p), one(p, ".mix-head .mix-new").textConte
 const maker = none.view.cards.find((c) => c.gives.includes(slow.store))!.card;
 addCard(p, maker);
 await wait(200);
-assert.ok(rowTexts(p)[0]!.includes("+0.043"), "a slow rate is never written as nought, and an edit that changes it never reads as no change");
+assert.ok(/\+0\.04(?!\d)/.test(rowTexts(p)[0]!), "a slow rate is never written as nought, and has two places");
 assert.deepEqual(foreseen.at(-1)!.map((a) => a.kind), ["save_mix", "run_mix"]);
 assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the server refuses a new mix with no name");
 assert.equal(hidden(p), false);

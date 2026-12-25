@@ -191,7 +191,7 @@ def test_opening_and_looking_at_the_game_read_none_of_the_record(town: Town):
     event.listen(town.engine, "before_cursor_execute", heard)
     view = town.open(arriving=False)["view"]
     assert asked and not [s for s in asked if "town_said" in s]
-    assert '"line": "gives"' not in json.dumps(view)
+    assert '"line": "gives"' not in json.dumps({k: v for k, v in view.items() if k != "stood"})   # the strip's own lines come from the save
 
 
 def test_a_town_from_before_the_record_loads_and_begins_it_with_what_is_told_next(town: Town):

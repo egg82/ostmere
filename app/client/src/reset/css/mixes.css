@@ -134,7 +134,7 @@
 .mix-notice.getting-food { border-left-color: var(--rule); }
 /* the slot is kept until the tab opens */
 .tabs > .tab[data-tab="rules"][hidden] { display: flex; visibility: hidden; }
-@media (min-width: 1024px) { .rail .tab[data-tab="rules"] { grid-row: 3; } }
+@media (min-width: 1024px) { .rail .tab[data-tab="rules"] { grid-row: 4; } }
 .ask-field { display: flex; flex-direction: column; gap: 4px; color: var(--ink-hi); }
 .mix-twice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-bottom: 4px; }
 .twice-title { grid-column: 1 / -1; color: var(--ink-hi); font-weight: 700; }

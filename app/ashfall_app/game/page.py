@@ -35,6 +35,11 @@ class LastVisit:
     talk: tuple[Said, ...] = ()
 
 
+STOOD = 20
+"""How many lines stand again after a load (SC77). A line of one row is about 34 px, and the tallest strip measured, at 1920 by
+1080, is under twenty of them."""
+
+
 @dataclass(frozen=True)
 class CardLook:
     """A card as the player last saw it, to say what has changed since (SC22)."""
@@ -99,6 +104,8 @@ class Page:
     """When each scene that nobody has read to its end happened, in seconds since the save began (town/telling.py)."""
     days: tuple[int, ...] = ()
     """The days that have a page of what happened, oldest first. Their lines are no part of the save."""
+    stood: tuple[Said, ...] = ()
+    """The newest lines that the strip has said (SC77), oldest first, for a page that is loaded again. No visit puts them away."""
     spoke: Mapping[PersonId, tuple[int, ...]] = field(default_factory=dict[PersonId, tuple[int, ...]])
     """Those of `days` with a line of each person's, oldest first."""
     met_order: tuple[PersonId, ...] | None = None
@@ -112,8 +119,19 @@ def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), 
     now = Look(was.screens | look.screens, was.places | look.places, was.sheets | look.sheets, was.stores | look.stores,
                was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.people | look.people,
                {**was.known, **look.known}, was.ends | look.ends)
-    return replace(page, looked=now, unheard=page.unheard - shown, unseen=page.unseen - shown, notes=tuple(
+    first = shown & (page.unheard | page.unseen)
+    groups = (*(e.result.lines for e in page.last.ended), *((s,) for s in page.last.talk))
+    seen = replace(page, looked=now, unheard=page.unheard - shown, unseen=page.unseen - shown, notes=tuple(
         replace(n, dismissed=True) if n.said.line in dismissed else n for n in page.notes))
+    return stands(seen, groups, first)
+
+
+def stands(page: Page, groups: tuple[tuple[Said, ...], ...], shown: Set[LineKey]) -> Page:
+    """What the strip said of `groups`, a job's words or a scene's each: all of one or two lines, and the last of a longer one. A
+    line said again moves to the end."""
+    new = tuple(s for lines in groups for s in [t for t in lines if t.text][0 if len(lines) <= 2 else -1:] if s.line in shown)
+    again = {s.line for s in new}
+    return replace(page, stood=(*(s for s in page.stood if s.line not in again), *new)[-STOOD:])
 
 
 def _unheard(page: Page, said: tuple[Said, ...]) -> tuple[Said, ...]:

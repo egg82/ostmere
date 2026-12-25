@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
-import { UPRIGHT } from "../../../src/ui/layout";
+import { RAIL, UPRIGHT } from "../../../src/ui/layout";
 import { over, placeBy, pointAt, type Box } from "../../../src/reset/talk/place";
 import { FakeEl, FakeEvent, fakeDocument } from "../../fake-dom";
 import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
@@ -52,11 +52,11 @@ const note = (line: string, to: "card" | "part" | "store" | "skill", id: string,
 
 let view = {} as Wire["View"];
 let clock = 0;
-async function open(notes: Wire["Note"][], change: Partial<Wire["View"]> = {}, phone = false): Promise<Page> {
+async function open(notes: Wire["Note"][], change: Partial<Wire["View"]> = {}, phone = false, wide = false): Promise<Page> {
   view = { ...structuredClone(quiet.view), notes, questions: [], ...change };
   return page(["quiet"], (s) => {
     s.open = () => Promise.resolve({ ...structuredClone(quiet), view });
-    if (phone) Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });
+    if (phone || wide) Object.assign(window, { matchMedia: (q: string) => ({ matches: q === (wide ? RAIL : UPRIGHT), addEventListener: () => undefined }) });
   }, () => (clock += 10_000));
 }
 /** The next view from the server, which is no press of the player's. */
@@ -233,13 +233,13 @@ assert.equal(upNote(), "k");
 assert.deepEqual(ringed(), [one(p, '.skill-row[data-skill="k1"]')]);
 assert.ok(!p.server.looked.includes("k"), "opening the tab used it up");
 
-// the stores are on Town on a phone, and on every page of a wide one
-for (const phone of [true, false]) {
-  p = await open([note("s", "store", "s00")], { opened: { open_parts: ["ledger", "book"], open_skills: [] } }, phone);
+// the stores are on Town on a phone, over every page of one column, and on a tab of their own on a wide page
+for (const [phone, wide] of [[true, false], [false, false], [false, true]] as const) {
+  p = await open([note("s", "store", "s00")], { opened: { open_parts: ["ledger", "book"], open_skills: [] } }, phone, wide);
   for (const n of p.root.querySelectorAll(".store-row, .head-tiles")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
-  set(p, town, 72, 690, 72, 50);
+  set(p, wide ? '.tab[data-tab="stores"]' : town, 72, 690, 72, 50);
   await pressed();
-  assert.equal(upNote(), phone ? "s" : null);
+  assert.equal(upNote(), phone || wide ? "s" : null);
 }
 
 // no place for the first (ruling 634), with no strip on the page either: it holds nobody back. The next that has a place shows; the first is neither told

@@ -32,6 +32,7 @@ export class Strip {
   /** Those it is being told of now. */
   private readonly asking = new Set<string>();
   private open = false;
+  private loaded = false;
   /** The room its lines have, as it last was on screen. Null: it hasn't been. */
   private room: { wide: number; high: number } | null = null;
 
@@ -98,6 +99,8 @@ export class Strip {
     this.view = view;
     this.open = open;
     const owed = view.opened === null ? owedBy(view, this.past) : [];
+    if (!this.loaded) for (const l of view.stood) this.say(l.line, l, true);   // said before this load
+    this.loaded = true;
     this.sayEnds(view, owed);
     if (view.top_line) this.say(view.top_line.line, view.top_line, true);
     this.trim();
