@@ -19,7 +19,6 @@
   body { overflow: hidden; }
   /* wider than today's: a place's page and the mix editor stand in this column too */
   .game { --rail-w: min(14rem, 22vw); --panel-w: clamp(min(28rem, 40vw), 34vw, 40rem); }   /* the vw: at twice the text size the middle keeps its room */
-  .left > .stage { padding: 0; }
   .game:is([data-tab="map"], [data-tab="book"]) > .panel > .home-screen { display: flex; }   /* today's sheet knows its own parts of these two and hides the rest */
   .left { position: relative; overflow: hidden auto; }   /* at twice the text size what stands over the picture can push the strip off */
   .panel { padding: 0 1.2rem 1.6rem; }
@@ -37,12 +36,12 @@
   .scene-head > .felt > .chip::before { content: none; }   /* today's sheet draws the shape too */
   .scene-head > .felt, .scene-head > .camp-bar { max-width: none; padding: .2rem 0 .3rem; border: 0; }
 
-  /* the picture across the column, as tall as the drawing, and never so tall that the strip has no room. Nothing under it or beside it changes its size */
-  .scene-box { padding: .6rem 1rem 1rem; }
-  .scene-box > .looking { width: 100%; }
-  .scene-box .looking-box { margin-inline: auto; outline: 4px solid #4a4754; outline-offset: -4px; }   /* as today's .scene-frame */
+  /* the picture fills the column from edge to edge at its own shape (places/looking.ts says how high that is), and gives way only
+     where the strip would have less than its least */
+  .left > .stage { flex: 0 1 auto; min-height: 0; padding: 0; }
+  .stage > .scene-box, .scene-box > .looking { display: flex; flex-direction: column; align-items: stretch; flex: 0 1 auto; min-height: 0; padding: 0; }
+  .scene-box .looking-box { flex: 0 1 auto; width: 100%; min-height: 30vh; margin-inline: auto; outline: 4px solid #4a4754; outline-offset: -4px; }   /* as today's .scene-frame */
   .game .main-button:not([aria-disabled="true"]) { color: var(--on-ember); }   /* today's sheet has every button take the text's colour */
-  .scene-box .looking-box { height: min(60vw, max(100vh - 24rem, 30vh)); }
 
   /* the strip has what the picture leaves (SC77), from the picture down as today's, the newest last */
   .left > .strip { display: flex; position: relative; flex: 1 1 0; min-height: min(8.6rem, 22vh); height: auto; margin: 0; padding: .55rem 1.75rem .65rem; overflow: hidden; box-sizing: border-box; }
@@ -75,6 +74,6 @@
 
   /* a scene that isn't short has the picture's column (SC5) */
   .telling > .left > :is(.stage, .strip, .low-line) { display: none; }
-  .telling :is(.scene-screen, .end-screen) { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-width: none; margin: 0; padding: 0 1rem; }
+  .telling :is(.scene-screen, .end-screen) { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-width: none; margin: 0; padding: 0; }
   .telling > :is(.rail, .panel) { opacity: .6; }
 }
