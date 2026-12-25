@@ -4,8 +4,10 @@ from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.cards import Sets
+from ..design.ids import StateId
 from ..design.records import Beat
 from ..economy.bill.first_day import began
+from ..economy.bill.paying import unsettled
 from ..economy.fires import Firing
 from ..economy.loop import SeenBar
 from ..economy.state import Finished
@@ -13,6 +15,7 @@ from ..economy.steps import Dawn, Step, Stop, Watched
 from ..economy.went import went
 from ..story import steps
 from ..story.state import Finish
+from ..story.watching import watched
 from . import blanks, calendar
 from .calendar import next_dawn, since
 from .joint import facts_of, settled, taken_in
@@ -37,7 +40,7 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
     save = landed(settled(save, catalogue, seam), catalogue, seam)
     while True:
         due = next_dawn(save.calendar)
-        step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, catalogue.settles_by, bar)
+        step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, watched_in(save, catalogue), bar)
         was, save = save, kept(replace(save, economy=step.economy), catalogue, step, seam)
         bar = _unnoticed(was, step, save)
         finished += [*step.earlier, step.finished] if step.finished else []
@@ -47,6 +50,11 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
             save = _dawned(save, catalogue, seam)
         if stop is not None and save.economy.time > start and stop():
             return Gone(save, tuple(finished), False)
+
+
+def watched_in(save: Save, catalogue: Catalogue) -> frozenset[StateId]:
+    """The counts to stop for. A bill that isn't settled is looked at whenever time stops, so while there is one all of them are."""
+    return catalogue.settles_by if unsettled(save.economy) else watched(save.story, catalogue)
 
 
 def _unnoticed(was: Save, step: Step, now: Save) -> SeenBar | None:
