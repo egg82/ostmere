@@ -29,6 +29,18 @@ assert.deepEqual(marked(p), readingOrder(single), "a keyboard and a screen reade
 p = await on("place/hard");
 assert.equal(one(p, ".drawn-map").hidden, true, "no sheet, no map");
 
+// a name that leads nowhere is writing: no button, no press, and nothing to tab to
+p = await on("map/one");
+const [word] = all(p, ".map-word");
+assert.ok(word && single.names.length > 0);
+assert.deepEqual(texts(p, ".map-word"), single.names.map((n) => n.text));
+assert.equal(word.tagName.toLowerCase(), "span");
+assert.equal(word.style["left"], `${(100 * single.names[0]!.x) / single.picture.width}%`);
+word.click();
+assert.equal(all(p, ".visit-page").length, 0);
+assert.ok(/\.map-words \{[^}]*pointer-events: none/.test(readFileSync("src/reset/css/map.css", "utf8")));
+assert.equal(one(p, ".drawn-map .picture-drawn").getAttribute("aria-label"), single.picture.shows, "read out as the sheet says it, with no time of day");
+
 // every sheet that has opened, one at a time
 const five = view("map/all").map;
 p = await on("map/all");
