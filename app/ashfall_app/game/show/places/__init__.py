@@ -13,7 +13,9 @@ from ...told import OpenView
 from ...work import ScreenKind, ScreenView
 from ....story.lines import fill
 from ..desk import TOWN, Desk
+from .carts import picker
 from .done import done
+from .raid import POST, forecast
 
 
 def places(d: Desk) -> tuple[PlaceView, ...]:
@@ -84,6 +86,13 @@ def _standing(d: Desk, page: str) -> tuple[str, ...]:
 
 
 def roads(d: Desk, there: tuple[PlaceView, ...]) -> tuple[RaidView, ...]:
-    """The roads with words standing on their page. No forecast is built."""
-    said = ((p.place, _standing(d, f"road:{p.place}")) for p in there)
-    return tuple(RaidView(place, None, (), (), (), stood, False) for place, stood in said if stood)
+    """The roads with words standing on their page, a next raid to tell of or the carts to pick."""
+    out = list[RaidView]()
+    for p in there:
+        stood = _standing(d, f"road:{p.place}")
+        setting = picker(d) if p.place == POST else None
+        if raid := forecast(d, p.place, stood):
+            out.append(replace(raid, setting=setting))
+        elif stood or setting:
+            out.append(RaidView(p.place, None, (), (), (), stood, False, setting=setting))
+    return tuple(out)

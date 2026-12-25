@@ -103,6 +103,8 @@ class GuardView:
     on: bool
     cost: tuple[tuple[StoreId, int], ...] | None
     """None once the screen leaves costs out."""
+    hours: int = 0
+    """Hand-seconds, for a price in hours."""
 
 
 @dataclass(frozen=True)
@@ -174,6 +176,8 @@ class ScreenView:
 
 WORK = "hours"
 """The sheets' id for an hour of work, beside the stores in a cost."""
+TURNED_AWAY = "raid_turned"
+"""The word for a raid that something turns away."""
 REST = "rate_rest"
 """The name of the last row under a store's rate: what no other row there names (508)."""
 
@@ -195,6 +199,9 @@ class Named(Enum):
     OUTCOME = "outcome"
     SETTING = "setting"
     GUARD = "guard"
+    RAID_WHERE = "raid_where"
+    RAID_GUARD = "raid_guard"
+    RAID_STATE = "raid_state"
     BILL = "bill"
     CONSUMER = "consumer"
     CHAIN = "chain"

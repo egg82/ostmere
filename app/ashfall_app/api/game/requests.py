@@ -123,6 +123,11 @@ class PayBill(Wire):
     line: Id
 
 
+class SizeCarts(Wire):
+    kind: Literal["size_carts"]
+    small: bool
+
+
 class SceneShown(Wire):
     """The scene's last line has been on screen."""
 
@@ -132,7 +137,7 @@ class SceneShown(Wire):
 
 type Action = Annotated[
     AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
-    | SceneShown,
+    | SizeCarts | SceneShown,
     Field(discriminator="kind"),
 ]
 

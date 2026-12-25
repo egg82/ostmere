@@ -40,6 +40,12 @@ def test_they_go_where_the_next_raid_would_of_the_legs_with_no_guard(
     assert pinned(made, now(made, holding(meals=meals, charwood=charwood), more), more) == leg
 
 
+def test_the_forecast_lists_them_on_the_leg_the_raid_goes_for(made: Catalogue) -> None:
+    put = now(made, holding(meals=900, charwood=900), {})
+    said = ahead(town(put, made, facts_of(made, {**ROAD_TOWN, **PINS})))
+    assert said is not None and (said.place, said.standing, said.turned, dict(said.takes)) == (said.pins, ("pins",), True, {})
+
+
 def test_they_turn_one_away_and_the_rest_pass_it_by(made: Catalogue) -> None:
     last = dawns(made, now(made, holding(meals=900, charwood=900), {}), 8, PINS)[-1]
     assert went(last) == ["wood", "food", "food", "food"] and (there(last, "charwood"), there(last, "meals")) == (900, 756)

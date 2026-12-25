@@ -2,7 +2,8 @@
 // place is on that place's row. A tap changes it at once, and what is tapped while that is on its way is sent after it.
 import type { Wire } from "../../api/reset";
 import { el, setText, tapFeedback } from "../../ui/dom";
-import type { ScreenContext } from "../shell/screen";
+import type { Action } from "../shell/actions";
+import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
 import type { Part } from "../work/parts";
 import { named } from "../talk/leads";
@@ -80,14 +81,20 @@ function boxes(all: Setting[], rows: Map<string, Choices>, wish: (s: Setting, op
   });
 }
 
-export function settingsPart(ctx: ScreenContext): Part {
+export interface Picker {
+  readonly node: HTMLElement;
+  readonly said: HTMLElement;
+  draw(settings: Setting[], view: View, here: string | null): void;
+}
+
+/** A view's settings as boxes of choices; `asks` is what a pick of one asks for. */
+export function pickerPart(ctx: ScreenContext, asks: (setting: string, option: string) => Action): Picker {
   const node = el("section", "settings");
   const list = el("div", "settings-list");
   const again = el("button", "quiet-button");
   const rows = new Map<string, Choices>();
   /** The newest wish for each setting that isn't in force yet, in the order they were made. */
   const wishes = new Map<string, string>();
-  let card = "";
   let shown: Setting[] = [];
   let made = "";
   const show = (): void => {
@@ -104,7 +111,7 @@ export function settingsPart(ctx: ScreenContext): Part {
     if (doing.busy) return;
     for (let next = wishes.entries().next().value; next; next = wishes.entries().next().value) {
       const [setting, option] = next;
-      const got = await doing.ask({ kind: "change_setting", card, setting, option });
+      const got = await doing.ask(asks(setting, option));
       if (got === null) return;   // no answer: the wish stands for another try
       if (got !== "done") wishes.clear();
       else if (wishes.get(setting) === option) wishes.delete(setting);
@@ -125,9 +132,8 @@ export function settingsPart(ctx: ScreenContext): Part {
   return {
     node,
     said: doing.said,
-    draw: ({ card: now, view, here }) => {
-      card = now.card;
-      shown = now.settings;
+    draw: (settings, view, here) => {
+      shown = settings;
       doing.draw(view);
       if (!doing.busy && !doing.unanswered) wishes.clear();
       const shape = JSON.stringify([here, view.places.map((p) => p.place), shown.map((s) => ({ ...s, option: "" }))]);
@@ -138,6 +144,19 @@ export function settingsPart(ctx: ScreenContext): Part {
       })); }   // else the buttons stay, and focus with them
       node.hidden = shown.length === 0;
       show();
+    },
+  };
+}
+
+export function settingsPart(ctx: ScreenContext): Part {
+  let card = "";
+  const picker = pickerPart(ctx, (setting, option) => ({ kind: "change_setting", card, setting, option }));
+  return {
+    node: picker.node,
+    said: picker.said,
+    draw: ({ card: now, view, here }) => {
+      card = now.card;
+      picker.draw(now.settings, view, here);
     },
   };
 }

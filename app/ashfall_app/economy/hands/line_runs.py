@@ -120,10 +120,14 @@ def rest_of(economy: Economy, card: CardId) -> QueuedRun:
     return replace(entry, done=entry.done + bars.get(card, 0))
 
 
+def price_of(town: Town, card: CardId) -> Mapping[StoreId, int]:
+    """What the rest of its bar takes, which the stores must hold for it to begin."""
+    return needs_of(town, rest_of(town.economy, card)) or {}
+
+
 def can_begin(town: Town, card: CardId) -> bool:
     """The stores hold all that the rest of the bar takes, as they must for a card's price, and one that it makes has room."""
-    rest = rest_of(town.economy, card)
-    return _open(town, rest) and all(spare(town, store) >= n for store, n in (needs_of(town, rest) or {}).items())
+    return _open(town, rest_of(town.economy, card)) and all(spare(town, store) >= n for store, n in price_of(town, card).items())
 
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
@@ -135,7 +139,7 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
     waiting = [card for card in dict.fromkeys(lines) if card != day.tap]
     return [*((store, n + amount_in(town.economy, store) - spare(town, store)) for card in waiting
-              for store, n in (needs_of(town, rest_of(town.economy, card)) or {}).items()),
+              for store, n in price_of(town, card).items()),
             *(turn for card in waiting for turn in room_turns(town, town.plan.catalogue.cards[card]))]
 
 

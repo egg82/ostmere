@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "8bab19cca47b27f7",
+ "revision": "9c92e86b6cf3511e",
  "chapters": [
   {
    "part": "happened",
@@ -15,7 +15,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 2
+     "day_number": 2,
+     "stains": []
     },
     {
      "page": "said_1",
@@ -26,7 +27,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 3
+     "day_number": 3,
+     "stains": []
     },
     {
      "page": "said_2",
@@ -37,7 +39,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 4
+     "day_number": 4,
+     "stains": []
     },
     {
      "page": "said_3",
@@ -48,7 +51,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 5
+     "day_number": 5,
+     "stains": []
     },
     {
      "page": "said_4",
@@ -59,7 +63,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 6
+     "day_number": 6,
+     "stains": []
     },
     {
      "page": "said_5",
@@ -70,7 +75,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 7
+     "day_number": 7,
+     "stains": []
     },
     {
      "page": "said_6",
@@ -81,7 +87,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 8
+     "day_number": 8,
+     "stains": []
     },
     {
      "page": "said_7",
@@ -92,7 +99,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 9
+     "day_number": 9,
+     "stains": []
     },
     {
      "page": "said_8",
@@ -103,7 +111,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 10
+     "day_number": 10,
+     "stains": []
     },
     {
      "page": "said_9",
@@ -114,7 +123,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 11
+     "day_number": 11,
+     "stains": []
     },
     {
      "page": "said_10",
@@ -125,7 +135,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 12
+     "day_number": 12,
+     "stains": []
     },
     {
      "page": "said_11",
@@ -136,7 +147,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 13
+     "day_number": 13,
+     "stains": []
     },
     {
      "page": "said_12",
@@ -147,7 +159,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 14
+     "day_number": 14,
+     "stains": []
     },
     {
      "page": "said_13",
@@ -158,7 +171,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 15
+     "day_number": 15,
+     "stains": []
     },
     {
      "page": "said_14",
@@ -169,7 +183,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 16
+     "day_number": 16,
+     "stains": []
     },
     {
      "page": "said_15",
@@ -180,7 +195,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 17
+     "day_number": 17,
+     "stains": []
     },
     {
      "page": "said_16",
@@ -191,7 +207,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 18
+     "day_number": 18,
+     "stains": []
     },
     {
      "page": "said_17",
@@ -202,7 +219,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 19
+     "day_number": 19,
+     "stains": []
     },
     {
      "page": "said_18",
@@ -213,7 +231,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 20
+     "day_number": 20,
+     "stains": []
     },
     {
      "page": "said_19",
@@ -224,7 +243,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 21
+     "day_number": 21,
+     "stains": []
     },
     {
      "page": "said_20",
@@ -235,7 +255,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 22
+     "day_number": 22,
+     "stains": []
     },
     {
      "page": "said_21",
@@ -246,7 +267,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 23
+     "day_number": 23,
+     "stains": []
     },
     {
      "page": "said_22",
@@ -257,7 +279,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 24
+     "day_number": 24,
+     "stains": []
     },
     {
      "page": "said_23",
@@ -268,7 +291,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 25
+     "day_number": 25,
+     "stains": []
     },
     {
      "page": "said_24",
@@ -279,7 +303,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 26
+     "day_number": 26,
+     "stains": []
     },
     {
      "page": "said_25",
@@ -290,7 +315,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 27
+     "day_number": 27,
+     "stains": []
     },
     {
      "page": "said_26",
@@ -301,7 +327,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 28
+     "day_number": 28,
+     "stains": []
     },
     {
      "page": "said_27",
@@ -312,7 +339,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 29
+     "day_number": 29,
+     "stains": []
     },
     {
      "page": "said_28",
@@ -323,7 +351,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 30
+     "day_number": 30,
+     "stains": []
     },
     {
      "page": "said_29",
@@ -334,7 +363,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 31
+     "day_number": 31,
+     "stains": []
     },
     {
      "page": "said_30",
@@ -345,7 +375,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 32
+     "day_number": 32,
+     "stains": []
     },
     {
      "page": "said_31",
@@ -356,7 +387,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 33
+     "day_number": 33,
+     "stains": []
     },
     {
      "page": "said_32",
@@ -367,7 +399,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 34
+     "day_number": 34,
+     "stains": []
     },
     {
      "page": "said_33",
@@ -378,7 +411,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 35
+     "day_number": 35,
+     "stains": []
     },
     {
      "page": "said_34",
@@ -389,7 +423,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 36
+     "day_number": 36,
+     "stains": []
     },
     {
      "page": "said_35",
@@ -400,7 +435,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 37
+     "day_number": 37,
+     "stains": []
     },
     {
      "page": "said_36",
@@ -411,7 +447,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 38
+     "day_number": 38,
+     "stains": []
     },
     {
      "page": "said_37",
@@ -422,7 +459,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 39
+     "day_number": 39,
+     "stains": []
     },
     {
      "page": "said_38",
@@ -433,7 +471,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 40
+     "day_number": 40,
+     "stains": []
     },
     {
      "page": "said_39",
@@ -444,7 +483,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 41
+     "day_number": 41,
+     "stains": []
     },
     {
      "page": "said_40",
@@ -455,7 +495,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 42
+     "day_number": 42,
+     "stains": []
     },
     {
      "page": "said_41",
@@ -466,7 +507,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 43
+     "day_number": 43,
+     "stains": []
     },
     {
      "page": "said_42",
@@ -477,7 +519,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 44
+     "day_number": 44,
+     "stains": []
     },
     {
      "page": "said_43",
@@ -488,7 +531,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 45
+     "day_number": 45,
+     "stains": []
     },
     {
      "page": "said_44",
@@ -499,7 +543,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 46
+     "day_number": 46,
+     "stains": []
     },
     {
      "page": "said_45",
@@ -510,7 +555,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 47
+     "day_number": 47,
+     "stains": []
     },
     {
      "page": "said_46",
@@ -521,7 +567,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 48
+     "day_number": 48,
+     "stains": []
     },
     {
      "page": "said_47",
@@ -532,7 +579,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 49
+     "day_number": 49,
+     "stains": []
     },
     {
      "page": "said_48",
@@ -543,7 +591,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 50
+     "day_number": 50,
+     "stains": []
     },
     {
      "page": "said_49",
@@ -554,7 +603,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 51
+     "day_number": 51,
+     "stains": []
     },
     {
      "page": "said_50",
@@ -565,7 +615,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 52
+     "day_number": 52,
+     "stains": []
     },
     {
      "page": "said_51",
@@ -576,7 +627,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 53
+     "day_number": 53,
+     "stains": []
     },
     {
      "page": "said_52",
@@ -587,7 +639,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 54
+     "day_number": 54,
+     "stains": []
     },
     {
      "page": "said_53",
@@ -598,7 +651,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 55
+     "day_number": 55,
+     "stains": []
     },
     {
      "page": "said_54",
@@ -609,7 +663,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 56
+     "day_number": 56,
+     "stains": []
     },
     {
      "page": "said_55",
@@ -620,7 +675,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 57
+     "day_number": 57,
+     "stains": []
     },
     {
      "page": "said_56",
@@ -631,7 +687,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 58
+     "day_number": 58,
+     "stains": []
     },
     {
      "page": "said_57",
@@ -642,7 +699,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 59
+     "day_number": 59,
+     "stains": []
     },
     {
      "page": "said_58",
@@ -653,7 +711,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 60
+     "day_number": 60,
+     "stains": []
     },
     {
      "page": "said_59",
@@ -664,7 +723,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 61
+     "day_number": 61,
+     "stains": []
     },
     {
      "page": "said_60",
@@ -675,7 +735,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 62
+     "day_number": 62,
+     "stains": []
     },
     {
      "page": "said_61",
@@ -686,7 +747,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 63
+     "day_number": 63,
+     "stains": []
     },
     {
      "page": "said_62",
@@ -697,7 +759,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 64
+     "day_number": 64,
+     "stains": []
     },
     {
      "page": "said_63",
@@ -708,7 +771,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 65
+     "day_number": 65,
+     "stains": []
     },
     {
      "page": "said_64",
@@ -719,7 +783,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 66
+     "day_number": 66,
+     "stains": []
     },
     {
      "page": "said_65",
@@ -730,7 +795,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 67
+     "day_number": 67,
+     "stains": []
     },
     {
      "page": "said_66",
@@ -741,7 +807,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 68
+     "day_number": 68,
+     "stains": []
     },
     {
      "page": "said_67",
@@ -752,7 +819,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 69
+     "day_number": 69,
+     "stains": []
     },
     {
      "page": "said_68",
@@ -763,7 +831,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 70
+     "day_number": 70,
+     "stains": []
     },
     {
      "page": "said_69",
@@ -774,7 +843,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 71
+     "day_number": 71,
+     "stains": []
     },
     {
      "page": "said_70",
@@ -785,7 +855,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 72
+     "day_number": 72,
+     "stains": []
     },
     {
      "page": "said_71",
@@ -796,7 +867,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 73
+     "day_number": 73,
+     "stains": []
     },
     {
      "page": "said_72",
@@ -807,7 +879,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 74
+     "day_number": 74,
+     "stains": []
     },
     {
      "page": "said_73",
@@ -818,7 +891,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 75
+     "day_number": 75,
+     "stains": []
     },
     {
      "page": "said_74",
@@ -829,7 +903,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 76
+     "day_number": 76,
+     "stains": []
     },
     {
      "page": "said_75",
@@ -840,7 +915,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 77
+     "day_number": 77,
+     "stains": []
     },
     {
      "page": "said_76",
@@ -851,7 +927,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 78
+     "day_number": 78,
+     "stains": []
     },
     {
      "page": "said_77",
@@ -862,7 +939,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 79
+     "day_number": 79,
+     "stains": []
     },
     {
      "page": "said_78",
@@ -873,7 +951,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 80
+     "day_number": 80,
+     "stains": []
     },
     {
      "page": "said_79",
@@ -884,7 +963,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 81
+     "day_number": 81,
+     "stains": []
     },
     {
      "page": "said_80",
@@ -895,7 +975,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 82
+     "day_number": 82,
+     "stains": []
     },
     {
      "page": "said_81",
@@ -906,7 +987,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 83
+     "day_number": 83,
+     "stains": []
     },
     {
      "page": "said_82",
@@ -917,7 +999,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 84
+     "day_number": 84,
+     "stains": []
     },
     {
      "page": "said_83",
@@ -928,7 +1011,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 85
+     "day_number": 85,
+     "stains": []
     },
     {
      "page": "said_84",
@@ -939,7 +1023,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 86
+     "day_number": 86,
+     "stains": []
     },
     {
      "page": "said_85",
@@ -950,7 +1035,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 87
+     "day_number": 87,
+     "stains": []
     },
     {
      "page": "said_86",
@@ -961,7 +1047,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 88
+     "day_number": 88,
+     "stains": []
     },
     {
      "page": "said_87",
@@ -972,7 +1059,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 89
+     "day_number": 89,
+     "stains": []
     },
     {
      "page": "said_88",
@@ -983,7 +1071,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 90
+     "day_number": 90,
+     "stains": []
     },
     {
      "page": "said_89",
@@ -994,7 +1083,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": 91
+     "day_number": 91,
+     "stains": []
     }
    ]
   },
@@ -1036,7 +1126,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j1",
@@ -1072,7 +1163,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j2",
@@ -1108,7 +1200,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j3",
@@ -1144,7 +1237,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j4",
@@ -1180,7 +1274,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j5",
@@ -1216,7 +1311,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j6",
@@ -1252,7 +1348,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j7",
@@ -1288,7 +1385,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j8",
@@ -1324,7 +1422,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j9",
@@ -1360,7 +1459,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j10",
@@ -1396,7 +1496,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j11",
@@ -1432,7 +1533,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j12",
@@ -1468,7 +1570,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j13",
@@ -1504,7 +1607,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j14",
@@ -1540,7 +1644,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j15",
@@ -1576,7 +1681,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j16",
@@ -1612,7 +1718,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j17",
@@ -1648,7 +1755,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j18",
@@ -1684,7 +1792,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j19",
@@ -1720,7 +1829,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j20",
@@ -1756,7 +1866,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j21",
@@ -1792,7 +1903,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j22",
@@ -1828,7 +1940,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j23",
@@ -1864,7 +1977,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j24",
@@ -1900,7 +2014,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j25",
@@ -1936,7 +2051,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j26",
@@ -1972,7 +2088,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j27",
@@ -2008,7 +2125,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j28",
@@ -2044,7 +2162,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j29",
@@ -2080,7 +2199,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j30",
@@ -2116,7 +2236,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j31",
@@ -2152,7 +2273,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j32",
@@ -2188,7 +2310,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j33",
@@ -2224,7 +2347,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j34",
@@ -2260,7 +2384,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j35",
@@ -2296,7 +2421,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j36",
@@ -2332,7 +2458,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j37",
@@ -2368,7 +2495,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j38",
@@ -2404,7 +2532,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j39",
@@ -2440,7 +2569,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j40",
@@ -2476,7 +2606,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j41",
@@ -2512,7 +2643,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j42",
@@ -2548,7 +2680,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j43",
@@ -2584,7 +2717,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j44",
@@ -2620,7 +2754,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j45",
@@ -2656,7 +2791,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j46",
@@ -2692,7 +2828,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j47",
@@ -2728,7 +2865,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j48",
@@ -2764,7 +2902,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j49",
@@ -2800,7 +2939,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j50",
@@ -2836,7 +2976,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j51",
@@ -2872,7 +3013,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j52",
@@ -2908,7 +3050,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j53",
@@ -2944,7 +3087,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j54",
@@ -2980,7 +3124,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j55",
@@ -3016,7 +3161,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j56",
@@ -3052,7 +3198,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j57",
@@ -3088,7 +3235,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j58",
@@ -3124,7 +3272,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j59",
@@ -3160,7 +3309,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j60",
@@ -3196,7 +3346,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j61",
@@ -3232,7 +3383,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j62",
@@ -3268,7 +3420,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j63",
@@ -3304,7 +3457,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j64",
@@ -3340,7 +3494,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j65",
@@ -3376,7 +3531,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j66",
@@ -3412,7 +3568,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j67",
@@ -3448,7 +3605,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j68",
@@ -3484,7 +3642,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j69",
@@ -3520,7 +3679,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j70",
@@ -3556,7 +3716,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j71",
@@ -3592,7 +3753,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j72",
@@ -3628,7 +3790,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j73",
@@ -3664,7 +3827,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j74",
@@ -3700,7 +3864,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j75",
@@ -3736,7 +3901,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j76",
@@ -3772,7 +3938,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j77",
@@ -3808,7 +3975,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j78",
@@ -3844,7 +4012,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j79",
@@ -3880,7 +4049,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j80",
@@ -3916,7 +4086,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j81",
@@ -3952,7 +4123,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j82",
@@ -3988,7 +4160,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j83",
@@ -4024,7 +4197,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j84",
@@ -4060,7 +4234,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j85",
@@ -4096,7 +4271,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j86",
@@ -4132,7 +4308,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j87",
@@ -4168,7 +4345,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j88",
@@ -4204,7 +4382,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j89",
@@ -4240,7 +4419,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j90",
@@ -4276,7 +4456,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j91",
@@ -4312,7 +4493,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j92",
@@ -4348,7 +4530,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j93",
@@ -4384,7 +4567,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j94",
@@ -4420,7 +4604,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j95",
@@ -4456,7 +4641,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j96",
@@ -4492,7 +4678,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j97",
@@ -4528,7 +4715,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j98",
@@ -4564,7 +4752,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j99",
@@ -4600,7 +4789,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j100",
@@ -4636,7 +4826,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j101",
@@ -4672,7 +4863,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j102",
@@ -4708,7 +4900,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j103",
@@ -4744,7 +4937,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j104",
@@ -4780,7 +4974,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j105",
@@ -4816,7 +5011,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j106",
@@ -4852,7 +5048,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j107",
@@ -4888,7 +5085,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j108",
@@ -4924,7 +5122,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j109",
@@ -4960,7 +5159,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j110",
@@ -4996,7 +5196,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j111",
@@ -5032,7 +5233,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j112",
@@ -5068,7 +5270,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j113",
@@ -5104,7 +5307,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j114",
@@ -5140,7 +5344,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j115",
@@ -5176,7 +5381,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j116",
@@ -5212,7 +5418,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j117",
@@ -5248,7 +5455,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j118",
@@ -5284,7 +5492,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j119",
@@ -5320,7 +5529,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j120",
@@ -5356,7 +5566,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j121",
@@ -5392,7 +5603,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j122",
@@ -5428,7 +5640,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j123",
@@ -5464,7 +5677,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j124",
@@ -5500,7 +5714,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j125",
@@ -5536,7 +5751,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j126",
@@ -5572,7 +5788,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j127",
@@ -5608,7 +5825,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j128",
@@ -5644,7 +5862,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j129",
@@ -5680,7 +5899,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j130",
@@ -5716,7 +5936,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j131",
@@ -5752,7 +5973,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j132",
@@ -5788,7 +6010,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j133",
@@ -5824,7 +6047,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j134",
@@ -5860,7 +6084,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j135",
@@ -5896,7 +6121,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j136",
@@ -5932,7 +6158,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j137",
@@ -5968,7 +6195,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j138",
@@ -6004,7 +6232,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j139",
@@ -6040,7 +6269,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j140",
@@ -6076,7 +6306,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j141",
@@ -6112,7 +6343,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j142",
@@ -6148,7 +6380,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j143",
@@ -6184,7 +6417,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j144",
@@ -6220,7 +6454,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j145",
@@ -6256,7 +6491,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j146",
@@ -6292,7 +6528,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j147",
@@ -6328,7 +6565,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j148",
@@ -6364,7 +6602,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j149",
@@ -6400,7 +6639,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j150",
@@ -6436,7 +6676,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j151",
@@ -6472,7 +6713,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j152",
@@ -6508,7 +6750,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j153",
@@ -6544,7 +6787,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j154",
@@ -6580,7 +6824,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j155",
@@ -6616,7 +6861,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j156",
@@ -6652,7 +6898,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j157",
@@ -6688,7 +6935,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j158",
@@ -6724,7 +6972,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j159",
@@ -6760,7 +7009,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j160",
@@ -6796,7 +7046,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j161",
@@ -6832,7 +7083,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j162",
@@ -6868,7 +7120,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j163",
@@ -6904,7 +7157,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j164",
@@ -6940,7 +7194,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j165",
@@ -6976,7 +7231,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j166",
@@ -7012,7 +7268,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j167",
@@ -7048,7 +7305,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j168",
@@ -7084,7 +7342,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j169",
@@ -7120,7 +7379,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j170",
@@ -7156,7 +7416,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j171",
@@ -7192,7 +7453,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j172",
@@ -7228,7 +7490,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j173",
@@ -7264,7 +7527,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j174",
@@ -7300,7 +7564,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j175",
@@ -7336,7 +7601,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j176",
@@ -7372,7 +7638,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j177",
@@ -7408,7 +7675,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j178",
@@ -7444,7 +7712,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j179",
@@ -7480,7 +7749,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j180",
@@ -7516,7 +7786,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j181",
@@ -7552,7 +7823,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j182",
@@ -7588,7 +7860,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j183",
@@ -7624,7 +7897,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j184",
@@ -7660,7 +7934,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j185",
@@ -7696,7 +7971,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j186",
@@ -7732,7 +8008,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j187",
@@ -7768,7 +8045,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j188",
@@ -7804,7 +8082,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j189",
@@ -7840,7 +8119,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j190",
@@ -7876,7 +8156,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j191",
@@ -7912,7 +8193,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j192",
@@ -7948,7 +8230,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j193",
@@ -7984,7 +8267,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j194",
@@ -8020,7 +8304,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j195",
@@ -8056,7 +8341,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j196",
@@ -8092,7 +8378,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j197",
@@ -8128,7 +8415,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j198",
@@ -8164,7 +8452,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j199",
@@ -8200,7 +8489,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j200",
@@ -8236,7 +8526,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j201",
@@ -8272,7 +8563,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j202",
@@ -8308,7 +8600,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j203",
@@ -8344,7 +8637,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j204",
@@ -8380,7 +8674,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j205",
@@ -8416,7 +8711,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j206",
@@ -8452,7 +8748,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j207",
@@ -8488,7 +8785,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j208",
@@ -8524,7 +8822,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j209",
@@ -8560,7 +8859,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j210",
@@ -8596,7 +8896,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j211",
@@ -8632,7 +8933,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j212",
@@ -8668,7 +8970,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j213",
@@ -8704,7 +9007,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j214",
@@ -8740,7 +9044,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j215",
@@ -8776,7 +9081,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j216",
@@ -8812,7 +9118,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j217",
@@ -8848,7 +9155,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j218",
@@ -8884,7 +9192,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j219",
@@ -8920,7 +9229,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j220",
@@ -8956,7 +9266,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j221",
@@ -8992,7 +9303,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j222",
@@ -9028,7 +9340,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j223",
@@ -9064,7 +9377,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j224",
@@ -9100,7 +9414,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j225",
@@ -9136,7 +9451,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j226",
@@ -9172,7 +9488,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j227",
@@ -9208,7 +9525,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j228",
@@ -9244,7 +9562,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j229",
@@ -9280,7 +9599,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j230",
@@ -9316,7 +9636,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j231",
@@ -9352,7 +9673,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j232",
@@ -9388,7 +9710,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j233",
@@ -9424,7 +9747,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j234",
@@ -9460,7 +9784,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j235",
@@ -9496,7 +9821,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j236",
@@ -9532,7 +9858,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j237",
@@ -9568,7 +9895,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j238",
@@ -9604,7 +9932,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j239",
@@ -9640,7 +9969,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j240",
@@ -9676,7 +10006,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j241",
@@ -9712,7 +10043,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j242",
@@ -9748,7 +10080,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j243",
@@ -9784,7 +10117,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j244",
@@ -9820,7 +10154,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j245",
@@ -9856,7 +10191,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j246",
@@ -9892,7 +10228,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j247",
@@ -9928,7 +10265,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j248",
@@ -9964,7 +10302,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j249",
@@ -10000,7 +10339,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j250",
@@ -10036,7 +10376,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j251",
@@ -10072,7 +10413,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j252",
@@ -10108,7 +10450,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j253",
@@ -10144,7 +10487,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j254",
@@ -10180,7 +10524,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j255",
@@ -10216,7 +10561,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j256",
@@ -10252,7 +10598,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j257",
@@ -10288,7 +10635,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j258",
@@ -10324,7 +10672,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "j259",
@@ -10360,7 +10709,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     }
    ]
   },
@@ -10418,7 +10768,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p01",
@@ -10465,7 +10816,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p02",
@@ -10512,7 +10864,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p03",
@@ -10559,7 +10912,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p04",
@@ -10606,7 +10960,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p05",
@@ -10653,7 +11008,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p06",
@@ -10700,7 +11056,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p07",
@@ -10747,7 +11104,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p08",
@@ -10794,7 +11152,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p09",
@@ -10843,7 +11202,8 @@
      ],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p10",
@@ -10890,7 +11250,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p11",
@@ -10937,7 +11298,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p12",
@@ -10984,7 +11346,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p13",
@@ -11031,7 +11394,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p14",
@@ -11078,7 +11442,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p15",
@@ -11125,7 +11490,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p16",
@@ -11172,7 +11538,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p17",
@@ -11219,7 +11586,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p18",
@@ -11266,7 +11634,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p19",
@@ -11313,7 +11682,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p20",
@@ -11360,7 +11730,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p21",
@@ -11407,7 +11778,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p22",
@@ -11454,7 +11826,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p23",
@@ -11501,7 +11874,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p24",
@@ -11548,7 +11922,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p25",
@@ -11595,7 +11970,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p26",
@@ -11642,7 +12018,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p27",
@@ -11689,7 +12066,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p28",
@@ -11736,7 +12114,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p29",
@@ -11783,7 +12162,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p30",
@@ -11830,7 +12210,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p31",
@@ -11877,7 +12258,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p32",
@@ -11924,7 +12306,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p33",
@@ -11971,7 +12354,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p34",
@@ -12018,7 +12402,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p35",
@@ -12065,7 +12450,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p36",
@@ -12112,7 +12498,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p37",
@@ -12159,7 +12546,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p38",
@@ -12206,7 +12594,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     },
     {
      "page": "f_p39",
@@ -12253,7 +12642,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     }
    ]
   },
@@ -12317,7 +12707,8 @@
      "gone": [],
      "decided": [],
      "day_ids": [],
-     "day_number": null
+     "day_number": null,
+     "stains": []
     }
    ]
   }

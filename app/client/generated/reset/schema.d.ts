@@ -194,7 +194,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SceneShown"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -370,6 +370,11 @@ export interface components {
              * @description The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.
              */
             day_number: number | null;
+            /**
+             * Stains
+             * @description The stains on a journal page, two at most; none on a page of another part.
+             */
+            stains: components["schemas"]["PageMark"][];
         };
         /**
          * BookPart
@@ -987,6 +992,8 @@ export interface components {
              * @description Null once the page leaves costs out.
              */
             costs: components["schemas"]["Amount"][] | null;
+            /** @description Hand-seconds, for a price in hours. */
+            work: components["schemas"]["HandSeconds"];
         };
         /** @description Work, in seconds of one person's time. */
         HandSeconds: number;
@@ -1499,6 +1506,12 @@ export interface components {
             kind: "otherwise";
         };
         /**
+         * PageMark
+         * @description A line's `mark`, or what a page with none may have: the charcoal's own.
+         * @enum {string}
+         */
+        PageMark: "blood" | "soot" | "water" | "mud" | "smudge" | "ink";
+        /**
          * PagePart
          * @description A part of the page, by the id of the opening's `screen` record that says when it opens.
          * @enum {string}
@@ -1864,12 +1877,19 @@ export interface components {
         Road: {
             road: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** @description The place. Null: nowhere. */
-            raids: components["schemas"]["Thing"] | null;
+            /** @description Where the next one goes. Null: nowhere. */
+            raids: components["schemas"]["Said"] | null;
             /** Loses */
             loses: components["schemas"]["Amount"][];
             /** Guards */
             guards: components["schemas"]["Guard"][];
+            /**
+             * Standing
+             * @description What stands at the place it goes for. Empty: unguarded.
+             */
+            standing: components["schemas"]["Said"][];
+            /** @description It would be turned away there. Null: it would not. */
+            turned: components["schemas"]["Said"] | null;
             /**
              * Posted
              * @description What the sheets say on the road's page.
@@ -1880,6 +1900,11 @@ export interface components {
              * @description False: only `posted` is known, and nothing above says where a raid would go.
              */
             forecast: boolean;
+            /**
+             * Settings
+             * @description What is picked on this page. Empty: nothing is.
+             */
+            settings: components["schemas"]["Setting"][];
         };
         /**
          * RowFull
@@ -1938,6 +1963,14 @@ export interface components {
             done_work: components["schemas"]["HandSeconds"];
             /** @description The whole of the run. */
             work: components["schemas"]["HandSeconds"];
+        };
+        /**
+         * Said
+         * @description Something by its id, with its name where the sheets have one.
+         */
+        Said: {
+            id: components["schemas"]["Id"];
+            name: components["schemas"]["Words"] | null;
         };
         /**
          * SaveMix
@@ -2171,6 +2204,16 @@ export interface components {
              */
             kind: "view";
             view: components["schemas"]["View"];
+        };
+        /** SizeCarts */
+        SizeCarts: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "size_carts";
+            /** Small */
+            small: boolean;
         };
         /** Skill */
         Skill: {

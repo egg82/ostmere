@@ -16,7 +16,7 @@ from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.actions import Refusal, SetQueue, Why
 from ashfall_app.game.api import act, view, visit
 from ashfall_app.game.save import Save
-from ashfall_app.game.work import Named
+from ashfall_app.game.work import Matters, Named
 from tests.economy.small import HOUR, line, rate
 from tests.game.joined import book, start
 from tests.game.opening.cut_in.test_line_tapped import after, lacks
@@ -35,9 +35,9 @@ def made(takes: bool = True) -> Catalogue:
                    screens=(Screen("pages", "town", ALWAYS, {"name": "the town"}), words))
 
 
-def there(catalogue: Catalogue, planks: int) -> Save:
+def there(catalogue: Catalogue, planks: int, ore: int = 500) -> Save:
     """An hour on, in which the town saws a plank and a third."""
-    return visit(start(catalogue, ore=500, planks=planks), catalogue, HOUR, True).save
+    return visit(start(catalogue, ore=ore, planks=planks), catalogue, HOUR, True).save
 
 
 def test_a_tap_at_a_full_store_is_refused_and_the_card_says_so() -> None:
@@ -50,7 +50,7 @@ def test_a_tap_at_a_full_store_is_refused_and_the_card_says_so() -> None:
 def test_the_wire_says_that_it_cannot_go_now() -> None:
     catalogue = made()
     seen = view(there(catalogue, 10), catalogue)
-    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}}))
+    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}, (Named.STORE, "ore"): "ore"}))
     blocked = {c.card: card(names, c).blocked for c in seen.cards if c.card in (SAW, DIG)}
     assert (said := blocked[SAW]) and (said.reason, said.short) == ("Not now", []) and blocked[DIG] is None
 
@@ -59,7 +59,7 @@ def test_the_wire_says_that_it_cannot_go_now() -> None:
 def test_the_wire_says_which_waits_for_room(planks: int, takes: bool, waits: bool) -> None:
     catalogue = made(takes)
     seen = view(there(catalogue, planks), catalogue)
-    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}}))
+    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}, (Named.STORE, "ore"): "ore"}))
     assert {c.card: card(names, c).no_room for c in seen.cards if c.card in (SAW, DIG)} == {SAW: waits, DIG: False}
 
 
@@ -74,3 +74,11 @@ def test_from_next_it_waits_and_the_one_behind_it_goes() -> None:
     catalogue = made()
     save = after(there(catalogue, 10), catalogue, SetQueue((QueuedRun(SAW), QueuedRun(DIG))))
     assert save.economy.days[PLAYER].tap == DIG and save.economy.orders.queue == (QueuedRun(SAW), QueuedRun(DIG))
+
+
+def test_a_line_short_of_what_it_takes_is_refused_and_says_of_what() -> None:
+    catalogue = made()
+    save = there(catalogue, 1, ore=0)
+    seen = next(c for c in view(save, catalogue).cards if c.card == SAW)
+    assert seen.lacks and (seen.lacks.why, [store for store, _ in seen.lacks.short], seen.matters) == (Why.SHORT, ["ore"], Matters.SHORT)
+    assert act(save, catalogue, HOUR, TAP, save.actions) == seen.lacks
