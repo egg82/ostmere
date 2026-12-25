@@ -21,6 +21,10 @@ export class Kept {
   linked: string | null = null;
   /** How far down the list was when the page was opened from it. */
   listAt = 0;
+  /** How far down the open page stands, which a page that has been away has lost. */
+  pageAt = 0;
+  /** The day whose lines are open on a person's page, and that page. */
+  said: { of: string; day: string } | null = null;
   lost = false;
   /** The chronicle's lines by day, as last answered, and the days whose last asking got no answer. */
   readonly days = new Map<string, Said>();
@@ -28,6 +32,10 @@ export class Kept {
   /** The chronicle's oldest day on the page, and how far down it stands. Null: the newest day, and at its end. */
   from: string | null = null;
   at: number | null = null;
+  /** The day pressed or stepped to, which stays marked until the reader scrolls. */
+  marked: string | null = null;
+  /** A phone has the sheet of days up in the chronicle's place. */
+  sheet = false;
   /** The newest day on the chronicle's page, after a link to a day long past. Null: the newest there is. */
   to: string | null = null;
   /** The chronicle is to be brought into view once the words are here. */
@@ -44,8 +52,8 @@ export class Kept {
 
   /** Where the player is in it, to be put back. */
   keep(): () => void {
-    const { part, page, listAt, linked, from, at, to } = this;
-    return () => { Object.assign(this, { part, page, listAt, linked, from, at, to, wanted: null }); };
+    const { part, page, listAt, pageAt, said, linked, from, at, to } = this;
+    return () => { Object.assign(this, { part, page, listAt, pageAt, said, linked, from, at, to, wanted: null }); };
   }
 
   /** The pages not yet shown, in the Book's order. */
@@ -106,6 +114,8 @@ export class Kept {
     this.part = "happened";
     this.page = null;
     this.at = null;
+    this.marked = null;
+    this.sheet = false;
     if (this.to !== null) this.from = this.to = null;
   }
 
@@ -113,7 +123,8 @@ export class Kept {
   toDay(page: string): void {
     this.part = "happened";
     this.page = this.linked = null;
-    this.from = page;
+    this.from = this.marked = page;
+    this.sheet = false;
     this.to = page === this.today() ? null : page;
     this.at = 0;
     this.goes = true;
@@ -138,16 +149,6 @@ export class Kept {
     return null;
   }
 
-  /** What "Next" turns to: the next page not yet shown, and with none left the one after this in its part. */
-  next(view: View, page: string): string | null {
-    const all = this.book?.chapters.flatMap((c) => c.pages.map((p) => p.page)) ?? [];
-    const unread = new Set(this.unread(view));
-    const at = all.indexOf(page);
-    const onward = [...all.slice(at + 1), ...all.slice(0, at)].find((id) => unread.has(id));
-    if (onward) return onward;
-    const part = this.find(page)?.chapter.pages ?? [];
-    return part[part.findIndex((p) => p.page === page) + 1]?.page ?? null;
-  }
 }
 
 const each = new WeakMap<Actions, Kept>();

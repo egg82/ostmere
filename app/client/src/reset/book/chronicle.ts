@@ -26,7 +26,7 @@ class Day {
   }
 
   draw(view: View, lines: readonly DayLine[], newest: boolean): void {
-    this.node.classList.toggle("newest", newest);
+    this.node.classList.toggle("bf-newest", newest);
     const key = leafKey(view, { lines: [...lines] });
     if (key === this.drawn) return;
     this.drawn = key;
@@ -43,6 +43,8 @@ export class Chronicle {
   private view: View | null = null;
   /** An older day is on its way. */
   private asking = false;
+  /** Where the chronicle last put itself: a scroll from anywhere else is the reader's. */
+  private put = 0;
 
   /** `moved`: a day has come, or hasn't. */
   constructor(private readonly ctx: ScreenContext, private readonly kept: Kept, private readonly moved: () => void) {
@@ -64,6 +66,15 @@ export class Chronicle {
   /** The days that got no answer, asked for again. */
   again(): void {
     for (const page of [...this.kept.daysLost]) this.ask(page);
+  }
+
+  /** The day in hand, or else the last whose heading has passed the top of the text. */
+  marked(): string | null {
+    if (this.kept.marked !== null) return this.kept.marked;
+    const top = this.box.getBoundingClientRect().top + 24;
+    const shown = [...this.list.children] as HTMLElement[];
+    const past = shown.filter((day) => day.getBoundingClientRect().top <= top);
+    return (past.at(-1) ?? shown[0])?.dataset["page"] ?? null;
   }
 
   focus(): void {
@@ -111,13 +122,17 @@ export class Chronicle {
   /** Where the reader was, which a page that has been away has lost: at the end it stays there as lines come. */
   private place(): void {
     this.box.scrollTop = this.kept.at ?? this.box.scrollHeight;
+    this.put = this.box.scrollTop;
   }
 
   private scrolled(): void {
     const { box, kept } = this;
     if (box.clientHeight === 0) return;   // put away, not scrolled
+    if (Math.abs(box.scrollTop - this.put) > 2) kept.marked = null;
+    this.put = box.scrollTop;
     kept.at = kept.to === null && box.scrollHeight - box.clientHeight - box.scrollTop < 4 ? null : box.scrollTop;
     this.fill();
+    this.moved();
   }
 
   /** The day after the newest on the page and the day before the oldest, once less than a screen is left below or above. What is on the

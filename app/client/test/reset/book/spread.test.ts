@@ -10,7 +10,9 @@ const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel).fil
 const one = (p: Page, sel: string): FakeEl => { const n = all(p, sel)[0]; assert.ok(n, `no ${sel} on screen`); return n; };
 const titles = (p: Page): string[] => all(p, ".leaf-title").map((n) => n.textContent);
 const open = async (p: Page, sel: string): Promise<void> => { one(p, sel).click(); await wait(5); };
-const there = (p: Page): boolean[] => [".book-bar .quiet-button", ".book-bar .main-button"].map((s) => all(p, s).length === 1);
+/** The bar's two arrows, back then on: false is dim. */
+const there = (p: Page): boolean[] => all(p, ".bf-bar .bf-turn").map((n) => n.getAttribute("aria-disabled") !== "true");
+const turn = (p: Page, by: -1 | 1): FakeEl => { const n = all(p, ".bf-bar .bf-turn")[by < 0 ? 0 : 1]; assert.ok(n, "no arrows on screen"); return n; };
 const key = (n: FakeEl, name: string): void => { const e = new FakeEvent("keydown"); Object.assign(e, { key: name }); n.dispatchEvent(e); };
 const [DOOR, KETTLE] = ["The green door", "What the kettle said"];
 
@@ -29,7 +31,8 @@ await open(p, '.book-part[data-part="journal"]');
 assert.equal(all(p, ".book-row").length, 0, "no list of titles");
 assert.deepEqual(titles(p), [KETTLE]);
 assert.deepEqual(there(p), [true, false]);
-await open(p, ".book-bar .quiet-button");
+turn(p, -1).click();
+await wait(5);
 assert.deepEqual(titles(p), [DOOR]);
 assert.deepEqual(there(p), [true, true]);
 
@@ -38,12 +41,13 @@ one(p, ".leaf-title").focus();
 key(one(p, ".leaf-title"), "ArrowRight");
 assert.deepEqual(titles(p), [KETTLE]);
 assert.equal(fakeDocument.activeElement, one(p, ".leaf-title"));
-one(p, ".book-bar .quiet-button").focus();
-key(one(p, ".book-bar .quiet-button"), "ArrowLeft");
-assert.equal(fakeDocument.activeElement, one(p, ".book-bar .quiet-button"), "a button that stays keeps it");
-one(p, ".book-bar .main-button").focus();
-await open(p, ".book-bar .main-button");
-assert.equal(fakeDocument.activeElement, one(p, ".leaf-title"), "Next went");
+turn(p, -1).focus();
+key(turn(p, -1), "ArrowLeft");
+assert.equal(fakeDocument.activeElement, turn(p, -1), "a button that stays keeps it");
+turn(p, 1).focus();
+turn(p, 1).click();
+await wait(5);
+assert.equal(fakeDocument.activeElement, turn(p, 1), "an arrow that has gone dim stays, and keeps it");
 
 // two pages: pairs from the first, both read, and no other
 p = await book("visit", 900);
@@ -52,7 +56,8 @@ assert.deepEqual(titles(p), [DOOR, KETTLE]);
 assert.deepEqual(p.server.looked, ["j3", "j4"]);
 assert.equal(all(p, ".leaf-head .book-new").length, 2);
 assert.deepEqual(there(p), [true, false]);
-await open(p, ".book-bar .quiet-button");
+turn(p, -1).click();
+await wait(5);
 assert.equal(titles(p).length, 2);
 assert.ok(!titles(p).includes(DOOR));
 assert.deepEqual(there(p), [false, true]);

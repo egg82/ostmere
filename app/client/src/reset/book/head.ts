@@ -1,43 +1,42 @@
-// The top of the Book: its title with the one row of parts beside it, each with how many of its pages are new. It stands over whatever
-// is up.
-import { el, setText, tapFeedback } from "../../ui/dom";
-import { held } from "../shell/focus";
+// The Book's title and its parts, each with how many of its pages are new: a row under a phone's top, a column on a wide screen.
+import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Chapter, Kept, Part } from "./kept";
 
-/** One part's button: its name, and how many of its pages are new. */
-function partButton(ctx: ScreenContext, chapter: Chapter, unread: ReadonlySet<string>, up: boolean, go: (part: Part) => void): HTMLButtonElement {
+function partButton(ctx: ScreenContext, part: Part, go: (part: Part) => void) {
   const node = el("button", "book-part");
+  const name = el("span", "part-name"), count = el("span", "book-count"), heard = el("span", "heard-only");
   node.type = "button";
-  node.addEventListener("click", () => { tapFeedback(); go(chapter.part); });
-  const n = chapter.pages.filter((p) => unread.has(p.page)).length;
-  node.dataset["part"] = chapter.part;
-  node.setAttribute("aria-pressed", String(up));
-  node.append(el("span", "part-name", chapter.title));
-  if (n > 0) node.append(" ", el("span", "book-count", String(n)), el("span", "heard-only", ` ${ctx.word("new_entry")}`));
-  return node;
+  node.dataset["part"] = part;
+  node.addEventListener("click", () => { tapFeedback(); go(part); });
+  node.append(name, " ", count, heard);
+  return {
+    node,
+    draw: (chapter: Chapter, n: number, up: boolean) => {
+      setText(name, chapter.title);
+      setText(count, n > 0 ? String(n) : "");
+      setText(heard, n > 0 ? ` ${ctx.word("new_entry")}` : "");
+      node.setAttribute("aria-pressed", String(up));
+    },
+  };
 }
 
 export function head(ctx: ScreenContext, kept: Kept, go: (part: Part) => void): { readonly node: HTMLElement; draw(view: View): void } {
-  const node = el("div", "book-head");
+  const node = el("div", "bf-side");
   const name = el("h1", "screen-title");
-  const parts = el("div", "book-parts");
+  const parts = el("div", "bf-parts");
   parts.setAttribute("role", "group");
   node.append(name, parts);
-  let drawn = "";
+  let buttons = new Map<string, ReturnType<typeof partButton>>();
   return {
     node,
     draw: (view) => {
       setText(name, ctx.word("heading/book"));
       const up = kept.chapter();
       if (!up || !kept.book) return;
-      const unread = kept.unread(view);
-      const key = JSON.stringify([kept.book.revision, up.part, unread]);
-      if (key === drawn) return;
-      drawn = key;
-      const fresh = new Set(unread), hand = held(parts);
-      parts.replaceChildren(...kept.book.chapters.map((c) => partButton(ctx, c, fresh, c === up, go)));
-      hand?.(parts);
+      const fresh = new Set(kept.unread(view)), chapters = kept.book.chapters;
+      buttons = keyed(parts, chapters, (c) => c.part, buttons, (c) => partButton(ctx, c.part, go));
+      for (const c of chapters) buttons.get(c.part)!.draw(c, c.pages.filter((p) => fresh.has(p.page)).length, c === up);
     },
   };
 }
