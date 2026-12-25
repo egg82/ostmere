@@ -35,7 +35,7 @@ def in_town(town: Town) -> tuple[PersonId, ...]:
     cards = town.plan.catalogue.cards
     out = {who for card, state in town.economy.cards.items() if state.trip and (state.ends is not None or cards[card].hours_out is not None)
            for who in on_it(town.plan.catalogue, state)}
-    here = (who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds))
+    here = town.facts.same("in_town", lambda: tuple(who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds)))
     return tuple(who for who in (PLAYER, *here) if who not in out)
 
 

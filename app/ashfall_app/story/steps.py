@@ -91,7 +91,7 @@ def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, 
     result line wait for somebody to look in. `facts` has the card's stage as done, and `went` is economy/went.py's."""
     card, work = catalogue.cards[finish.card], Working(story, catalogue, facts, now)
     owed = tuple(f for f in story.owed if card.stages is not None or f.card != card.id or f.outcome != finish.outcome)
-    since = {**story.since, card.id: now} if last_stage(card, finish.stage) else story.since
+    since = {**story.since, card.id: now} if last_stage(card, finish.stage) and story.since.get(card.id) != now else story.since
     dated, stages = finish.stage in catalogue.dated.get(card.id, ()), story.stages
     if dated:
         stages = {**stages, stage_name(card.id, finish.stage): now}

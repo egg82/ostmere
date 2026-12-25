@@ -54,11 +54,11 @@ class Seen:
 
     @cached_property
     def kinds(self) -> Mapping[str, int]:
-        return _kinds(self.town, tuple(self.town.plan.catalogue.questions.values()))
+        return self.town.facts.same("kinds", lambda: _kinds(self.town, tuple(self.town.plan.catalogue.questions.values())))
 
     @cached_property
     def of_this_act(self) -> Mapping[str, int]:
-        return _kinds(self.town, _of_this_act(self.town))
+        return self.town.facts.same("of_this_act", lambda: _kinds(self.town, _of_this_act(self.town)))
 
 
 type Turn = tuple[StoreId, int]

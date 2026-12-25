@@ -128,8 +128,9 @@ def all_day(town: Town) -> tuple[CardId, ...]:
 
 def started(town: Town) -> Economy:
     """Every stage that can start does, in the order they pay. Each sees what the ones before it took."""
+    at_hand = town.at_hand
     for card in town.order(town):
-        if is_open(town, card) and between(state_of(town.economy, card.id), card) and not waits(town, card):
+        if card.id in at_hand and is_open(town, card) and between(state_of(town.economy, card.id), card) and not waits(town, card):
             before = state_of(town.economy, card.id).trip
             town = replace(town, economy=_start(town, card))
             if before is None and (trip := state_of(town.economy, card.id).trip):

@@ -8,6 +8,7 @@ from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
 from ..design.compile.heaps import on_heap
+from ..design.gated import Gated
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..engine.core.ids import CardId, StoreId
@@ -220,6 +221,22 @@ class Plan:
         """What the cellar holds of each store, on top of the store's own cap."""
         kept = [e for e in self._brought if e.on is On.CAP and e.held_in is Holder.CELLAR]
         return {store: tuple(e for e in kept if store in town_stores(e)) for e in kept for store in town_stores(e)}
+
+    @cached_property
+    def gated_cards(self) -> Gated[Card]:
+        return Gated(tuple(self.catalogue.cards.values()))
+
+    @cached_property
+    def gated_even(self) -> Gated[Effect]:
+        return Gated(self.even)
+
+    @cached_property
+    def gated_nightly(self) -> Gated[Effect]:
+        return Gated(self.nightly)
+
+    @cached_property
+    def gated_standing(self) -> Gated[Card]:
+        return Gated(self.standing)
 
     @cached_property
     def standing(self) -> tuple[Card, ...]:
