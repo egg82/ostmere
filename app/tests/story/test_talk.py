@@ -54,6 +54,11 @@ def test_en72_a_visit_has_two_chatter_lines_and_one_nag_the_latest_stretch_first
     assert visits(made, with_states(new(made), on=True), 3) == [["nag.1", "new.1", "old.1"], ["nag.2", "old.2"], []]
 
 
+def test_en72_a_visit_that_plays_a_scene_has_one_chatter_line_and_its_nag() -> None:
+    made = catalogue((beat("one"),), lines=(chat("c.1"), chat("c.2", 2), chat("c.3", 3), chat("c.4", 4), nag("nag.1")))
+    assert visits(made, new(made), 3) == [["nag.1", "c.1"], ["c.2", "c.3"], ["c.4"]]
+
+
 def test_en71_once_one_version_of_a_line_is_said_no_other_plays() -> None:
     made = catalogue(lines=(chat("first", when=flag("on")), chat("second")), states=(state("on"),))
     save = look(with_states(new(made), on=False), made, 1).save

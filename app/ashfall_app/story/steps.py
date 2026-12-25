@@ -129,7 +129,7 @@ def arrive(story: Story, catalogue: Catalogue, facts: Facts, arrival: Arrival,
     if opened is not None:
         return _scene(work, opened, store, replace(progress, picks=(), played=(*progress.played, opened.id)), arrival)
     told, _ = results.after(work, progress.late, frozenset())
-    said = talk.talk(work, arrival.raids, arrival.began)
+    said = talk.talk(work, arrival.raids, arrival.began, bool(progress.played))
     questions.asked(work)
     return replace(_told(work), lines=said.lines, notes=said.notes, results=told)
 

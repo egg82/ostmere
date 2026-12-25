@@ -17,8 +17,8 @@ from .reading import Working
 from .results import said
 from .state import RaidSaid, Said, Story
 
-CHATTER, NAGS = 2, 1
-"""The most of each in one visit (EN72)."""
+CHATTER, BESIDE_A_SCENE, NAGS = 2, 1, 1
+"""The most of each in one visit (EN72). Beside a scene there is less chatter."""
 ONCE_SHOWN = (Slot.CHATTER, Slot.NAG)
 """Daily talk. A line of it with words is said, and sets what it sets, once it has been on screen (rulings 572a, 577)."""
 
@@ -43,9 +43,9 @@ class _Pass:
         return holds(when, self._value)
 
 
-def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
+def talk(work: Working, raids: tuple[Raid, ...], began: bool, with_scene: bool) -> Talked:
     """A visit that `began` has chatter, a nag and, if there were raids, one line for them all. Pages and notes are written whenever the story moves."""
-    chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), CHATTER))) if began else ()
+    chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), BESIDE_A_SCENE if with_scene else CHATTER))) if began else ()
     nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
     notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
