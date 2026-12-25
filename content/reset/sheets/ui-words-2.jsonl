@@ -167,9 +167,6 @@
 {"id": "can_leave_soon", "kind": "state", "text": "Answer before you go, or it's settled without you.", "where": "every question with a `left` marked soon", "serves": "SC19", "from": "new"}
 {"id": "have", "kind": "state", "text": "You have {n}", "where": "questions", "serves": "SC17", "from": "today:app/ashfall_app/rules/opening.toml#ui.card.have"}
 {"id": "short_of", "kind": "state", "text": "Not enough {item}: {n} more needed", "where": "answers and cards; {item} is the plural or the mass noun", "serves": "SC18", "from": "new"}
-{"id": "change_for_now", "kind": "state", "text": "You can change this for now.", "where": "every answer with a `change`, while it can still be changed", "serves": "SC20", "from": "new"}
-{"id": "change_costs", "kind": "state", "text": "Changing it costs {cost}", "where": "questions", "serves": "SC20", "from": "new"}
-{"id": "change_free", "kind": "state", "text": "Changing it costs nothing", "where": "questions", "serves": "SC20", "from": "new"}
 {"id": "work_empty", "kind": "state", "text": "Nothing to do here right now.", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "changed", "kind": "state", "text": "Changed", "where": "cards", "serves": "SC22", "from": "new"}
 {"id": "need_met", "kind": "state", "text": "Can go on now", "where": "cards, where what a stage waited for has come", "serves": "SC22", "from": "new"}
@@ -291,7 +288,7 @@
 {"id": "not_counted", "kind": "state", "text": "Not counted yet", "where": "head and stores", "serves": "SC47", "from": "new"}
 {"id": "level", "kind": "state", "text": "level {n}", "where": "skill page", "serves": "SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.skill.level"}
 {"id": "skill_faster", "kind": "state", "text": "Level {n}: work {p}% faster", "where": "a skill's row on the town's page, what the next level brings; not shown for a level with `same_pace`; {p} is how much faster than at the level before it", "serves": "SC3", "from": "new"}
-{"id": "skill_top", "kind": "state", "text": "max", "where": "a skill's row on the town's page, at its top, in place of what the next level brings", "serves": "SC3", "from": "new"}
+{"id": "skill_top", "kind": "state", "text": "max", "where": "a skill's row on the town's page, at its top, on the line of its name and level", "serves": "SC3", "from": "new"}
 {"id": "skill_cards", "kind": "state", "text": "Goes up with {cards}", "where": "a skill's row on the town's page; {cards} is the names of the cards on screen that train it", "serves": "SC3", "from": "new"}
 {"id": "new_entry", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "waiting_empty", "kind": "state", "text": "Nobody is waiting on you.", "where": "Waiting on you", "serves": "SC16", "from": "new"}
