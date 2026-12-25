@@ -18,7 +18,7 @@ const up = (): Promise<Page> => page(["mixes/small", "mixes/small_after"], (serv
   server.preview = async (request) => {
     trying.push(request.trying);
     const got = await preview(request) as Wire["Preview"];
-    const after = (store: string, rate: number): Wire["StoreAfter"] => ({ store, rate: moved ? rate : 0, fills_at: null, empties_at: null, untimed: null });
+    const after = (store: string, rate: number): Wire["StoreAfter"] => ({ store, rate: moved ? rate : 0, fills_at: null, empties_at: null });
     return { ...got, stores_after: [...got.stores_after, after("fall", -2), after("rise", 3)], landings: [{ card: "goal", name: "Goal", lands_at: got.until_at + (moved ? 7200 : 10800), short_of: { id: "rise", name: "rise" } }] };
   };
 });
@@ -65,7 +65,7 @@ assert.equal(one(p, ".mt-short").getAttribute("aria-expanded"), "false");
 const before = shares(p);
 press(open(p, 0).querySelectorAll(".mt-keys button")[0]!);
 assert.deepEqual(shares(p).slice(1), before.slice(1), "no other job takes it");
-assert.notEqual(idle(p), null);
+assert.ok(idle(p) !== null);
 nudge(p, 1, "more");
 assert.deepEqual(shares(p).filter((_, i) => i !== 1), ["0%", ...before.slice(2)]);
 
@@ -75,7 +75,7 @@ press(button(p, "\u2039"));
 press(all(p, ".th-edit")[0]!);
 assert.deepEqual(shares(p), left);
 undo(p);
-assert.notDeepEqual(shares(p), left);
+assert.ok(shares(p).join() !== left.join());
 
 // Save as new leaves the focus on More, where it was asked from
 fromMore(p, "Save as new");
