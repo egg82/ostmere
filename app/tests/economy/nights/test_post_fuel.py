@@ -28,7 +28,7 @@ def state(**values: Value) -> Facts:
 HELD: Facts = {(Fact.OPENED, "iii-5"): True, **state(seam="held", post_way="keep", nicholas_is="post", fuel_way="one", season="clear", post_short=True, kept=True)}
 NEWS: Facts = {**HELD, (Fact.SEEN, "news"): True}
 SOLD: Facts = {**NEWS, (Fact.SEEN, "sold"): True, **state(kept=False)}
-LESSER: Facts = {(Fact.DONE, "far_anchor"): True, (Fact.SEEN, "working_stands"): True, **state(lists_on=True, anchor_at="forge", post_order="low")}
+LESSER: Facts = {(Fact.OPENED, "iii-4"): True, (Fact.DONE, "far_anchor"): True, (Fact.SEEN, "working_stands"): True, **state(lists_on=True, anchor_at="forge", post_order="low")}
 RAID: Facts = {(Fact.OPENED, "ii-5"): True, (Fact.SEEN, "raid_2"): True}
 
 
