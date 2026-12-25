@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "5b273560e10b209d",
+ "revision": "17e0511dcc88160e",
  "chapters": [
   {
    "part": "happened",
@@ -395,11 +395,11 @@
    "title": "The town's long work",
    "pages": [
     {
-     "page": "w1",
-     "title": "The long fence",
+     "page": "long_work",
+     "title": "The town's long work",
      "lines": [
       {
-       "line": "xw1_0",
+       "line": "xlong_work_0",
        "text": "Forty boards done. Nobody has counted what's left.",
        "voice": "telling",
        "person": null,

@@ -228,7 +228,7 @@ def lines() -> Iterable[Pair]:
         bars = shuts("talk", at) if talk else []
         want |= {"hush": every(*hushes())} if talk or r["in"] == "return" and r["seq"] != 3 else {}
         slot = talk or r["in"] in ("goal", "raid", "return")
-        known = r["in"].startswith("person:")   # it opens with its stretch, and nothing ends it
+        known = r["in"].startswith(("person:", "long_work:"))   # it opens with its stretch, and nothing ends it
         yield r["id"], full(want), full(made | {"when": own(at, made["when"], bars) if slot else opened_by(at, made["when"]) if known else made["when"]})
 
 

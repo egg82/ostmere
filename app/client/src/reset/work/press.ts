@@ -9,6 +9,8 @@ const DOWN_MS = 50;
 const CLICK_MS = 50;
 /** What can be pressed. A press anywhere else holds nothing back once the finger is up. */
 const PRESSABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"]";
+/** What Space presses, its click coming as the key comes up. In a field it types. */
+const SPACED = "button, summary, input[type=\"checkbox\"], input[type=\"radio\"], [role=\"button\"], [role=\"tab\"]";
 
 export class Press {
   private down = false;
@@ -34,6 +36,25 @@ export class Press {
     for (const type of ["pointerup", "pointercancel"]) document.addEventListener(type, () => { this.up(); if (this.onThing) this.last = clock(); }, true);
     // an end that never came: something of the browser's own took it
     document.addEventListener("pointermove", (e) => { if (this.down && e.buttons === 0) this.up(); }, true);
+    let spaced = false;
+    const release = (): void => {
+      if (!spaced) return;
+      spaced = false;
+      this.up();
+      this.last = clock();
+    };
+    document.addEventListener("keydown", (e) => {
+      const { key, repeat, target } = e as KeyboardEvent;
+      const hit = key === " " && !repeat ? (target as Element).closest(SPACED) as HTMLButtonElement | null : null;
+      if (!hit || hit.disabled) return;
+      spaced = this.down = this.onThing = true;
+      window.clearTimeout(this.clicking);
+      this.clicking = undefined;
+      this.count++;
+      this.last = clock();
+    }, true);
+    document.addEventListener("keyup", (e) => { if ((e as KeyboardEvent).key === " ") release(); }, true);
+    document.addEventListener("blur", release, true);   // focus gone, and the click with it
   }
 
   now(): number { return this.clock(); }

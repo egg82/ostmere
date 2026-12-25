@@ -13,7 +13,6 @@ from ..cards import paces, state_of
 from ..hands.line_runs import bar_now, needs_of, rate_of, rest_of, whole
 from ..hands.times import WORKED
 from ..limits.floors import floor
-from ..limits.rooms import room_turns
 from ..plan import Plan
 from ..settling.instant import Instant
 from ..settling.spans import reaches
@@ -90,12 +89,11 @@ def next_begun(bar: Bar, town: Economy) -> Economy:
 
 
 def asked(at: Instant) -> Iterator[int]:
-    """When a store comes to hold what a card or a line needs to begin, or no longer does, or to have room for it, and when a hurt is over. The loop doesn't stop
+    """When a store comes to hold what a card or a line needs to begin, or no longer does, and when a hurt is over. The loop doesn't stop
     for all of these: as a bar ends is when they are read."""
     town, economy = at.town, at.town.economy
     marks = [(store, left) for (_, store), left in at.wants.items()]
     marks += [need for card in _lines(town) for need in (needs_of(town, rest_of(economy, card)) or {}).items()]
-    marks += [(store, mark - floor(town, store)) for card in _lines(town) for store, mark in room_turns(town, town.plan.catalogue.cards[card])]
     for store, needs in marks:
         rate, more = at.table.rates.get(store, NONE), needs + floor(town, store) - amount_in(economy, store)
         if (when := reaches(rate, economy.time, more if rate > 0 else more - 1)) is not None:

@@ -117,7 +117,7 @@ button.goal-line, .goal-way, .head-tile { cursor: pointer; }
 :is(.store-top, .rate-go, .store-turn, .store-more):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 :is(.store-top, .rate-go, .store-turn, .store-more):active { background: var(--press); }
 @media (hover: hover) { :is(.store-top, .rate-go, .store-turn, .store-more):hover { background: var(--press); } }
-.head-tile:hover, .goal-way:hover, button.goal-line:hover { background: var(--press); }
+@media (hover: hover) { .head-tile:hover, .goal-way:hover, button.goal-line:hover { background: var(--press); } }
 :is(.goal-line, .goal-way, .head-tile):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* the camp's level (head/camp.ts): its level, the next thing and the bar to it. It is warm, being the player's, and no control. */

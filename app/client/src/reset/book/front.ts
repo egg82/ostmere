@@ -20,6 +20,21 @@ function pageList(ctx: ScreenContext, chapter: Chapter): HTMLElement {
   return list;
 }
 
+function section(heading: string, ...nodes: Node[]): HTMLElement {
+  const node = el("section");
+  node.append(el("h2", "leaf-sub", heading), ...nodes);
+  return node;
+}
+
+/** "Done": the town's long work over the finished cards, a heading each. With no long work, the names alone. */
+function donePart(ctx: ScreenContext, chapter: Chapter, work: Chapter | undefined): HTMLElement {
+  if (!work) return pageList(ctx, chapter);
+  const node = el("div", "bf-done");
+  node.append(section(work.title, ...work.pages.flatMap((p) => p.lines.map((l) => el("p", "", l.text)))));
+  if (chapter.pages.length > 0) node.append(section(ctx.word("heading/done_finished"), pageList(ctx, chapter)));
+  return node;
+}
+
 export function front(ctx: ScreenContext, kept: Kept): Front {
   const node = el("div", "book-body");
   const waiting = waitingList(ctx);
@@ -32,7 +47,8 @@ export function front(ctx: ScreenContext, kept: Kept): Front {
       const key = JSON.stringify([kept.book.revision, chapter.part]);
       if (key !== listed) {
         listed = key;
-        node.replaceChildren(chapter.part === "waiting" ? waiting.node : pageList(ctx, chapter));
+        node.replaceChildren(chapter.part === "waiting" ? waiting.node
+          : chapter.part === "done" ? donePart(ctx, chapter, kept.book.chapters.find((c) => c.part === "long_work")) : pageList(ctx, chapter));
       }
       if (chapter.part === "waiting") waiting.draw(view);   // its rows are the view's, which move without the Book's words
     },

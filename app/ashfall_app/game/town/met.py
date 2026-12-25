@@ -1,6 +1,7 @@
 """Whom the player has met (SC52): nobody else is named to them anywhere."""
 from collections.abc import Iterator, Set
 from dataclasses import replace
+from math import inf
 
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, PersonId
@@ -19,6 +20,16 @@ def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Pictur
     asked = {who for offer in page.looked.questions if offer in catalogue.questions for who in catalogue.questions[offer].who}
     drawn = {f.person for f in town.figures} if town else set[PersonId]()
     return frozenset({PLAYER} | scenes | asked | _speakers(catalogue, _heard(story, page, on_screen)) | page.looked.people | drawn)
+
+
+def in_order(page: Page, met: Set[PersonId], catalogue: Catalogue) -> tuple[PersonId, ...]:
+    """The order that is kept, then those of `met` that it doesn't have, in the catalogue's order. In a save with none kept, whoever
+    has spoken stands first, by the first day they did."""
+    kept = page.met_order
+    new = [who for who in catalogue.people if who in met and who not in (kept or ())]
+    if kept is None:
+        new.sort(key=lambda who: page.spoke.get(who, (inf,))[0])
+    return (*(kept or ()), *new)
 
 
 def _heard(story: Story, page: Page, on_screen: bool) -> Set[LineKey]:

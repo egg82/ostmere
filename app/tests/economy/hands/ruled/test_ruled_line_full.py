@@ -108,8 +108,9 @@ def test_a_line_whose_full_store_a_build_still_wants_goes_on() -> None:
     made = weaving()
     wall = replace(card("wall", {"wattle": 60}), when=made.cards[WEAVE].when)
     made = replace(made, cards={**made.cards, wall.id: wall})
-    loop = ruled(made, FILL, wattle=units(60))
-    assert loop.now().wants and on(through(loop, 1)) == {PLAYER: {"weave": 1}}
+    loop = ruled(made, FILL, wattle=units(60) - units(1) // 2)
+    assert loop.now().wants and on(through(loop, 1)) == {PLAYER: {"weave": 1}}, "half a thing short of what the wall starts with"
+    assert not through(loop, HOUR).now().wants, "it got the rest and started"
 
 
 COLD = {"cold": Level(Measures.NEED, "warmth", True, Fraction(2), Fraction(5))}
@@ -126,6 +127,13 @@ def test_a_line_that_meets_a_need_goes_on_with_its_store_full_until_the_need_is_
     assert on(through(loop, 5 * HOUR // 2 - 1)) == {PLAYER: {"weave": 1}}
     assert on(through(loop, 5 * HOUR // 2 + 1)) == {PLAYER: {"dig": 1}} and there(loop.economy, "warmth") == 6
     assert on(through(loop, HOURS * HOUR)) == {PLAYER: {"dig": 1}} and there(loop.economy, "stone") == Fraction(19, 2)
+
+
+def test_a_rule_that_goes_by_a_need_has_its_line_begin_as_there_is_room_again() -> None:
+    """A thing an hour is gone from the full store, and nothing else happens at that instant."""
+    cold = leveled(weaving(lost("wattle", 1)), COLD)
+    loop = through(ruled(cold, TapRule(NeedIs(StateId("cold")), WEAVE), wattle=units(10), warmth=1), 5 * HOUR)
+    assert there(loop.economy, "stone") == 4, "a quarter of each hour and a bit is the line's, one hour of the five in all"
 
 
 @pytest.mark.parametrize("wattle", [5, 10])

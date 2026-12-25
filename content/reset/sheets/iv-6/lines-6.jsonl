@@ -72,6 +72,8 @@
 {"id": "names_down.2", "in": "names_down", "seq": 2, "who": "bedesman", "when": "always", "text": "When somebody from this house dies, I say their name. Would you want it written down as well?", "from": "new"}
 {"id": "names_down.3.v2", "in": "names_down", "seq": 3, "who": "anne", "when": "anne_is=town", "text": "Written down where?", "from": "new"}
 {"id": "names_down.3", "in": "names_down", "seq": 3, "who": "joan", "when": "always", "text": "Who'd write it?", "from": "new"}
+{"id": "names_down.4.v3", "in": "names_down", "seq": 4, "who": "bedesman", "when": "anne_is=town & chronicle", "text": "On Kate's list, I suppose, where anybody could come and look.", "from": "new"}
+{"id": "names_down.4.v4", "in": "names_down", "seq": 4, "who": "bedesman", "when": "!anne_is=town & chronicle", "text": "Kate, I suppose. She's begun a list.", "from": "new"}
 {"id": "names_down.4.v2", "in": "names_down", "seq": 4, "who": "bedesman", "when": "anne_is=town", "text": "In a book, I suppose, that anybody could come and look in. There isn't one yet.", "from": "new"}
 {"id": "names_down.4", "in": "names_down", "seq": 4, "who": "bedesman", "when": "always", "text": "Kate, I suppose, or somebody with a good hand. Nobody's been asked yet.", "from": "new"}
 {"id": "names_down.5.v2", "in": "names_down", "seq": 5, "who": "anne", "when": "anne_is=town", "text": "Then I'd want the day put beside it, and where they were going. Who is it that wants to know?", "from": "new"}

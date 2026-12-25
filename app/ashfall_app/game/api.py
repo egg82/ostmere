@@ -28,9 +28,10 @@ from .show.ahead import ahead, runs_to, skills_beside, tried
 from .show.happened import record
 from .show.party import party as party_shown
 from .show.people import said_page
+from .show.desk import desk
 from .show.seen import people_read
 from .show.whole import shown
-from .town.met import remembered
+from .town.met import in_order, remembered
 from .town.telling import timed
 from .versions import SAVE_FORMAT
 from .work import GoalView, SkillAheadView
@@ -93,7 +94,7 @@ def visit(save: Save, catalogue: Catalogue, now: int, opened: bool, stop: Stop |
     seen = _looked_in(came.save, catalogue, now, Asks.OPENS if opened else Asks.READS)
     save, told_now = record.heard(seen.save, catalogue, Seam())
     said = _said(seen, catalogue)
-    return Visit(save, seen.began, seen.away, seen.scenes, said.coming_home, said.talk, said.ended, True, told_now)
+    return Visit(_ordered(save, catalogue), seen.began, seen.away, seen.scenes, said.coming_home, said.talk, said.ended, True, told_now)
 
 
 def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) -> Done | Refusal:
@@ -116,7 +117,13 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     done = here(kept, catalogue, Seam())
     brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.to_tell else visits.LookedIn(done, False)
     save, told_now = record.heard(record.dated(counted(brought.save, action), read), catalogue, Seam())
-    return Done(save, (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines), (*read, *told_now))
+    return Done(_ordered(save, catalogue), (*seen.scenes, *brought.scenes), (*seen.lines, *given.lines, *brought.lines), (*read, *told_now))
+
+
+def _ordered(save: Save, catalogue: Catalogue) -> Save:
+    """With whoever a request finds met for the first time at the end of the order they were met in."""
+    order = in_order(save.page, desk(save, catalogue, Seam()).met_before, catalogue)
+    return save if order == save.page.met_order else replace(save, page=replace(save.page, met_order=order))
 
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
@@ -147,13 +154,13 @@ def look(save: Save, catalogue: Catalogue, now: int, look: Look, dismissed: froz
     seen, raids = story.raid_heard(seen, shown)
     save = replace(save, story=seen, page=looked(save.page, look, dismissed, shown))
     if not owed and not raids:
-        return save
+        return _ordered(save, catalogue)
     save = advance(save, catalogue, now).save
     if raids:
         save = visits.raids_told(save, catalogue, raids, Seam())
     for sets in owed:
         save = put(save, catalogue, sets, Seam())
-    return here(save, catalogue, Seam())
+    return _ordered(here(save, catalogue, Seam()), catalogue)
 
 
 def recorded(save: Save, catalogue: Catalogue) -> tuple[Save, tuple[record.Kept, ...]]:

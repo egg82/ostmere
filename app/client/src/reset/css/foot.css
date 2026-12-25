@@ -7,7 +7,6 @@
 .sm-head { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 3.25rem; padding: 0 1.1rem; border: 0; background: none; color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
 .sm-head > span:first-child { flex: 1 1 auto; min-width: 0; }
 .sm-head:disabled { color: var(--ink-dim); cursor: default; }
-.sm-head:is(:hover, :active):not(:disabled) { background: var(--press); }
 .sm-head:focus-visible, .sm-cell:focus-visible, .sm-unit:focus-visible, .sm-x:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .sm-state { color: var(--ink); }
 .sm-chev { flex: none; width: .45rem; height: .45rem; margin-top: -.2rem; border: solid var(--ink); border-width: 0 1px 1px 0; transform: rotate(45deg); }
@@ -38,7 +37,7 @@
 .sm-lab { margin: 0; color: var(--ink-hi); }
 .sm-two { display: flex; flex-wrap: wrap; background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 .sm-unit { flex: 1 1 auto; min-width: 3.25rem; min-height: 2.75rem; padding: 0 .4rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
-.sm-unit:hover { color: var(--ink-hi); background: var(--press); }
+@media (hover: hover) { .sm-unit:hover { color: var(--ink-hi); background: var(--press); } }
 .sm-unit[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .sm-times { margin: .3rem -1.1rem 0; padding: .8rem 1.1rem 0; border-top: 1px solid var(--rule); }   /* a line the full width: the times are every kind's */
 .sm-hours { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
@@ -94,7 +93,8 @@
   .tabs > .tab.sm-more { display: none; }
   .rail > .foot { position: sticky; z-index: 20; bottom: -.6rem; display: grid; grid-template-columns: 1.3fr 1fr; flex: none; gap: 4px; margin: auto 0 -.6rem; padding: .6rem; border: 0; background: var(--bg); }
   .sm-cell { display: flex; align-items: center; gap: .4rem; min-width: 0; min-height: 2.75rem; padding: 0 .5rem; border: 0; border-radius: 2px; background: var(--raise); color: var(--ink); font: inherit; font-size: var(--t-meta); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
-  .sm-cell:hover, .sm-cell[aria-expanded="true"] { background: var(--press); color: var(--ink-hi); }
+  .sm-cell[aria-expanded="true"] { background: var(--press); color: var(--ink-hi); }
+  @media (hover: hover) { .sm-cell:hover { color: var(--ink-hi); } }
   .sm-cell[aria-expanded="true"] { box-shadow: inset 2px 0 0 var(--ink-hi); }
   .sm-cell.two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.2; }
   .sm-cell:disabled { background: none; color: var(--ink-dim); cursor: default; }
@@ -105,7 +105,7 @@
   .sm-title { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .3rem 1.1rem; }
   .sm-title > h2 { margin: 0; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }
   .sm-x { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
-  .sm-x:hover { color: var(--ink-hi); }
+  @media (hover: hover) { .sm-x:hover { color: var(--ink-hi); } }
 }
 
 .sheet { max-height: calc(100dvh - 2rem); overflow-y: auto; max-width: min(30rem, calc(100vw - 2rem)); width: 100%; box-sizing: border-box; padding: 1.1rem 1.1rem 0; font: 400 var(--t-body)/1.4 "Alegreya Sans", system-ui, sans-serif; background: var(--raise); color: var(--ink); border: 0; border-radius: 2px; box-shadow: 0 1.1rem 4rem rgba(0, 0, 0, .7); }

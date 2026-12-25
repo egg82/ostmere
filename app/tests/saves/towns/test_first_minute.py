@@ -30,7 +30,7 @@ def test_a_new_save_opens_on_the_openings_first_screen_and_nothing_of_the_next_s
     assert v["cards"][0]["one_tap"] == "start" and v["goal"]["text"]
     assert {made.cards[c["card"]].stretch for c in v["cards"]} == {OPENING}
     assert [s["screen"] for s in v["screens"]] == ["work", "town", "book"]
-    for later in ("stores", "skills", "people", "questions", "notes", "talk", "orders", "mixes", "needs", "home", "landings", "roads"):
+    for later in ("stores", "skills", "people", "questions", "notes", "talk", "orders", "mixes", "needs", "home", "roads"):
         assert v[later] == [], later
     assert (v["scene"], v["bill"], v["camp"], v["season"], v["felt"]) == (None, None, None, None, [])
 

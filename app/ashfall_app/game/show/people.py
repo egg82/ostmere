@@ -7,6 +7,7 @@ from ...engine.core.ids import LineKey
 from ...story.lines import versions
 from ...story.state import Said
 from ..told import PageView
+from ..town.met import in_order
 from .desk import Desk
 from .questions import decided
 from .said import all_spoken, called
@@ -20,10 +21,10 @@ def said_page(day: int) -> str:
 
 
 def people(d: Desk) -> Iterator[PageView]:
-    """One for each person met who has something on it, once the scene they are first in has been read. It is new until it is read, and again when what is known of them changes:
+    """One for each person met who has something on it, once the scene they are first in has been read, in the order met. It is new until it is read, and again when what is known of them changes:
     an answer is the player's own, and a day they spoke is no news."""
-    for person in d.catalogue.people:
-        name = called(d, person, d.facts) if person in d.met_before and person != PLAYER else ""
+    for person in in_order(d.real.page, d.met_before, d.catalogue):
+        name = called(d, person, d.facts) if person in d.met_before and person in d.catalogue.people and person != PLAYER else ""
         if not name:
             continue
         known, looked = _known(d, person), d.real.page.looked

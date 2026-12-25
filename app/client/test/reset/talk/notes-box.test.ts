@@ -8,7 +8,7 @@ import { placeBy, type Box } from "../../../src/reset/talk/place";
 import { FakeEl, FakeEvent, fakeDocument } from "../../fake-dom";
 import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 
-// a side that has room, in this order: under, over, right, left; then the nearest gap; then none
+// a side that has room, in this order: under, over, right, left; a gap anywhere else is none
 {
   const screen: Box = { left: 0, top: 0, width: 400, height: 400 };
   const thing: Box = { left: 150, top: 150, width: 100, height: 100 };
@@ -21,7 +21,7 @@ import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from ".
   assert.deepEqual(placeBy(thing, size, screen, [under, above, right]), { left: 44, top: 150 });
   const far = placeBy(thing, size, screen, [under, above, right, left, { left: 0, top: 150, width: 400, height: 100 }]);
   assert.equal(far, null);
-  assert.deepEqual(placeBy(thing, size, screen, [under, { left: 0, top: 50, width: 400, height: 100 }, right, left]), { left: 56, top: 0 });
+  assert.equal(placeBy(thing, size, screen, [under, { left: 0, top: 50, width: 400, height: 100 }, right, left]), null, "it stands away from its thing");
 }
 
 type Shown = Wire["Shown"];
@@ -213,15 +213,28 @@ assert.equal(keptOf(p.actions).part, "notes");
 assert.equal(one(p, '.tab[data-tab="book"]').getAttribute("aria-current"), "page");
 assert.equal(strip().inert, false);
 
-// on a phone a gap that is not beside the thing is none: the box lies over the strip
+// a gap that is not beside the thing is none, on a wide page as on a phone: the box lies over the strip
+for (const phone of [true, false]) {
+  p = await full(undefined, phone);
+  set(p, ".strip", 0, 0, 360, 80);
+  set(p, CARD, 0, 640, 360, 100);
+  set(p, '.tab[data-tab="town"]', 0, 520, 360, 120);
+  await pressed();
+  await pressed();
+  assert.equal(upNote(), "a");
+  assert.deepEqual([noteBox().style["top"], noteBox().style["height"]], ["0px", "80px"], `it stands away from its thing${phone ? "" : " on a wide page"}`);
+}
+
+// a page with no strip on it (Rules) has nothing to lie over: the box takes the nearest gap, so that the note is read at all
 p = await full(undefined, true);
-set(p, ".strip", 0, 0, 360, 80);
+set(p, ".strip", 0, 0, 0, 0);
 set(p, CARD, 0, 640, 360, 100);
 set(p, '.tab[data-tab="town"]', 0, 520, 360, 120);
 await pressed();
 await pressed();
-assert.equal(upNote(), "a");
-assert.deepEqual([noteBox().style["top"], noteBox().style["height"]], ["0px", "80px"], "it stands away from its thing");
+assert.equal(upNote(), "a", "no strip and no side free: the note never shows");
+assert.ok(parseFloat(noteBox().style["top"]!) < 520, "over what can be tapped");
+assert.equal(noteBox().classList.contains("over-strip"), false);
 
 // what has scrolled under the pinned strip can't be tapped, and doesn't keep the box off it; what lies over the strip does
 for (const onTop of [false, true]) {

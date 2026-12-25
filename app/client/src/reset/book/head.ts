@@ -34,7 +34,8 @@ export function head(ctx: ScreenContext, kept: Kept, go: (part: Part) => void): 
       setText(name, ctx.word("heading/book"));
       const up = kept.chapter();
       if (!up || !kept.book) return;
-      const fresh = new Set(kept.unread(view)), chapters = kept.book.chapters;
+      // the long work is no part of its own: it stands in "Done" (front.ts)
+      const fresh = new Set(kept.unread(view)), chapters = kept.book.chapters.filter((c) => c.part !== "long_work");
       buttons = keyed(parts, chapters, (c) => c.part, buttons, (c) => partButton(ctx, c.part, go));
       for (const c of chapters) buttons.get(c.part)!.draw(c, c.pages.filter((p) => fresh.has(p.page)).length, c === up);
     },

@@ -20,7 +20,6 @@
     }
    ]
   },
-  "landings": [],
   "season": {
    "season_id": "dry",
    "name": "The dry weeks",
@@ -2152,13 +2151,12 @@
    "A bar counts what has got there and what is still on the way. Only what has got there is used."
   ],
   "book": {
-   "revision": "5b273560e10b209d",
+   "revision": "17e0511dcc88160e",
    "new_page_ids": [
     "j3",
     "j4",
     "f_p00",
-    "f_p01",
-    "w1"
+    "f_p01"
    ],
    "person_ids": [
     "p00",
@@ -2415,10 +2413,6 @@
    {
     "word": "goal_never",
     "text": "never"
-   },
-   {
-    "word": "goal_limited",
-    "text": "held back by {store} (you have {n})"
    },
    {
     "word": "goal_beyond",
@@ -2803,6 +2797,14 @@
    {
     "word": "heading/done_cards",
     "text": "Done"
+   },
+   {
+    "word": "heading/done_finished",
+    "text": "Finished"
+   },
+   {
+    "word": "heading/long_work",
+    "text": "The town's long work"
    },
    {
     "word": "heading/talked",
