@@ -2,35 +2,37 @@
 
 **Play it: https://ostmere.yggdrasil.pub**
 
-A single-player idle game for the browser, with a dark fantasy story that runs from the first tap to an ending. It
-keeps running while you're away: close the tab, and when you come back it tells you what your people did. It's a one-person project, made mostly with Claude Code and published as it stands.
+A single-player idle game for the browser, with a dark fantasy story. It keeps running while you're away: close the
+tab, and when you come back it tells you what finished, what is still waiting and what was lost. The story isn't
+finished: you can play as far as it is built, and more follows. It's a one-person project, made mostly with Claude Code
+and published as it stands.
 
-![The opening on a desktop: the scene on the left, the first cards on the right](docs/images/desktop.webp)
+![The start of a new game on a desktop: the tabs, the picture of a ruined camp with the story under it, and three cards](docs/images/desktop.webp)
 
 The whole story is in this repository under `content/`, so if you mean to play, stay out of that folder.
 
 ## What you do
 
-You start with almost nothing and a few things to do. The game is a set of small systems, each introduced by a short
-lesson on its real controls the first time it matters. You can skip any lesson.
+You start with almost nothing and one thing to do. The rest arrives a piece at a time, and the first time something
+matters a short note appears beside it. Close it with its cross; you can read it again under Notes in the Book.
 
-- **Cards.** Every kind of work is a card. Tap one to do it by hand. It shows what it takes, what it makes and how long
-  it runs, and a card that can't run yet says what it waits for.
-- **Mixes.** When tapping by hand gets tedious, pick several cards and split your time between them. They all progress
-  at once at different rates, and a live ledger shows what the mix uses and makes per hour as you change the shares.
-  Mixes are saved with a name, so you can keep one for each purpose and switch between them. Tapping a card by hand
-  pauses the mix while your hands are busy.
-- **Rules.** A rule is a tapped-together "when this happens, do that": when a
-  store runs low, switch to the mix that refills it. Rules are kept in priority order. The first whose condition holds takes the hands, and when it lets go
-  your own mix comes back.
-- **Plan and Next.** Next, in the Rules tab, is a short queue for what the hands do after the current job. Plan adds a
-  card or a mix to it, including a card that isn't ready yet, which waits its turn and runs once it is.
-- **People.** Once someone joins you, their row in the Town opens a page of their own: their cards, the mix that
-  splits their time, and the rules that run them.
-- **The Book.** Where the game writes things down. The Chronicle lists what happened and what caused it, with a summary
-  of the time since you were last here. The Journal holds the notes the game writes as you learn things.
+- **Cards.** Work is done on cards, on the Tasks tab. Tap one to do it by hand. It shows how long it takes, and a card
+  that can't run yet says what it's short of.
+- **Mixes.** When tapping by hand gets tedious, pick several cards and split your time between them. They progress at
+  once, and you can see what each store makes or loses per hour as you change the shares. Mixes are saved with a name,
+  so you can keep one for each purpose. A card you tap by hand takes over from the mix while it runs.
+- **Rules.** "When this store runs low, switch to that mix." A rule says when it holds and which mix it sets. They're
+  kept in order, the first that holds wins, the last line says what to run otherwise, and they go on while you're away.
+- **Next.** A short queue for your hands. A card that isn't ready yet has a **When ready** button that puts it there.
+- **People.** Once you can set another person's day, tap their row in the Town for their cards, their mix and their
+  rules.
+- **Questions.** Some things wait for your answer. The Book lists them under "Waiting on you".
+- **The Book.** The Chronicle is what happened, day by day, and the Journal is what you write down yourself. It also
+  keeps the people you've met, the cards you've finished and the notes.
 
-![The same opening on a phone](docs/images/phone.webp)
+![The same start on a phone, on the Town tab: the picture of the camp, its stores and a skill](docs/images/phone.webp)
+
+**Another device**, at the foot of the page, moves your game to another phone or computer. There are no passwords.
 
 ---
 
@@ -74,7 +76,6 @@ These settings are optional and off until set:
 | Feature | Settings |
 |---|---|
 | Reminders to play (web push) | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (a `mailto:` or `https:` contact for whoever runs it), and `python -m ashfall_app.jobs reminders` run every few minutes |
-| Lines written by Claude | `ANTHROPIC_API_KEY`. Without it every line comes from the authored stand-ins; with it Claude words them, and any failed call falls back to the stand-in (`app/ashfall_app/writer/live.py`) |
 | Your own address in device-transfer links | `ASHFALL_PUBLIC_URL` (default https://ostmere.yggdrasil.pub) |
 | Analytics (Umami) | `ASHFALL_UMAMI_SCRIPT_URL`, `ASHFALL_UMAMI_WEBSITE_ID` |
 | Log detail | `LOG_LEVEL` (default `info`); logs are one `key=value` line per event |
@@ -96,6 +97,7 @@ nothing outside itself. The code and the cluster still say `ashfall`, the game's
 ```sh
 cd app
 pip install -r requirements.txt -r requirements-dev.txt
+python -m tools.compile_sheets   # the game's data, from content/; a server run from source has no game without it
 python -m pytest -q    # database tests skip unless ASHFALL_TEST_PG names a throwaway Postgres 18
 pyright
 cd client && npm ci && npm run typecheck && npm test && npm run build
@@ -112,9 +114,8 @@ export ASHFALL_TEST_PG=postgresql://postgres@127.0.0.1:5433/postgres
 
 Before a pull request, run `app/tools/gates.sh` from anywhere (it needs the dev requirements installed and `npm ci`
 done). It runs the structural gates: file and function size, import boundaries and a time limit per test. GitHub
-Actions runs the full suite on every pull request, plus the playthroughs of the chapters it touches (or a smoke play
-for a shared change); the whole-game playthroughs run nightly and on pull requests labelled `playthroughs`.
-`docs/engineering.md` has the details.
+Actions runs the full suite on every pull request that changes code, with a smoke play of the opening; a nightly run
+goes deeper. `docs/engineering.md` has the details.
 
 - `docs/decisions.md`: the design decisions, indexed, with one file per system in `docs/decisions/`.
 - `docs/systems.md`: each system, the question it answers and where it lives.
