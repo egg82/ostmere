@@ -46,10 +46,12 @@ export class More {
   /** The sheet or a popup is up, and the one row that is open in it. */
   private up = false;
   private at: Id | null = null;
+  /** Drawn once, so there are words to draw with. */
+  private drawn = false;
 
   constructor(private readonly word: ScreenContext["word"], post: Server["feedback"], account: AccountServer) {
     this.feedback = new FeedbackPart(post, word, () => this.draw());
-    this.notify = new NotifyPart(word, () => (this.notify.dead && this.panel.classList.contains("sm-pop") && this.at === "notify" ? this.close() : this.draw()));
+    this.notify = new NotifyPart(word, () => { if (this.drawn) this.draw(); });
     this.device = devicePart(account, word);
     this.rows = Object.fromEntries(IDS.map((id) => [id, row(`sm-${id}-row`, () => this.turn(this.at === id ? null : id))])) as Record<Id, Row>;
     this.cells = Object.fromEntries(IDS.map((id) => [id, button("sm-cell", () => this.beside(id))])) as Record<Id, HTMLButtonElement>;
@@ -73,18 +75,20 @@ export class More {
     window.matchMedia(RAIL).addEventListener("change", () => this.close());
     window.visualViewport?.addEventListener("resize", () => this.keys());
     window.visualViewport?.addEventListener("scroll", () => this.keys());
+    void this.notify.ready();
   }
 
   draw(): void {
+    this.drawn = true;
     setText(this.tabWord, this.word(this.up && !this.wide() ? "close" : "more_tab"));
     this.tab.setAttribute("aria-expanded", String(this.up && !this.wide()));
     const draft = this.feedback.draft ? this.word("unsent") : "";
     for (const id of IDS) {
       const state = id === "feedback" ? draft : id === "notify" ? this.notify.summary : "";
-      const dead = id === "notify" && this.notify.dead;
+      const still = id === "notify" && this.notify.still;
       this.rows[id].draw(this.word(NAMES[id]), state);
-      this.rows[id].set(this.at === id && !dead);
-      this.rows[id].head.disabled = this.cells[id].disabled = dead;
+      this.rows[id].set(this.at === id);
+      this.rows[id].head.disabled = this.cells[id].disabled = still;
       this.drawCell(this.cells[id], this.word(NAMES[id]), state, this.up && this.at === id);
     }
     this.drawSound();
@@ -135,7 +139,6 @@ export class More {
     this.panel.className = "sm-sheet";
     this.panel.replaceChildren(...IDS.map((id) => this.rows[id].node), this.soundRow);
     this.show();
-    void this.notify.open();
     this.panel.focus();
   }
 
