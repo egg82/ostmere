@@ -1786,6 +1786,13 @@ export interface components {
             loses: components["schemas"]["Amount"][];
             /** Guards */
             guards: components["schemas"]["Guard"][];
+            /** Words */
+            words: components["schemas"]["Words"][];
+            /**
+             * Forecast
+             * @description False: only the words are known, and nothing above says where a raid would go.
+             */
+            forecast: boolean;
         };
         /**
          * RowFull

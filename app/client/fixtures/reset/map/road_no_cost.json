@@ -659,7 +659,9 @@
       "on": false,
       "costs": null
      }
-    ]
+    ],
+    "words": [],
+    "forecast": true
    },
    {
     "road": "r2",
@@ -695,7 +697,9 @@
       "on": false,
       "costs": null
      }
-    ]
+    ],
+    "words": [],
+    "forecast": true
    }
   ],
   "camp": null,

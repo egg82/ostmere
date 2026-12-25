@@ -8,8 +8,10 @@ from ....design.ids import PlaceId
 from ....design.opening.opens import PagePart
 from ....design.sides import words
 from ...drawn import Picture, PlaceView
+from ...screen import RaidView
 from ...told import OpenView
 from ...work import ScreenKind, ScreenView
+from ....story.lines import fill
 from ..desk import TOWN, Desk
 from .done import done
 
@@ -17,13 +19,14 @@ from .done import done
 def places(d: Desk) -> tuple[PlaceView, ...]:
     looked = d.real.page.looked.places
     pasts = _pasts(d)
-    return tuple(PlaceView(p, p not in looked, d.town_picture if p == TOWN else _picture(d, p), None, (), None, pasts.get(p, ()))
+    return tuple(PlaceView(p, p not in looked, d.town_picture if p == TOWN else _picture(d, p),
+                           _said(d, p, "reached"), _standing(d, p), _said(d, p, "became"), pasts.get(p, ()))
                  for p in opened_pages(d))
 
 
 def _pasts(d: Desk) -> Mapping[PlaceId, tuple[str, ...]]:
-    """The names of the jobs finished at each place, oldest first. The town has none: a job anywhere in it says `town`, and it is
-    never finished."""
+    """The names of the jobs finished at each place, each once, oldest first. The town has none: a job anywhere in it says
+    `town`, and it is never finished."""
     since, out = d.save.story.since, dict[PlaceId, tuple[str, ...]]()
 
     def when(one: tuple[Card, str]) -> tuple[int, int]:
@@ -33,7 +36,7 @@ def _pasts(d: Desk) -> Mapping[PlaceId, tuple[str, ...]]:
     for card, name in sorted(done(d), key=when):
         if card.place != TOWN:
             out[card.place] = (*out.get(card.place, ()), name)
-    return out
+    return {place: tuple(dict.fromkeys(names)) for place, names in out.items()}
 
 
 def _picture(d: Desk, place: PlaceId) -> Picture | None:
@@ -65,5 +68,22 @@ def opened(d: Desk) -> OpenView | None:
 
 
 def page_name(d: Desk, place: str) -> str | None:
-    """Several records can name one place. The latest that holds is its name now. None: no page of it has opened."""
-    return next((first(words(s.fields["name"]), d.facts.holds) for s in reversed(d.words.pages) if s.id == place and d.facts.holds(s.when)), None)
+    """None: no page of it has opened."""
+    return _said(d, place, "name")
+
+
+def _said(d: Desk, place: str, key: str) -> str | None:
+    """Several records can name one place. The latest that holds and has `key` is what is said of it now."""
+    return next((first(words(s.fields[key]), d.facts.holds) for s in reversed(d.words.pages)
+                 if s.id == place and s.fields.get(key) and d.facts.holds(s.when)), None)
+
+
+def _standing(d: Desk, page: str) -> tuple[str, ...]:
+    """The words that stand on a page: a place's id, or `road:<place>`."""
+    return tuple(fill(d.work, line) for when, line in d.words.standing.get(page, ()) if d.facts.holds(when))
+
+
+def roads(d: Desk, there: tuple[PlaceView, ...]) -> tuple[RaidView, ...]:
+    """The roads with words standing on their page. No forecast is built."""
+    said = ((p.place, _standing(d, f"road:{p.place}")) for p in there)
+    return tuple(RaidView(place, None, (), (), (), stood, False) for place, stood in said if stood)

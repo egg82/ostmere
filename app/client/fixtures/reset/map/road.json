@@ -686,7 +686,9 @@
        }
       ]
      }
-    ]
+    ],
+    "words": [],
+    "forecast": true
    },
    {
     "road": "r2",
@@ -749,7 +751,9 @@
        }
       ]
      }
-    ]
+    ],
+    "words": [],
+    "forecast": true
    }
   ],
   "camp": null,

@@ -5074,6 +5074,18 @@
             },
             "title": "Guards",
             "type": "array"
+          },
+          "words": {
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Words",
+            "type": "array"
+          },
+          "forecast": {
+            "description": "False: only the words are known, and nothing above says where a raid would go.",
+            "title": "Forecast",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5081,7 +5093,9 @@
           "name",
           "raids",
           "loses",
-          "guards"
+          "guards",
+          "words",
+          "forecast"
         ],
         "title": "Road",
         "type": "object"

@@ -112,6 +112,7 @@ def _roads(n: Names, v: View) -> list[around.Road]:
         loses=n.amounts(r.loses),
         guards=[around.Guard(guard=g.guard, name=n(Named.GUARD, g.guard), on=g.on,
                              costs=None if g.cost is None else n.amounts(g.cost)) for g in r.guard_rows],
+        words=list(r.words), forecast=r.forecast,
     ) for r in v.raids]
 
 

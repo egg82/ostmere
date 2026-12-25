@@ -564,7 +564,9 @@
        }
       ]
      }
-    ]
+    ],
+    "words": [],
+    "forecast": true
    },
    {
     "road": "r2",
@@ -578,7 +580,9 @@
       "on": true,
       "costs": null
      }
-    ]
+    ],
+    "words": [],
+    "forecast": true
    }
   ],
   "camp": null,

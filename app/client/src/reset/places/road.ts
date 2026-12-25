@@ -1,5 +1,6 @@
 // A road's page (SC35): where the next raid would go, what it would take, what guards it and what each guard costs, in that
-// order. It is a forecast, and its words say "would". A guard whose cost the payload leaves out has none shown.
+// order. It is a forecast, and its words say "would". A guard whose cost the payload leaves out has none shown. The sheets' words
+// that stand on the page come first, and are all of it where there is no forecast.
 import { el, only, setText } from "../../ui/dom";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { ledTo, linked } from "../talk/leads";
@@ -47,8 +48,9 @@ export function roadPage(ctx: ScreenContext, id: string): Screen {
       const road = view.roads.find((r) => r.road === id);
       setText(title, road?.name ?? "");
       setText(head, ctx.word("heading/next_raid"));
-      only(body, road ? forecast(ctx, view, road, where) : []);
-      head.hidden = !road;
+      const said = (road?.words ?? []).map((t) => el("p", "road-words", t));
+      only(body, [...said, ...(road?.forecast ? forecast(ctx, view, road, where) : [])]);
+      head.hidden = !road?.forecast;
     },
   };
 }

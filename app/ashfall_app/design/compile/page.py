@@ -43,6 +43,11 @@ def _parts(when: Condition) -> tuple[Condition, ...]:
     return when.parts if isinstance(when, Join) and when.every else (when,)
 
 
+def sum_of(src: Source, fill: str) -> str:
+    """The sum that a fill which is its own comes to: a choice is said by its word."""
+    return f"say:{fill}" if any(r["id"] == fill and r["kind"] == "choice" for _, r in src.rows["states"]) else fill
+
+
 class Pages:
     def __init__(self, src: Source) -> None:
         self.src = src
@@ -90,6 +95,8 @@ class Pages:
         return EffectId(name)
 
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
+        if (kind, key) == ("ui-words", "fills"):
+            return {blank: sum_of(self.src, fill) for blank, fill in value.items()}
         if (kind, key) == ("scene", "fire_of"):
             return tuple(self.rate(str(n)) for n in value)
         if key in NAMES.get(kind, ()):
