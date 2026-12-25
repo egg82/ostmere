@@ -40,6 +40,7 @@ def sheet(n: Names, s: drawn.SheetView) -> wire.MapSheet:
         names=[wire.MapName(text=x.text, x=x.x, y=x.y) for x in s.names],
         lamps=[wire.MapLamp(x=x.x, y=x.y, lamp=x.state) for x in s.lamps],
         rim=[wire.MapLine(points=[wire.MapPoint(x=x, y=y) for x, y in line]) for line in s.rim],
+        dunes=s.dunes,
     )
 
 

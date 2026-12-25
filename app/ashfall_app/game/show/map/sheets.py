@@ -26,7 +26,8 @@ def _sheet(d: Desk, m: MapSheet, new: bool, pages: set[PlaceId], files: Files) -
     lamps = tuple(LampView(x, y, LampState.UNLIT) for x, y in cairns)
     drawn = m.rim_from is not None and holds(m.rim_from)
     rim = tuple(_clear(d, m, p) for p in m.rim if holds(p.when)) if drawn else ()
-    return SheetView(m.id, called[m.title], new, picture, marks, names, lamps, rim)
+    dunes = drawn and m.rim_dunes is not None and holds(m.rim_dunes)
+    return SheetView(m.id, called[m.title], new, picture, marks, names, lamps, rim, dunes)
 
 
 def _clear(d: Desk, m: MapSheet, part: RimPart) -> Points:

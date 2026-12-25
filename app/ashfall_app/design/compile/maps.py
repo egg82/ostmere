@@ -24,7 +24,8 @@ def _sheet(src: Source, r: Json) -> MapSheet:
         tuple(MapName(_word(src, n["text"]), _when(src, n), _cases(src, n["at"], "at", _point)) for n in r["names"]),
         tuple(_ground(src, g) for g in r["ground"]),
         lamps, rim,
-        src.when(r["rim_from"]) if "rim_from" in r else None)
+        src.when(r["rim_from"]) if "rim_from" in r else None,
+        src.when(r["rim_dunes"]) if "rim_dunes" in r else None)
 
 
 def _lamps(src: Source, r: Json) -> Lamps:

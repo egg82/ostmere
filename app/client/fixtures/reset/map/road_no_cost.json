@@ -2184,7 +2184,8 @@
      }
     ],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    }
   ],
   "rim_top": [],

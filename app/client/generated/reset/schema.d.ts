@@ -1231,6 +1231,11 @@ export interface components {
              * @description The parts of the Rim: the land to 45 pixels each side of each, all of them together.
              */
             rim: components["schemas"]["MapLine"][];
+            /**
+             * Dunes
+             * @description Low dunes run round the outside of the Rim's line.
+             */
+            dunes: boolean;
         };
         Mark: components["schemas"]["AmountMark"] | components["schemas"]["ShareMark"];
         /**

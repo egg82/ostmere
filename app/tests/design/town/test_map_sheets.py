@@ -57,11 +57,11 @@ def test_a_sheet_with_a_fault_doesnt_compile(fields: dict[str, Any], fault: str)
 
 
 def test_the_cairns_and_the_rim_are_carried() -> None:
-    (sheet,), problems = compiled(rim_from="seen:a", lamps={"when": "seen:b", "line": [[1, 1], [2, 2]]}, rim=[
+    (sheet,), problems = compiled(rim_from="seen:a", rim_dunes="seen:c", lamps={"when": "seen:b", "line": [[1, 1], [2, 2]]}, rim=[
         {"id": "home", "when": "always", "at": [5, 5]}, {"id": "road", "when": "seen:a", "line": [[1, 1], [2, 2], [9, 9]], "to": "lamp_reached"}])
     a, b = Atom(Fact.SEEN, "a"), Atom(Fact.SEEN, "b")
     home, road = sheet.rim
-    assert not problems and sheet.rim_from == a and sheet.lamps is not None
+    assert not problems and sheet.rim_from == a and sheet.rim_dunes == Atom(Fact.SEEN, "c") and sheet.lamps is not None
     assert (sheet.lamps.when, sheet.lamps.line) == (b, ((1, 1), (2, 2)))
     assert (home.shape, home.to, road.shape, road.to, road.when) == (Shape.AT, None, Shape.LINE, RimEnd.LAMP_REACHED, a)
 
