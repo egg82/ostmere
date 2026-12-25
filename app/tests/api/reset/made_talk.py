@@ -13,12 +13,12 @@ def talked(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | N
     return w.TalkLine(**dict(line(i, text, voice, who, links=links)), unheard=True, reply=False)
 
 
-def home(part: HomePart, i: int | str, text: str, links: list[w.Link] | None = None) -> w.HomeLine:
-    return w.HomeLine(**dict(line(i, text, links=links)), home_part=part)
+def home(part: HomePart, i: int | str, text: str, links: list[w.Link] | None = None, leads: w.Beside | None = None) -> w.HomeLine:
+    return w.HomeLine(**dict(line(i, text, links=links).model_copy(update={"leads": leads})), home_part=part)
 
 
 def note(i: int, text: str, beside: w.Beside | None = None, links: list[w.Link] | None = None) -> w.Note:
-    return w.Note(line=f"n{i}", text=text, beside=beside, links=links or [])
+    return w.Note(line=f"n{i}", text=text, beside=beside, links=links or [], leads=None)
 
 
 def thing(id: str) -> Thing:

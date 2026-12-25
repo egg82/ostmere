@@ -5,7 +5,7 @@ import type { Wire } from "../../../src/api/reset";
 import { changed, page, payload, pressMore, pressed, set, upNote, wait } from "../page";
 
 const quiet = payload<Wire["Shown"]>("quiet");
-const note: Wire["Note"] = { line: "n-remind", text: "A made-up note.", beside: { to: "part", id: "settings" }, links: [] };
+const note: Wire["Note"] = { line: "n-remind", text: "A made-up note.", beside: { to: "part", id: "settings" }, links: [], leads: null };
 const sent: string[] = [];
 globalThis.fetch = ((url: string, init?: { method?: string; body?: string }) => {
   if (url === "/api/me/presentation") sent.push(init!.body!);

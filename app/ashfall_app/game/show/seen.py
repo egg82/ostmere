@@ -15,6 +15,7 @@ from ..page import CardLook
 from ..save import Save
 from .book import book
 from .desk import desk
+from .leads import NOWHERE
 from .people import PAGE, known_now
 
 
@@ -31,7 +32,7 @@ def pages_there(save: Save, catalogue: Catalogue, pages: tuple[str, ...]) -> fro
     """Those of `pages` that the Book has. Any other id is left out, so a page can't fill the save."""
     if not pages:
         return frozenset()
-    return frozenset(pages) & {there.page for part in book(desk(save, catalogue, Seam())) for there in part.pages}
+    return frozenset(pages) & {there.page for part in book(desk(save, catalogue, Seam()), NOWHERE) for there in part.pages}
 
 
 def people_read(save: Save, catalogue: Catalogue, pages: frozenset[str]) -> Mapping[PersonId, tuple[LineKey, ...]]:

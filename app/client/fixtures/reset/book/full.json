@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -1896,7 +1893,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "e0a65a50cf55aa27",
+   "revision": "8bab19cca47b27f7",
    "new_page_ids": [
     "j200",
     "j201",

@@ -5,7 +5,7 @@ import type { FakeEl } from "../../fake-dom";
 import { pressed, upNote, wait, type Page } from "../page";
 import { onScreen, onStore, open, press, rows, rulesPage, share, units, withRules, type Rule, type View } from "./rules";
 
-const note = (line: string, id: string): Wire["Note"] => ({ line, text: `About ${id}.`, beside: { to: "part", id }, links: [] });
+const note = (line: string, id: string): Wire["Note"] => ({ line, text: `About ${id}.`, beside: { to: "part", id }, links: [], leads: null });
 const MARK = note("mark", "rule_mark"), COMING = note("coming", "coming");
 const RULES: Rule[] = [
   { kind: "mix", when: { kind: "need", need: "n01", name: "damp" }, mix: "m1" },

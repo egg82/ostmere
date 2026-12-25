@@ -21,6 +21,11 @@ class TapOn(Wire):
     y: int
 
 
+class Beside(Wire):
+    to: LinkTo
+    id: Id
+
+
 class Line(Wire):
     """One line. A tap shows the next; nothing goes by itself."""
 
@@ -37,6 +42,9 @@ class Line(Wire):
     tap: TapOn | None
     """Null: any tap goes on. "Show the rest" stops here otherwise."""
     links: list[Link]
+    leads: Beside | None
+    """Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+    of every other line."""
 
 
 class Cause(Wire):
@@ -125,11 +133,6 @@ class Ended(Wire):
     """The job has stages still to do, so it isn't finished."""
 
 
-class Beside(Wire):
-    to: LinkTo
-    id: Id
-
-
 class Note(Wire):
     """Stays until it is dismissed (LookRequest). Its words are on a page of the Book from when it is first sent, where they are
     read again once it is dismissed (SC53): a dismissal brings no new view, so the page doesn't ask for the Book again."""
@@ -139,6 +142,8 @@ class Note(Wire):
     beside: Beside | None
     """What it is about, if that is on screen."""
     links: list[Link]
+    leads: Beside | None
+    """Where a tap on it goes (SC2). Null: nowhere."""
 
 
 class BookMarks(Wire):

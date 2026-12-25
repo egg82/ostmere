@@ -1,8 +1,9 @@
 """The hard cases of the page's head (made.py writes them): the goal, the season and the stores."""
 from ashfall_app.api.game import around as a
+from ashfall_app.api.game import words as w
 from ashfall_app.api.game.base import Thing
 from ashfall_app.game.told import LinkTo
-from tests.api.reset.made_parts import MILL, QUAY, STORES, card, link, source, store
+from tests.api.reset.made_parts import MILL, QUAY, STORES, card, source, store
 
 GOAL = ("Get the mill door painted, both sides and the edges, before the rain comes in off the quay and somebody has to stand there "
         "holding a blanket over it again.")
@@ -22,7 +23,7 @@ def hard() -> dict[str, object]:
     away = [store(t, 18 + 9 * i, 60, [source(f"t{i}", "The cart from town", 900), source("e4", "The people who live here", -350 * i)], at_place=p)
             for p in (MILL, QUAY) for i, t in enumerate(STORES[:4])]
     return {
-        "goal": a.Goal(text=GOAL, links=[link(LinkTo.CARD, Thing(id="c01", name="Repaint the north shed (2)"), "the mill door painted")], tallies=[]),
+        "goal": a.Goal(text=GOAL, leads=w.Beside(to=LinkTo.CARD, id="c01"), tallies=[]),
         "season": a.Season(season_id="dry", next_id=None, name="The dry weeks", effects=["Paint dries in half the time.", "The quay road is open, so carts go twice a day."],
                            next="The long wet", days_left=4),
         "stores": town + away, "cards": [card(i) for i in range(12)],
@@ -31,7 +32,7 @@ def hard() -> dict[str, object]:
 
 def last_day() -> dict[str, object]:
     """A sign on its last day, one store, and a long goal that waits on nothing."""
-    return {"goal": a.Goal(text=GOAL, links=[], tallies=[]), "stores": [store(STORES[0], 3, 40, [source(0, "Sorting, row 1", 1250)])],
+    return {"goal": a.Goal(text=GOAL, leads=None, tallies=[]), "stores": [store(STORES[0], 3, 40, [source(0, "Sorting, row 1", 1250)])],
             "season": a.Season(season_id="dry", next_id="wet", name="The dry weeks", effects=["Paint dries in half the time."], next="The long wet", days_left=1)}
 
 
@@ -51,4 +52,4 @@ def ends() -> dict[str, object]:
 def bare() -> dict[str, object]:
     """The first visit: no store yet, and no season."""
     return {"stores": [], "season": None,
-            "goal": a.Goal(text="Find a brush.", links=[], tallies=[])}
+            "goal": a.Goal(text="Find a brush.", leads=None, tallies=[])}

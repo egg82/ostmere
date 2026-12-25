@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -41,6 +38,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "home_part": "opener"
    },
    {
@@ -53,6 +51,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "home_part": "finished"
    },
    {
@@ -65,6 +64,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "home_part": "finished"
    },
    {
@@ -83,6 +83,7 @@
       "words": "something to ask you"
      }
     ],
+    "leads": null,
     "home_part": "waiting"
    },
    {
@@ -101,6 +102,7 @@
       "words": "What colour, then?"
      }
     ],
+    "leads": null,
     "home_part": "waiting"
    },
    {
@@ -119,6 +121,7 @@
       "words": "The south shed"
      }
     ],
+    "leads": null,
     "home_part": "waiting"
    },
    {
@@ -142,6 +145,7 @@
       "words": "the shed"
      }
     ],
+    "leads": null,
     "home_part": "waiting"
    },
    {
@@ -160,6 +164,7 @@
       "words": "marbles"
      }
     ],
+    "leads": null,
     "home_part": "waiting"
    },
    {
@@ -172,6 +177,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "home_part": "lost"
    }
   ],
@@ -187,7 +193,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     }
    ],
    "picture": {
@@ -4382,7 +4389,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "faea4ccd4ea70fdb",
    "new_page_ids": [
     "j3",
     "j4",

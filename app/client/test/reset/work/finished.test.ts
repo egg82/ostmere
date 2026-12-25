@@ -12,7 +12,7 @@ type View = Wire["View"];
 type Ended = Wire["Ended"];
 const base = payload<Wire["Shown"]>("talk/hard").view;
 const card = base.cards.find((c) => c.group !== null && !going(base, c))!.card;
-const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const end = (of: string, at: number, ids: string[], more: Partial<Ended> = {}): Ended =>
   ({ card: of, name: `the ${of}`, result: null, lines: ids.map(line), hurts: [], replaced: false, at, unheard: true, left_undone: false, ...more });
 const view = (ended: Ended[]): View => ({ ...base, opened: null, scene: null, home: [], talk: [], top_line: null, ended });

@@ -6,7 +6,7 @@
   "town": "Lower Example",
   "goal": {
    "text": "Find a brush.",
-   "links": [],
+   "leads": null,
    "tallies": []
   },
   "season": null,
@@ -777,7 +777,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "faea4ccd4ea70fdb",
    "new_page_ids": [
     "j3",
     "j4",

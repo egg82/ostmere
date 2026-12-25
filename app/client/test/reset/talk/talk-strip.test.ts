@@ -18,7 +18,7 @@ Object.defineProperties(FakeEl.prototype, {
   scrollHeight: { get(this: FakeEl) { return this.querySelectorAll(".said").reduce((n, s) => n + (s.textContent.includes("wide") ? 20 : 10), 0); } },
 });
 
-const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const talk = (...ids: string[]): View["talk"] => ids.map((id, i) => ({ ...base.talk[i % 3]!, line: id, text: `said ${id}`, reply: false, unheard: true }));
 const replies = (...ids: string[]): View["talk"] => talk(...ids).map((l) => ({ ...l, reply: true }));
 const end = (card: string, ...ids: string[]): Ended => ({ card, name: card, at: base.at - 5, result: null, replaced: false, unheard: true, lines: ids.map(line), hurts: [], left_undone: false });
@@ -146,7 +146,7 @@ assert.deepEqual(strip(p), []);
 
 // a note that waits for the strip goes first, and talk comes once it has gone
 const card = base.cards.find((c) => c.group !== null)!.card;
-p = await up(view({ notes: [{ line: "n", text: "A note.", beside: { to: "card", id: card }, links: [] }] }));
+p = await up(view({ notes: [{ line: "n", text: "A note.", beside: { to: "card", id: card }, links: [], leads: null }] }));
 set(p, `[data-card="${card}"]`, 0, 80, 360, 660);
 await press(p);
 assert.deepEqual([upNote(), strip(p)], ["n", []]);

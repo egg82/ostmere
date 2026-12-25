@@ -19,7 +19,7 @@ Object.defineProperties(FakeEl.prototype, {
 });
 
 const line = (id: string, more: Partial<Line> = {}): Line =>
-  ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}`, ...more });
+  ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}`, ...more });
 const tells = (id: string, lines: Line[], picture = base.picture): View["scene"] => ({ ...scene, scene_id: id, lines, picture, moved: [] });
 const view = (more: Partial<View> = {}): View => ({ ...base, home: [], ended: [], talk: [], scene: null, top_line: null, ...more });
 const show = async (p: Page, v: View): Promise<void> => { p.held.take({ kind: "view", view: v } as Wire["Shown"]); await wait(20); };
