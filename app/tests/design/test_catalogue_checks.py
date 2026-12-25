@@ -22,7 +22,7 @@ from ashfall_app.engine.core.ids import CardId
 pytestmark = pytest.mark.usefixtures("made")
 
 ALL: tuple[Callable[[Catalogue], Iterable[str]], ...] = (
-    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.counted, checks.whole, checks.worded, checks.besides)
+    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.counted, checks.whole, checks.worded, checks.besides, checks.told_apart)
 
 
 @pytest.mark.parametrize("check", ALL, ids=lambda c: c.__name__)
@@ -173,6 +173,16 @@ def test_what_a_note_stands_beside_is_one_thing_that_is_there(beside: dict[str, 
     screens = tuple(replace(s, fields={**s.fields, "beside": beside}) if (s.kind, s.id) == ("screen", "crafting_top") else s
                     for s in made.screens)
     assert problem in found(checks.besides, replace(made, screens=screens), "crafting_top")
+
+
+@pytest.mark.parametrize("tells", [
+    {"cart_size=big": "cart_size.1001"}, {"cart_size=big": "cart_size.1001", "cart_size=small": "cart_size.1001"},
+    {"cart_size=big": "cart_size.1001", "cart_size=huge": "cart_size.1002"}, {"no_such=big": "cart_size.1001", "no_such=small": "cart_size.1002"}],
+    ids=["a value left out", "a line left out", "a value it never has", "no such state"])
+def test_tells_names_every_value_and_every_line_once(tells: dict[str, str]) -> None:
+    made = compiled()
+    screens = tuple(replace(s, fields={**s.fields, "tells": tells}) if (s.kind, s.id) == ("screen", "cart_sizes") else s for s in made.screens)
+    assert found(checks.told_apart, replace(made, screens=screens), "cart_sizes")
 
 
 def test_a_note_stands_beside_the_settings() -> None:

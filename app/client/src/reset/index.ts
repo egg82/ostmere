@@ -5,7 +5,7 @@
 //  2. draw(view) is called for every new view: put right what changed, and keep nothing that the next view leaves out.
 //  3. Add its row to screens() (shell/screens.ts), where the first whose `when` holds is up, or to TABS (shell/home.ts) for a tab.
 //  4. Send what the player does through ctx.actions (shell/actions.ts), which adds the count; it answers null, or why it was refused.
-//  5. Words come from the payload, or by their id in content/reset/sheets/ui-words-*.jsonl: ctx.word("go_on") (shell/words.ts).
+//  5. Words come from the payload, or by their id in content/reset/sheets/ui-words-*.jsonl: ctx.word("next") (shell/words.ts).
 //  6. Pictures are Pictured (scene/picture.ts), files are named in shell/art.ts, and a face is face() (scene/face.ts).
 //  7. A page the player opens over another is a Layer (../ui/back.ts), so back closes it.
 //  8. Its CSS goes in css/, imported below, on the tokens; .main-button and .quiet-button (css/shell.css) are the two kinds of button.
@@ -28,6 +28,7 @@ import "./css/talk.css";
 import "./css/sound.css";
 import "./css/pick.css";
 import "./css/book.css";
+import "../marks/marks.css";
 import "./css/foot.css";
 import "../reminders.css";
 import "./css/frame.css";

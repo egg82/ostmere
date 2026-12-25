@@ -754,19 +754,22 @@
     "need": "n01",
     "name": "damp",
     "costs_now": "-15% brush speed",
-    "tone": "cold"
+    "tone": "cold",
+    "need_out": null
    },
    {
     "need": "n02",
     "name": "peckish",
     "costs_now": "+40% biscuits eaten",
-    "tone": "hungry"
+    "tone": "hungry",
+    "need_out": null
    },
    {
     "need": "n03",
     "name": "yawning",
     "costs_now": "-35% brush speed",
-    "tone": "tired"
+    "tone": "tired",
+    "need_out": null
    }
   ],
   "rule_needs": [],
@@ -1226,7 +1229,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "b257db1385ce5a79",
+   "revision": "1b27385a2a6c1684",
    "new_page_ids": [
     "j3",
     "j4",
@@ -1278,8 +1281,8 @@
     "text": "Show the rest"
    },
    {
-    "word": "go_on",
-    "text": "Go on"
+    "word": "scene_close",
+    "text": "Close"
    },
    {
     "word": "struck",
@@ -2024,6 +2027,10 @@
    {
     "word": "heading/rule_seasons",
     "text": "Seasons"
+   },
+   {
+    "word": "heading/rule_fit",
+    "text": "Recommended"
    },
    {
     "word": "heading/rule_mixes",

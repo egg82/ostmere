@@ -84,11 +84,11 @@ export function type(row: FakeEl, which: Mark, text: string): void {
   input.dispatchEvent(Object.assign(new FakeEvent("keydown"), { key: "Enter" }));
 }
 
-/** What `doing` had the page send, once it has settled: steps wait 400 ms for more. */
-export async function sent(p: Page, doing: () => void, ms = 20): Promise<unknown[]> {
+/** What `doing` had the page send, once it has settled. */
+export async function sent(p: Page, doing: () => void): Promise<unknown[]> {
   const before = p.server.asked.length;
   doing();
-  await wait(ms);
+  await wait(20);
   return p.server.asked.slice(before).map((a) => a.action);
 }
 export const all = (rules: unknown[], owner = "player"): unknown => [{ kind: "set_rules", owner, rules }];

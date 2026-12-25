@@ -1893,7 +1893,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "8bab19cca47b27f7",
+   "revision": "9c92e86b6cf3511e",
    "new_page_ids": [
     "j200",
     "j201",
@@ -2034,8 +2034,8 @@
     "text": "Show the rest"
    },
    {
-    "word": "go_on",
-    "text": "Go on"
+    "word": "scene_close",
+    "text": "Close"
    },
    {
     "word": "struck",
@@ -2780,6 +2780,10 @@
    {
     "word": "heading/rule_seasons",
     "text": "Seasons"
+   },
+   {
+    "word": "heading/rule_fit",
+    "text": "Recommended"
    },
    {
     "word": "heading/rule_mixes",

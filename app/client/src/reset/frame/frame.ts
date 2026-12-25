@@ -8,6 +8,7 @@ import { bringRow, Stores } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
+import { pastWith } from "../scene/play";
 import { storesShown } from "../shell/parts";
 import { placeOf } from "../head/storeorder";
 import type { ScreenContext, View } from "../shell/screen";
@@ -151,8 +152,17 @@ export class Frame {
   say(view: View, past: Set<string>): void {
     this.newest = view;
     if (this.place === null) this.drawBeside(view, TOWN, null);
-    const picture = this.pictureOf(view, this.place ?? TOWN);
-    this.strip.take(view, past, picture?.drawing ?? null);
+    this.strip.take(view, past, this.drawing(view));
+  }
+
+  /** What the player will have gone past once the strip has said what it can of this view. */
+  saidWith(view: View, past: ReadonlySet<string>): ReadonlySet<string> {
+    const short = this.strip.short(view, past, this.drawing(view));
+    return short ? pastWith(past, short) : past;
+  }
+
+  private drawing(view: View): string | null {
+    return this.pictureOf(view, this.place ?? TOWN)?.drawing ?? null;
   }
 
   private pictureOf(view: View, place: string): View["picture"] | null {

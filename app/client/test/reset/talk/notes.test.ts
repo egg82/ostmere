@@ -2,7 +2,7 @@
 // sends beside what is tests/game/shown/told's to show.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 
 type View = Wire["View"];
@@ -115,6 +115,10 @@ for (const opened of [null, { open_parts: ["mix" as const], open_skills: [] }]) 
   set(p, ".to-day");
   assert.equal(upNote(), null, "it came under the finger");
   finger.dispatchEvent(new FakeEvent("pointerup"));
+  now = 1400;
+  fakeDocument.body.dispatchEvent(new FakeEvent("scroll"));
+  await wait(200);
+  assert.equal(upNote(), null, "it came within a second and a half of the press");
   now = 10_000;
   await wait(1600);
   assert.equal(upNote(), "mix");

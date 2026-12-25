@@ -28,7 +28,7 @@ def state(**values: Value) -> Facts:
 HELD: Facts = {(Fact.OPENED, "iii-5"): True, **state(seam="held", post_way="keep", nicholas_is="post", fuel_way="one", season="clear", post_short=True, kept=True)}
 NEWS: Facts = {**HELD, (Fact.SEEN, "news"): True}
 SOLD: Facts = {**NEWS, (Fact.SEEN, "sold"): True, **state(kept=False)}
-LESSER: Facts = {(Fact.DONE, "far_anchor"): True, (Fact.SEEN, "working_stands"): True, **state(lists_on=True, anchor_at="forge", post_order="low")}
+LESSER: Facts = {(Fact.OPENED, "iii-4"): True, (Fact.DONE, "far_anchor"): True, (Fact.SEEN, "working_stands"): True, **state(lists_on=True, anchor_at="forge", post_order="low")}
 RAID: Facts = {(Fact.OPENED, "ii-5"): True, (Fact.SEEN, "raid_2"): True}
 
 
@@ -61,6 +61,9 @@ def fuel(economies: list[Economy]) -> list[int]:
 def said(made: Catalogue, economy: Economy, facts: Facts) -> tuple[Value, Value]:
     now = measure(economy, made, facts_of(made, facts))
     return now[StateId("nights_left")], now[StateId("post_dry")]
+
+
+FILM: Facts = {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "first_shift"): True, (Fact.SEEN, "post_stands"): True, **state(season="still")}
 
 
 def test_between_the_hold_and_the_news_one_night_burns(made: Catalogue) -> None:
@@ -186,10 +189,19 @@ def test_a_save_from_before_the_store_starts_where_the_story_is(made: Catalogue)
 
 
 def test_the_posts_meals_are_its_own(made: Catalogue) -> None:
-    film: Facts = {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "first_shift"): True, (Fact.SEEN, "post_stands"): True, **state(season="still")}
     start = new(made, meals=30)
-    after = day(made, start, film)
-    assert there(start, "post_meals") == 105 and there(after, "post_meals") == 78.75
+    after = day(made, start, FILM)
+    assert there(start, "post_meals") == 105 and there(after, "post_meals") == 105 and there(after, "meals") == 3.75
+
+
+def test_the_town_makes_up_no_more_of_what_spoiled_there_than_it_has(made: Catalogue) -> None:
+    after = day(made, new(made, meals=10), FILM)
+    assert there(after, "post_meals") == 88.75 and there(after, "meals") == 0
+
+
+def test_once_the_posts_stores_are_washed_nothing_is_made_up(made: Catalogue) -> None:
+    after = day(made, new(made, meals=30), {**FILM, (Fact.DONE, "post_wash"): True})
+    assert there(after, "post_meals") == 105 and there(after, "meals") == 30
 
 
 def test_a_town_isnt_taken_for_one_with_another_store_at_the_post(made: Catalogue) -> None:
@@ -201,10 +213,10 @@ def test_a_town_isnt_taken_for_one_with_another_store_at_the_post(made: Catalogu
     assert known.like(economy) and not known.like(less)
 
 
-def test_the_first_cart_fills_the_posts_meals_and_not_the_towns(made: Catalogue) -> None:
+def test_the_first_cart_adds_nothing_to_either_store(made: Catalogue) -> None:
     paid = apply(new(made, meals=30), made, facts_of(made, {(Fact.OPENED, "ii-4"): True, (Fact.SEEN, "post_stands"): True}),
                  (made.effects[EffectId("ii-4/first_cart/pays/0")],)).economy
-    assert (there(paid, "post_meals"), there(paid, "meals")) == (201, 30)
+    assert (there(paid, "post_meals"), there(paid, "meals")) == (105, 30)
 
 
 def test_one_step_is_the_same_as_many_over_several_dawns(made: Catalogue) -> None:

@@ -1,6 +1,6 @@
 // Notifications for this device (SC79): the one kind that works, its length or Off in one strip, and the hours, which are every
-// kind's. What a device has on of the other two, from the old game, is sent back as it is stored. Nothing is asked of the server or
-// the browser until the row is, and it is asked again each time.
+// kind's. What a device has on of the other two, from the old game, is sent back as it is stored. Whether this browser and this copy
+// can have it at all is read as the page starts; nothing is asked of the server or the player until the row is opened, and each time.
 import { httpReminders, type Reminder } from "../../../api/reminders";
 import { remindersConfig } from "../../../app/pageconfig";
 import { browserEnv, current, pushCap, subscribe, zone, type Subscribed } from "../../../app/push";
@@ -45,6 +45,7 @@ export class NotifyPart {
   private anyTime = false;
   private key = "";
   private failed = false;
+  private known = false;
   /** Null until the row has been asked about: what is said on the row, and in it when it can't be had. */
   private state: "ok" | "none" | "install" | "denied" | null = null;
 
@@ -60,9 +61,17 @@ export class NotifyPart {
     this.kinds.hidden = this.times.hidden = true;
   }
 
-  /** This browser can't have it, so the row is still. */
-  get dead(): boolean {
-    return this.state === "none";
+  /** Still until it is known that it can be had here, so that it never opens and then shuts. */
+  get still(): boolean {
+    return !this.known || this.state === "none";
+  }
+
+  /** What the browser can do and what the page's config says. Neither asks anything of the player. */
+  async ready(): Promise<void> {
+    const state = rowState(await this.deps.config(), this.deps.cap());
+    if (state === "hidden" || state === "unavailable" || state === "none") this.state = "none";
+    this.known = true;
+    this.changedRow();
   }
 
   get summary(): string {

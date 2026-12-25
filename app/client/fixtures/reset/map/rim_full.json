@@ -2167,7 +2167,7 @@
    "A bar counts what has got there and what is still on the way. Only what has got there is used."
   ],
   "book": {
-   "revision": "b257db1385ce5a79",
+   "revision": "1b27385a2a6c1684",
    "new_page_ids": [
     "j3",
     "j4",
@@ -2219,8 +2219,8 @@
     "text": "Show the rest"
    },
    {
-    "word": "go_on",
-    "text": "Go on"
+    "word": "scene_close",
+    "text": "Close"
    },
    {
     "word": "struck",
@@ -2965,6 +2965,10 @@
    {
     "word": "heading/rule_seasons",
     "text": "Seasons"
+   },
+   {
+    "word": "heading/rule_fit",
+    "text": "Recommended"
    },
    {
     "word": "heading/rule_mixes",

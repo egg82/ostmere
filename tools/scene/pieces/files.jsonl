@@ -1577,6 +1577,9 @@
 {"piece": "map_city_quay_street", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_row_warm", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_row_burned", "state": "1", "file": "1", "frames": null, "ms": null}
-{"piece": "map_city_steam", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_stamp", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_water", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_lens", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_row", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_north_line", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_north_gate", "state": "1", "file": "1", "frames": null, "ms": null}

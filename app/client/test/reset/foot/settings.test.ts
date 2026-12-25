@@ -58,20 +58,23 @@ const summary = (): string => one(".sm-notify-row > .sm-head > .sm-state").textC
 const strip = (): FakeEl[] => one(".sm-kinds > .sm-two").children;
 const picked = (): string[] => strip().filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
 const puts = (): Record<string, unknown>[] => calls.filter((c) => c.method === "PUT").map((c) => c.body!);
-const serverCalls = (): number => calls.filter((c) => c.url === "/page-config.json" || c.url === "/api/reminders").length;
+const serverCalls = (): number => calls.filter((c) => c.url === "/api/reminders").length;
 
 /** The page with the row opened on a browser as given. */
 async function open(browser: { push?: boolean } = {}): Promise<Page> {
   calls.length = 0;
-  up = await page(["quiet"]);
-  Object.assign(navigator, { serviceWorker: { register: () => Promise.resolve(), ready: Promise.resolve({ pushManager: manager }) } });
-  const Notification = { get permission() { return permission; } };
-  Object.assign(globalThis, { Notification });
-  for (const name of ["PushManager", "Notification"]) {
-    if (browser.push === false) Reflect.deleteProperty(window, name);
-    else Object.assign(window, { [name]: Notification });
-  }
-  assert.equal(serverCalls(), 0, "the server is asked before More is pressed");
+  up = await page(["quiet"], () => {
+    Object.assign(navigator, { serviceWorker: { register: () => Promise.resolve(), ready: Promise.resolve({ pushManager: manager }) } });
+    const Notification = { get permission() { return permission; } };
+    Object.assign(globalThis, { Notification });
+    for (const name of ["PushManager", "Notification"]) {
+      if (browser.push === false) Reflect.deleteProperty(window, name);
+      else Object.assign(window, { [name]: Notification });
+    }
+  });
+  openMore(up.root);
+  await wait(20);
+  assert.equal(serverCalls(), 0, "the server is asked before the row is opened");
   openMore(up.root, "notify");
   await wait(20);
   return up;

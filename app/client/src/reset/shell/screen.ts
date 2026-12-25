@@ -15,6 +15,9 @@ import type { WordId } from "./words";
 
 export type View = Wire["View"];
 
+/** What is told in the picture's column: a scene, or the screen at the end of them. */
+export type Column = "scene" | "end";
+
 /** What a link on the page leads to. */
 export interface Where {
   readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
@@ -81,6 +84,8 @@ export interface ScreenContext {
   fits(view: View, ends: readonly View["ended"][number][]): boolean;
   /** Whether this job's words have been in sight there. */
   stood(end: View["ended"][number]): boolean;
+  /** What would have the picture's column next, by the newest view there is, had the player gone past `past`. Null: nothing. */
+  comes(past: ReadonlySet<string>): Column | null;
   /** The story's clock now, in seconds since the save began. */
   now(): number;
 }

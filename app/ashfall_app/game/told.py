@@ -1,4 +1,4 @@
-"""The words of a view: scenes, talk, notes, results and the Book. Everything here has been said, or is being said now."""
+"""The words of a view: scenes, talk, notes and results. Everything here has been said, or is being said now."""
 from dataclasses import dataclass
 from enum import Enum
 
@@ -6,7 +6,7 @@ from ..design.ids import BeatId, OutcomeId, PersonId, StateId, StretchId
 from ..design.opening.needs import Tone
 from ..design.opening.opens import PagePart
 from ..design.records import HomePart
-from ..engine.core.ids import CardId, LineKey, OfferId, SkillId, StoreId
+from ..engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import Picture
 
@@ -167,60 +167,6 @@ class EndedView:
     """The job has stages still to do, so it isn't finished (SC24)."""
 
 
-class BookPart(Enum):
-    HAPPENED = "happened"
-    JOURNAL = "journal"
-    DONE = "done"
-    PEOPLE = "people"
-    NOTES = "notes"
-    WAITING = "waiting"
-    """Its rows are the view's questions, so it has no pages of its own."""
-    LONG_WORK = "long_work"
-
-
-@dataclass(frozen=True)
-class Decided:
-    """A question that has an answer."""
-
-    question: OfferId
-    row_line: str
-    """What its closed row says (SC20)."""
-    asked: tuple[str, ...]
-    """What its card says now besides its buttons, or `told` where it says nothing else."""
-    answer: str
-    """The button of the answer that stands."""
-    change: bool
-    """It can be changed for now (SC20)."""
-
-
-@dataclass(frozen=True)
-class PageView:
-    page: str
-    title: str
-    new: bool
-    lines: tuple[Spoken, ...]
-    person: PersonId | None
-    sketch: str | None
-    """A piece id. None: the page has none and is finished without it (SC73)."""
-    gone: tuple[str, ...]
-    """Sentences saying what has gone from the page (SC52)."""
-    decided: tuple[Decided, ...] = ()
-    """What the person asked."""
-    days: tuple[str, ...] = ()
-    """The pages of the days they spoke, oldest first."""
-    day_number: int | None = None
-    """The number of a chronicle day's page, as its heading says it."""
-
-
-@dataclass(frozen=True)
-class PartView:
-    """One part of the Book that has opened, its pages oldest first."""
-
-    part: BookPart
-    title: str
-    pages: tuple[PageView, ...]
-
-
 @dataclass(frozen=True)
 class CampView:
     """The camp's level, from the first one reached. Its store is no store to the page."""
@@ -249,6 +195,14 @@ class ComingView:
 
 
 @dataclass(frozen=True)
+class FeltOutView:
+    """What fills a need stands still for want of the store it burns."""
+
+    text: str
+    leads: Beside | None
+
+
+@dataclass(frozen=True)
 class FeltView:
     """A need of the player's own that is on (cold, hungry, tired)."""
 
@@ -257,6 +211,7 @@ class FeltView:
     cost: str
     """What it costs while it is on, its number filled in."""
     tone: Tone
+    need_out: FeltOutView | None = None
 
 
 @dataclass(frozen=True)

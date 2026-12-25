@@ -4,11 +4,6 @@ import type { Box } from "./place";
 
 export const rectOf = (n: Element): Box => n.getBoundingClientRect();
 
-export const boxOf = (n: Element): Box => {
-  const { left, top, width, height } = rectOf(n);
-  return { left, top, width, height };
-};
-
 /** The part of one box that lies inside another. */
 export function clip(a: Box, b: Box): Box {
   const left = Math.max(a.left, b.left), top = Math.max(a.top, b.top);
@@ -27,7 +22,7 @@ export function seenScreen(): Box {
 }
 
 /** The screen, or what of it the panel shows for something that scrolls inside the panel. */
-function seenFor(node: HTMLElement, screen: Box): Box {
+export function seenFor(node: HTMLElement, screen: Box): Box {
   const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
   return panel?.contains(node) ? clip(screen, rectOf(panel)) : screen;
 }
@@ -40,6 +35,14 @@ export function inSight(node: HTMLElement, screen: Box): boolean {
     && !(r.height > 0 && under(node, clip(r, seen)));
 }
 
+export type Beyond = "above" | "below";
+/** Past which edge of what is seen a thing lies that is on this page and out of sight; null: beside it, on a part turned away. */
+export function beyond(node: HTMLElement, screen: Box): Beyond | null {
+  const r = rectOf(node), seen = seenFor(node, screen);
+  if (r.left >= seen.left + seen.width || r.left + r.width <= seen.left) return null;
+  return r.top + r.height / 2 < seen.top + seen.height / 2 ? "above" : "below";
+}
+
 /** Whether a phone's pinned strip, or its hands strip, lies over all of what the screen would show of it. */
 function under(node: HTMLElement, at: Box): boolean {
   return [stripNode(), document.querySelector<HTMLElement>(".th-foot")].some((bar) => {
@@ -50,21 +53,14 @@ function under(node: HTMLElement, at: Box): boolean {
 }
 
 export const stripNode = (): HTMLElement | null => document.querySelector<HTMLElement>(".strip");
-/** The page has no strip on it: none, or one put away. */
-export const noStrip = (): boolean => { const strip = stripNode(); return !strip || rectOf(strip).height === 0; };
-export const newestOn = (strip: HTMLElement | null): Element | null => strip?.querySelector(".lines")?.lastElementChild ?? strip;
+
+export const newestOn = (strip: HTMLElement): Element => strip.querySelector(".lines")?.lastElementChild ?? strip;
 
 export function shownWhole(strip: HTMLElement): boolean {
   const r = rectOf(strip), seen = seenFor(strip, seenScreen());
   return !strip.parentElement?.closest("[hidden], [inert]") && !strip.hidden && r.height > 0 && r.top >= seen.top && r.top + r.height <= seen.top + seen.height;
 }
 
-export const sheetUp = (): boolean => Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open);
-
-/** Whether `strip` is what is on top where the two meet, whatever `box` lies there. */
-export function beneath(n: HTMLElement, strip: HTMLElement, box: HTMLElement): boolean {
-  const a = rectOf(n), b = rectOf(strip);
-  const x = (Math.max(a.left, b.left) + Math.min(a.left + a.width, b.left + b.width)) / 2;
-  const y = (Math.max(a.top, b.top) + Math.min(a.top + a.height, b.top + b.height)) / 2;
-  return strip.contains(document.elementsFromPoint(x, y).find((e) => !box.contains(e)) ?? null);
-}
+/** A scene or an open sheet has the page: no note is up. */
+export const covered = (): boolean => document.querySelector(".scene-screen, .end-screen") !== null
+  || Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open);

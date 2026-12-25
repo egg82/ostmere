@@ -5,7 +5,7 @@ import type { Wire } from "../../../../src/api/reset";
 import { heldWait } from "../../../../src/reset/mixes/shares";
 import { FakeEvent, type FakeEl } from "../../../fake-dom";
 import { page, payload, wait, type Page } from "../../page";
-import { all, button, fromMore, idle, nudge, one, open, press, rows, shareIn, shares, undo } from "./helpers";
+import { all, button, fromMore, idle, nudge, one, open, openAt, press, rows, shareIn, shares, undo } from "./helpers";
 
 const shown = payload<Wire["Shown"]>("mixes/small");
 const [a, b] = shown.view.cards.filter((x) => x.most === 0).map((x) => x.card) as [string, string];
@@ -101,6 +101,28 @@ drag(300, 340, 380);
 assert.deepEqual(shares(p), ["70%", "25%"]);
 undo(p);
 assert.deepEqual(shares(p), ["50%", "45%"]);
+
+// a tap on a job's part of the bar opens its row, also on a border that wasn't dragged; a drag's own click opens nothing more, nor does the
+// part of the day that no job has
+{
+  const tap = (clientX: number, on = ".mix-track"): void => { all(p, on)[0]!.dispatchEvent(new FakeEvent("click", { clientX })); };
+  const grip = all(p, ".mix-grip")[0]!;
+  tap(120);
+  assert.equal(openAt(p), 0);
+  tap(310);
+  assert.equal(openAt(p), 1);
+  tap(495);
+  assert.equal(openAt(p), 1);
+  grip.dispatchEvent(new FakeEvent("pointerdown", { button: 0, clientX: 298 }));
+  grip.dispatchEvent(new FakeEvent("pointerup"));
+  tap(298, ".mix-grip");
+  assert.equal(openAt(p), 0);
+  assert.deepEqual(shares(p), ["50%", "45%"]);
+  drag(300, 340);
+  tap(350, ".mix-grip");
+  assert.deepEqual([openAt(p), shares(p)], [0, ["60%", "35%"]]);
+  undo(p);
+}
 
 // the plan has a place in it, in the opening alone as on the work page
 assert.equal(one(p, ".mix-body > .plan").hidden, shown.view.opened === null);

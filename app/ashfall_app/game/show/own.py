@@ -4,7 +4,7 @@ from collections.abc import Mapping
 
 from ...design.catalogue import Catalogue
 
-OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
+OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
              "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon",
              "have", "short_of", "waiting_empty", "changed", "dismiss", "new_entry",
              "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
@@ -26,7 +26,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "go_on", "struck", "gained", 
              "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
              "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
              "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_on", "mix_by_rule", "rule_behind", "rule_now", "rule_now_of",
-             "heading/rule_needs", "heading/rule_seasons", "heading/rule_mixes", "heading/rule_jobs",
+             "heading/rule_needs", "heading/rule_seasons", "heading/rule_fit", "heading/rule_mixes", "heading/rule_jobs",
              "delete_rule", "rule_reaches", "rule_falls", "heading/rule_when", "heading/rule_until",
              "new_rule", "rules_full", "heading/rule_run",
              "coming_new", "coming_later", "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
