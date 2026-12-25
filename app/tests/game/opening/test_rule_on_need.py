@@ -35,8 +35,8 @@ TURNS = ((0, False), (2 * HOUR - 1, False), (2 * HOUR, True), (LET_GO - 1, True)
 by when there is two seconds' more to lose."""
 
 
-def a_line(name: CardId, makes: Mapping[str, int]) -> Card:
-    return replace(line(name, makes), brings={StoreId(s): Fraction(n) for s, n in makes.items()}, stretch=OPENING, doer=ByCrew(PersonTarget(PLAYER)), work_hh=(Case(ALWAYS, Fraction(1)),))
+def a_line(name: CardId, makes: Mapping[str, int], takes: Mapping[str, int] | None = None) -> Card:
+    return replace(line(name, makes, takes), brings={StoreId(s): Fraction(n) for s, n in makes.items()}, stretch=OPENING, doer=ByCrew(PersonTarget(PLAYER)), work_hh=(Case(ALWAYS, Fraction(1)),))
 
 
 def made(hungry_opens: bool = True) -> Catalogue:
@@ -74,7 +74,7 @@ def test_it_comes_on_and_lets_go_at_the_needs_own_levels_with_nobody_looking() -
 def test_a_look_on_the_way_changes_nothing() -> None:
     catalogue = made()
     save = whole = ruled(catalogue, MixRule(TIRED, DOZING.id))
-    for at in (HOUR, 2 * HOUR + 1, 3 * HOUR, 5 * HOUR, 8 * HOUR):
+    for at in (HOUR, 2 * HOUR + 1, 3 * HOUR, LET_GO + 60, 5 * HOUR, 8 * HOUR):
         save = visit(save, catalogue, at, True).save
         assert on(save, catalogue) == on(advance(whole, catalogue, at).save, catalogue)
     alone = advance(whole, catalogue, 8 * HOUR).save.economy
@@ -113,6 +113,13 @@ def test_it_is_passed_over_while_its_card_cant_run() -> None:
     catalogue = replace(got, cards={**got.cards, NAP: replace(got.cards[NAP], inputs=(Case(ALWAYS, {StoreId("quilt"): Fraction(1)}),))}, stores=got.stores | {StoreId("quilt")})
     save = ruled(catalogue, TapRule(TIRED, NAP), MixRule(TIRED, DOZING.id), energy=2)
     assert view(save, catalogue).days[0].running == DOZING.id and save.economy.days[PLAYER].tap is None
+
+
+def test_a_line_that_cant_run_is_told_as_passed_over() -> None:
+    got = made()
+    catalogue = replace(got, cards={**got.cards, DOZE: a_line(DOZE, {"energy": 3}, {"quilt": 1})}, stores=got.stores | {StoreId("quilt")})
+    day = view(ruled(catalogue, TapRule(TIRED, DOZE), MixRule(Otherwise(), CHOPPING.id), energy=2), catalogue).days[0]
+    assert (day.running, day.passed, day.on) == (CHOPPING.id, (0,), 1)
 
 
 @pytest.mark.parametrize("rule", [MixRule(HUNGRY, DOZING.id), TapRule(HUNGRY, MEAL), TapRule(TIRED, MEAL), MixRule(NeedIs(StateId("nothing")), DOZING.id)],
