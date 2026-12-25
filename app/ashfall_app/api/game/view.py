@@ -1,5 +1,5 @@
 """Everything on screen."""
-from .around import BillCard, Camp, Coming, Felt, Goal, Landing, NeedBar, Opened, Road, Screen, Season, Skill, Store
+from .around import BillCard, Camp, Coming, Felt, Goal, NeedBar, Opened, Road, Screen, Season, Skill, Store
 from .base import At, Id, Wire, Words
 from .days import Day, DayBar, Mix, OrderRows, PartyChoice, QueueRow, RuleNeed
 from .picture import MapSheet, Person, Picture, Place, Sound
@@ -26,7 +26,6 @@ class View(Wire):
     """The town's name as the story has it by now."""
     goal: Goal | None
     """Null: none holds."""
-    landings: list[Landing]
     season: Season | None
     """Null until the game shows it."""
     home: list[HomeLine]

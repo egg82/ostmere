@@ -1,4 +1,4 @@
-// The goal line on answers shaped as the server gives them: a view with no landings, and a preview of the mix as saved set against
+// The goal line on answers shaped as the server gives them: a preview of the mix as saved set against
 // the edit's own (SC40). What was cut short is never said to be never, and a store that is steady or falling has its line.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../../src/api/reset";
@@ -17,7 +17,7 @@ const up = async (): Promise<Page> => {
     server.open = async () => changed(await opened(), (v) => {
       const like = v.stores.find((s) => s.now)!;
       const extra = [["fall", -2], ["still", 0]].map(([id, rate]) => ({ ...like, store: id as string, name: id as string, fills_at: null, empties_at: rate ? v.at + 2 * HOUR : null, untimed: false, split: [], sources: [], now: { ...like.now!, rate: rate as number, at: v.at, items: 4 } }));
-      return { ...v, landings: [], stores: [...v.stores, ...extra] };
+      return { ...v, stores: [...v.stores, ...extra] };
     });
     server.preview = async (request) => {
       asked.push(request);

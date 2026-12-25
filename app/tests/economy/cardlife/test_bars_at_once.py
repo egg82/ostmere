@@ -128,6 +128,16 @@ def test_they_stop_as_a_full_store_has_room_for_a_line_again(watch: Watch) -> No
     assert (there(after, "wood"), state_of(after, REST.id).stage) == (90, 80)
 
 
+def test_they_stop_as_their_own_store_has_no_room_for_a_whole_thing(watch: Watch) -> None:
+    """Four bars or so bring a plank, so several end between the last one that may begin and the store being full. The rule goes by the
+    wood, so no mark of its own is near that."""
+    slow = short(line("saw", {"planks": 7}, {"wood": 1}))
+    made = game(room("planks", 10), room("stone", 1000), room("wood", 1000))
+    made = replace(made, cards={**made.cards, slow.id: slow})
+    after = watch.same(made, town(made, while_few("wood", slow, 500), while_few("stone", REST), wood=100)).economy
+    assert 9 < there(after, "planks") < Fraction(93, 10) and state_of(after, REST.id).stage > 0
+
+
 def test_they_stop_short_of_the_level_of_a_rule(watch: Watch) -> None:
     """The rule lets go a whole root past its twelve. That is in the hundred and twelfth minute, and the hands go to the stone."""
     made = game(rate("came", On.STORE, "roots", 7), room("stone", 1000))

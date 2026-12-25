@@ -20,26 +20,6 @@
     }
    ]
   },
-  "landings": [
-   {
-    "card": "c01",
-    "name": "Repaint the north shed (2)",
-    "lands_at": 17539200,
-    "short_of": {
-     "id": "s01",
-     "name": "red paint"
-    }
-   },
-   {
-    "card": "c02",
-    "name": "Repaint the long fence behind the bakery (3)",
-    "lands_at": null,
-    "short_of": {
-     "id": "s05",
-     "name": "rope"
-    }
-   }
-  ],
   "season": {
    "season_id": "dry",
    "name": "The dry weeks",
@@ -3112,10 +3092,6 @@
    {
     "word": "goal_never",
     "text": "never"
-   },
-   {
-    "word": "goal_limited",
-    "text": "held back by {store} (you have {n})"
    },
    {
     "word": "goal_beyond",
