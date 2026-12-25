@@ -12,7 +12,7 @@ for (const [sent, shape] of [[words, ".book-leaf"], [bare, ".book-empty"]] as co
   p.root.querySelector('.tab[data-tab="book"]')!.click();
   const parts = (): boolean => p.root.querySelector(".book-part") !== null;
   await until(parts);
-  const inHand = new Map(sent.chapters.map(({ part }) => {
+  const inHand = new Map(sent.chapters.filter((c) => c.part !== "long_work").map(({ part }) => {
     p.root.querySelector(`.book-part[data-part="${part}"]`)!.click();
     if (part === "journal") assert.ok(p.root.querySelector(shape), `control: ${part} is a ${shape}`);
     const up = p.root.querySelectorAll(".book-chronicle, .book-body, .book-open, .bf-faces").filter((n) => !n.hidden);

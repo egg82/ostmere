@@ -36,7 +36,7 @@ class Book:
                 own[line["in"]].append(line)
                 self.named.setdefault(line["id"], line)
             for where, mine in own.items():
-                lines[where] += mine
+                lines[where] = mine + lines[where] if where.startswith("long_work:") else lines[where] + mine
                 if where == "goal" or where.startswith("built:"):
                     latest[where] = mine
             for where in ONCE:

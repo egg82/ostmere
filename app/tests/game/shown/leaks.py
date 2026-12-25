@@ -84,7 +84,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
     met = _met(save, catalogue, told)
     doing = _doing(save, catalogue, facts, cards, met - {"player"}, held)
-    known = _known(save, catalogue, met)
+    known = (*_known(save, catalogue, met), *_worked(save, catalogue))
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
                frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *(x.text for x in known)}),
                frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing)
@@ -96,6 +96,14 @@ def _known(save: Save, catalogue: Catalogue, met: Set[str]) -> list[Line]:
     for x in (x for p in sorted(met) for x in catalogue.lines.get(person_slot(PersonId(p)), ()) if then.holds(x.when)):
         out.setdefault((str(x.where), x.seq), x)
     return list(out.values())
+
+
+def _worked(save: Save, catalogue: Catalogue) -> list[Line]:
+    """SC52, the town's long work: of each row the first line that holds, the latest stretch's looked at first, by the facts
+    from before the scenes that nobody has read."""
+    then, order = facts_of(_was(save, catalogue), catalogue, Seam()), {s.id: s.order for s in catalogue.stretches}
+    rows = (sorted(catalogue.lines.get(f"long_work:{row}", ()), key=lambda x: -order[x.stretch]) for row in ("dead", "paper", "road", "record", "north"))
+    return [held for lines in rows if (held := next((x for x in lines if then.holds(x.when)), None)) is not None]
 
 
 def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met: Set[str], held: bool) -> dict[str, frozenset[str]]:

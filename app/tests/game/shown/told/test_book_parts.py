@@ -4,7 +4,7 @@ from dataclasses import replace
 from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
-from ashfall_app.design.records import Screen
+from ashfall_app.design.records import Line, Screen
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, LineKey
 from ashfall_app.game.api import new_save, view, visit
@@ -13,10 +13,11 @@ from ashfall_app.game.save import Save
 from ashfall_app.game.told import BookPart, PartView
 from ashfall_app.story.state import Said
 from tests.saves.towns.conftest import GAME
+from tests.story.small import flag, line
 
 WORDS = {"heading:happened": "Chronicle", "voice:journal": "Journal", "heading:done_cards": "Done", "heading:notes": "Notes",
          "heading:waiting": "Waiting on you", "heading:journal_pages": "Journal", "heading:waiting_part": "Waiting",
-         "heading:day_page": "Day {n}"}
+         "heading:day_page": "Day {n}", "heading:long_work": "The long work"}
 MADE = replace(GAME, screens=(*GAME.screens, *(Screen("ui-words", i, ALWAYS, {"kind": "heading", "text": t}) for i, t in WORDS.items())))
 OLD, NEW = Said(LineKey("n_old"), "Older.", 0), Said(LineKey("n_new"), "Newer.", 2)
 
@@ -83,3 +84,42 @@ def test_a_card_that_passes_by_itself_is_not_among_the_finished_unless_it_waits_
 def test_waiting_on_you_is_there_while_a_question_is():
     save = visit(quiet(), MADE, 60, True).save
     assert (BookPart.WAITING in parts(save)) == bool(view(save, MADE).questions)
+
+
+def worked(rows: dict[str, tuple[Line, ...]]) -> Catalogue:
+    """With `rows` of the long work, each row's lines in the order the compile looks at them: the latest stretch's first."""
+    said = {f"long_work:{row}": lines for row, lines in rows.items()}
+    ids = {x.id for lines in rows.values() for x in lines}
+    return replace(MADE, lines={**MADE.lines, **said}, line_ids=MADE.line_ids | ids)
+
+
+def rows(made: Catalogue) -> list[str]:
+    part = parts(quiet(), made).get(BookPart.LONG_WORK)
+    return [] if part is None else [x.text for page in part.pages for x in page.lines]
+
+
+def of(row: str, name: str, holds: bool = True) -> Line:
+    return line(name, f"long_work:{row}", when=ALWAYS if holds else flag("never"))
+
+
+def test_the_long_work_is_a_line_for_each_row_in_the_order_of_the_rows():
+    made = worked({row: (of(row, row),) for row in ("north", "road", "dead", "record", "paper")})
+    assert rows(made) == ["dead", "paper", "road", "record", "north"]
+
+
+def test_a_row_is_the_first_of_its_lines_that_holds_and_falls_back_to_an_earlier_one():
+    assert rows(worked({"road": (of("road", "latest"), of("road", "before"))})) == ["latest"]
+    assert rows(worked({"road": (of("road", "latest", False), of("road", "before"))})) == ["before"]
+
+
+def test_with_no_row_there_is_no_long_work_and_no_heading():
+    book = parts(quiet(), worked({"road": (of("road", "latest", False),)}))
+    assert BookPart.LONG_WORK not in book and BookPart.DONE not in book
+
+
+def test_done_is_there_for_the_long_work_alone_which_is_never_new():
+    book = parts(quiet(), worked({"road": (of("road", "latest"),)}))
+    assert book[BookPart.DONE].pages == ()
+    assert book[BookPart.LONG_WORK].title == "The long work"
+    [page] = book[BookPart.LONG_WORK].pages
+    assert not page.new

@@ -25,4 +25,4 @@
 {"id": "water_clean", "kind": "flag", "about": "The pit and the well are dug. The water needs no boiling, no filter and no hand, for good.", "read_later": ["iii-7", "iv-1"]}
 {"id": "marian_back", "kind": "flag", "about": "Marian brings her terms to the player herself again, after Nicholas's death.", "read_later": ["iii-7", "iii-9", "the-close"]}
 {"id": "post_relit", "kind": "flag", "about": "The post has a fire in it again, after its people had walked home.", "read_later": ["iii-7", "iii-9"]}
-{"id": "long_work", "kind": "flag", "about": "The Book has its page of the town's long work, with three rows.", "read_later": ["iii-9"]}
+{"id": "long_work", "kind": "flag", "about": "The town's long work is in the Book, at the top of Done (the slot long_work:<row>).", "read_later": ["iii-9"]}

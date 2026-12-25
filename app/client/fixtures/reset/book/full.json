@@ -1887,7 +1887,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "4e1a2721e3d38628",
+   "revision": "e0a65a50cf55aa27",
    "new_page_ids": [
     "j200",
     "j201",
@@ -1953,11 +1953,7 @@
     "f_p09",
     "f_p17",
     "f_p25",
-    "f_p33",
-    "w20",
-    "w21",
-    "w22",
-    "w23"
+    "f_p33"
    ],
    "person_ids": [
     "p00",
@@ -2626,6 +2622,14 @@
    {
     "word": "heading/done_cards",
     "text": "Done"
+   },
+   {
+    "word": "heading/done_finished",
+    "text": "Finished"
+   },
+   {
+    "word": "heading/long_work",
+    "text": "The town's long work"
    },
    {
     "word": "heading/talked",

@@ -34,8 +34,8 @@ const open = async (p: Page, sel: string): Promise<void> => { one(p, sel).click(
 
 // the visit: five new pages and a question. The mark counts them, and the Book's words aren't asked for until it is opened
 let p = await book();
-assert.equal(visit.book.new_page_ids.length, 5);
-assert.equal(mark(p), "5");
+assert.equal(visit.book.new_page_ids.length, 4);
+assert.equal(mark(p), "4");
 assert.deepEqual(p.server.books, []);
 
 // the tab leads straight to the first new page, which is read by being shown, and only it
@@ -44,7 +44,7 @@ await tab(p);
 assert.equal(title(p), "The green door");
 assert.deepEqual(p.server.books, [visit.book.revision]);
 assert.deepEqual(p.server.looked, ["j3"]);
-assert.equal(mark(p), "4");
+assert.equal(mark(p), "3");
 assert.ok(all(p, ".leaf-head .book-new").length === 1, "the page says it is new");
 // the report says which page was read, by its id and nothing of what it says
 assert.deepEqual(events.filter((e) => e.name === "screen").at(-1)?.data["screen"], "book/j3");
@@ -72,11 +72,9 @@ await tab(p);
 assert.equal(title(p), "What the kettle said", "the tab again: the first that is still new");
 await tab(p);
 assert.equal(title(p), "Orla Attercliffe");
-for (const name of ["Bertrand Attercliffe", "The long fence"]) {
-  await open(p, ".bf-bar .bf-next");
-  assert.equal(title(p), name);
-}
-assert.deepEqual(p.server.looked, ["j3", "s07", "j4", "f_p00", "f_p01", "w1"]);
+await open(p, ".bf-bar .bf-next");
+assert.equal(title(p), "Bertrand Attercliffe");
+assert.deepEqual(p.server.looked, ["j3", "s07", "j4", "f_p00", "f_p01"]);
 assert.equal(mark(p), "");
 assert.equal(all(p, ".bf-next").length, 0, "nothing is new: Next new is gone, over an open page too");
 back(p);
@@ -121,9 +119,9 @@ assert.equal(all(p, ".book-sketch").length, 0);
 assert.deepEqual(one(p, ".book-leaf").children.map((c) => c.className), ["leaf-head", "book-line"], "room kept for a sketch there isn't");
 
 // a part that hasn't opened isn't shown
-p = await book(undefined, (server) => { server.book = () => Promise.resolve({ ...words, chapters: words.chapters.filter((c) => c.part !== "long_work") }); });
+p = await book(undefined, (server) => { server.book = () => Promise.resolve({ ...words, chapters: words.chapters.filter((c) => c.part !== "waiting") }); });
 await tab(p);
-assert.deepEqual(all(p, ".book-part").map((n) => n.dataset["part"]), ["happened", "journal", "done", "people", "notes", "waiting"]);
+assert.deepEqual(all(p, ".book-part").map((n) => n.dataset["part"]), ["happened", "journal", "done", "people", "notes"]);
 
 // words that don't come are asked for again when told to, and the tab still leads to the first new page
 let lost = 1;
