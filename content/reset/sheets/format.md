@@ -449,7 +449,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
 - `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds. A `bed` may have a `fire_of`, a list of rates as on a scene record, but later stretches' rates may be in it too: once every one of them that holds is out, the bed is silent, and it comes back when one burns. With none that holds, it plays as usual.
   At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
-  and one with several in `asset` plays them in turn, each to its end. On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
+  and one with several in `asset` has them for different times: each is played once to its end, with a long gap after it (SC62). On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
 
 ## The opening's own files and fields
 
