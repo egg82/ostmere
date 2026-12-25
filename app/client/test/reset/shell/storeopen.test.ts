@@ -67,12 +67,13 @@ assert.deepEqual([theirs, mine, plain].map((l) => l.textContent), [`${nameOf("c0
   "a job has its share, the player's own day's; a source that is no card has a name and a figure");
 assert.equal(plain.querySelector("button"), null, "and is a plain line, whatever it is called");
 
-/** Presses the job: the row that has the keyboard, and the rows of the day the editor is on. */
-const led = async (line: FakeEl): Promise<[string, string[]]> => {
+/** Presses the job: whose day the editor is on, the row that has the keyboard, and that day's rows. */
+const led = async (line: FakeEl): Promise<[string, string, string[]]> => {
   line.querySelector("button")!.click();
   await until(() => fakeDocument.activeElement?.closest("[data-part]") != null);
-  return [fakeDocument.activeElement!.closest("[data-part]")!.dataset["part"]!, p.root.querySelectorAll(".mix-page .row-list [data-part]").map((n) => n.dataset["part"]!)];
+  return [p.root.querySelector(".mix-page h1")!.textContent, fakeDocument.activeElement!.closest("[data-part]")!.dataset["part"]!, p.root.querySelectorAll(".mix-page .row-list [data-part]").map((n) => n.dataset["part"]!)];
 };
-assert.deepEqual(await led(theirs), ["card:c00", ["card:c00", "card:c01"]], "a job only the other does leads to their day");
+const other = p.held.view!.days[1]!.name;
+assert.deepEqual(await led(theirs), [`${other}'s day`, "card:c00", ["card:c00", "card:c01"]], "a job only the other does leads to their day");
 p = await up();
-assert.deepEqual(await led(opened(p, "s01")[1]!), ["card:c01", ["card:c01"]], "one both do leads to the player's own");
+assert.deepEqual(await led(opened(p, "s01")[1]!), ["Your day", "card:c01", ["card:c01"]], "one both do leads to the player's own");
