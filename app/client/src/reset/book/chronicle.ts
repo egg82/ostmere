@@ -1,6 +1,6 @@
 // The chronicle (SC52): one running page with a heading for each day, each line said that day and what brought it. It opens at
 // its end; the days before come as the reader nears its top, and what is on screen stays where it is.
-import { el, setText, tapFeedback } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import type { BookPage, Kept } from "./kept";
@@ -39,31 +39,24 @@ export class Chronicle {
   private readonly box = el("div", "chron-all");
   private readonly list = el("ol", "chron-days");
   private readonly none = el("p", "book-empty");
-  private readonly bar = el("div", "book-bar");
-  private readonly out = el("button", "quiet-button");
   private readonly days = new Map<string, Day>();
   private view: View | null = null;
   /** An older day is on its way. */
   private asking = false;
 
   /** `moved`: a day has come, or hasn't. */
-  constructor(private readonly ctx: ScreenContext, private readonly kept: Kept, back: () => void, private readonly moved: () => void) {
+  constructor(private readonly ctx: ScreenContext, private readonly kept: Kept, private readonly moved: () => void) {
     this.box.tabIndex = 0;   // the arrow keys scroll it
     this.box.setAttribute("role", "region");
     this.box.addEventListener("scroll", () => { this.scrolled(); });
-    this.out.type = "button";
-    this.out.addEventListener("click", () => { tapFeedback(); back(); });
-    this.bar.append(this.out);
     this.box.append(this.none, this.list);
-    this.node.append(this.box, this.bar);
+    this.node.append(this.box);
   }
 
   /** Today can get a line at any time, so it is asked for with each view. */
   draw(view: View): void {
     this.view = view;
-    setText(this.out, this.ctx.word("back"));
     setText(this.none, this.ctx.word("happened_empty"));
-    this.bar.hidden = this.kept.home === null;
     this.show();
     for (const page of this.shown()) if (!this.kept.isWhole(page.page) && !this.kept.daysLost.has(page.page)) this.ask(page.page);
   }

@@ -60,18 +60,19 @@ export function takes(a: Answer): string[] {
   return out;
 }
 
-/** The cost in one line. */
+/** The cost in one line. Empty: there is none to say. */
 export function costLine(ctx: ScreenContext, a: Answer, change: boolean): string {
   const all = takes(a);
-  if (all.length === 0) return ctx.word(change ? "change_free" : "answer_free");
+  if (all.length === 0) return change ? ctx.word("change_free") : "";
   return change ? ctx.word("change_costs", { cost: listed(all) }) : `${ctx.word("answer_cost")} ${listed(all)}`;
 }
 
 /** The cost with what the player has of each thing beside it. */
-export function costNode(ctx: ScreenContext, a: Answer): HTMLElement {
-  const node = el("div", "cost");
+export function costNode(ctx: ScreenContext, a: Answer): HTMLElement | null {
   const all = takes(a);
-  node.append(el("span", "cost-word", ctx.word(all.length ? "answer_cost" : "answer_free")));
+  if (all.length === 0) return null;
+  const node = el("div", "cost");
+  node.append(el("span", "cost-word", ctx.word("answer_cost")));
   all.forEach((text, i) => {
     const row = el("span", "price");
     row.append(el("b", "", text));

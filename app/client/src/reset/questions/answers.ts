@@ -46,7 +46,9 @@ function button(a: Answer, p: Picking, told: HTMLElement[], seen: () => void = (
 /** What is under an answer's text: that it stands, or its cost, and why it can't be picked. */
 function terms(ctx: ScreenContext, a: Answer, change: boolean): HTMLElement[] {
   const stands = a.stands ? [el("p", "stands", ctx.word("answered", { answer: a.button }))] : [];
-  return change && a.stands ? stands : [...stands, costNode(ctx, a), ...whyNot(ctx, a)];
+  if (change && a.stands) return stands;
+  const cost = costNode(ctx, a);
+  return [...stands, ...(cost ? [cost] : []), ...whyNot(ctx, a)];
 }
 
 function marker(buttons: HTMLButtonElement[]): Answers["mark"] {
@@ -93,7 +95,7 @@ function sideBySide(ctx: ScreenContext, p: Picking): Answers {
   const body = el("tbody");
   body.append(...headings.map((h) => row(h ?? "", (a) => a.sections.filter((s) => s.heading === h).map((s) => el("p", "answer-text", s.text)))));
   const under = new Map(p.answers.map((a) => [a.answer, terms(ctx, a, p.change)]));
-  body.append(row("", (a) => under.get(a.answer)!));
+  if ([...under.values()].some((u) => u.length > 0)) body.append(row("", (a) => under.get(a.answer)!));
   const top = el("tr");
   top.append(el("td", "corner"));
   const buttons = p.answers.map((a, i) => {

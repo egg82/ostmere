@@ -4026,10 +4026,6 @@
     "text": "Costs"
    },
    {
-    "word": "answer_free",
-    "text": "Costs nothing"
-   },
-   {
     "word": "have",
     "text": "You have {n}"
    },
@@ -4596,10 +4592,6 @@
    {
     "word": "new_page",
     "text": "1 new page"
-   },
-   {
-    "word": "all_read",
-    "text": "You've read every page."
    },
    {
     "word": "journal_empty",

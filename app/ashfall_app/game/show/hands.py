@@ -23,6 +23,8 @@ from .desk import Desk
 HOUR = 3600
 ALL = 10_000
 """A whole day, in basis points."""
+SAID = RATE_SCALE // 20
+"""The least waste that is told: the page says a rate to one place (client/src/reset/shell/amounts.ts, itemsRate), and less reads 0."""
 
 
 def mixes(d: Desk) -> tuple[Mix, ...]:
@@ -129,14 +131,17 @@ def bar(d: Desk) -> DayBar:
 
 
 def _full(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
-    """What this one's own work comes to that the full store has no room for. A need is no store to the player."""
+    """What this one's own work comes to that the full stores have no room for, while the card makes into none with room. A need
+    is no store to the player."""
     table, shown, out = d.at.table, {c.id for c in d.cards}, list[tuple[CardId, StoreId, int]]()
     mine, full = table.each.get(who, {}), d.at.full & d.catalogue.shown_stores
+    roomy = {line.source for line in table.lines if line.want > 0 and line.store not in d.at.full}
     for line in table.lines:
         card = CardId(line.source)
-        if card in shown and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
-            part = mine[card] / table.hands[card]
-            out.append((card, line.store, math.floor((line.want - line.gets) * part * RATE_SCALE)))
+        if card in shown and card not in roomy and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
+            wasted = math.floor((line.want - line.gets) * mine[card] / table.hands[card] * RATE_SCALE)
+            if wasted >= SAID:
+                out.append((card, line.store, wasted))
     return tuple(out)
 
 

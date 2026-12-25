@@ -40,7 +40,8 @@ function priceName(ctx: ScreenContext, view: View, p: Card["price"][number]): HT
 }
 
 function price(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
-  const title = el("p", "price-title", ctx.word(card.price.length === 0 && card.work === 0 ? "answer_free" : "answer_cost"));
+  if (card.price.length === 0 && card.work === 0 && card.price_if_tapped === null) return [];
+  const title = el("p", "price-title", ctx.word("answer_cost"));
   title.append(...markOf(ctx, changes, "price"));
   const rows = el("ul", "price");
   for (const p of card.price) {

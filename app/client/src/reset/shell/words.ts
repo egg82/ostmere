@@ -5,7 +5,7 @@ import type { Wire } from "../../api/reset";
 /** Every one the page asks for. test/reset/words.test.ts holds them to the sheets. */
 export const WORDS = [
   "next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
-  "heading/waiting", "heading/happened", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "answer_free", "have",
+  "heading/waiting", "heading/happened", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "answer_cost", "have",
   "short_of", "answered", "change_for_now", "change_costs", "change_free", "waiting_empty", "changed", "dismiss", "new_entry",
   "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
   "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start", "heading/stages",
@@ -22,7 +22,7 @@ export const WORDS = [
   "mix_moved", "keep_mine", "use_saved", "mix_users", "mix_finished", "mix_finished_idle", "time_rests", "hands_wasted", "heading/an_hour", "heading/which_mix",
   "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
   "heading/finished", "heading/still_waiting", "heading/lost",
-  "heading/book", "heading/done_cards", "heading/notes", "notes_empty", "new_pages", "new_page", "all_read", "journal_empty", "people_empty", "happened_empty",
+  "heading/book", "heading/done_cards", "heading/notes", "notes_empty", "new_pages", "new_page", "journal_empty", "people_empty", "happened_empty",
   "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
   "rules", "rule_under", "rule_over", "rule_season", "rule_else", "rule_passed", "rule_on", "delete_rule", "heading/rule_when", "heading/rule_until",

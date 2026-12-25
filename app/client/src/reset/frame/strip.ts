@@ -1,7 +1,6 @@
 // The strip under the picture (SC77): what finished jobs said, short scenes (SC5) and the last line of a longer one, the newest at the
 // bottom, as many as fit whole, and between them replies and this visit's talk (talk/talk.ts). Its room is set by css/frame.css, and what it says never changes it.
-import { el, setText } from "../../ui/dom";
-import { hasBook, openToday } from "../book/today";
+import { el } from "../../ui/dom";
 import { told } from "../party/ended";
 import { endKey, owedBy, playOf, shortScene } from "../scene/play";
 import { lineNode } from "../scene/saying";
@@ -18,8 +17,6 @@ const READ_MS = 4000;
 export class Strip {
   readonly node = el("div", "strip");
   private readonly lines = el("div", "lines");
-  /** The strip's own button, for a keyboard and a screen reader: a tap anywhere else in it does the same. */
-  private readonly toBook = el("button", "said-open");
   private readonly said = new Set<string>();
   /** What stands here, since when it has been on screen (null: it isn't), and whether it was before, here or on a screen of its own. */
   private readonly from = new Map<Element, { line: Line; at: number | null; stood: boolean }>();
@@ -39,12 +36,7 @@ export class Strip {
   /** `page`: where a copy is measured, as this may be off the page or hidden. */
   constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement) {
     this.lines.setAttribute("role", "log");
-    this.toBook.type = "button";
-    this.node.append(this.lines, this.toBook);
-    this.node.addEventListener("click", (e) => {
-      const own = (e.target as Element).closest("button");
-      if (this.view && (own === null || own === this.toBook)) openToday(ctx, this.view);
-    });
+    this.node.append(this.lines);
     document.addEventListener("visibilitychange", () => { this.stamp(); this.report(); });
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { this.trim(); }).observe(this.node);
   }
@@ -96,8 +88,6 @@ export class Strip {
   draw(view: View, open: boolean): void {
     this.view = view;
     this.open = open;
-    this.toBook.hidden = !hasBook(view);
-    if (!this.toBook.hidden) setText(this.toBook, this.ctx.word("heading/happened"));
     const owed = view.opened === null ? owedBy(view, this.past) : [];
     this.sayEnds(view, owed);
     if (view.top_line) this.say(view.top_line.line, view.top_line, true);

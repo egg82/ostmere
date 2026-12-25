@@ -296,7 +296,6 @@
 {"id": "new_pages", "kind": "state", "text": "{n} new pages", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_page", "kind": "state", "text": "1 new page", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "new_entry", "kind": "state", "text": "New", "where": "Book", "serves": "SC51", "from": "new"}
-{"id": "all_read", "kind": "state", "text": "You've read every page.", "where": "Book", "serves": "SC51", "from": "new"}
 {"id": "waiting_empty", "kind": "state", "text": "Nobody is waiting on you.", "where": "Waiting on you", "serves": "SC16", "from": "new"}
 {"id": "asked_by", "kind": "state", "text": "{person} asks", "where": "questions", "serves": "SC16", "from": "new"}
 {"id": "asked_by_many", "kind": "state", "text": "{people} ask", "where": "questions that several people ask together; {people} is their names, joined with commas and an \"and\"", "serves": "SC16", "from": "new"}

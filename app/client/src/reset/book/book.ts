@@ -27,7 +27,7 @@ class BookTab implements Tab {
   constructor(private readonly ctx: TabContext) {
     const kept = this.kept = keptOf(ctx.actions);
     this.head = head(ctx, kept, (part) => { this.toPart(part); });
-    this.chronicle = new Chronicle(ctx, kept, () => { this.close(); }, () => { this.sayLost(); });
+    this.chronicle = new Chronicle(ctx, kept, () => { this.sayLost(); });
     this.front = front(ctx, kept, (page) => { this.open(page); });
     this.over = over(ctx, kept, () => { this.close(); }, () => { if (this.view && kept.page !== null) this.open(kept.next(this.view, kept.page)); },
       (by) => { this.turn(by); }, () => { this.render(); this.ctx.recount(); });
@@ -53,7 +53,6 @@ class BookTab implements Tab {
 
   tapped(): void {
     if (!this.view) return;
-    this.kept.home = null;
     const first = this.kept.unread(this.view)[0];
     this.kept.goes = first === undefined;
     if (first === undefined) this.toPart("happened");
@@ -66,7 +65,6 @@ class BookTab implements Tab {
   }
 
   left(): void {
-    this.kept.home = null;
     this.layer.set(false);
   }
 
@@ -81,7 +79,6 @@ class BookTab implements Tab {
   }
 
   private toPart(part: Part): void {
-    this.kept.home = null;
     if (part === "happened") this.kept.toNewest();
     this.kept.part = part;
     this.kept.page = null;
@@ -114,14 +111,12 @@ class BookTab implements Tab {
   }
 
   private close(): void {
-    const closed = this.kept.page, home = this.kept.home;
-    if (closed === null && !home) return;
+    const closed = this.kept.page;
+    if (closed === null) return;
     const inHand = document.activeElement === document.body || this.node.contains(document.activeElement);
-    this.kept.home = null;
     this.kept.page = null;
     this.layer.set(false);
     this.render();
-    if (home) { home(); return; }
     scrollPage(this.kept.listAt);
     // The keyboard goes back to the page's row, or to the part where the list has none for it.
     const to = (name: string): HTMLElement | null => this.node.querySelector<HTMLElement>(name);
@@ -139,7 +134,7 @@ class BookTab implements Tab {
       kept.page = (chapter.pages.find((p) => unread.has(p.page)) ?? chapter.pages.at(-1))?.page ?? null;
     }
     const up = this.over.draw(view), runs = !up && chapter?.part === "happened";
-    this.layer.set((up && chapter?.part !== "notes" && chapter?.part !== "journal") || kept.home !== null);
+    this.layer.set(up && chapter?.part !== "notes" && chapter?.part !== "journal");
     this.head.draw(view);   // after the page, which is read by being drawn
     this.over.node.hidden = !up;
     this.chronicle.node.hidden = !runs;
