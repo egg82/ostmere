@@ -1885,7 +1885,11 @@ export interface components {
             answers: components["schemas"]["Answer"][];
             /** @description What follows from answering. Null: nothing is said of it. */
             told: components["schemas"]["Words"] | null;
-            asked_at: components["schemas"]["At"];
+            /**
+             * Asked Days
+             * @description Days since it was asked, 0 on the day itself.
+             */
+            asked_days: number;
             /** New */
             new: boolean;
             /**

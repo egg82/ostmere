@@ -5264,8 +5264,10 @@
             ],
             "description": "What follows from answering. Null: nothing is said of it."
           },
-          "asked_at": {
-            "$ref": "#/components/schemas/At"
+          "asked_days": {
+            "description": "Days since it was asked, 0 on the day itself.",
+            "title": "Asked Days",
+            "type": "integer"
           },
           "new": {
             "title": "New",
@@ -5307,7 +5309,7 @@
           "paragraphs",
           "answers",
           "told",
-          "asked_at",
+          "asked_days",
           "new",
           "again",
           "holds",

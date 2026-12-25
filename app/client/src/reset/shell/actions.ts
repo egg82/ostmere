@@ -1,6 +1,7 @@
 // The one way out: everything the player does goes through here, one request at a time, each with the count of the view it
 // was made against, or with the count of its turn where what it acts on reads the same by then (turn/unchanged.ts; going past a
 // scene, always the count of its turn: nothing in a view decided it). What comes back goes to Held, and Held tells the shell.
+// What was read (lines, end screens, a scene's end) is kept until the server has confirmed it, and goes again with the next request.
 import type { Wire } from "../../api/reset";
 import type { Held } from "./held";
 import type { Reply, Server } from "./server";
@@ -13,13 +14,20 @@ export class Actions {
   private last: Promise<unknown> = Promise.resolve();
   /** Settles once the words reported so far are heard, or won't be. A scene's end goes after them, as it came after them. */
   private words: Promise<unknown> = Promise.resolve();
+  /** Reported as read, with no confirmation: LookRequest.talk_ids and end_ids, and the scenes of scene_shown. */
+  private readonly lines = new Set<string>();
+  private readonly edges = new Set<string>();
+  private readonly scenes = new Set<string>();
   /** Told of each action that the server has done. */
   done: (action: Action) => void = () => undefined;
 
   constructor(private readonly server: Server, private readonly held: Held) {}
 
   open(): Promise<Refused | null> {
-    return this.inTurn(() => this.settle(() => this.server.open()));
+    return this.inTurn(async () => {
+      await this.resend();
+      return this.settle(() => this.server.open());
+    });
   }
 
   /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. `own`: it was made on what the
@@ -28,6 +36,8 @@ export class Actions {
     const pressed = action.kind === "scene_shown" ? null : (own ? null : this.held.told) ?? this.shown();
     return this.inTurn(async () => {
       if (action.kind === "scene_shown") await this.words;
+      await this.resend(action.kind === "scene_shown" ? action.scene_id : null);
+      if (action.kind === "scene_shown") return this.sceneShown(action.scene_id);
       const now = this.held.view;
       const after = pressed === null ? this.count() : now && stands(action, pressed, now) ? now.actions : pressed.actions;
       return this.settle(() => this.server.act({ after, action }));
@@ -66,8 +76,16 @@ export class Actions {
 
   /** What the player has opened or dismissed, so that its mark clears. */
   look(ids: Partial<Wire["LookRequest"]>): Promise<void> {
-    const sent = this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], talk_ids: [], end_ids: [], ...ids });
-    if (ids.talk_ids?.length) this.words = Promise.allSettled([this.words, sent]);
+    const talk_ids = [...new Set([...this.lines, ...(ids.talk_ids ?? [])])], end_ids = [...new Set([...this.edges, ...(ids.end_ids ?? [])])];
+    this.lines.clear();
+    this.edges.clear();
+    const sent = this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], ...ids, talk_ids, end_ids })
+      .catch((lost: unknown) => {
+        for (const id of talk_ids) this.lines.add(id);
+        for (const id of end_ids) this.edges.add(id);
+        throw lost;
+      });
+    if (talk_ids.length) this.words = Promise.allSettled([this.words, sent]);
     return sent;
   }
 
@@ -82,6 +100,22 @@ export class Actions {
 
   /** Settles once all that has been asked for so far is held, or won't come. */
   answered(): Promise<unknown> { return this.last; }
+
+  /** What no answer has confirmed, ahead of a request, so that what comes back is made knowing it. Lost again, it stays kept and the
+   * request goes all the same. `but`: the scene whose end is about to be told. */
+  private async resend(but: string | null = null): Promise<void> {
+    if (this.lines.size + this.edges.size > 0) await this.look({}).catch(() => undefined);
+    for (const scene of this.scenes) if (scene !== but) await this.sceneShown(scene).catch(() => undefined);
+  }
+
+  /** Confirmed: applied, or `gone`, which says the server has it already. */
+  private async sceneShown(scene_id: string): Promise<Refused | null> {
+    this.scenes.add(scene_id);
+    const after = this.count();
+    const refused = await this.settle(() => this.server.act({ after, action: { kind: "scene_shown", scene_id } }));
+    if (!refused || refused.why === "gone") this.scenes.delete(scene_id);
+    return refused;
+  }
 
   private count(): number {
     return this.shown().actions;

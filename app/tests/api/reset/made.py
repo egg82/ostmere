@@ -126,7 +126,7 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
         ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]
     return view(
         questions=[k.Question(question=q, asks=[PEOPLE[i]], place=TOWN.id, paragraphs=["What colour, then?", LONG] if i else ["What colour?"],
-                              answers=given, told="Somebody will remember what you say.", asked_at=NOW - DAY * (3 - i), new=i == 2,
+                              answers=given, told="Somebody will remember what you say.", asked_days=3 - i, new=i == 2,
                               again=again, holds=holds, soon=soon and i == 0, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
                    for i, (q, given, holds, again) in enumerate(asked)],
         changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],

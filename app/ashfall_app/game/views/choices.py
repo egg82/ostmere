@@ -47,7 +47,8 @@ class QuestionView:
     place: PlaceId
     about: PersonId | None
     """Whose page a changeable answer is on. None: the place's (SC20)."""
-    asked_at: int
+    asked_days: int
+    """Days since it was asked, 0 on the day itself: only the day is kept (SC16)."""
     new: bool
     again: bool
     holds: str | None
