@@ -2,6 +2,9 @@
 only where that card is on screen."""
 from dataclasses import replace
 
+import json
+from pathlib import Path
+
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
@@ -13,10 +16,11 @@ from ashfall_app.design.ids import CrewId, EffectId, PersonId, PlaceId, StretchI
 from ashfall_app.design.records import Screen
 from ashfall_app.economy.state import CardShare, CardState, Day, Hurt, Mix, Trip
 from ashfall_app.engine.core.ids import CardId, MixId
-from ashfall_app.game.api import view
+from ashfall_app.game.actions import Action, RunMix, SaveMix, SetRules
+from ashfall_app.game.api import Done, act, view, visit
 from ashfall_app.game.drawn import PersonView
 from ashfall_app.game.page import CardLook
-from ashfall_app.game.save import Save
+from ashfall_app.game.save import Save, decode
 from ashfall_app.game.screen import View
 from ashfall_app.game.work import Named
 from tests.economy.small import line
@@ -26,6 +30,9 @@ from tests.game.shown.test_view_small import begun, book
 from tests.story.conftest import made
 
 __all__ = ["made"]
+
+LATE = Path(__file__).parents[1] / "opening" / "late" / "late.jsonl"
+N1, FORAGE, CUT = CrewId("n1"), CardId("n1_forage"), CardId("n1_cut")
 
 ANN, BOB, PLAYER = PersonId("ann"), PersonId("bob"), PersonId("player")
 DIG, SAW, WALK = CardId("dig"), CardId("saw"), CardId("walk")
@@ -168,3 +175,70 @@ def test_the_real_catalogue_puts_people_in_crews(made: Catalogue):
     crews = {p.crew for p in there.values()} - {None}
     assert crews and all(got.names[Named.CREW, c] for c in crews if c)
     assert [p.in_crew.name for p in wire_view(got).people if p.in_crew]
+
+
+def test_whoever_is_on_nothing_is_said_to_be_idle():
+    made = game()
+    idle = Screen("ui-words", "state:idle", ALWAYS, {"kind": "state", "text": "idle"})
+    made = replace(made, screens=(*made.screens, idle))
+    _, there = listed(met(begun(made), ANN), made)
+    assert there[ANN].doing == "a stranger: idle"
+
+
+def late(made: Catalogue, n: int, unset: bool = False) -> Save:
+    """A save that the opening's play kept, brought up to now. `unset`: with nobody's day set but the player's."""
+    save = decode(json.dumps(json.loads(LATE.read_text(encoding="utf-8").splitlines()[n])["save"]))
+    if unset:
+        save = replace(save, economy=replace(save.economy, days={PLAYER: save.economy.days[PLAYER]}))
+    return visit(save, made, max(save.economy.time, save.calendar.last_seen), False).save
+
+
+def done(save: Save, made: Catalogue, action: Action) -> Save:
+    got = act(save, made, save.economy.time, action, save.actions)
+    assert isinstance(got, Done), got
+    return got.save
+
+
+def parts(save: Save, who: CrewId) -> list[tuple[CardId, int]]:
+    mix = next(m for m in save.economy.mixes if m.id == save.economy.days[who].active)
+    return [(p.card, p.share_bp) for p in mix.parts if isinstance(p, CardShare)]
+
+
+def test_a_town_past_the_beat_with_nothing_set_for_her_starts_her_on_one_job(made: Catalogue):
+    assert parts(late(made, 2, unset=True), N1) == [(FORAGE, 10_000)]
+
+
+def test_what_is_set_for_her_after_stays(made: Catalogue):
+    save = late(made, 2, unset=True)
+    mine = MixId("hers")
+    save = done(save, made, SaveMix(mine, (CardShare(CUT, 10_000),), "hers"))
+    save = done(save, made, RunMix(N1, mine))
+    save = done(save, made, SetRules(N1, ()))
+    save = visit(save, made, save.economy.time + 3600, False).save
+    assert parts(save, N1) == [(CUT, 10_000)]
+
+
+def test_a_day_that_was_set_before_is_left_as_it_was(made: Catalogue):
+    kept = decode(json.dumps(json.loads(LATE.read_text(encoding="utf-8").splitlines()[2])["save"]))
+    assert late(made, 2).economy.days[N1] == kept.economy.days[N1]
+
+
+def test_before_the_beat_she_has_no_day(made: Catalogue):
+    assert N1 not in late(made, 0).economy.days
+
+
+def nobody_is_bare(made: Catalogue, save: Save) -> None:
+    assert [p.person for p in view(save, made).people if p.doing is None and p.kept is None] == []
+
+
+@pytest.mark.parametrize("n", range(4))
+def test_in_a_played_save_nobody_in_town_is_without_words(made: Catalogue, n: int):
+    nobody_is_bare(made, late(made, n))
+
+
+UNSAID = pytest.mark.xfail(strict=True, reason="somebody is on a claim alone (r_roofs_post), and no word is said of that in the town's list")
+
+
+@pytest.mark.parametrize("seed", [pytest.param(n, marks=UNSAID) if n == 8 else n for n in range(20)])
+def test_in_any_town_nobody_is_without_words(made: Catalogue, seed: int):
+    nobody_is_bare(made, met(random_save(made, seed, unread=False), *made.people))

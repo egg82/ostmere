@@ -117,6 +117,7 @@ def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met:
     jobs = [job for c in cards for job in _held(catalogue, facts, f"card:{c}", held)]
     if NO_MEAL in Loop(save.economy, catalogue, facts).now().town.economy.tallies:   # while the pot is dry (EN56), the word for that too
         jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:getting_food")]
+    jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:idle")]   # on no card
     then = facts_of(_was(save, catalogue), catalogue, Seam())   # a scene nobody has read may give a name
     names = {p: {case.value for s in catalogue.screens if (s.kind, s.id) == ("people", p) and "name" in s.fields and then.holds(s.when)
                  for case in words(s.fields["name"])} or {p.capitalize()} for p in met}

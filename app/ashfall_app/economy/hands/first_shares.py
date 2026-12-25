@@ -6,14 +6,28 @@ from fractions import Fraction
 from itertools import count
 
 from ...design.effects import CardTarget, Effect
-from ...design.ids import PLAYER
+from ...design.ids import PLAYER, CrewId
 from ...engine.core.ids import CardId, MixId
 from ..shares import NONE, WHOLE
 from ..state import CardShare, Day, Economy, Mix, MixShare, Part, TapRule
 from ..stores import Town
-from .mixes import parts_in
+from .mixes import parts_in, retired
 
 ALL = 10_000
+CREW_STARTS = {CrewId("n1"): CardId("n1_forage")}
+"""The one job that a crew starts on, as a mix that the player can change. No field in the sheets says so."""
+
+
+def start_crews(town: Town) -> Economy:
+    """A crew whose day nobody has set gets its start, once: it has a day from then on."""
+    economy = town.economy
+    for crew, name in CREW_STARTS.items():
+        card = town.plan.catalogue.cards.get(name)
+        if crew not in economy.days and card and town.facts.holds(card.when) and not retired(town, name):
+            ident = fresh({m.id for m in economy.mixes}, name)
+            mix = Mix(ident, "", (CardShare(name, ALL),))
+            economy = replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, crew: Day(ident)})
+    return economy
 
 
 def start_with(town: Town, effect: Effect) -> Economy:
