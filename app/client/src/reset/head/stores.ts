@@ -80,7 +80,12 @@ class StoreRow {
   constructor(private readonly ctx: ScreenContext) {
     this.rate.type = "button";
     this.rate.append(this.written, this.asks);
-    this.rate.addEventListener("click", () => { this.open = !this.open; this.fold(); });
+    // the whole row takes the tap; the rate is what the keyboard presses, and its click comes up to here
+    this.node.addEventListener("click", (e) => {
+      if (this.rate.hidden || this.why.contains(e.target as Node)) return;
+      this.open = !this.open;
+      this.fold();
+    });
     this.node.append(this.name, " ", this.have, " ", this.how, " ", this.rate, this.why);
     this.fold();
   }
