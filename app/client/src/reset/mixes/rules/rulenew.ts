@@ -5,7 +5,7 @@ import { realStores } from "../../shell/parts";
 import { picker, type Choice } from "../../shell/pick/picker";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
-import { capOf, firstLevels, withLevel, type Cap, type Pair } from "./level";
+import { capOf, firstLevels, marksOf, withLevel, type Cap, type Pair } from "./level";
 import { levelField } from "./levelfield";
 import type { Rule } from "./ruleset";
 
@@ -131,7 +131,7 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
     const [kind, id] = use.value().split(" ") as ["mix" | "tap", string];
     const waited = on.value();
     const when: Rule["when"] = waited.startsWith(NEED) ? { kind: "need", need: waited.slice(NEED.length), name: null }
-      : { kind: "share", store: waited, name: null, over: side.value() === "over", ...levels.read() };
+      : { kind: "store", store: waited, name: null, over: side.value() === "over", ...marksOf(levels.read()) };
     tapFeedback();
     const rule: Rule = kind === "mix" ? { kind, when, mix: id } : { kind, when, card: id, name: null };
     const next = placed(now.day.rules, rule);

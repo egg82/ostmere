@@ -742,6 +742,26 @@
         "title": "Amount",
         "type": "object"
       },
+      "AmountMark": {
+        "additionalProperties": false,
+        "description": "Stays where it is as the store grows.",
+        "properties": {
+          "kind": {
+            "const": "units",
+            "title": "Kind",
+            "type": "string"
+          },
+          "units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "kind",
+          "units"
+        ],
+        "title": "AmountMark",
+        "type": "object"
+      },
       "Answer": {
         "additionalProperties": false,
         "description": "One that can't be picked and has no reason to show isn't sent at all.",
@@ -3220,6 +3240,23 @@
         "title": "MapSheet",
         "type": "object"
       },
+      "Mark": {
+        "discriminator": {
+          "mapping": {
+            "share": "#/components/schemas/ShareMark",
+            "units": "#/components/schemas/AmountMark"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AmountMark"
+          },
+          {
+            "$ref": "#/components/schemas/ShareMark"
+          }
+        ]
+      },
       "Matters": {
         "description": "Which one number a closed card shows (SC23).",
         "enum": [
@@ -3655,6 +3692,51 @@
           "chances"
         ],
         "title": "Odds",
+        "type": "object"
+      },
+      "OnStore": {
+        "additionalProperties": false,
+        "description": "Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`.",
+        "properties": {
+          "kind": {
+            "const": "store",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "over": {
+            "title": "Over",
+            "type": "boolean"
+          },
+          "at": {
+            "$ref": "#/components/schemas/Mark"
+          },
+          "until": {
+            "$ref": "#/components/schemas/Mark"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "over",
+          "at",
+          "until"
+        ],
+        "title": "OnStore",
         "type": "object"
       },
       "OpenRequest": {
@@ -5433,6 +5515,26 @@
         "minimum": 0,
         "type": "integer"
       },
+      "ShareMark": {
+        "additionalProperties": false,
+        "description": "A part of what the store has room for at that moment.",
+        "properties": {
+          "kind": {
+            "const": "share",
+            "title": "Kind",
+            "type": "string"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "kind",
+          "share"
+        ],
+        "title": "ShareMark",
+        "type": "object"
+      },
       "SharePart": {
         "additionalProperties": false,
         "properties": {
@@ -6043,51 +6145,6 @@
         "title": "StoreAfter",
         "type": "object"
       },
-      "StoreLevel": {
-        "additionalProperties": false,
-        "description": "Holds once the store is over, or under, `level_units`, and goes on holding until it is back at `until_units`.",
-        "properties": {
-          "kind": {
-            "const": "store",
-            "title": "Kind",
-            "type": "string"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Id"
-          },
-          "over": {
-            "title": "Over",
-            "type": "boolean"
-          },
-          "level_units": {
-            "$ref": "#/components/schemas/Units"
-          },
-          "until_units": {
-            "$ref": "#/components/schemas/Units"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."
-          }
-        },
-        "required": [
-          "kind",
-          "store",
-          "over",
-          "level_units",
-          "until_units"
-        ],
-        "title": "StoreLevel",
-        "type": "object"
-      },
       "StoreReached": {
         "additionalProperties": false,
         "properties": {
@@ -6113,51 +6170,6 @@
           "level_units"
         ],
         "title": "StoreReached",
-        "type": "object"
-      },
-      "StoreShares": {
-        "additionalProperties": false,
-        "description": "Holds once the store is over, or under, `share` of what it has room for at that moment, and goes on holding until it is back at `until_share`.",
-        "properties": {
-          "kind": {
-            "const": "share",
-            "title": "Kind",
-            "type": "string"
-          },
-          "store": {
-            "$ref": "#/components/schemas/Id"
-          },
-          "over": {
-            "title": "Over",
-            "type": "boolean"
-          },
-          "share": {
-            "$ref": "#/components/schemas/Share"
-          },
-          "until_share": {
-            "$ref": "#/components/schemas/Share"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "As a store's level has it."
-          }
-        },
-        "required": [
-          "kind",
-          "store",
-          "over",
-          "share",
-          "until_share"
-        ],
-        "title": "StoreShares",
         "type": "object"
       },
       "StoreUntil": {
@@ -6367,7 +6379,7 @@
           },
           "when": {
             "$ref": "#/components/schemas/When",
-            "description": "A store's level, as an amount or a share, or a need that the card meets. No other kind is taken."
+            "description": "A store's two marks, or a need that the card meets. No other kind is taken."
           },
           "card": {
             "$ref": "#/components/schemas/Id"
@@ -6882,17 +6894,13 @@
             "need": "#/components/schemas/NeedIs",
             "otherwise": "#/components/schemas/Otherwise",
             "season": "#/components/schemas/SeasonIs",
-            "share": "#/components/schemas/StoreShares",
-            "store": "#/components/schemas/StoreLevel"
+            "store": "#/components/schemas/OnStore"
           },
           "propertyName": "kind"
         },
         "oneOf": [
           {
-            "$ref": "#/components/schemas/StoreLevel"
-          },
-          {
-            "$ref": "#/components/schemas/StoreShares"
+            "$ref": "#/components/schemas/OnStore"
           },
           {
             "$ref": "#/components/schemas/SeasonIs"

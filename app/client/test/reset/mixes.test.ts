@@ -229,7 +229,7 @@ await wait(20);
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix: "m2" }]);
 assert.equal(pickerAt(p, ".mix-pick").offered.filter((id) => id === "m2").length, 0);
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
-ruledView.days[1]!.rules = [{ kind: "mix", when: { kind: "store", store: "s04", over: true, level_units: 1, until_units: 0, name: "marbles" }, mix: "m1" }];
+ruledView.days[1]!.rules = [{ kind: "mix", when: { kind: "store", store: "s04", over: true, at: { kind: "units", units: 1 }, until: { kind: "units", units: 0 }, name: "marbles" }, mix: "m1" }];
 assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
 
 // no answer: the line says so and the button asks again

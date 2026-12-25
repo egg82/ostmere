@@ -1987,8 +1987,14 @@
        "kind": "store",
        "store": "s01",
        "over": false,
-       "level_units": 2000,
-       "until_units": 4000,
+       "at": {
+        "kind": "units",
+        "units": 2000
+       },
+       "until": {
+        "kind": "units",
+        "units": 4000
+       },
        "name": "red paint"
       },
       "mix": "m2"
@@ -2012,11 +2018,17 @@
      {
       "kind": "tap",
       "when": {
-       "kind": "share",
+       "kind": "store",
        "store": "s01",
        "over": false,
-       "share": 2500,
-       "until_share": 7500,
+       "at": {
+        "kind": "share",
+        "share": 2500
+       },
+       "until": {
+        "kind": "share",
+        "share": 7500
+       },
        "name": "red paint"
       },
       "card": "c01",

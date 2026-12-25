@@ -7,7 +7,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import Queued, QueuedRun, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, OnStore, Queued, QueuedRun, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, SetQueue, SetRules, Why
@@ -72,7 +72,7 @@ def test_it_cuts_in_on_a_rules_run_of_another_line_which_keeps_its_count() -> No
     catalogue = made()
     save = at_work(catalogue)
     save = replace(save, economy=replace(save.economy, cards={}, days={PLAYER: replace(save.economy.days[PLAYER], tap=None)}))
-    got = act(save, catalogue, NOW, SetRules(PLAYER, (TapRule(StoreLevel(StoreId("fat"), False, units(100), units(200)), CHOP),)), save.actions)
+    got = act(save, catalogue, NOW, SetRules(PLAYER, (TapRule(OnStore(StoreId("fat"), False, AmountMark(units(100)), AmountMark(units(200))), CHOP),)), save.actions)
     assert isinstance(got, Done) and has_hands(got.save) == CHOP
     save = advance(got.save, catalogue, NOW + 600).save
     count = save.economy.days[PLAYER].bars

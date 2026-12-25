@@ -11,7 +11,7 @@ from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import CrewTarget, On
 from ashfall_app.design.ids import PersonId
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, Otherwise, StoreLevel
+from ashfall_app.economy.state import AmountMark, CardShare, Day, Mix, MixRule, OnStore, Otherwise
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE, RATE_SCALE, units
@@ -19,7 +19,7 @@ from tests.economy.hands.test_hands import ANN, CUT, WOOD, crewed, mix, of_crew,
 from tests.economy.small import HOUR, Played, card, line, rate, small, there, through
 
 BEAMS = CardId("beams")
-LOW = StoreLevel(StoreId("wood"), False, units(3), units(6))
+LOW = OnStore(StoreId("wood"), False, AmountMark(units(3)), AmountMark(units(6)))
 MINUTE = 60
 
 

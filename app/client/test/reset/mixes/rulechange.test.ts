@@ -7,14 +7,14 @@ import { changed, page, wait, type Page } from "../page";
 
 const Q = 3_600_000;
 const HELD: Wire["Day"]["rules"] = [
-  { kind: "mix", when: { kind: "store", store: "s01", over: false, level_units: 2 * Q, until_units: 4 * Q, name: "red paint" }, mix: "m2" },
-  { kind: "tap", when: { kind: "share", store: "s01", over: true, share: 450, until_share: 350, name: "red paint" }, card: "c00", name: "Paint" },
+  { kind: "mix", when: { kind: "store", store: "s01", over: false, at: { kind: "units", units: 2 * Q }, until: { kind: "units", units: 4 * Q }, name: "red paint" }, mix: "m2" },
+  { kind: "tap", when: { kind: "store", store: "s01", over: true, at: { kind: "share", share: 450 }, until: { kind: "share", share: 350 }, name: "red paint" }, card: "c00", name: "Paint" },
   { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" },
   { kind: "mix", when: { kind: "otherwise" }, mix: "m1" },
 ];
 /** As the page sends them: no name on a card, a store or a season. */
 const [low, high, wet, other] = HELD.map((r) => ({ ...r, ...(r.kind === "tap" ? { name: null } : {}), when: r.when.kind === "otherwise" ? r.when : { ...r.when, name: null } }));
-const now = (over: boolean, share: number, until_share: number): object => ({ kind: "share", store: "s01", name: null, over, share, until_share });
+const now = (over: boolean, share: number, until_share: number): object => ({ kind: "store", store: "s01", name: null, over, at: { kind: "share", share }, until: { kind: "share", share: until_share } });
 
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 const opened = async (): Promise<Page> => {

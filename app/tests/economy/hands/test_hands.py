@@ -12,7 +12,7 @@ from ashfall_app.design.effects import CrewTarget, Do, Effect, On as Acts, Per, 
 from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId, StretchId
 from ashfall_app.economy.hands.bar import bar_of
 from ashfall_app.economy.hands.mixes import runs
-from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix, MixRule, MixShare, Otherwise, StoreLevel, Trip
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Economy, Mix, MixRule, MixShare, OnStore, Otherwise, Trip
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
@@ -138,7 +138,7 @@ def test_a_crew_card_has_so_many_places_and_the_other_hands_go_on_with_the_mix()
     assert town(made).now().table.hands == {"cut": 1, "dig": 3}
 
 
-LOW = StoreLevel(StoreId("wood"), False, units(3), units(6))
+LOW = OnStore(StoreId("wood"), False, AmountMark(units(3)), AmountMark(units(6)))
 
 
 def test_the_first_rule_that_holds_runs_and_one_with_a_retired_card_is_passed() -> None:

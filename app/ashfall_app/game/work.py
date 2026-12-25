@@ -13,7 +13,7 @@ from ..economy.state import NeedIs as NeedIs
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
-from ..economy.state import StoreLevel as StoreLevel, StoreShares as StoreShares
+from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as OnStore, ShareMark as ShareMark
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 
 

@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.state import CardShare, QueuedRun, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, OnStore, QueuedRun, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, SetQueue, SetRules, Why
@@ -57,7 +57,7 @@ def test_while_a_tapped_card_has_the_hands_it_says_so(first: Action, has: CardId
     assert lacks(save, catalogue, LINE) == Refusal(Why.BUSY, card=has) and lacks(save, catalogue, has) is None
 
 
-ON = StoreLevel(StoreId("ore"), False, units(100), units(200))
+ON = OnStore(StoreId("ore"), False, AmountMark(units(100)), AmountMark(units(200)))
 
 
 @pytest.mark.parametrize("runs", [SetQueue((QueuedRun(LINE),)), SetRules(PLAYER, (TapRule(ON, LINE),))])

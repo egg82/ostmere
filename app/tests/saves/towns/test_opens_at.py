@@ -29,7 +29,7 @@ def _at(page: Page, second: int) -> dict[str, Any]:
 
 
 def _low(until: int) -> dict[str, Any]:
-    when = {"kind": "store", "store": "ore", "over": False, "level_units": 90 * ORE, "until_units": until * ORE}
+    when = {"kind": "store", "store": "ore", "over": False, "at": {"kind": "units", "units": 90 * ORE}, "until": {"kind": "units", "units": until * ORE}}
     return {"kind": "set_rules", "owner": "player", "rules": [{"kind": "tap", "when": when, "card": "haul"}]}
 
 
@@ -63,7 +63,7 @@ def test_a_rule_that_lets_go_at_a_share_of_the_room_there_is(town: Town, until: 
     page = Page(town, 20)
     assert next(s for s in page.view["stores"] if s["store"] == "ore")["cap"] == 100 * ORE
     sent = _low(100)
-    sent["rules"][0]["when"] = {"kind": "share", "store": "ore", "over": False, "share": 9000, "until_share": until}
+    sent["rules"][0]["when"] = {"kind": "store", "store": "ore", "over": False, "at": {"kind": "share", "share": 9000}, "until": {"kind": "share", "share": until}}
     page.done(sent)
     assert town.save().economy.days[PLAYER].on == (0,)
     assert (_card(page, "rack")["opens_at"] is not None) is known

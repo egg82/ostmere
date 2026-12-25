@@ -14,7 +14,7 @@ from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.records import Screen
 from ashfall_app.economy.cards import Wait
-from ashfall_app.economy.state import StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, OnStore, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.actions import Refusal, Send, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
@@ -106,7 +106,7 @@ def test_after_the_opening_the_tap_is_kept(ore: int) -> None:
 def test_a_rule_can_tap_only_a_card_of_the_opening(opening: bool) -> None:
     catalogue = made(opening)
     save = there(catalogue, ore=60)
-    rule = TapRule(StoreLevel(StoreId("ore"), False, 5, 9), RACK)
+    rule = TapRule(OnStore(StoreId("ore"), False, AmountMark(5), AmountMark(9)), RACK)
     got = act(save, catalogue, HOUR, SetRules(PLAYER, (rule,)), save.actions)
     if opening:
         assert isinstance(got, Done) and decode(encode(got.save)).economy.days[PLAYER].rules == (rule,)

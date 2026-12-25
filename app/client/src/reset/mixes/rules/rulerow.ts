@@ -1,10 +1,10 @@
 // One rule of the list, one line: what it says, with a store's two levels set in place and its mix a button that opens it, whether it is the one on, and the handle that moves it and takes it out.
 import { el, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
-import { sharesOf, withLevel, type Cap, type Pair } from "./level";
+import { marksOf, sharesOf, withLevel, type Cap, type Pair } from "./level";
 import { levelField } from "./levelfield";
 import { ruleMenu } from "./rulemenu";
-import { onStore, type Rule, type ShareRule } from "./ruleset";
+import { onStore, type Rule, type StoreRule } from "./ruleset";
 
 export interface RuleShown {
   rules: readonly Rule[];
@@ -46,7 +46,7 @@ export function ruleRow(ctx: ScreenContext, { send, busy }: Sends, open: ((mix: 
   const text = el("div", "rule-text");
   let now: RuleShown = { rules: [], at: 0, line: "", shape: "", mix: "", cap: null, passed: null, on: false };
   /** The levels as stepped or typed, until the server's list has them. */
-  let ahead: ShareRule | null = null;
+  let ahead: StoreRule | null = null;
   let timer = 0;
   const menu = ruleMenu(() => now, (...asked) => { void send(...asked); });
   let drawn = "";
@@ -60,7 +60,7 @@ export function ruleRow(ctx: ScreenContext, { send, busy }: Sends, open: ((mix: 
   }
   const drawLevels = (): void => {
     const { when } = now.rules[now.at]!;
-    const pair = ahead ?? (onStore(when) ? sharesOf(when, now.cap) : null);
+    const pair = onStore(when) ? sharesOf(ahead ?? when, now.cap) : null;
     if (onStore(when) && pair) levels.draw({ pair, cap: now.cap, line: now.line, store: when.name ?? "" });
   };
   const settle = (): void => {
@@ -73,9 +73,9 @@ export function ruleRow(ctx: ScreenContext, { send, busy }: Sends, open: ((mix: 
   };
   const levels = levelFields(ctx, (which, to, stepped) => {
     const { when } = now.rules[now.at]!;
-    const pair = ahead ?? (onStore(when) ? sharesOf(when, now.cap) : null);
+    const pair = onStore(when) ? sharesOf(ahead ?? when, now.cap) : null;
     if (to === null || !onStore(when) || !pair) return;
-    ahead = { kind: "share", store: when.store, over: when.over, name: when.name, ...withLevel(pair, when.over, which, to) };
+    ahead = { ...when, ...marksOf(withLevel(pair, when.over, which, to)) };
     drawLevels();
     window.clearTimeout(timer);
     if (stepped) timer = window.setTimeout(settle, SETTLES);

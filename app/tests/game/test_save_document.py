@@ -10,7 +10,7 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from ashfall_app.design.ids import PersonId, StateId
-from ashfall_app.economy.state import Day, Economy, MixRule, NeedIs, Otherwise, RuleKind, SeasonIs, StoreLevel, StoreShares, TapRule
+from ashfall_app.economy.state import AmountMark, Day, Economy, MixRule, NeedIs, OnStore, Otherwise, Rule, RuleKind, SeasonIs, ShareMark, TapRule
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.codec import codec
 from ashfall_app.game.page import Page
@@ -132,19 +132,30 @@ def ruled(when: RuleKind) -> str:
 
 
 @pytest.mark.parametrize(("when", "word"), [
-    (StoreLevel(StoreId("s"), True, 9, 7), "store"), (StoreShares(StoreId("s"), True, 7500, 2500), "store_shares"), (SeasonIs("wet"), "season"), (NeedIs(StateId("low")), "need"), (Otherwise(), "otherwise")])
+    (OnStore(StoreId("s"), True, AmountMark(9), AmountMark(7)), "store"), (OnStore(StoreId("s"), True, ShareMark(7500), AmountMark(2500)), "store"), (SeasonIs("wet"), "season"), (NeedIs(StateId("low")), "need"), (Otherwise(), "otherwise")])
 def test_each_kind_of_rule_comes_back_from_the_save(when: RuleKind, word: str):
     text = ruled(when)
     assert json.loads(text)["economy"]["days"]["p"]["rules"][0]["when"]["is"] == word
     assert decode(text).economy.days[PersonId("p")].rules[0].when == when
 
 
-def test_a_save_from_before_a_rule_held_a_share_opens_with_its_amounts():
-    """A level a card is tapped by had no word then, since it could be nothing else."""
-    save, amount = small_save(), StoreLevel(StoreId("s"), False, 9, 12)
-    day = Day(None, (TapRule(amount, CardId("c")), MixRule(amount, MixId("m"))))
-    doc = json.loads(encode(replace(save, economy=replace(save.economy, days={PersonId("p"): day}))))
-    assert doc["economy"]["days"]["p"]["rules"][0]["when"].pop("is") == "store"
+AMOUNTS = OnStore(StoreId("s"), False, AmountMark(9), AmountMark(12))
+SHARES = OnStore(StoreId("s"), False, ShareMark(2500), ShareMark(7500))
+
+
+@pytest.mark.parametrize(("meant", "old", "rules"), [
+    (AMOUNTS, {"is": "store", "store": "s", "over": False, "level": 9, "until": 12}, (TapRule(AMOUNTS, CardId("c")), MixRule(AMOUNTS, MixId("m")))),
+    (SHARES, {"is": "store_shares", "store": "s", "over": False, "share_bp": 2500, "until_bp": 7500}, (TapRule(SHARES, CardId("c")), MixRule(SHARES, MixId("m")))),
+    (AMOUNTS, {"store": "s", "over": False, "level": 9, "until": 12}, (TapRule(AMOUNTS, CardId("c")),)),
+])
+def test_a_save_from_before_each_mark_had_its_unit_means_what_it_meant(meant: OnStore, old: dict[str, object], rules: tuple[Rule, ...]):
+    """The oldest had no word on a level that a card is tapped by, since it could be nothing else."""
+    save = small_save()
+    doc = json.loads(encode(replace(save, economy=replace(save.economy, days={PersonId("p"): Day(None, rules)}))))
+    day = Day(None, rules)
+    for rule in doc["economy"]["days"]["p"]["rules"]:
+        assert rule["when"]["at"]
+        rule["when"] = old
     assert decode(json.dumps(doc)).economy.days[PersonId("p")] == day
 
 

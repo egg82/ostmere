@@ -5,7 +5,7 @@ from functools import cache
 import pytest
 
 from ashfall_app.design.ids import PLAYER, BeatId
-from ashfall_app.economy.state import CardState, Day, QueuedRun, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardState, Day, OnStore, QueuedRun, QueuedTap, TapRule
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
@@ -58,7 +58,7 @@ def test_the_run_goes_on_from_its_count_after_the_cure_and_the_stuck_entry_stays
 def test_a_line_whose_rule_is_off_keeps_its_count_and_gets_no_entry() -> None:
     """The recorded play's tap at second 459. With an entry for the line at the queue's front, rows 155, 170 to 172, 189 and 190 come late."""
     made, (before, _) = catalogue()[0], cut_at(3)
-    low = StoreLevel(StoreId("damp_wood"), False, 0, units(1))
+    low = OnStore(StoreId("damp_wood"), False, AmountMark(0), AmountMark(units(1)))
     day = Day(None, (TapRule(low, LINE),), tap=LINE, bars={LINE: 2000})
     economy = replace(before.economy, orders=replace(before.economy.orders, queue=()), days={PLAYER: day})
     got = act(replace(before, economy=economy), made, 3, Send(REST, ()), before.actions)

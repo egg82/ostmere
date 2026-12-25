@@ -4,7 +4,7 @@ from tests.design.opening.test_opening_compiles import opened as opened
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import QueuedRun, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, OnStore, QueuedRun, QueuedTap, TapRule
 from ashfall_app.game import doing
 from ashfall_app.game.actions import Refusal, SetQueue, SetRules
 from ashfall_app.game.api import new_save, view
@@ -16,7 +16,7 @@ from ashfall_app.game.work import Queueing, queues_as
 def test_every_opening_card_is_taken_by_the_queue_and_the_rules_as_the_view_says(opened: Found) -> None:
     made = opened[0]
     save = new_save(made, 7, 20 * 3600)
-    facts, low = facts_of(save, made, Seam()), StoreLevel(sorted(made.stores)[0], False, 0, 1)
+    facts, low = facts_of(save, made, Seam()), OnStore(sorted(made.stores)[0], False, AmountMark(0), AmountMark(1))
 
     town = Seam().town(save.economy, made, facts)
 

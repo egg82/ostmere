@@ -7,7 +7,7 @@ from pydantic import Field, field_validator
 from ...game.actions import OrderList
 from ...game.calendar import DAY
 from .base import Id, SceneId, Share, Wire, Words
-from .days import NeedIs, Part, Queued, Rule, SeasonIs, StoreLevel, StoreShares, TapRule
+from .days import NeedIs, Part, Queued, Rule, OnStore, SeasonIs, TapRule
 
 MOST_PEOPLE = 64
 MOST_ROWS = 200
@@ -69,7 +69,7 @@ class SetRules(Wire):
     @field_validator("rules")
     @classmethod
     def _no_names(cls, rules: list[Rule]) -> list[Rule]:
-        if any(isinstance(rule, TapRule) and rule.name is not None or isinstance(rule.when, StoreLevel | StoreShares | SeasonIs | NeedIs) and rule.when.name is not None
+        if any(isinstance(rule, TapRule) and rule.name is not None or isinstance(rule.when, OnStore | SeasonIs | NeedIs) and rule.when.name is not None
                for rule in rules):
             raise ValueError("a rule is sent with no name")
         return rules
