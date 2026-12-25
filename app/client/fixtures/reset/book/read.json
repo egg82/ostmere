@@ -2023,8 +2023,8 @@
     "text": "level {n}"
    },
    {
-    "word": "skill_cards",
-    "text": "Goes up with {cards}"
+    "word": "skill_from",
+    "text": "from {cards}"
    },
    {
     "word": "pin",
