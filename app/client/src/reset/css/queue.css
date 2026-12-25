@@ -16,6 +16,7 @@
 .tq-words { display: block; min-width: 0; }
 .tq-pick small { display: block; font-size: var(--t-meta); color: var(--ink); }
 .tq-pick small > span { display: inline-block; margin-right: .7em; }
+.tq-pick .tq-note { float: right; margin: 0 0 0 .7em; color: var(--ink-dim); text-align: right; }   /* on the name's line, at its end */
 .tq-pick :is([hidden], small:empty) { display: none; }
 .tq-bar { display: flex; gap: 1px; height: 5px; margin-top: 4px; background: var(--track); }
 .tq-bar > i { background: var(--hue); }
@@ -25,9 +26,9 @@
 .tq-places[hidden] { display: none; }
 .tq-place { min-width: 44px; height: 44px; border: 0; background: var(--track); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-dim); font: inherit; cursor: pointer; }
 .tq-place[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
-.tq-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; border-top: 1px solid var(--rule); }
+.tq-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem min(1rem, 4vw); border-top: 1px solid var(--rule); }
 .tq-foot[hidden] { display: none; }
-.tq-foot > .quiet-button { min-height: 44px; background: var(--press); font-size: var(--t-body); }
+.tq-foot > .quiet-button, .tq-foot .plan-open { min-height: 44px; background: var(--press); font-size: var(--t-body); }
 .tq-up > .tq-foot, .tq-drop > .tq-foot { position: sticky; bottom: 0; background: var(--raise); }
 .tq-queue .tq-foot { position: static; }
 .tq-foot > .plan { flex: 1 1 100%; min-width: 0; padding: 0; }
