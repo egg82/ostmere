@@ -1813,6 +1813,16 @@ export interface components {
             loses: components["schemas"]["Amount"][];
             /** Guards */
             guards: components["schemas"]["Guard"][];
+            /**
+             * Posted
+             * @description What the sheets say on the road's page.
+             */
+            posted: components["schemas"]["Words"][];
+            /**
+             * Forecast
+             * @description False: only `posted` is known, and nothing above says where a raid would go.
+             */
+            forecast: boolean;
         };
         /**
          * RowFull

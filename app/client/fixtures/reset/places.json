@@ -568,7 +568,9 @@
        }
       ]
      }
-    ]
+    ],
+    "posted": [],
+    "forecast": true
    },
    {
     "road": "r2",
@@ -582,7 +584,9 @@
       "on": true,
       "costs": null
      }
-    ]
+    ],
+    "posted": [],
+    "forecast": true
    }
   ],
   "camp": null,

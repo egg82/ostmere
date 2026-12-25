@@ -5,7 +5,7 @@ import type { Wire } from "../../src/api/reset";
 import { Opened } from "../../src/reset/shell/fresh";
 import { pageOf } from "../../src/reset/talk/leads";
 import type { FakeEl } from "../fake-dom";
-import { page, payload, wait, type Page } from "./page";
+import { changed, page, payload, wait, type Page } from "./page";
 
 const view = (name: string): Wire["View"] => payload<Wire["Shown"]>(name).view;
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
@@ -125,6 +125,17 @@ assert.equal(all(p, ".guard-name").length, 3);
 assert.equal(all(p, ".guard-cost").length, 0, "no cost where the payload has none");
 assert.deepEqual(pageOf(view("map/road"), { to: "road", id: "r1", words: "the bridge" }), { page: "road", id: "r1" });
 assert.equal(pageOf(view("map/road"), { to: "road", id: "r9", words: "no road" }), null);
+// the sheets' words stand on the road's page, and where no forecast is known nothing is said of one
+p = await page(["map/road"], (server) => {
+  const open = server.open;
+  server.open = async () => changed(await open(), (v) => ({ ...v,
+    roads: v.roads.map((r) => ({ ...r, raids: null, loses: [], guards: [], posted: ["Nobody is looking."], forecast: false })) }));
+});
+tab(p);
+one(p, '.road-row[data-road="r1"]').click();
+assert.deepEqual(texts(p, ".road-words"), ["Nobody is looking."]);
+assert.deepEqual(order(p), []);
+assert.equal(one(p, ".road-page .group-title").hidden, true);
 
 // the Rim: a bar for each place, both numbers on each, the one that goes short first at the top and named
 const rim = async (name: string, change: Parameters<typeof page>[1] = () => undefined): Promise<Page> => {

@@ -186,6 +186,11 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
             cases = words(s.fields["name"])   # one name, or a list read first match first
             now = chosen(cases, facts.holds)
             yield from (case.value for case in cases) if held else (now,) if now else ()
+    for s in catalogue.screens:
+        if s.kind == "pages" and (held or facts.holds(s.when)):   # how it is reached and what it became (SC32, SC33)
+            for cases in (words(s.fields[k]) for k in ("reached", "became") if s.fields.get(k)):
+                now = chosen(cases, facts.holds)
+                yield from (case.value for case in cases) if held else (now,) if now else ()
     playing = next((x for x in save.story.unshown if x.lines), None)   # its picture's own words, for where it is told
     for s in catalogue.screens:
         if playing and s.kind == "pictures" and s.id == catalogue.beats[playing.beat].backdrop and "name" in s.fields:

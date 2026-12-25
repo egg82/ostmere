@@ -6,10 +6,10 @@ from functools import cached_property, lru_cache
 
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
-from ...design.conditions import Condition, Facts
+from ...design.conditions import ALWAYS, Case, Condition, Facts
 from ...design.facts import KeptFacts
-from ...design.ids import OPENING, PersonId, PlaceId
-from ...design.records import Line, Screen, Slot
+from ...design.ids import OPENING, PersonId, PlaceId, SumId
+from ...design.records import Blank, Line, Screen, Slot
 from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
@@ -23,7 +23,7 @@ from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price, unlisted
 from ...economy.stores import Town, shut
 from ...engine.core.ids import CardId, LineKey, StoreId
-from ...story.lines import fill, versions
+from ...story.lines import TELLING, fill, versions
 from ...story.reading import Working
 from ..blanks import numbers
 from ..drawn import Picture
@@ -70,6 +70,8 @@ class Words:
                 self.looks.setdefault(s.id, []).append(s)
         self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
+        self.standing = _standing(catalogue)
+        """The words that stand on each page while their `when` holds (SC32)."""
         self.files = tuple(s for s in catalogue.screens if s.kind == "files")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
         self.map_opens = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "map_opens"))
@@ -79,6 +81,18 @@ class Words:
             for kind, name in parts(s.fields["beside"]).items()
             for line in listed(s.fields.get("lines"))}
         """What each note's line stands beside (SC53)."""
+
+
+def _standing(catalogue: Catalogue) -> Mapping[str, tuple[tuple[Condition, Line], ...]]:
+    said = {s.id.removeprefix("screen:"): s for s in catalogue.screens if s.kind == "ui-words" and s.id.startswith("screen:")}
+    out: dict[str, tuple[tuple[Condition, Line], ...]] = {}
+    for s in catalogue.screens:
+        if s.kind == "screen" and "page" in s.fields:
+            row = said[s.id.rpartition("/")[2]]
+            blanks = {name: Blank((Case(ALWAYS, SumId(str(own))),), "") for name, own in parts(row.fields.get("fills", {})).items()}
+            line = Line(LineKey(row.id), s.stretch, Slot.SCREEN, Fraction(0), TELLING, ALWAYS, str(row.fields["text"]), blanks, {})
+            out[str(s.fields["page"])] = (*out.get(str(s.fields["page"]), ()), (s.when, line))
+    return out
 
 
 class _ById:

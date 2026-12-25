@@ -5130,6 +5130,19 @@
             },
             "title": "Guards",
             "type": "array"
+          },
+          "posted": {
+            "description": "What the sheets say on the road's page.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Posted",
+            "type": "array"
+          },
+          "forecast": {
+            "description": "False: only `posted` is known, and nothing above says where a raid would go.",
+            "title": "Forecast",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5137,7 +5150,9 @@
           "name",
           "raids",
           "loses",
-          "guards"
+          "guards",
+          "posted",
+          "forecast"
         ],
         "title": "Road",
         "type": "object"

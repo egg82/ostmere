@@ -117,6 +117,10 @@ class Road(Wire):
     """The place. Null: nowhere."""
     loses: list[Amount]
     guards: list[Guard]
+    posted: list[Words]
+    """What the sheets say on the road's page."""
+    forecast: bool
+    """False: only `posted` is known, and nothing above says where a raid would go."""
 
 
 class NeedBar(Wire):
