@@ -21,7 +21,7 @@ from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import by_hand, filling, with_work
-from .limits.kinds import shares_in
+from .limits.kinds import less_given, shares_in
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .settling.counts import count_of
@@ -151,7 +151,7 @@ def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
 def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     """What goes into each store for one `per` of the effect, below 0 for out of it."""
     each = number_of(town, effect.each) * signed(effect)
-    return tuple((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget))
+    return less_given(town.plan.catalogue, effect, ((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget)), lambda g: acts(town, g))
 
 
 def by_night(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:

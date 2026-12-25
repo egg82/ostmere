@@ -112,7 +112,7 @@ def rate(e: Effect) -> Said:
                         "past_floor": e.past_floor, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start, "same_pace": e.same_pace,
                         "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as, "claim_as": e.claim_as,
                         "but": list(e.but), "cards": list(e.cards), "in_place_of": e.in_place_of, "first_waits_for": e.first_waits_for,
-                        "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
+                        "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "load": e.load and {"rate": e.load.rate, "worth": e.load.worth}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
 def _doer(card: Card) -> Said:
