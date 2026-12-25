@@ -71,6 +71,7 @@ class Words:
         self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
+        self.map_opens = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "map_opens"))
         self.beside: Mapping[LineKey, Beside] = {
             LineKey(str(line)): Beside(LinkTo(kind), str(name))
             for s in catalogue.screens if s.kind == "screen" and "beside" in s.fields

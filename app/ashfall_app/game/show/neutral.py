@@ -14,7 +14,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "the close": ("end",),
     "a field or words the sheets lack": ("sources that are effects", "a stage's waits", "links", "questions.about",
                                          "a setting's effect", "settings.at_place",
-                                         "settings.counts_from", "sections' headings", "screens but the first ones",
+                                         "settings.counts_from", "sections' headings", "screens but the first ones and the map",
                                          "a crew's name, so its row"),
 }
 """By item, the fields that are empty or None whatever the save says."""

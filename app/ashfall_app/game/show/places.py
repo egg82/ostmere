@@ -17,10 +17,13 @@ def places(d: Desk) -> tuple[PlaceView, ...]:
 
 
 def screens(d: Desk) -> tuple[ScreenView, ...]:
-    """Those the first day has, and the rules once their record opens them. No field in the sheets says which record opens each of the others."""
+    """Those the first day has, the map and the rules once their records open them. No field in the sheets says which record opens
+    each of the others."""
     looked, ruled = d.real.page.looked.screens, d.catalogue.opens.parts.get(PagePart.RULES)
     rules = not d.first_day or ruled is not None and d.facts.holds(ruled)
-    return tuple(ScreenView(s, s.value not in looked) for s in (ScreenKind.WORK, ScreenKind.TOWN, *((ScreenKind.RULES,) if rules else ()), ScreenKind.BOOK))
+    there = any(d.facts.holds(s.when) for s in d.words.map_opens)
+    kinds = (ScreenKind.WORK, ScreenKind.TOWN, *((ScreenKind.MAP,) if there else ()), *((ScreenKind.RULES,) if rules else ()), ScreenKind.BOOK)
+    return tuple(ScreenView(s, s.value not in looked) for s in kinds)
 
 
 def opened(d: Desk) -> OpenView | None:
