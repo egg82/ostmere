@@ -7,14 +7,13 @@ import random
 
 from charts import marks
 from charts import whole_land_cold as cold
-from charts.hand import INK, Colour, Hand, Path, curve, ring
+from charts.hand import INK, Hand, Path, curve, ring
 from charts.inked import dashes, ends_off, house, ink, inked_road, smoke
 
 NAMES = ((770, 560, 92, 17), (390, 640, 74, 17))
 """The names that are written from the first day, and the room each takes: the wood and the wet ground stand clear of them."""
 POST, POST_ROOM = (655, 570), 27
 ROAD_THROUGH = ((600, 725), (655, 570), (690, 410))
-GREY: Colour = (122, 112, 104)
 
 
 def home(h: Hand, path: Path) -> None:
@@ -221,20 +220,15 @@ def gate_house(h: Hand, path: Path) -> None:
     ink(h, [*pane, pane[0]], 2.8)
 
 
-AROUND = ((610, 176), (700, 240), (820, 296), (884, 380), (890, 520), (884, 650), (856, 750), (760, 800), (600, 806), (420, 806), (240, 804),
-          (110, 794), (66, 700), (60, 560), (66, 420), (60, 280), (70, 150), (120, 70), (210, 40))
-"""Outside the furthest the Rim can come, from the cliff round to the cliff."""
-
-
-def dunes(h: Hand, path: Path) -> None:
-    line = curve(AROUND)
-    at = 0.0
-    while at < len(line) - 1:
-        x, y = line[int(at)]
-        half, high = h.rng.uniform(17, 25), h.rng.uniform(8, 12)
-        h.stroke(curve([(x - half, y + 3), (x - half * .3, y - high + 3), (x + half * .35, y - high * .7 + 3), (x + half, y + 4)]), 4, .85, colour=GREY)
-        h.stroke([(x + half * .3, y - high * .4 + 3), (x + half * .7, y + 5)], 3, .5, colour=GREY)
-        at += h.rng.uniform(38, 47)
+def house_lamp(h: Hand, path: Path) -> None:
+    """The light in the lamp-house's window. The house is its own drawing, with none. The place's mark lies on the window, so the
+    light spills past it."""
+    (x, y), = path
+    h.glow([(x - 20, y), (x + 20, y)], 46, .85, marks.EMBER, 7)
+    h.glow([(x - 14, y), (x + 14, y)], 32, .9, marks.FLAME, 6)
+    pane = [(x - 6, y + 2), (x + 6, y + 2), (x + 6, y + 15), (x - 6, y + 15)]
+    h.fill(pane, 1, colour=marks.FLAME)
+    ink(h, [*pane, pane[0]], 2.8)
 
 
 ITEMS = {
@@ -242,9 +236,9 @@ ITEMS = {
     "house_hill": house_hill, "flats": flats, "west_road": west_road, "south_road": south_road, "flats_road": flats_road,
     "near_peg": near_peg, "causeway_begun": causeway_begun, "causeway": causeway, "camp_near": camp_near, "camp_far": camp_far,
     "camp_road": camp_road, "city": city, "hill_lights": hill_lights, "cold_sheet": cold.cold_sheet, "cold_line": cold.cold_line,
-    "cold_road": cold.cold_road, "footings": cold.footings, "lamp_house": cold.lamp_house, "hollow_road": cold.hollow_road,
+    "cold_road": cold.cold_road, "footings": cold.footings, "lamp_house": cold.lamp_house, "house_lamp": house_lamp, "hollow_road": cold.hollow_road,
     "scarps": cold.scarps, "herd": cold.herd, "cross_gully": cold.cross_gully, "cross_ring": cold.cross_ring,
     "cross_rocks": cold.cross_rocks, "searched_low": cold.searched, "searched_split": cold.searched, "searched_tall": cold.searched,
     "searched_capped": cold.searched, "leaning": cold.leaning, "halt": halt, "wool": cold.wool, "stop": cold.stop,
-    "gate_house": gate_house, "dunes": dunes,
+    "gate_house": gate_house,
 }

@@ -6,19 +6,20 @@ from enum import Enum
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
-from ...design.conditions import Atom, Condition, Fact, Name, Value
+from ...design.conditions import Atom, Cases, Condition, Fact, Name, Value
 from ...design.effects import CardTarget, Do, Effect, On, StateTarget
 from ...design.evaluate import first, holds
 from ...design.facts import KeptFacts
 from ...design.ids import StateId
 from ...design.until_change.same import Same
+from ...design.parts.worked_out import FEEDS, OF_THE_ORDER
 from ...engine.core.ids import CardId
 from ..plan import Plan
 
 MEASURES = "measures"
 WORKING = CardTarget(CardId("anchor"), None)
 STANDS, SECOND = Atom(Fact.SEEN, "working_stands"), Atom(Fact.DONE, "anchor_2")
-FEEDS, ORDER_IS = StateId("feeds"), "chain_is"
+ORDER_IS = StateId("chain_is")
 NONE = Fraction(0)
 
 
@@ -152,7 +153,7 @@ def moves_now(plan: Plan, facts: "InForce") -> Fraction:
 
 def order_now(plan: Plan, facts: "InForce") -> tuple[Place, ...]:
     """Everything that could be fed, in its place, whether or not the table has a need for it."""
-    out = list(BASES[str(first(plan.catalogue.rules[ORDER_IS], facts.holds) or "nothing")])
+    out = list(BASES[str(facts.state(ORDER_IS) or "nothing")])
     if not out:
         return ()
     joins = (("third", THIRD.get(str(facts.state("o_hand")))), ("fourth", "sick"), ("fifth", facts.state("fifth_is")), ("sixth", facts.state("sixth_is")))
@@ -163,15 +164,51 @@ def order_now(plan: Plan, facts: "InForce") -> tuple[Place, ...]:
     return tuple(out)
 
 
-class InForce:
-    """The facts, but for the order as the last light found it and the feeds that were paid for."""
+@dataclass(frozen=True)
+class Ruled:
+    """The states of OF_THE_ORDER that a catalogue has."""
 
-    def __init__(self, facts: KeptFacts, settings: Mapping[StateId, Value], feeds: int) -> None:
-        self.facts, self.says = facts, {**settings, FEEDS: feeds}
+    rules: Mapping[StateId, Cases[Value]]
+    reads: Mapping[StateId, tuple[Name, ...]]
+    known: dict[object, Value]
+
+
+KEEPS = 1000
+_RULED: Same[Ruled] = Same()
+
+
+def ruled_of(catalogue: Catalogue) -> Ruled:
+    def found() -> Ruled:
+        rules = {s.id: s.rule for s in catalogue.states.values() if s.id in OF_THE_ORDER and s.rule is not None}
+        return Ruled(rules, {name: tuple({n: None for case in rule for n in sorted(case.when.reads, key=str)}) for name, rule in rules.items()}, {})
+    return _RULED.of(catalogue, found)
+
+
+class InForce:
+    """The facts, but for the order as the last light found it and the feeds that were paid for. What the sheets rule from the order is read from
+    those too."""
+
+    def __init__(self, plan: Plan, facts: KeptFacts, settings: Mapping[StateId, Value], feeds: int) -> None:
+        self.facts, self.says, self.ruled = facts, {**settings, FEEDS: feeds}, ruled_of(plan.catalogue)
 
     def value(self, name: Name) -> Value | frozenset[str]:
         fact, ident = name
-        return self.says[StateId(ident)] if fact is Fact.STATE and ident in self.says else self.facts.value(name)
+        if fact is not Fact.STATE:
+            return self.facts.value(name)
+        state = StateId(ident)
+        if state not in self.says and state in self.ruled.rules:
+            self.says[state] = self._ruled(state)
+        return self.says[state] if state in self.says else self.facts.value(name)
+
+    def _ruled(self, state: StateId) -> Value:
+        """Kept by all that it is read from: the rules are long, and the same few answers come again and again."""
+        read = self.ruled.reads[state]
+        key = state, tuple((type(value), value) for value in map(self.value, read))
+        if key not in self.ruled.known:
+            if len(self.ruled.known) >= KEEPS:
+                self.ruled.known.clear()
+            self.ruled.known[key] = first(self.ruled.rules[state], self.holds)
+        return self.ruled.known[key]
 
     def holds(self, when: Condition) -> bool:
         return holds(when, self.value)
@@ -185,12 +222,12 @@ _WORKED: Same[dict[object, Chain | None]] = Same()
 
 def chain_of(plan: Plan, facts: KeptFacts, settings: Mapping[StateId, Value], feeds: int) -> Chain | None:
     """None before the first working stands, and in a catalogue that has none."""
-    if ORDER_IS not in plan.catalogue.rules or not facts.holds(STANDS):
+    if ORDER_IS not in plan.catalogue.states or not facts.holds(STANDS):
         return None
     known = _WORKED.of(facts.stands, dict[object, Chain | None])
     key = tuple(sorted(settings.items(), key=lambda s: s[0])), feeds
     if key not in known:
-        now = InForce(facts, settings, feeds)
+        now = InForce(plan, facts, settings, feeds)
         needs = needs_now(plan, now)
         known[key] = shared(moves_now(plan, now), tuple(p for p in order_now(plan, now) if p.thing in needs), needs, facts.holds(SECOND))
     return known[key]

@@ -15,6 +15,7 @@ from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import OPENING, ROW_OF, EffectId, PersonId, PlaceId, StateId, person_slot
 from ashfall_app.design.records import Line, Slot
+from ashfall_app.design.sets import applied
 from ashfall_app.economy.limits.pot import NO_MEAL
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
@@ -78,6 +79,8 @@ def may(save: Save, catalogue: Catalogue) -> May:
     if any(e.on in (On.SHARE, On.HOURS) for e in costs):
         stores.add(StoreId("hours"))  # the word its button's hours of work are counted in
     stores |= {t.store for b in bill for i in b.price if (e := catalogue.effects.get(EffectId(i))) for t in e.reaches if isinstance(t, StoreTarget)}
+    stores |= {t.store for b in bill for i in b.price if (q := catalogue.questions.get(OfferId(i))) for a in q.answers   # as the answer that stands said
+               if applied(a.sets, lambda _: None).get(StateId(b.id)) == facts.value((Fact.STATE, b.id)) for case in a.cost for e in case.value for t in e.reaches if isinstance(t, StoreTarget)}
     moved = {s for x in save.story.unshown for s in x.moved}
     lines = {line.id: line for each in catalogue.lines.values() for line in each}
     speakers = {lines[s.line].who for s in told if s.line in lines}

@@ -282,8 +282,8 @@ def places() -> r.Shown:
     return view(
         places=[place(TOWN), place(MILL, new=True, reached="The bridge road, by cart.", counts=["3 nights of candles left"]), place(QUAY),
                 place(lane, picture=None, became="Finished. Every door on it is red.")],
-        map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2], names=[], lamps=[], rim=[]),
-             p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:], names=[], lamps=[], rim=[])],
+        map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2], names=[], lamps=[], rim=[], dunes=False),
+             p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:], names=[], lamps=[], rim=[], dunes=False)],
         roads=[a.Road(road="r1", name="The bridge road", raids=a.Said(id=MILL.id, name=MILL.name), loses=loses, guards=guards, standing=[a.Said(id="s1", name="A lamp")], turned=a.Said(id="s2", name=None), posted=[], forecast=True, settings=[]),
                a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None, work=0)], standing=[], turned=None, posted=[], forecast=True, settings=[])],
         needs=[a.NeedBar(row=i, name=t.name, place=t.id, needs_units=90 * Q, arrived_units=(40 + 9 * i) * Q, on_road_units=12 * Q,

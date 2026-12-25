@@ -133,3 +133,13 @@ def test_faded_ink_runs_into_the_sheet_as_ink_does():
         h.stroke([(10, 50), (110, 50)], 8, colour=colour)
         took.append(h.drawn(Image.new("RGBA", SMALL, "white")).getchannel("A").tobytes())
     assert took[0] == took[1]
+
+
+def test_the_lamp_houses_light_is_seen_round_the_mark_that_lies_on_it():
+    """The place's dot, 14 px on a phone 360 wide (places/map.ts), covers 19 px of the sheet each way from its window."""
+    lamp = next(g for g in build.sheets()["whole_land"]["ground"] if g["id"] == "house_lamp")
+    img = build.draw("whole_land", lamp, 1, tooth(build.SIZE, "whole_land"), build.BARE["whole_land"](build.SIZE, "whole_land"))
+    x, y, past = img.width // 2, img.height // 2, 22
+    alpha = img.getchannel("A").tobytes()
+    seen = [alpha[b * img.width + a] for a, b in ((x - past, y), (x + past, y), (x, y - past))]
+    assert min(seen) > 60, seen

@@ -2101,7 +2101,8 @@
      }
     ],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    },
    {
     "sheet": "n2",
@@ -2150,7 +2151,8 @@
      }
     ],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    }
   ],
   "rim_top": [],

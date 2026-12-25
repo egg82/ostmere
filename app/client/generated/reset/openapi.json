@@ -3486,6 +3486,11 @@
             },
             "title": "Rim",
             "type": "array"
+          },
+          "dunes": {
+            "description": "Low dunes run round the outside of the Rim's line.",
+            "title": "Dunes",
+            "type": "boolean"
           }
         },
         "required": [
@@ -3496,7 +3501,8 @@
           "marks",
           "names",
           "lamps",
-          "rim"
+          "rim",
+          "dunes"
         ],
         "title": "MapSheet",
         "type": "object"

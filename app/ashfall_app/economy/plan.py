@@ -7,7 +7,7 @@ from functools import cached_property, lru_cache
 from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
-from ..design.compile.heaps import on_heap
+from ..design.compile.heaps import POST_FUEL as POST_FUEL, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..design.until_change.gated import Gated
@@ -17,8 +17,8 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import fires, shares_in, spoils
-from .limits.later import LATER, NOT_THE_TOWNS, town_stores as town_stores
+from .limits.kinds import by_store, fires, shares_in, spoils
+from .limits.later import CART_PEAT, LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
 from .skills.tops import lift_of
@@ -50,11 +50,21 @@ class Plan:
     @cached_property
     def even(self) -> tuple[Effect, ...]:
         """Amounts that run by the hour, day or week."""
-        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1)
+        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1 and e not in self.at_post and e.id != CART_PEAT)
 
     @cached_property
     def nightly(self) -> tuple[Effect, ...]:
-        return tuple(e for e in self._flows if e.per is Per.NIGHT and e.unit is None)
+        return tuple(e for e in self._flows if e.per is Per.NIGHT and e.unit is None and e not in self.at_post)
+
+    @cached_property
+    def at_post(self) -> tuple[Effect, ...]:
+        """What moves the post's own store at a dawn (nights/post.py)."""
+        return tuple(e for e in self._flows if e.per in HOURS and e.unit is None and e.every == 1 and POST_FUEL in town_stores(e))
+
+    @cached_property
+    def town_feeds(self) -> tuple[Effect, ...]:
+        """What the post's fire takes out of the town once its own store is out (EN119). How much is worked out."""
+        return tuple(e for e in self._brought if e.on is On.STORE and e.op is Do.TAKE and e.per is Per.NIGHT and isinstance(e.amount, Measured))
 
     @cached_property
     def spoiling(self) -> tuple[Effect, ...]:
@@ -182,11 +192,7 @@ class Plan:
 
     @cached_property
     def floors(self) -> Mapping[StoreId, tuple[Effect, ...]]:
-        out: dict[StoreId, tuple[Effect, ...]] = {}
-        for e in self._brought:
-            for store in town_stores(e) if e.on is On.FLOOR else ():
-                out[store] = (*out.get(store, ()), e)
-        return out
+        return by_store(e for e in self._brought if e.on is On.FLOOR)
 
     @cached_property
     def pooled(self) -> Mapping[EffectId, Effect]:
@@ -211,18 +217,12 @@ class Plan:
 
     @cached_property
     def caps(self) -> Mapping[StoreId, tuple[Effect, ...]]:
-        out: dict[StoreId, tuple[Effect, ...]] = {}
-        for e in self._brought:
-            if e.on is On.CAP and e.per in CAPS and e.unit is None and e.held_in is None:
-                for store in town_stores(e):
-                    out[store] = (*out.get(store, ()), e)
-        return out
+        return by_store(e for e in self._brought if e.on is On.CAP and e.per in CAPS and e.unit is None and e.held_in is None)
 
     @cached_property
     def cellar(self) -> Mapping[StoreId, tuple[Effect, ...]]:
         """What the cellar holds of each store, on top of the store's own cap."""
-        kept = [e for e in self._brought if e.on is On.CAP and e.held_in is Holder.CELLAR]
-        return {store: tuple(e for e in kept if store in town_stores(e)) for e in kept for store in town_stores(e)}
+        return by_store(e for e in self._brought if e.on is On.CAP and e.held_in is Holder.CELLAR)
 
     @cached_property
     def gated_cards(self) -> Gated[Card]:

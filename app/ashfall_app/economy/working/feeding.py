@@ -1,13 +1,14 @@
 """The working's order in force and its feeds, as the economy keeps them (EN113, EN114)."""
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 from ...design.conditions import Fact, Value
 from ...design.effects import StoreTarget
 from ...design.ids import StateId
+from ...design.parts.worked_out import FEEDS, OF_THE_ORDER, left_at
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from .chain import FED, FEEDS, SETTINGS, STANDS, Chain, chain_of, exact, rates_of
+from .chain import FED, SETTINGS, STANDS, Chain, InForce, chain_of, exact, rates_of
 from ..changes import shift
 from ..limits.floors import spare
 from ..state import Economy
@@ -20,23 +21,49 @@ def _settings(town: Town) -> dict[StateId, Value]:
 
 
 def _feeds(town: Town) -> int:
-    said = town.facts.value((Fact.STATE, FEEDS))
+    said = town.facts.value(left_at(FEEDS))
     return said if isinstance(said, int) else 0
 
 
-def working(town: Town) -> Chain | None:
+type AsIf = Mapping[StateId, Value]
+"""The order the player has set, with these in it, in place of the one in force: what the next light would bring."""
+
+
+def working(town: Town, as_if: AsIf | None = None) -> Chain | None:
     """What it gives now: by the last dawn's order, on the feeds that were paid for, and by all else as it stands."""
-    orders = town.economy.orders
-    return chain_of(town.plan, town.facts, _settings(town) if orders.placed is None else orders.placed, orders.feeds_paid)
+    return chain_of(town.plan, town.facts, _placed(town, as_if), town.economy.orders.feeds_paid)
 
 
-def gets(town: Town, state: StateId) -> Value:
+def _placed(town: Town, as_if: AsIf | None) -> Mapping[StateId, Value]:
+    if as_if is not None:
+        return {**_settings(town), **as_if}
+    placed = town.economy.orders.placed
+    return _settings(town) if placed is None else placed
+
+
+def by_the_order(town: Town, state: StateId, as_if: AsIf | None = None) -> Value:
+    """A state that the sheets rule from the order, by the one in force."""
+    said = InForce(town.plan, town.facts, _placed(town, as_if), town.economy.orders.feeds_paid).state(state)
+    assert not isinstance(said, frozenset)
+    return said
+
+
+def gets(town: Town, state: StateId, as_if: AsIf | None = None) -> Value:
     """None for a thing that isn't on the list."""
-    chain = working(town)
+    chain = working(town, as_if)
     return next((fed.gets.value for fed in chain.fed if fed.thing in FED[state]), None) if chain else None
 
 
+GIVEN: Mapping[StateId, Callable[[Town], Value]] = {
+    FEEDS: lambda town: town.economy.orders.feeds_paid,
+    **{name: lambda town, name=name: gets(town, name) for name in FED},
+    **{name: lambda town, name=name: by_the_order(town, name) for name in OF_THE_ORDER}}
+"""What the economy says of the working in place of the sheets (economy/measures.py)."""
+
+
 def _cost(town: Town) -> Mapping[StoreId, int]:
+    """What one feed costs, asked as if those the player set were in force: the rate itself reads how many there are."""
+    town = replace(town, facts=town.facts.supposing({(Fact.STATE, FEEDS): _feeds(town)}))
     out: dict[StoreId, int] = {}
     for effect in rates_of(town.plan.catalogue).feeding:
         if acts(town, effect):

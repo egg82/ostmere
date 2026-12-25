@@ -184,6 +184,8 @@ class SheetView:
     """In order from the city's gate."""
     rim: tuple[tuple[tuple[int, int], ...], ...] = ()
     """The parts of the Rim, each a line through its points, one point for a part that is one place."""
+    dunes: bool = False
+    """Low dunes run round the outside of the Rim's line."""
 
 
 class Plays(Enum):

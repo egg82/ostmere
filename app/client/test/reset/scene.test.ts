@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { page, payload, wait } from "./page";
+import { changed, page, payload, wait } from "./page";
 
 const long = payload<Wire["Shown"]>("scene_45_lines").view.scene!;
 const shown = (kind: string, id: string): unknown => ({ kind, scene_id: id });
@@ -83,3 +83,11 @@ p.main().click();
 await wait();
 assert.deepEqual(p.server.looked, [edge]);
 assert.ok(p.root.querySelector(".home-screen"));
+
+// a gift that found its store full, or came to less than one, says nothing (never "0 buttons")
+const gift = long.moved.find((a) => a.units > 0)!;
+assert.ok(gift);
+p = await page(["scene_45_lines"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), (v) =>
+  ({ ...v, scene: { ...v.scene!, lines: v.scene!.lines.slice(0, 1), moved: [{ ...gift, units: 0 }, { ...gift, units: 1 }, gift] } })); });
+await wait();
+assert.deepEqual(p.root.querySelectorAll(".moved > li").map((n) => n.textContent), ["Into the stores: 12 buttons"]);
