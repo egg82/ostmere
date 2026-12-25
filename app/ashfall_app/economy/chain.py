@@ -5,8 +5,9 @@ from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 
+from ..design.catalogue import Catalogue
 from ..design.conditions import Atom, Condition, Fact, Name, Value
-from ..design.effects import CardTarget, Do, Effect, On
+from ..design.effects import CardTarget, Do, Effect, On, StateTarget
 from ..design.evaluate import first, holds
 from ..design.facts import KeptFacts
 from ..design.ids import StateId
@@ -99,20 +100,29 @@ def shared(moves: Fraction, order: tuple[Place, ...], needs: Mapping[str, Need],
 
 
 @dataclass(frozen=True)
-class _Rates:
+class Rates:
     needs: tuple[Effect, ...]
     moving: tuple[Effect, ...]
+    feeding: tuple[Effect, ...]
+    """What each feed costs."""
+
+    @property
+    def read(self) -> tuple[Effect, ...]:
+        """All but the needs of a thing that no list has a place for yet."""
+        listed = {thing for things in FED.values() for thing in things}
+        return *(e for e in self.needs if e.of in listed), *self.moving, *self.feeding
 
 
-_RATES: Same[_Rates] = Same()
+_RATES: Same[Rates] = Same()
 
 
-def _rates(plan: Plan) -> _Rates:
-    def found() -> _Rates:
-        said = [e for e in plan.catalogue.effects.values() if e.unit == MEASURES or e.on is On.YIELD and e.op is Do.TIMES]
-        return _Rates(tuple(e for e in said if e.on in (On.NEED, On.LESSER_NEED)),
-                      tuple(e for e in said if e.on in (On.YIELD, On.CAP) and WORKING in e.reaches))
-    return _RATES.of(plan.catalogue, found)
+def rates_of(catalogue: Catalogue) -> Rates:
+    def found() -> Rates:
+        said = [e for e in catalogue.effects.values() if e.unit == MEASURES or e.on is On.YIELD and e.op is Do.TIMES]
+        return Rates(tuple(e for e in said if e.on in (On.NEED, On.LESSER_NEED)),
+                     tuple(e for e in said if e.on in (On.YIELD, On.CAP) and WORKING in e.reaches),
+                     tuple(e for e in catalogue.effects.values() if e.on is On.STORE and StateTarget(FEEDS) in e.each))
+    return _RATES.of(catalogue, found)
 
 
 def _acts(plan: Plan, facts: "InForce", effect: Effect) -> bool:
@@ -121,22 +131,22 @@ def _acts(plan: Plan, facts: "InForce", effect: Effect) -> bool:
 
 def needs_now(plan: Plan, facts: "InForce") -> dict[str, Need]:
     """The table: what each thing needs this season, whole and lesser, of all that could be on the list."""
-    on = {side: {str(e.of): e.amount for e in _rates(plan).needs if e.on is side and _acts(plan, facts, e)} for side in (On.NEED, On.LESSER_NEED)}
-    return {thing: Need(_exact(whole), _exact(on[On.LESSER_NEED][thing])) for thing, whole in on[On.NEED].items()}
+    on = {side: {str(e.of): e.amount for e in rates_of(plan.catalogue).needs if e.on is side and _acts(plan, facts, e)} for side in (On.NEED, On.LESSER_NEED)}
+    return {thing: Need(exact(whole), exact(on[On.LESSER_NEED][thing])) for thing, whole in on[On.NEED].items()}
 
 
-def _exact(amount: object) -> Fraction:
+def exact(amount: object) -> Fraction:
     assert isinstance(amount, Fraction)
     return amount
 
 
 def moves_now(plan: Plan, facts: "InForce") -> Fraction:
-    rates = [e for e in _rates(plan).moving if _acts(plan, facts, e)]
-    whole = sum((_exact(e.amount) for e in rates if e.on is On.YIELD and e.op in (Do.SET, Do.ADD)), NONE)
-    whole = min([whole, *(_exact(e.amount) for e in rates if e.on is On.CAP)])
+    rates = [e for e in rates_of(plan.catalogue).moving if _acts(plan, facts, e)]
+    whole = sum((exact(e.amount) for e in rates if e.on is On.YIELD and e.op in (Do.SET, Do.ADD)), NONE)
+    whole = min([whole, *(exact(e.amount) for e in rates if e.on is On.CAP)])
     for e in rates:
         if e.op is Do.TIMES:
-            whole *= _exact(e.amount)
+            whole *= exact(e.amount)
     return whole
 
 

@@ -9,6 +9,7 @@ from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import CardTarget, Effect, On, Per, StateTarget
+from .worked_out import OF_THE_WORKING, counted
 from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
@@ -118,7 +119,8 @@ class Catalogue:
         for line in self.bill:
             for state in line.holds:
                 held[state] = (*held.get(state, ()), Case[Value](Atom(Fact.UNPAID, str(line.id), Op.TRUE), True))
-        return {str(s.id): (*held.get(s.id, ()), *s.rule) for s in self.states.values() if s.rule is not None}
+        return {str(s.id): (*held.get(s.id, ()), *s.rule) for s in self.states.values()
+                if s.rule is not None and s.id not in OF_THE_WORKING}
 
     @cached_property
     def called(self) -> Mapping[str, str]:
@@ -231,7 +233,7 @@ class Catalogue:
         while todo:
             out.add(name := todo.pop())
             todo |= _states(case.when for case in self.rules.get(name, ())) - out
-        return frozenset(s.id for s in self.states.values() if s.measured and s.id in out)
+        return frozenset(s.id for s in self.states.values() if counted(s) and s.id in out)
 
     @cached_property
     def settles_by(self) -> frozenset[StateId]:

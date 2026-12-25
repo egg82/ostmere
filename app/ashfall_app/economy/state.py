@@ -183,6 +183,12 @@ class Orders:
     parties: tuple[PartyRule, ...]
     splits: Mapping[StoreId, Mapping[ConsumerId, int]]
     """Basis points of a shared store. Absent means equal parts (EN57)."""
+    placed: Mapping[StateId, Value] | None = None
+    """How the player had set the working's order at the last dawn it stood at, which is the order in force (EN114). None before one."""
+    feeds_asked: int = 0
+    """The working's feeds as the player had set them when the economy last looked."""
+    feeds_paid: int = 0
+    """Those paid for since the last dawn (EN113). They run until the next."""
     queue: tuple[Queued, ...] = ()
     """What the player's hands do next, in the opening alone (ruling 463). Only the first acts, after the rules and before the mix."""
 

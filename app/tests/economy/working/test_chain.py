@@ -4,12 +4,11 @@ from collections.abc import Callable
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.economy.chain import Chain, Gets, chain_of
 from ashfall_app.economy.plan import plan_of
-from tests.economy import chain_sums
-from tests.economy.chain_sums import Sum
+from tests.economy.working import chain_sums
+from tests.economy.working.chain_sums import Sum
 from tests.economy.towns import Told
 
 LETTER = {Gets.WHOLE: "W", Gets.LESSER: "l", Gets.COLD: "c"}
@@ -40,12 +39,8 @@ def test_each_worked_sum_of_the_sheets(made: Catalogue, sums: Callable[[], list[
 
 def test_after_the_second_working_everything_has_its_whole_need(made: Catalogue) -> None:
     things = ("forge", "post", "wall", "floor")
-    facts, settings = chain_sums.told(made, things, {"season": "clear"})
-    assert "c" in written(chain_of(plan_of(made), facts, settings, 0))
-    given: dict[Name, Value] = {(Fact.DONE, "anchor_2"): True}
-    source = facts._source  # pyright: ignore[reportPrivateUsage]
-    assert isinstance(source, Told)
-    assert written(chain_of(plan_of(made), KeptFacts({}, {}, Told({**source.facts, **given})), settings, 0)) == "WWWW"
+    for second, gets in ((False, "WcWc"), (True, "WWWW")):
+        assert written(chain_of(plan_of(made), *chain_sums.told(made, things, {"season": "clear"}, second), 0)) == gets
 
 
 def test_nothing_is_given_before_the_working_stands(made: Catalogue) -> None:

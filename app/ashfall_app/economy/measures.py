@@ -11,8 +11,10 @@ from ..design.evaluate import first
 from ..design.ids import PLAYER, StateId
 from ..design.records import Question
 from ..design.until_change.same import Same
+from ..design.worked_out import counted as is_counted
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .feeding import FED, gets
 from .hands.bar import is_full
 from .limits import levels
 from .nights.counted import COUNTED
@@ -242,16 +244,14 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
     "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
     "stores_long": Row(_lasts_long, lambda seen: ((MEALS, _long(seen)),)),
-    "stores_hold": Row(_holds),
-    "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
+    "stores_hold": Row(_holds), "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
-    "larder_bare": Row(_bare),
-    "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
+    "larder_bare": Row(_bare), "store_week": Row(lambda seen: any(_full_for_a_week(seen, s) for s in FOOD)),
     "plays_no": Row(_mostly("no")), "plays_left": Row(_mostly("left")), "tally_mixed": Row(_mixed),
     BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
     **{name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in (PEN_UNFED, TOOK_PELTS)},
     **{name: Row(lambda seen, of=of: of(seen.town.economy)) for name, of in COUNTED.items()},
-    OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
+    **{name: Row(lambda seen, name=name: gets(seen.town, name)) for name in FED}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS} | {
@@ -275,7 +275,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
 
 def check(catalogue: Catalogue) -> None:
     """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing."""
-    counted = {s.id for s in catalogue.states.values() if s.measured and s.level is None}
+    counted = {s.id for s in catalogue.states.values() if is_counted(s) and s.level is None}
     if both := catalogue.levels.keys() & ROWS.keys():
         raise ValueError(f"{sorted(both)} have a level in the sheets and a row in economy/measures.py")
     owed = [StateId(name) for names in OWED.values() for name in names]
@@ -286,7 +286,7 @@ def check(catalogue: Catalogue) -> None:
 
 
 def rows_of(catalogue: Catalogue) -> dict[StateId, Row]:
-    rows = {name: row for name, row in ROWS.items() if (state := catalogue.states.get(name)) and state.measured}
+    rows = {name: row for name, row in ROWS.items() if (state := catalogue.states.get(name)) and is_counted(state)}
     short = (state.id for state in catalogue.states.values() if state.nightly)
     """Each night of too few is a tally of the state's own name (economy/night.py)."""
     return rows | {name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in short}

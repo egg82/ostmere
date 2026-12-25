@@ -10,7 +10,7 @@ from ashfall_app.design.ids import StateId
 from ashfall_app.economy.chain import SETTINGS
 from tests.economy.towns import Told
 
-SHEETS = Path(__file__).parents[3] / "content/reset/sheets"
+SHEETS = Path(__file__).parents[4] / "content/reset/sheets"
 PICK = {"forge": "ember", "wall": "ember", "post": "ember", "gallery": "lamp", "yard": "lamp", "beds": "quick", "greens": "quick"}
 THIRDS = ("floor", "reading", "small")
 SICK = ("stones", "lamps", "sickbed")
@@ -50,7 +50,8 @@ def fifth() -> list[Sum]:
             for things, cells in _rows("iii-8", "THE FIFTH THING")]
 
 
-def told(made: Catalogue, things: tuple[str, ...], more: Mapping[str, Value]) -> tuple[KeptFacts, dict[StateId, Value]]:
+def told(made: Catalogue, things: tuple[str, ...], more: Mapping[str, Value],
+         second: bool = False) -> tuple[KeptFacts, dict[StateId, Value]]:
     """The facts and the settings that bring this very list. Every state is given as it stands, so that a list which the story never
     brings can be asked for too, as the sheets' own arithmetic does."""
     names, low = [t.rstrip("*") for t in things], {t.rstrip("*") for t in things if t.endswith("*")}
@@ -73,7 +74,8 @@ def told(made: Catalogue, things: tuple[str, ...], more: Mapping[str, Value]) ->
         if which == "fifth":
             says["fifth_is"] = FIFTH[t]
     given: dict[Name, Value] = {(Fact.OPENED, str(s.id)): True for s in made.stretches}
-    given |= {(Fact.SEEN, "working_stands"): True, (Fact.SEEN, "spare"): len(base) > 1 or base == ["wall"]}
+    given |= {(Fact.SEEN, "working_stands"): True, (Fact.SEEN, "spare"): len(base) > 1 or base == ["wall"],
+              (Fact.DONE, "anchor_2"): second}
     given |= {(Fact.STATE, name): value for name, value in says.items()}
     settings = {StateId(name): value for name, value in order.items()}
     assert settings.keys() <= set(SETTINGS)
