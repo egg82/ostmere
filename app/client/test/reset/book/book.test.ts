@@ -79,7 +79,7 @@ assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "w1"]);
 assert.equal(mark(p), "");
 back(p);
 await wait(5);
-assert.equal(one(p, ".book-tally").textContent, "You've read every page.");
+assert.equal(p.root.querySelector(".book-tally")!.hidden, true, "with nothing new there is no row");
 assert.equal(all(p, ".first-new").length, 0);
 assert.deepEqual(marked(p), []);
 assert.ok(row);
