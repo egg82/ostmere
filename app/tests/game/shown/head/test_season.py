@@ -53,7 +53,7 @@ def test_a_next_one_with_no_word_is_not_sent(made: Catalogue) -> None:
 
 def test_what_it_changes_is_the_lines_of_its_card(made: Catalogue) -> None:
     line = replace(made.lines["card:season_drift"][0], id="paint", text="Paint dries in half the time.", when=ALWAYS)
-    said = replace(made, lines={**made.lines, "card:season_drift": (line,)})
+    said = replace(made, lines={**made.lines, "card:season_drift": (line,), "card:season_clear": ()})
     assert carded(said, "drift").changes == ("Paint dries in half the time.",)
     assert carded(said, "clear").changes == ()
 

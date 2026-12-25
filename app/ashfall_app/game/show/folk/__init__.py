@@ -1,16 +1,22 @@
-"""The town's list of people (SC72, ruling 522): whoever is met and in town now, the player left out."""
-from ....design.ids import PLAYER, PersonId, StateId
+"""The list of people (SC72, ruling 522): whoever is met and in town or at a place with a page (SC32), the player left out."""
+from collections.abc import Container, Mapping
+
+from ....design.catalogue import Catalogue
+from ....design.ids import PLAYER, PersonId, PlaceId, StateId
+from ....design.sides import TOWN as TOWN_PICTURES, words
 from ....economy.cardlife.hurts import in_bed
 from ....economy.cardlife.parties import busy_with
 from ....economy.hands.people import crews_by, getting_food, in_town
 from ...actions import Refusal, Why
-from ...drawn import PersonView
-from ...town.figures import face_of
+from ...drawn import Light, PersonView
+from ...town import town_light
+from ...town.figures import Stand, face_of, standing, whereabouts
 from ...town.now import now_of
 from ...work import Named
 from ..desk import TOWN, Desk
 from ..kept import kept_words
 from ..names import card_name
+from ..places import opened_pages
 from ..said import called
 
 
@@ -23,15 +29,44 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
     fed, food = getting_food(d.at.town), d.words.own.get("state:getting_food", "")
     crews = crews_by(d.at.town)
     out = list[PersonView]()
-    for who in in_town(d.at.town):
+    where = _where(d)
+    for who, place in where.items():
         if who == PLAYER or who not in d.met:
             continue
         job = food if who in fed else next((card_name(d, c) for c in shown if c in hands.get(who, ())), "")
         doing = template.replace("{person}", called(d, who, d.facts)).replace("{job}", job) if job else ""
         crew = crews.get(who)
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), crew if f"crew:{crew}" in d.words.own else None,
-                              TOWN, doing or None, _kept(d, who)))
+                              place, doing or None, _kept(d, who)))
     return tuple(out)
+
+
+def _where(d: Desk) -> Mapping[PersonId, PlaceId]:
+    """Where each is: those in town, at the place of the job they work by the hour or else in town, and then those a record draws
+    at another place that has opened. A party that takes time and not hands is on the way, and at neither end."""
+    economy, catalogue = d.at.town.economy, d.catalogue
+    pages = opened_pages(d)
+    out = dict[PersonId, PlaceId]()
+    for who in in_town(d.at.town):
+        job = busy_with(economy, catalogue, who)
+        place = catalogue.cards[job].place if job else TOWN
+        out[who] = place if place in pages else TOWN
+    for who, place in _drawn_at(d, catalogue, pages).items():
+        if who not in out and busy_with(economy, catalogue, who) is None:
+            out[who] = place
+    return out
+
+
+def _drawn_at(d: Desk, catalogue: Catalogue, pages: Container[PlaceId]) -> Mapping[PersonId, PlaceId]:
+    """Whose record puts them, at this hour, at a spot in a picture of one of `pages`, outside the town."""
+    by_picture = {case.value: PlaceId(s.id) for s in d.words.pages if PlaceId(s.id) in pages for case in words(s.fields.get("picture"))}
+    records = {kind: [s for s in catalogue.screens if s.kind == kind] for kind in ("people", "spots", "poses")}
+    light = town_light(catalogue, d.facts, d.save.calendar, d.save.economy.time)
+    stand = standing(whereabouts(catalogue), d.facts, "night" if light is Light.NIGHT else "day", records["people"], records["spots"],
+                     records["poses"], {})
+    pictures = {s.id: s.fields["picture"] for s in records["spots"]}
+    return {who: by_picture[picture] for who, got in stand.items() if isinstance(got, Stand) and not got.beside
+            and (picture := str(pictures[got.spot])) not in TOWN_PICTURES and picture in by_picture}
 
 
 def _kept(d: Desk, who: PersonId) -> str | None:

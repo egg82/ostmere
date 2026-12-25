@@ -49,6 +49,11 @@ CARRIED = {
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when", "poses": "person pose state fit",
     "scenes": "record piece foot layer over burns[].state burns[].flames day day[].when day[].state night night[].when night[].state unlit.* fit", "files": "piece state file frames ms",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
+    "maps": "id title when shows[].when shows[].shows marks[].place marks[].when marks[].until marks[].at marks[].at[].when marks[].at[].at "
+            "names[].text names[].when names[].until names[].at names[].at[].when names[].at[].at ground[].id ground[].when ground[].until "
+            "ground[].at ground[].at[].when ground[].at[].at ground[].line ground[].line[].when ground[].line[].line ground[].box "
+            "lamps.when lamps.line rim_from rim[].id rim[].when rim[].to rim[].at rim[].at[].when rim[].at[].at "
+            "rim[].line rim[].line[].when rim[].line[].line",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }
 SOON = "nothing reads it yet: its item is under way (#949)"
@@ -62,14 +67,15 @@ DROPPED = {
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
     "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},
-    "lines": {"from": FROM}, "rates": {"what": "`acts` says it", "source": FROM}, "crews": {"source": FROM},
+    "lines": {"from": FROM, "leads.*": SOON}, "rates": {"what": "`acts` says it", "source": FROM}, "crews": {"source": FROM},
     "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
-    "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},
+    "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it", "leads.*": SOON},
     "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},
     "pieces": {"shows": NOTE, "how": "how the piece was made"}, "sum-names": {"means": NOTE},
     "poses": {"wants": "the drawing that would fit better, for the art tools"},
     "scenes": {"wants": "the drawing that would fit better, for the art tools"},
     "spots": {"when": NOTE, "during": NOTE},
+    "maps": {"drawn": NOTE, "ground[].what": NOTE, "why": NOTE},
     "ui-words": {"where": NOTE, "serves": FROM, "from": FROM}, "targets": {"sure": "how sure the mapping was"},
     "acts-vocabulary": {"what": NOTE}, "effect-fields": {"why": NOTE},
 }

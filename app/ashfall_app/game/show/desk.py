@@ -22,7 +22,7 @@ from ...economy.limits.pot import NO_MEAL, stocked
 from ...economy.loop import Instant, Loop
 from ...economy.stages import finished, goes, price, unlisted
 from ...economy.stores import Town, shut
-from ...engine.core.ids import LineKey, StoreId
+from ...engine.core.ids import CardId, LineKey, StoreId
 from ...story.lines import fill, versions
 from ...story.reading import Working
 from ..blanks import numbers
@@ -70,6 +70,7 @@ class Words:
                 self.looks.setdefault(s.id, []).append(s)
         self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
+        self.files = tuple(s for s in catalogue.screens if s.kind == "files")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
         self.map_opens = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "map_opens"))
         self.beside: Mapping[LineKey, Beside] = {
@@ -168,11 +169,14 @@ class Desk:
 
     @cached_property
     def town_picture(self) -> Picture | None:
-        """The town as it was before any scene nobody has read, in the light of the clock, or of the opening's own story. The roster
-        isn't asked who is in it (ruling 521)."""
+        """The roster isn't asked who is in it (ruling 521)."""
+        return self.picture_of(TOWN)
+
+    def picture_of(self, place: PlaceId) -> Picture | None:
+        """A place's page, as it was before any scene nobody has read, in the light of the clock, or of the opening's own story."""
         light = town_light(self.catalogue, self.facts, self.save.calendar, self.save.economy.time)
         told = replace(self.save.story, unshown=in_order(self.real.page, self.save.story.unshown))
-        return picture(self.catalogue, self.facts, TOWN, light, now_of(self.catalogue, told, self.at))
+        return picture(self.catalogue, self.facts, place, light, now_of(self.catalogue, told, self.at))
 
     @cached_property
     def met(self) -> frozenset[PersonId]:
@@ -200,6 +204,9 @@ class Desk:
 
     def text(self, line: Line) -> str:
         return fill(self.work, line)
+
+    def card_name(self, card: CardId) -> str:
+        return next(iter(self.texts(f"card:{card}")), "")
 
     def cause(self, name: str) -> str:
         """The last of its texts that holds."""

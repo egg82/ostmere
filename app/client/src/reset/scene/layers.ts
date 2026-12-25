@@ -6,6 +6,7 @@ const LAYERS: readonly Layer[] = ["ground", "ground_light", "standing", "cover",
 
 /** In the order they are drawn: by layer, then by the foot, or as they come for what lies flat. People have no layer, and stand. */
 export function ordered<T extends { y: number; layer?: Layer | undefined }>(things: readonly T[]): T[] {
-  const depth = (thing: T): number => LAYERS.indexOf(thing.layer ?? "standing");
-  return [...things].sort((a, b) => depth(a) - depth(b) || (a.layer === "ground" ? 0 : a.y - b.y));
+  const flat = (thing: T): boolean => thing.layer === "ground" || thing.layer === "laid";
+  const depth = (thing: T): number => flat(thing) ? 0 : LAYERS.indexOf(thing.layer ?? "standing");
+  return [...things].sort((a, b) => depth(a) - depth(b) || (flat(a) ? 0 : a.y - b.y));
 }

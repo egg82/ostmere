@@ -16,9 +16,10 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import NO_STORE, fires, shares_in, spoils
+from .limits.kinds import fires, shares_in, spoils
 from .limits.later import LATER, NOT_THE_TOWNS
 from .limits.later import town_stores as town_stores
+from .limits.raiders import counts_raids, is_guard, is_most, is_stop, is_worth, on_the_town
 from .limits.unread import for_the_story
 from .skills.tops import lift_of
 from .stages import goes
@@ -145,9 +146,8 @@ class Plan:
 
     @cached_property
     def raiding(self) -> tuple[Effect, ...]:
-        """The nights from one raid to the next (TIME), and what one takes of the town's stores (NEED)."""
-        return tuple(e for e in self._brought if Flow.RAIDS in e.each and (
-            e.on is On.TIME and e.unit == "nights" or e.on is On.NEED and town_stores(e) and not set(town_stores(e)) & NO_STORE))
+        """All that is read of raids, on the town and on the road (limits/raiders.py)."""
+        return tuple(e for e in self._brought if on_the_town(e) or counts_raids(e) or is_guard(e) or is_worth(e) or is_stop(e) or is_most(e))
 
     @cached_property
     def on_time(self) -> tuple[Effect, ...]:

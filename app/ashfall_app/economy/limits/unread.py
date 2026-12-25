@@ -8,7 +8,7 @@ from ...design.catalogue import Catalogue
 from ...design.compile.source import is_record
 from ...design.ids import StateId
 
-STORYS = ("digest", "stretches", "states", "beats", "questions", "lines", "line_ids", "stores", "sums", "screens", "edge")
+STORYS = ("digest", "stretches", "states", "beats", "questions", "lines", "line_ids", "stores", "sums", "screens", "edge", "maps")
 """The parts of a catalogue that the economy doesn't move by. What one state names of another is looked at by itself."""
 
 

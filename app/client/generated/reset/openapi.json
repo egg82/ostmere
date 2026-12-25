@@ -2931,6 +2931,14 @@
         "title": "Kept",
         "type": "object"
       },
+      "LampState": {
+        "description": "How a cairn's lamp stands. No code knows one yet (E9).",
+        "enum": [
+          "unlit"
+        ],
+        "title": "LampState",
+        "type": "string"
+      },
       "Landing": {
         "additionalProperties": false,
         "description": "When an open goal's next stage lands if nothing is changed.",
@@ -2977,6 +2985,7 @@
         "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.",
         "enum": [
           "ground",
+          "laid",
           "ground_light",
           "standing",
           "cover",
@@ -3227,6 +3236,48 @@
         "title": "Loop",
         "type": "object"
       },
+      "MapLamp": {
+        "additionalProperties": false,
+        "description": "A cairn's lamp. It is no button.",
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          },
+          "lamp": {
+            "$ref": "#/components/schemas/LampState"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "lamp"
+        ],
+        "title": "MapLamp",
+        "type": "object"
+      },
+      "MapLine": {
+        "additionalProperties": false,
+        "description": "One part of the Rim: the line through its points. One point: a part that is one place.",
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/MapPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "points"
+        ],
+        "title": "MapLine",
+        "type": "object"
+      },
       "MapMark": {
         "additionalProperties": false,
         "properties": {
@@ -3254,6 +3305,49 @@
         "title": "MapMark",
         "type": "object"
       },
+      "MapName": {
+        "additionalProperties": false,
+        "description": "Words written on the map. They lead nowhere, so they are no button.",
+        "properties": {
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "text",
+          "x",
+          "y"
+        ],
+        "title": "MapName",
+        "type": "object"
+      },
+      "MapPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "MapPoint",
+        "type": "object"
+      },
       "MapSheet": {
         "additionalProperties": false,
         "properties": {
@@ -3276,6 +3370,29 @@
             },
             "title": "Marks",
             "type": "array"
+          },
+          "names": {
+            "items": {
+              "$ref": "#/components/schemas/MapName"
+            },
+            "title": "Names",
+            "type": "array"
+          },
+          "lamps": {
+            "description": "In order from the city's gate.",
+            "items": {
+              "$ref": "#/components/schemas/MapLamp"
+            },
+            "title": "Lamps",
+            "type": "array"
+          },
+          "rim": {
+            "description": "The parts of the Rim: the land to 45 pixels each side of each, all of them together.",
+            "items": {
+              "$ref": "#/components/schemas/MapLine"
+            },
+            "title": "Rim",
+            "type": "array"
           }
         },
         "required": [
@@ -3283,7 +3400,10 @@
           "title",
           "new",
           "picture",
-          "marks"
+          "marks",
+          "names",
+          "lamps",
+          "rim"
         ],
         "title": "MapSheet",
         "type": "object"

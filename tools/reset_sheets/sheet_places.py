@@ -8,6 +8,8 @@ from pathlib import Path
 from sheet_check import Names
 from sheet_model import Record, Sheet, shared
 
+WIDE, HIGH = 960, 832
+"""The size of a sheet of the map."""
 UNMARKED = {"follows", "work", "none"}
 """Spots that are no place in a picture."""
 
@@ -19,9 +21,11 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     for sheet in sheets:
         names.add(sheet)
         drawn |= {s["id"] for s in sheet["scene"]}
-        out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names))]
+        out += [f"{sheet.id}: {x}" for x in (*_pages(sheet, places, pictures), *_stands(sheet, ids, drawn, names), *_leads(sheet, places, names))]
     for page in pages:
         out += [f"page {page['place']}: {w}" for key, listed in (("name", None), ("picture", pictures)) for w in _cases(page[key], key, listed, names)]
+    words = {w["id"] for w in shared(root, "ui-words")}
+    out += [f"map {drawn_map['id']}: {w}" for drawn_map in shared(root, "maps") for w in _map(drawn_map, places, words, names)]
     out += _seats(sheets, shared(root, "pictures"), {s["id"]: s["picture"] for s in spots})
     for drawing in shared(root, "pictures"):
         out += [f"picture {drawing['picture']}: {w}" for w in _seen(drawing, names)]
@@ -51,6 +55,15 @@ def _pages(sheet: Sheet, places: set[str], pictures: set[str]) -> Iterator[str]:
     for kind in ("beats", "offers", "play"):
         yield from (f"{kind} {r['id']}: no page called {r.get('place')}" for r in sheet[kind] if r.get("place") not in places)
     yield from (f"beats {b['id']}: no picture called {b.get('backdrop')}" for b in sheet["beats"] if b.get("backdrop") not in pictures)
+
+
+def _leads(sheet: Sheet, places: set[str], names: Names) -> Iterator[str]:
+    """What a goal, a waiting line or a note leads to is there."""
+    known = {"place": places, "card": names.by["stage"], "offer": names.by["open"], "tab": {"map"}}
+    for r in (*sheet["lines"], *sheet["screen"]):
+        to: Record | None = r.get("leads")
+        if to is not None and (len(to) != 1 or any(k not in known or v not in known[k] for k, v in to.items())):
+            yield f"{r['id']}: it can't lead to {to}"
 
 
 def _stands(sheet: Sheet, spots: set[str], drawn: set[str], names: Names) -> Iterator[str]:
@@ -88,6 +101,43 @@ def _cases(value: str | list[Record] | None, key: str, listed: set[str] | None, 
         yield from _listed(case[key], key, listed)
     if not cases or cases[-1]["when"] != "always":
         yield f"no {key} that always holds"
+
+
+def _map(drawn_map: Record, places: set[str], words: set[str], names: Names) -> Iterator[str]:
+    """One sheet of the map: its words, what can be pressed and what is drawn, each somewhere on it."""
+    yield from names.wrong(drawn_map["when"])
+    yield from _listed(drawn_map["title"], "word", words)
+    yield from _cases(drawn_map["shows"], "shows", None, names)
+    for mark in drawn_map["marks"]:
+        yield from _listed(mark["place"], "page", places)
+    for name in drawn_map["names"]:
+        yield from _listed(name["text"], "word", words)
+    ids = [thing["id"] for thing in drawn_map["ground"]]
+    yield from (f"two things called {i}" for i in sorted({i for i in ids if ids.count(i) > 1}))
+    if "rim" in drawn_map:
+        yield from names.wrong(drawn_map["rim_from"])
+    lamps = [{"id": "lamps", **drawn_map["lamps"]}] if "lamps" in drawn_map else []
+    for thing in (*drawn_map["marks"], *drawn_map["names"], *drawn_map["ground"], *lamps, *drawn_map.get("rim", [])):
+        who = thing.get("id") or thing.get("place") or thing["text"]
+        yield from (f"{who}: {w}" for w in _lies(thing, names))
+
+
+def _lies(thing: Record, names: Names) -> Iterator[str]:
+    """When it is on the sheet, and that it has one place there, all of it inside the edges."""
+    for key in ("when", "until"):
+        if key in thing:
+            yield from names.wrong(thing[key])
+    keys = [k for k in ("at", "line", "box") if k in thing]
+    if len(keys) != 1:
+        yield "it needs one of at, line and box"
+        return
+    [key] = keys
+    cases: list[Record] = thing[key] if isinstance(thing[key][0], dict) else [{"when": "always", key: thing[key]}]
+    yield from _cases(cases, key, None, names)
+    for case in cases:
+        numbers: list[int] = [n for point in case[key] for n in point] if key == "line" else case[key]
+        points = list(zip(numbers[::2], numbers[1::2], strict=True))
+        yield from (f"{x}, {y} is off the sheet" for x, y in points if not (0 <= x <= WIDE and 0 <= y <= HIGH))
 
 
 def _seen(picture: Record, names: Names) -> Iterator[str]:

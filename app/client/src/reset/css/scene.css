@@ -13,6 +13,7 @@
 .picture-drawn > img { position: absolute; image-rendering: pixelated; }
 .picture-drawn > .ground { left: 0; top: 0; max-width: none; }   /* its own size: an early town is the top left corner of it */
 .picture-drawn > .stood { transform: translate(-50%, -100%); }
+.picture-drawn > .stood.laid { transform: translate(-50%, -50%); }
 /* as far back to its own grey as tools/scene's `soften` takes today's sheets (0.55) */
 .picture-drawn > .toned { filter: saturate(.55); }
 /* light brightens what it falls on, as today's scene blends it; a fire's is over the wash, so the night doesn't dim it */

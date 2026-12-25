@@ -33,7 +33,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 2, "fires season": 6}, On.YIELD: {"fires season": 2, "fraction": 1},
             On.HOURS: {"season": 55, "week": 2}},
-    "S1": {On.CAP: {"carts": 4, "loads": 5, "fraction_of_load": 3, "percent": 4, "fraction": 5, "sacks": 1, "legs_guarded": 1,
+    "S1": {On.CAP: {"carts": 4, "loads": 4, "fraction_of_load": 3, "percent": 4, "fraction": 3, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1}, On.ODDS: {"bad_nights": 2},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
@@ -116,9 +116,12 @@ def of_a_day(effect: Effect) -> str:
 
 def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
     """What the economy can't do of a rate. A start is done as it falls due (economy/fires.py), and never as a pay. A pool's is only read. One that falls due
-    as something happens, and is no card's pay and no answer's cost, needs somebody to say when."""
+    as something happens, and is no card's pay and no answer's cost, needs somebody to say when. What is read of raids and of worth is in
+    plan.raiding, and nothing else is."""
     if effect.on is On.ODDS:
         return None if built(effect) else effect.unit or "fraction"
+    if effect.on in (On.RAIDS, On.WORTH):
+        return effect.unit or effect.per.value
     if effect.on is On.HOURS:
         return None if effect.id in passed_on and cost_in_hours(effect) else of_a_day(effect)
     if effect.on is On.STORE and effect.op is Do.SET and any(isinstance(t, StoreTarget) and t.store in POOLS for t in effect.reaches):

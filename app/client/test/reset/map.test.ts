@@ -29,6 +29,34 @@ assert.deepEqual(marked(p), readingOrder(single), "a keyboard and a screen reade
 p = await on("place/hard");
 assert.equal(one(p, ".drawn-map").hidden, true, "no sheet, no map");
 
+// a name that leads nowhere is writing: no button, no press, and nothing to tab to
+p = await on("map/one");
+const [word] = all(p, ".map-word");
+assert.ok(word && single.names.length > 0);
+assert.deepEqual(texts(p, ".map-word"), single.names.map((n) => n.text));
+assert.equal(word.tagName.toLowerCase(), "span");
+assert.equal(word.style["left"], `${(100 * single.names[0]!.x) / single.picture.width}%`);
+word.click();
+assert.equal(all(p, ".visit-page").length, 0);
+assert.ok(/\.map-words \{[^}]*pointer-events: none/.test(readFileSync("src/reset/css/map.css", "utf8")));
+assert.equal(one(p, ".drawn-map .picture-drawn").getAttribute("aria-label"), single.picture.shows, "read out as the sheet says it, with no time of day");
+
+// the Rim is the outline of its parts together, and each cairn's lamp is a small mark that isn't pressed
+p = await page(["map/one"], (server) => {
+  const open = server.open;
+  server.open = async () => {
+    const got = await open();
+    if (got.kind !== "view") return got;
+    const rim = [{ points: [{ x: 10, y: 20 }] }, { points: [{ x: 10, y: 20 }, { x: 30, y: 40 }] }];
+    return { ...got, view: { ...got.view, map: got.view.map.map((s) => ({ ...s, rim, lamps: [{ x: 5, y: 6, lamp: "unlit" as const }] })) } };
+  };
+});
+tab(p);
+assert.deepEqual(all(p, ".rim-part").map((n) => [n.getAttribute("d"), n.getAttribute("stroke-width")]),
+  [["M10 20 h0", "98"], ["M10 20 L30 40", "98"], ["M10 20 h0", "90"], ["M10 20 L30 40", "90"]], "all the wide ones before any narrow one");
+assert.equal(all(p, ".map-lamp.unlit").length, 1);
+assert.equal(one(p, ".map-over").getAttribute("aria-hidden"), "true");
+
 // every sheet that has opened, one at a time
 const five = view("map/all").map;
 p = await on("map/all");

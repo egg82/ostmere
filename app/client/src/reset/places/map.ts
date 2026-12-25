@@ -2,9 +2,10 @@
 // with its name beside it to tap, where there is room for one; the list under the map has them all.
 import { crosses, type Box } from "../../game/book/maplayout";
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
-import { lightWord, Pictured } from "../scene/picture";
+import { Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
 import { pageOf } from "../talk/leads";
+import { LAMP, mapOver, overlay } from "./mapover";
 
 type Sheet = View["map"][number];
 type Mark = Sheet["marks"][number];
@@ -23,24 +24,35 @@ function beside(dot: Box, w: number, h: number, sheet: { w: number; h: number })
   });
 }
 
+/** A name that leads nowhere: writing on the sheet, and no button. */
+function written(name: Sheet["names"][number], sheet: { width: number; height: number }): HTMLElement {
+  const node = el("span", "map-word", name.text);
+  node.style.left = `${(100 * name.x) / sheet.width}%`;
+  node.style.top = `${(100 * name.y) / sheet.height}%`;
+  return node;
+}
+
 export class DrawnMap {
   readonly node = el("section", "drawn-map");
   private readonly bar = el("nav", "sheet-bar");
   private readonly title = el("h2", "group-title");
   private readonly frame = el("div", "map-frame");
   private readonly over = el("div", "map-marks");
+  private readonly written = el("div", "map-words");
   private readonly picture: Pictured;
+  private readonly lines = overlay();
   private tabs = new Map<string, { node: HTMLButtonElement }>();
   private names = new Map<string, { node: HTMLButtonElement }>();
   private on: string | null = null;
   private marks: Mark[] = [];
+  private lamps: Sheet["lamps"] = [];
   private size = { width: 1, height: 1 };
   private view: View | null = null;
 
   /** `turned`: another sheet was picked. */
   constructor(private readonly ctx: ScreenContext, private readonly turned: () => void) {
     this.picture = new Pictured(ctx.art);
-    this.frame.append(this.picture.node, this.over);
+    this.frame.append(this.picture.node, this.lines, this.written, this.over);
     this.node.append(this.bar, this.title, this.frame);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.place()).observe(this.frame);
   }
@@ -89,7 +101,10 @@ export class DrawnMap {
     this.size = picture;
     this.said(this.title, sheet.title, this.ctx.fresh.marked(sheet.sheet, sheet.new));
     this.picture.node.style.aspectRatio = `${picture.width} / ${picture.height}`;
-    this.picture.draw(picture, this.ctx.word(lightWord(picture.light)));
+    this.picture.draw(picture, null);   // a sheet on a wall has no time of day
+    mapOver(this.lines, sheet);
+    this.lamps = sheet.lamps;
+    this.written.replaceChildren(...sheet.names.map((n) => written(n, picture)));
     // the order they are read in: from the top, then from the left
     this.marks = sheet.marks.filter((m) => pageOf(view, { to: "place", id: m.place, words: m.name }) ?? view.roads.some((r) => r.road === m.place))
       .sort((a, b) => a.y - b.y || a.x - b.x);
@@ -131,7 +146,9 @@ export class DrawnMap {
       node.hidden = false;
       node.style.left = node.style.top = "0";
     }
-    const taken: Box[] = [...dots.values()];
+    const words = Array.from(this.written.children) as HTMLElement[];   // placed by their middles (css/map.css)
+    const lamps = this.lamps.map((l) => ({ x: (w * (l.x - LAMP)) / this.size.width, y: (h * (l.y - LAMP)) / this.size.height, w: (w * 2 * LAMP) / this.size.width, h: (h * 2 * LAMP) / this.size.height }));
+    const taken: Box[] = [...dots.values(), ...lamps, ...words.map((n) => ({ x: n.offsetLeft - n.offsetWidth / 2, y: n.offsetTop - n.offsetHeight / 2, w: n.offsetWidth, h: n.offsetHeight }))];
     for (const m of this.marks) {
       const node = this.names.get(m.place)!.node;
       const spot = beside(dots.get(m.place)!, node.offsetWidth, node.offsetHeight, { w, h }).find((s) => !taken.some((t) => crosses(s, t)));

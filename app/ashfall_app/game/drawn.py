@@ -23,6 +23,8 @@ class Layer(Enum):
 
     GROUND = "ground"
     """It lies flat."""
+    LAID = "laid"
+    """It lies flat among the ground's, and x, y is its middle."""
     GROUND_LIGHT = "ground_light"
     """Light in the ground, which brightens what it falls on."""
     STANDING = "standing"
@@ -144,6 +146,30 @@ class MarkView:
 
 
 @dataclass(frozen=True)
+class NameView:
+    """Words written on the map, which lead nowhere."""
+
+    text: str
+    x: int
+    y: int
+
+
+class LampState(Enum):
+    """How a cairn's lamp stands. No code knows one yet (E9)."""
+
+    UNLIT = "unlit"
+
+
+@dataclass(frozen=True)
+class LampView:
+    """A cairn's lamp on the map."""
+
+    x: int
+    y: int
+    state: LampState
+
+
+@dataclass(frozen=True)
 class SheetView:
     """One sheet of the map that has opened (SC34)."""
 
@@ -151,7 +177,13 @@ class SheetView:
     title: str
     new: bool
     picture: Picture
+    """Its pieces are the ground that holds now, the first at the bottom."""
     marks: tuple[MarkView, ...]
+    names: tuple[NameView, ...]
+    lamps: tuple[LampView, ...] = ()
+    """In order from the city's gate."""
+    rim: tuple[tuple[tuple[int, int], ...], ...] = ()
+    """The parts of the Rim, each a line through its points, one point for a part that is one place."""
 
 
 class Plays(Enum):

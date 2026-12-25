@@ -1,4 +1,4 @@
-{"id": "nights_left", "when": "kept", "lines": ["screen.nights_left"], "why": "GA20: nights_left, always on the card"}
+{"id": "nights_left", "when": "kept", "lines": ["screen.nights_left"], "why": "GA20: nights_left, always on the card", "leads": {"place": "post"}}
 {"id": "carts_out", "when": "kept & seen:load_cart", "lines": ["screen.carts_out"], "why": "S22: the carts on the road"}
 {"id": "cart_lost", "when": "kept & seen:load_cart", "lines": ["screen.cart_lost"], "why": "S22: the count with one cart taken"}
 {"id": "charcoal_two", "when": "seam=held & seen:news", "lines": ["screen.charcoal_two"], "why": "Two stores, named apart"}

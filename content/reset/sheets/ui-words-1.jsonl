@@ -272,6 +272,7 @@
 {"id": "iii-9/snd_bank", "kind": "caption", "text": "Earth and stone come down, a little way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "iii-9/snd_stamp", "kind": "caption", "text": "A boot stamps twice, a little way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "iv-1/snd_bells", "kind": "caption", "text": "Two bells ring a long way off, out of time.", "where": "under the picture", "serves": "SC64", "from": "new"}
+{"id": "iv-1/snd_bells_near", "kind": "caption", "text": "Two bells are ringing close by, out of time.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "iv-1/snd_raid_pile", "kind": "caption", "text": "Frost creaks under several people's feet, and then stops.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "iv-1/snd_pens", "kind": "caption", "text": "A lot of pens are writing, and they don't stop.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "iv-2/snd_pens_stop", "kind": "caption", "text": "The pens stop, one after another.", "where": "under the picture", "serves": "SC64", "from": "new"}

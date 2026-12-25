@@ -1,6 +1,6 @@
 """The town, a scene, a place and the map as drawn pieces, the people in them, and what is heard. Positions are pixels of the
 picture, from its top left."""
-from ...game.drawn import Layer, Light, Plays
+from ...game.drawn import LampState, Layer, Light, Plays
 from .base import Id, Thing, Wire, Words
 
 
@@ -105,12 +105,44 @@ class MapMark(Wire):
     y: int
 
 
+class MapName(Wire):
+    """Words written on the map. They lead nowhere, so they are no button."""
+
+    text: Words
+    x: int
+    y: int
+
+
+class MapPoint(Wire):
+    x: int
+    y: int
+
+
+class MapLamp(Wire):
+    """A cairn's lamp. It is no button."""
+
+    x: int
+    y: int
+    lamp: LampState
+
+
+class MapLine(Wire):
+    """One part of the Rim: the line through its points. One point: a part that is one place."""
+
+    points: list[MapPoint]
+
+
 class MapSheet(Wire):
     sheet: Id
     title: Words
     new: bool
     picture: Picture
     marks: list[MapMark]
+    names: list[MapName]
+    lamps: list[MapLamp]
+    """In order from the city's gate."""
+    rim: list[MapLine]
+    """The parts of the Rim: the land to 45 pixels each side of each, all of them together."""
 
 
 class Sound(Wire):

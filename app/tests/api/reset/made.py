@@ -280,8 +280,8 @@ def places() -> r.Shown:
     return view(
         places=[place(TOWN), place(MILL, new=True, reached="The bridge road, by cart.", counts=["3 nights of candles left"]), place(QUAY),
                 place(lane, picture=None, became="Finished. Every door on it is red.")],
-        map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2]),
-             p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:])],
+        map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2], names=[], lamps=[], rim=[]),
+             p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:], names=[], lamps=[], rim=[])],
         roads=[a.Road(road="r1", name="The bridge road", raids=MILL, loses=loses, guards=guards),
                a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None)])],
         needs=[a.NeedBar(row=i, name=t.name, place=t.id, needs_units=90 * Q, arrived_units=(40 + 9 * i) * Q, on_road_units=12 * Q,

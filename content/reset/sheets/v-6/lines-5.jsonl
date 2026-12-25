@@ -4,6 +4,7 @@
 {"id": "first_morning.3.hand", "in": "first_morning", "seq": 3, "who": "telling", "when": "course_of=hand", "text": "", "from": "new", "silent": true}
 {"id": "first_morning.3.book", "in": "first_morning", "seq": 3, "who": "telling", "when": "ash_line", "text": "Sorrel has their book open, and they're showing the page to anybody who goes by. It says, \"no ash today.\"", "from": "new"}
 {"id": "first_morning.3", "in": "first_morning", "seq": 3, "who": "sorrel", "when": "always", "text": "There is no ash today. Did you see?", "from": "new"}
+{"id": "first_morning.4.short", "in": "first_morning", "seq": 4, "who": "telling", "when": "seen:house_lit & night_rim=short", "text": "Whoever was on the wall has come down to say there's a line of grey dunes a long way north, right up against the lamp-house.", "from": "new"}
 {"id": "first_morning.4.house", "in": "first_morning", "seq": 4, "who": "telling", "when": "seen:house_lit", "text": "Whoever was on the wall has come down to say there's a line of grey dunes a long way north, out past the lamp-house.", "from": "new"}
 {"id": "first_morning.4.water", "in": "first_morning", "seq": 4, "who": "telling", "when": "light_cairn=water", "text": "Whoever was on the wall has come down to say there's a line of grey dunes on the far side of the water.", "from": "new"}
 {"id": "first_morning.4.near", "in": "first_morning", "seq": 4, "who": "telling", "when": "light_cairn=near", "text": "Whoever was on the wall has come down to say there's a line of grey dunes across the near cold road.", "from": "new"}
