@@ -1,6 +1,5 @@
 """Event by event. Between two events every rate holds still, and what has moved by an instant is worked out from the rate and
 the time since the save began, never from the time since the last look, so stopping anywhere on the way changes nothing."""
-import math
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
@@ -10,38 +9,36 @@ from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name
 from ..design.ids import StateId
-from ..engine.core.ids import CardId, StoreId
-from ..engine.core.units import QUANTITY_SCALE
+from ..engine.core.ids import StoreId
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
-from .cards import finish, held_up, paces, state_of, stops_short, withdrawn
+from .cardlife.rounds import GO_ON, Back, Over as Over, unnoticed
+from .cards import finish, held_up, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
-from .measures import BAR_FULL, DUG, FULL, WEEK, Seen, counts, digging, last_work, turns
+from .measures import BAR_FULL, Seen, counts
 from .nights.night import LIT, darkened, went_dark
-from .hands.called import begins, counted, full_at, marks, moving_turns
-from .hands.claims import left_of, on_owed, worked
+from .hands.called import begins, full_at
+from .hands.claims import on_owed
 from .hands.mixes import order_now
 from .hands.people import hands_now, room_now
-from .hands.times import worked_at
 from .plan import plan_of
+from .settling.alike import Known, Settled
 from .settling.day import a_day
-from .settling.instant import Instant as Instant, an_hour, noted
-from .settling.spans import moved, reaches
+from .settling.instant import Instant as Instant, noted
+from .settling.moving import after as after, crossings, finishes_at
 from .settling.tables import settled_by
-from .shares import NONE, Worker
-from .state import CardState, Economy, Finished, Trip
+from .shares import Worker
+from .state import Economy, Finished, Trip
 from .bill.prices import at_once
-from .limits import cellar
 from .limits.floors import backings_now
 from .limits.held import how_held
-from .limits.pools import pool_left, tallied
 from .limits.rooms import running_now
-from .skills.learning import lifted, practised, turns_at
-from .stores import (Backing, Town, amount_in, cap, lesser_heat_now, open_backings, put, wanting)
+from .skills.learning import lifted
+from .stores import (Backing, Town, cap, lesser_heat_now, open_backings, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -64,7 +61,7 @@ NOW = Asks()
 
 
 class Loop:
-    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW, bar: SeenBar | None = None,
+    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW, over: Over | None = None,
                  watched: frozenset[StateId] | None = None) -> None:
         """`watched` as in `run`, which must be given the same."""
         self.asks, self.plan = asks, plan_of(catalogue)
@@ -85,10 +82,12 @@ class Loop:
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
         self._last: tuple[object, Instant] | None = None
         """The last instant that nothing more came of, and `live.stands` then. It holds for that very economy until a fact changes."""
-        self.bar = bar
+        self.over = over
+        self.settled = Settled()
+        self.bar = over.bar if over else None
         """The bar that has just ended, while it may come round again."""
         self.earlier: tuple[Finished, ...] = ()
-        """The finishes of the bars that `run` took in one step with the last one."""
+        """The finishes of the bars that `run` took in one step with the last one, and of those it went on from."""
         self._turns: list[int] = []
         """When something that was read since then, as the hands were free, would turn at the rates of that bar."""
 
@@ -110,13 +109,19 @@ class Loop:
         """Settles the counts with the rates that read them, and writes down who has run short and what is full."""
         if self._last and self._last[0] is self.live.stands and self._last[1].town.economy is self.economy:
             return self._last[1]
-        at = self._at()
+        if self.bar is None and (known := self.settled.like(self.economy, self.live.stands)) is not None:
+            self.economy, self._last = known.town.economy, (self.live.stands, known)
+            return known
+        at, ways, begun = self._at(), list[tuple[Economy, Instant]](), (self.live.stands, self.stood)
         for _ in range(ROUNDS):
+            ways.append((self.economy, at))
             told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day, at.unread)))
             new = noted(at)
             self.stood += self.live.stood(tuple(c for c, s in new.cards.items() if s.stage and not state_of(self.economy, c).stage))
             if not told and new == self.economy:
                 self._last = self.live.stands, at
+                if begun == (self.live.stands, self.stood):
+                    self.settled.keep(Known(self.live.stands, dict(self.live.counts), tuple(ways)))
                 break
             self.economy = new
             at = self._at()
@@ -155,6 +160,24 @@ class Loop:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
         for the story to look. Without, nobody is listening. `seen` is shown every instant on the way."""
         self.now()
+        begun, back = self.settled.hit, None
+        for _ in range(GO_ON):
+            done = self._to_a_finish(to, watched, seen)
+            if done is None:
+                return self._gone_back(back) if back else None
+            if seen is not None or not unnoticed(self.over, begun, self.live.stands, self.economy, self.plan.catalogue, done):
+                return done
+            back = Back(self.economy, done, self.earlier, dict(self.live.counts), self.stood, self.left, self.bar)
+            self.earlier = (*self.earlier, done)
+        return self._gone_back(back) if back else None
+
+    def _gone_back(self, back: Back) -> Finished:
+        self.economy, self.earlier, self.stood, self.left, self.bar = back.economy, back.earlier, back.stood, back.left, back.bar
+        self.live.count(back.counts)
+        self.sets, self.afresh, self.turned = (), (), False
+        return back.finished
+
+    def _to_a_finish(self, to: int, watched: frozenset[StateId] | None, seen: Callable[[Instant], None] | None) -> Finished | None:
         before = {state: self.live.counts[state] for state in (watched or frozenset()) & self.live.counts.keys()}
         while True:
             at = self.now()
@@ -166,25 +189,14 @@ class Loop:
             self.turned = any(self.live.counts[state] != value for state, value in before.items())
             if self.turned:
                 return None
-            taught = lifted(replace(at.town, economy=fired(at.town)))
-            if (paid := hurt_now(replace(at.town, economy=taught))) != self.economy:
-                self.economy = paid
-                continue
-            for change in (returned, taken_over, let_go):
-                self.economy, self.afresh = change(at.town)
-                if self.afresh:
-                    return None
-                at = replace(at, town=replace(at.town, economy=self.economy))
-            self.economy, self.sets = withdrawn(at.town)
-            if self.sets:
-                return None
-            if (begun := begins(at.town, at.table)) != self.economy:
-                self._left(begun)
-                self.afresh = () if watched is None else left(self.economy, begun)
-                self.economy = begun
-                if self.afresh:
-                    return None
-                continue
+            if not (known := self.settled.hit) or not known.still:
+                if (there := self._due(at, watched)) is None:
+                    if self.afresh or self.sets:
+                        return None
+                    continue
+                if known:
+                    known.still = there.town.economy == at.town.economy
+                at = there
             finishes = finishes_at(at)
             done = min(finishes, default=None)
             if self.economy.time == to and not (done and done[0] == to):
@@ -196,8 +208,30 @@ class Loop:
                     self.economy = held_up(self.economy, card.id)
                     continue
                 self.economy, told = finish(there, card)
-                self.earlier = earlier(told, ends)
+                self.earlier += earlier(told, ends)
                 return told
+
+    def _due(self, at: Instant, watched: frozenset[StateId] | None) -> Instant | None:
+        """All that happens before time moves, a kind at a time. None: something did, and the town is to be settled again, or the story asked
+        first where `afresh` or `sets` says so."""
+        taught = lifted(replace(at.town, economy=fired(at.town)))
+        if (paid := hurt_now(replace(at.town, economy=taught))) != self.economy:
+            self.economy = paid
+            return None
+        for change in (returned, taken_over, let_go):
+            self.economy, self.afresh = change(at.town)
+            if self.afresh:
+                return None
+            at = replace(at, town=replace(at.town, economy=self.economy))
+        self.economy, self.sets = withdrawn(at.town)
+        if self.sets:
+            return None
+        if (begun := begins(at.town, at.table)) != self.economy:
+            self._left(begun)
+            self.afresh = () if watched is None else left(self.economy, begun)
+            self.economy = begun
+            return None
+        return at
 
     def _moves(self, at: Instant, stops: list[int], repeats: bool) -> list[int]:
         """To the first of `stops`, or by as many bars of the pattern as end before anything else. When each of them ended."""
@@ -214,67 +248,7 @@ class Loop:
         return ends
 
 
-def finishes_at(at: Instant) -> list[tuple[int, CardId]]:
-    """When the stage under way of each card finishes at these rates. `steps.run` rolls for what comes of it."""
-    economy = at.town.economy
-    due = [(state.ends, card) for card, state in economy.cards.items() if state.ends is not None and not state.held]
-    due += [(economy.time, card) for card, state in economy.cards.items() if state.held and state.lit]
-    for card, (hands, left) in paces(at.town, at.table.hands).items():
-        when = reaches(hands, economy.time, left) if left else economy.time
-        due += [(when, card)] if when is not None else []
-    return due
-
-
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     ends = full_at(at.town, at.table.each)
     return crossings(at) if ends is None else [*crossings(at), ends]
-
-
-def crossings(at: Instant) -> list[int]:
-    """The same, but for the end of the bar of a line."""
-    economy = at.town.economy
-    out: list[int | None] = [economy.dusk]
-    marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day, at.unread)), *marks(at.town)]
-    out += [*cellar.turns(at.town, at.table), *moving_turns(at.town, at.table)]
-    packed = cellar.left(at.town) is not None
-    for store, rate in at.table.rates.items():
-        there = amount_in(economy, store)
-        lines = [*([] if packed and store in cellar.BOTH else [at.caps[store] + (there > at.caps[store])]), *([at.caps[store] - an_hour(at, store)] if store in economy.parted else []),
-                 *(p.resume_at for p in economy.pauses if p.store == store), *(m for s, m in marked if s == store),
-                 *(math.ceil(b.floor * QUANTITY_SCALE) + 1 for b in open_backings(at.town) if b.reserve == store)]
-        out += [reaches(rate, economy.time, (mark if rate > 0 else mark - 1) - there) for mark in lines]
-        out.append(reaches(rate, economy.time, -there))
-    out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
-    out += [reaches(x.gets, economy.time, left) for x in at.table.lines if (left := pool_left(at.town.plan, economy.tallies, x.source)) and x.gets > 0]
-    for (card, store), left in at.wants.items():
-        more = left - amount_in(economy, store)
-        out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
-    out += [reaches(hands, economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
-    out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
-    out += [*(case.ends for case in economy.cases)]
-    out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
-    return [when for when in out if when is not None and when > economy.time]
-
-
-def after(at: Instant, to: int) -> Economy:
-    economy = at.town.economy
-    was = {s: amount_in(economy, s) for s in sorted({*economy.stores, *at.table.rates})}
-    amounts = {s: there + moved(at.table.rates.get(s, NONE), economy.time, to) for s, there in was.items()}
-    cellar.held_to(at.town, was, amounts, at.caps)
-    tallies = tallied(at.town.plan, economy.tallies, at.table.lines, economy.time, to) | worked_at(at.town, at.table.each, to)
-    cards = dict(economy.cards)
-    for (card, store), rate in at.table.piles.items():
-        state = cards.get(card, CardState())
-        more = min(at.wants[card, store], moved(rate, economy.time, to))
-        cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
-    for card, (hands, left) in paces(at.town, at.table.hands).items():
-        state = cards[card]
-        assert state.work is not None
-        done = min(left, moved(hands, economy.time, to))
-        cards[card] = replace(state, work=replace(state.work, start_value=state.work.start_value + done))
-    claims = tuple(c for n, claim in enumerate(economy.claims) if (c := worked(claim, moved(at.owed.get(n, NONE), economy.time, to), at.town.plan.awaiting, to)))
-    if to > economy.time and digging(at.town.plan, at.table):
-        tallies[DUG] = economy.dusk
-    return replace(counted(at.town, at.table.each, to), time=to, stores={s: put(n, to) for s, n in amounts.items()}, cards=cards, claims=claims,
-                   skills=practised(at.town, at.table.each, to), tallies=tallies, last_work=last_work(at, to))

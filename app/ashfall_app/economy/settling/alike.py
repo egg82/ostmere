@@ -1,0 +1,203 @@
+"""Settling a town that stands as it stood before. Rates, waits and counts are read from amounts only by which side of a mark each is on, so
+an economy with every amount on the same side, and all else the same, settles to the same table. What isn't surely so is settled anew."""
+import math
+from bisect import bisect_right
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass, field, replace
+from functools import cached_property
+from itertools import pairwise
+
+from ...design.cards import Again
+from ...design.conditions import Value
+from ...design.ids import StateId
+from ...engine.core.ids import CardId, StoreId
+from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.repeats import lines_of
+from ..hands.called import marks
+from ..hands.line_runs import needs_of, rest_of
+from ..hands.times import WORKED
+from ..limits import cellar
+from ..limits.floors import floor
+from ..limits.levels import practice
+from ..limits.rooms import room_turns
+from ..measures import FULL, WEEK, Seen, turns
+from ..plan import Plan
+from ..skills.tops import reach
+from ..state import CardState, Economy, Learned, QueuedTap
+from ..stores import MEALS, amount_in, open_backings
+from .instant import Instant, an_hour, noted
+
+KEEPS = 12
+"""How many a loop holds at once, more than the stops of any round there is."""
+BY_AMOUNT = (*cellar.BOTH, MEALS, StoreId("heap"), StoreId("near_roots"))
+"""Stores whose very amount is read: caps that move with each other, a day's food, and the heaps, which are counted in whole things."""
+
+
+@dataclass(eq=False)
+class Known:
+    """How one economy came to rest. It holds while the facts do."""
+
+    stands: object
+    counts: Mapping[StateId, Value]
+    ways: tuple[tuple[Economy, Instant], ...]
+    """Each economy on the way, and the instant worked out from it. The last is noted as it is."""
+    still: bool = False
+    """Nothing was due, or could begin, once it had."""
+
+    @property
+    def raw(self) -> Economy:
+        return self.ways[0][0]
+
+    @cached_property
+    def until(self) -> int:
+        """The first second after it that something reads by itself."""
+        economy = self.raw
+        times = [economy.dusk, *(case.ends for case in economy.cases), *(when for hurt in economy.hurts for when in (hurt.bed_until, hurt.work_until)),
+                 *(load.lands_at for load in economy.loads), *(state.ends for state in economy.cards.values() if state.ends is not None),
+                 *(since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL))]
+        return min((when for when in times if when > economy.time), default=economy.time)
+
+    @cached_property
+    def lines(self) -> Mapping[StoreId, tuple[int, ...]]:
+        """By store, every amount from which up something is one thing, and below which it is another."""
+        out: dict[StoreId, set[int]] = {}
+        for _, at in self.ways:
+            for store, line in _lines(at):
+                out.setdefault(store, set()).add(line)
+        return {store: tuple(sorted(lines)) for store, lines in out.items()}
+
+    def settles(self, economy: Economy, stands: object) -> Instant | None:
+        """What `economy` comes to rest as, if it stands as this one did."""
+        if stands is not self.stands or not self.like(economy):
+            return None
+        for (was, at), (then, _) in pairwise(self.ways):
+            economy = noted(_moved(at, was, economy))
+            if not _alike(self, then, economy):
+                return None
+        was, at = self.ways[-1]
+        there = _moved(at, was, economy)
+        return there if noted(there) == economy else None
+
+    def like(self, economy: Economy) -> bool:
+        return self.raw.time <= economy.time < self.until and _alike(self, self.raw, economy)
+
+
+def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
+    town = at.town
+    yield from turns(Seen(town, at.table, at.full, at.workers, at.day, at.unread))
+    yield from marks(town)
+    yield from ((pause.store, pause.resume_at) for pause in town.economy.pauses)
+    yield from ((b.reserve, math.ceil(b.floor * QUANTITY_SCALE) + 1) for b in open_backings(town))
+    yield from ((store, left + floor(town, store)) for (_, store), left in at.wants.items())
+    for store, top in at.caps.items():
+        hour = an_hour(at, store)
+        yield from ((store, line) for line in (1, floor(town, store) + 1, hour, top - hour, top, top + 1))
+    for ident in lines_of(town):
+        yield from ((store, needs + floor(town, store)) for store, needs in (needs_of(town, rest_of(town.economy, ident)) or {}).items())
+    for card in town.plan.standing:
+        yield from room_turns(town, card)
+
+
+def _moved(at: Instant, was: Economy, economy: Economy) -> Instant:
+    wants = {(card, store): left + _pile(was, card).get(store, 0) - _pile(economy, card).get(store, 0) for (card, store), left in at.wants.items()}
+    return replace(at, town=replace(at.town, economy=economy), wants=wants)
+
+
+def _pile(economy: Economy, card: CardId) -> Mapping[StoreId, int]:
+    return economy.cards[card].pile if card in economy.cards else {}
+
+
+_MOVE = frozenset(("time", "stores", "skills", "cards", "tallies"))
+_REST = tuple(name for name in Economy.__dataclass_fields__ if name not in _MOVE)
+
+
+def _alike(known: Known, was: Economy, now: Economy) -> bool:
+    plan = known.ways[0][1].town.plan
+    marks = practice(plan.catalogue)
+    return (all(getattr(was, name) == getattr(now, name) for name in _REST) and _same_sides(known, was, now)
+            and _same_cards(known, was, now) and _same_tallies(was, now)
+            and was.skills.keys() == now.skills.keys() and all(
+                _same_learned(plan, had, now.skills[skill], [mark for of, mark in marks if of == skill]) for skill, had in was.skills.items()))
+
+
+def _same_sides(known: Known, was: Economy, now: Economy) -> bool:
+    if was.stores.keys() != now.stores.keys():
+        return False
+    for store, there in was.stores.items():
+        a, b = there.start_value, now.stores[store].start_value
+        if a != b and (store in BY_AMOUNT or bisect_right(lines := known.lines.get(store, ()), a) != bisect_right(lines, b)):
+            return False
+    return True
+
+
+def _same_cards(known: Known, was: Economy, now: Economy) -> bool:
+    if was.cards.keys() != now.cards.keys():
+        return False
+    plan = known.ways[0][1].town.plan
+    return all(state is (other := now.cards[card]) or _same_card(plan, card, state, other, was) for card, state in was.cards.items()) and all(
+        _same_want(known, was, now, card, store) for _, at in known.ways for card, store in at.wants)
+
+
+def _same_card(plan: Plan, card: CardId, was: CardState, now: CardState, economy: Economy) -> bool:
+    if was.trip or (was.work is None) != (now.work is None) or was.pile.keys() != now.pile.keys():
+        return False
+    if was.work and now.work and bool(was.work.start_value) != bool(now.work.start_value):
+        return False
+    if was.stage != now.stage and not _past_count(plan, card, min(was.stage, now.stage), economy):
+        return False
+    return replace(now, work=was.work, pile=was.pile, stage=was.stage) == was
+
+
+def _past_count(plan: Plan, ident: CardId, stage: int, economy: Economy) -> bool:
+    """One more of it changes no answer."""
+    card, most = plan.catalogue.cards[ident], plan.numbered.get(ident, 0)
+    return (card.stages is None and card.again is Again.TAP and most is not None and stage > max(most, *card.needs, 0)
+            and not any(isinstance(entry, QueuedTap) and entry.card == ident for entry in economy.orders.queue))
+
+
+def _same_want(known: Known, was: Economy, now: Economy, card: CardId, store: StoreId) -> bool:
+    """What a pile still wants moves as the pile does, so the store is held against each one's own."""
+    for before, at in known.ways:
+        if (left := at.wants.get((card, store))) is None:
+            continue
+        whole, least = left + _pile(before, card).get(store, 0), floor(at.town, store)
+        a, b = (whole - _pile(of, card).get(store, 0) for of in (was, now))
+        if a <= 0 or b <= 0 or (amount_in(was, store) >= a + least) != (amount_in(now, store) >= b + least):
+            return False
+    return True
+
+
+def _same_learned(plan: Plan, a: Learned, b: Learned, marks: list[int]) -> bool:
+    if replace(b, work=a.work, ahead=a.ahead, part=a.part) != a or bool(a.ahead) != bool(b.ahead):
+        return False
+    x, y = a.work.start_value, b.work.start_value
+    return x == y or reach(a, plan.catalogue.effects) == reach(b, plan.catalogue.effects) and all((x >= mark) == (y >= mark) for mark in marks)
+
+
+def _same_tallies(was: Economy, now: Economy) -> bool:
+    """What hands have put in is read by nobody but the screen. When a store became full is read a week on, which is a time to stop at."""
+    a, b = was.tallies, now.tallies
+    if a.keys() != b.keys():
+        return False
+    return all(n == b[name] or name.startswith(WORKED) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
+
+
+@dataclass
+class Settled:
+    """The last few that a loop has come to rest at."""
+
+    known: list[Known] = field(default_factory=list[Known])
+    hit: Known | None = None
+    """The one that the last answer came by, new or known."""
+
+    def like(self, economy: Economy, stands: object) -> Instant | None:
+        for known in self.known:
+            if (at := known.settles(economy, stands)) is not None:
+                self.hit = known
+                return at
+        self.hit = None
+        return None
+
+    def keep(self, known: Known) -> None:
+        self.hit = known
+        self.known = [known, *self.known[:KEEPS - 1]]
