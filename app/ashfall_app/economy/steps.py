@@ -1,7 +1,6 @@
 """The economy's entry points, called by game/ alone. Each takes the economy and gives a new one."""
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
-from enum import Enum
 from fractions import Fraction
 
 from ..design.cards import Due, Sets
@@ -24,7 +23,9 @@ from .hands.bar import DayBar, bar_of
 from .hands.cut_in import sent
 from .hands.fresh import rolled
 from .loop import Instant, Loop, SeenBar
+from .nights.dawns import Dawn as Dawn
 from .nights.night import Dawned, passed
+from .nights.road import rested
 from .orders import Order, ordered
 from .plan import NIGHTFALL
 from .state import Economy, Finished, Orders, RaidState
@@ -113,20 +114,6 @@ class Step:
     """From `run`: the bar that `finished`, for the next `run` if the story made nothing of it."""
 
 
-class Dawn(Enum):
-    """What falls due with a dawn, besides the night itself. A dawn can be all three."""
-
-    VISITED = "visited"
-    """The player looked in the day before, so dangers may roll."""
-    SEEN_WEEK = "seen_week"
-    """The player has looked in within the last seven days, so a raid may fall due (EN69)."""
-    TURN = "turn"
-    """After the ending. Before it a season turns on a visit: SeasonTurned."""
-    TENTH_DAY = "tenth_day"
-    WEEK = "week"
-    """Seven days after the season's tenth day, or after another of these. Neither comes for a week nobody looked in."""
-
-
 PAYS: Mapping[Dawn, Due] = {Dawn.TENTH_DAY: Due.DAY_10, Dawn.WEEK: Due.WEEKLY}
 
 
@@ -171,7 +158,7 @@ def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Da
     town, before = loop.now().town, dict(loop.live.counts)
     town = replace(town, economy=night_away(town, Dawn.VISITED in due))
     pays = next((pays for what, pays in PAYS.items() if what in due), None)
-    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed, Dawn.SEEN_WEEK in due))
+    billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed, Dawn.SEEN_WEEK in due, Dawn.FIRST_DAYS in due))
     loop.economy, back = turned(replace(town, economy=billed.economy), Dawn.TURN in due)
     loop.now()
     return replace(_step(loop, before, facts, changed=back), sets=billed.sets)
@@ -208,7 +195,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = chosen(town.economy, card, setting)
             case SeasonTurned(by):
                 billed = paying.season_turned(town, by, lambda at: turned(at, True, night=False)[0])
-                after, sets = billed.economy, [*sets, *billed.sets]
+                after, sets = rested(billed.economy), [*sets, *billed.sets]
                 names += turned(town, True, night=False)[1]
             case VisitBegan():
                 billed = paying.looked_in(town)

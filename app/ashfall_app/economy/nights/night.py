@@ -18,6 +18,7 @@ from ..live import LiveFacts
 from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from ..plan import NIGHTFALL, town_stores
 from .raids import raided
+from .road import on_road, rested
 from ..settling.day import brought
 from ..shares import NONE
 from ..state import Economy
@@ -69,6 +70,8 @@ class Dawned:
     visited: bool
     seed: int
     seen_week: bool = False
+    first_days: bool = False
+    """Of a season, up to its tenth."""
 
 
 def mixed(dawned: Dawned) -> Economy:
@@ -133,7 +136,9 @@ def passed(dawned: Dawned) -> Billed:
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
-    return Billed(raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited), paid.sets)
+    town = replace(town, economy=raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited))
+    town = replace(town, economy=rested(town.economy)) if dawned.turn else town
+    return Billed(on_road(town, dawned.seen_week, dawned.first_days), paid.sets)
 
 
 def _recounted(town: Town, tallies: Mapping[str, int]) -> Facts:

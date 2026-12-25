@@ -128,8 +128,9 @@ def _dawned(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     save = replace(save, calendar=day.calendar)
     told = steps.turn(save.story, catalogue, facts_of(save, catalogue, seam), since(save.calendar), day.visited)
     save = settled(taken_in(save, catalogue, told, seam)[1], catalogue, seam)
-    paid = calendar.paid_on(day.calendar, calendar.bill_day(day.calendar, save.story.season.turned, began(save.economy)))
+    first = calendar.bill_day(day.calendar, save.story.season.turned, began(save.economy))
+    paid = calendar.paid_on(day.calendar, first)
     due = frozenset(what for what, is_so in ((Dawn.VISITED, day.visited), (Dawn.SEEN_WEEK, calendar.seen_week(day.calendar)),
-                                         (Dawn.TURN, day.turn), (paid, True)) if what and is_so)
+                                         (Dawn.TURN, day.turn), (Dawn.FIRST_DAYS, calendar.first_days(day.calendar, first)), (paid, True)) if what and is_so)
     step = seam.dawn(save.economy, catalogue, facts_of(save, catalogue, seam), due, save.seed)
     return kept(replace(save, economy=step.economy), catalogue, step, seam)

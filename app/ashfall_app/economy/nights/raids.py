@@ -19,7 +19,8 @@ from ..stores import MEAT, SHARE_A_CELLAR, Town, acts, amount_in, cellar_room, o
 
 A_RAID = 1_000_000
 """RaidState.due_part, once a raid is due."""
-TOWN = PlaceId("town")
+TOWN, ROAD = PlaceId("town"), PlaceId("road")
+"""ROAD is in RaidState.due_part alone, for all that is raided along it (road.py)."""
 
 
 def raided(town: Town, seen_week: bool, visited: bool) -> Economy:
@@ -29,7 +30,8 @@ def raided(town: Town, seen_week: bool, visited: bool) -> Economy:
         town = replace(town, economy=replace(town.economy, tallies=kept))
     parts = _owed(town, seen_week)
     due = [place for place, part in parts.items() if part >= A_RAID]
-    parts = {place: 0 if place in due else part for place, part in parts.items()}
+    road = {place: part for place, part in town.economy.raids.due_part.items() if place == ROAD}
+    parts = {**road, **{place: 0 if place in due else part for place, part in parts.items()}}
     town = replace(town, economy=replace(town.economy, raids=replace(town.economy.raids, due_part=parts)))
     for place in due:
         town = replace(town, economy=_robbed(town, place))
@@ -68,12 +70,12 @@ def _robbed(town: Town, place: PlaceId) -> Economy:
     if lost:
         raids = town.economy.raids
         untold = (*raids.untold, *((place, store, n) for store, n in lost.items()))
-        return replace(_without(town, lost), raids=replace(raids, untold=untold, last=town.economy.time))
+        return replace(without(town, lost), raids=replace(raids, untold=untold, last=town.economy.time))
     facts = _with_pelts(town, True)
     acting = [{r.id for r in town.plan.raiding if acts(replace(town, facts=f), r)} for f in (_with_pelts(town, False), facts)]
     if cellar_room(town, MEAT) <= 0 or acting[0] == acting[1]:
         return town.economy
-    economy = _without(town, _takes(town, place, facts))
+    economy = without(town, _takes(town, place, facts))
     return replace(economy, tallies={**economy.tallies, TOOK_PELTS: economy.time})
 
 
@@ -98,11 +100,11 @@ def _takes(town: Town, place: PlaceId, facts: Facts) -> Mapping[StoreId, int]:
             else:
                 more[store] = more.get(store, NONE) + rate.amount
     whole = {store: (set_to.get(store, NONE) + more.get(store, NONE)) * kept.get(store, Fraction(1)) for store in sorted({*set_to, *more})}
-    lost = {store: min(int(n), _in_reach(town, store) // QUANTITY_SCALE) * QUANTITY_SCALE for store, n in whole.items()}
+    lost = {store: min(int(n), in_reach(town, store) // QUANTITY_SCALE) * QUANTITY_SCALE for store, n in whole.items()}
     return {store: n for store, n in lost.items() if n > 0}
 
 
-def _in_reach(town: Town, store: StoreId) -> int:
+def in_reach(town: Town, store: StoreId) -> int:
     """All but what lies in the cellar."""
     there = amount_in(town.economy, store)
     if store not in SHARE_A_CELLAR:
@@ -111,7 +113,7 @@ def _in_reach(town: Town, store: StoreId) -> int:
     return there - min(over, int(cellar_room(town, store) * QUANTITY_SCALE))
 
 
-def _without(town: Town, lost: Mapping[StoreId, int]) -> Economy:
+def without(town: Town, lost: Mapping[StoreId, int]) -> Economy:
     for store, n in lost.items():
         town = replace(town, economy=shift(town, store, -n))
     return town.economy

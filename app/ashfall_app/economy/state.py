@@ -178,6 +178,13 @@ class RaidState:
     last: int | None = None
     """When the newest of `untold` came, in seconds since the save began. None: not known."""
 
+    @property
+    def took(self) -> str | None:
+        """Which place on the road the raid to be told next took from. None where it was turned away, or came to the town. The larder's
+        is said though nothing went: no guard stands there."""
+        place, store, _ = self.untold[0] if self.untold else (None, None, 0)
+        return str(place) if place != "town" and (store or place == "larder") else None
+
 
 @dataclass(frozen=True)
 class Learned:
