@@ -1,7 +1,9 @@
 // A place's picture to look about in (SC61) and to tap people in (SC60): all of an early town shows, as wide as
-// today's page has it, and of a later one the part where something is happening, dragged to the rest. A tap says who is there, by the button of each.
+// today's page has it, and of a later one the part where something is happening, dragged to the rest. A wide page has room for all of either.
+// A tap says who is there, by the button of each.
 import type { Wire } from "../../api/reset";
 import { el, keyed, setText } from "../../ui/dom";
+import { wide } from "../frame/scroll";
 import { face } from "../scene/face";
 import { isWhole, scaleIn } from "../scene/cover";
 import { lightWord, Pictured } from "../scene/picture";
@@ -54,7 +56,13 @@ export class Looking {
     this.box.addEventListener("pointermove", (e) => this.move(e as PointerEvent));
     for (const end of ["pointerup", "pointercancel", "pointerleave"]) this.box.addEventListener(end, () => { this.drag = null; });
     this.node.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") this.close(); });
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.box);
+    // the box is held to its picture's size, so it doesn't change when the page grows: the window and the column are watched too
+    window.addEventListener("resize", () => this.fit());
+    if (typeof ResizeObserver !== "undefined") {
+      const watch = new ResizeObserver(() => this.fit());
+      watch.observe(this.box);
+      watch.observe(this.node);
+    }
   }
 
   draw(view: View, picture: Picture): void {
@@ -83,11 +91,12 @@ export class Looking {
     const w = this.box.clientWidth;
     if (!picture || !(w > 0)) return;
     const art = [picture.width, picture.height] as const;
-    this.box.dataset["whole"] = String(isWhole(art));
+    const whole = wide() || isWhole(art);
+    this.box.dataset["whole"] = String(whole);
     this.box.style.maxHeight = "";   // what the page gives it, before it is as low as its picture
-    this.scale = scaleIn([w, this.box.clientHeight], art);
+    this.scale = wide() ? Math.min(w / art[0], this.box.clientHeight / art[1]) : scaleIn([w, this.box.clientHeight], art);
     this.box.style.maxHeight = `${picture.height * this.scale}px`;
-    this.box.style.maxWidth = isWhole(art) ? `${picture.width * this.scale}px` : "";   // no bars at the sides of a town that shows whole
+    this.box.style.maxWidth = whole ? `${picture.width * this.scale}px` : "";   // no bars at the sides of a town that shows whole
     const h = this.box.clientHeight;
     const { scale } = this;
     for (const node of [this.art, this.picture.node]) {
@@ -109,7 +118,7 @@ export class Looking {
   /** A finger scrolls the box by itself; a mouse is given the same. */
   private press(e: PointerEvent): void {
     this.dragged = false;
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    if (e.pointerType !== "mouse" || e.button !== 0 || this.box.dataset["whole"] === "true") return;
     this.drag = { from: { x: e.clientX, y: e.clientY }, scroll: { x: this.box.scrollLeft, y: this.box.scrollTop }, moved: false };
   }
 
