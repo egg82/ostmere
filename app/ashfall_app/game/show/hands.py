@@ -5,6 +5,7 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
+from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.heads import controlling
@@ -14,7 +15,7 @@ from ...economy.hands.people import getting_food, in_town
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
 from ...economy.stages import finished
-from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
+from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..screen import ClaimView, DayBar
@@ -156,7 +157,16 @@ def full_waste(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...
     return tuple(out)
 
 
+def _rules(d: Desk) -> tuple[PartyRule, ...]:
+    if not can_rule(d.facts):
+        return ()
+    shown = {card.id for card in d.cards}
+    own = (rule for rule in d.save.economy.orders.parties if rule.card in shown)
+    return (rule_of(d.save.economy, None) or PartyRule(Pick.HAND, None), *own)
+
+
 def orders(d: Desk) -> Orders:
-    """The bill's list, and the player's shares of a store that is on screen. The other lists are neutral.py's."""
+    """The bill's list, and the player's shares of a store that is on screen. The rules for jobs with one place, that
+    for every job first, once they can be set. The other lists are neutral.py's."""
     splits = {s: kept for s, kept in d.save.economy.orders.splits.items() if s in d.stores}
-    return Orders((), (), (), tuple(line.id for line in on_list(d.at.town)), (), splits)
+    return Orders((), (), (), tuple(line.id for line in on_list(d.at.town)), _rules(d), splits)

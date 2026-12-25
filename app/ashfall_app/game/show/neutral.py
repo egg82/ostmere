@@ -6,7 +6,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E4": ("cards.count", "cards.if_tapped"),
     "E5": ("days of a crew by its people",),
     "E9": ("goal_links", "season.next", "a line's blanks", "home's lost part"),
-    "S": ("stores.place", "stores.split", "needs", "orders.chain", "orders.carts", "orders.parties", "map", "rim_top", "rim_under"),
+    "S": ("stores.place", "stores.split", "needs", "orders.chain", "orders.carts", "map", "rim_top", "rim_under"),
     "S1": ("raids",),
     "P9c": ("scene.picture", "places.reached", "places.counts", "places.became",
             "faces", "town"),

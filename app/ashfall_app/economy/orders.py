@@ -6,7 +6,7 @@ from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.cut_in import queued
 from .hands.mixes import delete_mix
-from .state import Day, Economy, Mix, Queued, Rule
+from .state import Day, Economy, Mix, PartyRule, Queued, Rule
 from .stores import Town
 
 
@@ -60,7 +60,13 @@ class QueueSet:
     """The first is a line that the player starts now."""
 
 
-type Order = MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet
+@dataclass(frozen=True)
+class PartiesRuled:
+    rules: tuple[PartyRule, ...]
+    """All of them: the one for every job with one place, and any job's own."""
+
+
+type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet
 
 
 def ordered(town: Town, order: Order) -> Economy:
@@ -84,6 +90,8 @@ def ordered(town: Town, order: Order) -> Economy:
             return replace(economy, placed={**economy.placed, person: crew})
         case QueueSet(queue, starts):
             return queued(town, queue, starts)
+        case PartiesRuled(rules):
+            return replace(economy, orders=replace(economy.orders, parties=rules))
         case BillOrdered(lines):
             return replace(economy, orders=replace(economy.orders, bill=lines))
         case StoreSplit(store, parts):

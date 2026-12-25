@@ -176,7 +176,7 @@ def test_what_isnt_there_is_gone(action: Action) -> None:
     assert why(done(opened(), SaveMix(MixId("kept"), (), "kept")), action) is Why.GONE
 
 
-@pytest.mark.parametrize("action", [SetOrder(which, ()) for which in OrderList if which is not OrderList.BILL])
+@pytest.mark.parametrize("action", [SetOrder(which, ()) for which in OrderList if which not in (OrderList.BILL, OrderList.PARTIES)])
 def test_what_isnt_built_yet_is_refused_by_name(action: Action) -> None:
     assert why(opened(), action) is Why.NOT_BUILT
 

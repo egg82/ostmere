@@ -3,6 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
 
+from ...economy.state import Me, Pick
 from ...game.actions import OrderList
 from .base import At, Counted, HandSeconds, Id, Rate, Share, Thing, Units, Wire, Words
 
@@ -283,7 +284,10 @@ class DayBar(Wire):
 
 
 class PartyChoice(Wire):
-    choice: Id
+    who: Pick
+    twice: bool
+    """Whoever went last time isn't picked."""
+    me: Me
     only_card: Thing | None
     """Null: every job with one place."""
 

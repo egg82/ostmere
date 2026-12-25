@@ -1,5 +1,6 @@
 """Questions, the work page's cards, and the party board."""
 from ...economy.cards import Wait
+from ...economy.cardlife.standing import Unfilled
 from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
 from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
@@ -213,6 +214,10 @@ class Card(Wire):
     links: list[Link]
     work: HandSeconds
     """In each stage, or in a round of a card with no stages. 0: it takes none."""
+    one_place: bool
+    """It has one place, so it can have a rule of its own once `party_order` has any."""
+    unfilled: Unfilled | None
+    """Why the rule that is to fill it sends nobody, as the page's own words name it."""
     nobody_on: bool
     """It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
     of its end time."""

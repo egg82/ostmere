@@ -102,7 +102,7 @@ def _orders(n: Names, v: View) -> list[days.OrderRows]:
 
 
 def _party_order(n: Names, v: View) -> list[days.PartyChoice]:
-    return [days.PartyChoice(choice=p.choice, only_card=None if p.card is None else n.thing(Named.CARD, p.card))
+    return [days.PartyChoice(who=p.who, twice=p.twice, me=p.me, only_card=None if p.card is None else n.thing(Named.CARD, p.card))
             for p in v.orders.parties]
 
 
