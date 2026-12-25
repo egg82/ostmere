@@ -28,6 +28,7 @@ class Leg:
 LEGS = (Leg(PlaceId("food"), LINE, (StoreId("meals"),), StateId("guard_food")), Leg(PlaceId("wood"), LINE, (StoreId("charwood"),), StateId("guard_wood")),
         Leg(PlaceId("larder"), LARDER, (StoreId("meals"),), None), Leg(GAP, YARD, (StoreId("charcoal"), StoreId("charwood")), None))
 """In the list's order. The names are those of RaidState.untold."""
+FOOD = LEGS[0]
 WORN = "worn:"
 """A tally by rate: the turns of the season that found it acting."""
 

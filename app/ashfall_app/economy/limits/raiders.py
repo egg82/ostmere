@@ -3,10 +3,12 @@ from fractions import Fraction
 
 from ...design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, PlaceTarget
 from ...design.ids import PlaceId
+from ...engine.core.ids import CardId
 from .kinds import NO_STORE
 from .later import town_stores
 
 LINE, LARDER, FLATS, YARD = (PlaceTarget(PlaceId(name)) for name in ("game:line", "game:larder", "game:flats_road", "town"))
+BEND, CAMP = PlaceTarget(PlaceId("game:road_bend")), CardTarget(CardId("camp"))
 
 
 def on_the_town(e: Effect) -> bool:
@@ -35,6 +37,16 @@ def is_pins(e: Effect) -> bool:
 def is_line_guard(e: Effect) -> bool:
     """How many the guards of the whole road turn away in a season, wherever they come."""
     return e.on is On.RAIDS and e.op is Do.TAKE and e.per is Per.SEASON and e.reaches == (Flow.RAIDS,) and not e.within and not e.each
+
+
+def is_bend(e: Effect) -> bool:
+    """That the first raid of each paid period goes to the bend."""
+    return e.on is On.RAIDS and e.op is Do.SET and e.amount == 1 and e.per is Per.SEASON and e.reaches == (Flow.RAIDS,) and e.within == (BEND,)
+
+
+def is_camp(e: Effect) -> bool:
+    """That one raid of each paid period goes to the camp, and so not on the road."""
+    return e.on is On.RAIDS and e.op in (Do.SET, Do.TAKE) and e.amount == 1 and e.per is Per.SEASON and e.reaches == (Flow.RAIDS,) and e.within == (CAMP,)
 
 
 def is_cart_share(e: Effect) -> bool:
@@ -68,4 +80,4 @@ def is_most(e: Effect) -> bool:
 
 def of_raids(e: Effect) -> bool:
     """Any of these."""
-    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_worth, is_worn, is_stop, is_most, is_cart_share, is_cart_room))
+    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_bend, is_camp, is_worth, is_worn, is_stop, is_most, is_cart_share, is_cart_room))

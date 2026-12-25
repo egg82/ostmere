@@ -14,8 +14,9 @@ from ..shares import NONE
 from ..state import Economy
 from ..stores import Town, acts
 from .counted import CARTS_ROBBED
+from .first import AT_BEND, BEND, COME, bound, come
 from .guards import GUARD, PINS, TURNED, guarded, passed_by, patrolled, pinned, posted
-from .places import LEGS, Leg, full, set_to, worth
+from .places import FOOD, LEGS, Leg, full, set_to, worth
 from .raids import A_RAID, ROAD, without
 
 TENTH_DAY = 9
@@ -58,7 +59,7 @@ class Ahead:
     """The next raid on the road, if nothing changes before it."""
 
     place: PlaceId | None
-    """None where there is nothing for one to take."""
+    """BEND and CAMP (first.py) are places too. None where there is nothing for one to take."""
     takes: Mapping[StoreId, int]
     """In engine units. Nothing where the raid would be turned away, or can't get in."""
     guards: Mapping[PlaceId, str | None]
@@ -72,40 +73,74 @@ def ahead(town: Town) -> Ahead | None:
     if _a_period(town) is None:
         return None
     town = posted(town)
-    leg = _where(town)
+    place, takes = _next(town)
     guards = {at.place: str(town.facts.value((Fact.STATE, at.guard))) if at.guard and guarded(town, at) else None for at in LEGS}
-    return Ahead(leg and leg.place, _takes(town, leg) if leg else {}, guards,
+    return Ahead(place, takes, guards,
                  next((at.place for at in LEGS if PINS + at.place in town.economy.tallies), None))
 
 
 def rested(economy: Economy) -> Economy:
     """A paid period has ended (EN140), so every guard that stands on into the next has its turn again, and the pins
     are put down anew."""
-    tallies = {name: OVER if name == LINE_LEFT else n for name, n in economy.tallies.items() if not name.startswith((GUARD, TURNED, PINS))}
+    tallies = {name: OVER if name == LINE_LEFT else n for name, n in economy.tallies.items() if not name.startswith((GUARD, TURNED, PINS, COME, AT_BEND))}
     return replace(economy, tallies=tallies, raids=replace(economy.raids, spent_guards=frozenset()))
 
 
 def _raided(town: Town) -> Economy:
-    leg, raids = _where(town), town.economy.raids
-    if leg is None:
-        return town.economy
-    lost, tallies = _takes(town, leg), town.economy.tallies
+    place, lost = _next(town)
+    town = replace(town, economy=come(town, place))
+    if place == BEND and lost:
+        return _told(replace(town, economy=_carts(town)), FOOD.place, lost)
+    leg = next((leg for leg in LEGS if leg.place == place), None)
+    return _at(town, leg, lost) if leg else town.economy
+
+
+def _next(town: Town) -> tuple[PlaceId | None, Mapping[StoreId, int]]:
+    """Where the next raid goes and what it gets away with there. At the bend that is what a cart of food has on it, and at the camp
+    nothing of the town's (EN160)."""
+    place = bound(town)
+    if place is None:
+        leg = _where(town)
+        return (leg.place, _takes(town, leg)) if leg else (None, {})
+    return place, _loads(town, FOOD) if place == BEND else {}
+
+
+def _at(town: Town, leg: Leg, lost: Mapping[StoreId, int]) -> Economy:
+    """One that went by the worths."""
+    raids, tallies = town.economy.raids, town.economy.tallies
     if pinned(town, leg) and not guarded(town, leg):
         tallies = {**tallies, PINS + leg.place: tallies[PINS + leg.place] - 1}
     elif patrolled(town, leg):
         tallies = {**tallies, TURNED + leg.place: 1}
-    elif lost and leg.within == LINE and town.facts.value((Fact.SEEN, "carried_up")):
-        tallies = {**tallies, CARTS_ROBBED: tallies.get(CARTS_ROBBED, 0) + 1}
-    town = replace(town, economy=replace(town.economy, tallies=tallies))
+    elif lost and leg.within == LINE:
+        tallies = _carts(town).tallies
     spent = raids.spent_guards | {leg.guard} if leg.guard and guarded(town, leg) else raids.spent_guards
-    untold = (*raids.untold, (leg.place, *next(iter(lost.items()), (None, 0))))
-    return replace(without(town, lost), raids=replace(raids, spent_guards=spent, untold=untold, last=town.economy.time))
+    return _told(replace(town, economy=replace(town.economy, tallies=tallies, raids=replace(raids, spent_guards=spent))), leg.place, lost)
+
+
+def _told(town: Town, place: PlaceId, lost: Mapping[StoreId, int]) -> Economy:
+    """What went is gone, and waits to be told."""
+    raids = town.economy.raids
+    untold = (*raids.untold, (place, *next(iter(lost.items()), (None, 0))))
+    return replace(without(town, lost), raids=replace(raids, untold=untold, last=town.economy.time))
+
+
+def _carts(town: Town) -> Economy:
+    """One more cart is robbed, which counts from `carried_up`."""
+    tallies = town.economy.tallies
+    if not town.facts.value((Fact.SEEN, "carried_up")):
+        return town.economy
+    return replace(town.economy, tallies={**tallies, CARTS_ROBBED: tallies.get(CARTS_ROBBED, 0) + 1})
 
 
 def _takes(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
     if guarded(town, leg) or pinned(town, leg) or patrolled(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
         return {}
+    return _loads(town, leg)
+
+
+def _loads(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     return {store: n * QUANTITY_SCALE for store, n in full(town, leg).items()}
 
 
