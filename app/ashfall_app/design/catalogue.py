@@ -9,7 +9,7 @@ from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
 from .effects import CardTarget, Effect, On, Per, StateTarget
-from .parts.worked_out import WORKED_OUT, counted
+from .parts.worked_out import counted
 from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
 from .opening.needs import Need
 from .opening.opens import Opens
@@ -120,7 +120,7 @@ class Catalogue:
             for state in line.holds:
                 held[state] = (*held.get(state, ()), Case[Value](Atom(Fact.UNPAID, str(line.id), Op.TRUE), True))
         return {str(s.id): (*held.get(s.id, ()), *s.rule) for s in self.states.values()
-                if s.rule is not None and s.id not in WORKED_OUT}
+                if s.rule is not None and not counted(s)}
 
     @cached_property
     def called(self) -> Mapping[str, str]:
