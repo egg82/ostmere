@@ -17,11 +17,16 @@ def has_room(town: Town, store: StoreId) -> bool:
     return store in town.plan.catalogue.shown_stores and store not in town.plan.uncapped
 
 
+def _takes(town: Town, store: StoreId, *marks: Mark) -> bool:
+    """The game shows it, and a share is of a cap: a store with none has amounts alone (SC75)."""
+    return store in town.plan.catalogue.shown_stores and (has_room(town, store) or not any(isinstance(m, ShareMark) for m in marks))
+
+
 def rule_fits(town: Town, rule: Rule) -> bool:
     catalogue = town.plan.catalogue
     match rule.when:
         case OnStore(store, over, at, until):
-            return has_room(town, store) and _marks_fit(over, at, until)
+            return _takes(town, store, at, until) and _marks_fit(over, at, until)
         case SeasonIs(season):
             return SEASON in catalogue.states and season in catalogue.states[SEASON].values
         case NeedIs(state):

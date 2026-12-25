@@ -118,8 +118,9 @@ def test_a_shape_the_page_cant_make_is_refused(action: Action) -> None:
     assert why(done(opened(), SaveMix(MixId("kept"), (), "kept")), action) is Why.BAD_SHAPE
 
 
-@pytest.mark.parametrize("when", [OnStore(StoreId("ore"), False, AmountMark(5), AmountMark(9)), OnStore(StoreId("ore"), False, ShareMark(2500), ShareMark(7500))])
-def test_a_rule_on_a_store_with_no_limit_is_refused_and_one_that_was_saved_stays(when: OnStore) -> None:
+@pytest.mark.parametrize("when", [OnStore(StoreId("ore"), False, ShareMark(2500), ShareMark(7500)), OnStore(StoreId("ore"), False, AmountMark(5), ShareMark(7500)),
+                                  OnStore(StoreId("ore"), False, ShareMark(2500), AmountMark(9))])
+def test_a_share_of_a_store_with_no_limit_is_refused_and_one_that_was_saved_stays(when: OnStore) -> None:
     save, rule = done(opened(), SaveMix(A, (), "a")), MixRule(when, A)
     loose = replace(MADE, effects={**MADE.effects, EffectId("loose"): replace(rate("loose", On.CAP, "ore", 0), no_cap=True)})
     asks = SetRules(PLAYER, (rule,))
