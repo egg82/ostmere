@@ -18,7 +18,7 @@ from ..live import LiveFacts
 from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
 from ..plan import NIGHTFALL, town_stores
 from .raids import raided
-from .road import on_road
+from .road import on_road, rested
 from ..settling.day import brought
 from ..shares import NONE
 from ..state import Economy
@@ -137,6 +137,7 @@ def passed(dawned: Dawned) -> Billed:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
     town = replace(town, economy=raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited))
+    town = replace(town, economy=rested(town.economy)) if dawned.turn else town
     return Billed(on_road(town, dawned.seen_week, dawned.first_days), paid.sets)
 
 
