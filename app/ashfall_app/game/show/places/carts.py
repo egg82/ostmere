@@ -3,15 +3,13 @@ from ....design.catalogue import Catalogue
 from ....design.conditions import Fact
 from ....design.ids import StateId
 from ....design.records import Screen
-from ....design.sides import listed
+from ....design.sides import parts
 from ....engine.core.ids import LineKey
 from ....story.lines import Holds, fill
 from ...work import SettingView
 from ..desk import Desk
 
 CARTS = StateId("cart_size")
-SIZES = ("big", "small")
-"""In the order of the record's lines, one sentence for each."""
 
 
 def offered(catalogue: Catalogue, facts: Holds) -> Screen | None:
@@ -23,6 +21,7 @@ def picker(d: Desk) -> SettingView | None:
     record = offered(d.catalogue, d.facts)
     if record is None:
         return None
-    lines = (d.words.lines[LineKey(str(key))] for key in listed(record.fields["lines"]))
-    rows = tuple((size, d.words.own[f"value:{CARTS}={size}"], fill(d.work, line)) for size, line in zip(SIZES, lines, strict=True))
+    tells = parts(record.fields["tells"])
+    rows = tuple((str(size), d.words.own[f"value:{CARTS}={size}"], fill(d.work, d.words.lines[LineKey(str(tells[f"{CARTS}={size}"]))]))
+                 for size in d.catalogue.states[CARTS].values)
     return SettingView(CARTS, None, str(d.facts.value((Fact.STATE, CARTS))), rows, None)
