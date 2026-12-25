@@ -123,7 +123,8 @@ export class CardRow {
     this.why.hidden = !card.in_sight;
     this.why.replaceChildren(...(card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
     this.dot.hidden = changes.size === 0;
-    this.dot.replaceChildren(...(changes.has("first_shown") ? [el("span", "heard-only", ctx.word("new_entry"))] : []));
+    const unsaid = changes.has("need_met") && this.needs.querySelector(".part-new") === null;
+    this.dot.replaceChildren(...(changes.has("first_shown") ? [el("span", "heard-only", ctx.word("new_entry"))] : unsaid ? [el("span", "heard-only", ctx.word("need_met"))] : []));
     this.node.classList.toggle("marked", changes.size > 0);
     ring(this.node, card, view);
     if (this.found) this.node.classList.add("glow");

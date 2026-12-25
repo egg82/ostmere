@@ -41,7 +41,7 @@
 :is(.card-place, .sheet-at) > .way::after { content: none; }
 /* a named place and "When ready" share the row under the tile, so neither lies on the other */
 .work-card > .card-place:not(:empty):has(~ .card-queue:not([hidden])) { flex: 1 1 0; min-width: 0; }
-.card-place:not(:empty) ~ .card-queue { position: static; }
+.card-place:not(:empty) ~ .card-queue { position: static; margin: 0 .8rem .15rem 0; }
 .part-new::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: .35em; vertical-align: middle; background: var(--ink-hi); }
 /* after a name: no break before it, which an inline-block would allow (the content is a word joiner) */
 .card-title > .part-new::before { content: "\2060"; display: inline; width: auto; height: auto; margin: 0; padding-left: calc(6px + .35em); background: linear-gradient(var(--ink-hi), var(--ink-hi)) right center / 6px 6px no-repeat; }

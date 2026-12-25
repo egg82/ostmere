@@ -46,6 +46,13 @@ assert.equal(row(p, "x0").querySelector(".part-new"), null, "the player's own ne
 assert.equal(count(p), "");
 p = await up(at([{ stages, stage: 2, changes: [] }], { opened: null }));
 assert.equal(said(), "1 / 3", "the stages are counted on the tile after the opening too");
+// a need that was met has gone from the tile: with nothing else asked for, the corner's mark is the one, and says so
+p = await up(at([{ changes: ["need_met"] }], { opened: null }));
+assert.equal(row(p, "x0").querySelector(".card-needs .part-new"), null, "no second mark");
+assert.equal(row(p, "x0").querySelector(".new-dot")!.textContent, "Can go on now");
+p = await up(at([{ changes: ["need_met"], price: [{ store: "s", name: "stones", need_units: 1000, have_units: 0 } as Card["price"][number]] }], { opened: null }));
+assert.equal(row(p, "x0").querySelector(".card-needs > .part-new")?.textContent, "Can go on now", "beside what it still asks for, it is marked too");
+assert.equal(row(p, "x0").querySelector(".new-dot")!.textContent, "");
 // with no count, the mark stands in the name and wraps with its last word
 p = await up(at([{ changes: ["new_stage"] }], { opened: null }));
 assert.equal(row(p, "x0").querySelector(".card-title > .part-new")?.textContent, "New stage");

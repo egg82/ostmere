@@ -147,7 +147,7 @@ button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; bac
 .mix-page > .refused:not(:empty) { margin: 0; }
 .mix-body > .plan { padding: 4px 0; }
 
-/* "Rules" stands in the mix's row, level with the foot of its "Edit" */
+/* "Rules" stands in the mix's row, on one line with "Edit" */
 .mix-entry { display: flex; border-bottom: 1px solid var(--rule); }
 .mix-entry[hidden] { display: none; }
 .mix-entry > .to-day { flex: 1; min-width: 0; border-bottom: 0; }
@@ -164,7 +164,12 @@ button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; bac
 .to-day .offer-name, .to-day .hands-mix-name { color: var(--ink-hi); overflow-wrap: anywhere; }
 .to-day .offer-both, .to-day .hands-edit { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 .9rem; border-radius: 2px; box-shadow: var(--drop); }
 .to-day .offer-both { font-weight: 500; color: var(--on-ember); background: var(--ember); }
-.to-day .hands-edit { margin-left: auto; background: var(--raise); }
+/* both hang the same way from the foot of the mix's bar, however the words beside them wrap */
+.to-day:has(.hands-edit) { position: relative; align-content: start; }
+.to-day .hands-edit { position: absolute; top: var(--edit-top); right: 0; background: var(--raise); }
+.to-day .hands-meta { min-height: 2.4rem; padding-right: 4.5rem; }
+.mix-entry { --edit-top: calc(.7rem + 10px + .3rem + 4px); }
+.mix-entry:has(.hands-edit) > .to-rules { align-self: flex-start; height: 2.4rem; min-height: 2.4rem; margin: var(--edit-top) .75rem 0 .5rem; }
 .to-day .twice-strip { display: flex; height: 10px; }
 .to-day .hands-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: calc(.3rem + 4px); font-size: var(--t-meta); }
 .to-day .hands-mix-name { font-weight: 500; }
