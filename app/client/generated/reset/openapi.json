@@ -1121,6 +1121,18 @@
             },
             "title": "Day Ids",
             "type": "array"
+          },
+          "day_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.",
+            "title": "Day Number"
           }
         },
         "required": [
@@ -1131,7 +1143,8 @@
           "sketch",
           "gone",
           "decided",
-          "day_ids"
+          "day_ids",
+          "day_number"
         ],
         "title": "BookPage",
         "type": "object"
@@ -1523,6 +1536,11 @@
             "title": "Nobody On",
             "type": "boolean"
           },
+          "no_room": {
+            "description": "What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store.",
+            "title": "No Room",
+            "type": "boolean"
+          },
           "one_tap": {
             "anyOf": [
               {
@@ -1683,6 +1701,7 @@
           "links",
           "work",
           "nobody_on",
+          "no_room",
           "one_tap",
           "blocked",
           "unmet_need",
@@ -6096,6 +6115,14 @@
             "title": "Sources",
             "type": "array"
           },
+          "wants": {
+            "description": "Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Wants",
+            "type": "array"
+          },
           "made_by": {
             "description": "The cards on screen that make it.",
             "items": {
@@ -6151,6 +6178,7 @@
           "fills_at",
           "empties_at",
           "sources",
+          "wants",
           "made_by",
           "split",
           "rated",

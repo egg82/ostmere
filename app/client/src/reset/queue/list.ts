@@ -65,7 +65,7 @@ export function queueList(ctx: ScreenContext): QueueList {
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
     setText(title, ctx.word("heading/queue"));
-    setText(first, unfolded || !queued[0] ? "" : rowName(ctx, queued[0]));
+    setText(first, unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : [])].join(" "));
     setText(rest, unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
@@ -77,6 +77,9 @@ export function queueList(ctx: ScreenContext): QueueList {
 
   return { node, draw };
 }
+
+/** Its job makes only what is full, so it is passed over until there is room. A tap entry is never passed over for that. */
+const waits = (view: View, row: Row): boolean => row.kind === "run" && view.cards.some((c) => c.card === row.card && c.no_room);
 
 /** What each entry is, with a count where the same one is in the queue twice. */
 function keysOf(rows: readonly Row[]): string[] {
@@ -101,12 +104,12 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
 
 function line(ctx: ScreenContext, press: Press): Line {
   const node = el("li", "tq-row"), pick = el("button", "tq-pick"), out = el("button", "tq-side"), places = el("span", "tq-places");
-  const number = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), small = el("small");
+  const number = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
   let rows: readonly Row[] = [], at = 0, drawn = "";
   let keys = new Map<string, { node: HTMLElement }>();
   pick.type = out.type = "button";
   places.setAttribute("role", "group");
-  words.append(name, small);
+  words.append(name, " ", full, small);
   pick.append(number, words);
   node.append(pick, out, places);
   pick.addEventListener("click", () => { press.open(at); });
@@ -129,6 +132,8 @@ function line(ctx: ScreenContext, press: Press): Line {
       pick.setAttribute("aria-expanded", String(open));
       setText(number, String(place + 1));
       setText(name, row.name);
+      full.hidden = !waits(view, row);
+      setText(full, full.hidden ? "" : ctx.word("full"));
       const bits = facts(ctx, row, on, view), what = bits.map((b) => b.textContent).join("\n");
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;

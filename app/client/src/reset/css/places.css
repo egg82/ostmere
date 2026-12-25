@@ -15,23 +15,37 @@
 .place-part > div > p, .place-counts { margin: 0; padding: 0 1rem .4rem; }
 .place-counts { list-style: none; padding-top: .6rem; font-variant-numeric: tabular-nums; }
 .place-people { list-style: none; margin: 0; padding: 0; }
-.people-search { display: block; width: calc(100% - 2rem); min-height: 2.75rem; margin: 0 1rem .4rem; padding: .4rem .7rem; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 2px; font: inherit; color: var(--ink-hi); background: var(--raise); }
-.crew-name { margin: 0; padding: .7rem 1rem .4rem; font: inherit; font-weight: 500; color: var(--ink-hi); }
-.people-search[hidden] { display: none; }
-.pin { flex: none; margin-left: auto; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font-size: var(--t-story); color: var(--ink-hi); background: transparent; }
-:is(.pin, .people-search):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.place-person { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .4rem 1rem; border-top: 1px solid var(--rule); }
-.person-said { flex: 1 1 10rem; min-width: 0; }
-.person-name { font-weight: 500; color: var(--ink-hi); }
-.person-kept { display: block; font-size: var(--t-meta); color: var(--ink-hi); }
+/* the people's head: the title, the search and "Pin" on one line */
+.people-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .6rem 1rem .4rem; }
+.people-head > .group-title { flex: 1 1 auto; margin: 0; padding: 0; }
+.people-search { flex: 0 1 9rem; width: 9rem; min-width: 0; min-height: 2.75rem; margin: 0; padding: .4rem .7rem; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 2px; font: inherit; color: var(--ink-hi); background: var(--raise); }
+.people-head > .pin-mode { flex: none; min-width: 3.25rem; min-height: 2.75rem; }
+.pin-mode[aria-pressed="true"] { background: var(--press); box-shadow: inset 0 0 0 1px var(--ink-hi); }
+.crew-name { margin: 0; padding: .8rem 1rem .35rem; font: inherit; font-size: var(--t-meta); color: var(--ink-dim); }
+.people-search[hidden], .pin-mode[hidden] { display: none; }
+/* a row that leads to a day is a button and has an arrow; one without is only read */
+.pin { flex: none; min-width: 2.75rem; min-height: 2.75rem; margin: 0 .4rem 0 0; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font-size: var(--t-story); color: var(--ink-hi); background: transparent; }
+:is(.pin, .people-search, .pin-mode):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.pin[hidden] { display: none; }
+.place-person { display: flex; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--rule); }
+.person-main, .to-person { flex: 1 1 50%; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; box-sizing: border-box; min-width: 0; min-height: 3.25rem; padding: .35rem 1rem; line-height: 1.3; }
+.to-person { position: relative; padding-right: 2.2rem; border: 0; cursor: pointer; font: inherit; line-height: 1.3; text-align: left; color: var(--ink-hi); background: transparent; }
+.to-person::after { content: ""; position: absolute; right: 1rem; top: 50%; width: .45rem; height: .45rem; margin-top: -.25rem; box-sizing: border-box; border: solid var(--ink-dim); border-width: 1px 1px 0 0; transform: rotate(45deg); }
+.person-said { flex: 1 1 5rem; min-width: 0; overflow-wrap: anywhere; }
+.person-mix { flex: 0 1 5.2rem; min-width: 0; margin-left: auto; font-size: var(--t-meta); overflow-wrap: anywhere; }
+.mix-split { display: flex; gap: 1px; height: 4px; margin-top: 4px; }
+.mix-split > span { flex-basis: 0; background: var(--hue); }
+.person-name { color: var(--ink-hi); }
+.person-does, .person-at, .person-kept { display: block; font-size: var(--t-meta); }
+.person-does { color: var(--ink); }
+.person-at, .person-kept { color: var(--ink-dim); }
 .place-person > :is(.changeable, .person-answers:not([hidden])) { flex: 1 0 100%; }
-.person-main, .to-person { flex: 1 1 0; display: flex; align-items: center; gap: .6rem; min-width: 0; min-height: 2.75rem; }
-.to-person { padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; text-align: left; color: var(--ink-hi); background: transparent; }
-.to-person::after { content: "\203A"; flex: none; font-size: var(--t-story); line-height: 1; color: var(--ink-dim); }
-.to-person:hover { background: var(--raise); }
-.crew-name > .to-person { width: 100%; justify-content: space-between; }
-.crew-name:has(.to-person) { padding-block: 0; border-top: 1px solid var(--rule); }
-.person-at { display: block; font-size: var(--t-meta); color: var(--ink-dim); }
+.place-person > .person-answers { box-sizing: border-box; min-width: 0; padding-left: calc(2.25rem + .6rem); --decided-pad: 1rem; }
+@media (min-width: 1024px) { .panel .place-page .place-person > .person-answers { --decided-pad: 0; } }
+.crew-name > .to-person { width: 100%; min-height: 3rem; }
+.crew-name:has(.to-person) { padding: 0; border-top: 1px solid var(--rule); font-size: var(--t-body); color: var(--ink-hi); }
+:is(.to-person, .pin, .pin-mode):active { background: var(--press); }
+@media (hover: hover) { :is(.to-person, .pin):hover { background: var(--press); } }
 .place-part.decided_here { --decided-pad: min(1rem, 4.5vw); }
 .place-part.decided_here .decided-top:focus-visible { outline-offset: -2px; }
 .place-list { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 1rem; border-bottom: 1px solid var(--rule); }
@@ -40,7 +54,6 @@
 .place-row > .place-name { display: block; color: var(--ink-hi); }
 .place-row > .place-became { display: block; padding: 0; font-size: var(--t-meta); color: var(--ink-dim); }
 .place-row[aria-current] { box-shadow: inset 0 -3px 0 var(--ink-hi); }
-.person-does { display: block; font-size: var(--t-meta); color: var(--ink); }
 :is(.place-row, .to-person):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .visit-page { display: flex; flex-direction: column; min-height: calc(100dvh - var(--head-h, 0px)); max-width: 46rem; margin: 0 auto; box-sizing: border-box; }
 .visit-page > .foot-bar { margin: auto 0 0; }
@@ -48,9 +61,9 @@
 .visit-page { --bar-h: calc(3.95rem + 1px + env(safe-area-inset-bottom)); }
 .visit-page .party-foot { bottom: var(--bar-h); max-height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h)); }
 
-/* each skill, under the stores (places/skills.ts): a store's row with a bar to the next level */
+/* each skill, under the people (places/skills.ts): on the page two lines and the bar at the row's foot; the rail has its own (css/frame.css) */
 .skill-list { list-style: none; margin: 0; padding: 0; }
-.skill-row { padding: .5rem min(1rem, 4.5vw); border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.skill-row { font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
 .skill-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .skill-name { margin-right: .6rem; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); }
 .skill-level { color: var(--ink); }
@@ -62,11 +75,18 @@
 .skill-brings { color: var(--ink); }
 .skill-cards { color: var(--ink-dim); }
 .skill-brings[hidden], .skill-cards[hidden] { display: none; }
+.place-page > .skill-list { margin-top: 1rem; }
+.place-page .skill-row { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; padding: .5rem 1rem .6rem; border-top: 1px solid var(--rule); color: var(--ink); }
+.place-page .skill-cards { flex: 1 1 8rem; min-width: 0; text-align: right; }
+.place-page .skill-brings { order: 1; flex: 1 0 100%; }
+.place-page .skill-row.at-top .skill-brings { flex: 0 1 auto; }
+.place-page .skill-track { position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 2px; margin: 0; }
 
 /* in the cards' column every line starts where the column does, which leaves a place's tiles the room for two across, as on Tasks */
 @media (min-width: 1024px) {
-  .panel .place-page :is(.screen-title, .place-became, .place-counts, .place-part > div > p, .place-person, .crew-name, .card-list, .nobody) { padding-inline: 0; }
-  .panel .place-page .people-search { width: 100%; margin-inline: 0; }
+  .panel .place-page :is(.screen-title, .place-became, .place-counts, .place-part > div > p, .people-head, .person-main, .to-person, .crew-name, .card-list, .nobody) { padding-inline: 0; }
+  .panel .place-page .to-person { padding-right: 1.2rem; }
+  .panel .place-page .to-person::after { right: .2rem; }
   .panel .place-part.decided_here { --decided-pad: 0; }
   .panel .place-part.decided_here .decided-top:focus-visible { outline-offset: 2px; }
   .panel .visit-page > .foot-bar { bottom: -1.6rem; margin-inline: 0; padding-inline: 0; }   /* over the column's own foot */

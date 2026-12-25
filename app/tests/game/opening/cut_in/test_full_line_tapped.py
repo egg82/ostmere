@@ -55,6 +55,14 @@ def test_the_wire_says_that_it_cannot_go_now() -> None:
     assert (said := blocked[SAW]) and (said.reason, said.short) == ("Not now", []) and blocked[DIG] is None
 
 
+@pytest.mark.parametrize(("planks", "takes", "waits"), [(10, True, True), (7, True, False), (10, False, False)])
+def test_the_wire_says_which_waits_for_room(planks: int, takes: bool, waits: bool) -> None:
+    catalogue = made(takes)
+    seen = view(there(catalogue, planks), catalogue)
+    names = Names(replace(seen, names={**seen.names, **{(Named.CARD, c): c for c in (SAW, DIG)}}))
+    assert {c.card: card(names, c).no_room for c in seen.cards if c.card in (SAW, DIG)} == {SAW: waits, DIG: False}
+
+
 @pytest.mark.parametrize(("planks", "takes"), [(7, True), (10, False)])
 def test_one_with_room_for_a_whole_thing_or_that_takes_nothing_has_the_hands(planks: int, takes: bool) -> None:
     catalogue = made(takes)

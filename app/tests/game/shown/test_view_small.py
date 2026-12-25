@@ -337,7 +337,7 @@ def test_a_missing_word_is_none_and_the_wire_takes_it():
 def test_the_journal_has_a_page_a_day_without_the_notes_and_says_which_are_new():
     """SC51, SC53, EN80, ruling 420. What an unread scene may have brought waits until it is read, also when the scene is from the day before."""
     made = book()
-    made = replace(made, screens=(*made.screens, word("person", "journal"), word("heading", "waiting"),
+    made = replace(made, screens=(*made.screens, word("heading", "journal_pages"), word("heading", "waiting"),
                                   Screen("ui-words", "heading:day_page", ALWAYS, {"kind": "heading", "text": "Leaf {n}"})))
     early, late, note, last = (Said(LineKey(name), f"{name}, 3 cords.", dawn) for name, dawn in (("early", 0), ("late", 0), ("note", 0), ("last", 2)))
     save = begun(made, unread=True)
@@ -346,7 +346,7 @@ def test_the_journal_has_a_page_a_day_without_the_notes_and_says_which_are_new()
                    page=replace(save.page, notes=(Note(note, dismissed=True),)))
 
     def pages(s: Save) -> list[tuple[str, list[str], bool]]:
-        [journal] = [p for p in view(s, made).book if p.title == "the journal"]
+        [journal] = [p for p in view(s, made).book if p.title == "the journal_pages"]
         return [(p.page, [line.line for line in p.lines], p.new) for p in journal.pages]
 
     first = ("day_0_2", ["early", "late"], True)

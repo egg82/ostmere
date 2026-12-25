@@ -19,7 +19,7 @@ for (const wide of [true, false]) {
   });
   if (!wide) p.root.querySelector('.tab[data-tab="town"]')!.click();
   const listed = p.root.querySelectorAll(wide ? ".low .store-row" : ".place-page .store-row").map((r) => r.dataset["store"]!);
-  assert.deepEqual(listed, town.slice(1).map((s) => s.store), wide ? "the middle of a wide page" : "Town on a phone");
+  assert.deepEqual([...listed].sort(), view.stores.filter((s) => s.rated).map((s) => s.store).sort(), wide ? "the middle of a wide page" : "Town on a phone");
 }
 
 assert.ok(canMake(all), "the fixture has what a rule can wait on");

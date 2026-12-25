@@ -1,7 +1,8 @@
 // A place's page (SC32), one for every place: its picture, the line that reaches it, its stores and counts, the
 // answers that can still be changed there, who is there and its cards. One that is finished says what it became and keeps what happened (SC33).
 import { el, place as put, rekey, setText } from "../../ui/dom";
-import { StoreGroup } from "../head/stores";
+import { Stores } from "../head/stores";
+import { placeOf } from "../head/storeorder";
 import { changeableOn, decidedRow } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { realStores } from "../shell/parts";
@@ -45,7 +46,7 @@ class PlacePage implements Screen {
   private readonly stores = section("stores_here");
   private readonly cards = section("work_here");
   private readonly decided = section("decided_here");
-  private readonly storeGroup: StoreGroup;
+  private readonly storeList: Stores;
   private readonly cardList = el("ul", "card-list");
   private readonly looked: Looked;
   private rows = new Map<string, CardRow>();
@@ -55,12 +56,11 @@ class PlacePage implements Screen {
 
   constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string) => void) {
     this.picture = new Looking(ctx);
-    this.storeGroup = new StoreGroup(ctx);
+    this.storeList = new Stores(ctx);
     this.looked = new Looked(ctx);
     this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN, toDay) : null;
     this.skills = place === TOWN ? new SkillList(ctx) : null;
-    this.stores.body.className = "stores-panel";
-    this.stores.body.append(this.storeGroup.node);
+    this.stores.body.append(this.storeList.node);
     this.cards.body.append(this.cardList);
     this.node.append(this.title, this.became, this.picture.node, this.way.box, this.past.box, this.stores.box, this.counts,
       ...(this.skills ? [this.people.box, this.skills.node, this.decided.box] : [this.decided.box, this.people.box]), this.cards.box);
@@ -69,7 +69,7 @@ class PlacePage implements Screen {
 
   left(): void {
     this.looked.left();
-    this.storeGroup.left();
+    this.storeList.left();
   }
 
   showSkill(id: string): void {
@@ -82,9 +82,10 @@ class PlacePage implements Screen {
     const at = view.places.find((p) => p.place === id);
     this.drawHead(view, at);
     this.drawPeople(view, at);
-    const held = realStores(view).filter((s) => (s.at_place?.id ?? TOWN) === id);
-    this.storeGroup.draw("", false, held);
+    const held = realStores(view).filter((s) => id === TOWN || placeOf(s) === id);
+    this.storeList.draw(view, held);
     this.part(this.stores, held.length > 0);
+    this.stores.head.hidden = new Set(held.map(placeOf)).size > 1;   // the places' own names stand instead
     this.skills?.draw(view);
     this.counts.replaceChildren(...(at?.counts ?? []).map((t) => el("li", "", t)));
     this.counts.hidden = this.counts.childElementCount === 0;
@@ -92,7 +93,7 @@ class PlacePage implements Screen {
     const open = changeableOn(view, { place: id });
     this.decided.body.replaceChildren(...open.map((c) => decidedRow(ctx, c)));
     this.part(this.decided, open.length > 0);
-    ctx.fresh.openAll([[id, at?.new ?? false], ...held.map((s) => [s.store, s.new] as const)]);
+    ctx.fresh.openAll([[id, at?.new ?? false], ...this.storeList.inSight(held).map((s) => [s.store, s.new] as const)]);
   }
 
   private part(s: Section, has: boolean): void {
@@ -121,6 +122,7 @@ class PlacePage implements Screen {
       if (!this.townsfolk.node.parentNode) this.people.body.replaceChildren(this.townsfolk.node);
       this.townsfolk.draw(view);
       this.part(this.people, view.people.length > 0);
+      this.people.head.hidden = true;   // the list's own head has the title, with its search beside it
       return;
     }
     const there = view.people.filter((p) => p.at_place?.id === this.place);

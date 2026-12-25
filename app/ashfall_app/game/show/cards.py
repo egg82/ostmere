@@ -22,6 +22,7 @@ from ...economy.hands.people import could_work
 from ...economy.hands.times import round_now, times_done
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.pools import left_standing
+from ...economy.limits.rooms import has_room
 from ...economy.limits.rule_lines import lines
 from ...economy.settling.spans import reaches
 from ...economy.stages import by_level, goes, mixable, reached, under_way
@@ -145,6 +146,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
+        no_room=card.standing is not None and not has_room(town, card),
         mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
         gives=tuple(store for store in d.stores if makes(d, card, store)))

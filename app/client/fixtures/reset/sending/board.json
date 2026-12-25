@@ -823,6 +823,7 @@
     "links": [],
     "work": 0,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -870,6 +871,7 @@
     "links": [],
     "work": 0,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -917,6 +919,7 @@
     "links": [],
     "work": 0,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -965,6 +968,7 @@
     "links": [],
     "work": 0,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1014,6 +1018,7 @@
     "links": [],
     "work": 0,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1062,6 +1067,7 @@
     "links": [],
     "work": 0,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1107,6 +1113,7 @@
     "links": [],
     "work": 0,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1145,6 +1152,7 @@
       "rate": 1250
      }
     ],
+    "wants": [],
     "made_by": [
      "c00"
     ],
@@ -1180,6 +1188,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [
      "c01"
     ],
@@ -1215,6 +1224,7 @@
       "rate": -1500
      }
     ],
+    "wants": [],
     "made_by": [
      "c02"
     ],
@@ -1245,6 +1255,7 @@
       "rate": 1550
      }
     ],
+    "wants": [],
     "made_by": [
      "c03"
     ],
@@ -1280,6 +1291,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [
      "c04"
     ],
@@ -1315,6 +1327,7 @@
       "rate": -1500
      }
     ],
+    "wants": [],
     "made_by": [
      "c05"
     ],
@@ -1348,6 +1361,7 @@
       "rate": 1850
      }
     ],
+    "wants": [],
     "made_by": [
      "c06"
     ],
@@ -1397,6 +1411,7 @@
       "rate": -750
      }
     ],
+    "wants": [],
     "made_by": [
      "c07"
     ],
@@ -2363,7 +2378,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "3b531a47822cf368",
+   "revision": "5b273560e10b209d",
    "new_page_ids": [
     "j3",
     "j4",
@@ -2622,6 +2637,10 @@
    {
     "word": "goal_limited",
     "text": "held back by {store} (you have {n})"
+   },
+   {
+    "word": "goal_beyond",
+    "text": "over {d}"
    },
    {
     "word": "work_empty",
@@ -3028,6 +3047,30 @@
     "text": "Nothing has happened yet."
    },
    {
+    "word": "book_next_new",
+    "text": "Next new"
+   },
+   {
+    "word": "book_days",
+    "text": "Days"
+   },
+   {
+    "word": "heading/asked",
+    "text": "Asked"
+   },
+   {
+    "word": "day_all",
+    "text": "All of day {n}"
+   },
+   {
+    "word": "heading/journal_pages",
+    "text": "Journal"
+   },
+   {
+    "word": "heading/waiting_part",
+    "text": "Waiting"
+   },
+   {
     "word": "heading/next_raid",
     "text": "The next raid"
    },
@@ -3200,6 +3243,14 @@
     "text": "Nothing is changing it."
    },
    {
+    "word": "wasted_here",
+    "text": "{n} an hour wasted"
+   },
+   {
+    "word": "stores_more",
+    "text": "{n} more stores"
+   },
+   {
     "word": "wood_out",
     "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
@@ -3304,8 +3355,16 @@
     "text": "level {n}"
    },
    {
-    "word": "skill_cards",
-    "text": "Goes up with {cards}"
+    "word": "skill_from",
+    "text": "from {cards}"
+   },
+   {
+    "word": "pin",
+    "text": "Pin"
+   },
+   {
+    "word": "people_find",
+    "text": "Search"
    },
    {
     "word": "feedback_open",

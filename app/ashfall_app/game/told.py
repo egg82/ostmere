@@ -213,6 +213,8 @@ class PageView:
     """What the person asked."""
     days: tuple[str, ...] = ()
     """The pages of the days they spoke, oldest first."""
+    day_number: int | None = None
+    """The number of a chronicle day's page, as its heading says it."""
 
 
 @dataclass(frozen=True)

@@ -14,8 +14,9 @@ const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel).fil
 const one = (p: Page, sel: string): FakeEl => { const n = all(p, sel)[0]; assert.ok(n, `no ${sel} on screen`); return n; };
 const title = (p: Page): string | null => all(p, ".leaf-title")[0]?.textContent ?? null;
 const mark = (p: Page): string => { const n = one(p, '.tab[data-tab="book"]').querySelector(".tab-new")!; return n.hidden ? "" : n.textContent.replace(/\D/g, ""); };
-const marked = (p: Page): string[] => all(p, ".book-row").filter((r) => r.querySelector(".book-new") !== null).map((r) => r.dataset["page"]!);
-const back = (p: Page): void => one(p, ".book-bar .quiet-button").click();
+const marked = (p: Page): string[] => all(p, ".book-row").filter((r) => r.querySelector(".book-new")!.textContent !== "").map((r) => r.dataset["page"]!);
+// a page's Back reads the part's name; the journal's is the left arrow
+const back = (p: Page): void => (all(p, ".bf-bar .bf-back")[0] ?? one(p, ".bf-bar .bf-turn")).click();
 const events: { name: string; data: Record<string, unknown> }[] = [];
 const scrolled: number[] = [];
 
@@ -49,9 +50,9 @@ assert.ok(all(p, ".leaf-head .book-new").length === 1, "the page says it is new"
 assert.deepEqual(events.filter((e) => e.name === "screen").at(-1)?.data["screen"], "book/j3");
 assert.ok(!JSON.stringify(events).includes("green"), "words in a report");
 
-// the parts stand in one row beside the title, over the open page too, and tapping one leaves the page
-assert.equal(one(p, ".book-head").children[0]!.textContent, "Book");
-assert.equal(all(p, ".book-head .book-parts").length, 1);
+// the parts stand beside the title, over the open page too, and tapping one leaves the page
+assert.equal(one(p, ".bf-side").children[0]!.textContent, "Book");
+assert.equal(all(p, ".bf-side .bf-parts").length, 1);
 assert.equal(one(p, '.book-part[aria-pressed="true"]').dataset["part"], "journal");
 
 // how many are still new stands over the open page, and a part's list marks each of them by name
@@ -66,20 +67,21 @@ p.held.take(structuredClone(p.held.latest!));
 one(p, '.tab[data-tab="book"]');
 assert.equal(p.server.books.length, 1);
 
-// each mark clears when its page has been shown, "Next" goes to the next of them, and then the Book says all are read
+// each mark clears when its page has been shown, "Next new" goes to the next of them, and then the Book says all are read
 await tab(p);
 assert.equal(title(p), "What the kettle said", "the tab again: the first that is still new");
 await tab(p);
 assert.equal(title(p), "Orla Attercliffe");
 for (const name of ["Bertrand Attercliffe", "The long fence"]) {
-  await open(p, ".book-bar .main-button");
+  await open(p, ".bf-bar .bf-next");
   assert.equal(title(p), name);
 }
-assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01", "w1"]);
+assert.deepEqual(p.server.looked, ["j3", "s07", "j4", "f_p00", "f_p01", "w1"]);
 assert.equal(mark(p), "");
+assert.equal(all(p, ".bf-next").length, 0, "nothing is new: Next new is gone, over an open page too");
 back(p);
 await wait(5);
-assert.equal(all(p, ".first-new").length, 0);
+assert.equal(all(p, ".bf-next").length, 0);
 assert.deepEqual(marked(p), []);
 assert.ok(row);
 
@@ -162,7 +164,7 @@ await tab(p);
 await open(p, '.book-part[data-part="notes"]');
 assert.deepEqual(all(p, ".book-line").map((n) => n.textContent), notes.lines.map((l) => l.text));
 assert.deepEqual(p.server.looked, []);
-assert.equal(all(p, ".book-bar .quiet-button").length, 0);
+assert.equal(all(p, ".bf-bar button").length, 0, "no list to go back to, and nothing new to go on to");
 await open(p, '.book-part[data-part="happened"]');
 await open(p, '.book-part[data-part="notes"]');
 assert.equal(all(p, ".book-line").length, notes.lines.length, "its part shows them at once");

@@ -2,28 +2,51 @@
 // other changed stores behind one button.
 import type { Wire } from "../../../api/reset";
 import { el, setText } from "../../../ui/dom";
-import { span } from "../../shell/clock";
+import { days, hoursOf, span } from "../../shell/clock";
 import type { ScreenContext } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
-import { makes, side, storeLine, reach, takes, type Line, type Sides } from "./does";
+import { change, makes, side, storeLine, takes, times, type Line, type Sides } from "./does";
 
 type Preview = Wire["Preview"];
 
-/** The first goal whose time reads differently as edited than as saved. A preview that was cut short has not looked past `until_at`,
- * so a goal it doesn't land is never said to be "never" there. */
-function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview): { name: string; said: (Node | string)[]; limit: Wire["Thing"] | null } | null {
+const HOUR = 3600, DAY = 24 * HOUR;
+
+/** How far a preview that was cut short looked: whole days, or whole hours under one. Null: not an hour. */
+function beyond(ctx: ScreenContext, p: Preview): string | null {
+  const reached = p.until_at - ctx.now();
+  if (reached < HOUR) return null;
+  return ctx.word("goal_beyond", { d: reached < DAY ? hoursOf(Math.floor(reached / HOUR)) : days(Math.floor(reached / DAY)) });
+}
+
+/** When a goal lands on one side, in seconds from now. "never" is said only of a preview that looked all the way. */
+const landsIn = (ctx: ScreenContext, d: number | null, p: Preview): string | null => {
+  if (d !== null) return ctx.word("goal_in", { d: span(d) });
+  return p.whole ? ctx.word("goal_never") : beyond(ctx, p);
+};
+
+interface Moved { name: string; said: (Node | string)[]; limit: Wire["Thing"] | null }
+
+/** The first goal whose time reads differently as edited than as saved. With none, one that an edit leaves past what either preview looked
+ * at: how far they looked differs by itself, so it says only the edit's reach, and no move. */
+function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview): Moved | null {
   const now = ctx.now();
+  let past: Moved | null = null;
   for (const l of after.landings) {
     const was = saved.landings.find((w) => w.card === l.card);
     if (!was) continue;
     const from = was.lands_at === null ? null : was.lands_at - now, to = l.lands_at === null ? null : l.lands_at - now;
-    if (from === to || from !== null && from <= 0 || to !== null && from !== null && span(from) === span(to)) continue;
-    if (to === null && !after.whole) continue;
-    const unseen = from === null && !saved.whole;
-    if (unseen && l.lands_at! > saved.until_at) continue;
-    return { name: l.name, said: reach(ctx, unseen ? undefined : from, to), limit: l.short_of ?? was.short_of };
+    if (from !== null && from <= 0) continue;
+    const before = landsIn(ctx, from, saved), then = landsIn(ctx, to, after);
+    if (before === null || then === null) continue;
+    if (from === null && to === null && !(saved.whole && after.whole)) {
+      if (saved !== after) past ??= { name: l.name, said: [then], limit: l.short_of ?? was.short_of };
+      continue;
+    }
+    if (before === then) continue;
+    const said = from !== null && to !== null ? times(ctx, "goal_in", from, to) : [change(ctx, before, then)];
+    return { name: l.name, said, limit: l.short_of ?? was.short_of };
   }
-  return null;
+  return past;
 }
 
 /** `makers` gets the store that limits the goal, whose button is pressed (SC40). */

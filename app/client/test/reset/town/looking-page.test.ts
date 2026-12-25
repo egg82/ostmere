@@ -59,7 +59,7 @@ assert.equal(all(p, ".book-screen").length, 0, "the town is up again");
 tap(one(p, ".place-page > .looking"), theirs);
 links(one(p, ".place-page > .looking"))[0]!.click();
 await wait(10);
-assert.equal(all(p, ".book-bar .quiet-button").length, 0, "one Back");
+assert.equal(all(p, ".bf-bar .bf-back").length, 0, "one Back");
 await open(p, ".trail-bar .quiet-button");
 assert.equal(all(p, ".place-page > .looking").length, 1);
 
@@ -76,7 +76,7 @@ assert.equal(all(p, ".trail-bar .quiet-button").length, 0);
 
 // an answer that can be changed, named in a page of the Book: the person's page, with it, and Back is the page it was named on
 await open(p, '.book-part[data-part="journal"]');
-while (!all(p, ".book-line .way").some((w) => w.textContent === "Nothing")) await open(p, ".book-bar .quiet-button");
+while (!all(p, ".book-line .way").some((w) => w.textContent === "Nothing")) await open(p, ".bf-bar .bf-turn");
 const from = title(p);
 all(p, ".book-line .way").find((w) => w.textContent === "Nothing")!.click();
 await wait(10);

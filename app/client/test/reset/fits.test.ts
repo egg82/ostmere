@@ -9,6 +9,7 @@ import { page, payload, pressed, set, upNote, wait, type Page } from "./page";
 
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
+assert.ok(/^\.th-next \{ flex: none; max-width: none; white-space: nowrap; \}$/m.test(css("phone").replace(/^ +/gm, "")), "Next and its count stay on one line");
 assert.ok(/^\.tab \{[^}]*flex-wrap: wrap-reverse;[^}]*font-size: min\(var\(--t-body\), 6vw\);/m.test(css("work")));
 assert.ok(/^@media \(max-width: 30rem\) \{\n {2}\.head-tiles > \.head-back \{ flex: 1 0 100%;/m.test(css("head")));
 assert.ok(/^\.mix-page \{[^}]*height: calc\(100dvh - var\(--head-h, 0px\)\);/m.test(css("mixes")));
@@ -36,7 +37,8 @@ await wait(10);
 // a crew's day has its own word, a person's theirs
 one(p, '.tab[data-tab="town"]').click();
 const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find((d) => !d.is_crew)!;
-assert.equal(one(p, `.to-person[data-owner="${crew.owner}"]`).textContent, `${crew.name}: a day's work`);
+assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .person-said`).textContent, crew.name);
+assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .heard-only`).textContent, `${crew.name}: a day's work`);
 assert.equal(one(p, `.to-person[data-owner="${person.owner}"] .heard-only`).textContent, `${person.name}'s day`);
 
 // a store's note is in the one box, once: by the head's tiles while the stores are folded away, at the store's row on the town

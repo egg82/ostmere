@@ -1,5 +1,5 @@
-// A store is one line (SC46): one that nothing moves says full or empty where its rate would be. Beside the editor's rows stands no
-// store that isn't falling or changed, and what could be added is listed once "Add job" is pressed.
+// A full store says so by its numbers (SC46): no time until full, and one that nothing changes is its name and its numbers. Beside the
+// editor's rows stands no store that isn't falling or changed, and what could be added is listed once "Add job" is pressed.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
@@ -13,7 +13,7 @@ Object.assign(full.now!, { rate: 0, limit: full.cap });
 shown.view.days[0]!.doing = "";
 const mix = shown.view.mixes.find((m) => m.mix === shown.view.days[0]!.active)!;
 mix.parts = mix.parts.slice(0, 1);
-const up = async (): ReturnType<typeof page> => {
+const up = async (shown: Wire["Shown"]): ReturnType<typeof page> => {
   const p = await page(["mixes/small"], (server) => {
     server.open = () => Promise.resolve(shown);
     Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined });
@@ -23,11 +23,17 @@ const up = async (): ReturnType<typeof page> => {
   return p;
 };
 
-const p = await up();
-const row = p.root.querySelector(`.low .store-row[data-store="${full.store}"]`)!;
-assert.ok(row.querySelector(".store-rate")!.textContent.startsWith("full"), "the word stands where the rate would");
-assert.ok(row.querySelector(".rate-words")!.classList.contains("full"), "with its mark");
-assert.equal(row.querySelector(".store-lasts")!.textContent, "", "and is said once");
+const row = (p: Awaited<ReturnType<typeof page>>) => p.root.querySelector(`.low .store-row[data-store="${full.store}"]`)!;
+// the time it was to be full by has not been asked for again yet
+assert.ok(full.fills_at !== null && full.sources.length > 0);
+let p = await up(shown);
+assert.equal(row(p).querySelector(".store-lasts")!.textContent, "", "a full store says no time until it is full");
+
+const still = structuredClone(shown);
+Object.assign(still.view.stores.find((s) => s.store === full.store)!, { sources: [], fills_at: null });
+p = await up(still);
+assert.equal(row(p).querySelector("button"), null);
+assert.equal(row(p).textContent, `${full.name}${full.cap! / 3600000} / ${full.cap! / 3600000}`);
 // the full store moves in nobody's hands now: no line of its own past the rows, and nothing behind "Stores (n)"
 assert.ok(!p.root.querySelectorAll(".mt.plain").some((r) => r.textContent.startsWith(full.name)));
 assert.equal(p.root.querySelector(".mt-stores")!.hidden, true);

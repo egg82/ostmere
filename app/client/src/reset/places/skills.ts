@@ -62,6 +62,6 @@ class SkillRow {
     setText(this.brings, skill.brings ?? "");
     const names = top ? [] : skill.raised_by.map((id) => view.cards.find((c) => c.card === id)!.name);
     this.cards.hidden = names.length === 0;
-    setText(this.cards, names.length === 0 ? "" : ctx.word("skill_cards", { cards: listed(names) }));
+    setText(this.cards, names.length === 0 ? "" : ctx.word("skill_from", { cards: listed(names) }));
   }
 }

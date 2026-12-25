@@ -364,6 +364,11 @@ export interface components {
              * @description The chronicle's pages of the days the person spoke, oldest first.
              */
             day_ids: components["schemas"]["Id"][];
+            /**
+             * Day Number
+             * @description The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.
+             */
+            day_number: number | null;
         };
         /**
          * BookPart
@@ -502,6 +507,11 @@ export interface components {
              *     of its end time.
              */
             nobody_on: boolean;
+            /**
+             * No Room
+             * @description What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store.
+             */
+            no_room: boolean;
             /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
             one_tap: components["schemas"]["CardTap"] | null;
             /**
@@ -2155,6 +2165,11 @@ export interface components {
              * @description Everything that changes the rate, adding up to it.
              */
             sources: components["schemas"]["Source"][];
+            /**
+             * Wants
+             * @description Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.
+             */
+            wants: components["schemas"]["Source"][];
             /**
              * Made By
              * @description The cards on screen that make it.

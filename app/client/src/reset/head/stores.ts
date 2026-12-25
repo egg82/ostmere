@@ -1,33 +1,35 @@
-// The stores (SC46): the town's and each outpost's under their own names, and on a tap of a rate, everything that changes it.
-import { el, keyed, rekey, setText } from "../../ui/dom";
-import { heldAt, listed, itemsHeld } from "../shell/amounts";
+// The stores (SC46): the town's and each outpost's under their own names, the ones that something changes as rows in the order they were taken
+// in, and the still ones under them.
+import { el, place, rekey, setText } from "../../ui/dom";
+import { phone } from "../frame/scroll";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Folded } from "./head";
-import { lasts, pressing, rateWriter, type Store } from "./rates";
+import { lasts, pressing, type Store } from "./rates";
+import { keyOf, kept, orderOf, placeOf, savedBy, type Order } from "./storeorder";
+import { StoreRow } from "./storerow";
 
-/** An outpost has stores of the town's names. */
-const keyOf = (s: Store): string => `${s.at_place?.id ?? ""}/${s.store}`;
+/** More still stores than this in one place fold into one line on a phone. */
+const MOST_STILL = 12;
+/** This many stores, and a wide page's picture gives them room. */
+const MANY = 11;
 
 export function storesCard(ctx: ScreenContext): Folded {
-  const panel = el("div", "stores-panel");
-  let groups = new Map<string, StoreGroup>();
+  const stores = new Stores(ctx);
+  const panel = stores.node;
   return {
     panel,
     draw(view) {
-      const stores = storesShown(view);
-      if (panel.hidden) for (const g of groups.values()) g.left();
-      const places = new Map(stores.map((s) => [s.at_place?.id ?? "", s.at_place?.name ?? view.town]));
-      const next = keyed(panel, Array.from(places), ([id]) => id, groups, () => new StoreGroup(ctx));
-      groups = next;
-      for (const [id, name] of places) groups.get(id)!.draw(name, places.size > 1, stores.filter((s) => (s.at_place?.id ?? "") === id));
-      if (stores.length === 0) return null;
+      const all = storesShown(view);
+      if (panel.hidden) stores.left();
+      stores.draw(view, all);
+      if (all.length === 0) return null;
       const name = el("span", "tile-name", ctx.word("heading/stores"));
-      if (stores.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
+      if (all.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
       return [name, under(ctx, view)];
     },
-    opened: (view) => { ctx.fresh.openAll(view.stores.map((s) => [s.store, s.new])); },
-    bring: (id) => { panel.querySelector(`[data-store="${id}"]`)?.scrollIntoView({ block: "center" }); },
+    opened: (view) => { ctx.fresh.openAll(stores.inSight(view.stores).map((s) => [s.store, s.new])); },
+    bring: (id) => { stores.bring(id); },
   };
 }
 
@@ -40,96 +42,109 @@ function under(ctx: ScreenContext, view: View): HTMLElement {
   return node;
 }
 
-export class StoreGroup {
-  readonly node = el("section", "store-group");
-  private readonly title = el("h2", "group-title");
-  private readonly list = el("ul", "store-list");
-  private rows = new Map<string, StoreRow>();
-  /** Marked New for as long as the player has them in front of them, so nothing moves while they read. */
-  private readonly news = new Set<string>();
+/** Every place's stores that it is handed, each under its name where there is more than one place. */
+export class Stores {
+  readonly node = el("div", "stores-panel");
+  private groups = new Map<string, StoreGroup>();
 
-  constructor(private readonly ctx: ScreenContext) {
-    this.node.append(this.title, this.list);
+  /** `two`: the rows stand in two lists, dealt across. */
+  constructor(private readonly ctx: ScreenContext, private readonly two = false) {}
+
+  left(): void { for (const g of this.groups.values()) g.left(); }
+
+  draw(view: View, stores: Store[]): void {
+    const places = new Map(stores.map((s) => [placeOf(s), s.at_place?.name ?? view.town]));
+    const ids = Array.from(places.keys());
+    this.groups = rekey(ids, (id) => id, this.groups, () => new StoreGroup(this.ctx, this.two));
+    place(this.node, ids.map((id) => this.groups.get(id)!.node));
+    this.node.classList.toggle("many", stores.length >= MANY);
+    for (const [id, name] of places) this.groups.get(id)!.draw(view, name, places.size > 1, stores.filter((s) => placeOf(s) === id));
   }
 
-  left(): void { this.news.clear(); }
+  /** Of these, the ones that are not inside a shut fold. */
+  inSight(stores: Store[]): Store[] {
+    const folded = new Set(Array.from(this.node.querySelectorAll<HTMLElement>(".store-still")).filter((l) => l.hidden)
+      .flatMap((l) => Array.from(l.querySelectorAll<HTMLElement>(".store-row"), (row) => row.dataset["store"])));
+    return stores.filter((s) => !folded.has(s.store));
+  }
 
-  draw(name: string, named: boolean, stores: Store[]): void {
-    setText(this.title, name);
-    this.title.hidden = !named;
-    this.rows = keyed(this.list, stores, keyOf, this.rows, () => new StoreRow(this.ctx));
-    for (const s of stores) {
-      if (this.ctx.fresh.marked(s.store, s.new)) this.news.add(s.store);
-      this.rows.get(keyOf(s))!.draw(s, this.news.has(s.store));
-    }
+  /** Brings this store on screen, and answers whether it is listed here. */
+  bring(id: string): boolean {
+    return bringRow(this.node, id);
   }
 }
 
-class StoreRow {
-  readonly node = el("li", "store-row");
-  private readonly name = el("span", "store-name");
-  private readonly how = el("span", "store-lasts");
-  private readonly have = el("span", "store-have");
-  private readonly rate = el("button", "store-rate");
-  private readonly written = el("span", "rate-words");
-  private readonly asks = el("span", "heard-only");
-  private readonly why = el("ul", "rate-list");
-  private sources = new Map<string, { node: HTMLElement }>();
-  private open = false;
+/** Brings the store's row under `root` on screen, out of its fold where it is in one, and answers whether there is one. */
+export function bringRow(root: ParentNode, id: string): boolean {
+  const row = root.querySelector<HTMLElement>(`.store-row[data-store="${id}"]`);
+  if (row?.closest<HTMLElement>(".store-still")?.hidden) row.closest(".store-group")!.querySelector<HTMLButtonElement>(".store-more")!.click();
+  row?.scrollIntoView({ block: "nearest" });
+  return row !== null;
+}
 
-  constructor(private readonly ctx: ScreenContext) {
-    this.rate.type = "button";
-    this.rate.append(this.written, this.asks);
-    // the whole row takes the tap; the rate is what the keyboard presses, and its click comes up to here
-    this.node.addEventListener("click", (e) => {
-      if (this.rate.hidden || this.why.contains(e.target as Node)) return;
-      this.open = !this.open;
-      this.fold();
+class StoreGroup {
+  readonly node = el("section", "store-group");
+  private readonly title = el("h2", "group-title");
+  private readonly two = el("div", "store-two");
+  private readonly lists: HTMLElement[];
+  private readonly still = el("ul", "store-still");
+  private readonly more = el("button", "store-more");
+  private rows = new Map<string, StoreRow>();
+  private stills = new Map<string, StoreRow>();
+  /** Taken when the page opens or is come back to, and when the player saves a mix or a rule; never by itself. */
+  private order: Order | null = null;
+  private saved = "";
+  private unfolded = false;
+  /** Marked New for as long as the player has them in front of them, so nothing moves while they read. */
+  private readonly news = new Set<string>();
+  private last: [View, string, boolean, Store[]] | null = null;
+
+  constructor(private readonly ctx: ScreenContext, two: boolean) {
+    this.lists = Array.from({ length: two ? 2 : 1 }, () => el("ul", "store-list"));
+    this.two.append(...this.lists);
+    this.more.type = "button";
+    this.more.addEventListener("click", () => {
+      this.unfolded = !this.unfolded;
+      this.draw(...this.last!);
+      if (this.unfolded) ctx.fresh.openAll(this.last![3].map((s) => [s.store, s.new]));
     });
-    this.node.append(this.name, " ", this.have, " ", this.how, " ", this.rate, this.why);
-    this.fold();
+    this.node.append(this.title, this.two, this.more, this.still);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") this.order = null; });
   }
 
-  private fold(): void {
-    this.rate.setAttribute("aria-expanded", String(this.open));
-    this.why.hidden = !this.open;
+  left(): void {
+    this.news.clear();
+    this.order = null;
+    this.unfolded = false;
   }
 
-  draw(store: Store, isNew: boolean): void {
-    this.node.dataset["store"] = store.store;
-    const { ctx } = this, how = lasts(ctx, store), write = rateWriter(store);
-    this.name.replaceChildren(store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : []));
-    const out = store.went_out.length > 0;
-    // nothing moving a store that is full or out: that word stands where the rate would
-    const stands = !out && store.now?.rate === 0 && (how?.shape === "full" || how?.shape === "empty") ? how : null;
-    this.how.className = `store-lasts ${how?.shape ?? ""}`;
-    const words = out ? ctx.word("wood_out", { list: listed(store.went_out) }) : stands ? undefined : how?.text;
-    this.how.replaceChildren(...(words ? [el("span", "lasts-words", words)] : store.now ? [] : [ctx.word("not_counted")]));
-    this.have.hidden = store.now === null;
-    this.rate.hidden = store.now === null;
-    if (this.rate.hidden) { this.open = false; this.fold(); }
-    if (store.now === null) return;
-    const n = itemsHeld(heldAt(store.now, ctx.now()));
-    setText(this.have, store.cap === null ? n : ctx.word("amount", { n, cap: itemsHeld(store.cap) }));
-    this.written.className = `rate-words ${stands?.shape ?? ""}`;
-    if (stands) this.written.replaceChildren(el("span", "lasts-words", stands.text));
-    else setText(this.written, store.now.rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: write(store.now.rate) }));
-    setText(this.asks, `. ${ctx.word("heading/rate_of", { store: store.name })}`);
-    this.drawWhy(store, write);
-  }
-
-  private drawWhy(store: Store, write: (rate: number) => string): void {
-    const raid = store.wolves === null ? [] : [el("li", "rate-raid", store.wolves)];
-    if (store.sources.length === 0) {
-      this.sources.clear();
-      this.why.replaceChildren(el("li", "", this.ctx.word("rate_none")), ...raid);
-      return;
+  draw(view: View, name: string, named: boolean, stores: Store[]): void {
+    this.last = [view, name, named, stores];
+    const { ctx } = this, now = ctx.now(), saved = savedBy(view);
+    this.order = this.order && saved === this.saved ? kept(this.order, view, stores, now) : orderOf(view, stores, now);
+    this.saved = saved;
+    setText(this.title, name);
+    this.title.hidden = !named;
+    for (const s of stores) if (ctx.fresh.marked(s.store, s.new)) this.news.add(s.store);
+    const by = new Map(stores.map((s) => [keyOf(s), s]));
+    const { rows, still } = this.order;
+    this.rows = rekey(rows, (k) => k, this.rows, () => new StoreRow(ctx, true));
+    this.stills = rekey(still, (k) => k, this.stills, () => new StoreRow(ctx, false));
+    for (const [list, own] of [[this.rows, rows], [this.stills, still]] as const) {
+      for (const k of own) list.get(k)!.draw(view, by.get(k)!, this.news.has(by.get(k)!.store));
     }
-    this.sources = rekey(store.sources, (s) => s.source ?? "", this.sources, () => ({ node: el("li", "rate-source") }));
-    this.why.replaceChildren(...store.sources.map((s) => {
-      const { node } = this.sources.get(s.source ?? "")!;
-      node.replaceChildren(el("span", "", s.name), " ", el("span", "source-rate", write(s.rate)));
-      return node;
-    }), ...raid);
+    this.lists.forEach((list, at) => { place(list, rows.filter((_, i) => i % this.lists.length === at).map((k) => this.rows.get(k)!.node)); });
+    place(this.still, still.map((k) => this.stills.get(k)!.node));
+    this.fold(still.map((k) => by.get(k)!));
+  }
+
+  private fold(still: Store[]): void {
+    const folds = phone() && still.length > MOST_STILL;
+    this.more.hidden = !folds;
+    this.still.hidden = still.length === 0 || (folds && !this.unfolded);
+    this.more.setAttribute("aria-expanded", String(this.unfolded));
+    const marked = still.some((s) => this.news.has(s.store));
+    const says = this.ctx.word("stores_more", { n: String(still.length) });
+    if (this.more.textContent !== says + (marked ? ` ${this.ctx.word("new_entry")}` : "")) this.more.replaceChildren(says, ...(marked ? [" ", el("span", "news", this.ctx.word("new_entry"))] : []));
   }
 }
