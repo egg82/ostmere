@@ -130,5 +130,6 @@ def _acts(sheet: Sheet, words: dict[str, set[str | None]], rates: set[str]) -> I
             if (key == "on" or key in acts) and acts.get(key) not in words[key] | OPEN.get(key, set()):
                 yield f"{name}: {key} {acts.get(key)} isn't in the vocabulary"
         yield from (f"{name}: takes over {r}, which isn't an earlier rate" for r in record.get("takes_over", list[str]()) if r not in rates)
+        yield from (f"{name}: no rate called {r} for its load" for r in record.get("load", dict[str, str]()).values() if r not in rates)
         if record.get("amount") is None:
             yield f"{name}: no amount"
