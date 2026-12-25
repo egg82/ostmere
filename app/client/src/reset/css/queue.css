@@ -25,7 +25,7 @@
 .tq-side { flex: 0 0 auto; min-width: 56px; min-height: 50px; padding: 0 .5rem; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: var(--t-meta); cursor: pointer; }
 .tq-places { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: .2rem 1rem .6rem 2.6rem; }
 .tq-places[hidden] { display: none; }
-.tq-lacks { flex: 1 0 100%; display: flex; flex-wrap: wrap; padding: 0 1rem 0 2.6rem; }
+.tq-lacks { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; padding: 0 1rem 0 2.6rem; }
 .tq-lacks[hidden] { display: none; }
 .tq-lack { min-height: 44px; padding: 0; margin-right: .7em; border: 0; background: none; font: inherit; font-size: var(--t-meta); cursor: pointer; }
 .tq-lack .card-need { margin-right: 0; }
