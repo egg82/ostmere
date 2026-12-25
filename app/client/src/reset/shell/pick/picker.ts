@@ -1,6 +1,6 @@
 // A choice of one from a list that the page draws itself, since a browser draws a native select's open list its own way. A button
 // shows what is picked, under its label; the list takes the keys a select takes, and stays up while the view is drawn again.
-import { el, keyed, setText, tapFeedback } from "../../ui/dom";
+import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import { popup } from "./popup";
 
 export interface Choice { id: string; text: string }

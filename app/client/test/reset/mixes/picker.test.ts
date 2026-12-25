@@ -1,4 +1,4 @@
-// The page's own picker (shell/picker.ts), on the list of mixes: what it says it is, the keys a select takes, where the focus goes,
+// The page's own picker (shell/pick/picker.ts), on the list of mixes: what it says it is, the keys a select takes, where the focus goes,
 // what shuts it, and that it stays up where it was while the view is drawn again.
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";

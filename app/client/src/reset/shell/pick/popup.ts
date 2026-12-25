@@ -1,6 +1,6 @@
 // What the page opens over itself from a button of its own (a rule's menu, a picker's list). One handle opens it; Escape, Back,
 // the handle and a tap or a focus elsewhere shut it; it goes with its handle as the page scrolls.
-import { Layer } from "../../ui/back";
+import { Layer } from "../../../ui/back";
 
 export interface Popup { readonly open: boolean; show(): void; shut(): void; follow(): void }
 
