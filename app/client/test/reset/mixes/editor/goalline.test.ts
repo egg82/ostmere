@@ -90,6 +90,8 @@ const sooner = (await said(cut(50 * HOUR), cut(50 * HOUR, 2 * HOUR)))!;
 assert.ok(/over 2 days .+ after in 2 hours$/.test(sooner));
 assert.ok(!/never/.test(sooner));
 assert.ok(/over 6 days .+ after in 12 days$/.test((await said(cut(6 * DAY + HOUR), { in: 12 * DAY, whole: true }))!));
-assert.ok(/over 6 days .+ after over 4 days$/.test((await said(cut(6 * DAY + HOUR), cut(4 * DAY + HOUR)))!));
-assert.equal(await said(cut(6 * DAY + HOUR), cut(6 * DAY + 2 * HOUR)), null, "the same words: nothing moved");
+for (const reach of [4, 6]) {
+  const past = (await said(cut(6 * DAY + HOUR), cut(reach * DAY + HOUR)))!;
+  assert.ok(past.endsWith(`over ${reach} days`) && !/after/.test(past), `past both: it stays, and says no move (${past})`);
+}
 assert.equal(await said(cut(0), cut(50 * HOUR, 2 * HOUR)), null, "the saved one reached nothing");

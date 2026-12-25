@@ -24,20 +24,29 @@ const landsIn = (ctx: ScreenContext, d: number | null, p: Preview): string | nul
   return p.whole ? ctx.word("goal_never") : beyond(ctx, p);
 };
 
-/** The first goal whose time reads differently as edited than as saved. */
-function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview): { name: string; said: (Node | string)[]; limit: Wire["Thing"] | null } | null {
+interface Moved { name: string; said: (Node | string)[]; limit: Wire["Thing"] | null }
+
+/** The first goal whose time reads differently as edited than as saved. With none, one that an edit leaves past what either preview looked
+ * at: how far they looked differs by itself, so it says only the edit's reach, and no move. */
+function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview): Moved | null {
   const now = ctx.now();
+  let past: Moved | null = null;
   for (const l of after.landings) {
     const was = saved.landings.find((w) => w.card === l.card);
     if (!was) continue;
     const from = was.lands_at === null ? null : was.lands_at - now, to = l.lands_at === null ? null : l.lands_at - now;
     if (from !== null && from <= 0) continue;
     const before = landsIn(ctx, from, saved), then = landsIn(ctx, to, after);
-    if (before === null || then === null || before === then) continue;
+    if (before === null || then === null) continue;
+    if (from === null && to === null && !(saved.whole && after.whole)) {
+      if (saved !== after) past ??= { name: l.name, said: [then], limit: l.short_of ?? was.short_of };
+      continue;
+    }
+    if (before === then) continue;
     const said = from !== null && to !== null ? times(ctx, "goal_in", from, to) : [change(ctx, before, then)];
     return { name: l.name, said, limit: l.short_of ?? was.short_of };
   }
-  return null;
+  return past;
 }
 
 /** `makers` gets the store that limits the goal, whose button is pressed (SC40). */
