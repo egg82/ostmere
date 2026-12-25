@@ -1,0 +1,47 @@
+// The rows of an open card, one for each store that the job takes or gives: now and after, and how the store goes (SC23).
+import { el, only } from "../../ui/dom";
+import { given, storeOf, taken } from "../head/moves";
+import { lasts } from "../head/rates";
+import { storeLine } from "../mixes/editor/does";
+import { fill } from "../places/townsrow";
+import type { ScreenContext, View } from "../shell/screen";
+import { ledTo, named } from "../talk/leads";
+import { shortBy, type Card } from "./facts";
+import { madeBy } from "./tile";
+
+/** `says`: now and after. `goes`: the store whose rate and end stand under it. `there`: the part of what it asks that there is, where that is short. */
+interface Move { key: string; id: string; name: string; says: (Node | string)[]; goes: View["stores"][number] | undefined; there: number | null }
+
+/** A store that it both takes and gives has two rows, and says once how it goes. One that is full says that alone. */
+export function movesOf(ctx: ScreenContext, view: View, card: Card): Move[] {
+  const takes = card.price.map((p, at): Move => ({
+    key: `${at}/${p.store}`, id: p.store, name: p.name, says: [taken(ctx, view, p)], goes: storeOf(view, p.store), there: shortBy(p) > 0 ? 1 - shortBy(p) / p.need_units : null }));
+  const gives = madeBy(view, card).map((s): Move => ({
+    key: `to/${s.store}`, id: s.store, name: s.name, says: lasts(ctx, s)?.shape === "full" ? [] : given(ctx, view, card, s) ?? [], goes: takes.some((t) => t.id === s.store) ? undefined : s, there: null }));
+  return [...takes, ...gives];
+}
+
+/** The store's name is to tap, so it is kept; what there is of it moves. */
+export function moveRow(ctx: ScreenContext, view: View, m: Move, row: HTMLElement): void {
+  if (row.childElementCount === 0) row.append(el("span", "price-name"));
+  const name = row.firstElementChild as HTMLElement, n = el("span", "price-n"), out = [name, n];
+  row.className = m.there === null ? "price-row" : "price-row short";
+  fill(name, [m.name, ledTo(view, [{ to: "store", id: m.id, words: m.name }])], () => [named(ctx, view, "store", m.id, m.name)]);
+  n.append(...m.says);
+  if (m.there !== null) {
+    const bar = el("span", "pile");
+    bar.style.setProperty("--full", String(m.there));
+    out.push(bar);
+  }
+  if (m.goes?.now) {
+    const { under = [], right } = storeLine(ctx, { view, owner: "player", was: "view", after: null }, m.goes, null, false);
+    const goes = el("span", "price-goes");
+    for (const said of [under, right].filter((s) => s.length > 0)) {
+      const part = el("span");
+      part.append(...said);
+      goes.append(part);
+    }
+    if (goes.childElementCount > 0) out.push(goes);
+  }
+  only(row, out);
+}

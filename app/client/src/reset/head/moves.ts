@@ -9,11 +9,20 @@ import { type Card, handsOn, shortBy } from "../work/facts";
 type Store = View["stores"][number];
 const GAP = "\u0001";
 
-const storeOf = (view: View, id: string): Store | undefined => view.stores.find((s) => s.store === id);
+export const storeOf = (view: View, id: string): Store | undefined => view.stores.find((s) => s.store === id);
+
+/** All of it lies by the job, so the store gives nothing more: a tick, which is heard as "5 / 5". */
+function laidBy(ctx: ScreenContext, p: Wire["Price"]): HTMLElement {
+  const n = itemsNeeded(p.need_units), node = el("b", "need-have"), tick = el("span", "", "\u2713");
+  tick.setAttribute("aria-hidden", "true");
+  node.append(tick, el("span", "heard-only", ctx.word("amount", { n, cap: n })));
+  return node;
+}
 
 /** "11 → 8". What there is of what is asked, "5 / 12", where that is short, or where the store itself doesn't change as it is read. */
 export function taken(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLElement {
   if (p.have_units === null) return el("b", "need-have", itemsNeeded(p.need_units));
+  if (p.need_units > 0 && p.laid_units >= p.need_units) return laidBy(ctx, p);
   const now = storeOf(view, p.store)?.now, there = now ? heldAt(now, ctx.now()) : p.have_units - p.laid_units;
   const was = itemsHeld(there), then = itemsHeld(Math.max(0, there - (p.need_units - p.laid_units)));
   if (shortBy(p) > 0 || was === then) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(Math.min(p.have_units, p.need_units)), cap: itemsNeeded(p.need_units) }));

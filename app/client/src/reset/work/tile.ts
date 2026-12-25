@@ -90,10 +90,15 @@ function haveOf(ctx: ScreenContext, have: string): (Node | string)[] {
   return [pre, el("b", "need-have", have), post];
 }
 
+/** The stores it makes, of those the player has, with those whose overflow wastes its work. */
+export function madeBy(view: View, card: Card): View["stores"] {
+  const wasting = fullOf(view, card.card);
+  return view.stores.filter((s) => card.gives.includes(s.store) || wasting.some((f) => f.store === s.store));
+}
+
 /** The stores it makes, of those the player has, now and after where it is sure how much comes; each that is full says so, as does one whose overflow wastes its work. */
 export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement[] {
-  const wasting = new Set(fullOf(view, card.card).map((f) => f.store));
-  const made = view.stores.filter((s) => card.gives.includes(s.store) || wasting.has(s.store));
+  const wasting = new Set(fullOf(view, card.card).map((f) => f.store)), made = madeBy(view, card);
   const waits = card.no_room && !worked(view, card);
   return made.flatMap((s, i) => {
     const full = wasting.has(s.store) || lasts(ctx, s)?.shape === "full", moved = full ? null : given(ctx, view, card, s);

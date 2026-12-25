@@ -1,14 +1,11 @@
 // An open card's stages in order, with what each takes, what is in the pile and what the next waits for (SC25, EN35, EN37), and the
-// price, now and after the next tap (SC26). A card with one stage or none has the price alone.
+// price (SC26). A card with one stage or none has the price alone.
 import { el, keyed, only, rekey, setText } from "../../ui/dom";
-import { itemsHeld, itemsNeeded } from "../shell/amounts";
-import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { fill } from "../places/townsrow";
-import { ledTo, named } from "../talk/leads";
-import { needed, priceText, shortBy, workText, type Card } from "./facts";
+import { needed, priceText, workText, type Card } from "./facts";
 import type { Change } from "./looked";
 import { markOf } from "./mark";
+import { moveRow, movesOf } from "./moved";
 import type { Part } from "./parts";
 
 export function stagesPart(ctx: ScreenContext): Part {
@@ -46,33 +43,23 @@ function stageRow(ctx: ScreenContext): StageRow {
   };
 }
 
-/** The price, now and after the next tap. `draw` gives what of it there is to show. */
+/** What it takes and what it gives, a row for each store, and the price after the next tap. `draw` gives what of it there is to show. */
 function priceBlock(ctx: ScreenContext): { draw(view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] } {
   const title = el("p", "price-title"), rows = el("ul", "price"), work = el("li", "price-row work");
-  let priced = new Map<string, { node: HTMLElement }>();
+  let moved = new Map<string, { node: HTMLElement }>();
   return {
     draw: (view, card, changes) => {
-      if (card.price.length === 0 && card.work === 0 && card.price_if_tapped === null) return [];
+      const lines = movesOf(ctx, view, card);
+      if (lines.length === 0 && card.work === 0 && card.price_if_tapped === null) return [];
       const marks = markOf(ctx, changes, "price");
       title.replaceChildren(...marks);
-      const lines = card.price.map((p, at) => ({ p, key: `${at}/${p.store}` }));
-      priced = rekey(lines, (l) => l.key, priced, () => ({ node: el("li") }));
-      for (const l of lines) priceRow(ctx, view, l.p, priced.get(l.key)!.node);
+      moved = rekey(lines, (l) => l.key, moved, () => ({ node: el("li") }));
+      for (const l of lines) moveRow(ctx, view, l, moved.get(l.key)!.node);
       setText(work, workText(ctx, card.work));
-      only(rows, [...Array.from(priced.values(), (r) => r.node), ...(card.work > 0 ? [work] : [])]);
+      only(rows, [...Array.from(moved.values(), (r) => r.node), ...(card.work > 0 ? [work] : [])]);
       const then = card.price_if_tapped;
       const both = then === null ? [] : [el("p", "price-both", ctx.word("price_now", { n: priceText(needed(card)) })), el("p", "price-both then", ctx.word("price_after", { n: priceText(then) }))];
       return [...(marks.length > 0 ? [title] : []), rows, ...both];
     },
   };
-}
-
-/** The store's name is to tap, so it is kept; what there is of it moves. */
-function priceRow(ctx: ScreenContext, view: View, p: Card["price"][number], row: HTMLElement): void {
-  if (row.childElementCount === 0) row.append(el("span", "price-name"), el("span", "price-n"), el("span", "pile"));
-  const [name, n, bar] = Array.from(row.children) as HTMLElement[];
-  row.className = shortBy(p) > 0 ? "price-row short" : "price-row";
-  fill(name!, [p.name, ledTo(view, [{ to: "store", id: p.store, words: p.name }])], () => [named(ctx, view, "store", p.store, p.name)]);
-  setText(n!, p.have_units === null ? itemsNeeded(p.need_units) : ctx.word("amount", { n: itemsHeld(p.have_units), cap: itemsNeeded(p.need_units) }));
-  bar!.style.setProperty("--full", String(Math.min(1, 1 - shortBy(p) / p.need_units)));
 }
