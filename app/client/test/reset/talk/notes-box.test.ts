@@ -50,7 +50,7 @@ const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(s
 // two due at once: one is up, the other when the first is dismissed; said to a screen reader once, when it comes
 let p = await open([note("a", "card", card), note("b", "part", "mix")]);
 set(p, CARD);
-set(p, ".to-day", 10, 300);
+set(p, ".th", 10, 300);
 await pressed();
 assert.equal(upNote(), "a");
 assert.equal(fakeDocument.body.querySelectorAll(".note").length, 1);
@@ -63,7 +63,7 @@ assert.equal(said.textContent, "", "said again");
 noteBox().querySelector(".cross")!.click();
 await wait(30);
 assert.equal(upNote(), "b");
-assert.deepEqual(ringed(), [one(p, ".to-day")]);
+assert.deepEqual(ringed(), [one(p, ".th")]);
 assert.equal(said.textContent, "About b.");
 
 // the thing gone: the box and the ring go with it, and nothing is told as dismissed
@@ -124,12 +124,12 @@ assert.ok(/^\.rail \.skill-row\.noted \{ outline-offset: 2px; \}/m.test(readFile
 
 // a phone's hands row and pinned strip lie over what scrolls under them: a thing wholly under one isn't in sight, and doesn't hold
 // back the next note. The row's own thing is in sight where it is.
-for (const bar of [".hands-row", ".strip"]) {
+for (const bar of [".th-foot", ".strip"]) {
   p = await open([note("a", "card", card), note("b", "part", "mix")], { top_line: { line: "x1", voice: "telling", person: null, name: null, face: null, text: "A line.", links: [], struck: false, tap: null }, opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
-  Object.assign(globalThis, { getComputedStyle: (n: FakeEl) => ({ bottom: "0px", position: n.matches(".strip") ? "sticky" : n.matches(".hands-row") ? "fixed" : "static" }) });
+  Object.assign(globalThis, { getComputedStyle: (n: FakeEl) => ({ bottom: "0px", position: n.matches(".strip") ? "sticky" : n.matches(".th-foot") ? "fixed" : "static" }) });
   set(p, ".strip", 0, 0, 360, 80);
-  set(p, ".hands-row", 0, 640, 360, 48);
-  set(p, ".to-day", 0, 640, 240, 48);
+  set(p, ".th-foot", 0, 640, 360, 48);
+  set(p, ".th", 0, 640, 240, 48);
   set(p, CARD, 0, bar === ".strip" ? 20 : 645, 360, 40);
   await pressed();
   assert.equal(upNote(), "b", `a note stands by a card under ${bar}`);

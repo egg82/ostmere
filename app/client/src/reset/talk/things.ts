@@ -25,7 +25,7 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
   store: (id) => `.store-row[data-store="${id}"], .head-tiles`,   // the tiles stand for the stores while those are folded away
   skill: (id) => `.skill-row[data-skill="${id}"]`,
   question: (id) => `[data-question="${id}"]`,
-  part: (id) => ({ mix: ".to-day", rules: '.tab[data-tab="rules"]', coming: ".coming-line", rule_mark: ".rule-row.open .rule-two" })[id] ?? `[data-part="${id}"]`,
+  part: (id) => ({ mix: ".th", rules: '.tab[data-tab="rules"]', coming: ".coming-line", rule_mark: ".rule-row.open .rule-two" })[id] ?? `[data-part="${id}"]`,
 };
 
 /** The note's thing, where it is in sight. A note about nothing that is on a page stands on the home screen. */

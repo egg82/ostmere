@@ -70,7 +70,7 @@ assert.equal(all(p, ".trail-bar").length, 0);
 // from the mixes day over the work page: the day again
 one(p, '.tab[data-tab="work"]').click();
 scroll(80);
-one(p, ".mix-entry button").click();
+one(p, ".th-edit").click();
 await wait(10);
 assert.equal(all(p, ".work-page").length, 0);
 scroll(130);
