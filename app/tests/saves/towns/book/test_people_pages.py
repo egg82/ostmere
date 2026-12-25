@@ -4,14 +4,18 @@ from dataclasses import replace
 from typing import Any
 
 import pytest
-from sqlalchemy import update
+from sqlalchemy import select, update
 
+from ashfall_app.db import towns as rows
 from ashfall_app.db.tables import towns
 from ashfall_app.design.conditions import ALWAYS, Condition
 from ashfall_app.design.ids import PersonId, StateId
 from ashfall_app.design.records import Answer, Line, Screen
 from ashfall_app.engine.core.ids import AnswerId, LineKey
 from ashfall_app.game.save import Save, decode, encode
+from ashfall_app.game.show.people import said_page
+from ashfall_app.game.told import DaySpoken, Voice
+from ashfall_app.saves.towns import record
 from tests.saves.towns.conftest import ASK, NO, SHOWN, YES, Town
 from tests.saves.towns.test_kept_lines import AFTER, SPOKEN, begun, cleared, later
 from tests.story.small import flag, line, sets, state
@@ -190,3 +194,20 @@ def test_a_save_from_before_the_pages_opens_with_no_days_listed(town: Town, fiel
     old = decode(json.dumps(doc))
     assert (old.page.spoke if field == "spoke" else old.page.looked.known) == {}
     assert old.page.days == town.save().page.days
+
+
+def test_each_days_lines_say_by_id_who_said_them_and_the_persons_days_are_those_with_theirs(town: Town) -> None:
+    heard(town)
+    later(town)
+    save = town.save()
+    quiet = save.calendar.days + 1
+    keep(town, replace(save, page=replace(save.page, days=(*save.page.days, quiet))))
+    with town.engine.begin() as conn:
+        rows.keep(conn, conn.execute(select(towns.c.account_id)).scalar_one(), [(quiet, record.write(DaySpoken(
+            LineKey("quiet"), "quiet", Voice.TELLING, None, None, None, False, None, (), None)))])
+    listed = [said_page(day) for day in town.save().page.days]
+    who = {day: {x["person"] for x in town.post("/day", {"page_id": day}).json()["said"]} for day in listed}
+    [page] = pages(town)
+    assert len(listed) == 3 and page["day_ids"] == [day for day in listed if WHO in who[day]] == listed[:2]
+    met_now = town.open(arriving=False)["view"]["book"]["person_ids"]
+    assert set().union(*who.values()) - {None} <= set(met_now)
