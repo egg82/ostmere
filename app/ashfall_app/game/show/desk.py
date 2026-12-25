@@ -168,11 +168,14 @@ class Desk:
 
     @cached_property
     def town_picture(self) -> Picture | None:
-        """The town as it was before any scene nobody has read, in the light of the clock, or of the opening's own story. The roster
-        isn't asked who is in it (ruling 521)."""
+        """The roster isn't asked who is in it (ruling 521)."""
+        return self.picture_of(TOWN)
+
+    def picture_of(self, place: PlaceId) -> Picture | None:
+        """A place's page, as it was before any scene nobody has read, in the light of the clock, or of the opening's own story."""
         light = town_light(self.catalogue, self.facts, self.save.calendar, self.save.economy.time)
         told = replace(self.save.story, unshown=in_order(self.real.page, self.save.story.unshown))
-        return picture(self.catalogue, self.facts, TOWN, light, now_of(self.catalogue, told, self.at))
+        return picture(self.catalogue, self.facts, place, light, now_of(self.catalogue, told, self.at))
 
     @cached_property
     def met(self) -> frozenset[PersonId]:

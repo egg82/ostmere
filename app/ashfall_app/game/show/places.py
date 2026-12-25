@@ -1,18 +1,25 @@
 """Places with a page of their own, and what is new to the player (SC3, SC32)."""
+from dataclasses import replace
 
 from ...design.evaluate import first
 from ...design.ids import PlaceId
 from ...design.opening.opens import PagePart
 from ...design.sides import words
-from ..drawn import PlaceView
+from ..drawn import Picture, PlaceView
 from ..told import OpenView
 from ..work import ScreenKind, ScreenView
-from .desk import Desk
+from .desk import TOWN, Desk
 
 
 def places(d: Desk) -> tuple[PlaceView, ...]:
     looked = d.real.page.looked.places
-    return tuple(PlaceView(p, p not in looked, None, None, (), None, ()) for p in opened_pages(d))
+    return tuple(PlaceView(p, p not in looked, d.town_picture if p == TOWN else _picture(d, p), None, (), None, ()) for p in opened_pages(d))
+
+
+def _picture(d: Desk, place: PlaceId) -> Picture | None:
+    """Without whoever hasn't been met: only the town's picture meets those it draws (ruling 521), and nobody else is named."""
+    there = d.picture_of(place)
+    return there and replace(there, figures=tuple(f for f in there.figures if f.person in d.met))
 
 
 def opened_pages(d: Desk) -> dict[PlaceId, None]:

@@ -1,6 +1,7 @@
-"""A place's page in the view (SC32): who is there."""
+"""A place's page in the view (SC32): who is there, and its picture."""
 from dataclasses import replace
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.ids import PersonId, PlaceId, StateId, StretchId
@@ -10,6 +11,7 @@ from ashfall_app.engine.core.segments import Segment
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
 from tests.economy import small
+from tests.story import small as told
 from tests.game.shown.leaks import leaks
 from tests.game.shown.random_saves import random_save
 from tests.game.shown.test_view_small import begun, book
@@ -33,6 +35,7 @@ def outpost(opens: str = "always") -> Catalogue:
     build = replace(small.card("build"), place=POST, stages=2)
     screens = tuple(s for s in made.screens if s.kind not in ("pages", "people"))
     return replace(made, screens=(*drawn.screens, *screens), cards={**made.cards, BUILD: build},
+                   lines={**made.lines, "card:build": (told.line("name_build", "card:build"),)},
                    people={PersonId("player"): made.people[PersonId("player")], **drawn.people})
 
 
@@ -69,11 +72,40 @@ def test_a_party_at_work_is_at_the_cards_place_and_one_on_the_way_at_neither_end
     assert at(on(here(made), ANN, 900), made) == {BOB: POST}
 
 
-def test_in_the_real_catalogue_somebody_is_at_the_post(made: Catalogue):
+def at_the_post(made: Catalogue) -> Save:
+    """The post's page open, and everybody who can be sent there sent."""
     page = next(s for s in made.screens if s.kind == "pages" and s.id == "post")
     assert isinstance(page.when, Atom) and page.when.fact is Fact.STATE
     save = random_save(made, 4, unread=False)
     sent = {StateId(f"{p}_is"): "post" for p in made.people if "post" in getattr(made.states.get(StateId(f"{p}_is")), "values", ())}
     story = replace(save.story, states={**save.story.states, **sent, page.when.name: True}, opened=frozenset(s.id for s in made.stretches))
-    save = replace(save, story=story, page=replace(save.page, looked=replace(save.page.looked, people=frozenset(made.people))))
-    assert [p for p in view(save, made).people if p.place == POST]
+    return replace(save, story=story, page=replace(save.page, looked=replace(save.page.looked, people=frozenset(made.people))))
+
+
+def test_in_the_real_catalogue_somebody_is_at_the_post(made: Catalogue):
+    assert [p for p in view(at_the_post(made), made).people if p.place == POST]
+
+
+def test_each_places_page_has_its_picture_and_who_is_drawn_in_it_is_named():
+    made = outpost()
+    got = view(here(made), made)
+    pictures = {p.place: p.picture for p in got.places}
+    there = pictures[POST]
+    assert there is not None and there.picture == "post" and [f.person for f in there.figures] == ["bob"]
+    assert pictures[TOWN] == got.picture and leaks(got, here(made), made) == []
+    [wired] = [p for p in wire_view(got).places if p.place == POST]
+    assert wired.picture is not None and wired.picture.figures[0].name
+
+
+def test_whoever_hasnt_been_met_isnt_drawn_at_a_place():
+    made = outpost()
+    save = here(made)
+    save = replace(save, page=replace(save.page, looked=replace(save.page.looked, people=frozenset((ANN,)))))
+    got = view(save, made)
+    assert [p.picture.figures for p in got.places if p.place == POST and p.picture] == [()] and leaks(got, save, made) == []
+
+
+def test_in_the_real_catalogue_the_post_has_a_picture(made: Catalogue):
+    pictures = {p.place: p.picture for p in view(at_the_post(made), made).places}
+    there = pictures[POST]
+    assert there is not None and there.figures
