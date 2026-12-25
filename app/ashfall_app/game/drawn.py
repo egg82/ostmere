@@ -144,6 +144,15 @@ class MarkView:
 
 
 @dataclass(frozen=True)
+class NameView:
+    """Words written on the map, which lead nowhere."""
+
+    text: str
+    x: int
+    y: int
+
+
+@dataclass(frozen=True)
 class SheetView:
     """One sheet of the map that has opened (SC34)."""
 
@@ -151,7 +160,9 @@ class SheetView:
     title: str
     new: bool
     picture: Picture
+    """Its pieces are the ground that holds now, the first at the bottom."""
     marks: tuple[MarkView, ...]
+    names: tuple[NameView, ...]
 
 
 class Plays(Enum):

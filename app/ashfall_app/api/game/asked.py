@@ -136,7 +136,7 @@ def seen(sent: r.LookRequest, catalogue: Catalogue) -> Seen:
     pages = {s.id for s in catalogue.screens}
     other = frozenset(sent.other_ids)
     look = Look(
-        screens=other & SCREENS, places=frozenset(PlaceId(i) for i in other & pages), sheets=other & pages,
+        screens=other & SCREENS, places=frozenset(PlaceId(i) for i in other & pages), sheets=other & {m.id for m in catalogue.maps},
         stores=frozenset(StoreId(i) for i in other) & catalogue.stores,
         questions=frozenset(q for i in sent.question_ids if (q := OfferId(i)) in catalogue.questions),
         ends=frozenset(StretchId(i) for i in sent.end_ids) & {s.id for s in catalogue.stretches},

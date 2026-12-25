@@ -105,12 +105,21 @@ class MapMark(Wire):
     y: int
 
 
+class MapName(Wire):
+    """Words written on the map. They lead nowhere, so they are no button."""
+
+    text: Words
+    x: int
+    y: int
+
+
 class MapSheet(Wire):
     sheet: Id
     title: Words
     new: bool
     picture: Picture
     marks: list[MapMark]
+    names: list[MapName]
 
 
 class Sound(Wire):
