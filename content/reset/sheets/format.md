@@ -23,8 +23,8 @@ none of them met. Before that, a few players who always look in after the same g
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
-| `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `why` |
-| `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
+| `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `page`, `leads`, `why` |
+| `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture`, `reached`, `became` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `maps.jsonl` | one sheet of the drawn map | `id`, `title`, `when`, `drawn`, `shows`, `marks`, `names`, `ground`, `lamps`, `rim`, `rim_from`, `why` |
@@ -436,6 +436,8 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
 - A `screen` record with neither `lines` nor `sound` has its words in `ui-words.jsonl`, in the row of the kind `screen` with the same `id`. With `beside` they are a note, shown once as any other. Without it they aren't: they stand at the row's `where` for as long as the record's `when` holds.
+- `reached` on a page is the line that says how one gets there, a list of `{"when", "text"}`, first match first, whose last always holds. `became` is the one line a place folds to while it is finished or shut, in the same shape, and it is folded only while one of them holds: `null` for a place that never is. The town has neither.
+- `page` on a `screen` record without `beside` is the page its words stand on: a place's id, or `road:<place>` for the page of the road to it. A blank in a row of `ui-words.jsonl` may have `fills`, as a line's does.
 - `beside` on a `screen` record that has words is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them), `coming` (the line that says when something new comes), `settings` (the button that opens them) or `rule_mark` (a mark of a rule on a store, so that note waits until such a rule is open). Without it, the note is about nothing on a page.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
   Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
