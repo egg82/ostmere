@@ -230,7 +230,8 @@
 {"id": "next", "kind": "button", "text": "Next", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
 {"id": "show_rest", "kind": "button", "text": "Show the rest", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
 {"id": "tap_thing", "kind": "button", "text": "{thing}", "where": "scenes, a line marked tap", "serves": "SC6 SC8 SC15", "from": "new"}
-{"id": "go_on", "kind": "button", "text": "Go on", "where": "scenes", "serves": "SC6 SC8 SC15", "from": "new"}
+{"id": "go_on", "kind": "button", "text": "Go on", "where": "the close's own last screen", "serves": "SC15", "from": "new"}
+{"id": "scene_close", "kind": "button", "text": "Close", "where": "scenes, after the last line of a visit's last scene", "serves": "SC6", "from": "new"}
 {"id": "tab_work", "kind": "button", "text": "Tasks", "where": "tabs", "serves": "SC1 SC3 SC76", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.cards"}
 {"id": "tab_town", "kind": "button", "text": "Town", "where": "tabs", "serves": "SC1 SC3", "from": "new"}
 {"id": "tab_map", "kind": "button", "text": "Map", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.map"}
