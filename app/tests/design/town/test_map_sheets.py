@@ -48,6 +48,7 @@ def test_a_place_may_change_and_end() -> None:
     ({"ground": [{"id": "x", "what": "x", "when": "always", "at": [1, 1], "box": [1, 1, 2, 2]}]}, "x needs one of at, line and box"),
     ({"rim": [{"id": "x", "when": "always", "at": [1, 1], "line": [[1, 1], [2, 2]]}]}, "x needs one of at and line"),
     ({"rim": [{"id": "x", "when": "always", "at": [1, 1], "to": "the_end"}]}, "'the_end' is not a valid RimEnd"),
+    ({"rim": [{"id": "x", "when": "always", "line": [[1, 1], [2, 2]], "to": "lamp_reached"}]}, "x stops at a lamp"),
     ({"marks": [HERE | {"colour": "red"}]}, "marks[].colour is neither carried nor dropped"),
 ])
 def test_a_sheet_with_a_fault_doesnt_compile(fields: dict[str, Any], fault: str) -> None:
@@ -57,7 +58,7 @@ def test_a_sheet_with_a_fault_doesnt_compile(fields: dict[str, Any], fault: str)
 
 def test_the_cairns_and_the_rim_are_carried() -> None:
     (sheet,), problems = compiled(rim_from="seen:a", lamps={"when": "seen:b", "line": [[1, 1], [2, 2]]}, rim=[
-        {"id": "home", "when": "always", "at": [5, 5]}, {"id": "road", "when": "seen:a", "line": [[1, 1], [9, 9]], "to": "lamp_reached"}])
+        {"id": "home", "when": "always", "at": [5, 5]}, {"id": "road", "when": "seen:a", "line": [[1, 1], [2, 2], [9, 9]], "to": "lamp_reached"}])
     a, b = Atom(Fact.SEEN, "a"), Atom(Fact.SEEN, "b")
     home, road = sheet.rim
     assert not problems and sheet.rim_from == a and sheet.lamps is not None

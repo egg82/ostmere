@@ -86,7 +86,7 @@ export class Pictured {
     ]).map((s) => {
       const { who } = s;
       return { ...s, frames: s.srcs.map((src) => {
-        const img = image(who?.toned ? "stood toned" : s.layer === "ground_light" ? "stood glow" : "stood", src, who ? () => initial(who, s) : undefined);
+        const img = image(who?.toned ? "stood toned" : s.layer === "ground_light" ? "stood glow" : s.layer === "laid" ? "stood laid" : "stood", src, who ? () => initial(who, s) : undefined);
         put(img, s);
         return img;
       }) };

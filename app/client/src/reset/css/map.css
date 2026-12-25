@@ -5,9 +5,14 @@
 .map-frame { position: relative; max-width: min(46rem, 66dvh); margin: 0 auto; }
 .map-frame > .picture { width: 100%; }
 .map-frame > .picture { background: #d9ccb0; }   /* the sheet itself, which is there before anything is drawn on it */
+.map-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rim-part { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rim-line { fill: #33291c; }
+.map-lamp { stroke: #33291c; stroke-width: 3; }
+.map-lamp.unlit { fill: #d9ccb0; }
 .map-marks, .map-words { position: absolute; inset: 0; pointer-events: none; }
 .map-marks > .map-name { pointer-events: auto; }
-.map-word { position: absolute; transform: translate(-50%, -50%); max-width: 30%; font-size: min(var(--t-meta), 3.6vw); font-style: italic; line-height: 1.2; text-align: center; color: #33291c; }
+.map-word { position: absolute; transform: translate(-50%, -50%); width: max-content; max-width: 30%; font-size: min(var(--t-meta), 3.6vw); font-style: italic; line-height: 1.2; text-align: center; color: #33291c; }
 .map-name { position: absolute; left: var(--x); top: var(--y); min-width: 44px; min-height: 44px; max-width: 36%; padding: .2rem .35rem; box-sizing: border-box; border: 0; border-radius: 2px; cursor: pointer; font: inherit; font-size: min(var(--t-meta), 4.2vw); line-height: 1.2; text-align: center; color: var(--ink-hi); background: color-mix(in srgb, var(--bg) 82%, transparent); }
 .map-dot { position: absolute; width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--ink-hi); border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 2px var(--bg); pointer-events: none; }
 .map-ways { padding: .6rem 1rem 0; border-bottom: 1px solid var(--rule); }
