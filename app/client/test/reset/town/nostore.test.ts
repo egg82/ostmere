@@ -22,6 +22,5 @@ for (const wide of [true, false]) {
   assert.deepEqual(listed, town.slice(1).map((s) => s.store), wide ? "the middle of a wide page" : "Town on a phone");
 }
 
-const day = view.days.find((d) => canMake(all, d));
-assert.ok(day, "the fixture has a day that a rule can be made for");
-assert.equal(canMake({ ...view, stores: view.stores.map((s) => ({ ...s, rated: false })) }, day), false, "a rule needs a store");
+assert.ok(canMake(all), "the fixture has what a rule can wait on");
+assert.equal(canMake({ ...view, rule_needs: [], stores: view.stores.map((s) => ({ ...s, rated: false })) }), false, "a rule needs a store or a need");

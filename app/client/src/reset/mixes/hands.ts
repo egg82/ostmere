@@ -18,11 +18,12 @@ function doing(view: View): { card: Card; ends: number } | null {
   return mine.flatMap((card) => { const ends = endsOf(view, card); return ends === null ? [] : [{ card, ends }]; }).sort((a, b) => a.ends - b.ends)[0] ?? null;
 }
 
-export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
+export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("div", "hands-row"), now = el("button", "to-day hands-now");
   const job = el("span", "hands-job"), left = el("span", "hands-left"), idle = el("span", "hands-idle"), track = el("span", "hands-track"), done = el("span", "hands-done");
   let owner = "", shown: View | null = null;
   const pick = picker("hands-pick", (mix) => {
+    if (mix === "") { if (shown) draw(shown); open(owner, ""); return; }
     void ctx.actions.act({ kind: "run_mix", owner, mix }).catch(() => "no answer").then((refused) => { if (refused && shown) draw(shown); });
   });
   now.type = "button";
@@ -41,7 +42,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     const first = says.mix === null;
     now.classList.toggle("first", first);
     pick.button.hidden = first;
-    if (active) pick.draw(ctx.word("heading/which_mix"), view.mixes.map((m) => ({ id: m.mix, text: m.name })), active);
+    if (!first) pick.draw(ctx.word("heading/which_mix"), [...view.mixes.map((m) => ({ id: m.mix, text: m.name })), { id: "", text: ctx.word("new_mix") }], active ?? "none");
     setText(idle, first ? "" : says.idle);
     idle.hidden = idle.textContent === "";
     drawJob(view, first, says.stopped || says.over, says.idle, says.full);

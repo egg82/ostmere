@@ -13,8 +13,8 @@ export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
   return day.is_crew ? ctx.word("day_of_crew", { crew: day.name }) : ctx.word("day_of", { person: day.name });
 }
 
-/** The mix's row, with the way to the day's rules beside it. */
-export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string) => void): { node: HTMLElement; draw(view: View): void } {
+/** The mix's row, with the ways to a new mix and to the day's rules beside it. */
+export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("div", "mix-entry");
   const row = el("button", "to-day hands");
   row.type = "button";
@@ -23,7 +23,10 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   const rules = el("button", "quiet-button to-rules");
   rules.type = "button";
   rules.addEventListener("click", () => { ctx.goTo({ page: "rules", id: owner }); });
-  node.append(row, rules);
+  const added = el("button", "quiet-button mix-new");
+  added.type = "button";
+  added.addEventListener("click", () => { open(owner, ""); });
+  node.append(row, added, rules);
   return {
     node,
     draw: (view) => {
@@ -32,6 +35,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       rules.hidden = !rulesOpen(view);
       if (!says) return;
       setText(rules, ctx.word("rules"));
+      setText(added, ctx.word("new_mix"));
+      added.hidden = says.mix === null;
       owner = says.owner;
       row.classList.toggle("waits", says.waits);
       row.classList.toggle("greyed", says.stopped !== "");

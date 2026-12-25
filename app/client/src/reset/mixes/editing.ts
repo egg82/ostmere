@@ -28,12 +28,18 @@ export class Editing {
 
   get mix(): Mix {
     const id = this.picked.get(this.owner) ?? this.day.active;
+    if (id === "") return NONE;
     return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes[0] ?? NONE;
   }
 
-  /** There is no mix yet. */
-  get first(): boolean {
+  /** A new mix, not saved. */
+  get unsaved(): boolean {
     return this.mix === NONE;
+  }
+
+  /** A new mix goes to work only on a day that has none: nothing else would run. */
+  private get goes(): boolean {
+    return !this.view.mixes.some((m) => m.mix === this.day.active);
   }
 
   get draft(): Draft {
@@ -64,7 +70,7 @@ export class Editing {
   /** What saving would send, and what the forecast is asked about. */
   trying(): Action[] {
     const { mix, draft, day } = this;
-    if (this.first) {
+    if (this.unsaved) {
       return kept(draft.now).length > 0 ? this.tryingAsNew(this.given) : [];
     }
     if (this.stopped) return [];
@@ -87,12 +93,14 @@ export class Editing {
 
   tryingAsNew(name: string): Action[] {
     const mix = freeId(this.view);
-    return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) }, { kind: "run_mix", owner: this.day.owner, mix }];
+    return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) },
+      ...(this.unsaved && this.goes ? [{ kind: "run_mix", owner: this.day.owner, mix } as const] : [])];
   }
 
   /** What `after` or the view says of the day is said of this mix: it runs, or was picked and no rule is over it. */
   runs(after: Wire["Preview"] | null): boolean {
     const { mix, day } = this;
+    if (this.unsaved && !this.goes) return false;
     return day.running === mix.mix || after !== null && mix.mix !== day.active && day.running === day.active;
   }
 

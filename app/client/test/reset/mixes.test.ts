@@ -211,7 +211,7 @@ set(p, ".ask-name", " Fridays ", "input");
 assert.equal(p.server.asked.length, 0);
 submit(p);
 await wait(20);
-assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", "Fridays"], ["run_mix", null]]);
+assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", "Fridays"]]);
 assert.equal(one(p, ".mix-ask").hidden, true);
 
 // deleting asks first and says who else has the mix; a rule that runs it goes with it

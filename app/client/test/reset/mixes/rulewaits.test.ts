@@ -45,13 +45,10 @@ const stores = view.stores.map((s) => s.store);
 const mixes = view.mixes.map((m) => `mix ${m.mix}`);
 const taps = view.cards.filter((c) => c.queue_as !== null).map((c) => `tap ${c.card}`);
 press(one(p, ".rule-make"));
-assert.deepEqual(offered(p, ".rule-store"), [...stores, "need n01", "need n02"], "the needs come after the stores, by name");
-assert.deepEqual(pickerAt(p, ".rule-store").options.slice(-2).map((o) => o.textContent), ["damp", "cold"]);
-assert.deepEqual([value(p, ".rule-store"), levelled(p)], [stores[0], [true, true, true]]);
-
-choose(p, ".rule-store", "need n01");
+assert.deepEqual(offered(p, ".rule-store"), ["need n01", "need n02", ...stores], "the needs come first, by name");
+assert.deepEqual(pickerAt(p, ".rule-store").options.slice(0, 2).map((o) => o.textContent), ["damp", "cold"]);
 assert.deepEqual(levelled(p), [false, false, false], "a need has its own levels");
-assert.deepEqual(offered(p, ".rule-use"), [...mixes, "tap c02", "tap c03"]);
+assert.deepEqual(offered(p, ".rule-use"), [...mixes, "new", ...taps], "every job, whatever the need");
 assert.equal(value(p, ".rule-use"), "tap c02", "the card that meets it stands picked");
 choose(p, ".rule-use", mixes[1]!);
 assert.equal(value(p, ".rule-use"), mixes[1], "and another choice stays");
@@ -60,7 +57,7 @@ assert.equal(value(p, ".rule-use"), "tap c04");
 
 choose(p, ".rule-store", stores[0]!);
 assert.deepEqual(levelled(p), [true, true, true]);
-assert.deepEqual(offered(p, ".rule-use"), [...mixes, ...taps]);
+assert.deepEqual(offered(p, ".rule-use"), [...mixes, "new", ...taps]);
 choose(p, ".rule-use", "tap c01");
 choose(p, ".rule-store", "need n01");
 choose(p, ".rule-use", mixes[0]!);
@@ -74,8 +71,8 @@ assert.deepEqual(await sent(p, ".rule-add"), all([{ kind: "tap", when: waits("n0
 press(one(p, ".rule-make"));
 choose(p, ".rule-store", "need n02");
 p.held.view!.rule_needs = [NEEDS[0]!];
-choose(p, ".rule-side", "over");
-assert.deepEqual([value(p, ".rule-store"), levelled(p)], [stores[0], [true, true, true]]);
+choose(p, ".rule-use", mixes[1]!);
+assert.deepEqual([value(p, ".rule-store"), levelled(p)], ["need n01", [false, false, false]]);
 
 // no store has a limit: a need is enough, and its card stands picked as the form opens
 const loose = await opened((v) => needy()({ ...v, stores: v.stores.map((s) => ({ ...s, cap: null })) }));
@@ -89,7 +86,7 @@ const theirs = await opened((v) => ({ ...needy()(v), days: [v.days[0]!, { ...v.d
 choose(theirs, ".head-pick", "w01");
 press(one(theirs, ".rule-make"));
 choose(theirs, ".rule-store", "need n01");
-assert.deepEqual([offered(theirs, ".rule-use"), value(theirs, ".rule-use")], [mixes, mixes[0]]);
+assert.deepEqual([offered(theirs, ".rule-use"), value(theirs, ".rule-use")], [[...mixes, "new"], ""]);
 
 // a rule on a need moves and goes by its menu, and has no level to set
 const tap = { kind: "tap" as const, when: { kind: "need" as const, need: "n01", name: "damp" }, card: "c02", name: "Repaint the long fence" };

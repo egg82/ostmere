@@ -20,8 +20,8 @@ import { trailBar } from "./trail";
 import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
-  /** Opens the mix page on this person's day, over the tab. */
-  toDay(owner: string, mix?: string): void;
+  /** Opens the mix page on this person's day, over the tab. A mix of "" is a new one, and `made` is told what it was saved as. */
+  toDay(owner: string, mix?: string, made?: (mix: string) => void): void;
   /** The mixes as they were left, not saved. */
   readonly drafts: Drafts;
   /** Over everything else in a wide page's panel (frame/frame.ts). */
@@ -108,8 +108,8 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
-  function toDay(owner: string, mix?: string): void {
-    if (view) { open()?.tab?.away?.(); day.open(owner, view, mix); frame.draw(view, false); }
+  function toDay(owner: string, mix?: string, made?: (mix: string) => void): void {
+    if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made); frame.draw(view, false); }
   }
 
   /** Only a card, a skill, a day's rules or a page of the Book: a place opens over the page, and a store above it. */
