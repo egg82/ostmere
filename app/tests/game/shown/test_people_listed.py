@@ -44,7 +44,8 @@ def game(*standing: CardId) -> Catalogue:
     cards = {c: line(c, {"wood": 1}) for c in standing}
     lines = {f"card:{c}": (replace(made.lines["card:shed"][0], id=f"name_{c}", text=f"name_{c}"),) for c in standing}
     doing = Screen("ui-words", "state:doing", made.screens[0].when, {"kind": "state", "text": "{person}: {job}"})
-    return replace(made, cards={**made.cards, **cards}, lines={**made.lines, **lines}, screens=(*made.screens, doing))
+    at_work = Screen("ui-words", "state:at_work", made.screens[0].when, {"kind": "state", "text": "at work"})
+    return replace(made, cards={**made.cards, **cards}, lines={**made.lines, **lines}, screens=(*made.screens, doing, at_work))
 
 
 def met(save: Save, *people: PersonId) -> Save:
@@ -90,7 +91,7 @@ def test_on_a_card_that_is_on_screen_it_says_who_and_what():
     made = game(DIG, SAW)
     got, there = listed(working(met(begun(made), ANN), ANN, DIG), made)
     assert DIG in {c.card for c in got.cards}
-    assert there[ANN].doing == "a stranger: name_dig"
+    assert (there[ANN].doing, there[ANN].card) == ("a stranger: name_dig", DIG)
     assert wire_view(got).people[0].doing == "a stranger: name_dig"
 
 
@@ -99,7 +100,8 @@ def test_a_card_that_isnt_on_screen_is_not_named():
     made = game(DIG, SAW)
     save = working(met(begun(made, unread=True), ANN), ANN, DIG)
     got, there = listed(save, made)
-    assert DIG not in {c.card for c in got.cards} and there[ANN].doing is None
+    assert DIG not in {c.card for c in got.cards}
+    assert (there[ANN].doing, there[ANN].card) == ("a stranger: at work", None)
     looked = replace(save.page.looked, cards={DIG: CardLook(0, {}, False)})
     _, there = listed(replace(save, page=replace(save.page, looked=looked)), made)
     assert there[ANN].doing == "a stranger: name_dig"
@@ -236,9 +238,6 @@ def test_in_a_played_save_nobody_in_town_is_without_words(made: Catalogue, n: in
     nobody_is_bare(made, late(made, n))
 
 
-UNSAID = pytest.mark.xfail(strict=True, reason="somebody is on a claim alone (r_roofs_post), and no word is said of that in the town's list")
-
-
-@pytest.mark.parametrize("seed", [pytest.param(n, marks=UNSAID) if n == 8 else n for n in range(20)])
+@pytest.mark.parametrize("seed", range(20))
 def test_in_any_town_nobody_is_without_words(made: Catalogue, seed: int):
     nobody_is_bare(made, met(random_save(made, seed, unread=False), *made.people))

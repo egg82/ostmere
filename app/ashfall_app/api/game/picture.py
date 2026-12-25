@@ -80,6 +80,8 @@ class Person(Wire):
     """The whole sentence, shown in place of the name. Null: the name alone."""
     kept: Words | None
     """Why they can't be sent. Null: they can."""
+    card: Id | None
+    """The card that they are on. Null: on none that may be named."""
 
 
 class Place(Wire):
