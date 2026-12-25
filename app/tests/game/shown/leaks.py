@@ -221,8 +221,7 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     newest = max((opened[x.stretch] for x in goals), default=0)
     first = next((x for x in goals if opened[x.stretch] == newest and facts.holds(x.when) and facts.holds(x.hush)), None)
     changed = _by_scenes(save, catalogue) if held else set[str]()
-    then = facts_of(_was(save, catalogue), catalogue, Seam())   # one that held before the scenes was there before them
-    yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed and not then.holds(x.when)))
+    yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed))
 
 
 def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str], stores: Set[str]) -> Iterator[str]:
