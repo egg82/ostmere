@@ -796,3 +796,29 @@
 {"stretch": "iii-9", "from": "r_fed_hearth_low, as a percent", "source": "rate:iii-9/r_fed_hearth_low * 100"}
 {"stretch": "iii-9", "from": "r_grown_pay, as a percent of the pot's day", "source": "-rate:iii-9/r_grown_pay / game:pot_meals_day * 100"}
 {"stretch": "iii-9", "from": "r_quarry_half, as a percent", "source": "rate:iii-9/r_quarry_half * 100"}
+{"stretch": "iv-1", "from": "wasp_cure's odds with wasps_late, out of 100", "source": "odds:wasp_cure.whoever_holds_the_ladder_is_stung_and_laid_up_for_a_day_or_two"}
+{"stretch": "iv-1", "from": "wasp_cure's odds, out of 100", "source": "odds:wasp_cure.whoever_holds_the_ladder_is_stung_and_laid_up_for_a_day_or_two"}
+{"stretch": "iv-2", "from": "r_arcana_sharper, as a percent faster", "source": "(rate:iv-2/r_arcana_sharper - 1) * 100"}
+{"stretch": "iv-2", "from": "r_cold_footings, as a percent faster", "source": "(rate:iv-2/r_cold_footings - 1) * 100"}
+{"stretch": "iv-2", "from": "r_gate_casks, as a fraction in digits", "source": "abs(rate:iv-2/r_gate_casks)", "as": "over"}
+{"stretch": "iv-2", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
+{"stretch": "iv-2", "from": "r_warm_sorted, as a percent less", "source": "(1 - rate:iv-2/r_warm_sorted) * 100"}
+{"stretch": "iv-3", "from": "r_entry_share, as a percent of the day", "source": "rate:iv-3/r_entry_share * 100"}
+{"stretch": "iv-4", "from": "r_down_ore, as a percent more", "source": "(rate:iv-4/r_down_ore - 1) * 100"}
+{"stretch": "iv-4", "from": "r_keeper_hands, in digits", "source": "rate:iv-4/r_keeper_hands"}
+{"stretch": "iv-4", "from": "r_keeper_heat, as a fraction of the forge's heat in digits", "source": "abs(rate:iv-4/r_keeper_heat)", "as": "over"}
+{"stretch": "iv-4", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
+{"stretch": "iv-5", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
+{"stretch": "iv-5", "from": "r_still_lamps, as a percent more", "source": "(rate:iv-4/r_still_lamps - 1) * 100"}
+{"stretch": "iv-6", "from": "r_arcana_sharper, as a percent faster", "source": "(rate:iv-2/r_arcana_sharper - 1) * 100"}
+{"stretch": "iv-6", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
+{"stretch": "iv-6", "from": "r_nest_door, as a percent longer", "source": "(rate:iv-6/r_nest_door - 1) * 100"}
+{"stretch": "iv-6", "from": "r_pupil_metal, as a percent", "source": "rate:iv-6/r_pupil_metal * 100"}
+{"stretch": "iv-6", "from": "r_pupil_time, as a percent", "source": "rate:iv-6/r_pupil_time * 100"}
+{"stretch": "iv-6", "from": "r_worst_half, as a percent", "source": "rate:iv-6/r_worst_half * 100"}
+{"stretch": "iv-7", "from": "gap_2, as the card is set, with edge_is=back, as a percent", "source": [{"when": "ration=full & spacing=every", "source": "2"}, {"when": "ration=full", "source": "5"}, {"when": "spacing=every", "source": "5"}, {"when": "always", "source": "10"}]}
+{"stretch": "iv-7", "from": "gap_2, as the card is set, with edge_is=on, as a percent", "source": [{"when": "spacing=third", "source": "5"}, {"when": "spacing=second & ration=half", "source": "5"}, {"when": "always", "source": "2"}]}
+{"stretch": "iv-7", "from": "r_beacon_crack, for each dimmed lamp, each Drift, as a percent", "source": "rate:iv-7/r_beacon_crack * 100"}
+{"stretch": "iv-7", "from": "the chance as a percent, the every-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_fifty"}
+{"stretch": "iv-7", "from": "the chance as a percent, the second-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_twenty"}
+{"stretch": "iv-7", "from": "the chance as a percent, the third-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_ten"}
