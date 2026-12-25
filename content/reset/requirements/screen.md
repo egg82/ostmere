@@ -154,7 +154,7 @@ Serves: `v-5/screen.jsonl`, `scr_rim_open`, v-5 gap 58. Carried by: new, reached
 
 ## The mix editor
 
-**SC37.** There is one list of mixes, and it opens from the hands' strip, from the head of the Tasks page on a wide screen, and from the mix's name in the editor. Each mix has its name, its split as a thin bar, its jobs with their percents, and whether it is on now, which rule runs it, whether it is a draft or who else has it. A tap on a mix puts it to work. Edit is a button of its own beside it.
+**SC37.** There is one list of mixes, and it opens from the hands' strip, from the head of the Tasks page on a wide screen, and from the mix's name in the editor. Each mix has its name, its split as a thin bar, its jobs with their percents, and whether it is on now, which rule runs it, whether it is a draft or who else has it. A tap on a mix puts it to work. While a rule has the hands, what opens the list on a wide screen names what the rule runs, a job or a mix, with the rule's number small beside it (`run_by_rule`). A phone has the job's name in the part before, so there the number is enough (SC78). In the list that stands first, as what is on now, and a tap on it opens the rule. It isn't one of the mixes, so it can't be picked. Edit is a button of its own beside it.
 On the phone the editor has the whole screen, with the head, the strip and the tabs away. The bar, the cards in the mix, and what the edit does to stores and goals are readable together, without scrolling between a change and its effect. The largest mix in the late save is the case to fit.
 Serves: Issue UI ("it should be the best screen in the game"); `sheets/i-1/stretch.json` (`tinker`). Carried by: `ui/mixes/editor.ts`, laid out again. Checked by: a look at that mix at 360 wide.
 
