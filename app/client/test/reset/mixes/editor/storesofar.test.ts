@@ -1,15 +1,13 @@
-// A store's row in the mix editor beside what the store holds now and the rate the edit gives it. The figures are those of one
+// A store's line in a job's open row in the mix editor, beside what the store holds now and the rate the edit gives it. The figures are those of one
 // reply of a play, at its first mix, put on a made-up store.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, wait } from "../page";
-
-const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
+import type { Wire } from "../../../../src/api/reset";
+import { page, payload, wait } from "../../page";
+import { add, one, press } from "./helpers";
 
 interface Then { rate: number; fills?: number; empties?: number; wasted?: number }
 
-async function row(cap: number, now: { value: number; rate: number; limit: number | null }, then: Then): Promise<{ until: string; over: string }> {
+async function row(cap: number, now: { value: number; rate: number; limit: number | null }, then: Then): Promise<{ until: string; rate: string }> {
   const shown = payload<Wire["Shown"]>("quiet");
   const { view } = shown;
   view.mixes = [];
@@ -23,16 +21,17 @@ async function row(cap: number, now: { value: number; rate: number; limit: numbe
     stores_after: [{ store: store.store, rate: then.rate, fills_at: at(then.fills), empties_at: at(then.empties) }],
   };
   const p = await page(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
-  press(p.root.querySelector(".th-edit")!);
-  press(p.root.querySelector(".mix-tile")!);
+  press(one(p, ".th-edit"));
+  add(p);
   await wait(200);
-  return { until: p.root.querySelector(".store-until")!.textContent, over: p.root.querySelector(".effect-full")!.textContent };
+  const [left, right] = one(p, ".mt-does > li").children;
+  return { until: left!.textContent.replace(store.name, "").replace(/^,? /, ""), rate: right!.textContent };
 }
 
-// full now, and the forecast has it filling again later: the row says what the line over it says
+// full now, and the forecast has it filling again later: the line says that it is full, and what goes to waste
 const fed = await row(43_200_000, { value: 43_200_000, rate: 0, limit: null }, { rate: 0, fills: 270, wasted: 300_000 });
-assert.ok(fed.over.startsWith("Full:"), "the line over the stores is there");
 assert.equal(fed.until, "full");
+assert.ok(fed.rate.endsWith("wasted"), fed.rate);
 // full now with nothing coming in
 assert.equal((await row(3_600_000, { value: 3_600_000, rate: 0, limit: null }, { rate: 0 })).until, "full");
 // rising to full

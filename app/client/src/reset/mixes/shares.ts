@@ -44,8 +44,11 @@ export function withShare(parts: readonly Part[], r: Ref, share: number): Part[]
   return all.map((p, i) => ({ ...p, share: same(p, r) ? set : p.share - gives[i]! }));
 }
 
-/** One press of plus or minus. */
-export const nudged = (parts: readonly Part[], r: Ref, way: 1 | -1): Part[] => withShare(parts, r, shareOf(parts, r) + way * STEP);
+/** One press of plus or minus: to the next whole step first, then by steps. */
+export function nudged(parts: readonly Part[], r: Ref, way: 1 | -1): Part[] {
+  const at = shareOf(parts, r) / STEP;
+  return withShare(parts, r, (way > 0 ? Math.floor(at) + 1 : Math.ceil(at) - 1) * STEP);
+}
 
 /** How long a held press waits before it goes on for the nth time, in milliseconds. */
 export const heldWait = (n: number): number => (n === 0 ? 450 : n < 8 ? 160 : 70);
