@@ -18,7 +18,7 @@ const book: Wire["BookShown"] = { ...words, chapters: words.chapters.map((c) => 
 const p = await page(["book/visit", "book/visit_words"], (s) => {
   s.book = () => Promise.resolve(book);
   const day = s.day.bind(s);
-  s.day = (id) => { asked.push(id); return day(id); };
+  s.day = (sent) => { asked.push(sent.page_id); return day(sent); };
 });
 await open(p, '.tab[data-tab="book"]');
 await open(p, '.book-part[data-part="people"]');
