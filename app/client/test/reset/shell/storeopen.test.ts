@@ -71,7 +71,7 @@ assert.equal(plain.querySelector("button"), null, "and is a plain line, whatever
 const led = async (line: FakeEl): Promise<[string, string, string[]]> => {
   line.querySelector("button")!.click();
   await until(() => fakeDocument.activeElement?.closest("[data-part]") != null);
-  return [p.root.querySelector(".mix-page h1")!.textContent, fakeDocument.activeElement!.closest("[data-part]")!.dataset["part"]!, p.root.querySelectorAll(".mix-page .row-list [data-part]").map((n) => n.dataset["part"]!)];
+  return [p.root.querySelector(".mix-page h1")!.textContent, fakeDocument.activeElement!.closest("[data-part]")!.dataset["part"]!, p.root.querySelectorAll(".mix-page .mt-list [data-part]").map((n) => n.dataset["part"]!)];
 };
 const other = p.held.view!.days[1]!.name;
 assert.deepEqual(await led(theirs), [`${other}'s day`, "card:c00", ["card:c00", "card:c01"]], "a job only the other does leads to their day");

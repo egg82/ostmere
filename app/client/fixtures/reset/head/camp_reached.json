@@ -2175,6 +2175,14 @@
     "text": "Goes up with {cards}"
    },
    {
+    "word": "pin",
+    "text": "Pin"
+   },
+   {
+    "word": "people_find",
+    "text": "Search"
+   },
+   {
     "word": "feedback_open",
     "text": "Feedback"
    },

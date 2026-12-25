@@ -4,7 +4,7 @@
 // the room goes to the work (css/phone.css): the strip is pinned over the cards, and "Something new" is under the last of them.
 import { el } from "../../ui/dom";
 import { LOW_UNDER_SCENE, RAIL, UPRIGHT } from "../../ui/layout";
-import { Stores } from "../head/stores";
+import { bringRow, Stores } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
@@ -180,9 +180,7 @@ export class Frame {
   /** Brings this store on screen where the page on it lists them, and answers whether it does. */
   toStore(id: string): boolean {
     const listed = window.matchMedia(LOW_UNDER_SCENE).matches ? this.low : phone() && this.node.dataset["over"] === "town" ? this.screen : null;
-    const row = listed?.querySelector(`.store-row[data-store="${id}"]`);
-    row?.scrollIntoView({ block: "nearest" });
-    return row != null;
+    return listed ? bringRow(listed, id) : false;
   }
 
   /** Where what scrolls begins on a phone: under the strip, or under `goal` where there is none. */

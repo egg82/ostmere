@@ -28,7 +28,7 @@ export function storesCard(ctx: ScreenContext): Folded {
       if (all.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
       return [name, under(ctx, view)];
     },
-    opened: (view) => { ctx.fresh.openAll(view.stores.map((s) => [s.store, s.new])); },
+    opened: (view) => { ctx.fresh.openAll(stores.inSight(view.stores).map((s) => [s.store, s.new])); },
     bring: (id) => { stores.bring(id); },
   };
 }
@@ -61,11 +61,25 @@ export class Stores {
     for (const [id, name] of places) this.groups.get(id)!.draw(view, name, places.size > 1, stores.filter((s) => placeOf(s) === id));
   }
 
+  /** Of these, the ones that are not inside a shut fold. */
+  inSight(stores: Store[]): Store[] {
+    const folded = new Set(Array.from(this.node.querySelectorAll<HTMLElement>(".store-still")).filter((l) => l.hidden)
+      .flatMap((l) => Array.from(l.querySelectorAll<HTMLElement>(".store-row"), (row) => row.dataset["store"])));
+    return stores.filter((s) => !folded.has(s.store));
+  }
+
   /** Brings this store on screen, and answers whether it is listed here. */
   bring(id: string): boolean {
-    for (const g of this.groups.values()) if (g.bring(id)) return true;
-    return false;
+    return bringRow(this.node, id);
   }
+}
+
+/** Brings the store's row under `root` on screen, out of its fold where it is in one, and answers whether there is one. */
+export function bringRow(root: ParentNode, id: string): boolean {
+  const row = root.querySelector<HTMLElement>(`.store-row[data-store="${id}"]`);
+  if (row?.closest<HTMLElement>(".store-still")?.hidden) row.closest(".store-group")!.querySelector<HTMLButtonElement>(".store-more")!.click();
+  row?.scrollIntoView({ block: "nearest" });
+  return row !== null;
 }
 
 class StoreGroup {
@@ -89,7 +103,11 @@ class StoreGroup {
     this.lists = Array.from({ length: two ? 2 : 1 }, () => el("ul", "store-list"));
     this.two.append(...this.lists);
     this.more.type = "button";
-    this.more.addEventListener("click", () => { this.unfolded = !this.unfolded; this.draw(...this.last!); });
+    this.more.addEventListener("click", () => {
+      this.unfolded = !this.unfolded;
+      this.draw(...this.last!);
+      if (this.unfolded) ctx.fresh.openAll(this.last![3].map((s) => [s.store, s.new]));
+    });
     this.node.append(this.title, this.two, this.more, this.still);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") this.order = null; });
   }
@@ -128,13 +146,5 @@ class StoreGroup {
     const marked = still.some((s) => this.news.has(s.store));
     const says = this.ctx.word("stores_more", { n: String(still.length) });
     if (this.more.textContent !== says + (marked ? ` ${this.ctx.word("new_entry")}` : "")) this.more.replaceChildren(says, ...(marked ? [" ", el("span", "news", this.ctx.word("new_entry"))] : []));
-  }
-
-  bring(id: string): boolean {
-    const row = this.node.querySelector<HTMLElement>(`.store-row[data-store="${id}"]`);
-    if (!row) return false;
-    if (this.still.hidden && this.still.contains(row)) this.more.click();
-    row.scrollIntoView({ block: "nearest" });
-    return true;
   }
 }

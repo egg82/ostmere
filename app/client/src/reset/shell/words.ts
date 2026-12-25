@@ -29,7 +29,7 @@ export const WORDS = [
   "new_rule", "rules_full", "heading/rule_run", "rule_reaches", "rule_falls",
   "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "rule_up", "rule_down", "when_ready", "times_done",
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
-  "level", "skill_cards",
+  "level", "skill_cards", "pin", "people_find",
   "more_tab", "share_out", "add_job", "mix_more", "share_was", "mix_on_now", "mix_draft", "other_stores",
   "turn_on", "turn_off", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "words_once", "ask_keep", "devices_signs_out", "devices_signs_out_this",
   "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",

@@ -93,7 +93,7 @@ class PlacePage implements Screen {
     const open = changeableOn(view, { place: id });
     this.decided.body.replaceChildren(...open.map((c) => decidedRow(ctx, c)));
     this.part(this.decided, open.length > 0);
-    ctx.fresh.openAll([[id, at?.new ?? false], ...held.map((s) => [s.store, s.new] as const)]);
+    ctx.fresh.openAll([[id, at?.new ?? false], ...this.storeList.inSight(held).map((s) => [s.store, s.new] as const)]);
   }
 
   private part(s: Section, has: boolean): void {
@@ -122,6 +122,7 @@ class PlacePage implements Screen {
       if (!this.townsfolk.node.parentNode) this.people.body.replaceChildren(this.townsfolk.node);
       this.townsfolk.draw(view);
       this.part(this.people, view.people.length > 0);
+      this.people.head.hidden = true;   // the list's own head has the title, with its search beside it
       return;
     }
     const there = view.people.filter((p) => p.at_place?.id === this.place);
