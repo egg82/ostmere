@@ -208,14 +208,26 @@ def standing(here: dict[PersonId, Cases[bool]], facts: Facts, side: str, people:
     return out
 
 
+def across(there: Mapping[PersonId, Stand], first_row: Screen, second_row: Screen) -> tuple[FigureView, ...]:
+    """Two rows sitting face to face (ruling 614): the first half from the first place of the one, the rest along the other so
+    that the last is across from the first. They take every other place where both rows have room for that. The row nearer to us
+    has its back to us."""
+    half, order = (len(there) + 1) // 2, [*there]
+    rows = _seats(first_row), _seats(second_row)
+    apart = 2 if all(2 * half - 1 <= len(row) for row in rows) else 1
+    poses = ("sitting", "sitting_back") if rows[0][0][1] < rows[1][0][1] else ("sitting_back", "sitting")
+    return tuple(FigureView(person, there[person].piece, pose, *row[n * apart])
+                 for row, pose, people in zip(rows, poses, (order[:half], order[half:][::-1])) for n, person in enumerate(people))
+
+
 def seated(everyone: Mapping[PersonId, Stand | Lost], picture: str, scene: Collection[PersonId],
-           spots: Sequence[Screen], after: Mapping[PersonId, Stand] | None = None) -> Seated:
+           spots: Sequence[Screen], after: Mapping[PersonId, Stand] | None = None, table: Sequence[FigureView] = ()) -> Seated:
     """Whoever is in the scene is seated first, then those not at work there, then those at work, each in the order given. A
     seat is taken once, so a row counted from another's other end gets what that one has left. `after` take what is left, in
-    their order."""
+    their order. `table` have their places before anybody."""
     places = {spot.id: _seats(spot) for spot in spots if spot.fields["picture"] == picture}
-    taken: set[tuple[int, int]] = set()
-    figures: list[FigureView] = []
+    taken = {(f.x, f.y) for f in table}
+    figures = [*table]
     unseated: list[tuple[PersonId, str]] = []
     crowded: dict[PersonId, Stand] = {}
     there = [(person, got) for person, got in everyone.items() if isinstance(got, Stand) and got.spot in places]

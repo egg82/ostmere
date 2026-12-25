@@ -7,15 +7,16 @@ from ...design.catalogue import Catalogue
 from ...design.compile.page import WHERE
 from ...design.conditions import Fact, Facts
 from ...design.ids import PLAYER, PersonId, StateId
-from ...design.records import PersonTarget
-from .figures import Stand, posed
+from ...design.records import PersonTarget, Screen
+from ..drawn import FigureView
+from .figures import Stand, across, posed
 
 
 @dataclass(frozen=True)
 class Staged:
     who: tuple[PersonId, ...]
-    seats: str | None = None
-    """The beat's own `seats`; None: the picture's."""
+    seats: str | tuple[str, ...] | None = None
+    """The beat's own `seats`; None: the picture's. A list: the two rows they all sit in (ruling 614)."""
     heard: tuple[PersonId, ...] = ()
     """Those of `who` who aren't drawn."""
 
@@ -44,3 +45,12 @@ def guests(catalogue: Catalogue, facts: Facts, who: Sequence[PersonId], spot: st
             piece, pose = got
             out[person] = Stand(spot, piece, pose, None if next_to is None else PersonTarget(next_to))
     return out
+
+
+def at_table(catalogue: Catalogue, facts: Facts, staged: Staged | None, spots: Sequence[Screen]) -> tuple[FigureView, ...]:
+    """Everybody of the scene who is there, where its `seats` lists two rows. Otherwise nobody."""
+    if staged is None or not isinstance(staged.seats, tuple):
+        return ()
+    who = [person for person in staged.who if person not in staged.heard]
+    first_row, second_row = (next(spot for spot in spots if spot.id == name) for name in staged.seats)
+    return across(guests(catalogue, facts, who, "", None), first_row, second_row)
