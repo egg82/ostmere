@@ -53,7 +53,7 @@ def _done(d: Desk) -> Iterator[PageView]:
 def _days(d: Desk) -> Iterator[PageView]:
     """Never new, and with no lines: they are no part of the save."""
     for day in d.real.page.days:
-        yield PageView(said_page(day), _title(d, day + 2), False, (), None, None, ())
+        yield PageView(said_page(day), _title(d, day + 2), False, (), None, None, (), day_number=day + 2)
 
 
 def _title(d: Desk, day: int) -> str:

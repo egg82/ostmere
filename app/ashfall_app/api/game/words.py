@@ -179,6 +179,8 @@ class BookPage(Wire):
     """What the person asked and was given an answer to."""
     day_ids: list[Id]
     """The chronicle's pages of the days the person spoke, oldest first."""
+    day_number: int | None
+    """The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part."""
 
 
 class Chapter(Wire):

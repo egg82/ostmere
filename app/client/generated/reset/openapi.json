@@ -1121,6 +1121,18 @@
             },
             "title": "Day Ids",
             "type": "array"
+          },
+          "day_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.",
+            "title": "Day Number"
           }
         },
         "required": [
@@ -1131,7 +1143,8 @@
           "sketch",
           "gone",
           "decided",
-          "day_ids"
+          "day_ids",
+          "day_number"
         ],
         "title": "BookPage",
         "type": "object"

@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "3b531a47822cf368",
+ "revision": "5b273560e10b209d",
  "chapters": [
   {
    "part": "happened",
@@ -14,7 +14,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": 2
     },
     {
      "page": "said_1",
@@ -24,7 +25,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": 3
     }
    ]
   },
@@ -63,7 +65,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     },
     {
      "page": "j2",
@@ -85,7 +88,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     },
     {
      "page": "j3",
@@ -129,7 +133,8 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     },
     {
      "page": "j4",
@@ -162,7 +167,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     }
    ]
   },
@@ -178,7 +184,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     }
    ]
   },
@@ -251,7 +258,8 @@
      "day_ids": [
       "said_0",
       "said_1"
-     ]
+     ],
+     "day_number": null
     },
     {
      "page": "f_p01",
@@ -275,7 +283,8 @@
       "Something you knew about Bertrand Attercliffe is gone from this page."
      ],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     },
     {
      "page": "f_p02",
@@ -308,7 +317,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     },
     {
      "page": "f_p03",
@@ -330,7 +340,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     }
    ]
   },
@@ -369,7 +380,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     }
    ]
   },
@@ -402,7 +414,8 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "day_ids": []
+     "day_ids": [],
+     "day_number": null
     }
    ]
   }

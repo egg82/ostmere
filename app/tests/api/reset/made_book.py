@@ -21,7 +21,7 @@ class Pages:
         said = [line(f"{page}_{i}", t, voice, links=[link(LinkTo.PERSON, PEOPLE[0]), link(LinkTo.PLACE, MILL)] if t == LINKED else None)
                 for i, t in enumerate(texts)]
         self.parts[part].append(w.BookPage.model_validate(
-            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], "decided": [], "day_ids": [], **over}))
+            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], "decided": [], "day_ids": [], "day_number": None, **over}))
         if new:
             self.new.add(page)
 
@@ -64,8 +64,8 @@ def few() -> Pages:
            gone=["Something you knew about Bertrand Attercliffe is gone from this page."])
     person(book, 2, "Keeps the biscuits.", "Says there are none.")
     person(book, 3, "Asks about the brush.")
-    book.add(BookPart.HAPPENED, "said_0", "Day 2")
-    book.add(BookPart.HAPPENED, "said_1", "Day 3")
+    book.add(BookPart.HAPPENED, "said_0", "Day 2", day_number=2)
+    book.add(BookPart.HAPPENED, "said_1", "Day 3", day_number=3)
     book.add(BookPart.DONE, "done_c1", "Paint the mill door")
     book.add(BookPart.NOTES, "notes_2", "Notes", "The second coat goes on when the first is dry.", "Tap a tin to open it.")
     book.add(BookPart.LONG_WORK, "w1", "The long fence", "Forty boards done. Nobody has counted what's left.", new=True)
@@ -83,7 +83,7 @@ def full() -> Pages:
         person(book, i, "Paints doors.", LINKED, new=i % 8 == 1,
                gone=["Something you knew about them is gone from this page."] if i == 9 else [])
     for i in range(90):
-        book.add(BookPart.HAPPENED, f"said_{i}", f"Day {i + 2}")
+        book.add(BookPart.HAPPENED, f"said_{i}", f"Day {i + 2}", day_number=i + 2)
     for i in range(24):
         book.add(BookPart.LONG_WORK, f"w{i}", f"Board {i + 1}", "One more board.", new=i >= 20)
     return book
