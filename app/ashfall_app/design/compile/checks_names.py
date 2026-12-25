@@ -102,6 +102,7 @@ def _records(made: Catalogue) -> Iterator[tuple[str, int, Any]]:
     yield from ((f"{s.stretch}/{s.kind}/{s.id}", order.get(s.stretch, len(order)), s) for s in made.screens)
     yield from ((i, order[at], e) for i, e in made.effects.items() if (at := i.partition("/")[0]) in order)
     yield from ((f"bill/{b.id}", len(order), b) for b in made.bill)
+    yield from ((f"maps/{m.id}", len(order), m) for m in made.maps)
     yield from ((f"{r.stretch}/carried/{r.id}", len(order), r) for r in made.carried)
 
 
