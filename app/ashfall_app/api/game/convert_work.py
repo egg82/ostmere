@@ -1,7 +1,9 @@
 """Questions, cards and parties, from the view to the wire."""
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from fractions import Fraction
+from types import MappingProxyType
 
+from ...engine.core.ids import StoreId
 from ...game.actions import Refusal, Why
 from ...economy.steps import Odds
 from ...game.views.choices import AnswerView, Asked, CardView, Party, QuestionView
@@ -59,9 +61,9 @@ def _answer(n: Names, a: AnswerView) -> work.Answer:
     )
 
 
-def _price(n: Names, rows: Iterable[tuple[str, int, int | None]]) -> list[work.Price]:
-    """Rows of a store, what is needed and what there is."""
-    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
+def _price(n: Names, rows: Iterable[tuple[str, int, int | None]], laid: Mapping[StoreId, int] = MappingProxyType({})) -> list[work.Price]:
+    """Rows of a store, what is needed and what there is, and what is laid by of it."""
+    return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, laid_units=laid.get(StoreId(s), 0), one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
 
 
 def _odds(n: Names, odds: Odds | None) -> work.Odds | None:
@@ -99,11 +101,11 @@ def card(n: Names, c: CardView) -> work.Card:
         changes=list(c.changes), matters=c.matters, stage=c.stage,
         stages=[work.Stage(stage=s.stage, done=s.done, takes=n.amounts(s.takes), waits=list(s.waits) if s.stage == c.stage else [])
                 for s in c.stage_rows],
-        price=_price(n, ((s, need, have) for s, have, need in c.inputs)),
+        price=_price(n, ((s, need, have) for s, have, need in c.inputs), c.laid),
         price_if_tapped=None if c.if_tapped is None else n.amounts(c.if_tapped), ready_at=c.ready_at, back_at=c.back_at,
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),
         settings=[setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
         work=c.work, one_place=c.one_place, every_job=c.every_job, unfilled=c.unfilled, nobody_on=c.nobody_on, no_room=c.no_room, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), mixable=c.mixable, queue_as=c.queue_as, may_queue=c.may_queue, opens_at=c.opens_at, glows=c.glows, in_sight=c.in_sight,
-        times=c.times, done_work=c.done_work, work_a_day=c.work_a_day, gives=list(c.gives),
+        times=c.times, done_work=c.done_work, work_a_day=c.work_a_day, gives=list(c.gives), makes=n.amounts(c.makes),
     )

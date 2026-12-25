@@ -89,7 +89,7 @@ const MOVED = "Something changed before that went through, so nothing was done. 
 assert.equal(one(p, ".moved").textContent, MOVED);
 assert.equal(p.main().hidden, true, "the old pick can still be confirmed");
 assert.equal(pick(p, "a1").getAttribute("aria-disabled"), "true");
-like(one(p, ".answers").textContent, /You have 2Not enough buttons: 2 more needed/);
+like(one(p, ".answers").textContent, /buttons 2 \/ 4/);
 
 // no answer came: said, the pick stands, nothing is sent again by itself, and one press tries it again
 let down = true;

@@ -87,7 +87,7 @@ class QuestionScreen implements Screen {
     this.who = askersOf(asked, view);
     this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view, true)]), ...prose(this.ctx, view, asked.paragraphs, isChange(asked) ? [] : asked.links));
     this.text.dataset["question"] = asked.question;
-    this.answers = answersOf(this.ctx, { answers: asked.answers, change: isChange(asked), pick: (a) => this.pick(a) });
+    this.answers = answersOf(this.ctx, { answers: asked.answers, view, change: isChange(asked), pick: (a) => this.pick(a) });
     this.side.replaceChildren(this.answers.node, ...this.after(asked));
     this.node.classList.toggle("wide", this.answers.node.className === "sides");
     this.pick(null);
@@ -97,7 +97,7 @@ class QuestionScreen implements Screen {
   /** The one on screen, drawn again with its buttons kept: what is picked stays, and so does the mark of a new one till the next time.
    * False: it says something else now, and is made anew. */
   private kept(now: Asked, view: View): boolean {
-    if (!this.asked || !this.answers || shapeOf(now, view) !== this.standing || !this.answers.update(now.answers)) return false;
+    if (!this.asked || !this.answers || shapeOf(now, view) !== this.standing || !this.answers.update(now.answers, view)) return false;
     this.asked = isChange(now) || isChange(this.asked) ? now : { ...now, new: this.asked.new };
     if (!isChange(this.asked)) this.askers(this.asked, view);
     this.answers.mark(this.picked?.answer ?? null);

@@ -46,7 +46,7 @@ def amount(store: int, items: float) -> Amount:
 
 
 def price(store: int, need: float, have: float) -> Price:
-    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q), one=ONE.get(STORES[store].id))
+    return Price(store=STORES[store].id, name=STORES[store].name, need_units=int(need * Q), have_units=int(have * Q), laid_units=0, one=ONE.get(STORES[store].id))
 
 
 def link(to: LinkTo, thing: Thing, words: str | None = None) -> w.Link:
@@ -84,7 +84,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         paragraphs=["Two coats, and a day to dry between them."], upside=None, at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
         ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[], done_work=None, work_a_day=None,
-        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, no_room=False, mixable=True, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t.id for n, t in enumerate(STORES) if n == i],
+        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, no_room=False, mixable=True, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t.id for n, t in enumerate(STORES) if n == i], makes=[],
     )
     return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})
 

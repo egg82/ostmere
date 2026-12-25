@@ -110,6 +110,13 @@ def needs_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:
     return None if use is None else {store: math.ceil(n / _pace(town, card) * left(town, entry)) for store, n in use.takes}
 
 
+def makes_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int]:
+    """What the rest of it makes, in engine units, whether or not there is room. Nothing while the line is closed."""
+    card = town.plan.catalogue.cards[entry.card]
+    use = line_use(town, card, True)
+    return {} if use is None else {store: int(n / _pace(town, card) * left(town, entry)) for store, n in use.makes}
+
+
 def _open(town: Town, entry: QueuedRun) -> bool:
     """The line can be worked, nothing it takes has run out and waits to fill, and it wouldn't only waste that."""
     needs = needs_of(town, entry)
