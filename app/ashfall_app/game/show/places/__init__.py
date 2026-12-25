@@ -2,15 +2,15 @@
 from collections.abc import Mapping
 from dataclasses import replace
 
-from ...design.cards import Card
-from ...design.evaluate import first
-from ...design.ids import PlaceId
-from ...design.opening.opens import PagePart
-from ...design.sides import words
-from ..drawn import Picture, PlaceView
-from ..told import OpenView
-from ..work import ScreenKind, ScreenView
-from .desk import TOWN, Desk
+from ....design.cards import Card
+from ....design.evaluate import first
+from ....design.ids import PlaceId
+from ....design.opening.opens import PagePart
+from ....design.sides import words
+from ...drawn import Picture, PlaceView
+from ...told import OpenView
+from ...work import ScreenKind, ScreenView
+from ..desk import TOWN, Desk
 from .done import done
 
 

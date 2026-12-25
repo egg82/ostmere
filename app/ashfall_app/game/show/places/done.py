@@ -1,10 +1,10 @@
 """The finished jobs that have a name, for the Book's Done and a place's past."""
 from collections.abc import Iterator
 
-from ...design.cards import Card
-from ...economy.cards import state_of
-from ...economy.stages import finished, unlisted
-from .desk import Desk
+from ....design.cards import Card
+from ....economy.cards import state_of
+from ....economy.stages import finished, unlisted
+from ..desk import Desk
 
 
 def done(d: Desk) -> Iterator[tuple[Card, str]]:

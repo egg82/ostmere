@@ -9,7 +9,7 @@ from ...story.state import Said
 from ..told import BookPart, PageView, PartView
 from .before import kept_back
 from .desk import Desk
-from .done import done
+from .places.done import done
 from .people import people, said_page
 from .said import all_spoken
 
