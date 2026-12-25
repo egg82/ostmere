@@ -1,0 +1,76 @@
+// The recordings' players: one for each way a recording is played, made and decoded once the first tap has given a context.
+import type { SoundSwitch } from "../../audio/mute";
+import { bindSilence, type PageLike } from "../../audio/page";
+import { createPlayer, type ContextLike, type Player } from "../../audio/player";
+import { BEDS, PIECES, SLOTS } from "../../audio/slots";
+import type { Breath } from "./breath";
+
+export type Kind = "once" | "bed" | "music";
+
+export interface LoadingDeps {
+  fetchBytes: (recording: string) => Promise<ArrayBuffer>;
+  page: PageLike;
+  mute: SoundSwitch;
+}
+
+/** Each way of playing has today's gain: a one-shot the tap's, a bed and the music theirs. */
+function slotsFor(kind: Kind, asset: string) {
+  return {
+    slots: kind === "once" ? { ...SLOTS, tap: { ...SLOTS.tap, asset } } : SLOTS,
+    beds: kind === "bed" ? { ...BEDS, wind: { ...BEDS.wind, asset } } : BEDS,
+    pieces: kind === "music" ? { evening: { ...PIECES.evening, asset } } : PIECES,
+  };
+}
+
+export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: Breath) {
+  const players = new Map<string, Player>();
+  const loads = new Map<string, Promise<boolean>>();
+  const refreshes: (() => void)[] = [];
+  const files = new Map<string, Promise<ArrayBuffer>>();
+  const seconds = new Map<string, number>();
+
+  /** One request a recording, a missing one too. A copy each time: decoding takes the buffer it is given. */
+  async function fetchOnce(recording: string): Promise<ArrayBuffer> {
+    let file = files.get(recording);
+    if (!file) files.set(recording, file = deps.fetchBytes(recording));
+    return (await file).slice(0);
+  }
+
+  async function make(kind: Kind, recording: string): Promise<boolean> {
+    const c = await opened;
+    const destination = held.into(c);
+    let ready = false;
+    const player = createPlayer({
+      ...slotsFor(kind, recording),
+      fetchBytes: fetchOnce,
+      makeContext: () => ({
+        get currentTime() { return c.currentTime; }, destination,
+        createGain: () => c.createGain(), createBufferSource: () => c.createBufferSource(),
+        decodeAudioData: async (bytes) => {
+          const buffer = await c.decodeAudioData(bytes);
+          ready = true;
+          seconds.set(recording, (buffer as { duration: number }).duration);
+          return buffer;
+        },
+        resume: () => c.resume(), suspend: () => c.suspend(),
+      }),
+    });
+    refreshes.push(bindSilence(player, deps.page, deps.mute));
+    players.set(`${kind}:${recording}`, player);
+    await player.start();
+    return ready;
+  }
+
+  return {
+    player: (kind: Kind, recording: string) => players.get(`${kind}:${recording}`),
+    /** How long a decoded recording is. */
+    seconds: (recording: string) => seconds.get(recording)!,
+    refresh() { for (const refresh of refreshes) refresh(); },
+    load(kind: Kind, recording: string): Promise<boolean> {
+      const key = `${kind}:${recording}`;
+      let load = loads.get(key);
+      if (!load) loads.set(key, load = make(kind, recording).catch(() => false));
+      return load;
+    },
+  };
+}
