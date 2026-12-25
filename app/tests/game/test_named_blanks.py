@@ -19,6 +19,9 @@ from tests.economy.small import rate
 from tests.game.joined import book, start
 from tests.story import small as story
 from tests.story.small import flag
+from tests.story.conftest import made
+
+__all__ = ["made"]
 
 
 def says(name: str, made: Catalogue, save: Save | None = None) -> str:
@@ -88,3 +91,26 @@ def test_en156_the_pages_gone_are_counted_and_each_working_a_page_paid_for_is_jo
 def test_en156_with_no_page_gone_and_none_paid_for_there_is_no_number_and_no_words() -> None:
     made = book()
     assert [says(name, made) for name in ("pages_gone", "great_workings")] == [f"It is {UNKNOWN}."] * 2
+
+
+def test_en73_the_signs_days_are_the_counts_and_one_while_it_is_held() -> None:
+    made = book()
+    new = start(made)
+    save = replace(new, calendar=replace(new.calendar, days=5))
+
+    def signed(phase: Season, ends: int | None) -> str:
+        clock = replace(save.story.season, phase=phase, ends_dawn=ends)
+        return says("sign_days", made, replace(save, story=replace(save.story, season=clock)))
+    assert signed(Season.COUNTING, save.calendar.days + 3) == "It is three."
+    assert signed(Season.HELD, save.calendar.days - 2) == "It is one."
+    assert signed(Season.HELD, None) == f"It is {UNKNOWN}."
+
+
+def test_en73_the_sheets_line_says_the_signs_days(made: Catalogue) -> None:
+    sums = {s.id for s in made.sums.values() if isinstance(s.body, Ref) and s.body.text == "game:sign_days"}
+    [line] = [x for lines in made.lines.values() for x in lines if any(c.value in sums for b in x.blanks.values() for c in b.sum)]
+    save = start(made)
+    clock = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + 3)
+    said = spoken(replace(save, story=replace(save.story, season=clock)), made, line, Seam())
+    assert line.stretch == "i-3" and UNKNOWN not in said
+    assert "three" in said.lower() or "3" in said
