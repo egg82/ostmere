@@ -55,6 +55,9 @@ export function runOf(view: View, card: Card): { work: number; done_work: number
   return row?.kind === "run" && row.card === card.card ? row : null;
 }
 
+/** The player's own hands are on it, whether a tap, a rule or Next put them there. */
+export const handsOn = (view: View, card: Card): boolean => view.days[0]?.job === card.card || runOf(view, card) !== null;
+
 /** When what is under way on it ends, on the story's clock. */
 export function endsOf(view: View, card: Card): number | null {
   const run = runOf(view, card);
@@ -74,7 +77,7 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
 
 /** Work is being done on it now, for a card whose group says only that it is news. A job in the running mix may wait. */
 export const worked = (view: View, card: Card): boolean =>
-  card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || runOf(view, card) !== null;
+  card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || handsOn(view, card);
 
 /** It is worked on, or is in a mix that runs. */
 export const going = (view: View, card: Card): boolean => worked(view, card) || workersOf(view, card.card).length > 0;

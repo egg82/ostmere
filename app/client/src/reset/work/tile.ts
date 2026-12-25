@@ -5,7 +5,7 @@ import { lasts } from "../head/rates";
 import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { type Card, fullOf, held, leftText, runOf, shortBy, whenText, worked } from "./facts";
+import { type Card, fullOf, handsOn, held, leftText, runOf, shortBy, whenText, worked } from "./facts";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -51,7 +51,7 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
-  if (runOf(view, card)) return rows;
+  if (handsOn(view, card)) return rows;
   const price = card.price.map((p) => {
     const short = shortBy(p) > 0, need = itemsNeeded(p.need_units);
     const n = short && p.have_units !== null ? ctx.word("amount", { n: itemsHeld(p.have_units), cap: need }) : need;

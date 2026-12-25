@@ -9,21 +9,21 @@ import { endsOf, runOf, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
-import { mixList } from "./list/list";
+import { byRule, mixList } from "./list/list";
 import { daySays, type DaySays } from "./says";
 
 const TICK_MS = 1000;
 
 /** The job that the hands are on and that ends first: a tapped one has them all, and a mix's go on side by side. */
-function doing(view: View): { card: Card; ends: number; hue: string } | null {
-  const tapped = view.cards.find((c) => runOf(view, c));
+function doing(view: View): { card: Card; ends: number | null; hue: string } | null {
+  const tapped = view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
   const parts = view.mixes.find((m) => m.mix === view.days[0]?.running)?.parts ?? [];
   const at = (card: Card): number => parts.findIndex((p) => "card" in p && p.card === card.card);
   const mine = tapped ? [tapped] : view.cards.filter((c) => at(c) >= 0);
   return mine.flatMap((card) => {
     const ends = endsOf(view, card);
-    return ends === null ? [] : [{ card, ends, hue: tapped ? "" : hueOf(at(card)) }];
-  }).sort((a, b) => a.ends - b.ends)[0] ?? null;
+    return ends === null && !tapped ? [] : [{ card, ends, hue: tapped ? "" : hueOf(at(card)) }];
+  }).sort((a, b) => a.ends! - b.ends!)[0] ?? null;
 }
 
 /** What opens stands on the strip, however tall large text has made it. */
@@ -66,7 +66,8 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     count.hidden = !there;
     setText(first, ctx.word("new_mix"));
     const day = view.days[0];
-    named(ctx, mix, mixName, view.mixes.find((m) => m.mix === (day?.running ?? day?.active))?.name ?? "");
+    const rule = day && day.job !== null ? byRule(ctx, day)[0] : undefined;   // a rule runs a job: it stands where the mix does
+    named(ctx, mix, mixName, rule ?? view.mixes.find((m) => m.mix === (day?.running ?? day?.active))?.name ?? "");
     setText(countName, queued > 0 ? `${ctx.word("heading/queue")} ${queued}` : ctx.word("heading/queue"));
     mixes.draw(view, owner);
     if (mix.hidden) mixes.shut();
@@ -78,10 +79,10 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   }
 
   function drawJob(view: View, says: DaySays | null): void {
-    const on = doing(view), togo = on ? Math.max(0, on.ends - ctx.now()) : 0;
+    const on = doing(view), togo = on && on.ends !== null ? Math.max(0, on.ends - ctx.now()) : null;
     setText(job, says?.stopped || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
     now.className = `th-now ${on?.hue ?? ""}`;
-    done.style.width = `${(on && on.card.work > 0 ? 1 - Math.min(1, togo / on.card.work) : 0) * 100}%`;
+    done.style.width = `${(on && togo !== null && on.card.work > 0 ? 1 - Math.min(1, togo / on.card.work) : 0) * 100}%`;
   }
 
   const tick = (): void => {
