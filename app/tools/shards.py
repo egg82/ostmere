@@ -16,13 +16,14 @@ from itertools import combinations
 SHARDS = "abcdefg"
 A_PATHS = ("tests/saves", "tests/web")
 A_LEAVES = ("tests/saves/catching_up",)   # under A_PATHS but shard D's
-C_LEAVES = ("tests/game/bill",)   # under F_PATHS but shard C's
+C_LEAVES = ("tests/game/bill", "tests/game/stops")   # under F_PATHS but shard C's
 D_LEAVES = ("tests/game/ahead", "tests/game/pictured")   # under F_PATHS but shard D's
 E_LEAVES = ("tests/game/shown",)   # under F_PATHS but shard E's
+G_LEAVES = ("tests/game/opening/cut_in",)   # under F_PATHS but shard G's
 C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire", *C_LEAVES)
 D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts", *D_LEAVES)
 E_PATHS = ("tests/design", "tests/api/reset", *E_LEAVES)
-G_PATHS = ("tests/economy", "tests/story")
+G_PATHS = ("tests/economy", "tests/story", *G_LEAVES)
 F_PATHS = ("tests/game",)
 # What `tests` runs: the playthrough-marked tests have their own jobs.
 SELECT = ("-m", "not playthrough")
@@ -40,7 +41,7 @@ def shard_args(shard: str) -> list[str]:
     if shard == "e":
         return list(E_PATHS)
     if shard == "f":
-        return [*F_PATHS, *(f"--ignore={path}" for path in (*C_LEAVES, *D_LEAVES, *E_LEAVES))]
+        return [*F_PATHS, *(f"--ignore={path}" for path in (*C_LEAVES, *D_LEAVES, *E_LEAVES, *G_LEAVES))]
     if shard == "g":
         return list(G_PATHS)
     raise SystemExit(f"unknown shard {shard!r}: a, b, c, d, e, f or g")
