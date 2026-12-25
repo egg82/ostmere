@@ -16,6 +16,7 @@ EXAMPLES = (
     ("in every", "0.4", "two in every five"), ("in every", "1/3", "one in every three"), ("share", "1", "all"), ("ordinal", "4", "fourth"),
     ("ordinal", "21", "twenty-first"), ("ordinal", "20", "twentieth"), ("noun:load", "0.5", "half a load"), ("noun:night", "2", "two nights"),
     ("noun:cart", "1.5", "one and a half carts"), ("noun:person", "3", "three people"),
+    ("over", "1/3", "1/3"), ("over", "0.33", "1/3"), ("over", "2", "2"), ("count:hour", "1", "1 hour"), ("count:hour", "2.5", "2.5 hours"),
     ("noun:hour", "1", "an hour"), ("noun:day", "1", "a day"), ("noun:hide", "1", "a hide"), ("", "0.1", "a tenth"), ("", "2.5", "two and a half"),
 )
 

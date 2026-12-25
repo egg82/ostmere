@@ -218,6 +218,7 @@ game:<name>                  anything else only the game knows
 - `as` is how the number is said, and is optional: `words` where the text wants it written out, `noun:night` where it needs its noun with it
   (one night, two nights). It also takes `fraction` (a third), `in every` (two in every five), `times` (twice), `again` (half as much
   again), `share` (all of it), `days` (half a day), `article` (a, an), `roughly` (nearly eight), `noun:<word>` (one hide), `ordinal` and `capital`.
+  In the page's own voice, which has numbers: `over` (1/3) and `count:<word>` (1 hour, 2 hours). A percent is a sum, `(rate:... - 1) * 100`, with no `as`.
 - A fill that isn't `{"from", "example"}` is its own sum: a state, `stage:`, `input:`, `cost:`, or `built`, which lists what was finished.
 
 ## Offers
