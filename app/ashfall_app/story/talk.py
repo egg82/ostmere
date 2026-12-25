@@ -7,7 +7,7 @@ from itertools import islice
 
 from ..design.cards import Sets
 from ..design.catalogue import Catalogue
-from ..design.conditions import Atom, Condition, Fact, Not, Op
+from ..design.conditions import Atom, Condition, Fact, Facts, Not, Op
 from ..design.evaluate import holds
 from ..design.ids import PlaceId, StretchId
 from ..design.records import Line, Slot
@@ -147,13 +147,16 @@ def _in_one_line(raids: Sequence[Raid]) -> int:
     return next((n for n, (place, _, _) in enumerate(raids) if place != "town"), len(raids)) or 1
 
 
+def of_a_raid(catalogue: Catalogue, facts: Facts) -> list[Line]:
+    """Those that can tell of the raid that waits first, of the latest stretch that has one."""
+    took = facts.value((Fact.STATE, "raid_took"))
+    held = [line for line in versions(catalogue, Slot.RAID, facts, lambda line: took not in NO_CART or _names(line.when, took)) if line.text]
+    return [line for line in held if line.stretch == held[0].stretch]
+
+
 def _raid_line(work: Working) -> list[Line]:
-    """Of those that hold in the latest stretch that has one, the one said least often, the first in order (EN68, ruling 599.5).
-    It plays again for another raid."""
-    took = work.facts.value((Fact.STATE, "raid_took"))
-    held = [line for line in versions(work.catalogue, Slot.RAID, work.facts, lambda line: took not in NO_CART or _names(line.when, took)) if line.text]
-    latest = [line for line in held if line.stretch == held[0].stretch]
-    return sorted(latest, key=lambda line: work.story.raid_turns.get(line.id, 0))[:1]
+    """The one said least often, the first in order (EN68, ruling 599.5). It plays again for another raid."""
+    return sorted(of_a_raid(work.catalogue, work.facts), key=lambda line: work.story.raid_turns.get(line.id, 0))[:1]
 
 
 def _names(when: Condition, took: object) -> bool:

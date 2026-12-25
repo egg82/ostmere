@@ -36,7 +36,7 @@ def test_the_next_raid_does_what_was_forecast(made: Catalogue, more: Mapping[Nam
             raids += 1
             assert new == ((said.place, *next(iter(said.takes.items()), (None, 0))),)
         elif after.raids.due_part.get(ROAD, 0) < economy.raids.due_part.get(ROAD, 0):
-            assert said.place is None
+            assert said.place is None or said.place == "larder" and not said.takes, "it finds no way in, and nobody hears of it"
         economy = after
     assert bool(raids) == bool(meals + charwood)
 

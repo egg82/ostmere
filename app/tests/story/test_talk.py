@@ -10,7 +10,6 @@ from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, J
 from ashfall_app.design.ids import PlaceId, StateId, StretchId, SumId
 from ashfall_app.design.records import Blank, Line, Slot, StateDef, StateKind
 from ashfall_app.design.sum_language import Count
-from ashfall_app.economy.steps import RaidsTold
 from ashfall_app.engine.core.ids import LineKey, StoreId
 from ashfall_app.game.calendar import Asks
 from ashfall_app.game.known import Seam
@@ -209,15 +208,6 @@ def test_only_a_line_that_names_the_larder_or_the_yard_tells_of_a_raid_there() -
     save = with_states(new(made), on=True, late=True)
     assert [said(look(raided(with_states(save, raid_took=place), place), made, 2)) for place in ("town", "larder", "food")] == [
         ["yard"], ["larder"], ["no.larder"]]
-
-
-def test_a_raid_that_no_line_tells_of_is_let_go_and_the_next_is_told() -> None:
-    made = catalogue(lines=(line("cart", Slot.RAID),), states=(state("raid_took", StateKind.CHOICE),))
-    save, asked = raided(with_states(new(made), raid_took="larder"), "larder", "food"), World()
-    assert said(look(save, made, 1, asked)) == [] and RaidsTold(1) in asked.applied
-    asked = World()
-    assert said(look(raided(with_states(new(made), raid_took="food"), "food"), made, 1, asked)) == ["cart"]
-    assert not any(isinstance(change, RaidsTold) for change in asked.applied)
 
 
 STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))

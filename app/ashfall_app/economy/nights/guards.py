@@ -68,7 +68,11 @@ def pins_down(town: Town) -> Economy:
     return replace(town.economy, tallies={**town.economy.tallies, PINS + leg.place: int(max(turns))})
 
 
+def turned_by_line(town: Town) -> Fraction:
+    """How many the guards of the whole road turn away in a paid period, used up or not."""
+    return max([r.amount for r in town.plan.raiding if is_line_guard(r) and isinstance(r.amount, Fraction) and acts(town, r)], default=NONE)
+
+
 def patrolled(town: Town, leg: Leg) -> bool:
     """The guards of the whole road have a turn left, which they use where nothing at the place itself does. The larder is not on the road."""
-    turns = max([r.amount for r in town.plan.raiding if is_line_guard(r) and isinstance(r.amount, Fraction) and acts(town, r)], default=NONE)
-    return leg.within == LINE and not guarded(town, leg) and not pinned(town, leg) and sum(name.startswith(TURNED) for name in town.economy.tallies) < turns
+    return leg.within == LINE and not guarded(town, leg) and not pinned(town, leg) and sum(name.startswith(TURNED) for name in town.economy.tallies) < turned_by_line(town)
