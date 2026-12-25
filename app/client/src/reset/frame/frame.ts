@@ -182,8 +182,6 @@ export class Frame {
     const at = `${tab}/${place}`;
     if (at !== this.at) { this.at = at; this.stores.left(); }
     this.stores.draw(view, held);
-    // in front of the player, so each is New until another tab or place is up
-    if (tab !== null && !WIDE_TABS.includes(tab) && !this.telling && window.matchMedia(LOW_UNDER_SCENE).matches) this.ctx.fresh.openAll(held.map((s) => [s.store, s.new]));
     this.skills.draw(view);
   }
 

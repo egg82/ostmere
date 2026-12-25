@@ -1,7 +1,7 @@
 // The stores (SC46): the town's and each outpost's under their own names, the ones that something changes as rows in the order they were taken
 // in, and the still ones under them.
 import { el, place, rekey, setText } from "../../ui/dom";
-import { phone } from "../frame/scroll";
+import { phone, wide } from "../frame/scroll";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Folded } from "./head";
@@ -20,6 +20,7 @@ export function storesCard(ctx: ScreenContext): Folded {
   return {
     panel,
     draw(view) {
+      if (wide()) return null;   // they have a tab (storespage.ts)
       const all = storesShown(view);
       if (panel.hidden) stores.left();
       stores.draw(view, all);
