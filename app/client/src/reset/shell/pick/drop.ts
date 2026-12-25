@@ -1,7 +1,7 @@
 // What a button of the phone's strip or of the wide head opens over the page, under a shade. The same button, the shade or a
-// choice shuts it, and so does a press on anything else, so one is open at a time (shell/pick/popup.ts).
-import { el, tapFeedback } from "../../ui/dom";
-import { popup, type Popup } from "../shell/pick/popup";
+// choice shuts it, and so does a press on anything else, so one is open at a time (popup.ts).
+import { el, tapFeedback } from "../../../ui/dom";
+import { popup, type Popup } from "./popup";
 
 export interface Drop { node: HTMLElement; panel: HTMLElement; popup: Popup }
 

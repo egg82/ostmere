@@ -7,9 +7,9 @@ import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { endsOf, runOf, type Card } from "../work/facts";
 import { hueOf } from "./bar";
-import { drop } from "./drop";
+import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
-import { mixList } from "./list";
+import { mixList } from "./list/list";
 import { daySays, type DaySays } from "./says";
 
 const TICK_MS = 1000;

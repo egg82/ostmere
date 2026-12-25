@@ -1,5 +1,5 @@
 /* The rows of the mix list (mixes/list.ts) and of Next (queue/list.ts), the same at both sizes, and what the strip and the wide
-   head open over the page (mixes/drop.ts). */
+   head open over the page (shell/pick/drop.ts). */
 .th-slot { display: contents; }
 .tq-shade { display: none; position: fixed; z-index: 1; inset: 0; background: rgba(8, 7, 8, 0.62); }
 .tq-up, .tq-drop { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--raise); }

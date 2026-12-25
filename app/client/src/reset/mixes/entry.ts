@@ -6,7 +6,7 @@ import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
 import { named } from "./hands";
-import { mixList, whole } from "./list";
+import { mixList, whole } from "./list/list";
 import { daySays, type DaySays } from "./says";
 import { refOf, WHOLE } from "./shares";
 

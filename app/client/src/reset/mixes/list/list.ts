@@ -1,13 +1,13 @@
 // The list of mixes, the one for the whole game: the running one first with its edge, the chosen one ticked, a press on one puts
 // it to work, Edit beside it and New mix at the foot. It opens from the button it is given.
-import { el, keyed, setText, tapFeedback } from "../../ui/dom";
-import type { ScreenContext, View } from "../shell/screen";
-import { Doing } from "../work/doing";
-import { hueOf } from "./bar";
-import { drop } from "./drop";
-import type { Drafts } from "./drafts";
-import { nameOf } from "./facts";
-import { PERCENT, refOf, WHOLE } from "./shares";
+import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
+import type { ScreenContext, View } from "../../shell/screen";
+import { Doing } from "../../work/doing";
+import { hueOf } from "../bar";
+import { drop } from "../../shell/pick/drop";
+import type { Drafts } from "../drafts";
+import { nameOf } from "../facts";
+import { PERCENT, refOf, WHOLE } from "../shares";
 
 type Mix = View["mixes"][number];
 const JOBS = 3;
