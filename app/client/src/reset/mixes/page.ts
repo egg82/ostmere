@@ -65,16 +65,19 @@ export class MixPage extends MixSends implements Screen {
       const part = this.now?.draft.now[i];
       if (part) this.tune(refOf(part));
       return this.edit((d) => stepped(d, dragged(d.now, i, to), going));
+    }, (i) => {
+      const part = this.now?.draft.now[i];
+      if (part) this.openRow(refOf(part));
     });
     this.goal = goalLine(ctx, (store) => { this.short = this.short === store ? null : store; this.adding = false; this.redraw(); });
     this.rows = shareRows(ctx, {
-      open: (r) => { this.tune(r); this.redraw(); this.rows.focus(r); },
+      open: (r) => { this.openRow(r); },
       nudge: (r, way, going) => { this.share(r, (parts) => nudged(parts, r, way), going); },
       set: (r, share) => { this.share(r, (parts) => withShare(parts, r, share), false); },
     });
     this.tiles = addTiles(ctx, (r) => {
       // a maker that the mix has already is only opened
-      if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.tune(r); this.redraw(); this.rows.focus(r); return; }
+      if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.openRow(r); return; }
       this.share(r, (parts) => joined(parts, r), false);
     });
     this.foot = mixFoot(ctx, {
@@ -172,6 +175,12 @@ export class MixPage extends MixSends implements Screen {
     if (this.now) this.drafts.tune(this.now.mix.mix, keyOf(r));
   }
 
+  private openRow(r: Ref): void {
+    this.tune(r);
+    this.redraw();
+    this.rows.focus(r);
+  }
+
   /** An edit of one job's share, whose row is then the open one. */
   private share(r: Ref, how: (parts: readonly Part[]) => Part[], going: boolean): void {
     this.tune(r);
@@ -219,7 +228,9 @@ export class MixPage extends MixSends implements Screen {
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
     this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.name, state: stateOf(ctx, now) });
-    const s = shown(ctx, now, saved, after, open);
+    // an edit's own forecast, or else that of the mix as saved where it isn't the one running
+    const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
+    const s = shown(ctx, now, saved, after, pending, open);
     this.bar.draw({ view, bar: s.bar, parts: draft.now, chosen: s.open, idle: s.idle });
     this.goal.draw(s.sides, saved, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
