@@ -50,6 +50,8 @@ class StorySource:
         fact, ident = name
         if fact is Fact.STATE:
             return self._state(StateId(ident))
+        if fact is Fact.SET:
+            return self._put(StateId(ident))
         if fact is Fact.SEEN:
             return ident in self.story.seen
         if fact is Fact.OPENED:
@@ -68,9 +70,14 @@ class StorySource:
         state = self._catalogue.states.get(name)
         if state is not None and counted(state) and (count := self._rest.value((Fact.STATE, name))) is not None:
             return count
-        if name in self.story.states:
-            return self.story.states[name]
-        return self._rest.value((Fact.STATE, name)) if state is None or counted(state) else state.start
+        if name in self.story.states or state is not None and not counted(state):
+            return self._put(name)
+        return self._rest.value((Fact.STATE, name))
+
+    def _put(self, name: StateId) -> Value:
+        """As the story or the player left it, whatever the game counts."""
+        state = self._catalogue.states.get(name)
+        return self.story.states[name] if name in self.story.states else state.start if state else None
 
     def _since(self, fact: Fact, ident: str) -> int | None:
         then = self.story.seen.get(BeatId(ident)) or self.story.since.get(ident) or self.story.stages.get(ident)

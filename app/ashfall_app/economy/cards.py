@@ -10,6 +10,7 @@ from ..design.conditions import Fact, Facts, Value
 from ..design.evaluate import first
 from ..design.effects import PersonTarget, StateTarget
 from ..design.ids import PLAYER, PersonId, StateId
+from ..design.parts.worked_out import left_at
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -198,7 +199,7 @@ def set_now(card: Card, facts: Facts) -> Mapping[StateId, Value]:
     """The card's settings, as a job, a trip or a stage reads them when it starts."""
     out: dict[StateId, Value] = {}
     for setting in card.settings:
-        value = facts.value((Fact.STATE, setting.state))
+        value = facts.value(left_at(setting.state))
         assert not isinstance(value, frozenset)
         out[setting.state] = value
     return out
@@ -265,7 +266,7 @@ def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:
         if finished(state, card) or not town.facts.holds(card.when):
             continue
         for setting in card.settings:
-            now, offered = town.facts.value((Fact.STATE, setting.state)), first(setting.values, town.facts.holds)
+            now, offered = town.facts.value(left_at(setting.state)), first(setting.values, town.facts.holds)
             if now is not None and offered and now not in offered:
                 sets.append({setting.state: SetTo(offered[0])})
                 state = replace(state, fell=state.fell | {setting.state})

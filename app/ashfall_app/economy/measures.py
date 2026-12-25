@@ -14,7 +14,7 @@ from ..design.until_change.same import Same
 from ..design.parts.worked_out import counted as is_counted
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
-from .working.feeding import FED, gets
+from .working.feeding import GIVEN
 from .hands.bar import is_full
 from .limits import levels
 from .nights.counted import COUNTED
@@ -251,7 +251,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
     **{name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in (PEN_UNFED, TOOK_PELTS)},
     **{name: Row(lambda seen, of=of: of(seen.town.economy)) for name, of in COUNTED.items()},
-    **{name: Row(lambda seen, name=name: gets(seen.town, name)) for name in FED}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
+    **{name: Row(lambda seen, of=of: of(seen.town)) for name, of in GIVEN.items()}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW),
     "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS} | {

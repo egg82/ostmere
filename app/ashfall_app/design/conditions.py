@@ -35,6 +35,9 @@ class Fact(Enum):
     UNPAID = "unpaid"
     """That the line of the season's bill with that id stands unpaid. No sheet writes it: the catalogue joins it to the rule of
     what the line `holds`."""
+    SET = "set"
+    """What the player left a setting at, where the game counts how much of it is in force: for the setting's own control and what
+    pays for it. No sheet writes it."""
 
     __hash__ = object.__hash__
     """Enum's own is a call in Python for each name that is looked up."""
