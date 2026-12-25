@@ -56,6 +56,7 @@ assert.ok(line(p).textContent.includes(held.name));
 
 // a finger that has just pressed something holds it where it is, and it goes 1.5 s later
 for (const type of ["pointerdown", "pointerup"]) p.root.querySelector(".tab")!.dispatchEvent(new FakeEvent(type));
+await wait(60);   // the press and its click are over
 await show(p, view({ stores: falls(5 * HOUR) }));
 assert.ok(!line(p).hidden, "it went under a finger");
 clock += 1600;

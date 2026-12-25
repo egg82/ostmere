@@ -99,7 +99,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   let on: TabRow["id"] | null = null;
   /** Town has had something on it: its tab stays from then on. */
   let town = false;
-  const tabs = TABS.map((row) => tabButton(row, () => { if (!node.isConnected) { ctx.toTab(row.id); return; } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
+  const tabs = TABS.map((row) => tabButton(row, () => { if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, page, back.node);

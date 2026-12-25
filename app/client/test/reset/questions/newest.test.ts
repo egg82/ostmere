@@ -50,6 +50,7 @@ p = await up(asks());
 assert.equal(box(p).children.length, 0);
 tab(p, "work").dispatchEvent(new FakeEvent("pointerdown"));
 tab(p, "work").dispatchEvent(new FakeEvent("pointerup"));
+await wait(60);   // the press and its click are over
 await take(p, asks(true));
 assert.equal(box(p).children.length, 0, "it came under the finger");
 now = 2000;
