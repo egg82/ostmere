@@ -33,7 +33,7 @@ Serves: the owner: "Never enough room on mobile", and other idle games manage it
 **SC1.** No place takes more taps than the table gives, on the phone and on a desktop.
 Serves: Issue UI ("Too many taps to reach a place"). Carried by: `ui/tabs.ts`, `ui/panelnav.ts`, `ui/partseat.ts`. Checked by: a scripted tap to each row on the late save, which counts them.
 
-**SC2.** When a card, question, goal or note names a place, a person or a store with a page of its own, tapping the name opens that page. Back returns to where the player was, at the same scroll.
+**SC2.** A goal, a note and each thing that waits in the coming-home scene leads to one place, card, question or store, and a tap on it goes there (format.md, `leads`). Names inside any other text are plain, and never look as if they could be pressed. Back returns to where the player was, at the same scroll.
 Serves: Issue UI; the sheets send the player to pages by name, as in `ii-5:line_page`, `iii-5:nights_left` and `iii-4:wall_page`. Carried by: `ui/back.ts`; the links are new. Checked by: following one of each and going back.
 
 **SC3.** A tab, store, skill page or board isn't shown until the record that opens it holds. Its first showing is marked until the player opens it. Town's tab has no record: it is there once its page has something on it besides its title, and from then on. On a phone that is the first minute, since the picture is there. On a desktop it is the first person other than the player. Until then its slot is empty, and no other tab moves when it comes. A skill's page is its row on the town's page, under the stores: its name, its level, a bar to the next level and what that level brings. Under the bar are the cards on screen that raise it. At its top the row is the name, the level and `skill_top` on one line, with no bar and no cards. A skill that no record opens has its row from the first card on screen that trains it or asks for a level of it, and keeps it. Tapping the level a card asks for goes to that row.
@@ -185,7 +185,7 @@ Serves: issue 949, playing at the player's own pace; EN79. Carried by: the rules
 
 ## The goal, the season and the stores
 
-**SC44.** One goal line is always on screen. On a phone it scrolls away with the head, as today, and is back at the top of the page. It is the first that holds from the latest stretch that has any, and it opens in full on a tap if it doesn't fit. A phone shows about the first 50 letters, so the job and its count stand first and the reason after them. Where it names a step that waits on a walk or a job, tapping it goes to that place or card.
+**SC44.** One goal line is always on screen. On a phone it scrolls away with the head, as today, and is back at the top of the page. It is the first that holds from the latest stretch that has any, and it opens in full on a tap if it doesn't fit. A phone shows about the first 50 letters, so the job and its count stand first and the reason after them. Where it leads somewhere (format.md, `leads`), a tap on it goes there, and it has an arrow. One that leads nowhere has none, and a tap only opens it.
 Serves: format.md, the slots table (`goal`); #945. Carried by: `ui/story/aim.ts`. Checked by: the page against the reader's goal on one saved play.
 
 **SC45.** The season has a card in the head: its name, what it changes, and, from the sign on, what comes next and the days left at most. When nothing is counting it says so.
@@ -221,7 +221,7 @@ Serves: `i-1/screen.jsonl`, `heap_count`, `iii-5/screen.jsonl`, `two_buttons`. C
 
 ## Coming home
 
-**SC54.** After three days away, the first thing on screen is the coming-home scene: the opener, what was finished if anything was, then what is waiting, each of those last a link. One other scene plays, and the rest wait for the next visit.
+**SC54.** After three days away, the first thing on screen is the coming-home scene: the opener, what was finished if anything was, then what is waiting, each of those last a link where it leads somewhere (SC2). One other scene plays, and the rest wait for the next visit.
 Serves: format.md (`return`, `built:`); GA12. Carried by: Chronicle and unwrap, `game/book/awaylines.ts`. Checked by: returns after 3, 21 and 60 days.
 
 **SC55.** The town is drawn from the save at once, and says it is catching up until it has. No number is shown as current before then, and nothing can be tapped that depends on one.

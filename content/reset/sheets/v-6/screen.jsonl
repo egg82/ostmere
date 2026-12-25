@@ -1,5 +1,5 @@
 {"id": "season_held", "when": "stone_held", "lines": ["screen.v6.season"], "why": "GB6, CL29: the season card counts nothing in this stretch, and says that a season is seven days and when the first seven start"}
-{"id": "map_rim", "when": "seen:first_morning", "lines": ["screen.v6.map"], "why": "The edge is drawn on the map where the light stopped, and it's the first look at it by day"}
+{"id": "map_rim", "when": "seen:first_morning", "lines": ["screen.v6.map"], "why": "The edge is drawn on the map where the light stopped, and it's the first look at it by day", "leads": {"tab": "map"}}
 {"id": "death_words", "when": "stone_held & final_way=sorrel", "lines": ["screen.v6.death"], "why": "r1-76, r4-N2: what a death costs from now on. The same words stand on every chosen fight's card (gap 25)"}
 {"id": "snd_catch", "when": "seen:it_catches", "sound": "a big fire taking hold", "piece": "big_fire_catching", "asset": "big_fire_catching", "why": "Step 1", "plays": "once"}
 {"id": "snd_quiet", "when": "seen:nobody_holds & !seen:first_morning", "sound": "one loud fire, and no voices", "piece": "big_fire", "asset": "big_fire", "why": "Step 4: the song has run down", "plays": "silence", "at": "town"}

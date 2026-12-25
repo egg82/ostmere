@@ -34,6 +34,14 @@ def test_somebody_who_stands_nowhere_is_found(change: Record, wrong: str) -> Non
     assert places.problems(sheets, ROOT) == [f"{sheets[AT].id}: lucy: {wrong}"]
 
 
+@pytest.mark.parametrize(("to", "wrong"), [({"card": "clay_hearth"}, []), (None, []), ({"card": "barn"}, ["it can't lead to {'card': 'barn'}"]), ({"person": "lucy"}, ["it can't lead to {'person': 'lucy'}"])])
+def test_a_line_leads_only_to_something_there(to: Record | None, wrong: list[str]) -> None:
+    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
+    line = next(x for x in sheets[0]["lines"] if x["in"] == "goal")
+    line["leads"] = to
+    assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: {line['id']}: {w}" for w in wrong]
+
+
 @pytest.mark.parametrize("there", [{"person": "lucy"}, {"piece": "camp_fire"}, {"card": "clay_hearth"}])
 def test_somebody_can_go_with_a_person_a_thing_or_a_card(there: Record) -> None:
     sheets = [*SHEETS[:AT], copy.deepcopy(SHEETS[AT]), *SHEETS[AT + 1:]]
@@ -67,6 +75,8 @@ def test_a_thing_never_drawn_and_a_card_with_no_real_spot_are_found() -> None:
     ("maps", {"ground": [{"id": "x", "what": "x", "when": "always", "at": [{"when": "seen:K1", "at": [1, 1]}]}]}, "x: no at that always holds"),
     ("maps", {"ground": [{"id": "x", "what": "x", "when": "always", "line": [[1, 1], [961, 1]]}]}, "x: 961, 1 is off the sheet"),
     ("maps", {"ground": [{"id": "x", "what": "x", "when": "always", "at": [1, 1]}] * 2}, "two things called x"),
+    ("maps", {"rim_from": "always", "rim": [{"id": "x", "when": "seen:no_such", "at": [1, 1]}]}, "x: no seen called 'no_such' in 'seen:no_such'"),
+    ("maps", {"lamps": {"when": "always", "line": [[1, -1]]}}, "lamps: 1, -1 is off the sheet"),
 ])
 def test_a_page_a_picture_or_a_spot_with_a_bad_case_is_found(tmp_path: Path, stem: str, change: Record, wrong: str) -> None:
     for name in ("pages", "pictures", "spots", "maps", "ui-words"):

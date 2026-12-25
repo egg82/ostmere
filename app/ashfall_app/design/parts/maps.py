@@ -50,6 +50,28 @@ class Ground:
 
 
 @dataclass(frozen=True)
+class Lamps:
+    """The cold road's cairns, in order from the city's gate."""
+
+    when: Condition
+    line: Points
+
+
+class RimEnd(Enum):
+    """Where a part of the Rim stops short of its line's end."""
+
+    LAMP_REACHED = "lamp_reached"
+    """At the last lamp the light gets to."""
+
+
+@dataclass(frozen=True)
+class RimPart(Ground):
+    """Clear ground to each side of where it is, while its `when` holds."""
+
+    to: RimEnd | None
+
+
+@dataclass(frozen=True)
 class MapSheet:
     """What is on it holds from its own `when`, with the sheets' `until` already joined to that."""
 
@@ -63,3 +85,7 @@ class MapSheet:
     names: tuple[MapName, ...]
     ground: tuple[Ground, ...]
     """The first is at the bottom."""
+    lamps: Lamps | None = None
+    rim: tuple[RimPart, ...] = ()
+    rim_from: Condition | None = None
+    """When the Rim is first drawn."""
