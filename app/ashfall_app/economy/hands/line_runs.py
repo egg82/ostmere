@@ -125,12 +125,13 @@ def can_begin(town: Town, card: CardId) -> bool:
 
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
-    """What each store crosses as an entry can begin, or the line of a rule that is on, as measures.Turn."""
+    """What each store crosses as an entry can begin, or the line of a rule that is on, as measures.Turn. The line that has the hands has
+    begun: what its rest takes falls with the store, so its mark would be crossed each second."""
     day = town.economy.days.get(PLAYER, Day(None))
     ruled = [rule.card for n, rule in enumerate(day.rules) if n in day.on and isinstance(rule, TapRule)]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
-    return [(store, n + amount_in(town.economy, store) - spare(town, store)) for card in dict.fromkeys(lines)
+    return [(store, n + amount_in(town.economy, store) - spare(town, store)) for card in dict.fromkeys(lines) if card != day.tap
             for store, n in (needs_of(town, rest_of(town.economy, card)) or {}).items()]
 
 
