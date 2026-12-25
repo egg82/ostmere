@@ -30,7 +30,8 @@ const names = (selector: string, cls: string): boolean => new RegExp(`\\.${cls}(
 const has = (cls: string, state: string): boolean => rules.some((r) => r.selector.includes(state) && names(r.selector, cls));
 const CONTROLS = ["tab", "quiet-button", "sm-head", "sm-cell", "sm-unit", "sm-x", "tq-close", "way", "to-place", "skill-row", "place-row", "map-name",
   "sheet-tab", "pick-button", "rule-close", "rule-unit", "choice", "card-more", "mt-tap", "rule-tap",
-  "book-part", "book-row", "bf-day"];
+  "book-part", "book-row", "bf-day",
+  "answer"];   // the card is what is pressed: its pick reaches over all of it
 for (const state of [":hover", ":active", ":focus-visible"]) assert.deepEqual(CONTROLS.filter((c) => !has(c, state)), [], `no ${state} look`);
 // a field takes the text cursor and a brighter edge, not the tint
 for (const cls of ["people-search", "feedback-field", "ask-name", "row-share"]) {
