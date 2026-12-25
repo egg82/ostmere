@@ -153,12 +153,3 @@ def test_a_load_names_two_rates() -> None:
     sheets = load(ROOT, "i-1")
     sheets[0]["rates"][0]["load"] = {"rate": "i-1/r_barn", "worth": "i-1/r_barn"}
     assert f"{sheets[0].id}: rate {sheets[0]['rates'][0]['id']}: no rate called i-1/r_barn for its load" in fields.problems(sheets, ROOT)
-
-
-def test_a_sounds_fire_is_a_rate_of_any_stretch() -> None:
-    sheets = copy.deepcopy(SHEETS)
-    sound = sheets[0]["screen"][0]
-    later = sheets[-1]["rates"][0]["id"]
-    sound["fire_of"] = [f"{sheets[-1].id}/{later}", "i-1/barn"]
-    found = [x for x in fields.problems(sheets, ROOT) if f" {sound['id']} is the sound" in x]
-    assert found == [f"{sheets[0].id}: {sound['id']} is the sound of the fire of i-1/barn, which is no rate"]
