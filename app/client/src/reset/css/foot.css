@@ -88,6 +88,7 @@
   .sm-sheet.keys > :not(.open) { display: none; }
 }
 @media (min-width: 1024px) {
+  .tabs > .tab.sm-more { display: none; }
   .rail > .foot { position: sticky; z-index: 20; bottom: -.6rem; display: grid; grid-template-columns: 1.3fr 1fr; flex: none; gap: 4px; margin: auto 0 -.6rem; padding: .6rem; border: 0; background: var(--bg); }
   .sm-cell { display: flex; align-items: center; gap: .4rem; min-width: 0; min-height: 2.75rem; padding: 0 .5rem; border: 0; border-radius: 2px; background: var(--raise); color: var(--ink); font: inherit; font-size: var(--t-meta); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
   .sm-cell:hover, .sm-cell[aria-expanded="true"] { background: var(--press); color: var(--ink-hi); }

@@ -89,7 +89,6 @@
   .rail > .skill-list { padding: 0 1.25rem; }
   .rail .skill-row { padding: 0 0 .9rem; border: 0; }
   .rail .skill-cards { display: none; }
-  .rail > .foot { display: flex; flex-direction: column; align-items: flex-start; margin-top: auto; padding: 0 .55rem; border: 0; }
 
   /* what the middle and the rail hold isn't said again on a place's page beside them */
   .game[data-tab="cards"] .place-page > :is(.looking, .stores_here, .skill-list) { display: none; }
