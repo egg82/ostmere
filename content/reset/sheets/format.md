@@ -30,7 +30,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
 | `maps.jsonl` | one sheet of the drawn map | `id`, `title`, `when`, `drawn`, `shows`, `marks`, `names`, `ground`, `lamps`, `rim`, `rim_from`, `why` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
-| `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
+| `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit`, `by` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `sums.jsonl` | how one blank is worked out, beside the stretches' folders | `stretch`, `from`, `source`, `as` |
 | `sum-names.jsonl` | one thing only the game knows that a sum may name | `name`, `means`, `since` |
@@ -106,7 +106,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `just_back`, it plays one other in all, a finished card's if there is one (GA12). The rest wait, but `at_once` scenes still come on top.
   Somebody who always looks in every few days is only just back the first time, so the story keeps its pace for them.
 - A scene's `when` is read again as the scene starts. If an earlier scene of the visit has ended it, the scene doesn't play and none takes its place, but it still waits, and is picked again if its `when` holds again.
-  A scene that has started is finished: what is left unread of it is shown at the next visit, before anything new and in the order picked, whatever its `when` says by then.
+  A scene that has started is finished: what is left unread of it is shown at the next visit, before anything new and in the order picked, whatever its `when` says by then. Only the coming-home scene comes before it. What has been read never comes back, even if the word of it was lost on the way: the page sends it again with the next.
 - A beat with `"at_once": true` plays on the same visit as the scene that opens it: once the visit's other scenes have played, every such
   beat that can play does, one at a time in file order, looking again after each. It counts towards neither the three nor the one.
 - `"says": "<state>"` gives a scene the lines whose `in` is that state's value as the scene starts, in place of its own id. Every one of
@@ -500,11 +500,12 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - `reached` on a page is the line that says how one gets there, a list of `{"when", "text"}`, first match first, whose last always holds. `became` is the one line a place folds to while it is finished or shut, in the same shape, and it is folded only while one of them holds: `null` for a place that never is. The town has neither.
 - `page` on a `screen` record without `beside` is the page its words stand on: a place's id, or `road:<place>` for the page of the road to it. A blank in a row of `ui-words.jsonl` may have `fills`, as a line's does.
 - `tells` on a `screen` record whose words stand beside a setting's values says which line is for which: `"<state>=<value>"` to a line's id, with every value of the state and every id in `lines` named once.
+- `by` on a piece is whom the game's Credits name for it (SC79): a list of `{"name", "licence"}`. Only a sound or a piece of music whose licence asks for a credit has it. `credit` is a note for whoever works on the sheets, and the page never reads it.
 - `beside` on a `screen` record that has words is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them), `coming` (the line that says when something new comes), `settings` (the button that opens them) or `rule_mark` (a mark of a rule on a store, so that note waits until such a rule is open). Without it, the note is about nothing on a page.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
   Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
-- `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds.
+- `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds. A `bed` may have a `fire_of`, a list of rates as on a scene record, but later stretches' rates may be in it too: once every one of them that holds is out, the bed is silent, and it comes back when one burns. With none that holds, it plays as usual.
   At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
   and one with several in `asset` plays them in turn, each to its end. On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
 
@@ -524,9 +525,10 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - A flag in `thresholds.jsonl` is marked `odd` and has one record. `practice` is the hand-hours the player has put into a skill. `rules` is how many rules the player has made for a crew, the one that `of` names. `running` is 1 while the card has hands on it, somebody out or a stage passing by itself. The flag is cleared once the amount is past `ends`, which is never on the side of `level` that sets it. Between the two it stays as it was. With `ends` null it is cleared as soon as `level` no longer holds.
 - In `needs.jsonl`, `fill` is what meets the need: a `rate` or a `card`, not both, with its `amount` and `times`, a list of `{"when", "by"}`. `slows` is `{"state", "when", "hands"}`. Either may be null. `told` is `{"state", "opens", "tone", "rate"}`, with a `tone` of `cold`, `hungry` or `tired`. The number shown is that rate's, or the slower hands' where there is a `slows`, and then `rate` is null.
 - What `carried.jsonl` doesn't list ends with the stretch. By what `keeps` says:
+  - `choice`: its answer sets the later state `to`, by `values`, which gives for each of its values the one that `to` gets.
   - `state`: it stays as it is set. `count`: it is set to `amount`.
   - `store`: what it holds goes into the store `to`. `share`: its share of every mix goes to the card `to`.
-  - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any.
+  - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any. With `"stands": true` that is only for one that isn't finished: a finished one stays and gives nothing back.
   - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
     A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.

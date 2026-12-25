@@ -1,10 +1,13 @@
 """Mixes, rules, claims and the bill, from the view to the wire."""
-from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until
+from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
-from . import around, days
+from . import around
+from .convert_work import priced
+from .day import days
+from .next import rows
 from .names import Names
 
 
@@ -35,6 +38,10 @@ def _on_store(n: Names, k: OnStore) -> days.OnStore:
 
 
 def _when(n: Names, k: RuleKind) -> days.When:
+    return days.Otherwise(kind="otherwise") if isinstance(k, Otherwise) else _waits(n, k)
+
+
+def _waits(n: Names, k: Waits) -> days.OnStore | days.SeasonIs | days.NeedIs:
     match k:
         case OnStore():
             return _on_store(n, k)
@@ -42,40 +49,40 @@ def _when(n: Names, k: RuleKind) -> days.When:
             return days.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
         case NeedIs(state):
             return days.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
-        case Otherwise():
-            return days.Otherwise(kind="otherwise")
 
 
 def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
+    also = r.and_when and _waits(n, r.and_when)
     if isinstance(r, TapRule):
-        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_when(n, r.when))
-    return days.MixRule(kind="mix", when=_when(n, r.when), mix=r.mix)
+        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_when(n, r.when), and_when=also)
+    return days.MixRule(kind="mix", when=_when(n, r.when), and_when=also, mix=r.mix)
 
 
-def row(n: Names, r: QueueRow) -> days.TapRow | days.RunRow | days.MixRow:
+def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
+    lacks = priced(n, ((s, need, have) for s, have, need in r.lacks), r.laid)
     match r.entry:
         case QueuedTap(card, until):
-            return days.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until, lacks=lacks)
         case QueuedRun(card, done):
-            return days.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work)
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, lacks=lacks)
         case QueuedMix(mix, until):
-            return days.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
+            return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 
 
-def reached(n: Names, u: Until) -> days.StoreReached | days.ShareReached | days.SkillReached:
+def reached(n: Names, u: Until) -> rows.StoreReached | rows.ShareReached | rows.SkillReached:
     match u:
         case StoreAt(store, level):
-            return days.StoreReached(kind="store", store=store, name=n(Named.STORE, store), level_units=level)
+            return rows.StoreReached(kind="store", store=store, name=n(Named.STORE, store), level_units=level)
         case StoreShare(store, share_bp):
-            return days.ShareReached(kind="share", store=store, name=n(Named.STORE, store), share=share_bp)
+            return rows.ShareReached(kind="share", store=store, name=n(Named.STORE, store), share=share_bp)
         case SkillAt(skill, level):
-            return days.SkillReached(kind="skill", skill=skill, name=n(Named.SKILL, skill), level=level)
+            return rows.SkillReached(kind="skill", skill=skill, name=n(Named.SKILL, skill), level=level)
 
 
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, active=d.active, running=d.running, job=d.job,
-        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, holding=list(d.holding), doing=d.doing,
+        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), doing=d.doing,
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )
 

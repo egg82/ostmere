@@ -24,6 +24,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/town/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Credits
+         * @description Asked for when "Credits" is opened. The names are the game's and the same for every town.
+         */
+        get: operations["read_credits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/town": {
         parameters: {
             query?: never;
@@ -213,6 +233,7 @@ export interface components {
             kind: "units";
             units: components["schemas"]["Units"];
         };
+        AndWhen: components["schemas"]["OnStore"] | components["schemas"]["SeasonIs"] | components["schemas"]["NeedIs"];
         /**
          * Answer
          * @description One that can't be picked and has no reason to show isn't sent at all.
@@ -293,7 +314,7 @@ export interface components {
         };
         /**
          * Block
-         * @description Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.
+         * @description Why something can't be done now. At least one of the three or `unfelt` is given, but on an answer that stands and has nothing to say why.
          */
         Block: {
             /** @description The written reason. */
@@ -319,6 +340,8 @@ export interface components {
              *     be done now.
              */
             waits_for: components["schemas"]["Wait"][];
+            /** @description The name of a need that the card meets and nobody has. `reason` is null then, and the page says this instead. */
+            unfelt: components["schemas"]["Words"] | null;
         };
         /**
          * BookMarks
@@ -471,7 +494,10 @@ export interface components {
              * @description Empty for a card that goes on for as long as it has a share.
              */
             stages: components["schemas"]["Stage"][];
-            /** Price */
+            /**
+             * Price
+             * @description What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started.
+             */
             price: components["schemas"]["Price"][];
             /**
              * Price If Tapped
@@ -560,8 +586,13 @@ export interface components {
              */
             in_sight: boolean;
             /**
-             * @description When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is
-             *     done, as things go now. Null: it can be now, it is being worked on, or nobody can say when.
+             * May Queue
+             * @description "When ready" is offered: it can't be tapped now, and waits for nothing but stores or the hands. False too while it is being worked on.
+             */
+            may_queue: boolean;
+            /**
+             * @description When it could be tapped, where `may_queue`: its price is in the stores, or the task that has the hands is done, as things go now.
+             *     Null: nobody can say when, or it may not be queued.
              */
             opens_at: components["schemas"]["At"] | null;
             /**
@@ -581,6 +612,17 @@ export interface components {
              * @description The stores on screen that it makes.
              */
             gives: components["schemas"]["Id"][];
+            /**
+             * Makes
+             * @description What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
+             *     that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure.
+             */
+            makes: components["schemas"]["Amount"][];
+            /**
+             * @description What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
+             *     are empty while the line is closed.
+             */
+            hour: components["schemas"]["Hour"] | null;
         };
         /**
          * CardChange
@@ -734,6 +776,19 @@ export interface components {
             /** Of */
             of: number;
         };
+        /** Credit */
+        Credit: {
+            name: components["schemas"]["Words"];
+            licence: components["schemas"]["Words"];
+        };
+        /**
+         * Credits
+         * @description Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.
+         */
+        Credits: {
+            /** Credits */
+            credits: components["schemas"]["Credit"][];
+        };
         /**
          * Day
          * @description One person's or crew's row.
@@ -766,6 +821,11 @@ export interface components {
              * @description The positions in `rules`, from 0, of those that hold now, whatever they run.
              */
             holding: number[];
+            /**
+             * And Waits
+             * @description The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`.
+             */
+            and_waits: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
@@ -1037,6 +1097,17 @@ export interface components {
          * @enum {string}
          */
         HomePart: "opener" | "finished" | "waiting" | "lost";
+        /**
+         * Hour
+         * @description What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
+         *     one who can work it where the player can't. For a card that works by itself, what it does in an hour.
+         */
+        Hour: {
+            /** Price */
+            price: components["schemas"]["Price"][];
+            /** Makes */
+            makes: components["schemas"]["Amount"][];
+        };
         /** Hurt */
         Hurt: {
             person: components["schemas"]["Id"];
@@ -1335,6 +1406,11 @@ export interface components {
              */
             kind: "mix";
             when: components["schemas"]["When"];
+            /**
+             * @description The rule holds while this does too, by its own two marks. Not the store, need or season of `when` again, and none beside otherwise.
+             * @default null
+             */
+            and_when: components["schemas"]["AndWhen"] | null;
             mix: components["schemas"]["Id"];
         };
         /**
@@ -1782,6 +1858,8 @@ export interface components {
             need_units: components["schemas"]["Units"];
             /** @description None: nobody has counted. */
             have_units: components["schemas"]["Units"] | null;
+            /** @description How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer. */
+            laid_units: components["schemas"]["Units"];
         };
         /**
          * Problem
@@ -1809,7 +1887,11 @@ export interface components {
             answers: components["schemas"]["Answer"][];
             /** @description What follows from answering. Null: nothing is said of it. */
             told: components["schemas"]["Words"] | null;
-            asked_at: components["schemas"]["At"];
+            /**
+             * Asked Days
+             * @description Days since it was asked, 0 on the day itself.
+             */
+            asked_days: number;
             /** New */
             new: boolean;
             /**
@@ -1952,6 +2034,11 @@ export interface components {
             done_work: components["schemas"]["HandSeconds"];
             /** @description The whole of the run. */
             work: components["schemas"]["HandSeconds"];
+            /**
+             * Lacks
+             * @description As on a tap's row.
+             */
+            lacks: components["schemas"]["Price"][];
         };
         /**
          * Said
@@ -2481,6 +2568,11 @@ export interface components {
              * @description Stages of the card done in all.
              */
             until_stages: number;
+            /**
+             * Lacks
+             * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
+             */
+            lacks: components["schemas"]["Price"][];
         };
         /**
          * TapRule
@@ -2492,8 +2584,13 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            /** @description A store's two marks, or a need that the card meets. No other kind is taken. */
+            /** @description A store's two marks, a need, or beside one of those a season. No other kind is taken. */
             when: components["schemas"]["When"];
+            /**
+             * @description As a MixRule's. Of two things one is a store or a need.
+             * @default null
+             */
+            and_when: components["schemas"]["AndWhen"] | null;
             card: components["schemas"]["Id"];
             /**
              * @description The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
@@ -2553,6 +2650,11 @@ export interface components {
             /** @description The last scene's last line, while it came after every job's words. The opening's work page shows it in their place. */
             top_line: components["schemas"]["Line"] | null;
             /**
+             * Stood
+             * @description The newest lines that have been in the strip (SC77), oldest first.
+             */
+            stood: components["schemas"]["Line"][];
+            /**
              * Talk
              * @description Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question.
              */
@@ -2590,6 +2692,11 @@ export interface components {
              * @description The place in `queued` of the entry that the hands are on. Null: on none.
              */
             queued_on: number | null;
+            /**
+             * Queued Can
+             * @description An entry of the queue can start now, so Next has a turn coming.
+             */
+            queued_can: boolean;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
             /** Party Order */
@@ -2710,6 +2817,62 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Glance"];
+                };
+            };
+            /** @description no_account */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description not_found: the account has no game yet */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description invalid_decision: the request does not fit the models */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description save_unavailable (Retry-After) */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    read_credits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Credits"];
                 };
             };
             /** @description no_account */

@@ -6,7 +6,8 @@ from ...game.actions import OrderList
 from ...game.screen import View
 from ...game.told import SeasonView
 from ...game.work import REST, TURNED_AWAY, Named
-from . import around, days, view, work
+from . import around, view, work
+from .day import days
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row
 from .convert_drawn import people, picture, places, sheet, sound
@@ -23,10 +24,10 @@ def wire_view(v: View) -> view.View:
                                                            tallies=[around.Count(have=h, of=n) for h, n in v.goal_counts]),
         season=_season(v.season) if v.season else None, home=[home_line(s) for s in v.home],
         scene=scene(n, v.scene) if v.scene else None,
-        end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], top_line=line(v.top_line) if v.top_line else None, talk=[talk_line(s) for s in v.talk],
+        end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], top_line=line(v.top_line) if v.top_line else None, stood=[line(s) for s in v.stood], talk=[talk_line(s) for s in v.talk],
         notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),
         cards=[card(n, c) for c in v.cards], stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
-        queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes],
+        queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, queued_can=v.queue.can, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes],
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
         roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone,
                           need_out=None if f.need_out is None else around.FeltOut(text=f.need_out.text, leads=beside(f.need_out.leads))) for f in v.felt],
@@ -60,10 +61,10 @@ def landings(n: Names, rows: Iterable[Landing]) -> list[around.Landing]:
 
 
 def _questions(n: Names, v: View) -> list[work.Question]:
-    asked = sorted((q for q in v.questions if not q.change), key=lambda q: q.asked_at)
+    asked = sorted((q for q in v.questions if not q.change), key=lambda q: -q.asked_days)
     return [work.Question(
         question=q.question, asks=n.things(Named.PERSON, q.asks), place=q.place, paragraphs=list(q.lines), answers=answers(n, q),
-        told=q.told, asked_at=q.asked_at, new=q.new, again=q.again, holds=q.holds,
+        told=q.told, asked_days=q.asked_days, new=q.new, again=q.again, holds=q.holds,
         soon=q.soon and not q.again and q.holds is None, links=[link(k) for k in q.links],
     ) for q in asked]
 

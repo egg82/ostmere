@@ -19,8 +19,8 @@ Object.assign(a, { one_tap: "start", price: [{ store: "s01", name: "paint", one:
 Object.assign(c, { queue_as: "run" });
 base.roads = [{ road: "r1", name: "Road", raids: null, loses: [], guards: [], standing: [], turned: null, posted: [], forecast: false,
   settings: [{ setting: "t2", name: "Boats", at_place: null, option: "big", options: [{ option: "big", name: "Barges", effect: null }, { option: "small", name: "Skiffs", effect: null }], counts_from: null }] }];
-base.queued = [{ kind: "run", card: b.card, name: b.name, done_work: 0, work: 100 }];
-base.days[0]!.rules = [{ kind: "mix", when: { kind: "otherwise" }, mix: "m1" }];
+base.queued = [{ kind: "run", card: b.card, name: b.name, done_work: 0, work: 100, lacks: [] }];
+base.days[0]!.rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }];
 
 const after = (change: Change, from: View = base): View => {
   const v = structuredClone(from);
@@ -45,7 +45,7 @@ const kinds: Record<Action["kind"], Case[]> = {
       (v) => { v.cards[0].one_tap = "stop"; }, (v) => { v.cards[0].price[0].have_units = 99; }, (v) => { v.cards[0].price[0].need_units = 200; },
       (v) => { v.cards[0].stage += 1; }, (v) => { v.cards[0].paragraphs = ["other"]; }, (v) => { v.cards[0].out = [{ id: "p01", name: "N" }]; },
       (v) => { v.cards[0].blocked = { reason: "no", unmet: [], short: [], waits_for: [] }; }, (v) => { v.cards[0].times = 3; },
-      (v) => { v.cards[0].back_at = 5; }, (v) => { v.cards[0].usual = ["p01"]; }, (v) => { v.queued.push({ kind: "run", card: a.card, name: "A", done_work: 0, work: 1 }); },
+      (v) => { v.cards[0].back_at = 5; }, (v) => { v.cards[0].usual = ["p01"]; }, (v) => { v.queued.push({ kind: "run", card: a.card, name: "A", done_work: 0, work: 1, lacks: [] }); },
       (v) => { v.cards.splice(0, 1); },
     ],
   }, {
@@ -87,13 +87,13 @@ const kinds: Record<Action["kind"], Case[]> = {
   }],
   set_rules: [{
     action: { kind: "set_rules", owner: "player", rules: [] },
-    same: [other, (v) => { v.days[0].passed = [0]; v.days[1].rules = [{ kind: "mix", when: { kind: "otherwise" }, mix: "m1" }]; }],
+    same: [other, (v) => { v.days[0].passed = [0]; v.days[1].rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }]; }],
     differs: [(v) => { v.days[0].rules = []; }, (v) => { v.days.splice(0, 1); }],
   }],
   set_queue: [{
     action: queue(),
     same: [other, (v) => { v.queued[0].done_work = 50; v.queued_on = 0; }],
-    differs: [(v) => { v.queued = []; }, (v) => { v.queued.push({ kind: "run", card: a.card, name: "A", done_work: 0, work: 1 }); }],
+    differs: [(v) => { v.queued = []; }, (v) => { v.queued.push({ kind: "run", card: a.card, name: "A", done_work: 0, work: 1, lacks: [] }); }],
   }, {
     // one card added: it reads the same too
     action: queue(run(b.card), run(c.card)),

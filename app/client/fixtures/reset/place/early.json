@@ -32,6 +32,7 @@
   "end": null,
   "ended": [],
   "top_line": null,
+  "stood": [],
   "talk": [],
   "notes": [],
   "questions": [],
@@ -73,7 +74,8 @@
       "name": "red paint",
       "one": null,
       "need_units": 21600000,
-      "have_units": 32400000
+      "have_units": 32400000,
+      "laid_units": 0
      }
     ],
     "price_if_tapped": null,
@@ -102,13 +104,16 @@
     "queue_as": null,
     "glows": false,
     "in_sight": false,
+    "may_queue": false,
     "opens_at": null,
     "times": null,
     "done_work": null,
     "work_a_day": null,
     "gives": [
      "s00"
-    ]
+    ],
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [
@@ -439,6 +444,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    }
@@ -475,6 +481,7 @@
   ],
   "queued": [],
   "queued_on": null,
+  "queued_can": false,
   "orders": [],
   "party_order": [],
   "bill": null,
@@ -937,6 +944,10 @@
    {
     "word": "tab_work",
     "text": "Tasks"
+   },
+   {
+    "word": "tab_stores",
+    "text": "Stores"
    },
    {
     "word": "tab_town",
@@ -1567,8 +1578,20 @@
     "text": "rule {n}"
    },
    {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
+   },
+   {
     "word": "rule_behind",
     "text": "rule {n} first"
+   },
+   {
+    "word": "rule_after",
+    "text": "after {job}"
+   },
+   {
+    "word": "rule_not",
+    "text": "not {what}"
    },
    {
     "word": "rule_now",
@@ -1617,6 +1640,14 @@
    {
     "word": "heading/rule_until",
     "text": "Until"
+   },
+   {
+    "word": "heading/rule_and",
+    "text": "And"
+   },
+   {
+    "word": "rule_and_none",
+    "text": "Nothing else"
    },
    {
     "word": "new_rule",
@@ -1833,6 +1864,14 @@
    {
     "word": "heading/words_heading",
     "text": "Recovery words"
+   },
+   {
+    "word": "heading/credits",
+    "text": "Credits"
+   },
+   {
+    "word": "credits_lead",
+    "text": "Some of the sounds and music are by these people."
    },
    {
     "word": "words_save",

@@ -21,7 +21,7 @@ function type(text: string): void {
 const send = (): FakeEl => part(".sm-feedback .main-button");
 const line = (): string => part(".sm-feedback .sm-note").textContent;
 const rowSays = (): string => part(".sm-feedback-row > .sm-head > .sm-state").textContent;
-/** The rail's four: another device, feedback, notifications, sound. */
+/** The rail's five: another device, feedback, notifications, credits, sound. */
 const cell = (p: Page, n: number): FakeEl => p.root.querySelectorAll(".foot > .sm-cell")[n]!;
 const openRows = (): string[] => sheet()!.querySelectorAll(":scope > .sm-row").filter((r) => r.querySelector(":scope > .sm-head")!.getAttribute("aria-expanded") === "true").map((r) => r.className);
 const bodies = (): number => sheet()!.querySelectorAll(":scope > .sm-row > .sm-body").filter((b) => !b.hidden).length;
@@ -77,11 +77,11 @@ p.root.querySelector(".question-row")!.click();
 assert.ok(p.root.querySelector(".question-screen"), "no question is up");
 assert.equal(p.root.querySelector(".sm-more"), null, "More is up over a question");
 
-// the sheet names all four, and one row is open at a time
+// the sheet names all five, and one row is open at a time
 p = await page(["quiet"]);
 openMore(p.root);
 assert.deepEqual(sheet()!.querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent),
-  [word("feedback_open"), word("heading/reminders_heading"), word("devices_open")]);
+  [word("feedback_open"), word("heading/reminders_heading"), word("devices_open"), word("heading/credits")]);
 assert.equal(part(".sm-soundrow").children[1]!.textContent, word("sound"));
 assert.equal(p.root.querySelector(".sm-more")!.textContent, word("close"));
 assert.equal(bodies(), 0);

@@ -2,7 +2,7 @@
 // on the card it stands at the share that is done.
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
-import { type Card, endsOf, runOf, underWay, worked } from "./facts";
+import { atHour, type Card, endsOf, runOf, underWay, worked } from "./facts";
 
 /** How much of it is filled. A round of the mix goes at its share's pace, so its seconds left aren't its work left. */
 function doneOf(card: Card, view: View, ends: number, left: number): number {
@@ -17,6 +17,11 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
   return {
     node,
     draw: (card, view) => {
+      if (atHour(view, card)) {
+        until = null;
+        node.replaceChildren(el("span", "card-fill whole"));
+        return;
+      }
       const ends = endsOf(view, card);
       if (card.work > 0 && card.done_work !== null && underWay(view, card) && !worked(view, card)) {
         until = null;

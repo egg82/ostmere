@@ -5,13 +5,14 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import MixRule, Otherwise, QueuedRun
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.state import AmountMark, MixRule, OnStore, QueuedRun
+from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import mix, on
-from tests.economy.hands.test_queue_runs import FED, MADE, ONE, POTS, lined
+from tests.economy.hands.queue.test_queue_runs import FED, MADE, ONE, POTS, lined
 from tests.economy.small import HOUR, Played, there, through
+from tests.economy.towns import units
 
-RULE = MixRule(Otherwise(), mix("cut").id)
+RULE = MixRule(OnStore(StoreId("wood"), False, AmountMark(units(10**6)), AmountMark(units(2 * 10**6))), mix("cut").id)
 """On at all times, so the hands go to its mix unless something comes first."""
 HALF = HOUR * 1000
 """Half of the two hours that a run of dig or of the pot takes."""

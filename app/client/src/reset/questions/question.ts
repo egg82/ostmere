@@ -19,7 +19,7 @@ export function questionScreen(ctx: ScreenContext): Screen {
 /** All that the text and the answers say and lead to, but for who asks, whether it is new, and what an answer costs and lacks. */
 function shapeOf(q: Asked, view: View): string {
   return JSON.stringify([ledTo(view, isChange(q) ? [] : q.links),
-    { ...q, asks: null, asked_at: null, new: null, answers: q.answers.map((a) => ({ ...a, cost: null, blocked: null })) }]);
+    { ...q, asks: null, asked_days: null, new: null, answers: q.answers.map((a) => ({ ...a, cost: null, blocked: null })) }]);
 }
 
 function askersOf(q: Asked, view: View): string {
@@ -87,7 +87,7 @@ class QuestionScreen implements Screen {
     this.who = askersOf(asked, view);
     this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view, true)]), ...prose(this.ctx, view, asked.paragraphs, isChange(asked) ? [] : asked.links));
     this.text.dataset["question"] = asked.question;
-    this.answers = answersOf(this.ctx, { answers: asked.answers, change: isChange(asked), pick: (a) => this.pick(a) });
+    this.answers = answersOf(this.ctx, { answers: asked.answers, view, change: isChange(asked), pick: (a) => this.pick(a) });
     this.side.replaceChildren(this.answers.node, ...this.after(asked));
     this.node.classList.toggle("wide", this.answers.node.className === "sides");
     this.pick(null);
@@ -97,7 +97,7 @@ class QuestionScreen implements Screen {
   /** The one on screen, drawn again with its buttons kept: what is picked stays, and so does the mark of a new one till the next time.
    * False: it says something else now, and is made anew. */
   private kept(now: Asked, view: View): boolean {
-    if (!this.asked || !this.answers || shapeOf(now, view) !== this.standing || !this.answers.update(now.answers)) return false;
+    if (!this.asked || !this.answers || shapeOf(now, view) !== this.standing || !this.answers.update(now.answers, view)) return false;
     this.asked = isChange(now) || isChange(this.asked) ? now : { ...now, new: this.asked.new };
     if (!isChange(this.asked)) this.askers(this.asked, view);
     this.answers.mark(this.picked?.answer ?? null);
@@ -110,7 +110,7 @@ class QuestionScreen implements Screen {
   private askers(q: Wire["Question"], view: View): void {
     const who = askersOf(q, view), line = this.text.querySelector<HTMLElement>(".asks")!;
     if (who !== this.who) line.replaceWith(whoAsks(this.ctx, q, view, true));
-    else setText(line.querySelector(".since-when")!, since(q.asked_at, view.at));
+    else setText(line.querySelector(".since-when")!, since(q.asked_days));
     this.who = who;
   }
 

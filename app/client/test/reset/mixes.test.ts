@@ -179,7 +179,7 @@ assert.deepEqual([listed(p), headName(p), one(p, ".mix-head .mix-new").textConte
 const maker = none.view.cards.find((c) => c.gives.includes(slow.store))!.card;
 addCard(p, maker);
 await wait(200);
-assert.ok(rowTexts(p)[0]!.includes("+0.043"), "a slow rate is never written as nought, and an edit that changes it never reads as no change");
+assert.ok(/\+0\.04(?!\d)/.test(rowTexts(p)[0]!), "a slow rate is never written as nought, and has two places");
 assert.deepEqual(foreseen.at(-1)!.map((a) => a.kind), ["save_mix", "run_mix"]);
 assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the server refuses a new mix with no name");
 assert.equal(hidden(p), false);
@@ -266,7 +266,7 @@ await wait(20);
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix: "m2" }]);
 assert.ok(!listed(p).includes(payload<Wire["Shown"]>("mixes/small").view.mixes.find((m) => m.mix === "m2")!.name));
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
-ruledView.days[1]!.rules = [{ kind: "mix", when: { kind: "store", store: "s04", over: true, comes_on: { kind: "units", units: 1 }, lets_go: { kind: "units", units: 0 }, name: "marbles" }, mix: "m1" }];
+ruledView.days[1]!.rules = [{ kind: "mix", and_when: null, when: { kind: "store", store: "s04", over: true, comes_on: { kind: "units", units: 1 }, lets_go: { kind: "units", units: 0 }, name: "marbles" }, mix: "m1" }];
 assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
 
 // no answer: the line says so and the button asks again

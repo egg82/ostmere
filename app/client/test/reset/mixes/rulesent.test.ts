@@ -8,8 +8,8 @@ import { atRest, nudge, onStore, open, press, reads, rows, rulesPage, share, uni
 type Body = Parameters<Page["server"]["act"]>[0];
 type Reply = Awaited<ReturnType<Page["server"]["act"]>>;
 
-const rule = (n: number): Rule => ({ kind: "mix", when: onStore("s00", false, units(n), share(100), "buttons"), mix: "m2" });
-const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const rule = (n: number): Rule => ({ kind: "mix", and_when: null, when: onStore("s00", false, units(n), share(100), "buttons"), mix: "m2" });
+const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const FOUR = [rule(1), rule(2), rule(3), rule(4), OTHER];
 
 async function slow(change: (v: View) => View = (v) => v) {
@@ -144,3 +144,20 @@ assert.equal(part(s.p, 4, ".rule-use").getAttribute("data-value"), "mix m2");
 await s.answer();
 await s.answer();
 assert.deepEqual(s.asked.map((a) => a.action.kind), ["set_rules", "run_mix"]);
+
+// And, its side and its mark, each picked while the one before is out, are all in what is sent last
+s = await slow();
+open(rows(s.p)[3]!);
+const pickAnd = (value: string): void => {
+  press(part(s.p, 3, ".rule-and"));
+  press(part(s.p, 3, ".rule-and").parentNode!.querySelectorAll(".mix-tile").find((t) => t.getAttribute("data-value") === value)!);
+};
+pickAnd("store s01");
+press(rows(s.p)[3]!.querySelectorAll(".rule-over")[1]!);
+nudge(rows(s.p)[3]!.querySelectorAll(".rule-range")[1]!, "at", "less");
+await s.answer();
+await s.answer();
+const second = (s.asked[1]!.action as { rules: Rule[] }).rules[3]!.and_when!;
+assert.ok(second.kind === "store" && second.over, "the side is kept");
+assert.deepEqual(second.comes_on, { kind: "share", share: 9500 });
+assert.equal(rows(s.p)[3]!.querySelector(".rule-and")!.getAttribute("data-value"), "store s01");

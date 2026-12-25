@@ -5,7 +5,7 @@ import { changed, page, payload, wait } from "../page";
 
 type Shown = Wire["Shown"];
 const day = payload<Shown>("first_day").view, card = day.cards[3]!;
-const run = (done_work: number): Wire["View"]["queued"][number] => ({ kind: "run", card: card.card, name: card.name, work: 5, done_work });
+const run = (done_work: number): Wire["View"]["queued"][number] => ({ kind: "run", card: card.card, name: card.name, work: 5, done_work, lacks: [] });
 const p = await page(["first_day"]);
 const inNext = async (queued: Wire["View"]["queued"], queued_on: number | null): Promise<boolean> => {
   p.held.take(changed({ kind: "view", view: day } as Shown, (v) => ({ ...v, queued, queued_on })));

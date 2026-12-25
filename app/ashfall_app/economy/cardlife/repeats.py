@@ -92,7 +92,7 @@ def asked(at: Instant) -> Iterator[int]:
     """When a store comes to hold what a card or a line needs to begin, or no longer does, and when a hurt is over. The loop doesn't stop
     for all of these: as a bar ends is when they are read."""
     town, economy = at.town, at.town.economy
-    marks = [(store, left) for (_, store), left in at.wants.items()]
+    marks = [(store, left) for (_, store), left in (*at.wants.items(), *at.lacks.items())]
     marks += [need for card in lines_of(town) for need in (needs_of(town, rest_of(economy, card)) or {}).items()]
     for store, needs in marks:
         rate, more = at.table.rates.get(store, NONE), needs + floor(town, store) - amount_in(economy, store)

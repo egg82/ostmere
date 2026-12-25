@@ -7,7 +7,7 @@ import { at, price, row, sheet, tap, up, type Card, type View } from "../tiles";
 const worked = { group: "under_way", ready_at: 9e9, one_tap: null, work: 100 } as const;
 const left = { group: "under_way", nobody_on: true, done_work: 40, work: 100 } as const;
 const line = { queue_as: "run", one_tap: null, group: "under_way", ready_at: 9e9, work: 100 } as const;
-const held = { reason: "busy", unmet: [], halves: [], short: [], waits_for: [] };
+const held = { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 /** Filled, has a bar, raised: every one of the eight. */
 const CASES: [string, Partial<Card>, [boolean, boolean, boolean]][] = [
   ["a line's run that a press would take the hands to", { ...line, done_work: 40 }, [true, true, true]],
@@ -32,8 +32,8 @@ assert.deepEqual([bar(p, "x5")!.classList.contains("still"), row(p, "x5").queryS
 assert.equal(bar(p, "x1")!.classList.contains("still"), false);
 
 // that nobody is on it is in the details and not on the row, whose line of what it is good for stays
-const mine: View["queued"][number] = { kind: "tap", card: "x9", name: "other", until_stages: 1 };
-p = await up(at([{ ...left, upside: "Warmer nights." }, { ...left, one_tap: null, opens_at: 60 }], { queued: [mine] }));
+const mine: View["queued"][number] = { kind: "tap", card: "x9", name: "other", until_stages: 1, lacks: [] };
+p = await up(at([{ ...left, upside: "Warmer nights.", gives: [] }, { ...left, one_tap: null, opens_at: 60 }], { queued: [mine] }));
 const said = (id: string, on: string): string => row(p, id).querySelector(on)!.textContent;
 assert.deepEqual([said("x0", ".card-upside"), said("x0", ".card-foot"), row(p, "x0").querySelector(".card-upside")!.hidden], ["Warmer nights.", "", false]);
 await tap(p, "x0", ".card-more");

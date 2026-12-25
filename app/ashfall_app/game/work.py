@@ -1,5 +1,6 @@
 """What a view says of a card, a road and somebody's day beyond their figures."""
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from enum import Enum
 
 from ..design.cards import ByCrew, Card
@@ -130,6 +131,8 @@ class DayView:
     """While the pot is dry, what the row says in place of what they usually do (EN56)."""
     job: CardId | None
     """The card that their own hands are on, whether a tap, a rule or the queue put them there."""
+    and_waits: tuple[int, ...] = ()
+    """The positions in `rules` of those that wait for the second of their two things alone."""
 
 
 @dataclass(frozen=True)
@@ -139,6 +142,10 @@ class QueueRow:
     entry: Queued
     work: int = 0
     """The whole of a run, in hand-seconds."""
+    lacks: tuple[tuple[StoreId, int | None, int], ...] = ()
+    """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
+    laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
+    """What of that lies in the job's pile."""
 
 
 @dataclass(frozen=True)
@@ -146,6 +153,8 @@ class QueueView:
     rows: tuple[QueueRow, ...] = ()
     on: int | None = None
     """The place in `rows` of the entry that the hands are on."""
+    can: bool = False
+    """An entry can start now."""
 
 
 class ScreenKind(Enum):

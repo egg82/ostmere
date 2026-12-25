@@ -13,6 +13,7 @@ from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.loop import NOW
+from ashfall_app.economy.stages import goes
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import DAY, HOUR, OPEN, Played
 from tests.economy.towns import facts_of, holding
@@ -29,7 +30,7 @@ def sheet_cards() -> dict[str, Any]:
 
 
 def parties(made: Catalogue) -> list[Card]:
-    return [c for c in made.cards.values() if isinstance(c.doer, ByParty) and c.standing is None and not c.at_share and not c.at_dawn]
+    return [c for c in made.cards.values() if isinstance(c.doer, ByParty) and goes(c) and not c.at_share and not c.at_dawn]
 
 
 def hours_gone(made: Catalogue, card: Card, *effects: str) -> int | None:

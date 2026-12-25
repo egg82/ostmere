@@ -4,30 +4,33 @@ import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
+import { priceOf } from "../work/tile";
 import { goalWords, placed, rowName, without, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 const HOUR = 3600;
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, open: boolean): void }
-interface Press { open(at: number): void; ask(action: Action): void; place(at: number, to: number): void }
+interface Press { open(at: number): void; ask(action: Action): void; place(at: number, to: number): void; store(id: string): void }
 
-/** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. */
-export interface QueueList { node: HTMLElement; draw(view: View, inline: boolean): void }
+/** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. `note` is said on
+ * that line in Next's row of the rules. */
+export interface QueueList { node: HTMLElement; draw(view: View, inline: boolean, note?: string): void }
 
-export function queueList(ctx: ScreenContext): QueueList {
+/** `inRules`: Next's row of the Rules tab, whose line has the count, with no way to add to the list (SC75). */
+export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const node = el("section", "tq-queue-list"), head = el("button", "tq-line"), body = el("div", "tq-body");
   const list = el("ol", "tq-rows"), foot = el("div", "tq-foot"), plan = queuePlan(ctx);
   const title = el("b"), first = el("span", "tq-first"), rest = el("span", "tq-n"), chev = el("span", "tq-chev");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
   let lines = new Map<string, Line>(), keys: string[] = [];
-  let unfolded = false, picked: string | null = null, shown: { view: View; inline: boolean } | null = null;
+  let unfolded = false, picked: string | null = null, shown: { view: View; inline: boolean; note: string } | null = null;
   head.type = "button";
   head.append(title, " ", first, " ", rest, chev);
   foot.append(plan.node);
   body.append(list, foot);
   node.append(head, body, doing.said);
-  const redraw = (): void => { if (shown) draw(shown.view, shown.inline); };
+  const redraw = (): void => { if (shown) draw(shown.view, shown.inline, shown.note); };
   head.addEventListener("click", () => {
     tapFeedback();
     unfolded = !unfolded;
@@ -44,6 +47,10 @@ export function queueList(ctx: ScreenContext): QueueList {
       tapFeedback();
       void doing.ask(action);
     },
+    store: (id) => {
+      tapFeedback();
+      ctx.goTo({ page: "store", id });
+    },
     place: (at, to) => {
       if (!shown) return;
       picked = null;
@@ -53,20 +60,20 @@ export function queueList(ctx: ScreenContext): QueueList {
     },
   };
 
-  function draw(view: View, inline: boolean): void {
-    shown = { view, inline };
+  function draw(view: View, inline: boolean, note = ""): void {
+    shown = { view, inline, note };
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view);
+    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
-    foot.hidden = !canPlan(view);
+    foot.hidden = inRules || !canPlan(view);
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
     setText(title, ctx.word("heading/queue"));
-    setText(first, unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : [])].join(" "));
-    setText(rest, unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
+    setText(first, inRules ? note : unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : [])].join(" "));
+    setText(rest, inRules ? String(queued.length) : unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => keys[at]!, lines, () => line(ctx, press));
@@ -103,15 +110,15 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
 }
 
 function line(ctx: ScreenContext, press: Press): Line {
-  const node = el("li", "tq-row"), pick = el("button", "tq-pick"), out = el("button", "tq-side"), places = el("span", "tq-places");
+  const node = el("li", "tq-row"), pick = el("button", "tq-pick"), out = el("button", "tq-side"), places = el("span", "tq-places"), lacks = el("span", "tq-lacks");
   const number = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
   let rows: readonly Row[] = [], at = 0, drawn = "";
-  let keys = new Map<string, { node: HTMLElement }>();
+  let keys = new Map<string, { node: HTMLElement }>(), short = new Map<string, { node: HTMLElement }>();
   pick.type = out.type = "button";
   places.setAttribute("role", "group");
   words.append(name, " ", full, small);
   pick.append(number, words);
-  node.append(pick, out, places);
+  node.append(pick, out, lacks, places);
   pick.addEventListener("click", () => { press.open(at); });
   out.addEventListener("click", () => { press.ask(without(rows, at)); });
 
@@ -119,6 +126,12 @@ function line(ctx: ScreenContext, press: Press): Line {
     const b = el("button", "tq-place", String(to + 1));
     b.type = "button";
     b.addEventListener("click", () => { press.place(at, to); });
+    return { node: b };
+  };
+  const lack = (store: string): { node: HTMLElement } => {
+    const b = el("button", "tq-lack");
+    b.type = "button";
+    b.addEventListener("click", () => { press.store(store); });
     return { node: b };
   };
   return {
@@ -138,6 +151,10 @@ function line(ctx: ScreenContext, press: Press): Line {
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;
+      const lacked = row.kind === "mix" ? [] : row.lacks;
+      short = keyed(lacks, lacked, (p) => p.store, short, (p) => lack(p.store));
+      for (const p of lacked) short.get(p.store)!.node.replaceChildren(priceOf(ctx, view, p));
+      lacks.hidden = lacked.length === 0;
       setText(out, ctx.word("queue_out"));
       out.setAttribute("aria-label", `${ctx.word("queue_out")}: ${said}`);
       places.setAttribute("aria-label", said);

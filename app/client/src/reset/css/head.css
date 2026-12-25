@@ -138,3 +138,10 @@ button.chip-out:focus-visible { outline: 2px solid var(--ink-hi); outline-offset
 .camp-bar .camp-track { display: block; height: 3px; margin-top: .35rem; background: var(--track); overflow: hidden; position: relative; }
 .camp-bar .camp-track.camp-held::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 3px; background: var(--ink-hi); }
 .camp-bar .camp-fill { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--ember); }
+
+/* the line for a store that is out or soon will be (head/low.ts) */
+.low-line { display: flex; align-items: center; gap: .5em; width: 100%; max-width: 46rem; min-height: 2.75rem; margin: 0 auto; padding: 0 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; font: inherit; font-size: var(--t-meta); text-align: left; color: var(--ink-hi); background: transparent; }
+.low-line > .lasts-words { flex: none; }
+.low-line::after { content: "\203A"; margin-left: auto; font-size: var(--t-story); line-height: 1; }
+.low-line:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+@media (hover: hover) { .low-line:hover { background: var(--press); } }

@@ -223,7 +223,7 @@ def _all(kind: str) -> Row:
 DAYS: Mapping[StateId, Condition] = {StateId("grown_days"): Atom(Fact.STATE, "table_way", Op.IS, "grown")}
 """Counts of the dawns that their condition holds at, which economy/night.py adds to. A tally of the state's own name."""
 
-LEFT = (StateId("old_bed"), StateId("old_screen"))
+LEFT = (StateId("old_screen"),)
 """What the hand-over took apart (game/handover/move.py), each a tally of the state's own name. It stays."""
 
 PENNED: Condition = Atom(Fact.DONE, "cage_gate")
@@ -274,8 +274,8 @@ OWED: Mapping[str, tuple[str, ...]] = {
 
 
 def check(catalogue: Catalogue) -> None:
-    """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing."""
-    counted = {s.id for s in catalogue.states.values() if is_counted(s) and s.level is None}
+    """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing. What the hand-over carries a choice into is the story's, `odd` as it is."""
+    counted = {s.id for s in catalogue.states.values() if is_counted(s) and s.level is None} - {r.to for r in catalogue.carried if r.values}
     if both := catalogue.levels.keys() & ROWS.keys():
         raise ValueError(f"{sorted(both)} have a level in the sheets and a row in economy/measures.py")
     owed = [StateId(name) for names in OWED.values() for name in names]

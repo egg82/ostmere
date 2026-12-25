@@ -10,7 +10,8 @@ from ...game.screen import View
 from ...game.views.choices import Asked, Party
 from ...economy.state import SkillAt
 from ...game.work import GoalView, Named, SkillAheadView
-from . import answers, convert_work, days
+from . import answers, convert_work
+from .next import rows
 from .convert import landings
 from .convert_days import bar, day, reached
 from .names import Names
@@ -27,9 +28,9 @@ def party_shown(card: str, p: Party) -> answers.PartyShown:
     return answers.PartyShown(kind="party", party=convert_work.party(Names(_Worded(p.names, {}, p.halves)), card, p))
 
 
-def _goal(g: GoalView) -> days.MixGoal:
+def _goal(g: GoalView) -> rows.MixGoal:
     of = (Named.SKILL, g.until.skill) if isinstance(g.until, SkillAt) else (Named.STORE, g.until.store)
-    return days.MixGoal(until=reached(Names(_Worded({of: g.name}, {}, {})), g.until), lands_at=g.lands_at)
+    return rows.MixGoal(until=reached(Names(_Worded({of: g.name}, {}, {})), g.until), lands_at=g.lands_at)
 
 
 def preview(v: View, f: Forecast, whole: bool, goals: tuple[GoalView, ...], skills: tuple[SkillAheadView, ...]) -> answers.Preview:

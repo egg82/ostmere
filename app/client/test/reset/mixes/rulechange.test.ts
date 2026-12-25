@@ -7,10 +7,10 @@ import { changed, type Page } from "../page";
 import { all, atRest, ITEM, mark, nudge, onScreen, onStore, open, press, reads, rows, rulesPage, sent, share, type, unit, units, withRules, type Rule } from "./rules";
 
 const HELD: Rule[] = [
-  { kind: "mix", when: onStore("s01", false, units(2), units(4), "red paint"), mix: "m2" },
-  { kind: "tap", when: onStore("s01", true, share(45), share(35), "red paint"), card: "c01", name: "Paint" },
-  { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" },
-  { kind: "mix", when: { kind: "otherwise" }, mix: "m1" },
+  { kind: "mix", and_when: null, when: onStore("s01", false, units(2), units(4), "red paint"), mix: "m2" },
+  { kind: "tap", and_when: null, when: onStore("s01", true, share(45), share(35), "red paint"), card: "c01", name: "Paint" },
+  { kind: "mix", and_when: null, when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" },
+  { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" },
 ];
 /** As the page sends them: no name on a card, a store or a season. */
 const [low, high, wet, other] = HELD.map((r) => ({ ...r, ...(r.kind === "tap" ? { name: null } : {}), when: r.when.kind === "otherwise" ? r.when : { ...r.when, name: null } })) as [Rule, Rule, Rule, Rule];
@@ -36,7 +36,7 @@ assert.deepEqual(openRows(p), []);
 
 // Escape in a sheet is the sheet's: the rule behind it stays open, and the platform still gets the key that shuts the dialog
 open(rows(p)[1]!);
-for (const which of [".rule-when", ".rule-use"]) {
+for (const which of [".rule-when", ".rule-and", ".rule-use"]) {
   press(part(p, 1, which));
   const gone = Object.assign(new FakeEvent("keydown"), { key: "Escape" });
   part(p, 1, which).parentNode!.querySelector(".mix-tile")!.dispatchEvent(gone);

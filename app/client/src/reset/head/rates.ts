@@ -1,6 +1,6 @@
 // A store's figures, from the view and the clock alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
-import { heldAt, perHour } from "../shell/amounts";
+import { heldAt, itemsRate } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -9,24 +9,10 @@ export type Store = Wire["Store"];
 /** How long what a store holds lasts, and the shape drawn before it. */
 export interface Lasts { text: string; shape: "full" | "empty" | "falling" | "rising" }
 
-const cut = (rate: number, places: number): number => Math.sign(rate) * Math.round(Math.abs(perHour(rate)) * 10 ** places);
-
-/** The fewest decimals at which the list, as it is written, adds up to the rate as it is written, and nothing that moves
- * reads as nought. Three always do: a rate is whole thousandths of an item an hour. `then` is what the rate would be. */
-function decimals(store: Store, then: number): number {
-  const rates = store.sources.map((s) => s.rate), whole = store.now?.rate ?? 0;
-  const holds = (d: number): boolean => rates.reduce((sum, r) => sum + cut(r, d), 0) === cut(whole, d)
-    && [whole, then, ...rates].every((r) => r === 0 || cut(r, d) !== 0) && (then === whole || cut(then, d) !== cut(whole, d));
-  return [1, 2].find(holds) ?? 3;
-}
-
-/** Writes any of this store's rates, with its sign, all to the same place. */
-export function rateWriter(store: Store, then = store.now?.rate ?? 0): (rate: number) => string {
-  const d = decimals(store, then);
-  return (rate) => {
-    const n = cut(rate, d);
-    return `${n > 0 ? "+" : n < 0 ? "\u2212" : ""}${Math.abs(n) / 10 ** d}`;
-  };
+/** Any rate of a store, with its sign (shell/amounts.ts rounds it). Each is rounded by itself, so a list need not add up. */
+export function writeRate(rate: number): string {
+  const n = itemsRate(rate * 3600);
+  return `${n === "0" ? "" : rate > 0 ? "+" : "\u2212"}${n}`;
 }
 
 /** Null: it is steady, nothing stops it, its rate is about to change, or nobody has counted it. */

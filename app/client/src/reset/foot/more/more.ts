@@ -1,5 +1,5 @@
-// "More" (SC79): Feedback, Notifications, Another device and Sound in one place. Where the page has no rail it is the last button of
-// the tabs, which opens a sheet over them and closes it again, its rows opening in place, one at a time. On a wide page the four are
+// "More" (SC79): Feedback, Notifications, Another device, Credits and Sound in one place. Where the page has no rail it is the last button of
+// the tabs, which opens a sheet over them and closes it again, its rows opening in place, one at a time. On a wide page the five are
 // buttons at the foot of the rail, each opening beside itself. One for the page: the sheet is outside the screens, so a redraw, or a
 // screen that is made again, leaves what is open and what was typed as they were.
 import { browserSoundSwitch } from "../../../audio/mute";
@@ -11,18 +11,19 @@ import type { AccountServer } from "../device/account";
 import type { ScreenContext } from "../../shell/screen";
 import type { Server } from "../../shell/server";
 import type { WordId } from "../../shell/words";
+import { CreditsPart } from "./credits";
 import { FeedbackPart } from "./feedback";
 import { NotifyPart } from "./notify";
 import { button, row, type Row } from "./row";
 
-type Id = "feedback" | "notify" | "device";
-const NAMES: Readonly<Record<Id, WordId>> = { feedback: "feedback_open", notify: "heading/reminders_heading", device: "devices_open" };
+type Id = "feedback" | "notify" | "device" | "credits";
+const NAMES: Readonly<Record<Id, WordId>> = { feedback: "feedback_open", notify: "heading/reminders_heading", device: "devices_open", credits: "heading/credits" };
 const IDS = Object.keys(NAMES) as Id[];
 /** Less than this off the window's height is the address bar, not a keyboard. */
 const KEYBOARD_PX = 150;
 
 export class More {
-  /** The last of the tabs, and the four at the rail's foot. */
+  /** The last of the tabs, and the five at the rail's foot. */
   readonly tab = button("tab sm-more", () => this.toggle());
   readonly foot = el("div", "foot");
   private readonly tabWord = el("span", "tab-word");
@@ -41,6 +42,7 @@ export class More {
   private readonly feedback: FeedbackPart;
   private readonly notify: NotifyPart;
   private readonly device: ReturnType<typeof devicePart>;
+  private readonly credits: CreditsPart;
   private readonly layer = new Layer(() => this.close());
   private readonly mute = browserSoundSwitch();
   /** The sheet or a popup is up, and the one row that is open in it. */
@@ -49,16 +51,17 @@ export class More {
   /** Drawn once, so there are words to draw with. */
   private drawn = false;
 
-  constructor(private readonly word: ScreenContext["word"], post: Server["feedback"], account: AccountServer) {
-    this.feedback = new FeedbackPart(post, word, () => this.draw());
+  constructor(private readonly word: ScreenContext["word"], server: Pick<Server, "feedback" | "credits">, account: AccountServer) {
+    this.feedback = new FeedbackPart((text) => server.feedback(text), word, () => this.draw());
     this.notify = new NotifyPart(word, () => { if (this.drawn) this.draw(); });
     this.device = devicePart(account, word);
+    this.credits = new CreditsPart(() => server.credits(), word, () => this.draw());
     this.rows = Object.fromEntries(IDS.map((id) => [id, row(`sm-${id}-row`, () => this.turn(this.at === id ? null : id))])) as Record<Id, Row>;
     this.cells = Object.fromEntries(IDS.map((id) => [id, button("sm-cell", () => this.beside(id))])) as Record<Id, HTMLButtonElement>;
     for (const id of IDS) this.rows[id].body.append(this[id].node);
     this.tab.dataset["part"] = this.cells.notify.dataset["part"] = "settings";   // what a note names it by (talk/things.ts)
     this.tab.append(this.tabWord);
-    this.foot.append(this.cells.device, this.cells.feedback, this.cells.notify, this.soundCell);
+    this.foot.append(this.cells.device, this.cells.feedback, this.cells.notify, this.cells.credits, this.soundCell);
     const both = el("div", "sm-two"), mark = el("span", "sm-mark");
     mark.setAttribute("aria-hidden", "true");
     both.setAttribute("role", "group");
@@ -95,6 +98,7 @@ export class More {
     if (!this.up) return;
     if (this.at === "feedback") this.feedback.draw();
     if (this.at === "notify") this.notify.draw();
+    if (this.at === "credits") this.credits.draw();
     setText(this.heading, this.at ? this.word(NAMES[this.at]) : "");
     this.shut.setAttribute("aria-label", this.word("close"));
     this.panel.setAttribute("aria-label", this.word(this.wide() && this.at ? NAMES[this.at] : "more_tab"));
@@ -171,6 +175,7 @@ export class More {
     this.at = id;
     if (id === "device") this.device.open();
     if (id === "notify") void this.notify.open();
+    if (id === "credits") void this.credits.open();
     // the popup has its one body alone, which the row has hidden while it was shut
     this.draw();
     if (id === "feedback") this.feedback.field.focus();

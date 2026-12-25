@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from PIL import Image
 
+from day_one.dayone import NAVY, WOOD_HI, WOOD_MID, art, post, rail
 from draw import kit
 from draw.kit import ASH_B, FORT, T
 from draw.place import canvas, put
@@ -37,10 +38,25 @@ def hide_frame() -> Image.Image:
     return cut(FORT, (192, 448, 256, 512))
 
 
+def pole_frame() -> Image.Image:
+    """A rail on two posts with a roof of poles laid from it, side by side and ragged at their low ends."""
+    img, d = art(30, 23)
+    for x, length in zip(range(5, 24, 3), (13, 15, 12, 14, 13, 15, 12)):
+        d.line((x - 1, 4, x - 1, length), fill=NAVY)
+        d.line((x, 4, x, length), fill=WOOD_HI)
+        d.line((x + 1, 4, x + 1, length), fill=WOOD_MID)
+        d.line((x + 2, 4, x + 2, length), fill=NAVY)
+        d.line((x, length + 1, x + 1, length + 1), fill=NAVY)
+    post(d, 0, 2, 22)
+    post(d, 26, 2, 22)
+    rail(d, 2, 27, 1)
+    return kit.up(img)
+
+
 def n1_shelter() -> Image.Image:
-    """A hide hung on a pole frame for a windbreak, low and small, her bedroll laid under it, its ends showing."""
+    """A roof of poles on a frame for a windbreak, low and small, her bedroll laid under it, its ends showing."""
     img = canvas()
-    frame, roll = hide_frame(), bedroll()
+    frame, roll = pole_frame(), bedroll()
     put(img, roll, SHELTER[0] + (frame.width - roll.width) / 2, SHELTER[1] + frame.height - roll.height + 2)
     put(img, frame, SHELTER[0], SHELTER[1])
     return img

@@ -31,12 +31,17 @@
 .pick[aria-disabled="true"]::before { height: 0; border-width: 1px; border-radius: 0; }
 .pick[aria-pressed="true"][aria-disabled="true"]::before { height: .7rem; border-width: 2px; border-radius: 50%; }   /* the one that stands */
 .answer:has(> .pick[aria-disabled="true"]) { background: none; box-shadow: inset 0 0 0 1px var(--rule); }
-.answer:has(> .pick[aria-disabled="true"]) :is(.answer-text, .cost, .price > b) { color: var(--ink-dim); }
+.answer:has(> .pick[aria-disabled="true"]) :is(.answer-text, .cost, .price b) { color: var(--ink-dim); }
 .cost { display: flex; flex-wrap: wrap; gap: 0 .5rem; margin-top: .35rem; }
-.price > b { font-weight: 500; color: var(--ink-hi); }
-.have { margin-left: .35rem; color: var(--ink-dim); }
+.price b { font-weight: 500; color: var(--ink-hi); }
+.price.short::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; box-sizing: border-box; border: 2px solid var(--alarm); border-radius: 50%; }   /* as on a card */
+.cost-rest { position: relative; z-index: 1; min-width: 2.75rem; min-height: 2.75rem; margin: -.7rem 0; padding: 0 .4rem; cursor: pointer; font: inherit; color: var(--ink-hi); text-decoration: underline; background: none; border: 0; }   /* over the button that is the whole answer */
+.cost.shared { margin: 0; }
+:is(.over-answers, .sides > caption):empty { display: none; }
+.sides > caption { text-align: left; }
 .answer .why-not, .why-not { margin: .35rem 0 0; font-weight: 500; color: var(--ink-hi); }
-.why-not.here { animation: here .4s ease-out; }
+:is(.why-not, .price).here { animation: here .4s ease-out; }
+.price.here { display: inline-block; }
 @keyframes here { 40% { transform: translateX(.3rem); } }
 .told { margin: 1rem 0 0; font-style: italic; color: var(--ink-hi); }
 .leave { margin: .4rem 0 1rem; color: var(--ink); }
@@ -124,5 +129,5 @@
   .sides :is(.corner, tbody th) { width: 9rem; padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .why-not.here { animation: none; outline: 2px solid var(--ink-hi); outline-offset: 2px; }
+  :is(.why-not, .price).here { animation: none; outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 }

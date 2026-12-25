@@ -30,14 +30,33 @@ assert.equal(there(p), true);
 await show(p, alone);
 assert.equal(there(p), true, "once there it stays");
 
-assert.equal(there(await up({ ...alone, screens: first.screens.map((s) => ({ ...s, new: false })) }, true)), true, "opened before, it is there on the next load too");
+const opened: View = { ...alone, screens: first.screens.map((s) => ({ ...s, new: false })) };
+assert.equal(there(await up(opened, true)), false, "opened before, on a phone, it still waits on a wide page for a person");
+assert.equal(there(await up(opened, false)), true);
+
+// the window goes from one column to wide and back: the tab goes and comes, and a wide page that had it open is on Tasks
+const shape = { wide: false, turns: [] as (() => void)[] };
+const turn = async (wide: boolean): Promise<void> => { shape.wide = wide; for (const f of shape.turns) f(); await wait(20); };
+const q = await page(["first_day"], (s) => {
+  Object.assign(window, { matchMedia: (m: string) => ({ get matches() { return shape.wide && m === RAIL; }, addEventListener: (_: string, f: () => void) => { if (m === RAIL) shape.turns.push(f); } }), scrollTo: () => undefined });
+  const { open } = s;
+  s.open = async () => changed(await open.call(s), () => alone);
+});
+const current = (): string | undefined => q.root.querySelectorAll(".tab[data-tab]").find((t) => t.getAttribute("aria-current") === "page")?.dataset["tab"];
+q.root.querySelector('.tab[data-tab="town"]')!.click();
+await wait(20);
+assert.equal(current(), "town");
+await turn(true);
+assert.deepEqual([there(q), current()], [false, "work"]);
+await turn(false);
+assert.equal(there(q), true);
 
 // its place in the rail is its own, so no other tab moves as it comes
 const css = readFileSync("src/reset/css/frame.css", "utf8");
-for (const [id, row] of [["town", 2], ["map", 4], ["book", 5]] as const) assert.ok(css.includes(`.rail .tab[data-tab="${id}"] { grid-row: ${row}; }`), id);
+for (const [id, row] of [["stores", 2], ["town", 3], ["map", 5], ["book", 6]] as const) assert.ok(css.includes(`.rail .tab[data-tab="${id}"] { grid-row: ${row}; }`), id);
 
-// each tab has its sign on a phone
+// each tab has its sign on a phone, which has none for the stores
 const signs = readFileSync("src/css/shared/tab-signs.css", "utf8").split("\n");
-const ids = p.root.querySelectorAll(".tab[data-tab]").map((t) => t.dataset["tab"]!);
+const ids = p.root.querySelectorAll(".tab[data-tab]").map((t) => t.dataset["tab"]!).filter((id) => id !== "stores");
 assert.equal(ids.length, 5);
 for (const id of ids) assert.ok(signs.some((line) => line.includes(`[data-tab="${id}"]`) && line.includes("--icon: url(")), `${id} has no sign`);

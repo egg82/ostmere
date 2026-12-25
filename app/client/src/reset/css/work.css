@@ -32,7 +32,8 @@
 .card-needs, .card-gives { display: inline; }
 .card-need, .card-give, .card-full, .card-upside { display: inline-block; margin-right: .7em; color: var(--ink); }
 .card-give:has(+ .card-full) { margin-right: .35em; }
-.card-need b { font-weight: 700; color: var(--ink-hi); }
+.card-need b, .card-give b { font-weight: 700; color: var(--ink-hi); }
+.card-need.short:has(> .need-have)::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; box-sizing: border-box; border: 2px solid var(--alarm); border-radius: 50%; }
 .card-full:not(.no-room)::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
 .card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; min-height: 0; justify-content: flex-end; color: var(--ink-hi); white-space: nowrap; }
 .card-tap > .card-track { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
@@ -101,6 +102,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 @keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .card-tap .card-fill { animation: none; } }
 .card-tap .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
+.card-tap .card-fill.whole { width: 100%; animation: none; background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }   /* a line with no bar, being done */
+.card-tap .card-fill.whole::after { content: none; }
 /* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end
    of the third with a mark. A block of its own would stop the clamp. */
 .strip { height: calc(3 * 1.4 * var(--t-story)); overflow: hidden; margin: .9rem 1rem .5rem; }
@@ -134,6 +137,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .price-row.short > .price-n::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; box-sizing: border-box; border: 2px solid currentColor; border-radius: 50%; }   /* as on the closed card */
 .pile { flex: 1 0 100%; height: 4px; background: var(--track); position: relative; }
 .pile::before { content: ""; position: absolute; inset: 0; background: var(--ink-dim); transform: scaleX(var(--full)); transform-origin: 0 0; }
+.price-goes { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; font-size: var(--t-meta); color: var(--ink-dim); }
+.price-goes b { font-weight: inherit; }
 .price-row.short > .pile::before { background: var(--ink-hi); }
 .price-both.then { color: var(--ink-hi); font-weight: 500; }
 .on-it { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }

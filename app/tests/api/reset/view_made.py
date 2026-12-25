@@ -36,7 +36,7 @@ def made_view() -> View:
                     for a, r in (("a1", None), ("a2", greyed), ("a3", Refusal(Why.SHORT, short=((STORE, 4),)))))
     question = QuestionView(
         question=OfferId("q1"), lines=("Well?",), answers=answers, told="Noted.", change=False, asks=(ANN,), place=SHED, about=None,
-        asked_at=5, new=True, again=False, holds=None, soon=False, links=())
+        asked_days=2, new=True, again=False, holds=None, soon=False, links=())
     names = {
         (Named.PERSON, ANN): "Ann", (Named.PERSON, BO): "Bo", (Named.PLACE, SHED): "The shed", (Named.CARD, CARD): "Paint the gate",
         (Named.STORE, STORE): "paint", (Named.OUTCOME, "o1"): "Red", (Named.OUTCOME, "o2"): "Pink", (Named.MIX, "m1"): "Days", (Named.SEASON, "wet"): "The wet weeks",
@@ -48,7 +48,7 @@ def made_view() -> View:
         questions=(question,), day=DayBar((), None, 0, ()), mixes=(Mix(MixId("m1"), "Days", (CardShare(CARD, 5000),)),),
         orders=Orders((), (StateId("secret_state"),), (), (), (), {}), bill=None, raids=(), needs=(),
         words={LineKey("why_1"): "Not today."}, town="Example", names=names,
-        home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),), 9, False), end=None, ended=(), top_line=None, talk=(), notes=(),
+        home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),), 9, False), end=None, ended=(), top_line=None, stood=(), talk=(), notes=(),
         book=(), goal_links=(), goal_counts=((1, 3),), picture=PICTURE,
         people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), screens=(),
         days=(DayView("p1", False, MixId("m1"), MixId("m1"), (), (), None, (), (), None, None),), greyed_mixes={})

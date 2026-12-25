@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 from fractions import Fraction
 
-from ..design.cards import Again, ByCrew, ByParty, Card
+from ..design.cards import Again, ByCrew, Card
 from ..design.conditions import ALWAYS, Facts
 from ..design.effects import PersonTarget
 from ..design.evaluate import first
@@ -24,7 +24,8 @@ def finished(state: CardState, card: Card) -> bool:
 
 def mixable(state: CardState, card: Card) -> bool:
     """A mix can take it in: hands do it, and it isn't over. One that is over stays in a mix that has it."""
-    return not card.passes and not finished(state, card)
+    alone = card.standing is not None and bool(card.standing.by_itself)
+    return not card.passes and not alone and not finished(state, card)
 
 
 def reached(state: CardState, card: Card) -> int:
@@ -81,6 +82,12 @@ def by_level(card: Card) -> bool:
 
 
 def goes(card: Card) -> bool:
-    """False for a card with no end that asks for nobody, no work and no price. It is only there to be read and set."""
+    """False for a card with no end that asks no work, no price and no time away. It is only there to be read and set, whoever it is of: a
+    party on it would be back as it left, and go again at that instant. One that waits for light comes once a morning."""
     asks = any(case.value for case in card.inputs) or any(case.value for case in card.work_hh) or card.hours_out is not None
-    return card.standing is None and (card.stages is not None or asks or isinstance(card.doer, ByParty))
+    return card.standing is None and (card.stages is not None or asks or card.at_dawn)
+
+
+def only_read(card: Card) -> bool:
+    """Neither a job nor a line of the mix. Nobody is sent on it or taken off it."""
+    return card.standing is None and not goes(card)

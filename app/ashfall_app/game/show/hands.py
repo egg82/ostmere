@@ -5,12 +5,13 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
+from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
-from ...economy.hands.heads import controlling
-from ...economy.hands.line_runs import running
-from ...economy.hands.mixes import retired, retired_in, rule_holds, runs, share_to
+from ...economy.hands.days import waits_of
+from ...economy.hands.line_runs import has_hands, running
+from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, waiting
 from ...economy.hands.people import getting_food, in_town
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -74,15 +75,17 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
     day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
-            and (not isinstance(rule.when, OnStore) or rule.when.store in d.catalogue.stores)}
+            and all(not isinstance(when, OnStore) or when.store in d.catalogue.stores for when in waits_of(rule))}
     place = {n: i for i, n in enumerate(kept)}
+    # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
+    passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, who: replace(day, tap=None)})), who).passed
     by = now.by if now.by is not None else next((n for n, rule in kept.items()
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
-                   tuple(place[n] for n in now.passed if n in place),
+                   tuple(place[n] for n in passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
-                   doing, day.tap)
+                   doing, day.tap, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
@@ -97,8 +100,21 @@ def queue(d: Desk) -> QueueView:
     entries = d.save.economy.orders.queue
     kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
     on = _on(d)
-    return QueueView(tuple(QueueRow(e, _work(d, e.card) if isinstance(e, QueuedRun) else 0) for e in (entries[n] for n in kept)),
-                     kept.index(on) if on in kept else None)
+    return QueueView(tuple(_row(d, entries[n]) for n in kept), kept.index(on) if on in kept else None, controlling(d.at.town) is not None)
+
+
+def _row(d: Desk, entry: Queued) -> QueueRow:
+    """What it lacks is what its card prints, and nothing for one that has the hands (672)."""
+    if isinstance(entry, QueuedMix):
+        return QueueRow(entry)
+    town, card = d.at.town, d.catalogue.cards[entry.card]
+    whole = _work(d, card.id) if isinstance(entry, QueuedRun) else 0
+    if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id):
+        return QueueRow(entry, whole)
+    state = state_of(town.economy, card.id)
+    lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
+                  if (have := one_round.towards(town, state, store)) is None or have < need)
+    return QueueRow(entry, whole, lacks, one_round.laid(town, card))
 
 
 def _has(d: Desk, entry: Queued) -> bool:
@@ -113,7 +129,7 @@ def _on(d: Desk) -> int | None:
     """A run that has the hands, or else the entry that controls: a mix that no tap or rule is over, or a card that hands are on."""
     if (now := running(d.at.town.economy)) is not None:
         return now[0]
-    head = controlling(d.at.town, d.at.table)
+    head = controlling(d.at.town)
     if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and d.at.table.hands.get(head.card):
         return d.at.town.economy.orders.queue.index(head)
     return None
@@ -123,7 +139,7 @@ def _ruled(d: Desk) -> bool:
     """A tap or a rule of the player's day is over the head of the queue: without them the head's mix is what runs."""
     economy = d.at.town.economy
     day = economy.days.get(PLAYER, Day(None))
-    bare = replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: replace(day, active=None)})
+    bare = replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: replace(before_next(d.at.town, day), active=None)})
     now = runs(replace(d.at.town, economy=bare), PLAYER)
     return now.mix is not None or now.card is not None
 

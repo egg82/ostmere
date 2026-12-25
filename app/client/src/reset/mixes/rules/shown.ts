@@ -3,10 +3,10 @@ import type { Wire } from "../../../api/reset";
 import { heldAt, itemsHeld } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { percent } from "../facts";
-import { capOf, ruleMarks } from "./level";
-import type { RuleShown } from "./row";
-import { useGroups, useId, waitGroups, waitId } from "./rulechoices";
-import { onStore, type Draft, type StoreRule } from "./ruleset";
+import { capOf, ruleMarks, untouched } from "./level";
+import type { RuleShown, Thing } from "./row";
+import { andGroups, useGroups, useId, waitGroups, waitId } from "./rulechoices";
+import { onStore, type Draft, type Rule, type Slot, type StoreRule } from "./ruleset";
 
 /** The row of a rule that isn't in the list yet, and of the mix for otherwise where no rule says it. */
 export const DRAFT = -1;
@@ -15,17 +15,58 @@ export const FALLBACK = -2;
 export interface Shown { view: View; day: Wire["Day"] }
 export interface Entry { rule: Draft; id: number; n: number; number: string }
 
-/** Why it is or isn't on. */
-function reason(ctx: ScreenContext, { view, day }: Shown, rule: Draft, n: number): string {
+/** While a job that the player tapped has the hands, what runs once it is done: a rule's place, Next, or otherwise. */
+function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
+  if (day.job === null || day.rule_on !== null || view.queued_on !== null) return null;
+  const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
+  return rule ?? (view.queued_can ? "next" : "otherwise");
+}
+
+const after = (ctx: ScreenContext, { view, day }: Shown): string =>
+  ctx.word("rule_after", { job: view.cards.find((c) => c.card === day.job)?.name ?? "\u2014" });
+
+/** What Next's row says: that it is the one that runs once the tapped job is done, or nothing. */
+export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen) === "next" ? after(ctx, seen) : "");
+
+/** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
+function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
+  const { view, day } = seen, then = turn(seen);
   if (day.rule_on === n) return ctx.word("rule_on");
   if (day.passed.includes(n)) return ctx.word("rule_passed");
-  if (day.holding.includes(n)) return day.rule_on !== null && day.rule_on < n ? ctx.word("rule_behind", { n: String(day.rule_on + 1) }) : "";
-  const { when } = rule;
-  if (!onStore(when)) return "";
+  if (then === n || (then === "otherwise" && rule.when?.kind === "otherwise")) return after(ctx, seen);
+  if (day.holding.includes(n)) {
+    const ahead = typeof then === "number" ? then : day.rule_on;
+    return ahead !== null && ahead < n ? ctx.word("rule_behind", { n: String(ahead + 1) }) : "";
+  }
+  const when = day.and_waits.includes(n) ? rule.and_when : rule.when;
+  const named = rule.and_when && when ? nameOf(ctx, view, when) : "";
+  if (!onStore(when)) return when && when.kind !== "otherwise" ? notThere(ctx, view, when) : "";
   const held = heldIn(ctx, view, when.store);
-  if (held === null) return "";
+  if (held === null) return named;
   const cap = capOf(view, when.store);
-  return ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${percent(Math.round((held / cap) * 100) * 100)}%` : itemsHeld(held) });
+  const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsHeld(held) });
+  return named ? `${named} ${now}` : now;
+}
+
+/** A need or a season that isn't there, a season's name with a small first letter. */
+function notThere(ctx: ScreenContext, view: View, when: Rule["when"]): string {
+  const name = nameOf(ctx, view, when);
+  return ctx.word("rule_not", { what: when.kind === "season" ? name.charAt(0).toLowerCase() + name.slice(1) : name });
+}
+
+function nameOf(ctx: ScreenContext, view: View, when: Rule["when"]): string {
+  if (when.kind === "otherwise") return ctx.word("rule_else");
+  if (when.name) return when.name;
+  if (when.kind === "store") return view.stores.find((s) => s.store === when.store)?.name ?? "\u2014";
+  return view.rule_needs.find((r) => when.kind === "need" && r.need === when.need)?.name ?? "\u2014";
+}
+
+function thingOf(ctx: ScreenContext, view: View, when: Rule["when"]): Thing {
+  const name = nameOf(ctx, view, when);
+  if (!onStore(when)) return { name, store: null };
+  const cap = capOf(view, when.store), held = heldIn(ctx, view, when.store);
+  const says = held === null ? "" : cap === null ? ctx.word("rule_now", { n: itemsHeld(held) }) : ctx.word("rule_now_of", { n: itemsHeld(held), cap: itemsHeld(cap) });
+  return { name, store: { on: when, cap, held: says } };
 }
 
 function heldIn(ctx: ScreenContext, view: View, store: string): number | null {
@@ -33,17 +74,19 @@ function heldIn(ctx: ScreenContext, view: View, store: string): number | null {
   return at ? heldAt(at, ctx.now()) : null;
 }
 
-export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }: Entry, open: number | null): RuleShown {
-  const { view, day } = seen, { when } = rule;
-  const store = onStore(when) ? when.store : "";
-  const cap = onStore(when) ? capOf(view, store) : null;
-  const held = onStore(when) ? heldIn(ctx, view, store) : null;
+export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }: Entry, open: number | null, set: (slot: Slot) => boolean): RuleShown {
+  const { view, day } = seen, { when, and_when } = rule;
+  const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
+  // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
+  const rest = day.rule_on === null && day.job === null && day.running === day.active;
   return {
-    rule, number, cap, marks: (on: StoreRule) => ruleMarks(ctx, on),
-    waits: when === null ? "" : when.kind === "otherwise" ? ctx.word("rule_else") : when.name ?? view.stores.find((s) => s.store === store)?.name ?? view.rule_needs.find((r) => when.kind === "need" && r.need === when.need)?.name ?? "\u2014",
+    rule, number, marks: (on: StoreRule) => ruleMarks(ctx, on),
+    thing: when ? thingOf(ctx, view, when) : { name: "", store: null },
+    also: and_when ? thingOf(ctx, view, and_when) : null,
+    follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: id === DRAFT ? "" : id === FALLBACK ? (day.rule_on === null ? ctx.word("rule_on") : "") : reason(ctx, seen, rule, n),
-    on: id === FALLBACK ? day.rule_on === null : n >= 0 && day.rule_on === n,
+    why: id === DRAFT ? "" : id === FALLBACK ? (rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "") : reason(ctx, seen, rule, n),
+    on: id === FALLBACK ? rest : n >= 0 && day.rule_on === n,
     passed: day.passed.includes(n),
     open: open === id,
     draft: id === DRAFT,
@@ -51,8 +94,8 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     first: n <= 0,
     last: n === day.rules.length - 1,
     when: { groups: waitGroups(ctx, view), value: waitId(when) },
-    use: { groups: useGroups(ctx, view, day, when), value: useId(rule) },
-    held: held === null ? "" : cap === null ? ctx.word("rule_now", { n: itemsHeld(held) }) : ctx.word("rule_now_of", { n: itemsHeld(held), cap: itemsHeld(cap) }),
+    and: { groups: andGroups(ctx, view, when), value: waitId(and_when) },
+    use: { groups: useGroups(ctx, view, day, rule), value: useId(rule) },
   };
 }
 
@@ -62,6 +105,6 @@ export function entries(seen: Shown, draft: Draft | null, idAt: (n: number) => n
   const out: Omit<Entry, "number">[] = rules.map((rule, n) => ({ rule, id: idAt(n), n }));
   const other = rules.findIndex((r) => r.when.kind === "otherwise");
   if (draft) out.splice(other < 0 ? out.length : other, 0, { rule: draft, id: DRAFT, n: DRAFT });
-  if (other < 0 && active !== null) out.push({ rule: { kind: "mix", when: { kind: "otherwise" }, mix: active }, id: FALLBACK, n: FALLBACK });
+  if (other < 0 && active !== null) out.push({ rule: { kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: active }, id: FALLBACK, n: FALLBACK });
   return out.map((e, at) => ({ ...e, number: e.rule.when?.kind === "otherwise" ? "" : String(at + 1) }));
 }

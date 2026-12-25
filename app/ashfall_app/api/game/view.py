@@ -1,7 +1,8 @@
 """Everything on screen."""
 from .around import BillCard, Camp, Coming, Felt, Goal, NeedBar, Opened, Road, Screen, Season, Skill, Store
 from .base import At, Id, Wire, Words
-from .days import Day, DayBar, Mix, OrderRows, PartyChoice, QueueRow, RuleNeed
+from .day.days import Day, DayBar, Mix, OrderRows, PartyChoice, RuleNeed
+from .next.rows import QueueRow
 from .picture import MapSheet, Person, Picture, Place, Sound
 from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene, TalkLine
 from .work import Card, Changeable, Question
@@ -36,6 +37,8 @@ class View(Wire):
     ended: list[Ended]
     top_line: Line | None
     """The last scene's last line, while it came after every job's words. The opening's work page shows it in their place."""
+    stood: list[Line]
+    """The newest lines that have been in the strip (SC77), oldest first."""
     talk: list[TalkLine]
     """Two at most and a nag or a raid line, all drawn alike and never in front of a scene or a question."""
     notes: list[Note]
@@ -53,6 +56,8 @@ class View(Wire):
     """The player's queue in its order. An entry that names what isn't on screen is left out."""
     queued_on: int | None
     """The place in `queued` of the entry that the hands are on. Null: on none."""
+    queued_can: bool
+    """An entry of the queue can start now, so Next has a turn coming."""
     orders: list[OrderRows]
     party_order: list[PartyChoice]
     bill: BillCard | None

@@ -4,13 +4,15 @@ import re
 from collections.abc import Iterable, Iterator, Mapping, Set
 from dataclasses import dataclass, fields, is_dataclass, replace
 from enum import Enum
+from functools import lru_cache
 from typing import TypeGuard
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.evaluate import first as chosen
 from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Again, Sets, SetTo
-from ashfall_app.design.conditions import Condition, Fact, Facts
+from ashfall_app.design.conditions import Atom, Condition, Fact, Facts, Join
+from ashfall_app.design.parts.levels import Measures
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import OPENING, ROW_OF, EffectId, PersonId, PlaceId, StateId, person_slot
@@ -89,7 +91,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     doing = _doing(save, catalogue, facts, cards, met - {"player"}, held)
     known = (*_known(save, catalogue, met), *_worked(save, catalogue))
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
-               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *(x.text for x in known)}),
+               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *_store_needs(save, catalogue, cards | mixed | ended, stores | moved), *(x.text for x in known)}),
                frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing)
 
 
@@ -161,7 +163,7 @@ def _told(save: Save, held: bool) -> list[Said]:
     first = min((s.dawn for x in save.story.unshown for s in x.lines), default=save.calendar.days + 1)
     book = [s for s in (*save.story.journal, *(n.said for n in save.page.notes)) if s.dawn < first]
     top = (save.page.top_line,) if save.page.top_line else ()
-    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *top, *(() if held else last.talk), *book]
+    return [*(scene.lines if scene else ()), *last.coming_home, *ended, *top, *save.page.stood, *(() if held else last.talk), *book]
 
 
 def _done(save: Save, catalogue: Catalogue, card: CardId) -> bool:
@@ -223,6 +225,20 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed))
 
 
+def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str], stores: Set[str]) -> Iterator[str]:
+    """The line for a store that a card's next stage is short of, of a store that may be shown."""
+    words = {s.id: s.fields for s in catalogue.screens if s.kind == "ui-words" and "text" in s.fields}
+    for card in cards:
+        state = save.economy.cards.get(CardId(card))
+        needs = catalogue.cards[CardId(card)].needs.get((state.stage if state else 0) + 1)
+        for part in needs.parts if isinstance(needs, Join) and needs.every else (needs,):
+            record = catalogue.states.get(StateId(part.name)) if isinstance(part, Atom) and part.fact is Fact.STATE else None
+            level = record.level if record else None
+            if level and level.measures is Measures.STORE and level.of in stores:
+                asks, item = str(words["wait:store"]["text"]).replace("{n}", str(int(level.level))), words[f"item:{level.of}"]
+                yield from (asks.replace("{store}", str(item[k])) + str(words["wait:have"]["text"]) for k in ("text", "plural") if k in item)
+
+
 def _by_scenes(save: Save, catalogue: Catalogue) -> set[str]:
     """What the unread scenes changed, and the questions that wait behind them: a goal that is first now and reads any of it may be new."""
     scenes = {s.beat for s in save.story.unshown}
@@ -271,6 +287,12 @@ def _versions(catalogue: Catalogue, facts: Facts, key: LineKey, held: bool) -> l
     return [x.text for x in there if facts.holds(x.when) and facts.holds(x.hush)][:1]
 
 
+@lru_cache(maxsize=None)
+def _blanked(text: str) -> re.Pattern[str]:
+    """The text with anything in its blanks. The sheets' own, so each is made once in a run."""
+    return re.compile(BLANK.sub(".+", re.escape(text)))
+
+
 def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     """Each thing in the view that `may` doesn't have, as where it is and its id."""
     ok = may(save, catalogue)
@@ -280,7 +302,7 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]
     out += [f"person {p.person}" for p in got.people if p.person not in ok.doing]
     out += [f"doing of {p.person}" for p in got.people if p.doing is not None
-            and not any(re.fullmatch(BLANK.sub(".+", re.escape(t)), p.doing) for t in ok.doing.get(p.person, ()))]
+            and not any(_blanked(t).fullmatch(p.doing) for t in ok.doing.get(p.person, ()))]
     out += [f"card {c.card}" for c in got.cards if c.card not in ok.cards]
     out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
     out += [f"asker of {q.question}: {p}" for q in got.questions for p in q.asks if p not in ok.people]

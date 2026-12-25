@@ -47,13 +47,22 @@ export function fits(when: StoreRule, which: Which, mark: Mark, cap: Cap): boole
   return !when.over === (which === "comes_on") ? a < b : a > b;
 }
 
+const same = (a: Mark, b: Mark): boolean => a.kind === b.kind && valueOf(a) === valueOf(b);
+
+/** The rule's marks with this one set. Where its "until" follows, it goes along with the mark that starts it. Null: they can't be so. */
+export function marked(when: StoreRule, which: Which, mark: Mark, cap: Cap, follows: boolean): StoreRule | null {
+  const along = follows && which === "comes_on" ? { lets_go: untilFrom(when.over, mark, cap) } : {};
+  const next = { ...when, ...along, [which]: mark };
+  return fits(next, which, mark, cap) ? next : null;
+}
+
 /** The next step of a mark, an item or five percent, or null where it can go no further. */
-export function stepped(when: StoreRule, which: Which, way: 1 | -1, cap: Cap): Mark | null {
+export function stepped(when: StoreRule, which: Which, way: 1 | -1, cap: Cap, follows: boolean): Mark | null {
   const mark = when[which], by = mark.kind === "units" ? UNITS_PER_ITEM : STEP;
   // one past the limit steps down from the limit, which is what it counts as
   const from = mark.kind === "units" && cap !== null && way < 0 ? Math.min(mark.units, Math.ceil(cap / by) * by) : valueOf(mark);
   const next = markOf(mark.kind, way > 0 ? (Math.floor(from / by) + 1) * by : (Math.ceil(from / by) - 1) * by);
-  return fits(when, which, next, cap) ? next : null;
+  return marked(when, which, next, cap, follows) ? next : null;
 }
 
 /** The same place kept as the other unit. */
@@ -71,6 +80,34 @@ export function typedMark(text: string, unit: Unit): Mark | null {
 
 const items = (n: number): Mark => ({ kind: "units", units: n * UNITS_PER_ITEM });
 const share = (bp: number): Mark => ({ kind: "share", share: bp });
+
+/** Where each "until" starts in a rule that waits on two things: this far past the mark that starts it. That a rule lets go no nearer
+ * than one whole thing is the engine's to see to; a store with no limit takes the same part of the number, one thing at least. */
+const APART = 1000;
+
+function untilFrom(over: boolean, at: Mark, cap: Cap): Mark {
+  const way = over ? -1 : 1;
+  if (at.kind === "units" && cap === null) {
+    const gap = Math.max(1, Math.ceil(at.units / UNITS_PER_ITEM * (APART / WHOLE))) * UNITS_PER_ITEM;
+    return { kind: "units", units: Math.max(0, at.units + way * gap) };
+  }
+  if (cap === null) return at;
+  const start = at.kind === "share" ? at.share : (at.units / cap) * WHOLE;
+  const to = start + way * APART;
+  // to a whole percent, on the far side
+  const whole = (over ? Math.floor(to / 100 + 1e-6) : Math.ceil(to / 100 - 1e-6)) * 100;
+  return share(Math.min(WHOLE, Math.max(0, whole)));
+}
+
+/** Whether "until" still stands where it was put: at the two things' place, or at the one thing's. */
+export const untouched = (when: StoreRule, cap: Cap): boolean =>
+  same(when.lets_go, untilFrom(when.over, when.comes_on, cap)) || same(when.lets_go, firstMarks(when.over, cap).lets_go);
+
+/** An "until" the player never set, moved to where it starts in a rule that waits on two things. */
+export function apart(when: StoreRule, cap: Cap): StoreRule {
+  const next = { ...when, lets_go: untilFrom(when.over, when.comes_on, cap) };
+  return untouched(when, cap) && fits(next, "lets_go", next.lets_go, cap) ? next : when;
+}
 
 /** Where a new rule starts: under 1 until 100%, or at or over 100% until 50%. A store with no limit has numbers alone. */
 export function firstMarks(over: boolean, cap: Cap): Pick<StoreRule, "comes_on" | "lets_go"> {

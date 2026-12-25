@@ -3,10 +3,10 @@ from collections.abc import Mapping
 
 from ..design.cards import Card, Sets
 from ..design.conditions import Condition, Fact, Name, Value
-from ..design.effects import CardTarget, Effect, Per
+from ..design.effects import Effect
 from ..design.facts import KeptFacts
 from ..design.ids import PersonId
-from ..design.scenes.landing import last_stage
+from ..design.scenes.landing import falls_due, last_stage
 from ..engine.core.ids import CardId
 from .reading import Working
 from .state import Finish
@@ -50,12 +50,5 @@ def done(work: Working, card: Card, finish: Finish, went: Went) -> tuple[Effect,
     for mark in card.marks if last else ():
         if then.holds(mark.when):
             then.put(mark.sets)
-    return tuple(e for e, stage in card.pays if _falls_due(card, e, stage, finish.stage, last)
+    return tuple(e for e, stage in card.pays if falls_due(card, e, stage, finish.stage, last)
                  and (then.holds(e.when) if finish.pays is None else e.id in finish.pays))
-
-
-def _falls_due(card: Card, effect: Effect, stage: int | None, at: int, last: bool) -> bool:
-    """What is paid for each of the card's own stages comes with every one, and all else at the stage named or the last."""
-    if stage is not None:
-        return stage == at
-    return last or effect.per is Per.EACH and CardTarget(card.id) in effect.each

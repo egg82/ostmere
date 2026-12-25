@@ -5,7 +5,8 @@ from fractions import Fraction
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import PersonId
-from ashfall_app.economy.hands.people import fit, hands_now, in_town
+from ashfall_app.economy.hands.pace import fit
+from ashfall_app.economy.hands.people import hands_now, in_town
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.shares import NONE
 from tests.economy.towns import facts_of, holding

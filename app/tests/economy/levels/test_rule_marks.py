@@ -6,6 +6,7 @@ import pytest
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.conditions import Fact
 from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.hands.mixes import rule_holds
 from ashfall_app.economy.limits.asked import rule_fits
 from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, ShareMark, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -147,12 +148,15 @@ def test_two_marks_are_compared_only_in_one_unit(at: AmountMark | ShareMark, unt
     (65, 40, {"smoked_strips": 5}, OnStore(StoreId("meat"), True, amount(75), amount(20))),
     (40, 40, {"smoked_strips": 5, "meat": 1}, OnStore(StoreId("meat"), True, amount(90), ShareMark(5000))),
 ])
-def test_marks_of_both_units_are_followed_as_a_cap_moves(meat: int, strips: int, moves: dict[str, int], when: OnStore) -> None:
-    """Meat's cap is 84 less the strips over 36. The rule turns in the very second that it would with a look at each one."""
+@pytest.mark.parametrize("second", [False, True])
+def test_marks_of_both_units_are_followed_as_a_cap_moves(meat: int, strips: int, moves: dict[str, int], when: OnStore, second: bool) -> None:
+    """Meat's cap is 84 less the strips over 36. The rule turns in the very second that it would with a look at each one, beside
+    another thing that it waits on and that holds all along too."""
     made = small(CELLAR, *(rate(f"r_{s}", On.STORE, s, n) for s, n in moves.items()), cards=(DIG, CUT))
+    ruling = MixRule(OnStore(StoreId("smoked_strips"), True, amount(1), amount(0)), mix("cut").id, when) if second else MixRule(when, mix("cut").id)
 
     def fresh() -> Played:
-        return town(made, mix("dig", dig=10_000), mix("cut", cut=10_000), days={PLAYER: Day(mix("dig").id, (MixRule(when, mix("cut").id),))},
+        return town(made, mix("dig", dig=10_000), mix("cut", cut=10_000), days={PLAYER: Day(mix("dig").id, (ruling,))},
                     facts=OPEN, meat=meat, smoked_strips=strips)
 
     def on_line(loop: Played) -> bool:
@@ -164,7 +168,7 @@ def test_marks_of_both_units_are_followed_as_a_cap_moves(meat: int, strips: int,
     loop, turns = fresh(), list[int]()
 
     def look(at: object) -> None:
-        if loop.economy.days[PLAYER].on and not turns:
+        if rule_holds(loop.now().town, loop.economy.days[PLAYER], 0) and not turns:
             turns.append(loop.economy.time)
 
     loop.run(12 * HOUR, seen=look)

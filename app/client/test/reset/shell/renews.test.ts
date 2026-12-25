@@ -49,7 +49,7 @@ async function open(names: string[], change: (server: FixtureServer) => void = (
   const renewal = renewing(server, own);
   const held = new Held();
   const actions = new Actions(renewal.server, held);
-  renewal.watch(new Shell(made, held, actions, fixtureArt, renewal.server.feedback, renewal.account));
+  renewal.watch(new Shell(made, held, actions, fixtureArt, renewal.server, renewal.account));
   await actions.open();
   await wait(80);
   return { root, server, account: renewal.account, actions, click: (s) => { const n = root.querySelector(s); assert.ok(n, `nothing is ${s}`); n.click(); } };

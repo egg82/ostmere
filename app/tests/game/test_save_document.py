@@ -159,6 +159,17 @@ def test_a_save_from_before_each_mark_had_its_unit_means_what_it_meant(meant: On
     assert decode(json.dumps(doc)).economy.days[PersonId("p")] == day
 
 
+def test_a_rule_on_two_things_comes_back_and_one_from_before_there_were_two_waits_on_one():
+    both = Day(None, (TapRule(AMOUNTS, CardId("c"), NeedIs(StateId("low"))), MixRule(SeasonIs("wet"), MixId("m"), SHARES)), (0,), and_on=(1,))
+    one = Day(None, (TapRule(AMOUNTS, CardId("c")), MixRule(SHARES, MixId("m"))), (0,))
+    texts = [encode(replace(save := small_save(), economy=replace(save.economy, days={PersonId("p"): day}))) for day in (both, one)]
+    assert decode(texts[0]).economy.days[PersonId("p")] == both
+    doc = json.loads(texts[1])
+    old = doc["economy"]["days"]["p"]
+    assert old.pop("and_on") == [] and [rule.pop("and_when") for rule in old["rules"]] == [None, None]
+    assert decode(json.dumps(doc)).economy.days[PersonId("p")] == one
+
+
 @pytest.mark.parametrize("word", ["at_least", "at_most", "after_time", "level", "count", "unlocked", "running", "lane_rules"])
 def test_a_tag_of_the_old_game_is_refused(word: str):
     text = ruled(Otherwise())

@@ -57,14 +57,15 @@ def all_spoken(d: Desk, said: Iterable[Said]) -> tuple[Spoken, ...]:
 
 def backdrop(d: Desk, scene: Scene) -> Picture | None:
     """None: the sheets have no picture for its backdrop. Its words are those from before any unread scene, so that the picture
-    gives no name ahead of the line that gives it."""
+    gives no name ahead of the line that gives it. Whoever merely stands there and hasn't been met is left out, as a place's page leaves them out."""
     beat = d.catalogue.beats[scene.beat]
     unread = d.real.story.unread
     later = told_later(d.real.page, unread, scene)
     was, work = before(d.real, d.catalogue, d.seam, later)
     now = now_of(d.catalogue, was.story, Loop(was.economy, d.catalogue, work.facts).now())
-    return drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, tuple(s for s in unread if s is scene or s in later)), replace(now, scene=beat.who, asked=(), built=()),
-                 told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard))
+    there = drawn(d.catalogue, work.facts, beat.backdrop, _light(d, beat, tuple(s for s in unread if s is scene or s in later)), replace(now, scene=beat.who, asked=(), built=()),
+                  told=d.facts, staged=Staged(beat.who, beat.seats, beat.heard))
+    return there and replace(there, figures=tuple(f for f in there.figures if f.person in beat.who or f.person in d.met))
 
 
 def _light(d: Desk, beat: Beat, unstarted: tuple[Scene, ...]) -> Light:
@@ -132,6 +133,10 @@ def ended(d: Desk) -> tuple[EndedView, ...]:
                              e.at, bool(owed & lines), card.stages is not None and not finished(state_of(d.save.economy, card.id), card)))
         owed -= lines
     return tuple(reversed(out))
+
+
+def stood(d: Desk) -> tuple[Spoken, ...]:
+    return all_spoken(d, d.real.page.stood)
 
 
 def top_line(d: Desk) -> Spoken | None:

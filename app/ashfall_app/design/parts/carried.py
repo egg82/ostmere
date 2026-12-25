@@ -22,9 +22,12 @@ class Keeps(Enum):
     SHARE = "share"
     """Its share of every mix goes to the card `to`."""
     BUILD = "build"
-    """It ends, and what it took of the stores in `back` goes back into them. `leaves` is set if there was any."""
+    """It ends, and what it took of the stores in `back` goes back into them. `leaves` is set if there was any. Where the row
+    `stands`, a finished one does not end: its stages stay and nothing goes back."""
     OUTLIVES = "outlives"
     """The card or rate goes on until `until`, which may read a later stretch. A scene record isn't drawn while `until` holds. A card's share of every mix is the card `to`'s from then on."""
+    CHOICE = "choice"
+    """The answer given to the question `id` goes on in the state `to`, as the value that `values` pairs it with."""
 
 
 @dataclass(frozen=True)
@@ -37,3 +40,5 @@ class Carry:
     back: tuple[StoreId, ...] = ()
     leaves: StateId | None = None
     until: Condition | None = None
+    values: tuple[tuple[str, str], ...] = ()
+    stands: bool = False

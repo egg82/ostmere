@@ -30,7 +30,7 @@ class Need(Wire):
 
 
 class Block(Wire):
-    """Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why."""
+    """Why something can't be done now. At least one of the three or `unfelt` is given, but on an answer that stands and has nothing to say why."""
 
     reason: Words | None
     """The written reason."""
@@ -43,6 +43,8 @@ class Block(Wire):
     waits_for: list[Wait]
     """What else a card of the opening waits for. `unmet` says those that have words; where none has, `reason` says only that it can't
     be done now."""
+    unfelt: Words | None
+    """The name of a need that the card meets and nobody has. `reason` is null then, and the page says this instead."""
 
 
 class Answer(Wire):
@@ -74,7 +76,8 @@ class Question(Wire):
     answers: list[Answer]
     told: Words | None
     """What follows from answering. Null: nothing is said of it."""
-    asked_at: At
+    asked_days: int
+    """Days since it was asked, 0 on the day itself."""
     new: bool
     again: bool
     """It was answered once and is asked again."""
@@ -181,6 +184,14 @@ class Party(Wire):
     """Those a hurt keeps from this card, in the party or not. These times say why better than `kept` and `because` do."""
 
 
+class Hour(Wire):
+    """What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
+    one who can work it where the player can't. For a card that works by itself, what it does in an hour."""
+
+    price: list[Price]
+    makes: list[Amount]
+
+
 class Card(Wire):
     card: Id
     name: Words
@@ -200,6 +211,7 @@ class Card(Wire):
     stages: list[Stage]
     """Empty for a card that goes on for as long as it has a share."""
     price: list[Price]
+    """What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started."""
     price_if_tapped: list[Amount] | None
     """What the next tap would change the price to. Null: it wouldn't."""
     ready_at: At | None
@@ -248,9 +260,11 @@ class Card(Wire):
     """The page marks it as the next to tap: at most one card is, and none that was ever done."""
     in_sight: bool
     """Its `paragraphs` stand under its name on the work page, with nothing to open: they say why the goal's work is waiting."""
+    may_queue: bool
+    """"When ready" is offered: it can't be tapped now, and waits for nothing but stores or the hands. False too while it is being worked on."""
     opens_at: At | None
-    """When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is
-    done, as things go now. Null: it can be now, it is being worked on, or nobody can say when."""
+    """When it could be tapped, where `may_queue`: its price is in the stores, or the task that has the hands is done, as things go now.
+    Null: nobody can say when, or it may not be queued."""
     times: int | None
     """How often the player did it, however it was asked for. Null: it doesn't repeat by their hand."""
     done_work: HandSeconds | None
@@ -260,3 +274,9 @@ class Card(Wire):
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""
     gives: list[Id]
     """The stores on screen that it makes."""
+    makes: list[Amount]
+    """What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
+    that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure."""
+    hour: Hour | None
+    """What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
+    are empty while the line is closed."""

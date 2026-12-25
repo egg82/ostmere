@@ -1,6 +1,6 @@
 // What a sound says, for somebody who can't hear it (SC64): a short line that lies over the page without moving it, read out
 // politely. A scene has it over the lower edge of its picture, clear of its lines; elsewhere it is in the lowest gap that
-// leaves every control and every foot clear.
+// leaves every control and every foot clear. Never over the store's line or the newest words.
 import { readingMs } from "../../game/story/reading";
 import { el, setText } from "../../ui/dom";
 
@@ -8,6 +8,9 @@ const CONTROLS = "button, a[href], input, select, textarea, summary, [role=butto
 /** What sticks to the bottom: covering any of one is worse than covering a control. */
 const FEET = ".tab-bar, .th-foot, .party-foot, .foot-bar, .mt-under";
 const FOOT_WEIGHT = 1000;
+/** The store's line, the strip's newest words are never covered, nor a note at its foot: any control gives way first. Finite, as nought times
+ * Infinity is no number. */
+const WORDS_WEIGHT = 1e9;
 const PICTURE = ".scene-screen > .picture:not([hidden]), .end-screen > .picture:not([hidden])";
 const STEP = 4;
 /** A control's focus ring stands this far out of it. */
@@ -51,7 +54,8 @@ export function captions(): Captions {
   // the live region is in the page from the start: a screen reader misses the first words of one added with them
   const node = el("div", "sound-captions");
   node.setAttribute("role", "status");
-  const boxes = (selector: string, ring: number, weight: number) => [...document.querySelectorAll<HTMLElement>(selector)]
+  const all = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
+  const boxes = (found: readonly Element[], ring: number, weight: number) => found
     .map((c) => c.getBoundingClientRect()).filter((r) => r.height > 0)
     .map((r) => ({ top: r.top - ring, bottom: r.bottom + ring, left: r.left, right: r.right, weight }));
   const place = () => {
@@ -61,8 +65,11 @@ export function captions(): Captions {
     node.style.right = picture ? `${document.documentElement.clientWidth - picture.right}px` : "";
     node.style.maxHeight = picture ? `${picture.height}px` : "";
     const box = node.getBoundingClientRect();
+    // a note at the strip's foot counts as reaching the window's foot, so that a caption goes above it
+    const noted = boxes(all(".note.at-foot:not([hidden])"), 0, WORDS_WEIGHT).map((n) => ({ ...n, bottom: document.documentElement.clientHeight }));
     node.style.top = `${picture ? Math.max(picture.top, picture.bottom - box.height - STEP)
-      : gapFor(box.height, box, document.documentElement.clientHeight, [...boxes(CONTROLS, RING, 1), ...boxes(FEET, 0, FOOT_WEIGHT)])}px`;
+      : gapFor(box.height, box, document.documentElement.clientHeight, [...noted, ...boxes(all(CONTROLS), RING, 1), ...boxes(all(FEET), 0, FOOT_WEIGHT),
+        ...boxes([...all(".low-line"), ...all(".strip > .lines").flatMap((l) => l.lastElementChild ?? [])], 0, WORDS_WEIGHT)])}px`;
   };
   // the screen under it lays itself out, scrolls and changes while the caption is up
   let watching = 0;

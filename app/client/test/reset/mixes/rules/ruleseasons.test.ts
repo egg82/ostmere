@@ -10,8 +10,8 @@ import { offered, onScreen, onStore, open, pick, picked, press, rows, rulesPage,
 const NEEDS: View["rule_needs"] = [{ need: "n1", name: "Need one", met_by: [{ id: "c01", name: "Job one" }] }];
 const card = (next: [string, string] | null): View["season"] =>
   ({ season_id: "dry", name: "Season one", effects: [], next_id: next?.[0] ?? null, next: next?.[1] ?? null, days_left: next ? 3 : null });
-const inSeason = (id: string, name: string): Rule => ({ kind: "mix", when: { kind: "season", season_id: id, name }, mix: "m1" });
-const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const inSeason = (id: string, name: string): Rule => ({ kind: "mix", and_when: null, when: { kind: "season", season_id: id, name }, mix: "m1" });
+const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const at = (season: View["season"], rules: Rule[] = [OTHER], needs = NEEDS) => (v: View): View => ({ ...withRules(rules)(v), season, rule_needs: needs });
 
 const make = (p: Page): FakeEl => {
@@ -76,16 +76,16 @@ pick(row, "use", `mix ${mix}`);
 assert.deepEqual(jobs(row), []);
 assert.ok(onScreen(row.querySelector(".rule-add")!));
 assert.deepEqual((await sent(p, () => { press(row.querySelector(".rule-add")!); }) as { rules: unknown[] }[])[0]!.rules[0],
-  { kind: "mix", when: { kind: "season", season_id: "dry", name: null }, mix });
+  { kind: "mix", and_when: null, when: { kind: "season", season_id: "dry", name: null }, mix });
 
 // and on a rule that is there
-const tapped: Rule = { kind: "tap", when: { kind: "need", need: "n1", name: "Need one" }, card: "c01", name: "Job one" };
+const tapped: Rule = { kind: "tap", and_when: null, when: { kind: "need", need: "n1", name: "Need one" }, card: "c01", name: "Job one" };
 const q = await rulesPage(at(card(null), [tapped, onStoreRule(), OTHER]));
 row = rows(q)[0]!;
 open(row);
 const after = await sent(q, () => { pick(row, "when", "season dry"); }) as { rules: unknown[] }[];
-assert.deepEqual(after[0]!.rules[0], { kind: "mix", when: { kind: "season", season_id: "dry", name: null }, mix });
+assert.deepEqual(after[0]!.rules[0], { kind: "mix", and_when: null, when: { kind: "season", season_id: "dry", name: null }, mix });
 
 function onStoreRule(): Rule {
-  return { kind: "mix", when: onStore("s1", false, units(1), share(100)), mix: "m1" };
+  return { kind: "mix", and_when: null, when: onStore("s1", false, units(1), share(100)), mix: "m1" };
 }

@@ -8,19 +8,18 @@ from functools import cached_property
 
 from ...design.cards import ByParty, Card, Crew
 from ...design.conditions import Fact
-from ...design.effects import CrewTarget, Do, Effect, PersonTarget, PlaceTarget, StateTarget, Who
+from ...design.effects import CrewTarget, Do, PersonTarget, PlaceTarget, Who
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
-from ..cardlife.hurts import in_bed, off_work
+from ..cardlife.hurts import off_work
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
 from .claims import after_claims, parts_of
-from .hours import A_DAY
 from .mixes import Shares, retired, runs, shares_now, shares_of
-from .tap_pace import player_pace
+from .pace import fit
 from ..shares import NONE, WHOLE, Part, Worker
 from ..skills.pupils import pupil
 from ..stages import finished, under_way
@@ -39,28 +38,6 @@ def in_town(town: Town) -> tuple[PersonId, ...]:
            for who in on_it(town.plan.catalogue, state)}
     here = _HERE.of(town.facts.stands, lambda: tuple(who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds)))
     return tuple(who for who in (PLAYER, *here) if who not in out)
-
-
-def fit(town: Town, who: PersonId) -> Fraction:
-    """The hand-hours an hour somebody is good for. Item S5 lowers it for the sick."""
-    return NONE if who in in_bed(town) else (player_pace(town) if who == PLAYER else WHOLE) * _to_have(town, who)
-
-
-def _to_have(town: Town, who: PersonId) -> Fraction:
-    """Their day beside everybody's, by the rates on it: the last that sets it, and what others add."""
-    day, more = Fraction(A_DAY), NONE
-    for effect in town.plan.day_changes:
-        if acts(town, effect) and who in _named(town, effect):
-            assert isinstance(effect.amount, Fraction)
-            day, more = (effect.amount, more) if effect.op is Do.SET else (day, more + effect.amount)
-    return max(NONE, day + more) / A_DAY
-
-
-def _named(town: Town, effect: Effect) -> tuple[object, ...]:
-    """Those its scope names, and with none there those it reaches."""
-    scope = tuple(t.person for t in effect.within if isinstance(t, PersonTarget))
-    return scope or tuple(t.person if isinstance(t, PersonTarget) else town.facts.value((Fact.STATE, t.state))
-                          for t in effect.reaches if isinstance(t, PersonTarget | StateTarget))
 
 
 @dataclass(frozen=True)
@@ -236,6 +213,12 @@ def _without(plans: tuple[Shares, ...], off: Set[CardId]) -> tuple[Shares, ...]:
     return tuple(out)
 
 
+def anothers(town: Town) -> frozenset[CardId]:
+    """The jobs of the crews that the player isn't in."""
+    folk = _Folk(town)
+    return frozenset(card.id for crew, cards in folk.for_crew.items() if crew != folk.crew_of.get(PLAYER) for card in cards)
+
+
 def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
     """The cards that `who` could have hands on now, waiting for nothing else: they are here and fit, and nothing has their whole day."""
     folk = _Folk(town)
@@ -258,6 +241,13 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
             """While the pot is dry their work is held to nothing that the others' is."""
             out.setdefault((tuple(tuple(plan.items()) for plan in plans), claims, alone), []).append((who, able))
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims, _), people in out.items())
+
+
+def hour_on(town: Town, card: CardId) -> Fraction:
+    """The hand-hours in an hour of the player's with nothing else to do, or of the first who could where the player can't work the card."""
+    folk = _Folk(town)
+    could = (who for who in folk.here if card in {*folk.for_all, *folk.own(who), *(c.id for c in folk.for_crew.get(folk.crew_of.get(who, CrewId("")), ()))} - off_work(town, who))
+    return next((n for who in could if (n := fit(town, who) * folk.quick(who))), WHOLE)
 
 
 def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fraction]:

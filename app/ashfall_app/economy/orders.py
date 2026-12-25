@@ -7,7 +7,7 @@ from ..engine.core.ids import MixId, StoreId
 from .hands.cut_in import queued
 from .hands.mixes import delete_mix
 from .nights.counted import sized
-from .state import Day, Economy, Mix, PartyRule, Queued, Rule
+from .state import Day, Economy, Mix, PartyRule, Queued, Rule, TapRule
 from .stores import Town
 
 
@@ -89,11 +89,12 @@ def ordered(town: Town, order: Order) -> Economy:
             return replace(economy, days={**economy.days, who: replace(economy.days.get(who, Day(None)), active=mix)})
         case RulesSet(who, rules):
             day = economy.days.get(who, Day(None))
-            held = [day.rules[n] for n in day.on]
-            on = tuple(n for n, rule in enumerate(rules) if rule in held)
+            held, and_held = [replace(day.rules[n], and_when=None) for n in day.on], [_second(day.rules[n]) for n in day.and_on]
+            on = tuple(n for n, rule in enumerate(rules) if replace(rule, and_when=None) in held)
+            and_on = tuple(n for n, rule in enumerate(rules) if _second(rule) in and_held)
             given = [rule for n, rule in enumerate(day.rules) if n not in day.made]
             made = tuple(n for n, rule in enumerate(rules) if rule not in given)
-            return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on, made=made)})
+            return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on, and_on=and_on, made=made)})
         case Placed(person, crew):
             return replace(economy, placed={**economy.placed, person: crew})
         case QueueSet(queue, starts):
@@ -107,3 +108,8 @@ def ordered(town: Town, order: Order) -> Economy:
         case StoreSplit(store, parts):
             splits = {s: p for s, p in economy.orders.splits.items() if s != store}
             return replace(economy, orders=replace(economy.orders, splits={**splits, store: parts} if parts else splits))
+
+
+def _second(rule: Rule) -> tuple[object, ...]:
+    """The second thing it waits on, and what it runs. Each of the two stays latched as the player sets the other."""
+    return rule.and_when, rule.card if isinstance(rule, TapRule) else rule.mix, type(rule)

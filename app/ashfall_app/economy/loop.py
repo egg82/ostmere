@@ -24,6 +24,7 @@ from .measures import BAR_FULL, Seen, counts
 from .nights.night import LIT, darkened, went_dark
 from .hands.called import begins, full_at
 from .hands.claims import on_owed
+from .hands.heads import cant_start, fed_lacks
 from .hands.mixes import order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
@@ -33,17 +34,22 @@ from .settling.instant import Instant as Instant, noted
 from .settling.moving import after as after, crossings, finishes_at
 from .settling.tables import settled_by
 from .shares import Worker
-from .state import Economy, Finished, Trip
+from .state import Economy, Finished, Queued, Trip
 from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.rooms import running_now
 from .nights.guards import pins_down
 from .skills.learning import lifted
-from .stores import (Backing, Town, cap, lesser_heat_now, open_backings, wanting)
+from .stores import (Backing, Town, cap, open_backings, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
+
+
+def lesser_heat_now(town: Town) -> bool:
+    """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
+    return False
 
 
 @dataclass(frozen=True)
@@ -57,6 +63,7 @@ class Asks:
     lesser_heat: Callable[[Town], bool] = lesser_heat_now
     order: Callable[[Town], tuple[Card, ...]] = order_now
     billed: Callable[[Town], Mapping[StoreId, Fraction]] = at_once
+    cant_start: Callable[[Town, Queued], bool] = cant_start
 
 
 NOW = Asks()
@@ -128,6 +135,7 @@ class Loop:
             self._began = self._began or self._lent is not None
             return known
         self._afresh()
+        self.settled.hit = None
         at, ways, begun = self._at(), list[tuple[Economy, Instant]](), (self.live.stands, self.stood)
         for _ in range(ROUNDS):
             ways.append((self.economy, at))
@@ -159,7 +167,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order, self.asks.billed)
+                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start)
         workers = town.workers(town)
         running, wants = running_now(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
@@ -170,7 +178,7 @@ class Loop:
         filled = frozenset(s for u in running for s, _ in u.makes)
         of = running, workers, held, room_now(town, workers)
         day = partial(a_day, town, of, settled_by)
-        at = Instant(town, settled_by(of), caps, wants, full, filled, workers, on_owed(workers), day, self.unread)
+        at = Instant(town, settled_by(of), caps, wants, fed_lacks(town), full, filled, workers, on_owed(workers), day, self.unread)
         self._passes(at)
         return at
 
@@ -243,7 +251,7 @@ class Loop:
         self.economy, self.sets = withdrawn(at.town)
         if self.sets:
             return None
-        if (begun := begins(at.town, at.table)) != self.economy:
+        if (begun := begins(at.town)) != self.economy:
             self._left(begun)
             self.afresh = () if watched is None else left(self.economy, begun)
             self.economy = begun

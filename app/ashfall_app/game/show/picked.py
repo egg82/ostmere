@@ -9,6 +9,7 @@ from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of,
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
 from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.limits.floors import spare
+from ...economy.needs.cures import unfelt
 from ...economy.stages import takes_hands
 from ...economy.state import Trip
 from ...economy.stores import Town
@@ -84,7 +85,7 @@ def lacks(town: Town, card: Card) -> Refusal | None:
         return _line_lacks(town, card)
     if not others:
         busy = busy_with(town) if takes_hands(card, town.facts) and not cuts_in(town, card) else None
-        return Refusal(Why.BUSY, card=busy) if busy else None
+        return Refusal(Why.BUSY, card=busy, unfelt=unfelt(town, card)) if busy else None
     return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(
         Why.GREYED, waits=others, card=card.id)
 
@@ -95,7 +96,7 @@ def _line_lacks(town: Town, card: Card) -> Refusal | None:
     if busy_with(town) == card.id or can_begin(town, card.id):
         return None
     short = tuple((s, less) for s, n in price_of(town, card.id).items() if (less := n - spare(town, s)) > 0)
-    return Refusal(Why.SHORT, short=short) if short else Refusal(Why.GREYED, card=card.id)
+    return Refusal(Why.SHORT, short=short) if short else Refusal(Why.GREYED, card=card.id, unfelt=unfelt(town, card))
 
 
 def _short_of(town: Town, card: Card, takes: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:
