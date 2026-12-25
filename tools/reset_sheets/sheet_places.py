@@ -58,7 +58,6 @@ def tap(there: Record | bool, spots: set[str]) -> bool:
 def _pages(sheet: Sheet, places: set[str], pictures: set[str]) -> Iterator[str]:
     for kind in ("beats", "offers", "play"):
         yield from (f"{kind} {r['id']}: no page called {r.get('place')}" for r in sheet[kind] if r.get("place") not in places)
-    yield from (f"offers {o['id']}: no board called {o['board']}" for o in sheet["offers"] if o.get("board", "parties") != "parties")
     yield from (f"beats {b['id']}: no picture called {b.get('backdrop')}" for b in sheet["beats"] if b.get("backdrop") not in pictures)
 
 

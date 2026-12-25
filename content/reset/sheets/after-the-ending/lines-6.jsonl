@@ -147,7 +147,7 @@
 {"id": "screen_after.fade.n", "in": "screen", "seq": 10409, "who": "telling", "when": "always", "from": "new", "text": "", "silent": true}
 {"id": "screen_after.hands", "in": "screen", "seq": 10410, "who": "telling", "when": "final_way=sorrel & seen:sorrel_hands", "from": "new", "text": "This bar is how much you can do in a day, and those are your hands on it. You've been getting older since the lighting, so the bar is shorter."}
 {"id": "screen_after.hands.n", "in": "screen", "seq": 10410, "who": "telling", "when": "always", "from": "new", "text": "", "silent": true}
-{"id": "screen_after.order", "in": "screen", "seq": 10411, "who": "telling", "when": "o_worst", "from": "new", "text": "The rule for the worst jobs is written on the party board. You can change it there on any day."}
+{"id": "screen_after.order", "in": "screen", "seq": 10411, "who": "telling", "when": "o_worst", "from": "new", "text": "The rule for the worst jobs is on the Town page. You can change it there on any day."}
 {"id": "screen_after.order.n", "in": "screen", "seq": 10411, "who": "telling", "when": "always", "from": "new", "text": "", "silent": true}
 {"id": "screen_after.roll", "in": "screen", "seq": 10412, "who": "telling", "when": "final_way=roll & o_go_on", "from": "new", "text": "The roll is {n} names long. Kate writes another one on it whenever a household says yes.", "fills": {"n": {"from": "names on the roll", "example": "forty-one"}}}
 {"id": "screen_after.roll.n", "in": "screen", "seq": 10412, "who": "telling", "when": "always", "from": "new", "text": "", "silent": true}

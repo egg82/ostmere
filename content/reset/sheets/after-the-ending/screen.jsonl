@@ -2,7 +2,7 @@
 {"id": "scr_pages", "when": "o_go_on & final_way=chequer", "lines": ["screen_after.pages"], "why": "r1-71. Settled: \"At the next Black Drift you'll forget everything. What you write here, you can read afterwards.\""}
 {"id": "scr_fade", "when": "fade_sat", "lines": ["screen_after.fade"], "why": "r5-N32: a page keeps the shorter telling, and one with no name on it is headed by a trade"}
 {"id": "scr_hands", "when": "final_way=sorrel & seen:sorrel_hands", "lines": ["screen_after.hands"], "why": "M4: the share bar is drawn with the player's hands on it"}
-{"id": "scr_order", "when": "o_worst", "lines": ["screen_after.order"], "why": "Q85: the standing order stays on the party board and can be changed there"}
+{"id": "scr_order", "when": "o_worst", "lines": ["screen_after.order"], "why": "Q85: the standing order stays on Town's page and can be changed there"}
 {"id": "scr_roll", "when": "final_way=roll & o_go_on", "lines": ["screen_after.roll"], "why": "E-d: how long the roll is. Never whether it's enough"}
 {"id": "scr_out", "when": "rim_out & turns_read>=2", "lines": ["screen_after.out"], "why": "Sitting 23: a place left out is named in words once, and not only drawn on the map"}
 {"id": "snd_cockerel", "when": "seen:see_cockerel", "sound": "a cockerel, some way off", "piece": "cockerel", "asset": "cockerel", "why": "Once each morning, and never on time", "plays": "once"}

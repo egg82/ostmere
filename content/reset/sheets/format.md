@@ -186,7 +186,6 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   Both come after the standing claims on the day and before the shares the player sets, and so does a cost in `percent_of_your_day`. What doesn't fit runs on into the next day.
 - `claimed_by` on an answer names the rate of the same sheet that takes its cost. The answer shows the cost and charges nothing.
 - Where an answer opens a card that takes the same things, the card is the price and the answer has none.
-- `"board": "parties"` on a question says that, once it is answered, it stands as a row on the party board with the answers it can be changed to. Its `place` is still the page it is asked on.
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
 - `told` is the line that says something follows (S23). It never says what.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` is the condition under which it still can be, once the question is answered (GB12): it means *while*. Somebody remarks the first time.
