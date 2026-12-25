@@ -17,12 +17,12 @@ function placeAt(view: View, id: string): Where | null {
   return view.places.some((p) => p.place === id) ? { page: "place", id } : null;
 }
 
-/** Where a card is shown: on the work page, or at the place it stands at. */
 /** What decides which of these are to tap, and where each goes: a part that says the same need not be drawn again. */
 export function ledTo(view: View, links: readonly Link[]): unknown[] {
   return links.map((l) => [l, l.to !== "question" ? pageOf(view, l) : [view.questions.some((q) => q.question === l.id), changedAt(view, l.id)]]);
 }
 
+/** Where a card is shown: on the work page, or at the place it stands at. */
 function cardAt(view: View, id: string): Where | null {
   const card = view.cards.find((c) => c.card === id);
   if (!card) return null;
