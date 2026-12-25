@@ -157,15 +157,29 @@ export class Shell {
     return row.id === "question" ? this.asking.current! : row.id;
   }
 
-  private show(view: View): void {
+  /** What the page is drawn from. With a scene nobody has read the server sends the town as it was before it: when the strip tells of that
+   * scene at once, the page stands as it is till the answer. */
+  private drawnFrom(sent: View): View {
     const was = this.shown;
-    if (this.shown !== view) this.shownAt = performance.now();
-    this.shown = view;
-    this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
-    this.uncover();
-    this.frame.say(view, this.past);
+    this.shown ??= sent;   // the strip's words are a view's
+    this.frame.say(sent, this.past);
+    return was && this.frame.strip.waits(sent) && !this.rowOf(was).goalOnly ? was : sent;
+  }
+
+  private rowOf(view: View): ScreenRow {
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
+    return row;
+  }
+
+  private show(sent: View): void {
+    const was = this.shown;
+    this.uncover();
+    const view = this.drawnFrom(sent);
+    if (was !== view) this.shownAt = performance.now();
+    this.shown = view;
+    this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
+    const row = this.rowOf(view);
     if (row.goalOnly && wide() && !this.mounted) this.standRound(view);
     const over = row.goalOnly ? null : this.over(row);
     this.visits.keep((o) => o === "home" || (o === "waiting" && this.asking.listed) || this.asking.has(o));

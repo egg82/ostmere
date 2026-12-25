@@ -29,6 +29,8 @@ export class Strip {
   private readonly stood = new Set<string>();
   /** Short scenes said here that the server isn't told of yet. */
   private owed: string[] = [];
+  /** Those it is being told of now. */
+  private readonly asking = new Set<string>();
   private open = false;
   /** The room its lines have, as it last was on screen. Null: it hasn't been. */
   private room: { wide: number; high: number } | null = null;
@@ -179,15 +181,27 @@ export class Strip {
     }
   }
 
+  /** Whether this view shows the town as it was before a scene said here, and the server is being told of that scene, or is as the page is drawn. */
+  waits({ scene }: View): boolean {
+    return scene !== null && (this.asking.has(scene.scene_id) || (this.owed.includes(scene.scene_id) && this.reports()));
+  }
+
+  private reports(): boolean {
+    return this.open && document.visibilityState !== "hidden";
+  }
+
   private report(): void {
-    if (!this.open || document.visibilityState === "hidden") return;
-    for (const id of this.owed.splice(0)) void this.tell(id);
+    if (this.reports()) for (const id of this.owed.splice(0)) void this.tell(id);
   }
 
   private async tell(id: string): Promise<void> {
+    this.asking.add(id);
     const before = this.view ? owedBy(this.view, this.past).filter((e) => this.hasStood(e)) : [];
     if (before.length > 0) this.ctx.sight.report(this.ctx.actions, before);   // the record has them in the order they came
     const refused = await this.ctx.actions.act({ kind: "scene_shown", scene_id: id }).catch(() => ({ why: "no answer" }));
-    if (refused && refused.why !== "gone") this.owed.push(id);   // told with the next view
+    this.asking.delete(id);
+    if (!refused) return;
+    this.ctx.done();   // no view has come that the page could be drawn from
+    if (refused.why !== "gone") this.owed.push(id);   // told with the next view
   }
 }
