@@ -130,7 +130,8 @@ def questions(have: float = 40, soon: bool = False) -> r.Shown:
         changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
                                  answers=[answer(9, "Orla", "She has it now.", stands=True),
                                           answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])],
-                                 told="She'll notice.") for who in (None, ORLA.id)])
+                                 told="She'll notice.", row_line="The paint shed key",
+                                 in_full=["Who keeps the key to the paint shed?"]) for who in (None, ORLA.id)])
 
 
 def without(q: str) -> View:

@@ -55,6 +55,10 @@ class QuestionView:
     soon: bool
     """Left as soon as the player has gone past it, not a day later (EN28)."""
     links: tuple[Link, ...]
+    row_line: str | None = None
+    """What the closed row of an answered one says (SC20). None while the question is open."""
+    in_full: tuple[str, ...] = ()
+    """What the opened row says of the question: its own lines, or `told` where it has none. Empty while it is open."""
 
 
 @dataclass(frozen=True)

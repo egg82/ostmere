@@ -1981,6 +1981,18 @@
                 "type": "null"
               }
             ]
+          },
+          "row_line": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The question in one line, for the closed row (SC20)."
+          },
+          "in_full": {
+            "description": "The opened row's question: its own lines, or `told` where it has none.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "In Full",
+            "type": "array"
           }
         },
         "required": [
@@ -1989,7 +2001,9 @@
           "person",
           "paragraphs",
           "answers",
-          "told"
+          "told",
+          "row_line",
+          "in_full"
         ],
         "title": "Changeable",
         "type": "object"
@@ -2412,8 +2426,12 @@
           "question": {
             "$ref": "#/components/schemas/Id"
           },
+          "row_line": {
+            "$ref": "#/components/schemas/Words",
+            "description": "The question in one line, for the closed row (SC20)."
+          },
           "paragraphs": {
-            "description": "What its card says besides its buttons. The last says what is asked.",
+            "description": "What its card says besides its buttons, the last of which says what is asked; or what answering told, where it says nothing else.",
             "items": {
               "$ref": "#/components/schemas/Words"
             },
@@ -2432,6 +2450,7 @@
         },
         "required": [
           "question",
+          "row_line",
           "paragraphs",
           "button",
           "change"

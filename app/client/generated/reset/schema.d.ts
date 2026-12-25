@@ -680,6 +680,13 @@ export interface components {
             /** Answers */
             answers: components["schemas"]["Answer"][];
             told: components["schemas"]["Words"] | null;
+            /** @description The question in one line, for the closed row (SC20). */
+            row_line: components["schemas"]["Words"];
+            /**
+             * In Full
+             * @description The opened row's question: its own lines, or `told` where it has none.
+             */
+            in_full: components["schemas"]["Words"][];
         };
         /**
          * Chapter
@@ -831,9 +838,11 @@ export interface components {
          */
         Decided: {
             question: components["schemas"]["Id"];
+            /** @description The question in one line, for the closed row (SC20). */
+            row_line: components["schemas"]["Words"];
             /**
              * Paragraphs
-             * @description What its card says besides its buttons. The last says what is asked.
+             * @description What its card says besides its buttons, the last of which says what is asked; or what answering told, where it says nothing else.
              */
             paragraphs: components["schemas"]["Words"][];
             /** @description The button of the answer that stands. */

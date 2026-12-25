@@ -162,8 +162,10 @@ class Decided(Wire):
     """A question of a person's that has an answer."""
 
     question: Id
+    row_line: Words
+    """The question in one line, for the closed row (SC20)."""
     paragraphs: list[Words]
-    """What its card says besides its buttons. The last says what is asked."""
+    """What its card says besides its buttons, the last of which says what is asked; or what answering told, where it says nothing else."""
     button: Words
     """The button of the answer that stands."""
     change: bool

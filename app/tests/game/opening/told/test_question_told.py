@@ -34,7 +34,7 @@ def test_one_with_nothing_told_has_its_words_in_its_lines() -> None:
 
 def test_the_wire_sends_null() -> None:
     first = made_view().questions[0]
-    sent = wire_view(replace(made_view(), questions=(replace(first, told=None, change=False), replace(first, told=None, change=True))))
+    sent = wire_view(replace(made_view(), questions=(replace(first, told=None, change=False), replace(first, told=None, change=True, row_line="Asked"))))
     assert (sent.questions[0].told, sent.changeable[0].told) == (None, None)
 
 

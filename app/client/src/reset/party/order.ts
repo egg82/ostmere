@@ -66,7 +66,7 @@ export function orderPart(ctx: ScreenContext): Part {
       p.row.hidden = !rule;
       if (rule) p.draw(rule);
     }
-    setText(own, ctx.word(mine() ? "order_none" : "order_own"));
+    setText(own, ctx.word(!mine() ? "order_own" : card?.every ? "order_none" : "order_none_waits"));
   };
   const doing = new Doing(ctx, show);
   own.type = again.type = "button";

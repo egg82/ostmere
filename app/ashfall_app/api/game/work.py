@@ -95,6 +95,10 @@ class Changeable(Wire):
     paragraphs: list[Words]
     answers: list[Answer]
     told: Words | None
+    row_line: Words
+    """The question in one line, for the closed row (SC20)."""
+    in_full: list[Words]
+    """The opened row's question: its own lines, or `told` where it has none."""
 
 
 class Stage(Wire):
