@@ -1,8 +1,8 @@
 // A card is a row (SC23): one button wherever a press would change something now, raised or filled by the mix; the row a tap is
 // running and a flat row are none. Under its name stand what it needs, what it gives and its upside.
 import assert from "node:assert/strict";
-import { wait, type Page } from "../page";
-import { at, price, row, send, sheet, tap, up, type View } from "./tiles";
+import { wait, type Page } from "../../page";
+import { at, price, row, send, sheet, tap, up, type View } from "../tiles";
 
 const UNIT = 3_600_000;
 const store = (name: string, have: number): View["stores"][number] => ({
