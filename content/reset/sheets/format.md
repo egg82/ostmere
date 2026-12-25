@@ -525,9 +525,10 @@ The first two days are the stretch `i-0`. The files and fields below, `second_da
 - A flag in `thresholds.jsonl` is marked `odd` and has one record. `practice` is the hand-hours the player has put into a skill. `rules` is how many rules the player has made for a crew, the one that `of` names. `running` is 1 while the card has hands on it, somebody out or a stage passing by itself. The flag is cleared once the amount is past `ends`, which is never on the side of `level` that sets it. Between the two it stays as it was. With `ends` null it is cleared as soon as `level` no longer holds.
 - In `needs.jsonl`, `fill` is what meets the need: a `rate` or a `card`, not both, with its `amount` and `times`, a list of `{"when", "by"}`. `slows` is `{"state", "when", "hands"}`. Either may be null. `told` is `{"state", "opens", "tone", "rate"}`, with a `tone` of `cold`, `hungry` or `tired`. The number shown is that rate's, or the slower hands' where there is a `slows`, and then `rate` is null.
 - What `carried.jsonl` doesn't list ends with the stretch. By what `keeps` says:
+  - `choice`: its answer sets the later state `to`, by `values`, which gives for each of its values the one that `to` gets.
   - `state`: it stays as it is set. `count`: it is set to `amount`.
   - `store`: what it holds goes into the store `to`. `share`: its share of every mix goes to the card `to`.
-  - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any.
+  - `card`: its finished stages stay. `build`: it ends, what it took of the stores in `back` is given back, and `leaves` is set if there was any. With `"stands": true` that is only for one that isn't finished: a finished one stays and gives nothing back.
   - `outlives`: the card, rate or scene record goes on until `until`, which may name a later sheet's records. `to` is the card that follows it, if one does.
     A scene record isn't drawn while its `until` holds, and is drawn again if it stops holding. `!always` is for one that stands for good.
 - A word that only the opening's `targets.jsonl` has can't be used by another stretch's rate.
