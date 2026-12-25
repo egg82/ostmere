@@ -6,6 +6,7 @@
 {"id": "stool", "when": "done:make_stool", "lines": [], "why": "opening.toml features"}
 {"id": "fireback", "when": "done:build_fireback", "lines": [], "why": "opening.toml features"}
 {"id": "keeps_going", "when": "done:evening", "lines": ["note_rules"], "beside": {"part": "rules"}, "why": "opening.toml features"}
+{"id": "rule_mark", "when": "done:evening", "lines": ["note_rule_mark"], "beside": {"part": "rule_mark"}, "why": "The choice in a mark isn't seen unless looked for"}
 {"id": "night", "when": "seen:t_nightfall", "lines": [], "why": "days/week_one/day_one.toml features"}
 {"id": "morning", "when": "seen:t_morning", "lines": [], "why": "days/week_one/day_one.toml features"}
 {"id": "lean_to", "when": "done:build_lean_to", "lines": [], "why": "days/week_one/day_one.toml features"}
