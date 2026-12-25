@@ -11,6 +11,7 @@ from draw import kit
 from draw import props
 from draw import rim
 from draw import valley
+from day_one.dayone import NAVY, STRAW, WOOD_DARK, WOOD_HI, WOOD_MID
 from day_one.dayone_world import behind
 from draw.figures import Held, figure
 from draw.kit import ASH_B, FORT, T
@@ -183,9 +184,23 @@ def rack() -> Image.Image:
     return img
 
 
+STOOL = [".NNNNNNNNN.",
+         "NSSSSSSSHHN",
+         "NSHHHHHHHHN",
+         "NMMMMMMMMMN",
+         "NNNNNNNNNNN",
+         "NHMNDNDNHMN",
+         "NHMNDNDNHMN",
+         ".NN.DNDNHMN",
+         "....N.N.HMN",
+         "........NN."]
+"""A plank seat on four legs, the back two in its shade, the near left one short of the ground."""
+
+
 def stool() -> Image.Image:
     img = canvas()
-    put(img, kit.curated("camp_stump_a"), FIRE[0] + 1.85 * T, FIRE[1] + 0.25 * T)
+    key = {"N": NAVY, "S": STRAW, "H": WOOD_HI, "M": WOOD_MID, "D": WOOD_DARK}
+    put(img, kit.up(kit.pixels(STOOL, key)), FIRE[0] + 1.85 * T - 2, FIRE[1] + 0.25 * T - 2)
     return img
 
 
