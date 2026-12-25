@@ -10,7 +10,8 @@ from ...game.screen import View
 from ...game.views.choices import Asked, Party
 from ...economy.state import SkillAt
 from ...game.work import GoalView, Named, SkillAheadView
-from . import answers, convert_work, days
+from . import answers, convert_work
+from .day import days
 from .convert import landings
 from .convert_days import bar, day, reached
 from .names import Names

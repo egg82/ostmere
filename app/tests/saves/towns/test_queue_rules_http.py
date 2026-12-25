@@ -106,7 +106,7 @@ def _named(rule: dict[str, Any], store: str) -> dict[str, Any]:
 
 def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) -> None:
     page = Page(town)
-    rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
+    rules = [{"kind": "tap", "and_when": None, "when": LOW, "card": "rack"}, {"kind": "mix", "and_when": None, "when": {"kind": "otherwise"}, "mix": "mine"}]
     view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
     shown = [_named({**rules[0], "name": "name_rack"}, "the ore"), rules[1]]
     assert view["days"][0]["rules"] == shown
@@ -116,7 +116,7 @@ def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) ->
 def test_a_share_of_a_store_comes_back_from_the_save_as_it_was_sent(town: Town) -> None:
     page = Page(town)
     share = {"kind": "store", "store": "ore", "over": True, "comes_on": {"kind": "share", "share": 10_000}, "lets_go": {"kind": "share", "share": 5000}}
-    rules = [{"kind": "tap", "when": share, "card": "rack"}, {"kind": "mix", "when": {**share, "over": False, "comes_on": {"kind": "share", "share": 2500}}, "mix": "mine"}]
+    rules = [{"kind": "tap", "and_when": None, "when": share, "card": "rack"}, {"kind": "mix", "and_when": None, "when": {**share, "over": False, "comes_on": {"kind": "share", "share": 2500}}, "mix": "mine"}]
     view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
     assert view["days"][0]["rules"] == [_named({**rules[0], "name": "name_rack"}, "the ore"), _named(rules[1], "the ore")]
     assert [r.when for r in town.save().economy.days[PLAYER].rules] == [OnStore(StoreId("ore"), True, ShareMark(10_000), ShareMark(5000)), OnStore(StoreId("ore"), False, ShareMark(2500), ShareMark(5000))]
@@ -145,7 +145,7 @@ def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_chang
     page = Page(town)
     unseen = page.view
     assert "veil" not in str(unseen), "what the player hasn't named stays unseen"
-    rules = [{"kind": "tap", "when": LOW, "card": "veil"}, {"kind": "tap", "when": LOW, "card": "rack"}]
+    rules = [{"kind": "tap", "and_when": None, "when": LOW, "card": "veil"}, {"kind": "tap", "and_when": None, "when": LOW, "card": "rack"}]
     page.done({"kind": "set_rules", "owner": "player", "rules": rules})
     view = page.done(_queue(_tap("veil", 1), _tap("rack", 1)))
     assert "veil" not in [c["card"] for c in view["cards"]]
@@ -178,7 +178,7 @@ def test_a_season_is_named_on_its_rule_and_one_with_no_word_has_no_name(town: To
 
 def test_a_rule_on_a_store_the_game_no_longer_has_is_left_out(town: Town) -> None:
     page = Page(town)
-    rules = [{"kind": "mix", "when": {**LOW, "store": "gem"}, "mix": "mine"}, {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
+    rules = [{"kind": "mix", "and_when": None, "when": {**LOW, "store": "gem"}, "mix": "mine"}, {"kind": "mix", "and_when": None, "when": {"kind": "otherwise"}, "mix": "mine"}]
     page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
     town.serve(catalogue=replace(QUEUE_GAME, stores=QUEUE_GAME.stores - {"gem"},
                                  screens=tuple(s for s in QUEUE_GAME.screens if s.id != "item:gem")))

@@ -8,7 +8,7 @@ from ...economy.state import Me, Pick
 from ...game.actions import OrderList
 from ...game.calendar import DAY
 from .base import Id, SceneId, Share, Wire, Words
-from .days import NeedIs, Part, Queued, Rule, OnStore, SeasonIs, TapRule
+from .day.days import NeedIs, Part, Queued, Rule, OnStore, SeasonIs, TapRule
 
 MOST_PEOPLE = 64
 MOST_ROWS = 200

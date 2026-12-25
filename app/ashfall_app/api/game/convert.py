@@ -6,7 +6,8 @@ from ...game.actions import OrderList
 from ...game.screen import View
 from ...game.told import SeasonView
 from ...game.work import REST, Named
-from . import around, days, view, work
+from . import around, view, work
+from .day import days
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row
 from .convert_drawn import people, picture, places, sheet, sound

@@ -1,6 +1,7 @@
 """Pieces of the made-up payloads (made.py). Nothing here is from the sheets: the people, places and words are invented for the
 screens to be tried on, and one id is never a name."""
-from ashfall_app.api.game import around as a, days as d, picture as p, words as w, work as k
+from ashfall_app.api.game import around as a, picture as p, words as w, work as k
+from ashfall_app.api.game.day import days as d
 from ashfall_app.api.game.base import Amount, Motion, Price, Thing
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
 from ashfall_app.game.drawn import Layer, Light

@@ -4,7 +4,8 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
-from . import around, days
+from . import around
+from .day import days
 from .names import Names
 
 

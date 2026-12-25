@@ -7,7 +7,7 @@ from ...game.actions import Why
 from ..error_models import ErrorCode
 from .around import Landing
 from .base import At, Id, Rate, Wire, Words
-from .days import DayBar, MixGoal, Waste
+from .day.days import DayBar, MixGoal, Waste
 from .picture import Picture
 from .view import View, Word
 from .words import Chapter, DayLine

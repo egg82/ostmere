@@ -9,7 +9,7 @@ from ...game import actions as a
 from ...game.page import Look
 from ...game.work import ScreenKind
 from ...saves.towns.interface import Seen
-from . import days
+from .day import days
 from . import requests as r
 
 SCREENS = frozenset(s.value for s in ScreenKind)

@@ -5,7 +5,8 @@ from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
-from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, words as w, work as k
+from ashfall_app.api.game import answers as r, around as a, picture as p, words as w, work as k
+from ashfall_app.api.game.day import days as d
 from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
 from ashfall_app.economy.state import Me, Pick
