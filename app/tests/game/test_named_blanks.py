@@ -106,11 +106,12 @@ def test_en73_the_signs_days_are_the_counts_and_one_while_it_is_held() -> None:
     assert signed(Season.HELD, None) == f"It is {UNKNOWN}."
 
 
-def test_en73_the_sheets_line_says_the_signs_days(made: Catalogue) -> None:
+def test_en73_every_line_of_the_sheets_says_the_signs_days(made: Catalogue) -> None:
     sums = {s.id for s in made.sums.values() if isinstance(s.body, Ref) and s.body.text == "game:sign_days"}
-    [line] = [x for lines in made.lines.values() for x in lines if any(c.value in sums for b in x.blanks.values() for c in b.sum)]
+    lines = [x for each in made.lines.values() for x in each if any(c.value in sums for b in x.blanks.values() for c in b.sum)]
     save = start(made)
     clock = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + 3)
-    said = spoken(replace(save, story=replace(save.story, season=clock)), made, line, Seam())
-    assert line.stretch == "i-3" and UNKNOWN not in said
-    assert "three" in said.lower() or "3" in said
+    signed_on = replace(save, story=replace(save.story, season=clock))
+    said = {x.id: spoken(signed_on, made, x, Seam()) for x in lines}
+    assert len(said) == 3 and {x.stretch for x in lines} == {"i-3"}, "one for each season"
+    assert all(UNKNOWN not in text and ("three" in text.lower() or "3" in text) for text in said.values())
