@@ -50,7 +50,7 @@ def worth(town: Town, leg: Leg) -> Fraction:
 
 def fuel(town: Town) -> Mapping[StoreId, int]:
     """While the post is sent fuel, the cart going out carries that and no food (EN160). It is none of the town's."""
-    for rate in town.plan.catalogue.effects.values():
+    for rate in town.plan.raiding:
         if is_fuel_cart(rate) and acts(town, rate):
             assert isinstance(rate.amount, Fraction)
             return {t.store: int(-rate.amount * QUANTITY_SCALE) for t in rate.reaches if isinstance(t, StoreTarget)}
