@@ -12,8 +12,12 @@ from .desk import Desk
 
 def places(d: Desk) -> tuple[PlaceView, ...]:
     looked = d.real.page.looked.places
-    pages = [PlaceId(s.id) for s in d.words.pages if d.facts.holds(s.when)]
-    return tuple(PlaceView(p, p not in looked, None, None, (), None, ()) for p in dict.fromkeys(pages))
+    return tuple(PlaceView(p, p not in looked, None, None, (), None, ()) for p in opened_pages(d))
+
+
+def opened_pages(d: Desk) -> dict[PlaceId, None]:
+    """The places that have a page now, each once, in the records' order."""
+    return dict.fromkeys(PlaceId(s.id) for s in d.words.pages if d.facts.holds(s.when))
 
 
 def screens(d: Desk) -> tuple[ScreenView, ...]:
