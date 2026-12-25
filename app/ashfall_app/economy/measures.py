@@ -223,7 +223,7 @@ def _all(kind: str) -> Row:
 DAYS: Mapping[StateId, Condition] = {StateId("grown_days"): Atom(Fact.STATE, "table_way", Op.IS, "grown")}
 """Counts of the dawns that their condition holds at, which economy/night.py adds to. A tally of the state's own name."""
 
-LEFT = (StateId("old_bed"), StateId("old_screen"))
+LEFT = (StateId("old_screen"),)
 """What the hand-over took apart (game/handover/move.py), each a tally of the state's own name. It stays."""
 
 PENNED: Condition = Atom(Fact.DONE, "cage_gate")

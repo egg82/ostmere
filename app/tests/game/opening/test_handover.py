@@ -150,7 +150,13 @@ def moved(*names: tuple[str, str]) -> Callable[[str], None]:
 def refund(play: str) -> dict[str, int]:
     done = plays.end(play)["done"]
     costs = {c: first(made().cards[CardId(c)].inputs, lambda _: True) or {} for c in ("raised_bed", "screen_fire")}
-    return {s: sum(int(costs[c].get(StoreId(s), 0)) * done.get(c, [0])[0] for c in costs) for s in ("damp_wood", "stones")}
+    return {s: sum(int(costs[c].get(StoreId(s), 0)) * done.get(c, [0])[0] for c in costs if not stands(play, c)) for s in ("damp_wood", "stones")}
+
+
+def stands(play: str, card: str) -> bool:
+    """A finished bed stays up, and gives nothing back."""
+    count, most = plays.end(play)["done"].get(card, (0, None))
+    return card == "raised_bed" and count == most
 
 
 REFUND = {play: refund(play) for play in PLAYS}
@@ -217,6 +223,7 @@ def walked(play: str) -> None:
     now = pair(play)[1]
     assert set(now.story.answered) == {ASKED} and now.story.answered[ASKED].answer == plays.end(play)["has"][
         next(n for n, h in enumerate(plays.end(play)["has"]) if h.startswith("answer:"))].partition("o_cart_")[2]
+    assert now.story.states[StateId("ridge_by")] == {"go": "you", "she_goes": "lucy"}[now.story.answered[ASKED].answer]
 
 
 def season(play: str) -> None:
@@ -300,10 +307,14 @@ def flag(save: Save, name: str) -> object:
 
 def taken_apart(play: str) -> None:
     was, now = pair(play)
-    done = plays.end(play)["done"]
-    for name, card in (("old_bed", "raised_bed"), ("old_screen", "screen_fire")):
-        assert (flag(was, name), flag(now, name)) == (False, card in done), name
-        assert CardId(card) not in now.economy.cards
+    assert (flag(was, "old_screen"), flag(now, "old_screen")) == (False, "screen_fire" in plays.end(play)["done"])
+    assert CardId("screen_fire") not in now.economy.cards
+    moved(("damp_wood", "damp_wood"), ("stones", "stones"))(play)
+
+
+def left_standing(play: str) -> None:
+    done = plays.end(play)["done"].get("raised_bed", [0])[0]
+    assert pair(play)[1].economy.cards.get(CardId("raised_bed"), CardState()).stage == (done if stands(play, "raised_bed") else 0)
     moved(("damp_wood", "damp_wood"), ("stones", "stones"))(play)
 
 
@@ -361,7 +372,7 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "cook_roots, n1_eating": is_same_share(("cook_roots",), "cook_roots"),
     "smoke_catch, smoke_roots": absent("smoke_catch", "smoke_roots", "smoked"), "Lucy's n1_ cards": hers,
     "rest, weave_wattle, every one-off": absent("rest", "weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"),
-    "raised_bed, screen_fire": taken_apart, "wattle, nails, flint, wire, tinder_fungus, the camp's level": ended,
+    "raised_bed": left_standing, "screen_fire": taken_apart, "wattle, nails, flint, wire, tinder_fungus, the camp's level": ended,
     "a rule on a card": on_a_card, "the day's number": day_number,
 }
 
@@ -372,7 +383,7 @@ def _is(got: object, wants: object) -> None:
 
 def test_every_record_has_its_check() -> None:
     names = [json.loads(line)["name"] for line in (SHEETS / "i-1" / "handover.jsonl").read_text().splitlines()]
-    assert len(names) == 40 and names == list(CHECKS)
+    assert len(names) == 41 and names == list(CHECKS)
 
 
 @pytest.mark.parametrize("play", PLAYS)
@@ -384,9 +395,9 @@ def test_record(play: str, name: str) -> None:
 @pytest.mark.parametrize("play", PLAYS)
 def test_what_the_two_builds_took_is_told_and_nothing_else_is_kept(play: str) -> None:
     was, now = pair(play)
-    assert set(now.story.states) == {"cart_news"}
+    assert set(now.story.states) == {"cart_news", "ridge_by"}
     assert set(now.economy.stores) == {"heap", "damp_wood", "dry_wood", "stones", "roots", "smoked_strips", "meat"}
-    assert set(now.economy.cards) <= {CardId(c) for c in (*BUILT, "make_room")}
+    assert set(now.economy.cards) <= {CardId(c) for c in (*BUILT, "make_room", "raised_bed")}
     assert decode(encode(now)) == now
     assert settled(now, made(), Seam()) == now
     assert was.economy.time == now.economy.time
@@ -462,7 +473,7 @@ def test_the_compiler_refuses_a_row_that_names_nothing() -> None:
 
 
 @pytest.mark.parametrize(("begun", "line"), [
-    (("raised_bed", "screen_fire"), "screen_apart"), (("raised_bed",), "screen_apart.bed"), (("screen_fire",), "screen_apart.screen"), ((), None)])
+    (("raised_bed", "screen_fire"), "screen_apart.screen"), (("raised_bed",), None), (("screen_fire",), "screen_apart.screen"), ((), None)])
 def test_what_was_taken_apart_is_told_in_the_words_for_it(begun: tuple[str, ...], line: str | None) -> None:
     """A stage of the one and a pile of the other are enough. The line is said by the first visit, and by no later one."""
     was = before("base")

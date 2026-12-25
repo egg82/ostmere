@@ -1,4 +1,5 @@
 {"keeps": "state", "id": "cart_news"}
+{"keeps": "choice", "id": "o_cart_opening", "to": "ridge_by", "values": {"go": "you", "she_goes": "lucy"}}
 {"keeps": "count", "id": "heap", "amount": 264}
 {"keeps": "store", "id": "damp_wood", "to": "damp_wood"}
 {"keeps": "store", "id": "dry_wood", "to": "dry_wood"}
@@ -24,7 +25,7 @@
 {"keeps": "share", "id": "n1_gather", "to": "cut_wood"}
 {"keeps": "share", "id": "n1_forage", "to": "dig_roots"}
 {"keeps": "share", "id": "n1_scavenge", "to": "scavenge"}
-{"keeps": "build", "id": "raised_bed", "back": ["damp_wood", "stones"], "leaves": "old_bed"}
+{"keeps": "build", "id": "raised_bed", "back": ["damp_wood", "stones"], "stands": true}
 {"keeps": "outlives", "id": "worn_ground", "until": "!always"}
 {"keeps": "outlives", "id": "cook_roots", "to": "cook_pot", "until": "stage:cook_pot>=1"}
 {"keeps": "outlives", "id": "need_eating", "until": "stage:cook_pot>=1"}

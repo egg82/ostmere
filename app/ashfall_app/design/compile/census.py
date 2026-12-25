@@ -15,7 +15,7 @@ CARRIED = {
     "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands "
              "told.state told.opens told.tone told.rate",
     "opens": "id kind when",
-    "carried": "keeps id to amount back leaves until",
+    "carried": "keeps id to amount back leaves until values.* stands",
     "beats": "id late when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
              "takes[].when takes[].what takes[].each takes[].amount takes[].leaves takes[].part.of takes[].part.share says repeats at_once waits_for "
              "reopens[].when reopens[].card clears[].when clears[].scene clears[].states bill_from seats heard",

@@ -15,7 +15,7 @@ from ..sum_language import parse as parse_sum
 from ..targets import Targets
 from . import checks, story
 from .cards import Cards
-from .carried import carries
+from .carried import carries, in_story
 from .census import census
 from .given import given
 from .heaps import heaps_of
@@ -166,5 +166,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
         frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), needs_of(src), opens_of(src))
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
-    made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src))
+    carried = carries(src, ids)
+    states = in_story(made.states, carried)
+    made = replace(made, carried=carried, states=states, heaps=heaps_of(states, made.cards, made.effects), maps=maps_of(src))
     return made, tuple(src.problems)

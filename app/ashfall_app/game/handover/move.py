@@ -16,7 +16,7 @@ from ...economy.stages import price
 from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, NeedIs, OnStore, Part, Rule, TapRule
 from ...economy.steps import begin
 from ...economy.stores import Town, amount_in, cap, put
-from ...engine.core.ids import CardId, MixId, SkillId, StoreId
+from ...engine.core.ids import CardId, MixId, OfferId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ...story.state import HANDED, Since, Story
 from ..calendar import Calendar, Kept, next_turn
@@ -29,14 +29,33 @@ def due(save: Save, catalogue: Catalogue) -> bool:
     return HANDED not in save.story.since and any(row.stretch in save.story.ended for row in catalogue.carried)
 
 
+def unchosen(save: Save, catalogue: Catalogue) -> Mapping[StateId, str]:
+    """The states that a choice is carried into and the save says nothing of, by the answer it holds."""
+    out = dict[StateId, str]()
+    for row in catalogue.carried:
+        if row.keeps is Keeps.CHOICE and row.to and StateId(row.to) not in save.story.states and (given := save.story.answered.get(OfferId(row.id))):
+            out[StateId(row.to)] = dict(row.values)[str(given.answer)]
+    return out
+
+
+def chosen_late(save: Save, catalogue: Catalogue) -> Save:
+    """A save that was handed over before a choice was carried gets it now."""
+    if HANDED not in save.story.since or not (missing := unchosen(save, catalogue)):
+        return save
+    return replace(save, story=replace(save.story, states={**save.story.states, **missing}))
+
+
 def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town]) -> Save:
     rows, was = catalogue.carried, town_of(save)
     calendar, start = _counted_afresh(save.calendar, _light(catalogue, was.facts), save.economy.time)
     back = {row: _went_in(was, row) for row in rows if row.keeps is Keeps.BUILD}
+    standing = {row for row in back if row.stands and _finished(was, row)}
+    back = {row: {} if row in standing else stores for row, stores in back.items()}
     left = {str(row.leaves): 1 for row, stores in back.items() if stores and row.leaves}
     kept = {StateId(row.id) for row in rows if row.keeps is Keeps.STATE}
-    states = {s: v for s, v in save.story.states.items() if s in kept}
+    states = {s: v for s, v in save.story.states.items() if s in kept} | unchosen(save, catalogue)
     economy = _economy(save, catalogue)
+    economy = replace(economy, cards={**economy.cards, **{CardId(row.id): CardState(stage=state_of(was.economy, CardId(row.id)).stage) for row in standing}})
     save = replace(save, calendar=calendar, economy=replace(economy, tallies={**economy.tallies, **left}), story=_story(replace(save.story, states=states), start))
     for stores in back.values():
         for store, n in stores.items():
@@ -152,6 +171,10 @@ def _parts(parts: tuple[Part, ...], to: Mapping[CardId, CardId]) -> tuple[Part, 
 def _works(mixes: tuple[Mix, ...], mix: MixId, inside: tuple[MixId, ...]) -> bool:
     parts = next((m.parts for m in mixes if m.id == mix), ())
     return any(isinstance(p, CardShare) or (p.mix not in inside and _works(mixes, p.mix, (*inside, mix))) for p in parts)
+
+
+def _finished(town: Town, row: Carry) -> bool:
+    return state_of(town.economy, CardId(row.id)).stage == town.plan.catalogue.cards[CardId(row.id)].stages
 
 
 def _went_in(town: Town, row: Carry) -> Mapping[StoreId, int]:
