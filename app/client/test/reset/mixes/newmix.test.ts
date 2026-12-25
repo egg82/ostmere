@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait, type Page } from "../page";
-import { add, adding, all, button, edit, fromMore, headName, listed, names, nudge, one, press, save as saveButton } from "./editor";
+import { add, adding, all, button, edit, fromMore, headName, listed, names, nudge, one, press, save as saveButton } from "./editor/helpers";
 import { offered, pick, picked, reads, rows as ruleRows, type } from "./rules";
 
 const NEW = "New mix";

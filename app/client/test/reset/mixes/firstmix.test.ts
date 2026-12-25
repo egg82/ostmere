@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { page, payload, wait, type Page } from "../page";
-import { add, all, button, fromMore, names, press } from "./editor";
+import { add, all, button, fromMore, names, press } from "./editor/helpers";
 
 const none = payload<Wire["Shown"]>("quiet");
 none.view.mixes = [];

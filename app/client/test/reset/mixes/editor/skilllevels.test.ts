@@ -1,9 +1,9 @@
 // What an edit of the mix does for each skill, on the row of the job that raises it: when its next level comes as things stand and as
 // edited.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { page, payload, wait } from "../page";
-import { nudge, open, press, undo } from "./editor";
+import type { Wire } from "../../../../src/api/reset";
+import { page, payload, wait } from "../../page";
+import { nudge, open, press, undo } from "./helpers";
 
 const after = payload<Wire["Preview"]>("preview");
 const shown = structuredClone(payload<Wire["Shown"]>("largest_mix"));

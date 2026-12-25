@@ -1,7 +1,7 @@
 // The arithmetic of the mix editor's rows (issue 949, ruling 588): plus, minus, a held press, a typed number, the wide page's drag and
 // sharing evenly. Shares are whole hundredths of a percent, and none is ever lost or made.
 import assert from "node:assert/strict";
-import { dragged, evenly, heldWait, idleOf, kept, nudged, STEP, withShare, type Part, type Ref } from "../../../src/reset/mixes/shares";
+import { dragged, evenly, heldWait, idleOf, kept, nudged, STEP, withShare, type Part, type Ref } from "../../../../src/reset/mixes/shares";
 
 const c = (card: string, share: number): Part => ({ kind: "card", card, share, name: null, finished: false });
 const ref = (id: string): Ref => ({ kind: "card", id });

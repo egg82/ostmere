@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
 import { page, payload, type Page } from "../page";
-import { add } from "./editor";
+import { add } from "./editor/helpers";
 
 const base = payload<Wire["Shown"]>("first_day").view;
 const part = (card: string, share: number) => ({ kind: "card" as const, card, share, name: base.cards.find((c) => c.card === card)!.name, finished: false });

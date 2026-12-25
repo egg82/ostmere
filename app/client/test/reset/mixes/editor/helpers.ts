@@ -1,7 +1,7 @@
 // How a test reads and works the mix editor: its rows, of which one is open, and the list behind the mix's name.
 import assert from "node:assert/strict";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
-import type { Page } from "../page";
+import { FakeEvent, type FakeEl } from "../../../fake-dom";
+import type { Page } from "../../page";
 
 export const all = (p: Page, selector: string): FakeEl[] => p.root.querySelectorAll(selector);
 export const one = (p: Page, selector: string): FakeEl => { const n = p.root.querySelector(selector); assert.ok(n, `no ${selector}`); return n; };

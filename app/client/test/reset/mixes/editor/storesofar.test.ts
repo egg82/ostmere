@@ -1,9 +1,9 @@
 // A store's line in a job's open row in the mix editor, beside what the store holds now and the rate the edit gives it. The figures are those of one
 // reply of a play, at its first mix, put on a made-up store.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { page, payload, wait } from "../page";
-import { add, one, press } from "./editor";
+import type { Wire } from "../../../../src/api/reset";
+import { page, payload, wait } from "../../page";
+import { add, one, press } from "./helpers";
 
 interface Then { rate: number; fills?: number; empties?: number; wasted?: number }
 

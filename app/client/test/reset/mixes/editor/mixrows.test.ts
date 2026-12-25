@@ -1,11 +1,11 @@
 // The mix editor's rows as they are used (issue 949, ruling 588): one row a job, a held press, idle time's own row, sharing evenly, what could
 // be added, the wide page's borders, and the plan's place.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { heldWait } from "../../../src/reset/mixes/shares";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, wait, type Page } from "../page";
-import { all, button, fromMore, idle, nudge, one, open, press, rows, shareIn, shares, undo } from "./editor";
+import type { Wire } from "../../../../src/api/reset";
+import { heldWait } from "../../../../src/reset/mixes/shares";
+import { FakeEvent, type FakeEl } from "../../../fake-dom";
+import { page, payload, wait, type Page } from "../../page";
+import { all, button, fromMore, idle, nudge, one, open, press, rows, shareIn, shares, undo } from "./helpers";
 
 const shown = payload<Wire["Shown"]>("mixes/small");
 const [a, b] = shown.view.cards.filter((x) => x.most === 0).map((x) => x.card) as [string, string];

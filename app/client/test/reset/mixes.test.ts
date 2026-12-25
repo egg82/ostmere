@@ -6,7 +6,7 @@ import { Drafts, edited, fresh, stepped, undone } from "../../src/reset/mixes/dr
 import { Editing } from "../../src/reset/mixes/editing";
 import { alike, holds, idleOf, joined, kept, typed, withShare, type Part } from "../../src/reset/mixes/shares";
 import { FakeEvent, type FakeEl } from "../fake-dom";
-import { add, adding, all, button, edit, fromMore, headName, idle, listed, nudge, one, press, rows, save, shares, type, undo } from "./mixes/editor";
+import { add, adding, all, button, edit, fromMore, headName, idle, listed, nudge, one, press, rows, save, shares, type, undo } from "./mixes/editor/helpers";
 import { page, payload, wait, type Page, choose } from "./page";
 
 // the shares
