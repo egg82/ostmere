@@ -11,7 +11,7 @@ from ..economy.steps import Landing
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
-from .told import CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, SceneView, SeasonView, Spoken, TalkSpoken
+from .told import CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, Link, NoteView, OpenView, PartView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
 from .work import DayView, GuardView, Named, QueueView, ScreenView
 
@@ -186,6 +186,8 @@ class View:
     finished_parts: frozenset[CardId] = frozenset()
     """The cards in the mixes whose job is done or gone for good."""
     felt: tuple[FeltView, ...] = ()
+    rule_needs: tuple[RuleNeedView, ...] = ()
+    """What a rule can wait on besides a store and the season."""
     halves: Mapping[CardId, tuple[Asked, ...]] = field(default_factory=dict[CardId, tuple[Asked, ...]])
     """The need lines that `names` holds for a card, each apart."""
     camp: CampView | None = None

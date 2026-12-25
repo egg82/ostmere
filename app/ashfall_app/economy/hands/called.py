@@ -15,7 +15,7 @@ from .by_share import lent
 from .heads import controlling
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
-from .mixes import Runs, queued_mix, retired, retired_in, runs, shares_of
+from .mixes import Runs, queued_mix, retired, retired_in, rule_holds, runs, shares_of
 from .tap_pace import paced
 from .until import done_turns, is_there
 
@@ -119,7 +119,7 @@ def called(town: Town) -> Economy:
     for a rule before its own that has."""
     day = town.economy.days.get(PLAYER, Day(None))
     for n, rule in enumerate(day.rules):
-        if not isinstance(rule, TapRule) or n not in day.on:
+        if not isinstance(rule, TapRule) or not rule_holds(town, day, n):
             continue
         card = town.plan.catalogue.cards[rule.card]
         if card.standing and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):

@@ -9,8 +9,8 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from ashfall_app.design.ids import PersonId
-from ashfall_app.economy.state import Day, Economy, MixRule, Otherwise, RuleKind, SeasonIs, StoreLevel, StoreShares, TapRule
+from ashfall_app.design.ids import PersonId, StateId
+from ashfall_app.economy.state import Day, Economy, MixRule, NeedIs, Otherwise, RuleKind, SeasonIs, StoreLevel, StoreShares, TapRule
 from ashfall_app.game.calendar import Calendar
 from ashfall_app.game.codec import codec
 from ashfall_app.game.page import Page
@@ -132,7 +132,7 @@ def ruled(when: RuleKind) -> str:
 
 
 @pytest.mark.parametrize(("when", "word"), [
-    (StoreLevel(StoreId("s"), True, 9, 7), "store"), (StoreShares(StoreId("s"), True, 7500, 2500), "store_shares"), (SeasonIs("wet"), "season"), (Otherwise(), "otherwise")])
+    (StoreLevel(StoreId("s"), True, 9, 7), "store"), (StoreShares(StoreId("s"), True, 7500, 2500), "store_shares"), (SeasonIs("wet"), "season"), (NeedIs(StateId("low")), "need"), (Otherwise(), "otherwise")])
 def test_each_kind_of_rule_comes_back_from_the_save(when: RuleKind, word: str):
     text = ruled(when)
     assert json.loads(text)["economy"]["days"]["p"]["rules"][0]["when"]["is"] == word

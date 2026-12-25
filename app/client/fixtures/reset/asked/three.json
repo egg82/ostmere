@@ -978,6 +978,7 @@
   "camp": null,
   "coming": null,
   "felt": [],
+  "rule_needs": [],
   "needs": [],
   "picture": {
    "drawing": "town",
@@ -2167,6 +2168,10 @@
    {
     "word": "rule_season",
     "text": "{season}: {mix}"
+   },
+   {
+    "word": "rule_need",
+    "text": "When {need}: {mix}, until it's met"
    },
    {
     "word": "rule_else",

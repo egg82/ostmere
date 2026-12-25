@@ -2,7 +2,7 @@
 from ...design.catalogue import Catalogue
 from ...design.conditions import Value
 from ...design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId, StretchId
-from ...economy.state import (CardShare, MixRule, MixShare, Otherwise, PartyRule, QueuedMix, QueuedRun, QueuedTap, Rule, RuleKind,
+from ...economy.state import (CardShare, MixRule, MixShare, NeedIs, Otherwise, PartyRule, QueuedMix, QueuedRun, QueuedTap, Rule, RuleKind,
                               SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, StoreShares, TapRule, Until)
 from ...engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ...game import actions as a
@@ -54,8 +54,8 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules | r.SetQueue) -
 def _rule(sent: days.MixRule | days.TapRule) -> Rule:
     if isinstance(sent, days.TapRule):
         w = sent.when
-        assert isinstance(w, days.StoreLevel | days.StoreShares), "the model takes no other"
-        return TapRule(_on_store(w), CardId(sent.card))
+        assert isinstance(w, days.StoreLevel | days.StoreShares | days.NeedIs), "the model takes no other"
+        return TapRule(_need(w) if isinstance(w, days.NeedIs) else _on_store(w), CardId(sent.card))
     return MixRule(_when(sent.when), MixId(sent.mix))
 
 
@@ -89,8 +89,14 @@ def _when(when: days.When) -> RuleKind:
             return _on_store(when)
         case days.SeasonIs():
             return SeasonIs(when.season_id)
+        case days.NeedIs():
+            return _need(when)
         case days.Otherwise():
             return Otherwise()
+
+
+def _need(when: days.NeedIs) -> NeedIs:
+    return NeedIs(StateId(when.need))
 
 
 def _on_store(when: days.StoreLevel | days.StoreShares) -> StoreLevel | StoreShares:

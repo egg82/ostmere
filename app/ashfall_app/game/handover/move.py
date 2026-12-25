@@ -13,7 +13,7 @@ from ...economy.cards import state_of
 from ...economy.hands.first_shares import ALL, fresh
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
-from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, OnStore, Part, Rule, TapRule
+from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, NeedIs, OnStore, Part, Rule, TapRule
 from ...economy.steps import begin
 from ...economy.stores import Town, amount_in, cap, put
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -116,8 +116,10 @@ def _hands(old: Economy, rows: tuple[Carry, ...],
 def _goes_on(rule: Rule, to: Mapping[CardId, CardId], stores: Mapping[StoreId, StoreId], works: Collection[MixId],
              mixes: dict[MixId, Mix]) -> MixRule | None:
     """The one place that says which of the player's rules outlive the opening, and as what. A rule goes with the last of its mix's cards
-    (ruling 452), or with the card it taps, or with the store it reads. One that taps becomes a mix's at the same level (ruling 462)."""
+    (ruling 452), or with the card it taps, with the store it reads, or with the needs if it waits on one. One that taps becomes a mix's at the same level (ruling 462)."""
     when = rule.when
+    if isinstance(when, NeedIs):
+        return None
     if isinstance(when, OnStore):
         if when.store not in stores:
             return None

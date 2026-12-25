@@ -9,6 +9,7 @@ from ..economy.stages import taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
 from ..economy.state import Queued, Rule, Until
+from ..economy.state import NeedIs as NeedIs
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
@@ -177,6 +178,8 @@ class Named(Enum):
     STORE = "store"
     ONE_OF = "one_of"
     SEASON = "season"
+    FELT = "felt"
+    """The state of a need of the player's own."""
     CARD = "card"
     PERSON = "person"
     CREW = "crew"

@@ -7,7 +7,7 @@ from dataclasses import replace
 from ..design.cards import ByParty, Card, SetTo
 from ..design.catalogue import Catalogue
 from ..design.evaluate import first
-from ..design.ids import OPENING, PLAYER, BillId, CrewId, PersonId, StateId
+from ..design.ids import OPENING, PLAYER, BillId, CrewId, PersonId
 from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
@@ -16,12 +16,12 @@ from ..economy.hands.by_share import lent
 from ..economy.hands.cut_in import line_held
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
-from ..economy.skills.tops import lift_of
+from ..economy.limits.asked import rule_fits, until_fits
 from ..economy.stages import between, finished, mixable, taps
-from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShares, StoreShare, TapRule, Until
+from ..economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
-from ..engine.core.ids import CardId, MixId, StoreId
+from ..engine.core.ids import CardId, MixId
 from ..story import steps
 from . import answers
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
@@ -41,7 +41,6 @@ from .work import Queueing, queues_as
 WHOLE = 10_000
 MOST_QUEUED = 64
 """As many as main's queue takes (its api/limits.py, MAX_QUEUE)."""
-SEASON = StateId("season")
 
 
 def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | Refusal:
@@ -223,7 +222,7 @@ def _rules(town: Town, action: SetRules) -> Change | Refusal:
         return Refusal(Why.GONE)
     if why := next((why for rule in added if isinstance(rule, TapRule) and (why := _shut(town, rule.card, action.who))), None):
         return Refusal(why)
-    if not all(_rule_fits(town, rule) for rule in added):
+    if not all(rule_fits(town, rule) for rule in added):
         return Refusal(Why.BAD_SHAPE)
     return orders.RulesSet(action.who, action.rules)
 
@@ -242,7 +241,7 @@ def _queue(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refus
             return Refusal(Why.GONE)
         elif any(catalogue.cards[card].stretch != OPENING for card in shares_of(town, entry.mix)):
             return Refusal(Why.NOT_OPENING)
-        elif not _until_fits(town, entry.until):
+        elif not until_fits(town, entry.until):
             return Refusal(Why.BAD_SHAPE)
     if not action.tapped:
         return orders.QueueSet(queue)
@@ -250,16 +249,6 @@ def _queue(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refus
         return Refusal(Why.BAD_SHAPE)
     held = line_held(town, catalogue.cards[queue[0].card])
     return Refusal(Why.BUSY, card=held) if held else orders.QueueSet(queue, starts=True)
-
-
-def _until_fits(town: Town, until: Until) -> bool:
-    match until:
-        case StoreAt(store, level):
-            return store in town.plan.catalogue.shown_stores and level >= 0
-        case StoreShare(store, share_bp):
-            return _has_room(town, store) and 0 < share_bp <= WHOLE
-        case SkillAt(skill, level):
-            return level > 0 and any(lift_of(effect) == skill for effect in town.plan.lifts)
 
 
 def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
@@ -270,24 +259,6 @@ def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
     if card.stretch != OPENING:
         return Why.NOT_OPENING
     return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE
-
-
-def _has_room(town: Town, store: StoreId) -> bool:
-    """The game shows it and it has a cap."""
-    return store in town.plan.catalogue.shown_stores and store not in town.plan.uncapped
-
-
-def _rule_fits(town: Town, rule: Rule) -> bool:
-    catalogue = town.plan.catalogue
-    match rule.when:
-        case StoreShares(store, over, share, until):
-            return _has_room(town, store) and max(share, until) <= WHOLE and min(share, until) >= 0 and (until <= share if over else until >= share)
-        case StoreLevel(store, over, level, until):
-            return _has_room(town, store) and min(level, until) >= 0 and (until <= level if over else until >= level)
-        case SeasonIs(season):
-            return SEASON in catalogue.states and season in catalogue.states[SEASON].values
-        case Otherwise():
-            return True
 
 
 def _split(save: Save, catalogue: Catalogue, action: SplitStore, seam: Seam) -> Change | Refusal:

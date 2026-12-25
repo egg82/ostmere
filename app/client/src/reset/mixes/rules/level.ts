@@ -11,10 +11,11 @@ export type Pair = Pick<ShareRule, "share" | "until_share">;
 // A store that isn't there or holds nothing has no percent.
 export const capOf = (view: View, store: string): Cap => view.stores.find((s) => s.store === store)?.cap || null;
 
-/** The rule's levels. One from an old save has amounts, which are read against today's limit. Null: there is none to read them against. */
+/** The rule's levels. One from an old save has amounts, which are read against today's limit, and as full past it. Null: there is none to read them against. */
 export function sharesOf(when: StoreRule, cap: Cap): Pair | null {
   if (when.kind === "share") return { share: when.share, until_share: when.until_share };
-  return cap === null ? null : { share: (when.level_units / cap) * WHOLE, until_share: (when.until_units / cap) * WHOLE };
+  const part = (units: number): number => Math.min(WHOLE, (units / cap!) * WHOLE);
+  return cap === null ? null : { share: part(when.level_units), until_share: part(when.until_units) };
 }
 
 /** What a share comes to in items, or nothing where the limit isn't known. */
