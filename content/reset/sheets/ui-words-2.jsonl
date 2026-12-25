@@ -219,23 +219,27 @@
 {"id": "delete_mix_ruled", "kind": "state", "text": "A rule runs {mix}. If you delete the mix, the rule goes too.", "where": "mix editor", "serves": "SC39 SC75", "from": "new"}
 {"id": "delete_yes", "kind": "button", "text": "Delete", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}
 {"id": "delete_no", "kind": "button", "text": "Keep it", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}
-{"id": "rules_how", "kind": "state", "text": "The first rule that holds sets your mix, and it goes on working while you're away.", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "new_rule", "kind": "button", "text": "New rule", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_when", "kind": "heading", "text": "When", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_until", "kind": "heading", "text": "Until", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_run", "kind": "heading", "text": "Use", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
-{"id": "rule_under", "kind": "state", "text": "Under {n}% {store}, until {m}%: {mix}", "where": "rules, opened from the mix bar; {n} and {m} are percents of what the store can hold, each with the amount beside it", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.below_until"}
-{"id": "rule_need", "kind": "state", "text": "When {need}: {mix}, until it's met", "where": "rules, opened from the mix bar, while the needs last; {need} is the need's own word, and {mix} a mix or the card that meets the need", "serves": "SC75", "from": "new"}
-{"id": "rule_over", "kind": "state", "text": "{n}% {store} or more, until down to {m}%: {mix}", "where": "rules, opened from the mix bar; {n} and {m} are percents of what the store can hold, each with the amount beside it", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_until_down"}
-{"id": "rule_reaches", "kind": "state", "text": "reaches", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_over", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_to"}
-{"id": "rule_falls", "kind": "state", "text": "is under", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_under", "serves": "SC75", "from": "new"}
-{"id": "rule_season", "kind": "state", "text": "{season}: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
-{"id": "rule_else", "kind": "state", "text": "Otherwise: {mix}", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "rule_under", "kind": "state", "text": "under {n} until {m}", "where": "rules, opened from the mix bar, under the store's name; each of {n} and {m} is a number or a percent with its sign", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.below_until"}
+{"id": "rule_over", "kind": "state", "text": "at or over {n} until {m}", "where": "rules, opened from the mix bar, under the store's name; each of {n} and {m} is a number or a percent with its sign", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_until_down"}
+{"id": "rule_reaches", "kind": "state", "text": "At or over", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_over", "serves": "SC75", "from": "today:app/ashfall_app/rules/opening.toml#ui.rule.reaches_to"}
+{"id": "rule_falls", "kind": "state", "text": "Under", "where": "rules, opened from the mix bar: the choice between the two ways a rule can wait on a store, for rule_under", "serves": "SC75", "from": "new"}
+{"id": "rule_else", "kind": "state", "text": "Otherwise", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
-{"id": "rule_passed", "kind": "state", "text": "{mix} can't run, so this rule is passed over.", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
+{"id": "rule_passed", "kind": "state", "text": "can't run", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
+{"id": "rule_behind", "kind": "state", "text": "rule {n} first", "where": "rules, opened from the mix bar: it holds, but the earlier rule {n} is the one that runs", "serves": "SC75", "from": "new"}
+{"id": "rule_now", "kind": "state", "text": "now {n}", "where": "rules, opened from the mix bar: why a rule on a store isn't on; {n} is in the kind that its first mark is kept in", "serves": "SC75", "from": "new"}
+{"id": "rule_now_of", "kind": "state", "text": "now {n} of {cap}", "where": "rules, opened from the mix bar, in an open rule", "serves": "SC75", "from": "new"}
+{"id": "rule_needs", "kind": "heading", "text": "Needs", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
+{"id": "rule_seasons", "kind": "heading", "text": "Seasons", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
+{"id": "rule_mixes", "kind": "heading", "text": "Mixes", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
+{"id": "rule_jobs", "kind": "heading", "text": "Jobs", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
 {"id": "rule_down", "kind": "button", "text": "Move down", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
-{"id": "delete_rule", "kind": "button", "text": "Delete rule", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
+{"id": "delete_rule", "kind": "button", "text": "Delete", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rules_full", "kind": "state", "text": "There's no room for another rule.", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
 {"id": "place_finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
