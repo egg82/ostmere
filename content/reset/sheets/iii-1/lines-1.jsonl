@@ -158,7 +158,7 @@
 {"id": "o_colony.lit", "in": "o_colony=lit", "seq": 1, "who": "richard", "when": "always", "text": "Who's sitting up with them, then? Shall I do tonight?", "from": "new"}
 {"id": "o_colony.lit.2", "in": "o_colony=lit", "seq": 2, "who": "marian", "when": "always", "text": "Keep them out of the charcoal.", "from": "new"}
 {"id": "btn_colony_dark", "in": "card:btn_colony_dark", "seq": 1, "who": "telling", "when": "always", "text": "Put the lamps out at dusk", "from": "new"}
-{"id": "card_colony_dark", "in": "card:card_colony_dark", "seq": 1, "who": "telling", "when": "always", "text": "The woodlice stay down the shaft. The lift works only by day, so the mine gives half as much ore, and there's no chitin. It takes no fat.", "from": "new"}
+{"id": "card_colony_dark", "in": "card:card_colony_dark", "seq": 1, "who": "telling", "when": "always", "text": "The woodlice stay down the shaft. The lift works only by day, so the mine gives 50% less ore, and there's no chitin. It takes no fat.", "from": "new"}
 {"id": "o_colony.dark", "in": "o_colony=dark", "seq": 1, "who": "telling", "when": "always", "text": "Richard takes both the lamps down. The stones get cold, and the woodlice wake up one at a time and go back in through the black door.", "from": "new"}
 {"id": "o_colony.left", "in": "o_colony=left", "seq": 1, "who": "telling", "when": "always", "text": "The lamps in the yard are out. Marian did it, and the woodlice have gone back down the shaft, apart from one.", "from": "new"}
 {"id": "o_colony.left.2", "in": "o_colony=left", "seq": 2, "who": "marian", "when": "always", "text": "There's a crawler asleep in that cart. The cart's yours and the crawler's not mine, so you can have the cart back when you've got the crawler out of it.", "from": "path"}
@@ -206,19 +206,19 @@
 {"id": "o_sacks.to_each", "in": "o_sacks>each", "seq": 1, "who": "marian", "when": "always", "text": "A sack each time. Nicholas can carry it.", "from": "new"}
 {"id": "o_sacks.to_none", "in": "o_sacks>none", "seq": 1, "who": "marian", "when": "always", "text": "No more sacks. What they've had, they've had.", "from": "new"}
 {"id": "splice_label", "in": "card:splice", "seq": 1, "who": "telling", "when": "always", "text": "Splice the lift's rope", "from": "new"}
-{"id": "splice_text", "in": "card:splice", "seq": 2, "who": "telling", "when": "always", "text": "One strand of the rope has parted, so the lift carries only half a load. It's a day's work for Edward.", "from": "new"}
+{"id": "splice_text", "in": "card:splice", "seq": 2, "who": "telling", "when": "always", "text": "One strand of the rope has parted, so the lift carries only 50% of a load. It's work for Edward.", "from": "new"}
 {"id": "splice.1", "in": "splice@1", "seq": 1, "who": "telling", "when": "always", "text": "The strand is back in the rope. You have to run it through your hands to find the place. The lift carries whole loads now.", "from": "new"}
 {"id": "floor_again_label", "in": "card:floor_again", "seq": 1, "who": "telling", "when": "always", "text": "Put the upstairs floor back in the waystation", "from": "new"}
-{"id": "floor_again_text", "in": "card:floor_again", "seq": 2, "who": "telling", "when": "always", "text": "The floor was taken up to build the lift, so nobody can sleep there. It's a day's work.", "from": "new"}
+{"id": "floor_again_text", "in": "card:floor_again", "seq": 2, "who": "telling", "when": "always", "text": "The floor was taken up to build the lift, so nobody can sleep there.", "from": "new"}
 {"id": "floor_again.1", "in": "floor_again@1", "seq": 1, "who": "telling", "when": "always", "text": "The waystation has an upstairs floor again, and a bed on it.", "from": "new"}
 {"id": "lift_yard_label", "in": "card:lift_yard", "seq": 1, "who": "telling", "when": "always", "text": "Build a yard at the lift head", "from": "new"}
-{"id": "lift_yard_text", "in": "card:lift_yard", "seq": 2, "who": "telling", "when": "always", "text": "The yard is the ground outside the black door. It will have props for the galleries, a roof for the ore and a rack for the lamps.", "from": "new"}
+{"id": "lift_yard_text", "in": "card:lift_yard", "seq": 2, "who": "telling", "when": "always", "text": "The yard is the ground outside the black door.", "from": "new"}
 {"id": "lift_yard.1", "in": "lift_yard@1", "seq": 1, "who": "telling", "when": "always", "text": "The ground outside the black door has been cleared. There are two posts up, with a lamp on each, and flat stones underneath.", "from": "new"}
 {"id": "lift_yard.2", "in": "lift_yard@2", "seq": 1, "who": "telling", "when": "always", "text": "There's a lean-to up for the ore, and the first props have gone down the shaft.", "from": "new"}
 {"id": "lift_yard.3", "in": "lift_yard@3", "seq": 1, "who": "telling", "when": "always", "text": "There are props along the gallery as far as the place where it divides.", "from": "new"}
 {"id": "lift_yard.4", "in": "lift_yard@4", "seq": 1, "who": "telling", "when": "always", "text": "The yard's finished. There's a rack inside the black door, with a hook for every lamp that goes down.", "from": "new"}
 {"id": "first_face_label", "in": "card:first_face", "seq": 1, "who": "telling", "when": "always", "text": "Open the first ore face", "from": "new"}
-{"id": "first_face_text", "in": "card:first_face", "seq": 2, "who": "telling", "when": "always", "text": "An ore face is a place in the gallery wall where the ore can be dug. Two people can work at it. The lamps hang up high, where the woodlice can't reach them, and they burn fat for as long as anybody's digging.", "from": "new"}
+{"id": "first_face_text", "in": "card:first_face", "seq": 2, "who": "telling", "when": "always", "text": "An ore face is a place in the gallery wall where the ore can be dug. The lamps hang up high, where the woodlice can't reach them, and they burn fat for as long as anybody's digging.", "from": "new"}
 {"id": "first_face.1", "in": "first_face@1", "seq": 1, "who": "telling", "when": "always", "text": "The first ore has come up in the cage. It's red and very heavy, and it has left a mark on everybody who's touched it.", "from": "new"}
 {"id": "ore_cart_label", "in": "card:ore_cart", "seq": 1, "who": "telling", "when": "davy_can", "text": "Send the first cart of ore home with Davy", "from": "new"}
 {"id": "ore_cart_labelb", "in": "card:ore_cart", "seq": 1, "who": "telling", "when": "always", "text": "Send the first cart of ore home with Baldwin", "from": "new"}
@@ -226,7 +226,7 @@
 {"id": "ore_cart_textb", "in": "card:ore_cart", "seq": 2, "who": "telling", "when": "always", "text": "The cart won't be home before dark, and the waystation is the only roof on the road.", "from": "new"}
 {"id": "ore_cart.1", "in": "ore_cart@1", "seq": 1, "who": "telling", "when": "always", "text": "The first cart of ore is on the road.", "from": "new"}
 {"id": "forge_plan_label", "in": "card:forge_plan", "seq": 1, "who": "telling", "when": "always", "text": "A forge", "from": "new"}
-{"id": "forge_plan_text", "in": "card:forge_plan", "seq": 2, "who": "telling", "when": "always", "text": "The ore you dig is counted toward it from now on. Nothing can be built of it yet.", "from": "new"}
+{"id": "forge_plan_text", "in": "card:forge_plan", "seq": 2, "who": "telling", "when": "always", "text": "Nothing can be built of the forge yet.", "from": "new"}
 {"id": "post_wash_label", "in": "card:post_wash", "seq": 1, "who": "telling", "when": "always", "text": "Have the Ashwood post's stores washed", "from": "new"}
 {"id": "post_wash_text", "in": "card:post_wash", "seq": 2, "who": "telling", "when": "film_way=air", "text": "In a Still, ash from the fog settles on the post's food and spoils it. You move the air over the racks at home, and you can't do that from here. Humphrey can wash the post's meat, and it takes about {h} hours of work from him each day.", "from": "new", "fills": {"h": {"from": "r_post_wash, or r_post_wash_smoke", "example": "12"}}}
 {"id": "post_wash_textb", "in": "card:post_wash", "seq": 2, "who": "telling", "when": "always", "text": "In a Still, ash from the fog settles on the post's food and spoils it. The meat at home is washed every day, but nobody does it at the post. Humphrey can, and it takes about {h} hours of work from him each day.", "from": "new", "fills": {"h": {"from": "r_post_wash, or r_post_wash_smoke", "example": "12"}}}
@@ -247,17 +247,17 @@
 {"id": "spring_walk_textb", "in": "card:spring_walk", "seq": 2, "who": "telling", "when": "always", "text": "One of the galleries gets warmer the further in you go, and nobody has been to the end of it.", "from": "new"}
 {"id": "spring_walk.1", "in": "spring_walk@1", "seq": 1, "who": "telling", "when": "always", "text": "You've been to the end of the warm gallery. There's a hot spring there.", "from": "new", "after_scene": true}
 {"id": "peat_cut_label", "in": "card:peat_cut", "seq": 1, "who": "telling", "when": "always", "text": "Open a peat bank near the gate", "from": "new"}
-{"id": "peat_cut_text", "in": "card:peat_cut", "seq": 2, "who": "telling", "when": "always", "text": "It's on the small moss, an hour from the gate, and it takes a day to open. After that Sybil cuts about {n} peat a day, for as long as she works there.", "from": "new", "fills": {"n": {"from": "r_peat", "example": "190"}}}
+{"id": "peat_cut_text", "in": "card:peat_cut", "seq": 2, "who": "telling", "when": "always", "text": "It's on the small moss, an hour from the gate. Once it's open, Sybil cuts about {n} peat a day, for as long as she works there.", "from": "new", "fills": {"n": {"from": "r_peat", "example": "190"}}}
 {"id": "peat_cut.1", "in": "peat_cut@1", "seq": 1, "who": "telling", "when": "always", "text": "Sybil has taken the turf off a long strip of the moss. The peat under it is black, and it cuts like butter.", "from": "new"}
 {"id": "cold_store_label", "in": "card:cold_store", "seq": 1, "who": "telling", "when": "always", "text": "Dig a cold store in the gallery wall", "from": "new"}
 {"id": "cold_store_text", "in": "card:cold_store", "seq": 2, "who": "telling", "when": "always", "text": "There's a wall down there that an old drain keeps cold. When the store's finished, the Still won't spoil any more of the meat.", "from": "new"}
 {"id": "cold_store.1", "in": "cold_store@1", "seq": 1, "who": "telling", "when": "always", "text": "Sybil has found the wall she wanted, and she's dug a hole in it as big as a cupboard.", "from": "new"}
 {"id": "cold_store.2", "in": "cold_store@2", "seq": 1, "who": "telling", "when": "always", "text": "The cold store has shelves and a door. There's a draught at the back that never stops.", "from": "new"}
 {"id": "sump_label", "in": "card:sump", "seq": 1, "who": "telling", "when": "always", "text": "Drain the bottom of the gallery", "from": "new"}
-{"id": "sump_text", "in": "card:sump", "seq": 2, "who": "telling", "when": "always", "text": "There's more ore under the water. It's a day's work for Ralph.", "from": "new"}
+{"id": "sump_text", "in": "card:sump", "seq": 2, "who": "telling", "when": "always", "text": "There's more ore under the water. It's work for Ralph.", "from": "new"}
 {"id": "sump.1", "in": "sump@1", "seq": 1, "who": "telling", "when": "always", "text": "The water's gone from the bottom of the gallery, and there's a second ore face where it was.", "from": "new"}
 {"id": "flats_drain_label", "in": "card:flats_drain", "seq": 1, "who": "telling", "when": "always", "text": "Cut a drain in the wet ground", "from": "new"}
-{"id": "flats_drain_text", "in": "card:flats_drain", "seq": 2, "who": "telling", "when": "always", "text": "It takes Ralph a day for each of its {s} stages. Nothing will come of it for a long time.", "from": "new", "fills": {"s": {"from": "stages of flats_drain", "example": "four"}}}
+{"id": "flats_drain_text", "in": "card:flats_drain", "seq": 2, "who": "telling", "when": "always", "text": "Ralph does the work. Nothing will come of it for a long time.", "from": "new"}
 {"id": "flats_drain.1", "in": "flats_drain@1", "seq": 1, "who": "telling", "when": "always", "text": "Ralph has put in a line of pegs, and cut the first stretch of the drain.", "from": "new"}
 {"id": "flats_drain.2", "in": "flats_drain@2", "seq": 1, "who": "telling", "when": "always", "text": "There's water running in the drain. It's brown, and it's going the right way.", "from": "new"}
 {"id": "flats_drain.3", "in": "flats_drain@3", "seq": 1, "who": "telling", "when": "always", "text": "The drain has got as far as the last of the pegs. You can walk beside it without sinking.", "from": "new"}

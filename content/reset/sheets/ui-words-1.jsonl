@@ -171,7 +171,6 @@
 {"id": "new", "kind": "heading", "text": "New or changed", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "under_way", "kind": "heading", "text": "Under way", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "could_start", "kind": "heading", "text": "Could be started", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "stages", "kind": "heading", "text": "Stages", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "who_can_go", "kind": "heading", "text": "Who can go", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "queue", "kind": "heading", "text": "Next", "where": "work page, over the list of what the player's hands do next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.heading"}
 {"id": "queue_until", "kind": "state", "text": "{mix} until {goal}", "where": "the work page's list of what the player's hands do next; {goal} is queue_store, queue_share or queue_skill", "serves": "SC22", "from": "new"}

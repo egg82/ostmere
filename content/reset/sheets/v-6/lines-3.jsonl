@@ -187,14 +187,14 @@
 {"id": "nobody_holds.3", "in": "nobody_holds", "seq": 3, "who": "telling", "when": "always", "text": "Everybody has turned round to look at you.", "from": "new"}
 {"id": "goal.v6.dusk", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=dusk", "text": "The Hearth is ready to be lit, and everybody's waiting for you beside it.", "from": "new"}
 {"id": "goal.v6.orders", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=orders", "text": "The Hearth is lit, and the lamps with a black thread are going to go dark. Say whether to change what your workings feed.", "from": "new"}
-{"id": "goal.v6.roads", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=roads", "text": "The Hearth is lit at half. The light's going out along the old roads next.", "from": "new"}
+{"id": "goal.v6.roads", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=roads", "text": "The Hearth is lit at 50%. The light's going out along the old roads next.", "from": "new"}
 {"id": "goal.v6.cold", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=cold", "text": "The light has stopped at a dark lamp on the cold road. Say how it goes on, or if it stops there.", "from": "new"}
 {"id": "goal.v6.odds", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=odds", "text": "The light has been carried as far as is safe. Say whether it goes on.", "from": "new"}
 {"id": "goal.v6.door", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=door", "text": "The light is one lamp short of the lamp-house, and the Unpaid is in its way. Say whether it goes on.", "from": "new"}
 {"id": "goal.v6.north.water", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=north & !night_watch", "text": "The light can't start up the north road. See what Anne does with the pegs for it.", "from": "new"}
 {"id": "goal.v6.north", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=north", "text": "The light is on the north road. See how far it gets.", "from": "new"}
-{"id": "goal.v6.hold.hand", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=hold & course_of=hand", "text": "The Hearth is burning at half, and Sorrel has a hand on the stone. Take yours off it.", "from": "new"}
-{"id": "goal.v6.hold", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=hold", "text": "The Hearth is burning at half, and nobody's holding it. Go to the stone.", "from": "new"}
+{"id": "goal.v6.hold.hand", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=hold & course_of=hand", "text": "The Hearth is burning at 50%, and Sorrel has a hand on the stone. Take yours off it.", "from": "new"}
+{"id": "goal.v6.hold", "in": "goal", "seq": 1, "who": "telling", "when": "night_step=hold", "text": "The Hearth is burning at 50%, and nobody's holding it. Go to the stone.", "from": "new"}
 {"id": "goal.v6.held", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=held", "text": "The Hearth is held, and the ash has stopped falling. See what the valley looks like in the morning.", "from": "new"}
 {"id": "goal.v6.evening", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=evening", "text": "Everybody will be in for supper. Go and eat with them.", "from": "new"}
 {"id": "goal.v6.second", "in": "goal", "seq": 1, "who": "telling", "when": "after_step=second", "text": "Be at the gate, in case anybody's coming home.", "from": "new"}
