@@ -249,9 +249,11 @@ class Card(Wire):
     """The page marks it as the next to tap: at most one card is, and none that was ever done."""
     in_sight: bool
     """Its `paragraphs` stand under its name on the work page, with nothing to open: they say why the goal's work is waiting."""
+    may_queue: bool
+    """"When ready" is offered: it can't be tapped now, and waits for nothing but stores or the hands. False too while it is being worked on."""
     opens_at: At | None
-    """When it could be tapped, for a card the queue takes that can't be yet: its price is in the stores, or the task that has the hands is
-    done, as things go now. Null: it can be now, it is being worked on, or nobody can say when."""
+    """When it could be tapped, where `may_queue`: its price is in the stores, or the task that has the hands is done, as things go now.
+    Null: nobody can say when, or it may not be queued."""
     times: int | None
     """How often the player did it, however it was asked for. Null: it doesn't repeat by their hand."""
     done_work: HandSeconds | None

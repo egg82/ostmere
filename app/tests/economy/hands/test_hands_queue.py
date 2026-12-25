@@ -8,7 +8,7 @@ from ashfall_app.design.cards import Again, ByCrew
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import AmountMark, CardState, Day, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedTap, Rule, StoreAt, TapRule
+from ashfall_app.economy.state import AmountMark, CardState, Day, MixRule, OnStore, Queued, QueuedMix, QueuedTap, Rule, StoreAt, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, job, mix, on, town
 from tests.economy.small import HOUR, OPEN, Played, small, there, through
@@ -61,8 +61,9 @@ def test_a_rule_that_is_on_goes_before_the_head() -> None:
     assert on(through(loop, HOUR + 1)) == {PLAYER: {"rest": 1}}
 
 
-def test_a_rule_with_a_mix_holds_the_head_back_too() -> None:
-    loop = through(lined(run("rest"), run("rack"), rules=(MixRule(Otherwise(), mix("dig").id),)), 3 * HOUR)
+def test_a_rule_with_a_mix_and_a_condition_holds_the_head_back_too() -> None:
+    low = OnStore(StoreId("wood"), False, AmountMark(units(10**6)), AmountMark(units(2 * 10**6)))
+    loop = through(lined(run("rest"), run("rack"), rules=(MixRule(low, mix("dig").id),)), 3 * HOUR)
     assert there(loop.economy, "stone") == 3 and not {"rest", "rack"} & loop.economy.cards.keys()
 
 

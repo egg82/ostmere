@@ -1,0 +1,65 @@
+"""The entries of Next on the wire: a tap, a run of a line, or a mix and what ends it."""
+from typing import Annotated, Literal
+
+from pydantic import Field
+
+from ..base import At, HandSeconds, Id, Price, Share, Units, Wire, Words
+
+
+class StoreReached(Wire):
+    kind: Literal["store"]
+    store: Id
+    name: Words
+    level_units: Units
+
+
+class ShareReached(Wire):
+    kind: Literal["share"]
+    store: Id
+    name: Words
+    share: Share
+
+
+class SkillReached(Wire):
+    kind: Literal["skill"]
+    skill: Id
+    name: Words
+    level: int
+
+
+class TapRow(Wire):
+    kind: Literal["tap"]
+    card: Id
+    name: Words
+    until_stages: int
+    """Stages of the card done in all."""
+    lacks: list[Price]
+    """The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none."""
+
+
+class RunRow(Wire):
+    kind: Literal["run"]
+    card: Id
+    name: Words
+    done_work: HandSeconds
+    work: HandSeconds
+    """The whole of the run."""
+    lacks: list[Price]
+    """As on a tap's row."""
+
+
+class MixRow(Wire):
+    kind: Literal["mix"]
+    mix: Id
+    name: Words
+    until: Annotated[StoreReached | ShareReached | SkillReached, Field(discriminator="kind")]
+
+
+class MixGoal(Wire):
+    """What a mix in the queue could be ended by."""
+
+    until: Annotated[StoreReached | ShareReached | SkillReached, Field(discriminator="kind")]
+    lands_at: At
+
+
+type QueueRow = Annotated[TapRow | RunRow | MixRow, Field(discriminator="kind")]

@@ -1,7 +1,8 @@
 """Everything on screen."""
 from .around import BillCard, Camp, Coming, Felt, Goal, NeedBar, Opened, Road, Screen, Season, Skill, Store
 from .base import At, Id, Wire, Words
-from .days import Day, DayBar, Mix, OrderRows, PartyChoice, QueueRow, RuleNeed
+from .days import Day, DayBar, Mix, OrderRows, PartyChoice, RuleNeed
+from .next.rows import QueueRow
 from .picture import MapSheet, Person, Picture, Place, Sound
 from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene, TalkLine
 from .work import Card, Changeable, Question

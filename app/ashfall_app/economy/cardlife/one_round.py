@@ -6,8 +6,10 @@ from ...design.scenes.landing import falls_due, last_stage
 from ..cards import asks, goes_now, state_of
 from ..changes import gain
 from ..fires import comes_with
+from ..limits.floors import spare
 from ..hands.line_runs import makes_of, price_of, rest_of
 from ..stages import under_way
+from ..state import CardState
 from ..stores import Town
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
@@ -25,6 +27,12 @@ def laid(town: Town, card: Card) -> Mapping[StoreId, int]:
     """What of that lies in the job's pile, so that the stores don't pay it again."""
     pile = state_of(town.economy, card.id).pile
     return {store: min(n, pile[store]) for store, n in takes(town, card).items() if pile.get(store)}
+
+
+def towards(town: Town, state: CardState, store: StoreId) -> int | None:
+    """What the pile and the store hold towards it. None: nobody has counted."""
+    pile = state.pile.get(store, 0)
+    return pile + spare(town, store) if pile or store in town.economy.stores else None
 
 
 def makes(town: Town, card: Card) -> Mapping[StoreId, int]:

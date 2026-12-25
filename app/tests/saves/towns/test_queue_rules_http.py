@@ -25,6 +25,7 @@ from tests.story.small import flag, line, state, with_states
 
 LOW = {"kind": "store", "store": "ore", "over": False, "comes_on": {"kind": "units", "units": 0}, "lets_go": {"kind": "units", "units": 1}}
 """Never holds, so the rules wait and nothing is tapped."""
+HOLDS = {**LOW, "comes_on": {"kind": "units", "units": 10**12}, "lets_go": {"kind": "units", "units": 2 * 10**12}}
 
 
 def _tap_card(name: str, when: Any = ALWAYS) -> Card:
@@ -137,7 +138,7 @@ def test_a_rule_takes_no_name_of_a_card_a_store_or_a_season_and_one_that_taps_a_
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
     def bare(part: dict[str, Any]) -> dict[str, Any]:
-        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work")}
+        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work", "lacks")}
     return [{k: bare(v) if k in ("when", "until") else v for k, v in bare(row).items()} for row in rows]
 
 
@@ -193,8 +194,10 @@ def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -
             {"kind": "mix", "mix": "mine", "until": {"kind": "skill", "skill": SKILL, "level": 3}}]
     view = page.done(_mix("mine"), _queue(*sent))
     ore, mine = {"store": "ore", "name": "the ore"}, {"mix": "mine", "name": "Mine"}
+    [short] = view["queued"][1].pop("lacks")
+    assert (short["store"], short["need_units"]) == ("ore", 360000000) and short["have_units"] < short["need_units"]
     assert view["queued"] == [
-        {"kind": "run", "card": "dig", "name": "name_dig", "done_work": 0, "work": 7200},
+        {"kind": "run", "card": "dig", "name": "name_dig", "done_work": 0, "work": 7200, "lacks": []},
         {"kind": "tap", "card": "rack", "name": "name_rack", "until_stages": 2},
         {"kind": "mix", **mine, "until": {"kind": "store", **ore, "level_units": 90 * 10**9}},
         {"kind": "mix", **mine, "until": {"kind": "share", **ore, "share": 5000}},
@@ -214,9 +217,9 @@ def test_the_view_says_which_entry_the_hands_are_on_and_how_much_of_a_run_is_don
     assert (run["done_work"], run["work"], page.view["queued_on"]) == (3600, 7200, 0)
 
 
-def test_a_mix_under_a_rule_is_not_what_the_hands_are_on(town: Town) -> None:
+def test_a_mix_under_a_rule_with_a_condition_is_not_what_the_hands_are_on(town: Town) -> None:
     page = Page(town)
-    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]},
+    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": HOLDS, "mix": "mine"}]},
                      _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
     assert len(view["queued"]) == 1 and view["queued_on"] is None
 

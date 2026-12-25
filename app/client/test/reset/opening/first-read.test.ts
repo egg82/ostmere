@@ -36,7 +36,7 @@ assert.equal(fact(p, "x0"), "2s", "the seconds go by without a new view");
 row(p, "x1").querySelector(".card-more")!.click();
 assert.equal(openSheetOf(p).querySelector(".price-row.work")!.textContent, "3s", "not nought hours");
 
-p = await up(at([{ queue_as: "run", one_tap: null, work: 5 }], { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 1, work: 5 }], queued_on: 0 }));
+p = await up(at([{ queue_as: "run", one_tap: null, work: 5 }], { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 1, work: 5, lacks: [] }], queued_on: 0 }));
 assert.equal(fact(p, "x0"), "4s", "a line of the mix under way counts down on its card");
 assert.ok(row(p, "x0").classList.contains("running"));
 

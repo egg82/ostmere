@@ -39,10 +39,12 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, refusals)}
     drawn = d.town_picture
     town, costs, folk, raids = page_name(d, TOWN), bill(d), townsfolk(d), roads(d, there)
+    queue = hands.queue(d)
+    lacked = [store for row in queue.rows for store, _, _ in row.lacks]
     assert town is not None, "the town's page always holds"
     return View(
         at=save.economy.time, actions=save.actions, goal=goal, season=season(d), stores=stores, skills=skills, cards=jobs,
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=raids, needs=(), words=words,
-        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None, *(x.picture for x in there)) if p for f in p.figures)], folk, skills, raids),
+        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, (*moved, *lacked), lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None, *(x.picture for x in there)) if p for f in p.figures)], folk, skills, raids),
         home=home, scene=scene, end=head.end(d), ended=ended, top_line=top, stood=stood, talk=talk, notes=said.notes(d, on), book=book(d, on), goal_links=() if goal_to is None else (goal_to,), goal_counts=counted(d),
-        picture=drawn, people=folk, places=there, map=sheets(d), sounds=sounds(d), screens=tabs, queue=hands.queue(d), days=days, greyed_mixes=greyed, finished_parts=hands.over(d, hands.mixes(d)), halves=halves(d, refusals), felt=head.felt(d), rule_needs=hands.rule_needs(d), opened=opened(d), camp=head.camp(d), coming=coming(d))
+        picture=drawn, people=folk, places=there, map=sheets(d), sounds=sounds(d), screens=tabs, queue=queue, days=days, greyed_mixes=greyed, finished_parts=hands.over(d, hands.mixes(d)), halves=halves(d, refusals), felt=head.felt(d), rule_needs=hands.rule_needs(d), opened=opened(d), camp=head.camp(d), coming=coming(d))

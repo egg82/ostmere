@@ -11,7 +11,7 @@ from ...engine.core.ids import CardId, MixId
 from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, NeedIs, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule
+from ..state import CardShare, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule
 from ..stores import Town, amount_in
 from .line_runs import can_begin
 
@@ -44,15 +44,30 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
                 passed.append(n)
         elif rule_holds(town, day, n):
             if not retired_in(town, rule.mix):
+                if isinstance(rule.when, Otherwise) and who == PLAYER and queued_mix(town):
+                    break
                 return Runs(rule.mix, tuple(passed), by=n)
             passed.append(n)
-    head = queued_mix(town.economy) if who == PLAYER else None
+    head = queued_mix(town) if who == PLAYER else None
     return Runs(head.mix if head else day.active, tuple(passed))
 
 
-def queued_mix(economy: Economy) -> QueuedMix | None:
-    """The queue's own mix, which controls from the front alone. No rate is asked (heads.controlling), since the rates come of it."""
-    head = next(iter(economy.orders.queue), None)
+def before_next(town: Town, day: Day) -> Day:
+    """The day as Next sees it: an entry goes after every rule with a condition and before an Otherwise rule (679)."""
+    end = next((n for n, rule in enumerate(day.rules)
+                if isinstance(rule, MixRule) and isinstance(rule.when, Otherwise) and not retired_in(town, rule.mix)), len(day.rules))
+    return replace(day, rules=day.rules[:end], on=tuple(n for n in day.on if n < end))
+
+
+def controlling(town: Town) -> Queued | None:
+    """The entry of the queue whose card is tapped or line run next, or whose mix runs: the first that can start. No rate is asked, since
+    the rates come of it."""
+    return next((entry for entry in town.economy.orders.queue if not town.cant_start(town, entry)), None)
+
+
+def queued_mix(town: Town) -> QueuedMix | None:
+    """The queue's own mix, while no entry before it can start."""
+    head = controlling(town)
     return head if isinstance(head, QueuedMix) else None
 
 

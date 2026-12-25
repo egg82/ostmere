@@ -37,7 +37,7 @@ assert.deepEqual([role(p, "x0"), role(p, "x1")], [["group", "-1"], [null, "0"]])
 // a job the mix has the hands on is filled and a button: a press takes the player's own hands to it. Not the one a tap runs, nor
 // one that a tap can't take.
 const mixed = { queue_as: "run", one_tap: null, group: "under_way", ready_at: 9e9 } as const;
-const tapped: View["queued"] = [{ kind: "run", card: "x1", name: "card 1", work: 5, done_work: 0 }];
+const tapped: View["queued"] = [{ kind: "run", card: "x1", name: "card 1", work: 5, done_work: 0, lacks: [] }];
 p = await up(at([mixed, { ...mixed, one_tap: "start" }, { ...mixed, blocked: { reason: null, unmet: ["Stairs 2"], halves: [], short: [], waits_for: [] } }], { queued: tapped, queued_on: 0 }));
 assert.deepEqual([0, 1, 2].map((i) => [row(p, `x${i}`).classList.contains("running"), role(p, `x${i}`)[1]]), [[true, "0"], [true, "-1"], [true, "-1"]]);
 assert.equal(press(p, "x0").getAttribute("aria-label"), null, "named as any other card");
@@ -91,12 +91,12 @@ send(p, at([{ times: 0 }]));
 assert.equal(tally().hidden, true);
 
 // "When ready" reads "Next 2" once in, and a second press takes the card out
-const queue: View["queued"] = [{ kind: "run", card: "x9", name: "other", work: 5, done_work: 0 }];
+const queue: View["queued"] = [{ kind: "run", card: "x9", name: "other", work: 5, done_work: 0, lacks: [] }];
 const flat = { price: [price("roots", 3, 0)], one_tap: null, opens_at: 60 };
 p = await up(at([flat], { queued: queue }));
 const way = () => row(p, "x0").querySelector(".card-queue")!;
 assert.deepEqual([way().textContent, way().getAttribute("aria-pressed")], ["When ready", "false"]);
-const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1 };
+const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1, lacks: [] };
 const button = way();
 send(p, at([flat], { queued: [...queue, mine] }));
 assert.equal(way(), button);
