@@ -168,3 +168,4 @@
 {"id": "ask_keep", "kind": "button", "text": "Keep", "where": "another device: takes back Remove or Replace", "serves": "SC79", "from": "new"}
 {"id": "devices_signs_out", "kind": "state", "text": "Signs it out", "where": "another device, a device once Remove is pressed", "serves": "SC79", "from": "new"}
 {"id": "devices_signs_out_this", "kind": "state", "text": "Only a code or recovery words get you back in", "where": "another device, this device once Remove is pressed", "serves": "SC79", "from": "new"}
+{"id": "goal_beyond", "kind": "state", "text": "over {d}", "where": "mix editor", "serves": "SC39 SC40", "from": "new"}

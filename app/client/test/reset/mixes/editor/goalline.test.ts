@@ -66,7 +66,7 @@ press(button(p, "Save"));
 await wait(300);
 assert.equal(ofSaved(), 2);
 
-// cut short: "never" is said only of a preview that looked all the way
+// "never" is said only of a preview that looked all the way; past a cut one's reach the line says how far it looked
 const said = async (was: Side, now: Side): Promise<string | null> => {
   saved = was;
   edit = now;
@@ -75,11 +75,21 @@ const said = async (was: Side, now: Side): Promise<string | null> => {
   await wait(200);
   return goal(p);
 };
-assert.ok(/never/.test((await said({ in: 3 * HOUR, whole: true }, { in: null, whole: true }))!));
-assert.equal(await said({ in: 3 * HOUR, whole: true }, { in: null, whole: false, looked: HOUR }), null);
-assert.equal(await said({ in: 3 * HOUR, whole: true }, { in: null, whole: false, looked: 48 * HOUR }), null);
+const DAY = 24 * HOUR;
+const cut = (looked: number, lands: number | null = null): Side => ({ in: lands, whole: false, looked });
+const all3: Side = { in: 3 * HOUR, whole: true };
+assert.ok(/never/.test((await said(all3, { in: null, whole: true }))!));
+assert.ok(/after over 6 days$/.test((await said(all3, cut(6 * DAY + 5 * HOUR)))!));
+assert.ok(/after over 1 day$/.test((await said(all3, cut(47 * HOUR)))!));
+assert.ok(/after over 23 hours$/.test((await said(all3, cut(23.5 * HOUR)))!));
+assert.ok(/after over 1 hour$/.test((await said(all3, cut(1.5 * HOUR)))!));
+assert.equal(await said(all3, cut(0)), null, "it reached nothing");
+assert.equal(await said(all3, cut(HOUR / 2)), null, "not an hour to say");
 assert.ok(/never/.test((await said({ in: null, whole: true }, { in: 2 * HOUR, whole: true }))!));
-const sooner = (await said({ in: null, whole: false, looked: 48 * HOUR }, { in: 2 * HOUR, whole: false }))!;
-assert.ok(/in 2 hours$/.test(sooner));
+const sooner = (await said(cut(50 * HOUR), cut(50 * HOUR, 2 * HOUR)))!;
+assert.ok(/over 2 days .+ after in 2 hours$/.test(sooner));
 assert.ok(!/never/.test(sooner));
-assert.equal(await said({ in: null, whole: false, looked: HOUR }, { in: 2 * HOUR, whole: false }), null);
+assert.ok(/over 6 days .+ after in 12 days$/.test((await said(cut(6 * DAY + HOUR), { in: 12 * DAY, whole: true }))!));
+assert.ok(/over 6 days .+ after over 4 days$/.test((await said(cut(6 * DAY + HOUR), cut(4 * DAY + HOUR)))!));
+assert.equal(await said(cut(6 * DAY + HOUR), cut(6 * DAY + 2 * HOUR)), null, "the same words: nothing moved");
+assert.equal(await said(cut(0), cut(50 * HOUR, 2 * HOUR)), null, "the saved one reached nothing");

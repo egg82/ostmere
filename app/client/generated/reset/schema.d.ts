@@ -502,6 +502,11 @@ export interface components {
              *     of its end time.
              */
             nobody_on: boolean;
+            /**
+             * No Room
+             * @description What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store.
+             */
+            no_room: boolean;
             /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
             one_tap: components["schemas"]["CardTap"] | null;
             /**
