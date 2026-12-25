@@ -1184,18 +1184,6 @@
     "text": "Not enough {item}: {n} more needed"
    },
    {
-    "word": "change_for_now",
-    "text": "You can change this for now."
-   },
-   {
-    "word": "change_costs",
-    "text": "Changing it costs {cost}"
-   },
-   {
-    "word": "change_free",
-    "text": "Changing it costs nothing"
-   },
-   {
     "word": "waiting_empty",
     "text": "Nobody is waiting on you."
    },

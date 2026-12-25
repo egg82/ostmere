@@ -1,7 +1,7 @@
 // One page of the Book: its title, its words with every name that leads somewhere, its sketch if it has one, whose it is
 // and what has gone from it (SC52, SC73).
 import { el } from "../../ui/dom";
-import { changeableCard, changeableOn } from "../questions/changeable";
+import { changeableOn, decidedRow } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked, named, pageOf, whereIs } from "../talk/leads";
@@ -59,7 +59,7 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
   node.append(head);
   if (page.sketch !== null) node.append(sketched(ctx, page.sketch));
   node.append(...page.lines.map((l) => written(ctx, view, l)));
-  if (page.person !== null) node.append(...changeableOn(view, { person: page.person }).map((c) => changeableCard(ctx, c)));
+  if (page.person !== null) node.append(...changeableOn(view, { person: page.person }).map((c) => decidedRow(ctx, c)));
   if (page.gone.length > 0) {
     const gone = el("div", "book-gone");
     gone.append(...page.gone.map((s) => el("p", "", s)));

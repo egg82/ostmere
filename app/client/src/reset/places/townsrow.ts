@@ -1,7 +1,7 @@
 // Somebody's row on the town's page: a face, the name and what they are at. Where the player sets their day the row is a button to it.
 import { el, place } from "../../ui/dom";
 import { dayName } from "../mixes/entry";
-import { changeableCard, changeableOn } from "../questions/changeable";
+import { changeableOn, decidedRow } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -60,7 +60,7 @@ export class TownsRow {
     this.pin.setAttribute("aria-label", p.name);
     this.pin.setAttribute("aria-pressed", String(says.pinned === true));
     this.pin.hidden = says.pinned === null;
-    this.answers.replaceChildren(...changeableOn(view, { person: this.id }).map((c) => changeableCard(ctx, c)));
+    this.answers.replaceChildren(...changeableOn(view, { person: this.id }).map((c) => decidedRow(ctx, c)));
     this.answers.hidden = this.answers.childElementCount === 0;
     place(this.node, [this.main, this.pin, this.answers]);
   }
