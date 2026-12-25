@@ -8,19 +8,18 @@ from functools import cached_property
 
 from ...design.cards import ByParty, Card, Crew
 from ...design.conditions import Fact
-from ...design.effects import CrewTarget, Do, Effect, PersonTarget, PlaceTarget, StateTarget, Who
+from ...design.effects import CrewTarget, Do, PersonTarget, PlaceTarget, Who
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
-from ..cardlife.hurts import in_bed, off_work
+from ..cardlife.hurts import off_work
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
 from .claims import after_claims, parts_of
-from .hours import A_DAY
 from .mixes import Shares, retired, runs, shares_now, shares_of
-from .tap_pace import player_pace
+from .pace import fit
 from ..shares import NONE, WHOLE, Part, Worker
 from ..skills.pupils import pupil
 from ..stages import finished, under_way
@@ -39,28 +38,6 @@ def in_town(town: Town) -> tuple[PersonId, ...]:
            for who in on_it(town.plan.catalogue, state)}
     here = _HERE.of(town.facts.stands, lambda: tuple(who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds)))
     return tuple(who for who in (PLAYER, *here) if who not in out)
-
-
-def fit(town: Town, who: PersonId) -> Fraction:
-    """The hand-hours an hour somebody is good for. Item S5 lowers it for the sick."""
-    return NONE if who in in_bed(town) else (player_pace(town) if who == PLAYER else WHOLE) * _to_have(town, who)
-
-
-def _to_have(town: Town, who: PersonId) -> Fraction:
-    """Their day beside everybody's, by the rates on it: the last that sets it, and what others add."""
-    day, more = Fraction(A_DAY), NONE
-    for effect in town.plan.day_changes:
-        if acts(town, effect) and who in _named(town, effect):
-            assert isinstance(effect.amount, Fraction)
-            day, more = (effect.amount, more) if effect.op is Do.SET else (day, more + effect.amount)
-    return max(NONE, day + more) / A_DAY
-
-
-def _named(town: Town, effect: Effect) -> tuple[object, ...]:
-    """Those its scope names, and with none there those it reaches."""
-    scope = tuple(t.person for t in effect.within if isinstance(t, PersonTarget))
-    return scope or tuple(t.person if isinstance(t, PersonTarget) else town.facts.value((Fact.STATE, t.state))
-                          for t in effect.reaches if isinstance(t, PersonTarget | StateTarget))
 
 
 @dataclass(frozen=True)

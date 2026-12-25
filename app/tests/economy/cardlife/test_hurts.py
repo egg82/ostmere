@@ -15,7 +15,8 @@ from ashfall_app.economy.cardlife.hurts import DOWN
 from ashfall_app.economy.cardlife.parties import Cant, Why, party_now
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.steps import LightCame
-from ashfall_app.economy.hands.people import fit, hands_now
+from ashfall_app.economy.hands.pace import fit
+from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import apply, dawn
 from tests.economy.cardlife.test_parties import OTHER, WALK, A, B, town, walk

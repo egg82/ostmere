@@ -17,7 +17,7 @@ from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
 from .mixes import Runs, before_next, controlling, queued_mix, retired, retired_in, rule_holds, runs, shares_now, shares_of
-from .tap_pace import paced
+from .pace import paced
 from .until import done_turns, is_there, queued_share
 
 
