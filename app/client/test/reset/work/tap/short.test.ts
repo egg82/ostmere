@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { at, price, row, sheet, tap, up, type Card } from "../tiles";
 
 const short: Partial<Card> = { one_tap: null, price: [price("wood", 2, 5), price("stone", 4, 1)] };
-for (const card of [short, { ...short, queue_as: "run", done_work: 0, blocked: { reason: null, unmet: [], halves: [], short: [{ store: "stone", name: "stone", one: null, units: 1 }], waits_for: [] } } satisfies Partial<Card>]) {
+for (const card of [short, { ...short, queue_as: "run", done_work: 0, blocked: { reason: null, unmet: [], halves: [], short: [{ store: "stone", name: "stone", one: null, units: 1 }], waits_for: [], unfelt: null } } satisfies Partial<Card>]) {
   const p = await up(at([card, {}]));
   const press = row(p, "x0").querySelector(".card-tap")!;
   assert.deepEqual([press.getAttribute("role"), row(p, "x0").querySelectorAll(".card-need").map((n) => n.classList.contains("short"))], ["group", [false, true]]);

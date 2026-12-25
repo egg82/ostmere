@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping
 from typing import Protocol
 
 from ..engine.core.ids import CardId
-from .conditions import Cases, Condition, Fact, Name, Value
+from .conditions import Atom, Cases, Condition, Fact, Name, Value
 from .evaluate import first, holds, reads
 from .until_change.gated import Gated, HasWhen
 from .ids import PersonId
@@ -73,10 +73,14 @@ class KeptFacts:
         return self._source.value(name)
 
     def holds(self, when: Condition) -> bool:
-        """Kept under the tree's `id`: hashing a long rule costs more than reading it."""
+        """Kept under the tree's `id`: hashing a long rule costs more than reading it. An Atom is read anew each time: it is one
+        name's value, and callers make them as they go, each of which would be held for as long as these facts are. A `Not` or a
+        `Join` comes from the catalogue alone."""
         known = self._answers.get(id(when))   # nearly every call ends here, before the lambdas are made
         if known is not None:
             return bool(known)
+        if isinstance(when, Atom):
+            return holds(when, self.value)
         self._held[id(when)] = when
         return bool(self._keep(id(when), lambda: holds(when, self.value), lambda: reads(when)))
 
@@ -87,14 +91,20 @@ class KeptFacts:
     def _keep(self, key: _Key, work: Callable[[], Value], read: Callable[[], frozenset[Name]]) -> Value:
         if key in self._answers:
             return self._answers[key]
-        answer = self._answers[key] = work()
+        answer = work()
         self.evaluations += 1
         if key not in self._reads or isinstance(key, int):
             self._reads[key] = read()
+        self._answers[key] = answer   # after what it read: another request may be taking a copy (`_as`)
         return answer
 
     def busy(self, person: PersonId) -> CardId | None:
         return self._source.busy(person)
+
+    def _as(self, other: "KeptFacts") -> None:
+        """With all that `other` has worked out, over a source that stands as its own does."""
+        self._answers, self._reads, self._held = other._answers.copy(), other._reads.copy(), other._held.copy()
+        self.stands = other.stands
 
     def supposing(self, told: Mapping[Name, Value | frozenset[str]]) -> "KeptFacts":
         """The same save as it is now, were these so. A state in `told` is that whatever its rule says."""

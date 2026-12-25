@@ -49,7 +49,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
-        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
+        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -114,19 +114,19 @@ def scene_light(light: Light) -> r.Shown:
 
 def questions(have: float = 40, soon: bool = False) -> r.Shown:
     """`q1` has a fourth answer that isn't on screen, and the payload says nothing of it. `have` is what there is towards its first."""
-    short = k.Block(reason=None, short=[amount(1, 7)], unmet=[], halves=[], waits_for=[])
-    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[], unmet=[], halves=[], waits_for=[])
+    short = k.Block(reason=None, short=[amount(1, 7)], unmet=[], halves=[], waits_for=[], unfelt=None)
+    greyed = k.Block(reason="Not while the ladder's at the quay.", short=[], unmet=[], halves=[], waits_for=[], unfelt=None)
     rows = [("Who holds the brush", "You do."), ("What it costs you", LONG), ("What it costs the town", "The kettle, most mornings.")]
     asked = [
         ("q1", [answer(1, "Red", "Two coats.", cost=[price(0, 4, have)],
-                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], halves=[], waits_for=[]) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
+                       blocked=k.Block(reason=None, short=[amount(0, 4 - have)], unmet=[], halves=[], waits_for=[], unfelt=None) if have < 4 else None), answer(2, "Green", "As it was.", cost=[price(1, 16, 9)], blocked=short),
                 answer(3, "Ask at the quay", "They have a man for it.", blocked=greyed, cost_work=6 * 3600, work_name="hours of work", work_one="hour of work")], None, False),
         ("q2", [answer(i, f"Plan {i}", "x", sections=[k.Section(heading=h, text=t) for h, t in rows]) for i in (4, 5, 6)],
          "The mill can't open until this is settled.", False),
         ("q3", [answer(7, "Yes", "She can have the biscuits.", stands=True), answer(8, "No", "They're for the painters.")], None, True)]
     return view(
         questions=[k.Question(question=q, asks=[PEOPLE[i]], place=TOWN.id, paragraphs=["What colour, then?", LONG] if i else ["What colour?"],
-                              answers=given, told="Somebody will remember what you say.", asked_at=NOW - DAY * (3 - i), new=i == 2,
+                              answers=given, told="Somebody will remember what you say.", asked_days=3 - i, new=i == 2,
                               again=again, holds=holds, soon=soon and i == 0, links=[link(LinkTo.PLACE, MILL, "the mill")] if i else [])
                    for i, (q, given, holds, again) in enumerate(asked)],
         changeable=[k.Changeable(question="q4", place=MILL.id, person=who, paragraphs=["Who keeps the key to the paint shed?"],
@@ -222,7 +222,7 @@ def largest_mix() -> r.Shown:
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
     return view(
-        cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1,
+        cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1, queued_can=True,
         bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5), idle=0, empty=[]),
         days=[day(0, rules=rules, rule_on=0, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)])
 
@@ -368,7 +368,7 @@ MADE: dict[str, Callable[[], Wire]] = {
     "refused/stale": lambda: refused(Why.STALE, now=quiet().view),
     "first_day": lambda: view(**early.first_day()),
     **{f"head/{make.__name__}": lambda make=make: view(**make()) for make in (early.camp_held, early.camp_last, early.camp_unnamed, early.camp_reached, early.one_cause)},
-    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], unmet=[], halves=[], waits_for=[])),
+    "refused/short": lambda: refused(Why.SHORT, k.Block(reason=None, short=[amount(1, 7), amount(5, 2)], unmet=[], halves=[], waits_for=[], unfelt=None)),
     "refused/left_out": lambda: refused(Why.LEFT_OUT, kept=[k.Kept(person=BERTRAND.id, name=BERTRAND.name, because="In bed until Thursday.")]),
     **{name: partial(view, **over) for name, over in PARTIES.items()},
     **{name: lambda make=make: view(**make()) for name, make in drawn.MADE.items()},

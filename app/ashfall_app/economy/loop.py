@@ -24,11 +24,11 @@ from .measures import BAR_FULL, Seen, counts
 from .nights.night import LIT, darkened, went_dark
 from .hands.called import begins, full_at
 from .hands.claims import on_owed
-from .hands.heads import cant_start
+from .hands.heads import cant_start, fed_lacks
 from .hands.mixes import order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
-from .settling.alike import Known, Settled
+from .settling.alike import Known, Settled, rested
 from .settling.day import a_day
 from .settling.instant import Instant as Instant, noted
 from .settling.moving import after as after, crossings, finishes_at
@@ -75,7 +75,12 @@ class Loop:
         """`watched` as in `run`, which must be given the same."""
         self.asks, self.plan = asks, plan_of(catalogue)
         self.unread = frozenset[StateId]() if watched is None else self.plan.for_the_story - watched
-        self.live = LiveFacts(self.plan, facts)
+        self._facts, self._rested = facts, rested(facts, self.plan, asks, self.unread)
+        self._lent = self._rested.like(economy)
+        """How an earlier loop came to rest, while this one stands on it. Its facts are changed by nobody."""
+        self.live = self._lent[0] if self._lent else LiveFacts(self.plan, facts)
+        self._began, self._new = False, self._lent is None
+        """Whether anything has settled yet, and whether what settles does so from nothing."""
         self.economy = economy
         self.sets: tuple[Sets, ...] = ()
         """Settings that fell, for the story to put before anything else moves."""
@@ -92,7 +97,7 @@ class Loop:
         self._last: tuple[object, Instant] | None = None
         """The last instant that nothing more came of, and `live.stands` then. It holds for that very economy until a fact changes."""
         self.over = over
-        self.settled = Settled()
+        self.settled = Settled([self._lent[1]] if self._lent else [])
         self.bar = over.bar if over else None
         """The bar that has just ended, while it may come round again."""
         self.earlier: tuple[Finished, ...] = ()
@@ -101,14 +106,21 @@ class Loop:
         """When something that was read since then, as the hands were free, would turn at the rates of that bar."""
 
     def _left(self, begun: Economy) -> None:
+        self._own()
         for card, state in begun.cards.items():
             if state.trip and state_of(self.economy, card).trip is None:
                 self.left += self.live.gone(card, state.trip.people)
+
+    def _own(self) -> None:
+        """Before the facts change: they may be another loop's by now."""
+        if self._lent:
+            self.live, self._lent = self.live.copy(), None
 
     def now(self) -> Instant:
         """At dusk the lamps' oil is read too, against every lamp that is set to burn."""
         at = self._settled()
         if self.economy.time == self.economy.dusk and not went_dark(self.economy):
+            self._own()
             self.live.count({state: False for state in LIT & self.plan.measured})
             self.economy = darkened(self._at().town)
             at = self._settled()
@@ -120,7 +132,9 @@ class Loop:
             return self._last[1]
         if self.bar is None and (known := self.settled.like(self.economy, self.live.stands)) is not None:
             self.economy, self._last = known.town.economy, (self.live.stands, known)
+            self._began = self._began or self._lent is not None
             return known
+        self._afresh()
         self.settled.hit = None
         at, ways, begun = self._at(), list[tuple[Economy, Instant]](), (self.live.stands, self.stood)
         for _ in range(ROUNDS):
@@ -130,15 +144,26 @@ class Loop:
             self.stood += self.live.stood(tuple(c for c, s in new.cards.items() if s.stage and not state_of(self.economy, c).stage))
             if not told and new == self.economy:
                 self._last = self.live.stands, at
-                if begun == (self.live.stands, self.stood):
+                if not (news := begun != (self.live.stands, self.stood)):
                     self.settled.keep(Known(self.live.stands, dict(self.live.counts), tuple(ways)))
+                if self._new and not self.stood and self.bar is None and (BAR_FULL in self.economy.tallies or not self.live.counts.get(BAR_FULL)):
+                    self._lent = self._rested.keep(self.live, Known(self.live.stands, dict(self.live.counts), tuple(ways[-1:]), news))
                 break
             self.economy = new
             at = self._at()
+        self._new = False
         if self.live.counts.get(BAR_FULL) and BAR_FULL not in self.economy.tallies:
             self.economy = replace(self.economy, tallies={**self.economy.tallies, BAR_FULL: 1})
             at = replace(at, town=replace(at.town, economy=self.economy))
         return at
+
+    def _afresh(self) -> None:
+        """Another loop's rest isn't this town's: it settles from nothing, as it would have, or goes on with facts of its own."""
+        if self._lent and not self._began:
+            self.live, self._lent, self._new = LiveFacts(self.plan, self._facts), None, True
+            self.settled = Settled()
+        self._began = True
+        self._own()
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
@@ -153,7 +178,7 @@ class Loop:
         filled = frozenset(s for u in running for s, _ in u.makes)
         of = running, workers, held, room_now(town, workers)
         day = partial(a_day, town, of, settled_by)
-        at = Instant(town, settled_by(of), caps, wants, full, filled, workers, on_owed(workers), day, self.unread)
+        at = Instant(town, settled_by(of), caps, wants, fed_lacks(town), full, filled, workers, on_owed(workers), day, self.unread)
         self._passes(at)
         return at
 
@@ -170,7 +195,7 @@ class Loop:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
         for the story to look. Without, nobody is listening. `seen` is shown every instant on the way."""
         self.now()
-        begun = self.settled.hit
+        begun = None if (hit := self.settled.hit) and hit.told else hit
         while (done := self._to_a_finish(to, watched, seen)) is not None and seen is None and len(self.earlier) < GO_ON:
             if not unnoticed(self.over, begun, self.live.stands, self.economy, self.plan.catalogue, done):
                 break

@@ -8,8 +8,10 @@ from functools import cached_property
 from itertools import pairwise
 
 from ...design.cards import Again
-from ...design.conditions import Value
+from ...design.conditions import Facts, Value
+from ...design.facts import KeptFacts
 from ...design.ids import StateId
+from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cardlife.repeats import lines_of
@@ -20,6 +22,7 @@ from ..limits import cellar
 from ..limits.floors import floor
 from ..limits.levels import practice
 from ..limits.rooms import room_turns
+from ..live import LiveFacts
 from ..measures import FULL, WEEK, Seen, turns
 from ..plan import POST_FUEL, Plan
 from ..skills.tops import reach
@@ -41,6 +44,8 @@ class Known:
     counts: Mapping[StateId, Value]
     ways: tuple[tuple[Economy, Instant], ...]
     """Each economy on the way, and the instant worked out from it. The last is noted as it is."""
+    told: bool = False
+    """A count came out otherwise than the facts had it, so the story has yet to look at the town as it stands."""
     still: bool = False
     """Nothing was due, or could begin, once it had."""
 
@@ -88,7 +93,7 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
     yield from marks(town)
     yield from ((pause.store, pause.resume_at) for pause in town.economy.pauses)
     yield from ((b.reserve, math.ceil(b.floor * QUANTITY_SCALE) + 1) for b in open_backings(town))
-    yield from ((store, left + floor(town, store)) for (_, store), left in at.wants.items())
+    yield from ((store, left + floor(town, store)) for (_, store), left in (*at.wants.items(), *at.lacks.items()))
     for store, top in at.caps.items():
         hour = an_hour(at, store)
         yield from ((store, line) for line in (1, floor(town, store) + 1, hour, top - hour, top, top + 1))
@@ -99,8 +104,9 @@ def _lines(at: Instant) -> Iterator[tuple[StoreId, int]]:
 
 
 def _moved(at: Instant, was: Economy, economy: Economy) -> Instant:
-    wants = {(card, store): left + _pile(was, card).get(store, 0) - _pile(economy, card).get(store, 0) for (card, store), left in at.wants.items()}
-    return replace(at, town=replace(at.town, economy=economy), wants=wants)
+    wants, lacks = ({(card, store): left + _pile(was, card).get(store, 0) - _pile(economy, card).get(store, 0) for (card, store), left in of.items()}
+                    for of in (at.wants, at.lacks))
+    return replace(at, town=replace(at.town, economy=economy), wants=wants, lacks=lacks)
 
 
 def _pile(economy: Economy, card: CardId) -> Mapping[StoreId, int]:
@@ -135,7 +141,7 @@ def _same_cards(known: Known, was: Economy, now: Economy) -> bool:
         return False
     plan = known.ways[0][1].town.plan
     return all(state is (other := now.cards[card]) or _same_card(plan, card, state, other, was) for card, state in was.cards.items()) and all(
-        _same_want(known, was, now, card, store) for _, at in known.ways for card, store in at.wants) and all(
+        _same_want(known, was, now, card, store) for _, at in known.ways for card, store in {**at.wants, **at.lacks}) and all(
         there == now.cards[card].pile[store] or all((card, store) in at.wants for _, at in known.ways)
         for card, state in was.cards.items() for store, there in state.pile.items())
 
@@ -160,12 +166,13 @@ def _past_count(plan: Plan, ident: CardId, stage: int, economy: Economy) -> bool
 def _same_want(known: Known, was: Economy, now: Economy, card: CardId, store: StoreId) -> bool:
     """What a pile still wants moves as the pile does, so the store is held against each one's own."""
     for before, at in known.ways:
-        if (left := at.wants.get((card, store))) is None:
-            continue
-        whole, least = left + _pile(before, card).get(store, 0), floor(at.town, store)
-        a, b = (whole - _pile(of, card).get(store, 0) for of in (was, now))
-        if a <= 0 or b <= 0 or (amount_in(was, store) >= a + least) != (amount_in(now, store) >= b + least):
-            return False
+        for left in (of.get((card, store)) for of in (at.wants, at.lacks)):
+            if left is None:
+                continue
+            whole, least = left + _pile(before, card).get(store, 0), floor(at.town, store)
+            a, b = (whole - _pile(of, card).get(store, 0) for of in (was, now))
+            if a <= 0 or b <= 0 or (amount_in(was, store) >= a + least) != (amount_in(now, store) >= b + least):
+                return False
     return True
 
 
@@ -182,6 +189,45 @@ def _same_tallies(was: Economy, now: Economy) -> bool:
     if a.keys() != b.keys():
         return False
     return all(n == b[name] or name.startswith(WORKED) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
+
+
+@dataclass(eq=False)
+class Rested:
+    """How the first instant of the last few loops came to rest, for the next loop over the same facts. The next request's town is the same but for a few
+    seconds. `live` is changed by nobody any more: whoever has more to change takes a copy."""
+
+    at: tuple[tuple[LiveFacts, Known], ...] = ()
+
+    def like(self, economy: Economy) -> tuple[LiveFacts, Known] | None:
+        return next((one for one in self.at if one[1].like(economy)), None)
+
+    def keep(self, live: LiveFacts, known: Known) -> tuple[LiveFacts, Known]:
+        """Four, for the towns a view only supposes: with nobody at work, or the pot filled."""
+        self.at = ((live, known), *self.at)[:4]
+        return live, known
+
+
+@dataclass(frozen=True)
+class _Loops:
+    """What two loops must have in common for one to begin from the other's rest."""
+
+    stands: object
+    plan: Plan
+    asks: object
+    unread: frozenset[StateId]
+
+
+def _one_town(a: object, b: object) -> bool:
+    return isinstance(a, _Loops) and isinstance(b, _Loops) and a.stands is b.stands and a.plan is b.plan and a.asks == b.asks and a.unread == b.unread
+
+
+_RESTED = Same[Rested](12, _one_town)
+"""A request asks after some four towns (as it was, as it came, as looked in on, as shown), each with and without what the story watches."""
+
+
+def rested(facts: Facts, plan: Plan, asks: object, unread: frozenset[StateId]) -> Rested:
+    """Facts that don't say when they change are nobody's to keep."""
+    return _RESTED.of(_Loops(facts.stands, plan, asks, unread), Rested) if isinstance(facts, KeptFacts) else Rested()
 
 
 @dataclass

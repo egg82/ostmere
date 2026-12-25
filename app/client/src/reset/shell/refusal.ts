@@ -10,9 +10,14 @@ export function noAnswer(ctx: ScreenContext, line: HTMLElement, button: HTMLElem
   setText(button, ctx.word("try_again"));
 }
 
+/** The written reason, or that the job meets a need nobody has. */
+export const reasonOf = (ctx: ScreenContext, block: Wire["Block"]): string | null =>
+  (block.unfelt ? ctx.word("rule_not", { what: block.unfelt }) : block.reason);
+
 /** Why a tap would be refused, said before it: the written reason or each need, then each thing that is short and by how much. */
 export function blockedLines(ctx: ScreenContext, block: Wire["Block"]): string[] {
-  return [...(block.reason === null ? [] : [block.reason]), ...block.unmet, ...shortLines(ctx, block)];
+  const reason = reasonOf(ctx, block);
+  return [...(reason === null ? [] : [reason]), ...block.unmet, ...shortLines(ctx, block)];
 }
 
 const shortLines = (ctx: ScreenContext, block: Wire["Block"]): string[] =>
@@ -22,7 +27,7 @@ const shortLines = (ctx: ScreenContext, block: Wire["Block"]): string[] =>
 export function reasons(ctx: ScreenContext, got: Pick<Wire["Refused"], "blocked" | "cannot_go">, told: readonly string[] = []): string[] {
   const fresh = (line: string): boolean => !told.includes(line);
   return [
-    ...(got.blocked?.reason ? [got.blocked.reason] : []).filter(fresh),
+    ...[got.blocked ? reasonOf(ctx, got.blocked) : null].flatMap((line) => (line ? [line] : [])).filter(fresh),
     ...(got.blocked?.unmet ?? []).filter(fresh),
     ...(got.blocked ? shortLines(ctx, got.blocked) : []).filter(fresh).map((line) => `${line}.`),
     ...got.cannot_go.map((k) => (k.because === null ? k.name : `${k.name}: ${k.because}`)),

@@ -314,7 +314,7 @@ export interface components {
         };
         /**
          * Block
-         * @description Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.
+         * @description Why something can't be done now. At least one of the three or `unfelt` is given, but on an answer that stands and has nothing to say why.
          */
         Block: {
             /** @description The written reason. */
@@ -340,6 +340,8 @@ export interface components {
              *     be done now.
              */
             waits_for: components["schemas"]["Wait"][];
+            /** @description The name of a need that the card meets and nobody has. `reason` is null then, and the page says this instead. */
+            unfelt: components["schemas"]["Words"] | null;
         };
         /**
          * BookMarks
@@ -1890,7 +1892,11 @@ export interface components {
             answers: components["schemas"]["Answer"][];
             /** @description What follows from answering. Null: nothing is said of it. */
             told: components["schemas"]["Words"] | null;
-            asked_at: components["schemas"]["At"];
+            /**
+             * Asked Days
+             * @description Days since it was asked, 0 on the day itself.
+             */
+            asked_days: number;
             /** New */
             new: boolean;
             /**
@@ -2691,6 +2697,11 @@ export interface components {
              * @description The place in `queued` of the entry that the hands are on. Null: on none.
              */
             queued_on: number | null;
+            /**
+             * Queued Can
+             * @description An entry of the queue can start now, so Next has a turn coming.
+             */
+            queued_can: boolean;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
             /** Party Order */

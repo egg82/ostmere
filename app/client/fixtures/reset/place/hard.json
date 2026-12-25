@@ -78,7 +78,7 @@
      }
     ],
     "told": "Somebody will remember.",
-    "asked_at": 17193600,
+    "asked_days": 1,
     "new": true,
     "again": false,
     "holds": null,
@@ -2938,6 +2938,7 @@
   ],
   "queued": [],
   "queued_on": null,
+  "queued_can": false,
   "orders": [],
   "party_order": [],
   "bill": null,
@@ -5011,8 +5012,20 @@
     "text": "rule {n}"
    },
    {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
+   },
+   {
     "word": "rule_behind",
     "text": "rule {n} first"
+   },
+   {
+    "word": "rule_after",
+    "text": "after {job}"
+   },
+   {
+    "word": "rule_not",
+    "text": "not {what}"
    },
    {
     "word": "rule_now",

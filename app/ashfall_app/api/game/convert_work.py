@@ -28,11 +28,14 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
     if r is None:
         return None
     needs = n.listed(Named.NEED, r.card) if r.card else []
-    if r.line is not None:
+    unfelt = n.maybe(Named.FELT, r.unfelt) if r.unfelt else None
+    if unfelt is not None:
+        reason = None
+    elif r.line is not None:
         reason = n.words[r.line] or None
     else:
         reason = None if needs or r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
-    return work.Block(reason=reason, unmet=needs, halves=_apart(n, r), short=n.amounts(r.short), waits_for=list(r.waits))
+    return work.Block(reason=reason, unmet=needs, halves=_apart(n, r), short=n.amounts(r.short), waits_for=list(r.waits), unfelt=unfelt)
 
 
 def _apart(n: Names, r: Refusal) -> list[work.Need]:

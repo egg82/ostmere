@@ -11,8 +11,8 @@ export type Answer = Wire["Answer"];
 export type Cost = Pick<Answer, "cost" | "work_name" | "work_one" | "cost_work">;
 export const NOTHING: Cost = { cost: [], work_name: null, work_one: null, cost_work: 0 };
 const MOST_IN_LINE = 4;
-const HOUR = 3600, DAY = 24 * HOUR;
-const AGO = new Intl.RelativeTimeFormat("en");
+const HOUR = 3600;
+const AGO = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 
 export type Case = "open" | "greyed" | "hidden";
 
@@ -22,10 +22,9 @@ export function caseOf(a: Answer): Case {
   return a.stands || a.blocked.reason !== null || a.blocked.short.length > 0 ? "greyed" : "hidden";
 }
 
-export function since(at: number, now: number): string {
-  const s = Math.max(0, now - at);
-  if (s >= DAY) return AGO.format(-Math.floor(s / DAY), "day");
-  return s >= HOUR ? AGO.format(-Math.floor(s / HOUR), "hour") : AGO.format(-Math.max(1, Math.floor(s / 60)), "minute");
+/** "yesterday", then "3 days ago". Nothing on the day itself: only the day is kept, so no hour of it is known (SC16). */
+export function since(days: number): string {
+  return days > 0 ? AGO.format(-days, "day") : "";
 }
 
 /** Everybody who asks, by face and name, and since when. `tapped`: a name leads to where they are. A row that is itself to tap has none.
@@ -44,7 +43,7 @@ export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View, tap
   }
   if (!own && (first !== undefined || tapped)) node.append(one);
   const when = el("span", "since");
-  when.append(el("span", "since-when", since(q.asked_at, view.at)));
+  when.append(el("span", "since-when", since(q.asked_days)));
   if (q.new) when.prepend(el("b", "", ctx.word("new_entry")), " ");
   node.append(when);
   return node;

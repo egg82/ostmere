@@ -20,7 +20,7 @@ let p = await page(["questions"]);
 assert.deepEqual(rows(p), ["q3"]);
 one(p, ".all-waiting").click();
 assert.deepEqual(rows(p), ["q1", "q2", "q3"]);
-for (const r of p.root.querySelectorAll(".question-row")) like(r.textContent, /\w asks.*days? ago/);
+for (const r of p.root.querySelectorAll(".question-row")) like(r.textContent, /\w asks.*(yesterday|days ago)/);
 assert.equal(p.root.querySelectorAll(".row-holds").length, 1);
 one(p, '[data-question="q1"]').click();
 
@@ -146,7 +146,7 @@ p = await page(["asked/unmet"], (s) => {
   s.look = (sent) => { opened.push(...sent.question_ids); return look(sent); };
   s.open = () => Promise.resolve(opened.length === 0 ? unmet : changed(shown, (v) => ({ ...v, questions: v.questions.map((q) => ({ ...q, new: false })) })));
 });
-like(one(p, ".question-row").textContent, /^New .*day ago/);
+like(one(p, ".question-row").textContent, /^New .*yesterday/);
 assert.equal(p.root.querySelector(".asker"), null);
 one(p, ".question-row").click();
 assert.equal(one(p, ".question-text .asker").textContent, "", "its place is kept");
@@ -163,9 +163,9 @@ const HIDDEN = "Ask the weathercock";
 const red = shown.view.questions[0]!.answers[0]!;
 const table: [string, Answer["blocked"], ReturnType<typeof caseOf>, string][] = [
   ["Red", null, "open", ""],
-  ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], halves: [], waits_for: [] }, "greyed", "Not while the ladder's at the quay."],
-  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", one: null, units: 1 }], unmet: [], halves: [], waits_for: [] }, "greyed", "Not enough red paint: 1 more needed"],
-  [HIDDEN, { reason: null, short: [], unmet: [], halves: [], waits_for: [] }, "hidden", ""],
+  ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], halves: [], waits_for: [], unfelt: null }, "greyed", "Not while the ladder's at the quay."],
+  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", one: null, units: 1 }], unmet: [], halves: [], waits_for: [], unfelt: null }, "greyed", "Not enough red paint: 1 more needed"],
+  [HIDDEN, { reason: null, short: [], unmet: [], halves: [], waits_for: [], unfelt: null }, "hidden", ""],
 ];
 const answers = table.map(([button, blocked], i) => ({ ...red, answer: `t${i}`, button, blocked }));
 assert.deepEqual(answers.map(caseOf), table.map((t) => t[2]));
@@ -214,7 +214,7 @@ assert.deepEqual(marked(), [stood!.answer]);
 // a change is on its page and never in the list, and how things stand can't be picked again
 assert.deepEqual([changeableOn(shown.view, { person: "p00" }).length, changeableOn(shown.view, { place: "l1" }).length, changeableOn(shown.view, { place: "town" }).length], [1, 1, 0]);
 
-assert.deepEqual([since(0, 59), since(0, 7200), since(0, 3 * 86400)], ["1 minute ago", "2 hours ago", "3 days ago"]);
+assert.deepEqual([since(0), since(1), since(3)], ["", "yesterday", "3 days ago"]);
 assert.deepEqual([itemsHeld(3_599_999), itemsNeeded(3_600_001), itemsNeeded(1)], ["0", "2", "1"]);
 
 // the message over a question's buttons says when it runs past what it shows

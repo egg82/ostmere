@@ -3,8 +3,8 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { UPRIGHT } from "../../../src/ui/layout";
-import type { FakeEl } from "../../fake-dom";
-import { page, payload, type Page } from "../page";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { page, payload, wait, type Page } from "../page";
 
 type Card = Wire["Card"];
 const base = payload<Wire["Shown"]>("first_day").view;
@@ -42,11 +42,24 @@ assert.deepEqual(strip(p), [line.name, "75%", "Main"]);
 p = await up({ days: [{ ...day, job: null, running: "m" }] });
 assert.equal(text(p, ".th-mix .th-name"), "Main");
 
-// the wide head says the same: the job by name, and "rule n" where the mix's name stands; a tapped job is named there too
+// the wide head's button names what the rule runs, the rule small beside it, and the job isn't said twice; a tapped job is named under it
 const wide = async (change: Partial<Wire["View"]>): Promise<string[]> => {
   const q = await up(change, {}, false);
   return [q.root.querySelector(".th-head .hands-job")?.textContent ?? "", text(q, ".th-head .th-mix .th-name")];
 };
-assert.deepEqual(await wide({}), [line.name, "rule 2"]);
+assert.deepEqual(await wide({}), ["", `${line.name} · rule 2`]);
 assert.deepEqual(await wide({ days: [{ ...day, rule_on: null }] }), [line.name, "Main"]);
-assert.deepEqual(await wide({ days: [{ ...day, job: null, running: "m" }] }), ["", "Main"]);
+assert.deepEqual(await wide({ days: [{ ...day, job: null, running: "m" }] }), ["", "Main · rule 2"]);
+assert.equal((await up({}, {}, false)).root.querySelector(".th-head .th-mix .th-by")!.textContent, " · rule 2");
+
+// in the list it stands first, as what is on now; it is no mix to pick, and a tap on it opens the rules. The phone's has it too
+for (const [phone, at] of [[false, ".th-head"], [true, ".th-foot"]] as const) {
+  const q = await up({}, {}, phone);
+  const [first, second] = q.root.querySelectorAll(`${at} .tq-row`) as [FakeEl, FakeEl];
+  assert.deepEqual([first.querySelector(".tq-name")!.textContent, first.querySelector(".tq-note")!.textContent], [`${line.name} · rule 2`, "on now"]);
+  assert.deepEqual([first.querySelector(".tq-pick")!.getAttribute("aria-pressed"), first.querySelector(".tq-side")], [null, null]);
+  assert.equal(second.querySelector(".tq-name")!.textContent, "Main");
+  first.querySelector(".tq-pick")!.dispatchEvent(new FakeEvent("click", { detail: 1 }));
+  await wait(10);
+  assert.ok(q.root.querySelector(".rules-page"), "the rules are open");
+}

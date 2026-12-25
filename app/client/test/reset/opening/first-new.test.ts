@@ -58,7 +58,7 @@ p = await up(at([{ changes: ["new_stage"] }], { opened: null }));
 assert.equal(row(p, "x0").querySelector(".card-title > .part-new")?.textContent, "New stage");
 assert.equal(said(), "");
 
-const busy: Card["blocked"] = { reason: "not now", unmet: [], halves: [], short: [], waits_for: [] };
+const busy: Card["blocked"] = { reason: "not now", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 const line: Partial<Card> = { changes: [], group: null, queue_as: "run", one_tap: null, work: 6 };
 const under: Partial<View> = { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 0, work: 5, lacks: [] }], queued_on: 0 };
 const start = (id: string): FakeEl => row(p, id).querySelector(".card-tap")!;

@@ -38,7 +38,7 @@ assert.deepEqual([role(p, "x0"), role(p, "x1")], [["group", "-1"], [null, "0"]])
 // one that a tap can't take.
 const mixed = { queue_as: "run", one_tap: null, group: "under_way", ready_at: 9e9 } as const;
 const tapped: View["queued"] = [{ kind: "run", card: "x1", name: "card 1", work: 5, done_work: 0, lacks: [] }];
-p = await up(at([mixed, { ...mixed, one_tap: "start" }, { ...mixed, blocked: { reason: null, unmet: ["Stairs 2"], halves: [], short: [], waits_for: [] } }], { queued: tapped, queued_on: 0 }));
+p = await up(at([mixed, { ...mixed, one_tap: "start" }, { ...mixed, blocked: { reason: null, unmet: ["Stairs 2"], halves: [], short: [], waits_for: [], unfelt: null } }], { queued: tapped, queued_on: 0 }));
 assert.deepEqual([0, 1, 2].map((i) => [row(p, `x${i}`).classList.contains("running"), role(p, `x${i}`)[1]]), [[true, "0"], [true, "-1"], [true, "-1"]]);
 assert.equal(press(p, "x0").getAttribute("aria-label"), null, "named as any other card");
 await tap(p, "x0");
@@ -56,7 +56,7 @@ assert.deepEqual([states(), role(p, "x0")[1], row(p, "x0").querySelector(".card-
 row(p, "x0").querySelector(".card-queue")!.click();
 await wait(5);
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", card: "x0", until_stages: at([waiting]).cards[0]!.stage }], tapped: false });
-send(p, at([{ queue_as: "run", one_tap: null, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [] } }], runs));
+send(p, at([{ queue_as: "run", one_tap: null, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null } }], runs));
 assert.deepEqual(states(), ["busy"]);
 send(p, at([{ ...waiting, group: "under_way", ready_at: 9e9 }], runs));
 assert.deepEqual(states(), ["running"]);

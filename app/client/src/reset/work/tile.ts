@@ -57,15 +57,9 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   const hour = card.hour?.price.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p, done)) ?? [];
   if (handsOn(view, card)) return [...rows, ...hour];
   // what the job's pile holds all of is said by the opened card alone
-  const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => {
-    const [pre = "", post = ""] = ctx.word("wait/store", { store: p.name, n: MARK }).split(MARK);
-    const row = el("span", "card-need");
-    row.append(pre, taken(ctx, view, p), post);
-    row.classList.toggle("short", shortBy(p) > 0);
-    return row;
-  });
+  const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => priceOf(ctx, view, p));
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
-  const waits = new Set([...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
+  const waits = new Set([...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.unfelt ? [ctx.word("rule_not", { what: card.blocked.unfelt })] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
   const asked = [...hour, ...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
   const short = (row: HTMLElement): boolean => row.classList.contains("short");
   const shown = asked.length <= MOST_ASKED ? asked : [...asked.filter(short), ...asked.filter((r) => !short(r))].slice(0, MOST_ASKED);
@@ -74,6 +68,15 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   // the need that was met has gone: its mark stands with what else is asked for, and by itself the card's own says it
   if (changes.has("need_met") && shown.length > 0) shown.push(changed(ctx, "need_met"));
   return [...rows, ...shown];
+}
+
+/** A store that is asked for: what there is now and after, or of what is asked while it is short, which is red. */
+export function priceOf(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLElement {
+  const [pre = "", post = ""] = ctx.word("wait/store", { store: p.name, n: MARK }).split(MARK);
+  const row = el("span", "card-need");
+  row.append(pre, taken(ctx, view, p), post);
+  row.classList.toggle("short", shortBy(p) > 0);
+  return row;
 }
 
 /** "roots −6 an hour". */

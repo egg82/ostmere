@@ -30,7 +30,7 @@ class Need(Wire):
 
 
 class Block(Wire):
-    """Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why."""
+    """Why something can't be done now. At least one of the three or `unfelt` is given, but on an answer that stands and has nothing to say why."""
 
     reason: Words | None
     """The written reason."""
@@ -43,6 +43,8 @@ class Block(Wire):
     waits_for: list[Wait]
     """What else a card of the opening waits for. `unmet` says those that have words; where none has, `reason` says only that it can't
     be done now."""
+    unfelt: Words | None
+    """The name of a need that the card meets and nobody has. `reason` is null then, and the page says this instead."""
 
 
 class Answer(Wire):
@@ -74,7 +76,8 @@ class Question(Wire):
     answers: list[Answer]
     told: Words | None
     """What follows from answering. Null: nothing is said of it."""
-    asked_at: At
+    asked_days: int
+    """Days since it was asked, 0 on the day itself."""
     new: bool
     again: bool
     """It was answered once and is asked again."""

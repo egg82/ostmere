@@ -16,6 +16,7 @@ from ...design.effects import Effect
 from ...design.saying.sums import Numbers
 from ...design.scenes.moves import Held
 from ...design.sides import listed, parts
+from ...design.until_change.same import Same
 from ...economy.cards import is_open, state_of
 from ...economy.changes import held
 from ...economy.changes import price as due
@@ -247,7 +248,26 @@ class Desk:
         return next((self.text(line) for line in versions(self.catalogue, where, self.facts) if line.seq == seq), "")
 
 
+@dataclass(frozen=True, eq=False)
+class _Asked:
+    save: Save
+    catalogue: Catalogue
+    seam: Seam
+
+
+def _same_desk(a: object, b: object) -> bool:
+    return isinstance(a, _Asked) and isinstance(b, _Asked) and a.save is b.save and a.catalogue is b.catalogue and a.seam == b.seam
+
+
+_DESK = Same[Desk](1, _same_desk)
+"""A request ends on the save that its view is of, and asks of both whom the player has met."""
+
+
 def desk(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:
+    return _DESK.of(_Asked(save, catalogue, seam), lambda: _laid(save, catalogue, seam))
+
+
+def _laid(save: Save, catalogue: Catalogue, seam: Seam) -> Desk:
     was, work = before(save, catalogue, seam)
     work.numbers = kept(numbers(was, catalogue, seam), work.facts)
     return Desk(save, was, catalogue, work, seam)
