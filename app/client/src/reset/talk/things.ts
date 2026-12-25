@@ -7,6 +7,16 @@ import { inSight, rectOf, seenScreen } from "./room";
 
 type Note = Wire["Note"];
 type Beside = NonNullable<Note["beside"]>["to"];
+export type Used = Exclude<Beside, "question">;
+
+/** What a tap opens, by where on the page it lands. The first that fits is the one. */
+export const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => string])[] = [
+  ['.tab[data-tab="rules"]', "part", () => "rules"],
+  ['[data-part="settings"]', "part", () => "settings"],
+  [".store-row", "store", (n) => n.dataset["store"]!],
+  [".skill-row", "skill", (n) => n.dataset["skill"]!],
+  ["[data-card]", "card", (n) => n.dataset["card"]!],
+];
 
 /** Where each kind of thing is in the page. */
 const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
@@ -47,4 +57,5 @@ const PARTS: Readonly<Record<string, (view: View) => boolean>> = {
   mix: (view) => view.days.length > 0 && partOpen(view, "mix"),
   rules: rulesOpen,
   coming: () => true,   // head.ts draws it beside a time alone, and it waits for one: it is never loose
+  settings: () => true,   // the foot of every tab has it
 };

@@ -28,6 +28,8 @@ import "./css/sound.css";
 import "./css/book.css";
 import "./css/foot.css";
 import "./css/device.css";
+import "../reminders.css";
+import "./css/settings.css";
 import "./css/frame.css";
 import "./css/phone.css";
 import { httpApi } from "../api/api";

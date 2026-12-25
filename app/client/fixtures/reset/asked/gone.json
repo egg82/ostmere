@@ -2386,6 +2386,94 @@
    {
     "word": "devices_list_remove_no",
     "text": "Cancel"
+   },
+   {
+    "word": "settings",
+    "text": "Settings"
+   },
+   {
+    "word": "heading/reminders_heading",
+    "text": "Notifications"
+   },
+   {
+    "word": "reminders_lead",
+    "text": "Ostmere only notifies you about what you pick here, and only at the times you set."
+   },
+   {
+    "word": "reminders_away_kind",
+    "text": "When you've been away"
+   },
+   {
+    "word": "reminders_away_kind_said",
+    "text": "One notification when you've been away that long. None after it until you're back."
+   },
+   {
+    "word": "reminders_away",
+    "text": "After you've been away"
+   },
+   {
+    "word": "reminders_h12",
+    "text": "{n} hours"
+   },
+   {
+    "word": "reminders_h24",
+    "text": "A day"
+   },
+   {
+    "word": "reminders_h72",
+    "text": "{n} days"
+   },
+   {
+    "word": "reminders_h168",
+    "text": "A week"
+   },
+   {
+    "word": "heading/reminders_window",
+    "text": "Notification times"
+   },
+   {
+    "word": "reminders_from",
+    "text": "From"
+   },
+   {
+    "word": "reminders_until",
+    "text": "Until"
+   },
+   {
+    "word": "reminders_window_said",
+    "text": "From {from} until {until}"
+   },
+   {
+    "word": "reminders_any_time",
+    "text": "Any time"
+   },
+   {
+    "word": "reminders_is_on",
+    "text": "On for this device."
+   },
+   {
+    "word": "reminders_is_off",
+    "text": "Notifications are off."
+   },
+   {
+    "word": "reminders_unavailable",
+    "text": "Notifications aren't available here."
+   },
+   {
+    "word": "reminders_install",
+    "text": "Add Ostmere to your Home Screen first, then this works."
+   },
+   {
+    "word": "reminders_denied",
+    "text": "Notifications are blocked for this site. Allow them in your browser's settings to use them here."
+   },
+   {
+    "word": "reminders_none",
+    "text": "This browser can't show notifications."
+   },
+   {
+    "word": "reminders_failed",
+    "text": "That didn't go through. Try again."
    }
   ]
  }

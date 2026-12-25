@@ -1,0 +1,7 @@
+/* The settings sheet (foot/settings/). The row and its hours are today's (../../reminders.css); this is what that leaves to today's page. */
+.settings-sheet [hidden] { display: none; }
+.settings-sheet .reminders-part { margin: 0; padding-top: .9rem; border-top: 1px solid var(--rule); }
+.settings-sheet .part-heading { font-size: var(--t-body); font-weight: 500; line-height: 1.2; color: var(--ink-hi); }
+.settings-sheet .settings-choice { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; cursor: pointer; color: var(--ink-hi); }
+.settings-sheet input { accent-color: var(--ember); }
+.settings-sheet :is(.reminders-choice, .reminders-any):not(:has(input:checked)):not(:hover) { background: var(--track); }   /* a sheet is raised already */

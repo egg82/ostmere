@@ -9,7 +9,7 @@ from typing import Any
 from sqlalchemy import CTE, ColumnElement, Connection, Row, and_, delete, exists, insert, or_, select, update
 from sqlalchemy.exc import IntegrityError
 
-from .tables import accounts, saves, sessions, towns
+from .tables import accounts, reminder_devices, saves, sessions, towns
 
 Json = dict[str, object]
 
@@ -58,6 +58,13 @@ def _account_record(row: Row[Any]) -> AccountRecord:
 def account(conn: Connection, account_id: int) -> AccountRecord | None:
     row = conn.execute(select(*_account_columns()).where(accounts.c.id == account_id)).one_or_none()
     return None if row is None else _account_record(row)
+
+
+def past_reminder_note(conn: Connection, account_id: int) -> bool:
+    """The account has been shown a mention of reminders, or one of its browsers has a notification on (a row always has a kind on)."""
+    on = exists().where(reminder_devices.c.account_id == accounts.c.id)
+    q = select(or_(accounts.c.presentation["reminder_mentioned"].as_boolean(), on)).where(accounts.c.id == account_id)
+    return bool(conn.execute(q).scalar_one_or_none())
 
 
 def session_and_account(conn: Connection, token_hash: bytes,

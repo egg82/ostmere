@@ -175,6 +175,12 @@ def test_what_a_note_stands_beside_is_one_thing_that_is_there(beside: dict[str, 
     assert problem in found(checks.besides, replace(made, screens=screens), "crafting_top")
 
 
+def test_a_note_stands_beside_the_settings() -> None:
+    made = compiled()
+    assert any(s.fields.get("beside") == {"part": "settings"} for s in made.screens)
+    assert not found(checks.besides, made, "reminders_mention")
+
+
 def test_heard_is_of_the_scenes_who() -> None:
     made = compiled()
     beat = next(b for b in made.beats.values() if b.heard)

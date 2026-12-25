@@ -132,6 +132,7 @@
 {"id": "built_walk_edge.1", "in": "built:walk_edge", "seq": 1, "who": "lucy", "when": "always", "text": "You've been round the edge of the camp.", "from": "new"}
 {"id": "screen_still", "in": "screen", "seq": 1, "who": "telling", "when": "seen:K1", "text": "The Still is a season with no wind. Fog is coming, and wood dries slowly in fog.", "from": "new", "silent": true}
 {"id": "screen_crafting", "in": "screen", "seq": 2, "who": "telling", "when": "done:clay_hearth", "text": "Crafting can go up 3 more levels. The next thing it teaches is hafting, which is fixing a head onto a shaft.", "from": "new", "silent": true}
+{"id": "screen_reminders", "in": "screen", "seq": 9, "who": "telling", "when": "always", "text": "If you'd like a nudge to come back, there's a setting for it.", "from": "new"}
 {"id": "screen_ground", "in": "screen", "seq": 3, "who": "telling", "when": "always", "text": "The ground near the camp is picked clean. Wood and roots are a walk away now, so an hour brings in much less than it did.", "from": "new"}
 {"id": "screen_needs", "in": "screen", "seq": 4, "who": "telling", "when": "always", "text": "There's somebody to share the fire with now, so you don't have to watch your own cold, hunger and tiredness any more.", "from": "new"}
 {"id": "card_o_stay.1", "in": "card:o_stay", "seq": 1, "who": "telling", "when": "always", "text": "Martin asks if he can stay. Where does he sleep?", "from": "new"}
