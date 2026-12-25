@@ -28,6 +28,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture` |
 | `pictures.jsonl` | one picture the game draws | `picture`, `name`, `shows`, `size`, `views`, `states`, `ash`, `ash_over`, `seats`, `art` |
 | `spots.jsonl` | one spot in a picture | `id`, `picture`, `at`, `for`, `holds`, `row`, `door`, `box`, `during`, `instead` |
+| `maps.jsonl` | one sheet of the drawn map | `id`, `title`, `when`, `drawn`, `shows`, `marks`, `names`, `ground`, `why` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit` |
 | `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
@@ -38,7 +39,7 @@ none of them met. Before that, a few players who always look in after the same g
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
 
-The six from `pages.jsonl` to `acts-vocabulary.jsonl`, `sums.jsonl` and `sum-names.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
+The seven from `pages.jsonl` to `acts-vocabulary.jsonl`, `sums.jsonl` and `sum-names.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
 
 A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB. They are read in that
 order, so versions that have to be looked at before all the others go at the top of the first.
@@ -438,6 +439,10 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 
 The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stands a field for the game, and `check` holds it to its list.
 
+- `maps.jsonl` has the sheets of the drawn map (SC34), in the order they are looked through. A sheet is there from the time its `when` first holds, and stays. Every place on it is in pixels of a drawing 960 wide and 832 high, from the top left.
+  `title` is the id of its words, `shows` what a player who can't see it is told, first match first, and `drawn` says how it looks, for whoever makes the drawing.
+  `marks` are the places to press: `{"place", "at"}`, and a `when` if one comes later than its page does. A place has no mark before its page opens. `names` are words written on the drawing that can't be pressed: `{"text", "at", "when"}`, where `text` is an id in `ui-words.jsonl`.
+  `ground` is everything drawn, the first at the bottom. Each has an `id`, `what` it is, a `when` and perhaps an `until`, as a scene's things have, and one of `at` (its middle), `line` (the points it runs through) and `box` (the corners it fills). An `at` or a `line` may be a list of `{"when", "at"}` or `{"when", "line"}`, first match first, whose last always holds.
 - `place` on a beat, an offer and a card is the page it belongs to. `backdrop` on a beat is the picture it plays in, and `picture` still says in words what is there. `name` on a picture that no page has is what a player who can't see it is told, and a page's picture goes by the page's name.
 - `seats` on a picture names the spot in it where those of a scene's `who` stand who have no spot of their own there, in the order of `who`, after anybody who is at that spot already. A beat may have a `seats` of its own, for a scene told at another spot of the picture. A list of two rows seats everybody in `who` round a table, awake and sitting, for that scene only, even those with a spot of their own: the first half of `who` along the first row from its first place, the rest along the second row from its far end back, so that the last sits across from the first. Where a row has room they take every other place. In the town there is none: they stand next to the player, as somebody who `follows` does, or next to the first of `who` who has a spot, where the player has none. The dead and whoever is in the beat's `heard` aren't drawn for it.
 - `views` on a picture is how much of it is shown: a list of `{"when", "size"}`, the first that holds, the last `always`. Each is its top left corner, in pixels, and it only ever grows. What stands past the view isn't drawn.
