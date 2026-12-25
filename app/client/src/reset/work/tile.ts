@@ -62,7 +62,7 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
     return row;
   });
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
-  const waits = new Set([...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
+  const waits = new Set([...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
   const asked = [...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
   const short = (row: HTMLElement): boolean => row.classList.contains("short");
   const shown = asked.length <= MOST_ASKED ? asked : [...asked.filter(short), ...asked.filter((r) => !short(r))].slice(0, MOST_ASKED);

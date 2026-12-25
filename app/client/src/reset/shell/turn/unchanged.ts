@@ -22,9 +22,9 @@ function reading(action: Action, view: View): unknown {
     case "delete_mix": return all([mix(view, action.mix), holders(view, action.mix)]);
     case "set_rules": return ruled(view, action.owner)?.rules ?? null;
     case "set_queue": return queue(view, action);
+    case "set_order": return action.which === "parties" ? rules(view, action) : null;
     // the page sends none of these, and a scene takes its turn's count without being asked about
     case "place_person":
-    case "set_order":
     case "split_store":
     case "pay_bill":
     case "scene_shown": return null;
@@ -50,6 +50,12 @@ function card(view: View, id: string): unknown {
   return [c.name, c.paragraphs, c.in_sight, c.upside, c.at_place?.id, c.stage, c.stages, price(c.price), c.price_if_tapped, c.ready_at === null, c.back_at === null,
     ids(c.out), c.least, c.most, party(c.if_empty), c.usual, c.settings, c.one_tap, c.nobody_on, block(c.blocked), c.unmet_need, c.queue_as,
     c.opens_at === null, c.times, c.gives, queued];
+}
+
+/** The rules on screen, and each card that this gives a rule of its own. */
+function rules(view: View, action: Extract<Action, { kind: "set_order" }>): unknown {
+  const cards = action.picks.flatMap((p) => (p.card === null ? [] : [view.cards.find((c) => c.card === p.card)?.one_place || null]));
+  return all([view.party_order.map((r) => [r.who, r.twice, r.me, r.only_card?.id]), ...cards]);
 }
 
 function setting(view: View, id: string, one: string): unknown {
