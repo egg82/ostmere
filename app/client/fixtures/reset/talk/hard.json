@@ -471,7 +471,8 @@
     "gives": [
      "s00"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c01",
@@ -644,7 +645,8 @@
     "gives": [
      "s01"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c02",
@@ -720,7 +722,8 @@
     "gives": [
      "s02"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c03",
@@ -796,7 +799,8 @@
     "gives": [
      "s03"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c04",
@@ -858,7 +862,8 @@
     "gives": [
      "s04"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c05",
@@ -920,7 +925,8 @@
     "gives": [
      "s05"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c06",
@@ -996,7 +1002,8 @@
     "gives": [
      "s06"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c07",
@@ -1072,7 +1079,8 @@
     "gives": [
      "s07"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c08",
@@ -1146,7 +1154,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c09",
@@ -1225,7 +1234,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c10",
@@ -1299,7 +1309,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c11",
@@ -1373,7 +1384,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c12",
@@ -1447,7 +1459,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c13",
@@ -1521,7 +1534,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c14",
@@ -1603,7 +1617,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c15",
@@ -1668,7 +1683,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c16",
@@ -1742,7 +1758,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c17",
@@ -1816,7 +1833,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c18",
@@ -1890,7 +1908,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c19",
@@ -1964,7 +1983,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c20",
@@ -2268,7 +2288,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c21",
@@ -2342,7 +2363,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c22",
@@ -2416,7 +2438,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c23",
@@ -2490,7 +2513,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c24",
@@ -2564,7 +2588,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c25",
@@ -2638,7 +2663,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c26",
@@ -2712,7 +2738,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c27",
@@ -2786,7 +2813,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c28",
@@ -2837,7 +2865,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c29",
@@ -2933,7 +2962,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [

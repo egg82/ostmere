@@ -154,7 +154,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c28",
@@ -337,7 +338,8 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [],
-    "makes": []
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [

@@ -1784,6 +1784,17 @@
             },
             "title": "Makes",
             "type": "array"
+          },
+          "hour": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Hour"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists\nare empty while the line is closed."
           }
         },
         "required": [
@@ -1830,7 +1841,8 @@
           "done_work",
           "work_a_day",
           "gives",
-          "makes"
+          "makes",
+          "hour"
         ],
         "title": "Card",
         "type": "object"
@@ -3108,6 +3120,32 @@
         ],
         "title": "HomePart",
         "type": "string"
+      },
+      "Hour": {
+        "additionalProperties": false,
+        "description": "What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of\none who can work it where the player can't. For a card that works by itself, what it does in an hour.",
+        "properties": {
+          "price": {
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Price",
+            "type": "array"
+          },
+          "makes": {
+            "items": {
+              "$ref": "#/components/schemas/Amount"
+            },
+            "title": "Makes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "price",
+          "makes"
+        ],
+        "title": "Hour",
+        "type": "object"
       },
       "Hurt": {
         "additionalProperties": false,

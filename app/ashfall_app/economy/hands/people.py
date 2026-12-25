@@ -260,6 +260,13 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims, _), people in out.items())
 
 
+def hour_on(town: Town, card: CardId) -> Fraction:
+    """The hand-hours in an hour of the player's with nothing else to do, or of the first who could where the player can't work the card."""
+    folk = _Folk(town)
+    could = (who for who in folk.here if card in {*folk.for_all, *folk.own(who), *(c.id for c in folk.for_crew.get(folk.crew_of.get(who, CrewId("")), ()))} - off_work(town, who))
+    return next((n for who in could if (n := fit(town, who) * folk.quick(who))), WHOLE)
+
+
 def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fraction]:
     """The most hands there is a place for on a crew's card, for those that say so. The rest of their hands go on to the rest of the mix."""
     out: dict[CardId, Fraction] = {}

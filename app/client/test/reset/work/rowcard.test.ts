@@ -19,7 +19,7 @@ async function row(change: Partial<Card>, phone = false): Promise<{ p: Page; nod
   return { p, node: () => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")! };
 }
 
-let c = await row({ upside: "Warmer nights." });
+let c = await row({ upside: "Warmer nights.", gives: [] });   // one that gives to no store: hourrow.test.ts has the other
 const under = c.node().querySelector(".card-upside")!;
 assert.deepEqual([under.textContent, under.hidden], ["Warmer nights.", false]);
 assert.equal(c.node().querySelector(".sheet-upside")!.textContent, "Warmer nights.", "the sheet has the whole of a cut line");

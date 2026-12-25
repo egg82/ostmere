@@ -615,6 +615,11 @@ export interface components {
              *     that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure.
              */
             makes: components["schemas"]["Amount"][];
+            /**
+             * @description What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
+             *     are empty while the line is closed.
+             */
+            hour: components["schemas"]["Hour"] | null;
         };
         /**
          * CardChange
@@ -1084,6 +1089,17 @@ export interface components {
          * @enum {string}
          */
         HomePart: "opener" | "finished" | "waiting" | "lost";
+        /**
+         * Hour
+         * @description What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
+         *     one who can work it where the player can't. For a card that works by itself, what it does in an hour.
+         */
+        Hour: {
+            /** Price */
+            price: components["schemas"]["Price"][];
+            /** Makes */
+            makes: components["schemas"]["Amount"][];
+        };
         /** Hurt */
         Hurt: {
             person: components["schemas"]["Id"];

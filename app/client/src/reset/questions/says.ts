@@ -53,7 +53,7 @@ export function whoAsks(ctx: ScreenContext, q: Wire["Question"], view: View, tap
 /** The work it takes, "2 hours of work". */
 export function workOf(a: Cost): string | null {
   if (a.work_name === null) return null;
-  const n = String(Math.ceil((a.cost_work / HOUR) * 10) / 10);
+  const n = String(Math.ceil(a.cost_work / HOUR));
   return `${n} ${nameFor({ name: a.work_name, one: a.work_one }, n)}`;
 }
 
