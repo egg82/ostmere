@@ -24,34 +24,31 @@ def lines(town: Town, rule: Rule, when: OnStore) -> Lines:
 
 def _of(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple[Line, Line]:
     """A rule that taps comes on at its mark, and one with a mix past it. Nothing is past full, so there a mark is reached as the store is full.
-    Where the room puts `until` on the wrong side, or a mark is past it, the rule lets go a whole thing back from the mark it comes on at:
-    any nearer, and it would turn on and off every second."""
-    way = -1 if when.over else 1
-    at_it = way * isinstance(rule, TapRule)
+    It lets go at `until`, or a whole thing past the mark it comes on at where `until` is nearer than that or on the wrong side:
+    any nearer, and it would turn on and off every second. Never under empty or past full."""
+    at_it = (-1 if when.over else 1) * isinstance(rule, TapRule)
 
-    def line(mark: Mark, off: int) -> Line:
-        there = (mark.share_bp * room // 10_000, -falls * mark.share_bp / 10_000) if isinstance(mark, ShareMark) else min((mark.units, NONE), (room, -falls))
+    def value(mark: Mark) -> Line:
+        return (mark.share_bp * room // 10_000, -falls * mark.share_bp / 10_000) if isinstance(mark, ShareMark) else min((mark.units, NONE), (room, -falls))
+
+    def line(there: Line, off: int) -> Line:
         return min((there[0] + off, there[1]), (room - 1, -falls)) if when.over else (there[0] + off, there[1])
 
-    on, until = line(when.at, at_it), line(when.until, 0)
-    if type(when.at) is not type(when.until) or any(isinstance(mark, AmountMark) and mark.units > room for mark in (when.at, when.until)):
-        if when.over:
-            until = min(until, max((on[0] - QUANTITY_SCALE, on[1]), (0, NONE)))
-            on = max(on, (until[0] + QUANTITY_SCALE, until[1]))
-        else:
-            until = max(until, min((on[0] + QUANTITY_SCALE, on[1]), (room, -falls)))
-            on = min(on, (until[0] - QUANTITY_SCALE, until[1]))
-    return on, until
+    at, until = value(when.at), value(when.until)
+    if when.over:
+        until = max(min(until, (at[0] - QUANTITY_SCALE, at[1])), (0, NONE))
+    else:
+        until = min(max(until, (at[0] + QUANTITY_SCALE, at[1])), (room, -falls))
+    return line(at, at_it), line(until, 0)
 
 
 def _kinks(when: OnStore) -> set[int]:
     """The rooms at which a line of `_of` starts to move another way."""
     marks = (when.at, when.until)
-    near = {mark.units + by for mark in marks if isinstance(mark, AmountMark) for by in (-QUANTITY_SCALE, 0, QUANTITY_SCALE)}
+    amounts = {mark.units + by for mark in marks if isinstance(mark, AmountMark) for by in (-QUANTITY_SCALE, 0, QUANTITY_SCALE)}
     shares = [mark.share_bp for mark in marks if isinstance(mark, ShareMark)]
-    if not near or not shares:
-        return near
-    return near | {x * 10_000 // bp for x in near for bp in shares if bp} | {QUANTITY_SCALE * 10_000 // (10_000 - bp) for bp in shares if bp < 10_000}
+    parts = [*shares, *(10_000 - bp for bp in shares), *([abs(shares[0] - shares[1])] if len(shares) == 2 else [])]
+    return amounts | {x * 10_000 // bp for x in amounts for bp in shares if bp} | {QUANTITY_SCALE * 10_000 // part for part in parts if part}
 
 
 def rules_on_stores(town: Town) -> list[tuple[Rule, OnStore]]:

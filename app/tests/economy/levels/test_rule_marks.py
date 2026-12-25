@@ -4,6 +4,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.effects import Do, On, Per
+from ashfall_app.design.conditions import Fact
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.limits.asked import rule_fits
 from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, ShareMark, TapRule
@@ -79,18 +80,49 @@ def test_a_mark_on_the_wrong_side_lets_go_a_thing_from_where_it_comes_on(when: O
     assert 5 <= turns <= 21 and count < 100
 
 
+@pytest.mark.parametrize("when", [
+    under(ShareMark(5000), ShareMark(5000)),
+    under(amount(20), amount(20)),
+    under(amount(20), AmountMark(units(20) + 1)),
+])
+def test_marks_nearer_than_a_thing_let_go_a_whole_thing_past_where_they_come_on(when: OnStore) -> None:
+    """The mix turns the store back each time, two an hour: with no thing between the marks it would turn every second."""
+    loop = through(ruled(when, 16), 4 * HOUR)
+    count, turns = stops(loop, 4)
+    assert count < 40 and 2 <= turns <= 9
+
+
+@pytest.mark.parametrize(("when", "expect"), [
+    (under(amount(10), amount(11)), [(True, 8), (False, 11), (True, 10), (False, 11)]),
+    (under(amount(10), amount(14)), [(True, 8), (False, 14), (True, 10), (False, 14)]),
+])
+def test_marks_a_thing_apart_or_more_mean_what_they_did(when: OnStore, expect: list[tuple[bool, int]]) -> None:
+    assert turned(ruled(when, 8), 12)[:4] == expect
+
+
+def test_a_line_that_stops_short_of_the_store_is_not_searched_for_past_there() -> None:
+    """Over 45, until three fifths: the cap rises, and the line it lets go at rises with it and stops a thing under 45."""
+    when = OnStore(StoreId("meat"), True, amount(45), ShareMark(6000))
+    made = small(CELLAR, rate("r", On.STORE, "smoked_strips", -4), cards=(DIG, CUT))
+    loop = town(made, mix("dig", dig=10_000), mix("cut", cut=10_000), days={PLAYER: Day(mix("dig").id, (MixRule(when, mix("cut").id),))},
+                facts=OPEN, meat=50, smoked_strips=60)
+    count, turns = stops(loop, 8)
+    assert loop.economy.days[PLAYER].on == (0,) and count < 40 and turns == 0
+
+
 @pytest.mark.parametrize("taps", [False, True])
 def test_a_room_that_shrinks_past_the_mark_lets_a_latched_rule_go(taps: bool) -> None:
     """Under 10 until three quarters is on. The room falls to 12, and three quarters of it is 9: the rule lets go at 11."""
     when = under(amount(10), ShareMark(7500))
     rule = TapRule(when, CardId("cut")) if taps else MixRule(when, mix("cut").id)
-    shrinks = small(rate("room", On.CAP, "wood", 40, Per.STANDING, Do.SET), rate("less", On.CAP, "wood", 12, Per.STANDING, Do.SET, LARGER),
+    shrinks = small(rate("room", On.CAP, "wood", 12, Per.STANDING, Do.SET), rate("more", On.CAP, "wood", 40, Per.STANDING, Do.SET, LARGER),
                     rate("burns", On.STORE, "wood", -2), cards=(DIG, replace(CUT, standing=line("cut", {"wood": 4}).standing)))
     loop = town(shrinks, mix("dig", dig=10_000), mix("cut", cut=10_000), days={PLAYER: Day(mix("dig").id, (rule,))},
                 facts=OPEN, wood=8)
-    through(loop, HOUR // 4)
+    through(larger(loop), HOUR // 4)
     assert loop.economy.days[PLAYER].on == (0,)
-    larger(loop)
+    loop.given = {**loop.given, (Fact.SEEN, "larger"): False}
+    loop.put()
     count, turns = stops(loop, 10)
     assert count < 100 and 1 <= turns <= 21
 
@@ -112,6 +144,8 @@ def test_two_marks_are_compared_only_in_one_unit(at: AmountMark | ShareMark, unt
     (50, 50, {"smoked_strips": 3}, OnStore(StoreId("meat"), True, amount(75), amount(20))),
     (50, 40, {"smoked_strips": 5}, OnStore(StoreId("meat"), True, amount(70), ShareMark(5000))),
     (45, 40, {"smoked_strips": 5, "meat": 1}, OnStore(StoreId("meat"), True, amount(70), amount(20))),
+    (65, 40, {"smoked_strips": 5}, OnStore(StoreId("meat"), True, amount(75), amount(20))),
+    (40, 40, {"smoked_strips": 5, "meat": 1}, OnStore(StoreId("meat"), True, amount(90), ShareMark(5000))),
 ])
 def test_marks_of_both_units_are_followed_as_a_cap_moves(meat: int, strips: int, moves: dict[str, int], when: OnStore) -> None:
     """Meat's cap is 84 less the strips over 36. The rule turns in the very second that it would with a look at each one."""
