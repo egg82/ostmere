@@ -50,10 +50,10 @@ def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town])
     calendar, start = _counted_afresh(save.calendar, _light(catalogue, was.facts), save.economy.time)
     back = {row: _went_in(was, row) for row in rows if row.keeps is Keeps.BUILD}
     standing = {row for row in back if row.stands and _finished(was, row)}
-    back = {row: {} if row in standing else stores for row, stores in back.items()}
+    back = {row: dict[StoreId, int]() if row in standing else stores for row, stores in back.items()}
     left = {str(row.leaves): 1 for row, stores in back.items() if stores and row.leaves}
     kept = {StateId(row.id) for row in rows if row.keeps is Keeps.STATE}
-    states = {s: v for s, v in save.story.states.items() if s in kept} | unchosen(save, catalogue)
+    states = {s: v for s, v in save.story.states.items() if s in kept} | dict(unchosen(save, catalogue))
     economy = _economy(save, catalogue)
     economy = replace(economy, cards={**economy.cards, **{CardId(row.id): CardState(stage=state_of(was.economy, CardId(row.id)).stage) for row in standing}})
     save = replace(save, calendar=calendar, economy=replace(economy, tallies={**economy.tallies, **left}), story=_story(replace(save.story, states=states), start))

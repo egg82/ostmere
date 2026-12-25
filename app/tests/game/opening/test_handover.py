@@ -223,7 +223,8 @@ def walked(play: str) -> None:
     now = pair(play)[1]
     assert set(now.story.answered) == {ASKED} and now.story.answered[ASKED].answer == plays.end(play)["has"][
         next(n for n, h in enumerate(plays.end(play)["has"]) if h.startswith("answer:"))].partition("o_cart_")[2]
-    assert now.story.states[StateId("ridge_by")] == {"go": "you", "she_goes": "lucy"}[now.story.answered[ASKED].answer]
+    answer = now.story.answered[ASKED].answer
+    assert answer and now.story.states[StateId("ridge_by")] == {"go": "you", "she_goes": "lucy"}[answer]
 
 
 def season(play: str) -> None:
