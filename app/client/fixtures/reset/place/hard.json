@@ -15,7 +15,6 @@
    ],
    "tallies": []
   },
-  "landings": [],
   "season": {
    "season_id": "dry",
    "name": "The dry weeks",
@@ -4261,10 +4260,6 @@
    {
     "word": "goal_never",
     "text": "never"
-   },
-   {
-    "word": "goal_limited",
-    "text": "held back by {store} (you have {n})"
    },
    {
     "word": "goal_beyond",

@@ -40,7 +40,7 @@ def own_words() -> list[Word]:
 def view(**over: object) -> r.Shown:
     """An ordinary visit with nothing waiting, and `over` on top."""
     base: dict[str, object] = {
-        "at": NOW, "actions": 312, "town": TOWN.name, "landings": [], "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "talk": [],
+        "at": NOW, "actions": 312, "town": TOWN.name, "home": [], "scene": None, "end": None, "ended": [], "top_line": None, "talk": [],
         "goal": a.Goal(text="Paint the mill door before the rain comes.", links=[link(LinkTo.PLACE, MILL, "the mill door")], tallies=[a.Count(have=1, of=3)]),
         "season": a.Season(season_id="dry", next_id=None, name="The dry weeks", effects=["Paint dries in half the time."], next=None, days_left=None),
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
@@ -194,8 +194,7 @@ def thirty_cards() -> r.Shown:
     cards[28] = card(28, None, at_place=MILL, stages=[], price=[], matters=Matters.COUNT, count="14 doors painted")
     cards[29] = card(29, None, at_place=MILL, stages=[], price=[], matters=Matters.NOTHING, settings=setting)
     return view(cards=cards, places=[place(TOWN), place(MILL)],
-                days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)])],
-                landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1])])
+                days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)])])
 
 
 def one_new_card() -> r.Shown:
@@ -221,9 +220,7 @@ def largest_mix() -> r.Shown:
     return view(
         cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1,
         bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5), idle=0, empty=[]),
-        days=[day(0, rules=rules, rule_on=0, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)],
-        landings=[a.Landing(card="c01", name=card(1).name, lands_at=NOW + 3 * DAY, short_of=STORES[1]),
-                  a.Landing(card="c02", name=card(2).name, lands_at=None, short_of=STORES[5])])
+        days=[day(0, rules=rules, rule_on=0, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)])
 
 
 def small_mix(share: int = 5000) -> r.Shown:
@@ -234,8 +231,7 @@ def small_mix(share: int = 5000) -> r.Shown:
                 parts=[part("c02", 5000), part("c31", 2500, True)])
     return view(
         cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
-        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)]), day(1, active="m2", running=None)],
-        landings=largest_mix().view.landings[:1])
+        days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)]), day(1, active="m2", running=None)])
 
 
 def preview(bar: d.DayBar, wasted: int) -> r.Preview:
@@ -331,7 +327,7 @@ def catching_up(days: int = 20) -> r.CatchingUp:
 def thirty_and_asks() -> dict[str, object]:
     """Everything the home screen can hold at once: thirty cards and three questions."""
     full = thirty_cards().view
-    return {"cards": full.cards, "places": full.places, "days": full.days, "landings": full.landings, "questions": questions().view.questions,
+    return {"cards": full.cards, "places": full.places, "days": full.days, "questions": questions().view.questions,
             "people": people(40)}
 
 

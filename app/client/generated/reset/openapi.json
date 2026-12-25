@@ -6534,13 +6534,6 @@
             ],
             "description": "Null: none holds."
           },
-          "landings": {
-            "items": {
-              "$ref": "#/components/schemas/Landing"
-            },
-            "title": "Landings",
-            "type": "array"
-          },
           "season": {
             "anyOf": [
               {
@@ -6853,7 +6846,6 @@
           "actions",
           "town",
           "goal",
-          "landings",
           "season",
           "home",
           "scene",

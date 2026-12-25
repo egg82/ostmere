@@ -2341,8 +2341,6 @@ export interface components {
             town: components["schemas"]["Words"];
             /** @description Null: none holds. */
             goal: components["schemas"]["Goal"] | null;
-            /** Landings */
-            landings: components["schemas"]["Landing"][];
             /** @description Null until the game shows it. */
             season: components["schemas"]["Season"] | null;
             /**

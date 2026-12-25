@@ -57,10 +57,9 @@ const refused = (p: Page): FakeEl => one(p, ".mt-under > .refused");
 /** The server's preview of the mix as saved lands the goal when `mixes/small` does, so that an edit's preview moves it. */
 const asSaved: Parameters<typeof page>[1] = (server) => {
   const preview = server.preview.bind(server);
-  const { landings } = payload<Wire["Shown"]>("mixes/small").view;
   server.preview = async (request) => {
     const got = await preview(request) as Wire["Preview"];
-    return request.as_saved ? { ...got, landings } : got;
+    return request.as_saved ? { ...got, landings: [{ ...got.landings[0]!, lands_at: got.landings[0]!.lands_at! + 86_400 }] } : got;
   };
 };
 
@@ -151,7 +150,7 @@ assert.deepEqual(await words(["The gate", 7000, false], [null, 5000, true]), [["
 const rope = structuredClone(payload<Wire["Shown"]>("largest_mix"));
 const made = rope.view.cards.find((c) => c.card === "c05")!.gives[0]!;
 const holding = rope.view.stores.find((s) => s.store === made)!;
-const moves = { ...after, landings: [{ ...after.landings[0]!, card: rope.view.landings[0]!.card, lands_at: rope.view.at + 9 * 86_400, short_of: { id: made, name: holding.name } }] };
+const moves = { ...after, landings: [{ ...after.landings[0]!, lands_at: rope.view.at + 9 * 86_400, short_of: { id: made, name: holding.name } }] };
 p = await theirs(["largest_mix"], (server) => {
   server.open = () => Promise.resolve(rope);
   server.preview = (request) => Promise.resolve(request.as_saved ? { ...moves, landings: [{ ...moves.landings[0]!, lands_at: rope.view.at + 2 * 86_400 }] } : moves);
@@ -295,7 +294,7 @@ assert.ok(one(p, ".mix-page"));
 
 // a store nobody has counted says so, with no number, on its row and under the goal it holds back
 const unsure = structuredClone(payload<Wire["Shown"]>("mixes/small"));
-const limit = unsure.view.landings[0]!.short_of!;
+const limit = after.landings[0]!.short_of!;
 unsure.view.stores.find((s) => s.store === limit.id)!.now = null;
 p = await opened(SMALL, (server) => { asSaved(server); server.open = () => Promise.resolve(unsure); });
 nudge(p, 0, "less");

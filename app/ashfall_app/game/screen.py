@@ -7,7 +7,6 @@ from ..design.effects import Target
 from ..design.ids import BillId, ConsumerId, EffectId, PlaceId, StateId
 from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
-from ..economy.steps import Landing
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
@@ -172,8 +171,6 @@ class View:
     goal_links: tuple[Link, ...]
     goal_counts: tuple[tuple[int, int], ...]
     """(have, of) for each count a scene waits on (game/show/head/counted.py)."""
-    landings: tuple[Landing, ...]
-    """For each open goal's card, if the player changes nothing (SC40)."""
     picture: Picture | None
     people: tuple[PersonView, ...]
     places: tuple[PlaceView, ...]

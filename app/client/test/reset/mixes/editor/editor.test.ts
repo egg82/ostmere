@@ -16,7 +16,7 @@ const up = (): Promise<Page> => page(["mixes/small", "mixes/small_after"], (serv
     const like = v.stores.find((s) => s.now)!;
     const extra = ["fall", "rise"].map((id) => ({ ...like, store: id, name: id, fills_at: null, empties_at: null, now: { ...like.now!, rate: 0 } }));
     at = v.at;
-    return { ...v, stores: [...v.stores, ...extra], landings: [] };
+    return { ...v, stores: [...v.stores, ...extra] };
   });
   server.preview = async (request) => {
     trying.push(request.trying);
