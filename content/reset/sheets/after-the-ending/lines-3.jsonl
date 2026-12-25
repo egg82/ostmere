@@ -107,6 +107,7 @@
 {"id": "btn_browns_no", "in": "card:o_browns", "seq": 4, "who": "telling", "when": "always", "from": "new", "text": "Send them on"}
 {"id": "card_browns_no", "in": "card:o_browns", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "They go back to the road."}
 {"id": "card_browns_no_grey", "in": "card:o_browns", "seq": 6, "who": "telling", "when": "always", "from": "path", "text": "Lucy has already put the water on."}
+{"id": "row_o_browns", "in": "row:o_browns", "seq": 1, "who": "telling", "when": "always", "text": "Do the Browns stay?", "from": "new"}
 {"id": "o_browns_yes", "in": "o_browns=yes", "seq": 1, "who": "etheldreda", "when": "always", "from": "new", "text": "Somebody's turned this cuff of yours twice, and they were tired the second time. Yes. Thank you. The boy hasn't eaten."}
 {"id": "o_browns_no", "in": "o_browns=no", "seq": 1, "who": "lucy", "when": "always", "from": "new", "text": "It was getting dark, so I've let them in. You can tell them no yourself, in the morning."}
 {"id": "o_browns_left", "in": "o_browns=left", "seq": 1, "who": "lucy", "when": "always", "from": "new", "text": "Those three at the gate are in, and they've eaten. I gave them the end by the wood box."}
@@ -116,6 +117,7 @@
 {"id": "btn_rippons_no", "in": "card:o_rippons", "seq": 4, "who": "telling", "when": "always", "from": "new", "text": "Send them on"}
 {"id": "card_rippons_no", "in": "card:o_rippons", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "They go back to the road."}
 {"id": "card_rippons_no_grey", "in": "card:o_rippons", "seq": 6, "who": "telling", "when": "always", "from": "path", "text": "Lucy has already put the water on."}
+{"id": "row_o_rippons", "in": "row:o_rippons", "seq": 1, "who": "telling", "when": "always", "text": "Do the Rippons stay?", "from": "new"}
 {"id": "o_rippons_yes", "in": "o_rippons=yes", "seq": 1, "who": "charles", "when": "always", "from": "new", "text": "I'd start with the hall, then. That long wall's three days, and I'd want a lad on the bucket."}
 {"id": "o_rippons_no", "in": "o_rippons=no", "seq": 1, "who": "lucy", "when": "always", "from": "new", "text": "They've got a girl with them, and she's asleep on the bench. You can wake her if you want to."}
 {"id": "o_rippons_left", "in": "o_rippons=left", "seq": 1, "who": "lucy", "when": "always", "from": "new", "text": "I let those three in. He's been all the way round the hall with his thumb out. She wants to know who cut my hair."}
@@ -124,6 +126,7 @@
 {"id": "card_shelves_use", "in": "card:o_shelves", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "Whatever lenses there are go into the hall's east wall. Any ward-stones go down across the wet end of the yard, and any silver goes to the forge to be made into a spoon. It takes {h} hours of work. You can change your mind until it's done.", "fills": {"h": {"from": "work_hh of shelf_use", "example": "twenty-four"}}}
 {"id": "btn_shelves_keep", "in": "card:o_shelves", "seq": 4, "who": "telling", "when": "always", "from": "new", "text": "Keep them"}
 {"id": "card_shelves_keep", "in": "card:o_shelves", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Everything stays on the shelf, and gets a page to itself in the register. You can change your mind on any day."}
+{"id": "row_o_shelves", "in": "row:o_shelves", "seq": 1, "who": "telling", "when": "always", "text": "What's done with the things left over?", "from": "new"}
 {"id": "o_shelves_use", "in": "o_shelves=use", "seq": 1, "who": "watson", "when": "register_by=watson", "from": "new", "text": "Then I'll put \"in use\". I'll want a signature for each."}
 {"id": "o_shelves_use.v2", "in": "o_shelves=use", "seq": 1, "who": "kate", "when": "always", "from": "new", "text": "Good. I'll cross them off as they go."}
 {"id": "o_shelves_keep", "in": "o_shelves=keep", "seq": 1, "who": "watson", "when": "register_by=watson", "from": "path", "text": "It would be usual to say in case of what."}
@@ -140,6 +143,7 @@
 {"id": "card_spare_lead_roof_grey", "in": "card:o_spare_lead", "seq": 4, "who": "telling", "when": "always", "from": "new", "text": "You haven't founded any place out there to put it on."}
 {"id": "btn_spare_lead_hall", "in": "card:o_spare_lead", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Put it in the hall roof"}
 {"id": "card_spare_lead_hall", "in": "card:o_spare_lead", "seq": 6, "who": "telling", "when": "always", "from": "new", "text": "The lead goes in where the two slopes of the hall roof meet, and the rain stops coming in there. That's {n} more dry beds. It takes {l} lead and {h} hours of work. You can change your mind until it's laid.", "fills": {"l": "input:lead_hall.lead", "h": {"from": "work_hh of lead_hall", "example": "twenty-four"}, "n": {"from": "r_lead_hall", "example": "four"}}}
+{"id": "row_o_spare_lead", "in": "row:o_spare_lead", "seq": 1, "who": "telling", "when": "always", "text": "Which roof gets the spare lead?", "from": "new"}
 {"id": "o_spare_lead_roof", "in": "o_spare_lead=roof", "seq": 1, "who": "nest", "when": "lead_by=nest", "from": "new", "text": "Tell them to start at the bottom edge and lap it a hand's width. The granary at home was laid from the top. It let in all along."}
 {"id": "o_spare_lead_roof.v2", "in": "o_spare_lead=roof", "seq": 1, "who": "richard", "when": "lead_by=richard", "from": "new", "text": "Who's going out there with it, and have they got gloves?"}
 {"id": "o_spare_lead_roof.v3", "in": "o_spare_lead=roof", "seq": 1, "who": "lucy", "when": "always", "from": "new", "text": "I'll see that it goes on a cart. It'll want two people to lift it."}

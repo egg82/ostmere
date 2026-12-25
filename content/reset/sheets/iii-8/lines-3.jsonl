@@ -122,6 +122,7 @@
 {"id": "card_camp_far.2", "in": "card:card_camp_far", "seq": 2, "who": "telling", "when": "stockade_at=near & camp_at=near", "text": "The stockade would stay behind, so lamps would have to guard the new camp.", "from": "new"}
 {"id": "card_camp_far.2.v2", "in": "card:card_camp_far", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "card_camp_told", "in": "card:o_camp", "seq": 1, "who": "telling", "when": "always", "text": "Where should the mining camp stand? There's iron in the rock where the Warm folk live, and it's better than what comes up in the lift. You can change your mind until the first stage is built. After that you have to wait for its first load of ore, and then you pay for the whole camp again.", "from": "new"}
+{"id": "row_o_camp", "in": "row:o_camp", "seq": 1, "who": "telling", "when": "always", "text": "Where does the mining camp stand?", "from": "new"}
 {"id": "o_camp.near", "in": "o_camp=near", "seq": 1, "who": "martin", "when": "always", "text": "About {n} an hour. The carts can start as soon as it's built.", "from": "new", "fills": {"n": {"from": "r_camp_near", "example": "twelve"}}}
 {"id": "o_camp.far", "in": "o_camp=far", "seq": 1, "who": "martin", "when": "always", "text": "About {n} an hour, and {p} people on watch who still eat a full portion each. It's worth the portions.", "from": "new", "fills": {"n": {"from": "r_camp_far", "example": "twenty-four"}, "p": {"from": "the people r_camp_far_watch pays for", "example": "three"}}}
 {"id": "o_camp.left", "in": "o_camp=left", "seq": 1, "who": "telling", "when": "always", "text": "The crew went to look for a place for the camp, with Owen in front. By the elder's gallery he stopped, and stood still.", "from": "new"}
@@ -137,6 +138,7 @@
 {"id": "card_watch_stockade.v2", "in": "card:card_watch_stockade", "seq": 1, "who": "telling", "when": "always", "text": "It takes {t} timber and {i} iron, and then a day's work on the footings every Drift. Once it's up, it turns away one raid a season and burns no fat. Until then the lamps have to stay lit.", "from": "new", "fills": {"t": {"from": "both stages of stockade, timber", "example": "nine hundred"}, "i": {"from": "both stages of stockade, iron", "example": "twenty-four"}}}
 {"id": "card_watch_stockade_grey", "in": "card:card_watch_stockade_grey", "seq": 1, "who": "telling", "when": "always", "text": "A stockade needs iron, and the forge is down.", "from": "new"}
 {"id": "card_watch_told", "in": "card:o_watch", "seq": 1, "who": "telling", "when": "always", "text": "How should the camp be guarded at night? You can change it at any dusk. A stockade stays up once it's built.", "from": "new"}
+{"id": "row_o_watch", "in": "row:o_watch", "seq": 1, "who": "telling", "when": "always", "text": "How is the camp guarded at night?", "from": "new"}
 {"id": "o_watch.light", "in": "o_watch=light", "seq": 1, "who": "giles", "when": "always", "text": "I'll light them at dusk and put them out in the morning, and I'll bring in whatever's come up to look.", "from": "new"}
 {"id": "o_watch.stockade", "in": "o_watch=stockade", "seq": 1, "who": "giles", "when": "always", "text": "I'll mark out where the posts go tomorrow. Until it's shut, I'll keep the lamps lit.", "from": "new"}
 {"id": "o_watch.left.v2", "in": "o_watch=left", "seq": 1, "who": "giles", "when": "always", "text": "At dusk the camp had no watch set. At full dark I lit the lamps. They were burning when I came off at first light.", "from": "path"}
@@ -159,6 +161,7 @@
 {"id": "card_split_camp.3", "in": "card:card_split_camp", "seq": 3, "who": "telling", "when": "pair_at=town & still_at=town", "text": "Isabella's still would stay in the yard, and nobody would be working it.", "from": "new"}
 {"id": "card_split_camp.3.v2", "in": "card:card_split_camp", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "card_split_told", "in": "card:o_split", "seq": 1, "who": "telling", "when": "always", "text": "What should be done about Isabella and Hugh? They won't raid, so they can't go home. Wherever you send them, you can change your mind once.", "from": "new"}
+{"id": "row_o_split", "in": "row:o_split", "seq": 1, "who": "telling", "when": "always", "text": "Where do Isabella and Hugh go?", "from": "new"}
 {"id": "o_split.in", "in": "o_split=in", "seq": 1, "who": "isabella", "when": "always", "text": "Thank you. We'll sleep by the door. In the morning I'll want a wide pan, and to know who to ask for charcoal.", "from": "new"}
 {"id": "o_split.in.2", "in": "o_split=in", "seq": 2, "who": "telling", "when": "always", "text": "Ulric lifts the bar for them himself. He doesn't say anything while he's doing it.", "from": "new"}
 {"id": "o_split.camp", "in": "o_split=camp", "seq": 1, "who": "isabella", "when": "always", "text": "Then it's ours, and we'll look after it. Pick up the blanket, Hugh.", "from": "new"}
@@ -177,6 +180,7 @@
 {"id": "card_haul_told", "in": "card:o_haul", "seq": 1, "who": "nest", "when": "nest_is=town", "text": "There's only so much a back can carry, and whoever goes on the deep walks will want to know what to leave behind. Which should they pick up first?", "from": "new"}
 {"id": "card_haul_told.v2", "in": "card:o_haul", "seq": 1, "who": "telling", "when": "always", "text": "There's only so much that anybody can carry home from a deep walk. What should they pick up first?", "from": "new"}
 {"id": "card_haul_holds", "in": "card:o_haul", "seq": 2, "who": "telling", "when": "always", "text": "You can only pick once, and it holds for every deep walk from then on. It can wait as long as you like, and until you pick, they bring home whatever they come to.", "from": "new"}
+{"id": "row_o_haul", "in": "row:o_haul", "seq": 1, "who": "telling", "when": "always", "text": "What do the deep walks pick up first?", "from": "new"}
 {"id": "o_haul.archivist", "in": "o_haul=archivist", "seq": 1, "who": "prudence", "when": "always", "text": "Tell them to keep it dry, please. I can read a torn sheet. I can't read a wet one.", "from": "new"}
 {"id": "o_haul.salvager", "in": "o_haul=salvager", "seq": 1, "who": "richard", "when": "always", "text": "How many lenses can one person carry without breaking any?", "from": "new"}
 {"id": "o_haul.melter", "in": "o_haul=melter", "seq": 1, "who": "martin", "when": "always", "text": "The iron goes in the left-hand bin, and the silver in the box with the lid.", "from": "new"}
@@ -205,6 +209,7 @@
 {"id": "o_margin.thompson", "in": "o_margin=thompson", "seq": 1, "who": "thompson", "when": "always", "text": "The windows in clerks' rooms were nailed shut.", "from": "path"}
 {"id": "o_margin.thompson.2", "in": "o_margin=thompson", "seq": 2, "who": "telling", "when": "always", "text": "He goes back to his bowl. Nobody laughs. Kate watches him for a while.", "from": "new"}
 {"id": "card_margin_told", "in": "card:o_margin", "seq": 1, "who": "telling", "when": "always", "text": "How should the clerks' quarrel end? Prudence is sure there's one more sheet somewhere.", "from": "new"}
+{"id": "row_o_margin", "in": "row:o_margin", "seq": 1, "who": "telling", "when": "always", "text": "How does the clerks' quarrel end?", "from": "new"}
 {"id": "o_margin.left", "in": "o_margin=left", "seq": 1, "who": "edith", "when": "always", "text": "This is how it ends. He brought his goat to work, and the goat ate the window. Now it's always open, and the two of them have never been happier.", "from": "new"}
 {"id": "btn_mine_2_me", "in": "card:btn_mine_2_me", "seq": 1, "who": "telling", "when": "always", "text": "Me.", "from": "new"}
 {"id": "card_mine_2_me.v2", "in": "card:card_mine_2_me", "seq": 1, "who": "telling", "when": "pair_at=camp", "text": "The camp isn't the town's any more, so there's nowhere to teach it.", "from": "new"}
@@ -221,6 +226,7 @@
 {"id": "card_mine_2_hugh_grey", "in": "card:card_mine_2_hugh_grey", "seq": 1, "who": "telling", "when": "always", "text": "Hugh can only be taught if he lives in the town.", "from": "new"}
 {"id": "o_mine_2.hugh", "in": "o_mine_2=hugh", "seq": 1, "who": "hugh", "when": "always", "text": "The pale stone splits flat if you turn it to face the spring. We all know that. They all know that.", "from": "new"}
 {"id": "card_mine_2_told", "in": "card:o_mine_2", "seq": 1, "who": "telling", "when": "always", "text": "Who should learn more about mining? There's time to teach one person, and you can only pick once.", "from": "new"}
+{"id": "row_o_mine_2", "in": "row:o_mine_2", "seq": 1, "who": "telling", "when": "always", "text": "Who learns more about mining?", "from": "new"}
 {"id": "o_mine_2.left.v2", "in": "o_mine_2=left", "seq": 1, "who": "telling", "when": "pair_at=camp", "text": "", "from": "new", "silent": true}
 {"id": "o_mine_2.left", "in": "o_mine_2=left", "seq": 1, "who": "ralph", "when": "always", "text": "I've been up to look at the next cut. Come and work at it with me when you can.", "from": "new"}
 {"id": "card_lesson_mine_2", "in": "card:lesson_mine_2", "seq": 1, "who": "telling", "when": "o_mine_2=me", "text": "Learn more about mining", "from": "new"}
@@ -239,6 +245,7 @@
 {"id": "o_tune.later", "in": "o_tune=later", "seq": 1, "who": "isabella", "when": "pair_at=camp", "text": "Come up to the camp, then, Joan. It's a long song, and I have a pan to watch.", "from": "new"}
 {"id": "o_tune.later.v2", "in": "o_tune=later", "seq": 1, "who": "isabella", "when": "always", "text": "Come and sit by the salt tomorrow, Joan. It's a long song.", "from": "new"}
 {"id": "card_tune_told", "in": "card:o_tune", "seq": 1, "who": "telling", "when": "always", "text": "Should Isabella sing it to everybody now, or teach it to Joan another night?", "from": "new"}
+{"id": "row_o_tune", "in": "row:o_tune", "seq": 1, "who": "telling", "when": "always", "text": "When does Isabella sing the tune?", "from": "new"}
 {"id": "o_tune.left", "in": "o_tune=left", "seq": 1, "who": "joan", "when": "pair_at=camp", "text": "It got late, and she had the walk back. I'm going up to the camp to learn it.", "from": "new"}
 {"id": "o_tune.left.v2", "in": "o_tune=left", "seq": 1, "who": "joan", "when": "always", "text": "It got late, and everybody went to bed. I'm going to learn it from her while the salt boils.", "from": "new"}
 {"id": "camp.1", "in": "camp@8", "seq": 1, "who": "telling", "when": "camp_at=far", "text": "The mining camp's finished, out at the far vein. The first load of ore is in the cart.", "from": "new"}

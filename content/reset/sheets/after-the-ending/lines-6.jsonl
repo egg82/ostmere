@@ -4,6 +4,7 @@
 {"id": "card_roll_lucy_sit", "in": "card:o_roll_lucy", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You hold what she hands you, and listen. It's for today only. One thing she tells you goes in the Book."}
 {"id": "btn_roll_lucy_not", "in": "card:o_roll_lucy", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_lucy_not", "in": "card:o_roll_lucy", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Lucy gets on with the wheel. She won't take it to Joan."}
+{"id": "row_o_roll_lucy", "in": "row:o_roll_lucy", "seq": 1, "who": "telling", "when": "always", "text": "Do you sit with Lucy?", "from": "new"}
 {"id": "o_roll_lucy_sit", "in": "o_roll_lucy=sit", "seq": 1, "who": "lucy", "when": "always", "from": "path", "text": "There was a man who used to load the cart with me. He'd have loaded this one the other way round. He was wrong every time, and I'd give him the rope and let him."}
 {"id": "o_roll_lucy_not", "in": "o_roll_lucy=not", "seq": 1, "who": "lucy", "when": "always", "from": "new", "text": "I'll get this back on, then. The cart's wanted in the morning."}
 {"id": "o_roll_lucy_left", "in": "o_roll_lucy=left", "seq": 1, "who": "lucy", "when": "always", "from": "path", "text": "Somebody has to push this cart, so I can see if the wheel's mended."}
@@ -16,6 +17,7 @@
 {"id": "btn_roll_anne_not", "in": "card:o_roll_anne", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_anne_not", "in": "card:o_roll_anne", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with her instead, and put it in a song."}
 {"id": "card_roll_anne_not.nojoan", "in": "card:o_roll_anne", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Kate will go out and stand with her instead."}
+{"id": "row_o_roll_anne", "in": "row:o_roll_anne", "seq": 1, "who": "telling", "when": "always", "text": "Do you sit with Anne?", "from": "new"}
 {"id": "o_roll_anne_sit", "in": "o_roll_anne=sit", "seq": 1, "who": "anne", "when": "always", "from": "path", "text": "Robert hummed when the road he was cutting came out straight. He didn't know he was doing it, and I never told him, because he'd have stopped."}
 {"id": "o_roll_anne_not", "in": "o_roll_anne=not", "seq": 1, "who": "joan", "when": "joan_is=town", "from": "new", "text": "Anne told me about Robert and his roads. I've put it in the walking song, in the part where you're going downhill."}
 {"id": "o_roll_anne_not.nojoan", "in": "o_roll_anne=not", "seq": 1, "who": "telling", "when": "always", "from": "new", "text": "Kate goes out to the gate in two shawls. They're both still there when the lamp's the only light left."}
@@ -30,6 +32,7 @@
 {"id": "btn_roll_nest_not", "in": "card:o_roll_nest", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_nest_not", "in": "card:o_roll_nest", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with her instead, and put it in a song."}
 {"id": "card_roll_nest_not.nojoan", "in": "card:o_roll_nest", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "She'll help Lucy carry the wood in, and tell her instead."}
+{"id": "row_o_roll_nest", "in": "row:o_roll_nest", "seq": 1, "who": "telling", "when": "always", "text": "Do you sit with Nest?", "from": "new"}
 {"id": "o_roll_nest_sit", "in": "o_roll_nest=sit", "seq": 1, "who": "nest", "when": "mary_is=town", "from": "path", "text": "My husband Leonard cut his thatch ends on the slant, so you could tell his roofs from the road. I can still see him doing it. Mary gave her husband's name to the Hearth, and she can't see his face any more. I sat next to her at supper, and I didn't tell her that I can still see Leonard's."}
 {"id": "o_roll_nest_sit.nomary", "in": "o_roll_nest=sit", "seq": 1, "who": "nest", "when": "always", "from": "new", "text": "My husband Leonard cut his thatch ends on the slant, so you could tell his roofs from the road. I can still see him doing it. I sat with some of the others at supper, the ones who gave Kate a name, and I didn't tell them that."}
 {"id": "o_roll_nest_not", "in": "o_roll_nest=not", "seq": 1, "who": "joan", "when": "joan_is=town", "from": "new", "text": "Leonard's in the ford song now, just after the ferryman. Nest's been putting me right about thatch."}
@@ -45,6 +48,7 @@
 {"id": "btn_roll_davy_not", "in": "card:o_roll_davy", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_davy_not", "in": "card:o_roll_davy", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with him instead, and put it in a song."}
 {"id": "card_roll_davy_not.nojoan", "in": "card:o_roll_davy", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Catherine has a line of blankets to fold, and he can tell her while he holds the other end."}
+{"id": "row_o_roll_davy", "in": "row:o_roll_davy", "seq": 1, "who": "telling", "when": "always", "text": "Do you sit with Davy?", "from": "new"}
 {"id": "o_roll_davy_sit", "in": "o_roll_davy=sit", "seq": 1, "who": "davy", "when": "always", "from": "new", "text": "I can tell you what we had for supper the night before I left! We had broth with the end of the ham in it, and cabbage, and somebody had burnt the cabbage. We had pears after. The other two both said it was their turn in the good chair. They did that every night! So I put the bread on it."}
 {"id": "o_roll_davy_sit.2", "in": "o_roll_davy=sit", "seq": 2, "who": "telling", "when": "always", "from": "path", "text": "\"And then?\" he says to himself, and stops."}
 {"id": "o_roll_davy_not", "in": "o_roll_davy=not", "seq": 1, "who": "joan", "when": "joan_is=town", "from": "new", "text": "Davy's been telling me about a supper. I've got all of it in the song but the cabbage."}
@@ -60,6 +64,7 @@
 {"id": "btn_roll_marian_not", "in": "card:o_roll_marian", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_marian_not", "in": "card:o_roll_marian", "seq": 5, "who": "telling", "when": "joan_is=town", "from": "new", "text": "Joan will sit with her instead, and put it in a song."}
 {"id": "card_roll_marian_not.nojoan", "in": "card:o_roll_marian", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "Lucy's in the woodshed. Marian can tell her."}
+{"id": "row_o_roll_marian", "in": "row:o_roll_marian", "seq": 1, "who": "telling", "when": "always", "text": "Do you sit with Marian?", "from": "new"}
 {"id": "o_roll_marian_sit", "in": "o_roll_marian=sit", "seq": 1, "who": "marian", "when": "always", "from": "path", "text": "I'll give you a thing Nicholas used to say, and I don't want anything for it."}
 {"id": "o_roll_marian_sit.2", "in": "o_roll_marian=sit", "seq": 2, "who": "marian", "when": "always", "from": "new", "text": "MOTHER, IS THIS ONION ANYBODY'S?"}
 {"id": "o_roll_marian_sit.3", "in": "o_roll_marian=sit", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "Across the yard somebody opens a door, looks out, and shuts it."}
@@ -76,6 +81,7 @@
 {"id": "card_roll_joan_sit", "in": "card:o_roll_joan", "seq": 3, "who": "telling", "when": "always", "from": "new", "text": "You sit down on the other side of the pot. It's for today only."}
 {"id": "btn_roll_joan_not", "in": "card:o_roll_joan", "seq": 4, "who": "telling", "when": "always", "from": "path", "text": "Not tonight"}
 {"id": "card_roll_joan_not", "in": "card:o_roll_joan", "seq": 5, "who": "telling", "when": "always", "from": "new", "text": "There's nobody to send Joan to. She'll sit on by the pot for a while."}
+{"id": "row_o_roll_joan", "in": "row:o_roll_joan", "seq": 1, "who": "telling", "when": "always", "text": "Do you sit with Joan?", "from": "new"}
 {"id": "o_roll_joan_sit", "in": "o_roll_joan=sit", "seq": 1, "who": "joan", "when": "always", "from": "path", "text": "There's a line in that song that nobody sings. It was my sister's. She came in early on it, the whole of her life, and nobody could sing her out of it. That's why I leave it empty."}
 {"id": "o_roll_joan_not", "in": "o_roll_joan=not", "seq": 1, "who": "telling", "when": "walter_is=town & strings_now!=last", "from": "new", "text": "Walter gets the fiddle out and plays Joan the song. He leaves the gap in it, and he keeps going round until she gets up to wash the pot."}
 {"id": "o_roll_joan_not.case", "in": "o_roll_joan=not", "seq": 1, "who": "telling", "when": "walter_is=town", "from": "new", "text": "Walter doesn't open the fiddle case. He taps the song out on the lid for her, with the gap left in it, until she gets up to wash the pot."}

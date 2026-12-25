@@ -23,6 +23,7 @@
 {"id": "heard_told.3", "in": "heard_told", "seq": 3, "who": "francisca", "when": "always", "text": "Constance counts her sacks out loud when she's asleep. I'm going to tell you what she said, unless you'd rather I didn't.", "from": "path"}
 {"id": "heard_told.4", "in": "heard_told", "seq": 4, "who": "telling", "when": "always", "text": "She stops there, and waits.", "from": "new"}
 {"id": "card_let_told", "in": "card:o_let", "seq": 1, "who": "telling", "when": "always", "text": "Francisca will do whatever you say. If you hear it, you'll have to decide what to do about it.", "from": "new"}
+{"id": "row_o_let", "in": "row:o_let", "seq": 1, "who": "telling", "when": "always", "text": "Do you let Francisca tell you?", "from": "new"}
 {"id": "btn_let_hear", "in": "card:btn_let_hear", "seq": 1, "who": "telling", "when": "always", "text": "Let her tell you", "from": "new"}
 {"id": "card_let_hear", "in": "card:card_let_hear", "seq": 1, "who": "telling", "when": "always", "text": "You'll know what Constance says about her sacks when she's asleep. It costs nothing today. You won't be able to say afterwards that you didn't know.", "from": "new"}
 {"id": "btn_let_no", "in": "card:btn_let_no", "seq": 1, "who": "telling", "when": "always", "text": "Ask her not to", "from": "new"}
@@ -34,6 +35,7 @@
 {"id": "o_let_no.2", "in": "o_let=no", "seq": 2, "who": "telling", "when": "always", "text": "She waits a little longer, in case you want to say anything else. Then she goes.", "from": "new"}
 {"id": "o_let_left.1", "in": "o_let=left", "seq": 1, "who": "francisca", "when": "always", "text": "I did come to tell you what Constance says in her sleep. You were busy. I won't say it to anyone else.", "from": "path"}
 {"id": "card_heard_told", "in": "card:o_heard", "seq": 1, "who": "telling", "when": "always", "text": "Constance counted forty sacks in the cellar, and she's told everybody there are thirty-four. Whatever you say to her or to Martin can't be taken back.", "from": "new"}
+{"id": "row_o_heard", "in": "row:o_heard", "seq": 1, "who": "telling", "when": "always", "text": "What do you do about Constance's count?", "from": "new"}
 {"id": "btn_heard_her", "in": "card:btn_heard_her", "seq": 1, "who": "telling", "when": "always", "text": "Tell Constance what she said", "from": "new"}
 {"id": "card_heard_her", "in": "card:card_heard_her", "seq": 1, "who": "telling", "when": "always", "text": "She hears it from you, and you don't tell the others. She'll decide what happens to the other six sacks. If she gives them up for the pot, there'll be no spare food left in the cellar later on.", "from": "new"}
 {"id": "btn_heard_martin", "in": "card:btn_heard_martin", "seq": 1, "who": "telling", "when": "always", "text": "Tell Martin", "from": "new"}
@@ -106,6 +108,7 @@
 {"id": "toby.7.v2", "in": "toby", "seq": 7, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "toby.8", "in": "toby", "seq": 8, "who": "catherine", "when": "always", "text": "Has he got his coat on? Did anybody see if he had his coat?", "from": "new"}
 {"id": "card_toby_told", "in": "card:o_toby", "seq": 1, "who": "telling", "when": "always", "text": "Toby will be brought home tonight, whatever you answer. He went out before dark, and he's somewhere past the near bank. What you're choosing is who brings him in, and what that takes.", "from": "new"}
+{"id": "row_o_toby", "in": "row:o_toby", "seq": 1, "who": "telling", "when": "always", "text": "Who brings Toby in?", "from": "new"}
 {"id": "btn_toby_sing", "in": "card:btn_toby_sing", "seq": 1, "who": "telling", "when": "always", "text": "Sing him in", "from": "new"}
 {"id": "card_toby_sing", "in": "card:card_toby_sing", "seq": 1, "who": "telling", "when": "always", "text": "Everybody who can stand comes down to the bank and sings, and Toby walks towards it. Nobody has to go out into the fog. The sick come as well, and {n} of them who were nearly better will be in bed for {d} more days.", "from": "new", "fills": {"n": {"from": "r_toby_sing", "example": "two"}, "d": {"from": "r_toby_sing", "example": "two"}}}
 {"id": "btn_toby_rope", "in": "card:btn_toby_rope", "seq": 1, "who": "telling", "when": "always", "text": "Go in yourself, on Edward's rope", "from": "new"}
