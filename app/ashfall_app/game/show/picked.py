@@ -8,6 +8,7 @@ from ...economy.cardlife import parties
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
 from ...economy.limits.floors import spare
+from ...economy.limits.rooms import has_room
 from ...economy.stages import takes_hands
 from ...economy.state import Trip
 from ...economy.stores import Town
@@ -86,7 +87,7 @@ def lacks(town: Town, card: Card) -> Refusal | None:
         return None
     if card.standing:
         held = line_held(town, card)
-        return Refusal(Why.BUSY, card=held) if held else None
+        return Refusal(Why.BUSY, card=held) if held else None if has_room(town, card) else Refusal(Why.GREYED, card=card.id)
     if not others:
         busy = busy_with(town) if takes_hands(card, town.facts) and not cuts_in(town, card) else None
         return Refusal(Why.BUSY, card=busy) if busy else None
