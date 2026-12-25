@@ -251,6 +251,8 @@ class Day(Wire):
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     rule_on: int | None
     """The position in `rules`, from 0, of the one that sets what runs now. Null: none does."""
+    holding: list[int]
+    """The positions in `rules`, from 0, of those that hold now, whatever they run."""
     full: list[Waste]
     doing: Words | None
     """Not null while the pot is dry and they are getting food: said in place of what they usually do."""
