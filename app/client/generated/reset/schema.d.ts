@@ -324,6 +324,11 @@ export interface components {
              *     A page is read by naming it in LookRequest.page_ids.
              */
             new_page_ids: components["schemas"]["Id"][];
+            /**
+             * Person Ids
+             * @description Whose pages the Book holds (SC52). A tapped person in a picture links to theirs (SC60).
+             */
+            person_ids: components["schemas"]["Id"][];
         };
         /** BookPage */
         BookPage: {

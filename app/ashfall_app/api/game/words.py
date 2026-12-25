@@ -149,6 +149,8 @@ class BookMarks(Wire):
     new_page_ids: list[Id]
     """The pages not yet read, in the Book's order: part by part, each oldest first. The first is where the tab's mark leads.
     A page is read by naming it in LookRequest.page_ids."""
+    person_ids: list[Id]
+    """Whose pages the Book holds (SC52). A tapped person in a picture links to theirs (SC60)."""
 
 
 class BookPage(Wire):

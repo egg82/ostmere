@@ -72,4 +72,5 @@ def revision(parts: list[words.Chapter]) -> str:
 
 def book_marks(book: tuple[told.PartView, ...]) -> words.BookMarks:
     return words.BookMarks(revision=revision([chapter(p) for p in book]),
-                           new_page_ids=[g.page for p in book for g in p.pages if g.new])
+                           new_page_ids=[g.page for p in book for g in p.pages if g.new],
+                           person_ids=[g.person for p in book for g in p.pages if g.person is not None])

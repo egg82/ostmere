@@ -31,7 +31,8 @@ class Pages:
 
 def marks(book: Pages) -> w.BookMarks:
     chapters = book.chapters()
-    return w.BookMarks(revision=revision(chapters), new_page_ids=[g.page for c in chapters for g in c.pages if g.page in book.new])
+    return w.BookMarks(revision=revision(chapters), new_page_ids=[g.page for c in chapters for g in c.pages if g.page in book.new],
+                       person_ids=[g.person for c in chapters for g in c.pages if g.person is not None])
 
 
 def all_read() -> w.BookMarks:

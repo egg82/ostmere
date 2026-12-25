@@ -1057,7 +1057,13 @@
   "rim_under": [],
   "book": {
    "revision": "c11743da979e528c",
-   "new_page_ids": []
+   "new_page_ids": [],
+   "person_ids": [
+    "p00",
+    "p01",
+    "p02",
+    "p03"
+   ]
   },
   "sounds": [],
   "screens": [
