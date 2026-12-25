@@ -23,9 +23,9 @@ __all__ = ["made"]
 
 
 def off(got: View) -> list[tuple[str, int, int]]:
-    """The counted stores whose rows don't add up to the rate (SC46), each with both."""
-    return [(s.store, sum(by for _, by in s.sources), s.now.rate) for s in got.stores
-            if s.now is not None and sum(by for _, by in s.sources) != s.now.rate]
+    """The counted stores whose rows don't add up to the rate, the carts' share with it (SC46, 667), each with both."""
+    return [(s.store, sum(by for _, by in s.sources), s.now.rate + s.carted) for s in got.stores
+            if s.now is not None and sum(by for _, by in s.sources) != s.now.rate + s.carted]
 
 
 @pytest.mark.parametrize("seed", range(60))

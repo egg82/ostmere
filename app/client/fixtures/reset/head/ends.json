@@ -300,6 +300,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -329,6 +330,7 @@
       "rate": 1250
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -352,6 +354,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -386,6 +389,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -415,6 +419,7 @@
       "rate": 5000
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -444,6 +449,7 @@
       "rate": -4
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -462,6 +468,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -485,6 +492,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],
@@ -508,6 +516,7 @@
     "fills_at": null,
     "empties_at": null,
     "sources": [],
+    "carted": 0,
     "wants": [],
     "made_by": [],
     "split": [],

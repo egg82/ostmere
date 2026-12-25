@@ -2733,6 +2733,7 @@
       "rate": 1250
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c00"
@@ -2769,6 +2770,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c01"
@@ -2805,6 +2807,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c02"
@@ -2836,6 +2839,7 @@
       "rate": 1550
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c03"
@@ -2872,6 +2876,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c04"
@@ -2908,6 +2913,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c05"
@@ -2942,6 +2948,7 @@
       "rate": 1850
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c06"
@@ -2992,6 +2999,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c07"

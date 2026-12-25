@@ -117,7 +117,8 @@ def test_a_robbed_cart_is_lost_to_the_town_and_the_raid_takes_nothing_more(made:
 
 @pytest.mark.parametrize(("way", "has", "dry"), [("one", {"charcoal": 900}, False), ("one", {"charcoal": 100}, True),
                                                  ("peat", {"peat": 900}, False),
-                                                 ("peat", {"peat": 96}, True), ("two", {"charcoal": 192}, False)])
+                                                 ("peat", {"peat": 96}, True), ("two", {"charcoal": 192}, False),
+                                                 ("one", {"charcoal": 200}, False)])  # Dry, if a load were taken off twice (667).
 def test_no_cart_is_looked_for_that_the_town_cant_fill(made: Catalogue, way: str, has: Mapping[str, int], dry: bool) -> None:
     facts = {**NEWS, **state(fuel_way=way)}
     held = days(made, new(made, **has), HELD)[-1]
@@ -194,9 +195,10 @@ def test_the_posts_meals_are_its_own(made: Catalogue) -> None:
     assert there(start, "post_meals") == 105 and there(after, "post_meals") == 105 and there(after, "meals") == 3.75
 
 
-def test_the_town_makes_up_no_more_of_what_spoiled_there_than_it_has(made: Catalogue) -> None:
-    after = day(made, new(made, meals=10), FILM)
-    assert there(after, "post_meals") == 88.75 and there(after, "meals") == 0
+@pytest.mark.parametrize("meals", [10, 0])
+def test_what_the_town_cant_make_up_is_taken_from_nowhere(made: Catalogue, meals: int) -> None:
+    out = days(made, new(made, meals=meals), FILM, FILM)
+    assert [(there(e, "post_meals"), there(e, "meals")) for e in out] == [(105, 0), (105, 0)]
 
 
 def test_once_the_posts_stores_are_washed_nothing_is_made_up(made: Catalogue) -> None:

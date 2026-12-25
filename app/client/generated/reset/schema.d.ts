@@ -2441,9 +2441,11 @@ export interface components {
             empties_at: components["schemas"]["At"] | null;
             /**
              * Sources
-             * @description Everything that changes the rate, adding up to it.
+             * @description Everything that changes the rate, adding up to it: `now.rate` and `carted`.
              */
             sources: components["schemas"]["Source"][];
+            /** @description What of the rate carts take a load at a time: the page writes it with the rate, and `now` leaves it out. Not above 0. */
+            carted: components["schemas"]["Rate"];
             /**
              * Wants
              * @description Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.
