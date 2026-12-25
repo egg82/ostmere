@@ -20,6 +20,7 @@ from .census import census
 from .given import given
 from .heaps import heaps_of
 from .levels import levels_of
+from .maps import maps_of
 from .needs import needs_of
 from .opens import opens_of
 from .page import Pages
@@ -165,5 +166,5 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
         frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), needs_of(src), opens_of(src))
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
-    made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects))
+    made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src))
     return made, tuple(src.problems)

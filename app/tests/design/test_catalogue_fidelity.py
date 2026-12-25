@@ -13,6 +13,7 @@ from tests.design.design_sheets import compiled
 from ashfall_app.design.effects import Effect
 from ashfall_app.design.ids import EffectId
 from tests.design.opening import opening_kinds
+from tests.design.town.map_kind import maps
 
 pytestmark = pytest.mark.usefixtures("made")
 
@@ -303,7 +304,7 @@ def page(kind: str) -> Iterable[Pair]:
 
 KINDS: dict[str, Callable[[], Iterable[Pair]]] = {
     "stretch": stretches, "states": states, "beats": beats, "offers": offers, "play": play, "lines": lines, "rates": rates,
-    "crews": crews, "people": people, "bill": bill, **{k: lambda k=k: page(k) for k in PAGE},
+    "crews": crews, "people": people, "bill": bill, "maps": lambda: maps(raw()["maps"], compiled()), **{k: lambda k=k: page(k) for k in PAGE},
     **{k: lambda k=k: opening_kinds.KINDS[k](raw()[k], compiled(), raw()["stretch"]) for k in opening_kinds.KINDS}}
 
 

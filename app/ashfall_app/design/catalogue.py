@@ -15,6 +15,7 @@ from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
 from .parts.counted import Heap, StageSince
 from .parts.levels import Level
+from .parts.maps import MapSheet
 from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
@@ -78,6 +79,8 @@ class Catalogue:
     edge: StretchId | None = None
     """The last stretch this build opens (EN159). The app gives it as it loads the catalogue. None: all of them."""
     heaps: Mapping[StoreId, Heap] = field(default_factory=dict[StoreId, Heap])
+    maps: tuple[MapSheet, ...] = ()
+    """In the order they are looked through."""
 
     @cached_property
     def behind(self) -> Mapping[StoreId, StoreId]:
