@@ -40,7 +40,7 @@ from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
 from .desk import Desk
 from .kept import found_at, waited_on
-from .nexts import may_queue, opens_at
+from .next.opens import may_queue, opens_at
 from .head import change
 
 HOUR = 3600

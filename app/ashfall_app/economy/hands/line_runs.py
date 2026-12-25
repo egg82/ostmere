@@ -46,6 +46,10 @@ def bar_now(economy: Economy) -> QueuedRun | None:
     return QueuedRun(day.tap, day.bars[day.tap]) if day and day.tap is not None and day.tap in day.bars else None
 
 
+def has_hands(economy: Economy, card: CardId) -> bool:
+    return economy.days.get(PLAYER, Day(None)).tap == card
+
+
 def _run_now(economy: Economy) -> QueuedRun | None:
     now = running(economy)
     return now[1] if now else bar_now(economy)

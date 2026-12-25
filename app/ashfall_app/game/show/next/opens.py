@@ -2,22 +2,22 @@
 from collections.abc import Mapping
 from fractions import Fraction
 
-from ...design.cards import Card
-from ...design.ids import PLAYER
-from ...economy.cards import Wait, asks, is_open, state_of, waits
-from ...economy.hands.by_share import lent
-from ...economy.hands.cut_in import busy_with, line_held
-from ...economy.hands.line_runs import full_at, needs_of, price_of, rest_of
-from ...economy.limits.floors import floor, spare
-from ...economy.limits.rule_lines import lines
-from ...economy.settling.spans import reaches
-from ...economy.stages import under_way
-from ...economy.state import Day, OnStore
-from ...economy.stores import Town
-from ...engine.core.ids import CardId, StoreId
-from ..work import Queueing, queues_as
-from .desk import Desk
-from .picked import lacks
+from ....design.cards import Card
+from ....design.ids import PLAYER
+from ....economy.cards import Wait, asks, is_open, state_of, waits
+from ....economy.hands.by_share import lent
+from ....economy.hands.cut_in import busy_with, line_held
+from ....economy.hands.line_runs import full_at, needs_of, price_of, rest_of
+from ....economy.limits.floors import floor, spare
+from ....economy.limits.rule_lines import lines
+from ....economy.settling.spans import reaches
+from ....economy.stages import under_way
+from ....economy.state import Day, OnStore
+from ....economy.stores import Town
+from ....engine.core.ids import CardId, StoreId
+from ...work import Queueing, queues_as
+from ..desk import Desk
+from ..picked import lacks
 
 
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:

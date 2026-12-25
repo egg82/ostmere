@@ -1,4 +1,4 @@
-"""What nothing will ever make ready is passed over and keeps its place. One that only waits is waited for (ruling 463)."""
+"""What keeps an entry of the queue from starting, so that it is passed over and keeps its place (rulings 463 and 672)."""
 from dataclasses import replace
 from fractions import Fraction
 
@@ -16,7 +16,6 @@ from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
 from tests.economy.hands.test_hands_queue import DEAR, ONCE, REST, run
 from tests.economy.hands.test_queue_runs import LINES
-from tests.economy.hands.test_queue_until import CARVE, TOP
 from tests.economy.levels.test_levels import leveled
 from tests.economy.small import HOUR, OPEN, Played, rate, small, there, through
 from tests.economy.towns import units
@@ -34,7 +33,6 @@ def needing(what: Condition) -> Card:
 
 
 NEEDY = needing(Atom(Fact.STATE, "roots_3"))
-SKILLED = needing(Atom(Fact.STATE, "craft_n"))
 AFTER = needing(Atom(Fact.DONE, "once"))
 ROOTS_3 = Level(Measures.STORE, "roots", False, Fraction(3), None)
 
@@ -58,12 +56,6 @@ def test_a_tap_that_nothing_will_make_ready_is_passed_over_and_stays() -> None:
     assert through(loop, 3 * HOUR).economy.orders.queue == (run("dear"),) and there(loop.economy, "stone") == 1
 
 
-def test_one_whose_store_fills_is_waited_for() -> None:
-    loop = through(lined(FED, run("soup"), run("rest")), 3 * HOUR - 1)
-    assert on(loop) == {PLAYER: {"dig": 1}}
-    assert on(through(loop, 3 * HOUR + 1)) == {PLAYER: {"soup": 1}} and loop.economy.orders.queue == (run("soup"), run("rest"))
-
-
 def test_the_one_passed_over_goes_first_again_once_it_can_start() -> None:
     """Only the entry that controls is looked at, so the one that is done leaves after it."""
     loop = through(lined(DRY, run("dear"), run("rest"), run("rest", 2)), HOUR)
@@ -72,31 +64,30 @@ def test_the_one_passed_over_goes_first_again_once_it_can_start() -> None:
     assert on(through(loop, 4 * HOUR + 1)) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (run("rest", 2),)
 
 
-def test_a_mix_behind_a_stuck_tap_waits_and_so_does_all_behind_it() -> None:
+def test_a_mix_behind_a_stuck_tap_runs_and_nothing_goes_past_the_mix() -> None:
     queue = run("dear"), QueuedMix(MixId("cut"), StoreAt(StoreId("wood"), units(4))), run("rest")
     loop = through(lined(DRY, *queue), 3 * HOUR)
-    assert there(loop.economy, "stone") == 3 and loop.economy.orders.queue == queue
+    assert there(loop.economy, "wood") == 3 and loop.economy.orders.queue == queue
     there_already = run("dear"), QueuedMix(MixId("cut"), StoreAt(StoreId("wood"), 0))
-    assert through(lined(DRY, *there_already), 1).economy.orders.queue == there_already, "nor is its store looked at"
+    assert through(lined(DRY, *there_already), 1).economy.orders.queue == there_already[:1]
 
 
-@pytest.mark.parametrize(("made", "runs"), [(FED, "dig"), (DRY, "rest"), (catalogue(COMES, needy=AFTER), "rest")])
-def test_a_need_that_an_amount_will_meet_is_waited_for_and_another_is_not(made: Catalogue, runs: str) -> None:
-    assert on(through(lined(made, run("needy"), run("rest")), HOUR)) == {PLAYER: {runs: 1}}
+@pytest.mark.parametrize("made", [FED, DRY, catalogue(COMES, needy=AFTER)])
+def test_one_with_an_unmet_need_is_passed_over_whatever_will_meet_it(made: Catalogue) -> None:
+    assert on(through(lined(made, run("needy"), run("rest")), HOUR)) == {PLAYER: {"rest": 1}}
 
 
-def test_a_need_that_a_card_under_way_will_meet_is_waited_for() -> None:
-    loop = lined(catalogue(needy=needing(Atom(Fact.DONE, "slow"))), run("needy"), run("rest"))
+def test_one_whose_need_a_card_under_way_will_meet_leaves_the_hands_to_the_mix() -> None:
+    loop = lined(catalogue(needy=needing(Atom(Fact.DONE, "slow"))), run("needy"), run("dear"))
     loop.economy = replace(loop.economy, cards={CardId("slow"): CardState(tapped=True)})
     assert on(through(loop, HOUR - 1)) == {PLAYER: {"dig": 1}}
 
 
-def test_a_run_of_a_line_that_will_never_have_enough_is_passed_over() -> None:
-    """Four roots a run. None come, or there is only room for two."""
-    for made in (DRY, catalogue(COMES, SMALL)):
-        loop = through(lined(made, POTS, DIGS), 3 * HOUR - 1)
+def test_a_run_of_a_line_that_has_not_enough_is_passed_over() -> None:
+    """Four roots a run. None come, there is only room for two, or they come later."""
+    for made in (DRY, catalogue(COMES, SMALL), FED):
+        loop = through(lined(made, POTS, DIGS), 2 * HOUR)
         assert loop.economy.orders.queue == (POTS,) and "meals" not in {s for s, n in loop.economy.stores.items() if n.start_value}
-    assert through(lined(FED, POTS, DIGS), HOUR).economy.orders.queue == (POTS, DIGS)
 
 
 def test_one_that_is_done_leaves_though_it_could_not_start_again() -> None:
@@ -109,12 +100,3 @@ def test_cut_anywhere_the_save_is_the_same(made: Catalogue, cut: int) -> None:
     whole, parts = (through(lined(made, run("dear"), POTS, run("soup"), run("rest"), DIGS), at) for at in (12 * HOUR, cut))
     through(parts, 12 * HOUR)
     assert whole.now().town.economy == parts.now().town.economy and len(whole.economy.orders.queue) < 5
-
-
-def test_a_need_of_a_skill_is_waited_for_while_the_hands_learn_it() -> None:
-    """The carving teaches it, the digging doesn't, and it can come to level 4."""
-    for level, mine, runs in ((4, "carve", "carve"), (4, "dig", "rest"), (5, "carve", "rest")):
-        made = leveled(small(TOP, cards=(*LINES, CARVE, REST, SKILLED)), {"craft_n": Level(Measures.SKILL, "craft", False, Fraction(level), None)})
-        loop = town(made, mix(mine, **{mine: 10_000}), days={PLAYER: mine}, facts=OPEN)
-        loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=(run("needy"), run("rest"))))
-        assert on(through(loop, 60)) == {PLAYER: {runs: 1}}, (level, mine)
