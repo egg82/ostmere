@@ -26,7 +26,7 @@ from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
 from ...economy.needs.cures import gives
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, mixable, reached, under_way
+from ...economy.stages import by_level, goes, mixable, only_read, reached, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -91,7 +91,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     running, trip = under_way(state) or state.trip is not None, state.trip
     wants, laid = one_round.takes(town, card), one_round.laid(town, card)
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
-    party = card.doer if isinstance(card.doer, ByParty) else None
+    party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) else None
     lacking = lacks(town, card) if Wait.TAP in why or card.standing or lent(state, card, town.facts) else None
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)

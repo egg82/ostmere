@@ -73,6 +73,9 @@ def test_a_crews_card_without_end_goes_on_while_it_has_hands() -> None:
 
 def test_a_card_with_no_end_and_nothing_to_do_never_finishes() -> None:
     assert begun(holding(), small(cards=(job(stages=None),))).run(DAY) is None
+    party = small(cards=(job(stages=None, doer=PARTY),))
+    loop = begun(send(holding(), JOB, (PersonId("a"),)), party)
+    assert loop.run(DAY) is None and state_of(loop.economy, JOB).trip is None and why(loop, party.cards[JOB]) == ()
 
 
 WAY = StateId("way")

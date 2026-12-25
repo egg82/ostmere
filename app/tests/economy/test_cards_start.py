@@ -16,7 +16,7 @@ from ashfall_app.economy.steps import LightCame, apply
 from ashfall_app.economy.stores import Town
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from tests.economy.small import DAY, HOUR, OPEN, begun, card, rate, small, there
+from tests.economy.small import DAY, HOUR, OPEN, begun, card, line, rate, small, there
 from tests.economy.towns import holding
 
 JOB = CardId("job")
@@ -166,6 +166,13 @@ def test_of_two_builds_on_one_store_the_first_in_order_pays() -> None:
         assert loop.run(DAY) is None
     story = begun(holding(wood=8), made, hands={"a": 1, "b": 1})
     assert ends(story, 7).card == "a"
+
+
+def test_a_price_over_the_least_that_is_kept_is_paid_the_second_there_is_enough() -> None:
+    least = rate("least", On.FLOOR, "roots", 1, Per.STANDING, Do.SET)
+    made = small(least, cards=(job({"roots": 3}), line("dig", {"roots": 3600})), stores=("roots",))
+    done = ends(begun(holding(), made, hands={"dig": 1}), 1)
+    assert (done.card, done.at) == (JOB, 4)
 
 
 def test_what_the_player_does_waits_for_the_tap_whatever_it_costs() -> None:
