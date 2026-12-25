@@ -1,0 +1,93 @@
+// A press that a new view arrives in the middle of: a browser sends no click when what was pressed has left the page before the
+// finger is up, so nothing is drawn from the server under a finger that is down.
+import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
+import { UPRIGHT } from "../../../src/ui/layout";
+import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
+import { page, payload, wait, type Page } from "../page";
+
+type View = Wire["View"];
+const hard = payload<Wire["Shown"]>("place/hard").view;
+const RENAMED = "Sundry";
+const send = (p: Page, change: (v: View) => void = (v) => { v.stores[0]!.name = RENAMED; }): void => {
+  const view = structuredClone(p.held.view!);
+  change(view);
+  p.held.take({ kind: "view", view });
+};
+const seen = (n: FakeEl | null): boolean => n === null || (!n.hidden && seen(n.parent));
+const deepest = (n: FakeEl): FakeEl => { const inner = n.children.find((c) => !c.hidden); return inner ? deepest(inner) : n; };
+const drawn = (p: Page): boolean => p.root.textContent.includes(RENAMED);
+
+/** As a browser does it: the click goes to what was pressed, if it is in the page still. */
+function up(on: FakeEl): boolean {
+  (on.isConnected ? on : fakeDocument.body).dispatchEvent(new FakeEvent("pointerup", { button: 0 }));
+  const stands = on.isConnected;
+  if (stands) on.click();
+  return stands;
+}
+
+const KINDS: Record<string, string> = {
+  "the mix's button": ".mix-entry button", "the rules": ".to-rules", "a tab": '.tab[data-tab="book"]', "a card": ".card-tap", "a card's sheet": ".card-more",
+  "the stores": '.head-tile[data-card="stores"]', "a store": ".store-rate", "a question": ".question-row", "a foot link": ".foot-link", "a way in a card": ".card-place .way", "a phone's row": ".hands-now", "a picker": ".hands-pick",
+};
+for (const [kind, sel] of Object.entries(KINDS)) {
+  const p = await page(["place/hard"], () => {
+    if (sel.startsWith(".hands")) Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });
+  });
+  send(p, (v) => { v.screens.push({ ...v.screens[0]!, screen: "rules" }); });
+  if (sel === ".store-rate") p.root.querySelector(KINDS["the stores"]!)!.click();
+  const on = p.root.querySelectorAll(sel).find(seen);
+  assert.ok(on, `${kind}: no ${sel} on screen`);
+  const node = deepest(on);
+  let clicks = 0;
+  let told = 0;
+  p.held.onChange(() => { told += 1; });
+  on.addEventListener("click", () => { clicks += 1; });
+  node.dispatchEvent(new FakeEvent("pointerdown", { button: 0 }));
+  send(p);
+  assert.ok(!drawn(p), `${kind}: drawn under the finger`);
+  assert.ok(up(node), `${kind}: what was pressed left the page`);
+  assert.equal(clicks, 1, kind);
+  await wait(80);
+  assert.ok(told > 0, `${kind}: the page is told once the finger is up`);
+}
+
+// only the last of those that came is drawn, and a finger down again at once holds it on
+let p = await page(["place/hard"]);
+const tab = (): FakeEl => p.root.querySelector('.tab[data-tab="work"]')!;
+const finger = (type: string, more: Record<string, unknown> = { button: 0 }): void => { tab().dispatchEvent(new FakeEvent(type, more)); };
+finger("pointerdown");
+send(p, (v) => { v.stores[0]!.name = "First"; });
+send(p);
+finger("pointerup");
+finger("pointerdown");
+await wait(80);
+assert.ok(!drawn(p));
+finger("pointerup");
+await wait(80);
+assert.ok(drawn(p) && !p.root.textContent.includes("First"));
+
+// a finger whose end was never heard (a menu of the browser's took it) holds nothing on; nor does the other button
+p = await page(["place/hard"]);
+finger("pointerdown");
+send(p);
+finger("pointermove", { buttons: 1 });
+await wait(80);
+assert.ok(!drawn(p));
+finger("pointermove", { buttons: 0 });
+await wait(80);
+assert.ok(drawn(p));
+p = await page(["place/hard"]);
+finger("pointerdown", { button: 2 });
+send(p);
+assert.ok(drawn(p));
+
+// what is pressed is what the screen says, not what has come since: the press is sent as made against the view on screen
+p = await page(["place/hard"]);
+const card = hard.cards[0]!;
+finger("pointerdown");
+send(p, (v) => { v.actions += 1; v.cards[0]!.stage += 1; });
+void p.actions.act({ kind: "send", card: card.card, person_ids: [] }).catch(() => null);
+finger("pointerup");
+await wait(20);
+assert.equal(p.server.asked.at(-1)?.after, hard.actions);

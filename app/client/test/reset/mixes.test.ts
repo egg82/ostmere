@@ -36,7 +36,7 @@ const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click"
 const button = (p: Page, says: string): FakeEl => all(p, "button").find((b) => b.textContent === says)!;
 const opened = async (names: string[], change?: Parameters<typeof page>[1]): Promise<Page> => {
   const p = await page(names, change);
-  press(one(p, ".to-day"));
+  press(one(p, ".mix-entry button"));
   return p;
 };
 const shares = (p: Page): string[] => all(p, ".row-share").map((s) => `${String(held(s, "value"))}%`);
@@ -72,7 +72,7 @@ assert.ok(one(p, ".effect-full").textContent.includes("Full: marbles, 0.9 marble
 // leaving keeps the draft; saving sends it once, and there is nothing left to save
 press(button(p, "\u2039"));
 assert.equal(p.root.querySelector(".mix-page"), null);
-press(one(p, ".to-day"));
+press(one(p, ".mix-entry button"));
 assert.equal(shares(p)[2], "7.3%");
 press(button(p, "Save"));
 await wait(20);

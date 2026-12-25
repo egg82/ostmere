@@ -18,7 +18,7 @@ const opened = async (rules: boolean, days = 4): Promise<Page> => {
 // shut: an empty slot, no list anywhere and no button to one
 const shut = await opened(false);
 assert.ok(one(shut, '.tab[data-tab="rules"]').hidden);
-press(one(shut, ".to-day"));
+press(one(shut, ".mix-entry button"));
 await wait();
 assert.equal(all(shut, ".rule-row").length, 0, "the editor has no list");
 assert.ok(all(shut, ".to-rules").every((b) => b.hidden));

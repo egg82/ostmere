@@ -5,6 +5,8 @@ const QUIET_MS = 1500;
 const LONGEST_MS = 8000;
 /** How soon an overdue card looks again for the finger to be up. */
 const DOWN_MS = 50;
+/** How long after the finger is up its click may still come: a touch's comes by itself, after the browser has told it from a scroll. */
+const CLICK_MS = 50;
 /** What can be pressed. A press anywhere else holds nothing back once the finger is up. */
 const PRESSABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"]";
 
@@ -12,6 +14,9 @@ export class Press {
   private down = false;
   private onThing = false;
   private last = -Infinity;
+  private clicking: number | undefined;
+  /** What waits for the press to be over. */
+  private readonly after = new Set<() => void>();
   /** How many times the page has been pressed. */
   count = 0;
 
@@ -20,14 +25,39 @@ export class Press {
     document.addEventListener("pointerdown", (e) => {
       const hit = (e.target as Element).closest(PRESSABLE) as HTMLButtonElement | null;
       this.onThing = hit !== null && !hit.disabled;
-      this.down = true;
+      this.down = !e.button;   // the other buttons open the browser's menu, which may keep their end to itself
+      window.clearTimeout(this.clicking);
+      this.clicking = undefined;
       this.count++;
       if (this.onThing) this.last = clock();
     }, true);
-    for (const type of ["pointerup", "pointercancel"]) document.addEventListener(type, () => { this.down = false; if (this.onThing) this.last = clock(); }, true);
+    for (const type of ["pointerup", "pointercancel"]) document.addEventListener(type, () => { this.up(); if (this.onThing) this.last = clock(); }, true);
+    // an end that never came: something of the browser's own took it
+    document.addEventListener("pointermove", (e) => { if (this.down && e.buttons === 0) this.up(); }, true);
   }
 
   now(): number { return this.clock(); }
+
+  /** Runs it now, or once the press that is on is over, its click with it: a click goes nowhere when what was pressed has left the
+   * page before the finger is up. What is asked for twice in one press runs once. */
+  whenOver(run: () => void): void {
+    if (this.down || this.clicking !== undefined) this.after.add(run);
+    else run();
+  }
+
+  private up(): void {
+    this.down = false;
+    window.clearTimeout(this.clicking);
+    if (this.onThing) this.clicking = window.setTimeout(() => { this.over(); }, CLICK_MS);
+    else this.over();
+  }
+
+  private over(): void {
+    this.clicking = undefined;
+    const waiting = [...this.after];
+    this.after.clear();
+    for (const run of waiting) run();
+  }
 
   /** Another page is in front: the press that led here was on nothing of this one. */
   turned(): void { this.last = -Infinity; }

@@ -152,17 +152,20 @@ button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; bac
 .mix-entry[hidden] { display: none; }
 .mix-entry > .to-day { flex: 1; min-width: 0; border-bottom: 0; }
 .mix-entry > .to-rules { flex: none; align-self: flex-end; margin: 0 .75rem .6rem -.5rem; padding: 0 .8rem; font-size: var(--t-meta); }
-/* today's hands row (css/panel.css, ".hands"), as one button: what is raised in it is drawn, not pressed by itself */
-.to-day { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; min-height: 4.6rem; padding: .7rem 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: none; }
-.to-day:hover { background: var(--raise); }
+/* today's hands row (css/panel.css, ".hands"): the button in it is the one thing to press. A phone's row is a button itself (css/phone.css) */
+.to-day { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; min-height: 4.6rem; padding: .7rem 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); text-align: left; font: inherit; color: var(--ink); background: none; }
+button.to-day { cursor: pointer; }
+button.to-day:hover { background: var(--raise); }
 .to-day:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .to-day .hands-label { font-size: var(--t-meta); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
 .to-day .hands-body { display: block; min-width: 0; }
+.hands-part { display: contents; }
 .to-day .hands-offer, .to-day .offer-names { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
 .to-day .hands-offer { gap: .6rem; }
 .to-day .offer-name { padding: .15rem .5rem; border-left: 4px solid var(--hue); background: var(--raise); }
 .to-day .offer-name, .to-day .hands-mix-name { color: var(--ink-hi); overflow-wrap: anywhere; }
-.to-day .offer-both, .to-day .hands-edit { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 .9rem; border-radius: 2px; box-shadow: var(--drop); }
+.to-day .offer-both, .to-day .hands-edit { display: inline-flex; align-items: center; min-height: 2.4rem; padding: 0 .9rem; border: 0; border-radius: 2px; box-shadow: var(--drop); font: inherit; cursor: pointer; }
+.to-day .hands-edit { font-size: var(--t-meta); }
 .to-day .offer-both { font-weight: 500; color: var(--on-ember); background: var(--ember); }
 /* both hang the same way from the foot of the mix's bar, however the words beside them wrap */
 .to-day:has(.hands-edit) { position: relative; align-content: start; }

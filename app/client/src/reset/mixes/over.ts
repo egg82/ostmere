@@ -29,7 +29,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
     node.replaceChildren(...under);
     redraw();
     scrollPage(cameFrom);
-    const at = opener?.isConnected ? opener as HTMLElement : document.querySelector<HTMLElement>(".to-day");
+    const at = opener?.isConnected ? opener as HTMLElement : document.querySelector<HTMLElement>("button.to-day, .to-day button");
     at?.focus({ preventScroll: true });
   }
 

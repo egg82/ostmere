@@ -40,7 +40,7 @@ await tab("work");
 assert.deepEqual([panel.children[0], row().hidden], [row(), false]);
 
 // it goes while the editor is open, and the keyboard is back on it after
-p.root.querySelector(".to-day")!.click();
+p.root.querySelector("button.to-day, .to-day button")!.click();
 await wait(20);
 assert.ok(p.root.querySelector(".mix-page"));
 assert.equal(row().hidden, true);
@@ -49,7 +49,7 @@ p.root.querySelector(".mix-page")?.querySelectorAll("button")[0]!.click();
 await wait(20);
 assert.equal(p.root.querySelector(".mix-page"), null);
 assert.equal(row().hidden, false);
-assert.equal(fakeDocument.activeElement, p.root.querySelector(".to-day"));
+assert.equal(fakeDocument.activeElement, p.root.querySelector("button.to-day, .to-day button"));
 
 // the goal is over the picture, so the editor's height doesn't lose it
 const headHeight = (): string | undefined => styles.get("--head-h");

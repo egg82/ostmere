@@ -19,7 +19,7 @@ const up = async (): ReturnType<typeof page> => {
     server.open = () => Promise.resolve(shown);
     Object.assign(window, { matchMedia: () => ({ get matches() { return wide; }, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined });
   });
-  p.root.querySelector(".to-day")!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
+  p.root.querySelector("button.to-day, .to-day button")!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
   await wait(200);
   return p;
 };

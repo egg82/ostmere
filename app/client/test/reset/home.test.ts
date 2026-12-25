@@ -88,7 +88,7 @@ assert.equal(p.root.querySelectorAll(".home-screen").length, 0, "the question wa
 // and so does a mix not yet saved
 const mixes = payload<Shown>("largest_mix");
 p = await page(["largest_mix"]);
-one(p, ".to-day").click();
+one(p, ".mix-entry button").click();
 const shares = (): string[] => all(p, ".row-share").map((s) => String(Reflect.get(s, "value")));
 const before = shares();
 const step = all(p, "button").find((b) => b.textContent === "+");

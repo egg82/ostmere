@@ -89,6 +89,7 @@ Object.assign(box, { scrollLeft: 0, scrollTop: 0 });
 box.dispatchEvent(new FakeEvent("pointerdown", { pointerType: "mouse", button: 0, clientX: 100, clientY: 100 }));
 box.dispatchEvent(new FakeEvent("pointermove", { pointerType: "mouse", clientX: 60, clientY: 60 }));
 assert.deepEqual([scrolled.scrollLeft, scrolled.scrollTop], [0, 0]);
+box.dispatchEvent(new FakeEvent("pointerup", { pointerType: "mouse", button: 0 }));
 size(500, 288);   // narrower than it is high enough for: the width holds it
 p.held.take(structuredClone(later));
 assert.equal(art.style["width"], "500px");

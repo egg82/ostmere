@@ -100,6 +100,7 @@ export class Shell {
     this.frame = new Frame(this.ctx);
     root.replaceChildren(this.frame.node);
     this.head = new Head(this.ctx, this.frame);
+    held.tellWhen = (tell) => { press.whenOver(tell); };
     held.onChange((sent) => this.changed(sent));
     actions.done = (action) => { if (this.shown) this.ctx.notes.did(this.ctx, this.shown, action); };
     root.addEventListener("click", (e) => { if (this.shown) this.ctx.notes.tapped(this.ctx, this.shown, e.target as Element); }, true);
