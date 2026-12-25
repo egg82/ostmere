@@ -1,6 +1,6 @@
 """Raids on the road to the post: when one falls due, where it goes and what turns it away (EN67, EN69, EN140 to EN142)."""
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
@@ -47,8 +47,31 @@ def on_road(town: Town, seen_week: bool, first_days: bool) -> Economy:
         return town.economy
     was = raids.due_part.get(ROAD)
     part = 0 if was is None else was + (math.ceil(A_RAID * count / (TENTH_DAY if first_days else WEEK)) if seen_week else 0)
-    town = replace(town, economy=_posted(replace(town.economy, raids=replace(raids, due_part={**raids.due_part, ROAD: part % A_RAID})), standing(town)))
+    town = _posted(replace(town, economy=replace(town.economy, raids=replace(raids, due_part={**raids.due_part, ROAD: part % A_RAID}))))
     return _raided(town) if part >= A_RAID else town.economy
+
+
+@dataclass(frozen=True)
+class Ahead:
+    """The next raid on the road, if nothing changes before it."""
+
+    place: PlaceId | None
+    """None where there is nothing for one to take."""
+    store: StoreId | None
+    takes: int
+    """In engine units. None of it where the raid would be turned away, or can't get in."""
+    guards: Mapping[PlaceId, str | None]
+    """What guards each place on the list, by its answer. None for nothing, or for a guard that was moved after its turn was used."""
+
+
+def ahead(town: Town) -> Ahead | None:
+    """None while no raids come to the road."""
+    if _a_period(town) is None:
+        return None
+    town = _posted(town)
+    leg = _where(town)
+    guards = {at.place: str(town.facts.value((Fact.STATE, at.guard))) if at.guard and _guarded(town, at) else None for at in LEGS}
+    return Ahead(leg and leg.place, leg and leg.store, _takes(town, leg) if leg else 0, guards)
 
 
 def rested(economy: Economy) -> Economy:
@@ -57,14 +80,15 @@ def rested(economy: Economy) -> Economy:
     return replace(economy, tallies=tallies, raids=replace(economy.raids, spent_guards=frozenset()))
 
 
-def standing(town: Town) -> frozenset[StateId]:
+def _standing(town: Town) -> frozenset[StateId]:
     if not any(is_guard(r) and acts(town, r) for r in town.plan.raiding):
         return frozenset()
     return frozenset(leg.guard for leg in LEGS if leg.guard and town.facts.value((Fact.STATE, leg.guard)) not in (None, "none"))
 
 
-def _posted(economy: Economy, guards: frozenset[StateId]) -> Economy:
+def _posted(town: Town) -> Town:
     """The guards as they stand now. One that is new where another has gone that had used its turn is that one, moved."""
+    economy, guards = town.economy, _standing(town)
     known = {StateId(name[len(GUARD):]): n for name, n in economy.tallies.items() if name.startswith(GUARD)}
     spent = economy.raids.spent_guards
     gone = [g for g in sorted(known) if g not in guards and (g in spent or not known[g])]
@@ -73,9 +97,10 @@ def _posted(economy: Economy, guards: frozenset[StateId]) -> Economy:
         now[guard] = 0 if gone else 1
         spent = spent - {gone.pop()} if gone else spent
     if now == known:
-        return economy
+        return town
     kept = {name: n for name, n in economy.tallies.items() if not name.startswith(GUARD)}
-    return replace(economy, tallies={**kept, **{GUARD + g: n for g, n in now.items()}}, raids=replace(economy.raids, spent_guards=spent))
+    tallies = {**kept, **{GUARD + g: n for g, n in now.items()}}
+    return replace(town, economy=replace(economy, tallies=tallies, raids=replace(economy.raids, spent_guards=spent)))
 
 
 def _guarded(town: Town, leg: Leg) -> bool:
