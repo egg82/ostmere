@@ -112,6 +112,10 @@ export class Frame {
     this.screen = node;
   }
 
+  get hasRail(): boolean {
+    return wide();
+  }
+
   get telling(): boolean {
     return this.scene !== null;
   }

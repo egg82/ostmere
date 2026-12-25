@@ -5,7 +5,6 @@ import { el, setText } from "../../ui/dom";
 import { bookTab } from "../book/book";
 import { keptOf } from "../book/kept";
 import { browserStore, Drafts } from "../mixes/drafts";
-import { footRow } from "../foot/foot";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { rulesTab } from "../mixes/rules/page";
@@ -94,16 +93,15 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const back = trailBar(ctx);
   const last = ctx.visited;
   const notes = el("div", "home-notes");
-  const foot = footRow(ctx);
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
   /** Town has had something on it: its tab stays from then on. */
   let town = false;
-  const tabs = TABS.map((row) => tabButton(row, () => { if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
+  const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
-  nav.append(...tabs.map((t) => t.button));
+  nav.append(...tabs.map((t) => t.button), ctx.more.tab);
   node.append(newest.node, notes, page, back.node);
-  frame.control(node, page, nav, foot.node);
+  frame.control(node, page, nav, ctx.more.foot);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
@@ -147,11 +145,11 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next, on!);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
-    nav.hidden = usable.length < 2;
+    nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds "More", from the first screen on
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
     frame.draw(next, true);
-    foot.draw();
+    ctx.more.draw();
     back.draw();
     if (last.day !== null) toDay(last.day);   // Back to a day that a link led away from
   }

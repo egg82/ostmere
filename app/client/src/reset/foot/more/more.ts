@@ -1,0 +1,200 @@
+// "More" (SC79): Feedback, Notifications, Another device and Sound in one place. Where the page has no rail it is the last button of
+// the tabs, which opens a sheet over them and closes it again, its rows opening in place, one at a time. On a wide page the four are
+// buttons at the foot of the rail, each opening beside itself. One for the page: the sheet is outside the screens, so a redraw, or a
+// screen that is made again, leaves what is open and what was typed as they were.
+import { browserSoundSwitch } from "../../../audio/mute";
+import { Layer } from "../../../ui/back";
+import { el, setText } from "../../../ui/dom";
+import { RAIL } from "../../../ui/layout";
+import { devicePart } from "../device/part";
+import type { AccountServer } from "../device/account";
+import type { ScreenContext } from "../../shell/screen";
+import type { Server } from "../../shell/server";
+import type { WordId } from "../../shell/words";
+import { FeedbackPart } from "./feedback";
+import { NotifyPart } from "./notify";
+import { button, row, type Row } from "./row";
+
+type Id = "feedback" | "notify" | "device";
+const NAMES: Readonly<Record<Id, WordId>> = { feedback: "feedback_open", notify: "heading/reminders_heading", device: "devices_open" };
+const IDS = Object.keys(NAMES) as Id[];
+/** Less than this off the window's height is the address bar, not a keyboard. */
+const KEYBOARD_PX = 150;
+
+export class More {
+  /** The last of the tabs, and the four at the rail's foot. */
+  readonly tab = button("tab sm-more", () => this.toggle());
+  readonly foot = el("div", "foot");
+  private readonly tabWord = el("span", "tab-word");
+  private readonly shade = el("div", "sm-shade");
+  private readonly panel = el("div", "sm-sheet");
+  private readonly title = el("div", "sm-title");
+  private readonly heading = el("h2");
+  private readonly shut = button("sm-x", () => this.close());
+  private readonly soundRow = el("div", "sm-soundrow");
+  private readonly soundName = el("span");
+  private readonly on = button("sm-unit", () => this.sound(true));
+  private readonly off = button("sm-unit", () => this.sound(false));
+  private readonly soundCell = button("sm-cell sm-sound", () => this.sound(!this.mute.get()));
+  private readonly cells: Record<Id, HTMLButtonElement>;
+  private readonly rows: Record<Id, Row>;
+  private readonly feedback: FeedbackPart;
+  private readonly notify: NotifyPart;
+  private readonly device: ReturnType<typeof devicePart>;
+  private readonly layer = new Layer(() => this.close());
+  private readonly mute = browserSoundSwitch();
+  /** The sheet or a popup is up, and the one row that is open in it. */
+  private up = false;
+  private at: Id | null = null;
+
+  constructor(private readonly word: ScreenContext["word"], post: Server["feedback"], account: AccountServer) {
+    this.feedback = new FeedbackPart(post, word, () => this.draw());
+    this.notify = new NotifyPart(word, () => (this.notify.dead && this.panel.classList.contains("sm-pop") && this.at === "notify" ? this.close() : this.draw()));
+    this.device = devicePart(account, word);
+    this.rows = Object.fromEntries(IDS.map((id) => [id, row(`sm-${id}-row`, () => this.turn(this.at === id ? null : id))])) as Record<Id, Row>;
+    this.cells = Object.fromEntries(IDS.map((id) => [id, button("sm-cell", () => this.beside(id))])) as Record<Id, HTMLButtonElement>;
+    for (const id of IDS) this.rows[id].body.append(this[id].node);
+    this.tab.dataset["part"] = this.cells.notify.dataset["part"] = "settings";   // what a note names it by (talk/things.ts)
+    this.tab.append(this.tabWord);
+    this.foot.append(this.cells.device, this.cells.feedback, this.cells.notify, this.soundCell);
+    const both = el("div", "sm-two"), mark = el("span", "sm-mark");
+    mark.setAttribute("aria-hidden", "true");
+    both.setAttribute("role", "group");
+    both.append(this.on, this.off);
+    this.soundRow.append(mark, this.soundName, both);
+    this.title.append(this.heading, this.shut);
+    this.shut.textContent = "\u00d7";
+    this.panel.setAttribute("role", "dialog");
+    this.panel.tabIndex = -1;
+    this.shade.addEventListener("click", () => this.close());
+    this.panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); this.close(); } });
+    // a button that goes dead while it is asked about drops the focus, and Escape with it
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.activeElement === document.body) this.close(); });
+    window.matchMedia(RAIL).addEventListener("change", () => this.close());
+    window.visualViewport?.addEventListener("resize", () => this.keys());
+    window.visualViewport?.addEventListener("scroll", () => this.keys());
+  }
+
+  draw(): void {
+    setText(this.tabWord, this.word(this.up && !this.wide() ? "close" : "more_tab"));
+    this.tab.setAttribute("aria-expanded", String(this.up && !this.wide()));
+    const draft = this.feedback.draft ? this.word("unsent") : "";
+    for (const id of IDS) {
+      const state = id === "feedback" ? draft : id === "notify" ? this.notify.summary : "";
+      const dead = id === "notify" && this.notify.dead;
+      this.rows[id].draw(this.word(NAMES[id]), state);
+      this.rows[id].set(this.at === id && !dead);
+      this.rows[id].head.disabled = this.cells[id].disabled = dead;
+      this.drawCell(this.cells[id], this.word(NAMES[id]), state, this.up && this.at === id);
+    }
+    this.drawSound();
+    if (!this.up) return;
+    if (this.at === "feedback") this.feedback.draw();
+    if (this.at === "notify") this.notify.draw();
+    setText(this.heading, this.at ? this.word(NAMES[this.at]) : "");
+    this.shut.setAttribute("aria-label", this.word("close"));
+    this.panel.setAttribute("aria-label", this.word(this.wide() && this.at ? NAMES[this.at] : "more_tab"));
+  }
+
+  private drawCell(cell: HTMLButtonElement, name: string, state: string, open: boolean): void {
+    let small = cell.querySelector("small");
+    if (cell.firstChild === null) cell.append(el("span"), small = el("small"));
+    setText(cell.firstChild as HTMLElement, name);
+    setText(small!, state);
+    small!.hidden = state === "" || state === this.word("turn_on") || state === this.word("turn_off");
+    cell.classList.toggle("two", !small!.hidden);
+    cell.setAttribute("aria-expanded", String(open));
+  }
+
+  private drawSound(): void {
+    const on = this.mute.get();
+    setText(this.soundName, this.word("sound"));
+    setText(this.soundCell, this.word(on ? "sound" : "sound_muted"));
+    this.soundCell.setAttribute("aria-label", this.word(on ? "sound_on" : "sound_off"));
+    this.soundCell.setAttribute("aria-pressed", String(on));
+    this.soundCell.classList.toggle("off", !on);
+    this.soundRow.classList.toggle("off", !on);
+    setText(this.on, this.word("turn_on"));
+    setText(this.off, this.word("turn_off"));
+    this.on.setAttribute("aria-pressed", String(on));
+    this.off.setAttribute("aria-pressed", String(!on));
+  }
+
+  /** The press is what sound/sound.ts hears the change by. */
+  private sound(on: boolean): void {
+    this.mute.set(on);
+    this.drawSound();
+  }
+
+  private wide(): boolean {
+    return window.matchMedia(RAIL).matches;
+  }
+
+  private toggle(): void {
+    if (this.up) return this.close();
+    this.panel.className = "sm-sheet";
+    this.panel.replaceChildren(...IDS.map((id) => this.rows[id].node), this.soundRow);
+    this.show();
+    void this.notify.open();
+    this.panel.focus();
+  }
+
+  /** A cell of the rail's foot: its own popup, or closed if that is the one up. */
+  private beside(id: Id): void {
+    const was = this.at;
+    if (this.up) this.close();
+    if (was === id) return;
+    this.panel.className = "sm-sheet sm-pop";
+    const body = this.rows[id].body;
+    this.panel.replaceChildren(this.title, body);
+    this.show();
+    this.turn(id);
+    if (id !== "feedback") this.panel.focus();
+  }
+
+  private show(): void {
+    this.up = true;
+    document.body.append(this.shade, this.panel);
+    // the tabs are at the foot on a phone and at the top on a tablet held upright
+    const bar = this.tab.parentElement?.getBoundingClientRect();
+    const tall = bar && bar.bottom >= window.innerHeight - 1 ? window.innerHeight - bar.top : 0;
+    for (const node of [this.shade, this.panel]) node.style.setProperty("--bar-h", `${tall}px`);
+    this.layer.set(true);
+    this.draw();
+  }
+
+  private turn(id: Id | null): void {
+    if (this.at === "device") this.device.close();
+    this.at = id;
+    if (id === "device") this.device.open();
+    if (id === "notify") void this.notify.open();
+    // the popup has its one body alone, which the row has hidden while it was shut
+    this.draw();
+    if (id === "feedback") this.feedback.field.focus();
+    this.keys();
+  }
+
+  close(): void {
+    if (!this.up) return;
+    const from = this.wide() && this.at ? this.cells[this.at] : this.tab;
+    const inside = this.panel.contains(document.activeElement);
+    if (this.at === "device") this.device.close();
+    if (this.panel.classList.contains("sm-pop") && this.at) this.rows[this.at].node.append(this.rows[this.at].body);
+    this.up = false;
+    this.at = null;
+    this.panel.remove();
+    this.shade.remove();
+    this.layer.set(false);
+    this.draw();
+    if (inside) from.focus();
+  }
+
+  /** The phone's keyboard is up: the sheet stands on it and holds the box and Send alone. */
+  private keys(): void {
+    const view = window.visualViewport;
+    const tall = view ? window.innerHeight - view.height - view.offsetTop : 0;
+    const up = this.up && !this.wide() && this.at === "feedback" && tall > KEYBOARD_PX;
+    this.panel.classList.toggle("keys", up);
+    this.panel.style.setProperty("--keys", `${up ? tall : 0}px`);
+  }
+}

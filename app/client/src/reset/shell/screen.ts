@@ -1,7 +1,6 @@
 // What a screen is, and what it is given.
 import type { Wire } from "../../api/reset";
-import type { DeviceSheet } from "../foot/device/sheet";
-import type { FeedbackSheet } from "../foot/feedback";
+import type { More } from "../foot/more/more";
 import type { Asking } from "../questions/asking";
 import type { Lightings } from "../scene/lightings";
 import type { Sight } from "../talk/sight";
@@ -39,10 +38,8 @@ export interface Screen {
 
 export interface ScreenContext {
   readonly actions: Actions;
-  /** What the player writes to the maker. */
-  readonly feedback: FeedbackSheet;
-  /** "Another device". */
-  readonly device: DeviceSheet;
+  /** Feedback, Notifications, Another device and Sound (foot/more/). */
+  readonly more: More;
   readonly art: Art;
   /** Opens a question over whatever is up: ctx.asking.open(id). */
   readonly asking: Asking;

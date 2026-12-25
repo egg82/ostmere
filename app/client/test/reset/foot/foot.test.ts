@@ -1,102 +1,153 @@
-// The foot row (reset/foot/) and its Feedback sheet, on payloads of fixtures/reset.
+// "More" (reset/foot/more/), its sheet and its Feedback row, on payloads of fixtures/reset.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { wordIn } from "../../../src/reset/shell/words";
+import { wordIn, type WordId } from "../../../src/reset/shell/words";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { page, payload, until, wait, type Page } from "../page";
+import { openMore, page, payload, pressMore, until, wait, type Page } from "../page";
 
 const { view } = payload<Wire["Shown"]>("quiet");
-const sheet = (): FakeEl => {
-  // every card has a sheet of its own on the page: this one is the foot's
-  const found = fakeDocument.body.querySelectorAll("dialog").find((d) => !d.classList.contains("card-sheet"));
-  assert.ok(found, "there is no sheet");
-  return found;
-};
+const word = (id: WordId): string => wordIn(view, id);
+const sheet = (): FakeEl | null => fakeDocument.body.querySelector(".sm-sheet");
 const part = (selector: string): FakeEl => {
-  const found = sheet().querySelector(selector);
-  assert.ok(found, `the sheet has no ${selector}`);
+  const found = sheet()?.querySelector(selector);
+  assert.ok(found, `no sheet is up with ${selector}`);
   return found;
 };
-function openSheet(p: Page): void {
-  const link = p.root.querySelector(".foot-link");
-  assert.ok(link, "the foot has no link");
-  link.click();
-  assert.equal(sheet().open, true);
-}
 function type(text: string): void {
   const field = part("textarea");
   field.value = text;
   field.dispatchEvent(new FakeEvent("input"));
 }
-const send = (): FakeEl => part(".main-button");
-const said = (): string => part(".feedback-result").textContent;
+const send = (): FakeEl => part(".sm-feedback .main-button");
+const line = (): string => part(".sm-feedback .sm-note").textContent;
+const rowSays = (): string => part(".sm-feedback-row > .sm-head > .sm-state").textContent;
+/** The rail's four: another device, feedback, notifications, sound. */
+const cell = (p: Page, n: number): FakeEl => p.root.querySelectorAll(".foot > .sm-cell")[n]!;
+const openRows = (): string[] => sheet()!.querySelectorAll(":scope > .sm-row").filter((r) => r.querySelector(":scope > .sm-head")!.getAttribute("aria-expanded") === "true").map((r) => r.className);
+const bodies = (): number => sheet()!.querySelectorAll(":scope > .sm-row > .sm-body").filter((b) => !b.hidden).length;
 
-// Not now keeps the draft, through a scene too; back closes the sheet. First in this file: ui/back listens to the
-// first stand-in window it sees
+// a draft is kept and said, through a scene too; back closes the sheet. First in this file: ui/back listens to the first
+// stand-in window it sees
 let p = await page(["quiet"]);
-openSheet(p);
+openMore(p.root, "feedback");
+assert.equal(line(), word("feedback_note"));
+assert.equal(rowSays(), "");
 type("Half a thought");
-part(".quiet-button").click();
-assert.equal(sheet().open, false);
+assert.equal(rowSays(), word("unsent"));
+assert.equal(cell(p, 1).querySelector("small")!.textContent, word("unsent"), "the rail's cell doesn't say there is a draft");
+pressMore(p.root);
+assert.equal(sheet(), null);
 p.held.take(payload<Wire["Shown"]>("scene_day"));
-assert.equal(p.root.querySelector(".foot"), null);
+assert.equal(p.root.querySelector(".sm-more"), null);
 for (let n = 0; n < 60 && p.root.querySelector(".scene-screen"); n += 1) {   // read to the end and gone past
   p.root.querySelector(".scene-screen .main-button")?.click();
   await wait(90);
 }
-openSheet(p);
+openMore(p.root);
+assert.equal(rowSays(), word("unsent"), "the shut row doesn't say there is a draft");
+openMore(p.root, "feedback");
 assert.equal(part("textarea").value, "Half a thought");
 assert.equal(send().disabled, false);
 await wait(5);
 history.back();
 await wait(5);
-assert.equal(sheet().open, false, "back leaves the sheet up");
+assert.equal(sheet(), null, "back leaves the sheet up");
 assert.equal(p.server.sent.length, 0);
 
-// on every tab, under that tab's page; not over a scene or a question
+// on every tab "More" is the last of the tabs, and nothing else under the tab leads where its rows do
 p = await page(["map/all"]);
-const tabs = p.root.querySelectorAll(".tab").filter((t) => !t.hidden);
+const tabs = p.root.querySelectorAll(".tab").filter((t) => !t.hidden && !t.classList.contains("sm-more"));
 assert.ok(tabs.length > 1, "a payload with one tab shows nothing of the others");
+const moved = [word("feedback_open"), word("devices_open"), word("heading/reminders_heading")];
 for (const tab of tabs) {
   tab.click();
   await wait(5);
-  const home = p.root.querySelector(".home-screen")!;
-  const kids = home.children.map((k) => k.className);
-  assert.ok(kids.indexOf("foot") > kids.indexOf("tab-page"), `no foot under the ${tab.dataset["tab"]} tab: ${kids.join(" ")}`);
-  assert.equal(p.root.querySelector(".foot-link")?.textContent, wordIn(view, "feedback_open"));
+  assert.equal(p.root.querySelector(".tabs")!.children.at(-1)!.classList.contains("sm-more"), true);
+  assert.equal(p.root.querySelector(".sm-more")!.textContent, word("more_tab"));
+  const links = [...p.root.querySelectorAll("button"), ...p.root.querySelectorAll("a")]
+    .filter((b) => !b.closest(".foot") && !b.closest(".sm-more") && moved.includes(b.textContent));
+  assert.deepEqual(links.map((b) => b.textContent), [], `a link under the ${tab.dataset["tab"]} tab`);
 }
+// neither over a scene nor over a question
 p = await page(["scene_day"]);
 assert.ok(p.root.querySelector(".scene-screen"));
-assert.equal(p.root.querySelector(".foot"), null, "the foot is up over a scene");
+assert.equal(p.root.querySelector(".sm-more"), null, "More is up over a scene");
 p = await page(["questions"]);
 p.root.querySelector(".question-row")!.click();
 assert.ok(p.root.querySelector(".question-screen"), "no question is up");
-assert.equal(p.root.querySelector(".foot"), null, "the foot is up over a question");
+assert.equal(p.root.querySelector(".sm-more"), null, "More is up over a question");
 
-// nothing written is not sent; a text reaches the server once, as typed, and the sheet thanks and closes
+// the sheet names all four, and one row is open at a time
 p = await page(["quiet"]);
-openSheet(p);
+openMore(p.root);
+assert.deepEqual(sheet()!.querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent),
+  [word("feedback_open"), word("heading/reminders_heading"), word("devices_open")]);
+assert.equal(part(".sm-soundrow").children[1]!.textContent, word("sound"));
+assert.equal(p.root.querySelector(".sm-more")!.textContent, word("close"));
+assert.equal(bodies(), 0);
+openMore(p.root, "feedback");
+assert.deepEqual([openRows(), bodies()], [["sm-row sm-feedback-row open"], 1]);
+openMore(p.root, "device");
+assert.deepEqual([openRows(), bodies()], [["sm-row sm-device-row open"], 1]);
+openMore(p.root, "device");
+assert.deepEqual([openRows(), bodies()], [[], 0]);
+pressMore(p.root);
+assert.equal(sheet(), null);
+openMore(p.root);
+assert.equal(bodies(), 0, "a row is still open in a sheet opened again");
+fakeDocument.body.querySelector(".sm-shade")!.click();
+assert.equal(sheet(), null, "a press outside leaves the sheet up");
+// Escape, with the focus lost to the body
+openMore(p.root);
+fakeDocument.activeElement = fakeDocument.body;
+fakeDocument.body.dispatchEvent(new FakeEvent("keydown", { key: "Escape" }));
+assert.equal(sheet(), null, "Escape does nothing once the focus is lost");
+
+// nothing written is not sent; a text reaches the server once, as typed, and the line turns to thanks
+p = await page(["quiet"]);
+openMore(p.root, "feedback");
 assert.equal(send().disabled, true);
 type("  \n ");
 assert.equal(send().disabled, true);
+assert.equal(rowSays(), "", "blanks are called a draft");
 type("The second\ncard is odd.  ");
 send().click();
 send().click();
 assert.equal(send().disabled, true, "Send can be pressed again while it is on its way");
-await until(() => said() !== "");
+await until(() => line() === word("feedback_thanks"));
 assert.deepEqual(p.server.sent, ["The second\ncard is odd."]);
-assert.equal(said(), wordIn(view, "feedback_thanks"));
+assert.equal(line(), word("feedback_thanks"));
 assert.equal(part("textarea").value, "");
-await until(() => !sheet().open);
-assert.equal(sheet().open, false, "the sheet stays up after its thanks");
+assert.equal(rowSays(), "");
+type("More");
+assert.equal(line(), word("feedback_note"), "the thanks stay over new words");
 
 // one that fails keeps the words and says so
 p = await page(["quiet"], (server) => { server.feedback = () => Promise.reject(new Error("no answer")); });
-openSheet(p);
+openMore(p.root, "feedback");
 type("Kept.");
 send().click();
-await until(() => said() !== "");
-assert.equal(said(), wordIn(view, "feedback_later"));
+await until(() => line() === word("feedback_later"));
+assert.equal(line(), word("feedback_later"));
 assert.equal(part("textarea").value, "Kept.");
 assert.equal(send().disabled, false);
-assert.equal(sheet().open, true);
+assert.equal(rowSays(), word("unsent"));
+
+// a wide page: the rail's cells each open their own beside themselves, one at a time
+p = await page(["quiet"], () => { Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => undefined }) }); });
+const up = (): string[] => sheet()?.children.map((k) => k.className) ?? [];
+cell(p, 1).click();
+assert.deepEqual(up(), ["sm-title", "sm-body"]);
+assert.equal(part("h2").textContent, word("feedback_open"));
+type("Beside");
+cell(p, 0).click();
+assert.equal(fakeDocument.body.querySelectorAll(".sm-sheet").length, 1);
+assert.equal(part("h2").textContent, word("devices_open"));
+assert.equal(sheet()!.querySelector("textarea"), null);
+assert.deepEqual([0, 1].map((n) => cell(p, n).getAttribute("aria-expanded")), ["true", "false"]);
+cell(p, 0).click();
+assert.equal(sheet(), null, "a cell pressed again leaves its own up");
+cell(p, 1).click();
+assert.equal(part("textarea").value, "Beside");
+part(".sm-x").click();
+assert.equal(sheet(), null);
