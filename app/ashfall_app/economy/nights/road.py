@@ -16,6 +16,7 @@ from ..stores import Town, acts
 from .counted import CARTS_ROBBED, FUEL_ROBBED
 from .first import AT_BEND, BEND, COME, bound, come
 from .guards import GUARD, PINS, TURNED, guarded, passed_by, patrolled, pinned, posted
+from .post import robbed
 from .places import FOOD, LEGS, Leg, fuel, full, set_to, worth
 from .raids import A_RAID, ROAD, without
 
@@ -118,7 +119,7 @@ def _at(town: Town, leg: Leg, lost: Mapping[StoreId, int]) -> Economy:
         tallies = _carts(town).tallies
     if lost and leg == FOOD and fuel(town):
         tallies = {**tallies, FUEL_ROBBED: tallies.get(FUEL_ROBBED, 0) + 1}
-        return _heard(replace(town, economy=replace(town.economy, tallies=tallies)), leg.place, lost)
+        return _heard(replace(town, economy=replace(robbed(town.economy, sum(lost.values())), tallies=tallies)), leg.place, lost)
     spent = raids.spent_guards | {leg.guard} if leg.guard and guarded(town, leg) else raids.spent_guards
     return _told(replace(town, economy=replace(town.economy, tallies=tallies, raids=replace(raids, spent_guards=spent))), leg.place, lost)
 
@@ -146,7 +147,9 @@ def _takes(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
     if _stopped(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
         return {}
-    return leg == FOOD and fuel(town) or _loads(town, leg)
+    if leg == FOOD and (cart := fuel(town)):
+        return {store: n for store, n in cart.items() if n}
+    return _loads(town, leg)
 
 
 def _stopped(town: Town, leg: Leg) -> bool:

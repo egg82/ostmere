@@ -28,7 +28,7 @@ import { cameBack } from "../renew";
 import { keepReading } from "./parts";
 import type { Screen, ScreenContext, ScreenRow, View, Where } from "./screen";
 import { scrolled, scrollPage, wide } from "../frame/scroll";
-import { screens } from "./screens";
+import { column, screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
 
@@ -82,6 +82,7 @@ export class Shell {
       now: () => (this.shown ? storyNow(this.shown, performance.now() - this.shownAt) : 0),
       fits: (view, ends) => this.frame.strip.fits(view, ends),
       stood: (end) => this.frame.strip.hasStood(end),
+      comes: (past) => (held.view ? column(held.view, this.frame.saidWith(held.view, past), this.ctx) : null),
       toTab: (tab) => { this.visits.clear(); asking.closeAll(); this.ctx.visited.tab = tab; this.ctx.done(); },
       done: () => { if (this.held.latest) this.changed(this.held.latest); },
       turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },

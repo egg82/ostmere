@@ -20,7 +20,7 @@ from ashfall_app.design.records import StateDef, StateKind
 from tools.compile_sheets import tables
 
 SHEETS = Path(__file__).resolve().parents[3] / "content" / "reset" / "sheets"
-FIELDS = ("when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from", "again", "rim_from")
+FIELDS = ("when", "until", "opens", "ends", "fixed", "odds_known", "retired_by", "joins", "leaves", "held", "waits", "bill_from", "again", "rim_from", "rim_dunes")
 """The fields whose text is a condition."""
 AGAIN = re.compile(r"night|tap|season:\w+")
 """A card's `again` may name a time of day, a season or a tap instead."""

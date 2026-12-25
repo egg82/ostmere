@@ -143,6 +143,8 @@ class MapSheet(Wire):
     """In order from the city's gate."""
     rim: list[MapLine]
     """The parts of the Rim: the land to 45 pixels each side of each, all of them together."""
+    dunes: bool
+    """Low dunes run round the outside of the Rim's line."""
 
 
 class Sound(Wire):

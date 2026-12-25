@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { page, payload, wait } from "./page";
+import { changed, page, payload, wait } from "./page";
 
 const long = payload<Wire["Shown"]>("scene_45_lines").view.scene!;
 const shown = (kind: string, id: string): unknown => ({ kind, scene_id: id });
@@ -31,7 +31,7 @@ box().click();
 await wait();
 assert.deepEqual(p.server.asked, [{ after: 312, action: shown("scene_shown", long.scene_id) }]);
 assert.deepEqual(p.root.querySelectorAll(".moved > li").map((n) => n.textContent), ["Out of the stores: 4 red paint", "Into the stores: 12 buttons"]);
-assert.equal(p.main().textContent, "Go on");
+assert.equal(p.main().textContent, "Close");
 assert.equal(p.lines().length, 45, "the next view waits for the player");
 p.main().click();
 await wait();
@@ -41,10 +41,10 @@ assert.ok(p.root.querySelector(".home-screen"));
 p = await page(["scene_taps", "scene_day", "close_end"]);
 const node = p.main();
 const stops: [string, number][] = [];
-while (p.main().textContent !== "Go on") {
+while (p.main().textContent !== "Close") {
   if (!p.rest().disabled) { p.rest().focus(); p.rest().click(); }
   assert.equal(fakeDocument.activeElement, p.main(), "the keyboard was left on a button that is gone");
-  if (p.main().textContent !== "Go on") { stops.push([p.main().textContent, p.lines().length]); p.main().click(); }
+  if (p.main().textContent !== "Close") { stops.push([p.main().textContent, p.lines().length]); p.main().click(); }
 }
 assert.deepEqual(stops, [["The open tin", 2], ["The brush on the wall", 3], ["The painted door", 7], ["The ladder", 8]]);
 assert.equal(p.main(), node, "the main button is one button all through");
@@ -52,7 +52,7 @@ assert.equal(new Set(p.lines().map((n) => n.classList.contains("journal") ? "jou
 await wait();
 p.main().click();
 await wait(80);
-assert.equal(p.lines().length, 1, "the close goes straight to its next scene");
+assert.equal(p.lines().length, 10, "the close goes straight to its next scene, under the one before");
 p.main().click();
 await wait();
 assert.ok(p.root.querySelector(".end-screen"), "and ends on its own screen");
@@ -83,3 +83,11 @@ p.main().click();
 await wait();
 assert.deepEqual(p.server.looked, [edge]);
 assert.ok(p.root.querySelector(".home-screen"));
+
+// a gift that found its store full, or came to less than one, says nothing (never "0 buttons")
+const gift = long.moved.find((a) => a.units > 0)!;
+assert.ok(gift);
+p = await page(["scene_45_lines"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), (v) =>
+  ({ ...v, scene: { ...v.scene!, lines: v.scene!.lines.slice(0, 1), moved: [{ ...gift, units: 0 }, { ...gift, units: 1 }, gift] } })); });
+await wait();
+assert.deepEqual(p.root.querySelectorAll(".moved > li").map((n) => n.textContent), ["Into the stores: 12 buttons"]);

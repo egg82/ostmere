@@ -8,6 +8,7 @@ from ..design.ids import PLAYER, BeatId, PersonId, StateId
 from ..design.records import Beat, Line, Move, OnInstant, OnStage
 from ..design.scenes.landing import works_past
 from ..design.scenes.moves import Held, come_to, of_the_whole
+from ..design.parts.worked_out import counted
 from ..engine.core.ids import CardId, StoreId
 from .dropping import stage_done
 from .lines import fill, versions
@@ -127,7 +128,7 @@ def _counts_of_a_place(beat: Beat, work: Working) -> list[StateId]:
     """What the game counts that a take from inside a place goes by. Both the take and what the scene sets can end the place, so a
     later line could no longer tell what it was."""
     return [state for move in beat.moves if move.inside for fact, name in sorted(move.when.reads)
-            if fact is Fact.STATE and work.catalogue.states[state := StateId(name)].measured]
+            if fact is Fact.STATE and counted(work.catalogue.states[state := StateId(name)])]
 
 
 def _can_play(beat: Beat, work: Working, after_night: bool) -> bool:

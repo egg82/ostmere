@@ -14,19 +14,21 @@ from ..bill.first_day import held as held_back
 from ..bill.paying import Billed, take
 from ..cardlife.hurts import healed
 from ..changes import held, shift
+from ..working.feeding import relit
 from ..hands.claims import owe
 from ..live import LiveFacts
 from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
-from ..plan import NIGHTFALL, town_stores
+from ..plan import NIGHTFALL, POST_MEALS, town_stores
 from .raids import raided
 from .places import worn
+from .post import burned, landed
 from .road import on_road, rested
 from ..settling.day import brought
 from ..shares import NONE
 from ..state import Economy
 from ..limits.floors import spare
 from ..limits.held import FED_LAST
-from ..stores import LAMP_OIL, Town, acts, amount_in, amounts, tonight
+from ..stores import LAMP_OIL, MEALS, Town, acts, amount_in, amounts, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
 """The states whose lamps are out, which a dusk reads as if none were."""
@@ -121,12 +123,16 @@ def banked(dawned: Dawned) -> Economy:
     return town.economy
 
 
+def worked(dawned: Dawned) -> Economy:
+    return relit(dawned.town)
+
+
 def printed(dawned: Dawned) -> Economy:
     """What the lines count by the day (item E9)."""
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, printed)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, worked, printed)
 
 
 def passed(dawned: Dawned) -> Billed:
@@ -135,11 +141,12 @@ def passed(dawned: Dawned) -> Billed:
     counted = _days_counted(dawned.town)
     night = replace(economy, tallies=counted, dusk=economy.time + NIGHTFALL)
     town = _brought(_owed(_spoiled(replace(dawned.town, economy=night, facts=_recounted(dawned.town, counted)))))
+    town = replace(town, economy=burned(town))
     for seam in SEAMS:
         town = replace(town, economy=seam(replace(dawned, town=town)))
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
     town = replace(town, economy=raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited))
-    economy = on_road(town, dawned.seen_week, dawned.first_days)
+    economy = landed(replace(town, economy=on_road(town, dawned.seen_week, dawned.first_days)))
     economy = worn(replace(town, economy=economy)) if dawned.turn else economy
     return Billed(rested(economy) if dawned.turn or dawned.bill and not held_back(town.economy) else economy, paid.sets)
 
@@ -200,5 +207,9 @@ def _spoiled(town: Town) -> Town:
             parts[store] = max(parts.get(store, NONE), effect.amount)
     town = replace(town, economy=replace(town.economy, tallies=tallies))
     for store, part in sorted(parts.items()):
-        town = _by(town, store, -int(amount_in(town.economy, store) * part))
+        spoiled = int(amount_in(town.economy, store) * part)
+        if store == POST_MEALS:  # EN161: the carts make it up out of the town's meals, as far as there are any.
+            made = min(spoiled, spare(town, MEALS))
+            town, spoiled = _by(town, MEALS, -made), spoiled - made
+        town = _by(town, store, -spoiled)
     return town

@@ -21,7 +21,8 @@ from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import by_hand, filling, with_work
-from .limits.kinds import shares_in
+from .limits.kinds import less_given, shares_in
+from .limits.spared import spared
 from .plan import HOURS, Plan
 from .settling.counts import count_of
 from .settling.signs import signed
@@ -150,12 +151,12 @@ def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
 def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     """What goes into each store for one `per` of the effect, below 0 for out of it."""
     each = number_of(town, effect.each) * signed(effect)
-    return tuple((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget))
+    return less_given(town.plan.catalogue, effect, ((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget)), lambda g: acts(town, g))
 
 
 def by_night(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
-    """What of a NIGHT's amounts runs evenly through the dark: all but what comes in. A need below none is what another is spared."""
-    return tuple((s, n) for s, n in amounts(town, effect) if n < 0 or effect.on is On.NEED)
+    """What of a NIGHT's amounts runs evenly through the dark: all but what comes in."""
+    return tuple((s, n) for s, n in amounts(town, effect) if n < 0 or effect.id in spared(town.plan.nightly))
 
 
 def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
@@ -170,7 +171,7 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
-                           spares=effect.on is On.NEED))
+                           spares=effect.on is On.NEED or effect.id in spared(town.plan.nightly)))
     out += filling(town.plan.catalogue.needs, town.facts, {u.source for u in out}, town.economy.pauses)
     has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
     out += [use for card in town.facts.holding(town.plan.gated_standing) if (use := line_use(town, card, card.id in has_a_share))]
@@ -210,7 +211,7 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
 def cap(town: Town, store: StoreId) -> int:
     """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
     (format.md, "Rates"). All that the season's bill can take at once is one cost too."""
-    if store in town.plan.uncapped:
+    if store in town.plan.uncapped and store not in town.plan.caps:
         return NO_CAP
     beside = [other for other in SHARE_A_CELLAR if other != store] if store in SHARE_A_CELLAR else []
     taken = sum((max(NONE, Fraction(amount_in(town.economy, s), QUANTITY_SCALE) - own_room(town, s)) for s in beside), NONE)

@@ -4,7 +4,7 @@ import type { Wire } from "../../api/reset";
 
 /** Every one the page asks for. test/reset/words.test.ts holds them to the sheets. */
 export const WORDS = [
-  "next", "show_rest", "go_on", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
+  "next", "show_rest", "scene_close", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
   "heading/waiting", "heading/happened", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon", "have",
   "short_of", "waiting_empty", "changed", "dismiss", "new_entry",
   "tab_work", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",

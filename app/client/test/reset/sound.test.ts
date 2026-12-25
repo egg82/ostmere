@@ -45,10 +45,11 @@ function run(files: readonly string[]): Run {
     open() {
       const speaker: Speaker = {
         unlock: () => undefined, refresh: () => undefined,
-        load: async (_, recording) => { await made.tap; return files.includes(recording); },
+        load: async (_, recording) => { if (recording === "held_breath") made.log.push("fetch held_breath"); await made.tap; return files.includes(recording); },
         once: (r) => { there(r); made.log.push(`once ${r}`); return () => made.log.push(`cut ${r}`); },
         bed: (r, on) => { there(r); made.log.push(`bed ${r} ${on ? "on" : "off"}`); },
         music: (r, done) => { there(r); made.log.push(`music ${r}`); ended = done; return { stop: () => made.log.push(`stop ${r}`) }; },
+        breathe: () => made.log.push("breath"),
       };
       return new Playing({
         speaker, mute: { get: () => !made.muted, set: (on) => { made.muted = !on; } },
@@ -272,6 +273,61 @@ for (const muted of [true, false]) {
   speaker.unlock();
   speaker.once("crow")();
   assert.equal(speaker.music("one", () => undefined), null);
+}
+
+// the held breath is an effect in the page: nothing is fetched for it, and muted it does nothing
+for (const muted of [false, true]) {
+  const r = run(ALL), playing = r.open();
+  await step(r, () => playing.draw([]));
+  r.muted = muted;
+  assert.deepEqual(await step(r, () => playing.draw([sound("moths", "once", ["held_breath"])])), muted ? [] : ["breath"]);
+}
+
+// it turns everything down on the one way out, by its times, and only where something is playing
+{
+  const moves: string[] = [];
+  let now = 0, on = true;
+  const param = (to: unknown[]) => ({ value: 1, cancelScheduledValues: () => undefined,
+    setValueAtTime: (v: number, t: number) => { to.push(`set ${v} ${+t.toFixed(2)}`); },
+    linearRampToValueAtTime: (v: number, t: number) => { to.push(`ramp ${v} ${+t.toFixed(2)}`); } });
+  const destination = {};
+  const context: SpeakerContext = {
+    state: "running", get currentTime() { return now; }, destination,
+    createGain: () => {
+      const mine: string[] = [];
+      const gain = { gain: param(mine), connect: (to: unknown) => { if (to === destination) gain.gain = param(moves); } };
+      return gain;
+    },
+    createBufferSource: () => ({ buffer: null, loop: false, playbackRate: { value: 1 }, connect: () => undefined, onended: null, start: () => undefined, stop: () => undefined }),
+    decodeAudioData: async () => ({ duration: 2 }),
+    resume: async () => undefined, suspend: async () => undefined,
+  };
+  const speaker = webSpeaker({ makeContext: () => context, fetchBytes: async () => new ArrayBuffer(8),
+    page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => on, set: (next) => { on = next; } } });
+  const breath = () => { moves.length = 0; speaker.breathe(); return [...moves]; };
+  const down = () => [`set 1 ${now}`, `ramp 0 ${+(now + 0.08).toFixed(2)}`, `set 0 ${+(now + 2.98).toFixed(2)}`, `ramp 1 ${+(now + 3.88).toFixed(2)}`];
+  assert.deepEqual(breath(), [], "before the first tap");
+  speaker.unlock();
+  for (const [kind, recording] of [["bed", "wind"], ["music", "one"], ["once", "crow"]] as const) await speaker.load(kind, recording);
+  assert.deepEqual(breath(), [], "nothing playing");
+  speaker.bed("wind", true);
+  assert.deepEqual(breath(), down());
+  speaker.bed("wind", false);
+  assert.deepEqual(breath(), []);
+  const song = speaker.music("one", () => undefined)!;
+  assert.deepEqual(breath(), down());
+  song.stop();
+  assert.deepEqual(breath(), []);
+  speaker.once("crow");
+  now = 1.5;
+  assert.deepEqual(breath(), down());
+  now = 2.5;
+  assert.deepEqual(breath(), [], "the one shot is over");
+  speaker.once("crow")();
+  assert.deepEqual(breath(), [], "the one shot is cut");
+  speaker.bed("wind", true);
+  on = false;
+  assert.deepEqual(breath(), [], "muted");
 }
 
 // the caption's gap: above the lowest controls, in its own column only, and where they fill the page, the least of them

@@ -35,7 +35,7 @@ CARRIED = {
             "spot spot[].when spot[].spot",
     "lines": "id late in seq who when text sets.* silent tap tap.name tap.spot struck after_scene fills.* leads leads.*",
     "rates": "id when but cards amount takes_over cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor hurt clears head_start in_place_of first_waits_for acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
-             "acts.in acts.every acts.person from pool after.rate after.days goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",
+             "acts.in acts.every acts.person from pool after.rate after.days load.rate load.worth goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
               "night.spot[].spot day.before.spot day.before.pose "
@@ -53,7 +53,7 @@ CARRIED = {
     "maps": "id title when shows[].when shows[].shows marks[].place marks[].when marks[].until marks[].at marks[].at[].when marks[].at[].at "
             "names[].text names[].when names[].until names[].at names[].at[].when names[].at[].at ground[].id ground[].when ground[].until "
             "ground[].at ground[].at[].when ground[].at[].at ground[].line ground[].line[].when ground[].line[].line ground[].box "
-            "lamps.when lamps.line rim_from rim[].id rim[].when rim[].to rim[].at rim[].at[].when rim[].at[].at "
+            "lamps.when lamps.line rim_from rim_dunes rim[].id rim[].when rim[].to rim[].at rim[].at[].when rim[].at[].at "
             "rim[].line rim[].line[].when rim[].line[].line",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
 }

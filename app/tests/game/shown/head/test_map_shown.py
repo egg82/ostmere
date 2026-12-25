@@ -105,12 +105,31 @@ def test_the_rim_is_what_holds_and_stops_where_the_light_does(monkeypatch: pytes
     assert near.rim == (((5, 10),), road) and far.rim == ()
 
 
+@pytest.mark.parametrize(("rim_from", "when", "dunes"), [(ALWAYS, ALWAYS, True), (ALWAYS, NO, False), (ALWAYS, None, False), (NO, ALWAYS, False)])
+def test_dunes_run_round_a_drawn_rim_while_the_sheet_says(rim_from: Condition, when: Condition | None, dunes: bool) -> None:
+    near, = shown(drawn(replace(sheet(), rim=RIM[:1], rim_from=rim_from, rim_dunes=when)))
+    assert near.dunes is dunes
+
+
 def test_the_lamps_and_the_rim_go_out_on_the_wire() -> None:
     from ashfall_app.game.api import view
-    made = drawn(replace(sheet(), lamps=Lamps(ALWAYS, ((5, 9), (5, 8))), rim=RIM[:1], rim_from=ALWAYS))
+    made = drawn(replace(sheet(), lamps=Lamps(ALWAYS, ((5, 9), (5, 8))), rim=RIM[:1], rim_from=ALWAYS, rim_dunes=ALWAYS))
     got, = wire_view(view(begun(made), made)).map
     assert [(x.x, x.y, x.lamp) for x in got.lamps] == [(5, 9, LampState.UNLIT), (5, 8, LampState.UNLIT)]
-    assert [[(x.x, x.y) for x in line.points] for line in got.rim] == [[(5, 10)]]
+    assert [[(x.x, x.y) for x in line.points] for line in got.rim] == [[(5, 10)]] and got.dunes
+
+
+@pytest.mark.parametrize("found", [False, True])
+def test_a_name_on_the_whole_land_waits_for_its_drawing(made: Catalogue, found: bool) -> None:
+    d = desk(late_save(Ids.of(made)), made, Seam())
+    ends = {(Fact.DONE, f"found_{x}"): found for x in ("gate", "stop", "halt", "wool")}
+    d.work.facts = facts_of(made, {(Fact.SEEN, "near_bank"): True, (Fact.STATE, "o_go_on"): True} | ends)
+    land = next(s for s in sheets(d) if s.sheet == "whole_land")
+    drawn = {p.piece.removeprefix("map_whole_land_") for p in land.picture.pieces}
+    named = {n.text for n in land.names}
+    theirs = {made.called[f"heading:map_{x}"] for x in ("gate", "stop", "halt", "wool")}
+    assert named & theirs == (theirs if found else set())
+    assert drawn & {"gate_house", "stop", "halt", "wool"} == ({"gate_house", "stop", "halt", "wool"} if found else set())
 
 
 WALL: dict[Name, Value] = {(Fact.SEEN, "map_sheet"): True, (Fact.SEEN, "B24"): True, (Fact.OPENED, "i-7"): True}

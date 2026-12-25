@@ -21,7 +21,7 @@ from ..limits.floors import floor
 from ..limits.levels import practice
 from ..limits.rooms import room_turns
 from ..measures import FULL, WEEK, Seen, turns
-from ..plan import Plan
+from ..plan import POST_FUEL, Plan
 from ..skills.tops import reach
 from ..state import CardState, Economy, Learned, QueuedTap
 from ..stores import MEALS, amount_in, open_backings
@@ -29,8 +29,8 @@ from .instant import Instant, an_hour, noted
 
 KEEPS = 12
 """How many a loop holds at once, more than the stops of any round there is."""
-BY_AMOUNT = (*cellar.BOTH, MEALS, StoreId("heap"), StoreId("near_roots"))
-"""Stores whose very amount is read: caps that move with each other, a day's food, and the heaps, which are counted in whole things."""
+BY_AMOUNT = (*cellar.BOTH, MEALS, StoreId("heap"), StoreId("near_roots"), POST_FUEL)
+"""Stores whose very amount is read: caps that move with each other, a day's food, the post's nights, and the heaps, which are counted in whole things."""
 
 
 @dataclass(eq=False)

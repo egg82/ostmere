@@ -1,11 +1,20 @@
 """Which kind of rate an effect is, by its own words alone. plan.py sorts a catalogue's by these."""
+from collections.abc import Callable, Iterable
+from fractions import Fraction
+
+from ...design.catalogue import Catalogue
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
+from ...design.ids import EffectId
+from ...design.until_change.same import Same
 from ...engine.core.ids import StoreId
 from ..hands.hours import HAND_HOURS
 from .later import town_stores
 
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
 """What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
+
+_GIFTS: Same[tuple[Effect, ...]] = Same()
+_LOADED: Same[frozenset[EffectId]] = Same()
 
 
 def fires(effect: Effect) -> bool:
@@ -16,6 +25,15 @@ def fires(effect: Effect) -> bool:
     if effect.per is Per.EACH:
         return bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)
     return effect.per is Per.ONCE or effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
+
+
+def by_store(rates: Iterable[Effect]) -> dict[StoreId, tuple[Effect, ...]]:
+    """By each store that they reach, in their order."""
+    out: dict[StoreId, tuple[Effect, ...]] = {}
+    for rate in rates:
+        for store in town_stores(rate):
+            out[store] = (*out.get(store, ()), rate)
+    return out
 
 
 def starts(effect: Effect) -> bool:
@@ -34,3 +52,25 @@ def spoils(effect: Effect) -> bool:
     what some beds bear, is something else."""
     by_season = effect.per is Per.SEASON and bool(town_stores(effect)) and all(isinstance(w, PlaceTarget) for w in effect.within)
     return effect.unit == "fraction" and effect.on in (On.STORE, On.NEED) and (effect.per in (Per.DAY, Per.NIGHT) or by_season)
+
+
+def is_gift(e: Effect) -> bool:
+    """What somebody gives a place of what it needs, for nothing, so that the town doesn't (655 D)."""
+    return (e.on is On.NEED and e.op is Do.TAKE and e.per is Per.DAY and e.unit is None and isinstance(e.amount, Fraction)
+            and any(isinstance(w, PlaceTarget) for w in e.within))
+
+
+def loaded(catalogue: Catalogue) -> frozenset[EffectId]:
+    """The rates that are a cart's load: each acts only through its cart (657 B)."""
+    return _LOADED.of(catalogue, lambda: frozenset(e.load.rate for e in catalogue.effects.values() if e.load))
+
+
+def less_given(catalogue: Catalogue, need: Effect, moves: Iterable[tuple[StoreId, Fraction]],
+               acting: Callable[[Effect], bool]) -> tuple[tuple[StoreId, Fraction], ...]:
+    """What goes to a place, less what is given of it that day: never below none (655 D)."""
+    if need.on is not On.NEED or not need.within:
+        return tuple(moves)
+    gifts = _GIFTS.of(catalogue, lambda: tuple(e for e in catalogue.effects.values() if is_gift(e)))
+    given = [(g, g.amount) for g in gifts if isinstance(g.amount, Fraction) and g.within == need.within and acting(g)]
+    return tuple((store, min(Fraction(0), n + sum((a for g, a in given if StoreTarget(store) in g.reaches), Fraction(0))) if n < 0 else n)
+                 for store, n in moves)

@@ -17,6 +17,7 @@ from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cards import finish, held_up, state_of, stops_short, withdrawn
+from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, Seen, counts
@@ -205,7 +206,7 @@ class Loop:
     def _due(self, at: Instant, watched: frozenset[StateId] | None) -> Instant | None:
         """All that happens before time moves, a kind at a time. None: something did, and the town is to be settled again, or the story asked
         first where `afresh` or `sets` says so."""
-        taught = pins_down(replace(at.town, economy=lifted(replace(at.town, economy=fired(at.town)))))
+        taught = pins_down(replace(at.town, economy=lifted(replace(at.town, economy=fired(replace(at.town, economy=added(at.town)))))))
         if (paid := hurt_now(replace(at.town, economy=taught))) != self.economy:
             self.economy = paid
             return None
