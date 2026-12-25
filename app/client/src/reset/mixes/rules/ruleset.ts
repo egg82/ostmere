@@ -8,7 +8,7 @@ export type StoreRule = Extract<Rule["when"], { kind: "store" }>;
 /** Every way to the rules is shut until their tab opens. */
 export const rulesOpen = (view: Wire["View"]): boolean => view.screens.some((s) => s.screen === "rules");
 
-const UNITS_PER_ITEM = 3_600_000;
+export const UNITS_PER_ITEM = 3_600_000;
 
 /** A level as typed, in engine units. Null: it isn't a number of items. */
 export function units(typed: string): number | null {

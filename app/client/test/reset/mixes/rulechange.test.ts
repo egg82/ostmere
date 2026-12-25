@@ -1,4 +1,5 @@
 // The day's rules changed in place (SC75): moved, taken out and their levels set, each by one action with the whole list and no name.
+// A level is read and set as a percent of what its store can hold, 200 here, and kept as an amount.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
@@ -46,20 +47,37 @@ assert.deepEqual(await sent(p, at(0, ".rule-up")), [], "the first has nowhere to
 assert.deepEqual([at(0, ".rule-up").getAttribute("aria-disabled"), at(3, ".rule-down").getAttribute("aria-disabled")], ["true", "true"]);
 assert.ok(at(1, ".rule-out").getAttribute("aria-label")!.startsWith("Delete rule: "));
 
-// the levels, in items; only a store's rule has them
+// the levels, in percent with the amount beside; only a store's rule has them
 assert.deepEqual([2, 3].map((i) => rows(p)[i]!.querySelector(".rule-level")), [null, null]);
-assert.equal(Reflect.get(at(0, ".rule-level"), "value"), "2");
+assert.deepEqual([".rule-level", ".rule-until"].map((c) => Reflect.get(at(0, c), "value")), ["1", "2"]);
+assert.deepEqual(rows(p)[0]!.querySelectorAll(".rule-amount").map((n) => n.textContent), ["(2)", "(4)"]);
+assert.deepEqual(rows(p)[0]!.querySelectorAll(".rule-number").map((n) => n.textContent), ["%", "%"]);
 const type = (row: number, selector: string, to: string): Promise<unknown> => {
   Object.assign(at(row, selector), { value: to });
   return sent(p, at(row, selector), "change");
 };
-assert.deepEqual(await type(0, ".rule-level", "3,5"), all([{ ...low, when: bare(low!.when, { level_units: 3.5 * Q }) }, high, wet, other]));
-assert.deepEqual(await type(1, ".rule-until", "1"), all([low, { ...high, when: bare(high!.when, { until_units: Q }) }, wet, other]));
+assert.deepEqual(await type(0, ".rule-level", "1,5"), all([{ ...low, when: bare(low!.when, { level_units: 3 * Q }) }, high, wet, other]));
+assert.deepEqual(await type(1, ".rule-until", "1"), all([low, { ...high, when: bare(high!.when, { until_units: 2 * Q }) }, wet, other]));
 // where it lets go is never on the wrong side: the other level follows the one typed
-assert.deepEqual(await type(0, ".rule-level", "6"), all([{ ...low, when: bare(low!.when, { level_units: 6 * Q, until_units: 6 * Q }) }, high, wet, other]));
-assert.deepEqual(await type(1, ".rule-until", "11"), all([low, { ...high, when: bare(high!.when, { level_units: 11 * Q, until_units: 11 * Q }) }, wet, other]));
+assert.deepEqual(await type(0, ".rule-level", "6"), all([{ ...low, when: bare(low!.when, { level_units: 12 * Q, until_units: 12 * Q }) }, high, wet, other]));
+assert.deepEqual(await type(1, ".rule-until", "11"), all([low, { ...high, when: bare(high!.when, { level_units: 22 * Q, until_units: 22 * Q }) }, wet, other]));
 assert.deepEqual(await type(0, ".rule-level", "lots"), []);
-assert.equal(Reflect.get(at(0, ".rule-level"), "value"), "2", "what isn't a number is put back");
+at(0, ".rule-level").dispatchEvent(new FakeEvent("blur"));
+assert.equal(Reflect.get(at(0, ".rule-level"), "value"), "1", "what isn't a number is put back");
+
+// minus and plus go to the next five, and steps one after another are one change
+const stepped = async (row: number, ...presses: string[]): Promise<unknown> => {
+  const before = p.server.asked.length;
+  for (const selector of presses) press(at(row, selector));
+  assert.equal(p.server.asked.length, before, "not before the last of them");
+  await wait(450);
+  return p.server.asked.slice(before).map((a) => a.action);
+};
+assert.deepEqual(await stepped(0, ".level-more"), all([{ ...low, when: bare(low!.when, { level_units: 10 * Q, until_units: 10 * Q }) }, high, wet, other]));
+assert.deepEqual(await stepped(0, ".level-more", ".level-more", ".level-more", ".level-less"), all([{ ...low, when: bare(low!.when, { level_units: 20 * Q, until_units: 30 * Q }) }, high, wet, other]));
+assert.deepEqual(await stepped(0, ".level-less"), all([{ ...low, when: bare(low!.when, { level_units: 0 }) }, high, wet, other]));
+// up to full: a mix's rule comes on past its level, so full is a hair under
+assert.deepEqual(await type(1, ".rule-level", "100"), all([low, { ...high, when: bare(high!.when, { level_units: 200 * Q - 1 }) }, wet, other]));
 
 // no answer: the line says so
 p.server.act = () => Promise.reject(new Error("no network"));
@@ -69,7 +87,7 @@ assert.equal(p.root.querySelector(".mix-rules > .refused")!.textContent, "The ga
 // a store's rule is one line: its levels are typed where they are read, and what is heard is the sentence
 const line = await opened();
 const first = line.root.querySelector(".rule-row")!;
-assert.equal(first.querySelector(".heard-only")!.textContent, "Under 2 red paint, until 4: Sundays");
+assert.equal(first.querySelector(".heard-only")!.textContent, "Under 1 red paint, until 2: Sundays");
 assert.ok(first.querySelector(".rule-line .rule-level") && first.querySelector(".rule-line .rule-until") && first.querySelector(".rule-line .rule-head"));
 assert.equal(first.querySelectorAll(".rule-line i").every((i) => i.getAttribute("aria-hidden") === "true"), true);
 
@@ -109,3 +127,19 @@ m.server.act = (body) => { m.server.asked.push(body); return m.server.open().the
 press(part(0, ".rule-down"));
 await wait(20);
 assert.deepEqual([shownMenus(), fakeDocument.activeElement], [[], part(1, ".rule-handle")], "the handle of the rule that moved");
+
+// the menu lies over everything, under its handle, or above it where the screen ends
+const at740 = async (top: number): Promise<FakeEl> => {
+  const q = await opened();
+  const row = rows(q)[1]!, menu = row.querySelector(".rule-menu")!;
+  Object.assign(row.querySelector(".rule-handle")!, { rect: { left: 300, right: 344, top, bottom: top + 44, width: 44, height: 44 } });
+  Object.assign(menu, { rect: { left: 0, right: 120, top: 0, bottom: 132, width: 120, height: 132 } });
+  press(row.querySelector(".rule-handle")!);
+  assert.deepEqual([menu.getAttribute("popover"), menu.onTop], ["manual", true]);
+  return menu;
+};
+assert.deepEqual([(await at740(100)).style["top"], (await at740(100)).style["left"]], ["144px", "224px"]);
+assert.equal((await at740(650)).style["top"], "518px");
+const shutAgain = await at740(650);
+press(shutAgain.querySelector(".rule-down")!);
+assert.equal(shutAgain.onTop, false);

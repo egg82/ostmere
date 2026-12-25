@@ -7,6 +7,36 @@ import { moved, type Rule } from "./ruleset";
 
 export interface RuleMenu { node: HTMLElement; draw(ctx: ScreenContext): void; shut(): void }
 
+/** Under the handle, or above it where there is no room, and never past an edge of the screen. */
+function place(menu: HTMLElement, handle: HTMLElement): void {
+  const by = handle.getBoundingClientRect(), { width, height } = menu.getBoundingClientRect();
+  const top = by.bottom + height <= window.innerHeight ? by.bottom : by.top - height;
+  menu.style.top = `${Math.max(0, Math.min(top, window.innerHeight - height))}px`;
+  menu.style.left = `${Math.max(0, by.right - width)}px`;
+}
+
+/** The menu over the whole page, going with its handle as the page scrolls. */
+function overPage(menu: HTMLElement, handle: HTMLElement): { open(): void; shut(): void } {
+  const follow = (): void => { place(menu, handle); };
+  menu.hidden = true;
+  menu.setAttribute("popover", "manual");
+  return {
+    open: () => {
+      menu.hidden = false;
+      menu.showPopover();
+      follow();
+      document.addEventListener("scroll", follow, true);
+      window.addEventListener("resize", follow);
+    },
+    shut: () => {
+      menu.hidePopover();
+      menu.hidden = true;
+      document.removeEventListener("scroll", follow, true);
+      window.removeEventListener("resize", follow);
+    },
+  };
+}
+
 export function ruleMenu(shown: () => RuleShown, send: (rules: Rule[], focus?: number, onHandle?: boolean) => void): RuleMenu {
   const node = el("div", "rule-tools");
   const handle = el("button", "quiet-button rule-handle");
@@ -36,9 +66,10 @@ export function ruleMenu(shown: () => RuleShown, send: (rules: Rule[], focus?: n
     if (e.type === "click" && !to.closest("button, input, select, a")) handle.focus();
   };
   const back = new Layer(() => { shut(); handle.focus(); });
+  const over = overPage(menu, handle);
   function shut(): void {
     if (menu.hidden) return;
-    menu.hidden = true;
+    over.shut();
     handle.setAttribute("aria-expanded", "false");
     document.removeEventListener("click", elsewhere, true);
     document.removeEventListener("focusin", elsewhere, true);
@@ -46,17 +77,15 @@ export function ruleMenu(shown: () => RuleShown, send: (rules: Rule[], focus?: n
   }
   handle.type = "button";
   handle.setAttribute("aria-expanded", "false");
-  menu.hidden = true;
   handle.addEventListener("click", () => {
     tapFeedback();
     if (!menu.hidden) { shut(); handle.focus(); return; }
-    menu.hidden = false;
+    over.open();
     handle.setAttribute("aria-expanded", "true");
     document.addEventListener("click", elsewhere, true);
     document.addEventListener("focusin", elsewhere, true);
     back.set(true);
     [up, down, out].find((b) => b.getAttribute("aria-disabled") !== "true")!.focus();
-    menu.scrollIntoView({ block: "nearest" });
   });
   node.addEventListener("keydown", (e) => {
     if ((e as KeyboardEvent).key !== "Escape" || menu.hidden) return;
