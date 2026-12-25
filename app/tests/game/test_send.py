@@ -104,6 +104,14 @@ def test_a_card_that_sends_its_own_cant_be_stopped_yet() -> None:
     assert out(save) == (A,) and tap(save, game) is None and why(save, game).why is Why.NOT_BUILT
 
 
+@pytest.mark.xfail(strict=True, reason="WR2-1")
+def test_a_card_that_sends_its_own_offers_a_stop() -> None:
+    """EN38."""
+    game = made(walk(stages=None, waits=NEVER, empty=(A,)))
+    save = advance(start(game), game, HOUR).save
+    assert out(save) == (A,) and tap(save, game) is not None
+
+
 @pytest.mark.parametrize(("change", "people", "reason"), [
     ({}, (), Why.PARTY_SIZE), ({}, (A, B, C), Why.PARTY_SIZE), ({}, (A, A), Why.BAD_SHAPE), ({}, (PersonId("nobody"),), Why.NOT_OFFERED),
     ({"inputs": {"ore": 5}}, (A,), Why.SHORT), ({"needs": {1: Atom(Fact.STATE, "ready")}}, (A,), Why.GREYED),
