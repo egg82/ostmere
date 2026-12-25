@@ -60,6 +60,21 @@ assert.deepEqual([said(p), asked, cards(p)], [["s1", "s2"], ["s1", "s2"], n]);
 await answer(shown(all));
 assert.equal(cards(p), n);
 
+// a long scene has the picture's column, and as it ends the strip tells the next: the page stands as it was before the long one
+({ p, asked, answer } = await up());
+p.held.take(shown({ ...less("long"), scene: { ...tells("long")!, lines: [line("a"), line("b"), line("c")] } }));
+await wait(80);
+for (let i = 0; i < 2; i++) p.main().click();
+await wait(20);
+assert.deepEqual([asked, cards(p)], [["long"], n]);
+await answer(shown(less("s1")));
+p.main().click();
+await wait(20);
+assert.equal(p.root.querySelector(".left > .scene-screen"), null);
+assert.deepEqual([asked, cards(p)], [["long", "s1"], n]);
+await answer(shown(all));
+assert.equal(cards(p), n);
+
 // refused, or no answer: it is drawn, and the server is told with the next view and not before
 for (const got of [{ kind: "refused", why: "short", blocked: null, cannot_go: [], view: null } as Reply, new Error("lost")]) {
   ({ p, asked, answer } = await up());

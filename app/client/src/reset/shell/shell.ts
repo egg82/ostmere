@@ -58,6 +58,8 @@ export class Shell {
   /** The same by row, for a screen that is made again. */
   private readonly places = new Map<string, number>();
   private shownAt = 0;
+  /** The view that the page round a scene was last drawn from, and since when it had been on screen. */
+  private stood: { view: View; at: number } | null = null;
   /** Where the keyboard was on each screen that isn't in the page, by the row's key, or by the screen for one over a row. */
   private readonly hands = new Map<string | Screen, (now: HTMLElement) => boolean>();
   /** The scene beside it. */
@@ -177,11 +179,13 @@ export class Shell {
 
   /** What the page is drawn from. With a scene nobody has read the server sends the town as it was before it: when the strip tells of that
    * scene at once, the page stands as it is till the answer. */
-  private drawnFrom(sent: View): View {
+  private drawnFrom(sent: View): { view: View; at: number } {
+    const { stood } = this;
     const was = this.shown;
     this.shown ??= sent;   // the strip's words are a view's
     this.frame.say(sent, this.past);
-    return was && this.frame.strip.waits(sent) && !this.rowOf(was).goalOnly ? was : sent;
+    if (stood && this.frame.strip.waits(sent) && !this.rowOf(stood.view).goalOnly) return stood;
+    return { view: sent, at: sent === was ? this.shownAt : performance.now() };
   }
 
   private rowOf(view: View): ScreenRow {
@@ -193,11 +197,12 @@ export class Shell {
   private show(sent: View): void {
     const was = this.shown;
     this.uncover();
-    const view = this.drawnFrom(sent);
-    if (was !== view) this.shownAt = performance.now();
+    const from = this.drawnFrom(sent), { view } = from;
     this.shown = view;
+    this.shownAt = from.at;
     this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
     const row = this.rowOf(view);
+    if (!row.goalOnly || (wide() && !this.mounted)) this.stood = from;
     if (row.goalOnly && wide() && !this.mounted) this.standRound(view);
     const over = row.goalOnly ? null : this.over(row);
     this.visits.keep((o) => o === "home" || (o === "waiting" && this.asking.listed) || this.asking.has(o));
