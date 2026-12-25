@@ -32,6 +32,7 @@ import "./css/foot.css";
 import "../reminders.css";
 import "./css/frame.css";
 import "./css/phone.css";
+import "./css/lit.css";
 import { httpApi } from "../api/api";
 import { initTelemetry } from "../telemetry";
 import { walkOffStale } from "../ui/back";

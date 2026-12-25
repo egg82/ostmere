@@ -20,9 +20,9 @@ body { margin: 0; color: var(--ink); background: var(--bg); font: 400 var(--t-bo
 /* The two kinds of button: what goes on, and what is beside it. Both are a thumb tall (44 px at the smallest text). */
 .main-button, .quiet-button { min-height: 2.75rem; padding: .5rem 1rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; box-shadow: var(--drop); font: inherit; font-size: var(--t-story); line-height: 1.2; transition: transform var(--settle-ms) var(--settle-ease); }
 .main-button { font-weight: 500; color: var(--on-ember); background: var(--ember); }
-.main-button:hover { background: var(--ember-hot); }
+@media (hover: hover) { .main-button:hover { background: var(--ember-hot); } }
 .quiet-button { color: var(--ink-hi); background: var(--raise); }
-.quiet-button:hover { background: var(--press); }
+@media (hover: hover) { .quiet-button:hover { background: var(--press); } }
 .main-button:active, .quiet-button:active { transform: translateY(2px); transition-duration: var(--press-ms); }
 .main-button[aria-busy="true"] { opacity: .72; cursor: progress; }
 /* one whose tap would do nothing: grey, still reached and read, and it doesn't press */

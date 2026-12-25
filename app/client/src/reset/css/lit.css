@@ -1,0 +1,20 @@
+/* What every control shows under a mouse and while pressed (SC76): the quiet button's tint and its step down, on the control alone.
+   The hover only where there is a mouse, so that nothing stays lit after a tap. One that rests at the tint already (on a sheet or the
+   head, open or chosen) takes the next one up. Read last. */
+:where(.th-head, .sheet, .sm-sheet, .tq-foot, .mt-sheet, .rule-choose, .sm-hours, .rule-row.open) :is(.quiet-button, .pick-button, .choice, .rule-unit),
+.pin-mode[aria-pressed="true"], :is(.quiet-button, .sm-cell)[aria-expanded="true"], .rail .tab[aria-current] { --lit: var(--rule); }
+@media (hover: hover) {
+  :is(.rail .tab, .tab, .quiet-button, .sm-head, .sm-cell, .sm-unit, .sm-x, .tq-close, .way, .to-place, .skill-row, .place-row, .map-name, .sheet-tab,
+    .pick-button, .rule-close, .rule-unit, .choice, .card-more, .mt-keys > button):hover:not(:disabled, [aria-disabled="true"]) { background: var(--lit, var(--press)); }
+  :is(.mt-tap, .rule-tap):hover::after { background: color-mix(in srgb, var(--ink-hi) 4%, transparent); }
+  .map-dot.lit { background: var(--ink-hi); }
+  :is(.people-search, .feedback-field):hover { border-color: var(--ink-dim); }
+  .ask-name:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .row-share:hover { box-shadow: inset 0 0 0 1px var(--ink-dim); }
+}
+:is(.people-search, .feedback-field, .ask-name, .row-share) { cursor: text; }
+:is(.rail .tab, .tab, .sm-head, .sm-cell, .sm-unit, .sm-x, .tq-close, .way, .to-place, .skill-row, .place-row, .map-name, .sheet-tab,
+  .pick-button, .rule-close, .rule-unit, .choice, .card-more, .mt-keys > button):active:not(:disabled, [aria-disabled="true"]) { background: var(--lit, var(--press)); transform: translateY(2px); }
+:is(.mt-tap, .rule-tap):active::after { background: color-mix(in srgb, var(--ink-hi) 4%, transparent); }
+:where(.tab, .sm-head, .sm-cell, .sm-unit, .sm-x, .tq-close, .way, .to-place, .skill-row, .place-row, .map-name, .sheet-tab, .pick-button,
+  .rule-close, .rule-unit, .choice, .card-more, .mt-keys > button):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }

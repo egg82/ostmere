@@ -147,7 +147,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .to-place > .place-name { flex: 1 0 calc(100% - 2rem); color: var(--ink-hi); }
 .to-place > .goes-on { font-size: var(--t-meta); }
 .to-place::after { content: "\203A"; margin-left: auto; font-size: var(--t-story); line-height: 1; }
-.to-place:hover { color: var(--ink-hi); }
+@media (hover: hover) { .to-place:hover { color: var(--ink-hi); } }
 :is(.tab, .to-place):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* the bar at the foot of a phone, as today's (css/phone-frame.css): five places that are each a tab's own, its sign (css/shared/tab-signs.css) over
