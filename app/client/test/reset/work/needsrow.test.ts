@@ -16,12 +16,12 @@ async function row(opening: boolean, need: number, have: number | null, one: str
   return p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.closest(".work-card")!.querySelector(".card-need")!.textContent;
 }
 
-assert.equal(await row(true, 12, 1), "stones 12 · have 1");
-assert.equal(await row(true, 1, 0), "stones 1 · have 0");
+assert.equal(await row(true, 12, 1), "stones 1 / 12");
+assert.equal(await row(true, 1, 0), "stones 0 / 1");
 assert.equal(await row(true, 3, null), "stones 3");
 
-assert.equal(await row(false, 14, 2), "stones 14 · have 2", "after the opening the tile is the same");
+assert.equal(await row(false, 14, 2), "stones 2 / 14", "after the opening the tile is the same");
 
 // a part of a thing is whole: what is needed rounded up, what there is rounded down
-assert.equal(await row(true, 2.2, 1.8), "stones 3 · have 1");
-assert.equal(await row(false, 3, 2.8), "stones 3 · have 2");
+assert.equal(await row(true, 2.2, 1.8), "stones 1 / 3");
+assert.equal(await row(false, 3, 2.8), "stones 2 / 3");

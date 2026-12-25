@@ -552,6 +552,11 @@ export interface components {
              *     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on.
              */
             work_a_day: components["schemas"]["HandSeconds"] | null;
+            /**
+             * Gives
+             * @description The stores on screen that it makes.
+             */
+            gives: components["schemas"]["Id"][];
         };
         /**
          * CardChange

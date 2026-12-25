@@ -1,10 +1,11 @@
-// "When ready" on a card's row: puts it at the queue's end, while Card.opens_at says when it could be tapped. Once in, it says so and stays where it was.
+// "When ready" on a card's row: puts it at the queue's end, while Card.opens_at says when it could be tapped. Once in, the button says
+// its place in Next, and a second press takes the card out.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
 import { going } from "../work/facts";
-import { withCard } from "./entries";
+import { entryOf, setQueue, withCard } from "./entries";
 
 /** `button` stands beside the card's head and `said` under it. */
 export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLElement; draw(card: Wire["Card"], view: View): void } {
@@ -13,9 +14,16 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
   button.hidden = true;
   let shown: { card: Wire["Card"]; view: View } | null = null;
   const doing = new Doing(ctx, () => { button.setAttribute("aria-busy", String(doing.busy)); });
+  const mine = (view: View, card: Wire["Card"], n: number): boolean => {
+    const q = view.queued[n]!;
+    return q.kind !== "mix" && q.card === card.card && n !== view.queued_on;
+  };
   button.addEventListener("click", () => {
-    if (!shown || button.getAttribute("aria-disabled") === "true") return;
-    const action = withCard(shown.view, shown.card, going(shown.view, shown.card));
+    if (!shown) return;
+    const { view, card } = shown;
+    const action = button.getAttribute("aria-pressed") === "true"
+      ? setQueue(view.queued.filter((_, n) => !mine(view, card, n)).map(entryOf))
+      : withCard(view, card, going(view, card));
     if (action === null) return;
     tapFeedback();
     void doing.ask(action);
@@ -26,13 +34,15 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
     draw: (card, view) => {
       shown = { card, view };
       doing.draw(view);
-      const queued = view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
+      const first = view.queued.findIndex((_, n) => mine(view, card, n)), queued = first >= 0;
       button.hidden = !queued && (card.queue_as !== "tap" || card.opens_at === null);
       if (button.hidden) return;
-      const words = ctx.word(queued ? "queued" : "when_ready");
+      // its place among those waiting: what the hands are on is not one of them
+      const at = first + (view.queued_on !== null && view.queued_on < first ? 0 : 1);
+      const words = queued ? `${ctx.word("heading/queue")} ${at}` : ctx.word("when_ready");
       setText(button, words);
-      button.setAttribute("aria-label", `${words}: ${card.name}`);
-      button.setAttribute("aria-disabled", String(queued));
+      button.setAttribute("aria-label", queued ? `${words}: ${card.name}. ${ctx.word("queue_remove")}` : `${words}: ${card.name}`);
+      button.setAttribute("aria-pressed", String(queued));
     },
   };
 }

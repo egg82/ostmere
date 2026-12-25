@@ -1,0 +1,91 @@
+// A card is a row (SC23): one button wherever a press would change something now, raised or filled by the mix; the row a tap is
+// running and a flat row are none. Under its name stand what it needs, what it gives and its upside.
+import assert from "node:assert/strict";
+import { wait, type Page } from "../../page";
+import { at, price, row, send, sheet, tap, up, type View } from "../tiles";
+
+const UNIT = 3_600_000;
+const store = (name: string, have: number): View["stores"][number] => ({
+  store: name, name, at_place: null, new: false, now: { since: 0, value: have * UNIT, rate: 0, limit: null }, cap: 18 * UNIT, fills_at: null, empties_at: null,
+  sources: [], made_by: [], split: [], rated: true, went_out: [], untimed: false, wolves: null,
+});
+const press = (p: Page, id: string) => row(p, id).querySelector(".card-tap")!;
+const role = (p: Page, id: string): [string | null, string | null] => [press(p, id).getAttribute("role"), press(p, id).getAttribute("tabindex")];
+const open = (p: Page, id: string): string | null => row(p, id).querySelector(".card-more")!.getAttribute("aria-expanded");
+
+// raised, filled by a tap, flat: only the raised one is a button, and the dots of all three are
+const busy = { group: "under_way", ready_at: 9e9, one_tap: null } as const;
+const view = at([{}, busy, { price: [price("roots", 3, 0)], one_tap: null }]);
+let p = await up(view);
+assert.deepEqual([role(p, "x0"), role(p, "x1"), role(p, "x2")], [[null, "0"], ["group", "-1"], ["group", "-1"]]);
+const asked = p.server.asked.length;
+for (const id of ["x1", "x2"]) {
+  await tap(p, id);
+  assert.equal(open(p, id), "false", `${id}: not a button, a press does nothing`);
+}
+assert.equal(p.server.asked.length, asked);
+assert.equal(row(p, "x1").querySelector(".card-more")!.hidden, false);
+await tap(p, "x1", ".card-more");
+assert.equal(open(p, "x1"), "true", "a filled row's dots are a button");
+// the same node all along, as it starts to be one and stops
+const node = press(p, "x0");
+send(p, at([busy, {}, {}]));
+assert.equal(press(p, "x0"), node);
+assert.deepEqual([role(p, "x0"), role(p, "x1")], [["group", "-1"], [null, "0"]]);
+
+// a job the mix has the hands on is filled and a button: a press takes the player's own hands to it. Not the one a tap runs, nor
+// one that a tap can't take.
+const mixed = { queue_as: "run", one_tap: null, group: "under_way", ready_at: 9e9 } as const;
+const tapped: View["queued"] = [{ kind: "run", card: "x1", name: "card 1", work: 5, done_work: 0 }];
+p = await up(at([mixed, { ...mixed, one_tap: "start" }, { ...mixed, blocked: { reason: null, unmet: ["Stairs 2"], halves: [], short: [], waits_for: [] } }], { queued: tapped, queued_on: 0 }));
+assert.deepEqual([0, 1, 2].map((i) => [row(p, `x${i}`).classList.contains("running"), role(p, `x${i}`)[1]]), [[true, "0"], [true, "-1"], [true, "-1"]]);
+assert.equal(press(p, "x0").getAttribute("aria-label"), null, "named as any other card");
+await tap(p, "x0");
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "x0" }, { kind: "run", card: "x1" }], tapped: true });
+
+// no card moves while the page is open, whatever becomes of it
+const order = (): (string | undefined)[] => p.root.querySelectorAll(".work-card").map((n) => n.querySelector(".card-more")!.dataset["card"]);
+p = await up(at([{}, {}, {}]));
+assert.deepEqual(order(), ["x0", "x1", "x2"]);
+send(p, at([{ price: [price("roots", 3, 0)], one_tap: null }, busy, {}]));
+assert.deepEqual(order(), ["x0", "x1", "x2"]);
+
+// what it needs, have and need where it is short, and what it gives, with the store's mark when that is full
+const stores = [store("dry wood", 2), store("wattle", 18), store("damp wood", 9)];
+p = await up(at([{ price: [price("damp wood", 7, 9)], gives: ["dry wood", "wattle"], upside: "Warmer nights." }, { price: [price("roots", 3, 0)], upside: "Warmer nights." }], { stores }));
+for (const id of ["x0", "x1"]) assert.equal(row(p, id).querySelector(".card-upside")!.hidden, false, `${id}: beside what it gives, or what is short, the upside stays`);
+const facts = (id: string, on: string): string[] => row(p, id).querySelectorAll(on).map((n) => n.textContent);
+assert.deepEqual(facts("x0", ".card-need"), ["damp wood 7"]);
+assert.deepEqual(facts("x0", ".card-need b"), ["7"]);
+assert.deepEqual(facts("x0", ".card-give"), ["→ dry wood", "wattle"]);
+assert.deepEqual(facts("x0", ".card-full"), ["full"]);
+assert.equal(row(p, "x0").querySelectorAll(".card-give")[1]!.nextElementSibling!.textContent, "full", "after the store that is full");
+assert.deepEqual(facts("x1", ".card-need b"), ["0 / 3"]);
+assert.deepEqual(facts("x1", ".card-give"), [], "a card that makes nothing the player has");
+
+// how often it was done is on neither the row nor, as a bare number, the details
+p = await up(at([{ times: 12 }]));
+assert.equal(row(p, "x0").querySelector(".card-count")!.textContent, "");
+await tap(p, "x0", ".card-more");
+assert.equal(sheet(p, "x0").querySelector(".sheet-tally")!.hidden, true);
+
+// "When ready" reads "Next 2" once in, and a second press takes the card out
+const queue: View["queued"] = [{ kind: "run", card: "x9", name: "other", work: 5, done_work: 0 }];
+const flat = { price: [price("roots", 3, 0)], one_tap: null, opens_at: 60 };
+p = await up(at([flat], { queued: queue }));
+const way = () => row(p, "x0").querySelector(".card-queue")!;
+assert.deepEqual([way().textContent, way().getAttribute("aria-pressed")], ["When ready", "false"]);
+const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1 };
+const button = way();
+send(p, at([flat], { queued: [...queue, mine] }));
+assert.equal(way(), button);
+assert.deepEqual([way().textContent, way().getAttribute("aria-pressed"), way().getAttribute("aria-label")], ["Next 2", "true", "Next 2: card 0. Remove"]);
+way().click();
+await wait(5);
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "x9" }], tapped: false });
+// one that waits in Next is flat, even with nothing short: its row would add no second, so "Next 1" is all there is to press
+p = await up(at([{}], { queued: [mine] }));
+assert.deepEqual([role(p, "x0")[1], row(p, "x0").classList.contains("ready"), way().textContent], ["-1", false, "Next 1"]);
+// what the hands are on is not counted, and stays
+p = await up(at([flat], { queued: [...queue, mine], queued_on: 0 }));
+assert.equal(way().textContent, "Next 1");
