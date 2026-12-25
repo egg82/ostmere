@@ -46,11 +46,13 @@
 .work-card.ready > .card-tap:active, .work-card.ready.pressed > .card-tap { transform: translateY(2px); box-shadow: inset 0 0 0 1px var(--edge); }
 /* being done: the ground is dark on both sides of the fill's soft end, so the words over it never lose their contrast */
 .work-card.running > .card-tap { background: var(--track); }
+.work-card.running > .card-tap[aria-disabled="false"] { cursor: pointer; }
+.work-card.running > .card-tap[aria-disabled="false"]:active, .work-card.running.pressed > .card-tap[aria-disabled="false"] { transform: translateY(2px); }
 .work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
 .work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .work-card.running .card-foot:empty::before { display: none; }
 /* can't start: flat, and its time leads the second line */
-.work-card:is(.unready, .busy) > .card-tap { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 0 .7em; }
+.work-card:is(.unready, .busy) > .card-tap { display: flex; flex-flow: row wrap; align-content: center; align-items: baseline; gap: 0 .7em; }
 .work-card:is(.unready, .busy) .card-head { flex: 0 0 100%; }
 .work-card:is(.unready, .busy) .card-title { color: var(--ink); font-weight: 400; }
 .work-card:is(.unready, .busy) :is(.card-facts, .card-needs, .card-gives) { display: contents; }
@@ -65,6 +67,7 @@
 .work-card :is(.card-tap, .card-more, .card-queue):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 @media (hover: hover) {
   .work-card.ready > .card-tap:hover, .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
+  .work-card.running > .card-tap[aria-disabled="false"]:hover { background: var(--raise); }
   .card-more:hover { color: var(--ink-hi); }
 }
 /* large text: too few letters to a line for the time beside them */

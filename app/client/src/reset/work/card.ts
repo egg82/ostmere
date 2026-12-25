@@ -95,7 +95,7 @@ export class CardRow {
       setText(line, card.upside ?? "");
       line.hidden = card.upside === null;
     }
-    const tally = [card.count, card.stages.length > 1 || !card.times ? null : String(card.times)].filter((t) => t !== null).join(" ");
+    const tally = card.count ?? "";
     setText(this.tally, tally);   // a row has no line for it
     this.tally.hidden = tally === "";
     const at = card.at_place && card.at_place.id !== this.here ? card.at_place : null;
