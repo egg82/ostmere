@@ -36,7 +36,7 @@ function stageRow(ctx: ScreenContext): StageRow {
   return {
     node,
     draw: (s, now, view, card, changes) => {
-      node.className = s.done ? "stage done" : now ? "stage now" : "stage later";
+      node.className = s.done ? "job-stage done" : now ? "job-stage now" : "job-stage later";   // `stage` is the frame's column, and its css would clip this
       const top = el("p", "stage-top");
       top.append(el("span", "stage-n", String(s.stage)), ...(s.done || now ? [el("span", "stage-state", ctx.word(s.done ? "stage_done" : "stage_next"))] : []));
       if (now) { top.append(...markOf(ctx, changes, "new_stage", "need_met")); node.setAttribute("aria-current", "step"); }

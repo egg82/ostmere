@@ -47,8 +47,10 @@ assert.ok(card(p, "c08").querySelectorAll(".when").some((n) => n.textContent ===
 head(p, "c08").click();
 
 // an open card: the stages in order, what the next waits for, both prices, the waste
-assert.equal(card(p, "c01").querySelector(".stage"), null);
+assert.equal(card(p, "c01").querySelector(".job-stage"), null);
 head(p, "c01").click();
+assert.equal(card(p, "c01").querySelectorAll("li.job-stage").length, 5);
+assert.equal(card(p, "c01").querySelector(".stage"), null, "`stage` is the frame's column, whose css clips whatever else goes by it");
 assert.deepEqual(card(p, "c01").querySelectorAll(".stage-top").map((n) => n.textContent), ["1Built", "2Built", "3NextNew stageCan go on now", "4", "5"]);
 assert.deepEqual(card(p, "c01").querySelectorAll(".waits").map((n) => n.textContent), ["Four painters, and there are three.", "A dry day."]);
 assert.deepEqual(card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent), ["2 / 6", "2 / 2"]);
