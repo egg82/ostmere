@@ -15,7 +15,7 @@ for (const [sent, shape] of [[words, ".book-leaf"], [bare, ".book-empty"]] as co
   const inHand = new Map(sent.chapters.map(({ part }) => {
     p.root.querySelector(`.book-part[data-part="${part}"]`)!.click();
     if (part === "journal") assert.ok(p.root.querySelector(shape), `control: ${part} is a ${shape}`);
-    const up = p.root.querySelectorAll(".book-chronicle, .book-body, .book-open").filter((n) => !n.hidden);
+    const up = p.root.querySelectorAll(".book-chronicle, .book-body, .book-open, .bf-faces").filter((n) => !n.hidden);
     assert.equal(up.length, 1, `${part}: one thing is up`);
     return [part, up[0]!.querySelector(".hand") !== null] as const;
   }));

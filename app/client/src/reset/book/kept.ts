@@ -21,6 +21,8 @@ export class Kept {
   linked: string | null = null;
   /** How far down the list was when the page was opened from it. */
   listAt = 0;
+  /** How far down the open page stands, which a page that has been away has lost. */
+  pageAt = 0;
   /** The day whose lines are open on a person's page, and that page. */
   said: { of: string; day: string } | null = null;
   lost = false;
@@ -50,8 +52,8 @@ export class Kept {
 
   /** Where the player is in it, to be put back. */
   keep(): () => void {
-    const { part, page, listAt, said, linked, from, at, to } = this;
-    return () => { Object.assign(this, { part, page, listAt, said, linked, from, at, to, wanted: null }); };
+    const { part, page, listAt, pageAt, said, linked, from, at, to } = this;
+    return () => { Object.assign(this, { part, page, listAt, pageAt, said, linked, from, at, to, wanted: null }); };
   }
 
   /** The pages not yet shown, in the Book's order. */

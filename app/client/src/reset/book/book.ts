@@ -51,6 +51,7 @@ class BookTab implements Tab {
     this.page.append(this.lost.node, this.chronicle.node, this.front.node, this.over.node);
     this.frame.append(this.head.node, this.days.node, this.faces.node, this.page, this.bar.node);
     this.node.append(this.frame);
+    this.page.addEventListener("scroll", () => { kept.pageAt = this.page.scrollTop; });
     this.node.addEventListener("keydown", (e) => {
       const by = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : null;
       if (by === null || e.altKey || e.ctrlKey || e.metaKey) return;   // Alt and an arrow is the browser's own Back
@@ -125,9 +126,9 @@ class BookTab implements Tab {
     this.kept.part = found.chapter.part;
     this.kept.page = found.page.page;
     this.kept.linked = linked ? found.page.page : null;
+    this.kept.pageAt = 0;
     this.render();
     this.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
-    this.page.scrollTop = 0;
     this.node.querySelector<HTMLElement>(".leaf-title")?.focus();   // which brings it into view where large text has the parts fill the screen
     this.ctx.recount();
   }
@@ -184,6 +185,7 @@ class BookTab implements Tab {
     this.sayLost();
     if (runs && kept.goes) this.arrive();
     this.drawWay();
+    if (up) this.page.scrollTop = kept.pageAt;
   }
 
   private dayPages(): readonly BookPage[] {

@@ -181,7 +181,7 @@ await next(p, { revision: "a-day-on", new_page_ids: [], person_ids: [] });
 await open(p, '.book-part[data-part="happened"]');
 await wait(10);
 assert.deepEqual(lines(p).slice(-2), ["Said at the day's end.", "A new day."]);
-assert.deepEqual(all(p, ".chron-stretch.newest").map((d) => d.dataset["page"]), ["said_3"]);
+assert.deepEqual(all(p, ".chron-stretch.bf-newest").map((d) => d.dataset["page"]), ["said_3"]);
 
 // no answer: it says so and waits to be told; trying again brings the lines
 h = held();
@@ -214,7 +214,7 @@ await open(p, ".strip");
 assert.equal(all(p, ".work-page").length, 1);
 assert.deepEqual([p.server.books, p.server.days], [[], []]);
 await open(p, BOOK);
-assert.equal(all(p, ".book-chronicle .book-bar").length, 0, "there is nowhere to go back to");
+assert.equal(all(p, ".bf-bar button").length, 0, "under 8 days and nothing new: no bar");
 
 // who says a line leads to where they are, as every name does (SC2)
 {
