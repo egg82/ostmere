@@ -1,10 +1,10 @@
 // A job of a crew that the player isn't in never stands on Tasks, in its number or its "new", on its line to a place, or in the
 // player's "Add job". A job of their own crew is theirs.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { newCards } from "../../../src/reset/work/work";
-import { changed, page, payload } from "../page";
-import { all, newMix, one, press } from "../mixes/editor/helpers";
+import type { Wire } from "../../../../src/api/reset";
+import { newCards } from "../../../../src/reset/work/work";
+import { changed, page, payload } from "../../page";
+import { all, newMix, one, press } from "./helpers";
 
 type View = Wire["View"];
 const base = payload<Wire["Shown"]>("thirty_cards").view;
