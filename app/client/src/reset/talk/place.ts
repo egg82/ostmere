@@ -1,42 +1,68 @@
-// Where a lesson's box goes (SC53): beside its thing on a side that has room, inside the screen, over nothing that can be tapped.
-// The page is never moved.
+// Where a lesson's box goes (SC53), apart from the page: beside its thing, whole and inside the screen, never over what is `never` to
+// be covered, and over as few things to tap as may be.
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
-export interface Spot { readonly left: number; readonly top: number }
+export type Side = "under" | "over" | "right" | "left";
+export interface Spot { readonly left: number; readonly top: number; readonly side: Side }
+interface Size { readonly width: number; readonly height: number }
+/** What the box is placed among. */
+export interface Round { readonly screen: Box; readonly never: readonly Box[]; readonly taps: readonly Box[] }
 
-const GAP = 6;
-const STEP = 8;
+const GAP = 10;
+const SIDES: readonly Side[] = ["under", "over", "right", "left"];
+/** How near a corner of the box its pointer comes. */
+const CORNER = 14;
 
 export const over = (a: Box, b: Box): boolean =>
   a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
 
 const within = (n: number, low: number, high: number): number => Math.min(Math.max(n, low), Math.max(low, high));
 
-/** How far apart two boxes are: 0 where they touch. */
-const apart = (a: Box, b: Box): number => Math.hypot(
-  Math.max(0, b.left - a.left - a.width, a.left - b.left - b.width), Math.max(0, b.top - a.top - a.height, a.top - b.top - b.height));
+export const may = (box: Box, thing: Box, { screen, never }: Round): boolean =>
+  box.left >= screen.left && box.top >= screen.top && box.left + box.width <= screen.left + screen.width
+  && box.top + box.height <= screen.top + screen.height && !over(box, thing) && !never.some((n) => over(box, n));
 
-/** The spot for a box of this size, or null where no side of its thing holds it. `taken` is what it may not cover. `anywhere`: the page
- *  has no strip to lie over instead, so the nearest gap will do. */
-export function placeBy(thing: Box, size: { width: number; height: number }, screen: Box, taken: readonly Box[], anywhere = false): Spot | null {
-  const { width, height } = size;
+/** Under or over the thing, and past any bar that lies there. */
+function past(box: Box, down: boolean, never: readonly Box[]): Box {
+  for (let at = box; ;) {
+    const bar = never.find((n) => over(at, n));
+    if (!bar) return at;
+    at = { ...at, top: down ? bar.top + bar.height + GAP : bar.top - at.height - GAP };
+  }
+}
+
+/** The best spot for a box of this size and its cost: how many things to tap it covers, and more than all of them where it
+ *  stands past a bar and not right beside the thing. Null where no side holds it. */
+export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES): { spot: Spot; cost: number } | null {
+  const { screen, never, taps } = round, { width, height } = size;
   const right = screen.left + screen.width - width, bottom = screen.top + screen.height - height;
-  const free = (left: number, top: number): boolean => {
-    const box = { left, top, width, height };
-    return left >= screen.left && top >= screen.top && left <= right && top <= bottom && !over(box, thing) && !taken.some((t) => over(box, t));
+  const lefts = [thing.left, thing.left + (thing.width - width) / 2, thing.left + thing.width - width].map((n) => within(n, screen.left, right));
+  const down = within(thing.top, screen.top, bottom);
+  const at: Record<Side, () => Box[]> = {
+    under: () => lefts.map((left) => past({ left, top: thing.top + thing.height + GAP, width, height }, true, never)),
+    over: () => lefts.map((left) => past({ left, top: thing.top - height - GAP, width, height }, false, never)),
+    right: () => [{ left: thing.left + thing.width + GAP, top: down, width, height }],
+    left: () => [{ left: thing.left - width - GAP, top: down, width, height }],
   };
-  const along = within(thing.left, screen.left, right), down = within(thing.top, screen.top, bottom);
-  const sides: Spot[] = [
-    { left: along, top: thing.top + thing.height + GAP }, { left: along, top: thing.top - height - GAP },
-    { left: thing.left + thing.width + GAP, top: down }, { left: thing.left - width - GAP, top: down },
-  ];
-  const side = sides.find((s) => free(s.left, s.top));
-  if (side || !anywhere) return side ?? null;
-  let best: Spot | null = null, near = Infinity;
-  for (let top = screen.top; top <= bottom; top += STEP) {
-    for (let left = screen.left; left <= right; left += STEP) {
-      const far = apart({ left, top, width, height }, thing);
-      if (far < near && free(left, top)) { best = { left, top }; near = far; }
+  const gap = (box: Box): number => Math.max(box.top - thing.top - thing.height, thing.top - box.top - height);
+  let best: { spot: Spot; cost: number } | null = null;
+  for (const side of sides) {
+    for (const box of at[side]()) {
+      const cost = taps.filter((t) => over(box, t)).length + (gap(box) > GAP + 1 ? taps.length + 1 : 0);
+      if (may(box, thing, round) && (!best || cost < best.cost)) best = { spot: { left: box.left, top: box.top, side }, cost };
     }
   }
   return best;
+}
+
+/** The edge of `seen` that a thing off the screen lies beyond, as a thing with no height. */
+export const edgeOf = (thing: Box, seen: Box, beyond: "above" | "below"): Box => ({
+  left: within(thing.left, seen.left, seen.left + seen.width - thing.width), width: Math.min(thing.width, seen.width),
+  top: beyond === "above" ? seen.top : seen.top + seen.height, height: 0,
+});
+
+/** How far along the box's side its pointer stands, so that it points at the thing. */
+export function pointAt(spot: Spot, size: Size, thing: Box): number {
+  return spot.side === "under" || spot.side === "over"
+    ? within(thing.left + thing.width / 2 - spot.left, CORNER, size.width - CORNER)
+    : within(thing.top + thing.height / 2 - spot.top, CORNER, size.height - CORNER);
 }
