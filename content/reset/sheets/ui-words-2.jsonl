@@ -245,6 +245,7 @@
 {"id": "rule_fit", "kind": "heading", "text": "Recommended", "where": "rules, opened from the mix bar, first in the list of what a rule runs: the jobs that meet its need or make its store", "serves": "SC75", "from": "new"}
 {"id": "rule_mixes", "kind": "heading", "text": "Mixes", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_jobs", "kind": "heading", "text": "Jobs", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
+{"id": "jobs_hour", "kind": "state", "text": "for an hour of work", "where": "the mix editor, under Add job, small beside the heading Jobs: what the figures under each job are for", "serves": "SC46", "from": "new"}
 {"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
 {"id": "rule_down", "kind": "button", "text": "Move down", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
 {"id": "delete_rule", "kind": "button", "text": "Delete", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
