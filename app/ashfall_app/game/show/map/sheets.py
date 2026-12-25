@@ -57,11 +57,11 @@ def _thing(d: Desk, sheet: str, g: Ground, files: Files) -> PieceView:
     at = next(n for n, case in enumerate(g.points) if d.facts.holds(case.when))
     piece, state = f"map_{sheet}_{g.id}", str(at + 1)
     x, y = _foot(g.shape, g.points[at].value)
-    return files.piece(PieceView(piece, state if (piece, state) in files.rows else None, x, y, layer=Layer.GROUND))
+    return files.piece(PieceView(piece, state if (piece, state) in files.rows else None, x, y, layer=Layer.LAID if g.shape is Shape.AT else Layer.GROUND))
 
 
 def _foot(shape: Shape, points: Points) -> Point:
-    """The middle of an `at`, and of the bottom edge of what a line or a box covers."""
+    """The middle of an `at`, which is laid by it, and of the bottom edge of what a line or a box covers."""
     if shape is Shape.AT:
         return points[0]
     across = [x for x, _ in points]

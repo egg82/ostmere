@@ -63,7 +63,7 @@ def test_the_ground_is_sent_in_order_each_thing_where_it_lies() -> None:
     near, = shown(drawn(sheet(ground=ground), files=(row,)))
     assert near.picture.pieces == (
         PieceView("map_near_road", "bent", 20, 90, layer=Layer.GROUND), PieceView("map_near_hill", None, 10, 10, layer=Layer.GROUND),
-        PieceView("map_near_post", None, 7, 8, layer=Layer.GROUND))
+        PieceView("map_near_post", None, 7, 8, layer=Layer.LAID))
 
 
 def test_a_sheet_is_new_until_the_page_says_it_was_looked_at() -> None:

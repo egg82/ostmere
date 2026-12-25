@@ -2985,6 +2985,7 @@
         "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.",
         "enum": [
           "ground",
+          "laid",
           "ground_light",
           "standing",
           "cover",

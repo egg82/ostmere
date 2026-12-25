@@ -23,6 +23,8 @@ class Layer(Enum):
 
     GROUND = "ground"
     """It lies flat."""
+    LAID = "laid"
+    """It lies flat among the ground's, and x, y is its middle."""
     GROUND_LIGHT = "ground_light"
     """Light in the ground, which brightens what it falls on."""
     STANDING = "standing"

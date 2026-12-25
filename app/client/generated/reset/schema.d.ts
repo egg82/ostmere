@@ -1032,7 +1032,7 @@ export interface components {
          *     the same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.
          * @enum {string}
          */
-        Layer: "ground" | "ground_light" | "standing" | "cover" | "flame" | "light";
+        Layer: "ground" | "laid" | "ground_light" | "standing" | "cover" | "flame" | "light";
         /**
          * Light
          * @enum {string}
