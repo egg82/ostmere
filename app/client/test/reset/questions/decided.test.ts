@@ -1,11 +1,11 @@
 // An answer that can still be changed is a closed row: the question on one line and the answer that stands, opened by a tap (SC20).
 import assert from "node:assert/strict";
-import type { Wire } from "../../src/api/reset";
-import { decidedRow } from "../../src/reset/questions/changeable";
-import type { ScreenContext } from "../../src/reset/shell/screen";
-import { wordIn, type WordId } from "../../src/reset/shell/words";
-import { fakeDocument, type FakeEl } from "../fake-dom";
-import { changed, page, payload, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { decidedRow } from "../../../src/reset/questions/changeable";
+import type { ScreenContext } from "../../../src/reset/shell/screen";
+import { wordIn, type WordId } from "../../../src/reset/shell/words";
+import { fakeDocument, type FakeEl } from "../../fake-dom";
+import { changed, page, payload, wait, type Page } from "../page";
 
 const shown = payload<Wire["Shown"]>("thirty_cards");
 const asked = payload<Wire["Shown"]>("questions").view.changeable[0]!;
@@ -38,7 +38,7 @@ const rowOf = (p: Page): FakeEl => one(p.root, ".decided_here .changeable");
 let p = await town();
 let row = rowOf(p);
 assert.equal(top(row).tagName, "button");
-assert.equal((top(row) as unknown as { type: string }).type, "button");
+assert.equal(top(row).type, "button");
 assert.equal(isOpen(row), false);
 assert.ok(row.shown().includes("Which way round?") && row.shown().includes("Sunwise"), row.shown());
 for (const not of ["Against", "Neither", "peg", "Change"]) assert.ok(!row.shown().includes(not), `closed says ${not}: ${row.shown()}`);
@@ -87,7 +87,8 @@ assert.equal(p.server.asked.length, 0);
 
 // one that can't be changed any more, for a caller that says so: it opens to the same, with nothing to press and no price
 const ctx = { word: (id: WordId, b?: Record<string, string>) => wordIn(shown.view, id, b) } as ScreenContext;
-const past = decidedRow(ctx, { question: "q9", paragraphs: ["Which hat?"], answers: [{ button: "Tall", stands: false }, { button: "Flat", stands: true }], fixed: true }) as unknown as FakeEl;
+document.body.append(decidedRow(ctx, { question: "q9", paragraphs: ["Which hat?"], answers: [{ button: "Tall", stands: false }, { button: "Flat", stands: true }], fixed: true }));
+const past = one(fakeDocument.body, `.changeable[data-question="q9"]`);
 assert.ok(past.shown().includes("Flat") && !past.shown().includes("Tall"));
 top(past).click();
 assert.deepEqual(all(past, ".changes li").map((l) => [l.shown(), l.getAttribute("aria-current")]), [["Tall", null], ["Flat", "true"]]);
