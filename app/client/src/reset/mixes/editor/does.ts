@@ -1,6 +1,6 @@
 // What a job of the mix does, as the lines of its row: its stores, then the skill it raises, each as it was and as it will be.
 import type { Wire } from "../../../api/reset";
-import { writeRate } from "../../head/rates";
+import { rateOf, writeRate } from "../../head/rates";
 import { itemsRate, underWritten } from "../../shell/amounts";
 import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
@@ -71,7 +71,7 @@ const foretold = (p: Preview | null | "view", store: string): Wire["StoreAfter"]
 /** The store on one side of the edit. */
 export function side(ctx: ScreenContext, store: Store, p: Was): { rate: number; until: Until } {
   const then = foretold(p, store.store);
-  const as = then ?? { rate: store.now!.rate, fills_at: store.fills_at, empties_at: store.empties_at, untimed: store.untimed };
+  const as = then ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at, untimed: store.untimed };
   return { rate: as.rate, until: until(ctx, store, as, then ? (p as Preview).until_at : ctx.now()) };
 }
 

@@ -69,7 +69,9 @@ class Store(Wire):
     fills_at: At | None
     empties_at: At | None
     sources: list[Source]
-    """Everything that changes the rate, adding up to it."""
+    """Everything that changes the rate, adding up to it: `now.rate` and `carted`."""
+    carted: Rate
+    """What of the rate carts take a load at a time: the page writes it with the rate, and `now` leaves it out. Not above 0."""
     wants: list[Source]
     """Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing."""
     made_by: list[Id]

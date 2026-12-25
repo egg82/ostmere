@@ -8,7 +8,7 @@ import { keyOf, refOf, WHOLE } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
 import type { ScreenContext, View, Where } from "../shell/screen";
-import { writeRate, type Store } from "./rates";
+import { rateOf, writeRate, type Store } from "./rates";
 import { emptyAt, wasteAt } from "./storeorder";
 
 /** A card's share of a mix, inside other mixes too. */
@@ -65,14 +65,14 @@ function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
 
 /** A store that started to move says first when it is out or full, and its rate. */
 function ownLine(ctx: ScreenContext, store: Store): Line {
-  const now = ctx.now(), rate = store.now!.rate;
+  const now = ctx.now(), rate = rateOf(store);
   const at = store.untimed || emptyAt(store, now) && rate <= 0 ? null : store.empties_at ?? store.fills_at;
   const when = at === null ? "" : ctx.word(store.empties_at !== null ? "empties" : "fills", { d: span(at - now) });
   return { key: "own", cls: "rate-own", says: [text("span", when), " ", text("b", ctx.word("per_hour", { n: writeRate(rate) }))], to: null };
 }
 
 function linesOf(ctx: ScreenContext, view: View, store: Store, turned: boolean): Line[] {
-  const lines = [...(turned && store.now!.rate !== 0 ? [ownLine(ctx, store)] : []), ...sourceLines(ctx, view, store), ...ruleLines(ctx, view, store)];
+  const lines = [...(turned && rateOf(store) !== 0 ? [ownLine(ctx, store)] : []), ...sourceLines(ctx, view, store), ...ruleLines(ctx, view, store)];
   if (store.wolves !== null) lines.push({ key: "raid", cls: "rate-raid", says: [store.wolves], to: null });
   if (rulesOpen(view) && store.at_place === null && canMake(view)) {
     lines.push({ key: "new", cls: "rate-new", says: [ctx.word("new_rule")], to: { page: "rules", id: view.days[0]!.owner, store: store.store } });

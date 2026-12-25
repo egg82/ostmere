@@ -117,7 +117,8 @@ def test_a_robbed_cart_is_lost_to_the_town_and_the_raid_takes_nothing_more(made:
 
 @pytest.mark.parametrize(("way", "has", "dry"), [("one", {"charcoal": 900}, False), ("one", {"charcoal": 100}, True),
                                                  ("peat", {"peat": 900}, False),
-                                                 ("peat", {"peat": 96}, True), ("two", {"charcoal": 192}, False)])
+                                                 ("peat", {"peat": 96}, True), ("two", {"charcoal": 192}, False),
+                                                 ("one", {"charcoal": 200}, False)])  # Dry, if a load were taken off twice (667).
 def test_no_cart_is_looked_for_that_the_town_cant_fill(made: Catalogue, way: str, has: Mapping[str, int], dry: bool) -> None:
     facts = {**NEWS, **state(fuel_way=way)}
     held = days(made, new(made, **has), HELD)[-1]

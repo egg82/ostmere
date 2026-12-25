@@ -6747,12 +6747,16 @@
             ]
           },
           "sources": {
-            "description": "Everything that changes the rate, adding up to it.",
+            "description": "Everything that changes the rate, adding up to it: `now.rate` and `carted`.",
             "items": {
               "$ref": "#/components/schemas/Source"
             },
             "title": "Sources",
             "type": "array"
+          },
+          "carted": {
+            "$ref": "#/components/schemas/Rate",
+            "description": "What of the rate carts take a load at a time: the page writes it with the rate, and `now` leaves it out. Not above 0."
           },
           "wants": {
             "description": "Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.",
@@ -6817,6 +6821,7 @@
           "fills_at",
           "empties_at",
           "sources",
+          "carted",
           "wants",
           "made_by",
           "split",

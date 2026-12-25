@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { heldAt } from "../shell/amounts";
 import { TOWN } from "../places/town";
 import type { View } from "../shell/screen";
-import type { Store } from "./rates";
+import { rateOf, type Store } from "./rates";
 
 export type Waste = Wire["Waste"];
 
@@ -32,7 +32,7 @@ export const changes = (view: View, s: Store, now: number): boolean =>
 
 /** Empty and drawn on, falling, wasting, rising, the rest; and within falling and rising the soonest first. */
 function rank(view: View, s: Store, now: number): [number, number] {
-  const rate = s.now!.rate;
+  const rate = rateOf(s);
   if (drawnOn(s, now)) return [0, 0];
   if (rate < 0) return [1, s.empties_at ?? Number.MAX_SAFE_INTEGER];
   if (wasteAt(view, s, now).length > 0) return [2, 0];
