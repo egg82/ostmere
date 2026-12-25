@@ -75,7 +75,7 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
     place = {n: i for i, n in enumerate(kept)}
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place),
-                   None if now.by is None else place.get(now.by), () if crew else _full(d, PersonId(who)),
+                   None if now.by is None else place.get(now.by), () if crew else full_waste(d, PersonId(who)),
                    doing)
 
 
@@ -130,7 +130,7 @@ def bar(d: Desk) -> DayBar:
     return DayBar(tuple(out), None, round(of.idle * ALL) if of else 0, unfilled(d.at.town, of) if of else ())
 
 
-def _full(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
+def full_waste(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
     """What this one's own work comes to that the full stores have no room for, while the card makes into none with room. A need
     is no store to the player."""
     table, shown, out = d.at.table, {c.id for c in d.cards}, list[tuple[CardId, StoreId, int]]()
