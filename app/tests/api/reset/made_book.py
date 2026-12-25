@@ -59,7 +59,7 @@ def few() -> Pages:
     book.add(BookPart.JOURNAL, "j3", "The green door", LINKED, "The door is still green.", new=True, sketch="sketch_door")
     book.add(BookPart.JOURNAL, "j4", "What the kettle said", LONG, "Nobody argued with that.", new=True)
     person(book, 0, "Paints doors. Won't use a small brush.", LINKED, "Has started keeping the lids.", new=True, day_ids=["said_0", "said_1"],
-           decided=[w.Decided(question="q8", paragraphs=["Orla wants the small brush gone."], button="Keep it", change=False)])
+           decided=[w.Decided(question="q8", row_line="The small brush", paragraphs=["Orla wants the small brush gone."], button="Keep it", change=False)])
     person(book, 1, "Mends the ladder, and then mends it again.", new=True,
            gone=["Something you knew about Bertrand Attercliffe is gone from this page."])
     person(book, 2, "Keeps the biscuits.", "Says there are none.")

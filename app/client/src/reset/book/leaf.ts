@@ -62,16 +62,8 @@ type Given = Parameters<typeof decidedRow>[1];
 function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Given[] {
   const theirs = page.person === null ? [] : changeableOn(view, { person: page.person });
   const rows = page.decided.map((q): Given => (q.change ? view.changeable.find((c) => c.question === q.question) : undefined)
-    ?? { question: q.question, paragraphs: q.paragraphs, answers: [{ button: q.button, stands: true }], fixed: true });
+    ?? { question: q.question, row_line: q.row_line, in_full: q.paragraphs, answers: [{ button: q.button, stands: true }], fixed: true });
   return [...rows, ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))];
-}
-
-/** An answer that is fixed, in plain text; one that can be changed is today's row. */
-function given(ctx: ScreenContext, d: Given): HTMLElement {
-  if (!("fixed" in d)) return decidedRow(ctx, d);
-  const node = el("p", "bf-ask");
-  node.append(d.paragraphs.join(" "), el("span", "", d.answers.find((a) => a.stands)?.button ?? ""));
-  return node;
 }
 
 export interface Leaf {
@@ -98,7 +90,7 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
     node.append(gone);
   }
   const asked = givenOn(view, page);
-  if (asked.length > 0) node.append(under(ctx, "asked", "leaf-decided", asked.map((d) => given(ctx, d))));
+  if (asked.length > 0) node.append(under(ctx, "asked", "leaf-decided", asked.map((d) => decidedRow(ctx, d))));
   if (page.person === null || page.day_ids.length === 0) return { node };
   const days = theirDays(ctx, kept, { page: page.page, person: page.person, day_ids: page.day_ids });
   node.append(under(ctx, "talked", "leaf-days", [days.node]));

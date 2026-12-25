@@ -190,8 +190,10 @@ class Decided:
     """A question that has an answer."""
 
     question: OfferId
+    row_line: str
+    """What its closed row says (SC20)."""
     asked: tuple[str, ...]
-    """What its card says now besides its buttons."""
+    """What its card says now besides its buttons, or `told` where it says nothing else."""
     answer: str
     """The button of the answer that stands."""
     change: bool

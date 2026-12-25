@@ -73,7 +73,7 @@ def _changeable(n: Names, v: View) -> list[work.Changeable]:
         if not q.change:
             continue
         out.append(work.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
-                                   answers=answers(n, q), told=q.told))
+                                   answers=answers(n, q), told=q.told, row_line=q.row_line or "", in_full=list(q.in_full)))
     return out
 
 

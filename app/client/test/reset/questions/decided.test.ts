@@ -12,7 +12,7 @@ const asked = payload<Wire["Shown"]>("questions").view.changeable[0]!;
 const base = asked.answers[0]!;
 const answer = (id: string, button: string, stands: boolean, units: number): Wire["Answer"] => ({ ...base, answer: id, button, stands, blocked: null, cost_work: 0, work_name: null, work_one: null,
   cost: units === 0 ? [] : [{ ...shown.view.stores[0]!, name: "pegs", one: "peg", store: "s01", need_units: units * 3_600_000, have_units: 0 }] });
-const mine: Wire["Changeable"] = { ...asked, question: "q4", place: "town", person: null, paragraphs: ["Which way round?", "Say."],
+const mine: Wire["Changeable"] = { ...asked, question: "q4", place: "town", person: null, paragraphs: [], row_line: "The mill wheel", in_full: ["Which way round?", "Say."],
   answers: [answer("a1", "Sunwise", true, 2), answer("a2", "Against", false, 3), answer("a3", "Neither", false, 0)] };
 const who = shown.view.people.find((p) => p.at_place?.id !== "town")!;
 const theirs: Wire["Changeable"] = { ...mine, question: "q5", place: "l1", person: who.person };
@@ -34,25 +34,27 @@ async function town(): Promise<Page> {
 const redraw = async (p: Page): Promise<void> => { p.held.take(changed(decided, (v) => ({ ...v, town: `${v.town}.` }))); await wait(); };
 const rowOf = (p: Page): FakeEl => one(p.root, ".decided_here .changeable");
 
-// closed: a real button with the question and the answer that stands, and no other answer and nothing to press beside it
+// closed: a real button with the question in its one line and the answer that stands, and no other answer and nothing to press beside it
 let p = await town();
 let row = rowOf(p);
 assert.equal(top(row).tagName, "button");
 assert.equal(top(row).type, "button");
 assert.equal(isOpen(row), false);
-assert.ok(row.shown().includes("Which way round?") && row.shown().includes("Sunwise"), row.shown());
-for (const not of ["Against", "Neither", "peg", "Change"]) assert.ok(!row.shown().includes(not), `closed says ${not}: ${row.shown()}`);
+assert.ok(row.shown().includes("The mill wheel") && row.shown().includes("Sunwise"), row.shown());
+for (const not of ["Which way round?", "Say.", "Against", "Neither", "peg", "Change"]) assert.ok(!row.shown().includes(not), `closed says ${not}: ${row.shown()}`);
 
 // a tap opens to the whole question and its answers, the chosen one marked, a price only where one is taken; a second closes
 top(row).click();
 assert.equal(isOpen(row), true);
-assert.ok(row.shown().includes("Say."));
+assert.ok(row.shown().includes("Which way round?") && row.shown().includes("Say."));
+assert.ok(!row.shown().includes("The mill wheel"), "opened, it asks the whole question and not the line");
 const lines = all(row, ".changes li");
 assert.deepEqual(lines.map((l) => [l.shown(), l.getAttribute("aria-current")]), [["Sunwise", "true"], ["Against 3 pegs", null], ["Neither", null]]);
 for (const not of ["Change for", "for now", "Free"]) assert.ok(!row.shown().includes(not), row.shown());
 top(row).click();
 assert.equal(isOpen(row), false);
 assert.ok(!row.shown().includes("Against"));
+assert.ok(row.shown().includes("The mill wheel") && !row.shown().includes("Say."));
 
 // open, and the keyboard on it, stay when the view is drawn again: on the town's own list, and by a person, whose row is made anew
 async function place(): Promise<Page> {
@@ -87,9 +89,11 @@ assert.equal(p.server.asked.length, 0);
 
 // one that can't be changed any more, for a caller that says so: it opens to the same, with nothing to press and no price
 const ctx = { word: (id: WordId, b?: Record<string, string>) => wordIn(shown.view, id, b) } as ScreenContext;
-document.body.append(decidedRow(ctx, { question: "q9", paragraphs: ["Which hat?"], answers: [{ button: "Tall", stands: false }, { button: "Flat", stands: true }], fixed: true }));
+document.body.append(decidedRow(ctx, { question: "q9", row_line: "The hat", in_full: ["Which hat?"], answers: [{ button: "Tall", stands: false }, { button: "Flat", stands: true }], fixed: true }));
 const past = one(fakeDocument.body, `.changeable[data-question="q9"]`);
 assert.ok(past.shown().includes("Flat") && !past.shown().includes("Tall"));
+assert.ok(past.shown().includes("The hat") && !past.shown().includes("Which hat?"));
 top(past).click();
+assert.ok(past.shown().includes("Which hat?"));
 assert.deepEqual(all(past, ".changes li").map((l) => [l.shown(), l.getAttribute("aria-current")]), [["Tall", null], ["Flat", "true"]]);
 assert.equal(all(past, "button").length, 1);

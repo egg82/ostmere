@@ -2169,7 +2169,7 @@
    "A bar counts what has got there and what is still on the way. Only what has got there is used."
   ],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "2cce9fd8e13c7082",
    "new_page_ids": [
     "j3",
     "j4",
@@ -3399,6 +3399,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",

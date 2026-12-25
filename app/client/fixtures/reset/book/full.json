@@ -3217,6 +3217,10 @@
     "text": "Use the rule for every job"
    },
    {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
+   },
+   {
     "word": "order_who",
     "text": "Who goes"
    },

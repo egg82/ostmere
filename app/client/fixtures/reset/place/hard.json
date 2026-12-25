@@ -144,7 +144,11 @@
       "stands": false
      }
     ],
-    "told": "She'll notice."
+    "told": "She'll notice.",
+    "row_line": "Who keeps the key to the paint shed?",
+    "in_full": [
+     "Who keeps the key to the paint shed?"
+    ]
    },
    {
     "question": "q5",
@@ -195,7 +199,11 @@
       "stands": false
      }
     ],
-    "told": "She'll notice."
+    "told": "She'll notice.",
+    "row_line": "Who has the key to the mill?",
+    "in_full": [
+     "Who has the key to the mill?"
+    ]
    },
    {
     "question": "q6",
@@ -246,7 +254,11 @@
       "stands": false
      }
     ],
-    "told": "She'll notice."
+    "told": "She'll notice.",
+    "row_line": "Who holds his ladder?",
+    "in_full": [
+     "Who holds his ladder?"
+    ]
    }
   ],
   "cards": [
@@ -4095,7 +4107,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "2cce9fd8e13c7082",
    "new_page_ids": [
     "j3",
     "j4",
@@ -5317,6 +5329,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",

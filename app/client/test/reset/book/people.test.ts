@@ -24,8 +24,13 @@ await open(p, '.tab[data-tab="book"]');
 await open(p, '.book-part[data-part="people"]');
 await open(p, '.book-row[data-page="f_p00"]');
 assert.equal(title(p), "Orla Attercliffe");
-assert.ok(one(p, ".leaf-decided").textContent.includes("Orla wants the small brush gone."));
-assert.ok(one(p, ".leaf-decided").textContent.includes("Keep it"));
+// what was answered is a closed row, one that can't be changed any more too: its one line and the answer, which a tap opens
+const row = one(p, ".leaf-decided .changeable");
+assert.equal(row.querySelector(".decided-top")!.getAttribute("aria-expanded"), "false");
+assert.ok(row.shown().includes("The small brush") && row.shown().includes("Keep it"), row.shown());
+assert.ok(!row.shown().includes("Orla wants"), row.shown());
+one(p, ".leaf-decided .decided-top").click();
+assert.ok(row.shown().includes("Orla wants the small brush gone."), row.shown());
 assert.deepEqual(all(p, ".leaf-days .bf-day").map((b) => b.textContent), ["2", "3"]);
 
 asked.length = 0;
