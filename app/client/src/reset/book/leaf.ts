@@ -1,6 +1,7 @@
 // One page of the Book: its title, its words with every name that leads somewhere, its sketch if it has one, whose it is
 // and what has gone from it (SC52, SC73).
 import { el } from "../../ui/dom";
+import { changeableCard, changeableOn } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { linked, named, pageOf, whereIs } from "../talk/leads";
@@ -14,9 +15,11 @@ export function faceOf(ctx: ScreenContext, view: View, person: string, name: str
 }
 
 /** Changes when something drawn on the page would. */
-export function leafKey(view: View, page: Pick<BookPage, "lines">): string {
-  const to = page.lines.flatMap((l) => l.links).map((l) => pageOf(view, l)?.id ?? (l.to === "question" ? view.questions.some((q) => q.question === l.id) : null));
-  return JSON.stringify([page, to, page.lines.map((l) => l.person && whereIs(view, l.person)?.id)]);
+export function leafKey(view: View, page: Pick<BookPage, "lines"> & Partial<Pick<BookPage, "person">>): string {
+  const to = page.lines.flatMap((l) => l.links).map((l) => pageOf(view, l)?.id
+    ?? (l.to === "question" ? [view.questions.some((q) => q.question === l.id), view.changeable.some((c) => c.question === l.id)] : null));
+  const changes = page.person ? changeableOn(view, { person: page.person }) : [];
+  return JSON.stringify([page, to, changes, page.lines.map((l) => l.person && whereIs(view, l.person)?.id)]);
 }
 
 export function written(ctx: ScreenContext, view: View, line: Line, cls = "book-line"): HTMLElement {
@@ -56,6 +59,7 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
   node.append(head);
   if (page.sketch !== null) node.append(sketched(ctx, page.sketch));
   node.append(...page.lines.map((l) => written(ctx, view, l)));
+  if (page.person !== null) node.append(...changeableOn(view, { person: page.person }).map((c) => changeableCard(ctx, c)));
   if (page.gone.length > 0) {
     const gone = el("div", "book-gone");
     gone.append(...page.gone.map((s) => el("p", "", s)));

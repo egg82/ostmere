@@ -1,16 +1,15 @@
 // A place's picture to look about in (SC61) and to tap people in (SC60): all of an early town shows, as wide as
 // today's page has it, and of a later one the part where something is happening, dragged to the rest. A wide page has room for all of either.
-// A tap says who is there, by the button of each, and leads to the day of each that the player sets.
+// A tap says who is there, by the button of each, and leads to the page in the Book of each who has one.
 import type { Wire } from "../../api/reset";
 import { el, keyed, setText } from "../../ui/dom";
 import { wide } from "../frame/scroll";
-import { dayName } from "../mixes/entry";
 import { face } from "../scene/face";
 import { isWhole, scaleIn } from "../scene/cover";
 import { lightWord, Pictured } from "../scene/picture";
+import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { daysToSet } from "./townsfolk";
-import { dayButton, fill } from "./townsrow";
+import { fill } from "./townsrow";
 
 type Picture = Wire["Picture"];
 type Figure = Picture["figures"][number];
@@ -45,9 +44,6 @@ export class Looking {
   private chosen: string[] = [];
   private drag: { from: Spot; scroll: Spot; moved: boolean } | null = null;
   private dragged = false;
-  /** Opens the mix editor on somebody's day, where the picture stands somewhere that can show it. */
-  toDay: ((owner: string) => void) | undefined;
-
   constructor(private readonly ctx: ScreenContext) {
     this.picture = new Pictured(ctx.art);
     this.art.append(this.picture.node, this.taps);
@@ -156,29 +152,37 @@ export class Looking {
     if (first) this.buttons.get(first)?.node.focus();
   }
 
+  private toPage(person: string): HTMLButtonElement {
+    const button = el("button", "to-person");
+    button.type = "button";
+    button.dataset["person"] = person;
+    button.addEventListener("click", () => { this.ctx.goTo({ page: "book", id: person }); });
+    return button;
+  }
+
   private say(): void {
     const { view, drawn, ctx } = this;
     const here = this.chosen.flatMap((id) => drawn?.figures.filter((f) => f.person === id) ?? []);
     this.card.hidden = here.length === 0;
     if (!view || here.length === 0) { fill(this.card, [], () => []); return; }
-    const days = this.toDay ? daysToSet(view) : [];
+    const paged = partOpen(view, "book") ? view.book.person_ids : [];
     const rows = here.map((f) => {
-      const p = view.people.find((q) => q.person === f.person), day = days.find((d) => d.owner === f.person);
-      return { f, p, day, says: [f.person, f.name, p?.doing, p?.kept, p?.face, day && dayName(ctx, day)] };
+      const p = view.people.find((q) => q.person === f.person), linked = paged.includes(f.person);
+      return { f, p, linked, says: [f.person, f.name, p?.doing, p?.kept, p?.face, linked && ctx.word("heading/book")] };
     });
     fill(this.card, [ctx.word("back"), rows.map((r) => r.says)], () => {
       const shut = el("button", "quiet-button who-close");
       shut.type = "button";
       setText(shut, ctx.word("back"));
       shut.addEventListener("click", () => this.close());
-      return [...rows.map(({ f, p, day }) => {
+      return [...rows.map(({ f, p, linked }) => {
         const row = el("div", "who");
         const said = el("div", "person-said");
         said.append(el("span", "person-name", p?.doing ?? f.name));
         if (p && p.kept !== null) said.append(el("span", "person-kept", p.kept));
-        const main = day ? dayButton(day.owner, (owner) => { this.toDay?.(owner); }) : row;
+        const main = linked ? this.toPage(f.person) : row;
         main.append(face(ctx.art, f.person, p?.face ?? null, f.name), said);
-        if (day) { said.append(el("span", "heard-only", dayName(ctx, day))); row.append(main); }
+        if (linked) { said.append(el("span", "heard-only", ctx.word("heading/book"))); row.append(main); }
         return row;
       }), shut];
     });

@@ -34,7 +34,7 @@ export class Frame {
   private readonly stores: StoreGroup;
   private readonly skills: SkillList;
   /** The home screen, with its tabs and its foot. They are in it in one column, and in the rail on a wide page. */
-  private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement; toDay(owner: string): void } | null = null;
+  private home: { node: HTMLElement; page: HTMLElement; tabs: HTMLElement; foot: HTMLElement } | null = null;
   /** The countdown: over the screen, and on a phone under the last card. */
   private coming: HTMLElement = el("p");
   private screen: HTMLElement | null = null;
@@ -72,10 +72,10 @@ export class Frame {
   }
 
   /** The foot stands under `page`, the tabs last. */
-  control(node: HTMLElement, page: HTMLElement, tabs: HTMLElement, foot: HTMLElement, toDay: (owner: string) => void): void {
+  control(node: HTMLElement, page: HTMLElement, tabs: HTMLElement, foot: HTMLElement): void {
     this.home?.tabs.remove();
     this.home?.foot.remove();
-    this.home = { node, page, tabs, foot, toDay };
+    this.home = { node, page, tabs, foot };
   }
 
   /** The rail, the picture and the stores are a wide page's. In one column a scene has the page, and the screen under it goes. */
@@ -160,7 +160,6 @@ export class Frame {
     this.place = place;
     const picture = this.pictureOf(view, place);
     this.box.hidden = picture === null;
-    this.picture.toDay = this.home?.node.isConnected ? this.home.toDay : undefined;   // a day opens on the home screen
     if (picture) this.picture.draw(view, picture);
     const held = storesShown(view).filter((s) => (s.at_place?.id ?? TOWN) === place);
     this.low.hidden = held.length === 0;

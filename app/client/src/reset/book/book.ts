@@ -1,6 +1,6 @@
 // The Book's tab (SC51, SC52, SC73): the row of parts, and under it the chronicle, a part's list, or one page, which Back
 // closes. The journal has no list: it is up at its newest page, or the first new one, and the arrows turn it. The tab leads
-// to the first new page, and with none to the chronicle.
+// to the first new page, and with none to the chronicle. The mark and every link open a page by showPage().
 import { scrollPage, scrolled } from "../frame/scroll";
 import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
@@ -55,9 +55,14 @@ class BookTab implements Tab {
     if (!this.view) return;
     const first = this.kept.unread(this.view)[0];
     this.kept.goes = first === undefined;
+    this.kept.wanted = null;
     if (first === undefined) this.toPart("happened");
-    else if (this.kept.find(first)) this.open(first);
-    else this.kept.wantsFirst = true;
+    else this.showPage(first, false);
+  }
+
+  showPage(id: string, linked: boolean): void {
+    if (this.kept.find(id)) this.open(id, linked);
+    else this.kept.wanted = { id, linked };
   }
 
   where(): string {
@@ -70,9 +75,10 @@ class BookTab implements Tab {
 
   /** The words came, or didn't: what was waiting for them goes on. */
   private arrived(view: View): void {
-    if (this.kept.wantsFirst && !this.kept.lost) {
-      this.kept.wantsFirst = false;
-      this.open(this.kept.unread(view)[0] ?? null);
+    const wanted = this.kept.wanted;
+    if (wanted && !this.kept.lost) {
+      this.kept.wanted = null;
+      this.open(wanted.id, wanted.linked);
     }
     this.render();
     this.ctx.recount();
@@ -82,17 +88,24 @@ class BookTab implements Tab {
     if (part === "happened") this.kept.toNewest();
     this.kept.part = part;
     this.kept.page = null;
+    this.kept.linked = null;
     this.render();
     this.ctx.recount();
   }
 
-  private open(page: string | null): void {
-    const found = page === null ? null : this.kept.find(page);
+  /** The page that is up was come to by a link, and the way back to where that was is still there. */
+  private led(): boolean {
+    return this.kept.linked !== null && this.kept.linked === this.kept.page && this.ctx.trail.any;
+  }
+
+  private open(id: string | null, linked = false): void {
+    const found = id === null ? null : this.kept.find(id);
     if (!found) return;
     if (this.kept.page === null) this.kept.listAt = scrolled();
     if (this.kept.part !== found.chapter.part) this.kept.listAt = 0;
     this.kept.part = found.chapter.part;
     this.kept.page = found.page.page;
+    this.kept.linked = linked ? found.page.page : null;
     this.render();
     this.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
     this.node.querySelector<HTMLElement>(".leaf-title")?.focus({ preventScroll: true });
@@ -113,6 +126,7 @@ class BookTab implements Tab {
   private close(): void {
     const closed = this.kept.page;
     if (closed === null) return;
+    if (this.led()) { this.ctx.trail.back(); return; }
     const inHand = document.activeElement === document.body || this.node.contains(document.activeElement);
     this.kept.page = null;
     this.layer.set(false);
