@@ -437,7 +437,7 @@ def test_a_job_shows_its_odds_only_once_they_are_known() -> None:
                             outcomes=[{"id": "knocked_down", "odds": 1, "sets": {}}, {"id": "won", "odds": 3, "sets": {}}])
     run = Run()
     page = play(run, [], sheets=[sheet])
-    assert "Up to 1 can go, from: lucy, martin. Nobody knows the odds." in page and "%" not in page
+    assert "Up to 1 can go, from: lucy, martin. Nobody knows the odds." in page and "Odds:" not in page
     with pytest.raises(SystemExit):
         sheet["play"][0]["who"].update(slots=2, least=2)
         Table([sheet], run).send("walk_edge", ["lucy"])
@@ -928,5 +928,5 @@ def test_a_card_that_takes_over_closes_the_older_one_and_keeps_its_people() -> N
 
 
 def test_a_fraction_is_read_as_the_number_it_stands_for() -> None:
-    read = record('{"id": "1/3 of it", "amount": "2/3", "odds": [{"when": "always", "odds": "1/6"}], "work_hh": 0.5}')
-    assert read == {"id": "1/3 of it", "amount": 2 / 3, "odds": [{"when": "always", "odds": 1 / 6}], "work_hh": 0.5}
+    read = record('{"id": "1/3 of it", "amount": "2/3", "odds": [{"when": "always", "odds": "1/6"}], "work_hh": 0.5, "fills": {"n": {"example": "1/3"}}}')
+    assert read == {"id": "1/3 of it", "amount": 2 / 3, "odds": [{"when": "always", "odds": 1 / 6}], "work_hh": 0.5, "fills": {"n": {"example": "1/3"}}}

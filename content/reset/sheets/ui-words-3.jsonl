@@ -116,7 +116,7 @@
 {"id": "reopen_house", "kind": "upside", "text": "cauk comes from there again", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "found_gate", "kind": "upside", "text": "one more load from each walk", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "found_stop", "kind": "upside", "text": "a warm night on the way", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
-{"id": "found_halt", "kind": "upside", "text": "trade comes twice a season", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
+{"id": "found_halt", "kind": "upside", "text": "trade comes 2x a season", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "found_wool", "kind": "upside", "text": "wool without hunting the tahr", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "cart_1", "kind": "upside", "text": "more days of carting every season", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "cart_2", "kind": "upside", "text": "more days of carting every season", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
