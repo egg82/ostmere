@@ -1,9 +1,10 @@
 // The Rim screen (SC36): which place goes short first, then a bar for each, the one that goes short soonest at the top. What
 // has arrived is solid and what is on the road is striped, each with its number. Its own words stand here and nowhere else.
-import { el, setText } from "../../ui/dom";
+import { el, keyed, setText } from "../../ui/dom";
 import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { named } from "../talk/leads";
+import { ledTo, named } from "../talk/leads";
+import { fill } from "./townsrow";
 
 type Need = View["needs"][number];
 
@@ -24,24 +25,30 @@ function counted(kind: string, words: string): HTMLElement {
   return node;
 }
 
-function bar(ctx: ScreenContext, view: View, need: Need): HTMLElement {
-  const row = el("li", "rim-bar");
-  const name = el("p", "rim-name");
-  name.append(need.place === null ? need.name : named(ctx, view, "place", need.place, need.name));
-  name.append(el("span", "rim-of", ctx.word("bar_need", { n: itemsHeld(need.arrived_units), all: itemsNeeded(need.needs_units) })));
-  const track = el("div", "rim-track");
+interface Bar { node: HTMLElement; draw(view: View, need: Need): void }
+
+/** The place's name is to tap, so its line is kept; the rest is what has moved. */
+function bar(ctx: ScreenContext): Bar {
+  const row = el("li", "rim-bar"), name = el("p", "rim-name"), of = el("span", "rim-of"), track = el("div", "rim-track"), numbers = el("p", "rim-numbers");
   track.setAttribute("aria-hidden", "true");
-  for (const [kind, part] of [["arrived", share(need.arrived_units, 0, need.needs_units)],
-    ["on-road", share(need.on_road_units, need.arrived_units, need.needs_units)]] as const) {
-    const fill = el("i", `rim-fill ${kind}`);
-    fill.style.width = `${100 * part}%`;
-    track.append(fill);
-  }
-  const numbers = el("p", "rim-numbers");
-  numbers.append(counted("arrived", ctx.word("arrived", { n: itemsHeld(need.arrived_units) })), " ",
-    counted("on-road", ctx.word("on_road", { n: itemsHeld(need.on_road_units) })));
   row.append(name, track, numbers);
-  return row;
+  return {
+    node: row,
+    draw: (view, need) => {
+      const { place } = need;
+      fill(name, [need.name, ledTo(view, place === null ? [] : [{ to: "place", id: place, words: need.name }])],
+        () => [place === null ? need.name : named(ctx, view, "place", place, need.name), of]);
+      setText(of, ctx.word("bar_need", { n: itemsHeld(need.arrived_units), all: itemsNeeded(need.needs_units) }));
+      track.replaceChildren(...([["arrived", share(need.arrived_units, 0, need.needs_units)],
+        ["on-road", share(need.on_road_units, need.arrived_units, need.needs_units)]] as const).map(([kind, part]) => {
+        const done = el("i", `rim-fill ${kind}`);
+        done.style.width = `${100 * part}%`;
+        return done;
+      }));
+      numbers.replaceChildren(counted("arrived", ctx.word("arrived", { n: itemsHeld(need.arrived_units) })), " ",
+        counted("on-road", ctx.word("on_road", { n: itemsHeld(need.on_road_units) })));
+    },
+  };
 }
 
 export function rimPage(ctx: ScreenContext): Screen {
@@ -52,6 +59,7 @@ export function rimPage(ctx: ScreenContext): Screen {
   const bars = el("ul", "rim-bars");
   const under = el("div", "rim-words");
   node.append(title, top, first, bars, under);
+  let rows = new Map<string, Bar>();
   return {
     node,
     draw: (view) => {
@@ -59,7 +67,9 @@ export function rimPage(ctx: ScreenContext): Screen {
       const ordered = soonest(view.needs);
       const short = ordered.find((n) => n.short_at !== null);
       setText(first, short ? ctx.word("first_short", { place: short.name }) : ctx.word("none_short"));
-      bars.replaceChildren(...ordered.map((n) => bar(ctx, view, n)));
+      const key = (n: Need): string => `${n.row}/${n.place ?? n.name}`;
+      rows = keyed(bars, ordered, key, rows, () => bar(ctx));
+      for (const n of ordered) rows.get(key(n))!.draw(view, n);
       top.replaceChildren(...view.rim_top.map((t) => el("p", "", t)));
       under.replaceChildren(...view.rim_under.map((t) => el("p", "", t)));
       const opened = view.screens.find((s) => s.screen === "needs");

@@ -15,7 +15,7 @@ import { linked } from "./leads";
 import { Mention } from "./mention";
 import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
-import { beneath, boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
+import { beneath, boxOf, clip, inSight, newestOn, noStrip, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
 import { TAPPED, thingOf, type Used } from "./things";
 
 type Note = Wire["Note"];
@@ -132,17 +132,23 @@ export class Notes {
         this.timer = window.setTimeout(() => this.draw(), wait);
         return;
       }
-      this.fill(ctx, view, next.n);
     }
     this.since = null;
-    this.ring(view, next.n, next.thing);
-    this.up = { line: next.n.line, thing: next.thing };
-    if (this.place(next.thing)) {
-      if (!this.told.has(next.n.line)) this.say.textContent = next.n.text;
-      this.told.add(next.n.line);
-      this.mention.shown(next.n);
-    } else this.box.hidden = true;   // its thing has the ring while it waits
+    const first = next, rest = noStrip() ? waiting.filter((n) => n !== first.n).flatMap((n) => found(n) ?? []) : [];
+    if (![first, ...rest].some((one) => this.stand(ctx, view, one)) && rest.length > 0) this.stand(ctx, view, first);
     this.look();
+  }
+
+  /** False: no place, hidden, its thing ringed. With a strip it waits for it and holds the rest; with none it holds nobody (ruling 634). */
+  private stand(ctx: ScreenContext, view: View, { n, thing }: { n: Note; thing: HTMLElement }): boolean {
+    if (n.line !== this.up?.line) this.fill(ctx, view, n);
+    this.ring(view, n, thing);
+    this.up = { line: n.line, thing };
+    if ((this.box.hidden = !this.place(thing))) return false;
+    if (!this.told.has(n.line)) this.say.textContent = n.text;
+    this.told.add(n.line);
+    this.mention.shown(n);
+    return true;
   }
 
   /** The strip's newest line counts as seen while the strip is on screen with nothing of ours over it. */
@@ -207,7 +213,7 @@ export class Notes {
     this.lie(null);
     const screen = seenScreen(), taken = this.taken(), at = rectOf(thing), strip = stripNode();
     this.box.hidden = false;
-    const bare = !strip || rectOf(strip).height === 0;
+    const bare = noStrip();
     for (const width of WIDTHS) {
       this.box.style.width = `${Math.min(width, screen.width)}px`;
       const spot = placeBy(at, { width: this.box.offsetWidth, height: this.box.offsetHeight }, screen, taken, bare);

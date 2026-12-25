@@ -3,7 +3,8 @@
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { boardPart } from "../party/board";
-import { prose } from "../talk/leads";
+import { fill } from "../places/townsrow";
+import { ledTo, prose } from "../talk/leads";
 import { settingsPart } from "../party/settings";
 import type { Card } from "./facts";
 import type { Change } from "./looked";
@@ -23,7 +24,12 @@ export interface Part {
 
 function wordsPart(ctx: ScreenContext): Part {
   const node = el("div", "card-words");
-  return { node, draw: ({ card, view, here }) => { node.replaceChildren(...prose(ctx, view, card.paragraphs, card.links, here)); } };
+  return {
+    node,
+    draw: ({ card, view, here }) => {
+      fill(node, [card.paragraphs, ledTo(view, card.links), here], () => prose(ctx, view, card.paragraphs, card.links, here));
+    },
+  };
 }
 
 /** Settings and the party board go before the button (SC27 to SC30). */

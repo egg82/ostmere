@@ -50,6 +50,8 @@ function under(node: HTMLElement, at: Box): boolean {
 }
 
 export const stripNode = (): HTMLElement | null => document.querySelector<HTMLElement>(".strip");
+/** The page has no strip on it: none, or one put away. */
+export const noStrip = (): boolean => { const strip = stripNode(); return !strip || rectOf(strip).height === 0; };
 export const newestOn = (strip: HTMLElement | null): Element | null => strip?.querySelector(".lines")?.lastElementChild ?? strip;
 
 export function shownWhole(strip: HTMLElement): boolean {

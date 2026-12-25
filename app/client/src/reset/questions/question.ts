@@ -7,13 +7,25 @@ import { noAnswer, whyNot } from "../shell/refusal";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { answersOf, type Answers } from "./answers";
 import { isChange, type Asked } from "./asking";
-import { prose } from "../talk/leads";
-import { costLine, whoAsks } from "./says";
+import { ledTo, prose } from "../talk/leads";
+import { costLine, since, whoAsks } from "./says";
 
 type Answer = Wire["Answer"];
 
 export function questionScreen(ctx: ScreenContext): Screen {
   return new QuestionScreen(ctx);
+}
+
+/** All that the text and the answers say and lead to, but for who asks, whether it is new, and what an answer costs and lacks. */
+function shapeOf(q: Asked, view: View): string {
+  return JSON.stringify([ledTo(view, isChange(q) ? [] : q.links),
+    { ...q, asks: null, asked_at: null, new: null, answers: q.answers.map((a) => ({ ...a, cost: null, blocked: null })) }]);
+}
+
+function askersOf(q: Asked, view: View): string {
+  if (isChange(q)) return "";
+  const names = q.asks.map((who) => ({ to: "person" as const, id: who.id, words: who.name }));
+  return JSON.stringify([q.new, ledTo(view, names), q.asks.map((who) => view.people.find((p) => p.person === who.id)?.face)]);
 }
 
 class QuestionScreen implements Screen {
@@ -34,6 +46,9 @@ class QuestionScreen implements Screen {
   private sending = false;
   /** No answer came to the last confirm: the pick stands, and the button offers to try it again. */
   private unanswered = false;
+  /** What the page on screen says, but for what moves by itself, and who asks. */
+  private standing = "";
+  private who = "";
 
   constructor(private readonly ctx: ScreenContext) {
     const bar = el("div", "foot-bar");
@@ -60,14 +75,16 @@ class QuestionScreen implements Screen {
     const asked = this.ctx.asking.asked(view);
     if (!asked || asked === this.asked) return;   // the same view again: what is picked stays
     const was = this.asked, first = was?.question !== asked.question;
+    if (!first && this.kept(asked, view)) return;
     this.asked = asked;
-    if (!first && this.named(was, asked, view)) return;
+    this.standing = shapeOf(asked, view);
     if (first) {
       setText(this.moved, "");
       if (!isChange(asked)) void this.opened(asked).catch(() => undefined);
     }
     setText(this.back, this.ctx.word("back"));
     setText(this.find, this.ctx.word("answer"));
+    this.who = askersOf(asked, view);
     this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view, true)]), ...prose(this.ctx, view, asked.paragraphs, isChange(asked) ? [] : asked.links));
     this.text.dataset["question"] = asked.question;
     this.answers = answersOf(this.ctx, { answers: asked.answers, change: isChange(asked), pick: (a) => this.pick(a) });
@@ -77,20 +94,30 @@ class QuestionScreen implements Screen {
     if (first) this.text.focus({ preventScroll: true });
   }
 
+  /** The one on screen, drawn again with its buttons kept: what is picked stays, and so does the mark of a new one till the next time.
+   * False: it says something else now, and is made anew. */
+  private kept(now: Asked, view: View): boolean {
+    if (!this.asked || !this.answers || shapeOf(now, view) !== this.standing || !this.answers.update(now.answers)) return false;
+    this.asked = isChange(now) || isChange(this.asked) ? now : { ...now, new: this.asked.new };
+    if (!isChange(this.asked)) this.askers(this.asked, view);
+    this.answers.mark(this.picked?.answer ?? null);
+    const picked = now.answers.find((a) => a.answer === this.picked?.answer);
+    if (picked) this.choose(picked);
+    return true;
+  }
+
+  /** Who asks and since when. The names are to tap, so the line is made anew only when they are other than they were. */
+  private askers(q: Wire["Question"], view: View): void {
+    const who = askersOf(q, view), line = this.text.querySelector<HTMLElement>(".asks")!;
+    if (who !== this.who) line.replaceWith(whoAsks(this.ctx, q, view, true));
+    else setText(line.querySelector(".since-when")!, since(q.asked_at, view.at));
+    this.who = who;
+  }
+
   /** Whoever asks it is met by its being opened, so the view after that is the first to name them. */
   private async opened(q: Wire["Question"]): Promise<void> {
     await this.ctx.actions.look({ question_ids: [q.question] });
     if (q.new) await this.ctx.actions.open();
-  }
-
-  /** Whether nothing but who asks is other than it was. Then only that is drawn: the pick stays, and so does the mark till the next time. */
-  private named(was: Asked | null, now: Asked, view: View): boolean {
-    if (!was || isChange(was) || isChange(now)) return false;
-    const like = { ...now, asks: was.asks, new: was.new };
-    if (JSON.stringify(like) !== JSON.stringify(was)) return false;
-    this.asked = { ...now, new: was.new };
-    this.text.querySelector(".asks")?.replaceWith(whoAsks(this.ctx, this.asked, view, true));
-    return true;
   }
 
   /** What follows from answering, and from not answering. */
@@ -110,13 +137,17 @@ class QuestionScreen implements Screen {
     this.picked = a;
     this.answers?.mark(a?.answer ?? null);
     this.chosen.replaceChildren();
-    if (a && this.asked) {
-      const cost = costLine(a);
-      this.chosen.append(el("b", "", a.button), ...(cost ? [" ", el("span", "", cost)] : []));
-    }
+    if (a && this.asked) this.choose(a);
     this.chosen.hidden = this.confirm.hidden = a === null;
     this.node.classList.toggle("picked", a !== null);
     if (a) tapFeedback();
+  }
+
+  /** What is picked, and what it takes, as the bar below says it. */
+  private choose(a: Answer): void {
+    this.picked = a;
+    const cost = costLine(a);
+    this.chosen.replaceChildren(el("b", "", a.button), ...(cost ? [" ", el("span", "", cost)] : []));
   }
 
   private toAnswers(): void {
@@ -146,6 +177,7 @@ class QuestionScreen implements Screen {
       this.confirm.removeAttribute("aria-busy");
     }
     if (!refused) return ctx.asking.close(picked);
+    this.standing = "";   // refused: the page is made anew from how things stand, and the pick is to be made again
     setText(this.moved, whyNot(ctx, refused));
     this.movedCue.update();
     ctx.done();

@@ -100,7 +100,7 @@ export class FakeEl {
   append(...k: (FakeEl | string)[]): void { for (const x of k) { const a = this.adopt(x); this.kids.push(a); } }
   prepend(...k: (FakeEl | string)[]): void { const a = k.map((x) => this.adopt(x)); this.kids.unshift(...a); }
   replaceChildren(...k: (FakeEl | string)[]): void {
-    for (const c of this.kids) if (typeof c !== "string") c.parent = null;
+    for (const c of this.kids) if (typeof c !== "string") { c.letGo(); c.parent = null; }
     this.kids = [];
     this.append(...k);
   }
@@ -126,8 +126,13 @@ export class FakeEl {
   remove(): void {
     if (!this.parent) return;
     for (const n of [this, ...this.querySelectorAll("dialog")]) n.modal = false;   // as in a browser: still open, and no close event
+    this.letGo();
     this.parent.kids = this.parent.kids.filter((k) => k !== this);
     this.parent = null;
+  }
+  /** As in a browser: what is taken out, or moved, loses the focus. */
+  private letGo(): void {
+    if (this.contains(fakeDocument.activeElement)) fakeDocument.activeElement = null;
   }
   contains(n: FakeEl | null): boolean {
     for (let x = n; x; x = x.parent) if (x === this) return true;

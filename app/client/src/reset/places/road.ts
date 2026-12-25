@@ -1,8 +1,9 @@
 // A road's page (SC35): where the next raid would go, what it would take, what guards it and what each guard costs, in that
 // order. It is a forecast, and its words say "would". A guard whose cost the payload leaves out has none shown.
-import { el, setText } from "../../ui/dom";
+import { el, only, setText } from "../../ui/dom";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { linked } from "../talk/leads";
+import { ledTo, linked } from "../talk/leads";
+import { fill } from "./townsrow";
 import { itemsNeeded, nameFor } from "../shell/amounts";
 import { priceText } from "../work/facts";
 
@@ -15,12 +16,13 @@ function guardRow(ctx: ScreenContext, guard: Road["guards"][number]): HTMLElemen
   return row;
 }
 
-function forecast(ctx: ScreenContext, view: View, road: Road): HTMLElement[] {
+/** `where` is the line with the place to tap, kept from draw to draw. */
+function forecast(ctx: ScreenContext, view: View, road: Road, where: HTMLElement): HTMLElement[] {
   const { raids } = road;
   const out: HTMLElement[] = [];
   if (raids) {
-    const where = el("p", "raid-where");
-    where.append(...linked(ctx, view, ctx.word("raid_where", { place: raids.name }), [{ to: "place", id: raids.id, words: raids.name }]));
+    const text = ctx.word("raid_where", { place: raids.name }), links = [{ to: "place" as const, id: raids.id, words: raids.name }];
+    fill(where, [text, ledTo(view, links)], () => linked(ctx, view, text, links));
     out.push(where, ...road.loses.map((a) => {
       const n = itemsNeeded(a.units);
       return el("p", "raid-takes", ctx.word("raid_takes", { n, item: nameFor(a, n) }));
@@ -37,6 +39,7 @@ export function roadPage(ctx: ScreenContext, id: string): Screen {
   const title = el("h1", "screen-title");
   const head = el("h2", "group-title");
   const body = el("div", "road-body");
+  const where = el("p", "raid-where");
   node.append(title, head, body);
   return {
     node,
@@ -44,7 +47,7 @@ export function roadPage(ctx: ScreenContext, id: string): Screen {
       const road = view.roads.find((r) => r.road === id);
       setText(title, road?.name ?? "");
       setText(head, ctx.word("heading/next_raid"));
-      body.replaceChildren(...(road ? forecast(ctx, view, road) : []));
+      only(body, road ? forecast(ctx, view, road, where) : []);
       head.hidden = !road;
     },
   };
