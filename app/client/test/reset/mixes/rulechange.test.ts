@@ -45,6 +45,11 @@ for (const which of [".rule-when", ".rule-use"]) {
 }
 press(part(p, 1, ".rule-close"));
 
+// a closed row on a phone at 200% text keeps room for its name: what stands beside it grows no wider than the screen allows
+assert.match(readFileSync("src/reset/css/rules.css", "utf8"), /\.rule-row:not\(\.open\) \.rule-line \{[^}]*min\(5\.7rem, 32vw\) min\(\.5rem, 10px\);[^}]*padding-inline: min\(1rem, 16px\)/);
+// and opened there, what it runs stands under what it waits on
+assert.match(readFileSync("src/reset/css/rules.css", "utf8"), /@container \(max-width: 16em\) \{[^@]*\.rule-to \+ \.rule-choose \{ grid-column: 2; grid-row: 2; \}/);
+
 // up and down say which way they go
 const styled = readFileSync("src/reset/css/rules.css", "utf8");
 assert.match(styled, /:is\(\.queue-up, \.queue-down\)::before \{ content: ""/);
