@@ -925,6 +925,16 @@ export interface components {
             /** @description What it costs while it is on, drawn beside the name. */
             costs_now: components["schemas"]["Words"];
             tone: components["schemas"]["Tone"];
+            need_out: components["schemas"]["FeltOut"] | null;
+        };
+        /**
+         * FeltOut
+         * @description What fills the need stands still for want of the store it burns.
+         */
+        FeltOut: {
+            text: components["schemas"]["Words"];
+            /** @description Where a tap on it goes: a job that gives some. Null: none is on screen. */
+            leads: components["schemas"]["Beside"] | null;
         };
         /** Figure */
         Figure: {

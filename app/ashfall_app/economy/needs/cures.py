@@ -1,9 +1,12 @@
 """The cards that end a need the page tells of."""
+from collections.abc import Callable
+
 from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join
 from ...design.effects import Do, Effect, On, StoreTarget
 from ...design.evaluate import first
 from ...design.opening.needs import Need, NeedTold
+from ...engine.core.ids import StoreId
 from ..stores import Town
 
 
@@ -17,8 +20,9 @@ def opened(town: Town) -> tuple[tuple[Need, NeedTold], ...]:
 
 
 def cures(town: Town, need: Need, card: Card) -> bool:
-    """A need that shows at a low level is filled by the card, by what it gives, or by a rate that waits for it. One that shows at a high
-    level is lowered by what the card takes."""
+    """A need that shows at a low level is filled by the card, by what it gives, or by a rate that waits for it or burns what the card
+    gives: one step, so what only makes the input of that card cures nothing. One that shows at a high level is lowered by what the
+    card takes."""
     assert need.told is not None
     level = town.plan.catalogue.levels.get(need.told.state)
     if level is not None and not level.at_most:
@@ -29,7 +33,18 @@ def cures(town: Town, need: Need, card: Card) -> bool:
     fill = need.fill
     if fill is None or fill.rate is None:
         return fill is not None and fill.card == card.id
-    return _asks_done(town.plan.catalogue.effects[fill.rate].when, card)
+    rate = town.plan.catalogue.effects[fill.rate]
+    return _asks_done(rate.when, card) or gives_burned(card, rate, town.facts.holds)
+
+
+def gives_burned(card: Card, rate: Effect, holds: Callable[[Condition], bool]) -> bool:
+    return rate.on is On.NEED and any(isinstance(t, StoreTarget) and gives(card, t.store, holds) for t in rate.reaches)
+
+
+def gives(card: Card, store: StoreId, holds: Callable[[Condition], bool]) -> bool:
+    """What the card says it gives: at once, as a line of work, or by what it pays now."""
+    return (store in card.brings or card.standing is not None and any(s == store for s, _ in card.standing.makes)
+            or any(isinstance(t, StoreTarget) and t.store == store for pay, _ in card.pays if holds(pay.when) for t in pay.reaches))
 
 
 def _reaches(effect: Effect, need: Need) -> bool:
