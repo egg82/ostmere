@@ -238,6 +238,7 @@
 {"id": "rule_now_of", "kind": "state", "text": "now {n} of {cap}", "where": "rules, opened from the mix bar, in an open rule", "serves": "SC75", "from": "new"}
 {"id": "rule_needs", "kind": "heading", "text": "Needs", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
 {"id": "rule_seasons", "kind": "heading", "text": "Seasons", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
+{"id": "rule_fit", "kind": "heading", "text": "Recommended", "where": "rules, opened from the mix bar, first in the list of what a rule runs: the jobs that meet its need or make its store", "serves": "SC75", "from": "new"}
 {"id": "rule_mixes", "kind": "heading", "text": "Mixes", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_jobs", "kind": "heading", "text": "Jobs", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
