@@ -32,7 +32,8 @@
 .crew-name > .to-person { width: 100%; justify-content: space-between; }
 .crew-name:has(.to-person) { padding-block: 0; border-top: 1px solid var(--rule); }
 .person-at { display: block; font-size: var(--t-meta); color: var(--ink-dim); }
-.place-part.decided_here { --decided-pad: 1rem; }
+.place-part.decided_here { --decided-pad: min(1rem, 4.5vw); }
+.place-part.decided_here .decided-top:focus-visible { outline-offset: -2px; }
 .place-list { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 1rem; border-bottom: 1px solid var(--rule); }
 .place-row { min-width: 2.75rem; min-height: 2.75rem; padding: .4rem .7rem; box-sizing: border-box; border: 0; border-radius: 2px; cursor: pointer; font: inherit; text-align: left; line-height: 1.3; color: var(--ink); background: var(--raise); }
 .place-row.finished { flex: 1 0 100%; }
@@ -49,7 +50,7 @@
 
 /* each skill, under the stores (places/skills.ts): a store's row with a bar to the next level */
 .skill-list { list-style: none; margin: 0; padding: 0; }
-.skill-row { padding: .5rem 1rem; border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.skill-row { padding: .5rem min(1rem, 4.5vw); border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.3; font-variant-numeric: tabular-nums; }
 .skill-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .skill-name { margin-right: .6rem; font-size: var(--t-body); font-weight: 500; color: var(--ink-hi); }
 .skill-level { color: var(--ink); }
@@ -67,5 +68,6 @@
   .panel .place-page :is(.screen-title, .place-became, .place-counts, .place-part > div > p, .place-person, .crew-name, .card-list, .nobody) { padding-inline: 0; }
   .panel .place-page .people-search { width: 100%; margin-inline: 0; }
   .panel .place-part.decided_here { --decided-pad: 0; }
+  .panel .place-part.decided_here .decided-top:focus-visible { outline-offset: 2px; }
   .panel .visit-page > .foot-bar { bottom: -1.6rem; margin-inline: 0; padding-inline: 0; }   /* over the column's own foot */
 }
