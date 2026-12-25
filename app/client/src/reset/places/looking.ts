@@ -5,7 +5,7 @@ import type { Wire } from "../../api/reset";
 import { el, keyed, setText } from "../../ui/dom";
 import { wide } from "../frame/scroll";
 import { face } from "../scene/face";
-import { isWhole, least, scaleIn } from "../scene/cover";
+import { isWhole, scaleIn } from "../scene/cover";
 import { lightWord, Pictured } from "../scene/picture";
 import type { ScreenContext, View } from "../shell/screen";
 
@@ -56,7 +56,13 @@ export class Looking {
     this.box.addEventListener("pointermove", (e) => this.move(e as PointerEvent));
     for (const end of ["pointerup", "pointercancel", "pointerleave"]) this.box.addEventListener(end, () => { this.drag = null; });
     this.node.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") this.close(); });
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => this.fit()).observe(this.box);
+    // the box is held to its picture's size, so it doesn't change when the page grows: the window and the column are watched too
+    window.addEventListener("resize", () => this.fit());
+    if (typeof ResizeObserver !== "undefined") {
+      const watch = new ResizeObserver(() => this.fit());
+      watch.observe(this.box);
+      watch.observe(this.node);
+    }
   }
 
   draw(view: View, picture: Picture): void {
@@ -88,7 +94,7 @@ export class Looking {
     const whole = wide() || isWhole(art);
     this.box.dataset["whole"] = String(whole);
     this.box.style.maxHeight = "";   // what the page gives it, before it is as low as its picture
-    this.scale = wide() ? Math.min(least(w, art), this.box.clientHeight / art[1]) : scaleIn([w, this.box.clientHeight], art);
+    this.scale = wide() ? Math.min(w / art[0], this.box.clientHeight / art[1]) : scaleIn([w, this.box.clientHeight], art);
     this.box.style.maxHeight = `${picture.height * this.scale}px`;
     this.box.style.maxWidth = whole ? `${picture.width * this.scale}px` : "";   // no bars at the sides of a town that shows whole
     const h = this.box.clientHeight;
