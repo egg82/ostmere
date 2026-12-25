@@ -175,6 +175,8 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     """Each line as it is written, its blanks in it."""
     yield from (next(c.value for c in m.shows if facts.holds(c.when)) for m in catalogue.maps if facts.holds(m.when))
     yield from (s.text for s in told)
+    spoken = {s.line for s in told}   # what is tapped before one of them goes on
+    yield from (x.tap.name for each in catalogue.lines.values() for x in each if x.id in spoken and x.tap and x.tap.name)
     yield from (f"Day {s.dawn + 2}" for s in told)   # the title of its page in the Book
     yield from (m.name for m in save.economy.mixes)
     for s in catalogue.screens:
