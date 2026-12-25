@@ -25,6 +25,8 @@ export type Column = "scene" | "end";
 export interface Where {
   readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
   readonly id: string;
+  /** Of a store: whose it is. Left out: the first of its name, the town's before an outpost's. */
+  readonly at?: string;
   /** Of a day: the mix it opens on, and the row of it that has the keyboard, by its `keyOf`. */
   readonly mix?: string;
   readonly part?: string;

@@ -76,6 +76,18 @@ export class StoreRow {
     if (this.open) this.why.draw(view, store, this.turned);
   }
 
+  /** Opens it, where there is something to open, on screen and with the keyboard on it. */
+  show(): void {
+    const { view, store } = this.shown!;
+    const top = this.button.parentNode ? this.button : this.node;
+    if (top === this.button) {
+      this.open = true;
+      this.fold(view, store);
+    } else this.node.tabIndex = -1;
+    this.node.scrollIntoView({ block: "nearest" });
+    top.focus({ preventScroll: true });
+  }
+
   draw(view: View, store: Store, isNew: boolean): void {
     this.shown = { view, store };
     const { ctx } = this;

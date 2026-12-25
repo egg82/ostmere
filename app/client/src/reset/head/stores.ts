@@ -2,6 +2,7 @@
 // in, and the still ones under them.
 import { el, place, rekey, setText } from "../../ui/dom";
 import { phone, wide } from "../frame/scroll";
+import { TOWN } from "../places/town";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Folded } from "./head";
@@ -69,6 +70,11 @@ export class Stores {
     return stores.filter((s) => !folded.has(s.store));
   }
 
+  /** Opens this store's row and brings it on screen, with the keyboard on it. `at`: the place it is in. */
+  show(id: string, at?: string): void {
+    for (const place of at === undefined ? [TOWN, ...this.groups.keys()] : [at]) if (this.groups.get(place)?.show(id)) return;
+  }
+
   /** Brings this store on screen, and answers whether it is listed here. */
   bring(id: string): boolean {
     return bringRow(this.node, id);
@@ -117,6 +123,12 @@ class StoreGroup {
     this.news.clear();
     this.order = null;
     this.unfolded = false;
+  }
+
+  show(id: string): boolean {
+    const row = [...this.rows.values(), ...this.stills.values()].find((r) => r.node.dataset["store"] === id);
+    row?.show();
+    return row !== undefined;
   }
 
   draw(view: View, name: string, named: boolean, stores: Store[]): void {

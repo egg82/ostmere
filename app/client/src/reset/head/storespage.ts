@@ -20,6 +20,7 @@ export function storesTab(ctx: ScreenContext): Tab {
       stores.draw(view, all);
       ctx.fresh.openAll(all.map((s) => [s.store, s.new]));
     },
+    showStore: (id, at) => { stores.show(id, at); },
     left: () => { stores.left(); },
   };
 }

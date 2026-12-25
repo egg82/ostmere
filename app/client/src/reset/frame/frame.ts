@@ -3,7 +3,7 @@
 // the place the player looks at: the town, until a place's page is open. Under 1024 px it is one column (css/frame.css), and on a phone
 // the room goes to the work (css/phone.css): the strip is pinned over the cards, and "Something new" is under the last of them.
 import { el } from "../../ui/dom";
-import { LOW_UNDER_SCENE, RAIL, UPRIGHT } from "../../ui/layout";
+import { RAIL, UPRIGHT } from "../../ui/layout";
 import { bringRow, Stores } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
@@ -185,10 +185,9 @@ export class Frame {
     this.skills.draw(view);
   }
 
-  /** Brings this store on screen where the page on it lists them, and answers whether it does. */
+  /** Brings this store on screen where Town is open on a phone and lists them, and answers whether it does. */
   toStore(id: string): boolean {
-    const listed = window.matchMedia(LOW_UNDER_SCENE).matches ? this.low : phone() && this.node.dataset["over"] === "town" ? this.screen : null;
-    return listed ? bringRow(listed, id) : false;
+    return phone() && this.node.dataset["over"] === "town" && this.screen !== null && bringRow(this.screen, id);
   }
 
   /** Where what scrolls begins on a phone: under the strip, or under `goal` where there is none. */

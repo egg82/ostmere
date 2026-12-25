@@ -37,6 +37,8 @@ export interface Tab extends Screen {
   showCard?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
   showSkill?(skill: string): void;
+  /** Brings this store's row on screen, open. The tab is open. */
+  showStore?(id: string, at?: string): void;
   /** Turns to this person's day. The tab is open. */
   showDay?(owner: string): void;
   /** Opens this rule of the day that is up, or a new one that waits on the store. */
@@ -115,11 +117,12 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
   }
 
-  /** Only a card, a skill, a day's rules or a page of the Book: a place opens over the page, and a store above it. */
+  /** Only a card, a skill, a wide page's store, a day's rules or a page of the Book: a place opens over the page, and one column's stores above it. */
   function goTo(to: Where): void {
     day.close();
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
     if (to.page === "day") { toDay(to.id, to.mix, undefined, to.part); return; }
+    if (to.page === "store") { go("stores"); open()?.tab?.showStore?.(to.id, to.at); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
     go(to.page === "skill" ? "town" : "work");
