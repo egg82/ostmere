@@ -33,6 +33,7 @@ export const WORDS = [
   "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_cancel", "feedback_thanks", "feedback_later",
   "devices_open", "heading/devices_heading", "code_lead", "code_note", "code_gone", "code_new", "make_limited", "heading/words_heading", "words_lead", "words_make", "words_remake", "words_replace_ask", "words_note",
   "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_lead", "devices_list_this", "devices_list_seen", "devices_list_remove", "devices_list_remove_ask", "devices_list_remove_yes", "devices_list_remove_no",
+  "settings", "heading/reminders_heading", "reminders_lead", "reminders_away_kind", "reminders_away_kind_said", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_window_said", "reminders_any_time", "reminders_is_on", "reminders_is_off", "reminders_unavailable", "reminders_install", "reminders_denied", "reminders_none", "reminders_failed",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 
