@@ -210,7 +210,7 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
 def cap(town: Town, store: StoreId) -> int:
     """In engine units. The store's own room and the cellar's, and never less than the largest single cost asked of the store now
     (format.md, "Rates"). All that the season's bill can take at once is one cost too."""
-    if store in town.plan.uncapped:
+    if store in town.plan.uncapped and store not in town.plan.caps:
         return NO_CAP
     beside = [other for other in SHARE_A_CELLAR if other != store] if store in SHARE_A_CELLAR else []
     taken = sum((max(NONE, Fraction(amount_in(town.economy, s), QUANTITY_SCALE) - own_room(town, s)) for s in beside), NONE)

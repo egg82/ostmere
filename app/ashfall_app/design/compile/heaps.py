@@ -1,11 +1,12 @@
 """The counts that the town keeps as a store."""
 from collections.abc import Container, Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 from ...engine.core.ids import CardId, StoreId
 from ..cards import Card
-from ..effects import Effect, On, StateTarget, StoreTarget
-from ..ids import EffectId, StateId
+from ..effects import Do, Effect, Flow, On, Per, PlaceTarget, StateTarget, StoreTarget
+from ..ids import EffectId, PlaceId, StateId
 from ..parts.counted import Heap
 from ..records import StateDef, StateKind
 
@@ -16,11 +17,27 @@ def heaps_of(states: Mapping[StateId, StateDef], cards: Mapping[CardId, Card],
     carried = {card.standing.out_of: card.standing.makes[0][0] for card in cards.values() if card.standing and card.standing.out_of}
     drawn = {StoreId(t.state): t.state for e in effects.values() if e.on is On.STORE for t in e.reaches
              if isinstance(t, StateTarget) and states[t.state].measured and states[t.state].kind is StateKind.COUNT}
-    return {name: Heap(int(str(states[StateId(name)].start)), carried.get(name)) for name in (*carried, *drawn)}
+    kept = {StoreId(KEPT_AT[w.place, t.store]): Heap(int(e.amount), None) for e in effects.values() for w, t in at_place(e)
+            if e.on is On.STORE and e.op is Do.SET and e.per is Per.ONCE and isinstance(e.amount, Fraction)}
+    return {name: Heap(int(str(states[StateId(name)].start)), carried.get(name)) for name in (*carried, *drawn)} | kept
+
+
+POST_FUEL = StoreId("post_fuel")
+KEPT_AT: Mapping[tuple[PlaceId, StoreId], StoreId] = {(PlaceId("post"), StoreId("charcoal")): POST_FUEL,
+                                                      (PlaceId("post"), StoreId("meals")): StoreId("post_meals")}
+"""What a place keeps of a store apart from the town's, and the heap it is (EN117). It starts at the rate that sets it once."""
+
+
+def at_place(effect: Effect) -> list[tuple[PlaceTarget, StoreTarget]]:
+    """None for what a raid takes on the way there, which never got to the place (EN160)."""
+    return [(w, t) for w in effect.within if isinstance(w, PlaceTarget) for t in effect.reaches
+            if isinstance(t, StoreTarget) and (w.place, t.store) in KEPT_AT and Flow.RAIDS not in effect.each]
 
 
 def on_heap(effect: Effect, heaps: Container[StoreId]) -> Effect:
-    """A rate on a count that the town keeps as a store reaches that store."""
+    """A rate on a count that the town keeps as a store reaches that store, and one at a place reaches what is kept there."""
+    if there := {t: StoreTarget(KEPT_AT[w.place, t.store]) for w, t in at_place(effect)}:
+        return replace(effect, reaches=tuple(there.get(t, t) if isinstance(t, StoreTarget) else t for t in effect.reaches), scope=None)
     if effect.on is not On.STORE:
         return effect
     return replace(effect, reaches=tuple(StoreTarget(StoreId(t.state)) if isinstance(t, StateTarget) and StoreId(t.state) in heaps else t
