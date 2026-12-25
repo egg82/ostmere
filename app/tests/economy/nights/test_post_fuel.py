@@ -217,4 +217,5 @@ def test_one_step_is_the_same_as_many_over_several_dawns(made: Catalogue) -> Non
                 economy = run(economy, made, known, start + n * DAY // parts, 1).economy
             economy = dawn(economy, made, known, frozenset(), 1).economy
         ends.append(economy)
-    assert ends[0] == ends[1] and fuel(ends) == [256, 256]
+    assert ends[0] == ends[1]
+    assert fuel(ends) == [256, 256] and [there(e, "charcoal") for e in ends] == [516, 516]
