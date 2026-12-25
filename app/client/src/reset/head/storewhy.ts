@@ -4,7 +4,7 @@ import { percent } from "../mixes/facts";
 import { ruleMarks } from "../mixes/rules/level";
 import { canMake } from "../mixes/rules/rulechoices";
 import { onStore, rulesOpen } from "../mixes/rules/ruleset";
-import { WHOLE } from "../mixes/shares";
+import { keyOf, refOf, WHOLE } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
 import type { ScreenContext, View, Where } from "../shell/screen";
@@ -22,7 +22,10 @@ function shareIn(view: View, mix: string | null, card: string, seen: string[]): 
 function doneBy(view: View, card: string): { share: number; to: Where } | null {
   for (const day of view.days) {
     const share = shareIn(view, day.running, card, []);
-    if (share > 0) return { share, to: { page: "day", id: day.owner, mix: day.running!, card } };
+    // the job's own row, or the row of the mix inside that holds it
+    const held = view.mixes.find((m) => m.mix === day.running)?.parts.map(refOf) ?? [];
+    const row = held.find((r) => (r.kind === "card" ? r.id === card : shareIn(view, r.id, card, [day.running!]) > 0));
+    if (share > 0) return { share, to: { page: "day", id: day.owner, mix: day.running!, part: row && keyOf(row) } };
   }
   const day = view.days.find((d) => d.job === card);
   return day ? { share: 0, to: { page: "day", id: day.owner } } : null;
