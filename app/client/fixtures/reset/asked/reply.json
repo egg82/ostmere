@@ -226,7 +226,7 @@
      }
     ],
     "told": "Somebody will remember what you say.",
-    "asked_at": 17107200,
+    "asked_days": 2,
     "new": false,
     "again": false,
     "holds": "The mill can't open until this is settled.",
@@ -287,7 +287,7 @@
      }
     ],
     "told": "Somebody will remember what you say.",
-    "asked_at": 17193600,
+    "asked_days": 1,
     "new": true,
     "again": true,
     "holds": null,

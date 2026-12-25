@@ -43,7 +43,7 @@ def hard() -> dict[str, object]:
                        changeable("q5", MILL, None, "Who has the key to the mill?"), changeable("q6", MILL, BERTRAND, "Who holds his ladder?")],
         "questions": [k.Question(question="q1", asks=[ORLA], place=TOWN.id, paragraphs=["What colour for the door at the mill, then?"],
                                  answers=[answer(1, "Red", "Two coats."), answer(2, "Green", "As it was.")], told="Somebody will remember.",
-                                 asked_at=NOW - DAY, new=True, again=False, holds=None, soon=False,
+                                 asked_days=1, new=True, again=False, holds=None, soon=False,
                                  links=[link(LinkTo.PLACE, MILL, "the mill")])],
         "goal": a.Goal(text="Paint the mill door before the rain comes.", leads=w.Beside(to=LinkTo.PLACE, id=MILL.id), tallies=[]),
     }

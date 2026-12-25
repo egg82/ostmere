@@ -74,7 +74,8 @@ class Question(Wire):
     answers: list[Answer]
     told: Words | None
     """What follows from answering. Null: nothing is said of it."""
-    asked_at: At
+    asked_days: int
+    """Days since it was asked, 0 on the day itself."""
     new: bool
     again: bool
     """It was answered once and is asked again."""
