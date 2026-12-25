@@ -1,10 +1,10 @@
-// The settings (reset/foot/settings/): notifications for this device on today's row, with the one kind that works listed (SC79). The
-// browser's push and the server's two routes are made up; the row, the sheet and the page are the real ones.
+// Notifications and Sound, two rows of "More" (SC79): for this device, the one kind that works, its length or Off in one strip, and the
+// hours. The browser's push and the server's two routes are made up; the rows, the sheet and the page are the real ones.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { wordIn, type WordId } from "../../../src/reset/shell/words";
-import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { page, payload, wait, type Page } from "../page";
+import { fakeDocument, type FakeEl } from "../../fake-dom";
+import { openMore, page, payload, pressMore, wait, type Page } from "../page";
 
 const { view } = payload<Wire["Shown"]>("quiet");
 const word = (id: WordId, blanks?: Record<string, string>): string => wordIn(view, id, blanks);
@@ -46,24 +46,24 @@ globalThis.fetch = ((url: string, init?: { method?: string; body?: string }) => 
   return Promise.resolve(reply(200, stored));
 }) as typeof fetch;
 
-const sheet = (): FakeEl => {
-  const found = fakeDocument.body.querySelector("dialog.settings-sheet");
-  assert.ok(found, "no settings sheet");
-  return found;
-};
+let up: Page;
 const one = (sel: string): FakeEl => {
-  const found = sheet().querySelector(sel);
+  const found = fakeDocument.body.querySelector(`.sm-sheet ${sel}`);
   assert.ok(found, `the sheet has no ${sel}`);
   return found;
 };
-const said = (): string => one(".reminders-said").textContent;
+const said = (): string => one(".sm-notify > .sm-note").shown();
+const summary = (): string => one(".sm-notify-row > .sm-head > .sm-state").textContent;
+/** The strip: Off, then each length. */
+const strip = (): FakeEl[] => one(".sm-kinds > .sm-two").children;
+const picked = (): string[] => strip().filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
 const puts = (): Record<string, unknown>[] => calls.filter((c) => c.method === "PUT").map((c) => c.body!);
 const serverCalls = (): number => calls.filter((c) => c.url === "/page-config.json" || c.url === "/api/reminders").length;
 
-/** The page with the settings opened on a browser as given. */
+/** The page with the row opened on a browser as given. */
 async function open(browser: { push?: boolean } = {}): Promise<Page> {
   calls.length = 0;
-  const p = await page(["quiet"]);
+  up = await page(["quiet"]);
   Object.assign(navigator, { serviceWorker: { register: () => Promise.resolve(), ready: Promise.resolve({ pushManager: manager }) } });
   const Notification = { get permission() { return permission; } };
   Object.assign(globalThis, { Notification });
@@ -71,72 +71,83 @@ async function open(browser: { push?: boolean } = {}): Promise<Page> {
     if (browser.push === false) Reflect.deleteProperty(window, name);
     else Object.assign(window, { [name]: Notification });
   }
-  const link = p.root.querySelector('.foot-link[data-part="settings"]');
-  assert.ok(link, "the foot has no settings");
-  assert.equal(link.textContent, word("settings"));
-  assert.equal(serverCalls(), 0, "the server is asked before the settings are opened");
-  link.click();
+  assert.equal(serverCalls(), 0, "the server is asked before More is pressed");
+  openMore(up.root, "notify");
   await wait(20);
-  return p;
+  return up;
 }
-const turn = async (on: boolean): Promise<void> => {
-  const box = one(".reminders-away-kind input");
-  box.checked = on;
-  box.dispatchEvent(new FakeEvent("change"));
+const pick = async (n: number): Promise<void> => {
+  strip()[n]!.click();
   await wait(20);
 };
+const lengths = [word("reminders_h12", { n: "12" }), word("reminders_h24"), word("reminders_h72", { n: "3" }), word("reminders_h168")];
 
-// off: one kind listed, nothing asked of the browser yet
+// off: nothing asked of the browser yet
 await open();
-assert.equal(one(".part-heading").textContent, word("heading/reminders_heading"));
-assert.equal(sheet().querySelectorAll(".reminders-kind").length, 1);
-assert.equal(said(), word("reminders_lead"));
+assert.equal(summary(), word("turn_off"));
+assert.deepEqual(strip().map((b) => b.textContent), [word("turn_off"), ...lengths]);
+assert.deepEqual(picked(), [word("turn_off")]);
+assert.equal(said(), "");
 assert.equal(asked, 0, "permission is asked before a tap");
-assert.equal(one(".reminders-window").hidden, true);
+assert.equal(one(".sm-times").hidden, true);
 assert.equal(puts().length, 0);
 
-// on: the browser is asked on the tap, and only the absence is turned on
-await turn(true);
+// a length: the browser is asked on the tap, and only the absence is turned on
+await pick(2);
 assert.equal(asked, 1);
 assert.deepEqual([stored!.after_hours, stored!.hands_free, stored!.story, stored!.send_from_hour, stored!.send_until_hour], [24, false, false, 9, 21]);
-assert.equal(said(), word("reminders_is_on"));
-assert.equal(one(".reminders-window").hidden, false);
-const choices = sheet().querySelectorAll(".reminders-choice");
-assert.deepEqual(choices.map((c) => c.shown()), [word("reminders_h12", { n: "12" }), word("reminders_h24"), word("reminders_h72", { n: "3" }), word("reminders_h168")]);
-const threeDays = choices[2]!.querySelector("input")!;
-threeDays.checked = true;
-threeDays.dispatchEvent(new FakeEvent("change"));
-await wait(20);
+assert.equal(summary(), word("turn_on"));
+assert.deepEqual(picked(), [lengths[1]]);
+assert.equal(one(".sm-times").hidden, false);
+await pick(3);
 assert.equal(stored!.after_hours, 72);
 
+// the hours: picked from the page's own lists, or any time at all
+const hour = (which: number, value: number): void => {
+  one(".sm-hours").querySelectorAll(".pick-button")[which]!.click();
+  one(".sm-hours").querySelectorAll(".pick-list")[which]!.querySelectorAll(".pick-option").find((o) => o.getAttribute("data-value") === String(value))!.click();
+};
+hour(0, 7);
+hour(1, 22);
+await wait(20);
+assert.deepEqual([stored!.send_from_hour, stored!.send_until_hour], [7, 22]);
+const [any, set] = one(".sm-line > .sm-two").children;
+any!.click();
+await wait(20);
+assert.equal(stored!.send_from_hour, stored!.send_until_hour);
+assert.equal(one(".sm-hours").hidden, true);
+set!.click();
+await wait(20);
+assert.deepEqual([stored!.send_from_hour, stored!.send_until_hour], [7, 22]);
+
 // off again: the row is taken back and the browser lets go
-await turn(false);
+await pick(0);
 assert.equal(stored, null);
 assert.equal(held, false);
-assert.equal(said(), word("reminders_is_off"));
+assert.equal(summary(), word("turn_off"));
+assert.equal(one(".sm-times").hidden, true);
 
 // a device that has it on already shows so
 permission = "granted";
 held = true;
 stored = { after_hours: 168, send_from_hour: 8, send_until_hour: 20, hands_free: false, story: false };
 await open();
-assert.equal(one(".reminders-away-kind input").checked, true);
-assert.equal(said(), word("reminders_is_on"));
-assert.equal(sheet().querySelectorAll(".reminders-choice input").find((i) => i.checked)?.value, "168");
+assert.equal(summary(), word("turn_on"));
+assert.deepEqual(picked(), [lengths[3]]);
 
-// the old game's other two kinds stay as they are stored, through off and on
+// the old game's other two kinds stay as they are stored, through off and on; the hours are theirs too
 held = true;
 stored = { after_hours: null, send_from_hour: 8, send_until_hour: 20, hands_free: true, story: true };
 await open();
-assert.equal(one(".reminders-away-kind input").checked, false);
-assert.equal(said(), word("reminders_lead"), "a kind that isn't listed reads as on");
-await turn(true);
+assert.deepEqual(picked(), [word("turn_off")]);
+assert.equal(one(".sm-times").hidden, false);
+await pick(2);
 assert.deepEqual([stored!.after_hours, stored!.hands_free, stored!.story], [24, true, true]);
-await turn(false);
+await pick(0);
 assert.deepEqual([stored!.after_hours, stored!.hands_free, stored!.story], [null, true, true]);
 assert.equal(calls.filter((c) => c.method === "DELETE").length, 0);
 assert.equal(held, true);
-assert.equal(said(), word("reminders_is_off"));
+assert.deepEqual(picked(), [word("turn_off")]);
 
 // denied at the tap
 permission = "default";
@@ -144,38 +155,37 @@ answer = "denied";
 held = false;
 stored = null;
 await open();
-await turn(true);
+await pick(2);
 assert.equal(said(), word("reminders_denied"));
-assert.equal(one(".reminders-controls").hidden, true);
+assert.equal(one(".sm-kinds").hidden, true);
 assert.equal(puts().length, 0);
 // and denied already
 await open();
 assert.equal(said(), word("reminders_denied"));
 
-// a browser that can't
+// a browser that can't: the row says so and is still
 await open({ push: false });
-assert.equal(said(), word("reminders_none"));
-assert.equal(one(".reminders-controls").hidden, true);
+assert.equal(summary(), word("not_here"));
+assert.equal(one(".sm-notify-row > .sm-head").disabled, true);
+assert.equal(one(".sm-notify-row > .sm-body").hidden, true);
 
-// closed, the sheet is off the page
-one(".quiet-button").click();
-assert.equal(fakeDocument.body.querySelectorAll("dialog.settings-sheet").length, 0, "the closed sheet is left on the page");
-
-// the sound's one switch is here (SC65), kept over a reload, and nowhere else on the page
+// Sound is two presses, More and Off, kept over a reload; no other switch is on the page (SC65)
 {
   const kept = new Map<string, string>();
   Object.assign(globalThis, { localStorage: { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v); }, removeItem: (k: string) => { kept.delete(k); } } });
-  const settings = async (): Promise<FakeEl> => {
-    const p = await page(["quiet"]);
-    assert.equal(p.root.querySelectorAll(".sound-button").length + fakeDocument.body.querySelectorAll(".sound-button").length, 0, "no button on the page");
-    p.root.querySelector('.foot-link[data-part="settings"]')!.click();
-    return fakeDocument.body.querySelector(".settings-sheet .settings-sound")!;
-  };
-  const box = await settings();
-  assert.equal(Reflect.get(box, "checked"), true, "on by default");
-  assert.equal(box.parentNode!.textContent, word("sound_on"));
-  Object.assign(box, { checked: false });
-  box.dispatchEvent(new FakeEvent("change"));
+  const pressedOf = (): (string | null)[] => one(".sm-soundrow > .sm-two").children.map((b) => b.getAttribute("aria-pressed"));
+  const rail = (): string | null => up.root.querySelector(".foot > .sm-sound")!.getAttribute("aria-pressed");
+  up = await page(["quiet"]);
+  openMore(up.root);
+  assert.equal(up.root.querySelectorAll(".sound-button").length + fakeDocument.body.querySelectorAll(".sound-button").length, 0, "no button on the page");
+  assert.deepEqual(one(".sm-soundrow > .sm-two").children.map((b) => b.textContent), [word("turn_on"), word("turn_off")]);
+  assert.deepEqual(pressedOf(), ["true", "false"], "on by default");
+  one(".sm-soundrow > .sm-two").children[1]!.click();
+  assert.deepEqual(pressedOf(), ["false", "true"]);
   assert.equal(kept.get("ashfall.sound"), "0");
-  assert.equal(Reflect.get(await settings(), "checked"), false, "and after a reload");
+  pressMore(up.root);
+  up = await page(["quiet"]);
+  openMore(up.root);
+  assert.deepEqual(pressedOf(), ["false", "true"], "and after a reload");
+  assert.equal(rail(), "false");
 }

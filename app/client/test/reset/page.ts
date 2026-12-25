@@ -74,6 +74,20 @@ export async function page(names: string[], change: (server: FixtureServer) => v
   return { root, server, account, held, actions, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
 }
 
+/** "More" as a phone has it: the sheet, pressed up from the tabs if it isn't, and the row `id` pressed in it. */
+export function openMore(root: FakeEl, id?: "feedback" | "notify" | "device"): FakeEl {
+  if (!fakeDocument.body.querySelector(".sm-sheet")) pressMore(root);
+  const sheet = fakeDocument.body.querySelector(".sm-sheet")!;
+  if (id) sheet.querySelector(`.sm-${id}-row > .sm-head`)!.click();
+  return sheet;
+}
+/** The last of the tabs: it opens the sheet, and closes it again. */
+export function pressMore(root: FakeEl): void {
+  const tab = root.querySelector(".sm-more");
+  if (!tab) throw new Error('nothing on screen is "More"');
+  tab.click();
+}
+
 const rect = (left: number, top: number, width: number, height: number): FakeEl["rect"] => ({ left, top, width, height, right: left + width, bottom: top + height });
 /** Nothing lays out here: gives what matches its place on the screen. */
 export function set(p: Page, sel: string, left = 10, top = 100, width = 100, height = 40): void {
