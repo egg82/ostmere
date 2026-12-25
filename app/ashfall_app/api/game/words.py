@@ -157,9 +157,9 @@ class Decided(Wire):
     """A question of a person's that has an answer."""
 
     question: Id
-    asked: list[Words]
+    paragraphs: list[Words]
     """What its card says besides its buttons. The last says what is asked."""
-    answer: Words
+    button: Words
     """The button of the answer that stands."""
     change: bool
     """It can be changed for now, and is among the view's changeable ones."""
@@ -177,7 +177,7 @@ class BookPage(Wire):
     """Sentences saying what has gone from the page."""
     decided: list[Decided]
     """What the person asked and was given an answer to."""
-    days: list[Id]
+    day_ids: list[Id]
     """The chronicle's pages of the days the person spoke, oldest first."""
 
 

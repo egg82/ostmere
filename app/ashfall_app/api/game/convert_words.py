@@ -61,8 +61,8 @@ def chapter(p: told.PartView) -> words.Chapter:
     return words.Chapter(
         part=p.part, title=p.title,
         pages=[words.BookPage(page=g.page, title=g.title, lines=[line(x) for x in g.lines], person=g.person,
-                              sketch=g.sketch, gone=list(g.gone), days=list(g.days),
-                              decided=[words.Decided(question=q.question, asked=list(q.asked), answer=q.answer, change=q.change) for q in g.decided]) for g in p.pages],
+                              sketch=g.sketch, gone=list(g.gone), day_ids=list(g.days),
+                              decided=[words.Decided(question=q.question, paragraphs=list(q.asked), button=q.answer, change=q.change) for q in g.decided]) for g in p.pages],
     )
 
 

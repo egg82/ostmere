@@ -351,10 +351,10 @@ export interface components {
              */
             decided: components["schemas"]["Decided"][];
             /**
-             * Days
+             * Day Ids
              * @description The chronicle's pages of the days the person spoke, oldest first.
              */
-            days: components["schemas"]["Id"][];
+            day_ids: components["schemas"]["Id"][];
         };
         /**
          * BookPart
@@ -784,12 +784,12 @@ export interface components {
         Decided: {
             question: components["schemas"]["Id"];
             /**
-             * Asked
+             * Paragraphs
              * @description What its card says besides its buttons. The last says what is asked.
              */
-            asked: components["schemas"]["Words"][];
+            paragraphs: components["schemas"]["Words"][];
             /** @description The button of the answer that stands. */
-            answer: components["schemas"]["Words"];
+            button: components["schemas"]["Words"];
             /**
              * Change
              * @description It can be changed for now, and is among the view's changeable ones.

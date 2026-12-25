@@ -107,11 +107,11 @@ def test_who_has_spoken_has_a_page_under_their_name_with_the_days_they_spoke(tow
     heard(town)
     [page] = pages(town)
     assert (page["page"], page["person"], page["title"], page["lines"], page["gone"], page["decided"]) == (PAGE, WHO, AFTER, [], [], [])
-    [first] = page["days"]
+    [first] = page["day_ids"]
     later(town)
     [page] = pages(town)
-    assert page["days"][0] == first and len(page["days"]) == 2
-    assert all(town.post("/day", {"page_id": day}).json()["said"] for day in page["days"])
+    assert page["day_ids"][0] == first and len(page["day_ids"]) == 2
+    assert all(town.post("/day", {"page_id": day}).json()["said"] for day in page["day_ids"])
     assert marks(town) == (True, True)
 
 
@@ -124,7 +124,7 @@ def test_the_page_is_new_until_it_is_read_and_not_again_for_a_day_or_an_answer(t
     town.act(YES, after)
     later(town)
     assert marks(town) == (True, False)
-    assert len(pages(town)[0]["days"]) == 2
+    assert len(pages(town)[0]["day_ids"]) == 2
 
 
 def test_what_they_asked_has_the_answer_that_stands_and_none_before_it_is_given(town: Town) -> None:
@@ -132,9 +132,9 @@ def test_what_they_asked_has_the_answer_that_stands_and_none_before_it_is_given(
     assert pages(town)[0]["decided"] == []
     after = town.act(NO, after)["view"]["actions"]
     [asked] = pages(town)[0]["decided"]
-    assert (asked["question"], asked["answer"], asked["change"]) == ("ask", "turned", True)
+    assert (asked["question"], asked["button"], asked["change"]) == ("ask", "turned", True)
     town.act(YES, after)
-    assert [q["answer"] for q in pages(town)[0]["decided"]] == ["stayed"]
+    assert [q["button"] for q in pages(town)[0]["decided"]] == ["stayed"]
 
 
 def test_an_answer_that_can_be_changed_no_more_still_stands_as_it_was_changed(town: Town) -> None:
@@ -143,7 +143,7 @@ def test_an_answer_that_can_be_changed_no_more_still_stands_as_it_was_changed(to
     town.act(YES, after)
     shut = PEOPLED.questions[ASK]
     town.serve(catalogue=replace(PEOPLED, questions={**PEOPLED.questions, ASK: replace(shut, until=flag("other"))}))
-    assert [(q["answer"], q["change"]) for q in pages(town)[0]["decided"]] == [("stayed", False)]
+    assert [(q["button"], q["change"]) for q in pages(town)[0]["decided"]] == [("stayed", False)]
 
 
 def test_what_is_known_stands_in_order_and_each_change_makes_the_page_new(town: Town) -> None:

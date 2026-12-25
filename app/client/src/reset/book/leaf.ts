@@ -61,7 +61,7 @@ type Given = Parameters<typeof decidedRow>[1];
 function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Given[] {
   const theirs = page.person === null ? [] : changeableOn(view, { person: page.person });
   const rows = page.decided.map((q): Given => (q.change ? view.changeable.find((c) => c.question === q.question) : undefined)
-    ?? { question: q.question, paragraphs: q.asked, answers: [{ button: q.answer, stands: true }], fixed: true });
+    ?? { question: q.question, paragraphs: q.paragraphs, answers: [{ button: q.button, stands: true }], fixed: true });
   return [...rows, ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))];
 }
 
@@ -88,7 +88,7 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
   node.append(...page.lines.map((l) => written(ctx, view, l)));
   const given = givenOn(view, page);
   if (given.length > 0) node.append(under(ctx, "decided_here", "leaf-decided", given.map((d) => decidedRow(ctx, d))));
-  if (page.days.length > 0) node.append(under(ctx, "talked", "leaf-days", page.days.map((d) => dayLink(ctx, d, kept))));
+  if (page.day_ids.length > 0) node.append(under(ctx, "talked", "leaf-days", page.day_ids.map((d) => dayLink(ctx, d, kept))));
   if (page.gone.length > 0) {
     const gone = el("div", "book-gone");
     gone.append(...page.gone.map((s) => el("p", "", s)));

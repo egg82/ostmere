@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "96b5872351ae19ab",
+ "revision": "3b531a47822cf368",
  "chapters": [
   {
    "part": "happened",
@@ -14,7 +14,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_1",
@@ -24,7 +24,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -63,7 +63,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j2",
@@ -85,7 +85,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j3",
@@ -129,7 +129,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j4",
@@ -162,7 +162,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -178,7 +178,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -241,14 +241,14 @@
      "decided": [
       {
        "question": "q8",
-       "asked": [
+       "paragraphs": [
         "Orla wants the small brush gone."
        ],
-       "answer": "Keep it",
+       "button": "Keep it",
        "change": false
       }
      ],
-     "days": [
+     "day_ids": [
       "said_0",
       "said_1"
      ]
@@ -275,7 +275,7 @@
       "Something you knew about Bertrand Attercliffe is gone from this page."
      ],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p02",
@@ -308,7 +308,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p03",
@@ -330,7 +330,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -369,7 +369,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -402,7 +402,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   }

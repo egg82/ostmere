@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "3ef7727798d67305",
+ "revision": "da1e456596d9d9f1",
  "chapters": [
   {
    "part": "happened",
@@ -14,7 +14,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_1",
@@ -24,7 +24,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_2",
@@ -34,7 +34,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_3",
@@ -44,7 +44,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_4",
@@ -54,7 +54,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_5",
@@ -64,7 +64,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_6",
@@ -74,7 +74,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_7",
@@ -84,7 +84,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_8",
@@ -94,7 +94,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_9",
@@ -104,7 +104,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_10",
@@ -114,7 +114,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_11",
@@ -124,7 +124,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_12",
@@ -134,7 +134,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_13",
@@ -144,7 +144,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_14",
@@ -154,7 +154,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_15",
@@ -164,7 +164,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_16",
@@ -174,7 +174,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_17",
@@ -184,7 +184,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_18",
@@ -194,7 +194,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_19",
@@ -204,7 +204,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_20",
@@ -214,7 +214,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_21",
@@ -224,7 +224,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_22",
@@ -234,7 +234,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_23",
@@ -244,7 +244,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_24",
@@ -254,7 +254,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_25",
@@ -264,7 +264,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_26",
@@ -274,7 +274,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_27",
@@ -284,7 +284,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_28",
@@ -294,7 +294,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_29",
@@ -304,7 +304,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_30",
@@ -314,7 +314,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_31",
@@ -324,7 +324,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_32",
@@ -334,7 +334,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_33",
@@ -344,7 +344,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_34",
@@ -354,7 +354,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_35",
@@ -364,7 +364,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_36",
@@ -374,7 +374,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_37",
@@ -384,7 +384,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_38",
@@ -394,7 +394,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_39",
@@ -404,7 +404,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_40",
@@ -414,7 +414,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_41",
@@ -424,7 +424,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_42",
@@ -434,7 +434,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_43",
@@ -444,7 +444,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_44",
@@ -454,7 +454,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_45",
@@ -464,7 +464,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_46",
@@ -474,7 +474,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_47",
@@ -484,7 +484,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_48",
@@ -494,7 +494,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_49",
@@ -504,7 +504,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_50",
@@ -514,7 +514,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_51",
@@ -524,7 +524,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_52",
@@ -534,7 +534,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_53",
@@ -544,7 +544,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_54",
@@ -554,7 +554,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_55",
@@ -564,7 +564,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_56",
@@ -574,7 +574,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_57",
@@ -584,7 +584,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_58",
@@ -594,7 +594,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_59",
@@ -604,7 +604,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_60",
@@ -614,7 +614,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_61",
@@ -624,7 +624,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_62",
@@ -634,7 +634,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_63",
@@ -644,7 +644,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_64",
@@ -654,7 +654,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_65",
@@ -664,7 +664,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_66",
@@ -674,7 +674,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_67",
@@ -684,7 +684,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_68",
@@ -694,7 +694,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_69",
@@ -704,7 +704,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_70",
@@ -714,7 +714,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_71",
@@ -724,7 +724,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_72",
@@ -734,7 +734,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_73",
@@ -744,7 +744,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_74",
@@ -754,7 +754,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_75",
@@ -764,7 +764,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_76",
@@ -774,7 +774,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_77",
@@ -784,7 +784,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_78",
@@ -794,7 +794,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_79",
@@ -804,7 +804,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_80",
@@ -814,7 +814,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_81",
@@ -824,7 +824,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_82",
@@ -834,7 +834,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_83",
@@ -844,7 +844,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_84",
@@ -854,7 +854,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_85",
@@ -864,7 +864,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_86",
@@ -874,7 +874,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_87",
@@ -884,7 +884,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_88",
@@ -894,7 +894,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "said_89",
@@ -904,7 +904,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -943,7 +943,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j1",
@@ -976,7 +976,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j2",
@@ -1009,7 +1009,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j3",
@@ -1042,7 +1042,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j4",
@@ -1075,7 +1075,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j5",
@@ -1108,7 +1108,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j6",
@@ -1141,7 +1141,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j7",
@@ -1174,7 +1174,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j8",
@@ -1207,7 +1207,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j9",
@@ -1240,7 +1240,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j10",
@@ -1273,7 +1273,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j11",
@@ -1306,7 +1306,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j12",
@@ -1339,7 +1339,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j13",
@@ -1372,7 +1372,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j14",
@@ -1405,7 +1405,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j15",
@@ -1438,7 +1438,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j16",
@@ -1471,7 +1471,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j17",
@@ -1504,7 +1504,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j18",
@@ -1537,7 +1537,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j19",
@@ -1570,7 +1570,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j20",
@@ -1603,7 +1603,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j21",
@@ -1636,7 +1636,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j22",
@@ -1669,7 +1669,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j23",
@@ -1702,7 +1702,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j24",
@@ -1735,7 +1735,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j25",
@@ -1768,7 +1768,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j26",
@@ -1801,7 +1801,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j27",
@@ -1834,7 +1834,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j28",
@@ -1867,7 +1867,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j29",
@@ -1900,7 +1900,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j30",
@@ -1933,7 +1933,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j31",
@@ -1966,7 +1966,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j32",
@@ -1999,7 +1999,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j33",
@@ -2032,7 +2032,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j34",
@@ -2065,7 +2065,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j35",
@@ -2098,7 +2098,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j36",
@@ -2131,7 +2131,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j37",
@@ -2164,7 +2164,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j38",
@@ -2197,7 +2197,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j39",
@@ -2230,7 +2230,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j40",
@@ -2263,7 +2263,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j41",
@@ -2296,7 +2296,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j42",
@@ -2329,7 +2329,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j43",
@@ -2362,7 +2362,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j44",
@@ -2395,7 +2395,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j45",
@@ -2428,7 +2428,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j46",
@@ -2461,7 +2461,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j47",
@@ -2494,7 +2494,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j48",
@@ -2527,7 +2527,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j49",
@@ -2560,7 +2560,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j50",
@@ -2593,7 +2593,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j51",
@@ -2626,7 +2626,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j52",
@@ -2659,7 +2659,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j53",
@@ -2692,7 +2692,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j54",
@@ -2725,7 +2725,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j55",
@@ -2758,7 +2758,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j56",
@@ -2791,7 +2791,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j57",
@@ -2824,7 +2824,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j58",
@@ -2857,7 +2857,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j59",
@@ -2890,7 +2890,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j60",
@@ -2923,7 +2923,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j61",
@@ -2956,7 +2956,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j62",
@@ -2989,7 +2989,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j63",
@@ -3022,7 +3022,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j64",
@@ -3055,7 +3055,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j65",
@@ -3088,7 +3088,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j66",
@@ -3121,7 +3121,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j67",
@@ -3154,7 +3154,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j68",
@@ -3187,7 +3187,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j69",
@@ -3220,7 +3220,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j70",
@@ -3253,7 +3253,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j71",
@@ -3286,7 +3286,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j72",
@@ -3319,7 +3319,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j73",
@@ -3352,7 +3352,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j74",
@@ -3385,7 +3385,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j75",
@@ -3418,7 +3418,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j76",
@@ -3451,7 +3451,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j77",
@@ -3484,7 +3484,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j78",
@@ -3517,7 +3517,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j79",
@@ -3550,7 +3550,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j80",
@@ -3583,7 +3583,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j81",
@@ -3616,7 +3616,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j82",
@@ -3649,7 +3649,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j83",
@@ -3682,7 +3682,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j84",
@@ -3715,7 +3715,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j85",
@@ -3748,7 +3748,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j86",
@@ -3781,7 +3781,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j87",
@@ -3814,7 +3814,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j88",
@@ -3847,7 +3847,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j89",
@@ -3880,7 +3880,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j90",
@@ -3913,7 +3913,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j91",
@@ -3946,7 +3946,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j92",
@@ -3979,7 +3979,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j93",
@@ -4012,7 +4012,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j94",
@@ -4045,7 +4045,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j95",
@@ -4078,7 +4078,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j96",
@@ -4111,7 +4111,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j97",
@@ -4144,7 +4144,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j98",
@@ -4177,7 +4177,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j99",
@@ -4210,7 +4210,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j100",
@@ -4243,7 +4243,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j101",
@@ -4276,7 +4276,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j102",
@@ -4309,7 +4309,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j103",
@@ -4342,7 +4342,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j104",
@@ -4375,7 +4375,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j105",
@@ -4408,7 +4408,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j106",
@@ -4441,7 +4441,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j107",
@@ -4474,7 +4474,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j108",
@@ -4507,7 +4507,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j109",
@@ -4540,7 +4540,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j110",
@@ -4573,7 +4573,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j111",
@@ -4606,7 +4606,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j112",
@@ -4639,7 +4639,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j113",
@@ -4672,7 +4672,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j114",
@@ -4705,7 +4705,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j115",
@@ -4738,7 +4738,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j116",
@@ -4771,7 +4771,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j117",
@@ -4804,7 +4804,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j118",
@@ -4837,7 +4837,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j119",
@@ -4870,7 +4870,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j120",
@@ -4903,7 +4903,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j121",
@@ -4936,7 +4936,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j122",
@@ -4969,7 +4969,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j123",
@@ -5002,7 +5002,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j124",
@@ -5035,7 +5035,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j125",
@@ -5068,7 +5068,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j126",
@@ -5101,7 +5101,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j127",
@@ -5134,7 +5134,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j128",
@@ -5167,7 +5167,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j129",
@@ -5200,7 +5200,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j130",
@@ -5233,7 +5233,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j131",
@@ -5266,7 +5266,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j132",
@@ -5299,7 +5299,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j133",
@@ -5332,7 +5332,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j134",
@@ -5365,7 +5365,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j135",
@@ -5398,7 +5398,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j136",
@@ -5431,7 +5431,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j137",
@@ -5464,7 +5464,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j138",
@@ -5497,7 +5497,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j139",
@@ -5530,7 +5530,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j140",
@@ -5563,7 +5563,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j141",
@@ -5596,7 +5596,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j142",
@@ -5629,7 +5629,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j143",
@@ -5662,7 +5662,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j144",
@@ -5695,7 +5695,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j145",
@@ -5728,7 +5728,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j146",
@@ -5761,7 +5761,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j147",
@@ -5794,7 +5794,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j148",
@@ -5827,7 +5827,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j149",
@@ -5860,7 +5860,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j150",
@@ -5893,7 +5893,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j151",
@@ -5926,7 +5926,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j152",
@@ -5959,7 +5959,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j153",
@@ -5992,7 +5992,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j154",
@@ -6025,7 +6025,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j155",
@@ -6058,7 +6058,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j156",
@@ -6091,7 +6091,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j157",
@@ -6124,7 +6124,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j158",
@@ -6157,7 +6157,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j159",
@@ -6190,7 +6190,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j160",
@@ -6223,7 +6223,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j161",
@@ -6256,7 +6256,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j162",
@@ -6289,7 +6289,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j163",
@@ -6322,7 +6322,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j164",
@@ -6355,7 +6355,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j165",
@@ -6388,7 +6388,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j166",
@@ -6421,7 +6421,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j167",
@@ -6454,7 +6454,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j168",
@@ -6487,7 +6487,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j169",
@@ -6520,7 +6520,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j170",
@@ -6553,7 +6553,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j171",
@@ -6586,7 +6586,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j172",
@@ -6619,7 +6619,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j173",
@@ -6652,7 +6652,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j174",
@@ -6685,7 +6685,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j175",
@@ -6718,7 +6718,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j176",
@@ -6751,7 +6751,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j177",
@@ -6784,7 +6784,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j178",
@@ -6817,7 +6817,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j179",
@@ -6850,7 +6850,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j180",
@@ -6883,7 +6883,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j181",
@@ -6916,7 +6916,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j182",
@@ -6949,7 +6949,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j183",
@@ -6982,7 +6982,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j184",
@@ -7015,7 +7015,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j185",
@@ -7048,7 +7048,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j186",
@@ -7081,7 +7081,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j187",
@@ -7114,7 +7114,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j188",
@@ -7147,7 +7147,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j189",
@@ -7180,7 +7180,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j190",
@@ -7213,7 +7213,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j191",
@@ -7246,7 +7246,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j192",
@@ -7279,7 +7279,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j193",
@@ -7312,7 +7312,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j194",
@@ -7345,7 +7345,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j195",
@@ -7378,7 +7378,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j196",
@@ -7411,7 +7411,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j197",
@@ -7444,7 +7444,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j198",
@@ -7477,7 +7477,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j199",
@@ -7510,7 +7510,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j200",
@@ -7543,7 +7543,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j201",
@@ -7576,7 +7576,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j202",
@@ -7609,7 +7609,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j203",
@@ -7642,7 +7642,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j204",
@@ -7675,7 +7675,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j205",
@@ -7708,7 +7708,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j206",
@@ -7741,7 +7741,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j207",
@@ -7774,7 +7774,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j208",
@@ -7807,7 +7807,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j209",
@@ -7840,7 +7840,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j210",
@@ -7873,7 +7873,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j211",
@@ -7906,7 +7906,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j212",
@@ -7939,7 +7939,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j213",
@@ -7972,7 +7972,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j214",
@@ -8005,7 +8005,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j215",
@@ -8038,7 +8038,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j216",
@@ -8071,7 +8071,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j217",
@@ -8104,7 +8104,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j218",
@@ -8137,7 +8137,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j219",
@@ -8170,7 +8170,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j220",
@@ -8203,7 +8203,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j221",
@@ -8236,7 +8236,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j222",
@@ -8269,7 +8269,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j223",
@@ -8302,7 +8302,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j224",
@@ -8335,7 +8335,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j225",
@@ -8368,7 +8368,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j226",
@@ -8401,7 +8401,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j227",
@@ -8434,7 +8434,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j228",
@@ -8467,7 +8467,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j229",
@@ -8500,7 +8500,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j230",
@@ -8533,7 +8533,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j231",
@@ -8566,7 +8566,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j232",
@@ -8599,7 +8599,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j233",
@@ -8632,7 +8632,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j234",
@@ -8665,7 +8665,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j235",
@@ -8698,7 +8698,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j236",
@@ -8731,7 +8731,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j237",
@@ -8764,7 +8764,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j238",
@@ -8797,7 +8797,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j239",
@@ -8830,7 +8830,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j240",
@@ -8863,7 +8863,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j241",
@@ -8896,7 +8896,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j242",
@@ -8929,7 +8929,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j243",
@@ -8962,7 +8962,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j244",
@@ -8995,7 +8995,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j245",
@@ -9028,7 +9028,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j246",
@@ -9061,7 +9061,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j247",
@@ -9094,7 +9094,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j248",
@@ -9127,7 +9127,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j249",
@@ -9160,7 +9160,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j250",
@@ -9193,7 +9193,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j251",
@@ -9226,7 +9226,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j252",
@@ -9259,7 +9259,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j253",
@@ -9292,7 +9292,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j254",
@@ -9325,7 +9325,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j255",
@@ -9358,7 +9358,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j256",
@@ -9391,7 +9391,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j257",
@@ -9424,7 +9424,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j258",
@@ -9457,7 +9457,7 @@
      "sketch": "sketch_door",
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "j259",
@@ -9490,7 +9490,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -9545,7 +9545,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p01",
@@ -9589,7 +9589,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p02",
@@ -9633,7 +9633,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p03",
@@ -9677,7 +9677,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p04",
@@ -9721,7 +9721,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p05",
@@ -9765,7 +9765,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p06",
@@ -9809,7 +9809,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p07",
@@ -9853,7 +9853,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p08",
@@ -9897,7 +9897,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p09",
@@ -9943,7 +9943,7 @@
       "Something you knew about them is gone from this page."
      ],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p10",
@@ -9987,7 +9987,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p11",
@@ -10031,7 +10031,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p12",
@@ -10075,7 +10075,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p13",
@@ -10119,7 +10119,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p14",
@@ -10163,7 +10163,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p15",
@@ -10207,7 +10207,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p16",
@@ -10251,7 +10251,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p17",
@@ -10295,7 +10295,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p18",
@@ -10339,7 +10339,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p19",
@@ -10383,7 +10383,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p20",
@@ -10427,7 +10427,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p21",
@@ -10471,7 +10471,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p22",
@@ -10515,7 +10515,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p23",
@@ -10559,7 +10559,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p24",
@@ -10603,7 +10603,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p25",
@@ -10647,7 +10647,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p26",
@@ -10691,7 +10691,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p27",
@@ -10735,7 +10735,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p28",
@@ -10779,7 +10779,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p29",
@@ -10823,7 +10823,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p30",
@@ -10867,7 +10867,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p31",
@@ -10911,7 +10911,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p32",
@@ -10955,7 +10955,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p33",
@@ -10999,7 +10999,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p34",
@@ -11043,7 +11043,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p35",
@@ -11087,7 +11087,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p36",
@@ -11131,7 +11131,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p37",
@@ -11175,7 +11175,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p38",
@@ -11219,7 +11219,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "f_p39",
@@ -11263,7 +11263,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   },
@@ -11301,7 +11301,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w1",
@@ -11323,7 +11323,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w2",
@@ -11345,7 +11345,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w3",
@@ -11367,7 +11367,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w4",
@@ -11389,7 +11389,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w5",
@@ -11411,7 +11411,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w6",
@@ -11433,7 +11433,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w7",
@@ -11455,7 +11455,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w8",
@@ -11477,7 +11477,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w9",
@@ -11499,7 +11499,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w10",
@@ -11521,7 +11521,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w11",
@@ -11543,7 +11543,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w12",
@@ -11565,7 +11565,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w13",
@@ -11587,7 +11587,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w14",
@@ -11609,7 +11609,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w15",
@@ -11631,7 +11631,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w16",
@@ -11653,7 +11653,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w17",
@@ -11675,7 +11675,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w18",
@@ -11697,7 +11697,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w19",
@@ -11719,7 +11719,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w20",
@@ -11741,7 +11741,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w21",
@@ -11763,7 +11763,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w22",
@@ -11785,7 +11785,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     },
     {
      "page": "w23",
@@ -11807,7 +11807,7 @@
      "sketch": null,
      "gone": [],
      "decided": [],
-     "days": []
+     "day_ids": []
     }
    ]
   }

@@ -1095,12 +1095,12 @@
             "title": "Decided",
             "type": "array"
           },
-          "days": {
+          "day_ids": {
             "description": "The chronicle's pages of the days the person spoke, oldest first.",
             "items": {
               "$ref": "#/components/schemas/Id"
             },
-            "title": "Days",
+            "title": "Day Ids",
             "type": "array"
           }
         },
@@ -1112,7 +1112,7 @@
           "sketch",
           "gone",
           "decided",
-          "days"
+          "day_ids"
         ],
         "title": "BookPage",
         "type": "object"
@@ -2308,15 +2308,15 @@
           "question": {
             "$ref": "#/components/schemas/Id"
           },
-          "asked": {
+          "paragraphs": {
             "description": "What its card says besides its buttons. The last says what is asked.",
             "items": {
               "$ref": "#/components/schemas/Words"
             },
-            "title": "Asked",
+            "title": "Paragraphs",
             "type": "array"
           },
-          "answer": {
+          "button": {
             "$ref": "#/components/schemas/Words",
             "description": "The button of the answer that stands."
           },
@@ -2328,8 +2328,8 @@
         },
         "required": [
           "question",
-          "asked",
-          "answer",
+          "paragraphs",
+          "button",
           "change"
         ],
         "title": "Decided",
