@@ -9,7 +9,7 @@ from ashfall_app.design.ids import BeatId, StateId
 from ashfall_app.engine.core.ids import LineKey
 from ashfall_app.game.known import Seam
 from ashfall_app.game.show.desk import desk
-from ashfall_app.game.show.head import season
+from ashfall_app.game.show.head.seasons import season
 from ashfall_app.game.told import SeasonView
 from ashfall_app.story.state import Said, Scene, Season
 from tests.economy.towns import facts_of
