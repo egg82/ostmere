@@ -59,6 +59,7 @@
 .sm-item small { display: block; font-size: var(--t-meta); color: var(--ink); }
 .device-name { color: var(--ink-hi); }
 .sm-acts { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; margin-left: auto; }   /* Keep is at least as wide as the button it takes the place of */
+.sm-acts > button { padding-inline: min(1rem, 3.5vw); }   /* two of them fit a phone's row at twice the text size */
 .sm-words { margin: 0 -1.1rem; padding: .2rem 1.1rem; border-top: 1px solid var(--rule); }
 .sm-words:has(> .sm-lab) { padding-block: .7rem; }
 .sm-words .devices-wordsform { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
