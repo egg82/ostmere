@@ -99,7 +99,7 @@ export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement
   const waits = card.no_room && !worked(view, card);
   return made.flatMap((s, i) => {
     const name = el("span", "card-give", i === 0 ? `\u2192 ${s.name}` : s.name);
-    return wasting.has(s.store) || lasts(ctx, s)?.shape === "full" ? [name, el("span", waits ? "card-full waits" : "card-full", ctx.word("full"))] : [name];
+    return wasting.has(s.store) || lasts(ctx, s)?.shape === "full" ? [name, el("span", waits ? "card-full no-room" : "card-full", ctx.word("full"))] : [name];
   });
 }
 

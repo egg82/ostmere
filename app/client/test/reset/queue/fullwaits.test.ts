@@ -21,7 +21,7 @@ const after = (p: Page): (string | null)[] => rows(p).map((r) => {
   return word && !word.hidden ? word.textContent : null;
 });
 const marks = (p: Page, card: string): string[] => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === card)!
-  .closest(".work-card")!.querySelectorAll(".card-full").map((n) => `${n.textContent}${n.classList.contains("waits") ? " plain" : ""}`);
+  .closest(".work-card")!.querySelectorAll(".card-full").map((n) => `${n.textContent}${n.classList.contains("no-room") ? " plain" : ""}`);
 
 const waiting = await up(true);
 // the tap entry of c01 is never passed over for a full store; the run of c02 is
