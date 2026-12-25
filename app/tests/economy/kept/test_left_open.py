@@ -1,5 +1,5 @@
 """A page left open asks again and again. The facts it leaves to the next request hold no more after many opens than after the first few, by which every place for a set of them is taken."""
-from typing import Any, cast
+from typing import Any
 
 import pytest
 
@@ -18,6 +18,11 @@ def played() -> tuple[Catalogue, str]:
     return sheets, encode(api.visit(save, sheets, save.economy.time, False).save)
 
 
+def _answers(facts: Any, rested: Any) -> int:
+    every: list[KeptFacts] = [*(kept for _, kept in facts._last), *(live for _, loop in rested._last for live, _ in loop.at)]
+    return sum(len(vars(kept)["_answers"]) for kept in every)
+
+
 def test_many_opens_of_an_unchanged_town_leave_as_many_answers_kept(played: tuple[Catalogue, str], monkeypatch: pytest.MonkeyPatch) -> None:
     facts_kept: Any = vars(joint)["_FACTS"]
     rested_kept: Any = vars(alike)["_RESTED"]
@@ -29,10 +34,7 @@ def test_many_opens_of_an_unchanged_town_leave_as_many_answers_kept(played: tupl
         for _ in range(opens):
             save = decode(town)
             api.view(api.visit(save, sheets, save.economy.time, False).save, sheets)
-        facts = cast("tuple[tuple[object, KeptFacts], ...]", vars(facts_kept)["_last"])
-        rested = cast("tuple[tuple[object, alike.Rested], ...]", vars(rested_kept)["_last"])
-        every = [kept for _, kept in facts] + [live for _, loop in rested for live, _ in loop.at]
-        return sum(len(vars(kept)["_answers"]) for kept in every)
+        return _answers(facts_kept, rested_kept)
 
     first = answers_after(5)
     assert first > 0 and answers_after(10) == first
