@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, type Page } from "../page";
+import { page, payload, type Page, wait } from "../page";
 
 const FOOD = "made up: after food";
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
@@ -31,6 +31,7 @@ touch(toOther(), "pointerdown");
 p.held.take(dry(view, FOOD));
 assert.deepEqual([named(), under()], [0, []]);
 touch(toOther(), "pointerup");
+await wait(60);   // the press and its click are over
 p.held.take(dry(view, FOOD));
 assert.deepEqual([named(), under()], [0, []]);
 at += 10_000;
