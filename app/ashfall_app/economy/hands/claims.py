@@ -15,7 +15,7 @@ from ..shares import NONE, WHOLE, Part, Worker
 from ..stages import goes_on
 from ..state import Claim, Economy
 from ..stores import Town, acts, number_of
-from .hours import A_DAY, hours
+from .hours import A_DAY, hours, hours_a_day
 
 HOUR = 3_600
 type Crews = Mapping[CrewId, tuple[PersonId, ...]]
@@ -51,7 +51,7 @@ def _daily(town: Town) -> list[tuple[Effect, Fraction]]:
     for effect in town.plan.daily:
         if not acts(town, effect):
             continue
-        n = hours(effect) * number_of(town, effect.each)
+        n = hours_a_day(effect) * number_of(town, effect.each)
         if effect.on is not On.NEED:
             out.append((effect, n))
             continue

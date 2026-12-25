@@ -502,6 +502,13 @@ export interface components {
             /** @description In each stage, or in a round of a card with no stages. 0: it takes none. */
             work: components["schemas"]["HandSeconds"];
             /**
+             * One Place
+             * @description It has one place, so it can have a rule of its own once `party_order` has any.
+             */
+            one_place: boolean;
+            /** @description Why the rule that is to fill it sends nobody, as the page's own words name it. */
+            unfilled: components["schemas"]["Unfilled"] | null;
+            /**
              * Nobody On
              * @description It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
              *     of its end time.
@@ -1011,6 +1018,12 @@ export interface components {
             because: components["schemas"]["Words"] | null;
         };
         /**
+         * LampState
+         * @description How a cairn's lamp stands. No code knows one yet (E9).
+         * @enum {string}
+         */
+        LampState: "unlit";
+        /**
          * Landing
          * @description When an open goal's next stage lands if nothing is changed.
          */
@@ -1028,7 +1041,7 @@ export interface components {
          *     the same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.
          * @enum {string}
          */
-        Layer: "ground" | "ground_light" | "standing" | "cover" | "flame" | "light";
+        Layer: "ground" | "laid" | "ground_light" | "standing" | "cover" | "flame" | "light";
         /**
          * Light
          * @enum {string}
@@ -1124,6 +1137,25 @@ export interface components {
              */
             ms: number;
         };
+        /**
+         * MapLamp
+         * @description A cairn's lamp. It is no button.
+         */
+        MapLamp: {
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+            lamp: components["schemas"]["LampState"];
+        };
+        /**
+         * MapLine
+         * @description One part of the Rim: the line through its points. One point: a part that is one place.
+         */
+        MapLine: {
+            /** Points */
+            points: components["schemas"]["MapPoint"][];
+        };
         /** MapMark */
         MapMark: {
             place: components["schemas"]["Id"];
@@ -1144,6 +1176,13 @@ export interface components {
             /** Y */
             y: number;
         };
+        /** MapPoint */
+        MapPoint: {
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+        };
         /** MapSheet */
         MapSheet: {
             sheet: components["schemas"]["Id"];
@@ -1155,6 +1194,16 @@ export interface components {
             marks: components["schemas"]["MapMark"][];
             /** Names */
             names: components["schemas"]["MapName"][];
+            /**
+             * Lamps
+             * @description In order from the city's gate.
+             */
+            lamps: components["schemas"]["MapLamp"][];
+            /**
+             * Rim
+             * @description The parts of the Rim: the land to 45 pixels each side of each, all of them together.
+             */
+            rim: components["schemas"]["MapLine"][];
         };
         Mark: components["schemas"]["AmountMark"] | components["schemas"]["ShareMark"];
         /**
@@ -1163,6 +1212,12 @@ export interface components {
          * @enum {string}
          */
         Matters: "time_left" | "short" | "price" | "need" | "count" | "nothing";
+        /**
+         * Me
+         * @description Whether a rule can pick the player.
+         * @enum {string}
+         */
+        Me: "never" | "dark" | "any";
         /**
          * Mix
          * @description The shares add up to 10000 at most; the rest is idle.
@@ -1452,13 +1507,22 @@ export interface components {
         };
         /** PartyChoice */
         PartyChoice: {
-            choice: components["schemas"]["Id"];
+            who: components["schemas"]["Pick"];
+            /**
+             * Twice
+             * @description Whoever went last time isn't picked.
+             */
+            twice: boolean;
+            me: components["schemas"]["Me"];
             /** @description Null: every job with one place. */
             only_card: components["schemas"]["Thing"] | null;
         };
         /** PartyPick */
         PartyPick: {
-            choice: components["schemas"]["Id"];
+            who: components["schemas"]["Pick"];
+            /** Twice */
+            twice: boolean;
+            me: components["schemas"]["Me"];
             card: components["schemas"]["Id"] | null;
         };
         PartyReply: components["schemas"]["PartyShown"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
@@ -1507,6 +1571,11 @@ export interface components {
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
         };
+        /**
+         * Pick
+         * @enum {string}
+         */
+        Pick: "hand" | "rested" | "best";
         /** Picture */
         Picture: {
             drawing: components["schemas"]["Id"];
@@ -1748,6 +1817,16 @@ export interface components {
             loses: components["schemas"]["Amount"][];
             /** Guards */
             guards: components["schemas"]["Guard"][];
+            /**
+             * Posted
+             * @description What the sheets say on the road's page.
+             */
+            posted: components["schemas"]["Words"][];
+            /**
+             * Forecast
+             * @description False: only `posted` is known, and nothing above says where a raid would go.
+             */
+            forecast: boolean;
         };
         /**
          * RowFull
@@ -2346,6 +2425,12 @@ export interface components {
          * @enum {string}
          */
         Tone: "cold" | "hungry" | "tired";
+        /**
+         * Unfilled
+         * @description Why nobody goes on a job that a rule is to fill. The values are the page's own words for it.
+         * @enum {string}
+         */
+        Unfilled: "order_nobody" | "order_last" | "order_you";
         /** @description An amount of a store in engine units: 3600000 to one item. */
         Units: number;
         /**

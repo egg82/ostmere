@@ -116,7 +116,7 @@ def _order(sent: r.SetOrder) -> a.Ordered:
         case a.OrderList.BILL:
             return tuple(BillId(i) for i in sent.ids)
         case a.OrderList.PARTIES:
-            return tuple(PartyRule(p.choice, None if p.card is None else CardId(p.card)) for p in sent.picks)
+            return tuple(PartyRule(p.who, None if p.card is None else CardId(p.card), p.twice, p.me) for p in sent.picks)
 
 
 def _option(sent: r.ChangeSetting, catalogue: Catalogue) -> Value:

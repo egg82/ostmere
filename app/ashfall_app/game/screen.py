@@ -113,6 +113,10 @@ class RaidView:
     guards: tuple[StateId, ...]
     guard_rows: tuple[GuardView, ...]
     """Every guard the road can have, those in `guards` being on."""
+    words: tuple[str, ...] = ()
+    """What stands on the road's page."""
+    forecast: bool = True
+    """Off where only the words are known: the four above say nothing then."""
 
 
 @dataclass(frozen=True)

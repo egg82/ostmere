@@ -3,7 +3,7 @@
 {"id": "bar_full", "when": "bar_full & seen:B29 & !o_smith", "lines": ["screen.2303", "screen.2305"], "why": "GB11, GA47: set off by the real game, the first time a claim fails because the share bar is full and nobody has been taught (gap 28)"}
 {"id": "count_row", "when": "count_way=wall", "lines": ["screen.2451"], "why": "The stores' page shows how many days each store will last"}
 {"id": "page_blank", "when": "seen:door_shut", "lines": ["screen.2304"], "why": "The journal leaves a blank under this page for whoever wants to write one. Nothing reads it (gap 24)"}
-{"id": "map_stair", "when": "stage:lampway>=1", "why": "The mine's page shows the deep stair, with one light for each lamp hung"}
+{"id": "map_stair", "when": "stage:lampway>=1", "why": "The mine's page shows the deep stair, with one light for each lamp hung", "page": "lift"}
 {"id": "snd_drum_hall", "when": "seen:bad_air & !seen:drift_turn", "sound": "a wooden drum turning, a long way off", "piece": "drum_far", "asset": "drum_far", "why": "The lift's drum can be heard from the hall", "plays": "bed", "at": "town"}
 {"id": "snd_lamp_out", "when": "seen:bad_air & !days:bad_air>=1", "sound": "the cage bumping at the top of the shaft", "piece": "cage_bump", "asset": "cage_bump", "why": "bad_air", "plays": "once"}
 {"id": "snd_bowls_quiet", "when": "seen:valley_night & !days:valley_night>=1", "sound": "the hall's supper sounds, stopping", "piece": "spoons_stop", "asset": "spoons_stop", "why": "valley_night, its last line: everybody stops eating", "plays": "once"}

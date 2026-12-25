@@ -10,7 +10,8 @@ from ...design.evaluate import first
 from ...design.effects import Do
 from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
-from ...economy.cardlife.parties import comes_off, restarts, why_not
+from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
+from ...economy.cardlife.standing import one_place
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.cut_in import busy_with, line_held
@@ -146,6 +147,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
+        one_place=one_place(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card),
         mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),

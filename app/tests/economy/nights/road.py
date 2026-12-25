@@ -5,6 +5,7 @@ from dataclasses import replace
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.economy.nights.raids import ROAD
+from ashfall_app.economy.nights.road import LINE_LEFT, OVER
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import Dawn, dawn
 from ashfall_app.economy.stores import put
@@ -20,14 +21,17 @@ EVERY = frozenset(range(99))
 
 
 def dawns(made: Catalogue, economy: Economy, count: int, more: Mapping[Name, Value] | None = None, seen: Set[int] = EVERY,
-          first: Set[int] = frozenset()) -> list[Economy]:
+          first: Set[int] = frozenset(), paid: Set[int] = frozenset(), new: bool = False) -> list[Economy]:
     """The town at each of the next dawns with nothing else going on. Those in `seen` are within a week of a visit, and those in `first`
-    are before the season's tenth day."""
+    are before the season's tenth day. The bill is taken at those in `paid`. The period that the line's raids began in is over, but for a
+    `new` line."""
     out, facts = list[Economy](), facts_of(made, {**ROAD_TOWN, **(more or {})})
+    if not new:
+        economy = replace(economy, tallies={LINE_LEFT: OVER, **economy.tallies})
     for n in range(count):
         time = economy.time + DAY
         stores = {s: put(seg.start_value, time) for s, seg in economy.stores.items()}
-        due = frozenset(what for what, on in ((Dawn.SEEN_WEEK, n in seen), (Dawn.FIRST_DAYS, n in first)) if on)
+        due = frozenset(what for what, on in ((Dawn.SEEN_WEEK, n in seen), (Dawn.FIRST_DAYS, n in first), (Dawn.WEEK, n in paid)) if on)
         economy = dawn(replace(economy, time=time, stores=stores), made, facts, due, 1).economy
         out.append(economy)
     return out

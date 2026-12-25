@@ -4,12 +4,15 @@ from dataclasses import replace
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact
-from ashfall_app.design.ids import PersonId, PlaceId, StateId, StretchId
+from ashfall_app.design.ids import BeatId, PersonId, PlaceId, StateId, StretchId
+from ashfall_app.design.sides import words
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.game.api import view
+from ashfall_app.game.drawn import PlaceView
 from ashfall_app.game.save import Save
+from ashfall_app.game.screen import View
 from ashfall_app.story.state import Since
 from tests.economy import small
 from tests.story import small as told
@@ -131,3 +134,65 @@ def test_in_the_real_catalogue_a_job_finished_at_the_post_is_in_its_past(made: C
     save = at_the_post(made)
     save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, card.id: CardState(stage=card.stages or 0)}))
     assert [p.past for p in view(save, made).places if p.place == POST and p.past]
+
+
+def shown_with(made: Catalogue, states: dict[str, str | bool] | None = None, cards: dict[str, CardState] | None = None, seen: tuple[str, ...] = ()):
+    """The view at the post, with what is given set over it."""
+    save = at_the_post(made)
+    story = replace(save.story, states={**save.story.states, **{StateId(k): v for k, v in (states or {}).items()}},
+                    seen={**save.story.seen, **{BeatId(b): Since(1, 1) for b in seen}})
+    economy = replace(save.economy, cards={**save.economy.cards, **{CardId(k): v for k, v in (cards or {}).items()}})
+    save = replace(save, story=story, economy=economy)
+    got = view(save, made)
+    assert leaks(got, save, made) == []
+    return got
+
+
+def page_of(got: View, place: str) -> PlaceView:
+    return next(p for p in got.places if p.place == PlaceId(place))
+
+
+def said(made: Catalogue, place: str, key: str) -> list[str]:
+    [record] = [s for s in made.screens if s.kind == "pages" and s.id == place]
+    return [c.value for c in words(record.fields[key])]
+
+
+def test_a_shut_place_folds_to_what_it_became_and_unfolds_when_it_is_opened_again(made: Catalogue):
+    shut = shown_with(made, {"post_way": "home", "post_relit": False, "o_go_on": False})
+    assert [page_of(shut, "post").became] == said(made, "post", "became")
+    assert page_of(shown_with(made, {"post_way": "stay", "post_cold": False, "o_go_on": False}), "post").became is None
+
+
+def test_a_place_is_reached_by_the_first_line_that_holds(made: Catalogue):
+    city, flats = said(made, "watch", "reached")
+    open_watch = ("near_bank",)
+    assert page_of(shown_with(made, {"city_open": True}, seen=open_watch), "watch").reached == city
+    assert page_of(shown_with(made, {"city_open": False}, seen=open_watch), "watch").reached == flats
+
+
+def test_a_count_stands_on_its_places_page_with_its_number(made: Catalogue):
+    row = next(s for s in made.screens if s.kind == "ui-words" and s.id == "screen:map_stair")
+    got = shown_with(made, cards={"lampway": CardState(stage=3)}, seen=("Y10",))
+    assert page_of(got, "lift").counts == (str(row.fields["text"]).replace("{n}", "3"),)
+    assert page_of(got, "post").counts == ()
+
+
+def test_words_for_a_road_stand_on_the_roads_page(made: Catalogue):
+    row = next(s for s in made.screens if s.kind == "ui-words" and s.id == "screen:line_blind")
+    trip = Trip((next(iter(made.people)),), (), 0, 90, {})
+    got = shown_with(made, cards={"meet_walk": CardState(trip=trip, ends=90)})
+    [road] = [r for r in got.raids if r.road == POST]
+    assert road.words == (row.fields["text"],) and not road.forecast
+    assert [r.posted for r in wire_view(got).roads] == [[row.fields["text"]]]
+
+
+def test_a_place_says_each_jobs_name_once():
+    made = outpost()
+    jobs = {CardId(n): replace(small.card(n), place=POST) for n in ("dug", "roofed", "dug_again")}
+    lines = {f"card:{n}": (replace(told.line(f"name_{n}", f"card:{n}"), text="Dig" if n != "roofed" else "Roof"),) for n in jobs}
+    made = replace(made, cards={**made.cards, **jobs}, lines={**made.lines, **lines})
+    save = here(made)
+    finished = {**save.economy.cards, **{n: CardState(stage=1) for n in jobs}}
+    since = {**save.story.since, "dug": Since(1, 1), "roofed": Since(2, 1), "dug_again": Since(3, 1)}
+    save = replace(save, economy=replace(save.economy, cards=finished), story=replace(save.story, since=since))
+    assert page_of(view(save, made), "post").past == ("Dig", "Roof")

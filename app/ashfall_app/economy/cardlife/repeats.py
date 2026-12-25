@@ -93,7 +93,7 @@ def asked(at: Instant) -> Iterator[int]:
     for all of these: as a bar ends is when they are read."""
     town, economy = at.town, at.town.economy
     marks = [(store, left) for (_, store), left in at.wants.items()]
-    marks += [need for card in _lines(town) for need in (needs_of(town, rest_of(economy, card)) or {}).items()]
+    marks += [need for card in lines_of(town) for need in (needs_of(town, rest_of(economy, card)) or {}).items()]
     for store, needs in marks:
         rate, more = at.table.rates.get(store, NONE), needs + floor(town, store) - amount_in(economy, store)
         if (when := reaches(rate, economy.time, more if rate > 0 else more - 1)) is not None:
@@ -101,7 +101,7 @@ def asked(at: Instant) -> Iterator[int]:
     yield from (when for hurt in economy.hurts for when in (hurt.bed_until, hurt.work_until) if when > economy.time)
 
 
-def _lines(town: Town) -> set[CardId]:
+def lines_of(town: Town) -> set[CardId]:
     """Those that a rule or an entry of the queue may run, and those with a bar."""
     day = town.economy.days.get(PLAYER, Day(None))
     ruled = {rule.card for rule in day.rules if isinstance(rule, TapRule) and town.plan.catalogue.cards[rule.card].standing}

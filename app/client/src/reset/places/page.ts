@@ -1,5 +1,5 @@
 // A place's page (SC32), one for every place: its picture, the line that reaches it, its stores and counts, the
-// answers that can still be changed there, who is there and its cards. One that is finished says what it became and keeps what happened (SC33).
+// answers that can still be changed there, who is there and its cards. One that is finished or shut says what it became and keeps what happened (SC33).
 import { el, keyed, only, place as put, rekey, setText } from "../../ui/dom";
 import { Stores } from "../head/stores";
 import { placeOf } from "../head/storeorder";

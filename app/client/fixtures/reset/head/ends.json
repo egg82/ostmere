@@ -88,6 +88,8 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "one_place": false,
+    "unfilled": null,
     "nobody_on": false,
     "no_room": false,
     "one_tap": null,
@@ -158,6 +160,8 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "one_place": false,
+    "unfilled": null,
     "nobody_on": false,
     "no_room": false,
     "one_tap": null,
@@ -228,6 +232,8 @@
     "count": null,
     "links": [],
     "work": 21600,
+    "one_place": false,
+    "unfilled": null,
     "nobody_on": false,
     "no_room": false,
     "one_tap": null,
@@ -2242,6 +2248,74 @@
    {
     "word": "words_replace_costs",
     "text": "The old ones will stop working"
+   },
+   {
+    "word": "heading/order_all",
+    "text": "Jobs with one place"
+   },
+   {
+    "word": "order_own",
+    "text": "A rule for this job"
+   },
+   {
+    "word": "order_none",
+    "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_who",
+    "text": "Who goes"
+   },
+   {
+    "word": "order_who=hand",
+    "text": "You pick each time"
+   },
+   {
+    "word": "order_who=rested",
+    "text": "The most rested"
+   },
+   {
+    "word": "order_who=best",
+    "text": "The best at it"
+   },
+   {
+    "word": "order_twice",
+    "text": "The same person twice running"
+   },
+   {
+    "word": "order_twice=off",
+    "text": "Can go"
+   },
+   {
+    "word": "order_twice=on",
+    "text": "Never"
+   },
+   {
+    "word": "order_me",
+    "text": "You"
+   },
+   {
+    "word": "order_me=never",
+    "text": "Never go"
+   },
+   {
+    "word": "order_me=dark",
+    "text": "Not after dark"
+   },
+   {
+    "word": "order_me=any",
+    "text": "Can go"
+   },
+   {
+    "word": "order_nobody",
+    "text": "Waiting: nobody who can go is free."
+   },
+   {
+    "word": "order_last",
+    "text": "Waiting: the only one free went last time."
+   },
+   {
+    "word": "order_you",
+    "text": "Waiting: you're the only one free, and the rule leaves you out."
    },
    {
     "word": "words_once",

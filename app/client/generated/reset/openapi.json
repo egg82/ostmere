@@ -1531,6 +1531,22 @@
             "$ref": "#/components/schemas/HandSeconds",
             "description": "In each stage, or in a round of a card with no stages. 0: it takes none."
           },
+          "one_place": {
+            "description": "It has one place, so it can have a rule of its own once `party_order` has any.",
+            "title": "One Place",
+            "type": "boolean"
+          },
+          "unfilled": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Unfilled"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the rule that is to fill it sends nobody, as the page's own words name it."
+          },
           "nobody_on": {
             "description": "It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place\nof its end time.",
             "title": "Nobody On",
@@ -1700,6 +1716,8 @@
           "count",
           "links",
           "work",
+          "one_place",
+          "unfilled",
           "nobody_on",
           "no_room",
           "one_tap",
@@ -2947,6 +2965,14 @@
         "title": "Kept",
         "type": "object"
       },
+      "LampState": {
+        "description": "How a cairn's lamp stands. No code knows one yet (E9).",
+        "enum": [
+          "unlit"
+        ],
+        "title": "LampState",
+        "type": "string"
+      },
       "Landing": {
         "additionalProperties": false,
         "description": "When an open goal's next stage lands if nothing is changed.",
@@ -2993,6 +3019,7 @@
         "description": "What a drawing is laid with. The order here is the order they are drawn in, and the foot only orders one with another in\nthe same layer (people are with STANDING). What lies in GROUND is in its records' order, the oldest lowest.",
         "enum": [
           "ground",
+          "laid",
           "ground_light",
           "standing",
           "cover",
@@ -3244,6 +3271,48 @@
         "title": "Loop",
         "type": "object"
       },
+      "MapLamp": {
+        "additionalProperties": false,
+        "description": "A cairn's lamp. It is no button.",
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          },
+          "lamp": {
+            "$ref": "#/components/schemas/LampState"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "lamp"
+        ],
+        "title": "MapLamp",
+        "type": "object"
+      },
+      "MapLine": {
+        "additionalProperties": false,
+        "description": "One part of the Rim: the line through its points. One point: a part that is one place.",
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/MapPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "points"
+        ],
+        "title": "MapLine",
+        "type": "object"
+      },
       "MapMark": {
         "additionalProperties": false,
         "properties": {
@@ -3295,6 +3364,25 @@
         "title": "MapName",
         "type": "object"
       },
+      "MapPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "MapPoint",
+        "type": "object"
+      },
       "MapSheet": {
         "additionalProperties": false,
         "properties": {
@@ -3324,6 +3412,22 @@
             },
             "title": "Names",
             "type": "array"
+          },
+          "lamps": {
+            "description": "In order from the city's gate.",
+            "items": {
+              "$ref": "#/components/schemas/MapLamp"
+            },
+            "title": "Lamps",
+            "type": "array"
+          },
+          "rim": {
+            "description": "The parts of the Rim: the land to 45 pixels each side of each, all of them together.",
+            "items": {
+              "$ref": "#/components/schemas/MapLine"
+            },
+            "title": "Rim",
+            "type": "array"
           }
         },
         "required": [
@@ -3332,7 +3436,9 @@
           "new",
           "picture",
           "marks",
-          "names"
+          "names",
+          "lamps",
+          "rim"
         ],
         "title": "MapSheet",
         "type": "object"
@@ -3365,6 +3471,16 @@
           "nothing"
         ],
         "title": "Matters",
+        "type": "string"
+      },
+      "Me": {
+        "description": "Whether a rule can pick the player.",
+        "enum": [
+          "never",
+          "dark",
+          "any"
+        ],
+        "title": "Me",
         "type": "string"
       },
       "Mix": {
@@ -4122,8 +4238,16 @@
       "PartyChoice": {
         "additionalProperties": false,
         "properties": {
-          "choice": {
-            "$ref": "#/components/schemas/Id"
+          "who": {
+            "$ref": "#/components/schemas/Pick"
+          },
+          "twice": {
+            "description": "Whoever went last time isn't picked.",
+            "title": "Twice",
+            "type": "boolean"
+          },
+          "me": {
+            "$ref": "#/components/schemas/Me"
           },
           "only_card": {
             "anyOf": [
@@ -4138,7 +4262,9 @@
           }
         },
         "required": [
-          "choice",
+          "who",
+          "twice",
+          "me",
           "only_card"
         ],
         "title": "PartyChoice",
@@ -4147,8 +4273,15 @@
       "PartyPick": {
         "additionalProperties": false,
         "properties": {
-          "choice": {
-            "$ref": "#/components/schemas/Id"
+          "who": {
+            "$ref": "#/components/schemas/Pick"
+          },
+          "twice": {
+            "title": "Twice",
+            "type": "boolean"
+          },
+          "me": {
+            "$ref": "#/components/schemas/Me"
           },
           "card": {
             "anyOf": [
@@ -4162,7 +4295,9 @@
           }
         },
         "required": [
-          "choice",
+          "who",
+          "twice",
+          "me",
           "card"
         ],
         "title": "PartyPick",
@@ -4330,6 +4465,15 @@
         ],
         "title": "Person",
         "type": "object"
+      },
+      "Pick": {
+        "enum": [
+          "hand",
+          "rested",
+          "best"
+        ],
+        "title": "Pick",
+        "type": "string"
       },
       "Picture": {
         "additionalProperties": false,
@@ -5015,6 +5159,19 @@
             },
             "title": "Guards",
             "type": "array"
+          },
+          "posted": {
+            "description": "What the sheets say on the road's page.",
+            "items": {
+              "$ref": "#/components/schemas/Words"
+            },
+            "title": "Posted",
+            "type": "array"
+          },
+          "forecast": {
+            "description": "False: only `posted` is known, and nothing above says where a raid would go.",
+            "title": "Forecast",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5022,7 +5179,9 @@
           "name",
           "raids",
           "loses",
-          "guards"
+          "guards",
+          "posted",
+          "forecast"
         ],
         "title": "Road",
         "type": "object"
@@ -6575,6 +6734,16 @@
           "tired"
         ],
         "title": "Tone",
+        "type": "string"
+      },
+      "Unfilled": {
+        "description": "Why nobody goes on a job that a rule is to fill. The values are the page's own words for it.",
+        "enum": [
+          "order_nobody",
+          "order_last",
+          "order_you"
+        ],
+        "title": "Unfilled",
         "type": "string"
       },
       "Units": {

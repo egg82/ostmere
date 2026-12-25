@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.economy.state import (AmountMark, CardShare, CardState, Case, Claim, Day, Economy, Hurt, Ill, Learned,
-                                       Load, Mix, MixRule, MixShare, OnStore, Orders, Otherwise, PartyRule, RaidState, SeasonIs, Trip)
+                                       Load, Mix, MixRule, MixShare, OnStore, Orders, Otherwise, PartyRule, Pick, RaidState, SeasonIs, Trip)
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.state import Pause
@@ -96,7 +96,7 @@ def economy(ids: Ids) -> Economy:
         claims=(Claim(EffectId("i-1/r"), people[3], segment(3), 3, NOW), Claim(EffectId("i-2/r"), None, segment(4), 5)),
         placed={p: CrewId("crew") for p in people},
         orders=Orders((StateId("fire"),), (StateId("fire"), StateId("lamp")), (PlaceId("post"),), (BillId("salt"),),
-                      (PartyRule("rested", None),), {StoreId(ids.wood[0]): {ConsumerId("game:fire"): 2_500}}),
+                      (PartyRule(Pick.RESTED, None),), {StoreId(ids.wood[0]): {ConsumerId("game:fire"): 2_500}}),
         loads=(Load(PlaceId("post"), StoreId(ids.wood[0]), 5, NOW - 1, NOW + 1),),
         raids=RaidState({PlaceId("post"): 999_999}, frozenset({StateId("guard")}),
                         ((PlaceId("post"), StoreId(ids.wood[0]), 7), (PlaceId("post"), None, 0))),

@@ -1,6 +1,6 @@
 // The map's tab: the drawn map (map.ts), the ways to the Rim and to each road's page, then every place with a page. A row opens its
 // place as its mark on the map does, over the tab (visits.ts), and the page of the one the player was last at stands under them, so
-// that one is a tap from anywhere (SC1). A finished place is one line saying what it became (SC33).
+// that one is a tap from anywhere (SC1). A place that is finished or shut is one line saying what it became (SC33).
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { TabContext } from "../shell/home";
 import type { Screen, View } from "../shell/screen";

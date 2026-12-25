@@ -7,6 +7,8 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.game.calendar import Calendar, first_days
+from ashfall_app.economy.nights.raids import A_RAID, ROAD
+from ashfall_app.economy.nights.road import LINE_LEFT
 from tests.economy.nights.road import CLEAR, LONE_7, NO_LINE, STILL, dawns, raids_on
 from tests.economy.towns import holding
 
@@ -35,8 +37,24 @@ def test_no_raid_comes_past_a_week_unseen_and_the_part_waits(made: Catalogue) ->
 
 
 def test_the_lone_wolves_part_is_added_up_over_the_seasons(made: Catalogue) -> None:
-    """r_lone_7 is 33 in the hundred, so three seasons of it alone come a day short of a whole."""
-    assert raids_on(dawns(made, holding(meals=900), 30, {**NO_LINE, **LONE_7})) == [22]
+    """r_lone_7 is 34 in the hundred, so three seasons of it alone bring a whole raid and keep 2."""
+    out = dawns(made, holding(meals=900), 30, {**NO_LINE, **LONE_7})
+    assert raids_on(out) == [21] and out[21].raids.due_part[ROAD] * 100 // A_RAID == 2
+
+
+@pytest.mark.parametrize(("season", "first", "days"), [
+    ({}, ALWAYS, [3, 5]), ({}, frozenset[int](), [2, 4]), (CLEAR, ALWAYS, [3, 6, 9]), (STILL, ALWAYS, [5, 9])])
+def test_two_of_the_drifts_raids_are_past_when_the_line_is_new(made: Catalogue, season: Mapping[Name, Value], first: frozenset[int], days: list[int]) -> None:
+    assert raids_on(dawns(made, holding(meals=900), 10, season, first=first, new=True)) == days
+
+
+def test_the_period_after_brings_all_four(made: Catalogue) -> None:
+    assert raids_on(dawns(made, holding(meals=900), 15, new=True, paid=frozenset({7}))) == [2, 4, 9, 11, 13, 14]
+
+
+def test_lone_wolves_before_the_line_are_not_the_lines_first_period(made: Catalogue) -> None:
+    before = dawns(made, holding(meals=900), 3, {**NO_LINE, **LONE_7}, new=True)[-1]
+    assert LINE_LEFT not in before.tallies and dawns(made, before, 10, new=True)[-1].tallies[LINE_LEFT] == 0
 
 
 def test_a_warded_post_keeps_the_lone_wolves_part_at_none_and_never_below(made: Catalogue) -> None:

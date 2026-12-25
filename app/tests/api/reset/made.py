@@ -8,6 +8,7 @@ from pathlib import Path
 from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, words as w, work as k
 from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
+from ashfall_app.economy.state import Me, Pick
 from ashfall_app.game.actions import OrderList, Why
 from ashfall_app.game.drawn import Light, Plays
 from ashfall_app.game.show.own import OWN_WORDS
@@ -280,10 +281,10 @@ def places() -> r.Shown:
     return view(
         places=[place(TOWN), place(MILL, new=True, reached="The bridge road, by cart.", counts=["3 nights of candles left"]), place(QUAY),
                 place(lane, picture=None, became="Finished. Every door on it is red.")],
-        map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2], names=[]),
-             p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:], names=[])],
-        roads=[a.Road(road="r1", name="The bridge road", raids=MILL, loses=loses, guards=guards),
-               a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None)])],
+        map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2], names=[], lamps=[], rim=[]),
+             p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:], names=[], lamps=[], rim=[])],
+        roads=[a.Road(road="r1", name="The bridge road", raids=MILL, loses=loses, guards=guards, posted=[], forecast=True),
+               a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None)], posted=[], forecast=True)],
         needs=[a.NeedBar(row=i, name=t.name, place=t.id, needs_units=90 * Q, arrived_units=(40 + 9 * i) * Q, on_road_units=12 * Q,
                          short_at=None if i else NOW + 4 * DAY) for i, t in enumerate((MILL, QUAY, lane))],
         season=a.Season(season_id="dry", next_id="rain", name="The dry weeks", effects=["Paint dries in half the time."], next="Rain, by the look of the hill.", days_left=6),
@@ -291,7 +292,7 @@ def places() -> r.Shown:
                                                     a.Bill(line="z2", name="Sweeping", costs=[], work=9 * 3600, unpaid=True)]),
         orders=[d.OrderRows(which=OrderList.CARTS, things=[MILL, QUAY]),
                 d.OrderRows(which=OrderList.BILL, things=[Thing(id="z1", name="Whitewash"), Thing(id="z2", name="Sweeping")])],
-        party_order=[d.PartyChoice(choice="rested", only_card=None)], screens=[a.Screen(screen=s, new=s is ScreenKind.NEEDS) for s in kinds],
+        party_order=[d.PartyChoice(who=Pick.RESTED, twice=True, me=Me.DARK, only_card=None)], screens=[a.Screen(screen=s, new=s is ScreenKind.NEEDS) for s in kinds],
         cards=[card(1, None, at_place=MILL, stages=[], count="14 doors painted", matters=Matters.COUNT)])
 
 

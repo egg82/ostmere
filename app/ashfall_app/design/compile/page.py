@@ -17,7 +17,7 @@ KEYS = {"people": "person", "pages": "place", "pictures": "picture", "handover":
 KINDS = ("scene", "people", "screen", "spots", "pictures", "pieces", "ui-words", "pages", "handover", "sum-names", "poses", "scenes", "files")
 WHENS = ("when", "opens")
 CONDITIONS = {("scene", "until"), ("pictures", "ash")}
-SAID = {"views": "size"}
+SAID = {"views": "size", "reached": "text", "became": "text"}
 """What each case of a list says, where that isn't the list's own word."""
 NAMES = {"screen": ("same_as", "ends", "keeps"), "scene": ("takes_over",)}
 """Fields that name records of the same kind."""
@@ -41,6 +41,11 @@ def expanded(records: Sequence[Screen], at: int, side: str, field: str) -> Cases
 def _parts(when: Condition) -> tuple[Condition, ...]:
     """Its conjuncts, so that "the stretch has opened" stays one of a case's own."""
     return when.parts if isinstance(when, Join) and when.every else (when,)
+
+
+def sum_of(src: Source, fill: str) -> str:
+    """The sum that a fill which is its own comes to: a choice is said by its word."""
+    return f"say:{fill}" if any(r["id"] == fill and r["kind"] == "choice" for _, r in src.rows["states"]) else fill
 
 
 class Pages:
@@ -90,6 +95,8 @@ class Pages:
         return EffectId(name)
 
     def field(self, kind: str, at: str, key: str, value: Any) -> object:
+        if (kind, key) == ("ui-words", "fills"):
+            return {blank: sum_of(self.src, fill) for blank, fill in value.items()}
         if (kind, key) == ("scene", "fire_of"):
             return tuple(self.rate(str(n)) for n in value)
         if key in NAMES.get(kind, ()):

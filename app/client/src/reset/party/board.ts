@@ -82,7 +82,7 @@ class Board implements Part {
     if (last) this.doing.retell((person) => hurtOf(ctx, last, person));
     setText(this.title, ctx.word("heading/who_can_go"));
     setText(this.size, ctx.word("least_most", { n: String(card.least), m: String(card.most) }));
-    setText(this.empty, card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) }) : ctx.word("waits_sent"));
+    setText(this.empty, card.unfilled ? ctx.word(card.unfilled) : card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) }) : ctx.word("waits_sent"));
     for (const t of this.people) this.row(t, card);
     this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }

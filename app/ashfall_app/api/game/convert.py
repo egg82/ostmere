@@ -102,7 +102,7 @@ def _orders(n: Names, v: View) -> list[days.OrderRows]:
 
 
 def _party_order(n: Names, v: View) -> list[days.PartyChoice]:
-    return [days.PartyChoice(choice=p.choice, only_card=None if p.card is None else n.thing(Named.CARD, p.card))
+    return [days.PartyChoice(who=p.who, twice=p.twice, me=p.me, only_card=None if p.card is None else n.thing(Named.CARD, p.card))
             for p in v.orders.parties]
 
 
@@ -112,6 +112,7 @@ def _roads(n: Names, v: View) -> list[around.Road]:
         loses=n.amounts(r.loses),
         guards=[around.Guard(guard=g.guard, name=n(Named.GUARD, g.guard), on=g.on,
                              costs=None if g.cost is None else n.amounts(g.cost)) for g in r.guard_rows],
+        posted=list(r.words), forecast=r.forecast,
     ) for r in v.raids]
 
 
