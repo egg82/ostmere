@@ -100,7 +100,7 @@ def _need(when: days.NeedIs) -> NeedIs:
 
 
 def _on_store(when: days.OnStore) -> OnStore:
-    return OnStore(StoreId(when.store), when.over, _mark(when.at), _mark(when.until))
+    return OnStore(StoreId(when.store), when.over, _mark(when.comes_on), _mark(when.lets_go))
 
 
 def _mark(sent: days.AmountMark | days.ShareMark) -> Mark:

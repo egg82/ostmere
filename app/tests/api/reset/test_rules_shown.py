@@ -25,15 +25,15 @@ def test_each_kind_of_rule_reaches_the_page():
     day = replace(view.days[0], rules=rules, passed=(1,))
     [sent] = wire_view(replace(view, days=(day,))).model_dump(mode="json")["days"]
     assert [r["when"] for r in sent["rules"]] == [
-        {"kind": "store", "store": STORE, "over": True, "at": {"kind": "units", "units": 9}, "until": {"kind": "units", "units": 7}, "name": view.names[Named.STORE, STORE]},
-        {"kind": "store", "store": STORE, "over": True, "at": {"kind": "share", "share": 9000}, "until": {"kind": "share", "share": 7000}, "name": view.names[Named.STORE, STORE]},
+        {"kind": "store", "store": STORE, "over": True, "comes_on": {"kind": "units", "units": 9}, "lets_go": {"kind": "units", "units": 7}, "name": view.names[Named.STORE, STORE]},
+        {"kind": "store", "store": STORE, "over": True, "comes_on": {"kind": "share", "share": 9000}, "lets_go": {"kind": "share", "share": 7000}, "name": view.names[Named.STORE, STORE]},
         {"kind": "season", "season_id": "wet", "name": "The wet weeks"}, {"kind": "otherwise"}]
     assert sent["passed"] == [1]
 
 
 def test_a_share_is_the_same_all_the_way_round() -> None:
     """From what the page sends, through the game and the text of the save, to what the page is shown."""
-    when = {"kind": "store", "store": "ore", "over": True, "at": {"kind": "share", "share": 10_000}, "until": {"kind": "share", "share": 5000}}
+    when = {"kind": "store", "store": "ore", "over": True, "comes_on": {"kind": "share", "share": 10_000}, "lets_go": {"kind": "share", "share": 5000}}
     sent = SetRules.model_validate({"kind": "set_rules", "owner": PLAYER, "rules": [{"kind": "mix", "when": when, "mix": "kept"}]})
     save = decode(encode(done(opened(), SaveMix(MixId("kept"), (), "kept"), action(sent, MADE))))
     [rule] = save.economy.days[PLAYER].rules

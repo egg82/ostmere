@@ -84,7 +84,7 @@ def test_a_rule_and_the_queue_over_the_mix_change_nothing_of_what_it_would_run_t
     page = _page(town)
     alone = _goals(page, "digs")
     assert alone
-    high = {**LOW, "at": {"kind": "units", "units": 12 * STONE}, "until": {"kind": "units", "units": 13 * STONE}, "store": "stone"}
+    high = {**LOW, "comes_on": {"kind": "units", "units": 12 * STONE}, "lets_go": {"kind": "units", "units": 13 * STONE}, "store": "stone"}
     page.done({"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": high, "mix": "rests"}]},
               {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "rests", "until": {"kind": "store", "store": "stone", "level_units": 9 * STONE}}]})
     assert _goals(page, "digs") == alone

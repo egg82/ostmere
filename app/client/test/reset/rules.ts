@@ -93,6 +93,6 @@ export async function sent(p: Page, doing: () => void, ms = 20): Promise<unknown
 }
 export const all = (rules: unknown[], owner = "player"): unknown => [{ kind: "set_rules", owner, rules }];
 export const onStore = (store: string, over: boolean, at: object, until: object, name: string | null = null): Extract<Rule["when"], { kind: "store" }> =>
-  ({ kind: "store", store, over, at, until, name }) as Extract<Rule["when"], { kind: "store" }>;
+  ({ kind: "store", store, over, comes_on: at, lets_go: until, name }) as Extract<Rule["when"], { kind: "store" }>;
 export const units = (n: number): object => ({ kind: "units", units: n * ITEM });
 export const share = (percent: number): object => ({ kind: "share", share: percent * 100 });

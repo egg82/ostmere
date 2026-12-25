@@ -50,8 +50,8 @@ export function waitsOn(view: View, day: Wire["Day"], rule: Rule, value: string,
   }
   const cap = capOf(view, id), was = rule.when;
   const over = onStore(was) && was.over;
-  const next = { kind: "store" as const, store: id, over, name: view.stores.find((s) => s.store === id)?.name ?? null, ...(onStore(was) ? { at: was.at, until: was.until } : firstMarks(over, cap)) };
-  const kept = fits(next, "at", next.at, cap) && fits(next, "until", next.until, cap) && (cap !== null || (next.at.kind === "units" && next.until.kind === "units"));
+  const next = { kind: "store" as const, store: id, over, name: view.stores.find((s) => s.store === id)?.name ?? null, ...(onStore(was) ? { comes_on: was.comes_on, lets_go: was.lets_go } : firstMarks(over, cap)) };
+  const kept = fits(next, "comes_on", next.comes_on, cap) && fits(next, "lets_go", next.lets_go, cap) && (cap !== null || (next.comes_on.kind === "units" && next.lets_go.kind === "units"));
   const when = kept ? next : { ...next, ...firstMarks(over, cap) };
   // a new rule that had nothing to run, or a need's own card, starts again with a mix
   return draft && (rule.kind === "tap" || rule.mix === "") ? { kind: "mix", when, mix: anyMix } : { ...rule, when };

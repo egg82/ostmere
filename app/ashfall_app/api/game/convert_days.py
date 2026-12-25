@@ -31,7 +31,7 @@ def _mark(m: Mark) -> days.Mark:
 
 
 def _on_store(n: Names, k: OnStore) -> days.OnStore:
-    return days.OnStore(kind="store", store=k.store, over=k.over, at=_mark(k.at), until=_mark(k.until), name=n(Named.STORE, k.store))
+    return days.OnStore(kind="store", store=k.store, over=k.over, comes_on=_mark(k.at), lets_go=_mark(k.until), name=n(Named.STORE, k.store))
 
 
 def _when(n: Names, k: RuleKind) -> days.When:
