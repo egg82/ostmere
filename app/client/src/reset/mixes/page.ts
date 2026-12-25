@@ -164,7 +164,7 @@ export class MixPage extends MixSends implements Screen {
   private edit(how: (d: Draft) => Draft): boolean {
     if (!this.now) return false;
     const was = this.now.draft, next = how(was);
-    this.drafts.keep(this.now.mix.mix, next);
+    this.drafts.keep(this.now.mix.mix, { ...next, owner: this.now.day.owner });
     this.quiet();
     this.foresee();
     this.redraw();
