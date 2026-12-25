@@ -21,7 +21,7 @@ from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, Seen, counts
-from .nights.lamps import LIT, darkened, went_dark
+from .nights.lamps import LIT, darkened, went_dark, way_taken
 from .hands.called import begins, full_at
 from .hands.claims import on_owed
 from .hands.heads import cant_start, fed_lacks
@@ -248,6 +248,9 @@ class Loop:
             if self.afresh:
                 return None
             at = replace(at, town=replace(at.town, economy=self.economy))
+        if (lit := way_taken(at.town)) != self.economy:
+            self.economy = lit
+            return None
         self.economy, self.sets = withdrawn(at.town)
         if self.sets:
             return None
