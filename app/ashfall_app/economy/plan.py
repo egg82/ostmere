@@ -7,7 +7,7 @@ from functools import cached_property, lru_cache
 from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
-from ..design.compile.heaps import POST_FUEL as POST_FUEL, on_heap
+from ..design.compile.heaps import POST_FUEL as POST_FUEL, POST_MEALS as POST_MEALS, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..design.until_change.gated import Gated
@@ -17,7 +17,7 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import by_store, fires, shares_in, spoils
+from .limits.kinds import by_store, fires, is_gift, shares_in, spoils
 from .limits.later import CART_PEAT, LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -85,7 +85,7 @@ class Plan:
     def _flows(self) -> tuple[Effect, ...]:
         """`times` changes others, and is in `scaling`."""
         return tuple(e for e in self._brought if e.on in AMOUNTS and e.op in (Do.ADD, Do.TAKE, Do.SET)
-                     and town_stores(e) and not isinstance(e.amount, Measured))
+                     and town_stores(e) and not isinstance(e.amount, Measured) and not is_gift(e))
 
     @cached_property
     def _firing(self) -> tuple[Effect, ...]:

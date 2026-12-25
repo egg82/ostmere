@@ -23,8 +23,9 @@ def heaps_of(states: Mapping[StateId, StateDef], cards: Mapping[CardId, Card],
 
 
 POST_FUEL = StoreId("post_fuel")
+POST_MEALS = StoreId("post_meals")
 KEPT_AT: Mapping[tuple[PlaceId, StoreId], StoreId] = {(PlaceId("post"), StoreId("charcoal")): POST_FUEL,
-                                                      (PlaceId("post"), StoreId("meals")): StoreId("post_meals")}
+                                                      (PlaceId("post"), StoreId("meals")): POST_MEALS}
 """What a place keeps of a store apart from the town's, and the heap it is (EN117). It starts at the rate that sets it once."""
 
 

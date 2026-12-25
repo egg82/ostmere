@@ -6,7 +6,7 @@ from fractions import Fraction
 
 from ..design.compile.heaps import on_heap
 from ..design.conditions import ALWAYS, Fact
-from ..design.effects import Effect, Per, StateTarget
+from ..design.effects import Effect, On, Per, StateTarget
 from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..engine.core.ids import CardId, StoreId
@@ -15,7 +15,7 @@ from .cardlife.sick import for_one, given
 from .hands.claims import owe
 from .hands.hours import cost_in_hours
 from .owners import kind
-from .plan import AMOUNTS, town_stores
+from .plan import AMOUNTS, POST_MEALS, town_stores
 from .shares import Source, parted
 from .state import CardState, Economy
 from .limits.floors import spare
@@ -59,6 +59,8 @@ def move(town: Town, change: Move) -> tuple[Economy, Moved]:
 def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
     """One firing of a cost or a gift. One that economy/owners.py has an item for comes to nothing until then."""
     effect = on_heap(effect, town.plan.catalogue.heaps)
+    if effect.on is On.YIELD and POST_MEALS in town_stores(effect):
+        return town.economy, {}  # EN161: the carts keep that store as it is.
     if effect.on not in AMOUNTS or not town_stores(effect):
         return claimed(town, effect), {}
     economy, moved = town.economy, dict[StoreId, int]()
