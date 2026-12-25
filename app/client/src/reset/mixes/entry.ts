@@ -76,6 +76,6 @@ function running(ctx: ScreenContext, says: DaySays, mix: NonNullable<DaySays["mi
   }));
   const meta = line("hands-meta", [["hands-mix-name", mix.name], ["hands-idle", says.idle], ["hands-then", says.then], ["hands-draft", says.draft]]);
   meta.append(el("span", "hands-edit", ctx.word("edit")));
-  node.append(strip, " ", meta, line("hands-more", [["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", says.full ? ctx.word("hands_wasted", { item: says.full }) : ""]]));
+  node.append(strip, " ", meta, line("hands-more", [["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", says.full ? ctx.word("store_full", { item: says.full }) : ""]]));
   return node;
 }

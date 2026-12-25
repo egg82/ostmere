@@ -1642,10 +1642,6 @@
     "text": "at {h} of work a day"
    },
    {
-    "word": "hands_wasted",
-    "text": "There's no room for more {item}, and somebody is still working on it."
-   },
-   {
     "word": "heading/an_hour",
     "text": "an hour"
    },
