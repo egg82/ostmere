@@ -2561,6 +2561,7 @@ export interface components {
             end: components["schemas"]["End"] | null;
             /** Ended */
             ended: components["schemas"]["Ended"][];
+            /** @description The last scene's last line, while it came after every job's words. The opening's work page shows it in their place. */
             top_line: components["schemas"]["Line"] | null;
             /**
              * Stood

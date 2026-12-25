@@ -1,6 +1,7 @@
 """SC77: what was said last stands in the strip, and a page that is loaded again has it still."""
 from dataclasses import replace
 
+from ashfall_app.api.game.view import View
 from ashfall_app.design.ids import BeatId
 from ashfall_app.game.api import view
 from ashfall_app.engine.core.ids import CardId, LineKey
@@ -63,3 +64,7 @@ def test_the_view_has_them_and_the_save_keeps_them() -> None:
     save = fresh()
     save = decode(encode(replace(save, page=heard_then_a_new_visit())))
     assert [line.text for line in view(save, TOLD).stood] == ["words j1", "words l3", "words t1"]
+
+
+def test_the_line_over_it_keeps_its_own_description_on_the_wire() -> None:
+    assert View.model_fields["top_line"].description and View.model_fields["stood"].description

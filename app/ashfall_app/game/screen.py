@@ -174,9 +174,9 @@ class View:
     end: EndView | None
     ended: tuple[EndedView, ...]
     top_line: Spoken | None
+    """The last scene's last line, while it came after every card's words: the top of the opening's work page."""
     stood: tuple[Spoken, ...]
     """The newest lines that have been in the strip (SC77), oldest first: what a page that is loaded again says first."""
-    """The last scene's last line, while it came after every card's words: the top of the opening's work page."""
     talk: tuple[TalkSpoken, ...]
     """This visit's talk, nag and raid lines. Nothing says which is which, because they look the same (SC49)."""
     notes: tuple[NoteView, ...]

@@ -7056,7 +7056,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The last scene's last line, while it came after every job's words. The opening's work page shows it in their place."
           },
           "stood": {
             "description": "The newest lines that have been in the strip (SC77), oldest first.",
