@@ -106,9 +106,7 @@ export class Shell {
     root.addEventListener("click", (e) => { if (this.shown) this.ctx.notes.tapped(this.ctx, this.shown, e.target as Element); }, true);
   }
 
-  get visited(): ScreenContext["visited"] {
-    return this.ctx.visited;
-  }
+  get visited(): ScreenContext["visited"] { return this.ctx.visited; }
 
   /** A reload now would cut something: a scene or an end being read, something the player opened, or a press. */
   get busy(): boolean {
