@@ -5,7 +5,7 @@ from dataclasses import replace
 from ashfall_app.api.game.convert import wire_book, wire_view
 from ashfall_app.design.ids import PersonId
 from ashfall_app.engine.core.ids import LineKey
-from ashfall_app.game.book import BookPart, PageView, PartView
+from ashfall_app.game.views.book import BookPart, PageView, PartView
 from ashfall_app.game.told import Spoken, Voice
 from tests.api.reset.view_made import made_view
 

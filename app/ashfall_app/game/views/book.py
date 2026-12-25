@@ -2,10 +2,10 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from ..design.ids import PersonId
-from ..design.parts.marks import PageMark
-from ..engine.core.ids import OfferId
-from .told import Spoken
+from ...design.ids import PersonId
+from ...design.parts.marks import PageMark
+from ...engine.core.ids import OfferId
+from ..told import Spoken
 
 
 class BookPart(Enum):

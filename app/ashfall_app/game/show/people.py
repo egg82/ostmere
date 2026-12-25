@@ -6,7 +6,7 @@ from ...design.records import Line
 from ...engine.core.ids import LineKey
 from ...story.lines import versions
 from ...story.state import Said
-from ..book import PageView
+from ..views.book import PageView
 from ..town.met import in_order
 from .desk import Desk
 from .questions import decided

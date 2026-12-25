@@ -13,7 +13,7 @@ from ashfall_app.engine.core.ids import CardId, LineKey
 from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.page import Note
 from ashfall_app.game.save import Save
-from ashfall_app.game.book import BookPart, PartView
+from ashfall_app.game.views.book import BookPart, PartView
 from ashfall_app.game.told import Beside, LinkTo
 from ashfall_app.story.state import Said
 from tests.saves.towns.conftest import GAME

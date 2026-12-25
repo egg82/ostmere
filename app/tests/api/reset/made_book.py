@@ -1,7 +1,7 @@
 """The Book's payloads: what the view says of it (BookMarks), and its own words (BookShown). Made up, as made_parts.py is."""
 from ashfall_app.api.game import answers as r, words as w
 from ashfall_app.api.game.convert_words import revision
-from ashfall_app.game.book import BookPart
+from ashfall_app.game.views.book import BookPart
 from ashfall_app.game.told import LinkTo, Voice
 from tests.api.reset.made_parts import LONG, MILL, PEOPLE, QUAY, line, link
 

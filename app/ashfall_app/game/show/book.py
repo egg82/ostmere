@@ -10,7 +10,7 @@ from ...design.records import Slot
 from ...story.lines import versions
 from ...story.questions import shown
 from ...story.state import Said
-from ..book import BookPart, PageView, PartView
+from ..views.book import BookPart, PageView, PartView
 from ..views.notes import NoteSpoken
 from .before import kept_back
 from .desk import Desk

@@ -3,7 +3,7 @@ from collections.abc import Iterable
 from hashlib import sha256
 
 from ...game import told
-from ...game.book import PartView
+from ...game.views.book import PartView
 from ...game.views.notes import NoteSpoken, NoteView
 from ...game.work import Named
 from . import words

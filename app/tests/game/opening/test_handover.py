@@ -32,7 +32,7 @@ from ashfall_app.game.joint import facts_of, settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.page import Look
 from ashfall_app.game.save import Save, decode, encode
-from ashfall_app.game.book import BookPart
+from ashfall_app.game.views.book import BookPart
 from ashfall_app.story.state import Answered, Reply, Since
 from tests.design.design_sheets import SHEETS
 from tests.design.opening.opening_sheets import NEW_NAMES, first_two
