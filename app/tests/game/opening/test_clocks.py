@@ -13,6 +13,7 @@ from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.actions import SaveMix, Send, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
+from ashfall_app.story.state import Result
 from tests.economy.small import DAY, HOUR
 from tests.game.joined import book, job, stands, start
 from tests.story.small import beat, sets
@@ -40,7 +41,7 @@ def test_the_page_lists_it_neither_under_way_nor_done() -> None:
     shown = {card.card for card in view(save, MADE).cards}
     assert CLOCK not in shown and {CardId("wall"), RACK} <= shown
     later = visit(save, MADE, 15 * HOUR, True).save
-    assert CLOCK in {e.result.finish.card for e in later.page.last.ended}
+    assert CLOCK in {e.result.finish.card for e in later.page.last.ended if isinstance(e.result, Result)}
     assert CLOCK not in {e.card for e in view(later, MADE).ended}
 
 
