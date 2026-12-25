@@ -1,10 +1,10 @@
 """Cards, crews and the season's bill."""
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...engine.core.ids import CardId, OfferId, SkillId, StoreId
 from ..cards import (Again, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Mark, Member, Outcome, SaysLeft, Setting, Standing)
-from ..conditions import ALWAYS, Condition, Not, Value
+from ..conditions import ALWAYS, Cases, Condition, Not, Value
 from ..effects import CrewTarget, Effect, PersonTarget, StateTarget, Target, Who
 from ..ids import PLAYER, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from ..sets import read_sets
@@ -29,6 +29,22 @@ def told(pays: list[Json]) -> Mapping[StoreId, Fraction]:
     return {item: exact(n) for item, n in said if items.count(item) == 1 and isinstance(n, int | float)}
 
 
+def may_be_none[T](cases: Cases[T], none: Callable[[T], bool]) -> bool:
+    """In one case it is nothing, or no case may hold."""
+    return any(none(case.value) for case in cases) or not any(case.when == ALWAYS for case in cases)
+
+
+def ends_in_time(card: Card) -> None:
+    """A card with no end that asks nothing in a case would go round at one instant in it. One that waits for light comes once a morning."""
+    asks = any(case.value for case in (*card.inputs, *card.work_hh)) or card.hours_out is not None
+    if card.stages is not None or card.standing or card.at_dawn or not asks:
+        return
+    away = card.hours_out if isinstance(card.doer, ByParty) and not card.at_share else None
+    if (may_be_none(card.inputs, lambda price: not any(price.values())) and may_be_none(card.work_hh, lambda work: not work)
+            and (away is None or may_be_none(away, lambda hours: not hours))):
+        raise ValueError("it has no end, and in one case asks no work, price or time")
+
+
 def choices(values: list[Value]) -> tuple[Value, ...]:
     return tuple(values)
 
@@ -46,7 +62,7 @@ class Cards:
         settings = setting if isinstance(setting, list) else [setting]
         paid = [(self.effects.get(EffectId(f"{at}/{name}/pays/{n}")), p.get("stage")) for n, p in enumerate(r["pays"])]
         season = again.removeprefix("season:") if again and again.startswith("season:") else None
-        return Card(
+        made = Card(
             CardId(name), StretchId(at), PlaceId(r["place"]),
             src.opened(at, src.when(r["when"]), *src.shut.get(name, ()), name=name), self.doer(r), r["stages"],
             src.cases(r["inputs"], "inputs", self.stores), src.cases(r["work_hh"], "work_hh", exact), skill,
@@ -67,6 +83,8 @@ class Cards:
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
             self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False),
             self.practice(r), r.get("on_tasks", False))
+        ends_in_time(made)
+        return made
 
     def timed(self, r: Json) -> None:
         if not r.get("passes"):

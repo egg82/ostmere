@@ -47,7 +47,7 @@ def crossings(at: Instant) -> list[int]:
         out.append(reaches(rate, economy.time, -there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
     out += [reaches(x.gets, economy.time, left) for x in at.table.lines if (left := pool_left(at.town.plan, economy.tallies, x.source)) and x.gets > 0]
-    for (card, store), left in at.wants.items():
+    for (card, store), left in (*at.wants.items(), *at.lacks.items()):
         more = left + floor(at.town, store) - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(hands, economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]

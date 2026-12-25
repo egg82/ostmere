@@ -24,7 +24,7 @@ from .measures import BAR_FULL, Seen, counts
 from .nights.night import LIT, darkened, went_dark
 from .hands.called import begins, full_at
 from .hands.claims import on_owed
-from .hands.heads import cant_start
+from .hands.heads import cant_start, fed_lacks
 from .hands.mixes import order_now
 from .hands.people import hands_now, room_now
 from .plan import plan_of
@@ -153,7 +153,7 @@ class Loop:
         filled = frozenset(s for u in running for s, _ in u.makes)
         of = running, workers, held, room_now(town, workers)
         day = partial(a_day, town, of, settled_by)
-        at = Instant(town, settled_by(of), caps, wants, full, filled, workers, on_owed(workers), day, self.unread)
+        at = Instant(town, settled_by(of), caps, wants, fed_lacks(town), full, filled, workers, on_owed(workers), day, self.unread)
         self._passes(at)
         return at
 

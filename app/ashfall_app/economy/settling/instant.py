@@ -29,6 +29,8 @@ class Instant:
     table: Table
     caps: Mapping[StoreId, int]
     wants: Mapping[tuple[CardId, StoreId], int]
+    lacks: Mapping[tuple[CardId, StoreId], int]
+    """As `heads.fed_lacks` has it."""
     full: frozenset[StoreId]
     filled: frozenset[StoreId]
     """Those that something in town fills, at whatever pace."""
