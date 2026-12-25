@@ -18,7 +18,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `beats.jsonl` | one scene, in story order | `id`, `when`, `lands`, `light`, `who`, `where`, `picture`, `sets`, `serves`, `at_once`, `says`, `repeats`, `clears`, `bill_from`, `heard` |
 | `offers.jsonl` | one question to the player | `id`, `when`, `who`, `where`, `told`, `answers`, `left`, `change`, `again`, `pick`, `serves` |
 | `play.jsonl` | one card | `id`, `who`, `when`, `stages`, `inputs`, `work_hh`, `skill`, `pays`, `outcomes`, `lands`, `again`, `takes_over`, `heat`, `crosses`, `street`, `hours_out`, `source` |
-| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene` |
+| `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene`, `mark` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
 | `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
@@ -148,6 +148,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   A blank filled from a rate reads its amount whether or not its `when` holds, because a card shows a price before it's paid.
 - A line of `goal`, and one of `return` with `seq` 3, leads to one thing, worked out from its `when`: the question, if the `when` names exactly one with `open:`; else the card, if it has exactly one that isn't done yet (`!done:` or `!stage:`). It leads there only while that question or card is on screen, and otherwise nowhere.
   `leads` on the line is written only where that is wrong: `{"card"}`, `{"offer"}`, `{"place"}` or `{"tab"}`, or `null` for nowhere. A `screen` record may have one too. Without it a note leads to what it is `beside`. No other line leads anywhere.
+- `mark` on a journal line is the stain that its evening left on the page: `blood`, `soot`, `mud` or `water` (SC73). `blood` only where the line's own words speak of a wound or of blood.
 - The journal has one page a day, headed `day_page`, its lines in the order they were written. The `screen` notes aren't in it: they have a page of their own in the Book. It keeps the words and numbers it was written with, whatever changes later.
 
 | Slot | Speaks |
