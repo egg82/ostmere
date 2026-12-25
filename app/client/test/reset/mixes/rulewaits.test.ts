@@ -26,18 +26,17 @@ const taps = view.cards.filter((c) => c.queue_as !== null).map((c) => `tap ${c.c
 let row = make(p);
 assert.deepEqual(offered(row, "when"), ["need n01", "need n02", "season dry", ...stores], "the needs come first, by name");
 assert.deepEqual(row.querySelector(".rule-when")!.parentNode!.querySelectorAll(".mix-tile").slice(0, 2).map((t) => t.textContent), ["damp", "cold"]);
-assert.equal(picked(row, "when"), "need n01");
+pick(row, "when", "need n01");
 assert.deepEqual(levelled(row), [false, false, false], "a need has its own levels");
-assert.deepEqual(offered(row, "use"), [...mixes, "new", ...taps], "every job, whatever the need");
-assert.equal(picked(row, "use"), "tap c02", "the card that meets it stands picked");
+assert.deepEqual(offered(row, "use"), ["tap c02", "tap c03", ...mixes, "new", ...taps.filter((t) => t !== "tap c02" && t !== "tap c03")], "every job, whatever the need");
 pick(row, "use", mixes[1]!);
 assert.equal(picked(row, "use"), mixes[1], "and another choice stays");
 pick(row, "when", "need n02");
-assert.equal(picked(row, "use"), "tap c04");
+assert.equal(picked(row, "use"), mixes[1]);
 
 pick(row, "when", stores[0]!);
 assert.deepEqual(levelled(row), [true, true, true]);
-assert.deepEqual(offered(row, "use"), [...mixes, "new", ...taps]);
+assert.deepEqual(offered(row, "use").sort(), [...mixes, "new", ...taps].sort());
 pick(row, "use", "tap c01");
 pick(row, "when", "need n01");
 pick(row, "use", mixes[0]!);
@@ -45,22 +44,23 @@ assert.deepEqual(await add(p, row), all([{ kind: "mix", when: waits("n01"), mix:
 
 row = make(p);
 pick(row, "when", "need n02");
+pick(row, "use", "tap c04");
 const second = await add(p, row) as { rules: unknown[] }[];
 assert.deepEqual(second[0]!.rules[1], { kind: "tap", when: waits("n02"), card: "c04", name: null });
 
-// a need that goes while a rule on it is being made takes the choice back to the first
+// a need that goes while a rule on it is being made is to be picked again
 row = make(p);
 pick(row, "when", "need n02");
 p.held.view!.rule_needs = [NEEDS[0]!];
 pick(row, "use", mixes[1]!);
 await wait();
-assert.deepEqual([picked(row, "when"), levelled(row)], ["need n01", [false, false, false]]);
+assert.deepEqual([picked(row, "when"), levelled(row)], ["", [false, false, false]]);
 
-// no store has a limit: a need is enough, and its card stands picked as the rule opens
+// no store has a limit: a need is enough to make a rule
 const loose = await rulesPage((v) => needy()(withCaps(Object.fromEntries(v.stores.map((s) => [s.store, null])))(v)));
 assert.equal(loose.root.querySelector(".rule-make")!.hidden, false);
 row = make(loose);
-assert.deepEqual([offered(row, "when").slice(0, 2), picked(row, "use"), levelled(row)], [["need n01", "need n02"], "tap c02", [false, false, false]]);
+assert.deepEqual([offered(row, "when").slice(0, 2), picked(row, "use"), levelled(row)], [["need n01", "need n02"], "", [false, false, false]]);
 
 // only the player's day taps a card
 const theirs = await rulesPage((v) => {
@@ -81,3 +81,16 @@ const tap: Rule = { kind: "tap", when: { kind: "need", need: "n01", name: "damp"
 const listed = await rulesPage(needy(NEEDS, [OTHER, tap]));
 open(rows(listed)[1]!);
 assert.deepEqual(await sent(listed, () => { press(rows(listed)[1]!.querySelector(".queue-up")!); }), all([{ ...tap, when: waits("n01"), name: null }, OTHER]));
+
+// a rule in the list keeps the job it runs when what it waits on changes; only one that was there to meet another need gives way
+const stored: Rule = { kind: "tap", when: { kind: "store", store: stores[0]!.slice(6), over: false, comes_on: { kind: "units", units: 3_600_000 }, lets_go: { kind: "share", share: 10_000 }, name: null }, card: "c01", name: "Paint" };
+const keeps = await rulesPage(needy(NEEDS, [stored, OTHER]));
+open(rows(keeps)[0]!);
+pick(rows(keeps)[0]!, "when", "need n01");
+assert.equal(picked(rows(keeps)[0]!, "use"), "tap c01", "a store rule's job stays");
+pick(rows(keeps)[0]!, "when", "need n02");
+assert.equal(picked(rows(keeps)[0]!, "use"), "tap c01", "and one that met neither");
+pick(rows(keeps)[0]!, "use", "tap c02");
+pick(rows(keeps)[0]!, "when", "need n01");
+pick(rows(keeps)[0]!, "when", "need n02");
+assert.equal(picked(rows(keeps)[0]!, "use"), "tap c04", "one there to meet the other need gives way to this need's card");

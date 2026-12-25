@@ -26,7 +26,7 @@ export const WORDS = [
   "book_next_new", "book_days", "heading/asked", "day_all", "heading/journal_pages", "heading/waiting_part",
   "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
-  "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_on", "mix_by_rule", "rule_behind", "rule_now", "rule_now_of", "heading/rule_needs", "heading/rule_seasons", "heading/rule_mixes", "heading/rule_jobs", "delete_rule", "heading/rule_when", "heading/rule_until",
+  "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_on", "mix_by_rule", "rule_behind", "rule_now", "rule_now_of", "heading/rule_needs", "heading/rule_seasons", "heading/rule_mixes", "heading/rule_fit", "heading/rule_jobs", "delete_rule", "heading/rule_when", "heading/rule_until",
   "new_rule", "rules_full", "heading/rule_run", "rule_reaches", "rule_falls",
   "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "rule_up", "rule_down", "when_ready", "times_done",
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
