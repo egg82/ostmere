@@ -181,7 +181,7 @@
 {"id": "queue_remove", "kind": "button", "text": "Remove", "where": "the work page's list of what the player's hands do next", "serves": "SC22", "from": "new"}
 {"id": "when_ready", "kind": "button", "text": "When ready", "where": "a card that can't be started yet: puts it in the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.when_ready"}
 {"id": "queued", "kind": "state", "text": "in Next", "where": "a card that is in that list, in place of When ready", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.queued"}
-{"id": "queue_plan", "kind": "button", "text": "Plan", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.plan"}
+{"id": "queue_plan", "kind": "button", "text": "Next mix", "where": "work page, after a plus: adds a mix to the list under Next. Only once the player has two mixes", "serves": "SC22", "from": "new"}
 {"id": "stint_run", "kind": "state", "text": "Run until…", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.run"}
 {"id": "stint_which", "kind": "state", "text": "{mix} until…", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.which"}
 {"id": "stint_or_until", "kind": "state", "text": "or until", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.or_until"}

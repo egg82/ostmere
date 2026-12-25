@@ -26,8 +26,8 @@ READ_AS = {"states": "state", "kept": "state", "stages": "stage", "full": "stage
 
 
 def record(line: str) -> Record:
-    """One line of a sheet. A fraction written as "2/3" is the number it stands for."""
-    return json.loads(line, object_hook=lambda o: {k: _number(v) for k, v in o.items()})
+    """One line of a sheet. A fraction written as "2/3" is the number it stands for, but a blank's `example` is text."""
+    return json.loads(line, object_hook=lambda o: {k: v if k == "example" else _number(v) for k, v in o.items()})
 
 
 def _number(value: Any) -> Any:
