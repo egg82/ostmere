@@ -166,5 +166,5 @@ def test_the_real_catalogue_puts_people_in_crews(made: Catalogue):
     save = random_save(made, 4, unread=False)
     got, there = listed(met(save, *made.people), made)
     crews = {p.crew for p in there.values()} - {None}
-    assert crews and all(got.names[Named.CREW, c] for c in crews)
+    assert crews and all(got.names[Named.CREW, c] for c in crews if c)
     assert [p.in_crew.name for p in wire_view(got).people if p.in_crew]

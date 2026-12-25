@@ -1,5 +1,5 @@
 """The town's list of people (SC72, ruling 522): whoever is met and in town now, the player left out."""
-from ....design.ids import PLAYER, PersonId
+from ....design.ids import PLAYER, PersonId, StateId
 from ....economy.cardlife.hurts import in_bed
 from ....economy.cardlife.parties import busy_with
 from ....economy.hands.people import crews_by, getting_food, in_town
@@ -38,9 +38,9 @@ def _kept(d: Desk, who: PersonId) -> str | None:
     """Why no card can take them now, in the party board's words. A card that keeps them is never in their sentence: no hands are on it."""
     job = busy_with(d.at.town.economy, d.catalogue, who)
     if job is not None:
-        why, by = Why.BUSY, str(job)
+        why, by = Why.BUSY, job
     elif who in in_bed(d.at.town):
-        why, by = Why.HURT, Why.HURT.value
+        why, by = Why.HURT, StateId(Why.HURT.value)
     else:
         return None
     return kept_words(d, (Refusal(why, people=((who, by),)),)).get((Named.KEEPS, by))
