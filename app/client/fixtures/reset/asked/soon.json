@@ -353,7 +353,11 @@
       "stands": false
      }
     ],
-    "told": "She'll notice."
+    "told": "She'll notice.",
+    "row_line": "The paint shed key",
+    "in_full": [
+     "Who keeps the key to the paint shed?"
+    ]
    },
    {
     "question": "q4",
@@ -404,7 +408,11 @@
       "stands": false
      }
     ],
-    "told": "She'll notice."
+    "told": "She'll notice.",
+    "row_line": "The paint shed key",
+    "in_full": [
+     "Who keeps the key to the paint shed?"
+    ]
    }
   ],
   "cards": [
@@ -1456,7 +1464,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "faea4ccd4ea70fdb",
+   "revision": "b257db1385ce5a79",
    "new_page_ids": [
     "j3",
     "j4",
@@ -2678,6 +2686,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",

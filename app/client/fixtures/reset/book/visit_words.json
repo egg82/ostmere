@@ -1,6 +1,6 @@
 {
  "kind": "book",
- "revision": "faea4ccd4ea70fdb",
+ "revision": "b257db1385ce5a79",
  "chapters": [
   {
    "part": "happened",
@@ -258,6 +258,7 @@
      "decided": [
       {
        "question": "q8",
+       "row_line": "The small brush",
        "paragraphs": [
         "Orla wants the small brush gone."
        ],

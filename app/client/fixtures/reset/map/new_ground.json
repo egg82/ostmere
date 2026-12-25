@@ -2156,7 +2156,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "faea4ccd4ea70fdb",
+   "revision": "b257db1385ce5a79",
    "new_page_ids": [
     "j3",
     "j4",
@@ -3386,6 +3386,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",
