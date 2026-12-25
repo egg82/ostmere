@@ -27,7 +27,7 @@ assert.deepEqual(await read(made("beds", 1), store("beds", 2, null)), ["beds 2 �
 assert.deepEqual(await read({ gives: ["smoked"], makes: [] }, store("smoked", 2, 12)), ["→ smoked"], "how much isn't sure");
 // what lies by the job was taken from the store before
 assert.deepEqual(await read({ price: [taken("wood", 7, 25, 5)] }, store("wood", 20, 20)), ["wood 20 → 18"]);
-assert.deepEqual(await read({ price: [taken("wood", 5, 25, 5)] }, store("wood", 20, 20)), ["wood 25 / 5"], "the store stays as it is");
+assert.deepEqual(await read({ price: [taken("wood", 5, 25, 5)] }, store("wood", 20, 20)), ["wood 5 / 5"], "the store stays as it is");
 assert.deepEqual(await read({ price: [taken("wood", 5, 9)] }), ["wood 9 → 4"], "no row of its own for that store");
 assert.deepEqual(await read({ price: [{ ...taken("wood", 5, 9), have_units: null }] }, store("wood", null, null)), ["wood 5"], "nobody has counted");
 

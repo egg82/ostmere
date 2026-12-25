@@ -16,7 +16,7 @@ export function taken(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLEle
   if (p.have_units === null) return el("b", "need-have", itemsNeeded(p.need_units));
   const now = storeOf(view, p.store)?.now, there = now ? heldAt(now, ctx.now()) : p.have_units - p.laid_units;
   const was = itemsHeld(there), then = itemsHeld(Math.max(0, there - (p.need_units - p.laid_units)));
-  if (shortBy(p) > 0 || was === then) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(p.have_units), cap: itemsNeeded(p.need_units) }));
+  if (shortBy(p) > 0 || was === then) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(Math.min(p.have_units, p.need_units)), cap: itemsNeeded(p.need_units) }));
   return change(ctx, was, then);
 }
 
