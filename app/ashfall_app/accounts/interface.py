@@ -172,6 +172,11 @@ class Accounts(Protocol):
         account."""
         ...
 
+    def past_reminder_note(self, account_id: int) -> bool:
+        """The note that points at the reminders setting isn't for this account: it has been shown a mention of them, or has a
+        notification on."""
+        ...
+
     def keep_presentation(self, account_id: int, sent: Json, cap: int) -> PresentationKept | None:
         """Adds what the page sends to what is stored (presentation.py), under the account's row lock, lists held to
         `cap` entries; None for no such account."""
@@ -237,6 +242,9 @@ class NullAccounts:
 
     def about(self, account_id: int) -> About | None:
         return None
+
+    def past_reminder_note(self, account_id: int) -> bool:
+        return False
 
     def keep_presentation(self, account_id: int, sent: Json, cap: int) -> PresentationKept | None:
         return None

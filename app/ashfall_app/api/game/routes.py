@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from fastapi import APIRouter, Request
 
 from ... import services
-from ...accounts.interface import AccountsUnavailable, Limited
+from ...accounts.interface import Accounts, AccountsUnavailable, Limited
 from ...design.catalogue import Catalogue
 from ...game import api
 from ...game.actions import Refusal, Why
@@ -20,7 +20,7 @@ from ...design.ids import PersonId
 from ...saves.towns.phases import phase
 from ..errors import not_found, rate_limited, unavailable
 from ..player import session
-from . import answers, asked, work
+from . import answers, asked, mention, work
 from .convert import wire_book, wire_view
 from .convert_ahead import preview, party_shown
 from .convert_words import day_line
@@ -81,29 +81,29 @@ def add_town_routes(router: APIRouter) -> None:
                 made = s.accounts.create(session.address(request), session.label(request))
                 session.sign_in(request, made.token)
                 account = made.account_id
-            return _reply(s.towns.begin(account, sent.second_of_day), catalogue, account)
+            return _reply(s.towns.begin(account, sent.second_of_day), catalogue, account, s.accounts)
 
     @router.post("/town/open", response_model=answers.Reply, operation_id="open_town", responses=_ERRORS)
     def open_town(request: Request, sent: OpenRequest) -> answers.Reply:
         """The game as it is now. `catching_up`: ask the same again at once."""
-        account, towns = session.account(request), services.of(request).towns
+        account, s = session.account(request), services.of(request)
         with _answered():
-            return _reply(towns.open(account, sent.arriving), towns.catalogue(), account)
+            return _reply(s.towns.open(account, sent.arriving), s.towns.catalogue(), account, s.accounts)
 
     @router.post("/town/act", response_model=answers.Reply, operation_id="act_in_town", responses=_ACT)
     def act(request: Request, sent: ActRequest) -> answers.Reply:
         """Applies one action, whole or not at all. The last action sent again is answered as done and changes nothing."""
-        account, towns = session.account(request), services.of(request).towns
+        account, s = session.account(request), services.of(request)
         with _answered():
-            catalogue = towns.catalogue()
-            return _reply(towns.act(account, asked.action(sent.action, catalogue), sent.after), catalogue, account)
+            catalogue = s.towns.catalogue()
+            return _reply(s.towns.act(account, asked.action(sent.action, catalogue), sent.after), catalogue, account, s.accounts)
 
     @router.post("/town/book", response_model=answers.BookReply, operation_id="read_town_book", responses=_ERRORS)
     def book(request: Request) -> answers.BookReply:
         """The Book's words as of the view that the page holds: the save isn't moved to now, so its revision is that view's."""
-        account, towns = session.account(request), services.of(request).towns
+        account, s = session.account(request), services.of(request)
         with _answered():
-            return wire_book(_view(towns.stored(account), towns.catalogue(), account))
+            return wire_book(mention.for_account(_view(s.towns.stored(account), s.towns.catalogue(), account), s.accounts, account))
 
     @router.post("/town/day", response_model=answers.DayShown, operation_id="read_town_day", responses=_ERRORS)
     def day(request: Request, sent: DayRequest) -> answers.DayShown:
@@ -129,11 +129,11 @@ def add_town_routes(router: APIRouter) -> None:
         with _answered():
             catalogue, got = towns.catalogue(), towns.read(account, sent.after)
             if not isinstance(got, Now):
-                return _not_now(got, catalogue, account)
+                return _not_now(got, catalogue, account, services.of(request).accounts)
             with phase("party", account, people=len(sent.person_ids)):
                 found = api.party(got.save, catalogue, CardId(sent.card), tuple(PersonId(p) for p in sent.person_ids))
             if isinstance(found, Refusal):
-                return _not_now(Refused(found, got.save), catalogue, account)
+                return _not_now(Refused(found, got.save), catalogue, account, services.of(request).accounts)
             return party_shown(sent.card, found)
 
     @router.post("/town/preview", response_model=answers.PreviewReply, operation_id="preview_town", responses=_ERRORS)
@@ -144,7 +144,7 @@ def add_town_routes(router: APIRouter) -> None:
             catalogue = towns.catalogue()
             got = towns.attempt(account, tuple(asked.action(a, catalogue) for a in sent.trying), sent.after)
             if not isinstance(got, Tried):
-                return _not_now(got, catalogue, account)
+                return _not_now(got, catalogue, account, services.of(request).accounts)
             return preview(_view(got.save, catalogue, account), got.forecast, api.goals(got.save, catalogue),
                            api.skills(got.stood, got.save, catalogue))
 
@@ -154,20 +154,20 @@ def _view(save: Save, catalogue: Catalogue, account: int, refusal: Refusal | Non
         return api.view(save, catalogue, refusal)
 
 
-def _reply(got: Now | Behind | Refused, catalogue: Catalogue, account: int) -> answers.Reply:
+def _reply(got: Now | Behind | Refused, catalogue: Catalogue, account: int, accounts: Accounts) -> answers.Reply:
     if isinstance(got, Now):
-        return answers.Shown(kind="view", view=wire_view(_view(got.save, catalogue, account)))
-    return _not_now(got, catalogue, account)
+        return answers.Shown(kind="view", view=wire_view(mention.for_account(_view(got.save, catalogue, account), accounts, account)))
+    return _not_now(got, catalogue, account, accounts)
 
 
-def _not_now(got: Behind | Refused, catalogue: Catalogue, account: int) -> answers.CatchingUp | answers.Refused:
+def _not_now(got: Behind | Refused, catalogue: Catalogue, account: int, accounts: Accounts) -> answers.CatchingUp | answers.Refused:
     match got:
         case Behind(was, reached_at, until_at):
             v = wire_view(_view(was, catalogue, account))
             return answers.CatchingUp(kind="catching_up", town=v.town, picture=v.picture, reached_at=reached_at, until_at=until_at,
                                       own_words=v.own_words)
         case Refused(refusal, save):
-            return _refused(refusal, _view(save, catalogue, account, refusal))
+            return _refused(refusal, mention.for_account(_view(save, catalogue, account, refusal), accounts, account))
 
 
 def _refused(refusal: Refusal, v: View) -> answers.Refused:
