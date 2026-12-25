@@ -3,6 +3,7 @@ two lines and the houses as blocks, and red chalk over them."""
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 
 from charts import marks
 from charts.hand import FADED, INK, Colour, Hand, Path, Spot, beside, curve, ring, walk
@@ -238,13 +239,14 @@ def row_burned(h: Hand, path: Path) -> None:
         h.stroke([(x - 11, y + 5), (x + 11, y - 6)], 6, .95, colour=INK)
 
 
-def steam(h: Hand, street: str) -> None:
+def round_it(h: Hand, street: str) -> None:
     """A dotted line all round one street's red chalk, 25 px outside it."""
     way, wide = WARM[street]
     middle, half, clear = curve(way), wide / 2, 25
-    ends = []
+    ends: list[list[Spot]] = []
     for (x, y), (ax, ay) in ((middle[-1], middle[-5]), (middle[0], middle[4])):
-        out, end = math.atan2(y - ay, x - ax), []
+        out = math.atan2(y - ay, x - ax)
+        end: list[Spot] = []
         for corner, start in ((out - math.pi / 2, out - math.pi / 2), (out + math.pi / 2, out)):
             cx, cy = x + half * math.cos(corner), y + half * math.sin(corner)
             end += [(cx + clear * math.cos(a), cy + clear * math.sin(a)) for a in (start + math.pi / 2 * n / 8 for n in range(9))]
@@ -252,6 +254,12 @@ def steam(h: Hand, street: str) -> None:
     loop = [*beside(middle, -half - clear), *ends[0], *reversed(beside(middle, half + clear)), *ends[1]]
     for x, y in marks.along(walk([*loop, loop[0]]), 12):
         h.stroke([(x - 1, y), (x + 1, y)], 5.6, .95, colour=INK, wobble=0, taper=1)
+
+
+def steam(street: str) -> Callable[[Hand, Path], None]:
+    def drawn(h: Hand, path: Path) -> None:
+        round_it(h, street)
+    return drawn
 
 
 def north_line(h: Hand, path: Path) -> None:
@@ -271,6 +279,6 @@ ITEMS = {
     "spout": spout, "stamp_street": stamp_street, "stamp_warm": stamp_warm, "gate_road": gate_road, "near_street": near_street,
     "tallyhouse": tallyhouse, "stacks": stacks, "water_street": water_street, "water_warm": water_warm, "lens_street": lens_street,
     "lens_warm": lens_warm, "quay": quay, "quay_street": quay_street, "row_warm": row_warm, "row_burned": row_burned,
-    **{f"steam_{street}": lambda h, path, street=street: steam(h, street) for street in WARM},
+    **{f"steam_{street}": steam(street) for street in WARM},
     "north_line": north_line, "north_gate": north_gate,
 }
