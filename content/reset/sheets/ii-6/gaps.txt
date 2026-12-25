@@ -18,7 +18,7 @@
 17. Closed: the stretch ends at seen:B24. o_lit hangs over into II-7, whose first scene waits a day after B24.
 18. A player who answers late can meet three new questions on one visit, in about 1 play of 20. o_half or an older question is then still waiting. Proposed: keep.
 19. No hours were given for longer walks round the bulls (6), for sleep lost over the moths (3), for waking the hearth (48) or waking it again (a whole day of the player's). All are the sheet writer's, worked out by nobody.
-20. Done: larder_burned is declared in i-6's states, and i-6's r_ash_larder and r_ash_larder_keep and ii-5's r_larder_one, r_larder_half, r_half_film and r_worth_larder_* stop on it (`& !larder_burned`), as do ii-1's chatter.704.2 and ii-3's chatter.907. r_burned_film, r_covers_worth, r_larder_off and r_ash_store are what takes their place.
+20. Done: larder_burned is declared in i-6's states, and i-6's r_ash_larder and r_ash_larder_keep and ii-5's r_larder_one, r_larder_half, and r_half_film stop on it (r_worth_larder_* go on until larder_safe) (`& !larder_burned`), as do ii-1's chatter.704.2 and ii-3's chatter.907. r_burned_film, r_covers_reach, r_larder_off and r_ash_store are what takes their place.
 21. ward_post undoes ii-5's r_lone_5. r_dust_night must also read swarm_way!=drop in the next Drift. The steep hall, the filter and the second guards are untouched.
 22. Handed on to Act III: the cats dig at the dug store's air shaft a season later. Handed on to II-7: the other sheets of the map, carts stopping the night at the house, and a guard on that road.
 23. The antlers go up against the wood store, under a hide, when no hall stands (rut_went=killed & !hall_up).
