@@ -28,12 +28,15 @@
 /* the one note that is up, over the page and out of its flow, beside its thing (talk/notes.ts) */
 body > .note { position: fixed; z-index: 30; background: var(--bg); box-shadow: var(--drop); }
 body > .note[hidden] { display: none; }
-/* over the strip: its size, three rows of words, and never more */
-body > .note.over-strip { overflow: hidden; }
-.note.over-strip .note-words { max-height: 4.05em; overflow: hidden; }
-.note.cut { cursor: pointer; }
-/* one ring on the page: the noted thing takes it from the next tap's. An outline, as its own ::after may be in use; inside the
-   thing, as a row's runs to the screen's edge and the next row lies against it. */
-.noted { outline: 2px solid var(--ember-hot); outline-offset: -2px; }
-.rail .skill-row.noted { outline-offset: 2px; }   /* its words reach its edges */
+/* its pointer: a corner of a square turned over the side its thing is on */
+body > .note:not([data-side=""])::after { content: ""; position: absolute; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); }
+body > .note[data-side="under"]::after { left: calc(var(--point) - 5px); top: -5px; }
+body > .note[data-side="over"]::after { left: calc(var(--point) - 5px); bottom: -5px; }
+body > .note[data-side="right"]::after { top: calc(var(--point) - 5px); left: -8px; }
+body > .note[data-side="left"]::after { top: calc(var(--point) - 5px); right: -5px; }
+/* the noted thing: one light round the whole of it, breathing outside its edge and never a line, which means picked. */
+.noted { position: relative; z-index: 3; animation: noted 3.2s ease-in-out infinite alternate; }
+.tab.noted, .th-foot .noted { z-index: auto; }
+@keyframes noted { from { box-shadow: 0 0 10px 2px color-mix(in srgb, var(--ember-hot) 45%, transparent); } to { box-shadow: 0 0 18px 5px color-mix(in srgb, var(--ember-hot) 75%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .noted { animation: none; box-shadow: 0 0 14px 4px color-mix(in srgb, var(--ember-hot) 60%, transparent); } }
 body:has(.noted) .glow:not(.strip)::after { display: none; }

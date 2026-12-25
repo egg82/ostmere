@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { rulesOpen } from "../mixes/rules/ruleset";
 import { partOpen } from "../shell/parts";
 import type { View } from "../shell/screen";
-import { inSight, rectOf, seenScreen } from "./room";
+import { type Beyond, beyond, inSight, rectOf, seenScreen } from "./room";
 
 type Note = Wire["Note"];
 type Beside = NonNullable<Note["beside"]>["to"];
@@ -28,18 +28,39 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
   part: (id) => ({ mix: ".th", rules: '.tab[data-tab="rules"]', coming: ".coming-line", rule_mark: ".rule-row.open .rule-two" })[id] ?? `[data-part="${id}"]`,
 };
 
-/** The note's thing, where it is in sight. A note about nothing that is on a page stands on the home screen. */
-export function thingOf(view: View, n: Note): HTMLElement | null {
+/** The tab each kind of thing is on, for a note to stand by its mark while another is open. A kind left out is on every tab, or inside
+ *  something the player opens, and then its note waits. */
+const TAB: Readonly<Partial<Record<Beside, (id: string) => View["screens"][number]["screen"] | null>>> = {
+  card: () => "work",
+  skill: () => "town",
+  part: (id) => (id === "mix" ? "work" : null),
+};
+
+/** What a note stands by: its thing in sight, its thing past an edge of the screen, or the mark of the tab that has it. */
+export interface Found { readonly thing: HTMLElement; readonly at: "here" | Beyond | "tab" }
+
+/** A note about nothing that is on a page stands on the home screen. */
+export function thingOf(view: View, n: Note): Found | null {
   if (n.beside?.to === "part" && n.beside.id === "coming" && view.coming === null) return null;   // it speaks of a time
   const loose = !hasPage(view, n);
   const where = loose ? ".home-notes" : THING[n.beside!.to]!(n.beside!.id);
   const screen = seenScreen();
-  for (const node of document.querySelectorAll<HTMLElement>(where)) {
-    if (node.closest("[hidden], [inert]")) continue;
-    const r = rectOf(node);
-    if (r.width > 0 && (loose || r.height > 0) && inSight(node, screen)) return node;
+  let off: Found | null = null;
+  for (const thing of document.querySelectorAll<HTMLElement>(where)) {
+    if (thing.closest("[hidden], [inert]")) continue;
+    const r = rectOf(thing);
+    if (r.width === 0 || (!loose && r.height === 0)) continue;
+    if (inSight(thing, screen)) return { thing, at: "here" };
+    const at = loose ? null : beyond(thing, screen);
+    if (at) off ??= { thing, at };
   }
-  return null;
+  return off ?? (loose ? null : tabOf(n));
+}
+
+function tabOf({ beside }: Note): Found | null {
+  const tab = TAB[beside!.to]?.(beside!.id) ?? null;
+  const thing = tab && document.querySelector<HTMLElement>(`.tab[data-tab="${tab}"]`);
+  return thing && thing.getAttribute("aria-current") === null && !thing.closest("[hidden], [inert]") && rectOf(thing).width > 0 ? { thing, at: "tab" } : null;
 }
 
 function hasPage(view: View, { beside }: Note): boolean {
