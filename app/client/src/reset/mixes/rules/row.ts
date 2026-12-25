@@ -2,10 +2,10 @@
 import { el, tapFeedback } from "../../../ui/dom";
 import type { Group } from "./choose";
 import type { Cap } from "./level";
-import type { Rule, StoreRule } from "./ruleset";
+import type { Draft, StoreRule } from "./ruleset";
 
 export interface RuleShown {
-  rule: Rule;
+  rule: Draft;
   /** Its number, or nothing for otherwise. */
   number: string;
   /** What it waits on. */
@@ -34,7 +34,7 @@ export interface RuleShown {
 export interface Hooks {
   toggle(open: boolean): void;
   /** Another rule in this one's place. */
-  change(rule: Rule): Promise<void>;
+  change(rule: Draft): Promise<void>;
   pickWhen(value: string): void;
   pickUse(value: string): void;
   side(over: boolean): void;

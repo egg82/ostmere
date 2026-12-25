@@ -4,9 +4,9 @@ import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { found, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
-import { canMake, firstWait, waitGroups, waitId, waitsOn } from "./rulechoices";
+import { canMake, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
-import { setRules, type Rule } from "./ruleset";
+import { setRules, type Draft, type Rule } from "./ruleset";
 import { DRAFT, entries, shownOf } from "./shown";
 
 /** api/game/requests.py, MOST_ROWS. */
@@ -27,13 +27,11 @@ function ids(before: ReadonlyMap<string, number>[], rules: readonly Rule[], next
   });
 }
 
-/** A need or a store may go while a new rule waits on it: the rule takes the first that is left, or goes too. */
-function offeredStill(ctx: ScreenContext, list: List, view: View, day: Wire["Day"], rule: Rule): void {
+/** A need or a store may go while a new rule waits on it: what it waits on is to be picked again, and a job picked for it goes too. */
+function offeredStill(ctx: ScreenContext, list: List, view: View, rule: Draft): void {
   const offered = waitGroups(ctx, view).flatMap((g) => g.choices);
-  if (offered.some((c) => c.id === waitId(rule.when))) return;
-  const first = firstWait(waitGroups(ctx, view));
-  list.draft = first ? waitsOn(view, day, rule, first.id, true) : null;
-  if (!list.draft) list.open = null;
+  if (!rule.when || offered.some((c) => c.id === waitId(rule.when))) return;
+  list.draft = rule.kind === "tap" ? { kind: null, when: null } : { ...rule, when: null };
 }
 
 type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: { rule?: number; store?: string }): void };
@@ -54,12 +52,11 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   make.append(start, full);
   node.append(ol, make, doing.said);
 
-  /** A new rule that waits on `value`, or on the first thing there is, with what it runs still to be picked. */
+  /** A new rule with nothing picked, or one already waiting on the `value` it was started from. */
   function begin(value?: string): RuleRow | undefined {
     const { view, day } = list.now!;
-    const waits = value ?? firstWait(waitGroups(ctx, view))?.id;
-    if (!waits) return undefined;
-    list.draft = waitsOn(view, day, { kind: "mix", when: { kind: "otherwise" }, mix: view.mixes[0]?.mix ?? "" }, waits, true);
+    const none: Draft = { kind: null, when: null };
+    list.draft = value === undefined ? none : waitsOn(view, day, none, value, true);
     list.open = DRAFT;
     list.redraw();
     return rowOf(list, DRAFT);
@@ -91,7 +88,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     const seen = list.now = { view, day };
     list.known = ids(list.known, day.rules, () => ++made);
     if (list.open !== null && list.open >= 0 && !found(list, list.open)) list.open = null;
-    if (list.draft) offeredStill(ctx, list, view, day, list.draft);
+    if (list.draft) offeredStill(ctx, list, view, list.draft);
     const holds = ol.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     const before = list.rows;
     const all = entries(seen, list.draft, (n) => idAt(list, n));

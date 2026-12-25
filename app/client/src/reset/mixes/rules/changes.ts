@@ -3,8 +3,8 @@ import type { Doing } from "../../work/doing";
 import { capOf, firstMarks } from "./level";
 import type { Hooks } from "./row";
 import type { RuleRow } from "./rulerow";
-import { picked, useId, waitsOn } from "./rulechoices";
-import { moved, onStore, setRules, type Rule } from "./ruleset";
+import { picked, waitsOn } from "./rulechoices";
+import { isRule, moved, onStore, setRules, type Draft, type Rule } from "./ruleset";
 import { DRAFT, FALLBACK, type Shown } from "./shown";
 
 export type ToDay = (owner: string, mix: string, made?: (mix: string) => void) => void;
@@ -20,7 +20,7 @@ export interface List {
   known: ReadonlyMap<string, number>[];
   /** The id of the rule that is open, one at a time. */
   open: number | null;
-  draft: Rule | null;
+  draft: Draft | null;
   redraw(): void;
 }
 
@@ -29,15 +29,17 @@ export const rowOf = (list: List, id: number): RuleRow | undefined => list.rows.
 const send = (list: List, rules: Rule[]): Promise<void> => list.doing.ask(setRules(list.now!.day.owner, rules)).then(() => undefined);
 
 /** The rule of this id as the list has it now, and its place. */
-export function found(list: List, id: number): { rule: Rule; n: number } | null {
+export function found(list: List, id: number): { rule: Draft; n: number } | null {
   if (id === DRAFT) return list.draft && { rule: list.draft, n: DRAFT };
   const n = list.known.findIndex((_, i) => idAt(list, i) === id);
   const rule = list.now!.day.rules[n];
   return rule ? { rule, n } : null;
 }
 
-function change(list: List, id: number, to: Rule): Promise<void> {
+function change(list: List, id: number, to: Draft): Promise<void> {
   if (id === DRAFT) { list.draft = to; list.redraw(); return Promise.resolve(); }
+  // only the new rule lacks either
+  if (!isRule(to)) return Promise.resolve();
   if (id === FALLBACK) {
     if (to.kind !== "mix") return Promise.resolve();
     return list.doing.ask({ kind: "run_mix", owner: list.now!.day.owner, mix: to.mix }).then(() => undefined);
@@ -50,14 +52,14 @@ function newMix(list: List, id: number): void {
   const owner = list.now!.day.owner;
   list.toDay(owner, "", (mix) => {
     const at = list.now?.day.owner === owner ? found(list, id) : null;
-    const when = id === FALLBACK ? { kind: "otherwise" as const } : at?.rule.when;
-    if (when) void change(list, id, { kind: "mix", when, mix });
+    const rule = id === FALLBACK ? { when: { kind: "otherwise" as const } } : at?.rule;
+    if (rule) void change(list, id, { kind: "mix", when: rule.when, mix });
   });
 }
 
 function add(list: List): void {
   const { draft } = list;
-  if (!draft || useId(draft) === "") return;
+  if (!draft || !isRule(draft)) return;
   const rules = list.now!.day.rules, at = rules.findIndex((r) => r.when.kind === "otherwise");
   const next = at < 0 ? [...rules, draft] : [...rules.slice(0, at), draft, ...rules.slice(at)];
   list.draft = list.open = null;
@@ -67,7 +69,7 @@ function add(list: List): void {
 
 /** What one row can ask for. */
 export function rowHooks(list: List, id: number): Hooks {
-  const rule = (): Rule => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, mix: list.now!.day.active! } : found(list, id)!.rule);
+  const rule = (): Draft => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, mix: list.now!.day.active! } : found(list, id)!.rule);
   return {
     busy: () => list.doing.busy,
     change: (to) => change(list, id, to),

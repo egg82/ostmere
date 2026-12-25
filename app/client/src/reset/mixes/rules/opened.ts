@@ -37,7 +37,7 @@ function footBar(ctx: ScreenContext, hooks: Hooks): { node: HTMLElement; add: HT
     if (shown.draft) {
       setText(add, ctx.word("add"));
       setText(back, ctx.word("back"));
-      add.setAttribute("aria-disabled", String(shown.use.value === ""));
+      add.setAttribute("aria-disabled", String(shown.when.value === "" || shown.use.value === ""));
     }
     setText(out, ctx.word("delete_rule"));
     up.setAttribute("aria-label", ctx.word("rule_up"));
@@ -73,12 +73,12 @@ export function openedRule(ctx: ScreenContext, hooks: Hooks, stepped: Stepped): 
 
   function draw(shown: RuleShown, on: StoreRule | null): void {
     setText(place, shown.number);
-    const plain = shown.rule.when.kind === "otherwise";
+    const plain = shown.rule.when?.kind === "otherwise";
     when.node.hidden = plain;
     fixedWaits.hidden = !plain;
     setText(fixedWaits, shown.waits);
     const word = ctx.word("close");
-    when.draw({ title: ctx.word("heading/rule_when"), close: word, ...shown.when, says: shown.waits });
+    when.draw({ title: ctx.word("heading/rule_when"), close: word, ...shown.when, says: shown.waits || "\u2014" });
     use.draw({ title: ctx.word("heading/rule_run"), close: word, ...shown.use, says: shown.runs || "\u2014" });
     close.setAttribute("aria-label", word);
     close.hidden = shown.draft;

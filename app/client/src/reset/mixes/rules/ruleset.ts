@@ -6,7 +6,10 @@ export type Rule = Wire["Day"]["rules"][number];
 /** A rule on a store. Each of its two marks is an amount or a share. */
 export type StoreRule = Extract<Rule["when"], { kind: "store" }>;
 export type Mark = StoreRule["comes_on"];
-export const onStore = (when: Rule["when"]): when is StoreRule => when.kind === "store";
+/** A rule as it is being made: what it waits on and what it runs are each null until the player picks it. A rule is one, with both. */
+export type Draft = ({ kind: "mix"; mix: string } | { kind: "tap"; card: string; name: string | null } | { kind: null }) & { when: Rule["when"] | null };
+export const isRule = (draft: Draft): draft is Rule => draft.kind !== null && draft.when !== null;
+export const onStore = (when: Rule["when"] | null): when is StoreRule => when?.kind === "store";
 
 /** Every way to the rules is shut until their tab opens. */
 export const rulesOpen = (view: Wire["View"]): boolean => view.screens.some((s) => s.screen === "rules");
