@@ -17,12 +17,12 @@ export function sharesOf(when: StoreRule, cap: Cap): Pair | null {
     if (mark.kind === "share") return mark.share;
     return cap === null ? null : Math.min(WHOLE, (mark.units / cap) * WHOLE);
   };
-  const share = part(when.at), until = part(when.until);
+  const share = part(when.comes_on), until = part(when.lets_go);
   return share === null || until === null ? null : { share, until_share: until };
 }
 
 /** The two marks of a pair, as they are sent. */
-export const marksOf = (pair: Pair): Pick<StoreRule, "at" | "until"> => ({ at: { kind: "share", share: pair.share }, until: { kind: "share", share: pair.until_share } });
+export const marksOf = (pair: Pair): Pick<StoreRule, "comes_on" | "lets_go"> => ({ comes_on: { kind: "share", share: pair.share }, lets_go: { kind: "share", share: pair.until_share } });
 
 /** What a share comes to in items, or nothing where the limit isn't known. */
 export const amountText = (share: number, cap: Cap): string => (cap === null ? "" : `(${itemsSet(Math.round((share * cap) / WHOLE))})`);

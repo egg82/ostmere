@@ -1987,11 +1987,11 @@
        "kind": "store",
        "store": "s01",
        "over": false,
-       "at": {
+       "comes_on": {
         "kind": "units",
         "units": 2000
        },
-       "until": {
+       "lets_go": {
         "kind": "units",
         "units": 4000
        },
@@ -2021,11 +2021,11 @@
        "kind": "store",
        "store": "s01",
        "over": false,
-       "at": {
+       "comes_on": {
         "kind": "share",
         "share": 2500
        },
-       "until": {
+       "lets_go": {
         "kind": "share",
         "share": 7500
        },

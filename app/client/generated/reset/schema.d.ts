@@ -1284,7 +1284,8 @@ export interface components {
         };
         /**
          * OnStore
-         * @description Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`.
+         * @description Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`.
+         *     Where the two are nearer than one thing, or on the wrong side, it lets go a whole thing past `comes_on`.
          */
         OnStore: {
             /**
@@ -1295,8 +1296,8 @@ export interface components {
             store: components["schemas"]["Id"];
             /** Over */
             over: boolean;
-            at: components["schemas"]["Mark"];
-            until: components["schemas"]["Mark"];
+            comes_on: components["schemas"]["Mark"];
+            lets_go: components["schemas"]["Mark"];
             /**
              * @description The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
              * @default null

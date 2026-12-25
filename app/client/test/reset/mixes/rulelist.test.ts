@@ -6,8 +6,8 @@ import { changed, page, wait } from "../page";
 
 const p = await page(["largest_mix"], (server) => {
   const open = server.open.bind(server);
-  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [3], rules: d.rules.map((r) => (r.when.kind === "store" && r.when.at.kind === "units"
-    ? { ...r, when: { ...r.when, at: { kind: "units", units: 2 * 3_600_000 }, until: { kind: "units", units: 4 * 3_600_000 } } } : r)) })) }));
+  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [3], rules: d.rules.map((r) => (r.when.kind === "store" && r.when.comes_on.kind === "units"
+    ? { ...r, when: { ...r.when, comes_on: { kind: "units", units: 2 * 3_600_000 }, lets_go: { kind: "units", units: 4 * 3_600_000 } } } : r)) })) }));
 });
 p.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
 await wait();
@@ -22,8 +22,8 @@ assert.deepEqual(rows[3], ["Under 25% red paint, until 75%: Repaint the north sh
 // an old rule's amount may be more than there is room for: it reads as full
 const past = await page(["largest_mix"], (server) => {
   const open = server.open.bind(server);
-  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules: d.rules.map((r) => (r.when.kind === "store" && r.when.at.kind === "units"
-    ? { ...r, when: { ...r.when, until: { kind: "units", units: 1_000_000 * 3_600_000 } } } : r)) })) }));
+  server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules: d.rules.map((r) => (r.when.kind === "store" && r.when.comes_on.kind === "units"
+    ? { ...r, when: { ...r.when, lets_go: { kind: "units", units: 1_000_000 * 3_600_000 } } } : r)) })) }));
 });
 past.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
 await wait();
@@ -33,8 +33,8 @@ assert.deepEqual([Reflect.get(over.querySelector(".rule-until")!, "value"), over
 // with no limit to read them against, an old rule's amounts are read as they are, and there is nothing to set
 const loose = await page(["largest_mix"], (server) => {
   const open = server.open.bind(server);
-  server.open = async () => changed(await open(), (v) => ({ ...v, stores: v.stores.map((s) => ({ ...s, cap: null })), days: v.days.map((d, i) => (i ? d : { ...d, rules: d.rules.map((r) => (r.when.kind === "store" && r.when.at.kind === "units"
-    ? { ...r, when: { ...r.when, at: { kind: "units", units: 2 * 3_600_000 }, until: { kind: "units", units: 4 * 3_600_000 } } } : r)) })) }));
+  server.open = async () => changed(await open(), (v) => ({ ...v, stores: v.stores.map((s) => ({ ...s, cap: null })), days: v.days.map((d, i) => (i ? d : { ...d, rules: d.rules.map((r) => (r.when.kind === "store" && r.when.comes_on.kind === "units"
+    ? { ...r, when: { ...r.when, comes_on: { kind: "units", units: 2 * 3_600_000 }, lets_go: { kind: "units", units: 4 * 3_600_000 } } } : r)) })) }));
 });
 loose.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
 await wait();

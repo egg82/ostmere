@@ -33,7 +33,7 @@ const added = async (p: Page): Promise<unknown[]> => {
 };
 const all = (rules: unknown[]): unknown => [{ kind: "set_rules", owner: "player", rules }];
 const stored = (over: boolean, level: number, until: number, store: string): object =>
-  ({ kind: "store", store, name: null, over, at: { kind: "share", share: level * 100 }, until: { kind: "share", share: until * 100 } });
+  ({ kind: "store", store, name: null, over, comes_on: { kind: "share", share: level * 100 }, lets_go: { kind: "share", share: until * 100 } });
 
 const p = await opened([WET, OTHER]);
 const view = p.held.view!;

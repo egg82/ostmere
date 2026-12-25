@@ -3696,7 +3696,7 @@
       },
       "OnStore": {
         "additionalProperties": false,
-        "description": "Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`.",
+        "description": "Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`.\nWhere the two are nearer than one thing, or on the wrong side, it lets go a whole thing past `comes_on`.",
         "properties": {
           "kind": {
             "const": "store",
@@ -3710,10 +3710,10 @@
             "title": "Over",
             "type": "boolean"
           },
-          "at": {
+          "comes_on": {
             "$ref": "#/components/schemas/Mark"
           },
-          "until": {
+          "lets_go": {
             "$ref": "#/components/schemas/Mark"
           },
           "name": {
@@ -3733,8 +3733,8 @@
           "kind",
           "store",
           "over",
-          "at",
-          "until"
+          "comes_on",
+          "lets_go"
         ],
         "title": "OnStore",
         "type": "object"

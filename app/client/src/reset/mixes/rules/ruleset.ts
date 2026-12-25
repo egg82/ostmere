@@ -5,7 +5,7 @@ import type { Action } from "../../shell/actions";
 export type Rule = Wire["Day"]["rules"][number];
 /** A rule on a store. Each of its two marks is an amount or a share. */
 export type StoreRule = Extract<Rule["when"], { kind: "store" }>;
-export type Mark = StoreRule["at"];
+export type Mark = StoreRule["comes_on"];
 export const onStore = (when: Rule["when"]): when is StoreRule => when.kind === "store";
 
 /** Every way to the rules is shut until their tab opens. */

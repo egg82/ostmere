@@ -20,7 +20,7 @@ function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SL
 /** A rule's marks as they are, where there is no limit to read an amount against. */
 const inItems = (shape: string, when: StoreRule): string => {
   const set = (mark: Mark): string => (mark.kind === "units" ? itemsSet(mark.units) : `${percent(mark.share)}%`);
-  return shape.replace(/\u0001%?/, () => set(when.at)).replace(/\u0002%?/, () => set(when.until));
+  return shape.replace(/\u0001%?/, () => set(when.comes_on)).replace(/\u0002%?/, () => set(when.lets_go));
 };
 
 /** The sentence as it is heard. */
