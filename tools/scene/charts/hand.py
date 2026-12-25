@@ -22,6 +22,8 @@ OVER = 2
 CHARCOAL: Colour = (45, 38, 33)
 INK: Colour = (38, 30, 34)
 """Runs into the hide, so little of the tooth shows in it."""
+FADED: Colour = (72, 54, 46)
+"""Ink that has been on its sheet for years."""
 
 
 class Drift:
@@ -174,7 +176,7 @@ class Hand:
             out.alpha_composite(_tinted(colour, kit.resize(light, size, Image.Resampling.BOX)))
         for colour, ink in self.inks.items():
             smudge = kit.point(ink.filter(ImageFilter.GaussianBlur(3.5 * OVER)), lambda v: v * 30 // 100)
-            bare = 26 if colour == INK else 72   # of 100: how much of the tooth it leaves
+            bare = 26 if colour in (INK, FADED) else 72   # of 100: how much of the tooth it leaves
             bite = ImageChops.subtract(ink.filter(ImageFilter.GaussianBlur(.55 * OVER)), _less(self.grain, bare))
             took = ImageChops.lighter(kit.point(bite, lambda v: min(232, v * 24 // 10)), smudge)
             out.alpha_composite(_tinted(colour, kit.resize(took, size, Image.Resampling.BOX)))

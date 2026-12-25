@@ -20,15 +20,17 @@ from PIL import Image
 HERE = File(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
-from charts import ashwood_road, waystation_map, whole_land   # tools/scene, on the path from the line above
+from charts import ashwood_road, city, waystation_map, whole_land   # tools/scene, on the path from the line above
 from charts.hand import Hand, Path, tooth
 from charts.hide import hide, pale
+from charts.paper import paper
 
 SIZE = (960, 832)
 SHEETS: Mapping[str, Mapping[str, Callable[[Hand, Path], None]]] = {
-    "ashwood_road": ashwood_road.ITEMS, "waystation_map": waystation_map.ITEMS, "whole_land": whole_land.ITEMS}
+    "ashwood_road": ashwood_road.ITEMS, "waystation_map": waystation_map.ITEMS, "whole_land": whole_land.ITEMS,
+    "city": city.ITEMS}
 BARE: Mapping[str, Callable[[tuple[int, int], str], Image.Image]] = {
-    "ashwood_road": hide, "waystation_map": waystation_map.five, "whole_land": pale}
+    "ashwood_road": hide, "waystation_map": waystation_map.five, "whole_land": pale, "city": paper}
 """What each is drawn on."""
 FILES = HERE.parent / "pieces/files.jsonl"
 type Row = dict[str, Any]
