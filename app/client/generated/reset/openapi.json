@@ -827,6 +827,27 @@
         "title": "AmountMark",
         "type": "object"
       },
+      "AndWhen": {
+        "discriminator": {
+          "mapping": {
+            "need": "#/components/schemas/NeedIs",
+            "season": "#/components/schemas/SeasonIs",
+            "store": "#/components/schemas/OnStore"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OnStore"
+          },
+          {
+            "$ref": "#/components/schemas/SeasonIs"
+          },
+          {
+            "$ref": "#/components/schemas/NeedIs"
+          }
+        ]
+      },
       "Answer": {
         "additionalProperties": false,
         "description": "One that can't be picked and has no reason to show isn't sent at all.",
@@ -2328,6 +2349,14 @@
             "title": "Holding",
             "type": "array"
           },
+          "and_waits": {
+            "description": "The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "And Waits",
+            "type": "array"
+          },
           "full": {
             "items": {
               "$ref": "#/components/schemas/Waste"
@@ -2358,6 +2387,7 @@
           "passed",
           "rule_on",
           "holding",
+          "and_waits",
           "full",
           "doing"
         ],
@@ -3942,6 +3972,18 @@
           },
           "when": {
             "$ref": "#/components/schemas/When"
+          },
+          "and_when": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AndWhen"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The rule holds while this does too, by its own two marks. Not the store, need or season of `when` again, and none beside otherwise."
           },
           "mix": {
             "$ref": "#/components/schemas/Id"
@@ -7066,7 +7108,19 @@
           },
           "when": {
             "$ref": "#/components/schemas/When",
-            "description": "A store's two marks, or a need that the card meets. No other kind is taken."
+            "description": "A store's two marks, a need, or beside one of those a season. No other kind is taken."
+          },
+          "and_when": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AndWhen"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "As a MixRule's. Of two things one is a store or a need."
           },
           "card": {
             "$ref": "#/components/schemas/Id"

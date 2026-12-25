@@ -20,7 +20,7 @@ from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.line_runs import bar_now, full_at
 from ...economy.hands.mixes import runs, shares_of
-from ...economy.hands.people import could_work
+from ...economy.hands.people import anothers, could_work
 from ...economy.hands.times import round_now, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
@@ -48,11 +48,12 @@ HOUR = 3600
 
 def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
-    mine = could_work(d.at.town, PLAYER)
+    mine, theirs = could_work(d.at.town, PLAYER), anothers(d.at.town)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
     glows, a_day = glowing(d.at.town, d.cards), _work_a_day(d)
     return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), may_queue=may_queue(d.at.town, card, card.id in idle),
-                         opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id))
+                         opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id),
+                         queue_as=None if card.id in theirs else queues_as(card, d.facts))
                  for card in d.cards)
 
 
@@ -106,7 +107,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         one_place=one_place(town, card), every_job=by_every_job(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card),
-        mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
+        mixable=mixable(state, card) and not card.on_tasks,
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
         gives=tuple(store for store in d.stores if gives(card, store, d.facts.holds)),
         makes=tuple((store, n) for store, n in one_round.makes(town, card).items() if store in d.stores),

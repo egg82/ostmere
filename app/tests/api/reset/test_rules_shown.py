@@ -1,6 +1,8 @@
 """A day's rules on the wire: each kind by its own `kind`, and which of them were passed over."""
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.api.game.asked import action
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.api.game.convert_days import day as wire_day
@@ -9,7 +11,7 @@ from ashfall_app.api.game.requests import SetRules
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Otherwise, SeasonIs, ShareMark, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
-from ashfall_app.game.actions import SaveMix
+from ashfall_app.game.actions import SaveMix, SetRules as Asked
 from ashfall_app.game.api import advance
 from ashfall_app.game.save import decode, encode
 from ashfall_app.game.work import Named
@@ -41,7 +43,29 @@ def test_a_share_is_the_same_all_the_way_round() -> None:
     view = made_view()
     names = Names(replace(view, names={**view.names, **{(kind, "ore"): "the ore" for kind, _ in view.names}}))
     shown = wire_day(names, replace(view.days[0], rules=(rule,), passed=(), full=())).model_dump(mode="json")["rules"]
-    assert shown == [{"kind": "mix", "when": {**when, "name": "the ore"}, "mix": "kept"}]
+    assert shown == [{"kind": "mix", "when": {**when, "name": "the ore"}, "and_when": None, "mix": "kept"}]
+
+
+def test_two_things_are_the_same_all_the_way_round() -> None:
+    first = {"kind": "store", "store": "ore", "over": True, "comes_on": {"kind": "share", "share": 5000}, "lets_go": {"kind": "units", "units": 5}}
+    second = {**first, "store": "food", "over": False, "comes_on": {"kind": "units", "units": 1}}
+    season = {"kind": "season", "season_id": "wet"}
+    for when, rule in ((first, {"kind": "mix", "mix": "kept", "when": first, "and_when": second}), (season, {"kind": "tap", "card": "c", "when": season, "and_when": second})):
+        asked = action(SetRules.model_validate({"kind": "set_rules", "owner": PLAYER, "rules": [rule]}), MADE)
+        assert isinstance(asked, Asked)
+        [got] = asked.rules
+        names = Names(replace(view := made_view(), names={**view.names, **{(kind, name): f"the {name}" for kind in Named for name in ("ore", "food", "wet", "c")}}))
+        [shown] = wire_day(names, replace(view.days[0], rules=(got,), and_waits=(0,))).model_dump(mode="json")["rules"]
+        assert shown["and_when"] == {**second, "name": "the food"} and shown["when"] == {**when, "name": f"the {'ore' if when is first else 'wet'}"}
+
+
+@pytest.mark.parametrize("rule", [
+    {"kind": "tap", "card": "c", "when": {"kind": "season", "season_id": "wet"}}, {"kind": "tap", "card": "c", "when": {"kind": "season", "season_id": "wet"}, "and_when": {"kind": "season", "season_id": "dry"}},
+    {"kind": "mix", "mix": "m", "when": {"kind": "need", "need": "tired"}, "and_when": {"kind": "need", "need": "cold", "name": "x"}}, {"kind": "mix", "mix": "m", "when": {"kind": "need", "need": "tired"}, "and_when": {"kind": "otherwise"}}],
+    ids=["a tap on a season", "a tap on two", "a name on the second", "otherwise second"])
+def test_what_no_page_sends_is_not_read(rule: dict[str, object]) -> None:
+    with pytest.raises(ValueError):
+        SetRules.model_validate({"kind": "set_rules", "owner": PLAYER, "rules": [rule]})
 
 
 def test_an_old_saves_amounts_are_the_same_after_an_hour_away() -> None:

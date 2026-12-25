@@ -82,7 +82,7 @@ assert.deepEqual(ids(p, ".store-list").slice(0, 2), ["s00", "s05"]);
 move = (stores) => { set(stores[0]!, 100, { fills_at: stores[0]!.now!.since + HOUR }); };
 await again(p, () => row(p, "s00").querySelector(".store-lasts")!.textContent !== "empty");
 assert.equal(ids(p, ".store-list")[0], "s00", "not by what only the clock or the town does");
-move = (stores, view) => { set(stores[0]!, 100, { fills_at: stores[0]!.now!.since + HOUR }); view.days[0]!.rules = [{ kind: "mix", when: { kind: "otherwise" }, mix: "m1" }]; };
+move = (stores, view) => { set(stores[0]!, 100, { fills_at: stores[0]!.now!.since + HOUR }); view.days[0]!.rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }]; };
 await again(p, () => ids(p, ".store-list")[0] === "s05");
 assert.deepEqual(ids(p, ".store-list"), ["s05", "s04", "s03", "s02", "s00", "s01", "s06"]);
 

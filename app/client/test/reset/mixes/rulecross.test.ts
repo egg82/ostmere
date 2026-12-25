@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { type Page } from "../page";
 import { all, atRest, nudge, onStore, open, press, reads, rows, rulesPage, sent, share, type, units, withCaps, withRules, mark, type Rule } from "./rules";
 
-const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
-const rule = (over: boolean, at: object, until: object): Rule => ({ kind: "mix", when: onStore("s00", over, at, until, "buttons"), mix: "m2" });
+const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
+const rule = (over: boolean, at: object, until: object): Rule => ({ kind: "mix", and_when: null, when: onStore("s00", over, at, until, "buttons"), mix: "m2" });
 const opened = (rules: Rule[], cap: number | null = 10): Promise<Page> => rulesPage((v) => withCaps({ s00: cap })(withRules(rules)(v)));
 const off = (row: Parameters<typeof mark>[0], which: "at" | "until", way: "less" | "more"): string => mark(row, which).querySelector(`.level-${way}`)!.getAttribute("aria-disabled")!;
 

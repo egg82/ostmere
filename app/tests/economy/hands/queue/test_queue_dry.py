@@ -8,8 +8,8 @@ from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Queued, QueuedMix, Rule, StoreAt
 from ashfall_app.engine.core.ids import MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
-from tests.economy.hands.test_hands_queue import run
-from tests.economy.hands.test_queue_stuck import DRY, FED
+from tests.economy.hands.queue.test_hands_queue import run
+from tests.economy.hands.queue.test_queue_stuck import DRY, FED
 from tests.economy.small import HOUR, OPEN, Played, there, through
 from tests.economy.towns import units
 

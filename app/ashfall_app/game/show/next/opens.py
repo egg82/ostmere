@@ -7,7 +7,10 @@ from ....design.ids import PLAYER
 from ....economy.cards import Wait, asks, is_open, state_of, waits
 from ....economy.hands.by_share import lent
 from ....economy.hands.cut_in import busy_with, line_held
+from ....economy.hands.days import waits_of
 from ....economy.hands.line_runs import full_at, needs_of, price_of, rest_of
+from ....economy.hands.mixes import rule_holds
+from ....economy.hands.people import anothers
 from ....economy.limits.floors import floor, spare
 from ....economy.limits.rule_lines import lines
 from ....economy.settling.spans import reaches
@@ -22,9 +25,9 @@ from ..picked import lacks
 
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     """It can't be tapped now, and waits for nothing but stores or the hands. A full store is a store too. A card left under way waits for
-    the hands, unless a tap would give it them now."""
+    the hands, unless a tap would give it them now. Never another crew's job."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
-    if kind is None:
+    if kind is None or card.id in anothers(town):
         return False
     if kind is Queueing.RUN:
         return lacking is not None and needs_of(town, rest_of(town.economy, card.id)) is not None
@@ -73,7 +76,7 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
     if cap is not None and need > cap:
         return None
     day = town.economy.days.get(PLAYER, Day(None))
-    on = [(rule, rule.when) for i, rule in enumerate(day.rules) if i in day.on]
+    on = [(rule, when) for i, rule in enumerate(day.rules) if rule_holds(town, day, i) for when in waits_of(rule)]
     if any(isinstance(w, OnStore) and w.store == store and not w.over and lines(town, rule, w)[1] < need for rule, w in on):
         return None
     return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))

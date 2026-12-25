@@ -1,28 +1,37 @@
 // A rule's row at rest (SC75): what it waits on and what it runs, with nothing to set.
 import { el, setText } from "../../../ui/dom";
-import { arrow, button, type Hooks, type RuleShown } from "./row";
+import type { ScreenContext } from "../../shell/screen";
+import { arrow, button, type Hooks, type RuleShown, type Thing } from "./row";
 
-export interface Rest { node: HTMLElement; tap: HTMLButtonElement; draw(shown: RuleShown, marks: string): void }
+export interface Rest { node: HTMLElement; tap: HTMLButtonElement; draw(shown: RuleShown): void }
 
-export function restLine(hooks: Hooks, now: () => RuleShown): Rest {
+export function restLine(ctx: ScreenContext, hooks: Hooks, now: () => RuleShown): Rest {
   const node = el("div", "rule-line");
   const number = el("span", "rule-n"), tap = button("rule-tap", () => { hooks.toggle(true); });
   const waits = el("span", "rule-waits"), small = el("small");
+  const also = el("span", "rule-waits rule-also"), alsoMarks = el("small");
   const run = el("span", "rule-run"), mix = button("rule-mix", () => {
     const { rule } = now();
     if (rule.kind === "mix") hooks.openMix(rule.mix);
   });
   const card = el("span"), why = el("small", "rule-why");
   tap.setAttribute("aria-expanded", "false");
-  tap.append(waits, small);
+  tap.append(waits, small, also, alsoMarks);
   run.append(mix, card, why);
   node.append(number, tap, arrow(), run, el("span", "rule-chev"));
 
-  function draw(shown: RuleShown, marks: string): void {
+  const marks = (into: HTMLElement, shown: RuleShown, thing: Thing | null): void => {
+    setText(into, thing?.store ? shown.marks(thing.store.on) : "");
+    into.hidden = !thing?.store;
+  };
+
+  function draw(shown: RuleShown): void {
     setText(number, shown.number);
-    setText(waits, shown.waits);
-    setText(small, marks);
-    small.hidden = marks === "";
+    setText(waits, shown.thing.name);
+    marks(small, shown, shown.thing);
+    also.hidden = !shown.also;
+    setText(also, shown.also ? `${ctx.word("heading/rule_and").toLowerCase()} ${shown.also.name}` : "");
+    marks(alsoMarks, shown, shown.also);
     const isMix = shown.rule.kind === "mix";
     mix.hidden = !isMix;
     card.hidden = isMix;

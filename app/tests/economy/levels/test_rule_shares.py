@@ -80,9 +80,16 @@ def test_one_at_the_whole_comes_on_as_the_store_is_full(taps: bool) -> None:
     assert turned(loop, 13) == [(False, 38), (True, 40), (False, 20)]
 
 
-def test_a_look_on_the_way_changes_nothing() -> None:
-    whole = through(ruled(QUARTER, 23), 70 * HOUR).economy
-    loop = ruled(QUARTER, 23)
+@pytest.mark.parametrize("and_when", [None, OnStore(StoreId("stone"), False, AmountMark(units(9)), AmountMark(units(31))), OnStore(WOOD, True, ShareMark(1000), ShareMark(500))])
+def test_a_look_on_the_way_changes_nothing(and_when: OnStore | None) -> None:
+    def fresh() -> Played:
+        loop = ruled(QUARTER, 23)
+        [rule] = loop.economy.days[PLAYER].rules
+        loop.economy = replace(loop.economy, days={PLAYER: replace(loop.economy.days[PLAYER], rules=(replace(rule, and_when=and_when),))})
+        return loop
+
+    whole = through(fresh(), 70 * HOUR).economy
+    loop = fresh()
     for stop in range(7919, 70 * HOUR, 7919):
         through(loop, stop)
     assert through(loop, 70 * HOUR).economy == whole

@@ -4,8 +4,8 @@ import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { Ahead, marksOn } from "./ahead";
-import { found, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
-import { canMake, waitGroups, waitId, waitsOn } from "./rulechoices";
+import { found, isSet, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
+import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
 import { setRules, type Draft, type Rule } from "./ruleset";
 import { DRAFT, entries, shownOf } from "./shown";
@@ -31,8 +31,10 @@ function ids(before: ReadonlyMap<string, number>[], rules: readonly Rule[], next
 /** A need or a store may go while a new rule waits on it: what it waits on is to be picked again, and a job picked for it goes too. */
 function offeredStill(ctx: ScreenContext, list: List, view: View, rule: Draft): void {
   const offered = waitGroups(ctx, view).flatMap((g) => g.choices);
-  if (!rule.when || offered.some((c) => c.id === waitId(rule.when))) return;
-  list.draft = rule.kind === "tap" ? { kind: null, when: null } : { ...rule, when: null };
+  const gone = (w: Draft["when"] | undefined): boolean => !!w && !offered.some((c) => c.id === waitId(w));
+  const when = gone(rule.when) ? null : rule.when, and_when = gone(rule.and_when) ? null : rule.and_when;
+  if (when === rule.when && and_when === rule.and_when) return;
+  list.draft = rule.kind === "tap" ? { kind: null, when, and_when } : { ...rule, when, and_when };
 }
 
 /** The day to show: the server's, with what the player has done since and its own marks where their rules now are. */
@@ -68,7 +70,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   /** The day as the server has it. */
   let theirs: Wire["Day"];
   const list: List = {
-    ahead, toDay, start, now: null, moved: null, rows: new Map(), known: [], open: null, draft: null,
+    ahead, toDay, start, now: null, moved: null, rows: new Map(), known: [], open: null, draft: null, own: new Set(),
     redraw: () => { if (list.now) draw(list.now.view, theirs); },
   };
   start.type = "button";
@@ -78,8 +80,9 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   /** A new rule with nothing picked, or one already waiting on the `value` it was started from. */
   function begin(value?: string): RuleRow | undefined {
     const { view, day } = list.now!;
-    const none: Draft = { kind: null, when: null };
-    list.draft = value === undefined ? none : waitsOn(view, day, none, value, true);
+    const none: Draft = { kind: null, when: null, and_when: null };
+    for (const slot of ["when", "and_when"]) list.own.delete(`${DRAFT} ${slot}`);
+    list.draft = value === undefined ? none : close(view, waitsOn(view, day, none, value, true), isSet(list, DRAFT));
     list.open = DRAFT;
     list.redraw();
     return rowOf(list, DRAFT);
@@ -119,7 +122,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     const all = entries(seen, list.draft, (n) => idAt(list, n));
     list.rows = keyed(ol, all, (e) => `${day.owner} ${e.id}`, list.rows, (e) => ruleRow(ctx, rowHooks(list, e.id)));
     for (const [key, row] of before) if (list.rows.get(key) !== row) row.shut();
-    for (const e of all) rowOf(list, e.id)!.draw(shownOf(ctx, seen, e, list.open));
+    for (const e of all) rowOf(list, e.id)!.draw(shownOf(ctx, seen, e, list.open, isSet(list, e.id)));
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
     start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !canMake(view);
     full.hidden = day.rules.length < MOST_RULES;

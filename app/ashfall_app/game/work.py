@@ -131,6 +131,8 @@ class DayView:
     """While the pot is dry, what the row says in place of what they usually do (EN56)."""
     job: CardId | None
     """The card that their own hands are on, whether a tap, a rule or the queue put them there."""
+    and_waits: tuple[int, ...] = ()
+    """The positions in `rules` of those that wait for the second of their two things alone."""
 
 
 @dataclass(frozen=True)

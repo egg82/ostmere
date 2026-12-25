@@ -11,10 +11,10 @@ from ashfall_app.economy.hands.heads import tap_turns
 from ashfall_app.economy.state import AmountMark, CardState, Day, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, StoreAt, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
-from tests.economy.hands.test_hands_queue import REST, cutting, run
-from tests.economy.hands.test_queue_runs import LINES
+from tests.economy.hands.queue.test_hands_queue import REST, cutting, run
+from tests.economy.hands.queue.test_queue_runs import LINES
 from tests.economy.floors.test_floors import floor
-from tests.economy.hands.test_queue_stuck import COMES, DRY, FED, SOUP
+from tests.economy.hands.queue.test_queue_stuck import COMES, DRY, FED, SOUP
 from tests.economy.small import HOUR, OPEN, Played, begun, small, there, through
 from tests.economy.test_cards_start import FOOD, JOB, WALK, A, B, way
 from tests.economy.towns import holding, units

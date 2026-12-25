@@ -14,7 +14,7 @@ from ashfall_app.economy.orders import QueueSet, ordered
 from ashfall_app.economy.state import Day, Queued, QueuedRun
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.hands.test_hands import CUT, DIG, mix, town
-from tests.economy.hands.test_hands_queue import REST
+from tests.economy.hands.queue.test_hands_queue import REST
 from tests.economy.small import HOUR, OPEN, Played, small, through
 
 DUG, RESTED = CardId("dig"), CardId("rest")

@@ -1,15 +1,25 @@
 // What a rule's row is shown and what it can ask for, and the buttons its parts are made of (SC75).
 import { el, tapFeedback } from "../../../ui/dom";
 import type { Group } from "./choose";
-import type { Cap } from "./level";
-import type { Draft, StoreRule } from "./ruleset";
+import type { Cap, Which } from "./level";
+import type { Draft, Mark, Slot, StoreRule } from "./ruleset";
+
+/** One thing a rule waits on. */
+export interface Thing {
+  name: string;
+  /** Where it is a store: its two marks, what it can hold, and what it holds against that. */
+  store: { on: StoreRule; cap: Cap; held: string } | null;
+}
 
 export interface RuleShown {
   rule: Draft;
   /** Its number, or nothing for otherwise. */
   number: string;
-  /** What it waits on. */
-  waits: string;
+  /** What it waits on, or nothing until it is picked, and its second thing, or null for nothing else. */
+  thing: Thing;
+  also: Thing | null;
+  /** Whether each "until" goes along with its start mark. */
+  follows: Record<Slot, boolean>;
   /** Its two marks as the row at rest says them, or nothing. */
   marks: (when: StoreRule) => string;
   runs: string;
@@ -25,19 +35,17 @@ export interface RuleShown {
   last: boolean;
   /** What each list has to pick from, and what is picked. */
   when: { groups: Group[]; value: string };
+  and: { groups: Group[]; value: string };
   use: { groups: Group[]; value: string };
-  cap: Cap;
-  /** What its store holds, against its limit. */
-  held: string;
 }
 
 export interface Hooks {
   toggle(open: boolean): void;
-  /** Another rule in this one's place. */
-  change(rule: Draft): void;
   pickWhen(value: string): void;
+  pickAnd(value: string): void;
   pickUse(value: string): void;
-  side(over: boolean): void;
+  side(slot: Slot, over: boolean): void;
+  mark(slot: Slot, which: Which, to: Mark): void;
   move(by: -1 | 1): void;
   remove(): void;
   add(): void;

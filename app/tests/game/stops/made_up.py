@@ -64,7 +64,8 @@ def of_rule(town: Town) -> None:
     store, over = StoreId(town.roll.choice(("broth", "roots"))), town.roll.random() < 0.5
     at, until = sorted(town.roll.sample(range(1, 70), 2), reverse=over)
     marks = (ShareMark(at * 100), ShareMark(until * 100)) if town.roll.random() < 0.3 else (AmountMark(units(at)), AmountMark(units(until)))
-    town.rules.append(MixRule(OnStore(store, over, *marks), MixId("chop")))
+    beside = OnStore(StoreId("wood"), not over, AmountMark(units(until)), AmountMark(units(at)))
+    town.rules.append(MixRule(OnStore(store, over, *marks), MixId("chop"), beside if (at + until) % 2 else None))
 
 
 def of_cap(town: Town) -> None:

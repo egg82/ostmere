@@ -10,7 +10,7 @@ from ashfall_app.economy.state import AmountMark, Day, OnStore, Queued, QueuedRu
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, POT, mix, on, town
-from tests.economy.hands.test_queue_runs import lasting, replace_queue
+from tests.economy.hands.queue.test_queue_runs import lasting, replace_queue
 from tests.economy.small import HOUR, OPEN, Played, rate, small, there, through
 from tests.economy.towns import units
 
