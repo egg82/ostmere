@@ -9,6 +9,7 @@ import { page, payload, pressed, set, upNote, wait, type Page } from "./page";
 
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
+assert.ok(/^\.th-next \{ flex: none; max-width: none; white-space: nowrap; \}$/m.test(css("phone").replace(/^ +/gm, "")), "Next and its count stay on one line");
 assert.ok(/^\.tab \{[^}]*flex-wrap: wrap-reverse;[^}]*font-size: min\(var\(--t-body\), 6vw\);/m.test(css("work")));
 assert.ok(/^@media \(max-width: 30rem\) \{\n {2}\.head-tiles > \.head-back \{ flex: 1 0 100%;/m.test(css("head")));
 assert.ok(/^\.mix-page \{[^}]*height: calc\(100dvh - var\(--head-h, 0px\)\);/m.test(css("mixes")));

@@ -103,6 +103,7 @@
     "links": [],
     "work": 21600,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -172,6 +173,7 @@
     "links": [],
     "work": 21600,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -241,6 +243,7 @@
     "links": [],
     "work": 21600,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -310,6 +313,7 @@
     "links": [],
     "work": 21600,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -379,6 +383,7 @@
     "links": [],
     "work": 21600,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -448,6 +453,7 @@
     "links": [],
     "work": 21600,
     "nobody_on": false,
+    "no_room": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1591,6 +1597,10 @@
    {
     "word": "goal_limited",
     "text": "held back by {store} (you have {n})"
+   },
+   {
+    "word": "goal_beyond",
+    "text": "over {d}"
    },
    {
     "word": "work_empty",

@@ -216,6 +216,8 @@ class Card(Wire):
     nobody_on: bool
     """It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
     of its end time."""
+    no_room: bool
+    """What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store."""
     one_tap: CardTap | None
     """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
     blocked: Block | None
