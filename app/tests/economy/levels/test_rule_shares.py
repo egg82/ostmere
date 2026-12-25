@@ -9,7 +9,7 @@ from ashfall_app.design.conditions import Atom, Fact, Op
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.design.parts.kept import Holder
-from ashfall_app.economy.state import Day, MixRule, OnStore, StoreLevel, StoreShares, TapRule
+from ashfall_app.economy.state import Day, MixRule, OnStore, QueuedMix, StoreLevel, StoreShare, StoreShares, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE, units
 from tests.economy.hands.test_hands import CUT, DIG, mix, on, town
@@ -120,4 +120,35 @@ def test_a_cap_that_moves_with_the_other_store_of_the_cellar_is_followed(meat: i
 
     loop.run(12 * HOUR, seen=look)
     [at] = turns
+    assert at > 0 and not share(through(fresh(), at - 1)) and share(through(fresh(), at))
+
+
+@pytest.mark.parametrize(("meat", "strips", "moves"), [
+    (50, 50, {"smoked_strips": 3}),
+    (45, 40, {"smoked_strips": 5, "meat": 1}),
+    (40, 60, {"smoked_strips": 5, "meat": -1}),
+    (20, 70, {"smoked_strips": -4, "meat": 5}),
+])
+def test_a_queued_share_of_a_moving_cap_is_done_in_its_second(meat: int, strips: int, moves: Mapping[str, int]) -> None:
+    made = small(CELLAR, *(rate(f"r_{s}", On.STORE, s, n) for s, n in moves.items()), cards=(DIG, CUT))
+
+    def fresh() -> Played:
+        loop = town(made, mix("dig", dig=10_000), mix("cut", cut=10_000), days={PLAYER: Day(mix("dig").id)}, facts=OPEN,
+                    meat=meat, smoked_strips=strips)
+        queue = (QueuedMix(mix("cut").id, StoreShare(StoreId("meat"), 7500)),)
+        loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=queue))
+        return loop
+
+    def share(loop: Played) -> bool:
+        cap = 84 * QUANTITY_SCALE - max(0, loop.now().town.economy.stores[StoreId("smoked_strips")].start_value - 36 * QUANTITY_SCALE)
+        return loop.economy.stores[StoreId("meat")].start_value >= -(-(cap // QUANTITY_SCALE) * 3 // 4) * QUANTITY_SCALE
+
+    loop, done = fresh(), list[int]()
+
+    def look(at: object) -> None:
+        if not loop.economy.orders.queue and not done:
+            done.append(loop.economy.time)
+
+    loop.run(12 * HOUR, seen=look)
+    [at] = done
     assert at > 0 and not share(through(fresh(), at - 1)) and share(through(fresh(), at))

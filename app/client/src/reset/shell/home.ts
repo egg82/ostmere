@@ -101,7 +101,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, page, back.node);
-  frame.control(node, page, nav, foot.node);
+  frame.control(node, page, nav, foot.node, (owner) => { day.close(); toDay(owner); });
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
