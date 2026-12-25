@@ -244,8 +244,21 @@
 {"id": "nobody_here", "kind": "state", "text": "Nobody is here.", "where": "places", "serves": "SC32", "from": "new"}
 {"id": "place_finished", "kind": "state", "text": "Finished", "where": "places", "serves": "SC33", "from": "new"}
 {"id": "raid_where", "kind": "state", "text": "It would go for {place}.", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_where=food", "kind": "value", "text": "the food carts", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_where=fuel", "kind": "value", "text": "the fuel carts", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_where=wood", "kind": "value", "text": "the wood carts", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_where=larder", "kind": "value", "text": "the larder", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_where=gap", "kind": "value", "text": "the yard, through the gap in the palisade", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_where=road_bend", "kind": "value", "text": "the bend in the causeway", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_where=camp", "kind": "value", "text": "the mining camp", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_takes", "kind": "state", "text": "It would take {n} {item}.", "where": "places; {item} is the singular at 1", "serves": "SC35", "from": "new"}
+{"id": "raid_turned", "kind": "state", "text": "It would be turned away.", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_guard", "kind": "state", "text": "Guarded by {who}", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_guard=escort", "kind": "value", "text": "an escort", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_guard=dust", "kind": "value", "text": "moth dust", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_guard=lamps", "kind": "value", "text": "lamps", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_guard=both", "kind": "value", "text": "an escort and lamps", "where": "places", "serves": "SC35", "from": "new"}
+{"id": "raid_guard=pins", "kind": "value", "text": "iron pins", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_unguarded", "kind": "state", "text": "Nobody is guarding it.", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "raid_cost", "kind": "state", "text": "Guarding costs {cost}", "where": "places", "serves": "SC35", "from": "new"}
 {"id": "arrived", "kind": "state", "text": "Arrived: {n}", "where": "Rim screen", "serves": "SC36", "from": "new"}
