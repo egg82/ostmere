@@ -783,11 +783,13 @@ export interface components {
         };
         /**
          * Ended
-         * @description A job that has just ended.
+         * @description News, in the order it happened: a job that has just ended, or the raids since the last look, which have lines and nothing else.
          */
         Ended: {
-            card: components["schemas"]["Id"];
-            name: components["schemas"]["Words"];
+            /** @description Null: raids. */
+            card: components["schemas"]["Id"] | null;
+            /** @description The card's. Null: raids. */
+            name: components["schemas"]["Words"] | null;
             /** @description Null for a job with one way to end, or where the sheets have no words for how it did. */
             result: components["schemas"]["Thing"] | null;
             /** Lines */
@@ -2118,6 +2120,11 @@ export interface components {
              * @description The page hasn't said it has shown it.
              */
             unheard: boolean;
+            /**
+             * Reply
+             * @description What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter.
+             */
+            reply: boolean;
         };
         /** TapEntry */
         TapEntry: {

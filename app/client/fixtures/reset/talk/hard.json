@@ -55,7 +55,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "unheard": true
+    "unheard": true,
+    "reply": false
    },
    {
     "line": "xt2",
@@ -67,7 +68,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "unheard": true
+    "unheard": true,
+    "reply": false
    },
    {
     "line": "xt3",
@@ -79,7 +81,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "unheard": true
+    "unheard": true,
+    "reply": false
    }
   ],
   "notes": [

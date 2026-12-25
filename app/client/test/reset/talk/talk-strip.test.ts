@@ -1,5 +1,5 @@
-// A line of talk is said in the strip (SC48, SC77): one at a press, after the newest line has been on screen, and never in the place of
-// this visit's story. The server hears of it once it has stood there in sight, and never of one that wasn't said.
+// A line of talk is said in the strip (SC48, SC77, ruling 612): one at a press, two a visit, once the newest line has been read; a reply at once.
+// The server hears of it once it has stood there in sight, and never of one that wasn't said.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { UPRIGHT } from "../../../src/ui/layout";
@@ -19,9 +19,14 @@ Object.defineProperties(FakeEl.prototype, {
 });
 
 const line = (id: string): Line => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
-const talk = (...ids: string[]): View["talk"] => ids.map((id, i) => ({ ...base.talk[i % 3]!, line: id, text: `said ${id}`, unheard: true }));
+const talk = (...ids: string[]): View["talk"] => ids.map((id, i) => ({ ...base.talk[i % 3]!, line: id, text: `said ${id}`, reply: false, unheard: true }));
+const replies = (...ids: string[]): View["talk"] => talk(...ids).map((l) => ({ ...l, reply: true }));
 const end = (card: string, ...ids: string[]): Ended => ({ card, name: card, at: base.at - 5, result: null, replaced: false, unheard: true, lines: ids.map(line), hurts: [], left_undone: false });
 const view = (more: Partial<View> = {}): View => ({ ...base, opened: null, home: [], ended: [], scene: null, top_line: null, notes: [], questions: [], talk: talk("t1", "t2"), ...more });
+
+let skipped = 0;
+const real = performance.now.bind(performance);
+performance.now = () => real() + skipped;
 
 let told: string[] = [];
 let answer = (): Promise<void> => Promise.resolve();
@@ -41,8 +46,12 @@ const show = async (p: Page, v: View): Promise<void> => { p.held.take({ kind: "v
 const strip = (p: Page): string[] => p.root.querySelectorAll(".strip .said").map((n) => n.dataset["line"]!);
 /** What is watched comes into view. */
 const see = async (): Promise<void> => { for (const w of [...watching]) for (const n of [...w.on]) w.sees(n); await wait(5); };
-/** The strip has been on screen as it is, and then the page is pressed. */
-const press = async (p: Page): Promise<void> => { await show(p, p.held.latest!.kind === "view" ? p.held.latest!.view : base); await pressed(); };
+/** The strip has been on screen as it is for so long, and then the page is pressed. */
+const press = async (p: Page, ms = 4000): Promise<void> => {
+  await show(p, p.held.latest!.kind === "view" ? p.held.latest!.view : base);
+  skipped += ms;
+  await pressed();
+};
 
 // a line a press, with the speaker's face, and nowhere else; told once it has stood in sight, each once
 let p = await up(view());
@@ -63,6 +72,16 @@ await see();
 await press(p);
 assert.deepEqual([strip(p), told], [["t1", "t2"], ["t1", "t2"]]);
 
+// two a visit; a press before the newest line has been read brings none, and loses none
+p = await up(view({ talk: talk("t1", "t2", "t3") }));
+await press(p);
+await press(p, 3500);
+assert.deepEqual(strip(p), ["t1"], "it came too soon");
+await press(p, 600);
+assert.deepEqual(strip(p), ["t1", "t2"]);
+await press(p);
+assert.deepEqual(strip(p), ["t1", "t2"], "a third");
+
 // what the server no longer owes was said before
 p = await up(view({ talk: talk("t1").map((l) => ({ ...l, unheard: false })) }));
 await press(p);
@@ -82,33 +101,42 @@ p = await up(view({ talk: talk("t1") }));
 await press(p);
 await show(p, view({ talk: talk("t1"), ended: [end("c", "a", "b", "c")] }));
 assert.deepEqual([strip(p), told], [["a", "b", "c"], []]);
+await press(p, 0);
+assert.deepEqual([strip(p), told], [["a", "b", "c"], []], "talk pushed out a line nobody has read");
 await press(p);
-assert.deepEqual([strip(p), told], [["a", "b", "c"], []], "talk pushed out a finished card's line");
-await show(p, view({ talk: talk("t1"), ended: [] }));
-await press(p);
-assert.deepEqual(strip(p), ["b", "c", "t1"], "those are of the visit before");
+assert.deepEqual(strip(p), ["b", "c", "t1"]);
 
-// story of this visit isn't pushed out: a finished card's words, a scene's in the strip, the last line of one that was read
+// talk may push out story that has been read: a finished card's words, a scene's in the strip, the last line of one that was read
 const stories: [string, Partial<View>][] = [["a card's", { ended: [end("c", "a", "wide")] }], ["a scene's", { scene: { ...scene, scene_id: "s", lines: [line("a"), line("wide")], picture: base.picture, moved: [] } }]];
 for (const [what, more] of stories) {
   p = await up(view(more));
   await show(p, view("scene" in more ? {} : more));
-  await press(p);
-  await see();
+  await press(p, 0);
   assert.deepEqual(strip(p), ["a", "wide"], what);
   assert.ok(!told.includes("t1"), `${what}: told of what wasn't said`);
+  await press(p);
+  assert.deepEqual(strip(p), ["wide", "t1"], what);
 }
-p = await up(view());
-await show(p, view({ top_line: line("wide") }));
+
+// a reply comes at once, with no press, and is none of the two
+p = await up(view({ talk: talk("t1", "t2") }));
 await press(p);
-assert.deepEqual(strip(p), ["wide", "t1"]);
+await see();
+await show(p, view({ talk: [{ ...talk("t1")[0]!, unheard: false }, ...talk("t2"), ...replies("r1", "r2")] }));
+assert.deepEqual(strip(p), ["t1", "r1", "r2"]);
+await see();
+assert.deepEqual(told, ["t1", "r1", "r2"]);
 await press(p);
-assert.deepEqual(strip(p), ["wide", "t1"], "talk pushed out the last line of a scene");
-// the line the page opened with was read before
-p = await up(view({ top_line: line("wide") }));
+assert.deepEqual(strip(p), ["r1", "r2", "t2"]);
+
+// one that waits as the page opens stands with the news, and where both don't fit it waits until that has been read
+p = await up(view({ talk: replies("r1"), ended: [end("c", "a", "b")] }));
+assert.deepEqual(strip(p), ["a", "b", "r1"]);
+p = await up(view({ talk: replies("r1"), ended: [end("c", "a", "wide")] }));
+await press(p, 0);
+assert.deepEqual([strip(p), told.includes("r1")], [["a", "wide"], false]);
 await press(p);
-await press(p);
-assert.deepEqual(strip(p), ["t1", "t2"]);
+assert.deepEqual(strip(p), ["wide", "r1"]);
 
 // not beside an open question, nor with a sheet up, nor on a tab without the strip
 p = await up(view({ questions: base.questions }));

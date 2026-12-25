@@ -59,6 +59,8 @@ class TalkLine(Line):
 
     unheard: bool
     """The page hasn't said it has shown it."""
+    reply: bool
+    """What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter."""
 
 
 class HomeLine(Line):
@@ -103,10 +105,12 @@ class Hurt(Wire):
 
 
 class Ended(Wire):
-    """A job that has just ended."""
+    """News, in the order it happened: a job that has just ended, or the raids since the last look, which have lines and nothing else."""
 
-    card: Id
-    name: Words
+    card: Id | None
+    """Null: raids."""
+    name: Words | None
+    """The card's. Null: raids."""
     result: Thing | None
     """Null for a job with one way to end, or where the sheets have no words for how it did."""
     lines: list[Line]

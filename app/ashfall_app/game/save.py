@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from typing import NoReturn
 
 from ..economy.state import CardShare, Economy, MixRule, MixShare, Otherwise, QueuedMix, QueuedRun, QueuedTap, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule
-from ..story.state import Story
+from ..story.state import RaidTold, Result, Story
 from .calendar import Calendar
 from .codec import Codec, Json, ShapeError, codec
 from .page import Page
@@ -14,7 +14,7 @@ TAGS = (
     (CardShare, "card"), (MixShare, "mix"),
     (StoreLevel, "store"), (SeasonIs, "season"), (Otherwise, "otherwise"), (MixRule, "mix_rule"), (TapRule, "tap_rule"),
     (QueuedTap, "queued_tap"), (QueuedMix, "queued_mix"), (QueuedRun, "queued_run"),
-    (StoreAt, "store_at"), (StoreShare, "store_share"), (SkillAt, "skill_at"),
+    (Result, "result"), (RaidTold, "raid"), (StoreAt, "store_at"), (StoreShare, "store_share"), (SkillAt, "skill_at"),
 )
 """The word a saved value of each class carries where it could be one of several. Released words stay."""
 

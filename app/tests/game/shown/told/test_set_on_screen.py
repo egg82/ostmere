@@ -55,7 +55,7 @@ def fat(save: Save, at: int) -> int:
 
 def test_what_a_line_with_words_sets_waits_for_the_screen() -> None:
     save = first()
-    assert talk(save) == ["on", "tally"] and has(save, "hung") is None and has(save, "count") is None
+    assert talk(save) == ["tally", "on"] and has(save, "hung") is None and has(save, "count") is None
     after = shown(save)
     assert has(after, "hung") is True and has(after, "count") == 1
 
@@ -66,7 +66,7 @@ def test_a_line_without_words_sets_at_the_pick() -> None:
 
 def test_the_second_line_cannot_come_before_the_first_has_been_on_screen() -> None:
     again = next_visit(first())
-    assert talk(again) == ["on", "tally"] and has(again, "hung") is None
+    assert talk(again) == ["tally", "on"] and has(again, "hung") is None
     assert talk(next_visit(shown(again, at=LATER), 2 * LATER))[0] == "off"
 
 

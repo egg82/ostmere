@@ -51,7 +51,7 @@ def visits(made: Catalogue, save: Save, many: int) -> list[list[str]]:
 
 def test_en72_a_visit_has_two_chatter_lines_and_one_nag_the_latest_stretch_first_and_each_once() -> None:
     made = two_stretches(chat("old.1"), chat("old.2", 2), chat("new.1", at=TWO_ID), nag("nag.1"), nag("nag.2", 2))
-    assert visits(made, with_states(new(made), on=True), 3) == [["new.1", "old.1", "nag.1"], ["old.2", "nag.2"], []]
+    assert visits(made, with_states(new(made), on=True), 3) == [["nag.1", "new.1", "old.1"], ["nag.2", "old.2"], []]
 
 
 def test_en71_once_one_version_of_a_line_is_said_no_other_plays() -> None:

@@ -28,7 +28,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     rows = bill.rows if bill else ()
     mixes = [m for m in d.save.economy.mixes]
     shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
-    of_cards = {c.card for c in cards} | {e.card for e in ended} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in s.sources if k} | {
+    of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in s.sources if k} | {
         c for s in stores for c in s.made_by} | {r.card for day in days for r in day.rules if isinstance(r, TapRule)} | {
         e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {

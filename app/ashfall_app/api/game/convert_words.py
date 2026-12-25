@@ -25,7 +25,7 @@ def day_line(s: told.DaySpoken) -> words.DayLine:
 
 
 def talk_line(s: told.TalkSpoken) -> words.TalkLine:
-    return words.TalkLine(**dict(line(s)), unheard=s.unheard)
+    return words.TalkLine(**dict(line(s)), unheard=s.unheard, reply=s.reply)
 
 
 def home_line(s: told.HomeSpoken) -> words.HomeLine:
@@ -46,7 +46,7 @@ def hurts(n: Names, rows: Iterable[told.HurtView]) -> list[words.Hurt]:
 
 def ended(n: Names, e: told.EndedView) -> words.Ended:
     return words.Ended(
-        card=e.card, name=n(Named.CARD, e.card), result=None if e.outcome is None else n.maybe_thing(Named.OUTCOME, e.outcome),
+        card=e.card, name=None if e.card is None else n(Named.CARD, e.card), result=None if e.outcome is None else n.maybe_thing(Named.OUTCOME, e.outcome),
         lines=[line(x) for x in e.lines], hurts=hurts(n, e.hurts), replaced=e.replaced, at=e.at,
         unheard=e.unheard,
         left_undone=e.left_undone,

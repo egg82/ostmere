@@ -27,7 +27,7 @@ from ashfall_app.game.town import picture, town_light
 from ashfall_app.game.town.now import now_of
 from ashfall_app.game.visits import facts_of
 from ashfall_app.game.work import Named
-from ashfall_app.story.state import Said, Scene
+from ashfall_app.story.state import Result, Said, Scene
 
 BLANK = re.compile(r"\\\{\w+\\\}")
 """A blank in an escaped line. What stands there in a view is a number of the game's own, so only the words around it are compared."""
@@ -60,7 +60,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     looked = save.page.looked
     told = _told(save, held)
     mixed = {p.card for m in save.economy.mixes for p in m.parts if isinstance(p, CardShare)}
-    ended = {e.result.finish.card for e in save.page.last.ended}
+    ended = {e.result.finish.card for e in save.page.last.ended if isinstance(e.result, Result)}
     cards = {c.id for c in catalogue.cards.values() if (_card_on(save, catalogue, facts, c.id) or held and c.id in looked.cards)
              and not (held and c.id not in looked.cards)}
     questions = {q for q, a in save.story.asked.items() if not (held and a.seen is None)}
@@ -131,7 +131,7 @@ def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
 def _waits(save: Save, ended: Ended, unread: tuple[Scene, ...]) -> bool:
     """A scene nobody has read happened before this job ended."""
     times = [save.page.happened[s.beat] for s in unread if s.beat in save.page.happened]
-    return bool(times) and min(times) < ended.result.finish.at
+    return bool(times) and min(times) < ended.at
 
 
 def _told(save: Save, held: bool) -> list[Said]:

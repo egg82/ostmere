@@ -135,8 +135,9 @@ export class Frame {
     // in one column the strip is the opening's room over the cards, and a phone has it after that too
     const here = home && (phone() ? STRIP_TABS.includes(tab) : tab === "work" && view.opened !== null);
     this.strip.node.hidden = !wide() && !here;
-    if (!this.telling) this.strip.draw(view, phone() ? here : !WIDE_TABS.includes(tab));
-    this.talk.draw(view);
+    if (this.telling) this.strip.covers();
+    else this.strip.draw(view, phone() ? here : !WIDE_TABS.includes(tab));
+    this.talk.draw(view, this.telling);
   }
 
   /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture and the stores leave. */

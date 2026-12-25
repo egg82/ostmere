@@ -2329,13 +2329,29 @@
       },
       "Ended": {
         "additionalProperties": false,
-        "description": "A job that has just ended.",
+        "description": "News, in the order it happened: a job that has just ended, or the raids since the last look, which have lines and nothing else.",
         "properties": {
           "card": {
-            "$ref": "#/components/schemas/Id"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: raids."
           },
           "name": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The card's. Null: raids."
           },
           "result": {
             "anyOf": [
@@ -6061,6 +6077,11 @@
             "description": "The page hasn't said it has shown it.",
             "title": "Unheard",
             "type": "boolean"
+          },
+          "reply": {
+            "description": "What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter.",
+            "title": "Reply",
+            "type": "boolean"
           }
         },
         "required": [
@@ -6073,7 +6094,8 @@
           "struck",
           "tap",
           "links",
-          "unheard"
+          "unheard",
+          "reply"
         ],
         "title": "TalkLine",
         "type": "object"

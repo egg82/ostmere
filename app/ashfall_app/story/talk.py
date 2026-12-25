@@ -28,7 +28,7 @@ type Raid = tuple[PlaceId, StoreId | None, int]
 @dataclass(frozen=True)
 class Talked:
     lines: tuple[Said, ...] = ()
-    """Chatter, then the nag, then the raid line."""
+    """The nag, then chatter, then the raid line."""
     notes: tuple[Said, ...] = ()
 
 
@@ -55,7 +55,7 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool) -> Talked:
     once = frozenset(x.line for x in (*chatter, *nags, *notes))
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
-    return Talked((*chatter, *nags, *told), notes)
+    return Talked((*nags, *chatter, *told), notes)
 
 
 def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
