@@ -34,7 +34,7 @@ export interface RuleShown {
 export interface Hooks {
   toggle(open: boolean): void;
   /** Another rule in this one's place. */
-  change(rule: Draft): Promise<void>;
+  change(rule: Draft): void;
   pickWhen(value: string): void;
   pickUse(value: string): void;
   side(over: boolean): void;
@@ -43,8 +43,6 @@ export interface Hooks {
   add(): void;
   back(): void;
   openMix(mix: string): void;
-  /** One is on its way, and another wouldn't be sent. */
-  busy(): boolean;
 }
 
 export function button(className: string, pressed: () => void): HTMLButtonElement {

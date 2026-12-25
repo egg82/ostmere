@@ -75,9 +75,9 @@ export function waitsOn(view: View, day: Wire["Day"], rule: Draft, value: string
     const need = view.rule_needs.find((n) => n.need === id)!;
     const when: Rule["when"] = { kind: "need", need: id, name: need.name };
     if (rule.kind === "tap" && meets(view, id, rule.card)) return { ...rule, when };
-    // a job that was there to meet another need gives way
-    if (draft) return rule.kind === "tap" && rule.when?.kind === "need" && meets(view, rule.when.need, rule.card) ? { kind: null, when } : { ...rule, when };
-    if (rule.kind === "mix") return { ...rule, when };
+    // only a job that was there to meet another need gives way: of a new rule's to nothing, of a listed one's to this need's card
+    if (rule.kind !== "tap" || rule.when?.kind !== "need" || !meets(view, rule.when.need, rule.card)) return { ...rule, when };
+    if (draft) return { kind: null, when };
     const met = taps(view, day) ? need.met_by[0] : undefined;
     return met ? { kind: "tap", when, card: met.id, name: met.name } : { kind: "mix", when, mix: anyMix };
   }

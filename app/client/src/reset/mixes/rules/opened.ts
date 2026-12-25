@@ -18,7 +18,7 @@ export interface Opened {
 }
 
 /** A mark stepped or typed. */
-type Stepped = (which: Which, to: Mark, going: boolean) => void;
+type Stepped = (which: Which, to: Mark) => void;
 
 function footBar(ctx: ScreenContext, hooks: Hooks): { node: HTMLElement; add: HTMLButtonElement; draw(shown: RuleShown): void } {
   const node = el("div", "rule-bar");
@@ -66,7 +66,7 @@ export function openedRule(ctx: ScreenContext, hooks: Hooks, stepped: Stepped): 
   const held = el("span", "rule-held");
   sides.append(under, over, held);
   const range = el("div", "rule-range");
-  const fields = (["comes_on", "lets_go"] as const).map((which) => markField(ctx, which, (to, going) => { stepped(which, to, going); }));
+  const fields = (["comes_on", "lets_go"] as const).map((which) => markField(ctx, which, (to) => { stepped(which, to); }));
   range.append(...fields.map((f) => f.node));
   const foot = footBar(ctx, hooks);
   body.append(sides, range, foot.node);

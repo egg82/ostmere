@@ -3,6 +3,7 @@ import type { Wire } from "../../../api/reset";
 import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
+import { Ahead, marksOn } from "./ahead";
 import { found, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
 import { canMake, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
@@ -34,6 +35,23 @@ function offeredStill(ctx: ScreenContext, list: List, view: View, rule: Draft): 
   list.draft = rule.kind === "tap" ? { kind: null, when: null } : { ...rule, when: null };
 }
 
+/** The day to show: the server's, with what the player has done since and its own marks where their rules now are. */
+function seenAs(list: List, theirs: Wire["Day"], next: () => number): Wire["Day"] {
+  const day = list.ahead.day(theirs);
+  list.known = ids(list.known, day.rules, next);
+  if (day.rules === theirs.rules) return day;
+  const places = (known: ReadonlyMap<string, number>[]): number[] => known.map((k) => [...k.values()][0]!);
+  return marksOn(day, theirs, places(list.known), places(ids(list.known, theirs.rules, next)));
+}
+
+/** Where the rule last moved now stands, for a screen reader. */
+function rested(ctx: ScreenContext, list: List, place: HTMLElement): void {
+  const { rules } = list.now!.day;
+  const at = rules.findIndex((_, i) => idAt(list, i) === list.moved);
+  list.moved = null;
+  if (at >= 0) setText(place, ctx.word("bar_need", { n: String(at + 1), all: String(rules.filter((r) => r.when.kind !== "otherwise").length) }));
+}
+
 type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: { rule?: number; store?: string }): void };
 
 export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
@@ -43,14 +61,19 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const start = el("button", "quiet-button rule-make");
   const full = el("p", "rule-full");
   const doing = new Doing(ctx, () => { ol.setAttribute("aria-busy", String(doing.busy)); });
+  const place = el("p", "heard-only rule-place");
+  place.setAttribute("role", "status");
+  const ahead = new Ahead(ctx.actions, doing, () => { list.redraw(); }, () => { rested(ctx, list, place); });
   let made = 0;
+  /** The day as the server has it. */
+  let theirs: Wire["Day"];
   const list: List = {
-    doing, toDay, start, now: null, rows: new Map(), known: [], open: null, draft: null,
-    redraw: () => { if (list.now) draw(list.now.view, list.now.day); },
+    ahead, toDay, start, now: null, moved: null, rows: new Map(), known: [], open: null, draft: null,
+    redraw: () => { if (list.now) draw(list.now.view, theirs); },
   };
   start.type = "button";
   make.append(start, full);
-  node.append(ol, make, doing.said);
+  node.append(ol, make, doing.said, place);
 
   /** A new rule with nothing picked, or one already waiting on the `value` it was started from. */
   function begin(value?: string): RuleRow | undefined {
@@ -78,15 +101,17 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     rowOf(list, list.open)?.focus();
   }
 
-  function draw(view: View, day: Wire["Day"]): void {
+  function draw(view: View, sent: Wire["Day"]): void {
     doing.draw(view);
-    if (list.now && list.now.day.owner !== day.owner) {
+    if (list.now && list.now.day.owner !== sent.owner) {
       doing.forget();
-      list.draft = list.open = null;
+      list.draft = list.open = list.moved = null;
       list.known = [];
     }
+    if (list.moved !== null || list.now?.day.owner !== sent.owner) setText(place, "");
+    theirs = sent;
+    const day = seenAs(list, sent, () => ++made);
     const seen = list.now = { view, day };
-    list.known = ids(list.known, day.rules, () => ++made);
     if (list.open !== null && list.open >= 0 && !found(list, list.open)) list.open = null;
     if (list.draft) offeredStill(ctx, list, view, list.draft);
     const holds = ol.contains(document.activeElement) ? document.activeElement as HTMLElement : null;

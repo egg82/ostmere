@@ -81,3 +81,16 @@ const tap: Rule = { kind: "tap", when: { kind: "need", need: "n01", name: "damp"
 const listed = await rulesPage(needy(NEEDS, [OTHER, tap]));
 open(rows(listed)[1]!);
 assert.deepEqual(await sent(listed, () => { press(rows(listed)[1]!.querySelector(".queue-up")!); }), all([{ ...tap, when: waits("n01"), name: null }, OTHER]));
+
+// a rule in the list keeps the job it runs when what it waits on changes; only one that was there to meet another need gives way
+const stored: Rule = { kind: "tap", when: { kind: "store", store: stores[0]!.slice(6), over: false, comes_on: { kind: "units", units: 3_600_000 }, lets_go: { kind: "share", share: 10_000 }, name: null }, card: "c01", name: "Paint" };
+const keeps = await rulesPage(needy(NEEDS, [stored, OTHER]));
+open(rows(keeps)[0]!);
+pick(rows(keeps)[0]!, "when", "need n01");
+assert.equal(picked(rows(keeps)[0]!, "use"), "tap c01", "a store rule's job stays");
+pick(rows(keeps)[0]!, "when", "need n02");
+assert.equal(picked(rows(keeps)[0]!, "use"), "tap c01", "and one that met neither");
+pick(rows(keeps)[0]!, "use", "tap c02");
+pick(rows(keeps)[0]!, "when", "need n01");
+pick(rows(keeps)[0]!, "when", "need n02");
+assert.equal(picked(rows(keeps)[0]!, "use"), "tap c04", "one there to meet the other need gives way to this need's card");

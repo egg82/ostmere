@@ -1,5 +1,6 @@
 // What a new rule has picked, and what Use recommends (SC75): nothing until the player picks it, and the jobs that fit what the rule
 // waits on under a heading of their own, over the mixes and the other jobs.
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import type { FakeEl } from "../../fake-dom";
 import type { Page } from "../page";
@@ -107,3 +108,8 @@ row = rows(listed)[0]!;
 open(row);
 assert.deepEqual(uses(row)[0], ["tap c02"]);
 assert.equal(picked(row, "use"), "tap c01");
+
+// a sheet with nothing picked shows no tile marked: only the picked tile, and the keyboard's, has a line round it
+const drawn = readFileSync("src/reset/css/rules.css", "utf8").split("\n").filter((l) => l.includes(".mix-tile") && /box-shadow|outline|border/.test(l));
+assert.ok(drawn.length > 0);
+assert.deepEqual(drawn.filter((l) => !/aria-pressed="true"|focus-visible/.test(l.split("{")[0]!)), []);
