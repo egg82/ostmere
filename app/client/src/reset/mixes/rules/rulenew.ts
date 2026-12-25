@@ -1,11 +1,12 @@
 // A new rule (SC75): a store, which side of a level, where it lets go, and what it does. It goes in before the first "otherwise" rule.
 import type { Wire } from "../../../api/reset";
 import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
-import { itemsSet } from "../../shell/amounts";
 import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
-import { leveled, units, type Rule, type StoreRule } from "./ruleset";
+import { capOf, firstLevels, rescaled, withLevel, type Cap, type Pair } from "./level";
+import { levelField } from "./levelfield";
+import type { Rule, StoreRule } from "./ruleset";
 
 /** api/game/requests.py, MOST_ROWS. */
 const MOST_RULES = 200;
@@ -53,45 +54,45 @@ function picker(className: string, changed: () => void, says = el("b")): Picker 
   };
 }
 
-interface Levels { nodes: HTMLElement[]; draw(ctx: ScreenContext, over: boolean): void; read(): Pair | null; clear(): void }
-type Pair = Pick<StoreRule, "level_units" | "until_units">;
+interface Levels { nodes: HTMLElement[]; draw(over: boolean, cap: Cap, store: string): void; read(): Pair | null; clear(): void }
 
-/** The two levels as typed, kept in order (leveled): the second starts where the first is. */
-function levelPair(changed: () => void): Levels {
+/** The two levels, kept in order (leveled). They start as today's do, or with no limit to take a part of, as nothing. */
+function levelPair(ctx: ScreenContext, changed: () => void): Levels {
   let held: Pair | null = null;
   let over = false;
+  let cap: Cap = null;
+  let touched = false;
   const set = (which: keyof Pair, to: number): void => {
     const from: StoreRule = { kind: "store", store: "", name: null, over, ...(held ?? { level_units: to, until_units: to }) };
-    const { level_units, until_units } = leveled(from, which, to);
+    const { level_units, until_units } = withLevel(from, which, to, cap);
     held = { level_units, until_units };
   };
   const fields = ([["level_units", "heading/rule_when", "rule-level"], ["until_units", "heading/rule_until", "rule-until"]] as const).map(([which, word, className]) => {
-    const node = el("label", "rule-field");
+    const node = el("div", "rule-field");
     const says = el("b", which === "level_units" ? "heard-only" : "");
-    const input = el("input", className);
-    input.type = "text";
-    input.inputMode = "decimal";
-    input.autocomplete = "off";
-    input.addEventListener("input", () => { if (units(input.value) === null) input.removeAttribute("aria-invalid"); });
-    input.addEventListener("change", () => {
-      const to = units(input.value);
-      if (to !== null) set(which, to);
-      else if (which === "level_units") held = null;
+    const field = levelField(ctx, className, (to) => {
+      if (to !== null) { set(which, to); touched = true; }
       changed();
     });
-    node.append(says, input);
-    return { which, word: word as WordId, node, says, input };
+    node.append(says, field.node);
+    return { which, word: word as WordId, node, says, field };
   });
   return {
     nodes: fields.map((f) => f.node),
     read: () => held,
-    clear: () => { held = null; for (const f of fields) f.input.value = ""; },
-    draw: (ctx, side) => {
-      if (over !== side) { over = side; if (held) set("level_units", held.level_units); }
-      for (const { which, word, says, input } of fields) {
+    clear: () => { held = null; touched = false; },
+    draw: (side, limit, store) => {
+      if (limit !== cap) held = held && limit !== null && cap !== null ? rescaled(held, over, cap, limit) : null;
+      cap = limit;
+      if (over !== side) {
+        over = side;
+        if (held && touched) set("level_units", held.level_units);
+        else held = null;
+      }
+      if (cap !== null) held ??= firstLevels(over, cap);
+      for (const { which, word, says, field } of fields) {
         setText(says, ctx.word(word));
-        input.setAttribute("aria-label", ctx.word(word));
-        if (document.activeElement !== input) input.value = held ? itemsSet(held[which]) : "";
+        field.draw({ level: held?.[which] ?? null, cap, label: ctx.word(word), store });
       }
     },
   };
@@ -118,7 +119,7 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
   const store = picker("rule-store", redraw);
   const side = picker("rule-side", redraw, el("b", "heard-only"));
   const use = picker("rule-use", redraw);
-  const levels = levelPair(redraw);
+  const levels = levelPair(ctx, redraw);
   const [level, until] = levels.nodes;
   form.append(how, store.node, side.node, level!, until!, use.node, add, back);
   const close = (): void => { shown = false; levels.clear(); redraw(); };
@@ -145,7 +146,7 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
     setText(how, ctx.word("rules_how"));
     store.draw(ctx.word("heading/rule_when"), realStores(view).map((s) => ({ value: s.store, text: s.name })));
     side.draw(ctx.word("heading/rule_when"), [{ value: "under", text: ctx.word("rule_falls") }, { value: "over", text: ctx.word("rule_reaches") }]);
-    levels.draw(ctx, side.value() === "over");
+    levels.draw(side.value() === "over", capOf(view, store.value()), view.stores.find((s) => s.store === store.value())?.name ?? "");
     use.draw(ctx.word("heading/rule_run"), uses(view, day));
     setText(add, ctx.word("add"));
     add.setAttribute("aria-disabled", String(levels.read() === null));
