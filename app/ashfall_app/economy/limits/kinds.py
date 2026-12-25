@@ -4,6 +4,7 @@ from fractions import Fraction
 
 from ...design.catalogue import Catalogue
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
+from ...design.ids import EffectId
 from ...design.until_change.same import Same
 from ...engine.core.ids import StoreId
 from ..hands.hours import HAND_HOURS
@@ -13,6 +14,7 @@ NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_
 """What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
 
 _GIFTS: Same[tuple[Effect, ...]] = Same()
+_LOADED: Same[frozenset[EffectId]] = Same()
 
 
 def fires(effect: Effect) -> bool:
@@ -56,6 +58,11 @@ def is_gift(e: Effect) -> bool:
     """What somebody gives a place of what it needs, for nothing, so that the town doesn't (655 D)."""
     return (e.on is On.NEED and e.op is Do.TAKE and e.per is Per.DAY and e.unit is None and isinstance(e.amount, Fraction)
             and any(isinstance(w, PlaceTarget) for w in e.within))
+
+
+def loaded(catalogue: Catalogue) -> frozenset[EffectId]:
+    """The rates that are a cart's load: each acts only through its cart (657 B)."""
+    return _LOADED.of(catalogue, lambda: frozenset(e.load.rate for e in catalogue.effects.values() if e.load))
 
 
 def less_given(catalogue: Catalogue, need: Effect, moves: Iterable[tuple[StoreId, Fraction]],
