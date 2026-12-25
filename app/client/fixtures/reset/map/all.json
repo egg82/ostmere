@@ -2101,7 +2101,8 @@
      }
     ],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    },
    {
     "sheet": "n2",
@@ -2150,7 +2151,8 @@
      }
     ],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    },
    {
     "sheet": "n3",
@@ -2193,7 +2195,8 @@
     ],
     "names": [],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    },
    {
     "sheet": "n4",
@@ -2236,7 +2239,8 @@
     ],
     "names": [],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    },
    {
     "sheet": "n5",
@@ -2279,7 +2283,8 @@
     ],
     "names": [],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    }
   ],
   "rim_top": [],

@@ -12,6 +12,7 @@
 .map-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .rim-part { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .rim-line { fill: #33291c; }
+.rim-dune { fill: #756c64; opacity: .7; }
 .map-lamp { stroke: #33291c; stroke-width: 3; }
 .map-lamp.unlit { fill: #d9ccb0; }
 .map-marks, .map-words { position: absolute; inset: 0; pointer-events: none; }
