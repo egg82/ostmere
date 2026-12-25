@@ -68,6 +68,8 @@ export class More {
     this.panel.tabIndex = -1;
     this.shade.addEventListener("click", () => this.close());
     this.panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); this.close(); } });
+    // a button that goes dead while it is asked about drops the focus, and Escape with it
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.activeElement === document.body) this.close(); });
     window.matchMedia(RAIL).addEventListener("change", () => this.close());
     window.visualViewport?.addEventListener("resize", () => this.keys());
     window.visualViewport?.addEventListener("scroll", () => this.keys());
