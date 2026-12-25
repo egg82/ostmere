@@ -45,6 +45,8 @@ LATER = frozenset(EffectId(name) for table in (OWED_RATES, NOT_THE_TOWNS) for na
 """None of these acts."""
 POOLS = frozenset({StoreId("game:near_trees"), StoreId("game:chandlery_jars")})
 """What stands somewhere and is only ever carried off. Its rate says how many there were, and none of it is in the town's stores."""
+CART_PEAT = EffectId("iii-5/r_cart_peat_home")
+"""What a cart of peat takes of the town's, as it leaves (655) and not by the hour. No field of its says so."""
 
 def town_stores(effect: Effect) -> tuple[StoreId, ...]:
     """The town's stores an effect reaches, its heaps among them."""

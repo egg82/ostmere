@@ -10,7 +10,8 @@ from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..changes import shift
 from ..limits.floors import spare
-from ..plan import CART_PEAT, NIGHTFALL, POST_FUEL, town_stores
+from ..limits.later import CART_PEAT
+from ..plan import NIGHTFALL, POST_FUEL, town_stores
 from ..shares import NONE
 from ..state import Economy, Load
 from ..stores import Town, acts, amount_in, amounts, cap, put

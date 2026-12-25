@@ -17,7 +17,7 @@ from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
 from .limits.kinds import by_store, fires, shares_in, spoils
-from .limits.later import LATER, NOT_THE_TOWNS
+from .limits.later import CART_PEAT, LATER, NOT_THE_TOWNS
 from .limits.later import town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -30,8 +30,6 @@ FOOD = frozenset(StoreId(s) for s in ("meals", "roots", "meat", "smoked_strips")
 """What people live on."""
 NIGHTFALL = 12 * 3_600
 """Seconds from a dawn to the dusk after it, and from that to the next dawn (format.md, "Rates")."""
-CART_PEAT = EffectId("iii-5/r_cart_peat_home")
-"""What a cart of peat takes of the town's, as it leaves (655) and not by the hour. No field of its says so."""
 AMOUNTS = {On.STORE, On.NEED, On.YIELD}
 """The kinds that put something in a store or take it out."""
 CAPS = {Per.STANDING, Per.ONCE}
