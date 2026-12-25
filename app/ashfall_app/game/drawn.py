@@ -152,6 +152,21 @@ class NameView:
     y: int
 
 
+class LampState(Enum):
+    """How a cairn's lamp stands. No code knows one yet (E9)."""
+
+    UNLIT = "unlit"
+
+
+@dataclass(frozen=True)
+class LampView:
+    """A cairn's lamp on the map."""
+
+    x: int
+    y: int
+    state: LampState
+
+
 @dataclass(frozen=True)
 class SheetView:
     """One sheet of the map that has opened (SC34)."""
@@ -163,6 +178,10 @@ class SheetView:
     """Its pieces are the ground that holds now, the first at the bottom."""
     marks: tuple[MarkView, ...]
     names: tuple[NameView, ...]
+    lamps: tuple[LampView, ...] = ()
+    """In order from the city's gate."""
+    rim: tuple[tuple[tuple[int, int], ...], ...] = ()
+    """The parts of the Rim, each a line through its points, one point for a part that is one place."""
 
 
 class Plays(Enum):

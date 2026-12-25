@@ -1009,6 +1009,12 @@ export interface components {
             because: components["schemas"]["Words"] | null;
         };
         /**
+         * LampState
+         * @description How a cairn's lamp stands. No code knows one yet (E9).
+         * @enum {string}
+         */
+        LampState: "unlit";
+        /**
          * Landing
          * @description When an open goal's next stage lands if nothing is changed.
          */
@@ -1122,6 +1128,25 @@ export interface components {
              */
             ms: number;
         };
+        /**
+         * MapLamp
+         * @description A cairn's lamp. It is no button.
+         */
+        MapLamp: {
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+            lamp: components["schemas"]["LampState"];
+        };
+        /**
+         * MapLine
+         * @description One part of the Rim: the line through its points. One point: a part that is one place.
+         */
+        MapLine: {
+            /** Points */
+            points: components["schemas"]["MapPoint"][];
+        };
         /** MapMark */
         MapMark: {
             place: components["schemas"]["Id"];
@@ -1142,6 +1167,13 @@ export interface components {
             /** Y */
             y: number;
         };
+        /** MapPoint */
+        MapPoint: {
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+        };
         /** MapSheet */
         MapSheet: {
             sheet: components["schemas"]["Id"];
@@ -1153,6 +1185,16 @@ export interface components {
             marks: components["schemas"]["MapMark"][];
             /** Names */
             names: components["schemas"]["MapName"][];
+            /**
+             * Lamps
+             * @description In order from the city's gate.
+             */
+            lamps: components["schemas"]["MapLamp"][];
+            /**
+             * Rim
+             * @description The parts of the Rim: the land to 45 pixels each side of each, all of them together.
+             */
+            rim: components["schemas"]["MapLine"][];
         };
         Mark: components["schemas"]["AmountMark"] | components["schemas"]["ShareMark"];
         /**

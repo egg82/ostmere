@@ -9,11 +9,12 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.ids import PlaceId
-from ashfall_app.design.parts.maps import Ground, MapMark, MapName, MapSheet, Shape
+from ashfall_app.design.parts.maps import Ground, Lamps, MapMark, MapName, MapSheet, RimEnd, RimPart, Shape
 from ashfall_app.design.records import Screen
-from ashfall_app.game.drawn import Layer, MarkView, NameView, PieceView, SheetView
+from ashfall_app.game.drawn import LampState, LampView, Layer, MarkView, NameView, PieceView, SheetView
 from ashfall_app.game.known import Seam
 from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.map import sheets as map_sheets
 from ashfall_app.game.show.map.sheets import sheets
 from ashfall_app.game.show.places import screens
 from ashfall_app.game.work import ScreenKind
@@ -80,6 +81,36 @@ def test_a_sheet_goes_out_on_the_wire_with_its_names() -> None:
     got, = wire_view(view(begun(made), made)).map
     assert [(m.place, m.name, m.x, m.y) for m in got.marks] == [("town", "the town", 2, 3)]
     assert [(n.text, n.x, n.y) for n in got.names] == [("the map_hill", 6, 7)]
+
+
+def test_each_cairn_has_an_unlit_lamp_from_when_the_sheet_says() -> None:
+    road = ((5, 9), (5, 8), (5, 7))
+    near, far = shown(drawn(replace(sheet(), lamps=Lamps(ALWAYS, road)), replace(sheet("far"), lamps=Lamps(NO, road))))
+    assert near.lamps == tuple(LampView(x, y, LampState.UNLIT) for x, y in road) and far.lamps == ()
+
+
+RIM = (RimPart("home", ALWAYS, Shape.AT, (Case(ALWAYS, ((5, 10),)),), None),
+       RimPart("gone", NO, Shape.AT, (Case(ALWAYS, ((1, 1),)),), None),
+       RimPart("road", ALWAYS, Shape.LINE, (Case(NO, ((0, 0), (1, 1))), Case(ALWAYS, ((5, 10), (5, 9), (5, 8), (5, 7)))), RimEnd.LAMP_REACHED))
+
+
+@pytest.mark.parametrize(("reached", "road"), [(0, ((5, 10),)), (2, ((5, 10), (5, 9), (5, 8))), (3, ((5, 10), (5, 9), (5, 8), (5, 7)))])
+def test_the_rim_is_what_holds_and_stops_where_the_light_does(monkeypatch: pytest.MonkeyPatch, reached: int,
+                                                             road: tuple[tuple[int, int], ...]) -> None:
+    def light(_: object) -> int:
+        return reached
+    monkeypatch.setattr(map_sheets, "_reached", light)
+    near, far = shown(drawn(replace(sheet(), lamps=Lamps(ALWAYS, ((5, 9), (5, 8), (5, 7))), rim=RIM, rim_from=ALWAYS),
+                            replace(sheet("far"), rim=RIM, rim_from=NO)))
+    assert near.rim == (((5, 10),), road) and far.rim == ()
+
+
+def test_the_lamps_and_the_rim_go_out_on_the_wire() -> None:
+    from ashfall_app.game.api import view
+    made = drawn(replace(sheet(), lamps=Lamps(ALWAYS, ((5, 9), (5, 8))), rim=RIM[:1], rim_from=ALWAYS))
+    got, = wire_view(view(begun(made), made)).map
+    assert [(x.x, x.y, x.lamp) for x in got.lamps] == [(5, 9, LampState.UNLIT), (5, 8, LampState.UNLIT)]
+    assert [[(x.x, x.y) for x in line.points] for line in got.rim] == [[(5, 10)]]
 
 
 WALL: dict[Name, Value] = {(Fact.SEEN, "map_sheet"): True, (Fact.SEEN, "B24"): True, (Fact.OPENED, "i-7"): True}
