@@ -61,12 +61,14 @@ def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
 
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
-    """The player's new list. If its first is a line that they start now and that cuts in, the line has the hands, and the job that had them
-    stands right behind it."""
+    """The player's new list. If its first is a line that they start now, the line has the hands at once, over a rule's mix too, and a job
+    that it cuts in on stands right behind it."""
     economy = replace(town.economy, orders=replace(town.economy.orders, queue=sent_again(town.economy.orders.queue, queue)))
     head, *rest = economy.orders.queue or (None,)
-    if not starts or not isinstance(head, QueuedRun) or not cuts_in(replace(town, economy=economy), town.plan.catalogue.cards[head.card]):
+    if not starts or not isinstance(head, QueuedRun):
         return economy
+    if not cuts_in(replace(town, economy=economy), town.plan.catalogue.cards[head.card]):
+        return tapped(economy, head.card)
     cut = _cut(replace(town, economy=replace(economy, orders=replace(economy.orders, queue=tuple(rest)))), head.card)
     return tapped(replace(cut, orders=replace(cut.orders, queue=(head, *cut.orders.queue))), head.card)
 
