@@ -47,6 +47,12 @@ NO_EDGE_LINE = (0, 0, 0.96, 1)
 """Scan 3 without the scanner's line down its right edge."""
 SMEAR_TOP = (0, 0, 1, 0.55)
 """Scan 14's smear above the ruled ticks at its foot."""
+INK_BLOTS, INK_FLECKS = (0.25, 0.3, 0.75, 0.9), (0, 0.25, 0.3, 0.95)
+"""Scan 1's two heavy blots with their spray, and the flecks left of them."""
+INK_SPECKS = (0, 0.55, 0.85, 1)
+"""Scan 2's spatter below, without the stain cut off at its top corner."""
+INK_BLOT = (0, 0, 0.45, 0.55)
+"""Scan 7's small round blot."""
 
 PICKS = (
     Pick("blood", 1, DRIED_BLOOD), Pick("blood", 14, DRIED_BLOOD, SMEAR_TOP),
@@ -54,6 +60,7 @@ PICKS = (
     Pick("water", 5), Pick("water", 6), Pick("water", 3, part=NO_EDGE_LINE),
     Pick("mud", 7, MUD), Pick("mud", 6, MUD),
     Pick("smudge", 14, HAND_INK, SMEAR_TOP), Pick("smudge", 7, HAND_INK),
+    Pick("ink", 1, HAND_INK, INK_BLOTS), Pick("ink", 2, HAND_INK, INK_SPECKS), Pick("ink", 7, HAND_INK, INK_BLOT), Pick("ink", 1, HAND_INK, INK_FLECKS),
     Pick("wear", 9), Pick("wear", 13, HAND_INK), Pick("wear", 16), Pick("wear", 3, part=NO_EDGE_LINE),
 )
 

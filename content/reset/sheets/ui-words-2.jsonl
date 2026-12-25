@@ -238,6 +238,7 @@
 {"id": "rule_now_of", "kind": "state", "text": "now {n} of {cap}", "where": "rules, opened from the mix bar, in an open rule", "serves": "SC75", "from": "new"}
 {"id": "rule_needs", "kind": "heading", "text": "Needs", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
 {"id": "rule_seasons", "kind": "heading", "text": "Seasons", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
+{"id": "rule_fit", "kind": "heading", "text": "Recommended", "where": "rules, opened from the mix bar, first in the list of what a rule runs: the jobs that meet its need or make its store", "serves": "SC75", "from": "new"}
 {"id": "rule_mixes", "kind": "heading", "text": "Mixes", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_jobs", "kind": "heading", "text": "Jobs", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}
@@ -335,6 +336,8 @@
 {"id": "sound_on", "kind": "state", "text": "Sound on", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.on"}
 {"id": "sound_off", "kind": "state", "text": "Sound off", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.off"}
 {"id": "sound_device", "kind": "state", "text": "This device", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.device"}
+{"id": "credits", "kind": "heading", "text": "Credits", "where": "the settings, above Sound", "serves": "SC79", "from": "new"}
+{"id": "credits_lead", "kind": "state", "text": "Some of the sounds and music are by these people.", "where": "the settings, under Credits, over the names", "serves": "SC79", "from": "new"}
 {"id": "text_size", "kind": "state", "text": "Text size", "where": "settings", "serves": "SC70", "from": "new"}
 {"id": "less_motion", "kind": "state", "text": "Less movement", "where": "settings", "serves": "SC70", "from": "new"}
 {"id": "bill_paid", "kind": "state", "text": "Paid", "where": "the season's bill", "serves": "EN64", "from": "new"}
@@ -389,6 +392,21 @@
 {"id": "anchor_at=gallery", "kind": "value", "text": "gallery", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
 {"id": "anchor_at=beds", "kind": "value", "text": "beds", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
 {"id": "anchor_at=post", "kind": "value", "text": "post", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "fed_sick=whole", "kind": "value", "text": "all they need", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "fed_sick=lesser", "kind": "value", "text": "only the lesser amount", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "fed_sick=cold", "kind": "value", "text": "nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=beds", "kind": "value", "text": "the root beds get nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=floor", "kind": "value", "text": "the floor stones get nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=forge", "kind": "value", "text": "the forge gets nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=gallery", "kind": "value", "text": "the gallery lamps get nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=greens", "kind": "value", "text": "Mary's greens get nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=post", "kind": "value", "text": "the Ashwood post gets nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=reading", "kind": "value", "text": "the reading lamps get nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=small", "kind": "value", "text": "the children's bed gets nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=wall", "kind": "value", "text": "the drying wall gets nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=yard", "kind": "value", "text": "the yard lamps get nothing", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=low", "kind": "value", "text": "one of them gets only the lesser amount", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
+{"id": "went_cold=nothing", "kind": "value", "text": "they all get what they need", "where": "in the lines that name it", "serves": "SC30", "from": "new"}
 {"id": "want=mary", "kind": "value", "text": "She had her mother's barley put by in small bags, and she wanted to sow it in the warm ground.", "where": "Book, Mary's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-7/bag_ask.2"}
 {"id": "tie=mary", "kind": "value", "text": "Her husband was called Bartholomew. He used to put salt on his food while she was still carrying it.", "where": "Book, Mary's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:iv-7/chatter_iv7b_8625"}
 {"id": "want=martin", "kind": "value", "text": "He came here with a spear shaft that had no head on it, and he wanted iron to make one.", "where": "Book, Martin's page, once any line `from` names has been said; it can be lost at a turn", "serves": "SC52", "from": "sheet:i-1/SL4.1 sheet:i-1/SL4.1.2 sheet:i-2/CO2.4.2"}

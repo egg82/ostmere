@@ -33,6 +33,8 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return a.SplitStore(StoreId(sent.store), tuple((ConsumerId(s.consumer), s.share) for s in sent.shares))
         case r.PayBill():
             return a.PayBill(BillId(sent.line))
+        case r.SizeCarts():
+            return a.SizeCarts(sent.small)
         case _:
             return _mixes(sent)
 

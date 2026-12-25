@@ -1,5 +1,5 @@
 // The player's day as one length: what is spoken for, and under it the mix, both against the same end of the day. On a wide page the
-// borders in the mix can be dragged as well; a phone has none (css/mixes.css), and the rows do all of it without.
+// borders in the mix can be dragged as well; a phone has none (css/mixes.css). A tap on a job's part opens its row. The rows do all of it without.
 import { el, keyed } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { dayLines, percent, spans, type idleIn } from "./facts";
@@ -11,7 +11,7 @@ export const hueOf = (order: number): string => `hue-${order % HUES}`;
 export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null; idle: ReturnType<typeof idleIn> }
 
 /** `drag` gets which border, and where to in basis points of the day; `going` says that this drag has changed something already. True: it did now. */
-export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, going: boolean) => boolean): { node: HTMLElement; draw(shown: BarShown): void } {
+export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, going: boolean) => boolean, pick: (order: number) => void): { node: HTMLElement; draw(shown: BarShown): void } {
   const node = el("section", "mix-day");
   const tracks = el("div", "day-tracks");
   const claims = el("div", "claim-track");
@@ -24,6 +24,12 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
   for (const drawing of [claims, mix, grips, end]) drawing.setAttribute("aria-hidden", "true");
   mix.append(segs, grips);
   tracks.append(claims, mix, end);
+  let lie: ReturnType<typeof spans> = [];
+  tracks.addEventListener("click", (e) => {
+    const { left, width } = mix.getBoundingClientRect(), at = ((e.clientX - left) / width) * WHOLE;
+    const on = lie.find((s) => at >= s.from && at < s.from + s.share);
+    if (on) pick(on.order);
+  });
   node.append(tracks, words);
 
   function grip(border: number): { node: HTMLElement } {
@@ -36,6 +42,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
       going = drag(border, Math.round(((e.clientX - left) / width) * WHOLE / PERCENT) * PERCENT, going) || going;
     });
     for (const end of ["pointerup", "pointercancel"] as const) node.addEventListener(end, () => { down = false; });
+    node.addEventListener("click", (e) => { if (going) e.stopPropagation(); });
     return { node };
   }
 
@@ -49,7 +56,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
       seg.style.width = wide(c.share);
       return seg;
     }));
-    const lie = spans(parts);
+    lie = spans(parts);
     made = keyed(segs, lie, (s) => s.key, made, () => ({ node: el("div") }));
     for (const s of lie) {
       const seg = made.get(s.key)!.node;

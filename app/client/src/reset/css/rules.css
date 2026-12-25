@@ -60,7 +60,6 @@
 .rule-sheet .group-title { padding: .6rem 0 .3rem; }
 .rule-sheet .mix-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 40%)), 1fr)); gap: 4px; padding: 0; }
 .rule-sheet .mix-tile { background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
-.rule-sheet .mix-tile[data-value="new"] { background: none; box-shadow: inset 0 0 0 1px var(--ink-dim); }
 .rule-sheet .mix-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .rule-sheet .mix-tile[aria-pressed="true"]::after { content: "\2713" / ""; margin-left: auto; }
 /* large text on a phone: what it runs stands under what it waits on, each the width of the row */

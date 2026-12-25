@@ -275,8 +275,8 @@ def home_after_60_days() -> r.Shown:
 def places() -> r.Shown:
     lane = Thing(id="l3", name="Cooper's Lane")
     marks = [p.MapMark(place=t.id, name=t.name, x=200 + 90 * i, y=300) for i, t in enumerate((TOWN, MILL, QUAY, lane))]
-    guards = [a.Guard(guard="w1", name="A lamp on the bridge", on=True, costs=[amount(6, 2)]),
-              a.Guard(guard="w2", name="A dog", on=False, costs=[amount(7, 5)])]
+    guards = [a.Guard(guard="w1", name="A lamp on the bridge", on=True, costs=[amount(6, 2)], work=0),
+              a.Guard(guard="w2", name="A dog", on=False, costs=[amount(7, 5)], work=0)]
     loses = [amount(7, 14)]
     kinds = (ScreenKind.MAP, ScreenKind.ROADS, ScreenKind.NEEDS, ScreenKind.BILL, ScreenKind.ORDERS)
     return view(
@@ -284,8 +284,8 @@ def places() -> r.Shown:
                 place(lane, picture=None, became="Finished. Every door on it is red.")],
         map=[p.MapSheet(sheet="n1", title="The near side", new=False, picture=picture("map_near"), marks=marks[:2], names=[], lamps=[], rim=[], dunes=False),
              p.MapSheet(sheet="n2", title="Over the bridge", new=True, picture=picture("map_far"), marks=marks[2:], names=[], lamps=[], rim=[], dunes=False)],
-        roads=[a.Road(road="r1", name="The bridge road", raids=MILL, loses=loses, guards=guards, posted=[], forecast=True),
-               a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None)], posted=[], forecast=True)],
+        roads=[a.Road(road="r1", name="The bridge road", raids=a.Said(id=MILL.id, name=MILL.name), loses=loses, guards=guards, standing=[a.Said(id="s1", name="A lamp")], turned=a.Said(id="s2", name=None), posted=[], forecast=True, settings=[]),
+               a.Road(road="r2", name="The quay road", raids=None, loses=[], guards=[a.Guard(guard="w3", name="A gate", on=True, costs=None, work=0)], standing=[], turned=None, posted=[], forecast=True, settings=[])],
         needs=[a.NeedBar(row=i, name=t.name, place=t.id, needs_units=90 * Q, arrived_units=(40 + 9 * i) * Q, on_road_units=12 * Q,
                          short_at=None if i else NOW + 4 * DAY) for i, t in enumerate((MILL, QUAY, lane))],
         season=a.Season(season_id="dry", next_id="rain", name="The dry weeks", effects=["Paint dries in half the time."], next="Rain, by the look of the hill.", days_left=6),

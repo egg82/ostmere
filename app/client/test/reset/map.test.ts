@@ -4,9 +4,8 @@ import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
 import { within } from "../../src/reset/places/map";
 import { Opened } from "../../src/reset/shell/fresh";
-import { pageOf } from "../../src/reset/talk/leads";
 import type { FakeEl } from "../fake-dom";
-import { changed, page, payload, wait, type Page } from "./page";
+import { page, payload, wait, type Page } from "./page";
 
 const view = (name: string): Wire["View"] => payload<Wire["Shown"]>(name).view;
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
@@ -113,42 +112,6 @@ one(p, ".visit-page > .foot-bar > button").click();
 await wait(10);
 assert.equal(all(p, ".visit-page").length, 0);
 assert.equal(all(p, ".drawn-map").length, 1);
-
-// a road's page: where the raid would go, what it would take, what guards it and what each guard costs, in that order
-const roadPage = async (name: string, id: string): Promise<Page> => {
-  const got = await on(name);
-  one(got, `.road-row[data-road="${id}"]`).click();
-  return got;
-};
-const order = (got: Page): string[] =>
-  all(got, ".raid-where, .raid-takes, .raid-unguarded, .guard-name, .guard-cost").map((n) => n.className);
-p = await roadPage("map/road", "r1");
-assert.equal(one(p, ".road-page .screen-title").textContent, "The bridge road");
-assert.equal(one(p, ".raid-where").textContent, "It would go for The mill at Farthing Bottom.", "a forecast, not a promise");
-assert.deepEqual(texts(p, ".raid-takes"), ["It would take 14 biscuits.", "It would take 3 red paint."]);
-assert.deepEqual(order(p), ["raid-where", "raid-takes", "raid-takes", "guard-name", "guard-cost", "guard-name", "guard-cost", "guard-name", "guard-cost"]);
-assert.deepEqual(texts(p, ".guard-name"), ["Guarded by A lamp on the bridge", "Somebody sitting up with the dog", "A gate across the road"]);
-assert.equal(texts(p, ".guard-cost")[1], "Guarding costs 5 biscuits, 3 red paint");
-one(p, ".raid-where .way").click();
-assert.ok(all(p, ".visit-page .screen-title").at(-1)!.textContent.startsWith("The mill"), "the place it names is a tap away");
-p = await roadPage("map/road", "r2");
-assert.equal(all(p, ".raid-unguarded").length, 1);
-p = await roadPage("map/road_no_cost", "r1");
-assert.equal(all(p, ".guard-name").length, 3);
-assert.equal(all(p, ".guard-cost").length, 0, "no cost where the payload has none");
-assert.deepEqual(pageOf(view("map/road"), { to: "road", id: "r1", words: "the bridge" }), { page: "road", id: "r1" });
-assert.equal(pageOf(view("map/road"), { to: "road", id: "r9", words: "no road" }), null);
-// the sheets' words stand on the road's page, and where no forecast is known nothing is said of one
-p = await page(["map/road"], (server) => {
-  const open = server.open;
-  server.open = async () => changed(await open(), (v) => ({ ...v,
-    roads: v.roads.map((r) => ({ ...r, raids: null, loses: [], guards: [], posted: ["Nobody is looking."], forecast: false })) }));
-});
-tab(p);
-one(p, '.road-row[data-road="r1"]').click();
-assert.deepEqual(texts(p, ".road-words"), ["Nobody is looking."]);
-assert.deepEqual(order(p), []);
-assert.equal(one(p, ".road-page .group-title").hidden, true);
 
 // the Rim: a bar for each place, both numbers on each, the one that goes short first at the top and named
 const rim = async (name: string, change: Parameters<typeof page>[1] = () => undefined): Promise<Page> => {

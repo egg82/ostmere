@@ -115,7 +115,7 @@ add(p);
 await save(p);
 assert.deepEqual(sent(p), ["save_mix", "run_mix"]);
 
-// 5 and 6: needs, then stores; a need offers the mixes, New mix and the jobs, and only a card that meets it comes picked
+// 5 and 6: needs, then stores; a need offers what meets it, then the mixes, New mix and the other jobs, and nothing comes picked
 const rules = async (change?: (v: Wire["View"]) => Wire["View"]): Promise<[Page, FakeEl]> => {
   const got = await up((v) => ({ ...(change?.(v) ?? v), cards: v.cards.map((c) => ({ ...c, queue_as: c.queue_as ?? "tap" })) }));
   press(one(got, '.tab[data-tab="rules"]'));
@@ -131,8 +131,10 @@ assert.deepEqual(offered(row, "when").slice(2, 4), ["season dry", `store ${store
 const jobs = base.cards.map((c) => `tap ${c.card}`);
 const mixes = base.mixes.map((m) => `mix ${m.mix}`);
 const addButton = (): string | null => row.querySelector(".rule-add")!.getAttribute("aria-disabled");
-assert.deepEqual(offered(row, "use"), [...mixes, "new", ...jobs]);
-assert.equal(picked(row, "use"), "tap c02");
+assert.equal(picked(row, "use"), "", "nothing is picked");
+pick(row, "when", "need n01");
+assert.deepEqual(offered(row, "use"), ["tap c02", ...mixes, "new", ...jobs.filter((j) => j !== "tap c02")]);
+assert.equal(picked(row, "use"), "");
 pick(row, "when", "need n02");
 assert.equal(picked(row, "use"), "", "nothing is picked");
 assert.equal(addButton(), "true");
@@ -140,11 +142,12 @@ assert.deepEqual(offered(row, "use"), [...mixes, "new", ...jobs]);
 pick(row, "use", jobs[0]!);
 assert.equal(addButton(), "false");
 pick(row, "when", `store ${stores[0]}`);
-assert.deepEqual(offered(row, "use"), [...mixes, "new", ...jobs]);
+assert.deepEqual(offered(row, "use").sort(), [...mixes, "new", ...jobs].sort());
 
 // 3: from a rule, saving comes back to it with the new mix picked and all that was set
 [p, row] = await rules();
 pick(row, "when", `store ${stores[1]}`);
+pick(row, "use", `mix ${base.mixes[0]!.mix}`);
 press(row.querySelector(".rule-over")!);
 type(row, "at", "80");
 const set = (): unknown[] => [picked(row, "when"), row.querySelector(".rule-over")!.getAttribute("aria-pressed"), reads(row, "at"), reads(row, "until")];
@@ -167,6 +170,14 @@ assert.deepEqual([set(), picked(row, "use"), sent(p)], [before, `mix ${made}`, [
 press(row.querySelector(".rule-add")!);
 await wait(20);
 assert.equal((p.server.asked.at(-1)!.action as { rules: { mix: string }[] }).rules[0]!.mix, made);
+
+// before anything else is picked too
+[p, row] = await rules();
+pick(row, "use", "new");
+add(p);
+await save(p);
+row = ruleRows(p)[0]!;
+assert.deepEqual([picked(row, "when"), picked(row, "use")], ["", `mix ${(p.server.asked[0]!.action as { mix: string }).mix}`]);
 
 // the focus goes into the editor, to its first control, and comes back to a button that is on screen: the list's own, since its
 // entry is shut away, and so is the head's "New mix" once there is a mix

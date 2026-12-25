@@ -31,7 +31,7 @@ def test_the_next_raid_does_what_was_forecast(made: Catalogue, more: Mapping[Nam
     for _ in range(8):
         said = forecast(made, economy, more)
         after = dawns(made, economy, 1, more)[-1]
-        assert said is not None
+        assert said is not None and not (said.turned and said.takes)
         if new := after.raids.untold[len(economy.raids.untold):]:
             raids += 1
             assert new == ((said.place, *next(iter(said.takes.items()), (None, 0))),)
@@ -44,7 +44,8 @@ def test_the_next_raid_does_what_was_forecast(made: Catalogue, more: Mapping[Nam
 def test_it_says_what_guards_each_place_and_what_would_go(made: Catalogue) -> None:
     start = holding(meals=900, charwood=900)
     assert forecast(made, start, FOOD) == Ahead(ROADS[1], {StoreId("charwood"): units(48)}, dict(zip(ROADS, ("escort", None, None, None))))
-    assert forecast(made, start, BOTH) == Ahead(ROADS[1], {}, dict(zip(ROADS, ("dust", "escort", None, None))))
+    assert forecast(made, start, BOTH) == Ahead(ROADS[1], {}, dict(zip(ROADS, ("dust", "escort", None, None))),
+                                                    standing=("escort",), turned=True)
 
 
 def test_a_guard_moved_after_its_turn_is_shown_as_none(made: Catalogue) -> None:

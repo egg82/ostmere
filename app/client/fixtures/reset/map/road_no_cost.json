@@ -629,8 +629,8 @@
     "road": "r1",
     "name": "The bridge road",
     "raids": {
-     "id": "l1",
-     "name": "The mill at Farthing Bottom"
+     "id": "wood",
+     "name": "the wood carts"
     },
     "loses": [
      {
@@ -649,63 +649,86 @@
     "guards": [
      {
       "guard": "w1",
-      "name": "A lamp on the bridge",
+      "name": "Guard for the food carts",
       "on": true,
-      "costs": null
+      "costs": null,
+      "work": 0
      },
      {
       "guard": "w2",
-      "name": "Somebody sitting up with the dog",
-      "on": false,
-      "costs": null
+      "name": "Iron pins for the carts",
+      "on": true,
+      "costs": null,
+      "work": 0
      },
      {
-      "guard": "w3",
-      "name": "A gate across the road",
-      "on": false,
-      "costs": null
+      "guard": "w4",
+      "name": "Guard for the wood carts",
+      "on": true,
+      "costs": null,
+      "work": 0
      }
     ],
+    "standing": [],
+    "turned": null,
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "settings": [
+     {
+      "setting": "s9",
+      "name": "Boats on the run",
+      "at_place": null,
+      "option": "big",
+      "options": [
+       {
+        "option": "big",
+        "name": "Barges",
+        "effect": "A barge takes 3 days and carries more."
+       },
+       {
+        "option": "small",
+        "name": "Skiffs",
+        "effect": "Skiffs go 2x as often and carry less."
+       }
+      ],
+      "counts_from": null
+     }
+    ]
    },
    {
     "road": "r2",
     "name": "The road along the quay to the sail loft",
     "raids": {
-     "id": "l2",
-     "name": "The quay"
+     "id": "fuel",
+     "name": "the fuel carts"
     },
-    "loses": [
-     {
-      "store": "s03",
-      "name": "sheets of hand-pressed blotting paper",
-      "one": "sheet of hand-pressed blotting paper",
-      "units": 432000000
-     }
-    ],
+    "loses": [],
     "guards": [
      {
-      "guard": "w1",
-      "name": "A lamp on the bridge",
-      "on": false,
-      "costs": null
-     },
-     {
-      "guard": "w2",
-      "name": "Somebody sitting up with the dog",
-      "on": false,
-      "costs": null
-     },
-     {
       "guard": "w3",
-      "name": "A gate across the road",
-      "on": false,
-      "costs": null
+      "name": "Guard for the causeway's carts",
+      "on": true,
+      "costs": null,
+      "work": 7200
      }
     ],
+    "standing": [
+     {
+      "id": "escort",
+      "name": "an escort"
+     },
+     {
+      "id": "lamps",
+      "name": "lamps"
+     }
+    ],
+    "turned": {
+     "id": "raid_turned",
+     "name": "It would be turned away."
+    },
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "settings": []
    }
   ],
   "camp": null,
@@ -2191,7 +2214,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "b257db1385ce5a79",
+   "revision": "1b27385a2a6c1684",
    "new_page_ids": [
     "j3",
     "j4",
@@ -2989,6 +3012,10 @@
    {
     "word": "heading/rule_seasons",
     "text": "Seasons"
+   },
+   {
+    "word": "heading/rule_fit",
+    "text": "Recommended"
    },
    {
     "word": "heading/rule_mixes",

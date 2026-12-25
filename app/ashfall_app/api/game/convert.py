@@ -5,12 +5,12 @@ from ...economy.steps import Landing
 from ...game.actions import OrderList
 from ...game.screen import View
 from ...game.told import SeasonView
-from ...game.work import REST, Named
+from ...game.work import REST, TURNED_AWAY, Named
 from . import around, days, view, work
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row
 from .convert_drawn import people, picture, places, sheet, sound
-from .convert_work import answers, card
+from .convert_work import answers, card, setting
 from .convert_words import beside, book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
 from .names import Names
 
@@ -28,7 +28,8 @@ def wire_view(v: View) -> view.View:
         cards=[card(n, c) for c in v.cards], stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
         queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes],
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
-        roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone) for f in v.felt],
+        roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone,
+                          need_out=None if f.need_out is None else around.FeltOut(text=f.need_out.text, leads=beside(f.need_out.leads))) for f in v.felt],
         rule_needs=[days.RuleNeed(need=x.state, name=x.name, met_by=n.things(Named.CARD, x.cards)) for x in v.rule_needs],
         picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
         map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
@@ -108,12 +109,17 @@ def _party_order(n: Names, v: View) -> list[days.PartyChoice]:
 
 def _roads(n: Names, v: View) -> list[around.Road]:
     return [around.Road(
-        road=r.road, name=n(Named.PLACE, r.road), raids=None if r.place is None else n.thing(Named.PLACE, r.place),
-        loses=n.amounts(r.loses),
+        road=r.road, name=n(Named.PLACE, r.road), raids=None if r.place is None else _said(n, Named.RAID_WHERE, r.place),
+        loses=n.amounts(r.loses), standing=[_said(n, Named.RAID_GUARD, g) for g in r.guards],
+        turned=_said(n, Named.RAID_STATE, TURNED_AWAY) if r.turned else None,
         guards=[around.Guard(guard=g.guard, name=n(Named.GUARD, g.guard), on=g.on,
-                             costs=None if g.cost is None else n.amounts(g.cost)) for g in r.guard_rows],
-        posted=list(r.words), forecast=r.forecast,
+                             costs=None if g.cost is None else n.amounts(g.cost), work=g.hours) for g in r.guard_rows],
+        posted=list(r.words), forecast=r.forecast, settings=[] if r.setting is None else [setting(n, r.setting)],
     ) for r in v.raids]
+
+
+def _said(n: Names, kind: Named, id: str) -> around.Said:
+    return around.Said(id=id, name=n.maybe(kind, id))
 
 
 def _needs(v: View) -> list[around.NeedBar]:

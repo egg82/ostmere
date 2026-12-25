@@ -1,30 +1,36 @@
 // The notes nobody has dismissed (SC53). There is one queue for the whole page and never more than one note up, in a small box laid
-// over the page beside its thing, which has the ring. A note whose thing isn't in sight doesn't hold back one whose thing is. A note
-// goes with its cross, or when its thing is used: every tap and every done action comes here.
-// Where no side of its thing has room it takes the nearest gap on a page with no strip; else it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
-// A sheet is modal and over everything, so no note is up while one is.
+// over the page beside its thing, which glows, and it goes where its thing goes. A thing past the screen's edge is pointed to from
+// there, and one on another tab from that tab's mark; neither holds back a note whose thing is in sight. A note goes with its cross,
+// or when its thing is used: every tap and every done action comes here.
+// It may lie over things to tap, so it comes in only with no finger down and none just lifted (work/press.ts). A scene and a sheet have
+// the page to themselves.
 import type { Wire } from "../../api/reset";
-import { el } from "../../ui/dom";
-import { keptOf } from "../book/kept";
-import { wide } from "../frame/scroll";
+import { bringIntoView, el } from "../../ui/dom";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
 import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
-import { Passed } from "./passed";
-import { type Box, over, placeBy, type Spot } from "./place";
-import { beneath, boxOf, clip, inSight, newestOn, noStrip, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
-import { TAPPED, thingOf, type Used } from "./things";
+import { type Box, edgeOf, may, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
+import { covered, rectOf, seenFor, seenScreen } from "./room";
+import { type Found, TAPPED, thingOf, type Used } from "./things";
 
 type Note = Wire["Note"];
 
-const TAPPABLE = ".strip, button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
-/** The widths the box is tried at, the widest first: a narrower one fits a narrower gap. */
+type Due = Found & { readonly n: Note };
+
+const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
+/** The strip, the tabs, and the bars over the tabs. */
+const NEVER = ".strip, .tabs, .trail-bar, .th-foot";
+/** The widths the box is tried at, the widest first. */
 const WIDTHS = [320, 240, 180];
+/** How far the box keeps from the screen's edges. */
+const MARGIN = 8;
 /** A scroll has come to rest when none has come for this long. */
 const REST_MS = 150;
+const RANK: Readonly<Record<Found["at"], number>> = { here: 0, above: 1, below: 1, tab: 2 };
+const EDGE: Readonly<Partial<Record<Found["at"], readonly Side[]>>> = { above: ["under"], below: ["over"] };
 
 export class Notes {
   /** Dismissed on this page. The server may not have heard yet. */
@@ -33,50 +39,34 @@ export class Notes {
   private readonly told = new Set<string>();
   private readonly box = el("div", "note");
   private readonly say = el("div", "heard-only note-said");
-  private readonly passed = new Passed();
-  private up: { line: string; thing: HTMLElement } | null = null;
-  private latest: { ctx: ScreenContext; view: View } | null = null;
   private readonly mention = new Mention();
+  private up: Due | null = null;
+  private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
   private timer = 0;
   private frame = 0;
   private rest = 0;
-  /** What the box was last put down by, and where both stood. */
-  private stood: { by: HTMLElement; from: Box; spot: Spot } | null = null;
-  /** The strip's newest line that has been on screen, and the one a press has come after since. */
-  private seen: Element | null = null;
-  private pressed: Element | null = null;
-  /** One is to lie over the strip as soon as it may. */
-  private waits = false;
-  /** The strip the box lies over, and the words as they were before they were cut to it. */
-  private under: HTMLElement | null = null;
-  private full: Node[] = [];
-  private open: () => void = () => undefined;
+  /** Where the box was last put, and where what it stands by was. */
+  private stood: { due: Due; from: Box; spot: Spot } | null = null;
 
   constructor(private readonly press: Press) {
     this.say.setAttribute("aria-live", "polite");
     this.box.hidden = true;
-    document.body.append(this.box, this.say, this.passed.node);
+    document.body.append(this.box, this.say);
     const again = (): void => { window.setTimeout(() => this.draw(), 0); };
     document.addEventListener("scroll", () => this.scroll(), true);
-    document.addEventListener("click", () => {
-      const line = newestOn(stripNode());
-      if (line === this.seen) this.pressed = line;
-    }, true);
-    this.box.addEventListener("click", (e) => {
-      if (this.box.classList.contains("cut") && !(e.target as Element).closest(".cross")) this.open();
-    });
+    this.box.addEventListener("click", (e) => { if (!(e.target as Element).closest("button")) this.toThing(); });
     this.box.addEventListener("keydown", (e) => {
-      if (!this.box.classList.contains("cut") || !(e.target as Element).matches(".note-words") || (e.key !== "Enter" && e.key !== " ")) return;
+      if (!(e.target as Element).matches(".note-words") || (e.key !== "Enter" && e.key !== " ")) return;
       e.preventDefault();
-      this.open();
+      this.toThing();
     });
     document.addEventListener("close", again, true);
     document.addEventListener("click", again);
     window.addEventListener("resize", again);
   }
 
-  /** Once a frame the box goes as far as what it stands by; a gap is looked for again at rest, or when it would cover something. */
+  /** Once a frame the box goes as far as its thing; what has come in sight is looked for at rest. */
   private scroll(): void {
     window.clearTimeout(this.rest);
     this.rest = window.setTimeout(() => this.draw(), REST_MS);
@@ -84,14 +74,13 @@ export class Notes {
   }
 
   private follow(): void {
-    if (!this.up || !this.stood || this.box.hidden) return;
-    const { by, from, spot } = this.stood, at = rectOf(by);
-    const box = { left: spot.left + at.left - from.left, top: spot.top + at.top - from.top, width: this.box.offsetWidth, height: this.box.offsetHeight };
-    const screen = seenScreen();
-    const inside = box.left >= screen.left && box.top >= screen.top && box.left + box.width <= screen.left + screen.width
-      && box.top + box.height <= screen.top + screen.height;
-    if (!inside || !inSight(this.up.thing, screen) || this.taken(this.under).some((t) => over(box, t))) return this.draw();
-    this.put(box);
+    if (!this.up || !this.latest || this.box.hidden) return;
+    const now = thingOf(this.latest.view, this.up.n);
+    if (now?.thing !== this.up.thing || now.at !== this.up.at || !this.place(this.up)) this.draw();
+  }
+
+  private toThing(): void {
+    if (this.up && EDGE[this.up.at]) bringIntoView(document, this.up.thing);
   }
 
   /** The page has been drawn. */
@@ -100,87 +89,69 @@ export class Notes {
     this.draw();
   }
 
-  /** Whether this press may bring a line of talk: the strip is in sight, its newest line had been, and no note is on it or waits for it. */
-  leaves(strip: HTMLElement): boolean {
-    return !sheetUp() && !this.waits && !this.under && shownWhole(strip) && this.pressed === newestOn(strip);
-  }
-
-  /** Puts up the note whose turn it is and places it by its thing, or takes the box away. */
+  /** Puts up the note whose turn it is and places it, or takes the box away. One that finds no place holds nobody back (ruling 634). */
   private draw(): void {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
-    this.waits = false;
-    if (sheetUp()) return this.clear();
-    const waiting = this.mention.among(view).filter((n) => !this.gone.has(n.line));
-    const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
-      const thing = thingOf(view, n);
-      return thing ? { n, thing } : null;
-    };
-    const held = waiting.find((n) => n.line === this.up?.line);
-    let next = held ? found(held) : null;
-    for (let i = 0; !next && i < waiting.length; i++) next = found(waiting[i]!);
-    if (!next) { this.clear(); this.look(); return; }
-    // a new one doesn't come up under the finger that has just dismissed the last
-    if (next.n.line !== this.up?.line) {
-      this.since ??= this.press.now();
-      const wait = this.press.wait(this.since);
-      if (wait > 0) {
-        this.waits = true;
-        this.clear();
-        this.look();
-        window.clearTimeout(this.timer);
-        this.timer = window.setTimeout(() => this.draw(), wait);
-        return;
+    window.clearTimeout(this.timer);
+    if (covered()) return this.clear();
+    const rank = (d: Due): number => (d.n.line === this.up?.n.line && d.at !== "tab" ? -1 : RANK[d.at]);
+    const due = this.mention.among(view).filter((n) => !this.gone.has(n.line))
+      .flatMap((n): Due[] => { const found = thingOf(view, n); return found ? [{ ...found, n }] : []; }).sort((a, b) => rank(a) - rank(b));
+    for (const one of due) {
+      if (this.comes(one)) {
+        this.since ??= this.press.now();
+        const wait = this.press.wait(this.since);
+        if (wait > 0) {
+          this.clear();
+          this.timer = window.setTimeout(() => this.draw(), wait);
+          return;
+        }
       }
+      if (this.stand(ctx, view, one)) { this.since = null; return; }
     }
+    this.clear();
     this.since = null;
-    const first = next, rest = noStrip() ? waiting.filter((n) => n !== first.n).flatMap((n) => found(n) ?? []) : [];
-    if (![first, ...rest].some((one) => this.stand(ctx, view, one)) && rest.length > 0) this.stand(ctx, view, first);
-    this.look();
+    if (due[0]) this.light(view, due[0]);
   }
 
-  /** False: no place, hidden, its thing ringed. With a strip it waits for it and holds the rest; with none it holds nobody (ruling 634). */
-  private stand(ctx: ScreenContext, view: View, { n, thing }: { n: Note; thing: HTMLElement }): boolean {
-    if (n.line !== this.up?.line) this.fill(ctx, view, n);
-    this.ring(view, n, thing);
-    this.up = { line: n.line, thing };
-    if ((this.box.hidden = !this.place(thing))) return false;
+  /** Whether this would come in where none stood: another note, or the same by its thing after its tab. */
+  private comes({ n, at }: Due): boolean {
+    return this.box.hidden || this.up?.n.line !== n.line || (this.up.at === "tab") !== (at === "tab");
+  }
+
+  /** False: no side of what it stands by has room. */
+  private stand(ctx: ScreenContext, view: View, due: Due): boolean {
+    const { n } = due;
+    if (n.line !== this.box.dataset["note"]) this.fill(ctx, view, n);
+    this.box.hidden = false;
+    if (!this.place(due)) { this.box.hidden = true; return false; }
+    this.light(view, due);
+    const words = this.box.querySelector(".note-words")!;
+    const button = EDGE[due.at] !== undefined && !words.querySelector(".way");
+    for (const [name, value] of [["role", "button"], ["tabindex", "0"]] as const) if (button) words.setAttribute(name, value); else words.removeAttribute(name);
     if (!this.told.has(n.line)) this.say.textContent = n.text;
     this.told.add(n.line);
     this.mention.shown(n);
     return true;
   }
 
-  /** The strip's newest line counts as seen while the strip is on screen with nothing of ours over it. */
-  private look(): void {
-    const strip = stripNode();
-    if (strip && !this.under && shownWhole(strip) && (this.box.hidden || !over(rectOf(strip), boxOf(this.box)))) this.seen = newestOn(strip);
-  }
-
   private clear(): void {
-    this.lie(null);
     this.box.hidden = true;
     this.up?.thing.classList.remove("noted");
   }
 
-  private ring(view: View, n: Note, thing: HTMLElement): void {
-    if (this.up && this.up.thing !== thing) this.up.thing.classList.remove("noted");
-    thing.classList.toggle("noted", n.beside !== null && !thing.matches(".home-notes") && view.questions.length === 0);
+  private light(view: View, due: Due): void {
+    if (this.up?.thing !== due.thing) this.up?.thing.classList.remove("noted");
+    this.up = due;
+    due.thing.classList.toggle("noted", due.n.beside !== null && !due.thing.matches(".home-notes") && view.questions.length === 0);
   }
 
   private fill(ctx: ScreenContext, view: View, n: Note): void {
     const words = el("p", "note-words"), go = n.leads && leads(ctx, view, n.leads);
     words.append(...(go ? [way(go, n.text, (g) => { this.dismiss(ctx, n.line); g(); })] : linked(ctx, view, n.text, n.links)));
     this.box.dataset["note"] = n.line;
-    this.lie(null);
-    this.full = [...words.childNodes];
     this.box.replaceChildren(words, cross(ctx, () => this.dismiss(ctx, n.line)));
-    this.open = () => {
-      keptOf(ctx.actions).part = "notes";
-      ctx.visited.tab = "book";
-      this.dismiss(ctx, n.line);
-      ctx.done();
-    };
   }
 
   /** The cross. The keyboard, which was on it, goes to the thing. */
@@ -193,86 +164,44 @@ export class Notes {
     button?.focus({ preventScroll: true });
   }
 
-  /** What can be tapped, as far as it is in sight. `but`: the strip, when the box is to lie over it; what has scrolled under it can't be. */
-  private taken(but: HTMLElement | null = null): Box[] {
-    const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
-    return Array.from(document.querySelectorAll<HTMLElement>(TAPPABLE))
-      .filter((n) => !this.box.contains(n) && !but?.contains(n) && !(but && beneath(n, but, this.box)))
-      .map((n) => (panel?.contains(n) ? clip(rectOf(n), rectOf(panel)) : rectOf(n))).filter((r) => r.width > 0 && r.height > 0);
+  private round(): Round {
+    const all = (selector: string): HTMLElement[] => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((n) => !this.box.contains(n));
+    const boxes = (nodes: HTMLElement[]): Box[] => nodes.map(rectOf).filter((r) => r.width > 0 && r.height > 0);
+    const { left, top, width, height } = seenScreen();
+    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
   }
 
-  private put({ left, top }: Spot): void {
-    this.box.style.left = `${left}px`;
-    this.box.style.top = `${top}px`;
+  private put(spot: Spot, by: Box, points: boolean): void {
+    this.box.style.left = `${spot.left}px`;
+    this.box.style.top = `${spot.top}px`;
+    this.box.dataset["side"] = points ? spot.side : "";
+    this.box.style.setProperty("--point", `${pointAt(spot, this.size(), by)}px`);
   }
 
-  /** Beside its thing where there is room, else over the strip, whose tap has another way, or in the nearest gap where the page
-   *  has no strip; false where neither may. */
-  private place(thing: HTMLElement): boolean {
-    const keyboard = document.activeElement?.matches(".note-words") === true;   // taking the button away drops it
-    this.lie(null);
-    const screen = seenScreen(), taken = this.taken(), at = rectOf(thing), strip = stripNode();
-    this.box.hidden = false;
-    const bare = noStrip();
+  private size(): { width: number; height: number } {
+    return { width: this.box.offsetWidth, height: this.box.offsetHeight };
+  }
+
+  /** It stays on the side it is on for as long as it may, and is else placed afresh. */
+  private place(due: Due): boolean {
+    const { thing, at } = due, round = this.round(), rect = rectOf(thing), points = !thing.matches(".home-notes");
+    const by = at === "above" || at === "below" ? edgeOf(rect, seenFor(thing, round.screen), at) : rect;
+    const was = this.stood;
+    if (was && was.due.n.line === due.n.line && was.due.at === at) {
+      const spot = { ...was.spot, left: was.spot.left + by.left - was.from.left, top: was.spot.top + by.top - was.from.top };
+      if (may({ ...spot, ...this.size() }, by, round)) { this.put(spot, by, points); return true; }
+    }
+    let best: { spot: Spot; cost: number; width: number } | null = null;
     for (const width of WIDTHS) {
-      this.box.style.width = `${Math.min(width, screen.width)}px`;
-      const spot = placeBy(at, { width: this.box.offsetWidth, height: this.box.offsetHeight }, screen, taken, bare);
-      if (!spot) continue;
-      this.put(spot);
-      this.stood = { by: thing, from: boxOf(thing), spot };
-      return true;
+      this.box.style.width = `${Math.min(width, round.screen.width)}px`;
+      const found = placeBy(by, this.size(), round, EDGE[at]);
+      if (found && (!best || found.cost < best.cost)) best = { ...found, width };
     }
-    if (!strip || !shownWhole(strip)) return false;
-    const room = boxOf(strip);
-    if (this.taken(strip).some((t) => over(room, t))) return false;
-    this.waits = this.pressed !== newestOn(strip);
-    if (this.waits) return false;
-    this.lie(strip);
-    this.put(room);
-    this.box.style.width = `${room.width}px`;
-    this.box.style.height = `${room.height}px`;
-    this.stood = { by: strip, from: room, spot: room };
-    this.cut();
-    if (keyboard) this.box.querySelector<HTMLElement>(".note-words")!.focus({ preventScroll: true });
+    if (!best) { this.stood = null; return false; }
+    this.box.style.width = `${Math.min(best.width, round.screen.width)}px`;
+    this.put(best.spot, by, points);
+    this.stood = { due, from: { left: by.left, top: by.top, width: by.width, height: by.height }, spot: best.spot };
     return true;
-  }
-
-  /** Takes the strip, or gives it back. While the box lies there the strip's own tap is off. */
-  private lie(strip: HTMLElement | null): void {
-    if (this.under) {
-      this.under.inert = false;
-      if (!strip) this.passed.tell(this.under);
-    }
-    this.under = strip;
-    if (strip) {
-      strip.inert = true;
-      this.passed.cover(strip);
-    }
-    this.box.classList.toggle("over-strip", strip !== null);
-    if (strip) return;
-    this.box.style.height = "";
-    if (this.box.classList.contains("cut")) {
-      const words = this.box.querySelector(".note-words")!;
-      words.replaceChildren(...this.full);
-      words.removeAttribute("role");
-      words.removeAttribute("tabindex");
-    }
-    this.box.classList.remove("cut");
-  }
-
-  /** Words too long for the strip's rows end at a whole word, and a tap then opens all of them. */
-  private cut(): void {
-    const words = this.box.querySelector<HTMLElement>(".note-words")!;
-    const long = (): boolean => words.scrollHeight > words.clientHeight + 1;
-    if (!long()) return;
-    this.box.classList.add("cut");
-    words.setAttribute("role", "button");
-    words.setAttribute("tabindex", "0");
-    const rest = words.textContent!.split(" ");
-    do {
-      rest.pop();
-      words.textContent = `${rest.join(" ")}\u2026`;
-    } while (rest.length > 1 && long());
   }
 
   /** A tap on the page. One on a note itself uses nothing. */

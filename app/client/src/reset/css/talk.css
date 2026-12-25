@@ -26,14 +26,25 @@
 :is(.way, .goes, .cross, .note-words):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .way:focus-visible, .note-words:focus-visible { outline-offset: 2px; }
 /* the one note that is up, over the page and out of its flow, beside its thing (talk/notes.ts) */
-body > .note { position: fixed; z-index: 30; background: var(--bg); box-shadow: var(--drop); }
+body > .note { position: fixed; z-index: 30; background: var(--press); border: solid var(--ink-dim); border-width: 1px 1px 1px 3px; box-shadow: 0 3px 14px rgb(0 0 0 / .7); }
+body > .note > .cross { background: none; box-shadow: none; }
+@media (hover: hover) { body > .note > .cross:hover { background: var(--raise); } }
 body > .note[hidden] { display: none; }
-/* over the strip: its size, three rows of words, and never more */
-body > .note.over-strip { overflow: hidden; }
-.note.over-strip .note-words { max-height: 4.05em; overflow: hidden; }
-.note.cut { cursor: pointer; }
-/* one ring on the page: the noted thing takes it from the next tap's. An outline, as its own ::after may be in use; inside the
-   thing, as a row's runs to the screen's edge and the next row lies against it. */
-.noted { outline: 2px solid var(--ember-hot); outline-offset: -2px; }
-.rail .skill-row.noted { outline-offset: 2px; }   /* its words reach its edges */
+/* its pointer: a corner of a square turned over the side its thing is on */
+body > .note:not([data-side=""])::after { content: ""; position: absolute; box-sizing: border-box; width: 14px; height: 14px; background: inherit; border: solid var(--ink-dim); border-width: 1px 0 0 1px; }
+body > .note[data-side="under"]::after { left: calc(var(--point) - 7px); top: -8px; transform: rotate(45deg); }
+body > .note[data-side="over"]::after { left: calc(var(--point) - 7px); bottom: -8px; transform: rotate(225deg); }
+body > .note[data-side="right"]::after { top: calc(var(--point) - 7px); left: -10px; transform: rotate(-45deg); }
+body > .note[data-side="left"]::after { top: calc(var(--point) - 7px); right: -8px; transform: rotate(135deg); }
+/* the noted thing: one light round the whole of it, breathing outside its edge and never a line, which means picked. */
+.noted { position: relative; z-index: 3; animation: noted 3.2s ease-in-out infinite alternate; }
+.tab.noted, .th-foot .noted { z-index: auto; }
+/* the shadow each has of its own stays */
+.rule-two.noted { --own: inset 0 0 0 1px var(--ink-dim); }
+.work-card.ready > .card-tap.noted { --own: var(--drop), inset 0 0 0 1px var(--edge); }
+@keyframes noted { from { box-shadow: 0 0 10px 2px color-mix(in srgb, var(--ember-hot) 45%, transparent), var(--own, 0 0 transparent); } to { box-shadow: 0 0 18px 5px color-mix(in srgb, var(--ember-hot) 75%, transparent), var(--own, 0 0 transparent); } }
+@media (prefers-reduced-motion: reduce) { .noted { animation: none; box-shadow: 0 0 14px 4px color-mix(in srgb, var(--ember-hot) 60%, transparent), var(--own, 0 0 transparent); } }
+/* the next tap's card has the same light, while no note's thing has it */
+.glow:not(.strip)::after { inset: 0; border: 0; animation: noted 3.2s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .glow:not(.strip)::after { animation: none; box-shadow: 0 0 14px 4px color-mix(in srgb, var(--ember-hot) 60%, transparent); } }
 body:has(.noted) .glow:not(.strip)::after { display: none; }

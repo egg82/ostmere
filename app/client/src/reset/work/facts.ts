@@ -25,6 +25,13 @@ export function priceText(price: Wire["Amount"][], most = price.length): string 
   return price.slice(0, most).map(amount).join(", ") + (more > 0 ? ` +${more}` : "");
 }
 
+/** A price in work: under a tenth of an hour as a length of time, and from there in hours to one place. */
+export function workText(ctx: ScreenContext, work: number): string {
+  if (work < 360) return span(work);
+  const hours = Math.round(work / 360) / 10;
+  return `${hours} ${ctx.word(hours === 1 ? "hours" : "many/hours")}`;
+}
+
 /** What a full store wastes on this card, over everybody whose day has it. */
 export function fullOf(view: View, card: string): Full[] {
   const by = new Map<string, Full>();

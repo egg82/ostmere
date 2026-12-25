@@ -107,6 +107,13 @@ class PayBill:
 
 
 @dataclass(frozen=True)
+class SizeCarts:
+    """Which carts run on the line, picked on its road's page."""
+
+    small: bool
+
+
+@dataclass(frozen=True)
 class SceneShown:
     """The last line has been on screen. Until then the scene is in Story.unshown and starts again when the page opens (SC7)."""
 
@@ -114,7 +121,7 @@ class SceneShown:
 
 
 type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
-               | SplitStore | PayBill | SceneShown)
+               | SplitStore | PayBill | SizeCarts | SceneShown)
 
 
 class Why(Enum):
