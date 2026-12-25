@@ -4,7 +4,7 @@ from fastapi import APIRouter, Request, Response
 
 from ... import services
 from ...accounts.interface import AccountsUnavailable, Subscription
-from ...db.reminders import Choice
+from ...db.reminders import Pick
 from . import session
 from ..error_models import ApiError
 from ..errors import not_found, unavailable
@@ -26,8 +26,8 @@ def add_reminder_routes(router: APIRouter) -> None:
         """Reminders on for this browser as sent, or, with nothing sent, its keys refreshed; what it has on."""
         found = session.account(request)
         sub = Subscription(body.endpoint, body.p256dh, body.auth, body.tz)
-        picked = None if body.refresh else Choice(body.after_hours, body.send_from_hour or 0, body.send_until_hour or 0,
-                                                   bool(body.hands_free), bool(body.story))
+        picked = None if body.refresh else Pick(body.after_hours, body.send_from_hour or 0, body.send_until_hour or 0,
+                                                 body.hands_free, body.story)
         try:
             kept = services.of(request).accounts.keep_reminder(found, sub, picked)
         except AccountsUnavailable as ex:

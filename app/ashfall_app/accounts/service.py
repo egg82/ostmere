@@ -131,7 +131,7 @@ class PgAccounts:
         return removed
 
     def keep_reminder(self, account_id: int, sub: Subscription,
-                      choice: reminder_rows.Choice | None) -> reminder_rows.Choice | None:
+                      choice: reminder_rows.Pick | None) -> reminder_rows.Choice | None:
         now = self._clock()
         with unit.begin(self._engine) as conn:
             if choice is None:
