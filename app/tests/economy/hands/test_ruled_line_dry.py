@@ -64,6 +64,16 @@ def test_a_rule_begins_a_line_at_the_instant_the_store_has_a_whole_bar_of_it() -
     assert (there(whole, "stone"), there(whole, "meals")) == (4, 1), "and with nobody looking at that instant"
 
 
+@pytest.mark.parametrize("queued", [False, True])
+def test_a_line_that_has_begun_with_just_what_it_takes_stops_nothing_on_the_way(queued: bool) -> None:
+    """What its rest takes falls with the store. Read as the moment it can begin, that would stop the town at every second of its bar."""
+    made, stops = small(cards=LINES), list[int]()
+    loop = ruled(made=made, queue=(POTS,)) if queued else ruled(COOK, made=made)
+    loop.run(2 * HOUR - 1, seen=lambda at: stops.append(at.town.economy.time))
+    assert on(loop) == {PLAYER: {"pot": 1}}
+    assert len(stops) < 10
+
+
 def test_a_queued_run_counts_what_a_rule_has_done_of_the_bar() -> None:
     loop = through(ruled(COOK), 2 * HOUR)
     loop.economy = replace(loop.economy, days={PLAYER: replace(loop.economy.days[PLAYER], rules=(), on=())})
