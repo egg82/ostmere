@@ -282,6 +282,11 @@ def getting_food(town: Town) -> frozenset[str]:
     return frozenset((*who, *(folk.crew_of[p] for p in who if p in folk.crew_of)))
 
 
+def crews_by(town: Town) -> Mapping[PersonId, CrewId]:
+    """The one crew each of those here is listed under."""
+    return _Folk(town).crew_of
+
+
 def crews_now(town: Town) -> Mapping[CrewId, tuple[PersonId, ...]]:
     """Every crew there is now, with those here that its record names."""
     return _Folk(town).named

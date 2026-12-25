@@ -23,6 +23,7 @@ GAME: Mapping[str, Callable[[Save], Answer]] = {
     "days_played": lambda save: Fraction(_dawn(save.calendar)),
     "season_days_left": lambda save: _number(season_left(save)),
     "days_to_clear_end": lambda save: _number(season_left(save) if save.story.states.get(SEASON) == CLEAR else None),
+    "sign_days": lambda save: _number(sign_left(save)),
     "gate_strips": lambda save: Fraction(sum(n for _, store, n in save.economy.raids.untold if store == STRIPS) // QUANTITY_SCALE),
 }
 """One row for each `game:` name that is built from the calendar, the story or the raids still to be heard.
@@ -66,7 +67,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk
         game:lamps_back_beds game:lamps_back_stones game:lamps_back_working game:mine_lamp_oil game:old_oil""".split()),
     "E10": tuple("""
-        game:wards_paid game:sign_days game:season_card_count""".split()),
+        game:wards_paid game:season_card_count""".split()),
     "S1": tuple("""
         game:carts_robbed game:fuel_carts_road game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
         game:loads_arrived_week game:bar_last_read game:short_bar_place""".split()),
@@ -82,6 +83,12 @@ def season_left(save: Save) -> int | None:
     clock = save.story.season
     counting = clock.phase is Season.COUNTING and clock.ends_dawn is not None
     return max(0, clock.ends_dawn - save.calendar.days) if counting and clock.ends_dawn is not None else None
+
+
+def sign_left(save: Save) -> int | None:
+    """Days left on a season's sign, held at 1 while the turn waits for a scene. None before a sign."""
+    ends = save.story.season.ends_dawn
+    return None if ends is None else max(1, ends - save.calendar.days)
 
 
 def _number(n: int | None) -> Fraction:
