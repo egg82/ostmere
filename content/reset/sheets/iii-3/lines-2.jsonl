@@ -78,6 +78,7 @@
 {"id": "B30.10", "in": "B30", "seq": 11, "who": "telling", "when": "always", "text": "There's a peg at the end of the cot, with nothing on it.", "from": "new"}
 {"id": "card_bring_told", "in": "card:o_bring", "seq": 1, "who": "telling", "when": "always", "text": "You can carry one thing. Something will come of it later, whichever you take.", "from": "new"}
 {"id": "card_bring_holds", "in": "card:o_bring", "seq": 2, "who": "telling", "when": "always", "text": "Nothing in here runs on a clock. You can stay for as long as you like.", "from": "new"}
+{"id": "row_o_bring", "in": "row:o_bring", "seq": 1, "who": "telling", "when": "always", "text": "What do you carry home?", "from": "new"}
 {"id": "btn_bring_stone", "in": "card:btn_bring_stone", "seq": 1, "who": "telling", "when": "always", "text": "Take the stone", "from": "new"}
 {"id": "card_bring_stone", "in": "card:card_bring_stone", "seq": 1, "who": "telling", "when": "always", "text": "It's heavy, it's squared on every side, and one of its sides is warm. To make another like it, a mason would use {s} cut stones and work for {h} hours. Nothing in town needs one yet.", "from": "new", "fills": {"s": {"from": "r_anchor_stone", "example": "120"}, "h": {"from": "r_anchor_hours", "example": "12"}}}
 {"id": "o_bring.stone", "in": "o_bring=stone", "seq": 1, "who": "telling", "when": "always", "text": "You lie down on the floor and reach under the cot for it. It's a long way back, and it scrapes when it moves.", "from": "new"}

@@ -11,6 +11,7 @@
 {"id": "card_kitchen", "in": "card:o_kitchen", "seq": 1, "who": "telling", "when": "always", "text": "Pick how the kitchen cooks from now on. You can only pick once.", "from": "path"}
 {"id": "card_kitchen_told", "in": "card:o_kitchen", "seq": 2, "who": "telling", "when": "always", "text": "The plain stew card goes, whichever you pick, and a new pot card takes its place.", "from": "new"}
 {"id": "card_kitchen_holds", "in": "card:o_kitchen", "seq": 3, "who": "telling", "when": "always", "text": "There's no hurry. Mary goes on making plain stew until you pick.", "from": "new"}
+{"id": "row_o_kitchen", "in": "row:o_kitchen", "seq": 1, "who": "telling", "when": "always", "text": "How does the kitchen cook?", "from": "new"}
 {"id": "btn_kitchen_smoke", "in": "card:o_kitchen=smokehouse", "seq": 1, "who": "telling", "when": "always", "text": "Smokehouse", "from": "path"}
 {"id": "card_kitchen_smoke", "in": "card:o_kitchen=smokehouse", "seq": 2, "who": "telling", "when": "always", "text": "Smoked food keeps and can be carried, so walks and carts need less of it. The pot gives about 20% fewer meals.", "from": "new"}
 {"id": "btn_kitchen_stew", "in": "card:o_kitchen=stewpot", "seq": 1, "who": "telling", "when": "always", "text": "Stewpot", "from": "path"}
@@ -125,6 +126,7 @@
 {"id": "road_dusk.3.2", "in": "road_dusk", "seq": 3, "who": "robert", "when": "always", "text": "There's light for one more length. I'd finish it now, then.", "from": "path"}
 {"id": "card_light.2", "in": "card:o_light", "seq": 1, "who": "telling", "when": "always", "text": "There's an hour of daylight left, and two lengths of road to go.", "from": "path"}
 {"id": "card_light_told", "in": "card:o_light", "seq": 2, "who": "telling", "when": "always", "text": "Whatever the crew does tonight, it'll show on them in the morning.", "from": "new"}
+{"id": "row_o_light", "in": "row:o_light", "seq": 1, "who": "telling", "when": "always", "text": "Does the crew press on after sundown?", "from": "new"}
 {"id": "btn_light_press", "in": "card:o_light=press", "seq": 1, "who": "telling", "when": "always", "text": "Press on", "from": "new"}
 {"id": "card_light_press.2", "in": "card:o_light=press", "seq": 2, "who": "telling", "when": "always", "text": "One of the two goes down tonight, and the road ends half a day sooner, and that's half a day more for drying wood before the fog. The crew sleeps badly and works 50% slower in the morning, and the food at the road's end is left out for the pack.", "from": "new"}
 {"id": "btn_light_stop", "in": "card:o_light=stop", "seq": 1, "who": "telling", "when": "always", "text": "Stop at sundown", "from": "new"}
@@ -179,6 +181,7 @@
 {"id": "card_row_anne.1", "in": "card:row_anne", "seq": 1, "who": "telling", "when": "always", "text": "Anne, who looks after the lamp. She works on the road.", "from": "new"}
 {"id": "card_search_above", "in": "card:o_search", "seq": 1, "who": "telling", "when": "always", "text": "Robert went out to the end of the road and hasn't come back. There are wolf prints beside it.", "from": "path"}
 {"id": "card_search_told", "in": "card:o_search", "seq": 2, "who": "telling", "when": "always", "text": "Anne will want to know what was done.", "from": "path"}
+{"id": "row_o_search", "in": "row:o_search", "seq": 1, "who": "telling", "when": "always", "text": "When do you go out to look for Robert?", "from": "new"}
 {"id": "btn_search_yes", "in": "card:o_search=search", "seq": 1, "who": "telling", "when": "always", "text": "Search for Robert in the dark", "from": "path"}
 {"id": "card_search_yes", "in": "card:o_search=search", "seq": 2, "who": "telling", "when": "always", "text": "At least two people go out to the last stretch. The pack may still be there, and one of them could be hurt. None of them can die.", "from": "new"}
 {"id": "btn_search_wait", "in": "card:o_search=wait", "seq": 1, "who": "telling", "when": "always", "text": "Wait for light", "from": "new"}
