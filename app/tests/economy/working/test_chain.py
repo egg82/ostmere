@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.economy.chain import Chain, Gets, chain_of
+from ashfall_app.economy.working.chain import Chain, Gets, chain_of
 from ashfall_app.economy.plan import plan_of
 from tests.economy.working import chain_sums
 from tests.economy.working.chain_sums import Sum

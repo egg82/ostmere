@@ -1,6 +1,6 @@
 """States that the sheets give a rule and the game counts all the same. The count wins."""
-from .ids import StateId
-from .records import StateDef
+from ..ids import StateId
+from ..records import StateDef
 
 OF_THE_WORKING = frozenset(StateId(f"fed_{what}") for what in (
     "forge", "wall", "gallery", "yard", "beds", "greens", "post", "floor", "reading", "small", "sick", "trade", "last"))

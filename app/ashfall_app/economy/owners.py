@@ -9,7 +9,7 @@ from ..design.compile.heaps import on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId
 from .cardlife.odds import built
-from .chain import rates_of
+from .working.chain import rates_of
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS

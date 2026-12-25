@@ -7,9 +7,9 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import StateId
-from ashfall_app.design.worked_out import OF_THE_WORKING
-from ashfall_app.economy.chain import FED
-from ashfall_app.economy.feeding import working
+from ashfall_app.design.parts.worked_out import OF_THE_WORKING
+from ashfall_app.economy.working.chain import FED
+from ashfall_app.economy.working.feeding import working
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import dawn

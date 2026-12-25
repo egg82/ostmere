@@ -5,15 +5,15 @@ from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 
-from ..design.catalogue import Catalogue
-from ..design.conditions import Atom, Condition, Fact, Name, Value
-from ..design.effects import CardTarget, Do, Effect, On, StateTarget
-from ..design.evaluate import first, holds
-from ..design.facts import KeptFacts
-from ..design.ids import StateId
-from ..design.until_change.same import Same
-from ..engine.core.ids import CardId
-from .plan import Plan
+from ...design.catalogue import Catalogue
+from ...design.conditions import Atom, Condition, Fact, Name, Value
+from ...design.effects import CardTarget, Do, Effect, On, StateTarget
+from ...design.evaluate import first, holds
+from ...design.facts import KeptFacts
+from ...design.ids import StateId
+from ...design.until_change.same import Same
+from ...engine.core.ids import CardId
+from ..plan import Plan
 
 MEASURES = "measures"
 WORKING = CardTarget(CardId("anchor"), None)

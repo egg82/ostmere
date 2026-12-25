@@ -17,7 +17,7 @@ from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cards import finish, held_up, state_of, stops_short, withdrawn
-from .feeding import added
+from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
 from .measures import BAR_FULL, Seen, counts

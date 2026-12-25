@@ -7,7 +7,7 @@ from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
 from ..design.facts import KeptFacts
 from ..design.ids import PersonId, StateId
-from ..design.worked_out import OF_THE_WORKING
+from ..design.parts.worked_out import OF_THE_WORKING
 from ..engine.core.ids import CardId
 from .state import CardState, Economy, Trip
 from .stores import Town, acts
