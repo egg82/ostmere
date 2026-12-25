@@ -21,7 +21,7 @@
   .game { --rail-w: min(14rem, 22vw); --panel-w: clamp(min(28rem, 40vw), 34vw, 40rem); }   /* the vw: at twice the text size the middle keeps its room */
   .left > .stage { padding: 0; }   /* a job's stages go by the same name (work.css) */
   .game:is([data-tab="map"], [data-tab="book"]) > .panel > .home-screen { display: flex; }   /* today's sheet knows its own parts of these two and hides the rest */
-  .left { position: relative; overflow: clip; }   /* the stores' own part scrolls, and nothing else in this column can be scrolled away */
+  .left { position: relative; overflow: hidden auto; }   /* at twice the text size what stands over the picture can push the stores off */
   .panel { padding: 0 1.2rem 1.6rem; }
   .panel > *, .home-screen, .home-screen > * { max-width: none; }
   .home-screen, .question-screen, .waiting-screen { min-height: 0; padding: 0; }
