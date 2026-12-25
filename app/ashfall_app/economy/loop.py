@@ -37,6 +37,7 @@ from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.rooms import running_now
+from .nights.guards import pins_down
 from .skills.learning import lifted
 from .stores import (Backing, Town, cap, lesser_heat_now, open_backings, wanting)
 
@@ -204,7 +205,7 @@ class Loop:
     def _due(self, at: Instant, watched: frozenset[StateId] | None) -> Instant | None:
         """All that happens before time moves, a kind at a time. None: something did, and the town is to be settled again, or the story asked
         first where `afresh` or `sets` says so."""
-        taught = lifted(replace(at.town, economy=fired(at.town)))
+        taught = pins_down(replace(at.town, economy=lifted(replace(at.town, economy=fired(at.town)))))
         if (paid := hurt_now(replace(at.town, economy=taught))) != self.economy:
             self.economy = paid
             return None
