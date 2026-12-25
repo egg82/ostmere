@@ -102,6 +102,7 @@
   .sm-cell.two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.2; }
   .sm-cell:disabled { background: none; color: var(--ink-dim); cursor: default; }
   .sm-cell > small { color: var(--ink-dim); }
+  .sm-cell.sm-sound { grid-column: 1 / -1; }
   .sm-cell.sm-sound::before { content: ""; width: 1rem; height: 1rem; }
   .sm-shade { inset: 0 0 0 min(14rem, 22vw); background: transparent; }   /* the rail stays pressable: it is a layer under the body's */
   .sm-sheet.sm-pop { left: calc(min(14rem, 22vw) + .4rem); right: auto; bottom: .6rem; width: min(23rem, 60vw); margin: 0; max-height: calc(100dvh - 1.2rem); border-radius: 2px; box-shadow: 0 0 0 1px var(--ink-dim), 0 1.1rem 4rem rgba(0, 0, 0, .7); }
