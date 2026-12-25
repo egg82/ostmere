@@ -6,7 +6,7 @@ from ....design.ids import PLAYER, PersonId, PlaceId, StateId
 from ....design.sides import TOWN as TOWN_PICTURES, words
 from ....economy.cardlife.hurts import in_bed
 from ....economy.cardlife.parties import busy_with
-from ....economy.hands.people import crews_by, getting_food, in_town
+from ....economy.hands.people import crews_by, getting_food, hands_now, in_town
 from ...actions import Refusal, Why
 from ...drawn import Light, PersonView
 from ...town import town_light
@@ -28,16 +28,20 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
     template = d.words.own.get("state:doing", "")
     fed, food = getting_food(d.at.town), d.words.own.get("state:getting_food", "")
     crews = crews_by(d.at.town)
+    claiming = {who for worker in hands_now(d.at.town) if worker.claims for who, _ in worker.people}
     out = list[PersonView]()
     where = _where(d)
     for who, place in where.items():
         if who == PLAYER or who not in d.met:
             continue
         job = food if who in fed else next((card_name(d, c) for c in shown if c in hands.get(who, ())), "")
+        kept = _kept(d, who)
+        if not job and not hands.get(who) and kept is None and who not in claiming:
+            job = d.words.own.get("state:idle", "")
         doing = template.replace("{person}", called(d, who, d.facts)).replace("{job}", job) if job else ""
         crew = crews.get(who)
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), crew if f"crew:{crew}" in d.words.own else None,
-                              place, doing or None, _kept(d, who)))
+                              place, doing or None, kept))
     return tuple(out)
 
 
