@@ -1755,6 +1755,30 @@
     "text": "Nothing has happened yet."
    },
    {
+    "word": "book_next_new",
+    "text": "Next new"
+   },
+   {
+    "word": "book_days",
+    "text": "Days"
+   },
+   {
+    "word": "heading/asked",
+    "text": "Asked"
+   },
+   {
+    "word": "day_all",
+    "text": "All of day {n}"
+   },
+   {
+    "word": "heading/journal_pages",
+    "text": "Journal"
+   },
+   {
+    "word": "heading/waiting_part",
+    "text": "Waiting"
+   },
+   {
     "word": "heading/next_raid",
     "text": "The next raid"
    },
