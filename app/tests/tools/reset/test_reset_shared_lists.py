@@ -38,6 +38,15 @@ def test_a_scene_record_can_be_named_with_its_stretch_and_its_fire_is_a_rate() -
     assert found == [f"{sheets[1].id}: scene {later['id']} draws the fire of i-1/barn, which is no rate"]
 
 
+def test_a_sound_may_be_of_a_later_fire_and_of_none_that_is_no_rate() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    bed: Record = next(s for s in sheets[0]["screen"] if s.get("plays") == "bed")
+    bed["fire_of"] = [f"{sheets[1].id}/{sheets[1]['rates'][0]['id']}"]
+    assert fields.problems(sheets, ROOT) == []
+    bed["fire_of"] = ["i-1/barn"]
+    assert fields.problems(sheets, ROOT) == [f"{sheets[0].id}: sound {bed['id']} is of the fire of i-1/barn, which is no rate"]
+
+
 def test_a_scene_record_that_takes_over_none_is_found() -> None:
     sheets = copy.deepcopy(SHEETS)
     sheets[0]["scene"][0]["takes_over"] = ["barn"]
