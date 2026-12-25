@@ -82,3 +82,15 @@ def test_an_hour_away_in_one_settle_is_as_in_many(smoked_lets: int) -> None:
     for at in (start + HOUR // 2, start + HOUR):
         many = advance(many, made, at).save
     assert jobs(many) - jobs(save) == 2 and many.economy == advance(save, made, start + HOUR).save.economy
+
+
+def test_with_the_marks_the_page_makes_it_lets_go_and_starts_again() -> None:
+    """Each lets go ten points from where it starts (ruling 680): the catch at 40%, the smoked at 20%. Within the first hour both have let
+    go, and the third bar begins as the smoked is eaten down again."""
+    made, save = catalogue()[0], ruled(opening(19450, catch=6, smoked=0, damp_wood=10), 4000, 2000)
+    start = save.economy.time
+    first = advance(save, made, start + HOUR).save
+    day = first.economy.days[PLAYER]
+    assert (jobs(first) - jobs(save), day.on, day.and_on) == (2, (), ())
+    later = advance(first, made, start + 3 * HOUR).save
+    assert jobs(later) - jobs(save) == 3
