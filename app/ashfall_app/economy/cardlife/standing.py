@@ -68,9 +68,10 @@ def _rank(town: Town, card: Card, rule: PartyRule, person: PersonId) -> tuple[ob
 
 
 def _good(town: Town, card: Card, person: PersonId) -> tuple[object, ...]:
-    """The chance of each outcome in the sheet's order, the good one first. With none, the level: only the player has any."""
+    """The chance in all of what harms, then of what is worst. Whoever nothing can come of it for is after everybody else. On a card
+    with no odds, the level: only the player has any."""
     if card.outcomes:
         chances = dict(odds_now(town, card, (person,), set_now(card, town.facts)).chances)
-        return tuple(-chances.get(o.id, 0) for o in card.outcomes)
+        return not chances, sum(chances.get(o.id, 0) for o in card.outcomes if o.harms), sum(chances.get(o.id, 0) for o in card.outcomes if o.worst)
     skill = skill_of(card, town.facts)
     return (-reach(town.economy.skills.get(skill, NEW), town.plan.catalogue.effects).level if skill and person == PLAYER else 0,)

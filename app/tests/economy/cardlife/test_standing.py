@@ -46,7 +46,7 @@ def test_the_most_rested_goes_and_nobody_out_yet_is_the_most_rested() -> None:
 
 def test_the_best_at_it_goes_and_a_tie_goes_to_the_more_rested() -> None:
     went_b = Atom(Fact.SENT, WALK, Op.IS, "m1")
-    odds = (Outcome(OutcomeId("good"), ALWAYS, (Case(went_b, Fraction(3, 4)), Case(ALWAYS, Fraction(1, 2))), {}), Outcome(OutcomeId("bad"), ALWAYS, (Case(ALWAYS, Fraction(1, 4)),), {}))
+    odds = (Outcome(OutcomeId("good"), ALWAYS, (Case(went_b, Fraction(3, 4)), Case(ALWAYS, Fraction(1, 2))), {}), Outcome(OutcomeId("bad"), ALWAYS, (Case(ALWAYS, Fraction(1, 4)),), {}, harms=True))
     late_b = {A: 1, B: 9, C: 3}
     assert picks(ruled(BEST, home=late_b), job(outcomes=odds)) == ((B,), None)
     assert picks(ruled(RESTED, home=late_b), job(outcomes=odds)) == ((A,), None)
