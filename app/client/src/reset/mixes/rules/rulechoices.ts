@@ -13,7 +13,7 @@ export const waitId = (when: Rule["when"]): string =>
 export const useId = (rule: Rule): string => (rule.kind === "tap" ? `tap ${rule.card}` : rule.mix === "" ? "" : `mix ${rule.mix}`);
 
 /** The one the head's season card shows, the one it names next, and any that a rule already names, once each (SC75). */
-function seasons(view: View): Choice[] {
+export function seasons(view: View): Choice[] {
   const { season } = view;
   const card = season ? [{ id: season.season_id, text: season.name }, { id: season.next_id, text: season.next }] : [];
   const ruled = view.days.flatMap((d) => d.rules.flatMap((r) => (r.when.kind === "season" ? [{ id: r.when.season_id, text: r.when.name }] : [])));

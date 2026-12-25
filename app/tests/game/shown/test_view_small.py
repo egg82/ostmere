@@ -318,7 +318,8 @@ def test_the_season_is_shown_once_its_card_opens():
     before, after = view(save, met), view(later, met)
     assert (before.season, wire_view(before).season) == (None, None)
     assert after.season and wire_view(after).season
-    assert (wire_view(after).season.season_id, wire_view(after).season.next_id) == ("still", None), "what a rule would wait on"
+    shown = wire_view(after).season
+    assert shown and (shown.season_id, shown.next_id) == ("still", None), "what a rule would wait on"
 
 
 def test_a_missing_word_is_none_and_the_wire_takes_it():

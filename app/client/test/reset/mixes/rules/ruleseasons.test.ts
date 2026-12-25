@@ -1,12 +1,11 @@
 // The seasons in a rule's "When" (SC75): the one the head's card shows, the one it names next, and any a rule already names, between
 // the needs and the stores, once each. A season rule runs mixes alone.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { waitGroups } from "../../../src/reset/mixes/rules/rulechoices";
-import type { ScreenContext } from "../../../src/reset/shell/screen";
-import type { FakeEl } from "../../fake-dom";
-import type { Page } from "../page";
-import { offered, onScreen, onStore, open, pick, picked, press, rows, rulesPage, sent, share, units, withRules, type Rule, type View } from "./rules";
+import type { Wire } from "../../../../src/api/reset";
+import { seasons as listed } from "../../../../src/reset/mixes/rules/rulechoices";
+import type { FakeEl } from "../../../fake-dom";
+import type { Page } from "../../page";
+import { offered, onScreen, onStore, open, pick, picked, press, rows, rulesPage, sent, share, units, withRules, type Rule, type View } from "../rules";
 
 const NEEDS: View["rule_needs"] = [{ need: "n1", name: "Need one", met_by: [{ id: "c01", name: "Job one" }] }];
 const card = (next: [string, string] | null): View["season"] =>
@@ -63,7 +62,7 @@ row = make(await rulesPage(at(card(["wet", "Season two"]), [inSeason("dry", "Sea
 assert.deepEqual(seasons(row), ["season dry", "season wet"]);
 // the list itself has each once: the sheet's tiles are by id, and would hide a second
 const twice = at(card(["wet", "Season two"]), [inSeason("dry", "Season one"), inSeason("wet", "Season two"), OTHER])(bare.held.view!);
-assert.deepEqual(waitGroups({ word: (id: string) => id } as unknown as ScreenContext, twice).find((g) => g.id === "seasons")!.choices.map((c) => c.id), ["season dry", "season wet"]);
+assert.deepEqual(listed(twice).map((c) => c.id), ["season dry", "season wet"]);
 
 // a season picked on a new rule that had a job: the job goes, and Use offers no jobs
 const jobs = (r: FakeEl): string[] => offered(r, "use").filter((v) => v.startsWith("tap "));
