@@ -5,13 +5,19 @@ from __future__ import annotations
 import math
 
 from charts import marks
-from charts.hand import FADED, INK, Colour, Hand, Path, Spot, beside, curve, ring
+from charts.hand import FADED, INK, Colour, Hand, Path, Spot, beside, curve, ring, walk
 
 CHALK: Colour = (170, 48, 34)
 APART = 11
 ROW: tuple[Spot, ...] = ((144, 453), (144, 478), (144, 503), (144, 528), (144, 573), (144, 629))
 """The small squares by the water, by the middle of each. The quay's name is written between the last two."""
 BASINS = tuple((x, y) for x in (425, 472, 520) for y in (480, 562))
+
+
+WARM: dict[str, tuple[Path, float]] = {
+    "stamp": ([(546, 430), (564, 256)], 44), "water": ([(382, 470), (256, 432)], 34),
+    "lens": ([(396, 338), (310, 323), (232, 310)], 32), "row": ([(142, 444), (142, 637)], 42)}
+"""Each warm street's red chalk: the line it is rubbed along, and how wide. The quay row's is lifted for its name."""
 
 
 def line(h: Hand, path: Path, wide: float = 3.4, colour: Colour = FADED, wobble: float = .7) -> None:
@@ -140,7 +146,7 @@ def stamp_street(h: Hand, path: Path) -> None:
 
 
 def stamp_warm(h: Hand, path: Path) -> None:
-    chalk(h, [(546, 430), (564, 256)], 44)
+    chalk(h, *WARM["stamp"])
 
 
 def gate_road(h: Hand, path: Path) -> None:
@@ -189,7 +195,7 @@ def water_street(h: Hand, path: Path) -> None:
 
 
 def water_warm(h: Hand, path: Path) -> None:
-    chalk(h, [(382, 470), (256, 432)], 34)
+    chalk(h, *WARM["water"])
 
 
 def lens_street(h: Hand, path: Path) -> None:
@@ -201,7 +207,7 @@ def lens_street(h: Hand, path: Path) -> None:
 
 
 def lens_warm(h: Hand, path: Path) -> None:
-    chalk(h, [(396, 338), (310, 323), (232, 310)], 32)
+    chalk(h, *WARM["lens"])
 
 
 def quay(h: Hand, path: Path) -> None:
@@ -220,8 +226,9 @@ def quay_street(h: Hand, path: Path) -> None:
 
 
 def row_warm(h: Hand, path: Path) -> None:
-    chalk(h, [(142, 444), (142, 580)], 42)
-    chalk(h, [(142, 621), (142, 637)], 42)
+    (top, foot), wide = WARM["row"]
+    chalk(h, [top, (top[0], 580)], wide)
+    chalk(h, [(top[0], 621), foot], wide)
 
 
 def row_burned(h: Hand, path: Path) -> None:
@@ -231,12 +238,19 @@ def row_burned(h: Hand, path: Path) -> None:
         h.stroke([(x - 11, y + 5), (x + 11, y - 6)], 6, .95, colour=INK)
 
 
-def steam(h: Hand, path: Path) -> None:
-    """Loose and round all of them: it hugs none, so it tells of no street that isn't drawn."""
-    (_, top), (right, foot) = path
-    loop = [(320, top - 1), (470, top + 3), (585, top + 1), (616, 268), (619, 340), (608, 430), (right + 12, 480), (right + 13, 580), (552, foot - 18),
-            (430, foot - 7), (300, foot - 12), (170, foot - 6), (56, foot - 5), (24, 612), (26, 500), (52, 420), (100, 350), (112, 280), (150, top + 6), (320, top - 1)]
-    for x, y in marks.along(curve(loop), 12):
+def steam(h: Hand, street: str) -> None:
+    """A dotted line all round one street's red chalk, 25 px outside it."""
+    way, wide = WARM[street]
+    middle, half, clear = curve(way), wide / 2, 25
+    ends = []
+    for (x, y), (ax, ay) in ((middle[-1], middle[-5]), (middle[0], middle[4])):
+        out, end = math.atan2(y - ay, x - ax), []
+        for corner, start in ((out - math.pi / 2, out - math.pi / 2), (out + math.pi / 2, out)):
+            cx, cy = x + half * math.cos(corner), y + half * math.sin(corner)
+            end += [(cx + clear * math.cos(a), cy + clear * math.sin(a)) for a in (start + math.pi / 2 * n / 8 for n in range(9))]
+        ends.append(end)
+    loop = [*beside(middle, -half - clear), *ends[0], *reversed(beside(middle, half + clear)), *ends[1]]
+    for x, y in marks.along(walk([*loop, loop[0]]), 12):
         h.stroke([(x - 1, y), (x + 1, y)], 5.6, .95, colour=INK, wobble=0, taper=1)
 
 
@@ -256,6 +270,7 @@ ITEMS = {
     "water": water, "causeway_end": causeway_end, "towers": towers, "way_in": way_in, "square": square, "road_office": road_office,
     "spout": spout, "stamp_street": stamp_street, "stamp_warm": stamp_warm, "gate_road": gate_road, "near_street": near_street,
     "tallyhouse": tallyhouse, "stacks": stacks, "water_street": water_street, "water_warm": water_warm, "lens_street": lens_street,
-    "lens_warm": lens_warm, "quay": quay, "quay_street": quay_street, "row_warm": row_warm, "row_burned": row_burned, "steam": steam,
+    "lens_warm": lens_warm, "quay": quay, "quay_street": quay_street, "row_warm": row_warm, "row_burned": row_burned,
+    **{f"steam_{street}": lambda h, path, street=street: steam(h, street) for street in WARM},
     "north_line": north_line, "north_gate": north_gate,
 }

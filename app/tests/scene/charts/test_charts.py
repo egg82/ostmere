@@ -2,6 +2,7 @@
 where it was drawn once the page stands it, and the same rows give the same bytes."""
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -143,3 +144,25 @@ def test_the_lamp_houses_light_is_seen_round_the_mark_that_lies_on_it():
     alpha = img.getchannel("A").tobytes()
     seen = [alpha[b * img.width + a] for a, b in ((x - past, y), (x + past, y), (x, y - past))]
     assert min(seen) > 60, seen
+
+
+def painted(sheet: str, item_id: str, step: int) -> list[tuple[int, int]]:
+    """Where a box's drawing lies on its sheet, every `step`th pixel each way."""
+    item = next(g for g in build.sheets()[sheet]["ground"] if g["id"] == item_id)
+    img = build.draw(sheet, item, 1, tooth(build.SIZE, sheet), build.BARE[sheet](build.SIZE, sheet))
+    (left, _), (right, foot) = build.cases(item)[0]
+    x0, y0 = int(left + right) // 2 - img.width // 2, int(foot) - img.height
+    return [(x0 + i % img.width, y0 + i // img.width) for i, a in enumerate(img.getchannel("A").tobytes())
+            if a > 120 and not i % img.width % step and not i // img.width % step]
+
+
+@pytest.mark.parametrize("street", ["stamp", "water", "lens", "row"])
+def test_the_steam_lies_in_a_line_round_its_own_street_25_px_outside_the_chalk(street: str):
+    chalk, dots = painted("city", f"{street}_warm", 3), painted("city", f"steam_{street}", 3)
+    off = sorted(min(math.dist(dot, spot) for spot in chalk) for dot in dots)
+    # a dot is 6 px across, so its near side is 3 px inside its line; the chalk is ragged, and lifted on the quay row for its name
+    assert dots and off[0] >= 16 and 21 <= off[len(off) // 2] <= 28 and off[-1] <= 42, (off[0], off[len(off) // 2], off[-1])
+    for axis in (0, 1):
+        for end, out in ((min, -1), (max, 1)):
+            past = (end(d[axis] for d in dots) - end(c[axis] for c in chalk)) * out
+            assert 20 <= past <= 31, ("it goes round every side", axis, out, past)
