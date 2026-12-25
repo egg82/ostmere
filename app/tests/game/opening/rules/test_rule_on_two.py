@@ -90,7 +90,7 @@ def test_a_day_away_goes_by_each_ones_own_marks_and_as_it_does_with_looks(made: 
         most, least = there + 4 * (begun_now - had[0]), over - 2 * (done_now - had[1])
         catch = (catch or most * 10_000 >= 5000 * ROOM) and there * 10_000 > catch_until * ROOM
         smoked = (smoked or least * 10_000 <= 1000 * ROOM) and over * 10_000 < smoked_until * ROOM
-        assert (view(looked, made).days[0].holding == (0,)) == (catch and smoked), (at - start, there, over)
+        assert (day := looked.economy.days[PLAYER]).on + day.and_on == (0,) * (catch + smoked), (at - start, there, over)
         had = begun_now, done_now
     alone = away(whole, made, start + DAY).economy
     assert bars(looked)[1] > done, "it came on again"

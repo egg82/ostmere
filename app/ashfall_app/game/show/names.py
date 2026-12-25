@@ -5,6 +5,7 @@ from ...design.effects import CardTarget
 from ...design.ids import EffectId
 from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
+from ...economy.hands.days import waits_of
 from ...economy.state import CardShare, Mix, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId
 from ..drawn import PersonView
@@ -27,6 +28,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
           skills: Iterable[SkillView]) -> Names:
     own = d.words.own
     rows = bill.rows if bill else ()
+    waited = [when for day in days for rule in day.rules for when in waits_of(rule)]
     mixes = [m for m in d.save.economy.mixes]
     shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
     of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in (*s.sources, *s.wants) if k} | {
@@ -35,7 +37,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
         s for day in days for _, s, _ in day.full} | {
-        r.when.store for day in days for r in day.rules if isinstance(r.when, OnStore)} | {s for row in rows for s, _ in row.price} | {
+        when.store for when in waited if isinstance(when, OnStore)} | {s for row in rows for s, _ in row.price} | {
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
         s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.who for d_ in days if not d_.crew} | set(drawn) | {p.person for p in folk}
@@ -46,8 +48,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.CARD, c): card_name(d, c) for c in of_cards}
     out |= {(Named.STORE, s): own.get(f"item:{s}", "") for s in of_stores}
     out |= {(Named.ONE_OF, s): d.words.one_of.get(s, "") for s in of_stores}
-    out |= {(Named.SEASON, r.when.season): own.get(f"season:{r.when.season}", "") for day in days for r in day.rules if isinstance(r.when, SeasonIs)}
-    out |= {(Named.FELT, r.when.state): own.get(f"need:{r.when.state}", "") for day in days for r in day.rules if isinstance(r.when, NeedIs)}
+    out |= {(Named.SEASON, when.season): own.get(f"season:{when.season}", "") for when in waited if isinstance(when, SeasonIs)}
+    out |= {(Named.FELT, when.state): own.get(f"need:{when.state}", "") for when in waited if isinstance(when, NeedIs)}
     if any(a.hours for q in questions for a in q.answers):
         out[Named.STORE, WORK] = own.get(f"item:{WORK}", "")
         out[Named.ONE_OF, WORK] = d.words.one_of.get(WORK, "")

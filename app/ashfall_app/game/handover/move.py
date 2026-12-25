@@ -10,6 +10,7 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
 from ...design.ids import CrewId, PersonId, StateId
 from ...economy.cards import state_of
+from ...economy.hands.days import only, waits_of
 from ...economy.hands.first_shares import ALL, fresh
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
@@ -108,25 +109,24 @@ def _hands(old: Economy, rows: tuple[Carry, ...],
     out = dict[PersonId | CrewId, Day]()
     for who, day in days.items():
         kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, stores, works, mixes))]
-        out[who] = Day(day.active, tuple(new for _, new in kept), tuple(at for at, (n, _) in enumerate(kept) if n in day.on),
-                       made=tuple(at for at, (n, _) in enumerate(kept) if n in day.made))
+        had = only(day, [n for n, _ in kept])
+        out[who] = Day(day.active, tuple(new for _, new in kept), had.on, made=had.made, and_on=had.and_on)
     return tuple(mixes.values()), out
 
 
 def _goes_on(rule: Rule, to: Mapping[CardId, CardId], stores: Mapping[StoreId, StoreId], works: Collection[MixId],
              mixes: dict[MixId, Mix]) -> MixRule | None:
     """The one place that says which of the player's rules outlive the opening, and as what. A rule goes with the last of its mix's cards
-    (ruling 452), or with the card it taps, with the store it reads, or with the needs if it waits on one. One that taps becomes a mix's at the same level (ruling 462)."""
-    when = rule.when
-    if isinstance(when, NeedIs):
+    (ruling 452), or with the card it taps, with either store it reads, or with the needs if it waits on one. One that taps becomes a mix's at the same level (ruling 462)."""
+    if any(isinstance(when, NeedIs) or isinstance(when, OnStore) and when.store not in stores for when in waits_of(rule)):
         return None
-    if isinstance(when, OnStore):
-        if when.store not in stores:
-            return None
-        when = replace(when, store=stores[when.store])
+
+    def renamed[W](when: W) -> W | OnStore:
+        return replace(when, store=stores[when.store]) if isinstance(when, OnStore) else when
+    when, also = renamed(rule.when), renamed(rule.and_when)
     if isinstance(rule, TapRule):
-        return MixRule(when, _all_on(to[rule.card], mixes)) if rule.card in to else None
-    return MixRule(when, rule.mix) if rule.mix in works else None
+        return MixRule(when, _all_on(to[rule.card], mixes), also) if rule.card in to else None
+    return MixRule(when, rule.mix, also) if rule.mix in works else None
 
 
 def _all_on(card: CardId, mixes: dict[MixId, Mix]) -> MixId:

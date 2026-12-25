@@ -175,8 +175,6 @@ class Day:
     rules: tuple[Rule, ...] = ()
     on: tuple[int, ...] = ()
     """The positions in `rules` of the rules whose `when` is on a store and latched on."""
-    and_on: tuple[int, ...] = ()
-    """The same of `and_when`. A rule holds by both: ask mixes.rule_holds."""
     tap: CardId | None = None
     """The opening's card that was tapped, or the line that a rule or an entry of the queue runs. It has all of the hands until its bar is full."""
     bars: Mapping[CardId, int] = field(default_factory=dict[CardId, int])
@@ -185,6 +183,8 @@ class Day:
     """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""
     made: tuple[int, ...] = ()
     """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""
+    and_on: tuple[int, ...] = ()
+    """As `on`, of each rule's `and_when`. A rule holds by both: ask mixes.rule_holds."""
 
 
 def stores_on(day: Day, n: int) -> bool:

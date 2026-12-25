@@ -1,7 +1,7 @@
 """Mixes, rules, claims and the lists the player puts in order."""
 from typing import Annotated, Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, model_validator
 
 from ...economy.state import Me, Pick
 from ...game.actions import OrderList
@@ -86,6 +86,7 @@ class Otherwise(Wire):
 
 
 type When = Annotated[OnStore | SeasonIs | NeedIs | Otherwise, Field(discriminator="kind")]
+type AndWhen = Annotated[OnStore | SeasonIs | NeedIs, Field(discriminator="kind")]
 
 
 class MixRule(Wire):
@@ -93,6 +94,8 @@ class MixRule(Wire):
 
     kind: Literal["mix"]
     when: When
+    and_when: AndWhen | None = None
+    """The rule holds while this does too, by its own two marks. Not the store, need or season of `when` again, and none beside otherwise."""
     mix: Id
 
 
@@ -101,17 +104,18 @@ class TapRule(Wire):
 
     kind: Literal["tap"]
     when: When
-    """A store's two marks, or a need that the card meets. No other kind is taken."""
+    """A store's two marks, a need, or beside one of those a season. No other kind is taken."""
+    and_when: AndWhen | None = None
+    """As a MixRule's. Of two things one is a store or a need, and the card meets each need among them."""
     card: Id
     name: Words | None = None
     """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
 
-    @field_validator("when")
-    @classmethod
-    def _a_level_or_a_need(cls, when: When) -> When:
-        if not isinstance(when, OnStore | NeedIs):
+    @model_validator(mode="after")
+    def _a_level_or_a_need(self) -> "TapRule":
+        if isinstance(self.when, Otherwise) or not isinstance(self.when, OnStore | NeedIs) and not isinstance(self.and_when, OnStore | NeedIs):
             raise ValueError("a rule that taps holds by a store's level or a need")
-        return when
+        return self
 
 
 type Rule = Annotated[MixRule | TapRule, Field(discriminator="kind")]
@@ -252,6 +256,8 @@ class Day(Wire):
     """The position in `rules`, from 0, of the one that sets what runs now. Null: none does."""
     holding: list[int]
     """The positions in `rules`, from 0, of those that hold now, whatever they run."""
+    and_waits: list[int]
+    """The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`."""
     full: list[Waste]
     doing: Words | None
     """Not null while the pot is dry and they are getting food: said in place of what they usually do."""

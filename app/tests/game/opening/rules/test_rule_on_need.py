@@ -14,8 +14,9 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Do, On, Per, PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER, StateId
-from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, NeedIs, Otherwise, Rule, TapRule
+from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, AmountMark, NeedIs, OnStore, Otherwise, Rule, SeasonIs, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save, decode, encode
@@ -44,8 +45,9 @@ def made(hungry_opens: bool = True) -> Catalogue:
     lines = (a_line(DOZE, {"energy": 3}), a_line(CHOP, {"dry_wood": 1}))
     tires = rate("tires", On.NEED, "energy", 1)
     room = rate("room", On.CAP, "energy", 10, Per.STANDING, Do.SET)
+    pile = rate("pile", On.CAP, "dry_wood", 10, Per.STANDING, Do.SET)
     needs = tuple(replace(n, told=replace(n.told, opens=small.flag("never"))) if n.told and n.told.state == "hungry" and not hungry_opens else n for n in got.needs)
-    return replace(got, cards={**got.cards, **{c.id: c for c in lines}}, effects={**got.effects, tires.id: tires, room.id: room}, needs=needs,
+    return replace(got, cards={**got.cards, **{c.id: c for c in lines}}, effects={**got.effects, tires.id: tires, room.id: room, pile.id: pile}, needs=needs,
                    states={**got.states, StateId("never"): small.state("never")}, stores=got.stores | {StoreId("dry_wood")})
 
 
@@ -154,6 +156,30 @@ def test_what_cant_be_asked_is_refused(rule: Rule) -> None:
     catalogue = made(hungry_opens=False)
     got = act(save := begun(catalogue), catalogue, 0, SetRules(PLAYER, (rule,)), save.actions)
     assert isinstance(got, Refusal) and got.why is Why.BAD_SHAPE
+
+
+WET, FULL, EMPTY = SeasonIs("wet"), OnStore(StoreId("dry_wood"), True, AmountMark(units(9)), AmountMark(units(5))), OnStore(StoreId("dry_wood"), False, AmountMark(units(5)), AmountMark(units(9)))
+
+
+@pytest.mark.parametrize(("rule", "taken"), [
+    (TapRule(TIRED, NAP, EMPTY), True), (TapRule(EMPTY, NAP, TIRED), True), (TapRule(EMPTY, MEAL, HUNGRY), True),
+    (TapRule(TIRED, MEAL, EMPTY), False), (TapRule(EMPTY, MEAL, TIRED), False), (TapRule(TIRED, MEAL), True), (MixRule(TIRED, DOZING.id, HUNGRY), True),
+    (MixRule(TIRED, DOZING.id, TIRED), False), (MixRule(EMPTY, DOZING.id, FULL), False), (MixRule(Otherwise(), DOZING.id, TIRED), False),
+    (MixRule(TIRED, DOZING.id, NeedIs(StateId("nothing"))), False), (MixRule(TIRED, DOZING.id, WET), False)],
+    ids=["meets it", "meets the second", "hungry", "not the first", "not the second", "a need alone", "two needs", "a need twice", "a store twice", "beside otherwise",
+         "no such need", "no such season"])
+def test_two_things_are_taken_that_differ_and_a_card_meets_the_need_among_them(rule: Rule, taken: bool) -> None:
+    catalogue = made()
+    got = act(save := begun(catalogue), catalogue, 0, SetRules(PLAYER, (rule,)), save.actions)
+    assert isinstance(got, Done) if taken else isinstance(got, Refusal) and got.why is Why.BAD_SHAPE
+
+
+def test_the_page_is_told_which_of_the_two_does_not_hold() -> None:
+    """Of the first rule the second; of the next the first, which goes before; the last holds."""
+    catalogue = made()
+    rules = MixRule(TIRED, DOZING.id, HUNGRY), MixRule(HUNGRY, DOZING.id, TIRED), MixRule(HUNGRY, DOZING.id, FULL), MixRule(TIRED, DOZING.id, EMPTY)
+    day = view(advance(ruled(catalogue, *rules, energy=2), catalogue, 1).save, catalogue).days[0]
+    assert (day.holding, day.and_waits) == ((3,), (0,))
 
 
 def test_the_form_is_offered_each_need_that_has_opened_with_the_cards_that_meet_it() -> None:

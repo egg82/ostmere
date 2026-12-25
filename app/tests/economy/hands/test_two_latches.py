@@ -22,12 +22,12 @@ def begun(day: Day) -> Played:
 
 @pytest.mark.parametrize(("on", "and_on", "holds"), [((), (), False), ((0,), (), False), ((), (0,), False), ((0,), (0,), True)])
 def test_it_holds_by_both(on: tuple[int, ...], and_on: tuple[int, ...], holds: bool) -> None:
-    day = Day(None, (TapRule(FIRST, CardId("dig"), SECOND),), on, and_on)
+    day = Day(None, (TapRule(FIRST, CardId("dig"), SECOND),), on, and_on=and_on)
     assert rule_holds(begun(day).now().town, day, 0) is stores_on(day, 0) is holds
 
 
 def test_the_latches_go_with_their_rules_as_others_leave() -> None:
-    day = Day(None, (MixRule(FIRST, A.id), MixRule(FIRST, B.id, SECOND), MixRule(Otherwise(), A.id), MixRule(FIRST, B.id, OTHER)), (0, 1), (1, 3), made=(3,))
+    day = Day(None, (MixRule(FIRST, A.id), MixRule(FIRST, B.id, SECOND), MixRule(Otherwise(), A.id), MixRule(FIRST, B.id, OTHER)), (0, 1), made=(3,), and_on=(1, 3))
     economy = begun(day).economy
     left = delete_mix(economy, A.id).days[PLAYER]
     assert (left.on, left.and_on, left.made) == ((0,), (0, 1), (1,)) and left.rules == (day.rules[1], day.rules[3])
@@ -38,7 +38,7 @@ def test_the_latches_go_with_their_rules_as_others_leave() -> None:
     (MixRule(FIRST, A.id, SECOND), (0,), (0,)), (MixRule(FIRST, A.id), (0,), ()), (MixRule(FIRST, A.id, OTHER), (0,), ()),
     (MixRule(OTHER, A.id, SECOND), (), (0,)), (MixRule(FIRST, B.id, SECOND), (), ())])
 def test_each_stays_latched_as_the_player_sets_the_other(sent: MixRule, on: tuple[int, ...], and_on: tuple[int, ...]) -> None:
-    town_ = begun(Day(None, (MixRule(FIRST, A.id, SECOND),), (0,), (0,))).now().town
-    town_ = replace(town_, economy=replace(town_.economy, days={PLAYER: Day(None, (MixRule(FIRST, A.id, SECOND),), (0,), (0,))}))
+    town_ = begun(Day(None, (MixRule(FIRST, A.id, SECOND),), (0,), and_on=(0,))).now().town
+    town_ = replace(town_, economy=replace(town_.economy, days={PLAYER: Day(None, (MixRule(FIRST, A.id, SECOND),), (0,), and_on=(0,))}))
     day = ordered(town_, RulesSet(PLAYER, (sent,))).days[PLAYER]
     assert (day.on, day.and_on) == (on, and_on)

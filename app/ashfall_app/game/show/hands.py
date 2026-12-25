@@ -10,7 +10,8 @@ from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
-from ...economy.hands.mixes import retired, retired_in, rule_holds, runs, share_to
+from ...economy.hands.days import waits_of
+from ...economy.hands.mixes import retired, retired_in, rule_holds, runs, share_to, waiting
 from ...economy.hands.people import getting_food, in_town
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -74,7 +75,7 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
     day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
-            and (not isinstance(rule.when, OnStore) or rule.when.store in d.catalogue.stores)}
+            and all(not isinstance(when, OnStore) or when.store in d.catalogue.stores for when in waits_of(rule))}
     place = {n: i for i, n in enumerate(kept)}
     by = now.by if now.by is not None else next((n for n, rule in kept.items()
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
@@ -82,7 +83,7 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
                    tuple(place[n] for n in now.passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
-                   doing, day.tap)
+                   doing, day.tap, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
