@@ -23,8 +23,11 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
     b.addEventListener("click", press);
     return b;
   };
-  const even = button("quiet-button", () => { on.evenly(); }), saveNew = button("quiet-button", () => { on.saveNew(input.value.trim()); });
-  const drop = button("quiet-button", () => { on.drop(); }), yes = button("main-button", () => { on.yes(); }), no = button("quiet-button", () => { on.no(); });
+  // not as the field is left: what takes the focus says whose name it is, this mix's or the copy's
+  const keep = (): void => { if (shown === "more" && input.value.trim() !== "") on.rename(input.value.trim()); };
+  const close = (): void => { keep(); on.no(); };
+  const even = button("quiet-button", () => { keep(); on.evenly(); }), saveNew = button("quiet-button", () => { on.saveNew(input.value.trim()); });
+  const drop = button("quiet-button", () => { on.drop(); }), yes = button("main-button", () => { on.yes(); }), no = button("quiet-button", close);
   const actions = el("div", "sheet-actions");
   let shown: Asking["kind"] | null = null;
   input.type = "text";
@@ -36,10 +39,9 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
   actions.append(no, yes);
   form.append(title, field, even, saveNew, drop, users, said, actions);
   node.append(form);
-  input.addEventListener("change", () => { if (input.value.trim() !== "") on.rename(input.value.trim()); });
-  form.addEventListener("submit", (e) => { e.preventDefault(); input.blur(); });
-  node.addEventListener("click", (e) => { if (e.target === node) on.no(); });
-  node.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); on.no(); } });
+  form.addEventListener("submit", (e) => { e.preventDefault(); keep(); });
+  node.addEventListener("click", (e) => { if (e.target === node) close(); });
+  node.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); close(); } });
 
   return {
     node,
@@ -56,7 +58,7 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
       drop.hidden = !(more && asking.drop);
       form.setAttribute("aria-label", ctx.word(more ? "mix_more" : "delete_mix"));
       setText(label, ctx.word("heading/name_mix"));
-      if (asking.kind === "more" && (opening || document.activeElement !== input)) input.value = asking.name;
+      if (asking.kind === "more" && opening) input.value = asking.name;
       if (asking.kind === "delete") setText(title, ctx.word(asking.ruled ? "delete_mix_ruled" : "delete_mix_sure", { mix: asking.mix }));
       users.hidden = asking.users.length === 0;
       setText(users, ctx.word("mix_users", { people: listed(asking.users) }));
