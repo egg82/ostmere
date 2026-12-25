@@ -15,7 +15,7 @@ from .by_share import lent
 from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
-from .mixes import Runs, before_next, controlling, queued_mix, retired, retired_in, rule_holds, runs, shares_of
+from .mixes import Runs, before_next, controlling, queued_mix, retired, retired_in, rule_holds, runs, shares_now, shares_of
 from .tap_pace import paced
 from .until import done_turns, is_there, queued_share
 
@@ -63,12 +63,12 @@ def _bar_full(town: Town) -> Economy:
 
 
 def _handed_back(town: Town) -> Economy:
-    """The queue's mix leaves once a card that has a share in it, and that the player's own mix hasn't, has run out of what it takes."""
+    """The queue's mix leaves once a card that has a share in it, and that what would run without the queue hasn't, has run out of what it takes."""
     economy, now = town.economy, runs(town, PLAYER)
     head = queued_mix(town)
     if head is None or now.mix != head.mix:
         return economy
-    own = shares_of(town, economy.days.get(PLAYER, Day(None)).active)
+    own = shares_now(_queued(town, ()), PLAYER)
     dry = {pause.runner for pause in economy.pauses}
     if not any(share > 0 and card in dry and card not in own for card, share in shares_of(town, head.mix).items()):
         return economy

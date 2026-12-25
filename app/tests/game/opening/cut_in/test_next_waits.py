@@ -7,11 +7,12 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import AmountMark, CardShare, CardState, MixRule, OnStore, Otherwise, QueuedRun, QueuedTap, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, MixRule, OnStore, Otherwise, QueuedMix, QueuedRun, QueuedTap, StoreAt, \
+    TapRule
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.actions import SaveMix, SetQueue, SetRules
+from ashfall_app.game.actions import RunMix, SaveMix, SetQueue, SetRules
 from ashfall_app.game.api import view, visit
 from ashfall_app.game.save import Save, decode, encode
 from tests.game.opening.cut_in.test_ready_starts import done, kept
@@ -62,6 +63,27 @@ def test_next_goes_before_an_otherwise_mix_which_goes_on_after_it(opened: bool) 
     built = later(otherwise(), AWAY, opened=opened)
     assert built.economy.cards[SCREEN].stage == 4 and built.economy.orders.queue == ()
     assert amount_in(later(built, 600).economy, WATTLE) > amount_in(built.economy, WATTLE)
+
+
+OWN, ELSE = MixId("own"), MixId("else")
+NEVER = OnStore(WATTLE, True, AmountMark(units(10**6)), AmountMark(units(10**6)))
+
+
+def mixed(own: CardId, rule: CardId, when: OnStore | Otherwise) -> Save:
+    """The queue's mix weaves and forages with wood to weave for a short while, over the player's `own` mix and a `rule`'s."""
+    save = bare()
+    save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, DAMP: put(units(2), save.economy.time)}))
+    return done(save, SaveMix(MIX, (CardShare(WEAVE, 5_000), CardShare(FORAGE, 5_000)), "ww"),
+                SaveMix(OWN, (CardShare(own, 10_000),), "own"), SaveMix(ELSE, (CardShare(rule, 10_000),), "else"), RunMix(PLAYER, OWN),
+                SetRules(PLAYER, (MixRule(when, ELSE),)), SetQueue((QueuedMix(MIX, StoreAt(WATTLE, units(10**6))),)))
+
+
+@pytest.mark.parametrize(("own", "rule", "when", "stays"), [
+    (WEAVE, FORAGE, Otherwise(), False), (FORAGE, WEAVE, Otherwise(), True), (WEAVE, FORAGE, NEVER, True), (FORAGE, WEAVE, NEVER, False)])
+def test_the_queues_mix_leaves_as_a_card_runs_dry_that_what_runs_without_the_queue_lacks(
+        own: CardId, rule: CardId, when: OnStore | Otherwise, stays: bool) -> None:
+    played = later(mixed(own, rule, when), AWAY).economy
+    assert amount_in(played, DAMP) < units(1) and len(played.orders.queue) == stays
 
 
 def ruled() -> Save:
