@@ -18,7 +18,7 @@ from ....economy.settling.spans import reaches
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
 from ....economy.skills.tops import NEW, reach, speed, steps
 from ....economy.state import Learned
-from ....economy.stores import STRIPS
+from ....economy.stores import NO_CAP, STRIPS
 from ....engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -262,9 +262,9 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     if seg is None:
         return StoreView(store, None, None, None, (), makes, (), None, None, new, rated=rated)
     if not rated:
-        return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), d.at.caps.get(store), (), makes, (), None, None, new,
+        return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), _limit(d, store), (), makes, (), None, None, new,
                          rated=rated)
-    rate, cap = d.at.table.rates.get(store, Fraction(0)), d.at.caps.get(store)
+    rate, cap = d.at.table.rates.get(store, Fraction(0)), _limit(d, store)
     whole, there = math.floor(rate * RATE_SCALE), seg.start_value
     named = _added_up(named, whole)
     fills = None if cap is None or cap <= there or rate <= 0 else reaches(rate, economy.time, cap - there)
@@ -273,6 +273,12 @@ def _store(d: Desk, store: StoreId) -> StoreView:
     return StoreView(store, None, Segment(economy.time, there, whole, limit), cap, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
                      untimed=store in d.untimed)
+
+
+def _limit(d: Desk, store: StoreId) -> int | None:
+    """The engine holds a store with no limit to NO_CAP, and the page is told it has none."""
+    cap = d.at.caps.get(store)
+    return None if cap == NO_CAP else cap
 
 
 def _raid(d: Desk, store: StoreId) -> str | None:

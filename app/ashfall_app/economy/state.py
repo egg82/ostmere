@@ -9,11 +9,11 @@ from ..design.ids import BillId, ConsumerId, CrewId, EffectId, OutcomeId, Person
 from ..engine.core.ids import CardId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.state import Pause
-from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule as MixRule, MixShare as MixShare, OnStore as OnStore, NeedIs as NeedIs, Otherwise as Otherwise,
+from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule as MixRule, MixShare as MixShare, OnStore as OnStore, AmountMark as AmountMark, Mark as Mark, ShareMark as ShareMark, NeedIs as NeedIs, Otherwise as Otherwise,
                          Part as Part, Queued as Queued, QueuedMix as QueuedMix, QueuedRun as QueuedRun,
                          QueuedTap as QueuedTap,
                          Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, SkillAt as SkillAt,
-                         StoreAt as StoreAt, StoreLevel as StoreLevel, StoreShare as StoreShare, StoreShares as StoreShares, TapRule as TapRule, Until as Until)
+                         StoreAt as StoreAt, StoreShare as StoreShare, TapRule as TapRule, Until as Until)
 
 
 @dataclass(frozen=True)

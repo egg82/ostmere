@@ -23,10 +23,10 @@ export function workPage(ctx: TabContext): Tab {
   const deck = new Deck(ctx, node, looked, () => { if (node.isConnected && shown) { draw(shown); ctx.recount(); } });
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
-  const entry = dayEntry(ctx, ctx.drafts, ctx.toDay), hands = handsRow(ctx, ctx.drafts, ctx.toDay);
   const queue = queueList(ctx);
+  const entry = dayEntry(ctx, ctx.drafts, ctx.toDay), hands = handsRow(ctx, ctx.drafts, ctx.toDay, queue);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
-  node.append(entry.node, queue.node, ...deck.boxes, empty, standing);
+  node.append(entry.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();
   let shown: View | null = null;
 
@@ -51,8 +51,12 @@ export function workPage(ctx: TabContext): Tab {
     other.node.remove();
     if (day.node.parentNode !== over) over.prepend(day.node);
     day.draw(view);
-    queue.draw(view);
-    if (opening && view.queued.every((q) => q.kind === "run" && deck.row(q.card))) queue.node.hidden = true;   // their cards say it
+    queue.draw(view, !phone());
+    const under = day.node.parentNode === node;   // one column: Next stands under the mix
+    if (!phone() && (under ? day.node.nextElementSibling : node.firstElementChild) !== queue.node) {
+      if (under) day.node.after(queue.node);
+      else node.prepend(queue.node);
+    }
     steady();
     count(view);
   }

@@ -127,3 +127,44 @@
 {"id": "wall_camp", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "wall_watch", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "wall_house", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
+{"id": "queue_place", "kind": "button", "text": "Next {n}", "where": "a card that waits in the list under Next: its place there; a press takes it out", "serves": "SC23", "from": "new"}
+{"id": "queue_out", "kind": "button", "text": "Out", "where": "the list under Next: takes the row out", "serves": "SC23", "from": "new"}
+{"id": "share_out", "kind": "button", "text": "Out", "where": "mix editor, the first of an open row's keys: takes the job out of the mix", "serves": "SC38", "from": "new"}
+{"id": "add_job", "kind": "button", "text": "Add job", "where": "mix editor", "serves": "SC38", "from": "new"}
+{"id": "mix_more", "kind": "button", "text": "More", "where": "mix editor: the name, sharing evenly, saving as new and deleting", "serves": "SC38", "from": "new"}
+{"id": "share_was", "kind": "state", "text": "was {n}%", "where": "mix editor, under the name of a job whose share has changed", "serves": "SC39", "from": "new"}
+{"id": "mix_on_now", "kind": "state", "text": "{mix} on now", "where": "mix editor's head, while another mix than the one being edited is on", "serves": "SC39", "from": "new"}
+{"id": "mix_draft", "kind": "state", "text": "draft", "where": "the list of mixes: this one has changes that aren't saved", "serves": "SC37", "from": "new"}
+{"id": "mix_by_rule", "kind": "state", "text": "rule {n}", "where": "the list of mixes and the editor's head: the rule that runs this mix", "serves": "SC37", "from": "new"}
+{"id": "other_stores", "kind": "button", "text": "Stores ({n})", "where": "mix editor, after the jobs: the other stores an edit changes", "serves": "SC39", "from": "new"}
+{"id": "times_done", "kind": "state", "text": "done {n}×", "where": "a card's details, from the first time on", "serves": "SC23", "from": "new"}
+{"id": "wasted_here", "kind": "state", "text": "{n} an hour wasted", "where": "the stores, a full store that is still being filled, in place of its rate", "serves": "SC46", "from": "new"}
+{"id": "stores_more", "kind": "button", "text": "{n} more stores", "where": "the stores on a phone: opens the ones that nothing changes", "serves": "SC46", "from": "new"}
+{"id": "rule_short", "kind": "button", "text": "Rule {n}", "where": "an opened store: a rule that names it, before what starts the rule", "serves": "SC46", "from": "new"}
+{"id": "people_find", "kind": "state", "text": "Search", "where": "the town's list of people, in the empty box", "serves": "SC72", "from": "new"}
+{"id": "skill_from", "kind": "state", "text": "from {cards}", "where": "the town's page, a skill's row: the cards that raise it", "serves": "SC3", "from": "new"}
+{"id": "book_next_new", "kind": "button", "text": "Next new", "where": "Book, while a page is new", "serves": "SC51", "from": "new"}
+{"id": "book_days", "kind": "button", "text": "Days", "where": "Book, the chronicle: opens the days by number", "serves": "SC52", "from": "new"}
+{"id": "waiting_part", "kind": "heading", "text": "Waiting", "where": "Book, the row of its parts", "serves": "SC16 SC52", "from": "new"}
+{"id": "done_finished", "kind": "heading", "text": "Finished", "where": "Book, Done: over the finished cards, under the town's long work", "serves": "SC52", "from": "new"}
+{"id": "asked", "kind": "heading", "text": "Asked", "where": "Book, a person's page: what they asked and what was answered", "serves": "SC52", "from": "new"}
+{"id": "day_all", "kind": "button", "text": "All of day {n}", "where": "Book, a person's page: from what they said on a day to the whole day", "serves": "SC52", "from": "new"}
+{"id": "more_tab", "kind": "button", "text": "More", "where": "the row of tabs on a phone, last", "serves": "SC79", "from": "new"}
+{"id": "turn_on", "kind": "button", "text": "On", "where": "More: sound, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
+{"id": "turn_off", "kind": "button", "text": "Off", "where": "More: sound, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
+{"id": "sound_muted", "kind": "state", "text": "Muted", "where": "the foot of the left column, in place of Sound while it is off", "serves": "SC65", "from": "new"}
+{"id": "unsent", "kind": "state", "text": "Draft", "where": "More, the row of Feedback: words that were not sent", "serves": "SC79", "from": "new"}
+{"id": "not_here", "kind": "state", "text": "Not here", "where": "More, the row of Notifications: this browser or server has none", "serves": "SC79", "from": "new"}
+{"id": "reminders_set_hours", "kind": "button", "text": "Hours", "where": "notifications, beside Any time: lets the player pick two hours", "serves": "SC79", "from": "new"}
+{"id": "reminders_to", "kind": "state", "text": "to", "where": "notifications, between the two hours", "serves": "SC79", "from": "new"}
+{"id": "code_how", "kind": "state", "text": "Scan it, or open this site there and enter", "where": "another device, over the code", "serves": "SC79", "from": "new"}
+{"id": "code_once", "kind": "state", "text": "Works once", "where": "another device, under the code", "serves": "SC79", "from": "new"}
+{"id": "code_left", "kind": "state", "text": "{d} left", "where": "another device, under the code: its time", "serves": "SC79", "from": "new"}
+{"id": "words_why", "kind": "state", "text": "If you lose this device", "where": "another device, under Recovery words", "serves": "SC79", "from": "new"}
+{"id": "words_make_short", "kind": "button", "text": "Make", "where": "another device, the row of Recovery words", "serves": "SC79", "from": "new"}
+{"id": "words_replace", "kind": "button", "text": "Replace", "where": "another device, the row of Recovery words; pressed once more it is done", "serves": "SC79", "from": "new"}
+{"id": "words_replace_costs", "kind": "state", "text": "The old ones will stop working", "where": "another device, the row of Recovery words, once Replace is pressed", "serves": "SC79", "from": "new"}
+{"id": "words_once", "kind": "state", "text": "Shown only once. Save them.", "where": "another device, under the four words", "serves": "SC79", "from": "new"}
+{"id": "ask_keep", "kind": "button", "text": "Keep", "where": "another device: takes back Remove or Replace", "serves": "SC79", "from": "new"}
+{"id": "devices_signs_out", "kind": "state", "text": "Signs it out", "where": "another device, a device once Remove is pressed", "serves": "SC79", "from": "new"}
+{"id": "devices_signs_out_this", "kind": "state", "text": "Only a code or recovery words get you back in", "where": "another device, this device once Remove is pressed", "serves": "SC79", "from": "new"}

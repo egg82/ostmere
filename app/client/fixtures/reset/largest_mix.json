@@ -122,7 +122,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s00"
+    ]
    },
    {
     "card": "c01",
@@ -188,7 +191,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s01"
+    ]
    },
    {
     "card": "c02",
@@ -254,7 +260,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s02"
+    ]
    },
    {
     "card": "c03",
@@ -320,7 +329,10 @@
     "opens_at": 17285400,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s03"
+    ]
    },
    {
     "card": "c04",
@@ -386,7 +398,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s04"
+    ]
    },
    {
     "card": "c05",
@@ -452,7 +467,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s05"
+    ]
    },
    {
     "card": "c06",
@@ -518,7 +536,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s06"
+    ]
    },
    {
     "card": "c07",
@@ -584,7 +605,10 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": [
+     "s07"
+    ]
    },
    {
     "card": "c08",
@@ -650,7 +674,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c09",
@@ -716,7 +741,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c10",
@@ -782,7 +808,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c11",
@@ -848,7 +875,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c12",
@@ -914,7 +942,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c13",
@@ -980,7 +1009,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c14",
@@ -1046,7 +1076,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c15",
@@ -1112,7 +1143,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c16",
@@ -1178,7 +1210,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c17",
@@ -1244,7 +1277,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c18",
@@ -1310,7 +1344,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c19",
@@ -1376,7 +1411,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c20",
@@ -1442,7 +1478,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c21",
@@ -1508,7 +1545,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c22",
@@ -1574,7 +1612,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    },
    {
     "card": "c23",
@@ -1640,7 +1679,8 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "work_a_day": null
+    "work_a_day": null,
+    "gives": []
    }
   ],
   "stores": [
@@ -1980,6 +2020,7 @@
     "is_crew": false,
     "active": "m1",
     "running": "m2",
+    "job": null,
     "rules": [
      {
       "kind": "mix",
@@ -1987,8 +2028,14 @@
        "kind": "store",
        "store": "s01",
        "over": false,
-       "level_units": 2000,
-       "until_units": 4000,
+       "comes_on": {
+        "kind": "units",
+        "units": 2000
+       },
+       "lets_go": {
+        "kind": "units",
+        "units": 4000
+       },
        "name": "red paint"
       },
       "mix": "m2"
@@ -2012,11 +2059,17 @@
      {
       "kind": "tap",
       "when": {
-       "kind": "share",
+       "kind": "store",
        "store": "s01",
        "over": false,
-       "share": 2500,
-       "until_share": 7500,
+       "comes_on": {
+        "kind": "share",
+        "share": 2500
+       },
+       "lets_go": {
+        "kind": "share",
+        "share": 7500
+       },
        "name": "red paint"
       },
       "card": "c01",
@@ -2025,6 +2078,7 @@
     ],
     "passed": [],
     "rule_on": 0,
+    "holding": [],
     "full": [
      {
       "store": "s04",
@@ -2042,9 +2096,11 @@
     "is_crew": false,
     "active": "m1",
     "running": "m1",
+    "job": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
+    "holding": [],
     "full": [],
     "doing": null
    },
@@ -2054,9 +2110,11 @@
     "is_crew": false,
     "active": "m1",
     "running": "m1",
+    "job": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
+    "holding": [],
     "full": [],
     "doing": null
    },
@@ -2066,9 +2124,11 @@
     "is_crew": true,
     "active": "m1",
     "running": "m1",
+    "job": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
+    "holding": [],
     "full": [],
     "doing": null
    }
@@ -3481,43 +3541,63 @@
    },
    {
     "word": "rule_under",
-    "text": "Under {n}% {store}, until {m}%: {mix}"
+    "text": "under {n} until {m}"
    },
    {
     "word": "rule_over",
-    "text": "{n}% {store} or more, until down to {m}%: {mix}"
-   },
-   {
-    "word": "rule_season",
-    "text": "{season}: {mix}"
-   },
-   {
-    "word": "rule_need",
-    "text": "When {need}: {mix}, until it's met"
+    "text": "at or over {n} until {m}"
    },
    {
     "word": "rule_else",
-    "text": "Otherwise: {mix}"
+    "text": "Otherwise"
    },
    {
     "word": "rule_passed",
-    "text": "{mix} can't run, so this rule is passed over."
+    "text": "can't run"
    },
    {
     "word": "rule_on",
     "text": "on now"
    },
    {
+    "word": "mix_by_rule",
+    "text": "rule {n}"
+   },
+   {
+    "word": "rule_behind",
+    "text": "rule {n} first"
+   },
+   {
+    "word": "rule_now",
+    "text": "now {n}"
+   },
+   {
+    "word": "rule_now_of",
+    "text": "now {n} of {cap}"
+   },
+   {
+    "word": "heading/rule_needs",
+    "text": "Needs"
+   },
+   {
+    "word": "heading/rule_mixes",
+    "text": "Mixes"
+   },
+   {
+    "word": "heading/rule_jobs",
+    "text": "Jobs"
+   },
+   {
     "word": "delete_rule",
-    "text": "Delete rule"
+    "text": "Delete"
    },
    {
     "word": "rule_reaches",
-    "text": "reaches"
+    "text": "At or over"
    },
    {
     "word": "rule_falls",
-    "text": "is under"
+    "text": "Under"
    },
    {
     "word": "heading/rule_when",
@@ -3530,10 +3610,6 @@
    {
     "word": "new_rule",
     "text": "New rule"
-   },
-   {
-    "word": "rules_how",
-    "text": "The first rule that holds sets your mix, and it goes on working while you're away."
    },
    {
     "word": "rules_full",
@@ -3608,10 +3684,6 @@
     "text": "Edit"
    },
    {
-    "word": "hands",
-    "text": "Hands"
-   },
-   {
     "word": "heading/queue",
     "text": "Next"
    },
@@ -3632,8 +3704,8 @@
     "text": "{skill} {n}"
    },
    {
-    "word": "queue_remove",
-    "text": "Remove"
+    "word": "queue_out",
+    "text": "Out"
    },
    {
     "word": "rule_up",
@@ -3648,8 +3720,8 @@
     "text": "When ready"
    },
    {
-    "word": "queued",
-    "text": "in Next"
+    "word": "times_done",
+    "text": "done {n}×"
    },
    {
     "word": "queue_plan",
@@ -3708,10 +3780,6 @@
     "text": "Send"
    },
    {
-    "word": "feedback_cancel",
-    "text": "Not now"
-   },
-   {
     "word": "feedback_thanks",
     "text": "Sent. Thank you."
    },
@@ -3722,18 +3790,6 @@
    {
     "word": "devices_open",
     "text": "Another device"
-   },
-   {
-    "word": "heading/devices_heading",
-    "text": "Another device"
-   },
-   {
-    "word": "code_lead",
-    "text": "On your other device, open this site and enter the code, or scan the QR code."
-   },
-   {
-    "word": "code_note",
-    "text": "Works once. Expires in {d}."
    },
    {
     "word": "code_gone",
@@ -3750,26 +3806,6 @@
    {
     "word": "heading/words_heading",
     "text": "Recovery words"
-   },
-   {
-    "word": "words_lead",
-    "text": "Four words that restore this game on any device if you lose this one."
-   },
-   {
-    "word": "words_make",
-    "text": "Make recovery words"
-   },
-   {
-    "word": "words_remake",
-    "text": "Replace words"
-   },
-   {
-    "word": "words_replace_ask",
-    "text": "Your old words will stop working. Tap again to confirm."
-   },
-   {
-    "word": "words_note",
-    "text": "Write these down or save them. They're shown only once. Don't share them."
    },
    {
     "word": "words_save",
@@ -3792,10 +3828,6 @@
     "text": "Your devices"
    },
    {
-    "word": "devices_list_lead",
-    "text": "Browsers signed in to this account. Remove one to sign it out."
-   },
-   {
     "word": "devices_list_this",
     "text": "This device"
    },
@@ -3808,36 +3840,8 @@
     "text": "Remove"
    },
    {
-    "word": "devices_list_remove_ask",
-    "text": "Sign this browser out? Your game stays on the account. To get back in, use a code or recovery words."
-   },
-   {
-    "word": "devices_list_remove_yes",
-    "text": "Sign out"
-   },
-   {
-    "word": "devices_list_remove_no",
-    "text": "Cancel"
-   },
-   {
-    "word": "settings",
-    "text": "Settings"
-   },
-   {
     "word": "heading/reminders_heading",
     "text": "Notifications"
-   },
-   {
-    "word": "reminders_lead",
-    "text": "Ostmere only notifies you about what you pick here, and only at the times you set."
-   },
-   {
-    "word": "reminders_away_kind",
-    "text": "When you've been away"
-   },
-   {
-    "word": "reminders_away_kind_said",
-    "text": "One notification when you've been away that long. None after it until you're back."
    },
    {
     "word": "reminders_away",
@@ -3872,24 +3876,8 @@
     "text": "Until"
    },
    {
-    "word": "reminders_window_said",
-    "text": "From {from} until {until}"
-   },
-   {
     "word": "reminders_any_time",
     "text": "Any time"
-   },
-   {
-    "word": "reminders_is_on",
-    "text": "On for this device."
-   },
-   {
-    "word": "reminders_is_off",
-    "text": "Notifications are off."
-   },
-   {
-    "word": "reminders_unavailable",
-    "text": "Notifications aren't available here."
    },
    {
     "word": "reminders_install",
@@ -3900,12 +3888,88 @@
     "text": "Notifications are blocked for this site. Allow them in your browser's settings to use them here."
    },
    {
-    "word": "reminders_none",
-    "text": "This browser can't show notifications."
-   },
-   {
     "word": "reminders_failed",
     "text": "That didn't go through. Try again."
+   },
+   {
+    "word": "more_tab",
+    "text": "More"
+   },
+   {
+    "word": "turn_on",
+    "text": "On"
+   },
+   {
+    "word": "turn_off",
+    "text": "Off"
+   },
+   {
+    "word": "sound",
+    "text": "Sound"
+   },
+   {
+    "word": "sound_muted",
+    "text": "Muted"
+   },
+   {
+    "word": "unsent",
+    "text": "Draft"
+   },
+   {
+    "word": "not_here",
+    "text": "Not here"
+   },
+   {
+    "word": "reminders_set_hours",
+    "text": "Hours"
+   },
+   {
+    "word": "reminders_to",
+    "text": "to"
+   },
+   {
+    "word": "code_how",
+    "text": "Scan it, or open this site there and enter"
+   },
+   {
+    "word": "code_once",
+    "text": "Works once"
+   },
+   {
+    "word": "code_left",
+    "text": "{d} left"
+   },
+   {
+    "word": "words_why",
+    "text": "If you lose this device"
+   },
+   {
+    "word": "words_make_short",
+    "text": "Make"
+   },
+   {
+    "word": "words_replace",
+    "text": "Replace"
+   },
+   {
+    "word": "words_replace_costs",
+    "text": "The old ones will stop working"
+   },
+   {
+    "word": "words_once",
+    "text": "Shown only once. Save them."
+   },
+   {
+    "word": "ask_keep",
+    "text": "Keep"
+   },
+   {
+    "word": "devices_signs_out",
+    "text": "Signs it out"
+   },
+   {
+    "word": "devices_signs_out_this",
+    "text": "Only a code or recovery words get you back in"
    }
   ]
  }

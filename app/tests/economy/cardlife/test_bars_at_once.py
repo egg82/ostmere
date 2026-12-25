@@ -9,12 +9,12 @@ import pytest
 from ashfall_app.design.cards import Again, ByCrew, Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
-from ashfall_app.design.effects import Do, Effect, On, Per, PersonTarget
+from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy import loop
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.measures import UNLIT
-from ashfall_app.economy.state import CardShare, Day, Finished, Mix, Queued, QueuedTap, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, Day, Finished, Mix, OnStore, Queued, QueuedTap, Rule, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.api import advance
 from ashfall_app.game.save import Save
@@ -41,7 +41,7 @@ DIG, POT, SAW = short(line("dig", {"stone": 30})), short(line("pot", {"meals": 3
 
 
 def while_few(store: str, card: Card, level: int = 1000) -> TapRule:
-    return TapRule(StoreLevel(StoreId(store), False, units(level), units(level)), card.id)
+    return TapRule(OnStore(StoreId(store), False, AmountMark(units(level)), AmountMark(units(level))), card.id)
 
 
 def room(store: str, holds: int) -> Effect:
@@ -75,6 +75,12 @@ class Watch:
 
     def same(self, made: Catalogue, save: Save, hours: int = HOURS) -> Save:
         """The town so long after, however it is left."""
+        after, few = self.alike(made, save, hours)
+        assert 0 < few < self.stops / 3, "many bars were taken in one step"
+        return after
+
+    def alike(self, made: Catalogue, save: Save, hours: int = HOURS) -> tuple[Save, int]:
+        """The same, and how often the loop stopped for the town that was left to itself."""
         self.stops = 0
         whole = advance(save, made, hours * HOUR)
         few, self.stops = self.stops, 0
@@ -84,8 +90,8 @@ class Watch:
             parts, finished = piece.save, [*finished, *piece.finished]
         assert whole.save == parts
         assert whole.finished == tuple(finished)
-        assert 0 < few < self.stops / 3, "many bars were taken in one step"
-        return whole.save
+        assert few > 0
+        return whole.save, few
 
 
 @pytest.fixture
@@ -123,10 +129,10 @@ def test_they_stop_as_a_full_store_has_room_for_a_line_again(watch: Watch) -> No
 
 
 def test_they_stop_short_of_the_level_of_a_rule(watch: Watch) -> None:
-    """The roots come to twelve in the hundred and third minute, and the hands go to the stone."""
+    """The rule lets go a whole root past its twelve. That is in the hundred and twelfth minute, and the hands go to the stone."""
     made = game(rate("came", On.STORE, "roots", 7), room("stone", 1000))
     after = watch.same(made, town(made, while_few("roots", REST, 12), while_few("stone", DIG))).economy
-    assert (state_of(after, REST.id).stage, there(after, "stone")) == (52, 38)
+    assert (state_of(after, REST.id).stage, there(after, "stone")) == (56, 34)
 
 
 def test_they_stop_short_of_a_need(watch: Watch) -> None:
@@ -169,3 +175,13 @@ def test_they_stop_as_another_rules_line_can_begin(watch: Watch) -> None:
     made = game(rate("came", On.STORE, "roots", 7), room("meals", 1000))
     after = watch.same(made, town(made, while_few("meals", POT), while_few("stone", REST))).economy
     assert (there(after, "meals"), state_of(after, REST.id).stage) == (10, 80)
+
+
+def test_a_card_that_something_fires_with_ends_one_by_one(watch: Watch) -> None:
+    """Each finish takes the least there is of a store, and that much comes in once in two bars or three. A bar in which none came looks as
+    if the finish took nothing."""
+    least = Fraction(1, units(1))
+    takes = replace(rate("took", On.STORE, "roots", least, Per.EACH, Do.TAKE), each=(CardTarget(REST.id),))
+    made = game(rate("came", On.STORE, "roots", 12 * least), takes)
+    after = watch.alike(made, town(made, while_few("stone", REST), roots=0))[0].economy
+    assert (state_of(after, REST.id).stage, there(after, "roots")) == (90, 0)

@@ -147,3 +147,5 @@ class CardView:
     """Seconds of `work` done in the round that the player's mix is on. None: the mix isn't on it, or the opening is over."""
     work_a_day: int | None = None
     """Seconds of work a day that go into it now, for a card under way that a running mix has. None: it has none to say."""
+    gives: tuple[StoreId, ...] = ()
+    """The stores on screen that it makes."""

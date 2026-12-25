@@ -5,8 +5,8 @@ import type { FakeEl } from "../fake-dom";
 import { changed, page, payload, wait, type Page } from "./page";
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
-const tabs = (p: Page): string[] => all(p, ".tab").filter((t) => !t.hidden).map((t) => t.dataset["tab"]!);
-const tab = (p: Page, id: string): FakeEl => all(p, ".tab").find((t) => t.dataset["tab"] === id)!;
+const tabs = (p: Page): string[] => all(p, ".tab[data-tab]").filter((t) => !t.hidden).map((t) => t.dataset["tab"]!);
+const tab = (p: Page, id: string): FakeEl => all(p, ".tab[data-tab]").find((t) => t.dataset["tab"] === id)!;
 const row = (p: Page, id: string): FakeEl => all(p, ".place-row").find((r) => r.dataset["place"] === id)!;
 const part = (p: Page, name: string): FakeEl => p.root.querySelector(`.place-part.${name}`)!;
 const open = async (id: string): Promise<void> => { row(p, id).click(); await wait(10); };
@@ -14,10 +14,11 @@ const back = async (): Promise<void> => { p.root.querySelector(".visit-page > .f
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const here = (id: string): string[] => hard.people.filter((x) => x.at_place?.id === id).map((x) => x.doing ?? x.name);
 
-// one tab to begin with: nothing that isn't opened is offered, and a bar of one isn't drawn
+// one tab to begin with: nothing that isn't opened is offered; without a rail the bar is drawn all the same, since "More" is its last cell
 let p = await page(["place/early"]);
 assert.deepEqual(tabs(p), ["work"]);
-assert.equal(p.root.querySelector(".tabs")!.hidden, true);
+assert.equal(p.root.querySelector(".tabs")!.hidden, false);
+assert.ok(p.root.querySelector(".tabs > .sm-more"), "no More beside the one tab");
 
 // each tab is there once its record holds, its first showing marked until it is opened, and the server told once
 p = await page(["place/hard"]);

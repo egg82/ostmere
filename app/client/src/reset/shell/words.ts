@@ -25,15 +25,16 @@ export const WORDS = [
   "heading/book", "heading/done_cards", "heading/talked", "heading/notes", "notes_empty", "journal_empty", "people_empty", "happened_empty",
   "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
-  "rules", "rule_under", "rule_over", "rule_season", "rule_need", "rule_else", "rule_passed", "rule_on", "delete_rule", "heading/rule_when", "heading/rule_until",
-  "new_rule", "rules_how", "rules_full", "heading/rule_run", "rule_reaches", "rule_falls",
-  "edit", "hands", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_remove", "rule_up", "rule_down", "when_ready", "queued",
+  "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_on", "mix_by_rule", "rule_behind", "rule_now", "rule_now_of", "heading/rule_needs", "heading/rule_mixes", "heading/rule_jobs", "delete_rule", "heading/rule_when", "heading/rule_until",
+  "new_rule", "rules_full", "heading/rule_run", "rule_reaches", "rule_falls",
+  "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "rule_up", "rule_down", "when_ready", "times_done",
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
   "level", "skill_cards",
-  "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_cancel", "feedback_thanks", "feedback_later",
-  "devices_open", "heading/devices_heading", "code_lead", "code_note", "code_gone", "code_new", "make_limited", "heading/words_heading", "words_lead", "words_make", "words_remake", "words_replace_ask", "words_note",
-  "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_lead", "devices_list_this", "devices_list_seen", "devices_list_remove", "devices_list_remove_ask", "devices_list_remove_yes", "devices_list_remove_no",
-  "settings", "heading/reminders_heading", "reminders_lead", "reminders_away_kind", "reminders_away_kind_said", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_window_said", "reminders_any_time", "reminders_is_on", "reminders_is_off", "reminders_unavailable", "reminders_install", "reminders_denied", "reminders_none", "reminders_failed",
+  "more_tab", "turn_on", "turn_off", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "words_once", "ask_keep", "devices_signs_out", "devices_signs_out_this",
+  "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",
+  "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading",
+  "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_this", "devices_list_seen", "devices_list_remove",
+  "heading/reminders_heading", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_any_time", "reminders_install", "reminders_denied", "reminders_failed",
 ] as const;
 export type WordId = (typeof WORDS)[number];
 

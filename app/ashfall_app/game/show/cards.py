@@ -15,6 +15,7 @@ from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
+from ...economy.hands.line_runs import bar_now, full_at
 from ...economy.hands.mixes import runs, shares_of
 from ...economy.hands.people import could_work
 from ...economy.hands.times import round_now, times_done
@@ -35,7 +36,7 @@ from .picked import comes_off, lacks, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
 from .desk import Desk
-from .kept import found_at, waited_on
+from .kept import found_at, makes, waited_on
 from .head import change
 
 HOUR = 3600
@@ -130,7 +131,8 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
-        times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else None)
+        times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else None,
+        gives=tuple(store for store in d.stores if makes(d, card, store)))
 
 
 
@@ -138,6 +140,9 @@ def _turn(d: Desk, card: Card, state: CardState, ready: int | None) -> tuple[int
     """What the mix has done of the round it is on, and when that ends: of a line, or of a card that a share began (ruling 454)."""
     if not d.first_day:
         return None
+    if (now := bar_now(d.at.town.economy)) and now.card == card.id:   # a rule's run of a line, which no entry counts
+        ends = full_at(d.at.town, d.at.table.each)
+        return None if ends is None else (now.done // RATE_SCALE, ends)
     if state.work is not None and not state.tapped and ready is not None and by_share(d.at.town, card):
         return state.work.start_value // RATE_SCALE, ready
     return round_now(d.at.town, d.at.table.each, card)

@@ -5,7 +5,7 @@ import pytest
 
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.cards import send
-from ashfall_app.economy.state import Day, Queued, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, Day, OnStore, Queued, Rule, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, mix, on, town
 from tests.economy.hands.test_hands_queue import RACK, REST, run
@@ -54,7 +54,7 @@ def test_a_tap_on_it_gives_the_bar_all_the_hands_and_then_the_share_goes_on() ->
 
 
 def test_the_head_of_the_queue_and_a_rule_take_all_the_hands_for_it_too() -> None:
-    rule = TapRule(StoreLevel(StoreId("wood"), False, units(2), units(3)), SHARED)
+    rule = TapRule(OnStore(StoreId("wood"), False, AmountMark(units(2)), AmountMark(units(3))), SHARED)
     for loop in (halved(queue=(run("rest"),)), halved(rules=(rule,))):
         assert on(through(loop, HOUR)) == {PLAYER: {"rest": 1}}
 

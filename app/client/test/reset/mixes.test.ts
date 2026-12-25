@@ -36,7 +36,13 @@ const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click"
 const button = (p: Page, says: string): FakeEl => all(p, "button").find((b) => b.textContent === says)!;
 const opened = async (names: string[], change?: Parameters<typeof page>[1]): Promise<Page> => {
   const p = await page(names, change);
-  press(one(p, ".mix-entry button"));
+  press(one(p, ".th-edit"));
+  return p;
+};
+/** Where a rule runs another mix, the player's own stands second in the list. */
+const theirs = async (names: string[], change?: Parameters<typeof page>[1]): Promise<Page> => {
+  const p = await page(names, change);
+  press(all(p, ".th-head .tq-side")[1]!);
   return p;
 };
 const shares = (p: Page): string[] => all(p, ".row-share").map((s) => `${String(held(s, "value"))}%`);
@@ -72,7 +78,7 @@ assert.ok(one(p, ".effect-full").textContent.includes("Full: marbles, 0.9 marble
 // leaving keeps the draft; saving sends it once, and there is nothing left to save
 press(button(p, "\u2039"));
 assert.equal(p.root.querySelector(".mix-page"), null);
-press(one(p, ".mix-entry button"));
+press(one(p, ".th-edit"));
 assert.equal(shares(p)[2], "7.3%");
 press(button(p, "Save"));
 await wait(20);
@@ -101,7 +107,7 @@ assert.deepEqual([shares(p)[0], one(p, ".mix-twice").hidden], ["40%", true]);
 
 // late answers: the first question answered last is never shown
 const answers: ((got: Wire["Preview"]) => void)[] = [];
-p = await opened(["largest_mix"], (server) => { server.preview = () => new Promise((done) => { answers.push(done); }); });
+p = await theirs(["largest_mix"], (server) => { server.preview = () => new Promise((done) => { answers.push(done); }); });
 press(all(p, ".row-less")[0]!);
 await wait(170);
 press(all(p, ".row-less")[0]!);
@@ -229,7 +235,7 @@ await wait(20);
 assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix: "m2" }]);
 assert.equal(pickerAt(p, ".mix-pick").offered.filter((id) => id === "m2").length, 0);
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
-ruledView.days[1]!.rules = [{ kind: "mix", when: { kind: "store", store: "s04", over: true, level_units: 1, until_units: 0, name: "marbles" }, mix: "m1" }];
+ruledView.days[1]!.rules = [{ kind: "mix", when: { kind: "store", store: "s04", over: true, comes_on: { kind: "units", units: 1 }, lets_go: { kind: "units", units: 0 }, name: "marbles" }, mix: "m1" }];
 assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
 
 // no answer: the line says so and the button asks again

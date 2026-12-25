@@ -1,101 +1,75 @@
-// A new rule (SC75): a store, a side of a level, where it lets go and what it does, put in before the "otherwise" rule.
-// Its levels are percents, and are sent as shares: the first two stores hold 200.
+// A new rule (SC75): a store, a side, its two marks and what it runs, put in before the "otherwise" rule. The stores hold 200.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { changed, page, wait, type Page, choose, pickerAt } from "../page";
+import { fakeDocument, type FakeEl } from "../../fake-dom";
+import type { Page } from "../page";
+import { all, mark, nudge, offered, onScreen, onStore, open, pick, picked, press, reads, rows, rulesPage, sent, share, units, withCaps, withRules, type Rule } from "./rules";
 
-const WET: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
-const OTHER: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const WET: Rule = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
+const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
 const bareWet = { ...WET, when: { ...WET.when, name: null } };
 
-const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
-const opened = async (rules: Wire["Day"]["rules"]): Promise<Page> => {
-  const p = await page(["largest_mix"], (server) => {
-    const open = server.open.bind(server);
-    server.open = async () => changed(await open(), (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rules })) }));
-    server.act = (body) => { server.asked.push(body); return server.open(); };
-  });
-  press(p.root.querySelector('.tab[data-tab="rules"]')!);
-  await wait();
-  return p;
+/** Taps "New rule" and gives the rule that is being made. */
+const make = (p: Page): FakeEl => {
+  press(p.root.querySelector(".rule-make")!);
+  return rows(p).find((r) => r.classList.contains("open"))!;
 };
-const one = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
-const put = (p: Page, selector: string, value: string, event = "change"): void => {
-  Object.assign(one(p, selector), { value });
-  one(p, selector).dispatchEvent(new FakeEvent(event));
-};
-const added = async (p: Page): Promise<unknown[]> => {
-  const before = p.server.asked.length;
-  press(one(p, ".rule-add"));
-  await wait(20);
-  return p.server.asked.slice(before).map((a) => a.action);
-};
-const all = (rules: unknown[]): unknown => [{ kind: "set_rules", owner: "player", rules }];
-const stored = (over: boolean, level: number, until: number, store: string): object =>
-  ({ kind: "share", store, name: null, over, share: level * 100, until_share: until * 100 });
+const add = (p: Page, row: FakeEl): Promise<unknown[]> => sent(p, () => { press(row.querySelector(".rule-add")!); });
+const both = (row: FakeEl): string[][] => [reads(row, "at"), reads(row, "until")];
 
-const p = await opened([WET, OTHER]);
+const p = await rulesPage(withRules([WET, OTHER]));
 const view = p.held.view!;
 const [first, second] = view.stores.map((s) => s.store);
-press(one(p, ".rule-make"));
-const levels = (p: Page): unknown[] => [".rule-level", ".rule-until"].map((c) => Reflect.get(one(p, c), "value"));
-assert.deepEqual(levels(p), ["25", "75"], "today's start");
-choose(p, ".rule-side", "over");
-assert.deepEqual(levels(p), ["100", "50"]);
-choose(p, ".rule-side", "under");
-put(p, ".rule-level", "80");
-assert.deepEqual(levels(p), ["80", "80"], "it never lets go before it starts");
-put(p, ".rule-level", "1");
-put(p, ".rule-until", "2");
-assert.deepEqual(await added(p), all([bareWet, { kind: "mix", when: stored(false, 1, 2, first!), mix: view.mixes[0]!.mix }, OTHER]));
-assert.equal(p.root.querySelector(".rule-add"), null, "the form is put away");
+let row = make(p);
+assert.equal(picked(row, "when"), `store ${first}`);
+assert.equal(picked(row, "use"), `mix ${view.mixes[0]!.mix}`);
+assert.deepEqual(both(row), [["1", "1%", "units"], ["200", "100%", "share"]], "under 1 until 100%");
+press(row.querySelector(".rule-over")!);
+assert.deepEqual(both(row), [["200", "100%", "share"], ["100", "50%", "share"]]);
+press(row.querySelector(".rule-under")!);
+assert.deepEqual(both(row), [["1", "1%", "units"], ["200", "100%", "share"]]);
+assert.deepEqual([".rule-add", ".rule-back", ".rule-out", ".queue-up", ".rule-close"].map((c) => onScreen(row.querySelector(c)!)), [true, true, false, false, false]);
+assert.deepEqual(await add(p, row), all([bareWet, { kind: "mix", when: onStore(first!, false, units(1), share(100)), mix: view.mixes[0]!.mix }, OTHER]));
+assert.ok(rows(p).every((r) => !r.classList.contains("open")), "it is a row like the others");
+assert.equal(fakeDocument.activeElement, rows(p)[1]!.querySelector(".rule-tap"), "with the keyboard on it");
 
-// a card to tap, the other store, the other side: the two levels stay in order
-press(one(p, ".rule-make"));
-choose(p, ".rule-store", second!);
-put(p, ".rule-level", "1");
-put(p, ".rule-until", "2");
-choose(p, ".rule-side", "over");
-choose(p, ".rule-use", "tap c01");
-assert.deepEqual(await added(p), all([bareWet, { kind: "tap", when: stored(true, 1, 1, second!), card: "c01", name: null }, OTHER]));
+// a card to tap, another store, the other side
+row = make(p);
+pick(row, "when", `store ${second}`);
+press(row.querySelector(".rule-over")!);
+pick(row, "use", "tap c01");
+const added = await add(p, row) as { rules: unknown[] }[];
+assert.deepEqual(added[0]!.rules[2], { kind: "tap", when: onStore(second!, true, share(100), share(50)), card: "c01", name: null });
 
-press(one(p, ".rule-make"));
-assert.equal(Reflect.get(one(p, ".rule-level"), "value"), "100", "a new form starts afresh, on the side last picked");
-press(one(p, ".rule-back"));
-assert.equal(p.root.querySelector(".rule-add"), null);
+// Back puts it away, with nothing sent, and the next one starts afresh
+row = make(p);
+press(row.querySelector(".rule-over")!);
+assert.deepEqual(await sent(p, () => { press(row.querySelector(".rule-back")!); }), []);
+assert.ok(rows(p).every((r) => !r.classList.contains("open")));
+assert.equal(fakeDocument.activeElement, p.root.querySelector(".rule-make"));
+assert.deepEqual(reads(make(p), "at"), ["1", "1%", "units"]);
 
 // none yet: the list is there to make one, and it is the only rule
-const none = await opened([]);
-press(one(none, ".rule-make"));
-press(one(none, ".level-more"));
-assert.deepEqual(await added(none), all([{ kind: "mix", when: stored(false, 30, 75, first!), mix: view.mixes[0]!.mix }]));
+const none = await rulesPage(withRules([]));
+row = make(none);
+nudge(row, "at", "more");
+assert.deepEqual(await add(none, row), all([{ kind: "mix", when: onStore(first!, false, units(2), share(100)), mix: view.mixes[0]!.mix }]));
 
-// full is all of it: the server has it come on there
-const whole = await opened([]);
-press(one(whole, ".rule-make"));
-choose(whole, ".rule-side", "over");
-assert.deepEqual(await added(whole), all([{ kind: "mix", when: stored(true, 100, 50, first!), mix: view.mixes[0]!.mix }]));
-
-// a store with no limit has no percent, and isn't offered
-const loose = await opened([]);
-loose.held.view!.stores[0]!.cap = null;
-press(one(loose, ".rule-make"));
-const offered = pickerAt(loose, ".rule-store").offered;
-assert.ok(!offered.includes(first!) && offered.includes(second!));
+// a store with no limit has numbers alone, and starts at under 1 until 2
+const loose = await rulesPage((v) => withCaps({ [first!]: null })(withRules([])(v)));
+assert.ok(loose.root.querySelector(".rule-make"));
+row = make(loose);
+assert.ok(offered(row, "when").includes(`store ${first}`));
+assert.deepEqual(both(row), [["1", "", "units"], ["2", "", "units"]]);
+assert.ok(!onScreen(mark(row, "at").querySelector(".rule-in-share")!));
 
 // no room: the line says so, and nothing is offered
-const full = await opened(Array.from({ length: 200 }, () => OTHER));
-assert.equal(full.root.querySelector(".rule-make"), null);
-assert.equal(one(full, ".rule-new").textContent, "There's no room for another rule.");
+const full = await rulesPage(withRules(Array.from({ length: 200 }, () => OTHER)));
+assert.equal(full.root.querySelector(".rule-make")!.hidden, true);
+assert.equal(full.root.querySelector(".rule-full")!.hidden, false);
+assert.equal(full.root.querySelector(".rule-full")!.textContent, "There's no room for another rule.");
 
-// after Add the keyboard is on the new rule
-const added2 = await opened([WET, OTHER]);
-added2.server.act = (body) => {
-  const { rules } = body.action as Extract<typeof body.action, { kind: "set_rules" }>;
-  return added2.server.open().then((got) => changed(got, (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, rules })) })));
-};
-press(one(added2, ".rule-make"));
-await added(added2);
-assert.equal(added2.root.querySelectorAll(".rule-row").length, 3);
-assert.equal(fakeDocument.activeElement, added2.root.querySelectorAll(".rule-row")[1]);
+// a tap on a rule that is there shuts the new one, which is gone
+const two = await rulesPage(withRules([WET, OTHER]));
+make(two);
+open(rows(two)[0]!);
+assert.equal(rows(two).length, 2);

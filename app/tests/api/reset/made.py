@@ -210,9 +210,9 @@ def largest_mix() -> r.Shown:
     big = mix(24)
     nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                    parts=[d.MixPart(kind="mix", mix="m1", share=5000), part("c31", 2500, True)])
-    rules = [d.MixRule(kind="mix", when=d.StoreLevel(kind="store", store="s01", over=False, level_units=2000, until_units=4000, name=STORES[1].name), mix="m2"),
+    rules = [d.MixRule(kind="mix", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.AmountMark(kind="units", units=2000), lets_go=d.AmountMark(kind="units", units=4000), name=STORES[1].name), mix="m2"),
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
-             d.TapRule(kind="tap", when=d.StoreShares(kind="share", store="s01", over=False, share=2500, until_share=7500, name=STORES[1].name), card="c01", name=card(1).name)]
+             d.TapRule(kind="tap", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.ShareMark(kind="share", share=2500), lets_go=d.ShareMark(kind="share", share=7500), name=STORES[1].name), card="c01", name=card(1).name)]
     queued = [d.TapRow(kind="tap", card="c01", name=card(1).name, until_stages=2), d.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, work=7200),
               d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
     waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)
@@ -291,8 +291,8 @@ def places() -> r.Shown:
         needs=[a.NeedBar(row=i, name=t.name, place=t.id, needs_units=90 * Q, arrived_units=(40 + 9 * i) * Q, on_road_units=12 * Q,
                          short_at=None if i else NOW + 4 * DAY) for i, t in enumerate((MILL, QUAY, lane))],
         season=a.Season(name="The dry weeks", effects=["Paint dries in half the time."], next="Rain, by the look of the hill.", days_left=6),
-        bill=a.BillCard(due_at=NOW + 6 * DAY, rows=[d.Bill(line="z1", name="Whitewash", costs=[amount(1, 20)], work=0, unpaid=False),
-                                                    d.Bill(line="z2", name="Sweeping", costs=[], work=9 * 3600, unpaid=True)]),
+        bill=a.BillCard(due_at=NOW + 6 * DAY, rows=[a.Bill(line="z1", name="Whitewash", costs=[amount(1, 20)], work=0, unpaid=False),
+                                                    a.Bill(line="z2", name="Sweeping", costs=[], work=9 * 3600, unpaid=True)]),
         orders=[d.OrderRows(which=OrderList.CARTS, things=[MILL, QUAY]),
                 d.OrderRows(which=OrderList.BILL, things=[Thing(id="z1", name="Whitewash"), Thing(id="z2", name="Sweeping")])],
         party_order=[d.PartyChoice(choice="rested", only_card=None)], screens=[a.Screen(screen=s, new=s is ScreenKind.NEEDS) for s in kinds],

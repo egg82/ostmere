@@ -218,3 +218,4 @@
 {"id": "note_coming", "in": "screen", "seq": 1, "who": "telling", "when": "seen:t_first_wood", "text": "Something new opens when this time is up. You don't have to wait for it.", "from": "new", "silent": true}
 {"id": "note_mix", "in": "screen", "seq": 2, "who": "telling", "when": "done:clear_spot", "text": "A mix does several jobs at once, and it goes on while you're away. Tap New mix and put two in it.", "from": "new", "silent": true}
 {"id": "note_rules", "in": "screen", "seq": 3, "who": "telling", "when": "done:evening", "text": "A rule changes your mix by itself when a store runs low or fills up, even while you're away.", "from": "new", "silent": true}
+{"id": "note_rule_mark", "in": "screen", "seq": 4, "who": "telling", "when": "done:evening", "text": "Tap the number or the percent to choose which one the rule keeps. Only a percent grows with the store.", "from": "new", "silent": true}

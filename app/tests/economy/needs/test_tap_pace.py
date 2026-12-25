@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import Day, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, Day, OnStore, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import town
 from tests.economy.needs.test_needs import CAPS, DRAINS, opening
@@ -17,7 +17,7 @@ from tests.economy.towns import holding, units
 
 DIG = replace(line("dig", {"stone": 30}), work_hh=(Case(ALWAYS, Fraction(1, 30)),), stretch=OPENING)
 """A bar of 120 seconds brings one stone."""
-RULE = TapRule(StoreLevel(StoreId("stone"), False, units(0), units(2)), CardId("dig"))
+RULE = TapRule(OnStore(StoreId("stone"), False, AmountMark(units(0)), AmountMark(units(2))), CardId("dig"))
 
 
 def made() -> Catalogue:

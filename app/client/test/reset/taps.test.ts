@@ -37,7 +37,7 @@ t.done();
 
 // your own mix, open for editing
 t = await from("own mix", 1);
-t.tap(".mix-entry button");
+t.tap(".th-edit");
 shown(t.p, ".mix-page");
 t.done();
 

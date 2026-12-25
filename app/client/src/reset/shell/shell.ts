@@ -2,8 +2,7 @@
 import { noteScreen } from "../../telemetry";
 import { keptOf } from "../book/kept";
 import { layerOpen } from "../../ui/back";
-import { DeviceSheet } from "../foot/device/sheet";
-import { FeedbackSheet } from "../foot/feedback";
+import { More } from "../foot/more/more";
 import type { AccountServer } from "../foot/device/account";
 import { Head } from "../head/head";
 import { TOWN } from "../places/town";
@@ -73,8 +72,7 @@ export class Shell {
     this.rows = screens(asking, { fits: (view, ends) => this.ctx.fits(view, ends), stood: (end) => this.ctx.stood(end) }, this.past, pages, (ctx) => homeScreen(ctx, this.frame));
     const press = new Press(clock);
     this.ctx = {
-      feedback: new FeedbackSheet(send, (id) => this.ctx.word(id)),
-      device: new DeviceSheet(account, (id, blanks) => this.ctx.word(id, blanks)),
+      more: new More((id, blanks) => this.ctx.word(id, blanks), send, account),
       actions, art, asking, fresh: new Opened(actions), lightings: new Lightings(clock), last: new Last(), sight: new Sight(), visited: cameBack(), trail: new Trail(), notes: new Notes(press), press,
       word: (id, blanks) => {
         if (!this.shown) throw new Error("no view is on screen");

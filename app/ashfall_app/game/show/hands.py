@@ -9,7 +9,7 @@ from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.heads import controlling
 from ...economy.hands.line_runs import running
-from ...economy.hands.mixes import retired, retired_in, runs, share_to
+from ...economy.hands.mixes import retired, retired_in, rule_holds, runs, share_to
 from ...economy.hands.people import getting_food, in_town
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -75,10 +75,13 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
             and (not isinstance(rule.when, OnStore) or rule.when.store in d.catalogue.stores)}
     place = {n: i for i, n in enumerate(kept)}
+    by = now.by if now.by is not None else next((n for n, rule in kept.items()
+        if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in now.passed if n in place),
-                   None if now.by is None else place.get(now.by), () if crew else full_waste(d, PersonId(who)),
-                   doing)
+                   None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
+                   () if crew else full_waste(d, PersonId(who)),
+                   doing, day.tap)
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:

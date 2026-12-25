@@ -1,4 +1,4 @@
-// One card: today's tile, which a tap starts (SC23), and a sheet over the page for what the tile has no room for.
+// One card: a row, which a tap starts where it can (SC23), and a sheet over the page for what the row has no room for.
 import { el, setText } from "../../ui/dom";
 import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
@@ -7,15 +7,15 @@ import { queueWay } from "../queue/way";
 import { linked, named, prose } from "../talk/leads";
 import { timeBar } from "./bar";
 import { type Card, going } from "./facts";
-import { canTap, isRow, tileTap } from "./go";
+import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
 import { PARTS, type Part } from "./parts";
-import { countOf, footOf, mixHue, needsOf, ring, STATES, stateOf } from "./tile";
+import { countOf, footOf, givesOf, mixHue, needsOf, ring, STATES, stateOf } from "./tile";
 
 export class CardRow {
-  readonly node = el("li", "work-card card");
-  /** The tile itself: what has to be on screen, whole, for the card to have been seen. */
+  readonly node = el("li", "work-card");
+  /** The row itself: what has to be on screen, whole, for the card to have been seen. */
   readonly top = el("button", "card-tap");
   /** The mark that opens what else the card has to say. */
   readonly more = el("button", "card-more");
@@ -24,6 +24,7 @@ export class CardRow {
   private readonly place = el("span", "card-place");
   private readonly upside = el("span", "card-upside");
   private readonly needs = el("span", "card-needs");
+  private readonly gives = el("span", "card-gives");
   private readonly foot = el("span", "card-foot");
   private readonly dot = el("span", "new-dot");
   /** How its last job ended, in place of what it brings and asks for (SC31). */
@@ -59,7 +60,9 @@ export class CardRow {
     this.bar = timeBar(ctx);
     const head = el("span", "card-head");
     head.append(this.name, " ", this.count);
-    this.top.append(head, this.result, this.upside, this.needs, this.bar.node, this.foot);
+    const facts = el("span", "card-facts");
+    facts.append(this.result, this.upside, this.needs, this.gives);
+    this.top.append(head, facts, this.bar.node, this.foot);
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
@@ -92,8 +95,9 @@ export class CardRow {
       setText(line, card.upside ?? "");
       line.hidden = card.upside === null;
     }
-    setText(this.tally, card.count ?? "");   // a row has no line for it
-    this.tally.hidden = card.count === null;
+    const tally = card.times ? ctx.word("times_done", { n: String(card.times) }) : "";
+    setText(this.tally, tally);   // a row has no line for it
+    this.tally.hidden = tally === "";
     const at = card.at_place && card.at_place.id !== this.here ? card.at_place : null;
     // under the tile and not on it: the name opens its page (SC2), and a button holds no button. Kept while it says the same.
     const where = placed && at ? named(ctx, view, "place", at.id, at.name) : "";
@@ -102,22 +106,20 @@ export class CardRow {
     this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
     this.result.replaceChildren(...(view.opened === null && !going(view, card) ? resultOf(ctx, told(view).filter((e) => e.card === card.card)) : []));
     this.result.hidden = this.result.childElementCount === 0;
-    if (!this.result.hidden) this.upside.hidden = true;
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
-    // a phone's row is narrow at its end: that nobody is on it stands under the name, and the sheet has it whole
-    const idle = isRow() && card.nobody_on;
+    this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
+    this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
+    // that nobody is on it stands under the name, and the sheet has it whole
+    const idle = card.nobody_on;
     if (idle) { setText(this.upside, ctx.word("nobody_on")); this.upside.hidden = false; }
     this.upside.classList.toggle("idle", idle);
     setText(this.foot, idle ? "" : footOf(ctx, view, card));
-    this.top.setAttribute("aria-disabled", String(!can && !isRow()));   // a row that can't start opens its sheet
     this.top.disabled = this.more.hidden = goal;
     this.node.classList.toggle("goal", goal);
     for (const s of STATES) this.node.classList.toggle(s, s === state);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
     this.way.draw(card, view);
-    const seat = isRow() ? this.actions : this.node;   // a phone's row has no line for it
-    if (this.way.button.parentNode !== seat) seat.prepend(this.way.button);
     this.go.draw(card, view);
     this.bar.draw(card, view);
     this.why.hidden = !card.in_sight;

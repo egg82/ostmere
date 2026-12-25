@@ -37,7 +37,7 @@ const beside = async (line: string, thing: string): Promise<void> => {
   assert.equal(upNote(), line, `no ${line} beside ${thing}`);
   assert.deepEqual(all(p, ".noted"), thing === ".home-notes" ? [] : [one(p, thing)], `${thing} has the wrong ring: ${noted(p)}`);
 };
-await beside("mix", ".to-day");
+await beside("mix", ".th");
 await beside("coming", ".coming-line");
 press(one(p, '[data-tab="town"]'));
 await beside("skill", '.skill-row[data-skill="k1"]');
@@ -56,7 +56,7 @@ const uses: readonly [string, (p: Page) => void | Promise<void>][] = [
   ["skill", (at) => { press(one(at, '[data-tab="town"]')); press(one(at, ".skill-row .skill-name")); }],
   ["store", (at) => { press(one(at, '.store-row[data-store="s00"] .store-name')); }],
   ["mix", async (at) => {
-    press(one(at, ".mix-entry button"));
+    press(one(at, ".th-edit"));
     for (let n = 0; n < 2; n++) { if (all(at, ".mix-tile").length === 0) press(button(at, "Add")); press(all(at, ".mix-tile")[0]!); }
     press(button(at, "Save"));
     await wait(20);

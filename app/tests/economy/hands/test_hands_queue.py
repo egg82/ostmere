@@ -8,7 +8,7 @@ from ashfall_app.design.cards import Again, ByCrew
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import CardState, Day, MixRule, Otherwise, Queued, QueuedMix, QueuedTap, Rule, StoreAt, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardState, Day, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedTap, Rule, StoreAt, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, job, mix, on, town
 from tests.economy.small import HOUR, OPEN, Played, small, there, through
@@ -55,7 +55,7 @@ def test_one_whose_card_is_done_leaves_at_once_from_anywhere() -> None:
 
 
 def test_a_rule_that_is_on_goes_before_the_head() -> None:
-    low = TapRule(StoreLevel(StoreId("wood"), False, units(2), units(3)), CardId("cut"))
+    low = TapRule(OnStore(StoreId("wood"), False, AmountMark(units(2)), AmountMark(units(3))), CardId("cut"))
     loop = through(lined(run("rest"), rules=(low,)), HOUR - 1)
     assert on(loop) == {PLAYER: {"cut": 1}} and "rest" not in loop.economy.cards
     assert on(through(loop, HOUR + 1)) == {PLAYER: {"rest": 1}}

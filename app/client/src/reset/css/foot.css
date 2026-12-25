@@ -1,8 +1,112 @@
-/* The foot row and its Feedback sheet (foot/), as today's panel foot and sheet. */
-.foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; padding: .4rem .5rem; }
-.foot-link { min-height: 2.75rem; padding: 0 .7rem; cursor: pointer; border: 0; background: transparent; font: inherit; font-size: var(--t-meta); color: var(--ink-dim); text-decoration: underline; text-underline-offset: 3px; }
-.foot-link:hover, .foot-link:focus-visible { color: var(--ink-hi); }
-.foot-link:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
+/* "More" (foot/more/): the sheet over the tabs, or the rail's four buttons and what opens beside each. The dialog's classes under
+   it are every other sheet's. */
+.sm-shade { position: fixed; z-index: 11; inset: 0 0 var(--bar-h); background: rgba(8, 7, 8, .62); }
+.sm-sheet { position: fixed; z-index: 12; left: 0; right: 0; bottom: var(--bar-h); max-width: 46rem; margin-inline: auto; max-height: calc(100dvh - var(--bar-h) - 2.5rem); overflow-y: auto; font: 400 var(--t-body)/1.4 "Alegreya Sans", system-ui, sans-serif; background: var(--raise); color: var(--ink); border-radius: 6px 6px 0 0; }
+.sm-sheet :is([hidden]), .foot [hidden] { display: none !important; }
+.sm-row { border-bottom: 1px solid var(--rule); }
+.sm-head { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 3.25rem; padding: 0 1.1rem; border: 0; background: none; color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
+.sm-head > span:first-child { flex: 1 1 auto; min-width: 0; }
+.sm-head:disabled { color: var(--ink-dim); cursor: default; }
+.sm-head:is(:hover, :active):not(:disabled) { background: var(--press); }
+.sm-head:focus-visible, .sm-cell:focus-visible, .sm-unit:focus-visible, .sm-x:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.sm-state { color: var(--ink); }
+.sm-chev { flex: none; width: .45rem; height: .45rem; margin-top: -.2rem; border: solid var(--ink); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.sm-head:disabled > .sm-chev { visibility: hidden; }
+.sm-row.open > .sm-head > .sm-state { display: none; }
+.sm-row.open > .sm-head > .sm-chev { margin-top: .25rem; transform: rotate(225deg); }
+.sm-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: 0 1.1rem 1rem; }
+.sm-pop > .sm-body { padding-top: .2rem; }
+.sm-row.sub { margin: 0 -1.1rem; border: 0; border-top: 1px solid var(--rule); }
+.sm-row.sub > .sm-head { min-height: 2.75rem; }
+.sm-row.sub:last-child { margin-bottom: -1rem; }
+.sm-note { margin: 0; font-size: var(--t-meta); line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.sm-note:empty, .device-code-text:empty { display: none; }
+.sm-note.bad { color: var(--ink-hi); }
+.sm-note.bad::before { content: "! " / ""; font-weight: 700; color: var(--alarm); }
+.sm-sheet :is(.quiet-button, .main-button) { font-size: var(--t-body); min-height: 2.75rem; overflow-wrap: normal; }
+.sm-sheet .quiet-button { justify-self: start; background: var(--press); }
+.sm-sheet .main-button:disabled { opacity: .35; cursor: default; }
+
+.sm-feedback, .sm-device, .sm-notify, .sm-kinds, .sm-times { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.feedback-field { display: block; width: 100%; min-height: 6.5rem; box-sizing: border-box; padding: .5rem .6rem; resize: none; font: inherit; font-size: max(1rem, var(--t-body)); color: var(--ink-hi); background: var(--track); border: 1px solid var(--rule); border-radius: 2px; }   /* under 16px an iPhone zooms the page */
+.feedback-field:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.sm-send { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.sm-send > .sm-note { flex: 1 1 9rem; }
+.sm-send > .main-button { flex: none; min-width: 6.5rem; margin-left: auto; }
+
+.sm-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.sm-lab { margin: 0; color: var(--ink-hi); }
+.sm-two { display: flex; flex-wrap: wrap; background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.sm-unit { flex: 1 1 auto; min-width: 3.25rem; min-height: 2.75rem; padding: 0 .4rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.sm-unit:hover { color: var(--ink-hi); background: var(--press); }
+.sm-unit[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.sm-times { margin: .3rem -1.1rem 0; padding: .8rem 1.1rem 0; border-top: 1px solid var(--rule); }   /* a line the full width: the times are every kind's */
+.sm-hours { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.sm-hours > .pick-button { flex: 1 1 4.5rem; min-width: 0; min-height: 2.75rem; text-align: left; font: inherit; color: var(--ink-hi); background: var(--press); border: 0; border-radius: 2px; padding: 0 .6rem; cursor: pointer; }
+
+.sm-code { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-bottom: .4rem; }
+.sm-code > .qr-tile { flex: none; width: 9.5rem; border-radius: .35rem; overflow: hidden; }
+.sm-code > div:last-child { flex: 1 1 9rem; min-width: 0; display: grid; gap: .5rem; }
+.sm-code.gone > div:last-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.sm-code.gone .sm-note { flex: 1 1 8rem; font-size: var(--t-body); }
+.qr { display: block; width: 100%; height: auto; }
+.qr-light { fill: #f6f1e7; }
+.qr-dark { fill: #121012; }
+.device-code-text { margin: 0; font: 600 var(--t-story)/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .06em; color: var(--ink-hi); overflow-wrap: anywhere; }
+.sm-devices { list-style: none; margin: 0; padding: 0; }
+.sm-item { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; min-height: 3.25rem; padding-block: .2rem; }
+.sm-item > p { flex: 1 1 7rem; min-width: 0; margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.sm-item small { display: block; font-size: var(--t-meta); color: var(--ink); }
+.device-name { color: var(--ink-hi); }
+.sm-acts { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; margin-left: auto; }   /* Keep is at least as wide as the button it takes the place of */
+.sm-acts > button { padding-inline: min(1rem, 3.5vw); }   /* two of them fit a phone's row at twice the text size */
+.sm-words { margin: 0 -1.1rem; padding: .2rem 1.1rem; border-top: 1px solid var(--rule); }
+.sm-words:has(> .sm-lab) { padding-block: .7rem; }
+.sm-words .devices-wordsform { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.sm-words .devices-words-list { flex-basis: 100%; }
+.devices-wordsform > .sm-note { flex: 1 1 7rem; }
+.devices-words-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.devices-words-list span { padding: .35rem .6rem; border-radius: 2px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--rule); font: 600 var(--t-story)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink-hi); }
+.sm-words .sr, .sm-device .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.sm-soundrow { position: sticky; z-index: 1; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 3.5rem; padding: 0 min(1.1rem, 5vw); background: var(--raise); color: var(--ink-hi); border-top: 1px solid var(--rule); }
+.sm-soundrow > span:nth-child(2) { flex: 1; }
+.sm-soundrow .sm-two { flex-wrap: nowrap; }
+.sm-soundrow .sm-unit { min-width: min(3.25rem, 15vw); }
+.sm-row:has(+ .sm-soundrow) { border-bottom: 0; }
+.sm-mark, .sm-cell.sm-sound::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M8 15V4l7-1.5V13'/%3E%3Cellipse cx='6' cy='15' rx='2.2' ry='1.8'/%3E%3Cellipse cx='13' cy='13' rx='2.2' ry='1.8'/%3E%3C/svg%3E"); flex: none; width: 1.25rem; height: 1.25rem; background: currentcolor; mask: var(--icon) center / contain no-repeat; }
+.off > .sm-mark, .sm-cell.sm-sound.off::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M8 15V4l7-1.5V13M2 2l16 16'/%3E%3Cellipse cx='6' cy='15' rx='2.2' ry='1.8'/%3E%3Cellipse cx='13' cy='13' rx='2.2' ry='1.8'/%3E%3C/svg%3E"); }
+.sm-title { display: none; }
+
+@media (max-width: 1023px) {
+  .foot { display: none; }
+  .tab.sm-more { border-left: 1px solid var(--rule); --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M3 5h14M3 10h14M3 15h14'/%3E%3C/svg%3E"); }
+  .tab.sm-more[aria-expanded="true"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E"); }
+  .tab.sm-more[aria-expanded="true"] { color: var(--ink-hi); background: var(--press); }
+  /* the phone's keyboard is up: the sheet stands on it and holds only the box and Send. --keys is the keyboard's height */
+  .sm-shade:has(+ .keys) { bottom: 0; }
+  .sm-sheet.keys { bottom: var(--keys); max-height: calc(100dvh - var(--keys) - 1rem); }
+  .sm-sheet.keys > :not(.open) { display: none; }
+  .keys .feedback-field { min-height: 3.5rem; height: 6.5rem; max-height: calc(100dvh - var(--keys) - 13rem); }
+  .keys .sm-send { flex-wrap: wrap-reverse; }   /* at large text the line goes under Send, which stays over the keys */
+}
+@media (min-width: 1024px) {
+  .tabs > .tab.sm-more { display: none; }
+  .rail > .foot { position: sticky; z-index: 20; bottom: -.6rem; display: grid; grid-template-columns: 1.3fr 1fr; flex: none; gap: 4px; margin: auto 0 -.6rem; padding: .6rem; border: 0; background: var(--bg); }
+  .sm-cell { display: flex; align-items: center; gap: .4rem; min-width: 0; min-height: 2.75rem; padding: 0 .5rem; border: 0; border-radius: 2px; background: var(--raise); color: var(--ink); font: inherit; font-size: var(--t-meta); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+  .sm-cell:hover, .sm-cell[aria-expanded="true"] { background: var(--press); color: var(--ink-hi); }
+  .sm-cell[aria-expanded="true"] { box-shadow: inset 2px 0 0 var(--ink-hi); }
+  .sm-cell.two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.2; }
+  .sm-cell:disabled { background: none; color: var(--ink-dim); cursor: default; }
+  .sm-cell > small { color: var(--ink-dim); }
+  .sm-cell.sm-sound::before { content: ""; width: 1rem; height: 1rem; }
+  .sm-shade { inset: 0 0 0 min(14rem, 22vw); background: transparent; }   /* the rail stays pressable: it is a layer under the body's */
+  .sm-sheet.sm-pop { left: calc(min(14rem, 22vw) + .4rem); right: auto; bottom: .6rem; width: min(23rem, 60vw); margin: 0; max-height: calc(100dvh - 1.2rem); border-radius: 2px; box-shadow: 0 0 0 1px var(--ink-dim), 0 1.1rem 4rem rgba(0, 0, 0, .7); }
+  .sm-title { display: flex; align-items: center; justify-content: space-between; padding: .3rem .3rem .3rem 1.1rem; }
+  .sm-title > h2 { margin: 0; font: 400 var(--t-display)/1.2 "IM Fell English SC", Georgia, serif; color: var(--ink-hi); }
+  .sm-x { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  .sm-x:hover { color: var(--ink-hi); }
+}
 
 .sheet { max-height: calc(100dvh - 2rem); overflow-y: auto; max-width: min(30rem, calc(100vw - 2rem)); width: 100%; box-sizing: border-box; padding: 1.1rem 1.1rem 0; font: 400 var(--t-body)/1.4 "Alegreya Sans", system-ui, sans-serif; background: var(--raise); color: var(--ink); border: 0; border-radius: 2px; box-shadow: 0 1.1rem 4rem rgba(0, 0, 0, .7); }
 .sheet[open] { animation: sheet-in .35s ease-out; }
@@ -11,11 +115,6 @@
 .sheet .quiet-button { background: var(--press); }   /* a sheet is raised already */
 .sheet-actions > button { font-size: var(--t-body); overflow-wrap: normal; }   /* as today's, so that both stand on one line at twice the text size */
 .sheet .main-button:disabled { opacity: .35; cursor: default; }
-.feedback-field { display: block; width: 100%; min-height: min(7rem, 30vh); max-height: 30vh; resize: vertical; box-sizing: border-box; padding: .5rem .6rem; font: inherit; color: var(--ink-hi); background: var(--track); border: 1px solid var(--rule); border-radius: 2px; }
-.feedback-field:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-/* the box gives up its height first: at twice the text size the thanks still stands above the buttons */
-.feedback-note { margin: .6rem 0 0; font-size: var(--t-meta); }
-.feedback-result { margin: .4rem 0 0; min-height: 1.4em; }   /* its room is kept: Send does not jump when the line lands */
 @keyframes sheet-in { from { opacity: 0; transform: translateY(.4rem); } }
 @media (max-width: 47.99rem) {
   .sheet[open] { margin: auto 0 0; width: 100%; max-width: none; max-height: calc(100dvh - 2.5rem); border-radius: 6px 6px 0 0; }

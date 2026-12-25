@@ -84,7 +84,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         paragraphs=["Two coats, and a day to dry between them."], upside=None, at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
         ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[], done_work=None, work_a_day=None,
-        work=6 * 3600, nobody_on=False, mixable=True, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, opens_at=None, glows=False, in_sight=False, times=None,
+        work=6 * 3600, nobody_on=False, mixable=True, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, opens_at=None, glows=False, in_sight=False, times=None, gives=[t.id for n, t in enumerate(STORES) if n == i],
     )
     return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})
 
@@ -97,5 +97,5 @@ def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:
     owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
-    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "rules": [], "passed": [], "rule_on": None, "doing": None,
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "job": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "doing": None,
                                  "full": [], **over})

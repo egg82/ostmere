@@ -14,7 +14,7 @@ from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.effects import SkillTarget
 from ashfall_app.design.records import Screen, StateKind
 from ashfall_app.economy.stages import OWN_DAYS
-from ashfall_app.economy.state import QueuedTap, StoreShares, TapRule
+from ashfall_app.economy.state import OnStore, QueuedTap, ShareMark, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.save import encode
 from tests.economy.cardlife.test_odds_points import LIFT
@@ -23,7 +23,7 @@ from tests.game.joined import job
 from tests.saves.towns.conftest import GAME, Town
 from tests.story.small import flag, line, state, with_states
 
-LOW = {"kind": "store", "store": "ore", "over": False, "level_units": 0, "until_units": 1}
+LOW = {"kind": "store", "store": "ore", "over": False, "comes_on": {"kind": "units", "units": 0}, "lets_go": {"kind": "units", "units": 1}}
 """Never holds, so the rules wait and nothing is tapped."""
 
 
@@ -115,15 +115,15 @@ def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) ->
 
 def test_a_share_of_a_store_comes_back_from_the_save_as_it_was_sent(town: Town) -> None:
     page = Page(town)
-    share = {"kind": "share", "store": "ore", "over": True, "share": 10_000, "until_share": 5000}
-    rules = [{"kind": "tap", "when": share, "card": "rack"}, {"kind": "mix", "when": {**share, "over": False, "share": 2500}, "mix": "mine"}]
+    share = {"kind": "store", "store": "ore", "over": True, "comes_on": {"kind": "share", "share": 10_000}, "lets_go": {"kind": "share", "share": 5000}}
+    rules = [{"kind": "tap", "when": share, "card": "rack"}, {"kind": "mix", "when": {**share, "over": False, "comes_on": {"kind": "share", "share": 2500}}, "mix": "mine"}]
     view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
     assert view["days"][0]["rules"] == [_named({**rules[0], "name": "name_rack"}, "the ore"), _named(rules[1], "the ore")]
-    assert [r.when for r in town.save().economy.days[PLAYER].rules] == [StoreShares(StoreId("ore"), True, 10_000, 5000), StoreShares(StoreId("ore"), False, 2500, 5000)]
+    assert [r.when for r in town.save().economy.days[PLAYER].rules] == [OnStore(StoreId("ore"), True, ShareMark(10_000), ShareMark(5000)), OnStore(StoreId("ore"), False, ShareMark(2500), ShareMark(5000))]
 
 
 @pytest.mark.parametrize("rule", [{"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"},
-                                  _named({"kind": "mix", "when": {"kind": "share", "store": "ore", "over": True, "share": 2, "until_share": 1}, "mix": "mine"}, "the ore"),
+                                  _named({"kind": "mix", "when": {"kind": "store", "store": "ore", "over": True, "comes_on": {"kind": "share", "share": 2}, "lets_go": {"kind": "share", "share": 1}}, "mix": "mine"}, "the ore"),
                                   {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"},
                                   _named({"kind": "tap", "when": LOW, "card": "rack"}, "the ore"),
                                   _named({"kind": "mix", "when": LOW, "mix": "mine"}, "the ore"),
@@ -248,7 +248,7 @@ def test_a_tap_at_the_head_of_the_queue_has_the_hands_once_its_store_is_there(to
 
 
 def test_the_places_of_the_rules_passed_over_count_the_rules_that_tap(town: Town) -> None:
-    under = {**LOW, "level_units": 100 * 10**9, "until_units": 100 * 10**9}
+    under = {**LOW, "comes_on": {"kind": "units", "units": 100 * 10**9}, "lets_go": {"kind": "units", "units": 100 * 10**9}}
     rules = [{"kind": "tap", "when": LOW, "card": "rack"}, {"kind": "tap", "when": under, "card": "seam"},
              {"kind": "mix", "when": {"kind": "otherwise"}, "mix": "mine"}]
     [day] = Page(town).done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})["days"][:1]
@@ -323,7 +323,7 @@ def test_a_queued_run_is_the_saved_one_however_much_of_it_is_done(town: Town) ->
     _refused(page, "not_opening", _queue(run, run))
 
 
-RULE: dict[str, Any] = {"kind": "tap", "when": {**LOW, "level_units": 10, "until_units": 20}, "card": "lamp"}
+RULE: dict[str, Any] = {"kind": "tap", "when": {**LOW, "comes_on": {"kind": "units", "units": 10}, "lets_go": {"kind": "units", "units": 20}}, "card": "lamp"}
 OTHER = {"kind": "tap", "when": LOW, "card": "rack"}
 
 
@@ -340,8 +340,8 @@ def _changed(**when: Any) -> dict[str, Any]:
     return {**RULE, "when": {**RULE["when"], **when}}
 
 
-@pytest.mark.parametrize("rows", [(_changed(store="stone"),), (_changed(over=True, level_units=30),), (_changed(level_units=11),),
-                                  (_changed(until_units=21),), (RULE, RULE)])
+@pytest.mark.parametrize("rows", [(_changed(store="stone"),), (_changed(over=True, comes_on={"kind": "units", "units": 30}),), (_changed(comes_on={"kind": "units", "units": 11}),),
+                                  (_changed(lets_go={"kind": "units", "units": 21}),), (RULE, RULE)])
 def test_a_rule_changed_in_any_field_or_sent_once_more_than_it_is_saved_is_new(town: Town, rows: tuple[dict[str, Any], ...]) -> None:
     page = _lamp_page(town)
     page.done(_rules(RULE))

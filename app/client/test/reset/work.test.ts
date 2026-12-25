@@ -28,20 +28,21 @@ assert.equal(p.root.querySelectorAll(".card-more").some((h) => h.dataset["card"]
 assert.deepEqual(p.root.querySelectorAll(".to-place").map((n) => n.textContent), ["The mill at Farthing Bottom Work that goes on here: 2"]);
 const fact = (id: string): string => `${card(p, id).querySelector(".card-needs")!.textContent}|${card(p, id).querySelector(".card-foot")!.textContent}`;
 assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), [
-  "red paint 6 · have 2Changed rope 2 Four painters, and there are three. A dry day. Can go on now |6 hours",
-  "Full: marbles red paint 6 |6 hours",
+  "red paint 2 / 6Changed rope 2 Four painters, and there are three. A dry day. Can go on now |6 hours",
+  "red paint 6 |6 hours",
   "red paint 6 |Back in 24 hours",
-  "sheets of hand-pressed blotting paper 12 · have 0 red paint 6 |6 hours",
+  "sheets of hand-pressed blotting paper 0 / 12 red paint 6 |6 hours",
   "|6 hours",
   "red paint 6 |6 hours",
 ]);
 assert.equal(card(p, "c01").querySelector(".card-count")!.textContent, "2 / 5New stage");
 
-// one under way with nobody on it says so where the end time stands, closed and open, and no other does (ruling 461)
+// one under way with nobody on it says so under its name, and open, and no other does (ruling 461)
 const nobody = "Nobody is working on this. Give it a share of your mix.";
 const foot = (id: string): string => card(p, id).querySelector(".card-foot")!.textContent;
-assert.equal(foot("c08"), nobody);
-assert.ok(foot("c07") !== foot("c08"));
+assert.equal(foot("c08"), "");
+assert.equal(card(p, "c08").querySelector(".card-upside.idle")!.textContent, nobody);
+assert.equal(card(p, "c07").querySelector(".card-upside.idle"), null);
 head(p, "c08").click();
 assert.ok(card(p, "c08").querySelectorAll(".when").some((n) => n.textContent === nobody));
 head(p, "c08").click();
@@ -86,7 +87,7 @@ const priced = async (...have: (number | null)[]): Promise<string[]> => {
   return [...head(p, "c01").closest(".work-card")!.querySelectorAll(".card-need").filter((n) => n.classList.contains("short") && !n.classList.contains("step")).map((n) => n.textContent), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
 };
 assert.deepEqual(await priced(18.1 * 3_600_000, null), ["thing 1 18", "18 / 18", "18"]);
-assert.deepEqual(await priced(17.99 * 3_600_000), ["thing 0 18 · have 17", "17 / 18"]);
+assert.deepEqual(await priced(17.99 * 3_600_000), ["thing 0 17 / 18", "17 / 18"]);
 
 // one tap: what is sent, and why not, at the card
 p = await page(["thirty_cards", "refused/short"]);
@@ -192,14 +193,6 @@ assert.equal(short.getAttribute("aria-disabled"), null);
 short.click();
 await wait(20);
 assert.deepEqual(p.server.asked.map((r) => r.action), ["c01", "c02"].map((id) => ({ kind: "send", card: id, person_ids: [] })));
-
-// on a phone that row says it under the name, in place of the upside, and not at its end
-const wide = window.matchMedia;
-p = await page(["thirty_cards"], () => { Object.assign(window, { matchMedia: (query: string) => ({ matches: query.includes("portrait"), addEventListener: () => {} }) }); });
-assert.equal(foot("c08"), "");
-assert.equal(card(p, "c08").querySelector(".card-upside.idle")!.textContent, nobody);
-assert.equal(card(p, "c07").querySelector(".card-upside.idle"), null);
-Object.assign(window, { matchMedia: wide });
 
 // it says there is nothing to do only when no card is on it and no place on it has work that goes on
 const says = async (keep: (card: Wire["View"]["cards"][number]) => boolean): Promise<[boolean, number]> => {

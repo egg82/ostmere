@@ -13,7 +13,7 @@ from ..economy.state import NeedIs as NeedIs
 from ..economy.state import Otherwise as Otherwise
 from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
-from ..economy.state import StoreLevel as StoreLevel, StoreShares as StoreShares
+from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as OnStore, ShareMark as ShareMark
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 
 
@@ -120,10 +120,14 @@ class DayView:
     """The positions in `rules` of those that hold and are passed over, because their mix can't run."""
     on: int | None
     """The position in `rules` of the one that sets what runs now, None where none does."""
+    holding: tuple[int, ...]
+    """The positions in `rules` of those that hold now, whatever they run."""
     full: tuple[tuple[CardId, StoreId, int], ...]
     """Cards whose store is full, and what each wastes, in engine units a second."""
     doing: str | None
     """While the pot is dry, what the row says in place of what they usually do (EN56)."""
+    job: CardId | None
+    """The card that their own hands are on, whether a tap, a rule or the queue put them there."""
 
 
 @dataclass(frozen=True)

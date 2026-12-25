@@ -1,4 +1,4 @@
-// A tap stops the player's mix for the length of the job. The way in to the day says that it comes back, as today's hands bar does, and its strip goes dim.
+// A tap stops the player's mix for the length of the job. The way in to the day says that it comes back, as today's hands bar does, and the head goes dim.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { page, payload } from "../page";
@@ -10,8 +10,8 @@ const said = async (over: { running: string | null; opened?: null }): Promise<[s
     const days = [{ ...base.view.days[0]!, active: "m", running: over.running }];
     server.open = () => Promise.resolve({ ...base, view: { ...base.view, mixes, days, ...("opened" in over ? { opened: null } : {}) } });
   });
-  const entry = p.root.querySelector(".to-day")!;
-  return [entry.querySelector(".hands-meta")!.children[0]!.textContent, entry.classList.contains("waits")];
+  const head = p.root.querySelector(".th-head")!;
+  return [head.querySelector(".hands-then")?.textContent ?? head.querySelector(".th-name")!.textContent, head.classList.contains("waits")];
 };
 assert.deepEqual(await said({ running: "m" }), ["Main", false]);
 assert.deepEqual(await said({ running: null }), ["then Main", true]);

@@ -9,7 +9,7 @@ from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy import loop
 from ashfall_app.economy.hands.line_runs import needs_of
-from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, Otherwise, QueuedRun, Rule, StoreShares, TapRule
+from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, OnStore, Otherwise, QueuedRun, Rule, ShareMark, TapRule
 from ashfall_app.economy.stores import cap, put
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game import api
@@ -53,7 +53,7 @@ def set_up(made: Catalogue, town: Save, name: str) -> Save:
     work, line = made.cards[LINE].standing, LINE
     assert work is not None and work.takes
     store = work.makes[0][0]
-    low, high = StoreShares(store, False, *LOW), StoreShares(store, True, *HIGH)
+    low, high = OnStore(store, False, *map(ShareMark, LOW)), OnStore(store, True, *map(ShareMark, HIGH))
     rules: dict[str, tuple[Rule, ...]] = {
         "tap_low": (TapRule(low, line),), "tap_high": (TapRule(high, line),), "mix_low": (MixRule(low, MIX.id),),
         "mix_always": (MixRule(Otherwise(), MIX.id),), "queue": (), "queue_and_low": (TapRule(low, line),)}

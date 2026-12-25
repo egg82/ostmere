@@ -1,0 +1,43 @@
+// The job that the hands are on, when no mix and no entry of Next has it: a rule runs it, or a tap started it. Its row is filled and
+// takes no press, and the phone's strip names it, with "rule n" where the mix's name stands.
+import assert from "node:assert/strict";
+import type { Wire } from "../../../src/api/reset";
+import { UPRIGHT } from "../../../src/ui/layout";
+import type { FakeEl } from "../../fake-dom";
+import { page, payload, type Page } from "../page";
+
+type Card = Wire["Card"];
+const base = payload<Wire["Shown"]>("first_day").view;
+const main = { mix: "m", name: "Main", parts: [{ kind: "card" as const, card: base.cards[1]!.card, share: 10_000, name: base.cards[1]!.name, finished: false }], retired: null };
+const line: Card = { ...base.cards[0]!, queue_as: "run", work: 40, done_work: 10, ready_at: base.at + 10, group: "could_start", blocked: null, unmet_need: null, price: [], changes: [] };
+const day = { ...base.days[0]!, active: "m", running: null, job: line.card, rule_on: 1 };
+
+const up = (change: Partial<Wire["View"]>, card: Partial<Card> = {}): Promise<Page> => page(["first_day"], (server) => {
+  Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });
+  const got = payload<Wire["Shown"]>("first_day");
+  const view = { ...got.view, mixes: [main], days: [day], cards: [{ ...line, ...card }, ...base.cards.slice(1)], queued: [], queued_on: null, ...change };
+  server.open = () => Promise.resolve({ ...got, view });
+});
+const text = (p: Page, selector: string): string => p.root.querySelector(selector)!.textContent;
+const tile = (p: Page): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === line.card)!.closest(".work-card")!;
+const strip = (p: Page): string[] => [text(p, ".th-job"), p.root.querySelector(".th-bar")!.children[0]!.style.width!, text(p, ".th-mix .th-name")];
+
+// a rule runs a line: the strip names it and its rule, and the row is filled and no button
+let p = await up({});
+assert.deepEqual(strip(p), [line.name, "75%", "rule 2"]);
+assert.ok(tile(p).classList.contains("running"));
+assert.equal(tile(p).querySelector(".card-tap")!.getAttribute("aria-disabled"), "true");
+
+// no end that anybody can say: it is named and filled all the same, and asks for nothing more
+p = await up({}, { ready_at: null, done_work: null, price: [{ store: "wood", name: "wood", one: "wood", need_units: 1000, have_units: 1000 }] });
+assert.deepEqual(strip(p), [line.name, "0%", "rule 2"]);
+assert.ok(tile(p).classList.contains("running"));
+assert.equal(tile(p).querySelectorAll(".card-need").length, 0);
+
+// by hand, with no rule: the job is named and the mix keeps its name
+p = await up({ days: [{ ...day, rule_on: null }] });
+assert.deepEqual(strip(p), [line.name, "75%", "Main"]);
+
+// a rule's mix, and no one job: the mix's name, not the rule's
+p = await up({ days: [{ ...day, job: null, running: "m" }] });
+assert.equal(text(p, ".th-mix .th-name"), "Main");

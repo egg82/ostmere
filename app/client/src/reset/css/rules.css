@@ -1,0 +1,77 @@
+/* The rules page (SC75): a rule at rest is a row, and opened, its controls in its place. */
+.rules-page { max-width: 46rem; margin: 0 auto; }
+.rules-page > .own-pick, .rules-page > span { display: flex; padding: .5rem 1rem; }
+.rules-page .head-pick { width: 100%; }
+.rule-list { list-style: none; margin: 0; padding: 0; }
+.rule-row { container-type: inline-size; border-bottom: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.rule-row.on { box-shadow: inset 3px 0 0 var(--ember); }
+.rule-row.open { box-shadow: inset 2px 0 0 var(--ink-dim); }
+.rule-row.open.on { box-shadow: inset 3px 0 0 var(--ember); }
+.rule-line { position: relative; display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) 1.1rem 7rem .6rem; column-gap: .4rem; align-items: center; min-height: 49px; padding: .15rem 1rem; box-sizing: border-box; }
+.rule-line[hidden], .rule-body[hidden], .rule-range[hidden], .rule-bar[hidden], .rule-row :is(button, b, small, span)[hidden] { display: none; }
+.rule-n, .rule-to { color: var(--ink-dim); }
+.rule-tap { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-hi); font: inherit; line-height: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.rule-tap::after { content: ""; position: absolute; inset: 0; }
+.rule-tap:hover::after { background: color-mix(in srgb, var(--ink-hi) 4%, transparent); }
+.rule-tap:focus-visible { outline: none; }
+.rule-tap:focus-visible::after { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.rule-waits { display: block; font-weight: 400; overflow-wrap: anywhere; }
+.rule-tap > small { display: block; font-size: var(--t-meta); color: var(--ink); }
+.rule-run { overflow-wrap: anywhere; color: var(--ink-hi); }
+.rule-run > small { display: block; font-size: var(--t-meta); color: var(--ink-dim); }
+.rule-row.on .rule-run > small { color: var(--ink-hi); }
+.rule-mix { position: relative; z-index: 1; min-width: 44px; padding: .8rem 0; margin: -.8rem 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-dim); text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
+.rule-mix:hover { text-decoration-color: currentcolor; }
+.rule-row.passed :is(.rule-tap, .rule-tap > small, .rule-run) { color: var(--ink-dim); }
+.rule-chev { width: .45em; height: .45em; margin-top: -.2em; box-sizing: border-box; border: solid currentcolor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.rule-row.open .rule-line { grid-template-columns: 1.1rem minmax(0, 1fr) 1.1rem minmax(0, 1fr) 2.75rem; padding-top: .5rem; padding-right: .4rem; }
+/* otherwise has nothing to pick on its left, and the new rule nothing to close */
+.rule-row.open .rule-line > .rule-close { grid-column: 5; }
+.rule-choose { min-width: 0; }
+.rule-choose > .pick-button { width: 100%; min-height: 44px; padding: .2rem .6rem; border: 0; border-radius: 2px; background: var(--press); color: var(--ink-hi); font: inherit; }
+.rule-choose .pick-button > .pick-value { white-space: normal; }
+.rule-close { display: grid; place-items: center; width: 2.75rem; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.rule-close > .rule-chev { margin-top: .25em; transform: rotate(225deg); }
+.rule-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: .4rem min(1rem, 16px) .7rem min(2.5rem, 40px); }
+.rule-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rule-bar > :is(.choice, .quiet-button, .main-button) { min-height: 44px; font-size: var(--t-body); }
+.rule-held { margin-left: auto; font-size: var(--t-meta); color: var(--ink); }
+.rule-range { display: grid; gap: 4px; }
+.rule-mark { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px; }
+.rule-lab { flex: 1 1 auto; color: var(--ink); }
+.rule-mark > .row-nudge { width: 44px; min-height: 44px; padding: 0; font-size: var(--t-display); }
+.rule-mark > [aria-disabled="true"] { opacity: .4; }
+.rule-two { display: flex; background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.rule-unit { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-width: min(4.4rem, 22vw); min-height: 44px; padding: 0 .4rem; box-sizing: border-box; border: 0; background: none; color: var(--ink-dim); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.rule-unit:hover { background: var(--press); }
+.rule-unit[hidden] { display: none; }
+.rule-unit[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.rule-type { width: min(4.4rem, 22vw); height: 44px; text-align: center; color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); cursor: text; }
+.rule-ring { flex: none; width: .6rem; height: .6rem; box-sizing: border-box; border: 2px solid currentcolor; border-radius: 50%; }
+.rule-unit[aria-pressed="true"] > .rule-ring { border-color: var(--ember-hot); background: radial-gradient(circle, var(--ember-hot) 35%, transparent 45%); }
+.rule-bar > .queue-tools { flex-wrap: nowrap; gap: 6px; }
+.rule-bar .queue-tools > :is(.queue-up, .queue-down) { width: 44px; padding: 0; }
+.rule-bar .queue-tools > :is(.queue-up, .queue-down)::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border: solid currentcolor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
+.rule-bar .queue-tools > .queue-down::before { transform: translateY(-2px) rotate(225deg); }
+.rule-new { padding: .6rem 1rem; }
+.rule-new > .quiet-button { min-height: 44px; font-size: var(--t-body); }
+.rule-new > [hidden] { display: none; }
+.rule-full { margin: 0; color: var(--ink-dim); }
+.rule-sheet .group-title { padding: .6rem 0 .3rem; }
+.rule-sheet .mix-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 40%)), 1fr)); gap: 4px; padding: 0; }
+.rule-sheet .mix-tile { background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
+.rule-sheet .mix-tile[data-value="new"] { background: none; box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.rule-sheet .mix-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.rule-sheet .mix-tile[aria-pressed="true"]::after { content: "\2713" / ""; margin-left: auto; }
+/* large text on a phone: what it runs stands under what it waits on, each the width of the row */
+@container (max-width: 16em) {
+  .rule-lab:not(:empty) { flex-basis: 100%; }
+  .rule-row.open .rule-line { grid-template-columns: min(1.1rem, 30px) minmax(0, 1fr) min(2.75rem, 44px); row-gap: 4px; padding-left: min(1rem, 16px); }
+  .rule-row.open .rule-line > .rule-close { grid-column: 3; grid-row: 1; width: 100%; }
+  .rule-row.open .rule-line > .rule-to { grid-column: 1; grid-row: 2; }
+  .rule-row.open .rule-line > .rule-to + .rule-choose { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 47.99rem) {
+  .rule-row:not(.open) .rule-line { grid-template-columns: min(.9rem, 18px) minmax(0, 1fr) min(1rem, 30px) min(5.7rem, 32vw) min(.5rem, 10px); column-gap: min(.25rem, 4px); padding-inline: min(1rem, 16px); }
+  dialog.rule-sheet[open] { width: 100%; max-width: none; margin: auto 0 0; border-radius: 6px 6px 0 0; }
+}

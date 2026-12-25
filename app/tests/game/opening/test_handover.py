@@ -22,7 +22,7 @@ from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
-from ashfall_app.economy.state import CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, Otherwise, QueuedTap, StoreLevel, StoreShares, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, ShareMark, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -69,8 +69,8 @@ def main_card(name: str) -> CardId:
     return CardId(NEW_NAMES.get(name, name))
 
 
-def at_most(store: str, level: int, until: int) -> StoreLevel:
-    return StoreLevel(StoreId(store), False, level * QUANTITY_SCALE, until * QUANTITY_SCALE)
+def at_most(store: str, level: int, until: int) -> OnStore:
+    return OnStore(StoreId(store), False, AmountMark(level * QUANTITY_SCALE), AmountMark(until * QUANTITY_SCALE))
 
 
 def there(save: Save, store: str) -> Fraction:
@@ -95,7 +95,7 @@ def before(play: str, **more: Any) -> Save:
         name: str = then if isinstance(then, str) else then["mix"]
         when = Otherwise() if order["when"] == "AfterTime" else at_most(order["subject"]["store"], order["value"], order["release"])
         who = CREW if name.startswith("n1_") else PLAYER
-        if isinstance(then, str) and isinstance(when, StoreLevel):
+        if isinstance(then, str) and isinstance(when, OnStore):
             rule = TapRule(when, main_card(name))
         else:
             mixes.setdefault(MixId(name), Mix(MixId(name), "", (CardShare(main_card(name), 10_000),)))
@@ -508,7 +508,7 @@ def test_a_rule_that_tapped_takes_a_mix_that_is_the_card_alone_or_gets_one() -> 
 def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends() -> None:
     """A store that is gone would read as empty, and hold the rule on for good."""
     all_of = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),))
-    stores, (was, share) = ("catch", "energy", "smoked", "roots"), [StoreShares(StoreId(s), False, 2500, 7500) for s in ("catch", "meat")]
+    stores, (was, share) = ("catch", "energy", "smoked", "roots"), [OnStore(StoreId(s), False, ShareMark(2500), ShareMark(7500)) for s in ("catch", "meat")]
     for taps in (False, True):
         rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (*(at_most(s, 5, 9) for s in stores), was))
         now = over(with_rules(*rules, mixes=(all_of,))).economy

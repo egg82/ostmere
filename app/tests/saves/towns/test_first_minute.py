@@ -92,7 +92,7 @@ def test_the_page_is_sent_through_a_rest_that_fills_the_need_before_it_ends(town
 
 def _waits_on(shape: str, store: str) -> dict[str, Any]:
     if shape == "rule":
-        level = {"kind": "store", "store": store, "over": False, "level_units": 1, "until_units": 2}
+        level = {"kind": "store", "store": store, "over": False, "comes_on": {"kind": "units", "units": 1}, "lets_go": {"kind": "units", "units": 2}}
         return {"kind": "set_rules", "owner": "player", "rules": [{"kind": "mix", "when": level, "mix": "mine"}]}
     until = {"kind": "store", "store": store, "level_units": 1} if shape == "level" else {"kind": "share", "store": store, "share": 5000}
     return {"kind": "set_queue", "queue": [{"kind": "mix", "mix": "mine", "until": until}]}

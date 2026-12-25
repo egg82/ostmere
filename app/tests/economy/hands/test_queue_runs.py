@@ -11,7 +11,7 @@ from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.hands.line_runs import counted
 from ashfall_app.economy.orders import QueueSet, ordered
-from ashfall_app.economy.state import Day, Queued, QueuedRun, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, Day, OnStore, Queued, QueuedRun, Rule, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, POT, mix, on, town
 from tests.economy.small import HOUR, OPEN, Played, rate, small, there, through
@@ -46,7 +46,7 @@ def test_it_has_all_the_hands_until_its_work_is_done_and_then_the_mix_goes_on() 
 
 
 def test_a_rule_that_comes_on_waits_for_the_run_and_goes_before_the_next() -> None:
-    high = TapRule(StoreLevel(StoreId("stone"), True, units(1), 0), CardId("cut"))
+    high = TapRule(OnStore(StoreId("stone"), True, AmountMark(units(1)), AmountMark(0)), CardId("cut"))
     loop = through(lined(ONE, ONE, rules=(high,)), 4 * HOUR)
     assert (there(loop.economy, "stone"), there(loop.economy, "wood")) == (2, 2) and loop.economy.orders.queue == (ONE,)
 

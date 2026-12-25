@@ -64,7 +64,7 @@ assert.deepEqual(groups(p), want(), "and holds them again from there");
 
 // a day opened over the tab, and the town as it was while the server works through the time away
 p = await page(["thirty_cards"]);
-p.root.querySelector(".mix-entry button")!.click();
+p.root.querySelector(".th-edit")!.click();
 assert.ok(p.root.querySelector(".mix-page"), "a day is over the tab");
 send(p, met);
 p.root.querySelectorAll(".mix-page button").find((b) => b.textContent === "\u2039")!.click();

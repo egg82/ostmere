@@ -1,0 +1,130 @@
+// The list of mixes, the one for the whole game: the running one first with its edge, the chosen one ticked, a press on one puts
+// it to work, Edit beside it and New mix at the foot. It opens from the button it is given.
+import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
+import type { ScreenContext, View } from "../../shell/screen";
+import { Doing } from "../../work/doing";
+import { hueOf } from "../bar";
+import { drop } from "../../shell/pick/drop";
+import type { Drafts } from "../drafts";
+import { nameOf } from "../facts";
+import { PERCENT, refOf, WHOLE } from "../shares";
+
+type Mix = View["mixes"][number];
+const JOBS = 3;
+
+/** A share in whole per cent. One that there is never reads as none. */
+export const whole = (bp: number): number => (bp > 0 ? Math.max(1, Math.round(bp / PERCENT)) : 0);
+
+/** The rule that runs what the day is on, by its number in their list. */
+export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
+  (day.rule_on === null ? [] : [ctx.word("mix_by_rule", { n: String(day.rule_on + 1) })]);
+
+interface Row { node: HTMLElement; draw(mix: Mix, view: View, owner: string): void }
+
+export interface MixList {
+  /** The button it was given, and the list it opens. */
+  node: HTMLElement;
+  /** Why the last mix picked wasn't put to work. */
+  said: HTMLElement;
+  draw(view: View, owner: string): void;
+  shut(): void;
+}
+
+export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonElement, on: { edit(owner: string, mix: string): void; place(panel: HTMLElement): void; className: string }): MixList {
+  const held = drop(handle, on.className, on.place);
+  const list = el("ul", "tq-rows"), foot = el("div", "tq-foot");
+  const doing = new Doing(ctx, () => { handle.setAttribute("aria-busy", String(doing.busy)); });
+  let rows = new Map<string, Row>(), owner = "", view: View | null = null;
+  const button = (className: string, press: () => void): HTMLButtonElement => {
+    const b = el("button", `quiet-button ${className}`);
+    b.type = "button";
+    b.addEventListener("click", press);
+    return b;
+  };
+  const shut = (): void => { held.popup.shut(); handle.focus(); };
+  const added = button("mix-new", () => { shut(); on.edit(owner, ""); });
+  const close = button("tq-close", shut);
+  foot.append(added, close);
+  held.panel.append(list, foot);
+  handle.addEventListener("click", () => {
+    if (held.popup.open) (list.querySelector<HTMLElement>(".tq-pick[aria-pressed=\"true\"]") ?? added).focus({ preventScroll: true });
+  });
+
+  const hooks = {
+    pick: (mix: string): void => {
+      tapFeedback();
+      shut();
+      if (view && mix !== (view.days.find((d) => d.owner === owner) ?? view.days[0])?.active) void doing.ask({ kind: "run_mix", owner, mix });
+    },
+    edit: (mix: string): void => { shut(); on.edit(owner, mix); },
+  };
+
+  return {
+    node: held.node,
+    said: doing.said,
+    shut: () => { held.popup.shut(); },
+    draw: (next, whose) => {
+      view = next;
+      owner = whose;
+      doing.draw(next);
+      const day = next.days.find((d) => d.owner === whose);
+      const runs = day?.running ?? day?.active;
+      const mixes = [...next.mixes].sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
+      const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+      rows = keyed(list, mixes, (m) => m.mix, rows, () => row(ctx, drafts, hooks));
+      for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose);
+      if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
+      held.panel.setAttribute("aria-label", ctx.word("heading/which_mix"));
+      setText(added, ctx.word("new_mix"));
+      setText(close, ctx.word("close"));
+      held.popup.follow();
+    },
+  };
+}
+
+function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; edit(mix: string): void }): Row {
+  const node = el("li", "tq-row"), pick = el("button", "tq-pick"), side = el("button", "tq-side");
+  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), jobs = el("small", "tq-jobs"), bar = el("span", "tq-bar");
+  let id = "", drawn = "";
+  pick.type = side.type = "button";
+  tick.setAttribute("aria-hidden", "true");
+  bar.setAttribute("aria-hidden", "true");
+  words.append(name, " ", note, " ", jobs, bar);
+  pick.append(tick, words);
+  node.append(pick, side);
+  pick.addEventListener("click", () => { on.pick(id); });
+  side.addEventListener("click", () => { on.edit(id); });
+  return {
+    node,
+    draw: (mix, view, owner) => {
+      id = mix.mix;
+      const day = view.days.find((d) => d.owner === owner);
+      const runs = day?.running === id, chosen = day?.active === id;
+      node.classList.toggle("on", runs);
+      pick.setAttribute("aria-pressed", String(chosen));
+      setText(tick, chosen ? "\u2713" : "");
+      setText(name, mix.name);
+      setText(side, ctx.word("edit"));
+      side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
+      const notes = [
+        ...(runs ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
+        ...(drafts.has(id) ? [ctx.word("draft")] : []),
+        ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),
+      ].join(", ");
+      setText(note, notes);
+      note.hidden = notes === "";
+      const said = mix.parts.map((p) => ({ name: nameOf(view, mix, refOf(p)), share: p.share }));
+      const what = JSON.stringify(said);
+      if (what === drawn) return;
+      drawn = what;
+      const more = said.length - JOBS;
+      jobs.replaceChildren(...[...said.slice(0, JOBS).map((p) => `${p.name} ${whole(p.share)}%`), ...(more > 0 ? [`+${more}`] : [])].flatMap((text) => [el("span", "", text), " "]));
+      bar.replaceChildren(...said.map((p, i) => {
+        const seg = el("i", hueOf(i));
+        seg.style.width = `${(p.share / WHOLE) * 100}%`;
+        return seg;
+      }));
+    },
+  };
+}

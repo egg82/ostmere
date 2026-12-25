@@ -7,7 +7,7 @@ import pytest
 from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.economy.hands.mixes import delete_mix
 from ashfall_app.economy.orders import RulesSet, ordered
-from ashfall_app.economy.state import Day, MixRule, Otherwise, Rule, StoreLevel
+from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Otherwise, Rule
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.hands.test_hands import ANN, CUT, DIG, WALLS, WOOD, crewed, mix, of_crew, town
@@ -15,7 +15,7 @@ from tests.economy.levels.test_levels import leveled
 from tests.economy.small import Played, counted, small
 
 ALWAYS_CUT = MixRule(Otherwise(), mix("cut").id)
-LOW_CUT, LOW_DIG = (MixRule(StoreLevel(StoreId("wood"), False, units(3), units(6)), mix(name).id) for name in ("cut", "dig"))
+LOW_CUT, LOW_DIG = (MixRule(OnStore(StoreId("wood"), False, AmountMark(units(3)), AmountMark(units(6))), mix(name).id) for name in ("cut", "dig"))
 
 
 def crew(day: Day | None = None) -> Played:

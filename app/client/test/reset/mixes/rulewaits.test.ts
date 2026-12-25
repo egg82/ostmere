@@ -1,97 +1,83 @@
-// A new rule that waits on a need (SC75): no side and no levels, and it runs a mix or a card that meets that need.
+// A new rule that waits on a need (SC75): no side and no marks, and it runs a mix or a card that meets that need.
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { changed, page, wait, type Page, choose, pickerAt } from "../page";
+import type { FakeEl } from "../../fake-dom";
+import { wait, choose, type Page } from "../page";
+import { all, mark, offered, onScreen, open, pick, picked, press, rows, rulesPage, sent, withCaps, withRules, type Rule, type View } from "./rules";
 
-const OTHER: Wire["Day"]["rules"][number] = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
-const NEEDS: Wire["View"]["rule_needs"] = [
+const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
+const NEEDS: View["rule_needs"] = [
   { need: "n01", name: "damp", met_by: [{ id: "c02", name: "Repaint the long fence" }, { id: "c03", name: "Repaint the boat" }] },
   { need: "n02", name: "cold", met_by: [{ id: "c04", name: "Repaint the green door" }] },
 ];
-
-const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
-const opened = async (change: (view: Wire["View"]) => Wire["View"]): Promise<Page> => {
-  const p = await page(["largest_mix"], (server) => {
-    const open = server.open.bind(server);
-    server.open = async () => changed(await open(), change);
-    server.act = (body) => { server.asked.push(body); return server.open(); };
-  });
-  press(p.root.querySelector('.tab[data-tab="rules"]')!);
-  await wait();
-  return p;
+const needy = (needs = NEEDS, rules: Rule[] = [OTHER]) => (v: View): View => ({ ...withRules(rules)(v), rule_needs: needs });
+const make = (p: Page): FakeEl => {
+  press(p.root.querySelector(".rule-make")!);
+  return rows(p).find((r) => r.classList.contains("open"))!;
 };
-const needy = (needs = NEEDS, rules: Wire["Day"]["rules"] = [OTHER]) => (v: Wire["View"]): Wire["View"] =>
-  ({ ...v, rule_needs: needs, days: v.days.map((d, i) => (i ? d : { ...d, passed: [], rules })) });
-const one = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
-const offered = (p: Page, selector: string): string[] => pickerAt(p, selector).offered;
-const value = (p: Page, selector: string): string => pickerAt(p, selector).value;
-const levelled = (p: Page): boolean[] => [".rule-side", ".rule-level", ".rule-until"].map((c) => {
-  for (let n: FakeEl | null = one(p, c); n; n = n.parentElement) if (n.hidden) return false;
-  return true;
-});
-const sent = async (p: Page, at: string | FakeEl): Promise<unknown[]> => {
-  const before = p.server.asked.length;
-  press(typeof at === "string" ? one(p, at) : at);
-  await wait(20);
-  return p.server.asked.slice(before).map((a) => a.action);
-};
-const all = (rules: unknown[]): unknown => [{ kind: "set_rules", owner: "player", rules }];
+const levelled = (row: FakeEl): boolean[] => [row.querySelector(".rule-under")!, mark(row, "at"), mark(row, "until")].map(onScreen);
+const add = (p: Page, row: FakeEl): Promise<unknown[]> => sent(p, () => { press(row.querySelector(".rule-add")!); });
 const waits = (need: string): object => ({ kind: "need", need, name: null });
 
-const p = await opened(needy());
+const p = await rulesPage(needy());
 const view = p.held.view!;
-const stores = view.stores.map((s) => s.store);
+const stores = view.stores.map((s) => `store ${s.store}`);
 const mixes = view.mixes.map((m) => `mix ${m.mix}`);
 const taps = view.cards.filter((c) => c.queue_as !== null).map((c) => `tap ${c.card}`);
-press(one(p, ".rule-make"));
-assert.deepEqual(offered(p, ".rule-store"), ["need n01", "need n02", ...stores], "the needs come first, by name");
-assert.deepEqual(pickerAt(p, ".rule-store").options.slice(0, 2).map((o) => o.textContent), ["damp", "cold"]);
-assert.deepEqual(levelled(p), [false, false, false], "a need has its own levels");
-assert.deepEqual(offered(p, ".rule-use"), [...mixes, "new", ...taps], "every job, whatever the need");
-assert.equal(value(p, ".rule-use"), "tap c02", "the card that meets it stands picked");
-choose(p, ".rule-use", mixes[1]!);
-assert.equal(value(p, ".rule-use"), mixes[1], "and another choice stays");
-choose(p, ".rule-store", "need n02");
-assert.equal(value(p, ".rule-use"), "tap c04");
+let row = make(p);
+assert.deepEqual(offered(row, "when"), ["need n01", "need n02", ...stores], "the needs come first, by name");
+assert.deepEqual(row.querySelector(".rule-when")!.parentNode!.querySelectorAll(".mix-tile").slice(0, 2).map((t) => t.textContent), ["damp", "cold"]);
+assert.equal(picked(row, "when"), "need n01");
+assert.deepEqual(levelled(row), [false, false, false], "a need has its own levels");
+assert.deepEqual(offered(row, "use"), [...mixes, "new", ...taps], "every job, whatever the need");
+assert.equal(picked(row, "use"), "tap c02", "the card that meets it stands picked");
+pick(row, "use", mixes[1]!);
+assert.equal(picked(row, "use"), mixes[1], "and another choice stays");
+pick(row, "when", "need n02");
+assert.equal(picked(row, "use"), "tap c04");
 
-choose(p, ".rule-store", stores[0]!);
-assert.deepEqual(levelled(p), [true, true, true]);
-assert.deepEqual(offered(p, ".rule-use"), [...mixes, "new", ...taps]);
-choose(p, ".rule-use", "tap c01");
-choose(p, ".rule-store", "need n01");
-choose(p, ".rule-use", mixes[0]!);
-assert.deepEqual(await sent(p, ".rule-add"), all([{ kind: "mix", when: waits("n01"), mix: view.mixes[0]!.mix }, OTHER]));
+pick(row, "when", stores[0]!);
+assert.deepEqual(levelled(row), [true, true, true]);
+assert.deepEqual(offered(row, "use"), [...mixes, "new", ...taps]);
+pick(row, "use", "tap c01");
+pick(row, "when", "need n01");
+pick(row, "use", mixes[0]!);
+assert.deepEqual(await add(p, row), all([{ kind: "mix", when: waits("n01"), mix: view.mixes[0]!.mix }, OTHER]));
 
-press(one(p, ".rule-make"));
-choose(p, ".rule-store", "need n02");
-assert.deepEqual(await sent(p, ".rule-add"), all([{ kind: "tap", when: waits("n02"), card: "c04", name: null }, OTHER]));
+row = make(p);
+pick(row, "when", "need n02");
+const second = await add(p, row) as { rules: unknown[] }[];
+assert.deepEqual(second[0]!.rules[1], { kind: "tap", when: waits("n02"), card: "c04", name: null });
 
-// a need that goes takes the choice back to the first
-press(one(p, ".rule-make"));
-choose(p, ".rule-store", "need n02");
+// a need that goes while a rule on it is being made takes the choice back to the first
+row = make(p);
+pick(row, "when", "need n02");
 p.held.view!.rule_needs = [NEEDS[0]!];
-choose(p, ".rule-use", mixes[1]!);
-assert.deepEqual([value(p, ".rule-store"), levelled(p)], ["need n01", [false, false, false]]);
+pick(row, "use", mixes[1]!);
+await wait();
+assert.deepEqual([picked(row, "when"), levelled(row)], ["need n01", [false, false, false]]);
 
-// no store has a limit: a need is enough, and its card stands picked as the form opens
-const loose = await opened((v) => needy()({ ...v, stores: v.stores.map((s) => ({ ...s, cap: null })) }));
-assert.ok(loose.root.querySelector(".rule-make"), "a need is enough to make a rule");
-assert.equal(one(loose, ".rule-new").hidden, false);
-press(one(loose, ".rule-make"));
-assert.deepEqual([offered(loose, ".rule-store"), value(loose, ".rule-use"), levelled(loose)], [["need n01", "need n02"], "tap c02", [false, false, false]]);
+// no store has a limit: a need is enough, and its card stands picked as the rule opens
+const loose = await rulesPage((v) => needy()(withCaps(Object.fromEntries(v.stores.map((s) => [s.store, null])))(v)));
+assert.equal(loose.root.querySelector(".rule-make")!.hidden, false);
+row = make(loose);
+assert.deepEqual([offered(row, "when").slice(0, 2), picked(row, "use"), levelled(row)], [["need n01", "need n02"], "tap c02", [false, false, false]]);
 
 // only the player's day taps a card
-const theirs = await opened((v) => ({ ...needy()(v), days: [v.days[0]!, { ...v.days[0]!, owner: "w01", name: "Wren", rules: [] }] }));
+const theirs = await rulesPage((v) => {
+  const got = needy()(v);
+  return { ...got, days: [got.days[0]!, { ...got.days[0]!, owner: "w01", name: "Wren", rules: [] }] };
+});
 choose(theirs, ".head-pick", "w01");
-press(one(theirs, ".rule-make"));
-choose(theirs, ".rule-store", "need n01");
-assert.deepEqual([offered(theirs, ".rule-use"), value(theirs, ".rule-use")], [[...mixes, "new"], ""]);
+row = make(theirs);
+pick(row, "when", "need n01");
+assert.deepEqual([offered(row, "use"), picked(row, "use")], [[...mixes, "new"], ""]);
+assert.equal(row.querySelector(".rule-add")!.getAttribute("aria-disabled"), "true");
+assert.deepEqual(await add(theirs, row), []);
+pick(row, "use", mixes[0]!);
+assert.deepEqual(await add(theirs, row), all([{ kind: "mix", when: waits("n01"), mix: view.mixes[0]!.mix }], "w01"));
 
-// a rule on a need moves and goes by its menu, and has no level to set
-const tap = { kind: "tap" as const, when: { kind: "need" as const, need: "n01", name: "damp" }, card: "c02", name: "Repaint the long fence" };
-const listed = await opened(needy(NEEDS, [OTHER, tap]));
-const row = listed.root.querySelectorAll(".rule-row")[1]!;
-assert.equal(row.querySelector(".rule-set"), null);
-press(row.querySelector(".rule-handle")!);
-assert.deepEqual(await sent(listed, row.querySelector(".rule-up")!), all([{ ...tap, when: waits("n01"), name: null }, OTHER]));
+// a rule on a need moves like any other
+const tap: Rule = { kind: "tap", when: { kind: "need", need: "n01", name: "damp" }, card: "c02", name: "Repaint the long fence" };
+const listed = await rulesPage(needy(NEEDS, [OTHER, tap]));
+open(rows(listed)[1]!);
+assert.deepEqual(await sent(listed, () => { press(rows(listed)[1]!.querySelector(".queue-up")!); }), all([{ ...tap, when: waits("n01"), name: null }, OTHER]));

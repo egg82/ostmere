@@ -6,7 +6,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import Day, Queued, QueuedRun, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, Day, OnStore, Queued, QueuedRun, Rule, TapRule
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import CUT, DIG, POT, mix, on, town
@@ -20,7 +20,7 @@ LEAKS = small(rate("lost", On.STORE, "roots", -2), cards=LINES)
 """The pot's bar takes four roots in its two hours, and two more an hour are lost: four are gone in one hour, at half of the bar."""
 FED = small(rate("came", On.STORE, "roots", 1), cards=LINES)
 POTS = QueuedRun(CardId("pot"))
-FEW_MEALS = StoreLevel(StoreId("meals"), False, 0, units(20))
+FEW_MEALS = OnStore(StoreId("meals"), False, AmountMark(0), AmountMark(units(20)))
 COOK, CHOP = TapRule(FEW_MEALS, CardId("pot")), TapRule(FEW_MEALS, CardId("cut"))
 HALF = HOUR * 1000
 

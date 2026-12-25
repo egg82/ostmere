@@ -28,6 +28,7 @@ const up = (): Promise<Page> => page(["map/all"], () => {
 const p = await up();
 const panel = p.root.querySelector(".panel")!;
 const row = (): FakeEl => p.root.querySelector(".panel-lead")!;
+const edit = (): void => { p.root.querySelector(".tq-side")!.click(); };
 const tab = async (id: string): Promise<void> => { p.root.querySelector(`.tab[data-tab="${id}"]`)!.click(); await wait(20); };
 
 // the mix's row is first in the panel, over the countdown, and only on the work tab
@@ -40,7 +41,7 @@ await tab("work");
 assert.deepEqual([panel.children[0], row().hidden], [row(), false]);
 
 // it goes while the editor is open, and the keyboard is back on it after
-p.root.querySelector("button.to-day, .to-day button")!.click();
+edit();
 await wait(20);
 assert.ok(p.root.querySelector(".mix-page"));
 assert.equal(row().hidden, true);
@@ -48,11 +49,11 @@ p.root.querySelector(".mix-page")!.querySelectorAll("button")[0]!.click();
 await wait(20);
 assert.equal(p.root.querySelector(".mix-page"), null);
 assert.equal(row().hidden, false);
-assert.equal(fakeDocument.activeElement, p.root.querySelector("button.to-day, .to-day button"));
+assert.equal(fakeDocument.activeElement, p.root.querySelector(".th-mix"));
 
 // the tabs stand beside the editor, so each of them leaves it, its own tab too
 for (const to of ["work", "book"]) {
-  p.root.querySelector("button.to-day, .to-day button")!.click();
+  edit();
   await wait(20);
   assert.ok(p.root.querySelector(".mix-page"));
   await tab(to);
@@ -71,7 +72,8 @@ wide = false;
 for (const turn of turns) turn();
 await wait(20);
 const first = p.root.querySelector(".work-page")!.children[0]!;
-assert.ok(first.classList.contains("mix-entry") && first.querySelector(".to-day"));
+assert.ok(first.classList.contains("th-head") && first.querySelector(".to-day"));
+assert.ok(first.nextElementSibling!.classList.contains("tq-queue-list"), "Next stands under the mix");
 for (const run of observers) run();
 assert.equal(headHeight(), "110px");
 

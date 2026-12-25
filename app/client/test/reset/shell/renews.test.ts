@@ -11,7 +11,7 @@ import { Held } from "../../../src/reset/shell/held";
 import { renewing } from "../../../src/reset/renew";
 import { Shell } from "../../../src/reset/shell/shell";
 import { FakeEvent, fakeDocument, install, type FakeEl } from "../../fake-dom";
-import { page, payload, wait } from "../page";
+import { openMore, page, payload, pressMore, wait } from "../page";
 
 await page(["quiet"]);   // the stand-in browser's globals, once; open() below keeps its storage from page to page
 
@@ -110,7 +110,7 @@ for (const name of ["scene_day", "edge_end"]) {
 
 // something the player opened: a day's mix, with its draft; a question, with an answer picked and not sent
 p = await open(["mixes/small", "mixes/small_after"]);
-p.click(".mix-entry button");
+p.click(".th-edit");
 p.click(".row-less");
 await holds("a mix being edited", () => { p.click(".mix-page .quiet-button"); });
 assert.equal(p.root.querySelector(".mix-page"), null);
@@ -151,16 +151,20 @@ for (const behind of [false, true]) {
 {
   let answer = (): void => undefined;
   p = await open(["quiet"], (s) => { s.feedback = () => new Promise((done) => { answer = done; }); });
-  p.click(".foot-link");
-  const sheet = fakeDocument.body.querySelectorAll("dialog").find((d) => !d.classList.contains("card-sheet"))!;
+  const sheet = openMore(p.root, "feedback");
   const field = sheet.querySelector("textarea")!;
   field.value = "On its way";
   field.dispatchEvent(new FakeEvent("input"));
-  sheet.querySelector(".main-button")!.click();
-  sheet.querySelector(".quiet-button")!.click();
-  assert.equal(sheet.open, false);
+  sheet.querySelector(".sm-feedback .main-button")!.click();
+  pressMore(p.root);
+  assert.equal(fakeDocument.body.querySelector(".sm-sheet"), null);
   await holds("words being sent", () => { answer(); });
 }
+
+// "More" up, with nothing on its way
+p = await open(["quiet"]);
+pressMore(p.root);
+await holds("an open sheet", async () => { pressMore(p.root); await wait(5); });
 
 // each ask about the account on its way, with "Another device" closed again
 for (const slow of ["me", "makeCode", "makeWords", "devices", "removeDevice"] as const) {
@@ -169,15 +173,14 @@ for (const slow of ["me", "makeCode", "makeWords", "devices", "removeDevice"] as
   const real = own[slow] as (r?: unknown) => Promise<unknown>;
   Object.assign(own, { [slow]: (r: unknown) => new Promise((done) => { answer = () => { void real(r).then(done); }; }) });
   p = await open(["quiet"], undefined, own);
-  p.root.querySelectorAll(".foot-link")[1]!.click();
-  const sheet = fakeDocument.body.querySelectorAll("dialog").find((d) => !d.classList.contains("card-sheet"))!;
+  const sheet = openMore(p.root, "device");
   await wait(5);
-  if (slow === "makeWords") sheet.querySelector(".device-words button")!.click();
+  if (slow === "makeWords") sheet.querySelector(".device-words .quiet-button")!.click();
   if (slow === "removeDevice") {
-    sheet.querySelectorAll(".device-row button")[1]!.click();   // another browser: removing this one starts the page again itself
-    sheet.querySelector(".device-row .main-button")!.click();
+    sheet.querySelectorAll(".device-row .quiet-button")[1]!.click();   // another browser: removing this one starts the page again itself
+    sheet.querySelectorAll(".device-row .main-button")[1]!.click();
   }
-  sheet.close();
+  pressMore(p.root);
   await holds(`${slow} on its way`, () => { answer(); });
 }
 

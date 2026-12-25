@@ -2,8 +2,7 @@
 from ...design.opening.needs import Tone
 from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
-from .base import Amount, At, Id, Motion, Rate, Share, Thing, Units, Wire, Words
-from .days import Bill
+from .base import Amount, At, HandSeconds, Id, Motion, Rate, Share, Thing, Units, Wire, Words
 from .words import Link
 
 
@@ -167,6 +166,15 @@ class Opened(Wire):
 
     open_parts: list[PagePart]
     open_skills: list[Id]
+
+
+class Bill(Wire):
+    line: Id
+    name: Words
+    costs: list[Amount]
+    work: HandSeconds
+    unpaid: bool
+    """It can be paid on any day."""
 
 
 class BillCard(Wire):

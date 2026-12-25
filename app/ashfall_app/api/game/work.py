@@ -245,3 +245,5 @@ class Card(Wire):
     work_a_day: HandSeconds | None
     """The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""
+    gives: list[Id]
+    """The stores on screen that it makes."""

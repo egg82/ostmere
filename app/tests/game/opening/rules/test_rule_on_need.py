@@ -107,6 +107,13 @@ def test_it_stands_under_a_rule_before_it() -> None:
     assert later.economy.days[PLAYER].tap is None and NAP not in later.economy.cards and view(later, catalogue).days[0].on == 0
 
 
+def test_a_rule_that_holds_behind_an_earlier_one_is_told_as_holding_and_not_as_the_one_on() -> None:
+    catalogue = made()
+    rules = MixRule(TIRED, DOZING.id), MixRule(HUNGRY, CHOPPING.id), MixRule(TIRED, CHOPPING.id)
+    day = view(ruled(catalogue, *rules, energy=2), catalogue).days[0]
+    assert (day.on, day.holding, day.passed) == (0, (0, 2), ())
+
+
 def test_it_is_passed_over_while_its_card_cant_run() -> None:
     """The nap takes a thing that nobody has, so the rule under it runs."""
     got = made()

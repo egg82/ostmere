@@ -1,42 +1,81 @@
-// "Next" on the work page: what the player lined up for their hands, in order. It is there only while something is in it.
+// "Next": what the player lined up for their hands, in order. A tap on a row shows the places, and a tap on a number moves it
+// there; "Next mix" is at the foot. On a wide page it is one line over the cards, which its rows push down.
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
-import { moved, rowName, without, type Row } from "./entries";
+import { goalWords, placed, rowName, without, type Row } from "./entries";
+import { canPlan, queuePlan } from "./plan";
 
 const HOUR = 3600;
 
-interface Line { node: HTMLElement; draw(row: Row, at: number, view: View): void }
+interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, open: boolean): void }
+interface Press { open(at: number): void; ask(action: Action): void; place(at: number, to: number): void }
 
-export function queueList(ctx: ScreenContext): { node: HTMLElement; draw(view: View): void } {
-  const node = el("section", "queue");
-  const title = el("h2", "group-title");
-  const list = el("ol", "queue-list");
+/** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. */
+export interface QueueList { node: HTMLElement; draw(view: View, inline: boolean): void }
+
+export function queueList(ctx: ScreenContext): QueueList {
+  const node = el("section", "tq-queue-list"), head = el("button", "tq-line"), body = el("div", "tq-body");
+  const list = el("ol", "tq-rows"), foot = el("div", "tq-foot"), plan = queuePlan(ctx);
+  const title = el("b"), first = el("span", "tq-first"), rest = el("span", "tq-n"), chev = el("span", "tq-chev");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
-  let lines = new Map<string, Line>();
-  node.append(title, list, doing.said);
-
-  const ask = (action: Action | null): void => {
-    if (action === null) return;
+  let lines = new Map<string, Line>(), keys: string[] = [];
+  let unfolded = false, picked: string | null = null, shown: { view: View; inline: boolean } | null = null;
+  head.type = "button";
+  head.append(title, " ", first, " ", rest, chev);
+  foot.append(plan.node);
+  body.append(list, foot);
+  node.append(head, body, doing.said);
+  const redraw = (): void => { if (shown) draw(shown.view, shown.inline); };
+  head.addEventListener("click", () => {
     tapFeedback();
-    void doing.ask(action);
-  };
+    unfolded = !unfolded;
+    redraw();
+  });
 
-  return {
-    node,
-    draw: (view) => {
-      doing.draw(view);
-      node.hidden = view.queued.length === 0;
-      if (node.hidden) return;
-      setText(title, ctx.word("heading/queue"));
-      const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
-      const keys = keysOf(view.queued);
-      lines = keyed(list, view.queued.map((row, at) => ({ row, at })), ({ at }) => keys[at]!, lines, () => line(ctx, ask));
-      view.queued.forEach((row, at) => { lines.get(keys[at]!)!.draw(row, at, view); });
-      if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
+  const press: Press = {
+    open: (at) => {
+      tapFeedback();
+      picked = picked === keys[at] ? null : keys[at]!;
+      redraw();
+    },
+    ask: (action) => {
+      tapFeedback();
+      void doing.ask(action);
+    },
+    place: (at, to) => {
+      if (!shown) return;
+      picked = null;
+      lines.get(keys[at]!)!.node.querySelector<HTMLElement>(".tq-pick")!.focus({ preventScroll: true });
+      redraw();
+      if (to !== at) press.ask(placed(shown.view.queued, at, to));
     },
   };
+
+  function draw(view: View, inline: boolean): void {
+    shown = { view, inline };
+    doing.draw(view);
+    plan.draw(view);
+    const queued = view.queued;
+    node.hidden = queued.length === 0 && !canPlan(view);
+    head.hidden = !inline;
+    body.hidden = inline && !unfolded;
+    foot.hidden = !canPlan(view);
+    head.setAttribute("aria-expanded", String(unfolded));
+    chev.classList.toggle("up", unfolded);
+    setText(title, ctx.word("heading/queue"));
+    setText(first, unfolded || !queued[0] ? "" : rowName(ctx, queued[0]));
+    setText(rest, unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
+    const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+    keys = keysOf(queued);
+    lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => keys[at]!, lines, () => line(ctx, press));
+    queued.forEach((row, at) => { lines.get(keys[at]!)!.draw(row, at, view, keys[at] === picked); });
+    if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
+    else if (held && !held.isConnected) list.querySelector<HTMLElement>(".tq-pick")?.focus({ preventScroll: true });
+  }
+
+  return { node, draw };
 }
 
 /** What each entry is, with a count where the same one is in the queue twice. */
@@ -50,53 +89,56 @@ function keysOf(rows: readonly Row[]): string[] {
   });
 }
 
-function line(ctx: ScreenContext, ask: (action: Action | null) => void): Line {
-  const node = el("li", "queue-row");
-  const name = el("span", "queue-name");
-  const facts = el("span", "queue-facts");
-  const track = el("span", "queue-track");
-  const fill = el("span", "queue-fill");
-  let rows: readonly Row[] = [], at = 0;
-  const button = (className: string, press: () => Action | null): HTMLButtonElement => {
-    const b = el("button", `quiet-button ${className}`);
+/** What the row says under its name: that it is under way, then what ends it or how far it is. */
+function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
+  const said = on ? [el("span", "tq-on", ctx.word("heading/under_way"))] : [];
+  if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
+  if (row.kind === "run" && row.done_work > 0) said.push(el("span", "tq-done", `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`));
+  const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
+  if (row.kind === "tap" && card && card.stages.length > 1) said.push(el("span", "tq-stage", ctx.word("stage_of", { n: String(row.until_stages), all: String(card.stages.length) })));
+  return said;
+}
+
+function line(ctx: ScreenContext, press: Press): Line {
+  const node = el("li", "tq-row"), pick = el("button", "tq-pick"), out = el("button", "tq-side"), places = el("span", "tq-places");
+  const number = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), small = el("small");
+  let rows: readonly Row[] = [], at = 0, drawn = "";
+  let keys = new Map<string, { node: HTMLElement }>();
+  pick.type = out.type = "button";
+  places.setAttribute("role", "group");
+  words.append(name, small);
+  pick.append(number, words);
+  node.append(pick, out, places);
+  pick.addEventListener("click", () => { press.open(at); });
+  out.addEventListener("click", () => { press.ask(without(rows, at)); });
+
+  const key = (to: number): { node: HTMLElement } => {
+    const b = el("button", "tq-place", String(to + 1));
     b.type = "button";
-    b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") !== "true") ask(press()); });
-    return b;
+    b.addEventListener("click", () => { press.place(at, to); });
+    return { node: b };
   };
-  const up = button("queue-up", () => moved(rows, at, -1));
-  const down = button("queue-down", () => moved(rows, at, 1));
-  const out = button("queue-out", () => without(rows, at));
-  const tools = el("span", "queue-tools");
-  track.setAttribute("aria-hidden", "true");
-  track.append(fill);
-  tools.append(up, down, out);
-  const words = el("span", "queue-words");
-  words.append(name, facts);
-  node.append(words, tools, track);
   return {
     node,
-    draw: (row, place, view) => {
+    draw: (row, place, view, open) => {
       rows = view.queued;
       at = place;
-      const said = rowName(ctx, row);
-      const on = view.queued_on === place;
-      setText(name, said);
+      const on = view.queued_on === place, said = rowName(ctx, row);
       node.classList.toggle("on", on);
-      const bits = on ? [el("span", "queue-on", ctx.word("heading/under_way"))] : [];
-      if (row.kind === "run") bits.push(el("span", "queue-done", `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`));
-      const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
-      if (row.kind === "tap" && card && card.stages.length > 1) bits.push(el("span", "queue-stage", ctx.word("stage_of", { n: String(row.until_stages), all: String(card.stages.length) })));
-      facts.replaceChildren(...bits.flatMap((b, i) => (i === 0 ? [b] : [" ", b])));
-      track.hidden = row.kind !== "run";
-      if (row.kind === "run") fill.style.width = `${row.work > 0 ? Math.min(100, (row.done_work / row.work) * 100) : 0}%`;
-      setText(out, ctx.word("queue_remove"));
-      out.setAttribute("aria-label", `${ctx.word("queue_remove")}: ${said}`);
-      tools.classList.toggle("alone", rows.length === 1);
-      for (const [b, word, end] of [[up, "rule_up", place === 0], [down, "rule_down", place === rows.length - 1]] as const) {
-        b.setAttribute("aria-label", `${ctx.word(word)}: ${said}`);
-        b.setAttribute("aria-disabled", String(end));
-        b.hidden = rows.length === 1;
-      }
+      node.classList.toggle("open", open);
+      pick.setAttribute("aria-expanded", String(open));
+      setText(number, String(place + 1));
+      setText(name, row.name);
+      const bits = facts(ctx, row, on, view), what = bits.map((b) => b.textContent).join("\n");
+      if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
+      drawn = what;
+      small.hidden = bits.length === 0;
+      setText(out, ctx.word("queue_out"));
+      out.setAttribute("aria-label", `${ctx.word("queue_out")}: ${said}`);
+      places.setAttribute("aria-label", said);
+      places.hidden = !open;
+      keys = keyed(places, rows.map((_, i) => i), String, keys, (i) => key(i));
+      for (const [i, k] of keys) k.node.setAttribute("aria-pressed", String(i === String(place)));
     },
   };
 }

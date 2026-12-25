@@ -1,84 +1,91 @@
-// The day's rules, first to last (SC75): when each holds, what it sets or taps, which is on, whether it is passed over, and the changes to the list.
+// The day's rules, first to last (SC75): the list on the page, which one is open, and the new one.
 import type { Wire } from "../../../api/reset";
-import { el, keyed } from "../../../ui/dom";
+import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
-import { itemsSet } from "../../shell/amounts";
-import { percent } from "../facts";
-import { capOf, sharesOf, type Pair } from "./level";
-import { canMake, newRule } from "./rulenew";
-import { ruleRow, SLOTS, type RuleRow } from "./rulerow";
-import { onStore, setRules, type Rule } from "./ruleset";
+import { found, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
+import { canMake, waitGroups, waitId, waitsOn } from "./rulechoices";
+import { ruleRow } from "./rulerow";
+import { setRules, type Rule } from "./ruleset";
+import { DRAFT, entries, shownOf } from "./shown";
 
-function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SLOTS): string {
-  if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
-  if (when.kind === "season") return ctx.word("rule_season", { season: when.name ?? "\u2014", mix });
-  if (when.kind === "need") return ctx.word("rule_need", { need: when.name ?? "\u2014", mix });
-  return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n, m, mix });
-}
+/** api/game/requests.py, MOST_ROWS. */
+const MOST_RULES = 200;
 
-/** An old rule's amounts, where there is no limit to read them against. */
-const inItems = (shape: string, when: { level_units: number; until_units: number }): string =>
-  shape.replace(/\u0001%?/, () => itemsSet(when.level_units)).replace(/\u0002%?/, () => itemsSet(when.until_units));
-
-/** The sentence as it is heard. */
-const said = (shape: string, levels: Pair | null, mix: string): string =>
-  shape.replace(SLOTS.n, () => percent(levels?.share ?? 0)).replace(SLOTS.m, () => percent(levels?.until_share ?? 0)).replace(SLOTS.mix, () => mix);
-
-/** What each rule is about, whatever its levels, with a count where two are about the same: a row lives through its own changes. */
-function keysOf(rules: readonly Rule[]): string[] {
-  const seen = new Map<string, number>();
-  return rules.map((r) => {
-    const on = onStore(r.when) ? `store ${r.when.store} ${r.when.over}` : r.when.kind === "season" ? `season ${r.when.season_id}` : r.when.kind === "need" ? `need ${r.when.need}` : r.when.kind;
-    const what = `${r.kind === "tap" ? r.card : r.mix} ${on}`;
-    const n = (seen.get(what) ?? 0) + 1;
-    seen.set(what, n);
-    return `${what} ${n}`;
+/** A number for each rule that its row lives by through changes and moves: an unchanged one keeps its own, a changed one that of its place. */
+function ids(before: ReadonlyMap<string, number>[], rules: readonly Rule[], next: () => number): ReadonlyMap<string, number>[] {
+  const signs = rules.map((r) => JSON.stringify(setRules("", [r])));
+  const free = new Set(before.map((_, i) => i));
+  const same = signs.map((sign) => {
+    const at = [...free].find((i) => before[i]!.has(sign));
+    if (at !== undefined) free.delete(at);
+    return at;
+  });
+  return signs.map((sign, n) => {
+    const at = same[n] ?? (free.delete(n) ? n : undefined);
+    return new Map([[sign, at === undefined ? next() : [...before[at]!.values()][0]!]]);
   });
 }
 
-export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string, made?: (mix: string) => void) => void): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
+/** A need or a store may go while a new rule waits on it: the rule takes the first that is left, or goes too. */
+function offeredStill(ctx: ScreenContext, list: List, view: View, day: Wire["Day"], rule: Rule): void {
+  const offered = waitGroups(ctx, view).flatMap((g) => g.choices);
+  if (offered.some((c) => c.id === waitId(rule.when))) return;
+  list.draft = offered[0] ? waitsOn(view, day, rule, offered[0].id, true) : null;
+  if (!list.draft) list.open = null;
+}
+
+export function ruleList(ctx: ScreenContext, toDay: ToDay): { node: HTMLElement; draw(view: View, day: Wire["Day"]): void } {
   const node = el("section", "mix-rules");
-  const list = el("ol", "rule-list");
-  const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
-  let rows = new Map<string, RuleRow>();
-  let owner = "";
-  /** `focus` is the place in the new list the keyboard goes to, to that rule's handle if `onHandle`; past its end, to "New rule". */
-  const send = (rules: Rule[], focus?: number, onHandle?: boolean): Promise<void> => {
-    const asked = owner;
-    return doing.ask(setRules(asked, rules)).then((got) => {
-      if (got !== "done" || focus === undefined || owner !== asked) return;
-      const row = list.children[focus] as HTMLElement | undefined;
-      if (row) (onHandle ? row.querySelector<HTMLElement>(".rule-handle")! : row).focus();
-      else make.focus();
-    });
+  const ol = el("ol", "rule-list");
+  const make = el("div", "rule-new");
+  const start = el("button", "quiet-button rule-make");
+  const full = el("p", "rule-full");
+  const doing = new Doing(ctx, () => { ol.setAttribute("aria-busy", String(doing.busy)); });
+  let made = 0;
+  const list: List = {
+    doing, toDay, start, now: null, rows: new Map(), known: [], open: null, draft: null,
+    redraw: () => { if (list.now) draw(list.now.view, list.now.day); },
   };
-  const make = newRule(ctx, (rules, focus) => { void send(rules, focus); }, (of, made) => { open(of, "", made); });
-  node.append(list, make.node, doing.said);
-  return {
-    node,
-    draw: (view, day) => {
-      doing.draw(view);
-      if (owner !== day.owner) { doing.forget(); make.close(); }
-      owner = day.owner;
-      make.node.hidden = !canMake(view);
-      if (!make.node.hidden) make.draw(view, day);
-      const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
-      const keys = keysOf(day.rules);
-      const before = rows;
-      rows = keyed(list, day.rules.map((rule, at) => ({ rule, at })), ({ at }) => `${owner} ${keys[at]!}`, rows, ({ rule }) => ruleRow(ctx, { send, busy: () => doing.busy }, rule.kind === "mix" ? (mix) => { open(owner, mix); } : null));
-      for (const [key, row] of before) if (rows.get(key) !== row) row.shut();
-      day.rules.forEach((rule, at) => {
-        const sets = rule.kind === "tap" ? rule.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "";
-        const { when } = rule;
-        const cap = onStore(when) ? capOf(view, when.store) : null;
-        const levels = onStore(when) ? sharesOf(when, cap) : null;
-        const shape = when.kind === "store" && !levels ? inItems(lineOf(ctx, when, SLOTS), when) : lineOf(ctx, when, SLOTS);
-        rows.get(`${owner} ${keys[at]!}`)!.draw({
-          rules: day.rules, at, line: said(shape, levels, sets), shape, mix: sets, cap, passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
-        });
-      });
-      if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
-    },
-  };
+  start.type = "button";
+  make.append(start, full);
+  node.append(ol, make, doing.said);
+
+  start.addEventListener("click", () => {
+    tapFeedback();
+    const { view, day } = list.now!;
+    const first = waitGroups(ctx, view)[0]?.choices[0];
+    if (!first) return;
+    list.draft = waitsOn(view, day, { kind: "mix", when: { kind: "otherwise" }, mix: view.mixes[0]?.mix ?? "" }, first.id, true);
+    list.open = DRAFT;
+    list.redraw();
+    const row = rowOf(list, DRAFT)!;
+    row.when.open(() => { row.use.open(); });
+  });
+
+  function draw(view: View, day: Wire["Day"]): void {
+    doing.draw(view);
+    if (list.now && list.now.day.owner !== day.owner) {
+      doing.forget();
+      list.draft = list.open = null;
+      list.known = [];
+    }
+    const seen = list.now = { view, day };
+    list.known = ids(list.known, day.rules, () => ++made);
+    if (list.open !== null && list.open >= 0 && !found(list, list.open)) list.open = null;
+    if (list.draft) offeredStill(ctx, list, view, day, list.draft);
+    const holds = ol.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+    const before = list.rows;
+    const all = entries(seen, list.draft, (n) => idAt(list, n));
+    list.rows = keyed(ol, all, (e) => `${day.owner} ${e.id}`, list.rows, (e) => ruleRow(ctx, rowHooks(list, e.id)));
+    for (const [key, row] of before) if (list.rows.get(key) !== row) row.shut();
+    for (const e of all) rowOf(list, e.id)!.draw(shownOf(ctx, seen, e, list.open));
+    if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
+    start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !canMake(view);
+    full.hidden = day.rules.length < MOST_RULES;
+    setText(start, ctx.word("new_rule"));
+    setText(full, ctx.word("rules_full"));
+  }
+
+  return { node, draw };
 }
