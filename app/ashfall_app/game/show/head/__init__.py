@@ -118,11 +118,12 @@ def _skill(d: Desk, skill: SkillId, now: SkillNow | None, cards: tuple[CardId, .
     to = stands.next * RATE_SCALE
     rate = math.floor(now.pace * RATE_SCALE) if now else 0
     reached = replace(learned, work=replace(learned.work, start_value=stands.next))
-    faster = d.words.own.get("state:skill_faster") if speed(reached, effects) > speed(learned, effects) else None
+    more = speed(reached, effects) / speed(learned, effects) - 1
+    faster = d.words.own.get("state:skill_faster") if more > 0 else None
     # the level before began at the most work that still gives one level less
     since = _began(learned, effects, stands.level) * RATE_SCALE
     return SkillView(skill, stands.level, stands.top, Segment(at, there, rate, to if rate else None), since, to,
-                     faster and faster.replace("{n}", str(stands.level + 1)), cards)
+                     faster and faster.replace("{n}", str(stands.level + 1)).replace("{p}", str(round(more * 100))), cards)
 
 
 def _began(learned: Learned, effects: Mapping[EffectId, Effect], level: int) -> int:

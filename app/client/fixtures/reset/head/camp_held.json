@@ -536,7 +536,7 @@
     },
     "level_from": 108000000,
     "level_to": 720000000,
-    "brings": "Level 5: its work goes a tenth faster",
+    "brings": "Level 5: work 10% faster",
     "raised_by": []
    }
   ],
@@ -1816,11 +1816,11 @@
    },
    {
     "word": "rule_under",
-    "text": "Under {n} {store}, until {m}: {mix}"
+    "text": "Under {n}% {store}, until {m}%: {mix}"
    },
    {
     "word": "rule_over",
-    "text": "{n} or more {store}, until down to {m}: {mix}"
+    "text": "{n}% {store} or more, until down to {m}%: {mix}"
    },
    {
     "word": "rule_season",
@@ -1984,7 +1984,7 @@
    },
    {
     "word": "queue_plan",
-    "text": "Plan"
+    "text": "Next mix"
    },
    {
     "word": "stint_run",
