@@ -10,6 +10,19 @@ export interface MarkField { node: HTMLElement; draw(shown: MarkShown): void }
 
 const UNITS: readonly Unit[] = ["units", "share"];
 
+/** One of the two ways a mark is read, with the ring that shows it is the one kept. */
+function unitButton(unit: Unit, pressed: () => void): { unit: Unit; b: HTMLButtonElement; says: HTMLElement } {
+  const b = el("button", `rule-unit rule-in-${unit}`), ring = el("i", "rule-ring"), says = el("span");
+  b.type = "button";
+  ring.setAttribute("aria-hidden", "true");
+  b.append(ring, says);
+  b.addEventListener("click", () => {
+    tapFeedback();
+    pressed();
+  });
+  return { unit, b, says };
+}
+
 /** `set` is told whether the mark was stepped to: more steps may come. */
 export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, going: boolean) => void): MarkField {
   const node = el("div", `rule-mark rule-mark-${which}`);
@@ -25,27 +38,20 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, goin
   };
   const less = nudge("\u2212", "level-less", () => step(-1));
   const more = nudge("+", "level-more", () => step(1));
-  const units = UNITS.map((unit) => {
-    const b = el("button", `rule-unit rule-in-${unit}`), ring = el("i", "rule-ring"), says = el("span");
-    b.type = "button";
-    ring.setAttribute("aria-hidden", "true");
-    b.append(ring, says);
-    b.addEventListener("click", () => {
-      tapFeedback();
-      const mark = now.when[which];
-      if (mark.kind !== unit) {
-        const to = turned(mark, unit, now.cap);
-        if (to !== null) set(to, false);
-        return;
-      }
-      typing = true;
-      draw();
-      input.value = markText(unit, valueOf(mark)).replace(/[%,]/g, "");
-      input.focus();
-      input.select();
-    });
-    return { unit, b, says };
-  });
+  const pick = (unit: Unit): void => {
+    const mark = now.when[which];
+    if (mark.kind !== unit) {
+      const to = turned(mark, unit, now.cap);
+      if (to !== null) set(to, false);
+      return;
+    }
+    typing = true;
+    draw();
+    input.value = markText(unit, valueOf(mark)).replace(/[%,]/g, "");
+    input.focus();
+    input.select();
+  };
+  const units = UNITS.map((unit) => unitButton(unit, () => { pick(unit); }));
   const done = (keep: boolean): void => {
     if (!typing) return;
     typing = false;

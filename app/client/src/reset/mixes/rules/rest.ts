@@ -1,0 +1,34 @@
+// A rule's row at rest (SC75): what it waits on and what it runs, with nothing to set.
+import { el, setText } from "../../../ui/dom";
+import { arrow, button, type Hooks, type RuleShown } from "./row";
+
+export interface Rest { node: HTMLElement; tap: HTMLButtonElement; draw(shown: RuleShown, marks: string): void }
+
+export function restLine(hooks: Hooks, now: () => RuleShown): Rest {
+  const node = el("div", "rule-line");
+  const number = el("span", "rule-n"), tap = button("rule-tap", () => { hooks.toggle(true); });
+  const waits = el("span", "rule-waits"), small = el("small");
+  const run = el("span", "rule-run"), mix = button("rule-mix", () => {
+    const { rule } = now();
+    if (rule.kind === "mix") hooks.openMix(rule.mix);
+  });
+  const card = el("span"), why = el("small", "rule-why");
+  tap.setAttribute("aria-expanded", "false");
+  tap.append(waits, small);
+  run.append(mix, card, why);
+  node.append(number, tap, arrow(), run, el("span", "rule-chev"));
+
+  function draw(shown: RuleShown, marks: string): void {
+    setText(number, shown.number);
+    setText(waits, shown.waits);
+    setText(small, marks);
+    small.hidden = marks === "";
+    const isMix = shown.rule.kind === "mix";
+    mix.hidden = !isMix;
+    card.hidden = isMix;
+    setText(isMix ? mix : card, shown.runs);
+    setText(why, shown.why);
+  }
+
+  return { node, tap, draw };
+}
