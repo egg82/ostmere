@@ -314,7 +314,7 @@ export interface components {
         };
         /**
          * Block
-         * @description Why something can't be done now. At least one of the three is given, but on an answer that stands and has nothing to say why.
+         * @description Why something can't be done now. At least one of the three or `unfelt` is given, but on an answer that stands and has nothing to say why.
          */
         Block: {
             /** @description The written reason. */
@@ -340,6 +340,8 @@ export interface components {
              *     be done now.
              */
             waits_for: components["schemas"]["Wait"][];
+            /** @description The name of a need that the card meets and nobody has. `reason` is null then, and the page says this instead. */
+            unfelt: components["schemas"]["Words"] | null;
         };
         /**
          * BookMarks

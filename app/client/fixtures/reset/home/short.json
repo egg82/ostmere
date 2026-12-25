@@ -1970,6 +1970,14 @@
     "text": "rule {n}"
    },
    {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
+   },
+   {
+    "word": "rule_not",
+    "text": "not {what}"
+   },
+   {
     "word": "rule_behind",
     "text": "rule {n} first"
    },

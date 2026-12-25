@@ -30,6 +30,8 @@ def kept_words(d: Desk, refusals: Iterable[Refusal], short_of: int | None = None
     for r in refusals:
         if r.line is None and r.why is not Why.SHORT:
             out[Named.KEEPS, r.why.value] = _word(d, r.why, short_of)
+        if r.unfelt is not None:
+            out[Named.FELT, r.unfelt] = d.words.own.get(f"need:{r.unfelt}", "")
         if r.card is not None:
             out |= {(Named.NEED, f"{r.card}/{i}"): said for i, said in enumerate(w.words for w in waited_on(d, r.card))}
         for person, by in r.people:

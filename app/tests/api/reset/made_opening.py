@@ -9,9 +9,9 @@ from tests.api.reset.made_parts import NOW, Q, STORES, amount, card, price, sour
 
 
 def first_day() -> dict[str, object]:
-    short = k.Block(reason=None, short=[amount(1, 4)], unmet=[], halves=[], waits_for=[])
+    short = k.Block(reason=None, short=[amount(1, 4)], unmet=[], halves=[], waits_for=[], unfelt=None)
     waiting = k.Block(reason=None, unmet=["Ladder level 3 · have 1", "Mend the quay ×2 · have 0"],
-                      halves=[k.Need(asked="Ladder level 3", have=1), k.Need(asked="Mend the quay ×2", have=0)], short=[], waits_for=[Wait.NEEDS])
+                      halves=[k.Need(asked="Ladder level 3", have=1), k.Need(asked="Mend the quay ×2", have=0)], short=[], waits_for=[Wait.NEEDS], unfelt=None)
     felt = [a.Felt(need="n01", name="damp", costs_now="-15% brush speed", tone=Tone.COLD, need_out=None),
             a.Felt(need="n02", name="peckish", costs_now="+40% biscuits eaten", tone=Tone.HUNGRY, need_out=None),
             a.Felt(need="n03", name="yawning", costs_now="-35% brush speed", tone=Tone.TIRED, need_out=None)]
