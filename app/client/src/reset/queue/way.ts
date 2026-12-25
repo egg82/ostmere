@@ -4,7 +4,7 @@ import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
-import { going } from "../work/facts";
+import { worked } from "../work/facts";
 import { entryOf, setQueue, withCard } from "./entries";
 
 /** `button` stands beside the card's head and `said` under it. */
@@ -23,7 +23,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
     const { view, card } = shown;
     const action = button.getAttribute("aria-pressed") === "true"
       ? setQueue(view.queued.filter((_, n) => !mine(view, card, n)).map(entryOf))
-      : withCard(view, card, going(view, card));
+      : withCard(view, card, worked(view, card));
     if (action === null) return;
     tapFeedback();
     void doing.ask(action);
@@ -41,7 +41,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
       const at = first + (view.queued_on !== null && view.queued_on < first ? 0 : 1);
       const words = queued ? `${ctx.word("heading/queue")} ${at}` : ctx.word("when_ready");
       setText(button, words);
-      button.setAttribute("aria-label", queued ? `${words}: ${card.name}. ${ctx.word("queue_remove")}` : `${words}: ${card.name}`);
+      button.setAttribute("aria-label", queued ? `${words}: ${card.name}. ${ctx.word("queue_out")}` : `${words}: ${card.name}`);
       button.setAttribute("aria-pressed", String(queued));
     },
   };

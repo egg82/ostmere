@@ -2984,6 +2984,10 @@
     "text": "on now"
    },
    {
+    "word": "mix_by_rule",
+    "text": "rule {n}"
+   },
+   {
     "word": "rule_behind",
     "text": "rule {n} first"
    },
@@ -3124,8 +3128,8 @@
     "text": "{skill} {n}"
    },
    {
-    "word": "queue_remove",
-    "text": "Remove"
+    "word": "queue_out",
+    "text": "Out"
    },
    {
     "word": "rule_up",
@@ -3140,8 +3144,8 @@
     "text": "When ready"
    },
    {
-    "word": "queued",
-    "text": "in Next"
+    "word": "times_done",
+    "text": "done {n}×"
    },
    {
     "word": "queue_plan",

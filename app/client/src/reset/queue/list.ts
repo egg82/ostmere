@@ -133,8 +133,8 @@ function line(ctx: ScreenContext, press: Press): Line {
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;
-      setText(out, ctx.word("queue_remove"));
-      out.setAttribute("aria-label", `${ctx.word("queue_remove")}: ${said}`);
+      setText(out, ctx.word("queue_out"));
+      out.setAttribute("aria-label", `${ctx.word("queue_out")}: ${said}`);
       places.setAttribute("aria-label", said);
       places.hidden = !open;
       keys = keyed(places, rows.map((_, i) => i), String, keys, (i) => key(i));

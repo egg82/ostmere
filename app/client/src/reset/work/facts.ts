@@ -72,10 +72,13 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
   return null;
 }
 
-/** Whether it is under way, for a card whose group says only that it is news. */
-export const going = (view: View, card: Card): boolean =>
-  card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || runOf(view, card) !== null || workersOf(view, card.card).length > 0;
+/** Work is being done on it now, for a card whose group says only that it is news. A job in the running mix may wait. */
+export const worked = (view: View, card: Card): boolean =>
+  card.group === "under_way" || card.ready_at !== null || card.back_at !== null || card.out.length > 0 || runOf(view, card) !== null;
+
+/** It is worked on, or is in a mix that runs. */
+export const going = (view: View, card: Card): boolean => worked(view, card) || workersOf(view, card.card).length > 0;
 
 /** Something else has the hands, for a card of the opening that is short of nothing: it can't be started yet, though it could be soon. */
 export const held = (view: View, card: Card): boolean =>
-  view.opened !== null && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && !going(view, card);
+  view.opened !== null && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && !worked(view, card);

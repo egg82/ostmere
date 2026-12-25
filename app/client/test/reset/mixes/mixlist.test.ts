@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, wait, type Page } from "../page";
+import { page, payload, pickerAt, wait, type Page } from "../page";
 
 const base = payload<Wire["Shown"]>("first_day").view;
 const job = (card: string, share: number) => ({ kind: "card" as const, card, share, name: card, finished: false });
@@ -14,7 +14,7 @@ const day = { ...base.days[0]!, active: "m", running: "m" };
 const asked: unknown[] = [];
 const up = (running: string | null): Promise<Page> => page(["first_day"], (server) => {
   const got = payload<Wire["Shown"]>("first_day");
-  const sent = { ...got, view: { ...got.view, mixes: [main, night], days: [{ ...day, running }] } };
+  const sent = { ...got, view: { ...got.view, mixes: [main, night], days: [{ ...day, running, rule_on: running === "n" ? 1 : null }] } };
   server.open = () => Promise.resolve(sent);
   server.act = (a) => { asked.push(a); return Promise.resolve(sent as Wire["Shown"]); };
 });
@@ -31,7 +31,10 @@ assert.deepEqual(rows(p)[1]!.querySelector(".tq-jobs")!.children.map((n) => n.te
 
 // a rule runs another: it goes first with the edge, the tick stays on the player's, which says "otherwise"
 p = await up("n");
-assert.deepEqual(said(p), [["Night", true, "false", "on now"], ["Main", false, "true", "Otherwise"]]);
+assert.deepEqual(said(p), [["Night", true, "false", "on now, rule 2"], ["Main", false, "true", "Otherwise"]]);
+await press(rows(p)[1]!.querySelector(".tq-side")!);
+assert.deepEqual(pickerAt(p, ".mix-pick").options.map((o) => o.textContent), ["Main", "Night \u00b7 now \u00b7 rule 2", "New mix"], "the editor's list says so too");
+p = await up("n");
 assert.deepEqual(rows(p).map((r) => r.querySelector(".tq-pick")!.children[0]!.textContent), ["", "\u2713"]);
 
 // a press puts the mix to work and shuts; the one already chosen asks nothing

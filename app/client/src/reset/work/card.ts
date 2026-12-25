@@ -95,7 +95,7 @@ export class CardRow {
       setText(line, card.upside ?? "");
       line.hidden = card.upside === null;
     }
-    const tally = card.count ?? "";
+    const tally = card.times ? ctx.word("times_done", { n: String(card.times) }) : "";
     setText(this.tally, tally);   // a row has no line for it
     this.tally.hidden = tally === "";
     const at = card.at_place && card.at_place.id !== this.here ? card.at_place : null;

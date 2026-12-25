@@ -5,6 +5,7 @@ import { wastedText } from "../work/facts";
 import type { Drafts } from "./drafts";
 import type { Editing, Shown } from "./editing";
 import { nameOf } from "./facts";
+import { byRule } from "./list/list";
 import { offered } from "./offered";
 import type { Row } from "./rows";
 
@@ -30,7 +31,7 @@ export function mixChoices(ctx: ScreenContext, drafts: Drafts, now: Editing): { 
   const { view, day } = now;
   const says = (m: Wire["Mix"]): string[] => [
     m.name, ...(m.retired ? [ctx.word("retired")] : []), ...(drafts.has(m.mix) ? [ctx.word("draft")] : []),
-    ...(m.mix === day.running && day.running !== day.active ? [ctx.word("now")] : [])];
+    ...(m.mix === day.running && day.running !== day.active ? [ctx.word("now"), ...byRule(ctx, day)] : [])];
   const added = now.unsaved && view.mixes.length > 0 && now.given || ctx.word("new_mix");
   return [...view.mixes.map((m) => ({ id: m.mix, text: says(m).join(" \u00b7 ") })), { id: "", text: added }];
 }

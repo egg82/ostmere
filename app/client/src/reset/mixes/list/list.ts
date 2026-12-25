@@ -15,6 +15,10 @@ const JOBS = 3;
 /** A share in whole per cent. One that there is never reads as none. */
 export const whole = (bp: number): number => (bp > 0 ? Math.max(1, Math.round(bp / PERCENT)) : 0);
 
+/** The rule that runs what the day is on, by its number in their list. */
+export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
+  (day.rule_on === null ? [] : [ctx.word("mix_by_rule", { n: String(day.rule_on + 1) })]);
+
 interface Row { node: HTMLElement; draw(mix: Mix, view: View, owner: string): void }
 
 export interface MixList {
@@ -103,8 +107,8 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       setText(side, ctx.word("edit"));
       side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
       const notes = [
-        ...(runs ? [ctx.word("rule_on")] : []),
-        ...(chosen && !runs && day?.running ? [ctx.word("rule_else", { mix: mix.name })] : []),
+        ...(runs ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),
       ].join(", ");

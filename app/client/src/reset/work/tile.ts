@@ -5,7 +5,7 @@ import { lasts } from "../head/rates";
 import { itemsHeld, itemsNeeded } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { type Card, fullOf, going, held, leftText, runOf, shortBy, whenText } from "./facts";
+import { type Card, fullOf, held, leftText, runOf, shortBy, whenText, worked } from "./facts";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -15,7 +15,7 @@ const MOST_ASKED = 4;
 
 /** `can`: a tap starts it, or opens what it asks first. */
 export function stateOf(view: View, card: Card, can: boolean): (typeof STATES)[number] {
-  if (going(view, card)) return "running";
+  if (worked(view, card)) return "running";
   return can ? "ready" : held(view, card) ? "busy" : "unready";
 }
 
