@@ -1,5 +1,5 @@
-"""What an hour of work takes and makes, on the row of a line that has no round (SC23): the player's hour with nothing else to do, so
-the job's share of a mix doesn't move it."""
+"""What an hour of work takes and makes: on the row of a line that has no round (SC23), and under "Add job" for a job whose round
+comes again and again (SC46). It is the player's hour with nothing else to do, so the job's share of a mix doesn't move it."""
 from dataclasses import replace
 
 import pytest
@@ -7,9 +7,11 @@ import pytest
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.api.game.work import Card
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.cards import ByParty
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.hands.line_runs import whole
-from ashfall_app.economy.state import CardShare, Mix
+from ashfall_app.economy.hands.times import WORKED
+from ashfall_app.economy.state import CardShare, CardState, Mix
 from ashfall_app.game.api import view
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -92,3 +94,43 @@ def test_the_hour_is_what_the_stores_move_in_an_hour_of_all_the_players_day(made
             assert rate - before.get(store, 0) == pytest.approx(said[store] * share / 10_000, abs=7_200), (line, store)   # a rate is whole units a second
         checked |= {line} if after != before else set()
     assert checked, "no line moved a store"
+
+
+def test_a_job_that_comes_round_again_and_again_says_an_hour_of_its_round(made: Catalogue, late: Save, kept: tuple[Save, ...]) -> None:
+    """One that ends says nothing, and neither does a party's, which "Add job" never offers."""
+    said, ends = set[str](), set[str]()
+    for save, of in ((late, made), *((save, catalogue()[0]) for save in kept)):
+        facts = facts_of(save, of, Seam())
+        for card in wire_view(view(save, of)).cards:
+            kind = of.cards[CardId(card.card)]
+            again = (kind.standing is not None or kind.stages is None) and not isinstance(kind.doer, ByParty)
+            assert (card.round_hour is not None) is (again and whole(kind, facts) > 0), card.card
+            (said if card.round_hour else ends if kind.stages else set[str]()).add(card.card)
+    assert said and ends
+
+
+def test_the_round_by_the_hour_is_the_round_over_the_time_a_mix_takes_for_it(made: Catalogue, kept: tuple[Save, ...]) -> None:
+    """A mix of the one job, begun from nothing: the row's figures for as long as the round lasts come to what the round takes and makes."""
+    checked, mix, made = dict[str, int](), MixId("one"), catalogue()[0]
+    for save in kept:
+        day = replace(save.economy.days[PLAYER], tap=None, active=mix, rules=(), bars={})
+        orders = replace(save.economy.orders, queue=())
+        for card in [c for c in wire_view(view(save, made)).cards if c.round_hour and (c.price or c.makes)]:
+            ident = CardId(card.card)
+            begun = {} if made.cards[ident].standing else {ident: CardState(work=Segment(save.economy.time, 0, 0))}
+            economy = replace(save.economy, days={**save.economy.days, PLAYER: day}, orders=orders,
+                              mixes=(Mix(mix, "one", (CardShare(ident, 10_000),)),), cards={**save.economy.cards, **begun},
+                              tallies={k: n for k, n in save.economy.tallies.items() if k != WORKED + ident})
+            done = wire_view(view(replace(save, economy=economy), made))
+            [mixed] = [c for c in done.cards if c.card == card.card]
+            if mixed.ready_at is None or not card.round_hour:
+                continue
+            took = mixed.ready_at - done.at
+            figures = [(p.store, p.need_units, "takes") for p in card.price], [(m.store, m.units, "makes") for m in card.makes]
+            by_hour = {p.store: p.need_units for p in card.round_hour.price}, {m.store: m.units for m in card.round_hour.makes}
+            for round_, each in zip(figures, by_hour, strict=True):
+                for store, units, sign in round_:
+                    # the mix's end is in whole seconds, rounded up
+                    assert each[store] * (took - 1) / 3600 < units * 1.001 and each[store] * took / 3600 > units * 0.999, (card.card, sign, store, took)
+                    checked[card.card] = max(took, checked.get(card.card, 0))
+    assert max(checked.values(), default=0) > 60, ("no long round was worked", checked)

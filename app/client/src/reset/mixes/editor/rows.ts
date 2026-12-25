@@ -83,11 +83,20 @@ function plain(line: Line): HTMLElement {
   return li;
 }
 
+/** One thing the open row's job does. */
+function said(line: Line): HTMLElement {
+  const li = el("li"), a = el("span"), b = el("span");
+  a.append(...line.left);
+  b.append(...line.right);
+  li.append(a, " ", b);
+  return li;
+}
+
 function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   const node = el("li", "mt");
   const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
   const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
-  const does = el("ul", "mt-does"), keys = el("div", "mt-keys");
+  const does = el("ul", "mt-does"), keys = el("div", "mt-keys"), over = el("span", "tile-mark");
   let at = 0, open = false;
   const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
   const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
@@ -118,7 +127,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   right.append(share, " ", rate);
   title.append(word, " ", was);
   field.append(number, el("span", "", "%"));
-  top.append(title, less, field, more);
+  top.append(title, less, field, more, over);
   node.append(tap, " ", right, chev, top, does, keys);
   node.dataset["part"] = keyOf(ref);
   return {
@@ -134,14 +143,10 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
       const before = r.was === null || shared(r.was) === shared(at) ? null : shared(r.was);
       if (r.open) {
         setText(word, r.name);
-        was.replaceChildren(...(before === null ? marks : [el("span", "", ctx.word("share_was", { n: before })), ...marks]));
-        does.replaceChildren(...r.lines.map((l) => {
-          const li = el("li"), a = el("span"), b = el("span");
-          a.append(...l.left);
-          b.append(...l.right);
-          li.append(a, " ", b);
-          return li;
-        }));
+        was.replaceChildren(...(before === null ? [] : [el("span", "", ctx.word("share_was", { n: before }))]), ...(r.gone ? marks : []));
+        over.hidden = r.gone || !r.finished;
+        setText(over, over.hidden ? "" : marks[0]!.textContent);
+        does.replaceChildren(...r.lines.map(said));
         less.setAttribute("aria-label", ctx.word("less_share", { card: r.name }));
         more.setAttribute("aria-label", ctx.word("more_share", { card: r.name }));
         number.setAttribute("aria-label", ctx.word("type_share", { card: r.name }));

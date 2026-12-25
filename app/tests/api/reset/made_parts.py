@@ -85,7 +85,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         paragraphs=["Two coats, and a day to dry between them."], upside=None, at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
         ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[], done_work=None, work_a_day=None,
-        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, no_room=False, mixable=True, crews_job=False, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t.id for n, t in enumerate(STORES) if n == i], makes=[], hour=None,
+        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, no_room=False, mixable=True, crews_job=False, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t.id for n, t in enumerate(STORES) if n == i], makes=[], hour=None, round_hour=None,
     )
     return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})
 

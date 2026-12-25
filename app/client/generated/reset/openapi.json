@@ -1833,6 +1833,17 @@
               }
             ],
             "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists\nare empty while the line is closed."
+          },
+          "round_hour": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Hour"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for \"Add job\". Null: the job\nends, has no round (`hour` says it) or is a party's."
           }
         },
         "required": [
@@ -1881,7 +1892,8 @@
           "work_a_day",
           "gives",
           "makes",
-          "hour"
+          "hour",
+          "round_hour"
         ],
         "title": "Card",
         "type": "object"

@@ -112,12 +112,10 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
         gives=tuple(store for store in d.stores if gives(card, store, d.facts.holds)),
         makes=tuple((store, n) for store, n in one_round.makes(town, card).items() if store in d.stores),
-        hour=_hour(d, card, state))
+        hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)))
 
 
-
-def _hour(d: Desk, card: Card, state: CardState) -> Hour | None:
-    said = one_round.an_hour(d.at.town, card)
+def _hour(d: Desk, state: CardState, said: tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None) -> Hour | None:
     if said is None:
         return None
     takes, makes = said

@@ -4,20 +4,19 @@ import { el, keyed, setText } from "../../../ui/dom";
 import { itemsRate, underWritten } from "../../shell/amounts";
 import { shortBy } from "../../work/facts";
 import type { ScreenContext, View } from "../../shell/screen";
-import { makes } from "./does";
 import { heldAt } from "../../shell/amounts";
 import { keyOf, type Ref } from "../shares";
 
-/** `hour`: what an hour of a job with no round takes and makes, under "Add job". */
+/** `hour`: what an hour of a job that never ends takes and makes, under "Add job". */
 export interface Offer { ref: Ref; name: string; hour?: Wire["Card"]["hour"] }
 
 type Store = View["stores"][number];
 
 const fullNow = (ctx: ScreenContext, s: Store | undefined): boolean => !!s?.now && s.cap !== null && heldAt(s.now, ctx.now()) >= s.cap;
 
-function rateOf(ctx: ScreenContext, name: string, n: string): HTMLElement {
+function rateOf(name: string, n: string): HTMLElement {
   const said = el("span");
-  said.append(`${name} `, el("b", "", ctx.word("per_hour", { n })));
+  said.append(`${name} `, el("b", "", n));
   return said;
 }
 
@@ -25,7 +24,7 @@ function rateOf(ctx: ScreenContext, name: string, n: string): HTMLElement {
 function figures(ctx: ScreenContext, view: View, hour: Wire["Card"]["hour"]): HTMLElement[] {
   if (!hour) return [];
   const taken = hour.price.filter((p) => !underWritten(p.need_units)).map((p) => {
-    const said = rateOf(ctx, p.name, `\u2212${itemsRate(p.need_units)}`);
+    const said = rateOf(p.name, `\u2212${itemsRate(p.need_units)}`);
     said.classList.toggle("short", shortBy(p) > 0);
     return said;
   });
@@ -35,7 +34,7 @@ function figures(ctx: ScreenContext, view: View, hour: Wire["Card"]["hour"]): HT
       said.append(`${m.name} `, el("span", "tile-mark full", ctx.word("full")));
       return [said];
     }
-    return underWritten(m.units) ? [] : [rateOf(ctx, m.name, `+${itemsRate(m.units)}`)];
+    return underWritten(m.units) ? [] : [rateOf(m.name, `+${itemsRate(m.units)}`)];
   });
   return [...taken, ...made];
 }
@@ -43,19 +42,19 @@ function figures(ctx: ScreenContext, view: View, hour: Wire["Card"]["hour"]): HT
 export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTMLElement; draw(view: View, offers: readonly Offer[] | null): void } {
   const node = el("section", "mt-offer");
   const groups = (["card", "mix"] as const).map((kind) => {
-    const title = el("h2", "group-title"), tiles = el("div", "mix-tiles");
+    const title = el("h2", "group-title"), heading = el("span"), note = el("small", "group-note"), tiles = el("div", "mix-tiles");
+    title.append(heading, " ", note);
     node.append(title, tiles);
-    return { kind, title, tiles, made: new Map<string, { node: HTMLElement }>() };
+    return { kind, title, heading, note, tiles, made: new Map<string, { node: HTMLElement }>() };
   });
   const tile = (ref: Ref): { node: HTMLElement } => {
     const button = el("button", "mix-tile");
     button.type = "button";
     button.dataset["part"] = keyOf(ref);
-    button.append(el("span", "tile-name"), " ", el("span", "tile-mark full"), el("span", "tile-hour"));
+    button.append(el("span", "tile-name"), " ", el("span", "tile-hour"));
     button.addEventListener("click", () => { add(ref); });
     return { node: button };
   };
-  const isFull = (view: View, ref: Ref): boolean => fullNow(ctx, ref.kind === "card" ? makes(view, ref.id)[0] : undefined);
   return {
     node,
     draw: (view, offers) => {
@@ -64,13 +63,13 @@ export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTM
       for (const g of groups) {
         const mine = (offers ?? []).filter((o) => o.ref.kind === g.kind);
         g.title.hidden = mine.length === 0;
-        setText(g.title, ctx.word(g.kind === "card" ? "heading/rule_jobs" : "heading/rule_mixes"));
+        setText(g.heading, ctx.word(g.kind === "card" ? "heading/rule_jobs" : "heading/rule_mixes"));
+        g.note.hidden = !mine.some((o) => o.hour);
+        setText(g.note, ctx.word("jobs_hour"));
         g.made = keyed(g.tiles, mine, (o) => keyOf(o.ref), g.made, (o) => tile(o.ref));
         for (const o of mine) {
-          const button = g.made.get(keyOf(o.ref))!.node, mark = button.querySelector<HTMLElement>(":scope > .full")!;
+          const button = g.made.get(keyOf(o.ref))!.node;
           setText(button.querySelector(".tile-name")!, o.name);
-          mark.hidden = !!o.hour || !isFull(view, o.ref);
-          setText(mark, ctx.word("full"));
           button.querySelector(".tile-hour")!.replaceChildren(...figures(ctx, view, o.hour ?? null));
         }
       }
