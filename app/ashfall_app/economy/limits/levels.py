@@ -70,8 +70,8 @@ def _holding(town: Town, table: Table, levels: Mapping[StateId, Level]) -> set[S
     return out
 
 
-def held(town: Town, table: Table) -> dict[StateId, bool]:
-    levels = town.plan.catalogue.levels
+def held(town: Town, table: Table, unread: frozenset[StateId] = frozenset()) -> dict[StateId, bool]:
+    levels = _but_for(town.plan.catalogue.levels, unread)
     holding = _holding(town, table, levels)
     return {state: state in holding for state in levels}
 
@@ -102,9 +102,13 @@ def to_come(town: Town, table: Table) -> dict[StateId, tuple[int, bool]]:
     return out
 
 
-def turns(catalogue: Catalogue) -> list[tuple[StoreId, int]]:
+def _but_for(levels: Mapping[StateId, Level], unread: frozenset[StateId]) -> Mapping[StateId, Level]:
+    return {state: level for state, level in levels.items() if state not in unread} if unread else levels
+
+
+def turns(catalogue: Catalogue, unread: frozenset[StateId] = frozenset()) -> list[tuple[StoreId, int]]:
     """Every mark of a store. A skill's level, a card's hands and a crew's rules change only at an event the loop has already."""
-    return [(StoreId(level.of), mark) for level in catalogue.levels.values() if level.measures in (Measures.STORE, Measures.NEED) for mark in _marks(level)]
+    return [(StoreId(level.of), mark) for level in _but_for(catalogue.levels, unread).values() if level.measures in (Measures.STORE, Measures.NEED) for mark in _marks(level)]
 
 
 def practice(catalogue: Catalogue) -> list[tuple[SkillId, int]]:

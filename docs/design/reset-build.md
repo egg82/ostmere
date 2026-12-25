@@ -165,7 +165,8 @@ refused. Raise `CATALOGUE_FORMAT` when a field comes to mean something else and 
 
 `game/going.py` runs time. `economy.steps.run` goes no further than the next dawn, and stops (`Step.stopped`) when a card's
 stage finishes, a setting's value is taken away, a card starts afresh, a party leaves, or a count in
-`Catalogue.settles_by` changes. It is given that set; without it nobody is listening. `game` takes what happened into the
+`Catalogue.settles_by` changes, but for those that only something already over reads (`story/watching.py`: a scene that has
+played, a stretch that has opened). It is given that set; without it nobody is listening. `game` takes what happened into the
 story and calls `run` again. At one instant the order is what finishes, then the dawn, then what begins.
 
 - A finished card goes to `story.steps.card_done` with `economy/went.py`'s facts. It applies the sets and marks and returns

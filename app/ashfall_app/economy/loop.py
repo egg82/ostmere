@@ -64,8 +64,11 @@ NOW = Asks()
 
 
 class Loop:
-    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW, bar: SeenBar | None = None) -> None:
+    def __init__(self, economy: Economy, catalogue: Catalogue, facts: Facts, asks: Asks = NOW, bar: SeenBar | None = None,
+                 watched: frozenset[StateId] | None = None) -> None:
+        """`watched` as in `run`, which must be given the same."""
         self.asks, self.plan = asks, plan_of(catalogue)
+        self.unread = frozenset[StateId]() if watched is None else self.plan.for_the_story - watched
         self.live = LiveFacts(self.plan, facts)
         self.economy = economy
         self.sets: tuple[Sets, ...] = ()
@@ -109,7 +112,7 @@ class Loop:
             return self._last[1]
         at = self._at()
         for _ in range(ROUNDS):
-            told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day)))
+            told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day, at.unread)))
             new = noted(at)
             self.stood += self.live.stood(tuple(c for c, s in new.cards.items() if s.stage and not state_of(self.economy, c).stage))
             if not told and new == self.economy:
@@ -135,7 +138,7 @@ class Loop:
         filled = frozenset(s for u in running for s, _ in u.makes)
         of = running, workers, held, room_now(town, workers)
         day = partial(a_day, town, of, settled_by)
-        at = Instant(town, settled_by(of), caps, wants, full, filled, workers, on_owed(workers), day)
+        at = Instant(town, settled_by(of), caps, wants, full, filled, workers, on_owed(workers), day, self.unread)
         self._passes(at)
         return at
 
@@ -232,7 +235,7 @@ def crossings(at: Instant) -> list[int]:
     """The same, but for the end of the bar of a line."""
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
-    marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(at.town)]
+    marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day, at.unread)), *marks(at.town)]
     out += [*cellar.turns(at.town, at.table), *moving_turns(at.town, at.table)]
     packed = cellar.left(at.town) is not None
     for store, rate in at.table.rates.items():
