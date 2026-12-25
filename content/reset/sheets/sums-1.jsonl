@@ -822,3 +822,36 @@
 {"stretch": "iv-7", "from": "the chance as a percent, the every-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_fifty"}
 {"stretch": "iv-7", "from": "the chance as a percent, the second-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_twenty"}
 {"stretch": "iv-7", "from": "the chance as a percent, the third-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_ten"}
+{"stretch": "v-1", "from": "r_beacon_share for the lamps there are, and r_beacon_second if it holds, as a percent", "source": "game:beacon_share_total"}
+{"stretch": "v-1", "from": "r_beacon_share for twelve lamps, and r_beacon_second, as a percent", "source": "12 * rate:iv-7/r_beacon_share + rate:iv-7/r_beacon_second"}
+{"stretch": "v-1", "from": "r_cart_bed_load is one in this many, in digits", "source": "5 / rate:v-1/r_cart_bed_load"}
+{"stretch": "v-1", "from": "r_dark_crack as a percent, for each dark lamp, each cold night", "source": "rate:v-1/r_dark_crack * 100"}
+{"stretch": "v-1", "from": "r_hand_player, as a percent", "source": "rate:v-1/r_hand_player"}
+{"stretch": "v-1", "from": "r_hand_setter, as a percent", "source": "rate:v-1/r_hand_setter"}
+{"stretch": "v-1", "from": "r_stones_share, as a percent", "source": "rate:v-1/r_stones_share"}
+{"stretch": "v-1", "from": "the odds as a percent that somebody on push_2 is hurt, as risk_is stands with turn_at=last", "source": [{"when": "low_now>=3", "source": "20"}, {"when": "always", "source": "50"}]}
+{"stretch": "v-2", "from": "r_gully_cauk, in digits", "source": "rate:v-2/r_gully_cauk"}
+{"stretch": "v-2", "from": "r_notch_more, as a percent", "source": "rate:v-2/r_notch_more"}
+{"stretch": "v-2", "from": "r_oil_hand, as a percent", "source": "rate:v-2/r_oil_hand"}
+{"stretch": "v-2", "from": "r_site_cauk, as a percent more", "source": "(rate:v-2/r_site_cauk - 1) * 100"}
+{"stretch": "v-2", "from": "the share of oil r_oil_vincent saves, as a fraction in digits", "source": "1 - rate:v-2/r_oil_vincent", "as": "over"}
+{"stretch": "v-3", "from": "ounce_hunt's odds as a percent of a hurt for each, for three", "source": "odds:ounce_hunt.Sybil_comes_home_hurt@3"}
+{"stretch": "v-3", "from": "ounce_hunt's odds as a percent of a hurt for each, for two", "source": "odds:ounce_hunt.Sybil_comes_home_hurt@2"}
+{"stretch": "v-3", "from": "ounce_hunt's odds as a percent of a hurt, for one", "source": "odds:ounce_hunt.Sybil_comes_home_hurt@1"}
+{"stretch": "v-3", "from": "ounce_hunt's odds as a percent that nobody is hurt, for one", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@1"}
+{"stretch": "v-3", "from": "ounce_hunt's odds as a percent that nobody is hurt, for three", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@3"}
+{"stretch": "v-3", "from": "ounce_hunt's odds as a percent that nobody is hurt, for two", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@2"}
+{"stretch": "v-3", "from": "press_walk's odds as a percent that nobody is hurt, for the party that is out", "source": "odds:press_walk.everybody_comes_home_whole"}
+{"stretch": "v-3", "from": "r_new_claim, as a percent", "source": "rate:v-3/r_new_claim"}
+{"stretch": "v-3", "from": "r_piece_claim, as a percent", "source": "rate:v-3/r_piece_claim"}
+{"stretch": "v-3", "from": "r_press_mark as a percent, without its sign", "source": "abs(rate:v-3/r_press_mark)"}
+{"stretch": "v-4", "from": "r_dinner_lamps, as a percent less", "source": "-rate:v-4/r_dinner_lamps"}
+{"stretch": "v-4", "from": "r_house_hurt, as a percent", "source": "rate:v-4/r_house_hurt"}
+{"stretch": "v-4", "from": "r_house_hurt_guard, as a percent", "source": "rate:v-4/r_house_hurt_guard"}
+{"stretch": "v-4", "from": "r_stray_oil_beacon, as a fraction in digits", "source": "rate:v-4/r_stray_oil_beacon", "as": "over"}
+{"stretch": "v-4", "from": "the odds on the card, as a percent", "source": "odds:crack_1.whoever_goes_down_comes_home_hurt"}
+{"stretch": "v-5", "from": "r_hold_piece, as a percent", "source": "rate:v-5/r_hold_piece"}
+{"stretch": "v-5", "from": "r_new_claim, as a percent", "source": "rate:v-3/r_new_claim"}
+{"stretch": "v-5", "from": "r_piece_claim, as a percent", "source": "rate:v-3/r_piece_claim"}
+{"stretch": "v-5", "from": "stage:hearth, as a percent of the five courses, in steps of 20", "source": "down(stage:hearth / 3) * 20"}
+{"stretch": "after-the-ending", "from": "the rate r_bed_oil, as a fraction in digits", "source": "rate:after-the-ending/r_bed_oil", "as": "over"}
