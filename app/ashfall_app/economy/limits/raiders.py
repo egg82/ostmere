@@ -1,7 +1,7 @@
 """Which rates say anything about raids: how often one comes, where it goes, what stops it and what it takes."""
 from fractions import Fraction
 
-from ...design.effects import Do, Effect, Flow, Measured, On, Per, PlaceTarget
+from ...design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, PlaceTarget
 from ...design.ids import PlaceId
 from .kinds import NO_STORE
 from .later import town_stores
@@ -27,6 +27,11 @@ def is_guard(e: Effect) -> bool:
     return e.on is On.RAIDS and e.each == (Measured("game:guarded_places"),)
 
 
+def is_pins(e: Effect) -> bool:
+    """How many the pins turn away in a season, on the one leg that they are on."""
+    return e.on is On.RAIDS and e.op is Do.TAKE and e.per is Per.SEASON and len(e.each) == 1 and isinstance(e.each[0], CardTarget) and isinstance(e.amount, Fraction)
+
+
 def is_line_guard(e: Effect) -> bool:
     """How many the guards of the whole road turn away in a season, wherever they come."""
     return e.on is On.RAIDS and e.op is Do.TAKE and e.per is Per.SEASON and e.reaches == (Flow.RAIDS,) and not e.within and not e.each
@@ -35,6 +40,11 @@ def is_line_guard(e: Effect) -> bool:
 def is_cart_share(e: Effect) -> bool:
     """The part of a cart's load that one raid takes."""
     return e.on is On.CAP and e.reaches == (Flow.RAIDS,) and e.op is Do.SET and e.unit == "fraction_of_load" and not e.within
+
+
+def is_cart_room(e: Effect) -> bool:
+    """The loads that a cart holds. The great one's are its own, and change no raid (EN160)."""
+    return e.on is On.CAP and e.op is Do.SET and e.unit == "loads" and bool(e.reaches) and all(isinstance(t, CardTarget) for t in e.reaches)
 
 
 def is_worth(e: Effect) -> bool:
@@ -53,4 +63,4 @@ def is_most(e: Effect) -> bool:
 
 def of_raids(e: Effect) -> bool:
     """Any of these."""
-    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_worth, is_stop, is_most, is_cart_share))
+    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_worth, is_stop, is_most, is_cart_share, is_cart_room))
