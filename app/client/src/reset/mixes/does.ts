@@ -13,12 +13,11 @@ type Store = View["stores"][number];
 /** How things stood before the edit: today's view, what the server foretold of the mix as saved, or nothing for a mix not saved yet. */
 export type Was = Preview | "view" | null;
 export interface Sides { view: View; owner: string; was: Was; after: Preview | null }
-export interface Line { left: Node[]; right: Node[] }
+export interface Line { left: (Node | string)[]; right: (Node | string)[] }
 
 const HOUR = 3600;
 type Word = Parameters<ScreenContext["word"]>[0];
 const GAP = "\u0001";
-const text = (t: string): Node => document.createTextNode(t);
 
 /** "was → now", read out as the two words. The same both ways is said once. */
 export function change(ctx: ScreenContext, was: string | null, now: string): HTMLElement {
@@ -31,19 +30,26 @@ export function change(ctx: ScreenContext, was: string | null, now: string): HTM
 }
 
 /** A word's template round what stands in its gap. */
-export function around(ctx: ScreenContext, word: Word, gaps: Record<string, string>, inside: Node): Node[] {
+export function around(ctx: ScreenContext, word: Word, gaps: Record<string, string>, inside: Node): (Node | string)[] {
   const [head = "", tail = ""] = ctx.word(word, gaps).split(GAP);
-  return [text(head), inside, text(tail)];
+  return [head, inside, tail];
 }
 
 /** Two times, with the unit said once where they share it. */
-export function times(ctx: ScreenContext, word: Word, was: number | null, now: number): Node[] {
+export function times(ctx: ScreenContext, word: Word, was: number | null, now: number): (Node | string)[] {
   const to = span(now), from = was === null ? null : span(was);
   const unit = to.slice(to.indexOf(" "));
   return around(ctx, word, { d: GAP }, change(ctx, from !== null && from !== to && from.endsWith(unit) ? from.slice(0, -unit.length) : from, to));
 }
 
-function untilNodes(ctx: ScreenContext, was: Until | null, now: Until): Node[] {
+/** When something lands, in seconds from now, as it was and as it will be. `null` is never, and no `was` is nothing to set it against. */
+export function reach(ctx: ScreenContext, was: number | null | undefined, now: number | null): (Node | string)[] {
+  if (now !== null && was !== null) return times(ctx, "goal_in", was ?? null, now);
+  const said = (d: number | null): string => (d === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(d) }));
+  return [change(ctx, was === undefined ? null : said(was), said(now))];
+}
+
+function untilNodes(ctx: ScreenContext, was: Until | null, now: Until): (Node | string)[] {
   if (now.d === undefined) return now.word === "" ? [] : [el("b", "", ctx.word(now.word))];
   return times(ctx, now.word as Word, was && was.word === now.word ? was.d ?? null : null, now.d);
 }
@@ -67,22 +73,22 @@ const fullMark = (ctx: ScreenContext): Node => el("span", "tile-mark full", ctx.
 
 /** One store: its name and when it is full or out, or that it is full with what goes to waste; and its rate. `short`: a closed row says no waste. */
 export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: string | null, short: boolean): Line {
-  if (!store.now) return { left: [text(`${store.name}, ${ctx.word("not_counted")}`)], right: [] };
+  if (!store.now) return { left: [`${store.name}, ${ctx.word("not_counted")}`], right: [] };
   const after = sides.after ?? sides.was;
   const waste = card === null ? null : wasteIn(sides, after, card);
   if (waste && waste.store === store.store) {
     const before = wasteIn(sides, sides.was, card!);
     const per = (w: Wire["Waste"]): string => itemsRate(w.wasted * HOUR);
-    const wasted = short ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (n.nodeType === 3 ? text(n.textContent!.replace("  ", " ")) : n));
-    return { left: [text(`${store.name} `), fullMark(ctx)], right: wasted };
+    const wasted = short ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
+    return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
   }
   const now = side(ctx, store, after), was = sides.was === null ? null : side(ctx, store, sides.was);
   const full = now.until.word === "full";
   const said = full ? [fullMark(ctx)] : untilNodes(ctx, was?.until ?? null, now.until);
   const hourly = rateWriter(store, now.rate);
   return {
-    left: [text(said.length > 0 && !full ? `${store.name}, ` : `${store.name} `), ...said],
-    right: short && full ? [] : [change(ctx, was && hourly(was.rate), hourly(now.rate)), text(` ${ctx.word("heading/an_hour")}`)],
+    left: [said.length > 0 && !full ? `${store.name}, ` : `${store.name} `, ...said],
+    right: short && full ? [] : [change(ctx, was && hourly(was.rate), hourly(now.rate)), ` ${ctx.word("heading/an_hour")}`],
   };
 }
 
@@ -101,7 +107,7 @@ export function takes(ctx: ScreenContext, sides: Sides, card: string): Store[] {
   });
 }
 
-const hence = (ctx: ScreenContext, at: number): number => at - ctx.now();
+const hence = (ctx: ScreenContext, at: number | null): number | null => (at === null ? null : at - ctx.now());
 
 /** Each skill the card raises, at its next level and when that lands. */
 export function skillsOf(ctx: ScreenContext, sides: Sides, card: string): Line[] {
@@ -109,8 +115,8 @@ export function skillsOf(ctx: ScreenContext, sides: Sides, card: string): Line[]
   const to = after ?? (was === "view" ? null : was);
   if (!to) return [];
   return view.skills.filter((k) => k.raised_by.includes(card)).flatMap((k) => to.skill_levels.filter((s) => s.skill === k.skill)).map((s) => {
-    const before = was === "view" ? s.now_at : was?.skill_levels.find((w) => w.skill === s.skill)?.then_at ?? null;
-    const right = s.then_at === null ? [el("b", "", ctx.word("goal_never"))] : times(ctx, "goal_in", before === null ? null : hence(ctx, before), hence(ctx, s.then_at));
-    return { left: [text(`${s.name} ${ctx.word("level", { n: String(s.level) })}`)], right };
+    const before = was === "view" ? s.now_at : was?.skill_levels.find((w) => w.skill === s.skill)?.then_at;
+    const right = reach(ctx, before === undefined ? undefined : hence(ctx, before), hence(ctx, s.then_at));
+    return { left: [`${s.name} ${ctx.word("level", { n: String(s.level) })}`], right };
   });
 }

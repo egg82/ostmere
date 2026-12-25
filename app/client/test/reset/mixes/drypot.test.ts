@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { lasts, pressing } from "../../../src/reset/head/rates";
-import { storeLines } from "../../../src/reset/mixes/facts";
+import { side } from "../../../src/reset/mixes/does";
 import type { ScreenContext } from "../../../src/reset/shell/screen";
 import { payload } from "../page";
 
@@ -16,7 +16,7 @@ const store = (untimed: boolean, rate: number, value: number, times: { fills_at?
   ...view.stores.find((s) => s.now)!, cap, rated: true, untimed, fills_at: null, empties_at: null, ...times,
   now: { since: at, value, rate, limit: rate > 0 ? cap : 0 },
 });
-const until = (s: Wire["Store"], after: Wire["Preview"] | null = null): string => storeLines(ctx, { ...view, stores: [s] }, after)[0]!.until;
+const until = (s: Wire["Store"], after: Wire["Preview"] | "view" = "view"): string => side(ctx, s, after).until.word;
 const falling = (untimed: boolean): Wire["Store"] => store(untimed, -1000, 3_600_000, { empties_at: at + 3600 });
 const rising = (untimed: boolean): Wire["Store"] => store(untimed, 1000, 0, { fills_at: at + 3600 });
 

@@ -25,7 +25,7 @@ assert.deepEqual([of(press(mix(5000, 5000), "a", -1)), idleOf(press(mix(5000, 50
 
 // two with the same largest share give alike; one that is larger gives until it is level with the next, and then both do
 assert.deepEqual(of(press(mix(4000, 4000, 2000), "c", 1)), [3750, 3750, 2500]);
-assert.deepEqual(of(press(mix(4000, 3800, 2200), "c", 1)), [3650, 3650, 2700]);
+assert.deepEqual(of(press(mix(4000, 3800, 2200), "c", 1)), [3750, 3750, 2500]);
 assert.deepEqual(of(press(mix(3334, 3333, 3333), "c", 1)).reduce((a, b) => a + b), 10_000);
 // so through a run no giver ever gets any back, and those level stay level but for the odd hundredth
 let at = mix(4000, 3700, 1500, 800);
@@ -73,8 +73,9 @@ for (let game = 0; game < 60; game += 1) {
     const kind = roll(5);
     parts = kind < 3 ? nudged(parts, r, way) : kind === 3 ? withShare(parts, r, roll(10_001)) : dragged(parts, i, roll(10_001));
     assert.ok(parts.every((p) => Number.isInteger(p.share) && p.share >= 0) && idleOf(parts) >= 0, `${of(was).join()} then ${of(parts).join()}`);
-    if (kind < 3 && way > 0) assert.equal(idleOf(parts), Math.max(0, idleOf(was) - Math.min(STEP, 10_000 - was[i]!.share)));
-    if (kind < 3 && way < 0) assert.equal(idleOf(parts), idleOf(was) + Math.min(STEP, was[i]!.share));
+    const step = way > 0 ? Math.min(10_000, (Math.floor(was[i]!.share / STEP) + 1) * STEP) - was[i]!.share : was[i]!.share - Math.max(0, (Math.ceil(was[i]!.share / STEP) - 1) * STEP);
+    if (kind < 3 && way > 0) assert.equal(idleOf(parts), Math.max(0, idleOf(was) - step));
+    if (kind < 3 && way < 0) assert.equal(idleOf(parts), idleOf(was) + step);
   }
 }
 

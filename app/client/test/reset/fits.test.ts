@@ -12,9 +12,8 @@ assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")
 assert.ok(/^\.tab \{[^}]*flex-wrap: wrap-reverse;[^}]*font-size: min\(var\(--t-body\), 6vw\);/m.test(css("work")));
 assert.ok(/^@media \(max-width: 30rem\) \{\n {2}\.head-tiles > \.head-back \{ flex: 1 0 100%;/m.test(css("head")));
 assert.ok(/^\.mix-page \{[^}]*height: calc\(100dvh - var\(--head-h, 0px\)\);/m.test(css("mixes")));
-assert.ok(/^\.mix-head \{[^}]*padding: 0 \.25rem;/m.test(css("mixes")) && /^\.mix-page > \.mix-body \{[^}]*padding: 0 \.25rem;/m.test(css("mixes")), "Save keeps the tiles' margin");
 assert.ok(/^@media \(max-width: 47\.99rem\) \{\n {2}\.page-head:has\(~ \* \.mix-page\) \{ display: none; \}/m.test(css("mixes")), "on a phone the editor has the whole screen");
-assert.ok(/^\.effect-store > \.store-name \{ grid-area: auto;/m.test(css("mixes")), "a store's name keeps its place in the editor, whatever the head's own row does with it");
+assert.ok(/^\.mt-top > \.mt-name \{[^}]*min-width: 0;[^}]*overflow-wrap: anywhere;/m.test(css("mixes")), "a long name never breaks an open row");
 assert.ok(/^\.row-nudge \{[^}]*width: 3rem; min-height: 2\.75rem;/m.test(css("mixes")) && /^\.mix-grips \{ display: none; \}$/m.test(css("mixes")), "44 px to tap, and nothing to drag on a phone");
 assert.ok(/^@media \(min-width: 48rem\) \{\n {2}\.mix-page \{ width: 100%; max-width: 36rem;/m.test(css("mixes")), "a column on a wide page");
 

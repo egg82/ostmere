@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
 import { page, payload, type Page } from "../page";
+import { add } from "./editor";
 
 const base = payload<Wire["Shown"]>("first_day").view;
 const part = (card: string, share: number) => ({ kind: "card" as const, card, share, name: base.cards.find((c) => c.card === card)!.name, finished: false });
@@ -69,10 +70,7 @@ p = await up({ mixes: [], days: [{ ...day, active: null, running: null }] });
 assert.deepEqual([texts(p, ".th-head .first .offer-both"), shown(), texts(p, ".th-head .th-edit"), texts(p, ".th-head .th-mix")], [["New mix"], [], [], []]);
 press(all(p, ".th-head .first")[0]!);
 const added = [0, 1].map(() => {
-  press(all(p, "button").find((b) => b.textContent === "Add")!);
-  const tile = all(p, ".mix-tile")[0]!;
-  press(tile);
-  return tile.querySelector(".tile-name")!.textContent;
+  return add(p);
 });
 press(all(p, "button").find((b) => b.textContent === "\u2039")!);
 assert.deepEqual(shown(), added, "its parts by name, with no percent");

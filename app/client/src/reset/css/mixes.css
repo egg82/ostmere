@@ -36,8 +36,7 @@
 .day-over { color: var(--ink-hi); }
 .day-over::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em; background: var(--alarm); }
 
-.mix-page > .mix-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 9rem; overflow-y: auto; overscroll-behavior: contain; padding: 0 .25rem; }
-.mix-page > .mix-body { padding: 0; font-variant-numeric: tabular-nums; }
+.mix-page > .mix-body { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 9rem; overflow-y: auto; overscroll-behavior: contain; padding: 0; font-variant-numeric: tabular-nums; }
 .mix-body > * { flex: none; }
 .cannot-run .mt:not(.gone), .cannot-run .mix-seg { filter: grayscale(1); color: var(--ink-dim); }
 .mt-mix { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 5.5rem; max-width: 100%; min-height: 2.75rem; padding: 0 .65rem; font-size: var(--t-body); text-align: left; overflow-wrap: anywhere; }

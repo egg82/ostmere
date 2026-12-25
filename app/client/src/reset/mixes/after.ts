@@ -3,7 +3,7 @@
 import { el, setText } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import { realStores } from "../shell/parts";
-import { makes, side, storeLine, times, takes, type Line, type Sides } from "./does";
+import { makes, side, storeLine, reach, takes, type Line, type Sides } from "./does";
 
 /** `makers` gets the store that limits the goal, whose button is pressed (SC40). */
 export function goalLine(ctx: ScreenContext, makers: (store: string) => void): { node: HTMLElement; draw(sides: Sides, shown: string | null): void } {
@@ -20,7 +20,7 @@ export function goalLine(ctx: ScreenContext, makers: (store: string) => void): {
         const to = after?.landings.find((a) => a.card === l.card)?.lands_at;
         const from = was === "view" ? l.lands_at : was?.landings.find((a) => a.card === l.card)?.lands_at;
         if (to === undefined || from === undefined || from === to) return [];
-        const said = to === null ? [el("b", "", ctx.word("goal_never"))] : times(ctx, "goal_in", from === null ? null : from - ctx.now(), to - ctx.now());
+        const said = reach(ctx, from === null ? null : from - ctx.now(), to === null ? null : to - ctx.now());
         const limit = (after?.landings.find((a) => a.card === l.card) ?? l).short_of;
         return [{ name: l.name, said, limit: view.stores.some((s) => s.store === limit?.id) ? limit : null }];
       })[0];

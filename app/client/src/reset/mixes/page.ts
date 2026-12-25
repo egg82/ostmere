@@ -207,8 +207,8 @@ export class MixPage implements Screen {
 
   private async save(): Promise<void> {
     if (!this.now) return;
-    const from = this.now.mix.mix, doing = this.now.saving();
-    await this.send(doing, from, () => { this.back(doing); }, () => this.save());
+    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving();
+    await this.send(doing, from, () => { if (unsaved) this.back(doing); }, () => this.save());
   }
 
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
