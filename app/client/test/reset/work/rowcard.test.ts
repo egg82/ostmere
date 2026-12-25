@@ -59,7 +59,7 @@ assert.ok(css.includes('@media (max-width: 63.99rem) and (orientation: portrait)
 
 // "When ready" stands on the row at both sizes; a phone's row has no room for a place's name, which its sheet has
 for (const phone of [false, true]) {
-  c = await row({ queue_as: "tap", opens_at: shown.view.at + 60, at_place: shown.view.cards.find((x) => x.at_place)!.at_place }, phone);
+  c = await row({ queue_as: "tap", may_queue: true, opens_at: shown.view.at + 60, at_place: shown.view.cards.find((x) => x.at_place)!.at_place }, phone);
   const button = c.node().querySelector(".card-queue")!;
   assert.deepEqual([button.hidden, button.parent!.classList.contains("work-card")], [false, true]);
 }
