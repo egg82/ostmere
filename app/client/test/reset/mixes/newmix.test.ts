@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
-import { changed, page, payload, wait, type Page } from "../page";
+import { changed, page, payload, until, wait, type Page } from "../page";
 import { add, adding, all, button, edit, fromMore, headName, listed, names, nudge, one, press, save as saveButton } from "./editor/helpers";
 import { offered, pick, picked, reads, rows as ruleRows, type } from "./rules";
 
@@ -35,7 +35,12 @@ async function up(change: (v: Wire["View"]) => Wire["View"] = (v) => v): Promise
     };
   });
 }
-const save = async (p: Page): Promise<void> => { press(saveButton(p)); await wait(20); };
+const save = async (p: Page): Promise<void> => {
+  const b = saveButton(p);
+  press(b);
+  assert.equal(b.getAttribute("aria-busy"), "true", "it is on its way");
+  await until(() => b.getAttribute("aria-busy") === null);
+};
 
 // 1: the last entry of the list in the editor's head and in the wide head, however many mixes there are
 let p = await up();
