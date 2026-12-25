@@ -12,6 +12,7 @@ from ..design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
 from ..design.ids import PLAYER, ConsumerId, EffectId
+from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
@@ -40,6 +41,7 @@ SHARE_A_CELLAR = MEAT, STRIPS = StoreId("meat"), StoreId("smoked_strips")
 """One for one, under the cellar's cap on the first (format.md, "Rates"). No field of the cap's record names the second."""
 POT_STANDS: Condition = Atom(Fact.STAGE, "cook_pot", Op.AT_LEAST, 1)
 """Nobody eats from the pot, and it can't be empty, before its first hand-hour (i-1, `no_meal`)."""
+_AT_HAND = Same[frozenset[CardId]]()
 
 
 @dataclass(frozen=True)
@@ -73,10 +75,16 @@ class Town:
         return _asked(self)
 
     @cached_property
+    def at_hand(self) -> frozenset[CardId]:
+        """The cards whose `when` holds, and those that somebody is out on, which stay open when it stops."""
+        holding = _AT_HAND.of(self.facts.stands, lambda: frozenset(c.id for c in self.facts.holding(self.plan.gated_cards)))
+        return holding.union(card for card, state in self.economy.cards.items() if state.trip is not None)
+
+    @cached_property
     def builds(self) -> tuple[Card, ...]:
         """Builds on screen that are between stages. One that `needs` something else first still fills its pile (EN20)."""
-        return tuple(c for c in self.plan.builds if between(state := self.economy.cards.get(c.id, CardState()), c)
-                     and (state.trip is not None or self.facts.holds(c.when)) and not shut(self, c))
+        return tuple(c for c in self.plan.builds if c.id in self.at_hand
+                     and between(self.economy.cards.get(c.id, CardState()), c) and not shut(self, c))
 
     @cached_property
     def stopped(self) -> frozenset[str]:
@@ -92,13 +100,6 @@ def lesser_heat_now(town: Town) -> bool:
 def shut(town: Town, card: Card) -> bool:
     """Another card has taken it over, or it is for the sick and they have all had it."""
     return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
-
-
-def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
-    """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
-    would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
-    walked meat. As it is for now: item S4 brings the walked strips."""
-    return food
 
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
@@ -158,12 +159,12 @@ def by_night(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]
 
 def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
     """What each thing that burns by night wants of a store for one whole night, below 0 for what it spares."""
-    return {e.id: -n for e in town.plan.nightly if acts(town, e) for s, n in by_night(town, e) if s == store}
+    return {e.id: -n for e in town.facts.holding(town.plan.gated_nightly) if acts(town, e) for s, n in by_night(town, e) if s == store}
 
 
 def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
-    for effect in (*town.plan.even, *(town.plan.nightly if town.economy.time >= town.economy.dusk else ())):
+    for effect in (*town.facts.holding(town.plan.gated_even), *(town.facts.holding(town.plan.gated_nightly) if town.economy.time >= town.economy.dusk else ())):
         if acts(town, effect) and pool_left(town.plan, town.economy.tallies, effect.id) != 0:
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
@@ -171,7 +172,7 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
                            spares=effect.on is On.NEED))
     out += filling(town.plan.catalogue.needs, town.facts, {u.source for u in out}, town.economy.pauses)
     has_a_share = {card for worker in workers for plan in worker.plans for card in plan}
-    out += [use for card in town.plan.standing if (use := line_use(town, card, card.id in has_a_share))]
+    out += [use for card in town.facts.holding(town.plan.gated_standing) if (use := line_use(town, card, card.id in has_a_share))]
     out = with_work(out, {card: made for card, rates in town.plan.catalogue.by_hand.items()
                           if (made := by_hand(e for e in rates if acts(town, e)))}, {card.id for card in town.plan.standing})
     eaten = mouths(town) * EATS

@@ -1,0 +1,81 @@
+"""What holds between two events, and what is written down of it: who has run short, which stores are full or shared out in parts, and which rules
+a store has set off."""
+import math
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+from ...engine.core.ids import CardId, StoreId
+from ...engine.core.state import Pause
+from ...engine.core.units import QUANTITY_SCALE
+from ..cards import state_of
+from ..hands.mixes import latched
+from ..limits import cellar
+from ..limits.levels import kept
+from ..limits.pot import NO_MEAL
+from ..measures import FULL
+from ..shares import NONE, Table, Worker
+from ..state import Economy
+from ..stores import Town, amount_in, is_out
+from .day import Day
+
+
+@dataclass(frozen=True)
+class Instant:
+    """All that holds from here to the next event."""
+
+    town: Town
+    table: Table
+    caps: Mapping[StoreId, int]
+    wants: Mapping[tuple[CardId, StoreId], int]
+    full: frozenset[StoreId]
+    filled: frozenset[StoreId]
+    """Those that something in town fills, at whatever pace."""
+    workers: tuple[Worker, ...]
+    owed: Mapping[int, Fraction]
+    """Hands on each of Economy.claims that is being worked off."""
+    day: Callable[[StoreId], Day]
+    """What a store does over a whole day at this instant."""
+
+
+def noted(at: Instant) -> Economy:
+    """Who lives off what comes in, since when each store has been full, which states a level has set, and which rules a store has
+    set off. A standing card that hands are on stands from now on: its stage is 1 and stays so (format.md, "Standing cards")."""
+    economy = at.town.economy
+    cards = {card: replace(state_of(economy, card), stage=1) for card, hands in at.table.hands.items()
+             if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
+    short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
+    parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
+    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n != NO_MEAL and n not in at.town.plan.catalogue.levels}
+    tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
+    tallies |= kept(at.town, at.table)
+    return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
+
+
+def an_hour(at: Instant, store: StoreId) -> int:
+    """What everything that draws on a store takes in an hour at the pace it asks, or the whole store if that is less."""
+    return min(at.caps[store], math.ceil(-sum((x.want for x in at.table.lines if x.store == store and x.want < 0), NONE) * QUANTITY_SCALE))
+
+
+def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
+    """Whether the cards at a store keep to their parts as it moves off empty or off full. They would else start with its first drop
+    and be stopped by the next. What is left in one that nothing here fills any more is used.
+    Whether what fills it happens to stand still is no reason: two stores could then stop and start each other each second."""
+    rate, there, top = at.table.rates.get(store, NONE), amount_in(at.town.economy, store), at.caps[store]
+    if (packed := cellar.stays_packed(at.town, at.table, store)) is not None:
+        return packed
+    if store in at.town.economy.parted and 0 < there < top:
+        return store in at.filled and (dry or there >= top - an_hour(at, store))
+    held = any(abs(x.gets) < abs(x.want) for x in at.table.lines if x.store == store)
+    return held and (there == 0 and dry and rate > 0 or there >= top and rate < 0)
+
+
+def _paused(at: Instant, store: StoreId) -> list[Pause]:
+    """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less."""
+    lines = [line for line in at.table.lines if line.store == store and line.want < 0]
+    before = any(p.store == store for p in at.town.economy.pauses)
+    again = an_hour(at, store)
+    there = amount_in(at.town.economy, store)
+    if there >= again or there and not before:
+        return []
+    return [Pause(CardId(line.source), store, again) for line in sorted(lines, key=lambda line: line.source)]

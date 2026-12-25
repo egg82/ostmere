@@ -13,7 +13,7 @@ from ...economy.hands.mixes import shares_of
 from ...economy.hands.until import units
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.levels import to_come
-from ...economy.loop import Instant, Loop
+from ...economy.loop import Instant, Loop, SeenBar
 from ...economy.settling.spans import reaches
 from ...economy.skills.learning import rising
 from ...economy.skills.tops import reach
@@ -49,8 +49,8 @@ def ahead(save: Save, catalogue: Catalogue, until: int, stop: Stop | None) -> Fo
     goals = tuple(card.id for card in desk(save, catalogue, Seam()).cards if goes(card))
     watch = _Watch(save.economy, goals)
 
-    def run(economy: Economy, made: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None) -> Step:
-        return steps.run(economy, made, facts, to, seed, watched, watch.see)
+    def run(economy: Economy, made: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None, bar: SeenBar | None) -> Step:
+        return steps.run(economy, made, facts, to, seed, watched, watch.see, bar)
 
     gone = go(save, catalogue, until, replace(Seam(), run=run), stop)
     lands = dict[CardId, int]()

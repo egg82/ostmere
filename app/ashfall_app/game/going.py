@@ -7,6 +7,7 @@ from ..design.cards import Sets
 from ..design.records import Beat
 from ..economy.bill.first_day import began
 from ..economy.fires import Firing
+from ..economy.loop import SeenBar
 from ..economy.state import Finished
 from ..economy.steps import Dawn, Step, Stop, Watched
 from ..economy.went import went
@@ -31,20 +32,31 @@ def go(save: Save, catalogue: Catalogue, to: int, seam: Seam, stop: Stop | None 
     """Up to `to` and through all that happens at it, a dawn included. At one instant it is what finishes, then the dawn, then what
     begins. A `to` before the save's own time is read as that. `stop` is asked after each step once time has moved, so some
     of the way is always made."""
-    start, finished = save.economy.time, list[Finished]()
+    start, finished, bar = save.economy.time, list[Finished](), None
     to = max(to, start)
     save = landed(settled(save, catalogue, seam), catalogue, seam)
     while True:
         due = next_dawn(save.calendar)
-        step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, catalogue.settles_by)
-        save = kept(replace(save, economy=step.economy), catalogue, step, seam)
-        finished += [step.finished] if step.finished else []
+        step = seam.run(save.economy, catalogue, facts_of(save, catalogue, seam), min(to, due), save.seed, catalogue.settles_by, bar)
+        was, save = save, kept(replace(save, economy=step.economy), catalogue, step, seam)
+        bar = _unnoticed(was, step, save)
+        finished += [*step.earlier, step.finished] if step.finished else []
         if not step.stopped:
             if due > to:
                 return Gone(save, tuple(finished), True)
             save = _dawned(save, catalogue, seam)
         if stop is not None and save.economy.time > start and stop():
             return Gone(save, tuple(finished), False)
+
+
+def _unnoticed(was: Save, step: Step, now: Save) -> SeenBar | None:
+    """The bar that has just finished, if nothing came of it but the count and the time of the last finish that waits to be told. Then the
+    same bar again would bring nothing more, and the economy may take many in one step."""
+    done, owed = step.finished, was.story.owed
+    if step.bar is None or done is None or not owed:
+        return None
+    told = replace(was.story, owed=(*owed[:-1], replace(owed[-1], stage=done.stage, at=done.at)))
+    return step.bar if now == replace(was, economy=step.economy, story=told) else None
 
 
 def here(save: Save, catalogue: Catalogue, seam: Seam) -> Save:

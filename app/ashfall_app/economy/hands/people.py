@@ -11,6 +11,7 @@ from ...design.conditions import Fact
 from ...design.effects import CrewTarget, Do, Effect, PersonTarget, PlaceTarget, StateTarget, Who
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
+from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cardlife.hurts import in_bed, off_work
 from ..cardlife.parties import on_it
@@ -27,6 +28,7 @@ from ..stores import Town, acts
 
 FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
 """The cards that each open one of what a crew's `per` counts. No field in the sheets says so."""
+_HERE = Same[tuple[PersonId, ...]]()
 
 
 def in_town(town: Town) -> tuple[PersonId, ...]:
@@ -35,7 +37,7 @@ def in_town(town: Town) -> tuple[PersonId, ...]:
     cards = town.plan.catalogue.cards
     out = {who for card, state in town.economy.cards.items() if state.trip and (state.ends is not None or cards[card].hours_out is not None)
            for who in on_it(town.plan.catalogue, state)}
-    here = (who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds))
+    here = _HERE.of(town.facts.stands, lambda: tuple(who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds)))
     return tuple(who for who in (PLAYER, *here) if who not in out)
 
 
