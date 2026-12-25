@@ -19,7 +19,7 @@ const HOURS = Array.from({ length: 24 }, (_, h) => h);
 
 type Held = { sub: PushSubscription; keys: Subscribed };
 
-const clock = new Intl.DateTimeFormat(undefined, { hour: "numeric" });
+const clock = new Intl.DateTimeFormat("en", { hour: "numeric" });
 const hourName = (h: number): string => clock.format(new Date(2000, 0, 1, h));
 
 export class NotifyPart {
