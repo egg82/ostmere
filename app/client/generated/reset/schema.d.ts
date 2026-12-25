@@ -1968,6 +1968,11 @@ export interface components {
             done_work: components["schemas"]["HandSeconds"];
             /** @description The whole of the run. */
             work: components["schemas"]["HandSeconds"];
+            /**
+             * Lacks
+             * @description As on a tap's row.
+             */
+            lacks: components["schemas"]["Price"][];
         };
         /**
          * Said
@@ -2497,6 +2502,11 @@ export interface components {
              * @description Stages of the card done in all.
              */
             until_stages: number;
+            /**
+             * Lacks
+             * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
+             */
+            lacks: components["schemas"]["Price"][];
         };
         /**
          * TapRule

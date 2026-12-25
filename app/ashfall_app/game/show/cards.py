@@ -18,11 +18,10 @@ from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
-from ...economy.hands.line_runs import bar_now, full_at, price_of
+from ...economy.hands.line_runs import bar_now, full_at
 from ...economy.hands.mixes import runs, shares_of
 from ...economy.hands.people import could_work
 from ...economy.hands.times import round_now, times_done
-from ...economy.limits.floors import spare
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
 from ...economy.needs.cures import gives
@@ -38,7 +37,7 @@ from ..views.choices import CardView
 from .party import if_empty
 from .picked import lacks, not_built
 from .seen import could_start
-from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
+from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, queues_as
 from .desk import Desk
 from .kept import found_at, waited_on
 from .next.opens import may_queue, opens_at
@@ -98,7 +97,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
     return CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
-        inputs=tuple((store, _towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
+        inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, in_sight=card.on_tasks, group=_group(card, running, why, changes), changes=changes,
         matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else None, unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
@@ -157,11 +156,6 @@ def _done_times(d: Desk, card: CardId) -> tuple[Fraction, ...]:
     rates = [e.amount for e in d.catalogue.effects.values()
              if e.op is Do.TIMES and isinstance(e.amount, Fraction) and (e.when == done or isinstance(e.when, Join) and e.when.every and done in e.when.parts)]
     return (*rates, *(case.value for need in d.catalogue.needs if need.fill for case in need.fill.times if case.when == done))
-
-
-def _towards(town: Town, state: CardState, store: StoreId) -> int | None:
-    pile = state.pile.get(store, 0)
-    return pile + spare(town, store) if pile or store in town.economy.stores else None
 
 
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:

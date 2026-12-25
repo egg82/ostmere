@@ -56,12 +56,12 @@ def answers(n: Names, q: QuestionView) -> list[work.Answer]:
 def _answer(n: Names, a: AnswerView) -> work.Answer:
     return work.Answer(
         answer=a.answer, button=a.lines[0], sections=[work.Section(heading=h, text=t) for h, t in a.sections],
-        cost=_price(n, a.cost), cost_work=a.hours,
+        cost=priced(n, a.cost), cost_work=a.hours,
         work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands,
     )
 
 
-def _price(n: Names, rows: Iterable[tuple[str, int, int | None]], laid: Mapping[StoreId, int] = MappingProxyType({})) -> list[work.Price]:
+def priced(n: Names, rows: Iterable[tuple[str, int, int | None]], laid: Mapping[StoreId, int] = MappingProxyType({})) -> list[work.Price]:
     """Rows of a store, what is needed and what there is, and what is laid by of it."""
     return [work.Price(store=s, name=n(Named.STORE, s), need_units=need, have_units=have, laid_units=laid.get(StoreId(s), 0), one=n.maybe(Named.ONE_OF, s)) for s, need, have in rows]
 
@@ -101,7 +101,7 @@ def card(n: Names, c: CardView) -> work.Card:
         changes=list(c.changes), matters=c.matters, stage=c.stage,
         stages=[work.Stage(stage=s.stage, done=s.done, takes=n.amounts(s.takes), waits=list(s.waits) if s.stage == c.stage else [])
                 for s in c.stage_rows],
-        price=_price(n, ((s, need, have) for s, have, need in c.inputs), c.laid),
+        price=priced(n, ((s, need, have) for s, have, need in c.inputs), c.laid),
         price_if_tapped=None if c.if_tapped is None else n.amounts(c.if_tapped), ready_at=c.ready_at, back_at=c.back_at,
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),

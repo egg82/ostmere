@@ -5,7 +5,7 @@ from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
-from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, words as w, work as k
+from ashfall_app.api.game import answers as r, around as a, days as d, picture as p, queued as q, words as w, work as k
 from ashfall_app.api.game.base import Motion, Thing, Wire
 from ashfall_app.api.game.view import View, Word
 from ashfall_app.economy.state import Me, Pick
@@ -214,8 +214,8 @@ def largest_mix() -> r.Shown:
     rules = [d.MixRule(kind="mix", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.AmountMark(kind="units", units=2000), lets_go=d.AmountMark(kind="units", units=4000), name=STORES[1].name), mix="m2"),
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
              d.TapRule(kind="tap", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.ShareMark(kind="share", share=2500), lets_go=d.ShareMark(kind="share", share=7500), name=STORES[1].name), card="c01", name=card(1).name)]
-    queued = [d.TapRow(kind="tap", card="c01", name=card(1).name, until_stages=2), d.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, work=7200),
-              d.MixRow(kind="mix", mix="m2", name="Sundays", until=d.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
+    queued = [q.TapRow(kind="tap", card="c01", name=card(1).name, until_stages=2, lacks=[price(1, 6, 24)]), q.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, work=7200, lacks=[]),
+              q.MixRow(kind="mix", mix="m2", name="Sundays", until=q.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
     waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
@@ -250,12 +250,12 @@ def skill_lines() -> list[r.SkillAhead]:
             r.SkillAhead(skill="k3", name="Mending", level=2, now_at=NOW + 6 * DAY, then_at=None)]
 
 
-def mix_goals() -> list[d.MixGoal]:
+def mix_goals() -> list[q.MixGoal]:
     paint, tins = STORES[1], STORES[3]
-    return [d.MixGoal(until=d.StoreReached(kind="store", store=paint.id, name=paint.name, level_units=60 * 3_600_000), lands_at=NOW + 5 * 3600 + 600),
-            *(d.MixGoal(until=d.ShareReached(kind="share", store=s.id, name=s.name, share=bp), lands_at=NOW + bp * n)
+    return [q.MixGoal(until=q.StoreReached(kind="store", store=paint.id, name=paint.name, level_units=60 * 3_600_000), lands_at=NOW + 5 * 3600 + 600),
+            *(q.MixGoal(until=q.ShareReached(kind="share", store=s.id, name=s.name, share=bp), lands_at=NOW + bp * n)
               for s, n in ((paint, 6), (tins, 9)) for bp in (2500, 5000, 7500, 10_000)),
-            d.MixGoal(until=d.SkillReached(kind="skill", skill="k1", name="Painting", level=5), lands_at=NOW + 2 * DAY)]
+            q.MixGoal(until=q.SkillReached(kind="skill", skill="k1", name="Painting", level=5), lands_at=NOW + 2 * DAY)]
 
 
 def home_after_60_days() -> r.Shown:

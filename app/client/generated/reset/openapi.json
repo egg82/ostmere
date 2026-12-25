@@ -5489,6 +5489,14 @@
           "work": {
             "$ref": "#/components/schemas/HandSeconds",
             "description": "The whole of the run."
+          },
+          "lacks": {
+            "description": "As on a tap's row.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Lacks",
+            "type": "array"
           }
         },
         "required": [
@@ -5496,7 +5504,8 @@
           "card",
           "name",
           "done_work",
-          "work"
+          "work",
+          "lacks"
         ],
         "title": "RunRow",
         "type": "object"
@@ -6891,13 +6900,22 @@
             "description": "Stages of the card done in all.",
             "title": "Until Stages",
             "type": "integer"
+          },
+          "lacks": {
+            "description": "The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Lacks",
+            "type": "array"
           }
         },
         "required": [
           "kind",
           "card",
           "name",
-          "until_stages"
+          "until_stages",
+          "lacks"
         ],
         "title": "TapRow",
         "type": "object"

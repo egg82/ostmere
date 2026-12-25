@@ -5,10 +5,11 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
+from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
-from ...economy.hands.line_runs import running
+from ...economy.hands.line_runs import has_hands, running
 from ...economy.hands.mixes import controlling, retired, retired_in, rule_holds, runs, share_to
 from ...economy.hands.people import getting_food, in_town
 from ...economy.needs.cures import cures, opened
@@ -96,8 +97,21 @@ def queue(d: Desk) -> QueueView:
     entries = d.save.economy.orders.queue
     kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
     on = _on(d)
-    return QueueView(tuple(QueueRow(e, _work(d, e.card) if isinstance(e, QueuedRun) else 0) for e in (entries[n] for n in kept)),
-                     kept.index(on) if on in kept else None)
+    return QueueView(tuple(_row(d, entries[n]) for n in kept), kept.index(on) if on in kept else None)
+
+
+def _row(d: Desk, entry: Queued) -> QueueRow:
+    """What it lacks is what its card prints, and nothing for one that has the hands (672)."""
+    if isinstance(entry, QueuedMix):
+        return QueueRow(entry)
+    town, card = d.at.town, d.catalogue.cards[entry.card]
+    whole = _work(d, card.id) if isinstance(entry, QueuedRun) else 0
+    if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id):
+        return QueueRow(entry, whole)
+    state = state_of(town.economy, card.id)
+    lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
+                  if (have := one_round.towards(town, state, store)) is None or have < need)
+    return QueueRow(entry, whole, lacks, one_round.laid(town, card))
 
 
 def _has(d: Desk, entry: Queued) -> bool:

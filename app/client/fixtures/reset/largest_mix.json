@@ -2492,14 +2492,25 @@
     "kind": "tap",
     "card": "c01",
     "name": "Repaint the north shed (2)",
-    "until_stages": 2
+    "until_stages": 2,
+    "lacks": [
+     {
+      "store": "s01",
+      "name": "red paint",
+      "one": null,
+      "need_units": 21600000,
+      "have_units": 86400000,
+      "laid_units": 0
+     }
+    ]
    },
    {
     "kind": "run",
     "card": "c02",
     "name": "Repaint the long fence behind the bakery (3)",
     "done_work": 3600,
-    "work": 7200
+    "work": 7200,
+    "lacks": []
    },
    {
     "kind": "mix",
