@@ -1,7 +1,7 @@
 // A new rule (SC75): a store, a side, its two marks and what it runs, put in before the "otherwise" rule. The stores hold 200.
 import assert from "node:assert/strict";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
-import type { Page } from "../page";
+import { wait, type Page } from "../page";
 import { all, mark, nudge, offered, onScreen, onStore, open, pick, picked, press, reads, rows, rulesPage, sent, share, units, withCaps, withRules, type Rule } from "./rules";
 
 const WET: Rule = { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
@@ -67,6 +67,29 @@ const full = await rulesPage(withRules(Array.from({ length: 200 }, () => OTHER))
 assert.equal(full.root.querySelector(".rule-make")!.hidden, true);
 assert.equal(full.root.querySelector(".rule-full")!.hidden, false);
 assert.equal(full.root.querySelector(".rule-full")!.textContent, "There's no room for another rule.");
+
+// one the server doesn't take: the list has not grown, and there is no row to go to
+const deaf = await rulesPage(withRules([]));
+deaf.server.act = (body) => { deaf.server.asked.push(body); return deaf.server.open(); };
+assert.equal((await add(deaf, make(deaf))).length, 1);
+
+/** Opens the first store's row that offers "New rule", and takes it. */
+const fromStore = async (p: Page): Promise<void> => {
+  const top = p.root.querySelector(".store-top")!;
+  press(top);
+  press(top.parent!.querySelector(".rate-new button")!);
+  await wait();
+};
+const stocked = await rulesPage(withRules([WET, OTHER]));
+await fromStore(stocked);
+const filled = rows(stocked).find((r) => r.classList.contains("open"))!;
+assert.equal(picked(filled, "when"), `store ${stocked.root.querySelector(".store-top")!.parent!.dataset["store"]}`, "with the store filled in");
+assert.equal(fakeDocument.activeElement?.closest(".rule-row"), filled);
+
+// with no room for another, "New rule" leads to the list and makes none
+const crammed = await rulesPage(withRules(Array.from({ length: 200 }, () => OTHER)));
+await fromStore(crammed);
+assert.ok(rows(crammed).every((r) => !r.classList.contains("open")));
 
 // a tap on a rule that is there shuts the new one, which is gone
 const two = await rulesPage(withRules([WET, OTHER]));

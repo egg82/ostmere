@@ -72,7 +72,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
 
   function show({ rule, store }: { rule?: number; store?: string }): void {
     if (!list.now) return;
-    if (store !== undefined) { begin(`store ${store}`)?.focus(); return; }
+    if (store !== undefined) { if (list.now.day.rules.length < MOST_RULES) begin(`store ${store}`)?.focus(); return; }
     if (rule === undefined || !list.now.day.rules[rule]) return;
     list.draft = null;
     list.open = idAt(list, rule);
