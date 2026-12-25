@@ -27,6 +27,11 @@ def is_guard(e: Effect) -> bool:
     return e.on is On.RAIDS and e.each == (Measured("game:guarded_places"),)
 
 
+def is_pins(e: Effect) -> bool:
+    """How many the pins turn away in a season, on the one leg that they are on."""
+    return e.on is On.RAIDS and e.op is Do.TAKE and e.per is Per.SEASON and len(e.each) == 1 and isinstance(e.each[0], CardTarget) and isinstance(e.amount, Fraction)
+
+
 def is_line_guard(e: Effect) -> bool:
     """How many the guards of the whole road turn away in a season, wherever they come."""
     return e.on is On.RAIDS and e.op is Do.TAKE and e.per is Per.SEASON and e.reaches == (Flow.RAIDS,) and not e.within and not e.each
@@ -58,4 +63,4 @@ def is_most(e: Effect) -> bool:
 
 def of_raids(e: Effect) -> bool:
     """Any of these."""
-    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_worth, is_stop, is_most, is_cart_share, is_cart_room))
+    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_worth, is_stop, is_most, is_cart_share, is_cart_room))

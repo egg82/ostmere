@@ -7,7 +7,7 @@ from ...design.effects import Effect, PlaceTarget, StoreTarget
 from ...design.ids import PlaceId, StateId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.raiders import LARDER, LINE, is_cart_room, is_cart_share, is_most
+from ..limits.raiders import LARDER, LINE, is_cart_room, is_cart_share, is_most, is_worth
 from ..shares import NONE
 from ..stores import Town, acts
 from .raids import in_reach
@@ -33,6 +33,11 @@ def set_to(town: Town, of: Callable[[Effect], bool], leg: Leg | None) -> Fractio
     return max([r.amount for r in town.plan.raiding if of(r) and isinstance(r.amount, Fraction)
                 and (r.within == () if leg is None else r.within == (leg.within,) and (r.unit == "fraction" or StoreTarget(leg.store) in r.reaches))
                 and acts(town, r)], default=NONE)
+
+
+def worth(town: Town, leg: Leg) -> Fraction:
+    """To raiders: the place's own, times the loads of a full raid that are there (EN140)."""
+    return set_to(town, is_worth, leg) * min(set_to(town, is_most, None), there(town, leg))
 
 
 def there(town: Town, leg: Leg) -> int:

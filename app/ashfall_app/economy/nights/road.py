@@ -9,13 +9,13 @@ from ...design.effects import Do, Flow
 from ...design.ids import PlaceId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.raiders import FLATS, LARDER, LINE, counts_raids, is_most, is_worth
+from ..limits.raiders import FLATS, LARDER, LINE, counts_raids, is_most
 from ..shares import NONE
 from ..state import Economy
 from ..stores import Town, acts
 from .counted import CARTS_ROBBED
-from .guards import GUARD, TURNED, guarded, patrolled, posted
-from .places import LEGS, Leg, set_to, there
+from .guards import GUARD, PINS, TURNED, guarded, passed_by, patrolled, pinned, posted
+from .places import LEGS, Leg, set_to, there, worth
 from .raids import A_RAID, ROAD, without
 
 TENTH_DAY = 9
@@ -64,6 +64,8 @@ class Ahead:
     """In engine units. None of it where the raid would be turned away, or can't get in."""
     guards: Mapping[PlaceId, str | None]
     """What guards each place on the list, by its answer. None for nothing, or for a guard that was moved after its turn was used."""
+    pins: PlaceId | None = None
+    """The leg that the iron pins are on, whether or not they have turned one away since they were put there."""
 
 
 def ahead(town: Town) -> Ahead | None:
@@ -73,12 +75,14 @@ def ahead(town: Town) -> Ahead | None:
     town = posted(town)
     leg = _where(town)
     guards = {at.place: str(town.facts.value((Fact.STATE, at.guard))) if at.guard and guarded(town, at) else None for at in LEGS}
-    return Ahead(leg and leg.place, leg and leg.store, _takes(town, leg) if leg else 0, guards)
+    return Ahead(leg and leg.place, leg and leg.store, _takes(town, leg) if leg else 0, guards,
+                 next((at.place for at in LEGS if PINS + at.place in town.economy.tallies), None))
 
 
 def rested(economy: Economy) -> Economy:
-    """A paid period has ended (EN140), so every guard that stands on into the next has its turn again."""
-    tallies = {name: OVER if name == LINE_LEFT else n for name, n in economy.tallies.items() if not name.startswith((GUARD, TURNED))}
+    """A paid period has ended (EN140), so every guard that stands on into the next has its turn again, and the pins
+    are put down anew."""
+    tallies = {name: OVER if name == LINE_LEFT else n for name, n in economy.tallies.items() if not name.startswith((GUARD, TURNED, PINS))}
     return replace(economy, tallies=tallies, raids=replace(economy.raids, spent_guards=frozenset()))
 
 
@@ -87,7 +91,9 @@ def _raided(town: Town) -> Economy:
     if leg is None:
         return town.economy
     lost, tallies = _takes(town, leg), town.economy.tallies
-    if patrolled(town, leg):
+    if pinned(town, leg) and not guarded(town, leg):
+        tallies = {**tallies, PINS + leg.place: tallies[PINS + leg.place] - 1}
+    elif patrolled(town, leg):
         tallies = {**tallies, TURNED + leg.place: 1}
     elif lost and leg.within == LINE and town.facts.value((Fact.SEEN, "carried_up")):
         tallies = {**tallies, CARTS_ROBBED: tallies.get(CARTS_ROBBED, 0) + 1}
@@ -100,19 +106,17 @@ def _raided(town: Town) -> Economy:
 
 def _takes(town: Town, leg: Leg) -> int:
     """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
-    if guarded(town, leg) or patrolled(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
+    if guarded(town, leg) or pinned(town, leg) or patrolled(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
         return 0
     return min(int(set_to(town, is_most, None)), there(town, leg)) * QUANTITY_SCALE
 
 
 def _where(town: Town) -> Leg | None:
     """Where the raiders would get away with most: the worth of a place times the share of a full raid that is there, and of equal ones the
-    first on the list. A guard that has turned one away keeps the others off until its paid period ends. None where nothing is worth it."""
-    most = set_to(town, is_most, None)
-    worth = {leg: set_to(town, is_worth, leg) * min(most, there(town, leg)) for leg in LEGS
-             if not (guarded(town, leg) and leg.guard in town.economy.raids.spent_guards) and TURNED + leg.place not in town.economy.tallies}
-    best = max(worth, key=lambda leg: worth[leg], default=None)
-    return best if best and worth[best] > 0 else None
+    first on the list. None where nothing is worth it."""
+    found = {leg: worth(town, leg) for leg in LEGS if not passed_by(town, leg)}
+    best = max(found, key=lambda leg: found[leg], default=None)
+    return best if best and found[best] > 0 else None
 
 
 def _a_period(town: Town) -> tuple[Fraction, Fraction] | None:
