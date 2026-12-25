@@ -18,14 +18,28 @@ function doing(view: View): { card: Card; ends: number } | null {
   return mine.flatMap((card) => { const ends = endsOf(view, card); return ends === null ? [] : [{ card, ends }]; }).sort((a, b) => a.ends - b.ends)[0] ?? null;
 }
 
+/** The player's mixes: picking one puts it to work, and "New mix", which is last, asks `open` for a new one, "". */
+export function mixList(ctx: ScreenContext, className: string, open: (mix: string) => void): { node: HTMLElement; button: HTMLButtonElement; draw(view: View): void } {
+  let shown: View | null = null;
+  const pick = picker(className, (mix) => {
+    const view = shown!;
+    if (mix === "") { draw(view); open(mix); return; }
+    void ctx.actions.act({ kind: "run_mix", owner: view.days[0]!.owner, mix }).catch(() => "no answer").then((refused) => { if (refused) draw(shown!); });
+  });
+  function draw(view: View): void {
+    shown = view;
+    pick.button.hidden = view.mixes.length === 0;
+    if (pick.button.hidden) return;
+    pick.draw(ctx.word("heading/which_mix"), [...view.mixes.map((m) => ({ id: m.mix, text: m.name })), { id: "", text: ctx.word("new_mix") }], view.days[0]?.active ?? "none");
+  }
+  return { node: pick.node, button: pick.button, draw };
+}
+
 export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("div", "hands-row"), now = el("button", "to-day hands-now");
   const job = el("span", "hands-job"), left = el("span", "hands-left"), idle = el("span", "hands-idle"), track = el("span", "hands-track"), done = el("span", "hands-done");
   let owner = "", shown: View | null = null;
-  const pick = picker("hands-pick", (mix) => {
-    if (mix === "") { if (shown) draw(shown); open(owner, ""); return; }
-    void ctx.actions.act({ kind: "run_mix", owner, mix }).catch(() => "no answer").then((refused) => { if (refused && shown) draw(shown); });
-  });
+  const pick = mixList(ctx, "hands-pick", (mix) => { open(owner, mix); });
   now.type = "button";
   track.setAttribute("aria-hidden", "true");
   track.append(done);
@@ -35,14 +49,13 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
 
   function draw(view: View): void {
     shown = view;
-    const says = daySays(ctx, drafts, view), active = view.days[0]?.active;
+    const says = daySays(ctx, drafts, view);
     node.hidden = !says || !partOpen(view, "mix");
     if (!says) return;
     owner = says.owner;
     const first = says.mix === null;
     now.classList.toggle("first", first);
-    pick.button.hidden = first;
-    if (!first) pick.draw(ctx.word("heading/which_mix"), [...view.mixes.map((m) => ({ id: m.mix, text: m.name })), { id: "", text: ctx.word("new_mix") }], active ?? "none");
+    pick.draw(view);
     setText(idle, first ? "" : says.idle);
     idle.hidden = idle.textContent === "";
     drawJob(view, first, says.stopped || says.over, says.idle, says.full);
