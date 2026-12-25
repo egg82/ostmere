@@ -23,7 +23,7 @@ from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
 from .hands.cut_in import sent
 from .hands.fresh import rolled
-from .loop import Instant, Loop, SeenBar
+from .loop import Instant, Loop, Over
 from .nights.dawns import Dawn as Dawn
 from .nights.night import Dawned, passed
 from .nights.road import rested
@@ -110,9 +110,9 @@ class Step:
     piled: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """The part of `moved` that went into those piles. Never below 0, and absent for none."""
     earlier: tuple[Finished, ...] = ()
-    """From `run`: finishes before `finished` that changed nothing but its card's count. The economy has them already, and the story needn't."""
-    bar: SeenBar | None = None
-    """From `run`: the bar that `finished`, for the next `run` if the story made nothing of it."""
+    """From `run`: finishes before `finished`, or before it stopped for another reason, that are nothing to the story but a count. The economy has them already, and the story needn't."""
+    over: Over | None = None
+    """From `run`: `finished` and its bar, for the next `run` if the story made nothing of it."""
 
 
 PAYS: Mapping[Dawn, Due] = {Dawn.TENTH_DAY: Due.DAY_10, Dawn.WEEK: Due.WEEKLY}
@@ -125,13 +125,13 @@ def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
 
 
 def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None = None,
-        seen: Callable[[Instant], None] | None = None, bar: SeenBar | None = None) -> Step:
+        seen: Callable[[Instant], None] | None = None, over: Over | None = None) -> Step:
     """Event by event up to `to`, or to the first stage that finishes, setting that falls, card that starts afresh, party that leaves
     or `watched` count that changes (`Step.stopped`).
-    Between events every rate is constant, so splitting a span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
-    pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes.
-    `seen` is shown every instant at which a rate or a count could change, and changes nothing. `bar` is the last step's, if the story made nothing of it."""
-    loop = Loop(economy, catalogue, facts, bar=bar, watched=None if seen else watched)
+    Between events every rate is constant, so splitting a span anywhere gives the same economy. `to` is never past the next dawn. A card done over and over
+    in a town that stands as it stood is gone on from (EN79). `seed` is the save's, for the roll of a card that finishes.
+    `seen` is shown every instant at which a rate or a count could change, and changes nothing. `over` is the last step's, if the story made nothing of it."""
+    loop = Loop(economy, catalogue, facts, over=over, watched=None if seen else watched)
     billed = paying.settle(loop.now().town)
     before = dict(loop.live.counts)
     if billed.economy != loop.economy:
@@ -143,7 +143,7 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
         loop.economy, finished = rolled(loop.economy, catalogue.cards[finished.card], state, finished, seed)
     stopped = finished is not None or loop.turned or bool(loop.sets or loop.afresh) or watched is not None and bool(loop.stood)
     return replace(_step(loop, before, facts, finished, (*loop.afresh, *loop.left)), sets=loop.sets, stopped=stopped,
-                   earlier=loop.earlier, bar=loop.bar if finished else None)
+                   earlier=loop.earlier, over=Over(finished, loop.bar) if finished else None)
 
 
 def _step(loop: Loop, before: Mapping[StateId, Value], facts: Facts, finished: Finished | None = None,

@@ -140,7 +140,7 @@ Serves: format.md, Cards (`outcomes`); `iv-1/screen.jsonl`, `scr_bed_walk`. Carr
 **SC32.** Every outpost and every place with standing cards has one page: its picture, who is there, its own stores and counts, its cards, its changeable answers, and the line that reaches it.
 Serves: `iii-5/screen.jsonl`, `nights_left`, `ii-5/screen.jsonl`, `line_page`, `iii-3/screen.jsonl`, `map_stair`. Carried by: `ui/map/mappage.ts`, extended. Checked by: a look at the Ashwood post's page in III-5 and V-5.
 
-**SC33.** A place that is finished folds to one line saying what it became. Its page still holds what happened there.
+**SC33.** A place that is finished or shut folds to one line saying what it became (`became`), and unfolds if it is opened again. Its page still holds what happened there: the names of the jobs finished there, oldest first, each once however often it was done. The city's streets have no pages of their own, and the jobs done in them stand on the watch's.
 Serves: a playtest finding, about streets already finished with. Carried by: `ui/book/completed.ts`, by place. Checked by: a street, before and after its last job.
 
 **SC34.** The map shows only what the sheets have opened, and draws new ground, sheets and lines when they come. `maps.jsonl` has its sheets, one row each: what is drawn on it and when, the places that can be pressed, and the names that can't. A name that leads nowhere is plain writing and never looks like a button. What was read once stays drawn.

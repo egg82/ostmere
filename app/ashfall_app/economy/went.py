@@ -1,5 +1,6 @@
 """Facts as a party left with them: who went, and what was set as they did (EN40)."""
 from collections.abc import Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ..design.conditions import Fact, Facts, Name, Value
@@ -7,8 +8,11 @@ from ..design.effects import Effect
 from ..design.facts import KeptFacts
 from ..design.ids import PersonId, StateId
 from ..engine.core.ids import CardId
-from .state import CardState, Trip
+from .state import CardState, Economy, Trip
 from .stores import Town, acts
+
+HOME = "home:"
+"""A tally by person: when they were last back from a job. Absent for somebody who has been on none."""
 
 
 class _Over:
@@ -75,3 +79,7 @@ def before_marks(town: Town, card: CardId) -> Mapping[StateId, Value]:
 
 def as_set(town: Town, state: CardState) -> Facts:
     return over(town, {(Fact.STATE, s): v for s, v in state.settings.items()})
+
+
+def back_home(economy: Economy, people: tuple[PersonId, ...]) -> Economy:
+    return replace(economy, tallies={**economy.tallies, **{HOME + p: economy.time for p in people}}) if people else economy

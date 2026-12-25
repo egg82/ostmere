@@ -23,7 +23,7 @@ from .levels import levels_of
 from .maps import maps_of
 from .needs import needs_of
 from .opens import opens_of
-from .page import Pages
+from .page import Pages, sum_of
 from .released import may_join, read_released
 from .source import Json, Source, read
 
@@ -105,12 +105,12 @@ class _Sums:
 
 def _own(src: Source, sums: _Sums) -> dict[str, SumId]:
     """Fills that are their own sum: a count or a choice by name, `stage:`, `input:`, `cost:`; `built` is the list of what ended."""
-    kinds = {r["id"]: r["kind"] for _, r in src.rows["states"]}
     out: dict[str, SumId] = {}
-    fills = {f for _, r in src.rows["lines"] for f in r.get("fills", {}).values() if isinstance(f, str)}
+    fills = {f for kind in ("lines", "ui-words")
+             for _, r in src.rows[kind] for f in r.get("fills", {}).values() if isinstance(f, str)}
     for fill in sorted(fills):
         try:
-            out[fill] = BUILT if fill == "built" else sums.add(f"say:{fill}" if kinds.get(fill) == "choice" else fill)
+            out[fill] = BUILT if fill == "built" else sums.add(sum_of(src, fill))
         except Bad as fault:
             src.problems.append(f"fill {fill}: {fault}")
     return out

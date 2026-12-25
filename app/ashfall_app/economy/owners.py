@@ -32,8 +32,8 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E6": {On.ODDS: {"percent_points": 8, "steps": 1, "percent": 2}},
     "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 2, "fires season": 6}, On.YIELD: {"fires season": 2, "fraction": 1},
-            On.HOURS: {"season": 55, "week": 2}},
-    "S1": {On.CAP: {"carts": 4, "loads": 4, "fraction_of_load": 3, "percent": 4, "fraction": 3, "sacks": 1, "legs_guarded": 1,
+            On.HOURS: {"season": 55}},
+    "S1": {On.CAP: {"carts": 4, "loads": 4, "fraction_of_load": 1, "percent": 4, "fraction": 3, "sacks": 1, "legs_guarded": 1,
                     "flag": 1, "teams": 1}, On.ODDS: {"bad_nights": 2},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.

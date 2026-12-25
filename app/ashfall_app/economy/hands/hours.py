@@ -45,6 +45,11 @@ def _of_their_day(effect: Effect) -> bool:
         and (effect.per is Per.DAY or effect.per is Per.ONCE and effect.op is Do.SET)
 
 
+def _of_the_towns_week(effect: Effect) -> bool:
+    """Days a week of the town's people, held evenly for as long as its `when` holds."""
+    return effect.per is Per.WEEK and _known(effect) and _on_the_town(effect)
+
+
 def changes_day(effect: Effect) -> bool:
     """It gives somebody more or fewer hours to have. One that only takes some of them is a claim (`held_daily`)."""
     return _of_their_day(effect) and effect.op in (Do.SET, Do.ADD) and not is_less(effect)
@@ -53,7 +58,7 @@ def changes_day(effect: Effect) -> bool:
 def held_daily(effect: Effect) -> bool:
     """A part of the day that is taken before any share. What gives somebody more or fewer hours to have is no claim (`changes_day`)."""
     if effect.on is On.HOURS:
-        return is_less(effect) and _of_their_day(effect)
+        return is_less(effect) and (_of_their_day(effect) or _of_the_towns_week(effect))
     if effect.per is Per.EACH and effect.on is On.SHARE:
         return _takes(effect) and bool(effect.each) and all(isinstance(t, StateTarget) for t in effect.each)
     if effect.per is not Per.DAY or not _known(effect):
@@ -113,6 +118,11 @@ def hours(effect: Effect) -> Fraction:
     assert isinstance(effect.amount, Fraction)
     n = effect.amount * (_IN_HOURS[effect.unit] if effect.unit else 1)
     return n if effect.on is On.NEED and effect.op is not Do.TAKE else -n if effect.on is On.NEED else abs(n)
+
+
+def hours_a_day(effect: Effect) -> Fraction:
+    """Of one that is held out of every day (`held_daily`)."""
+    return hours(effect) / (7 if effect.per is Per.WEEK else 1)
 
 
 def by_awaited(effects: Iterable[Effect]) -> Mapping[EffectId, tuple[Effect, ...]]:

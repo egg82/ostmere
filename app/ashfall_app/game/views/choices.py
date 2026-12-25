@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 from ...design.conditions import Value
 from ...design.ids import PersonId, PlaceId, StateId
+from ...economy.cardlife.standing import Unfilled
 from ...economy.steps import Odds
 from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
 from ..actions import Refusal
@@ -125,6 +126,10 @@ class CardView:
     work: int
     """Seconds of one person's work in a stage, or in a round of a card with no stages."""
     one_tap: CardTap | None
+    one_place: bool
+    """It has one place, so a rule can fill it (EN44)."""
+    unfilled: Unfilled | None
+    """Why the rule that is to fill it sends nobody."""
     nobody_on: bool
     no_room: bool
     mixable: bool

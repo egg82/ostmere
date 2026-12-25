@@ -12,13 +12,14 @@ from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cardlife.parties import comes_off
+from ..economy.cardlife.standing import can_rule, one_place
 from ..economy.cards import is_open, state_of
 from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.limits.asked import rule_fits, until_fits
 from ..economy.stages import between, finished, mixable, taps
-from ..economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ..economy.state import CardShare, Mix, MixShare, PartyRule, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, MixId
@@ -94,12 +95,32 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
         case SplitStore():
             return _split(save, catalogue, action, seam)
         case SetOrder():
-            return _ordered(town, action)
+            return _ordered(catalogue, town, action)
         case PayBill(line):
             return _paid(town, line)
 
 
-def _ordered(town: Town, action: SetOrder) -> Change | Refusal:
+def _ruled(catalogue: Catalogue, town: Town, sent: tuple[PartyRule, ...]) -> Change | Refusal:
+    """The page sends the rules on screen, so one of a card that isn't open now stays as it is."""
+    if not can_rule(town.facts):
+        return Refusal(Why.GONE)
+    for_cards = [rule.card for rule in sent]
+    if len(set(for_cards)) < len(sent):
+        return Refusal(Why.BAD_SHAPE)
+    saved = town.economy.orders.parties
+    for rule in _added(sent, saved):
+        card = catalogue.cards.get(rule.card) if rule.card else None
+        if rule.card and (card is None or not is_open(town, card)):
+            return Refusal(Why.GONE)
+        if card and not one_place(town, card):
+            return Refusal(Why.NOT_OFFERED)
+    unseen = (rule for rule in saved if rule.card and rule.card not in for_cards and not is_open(town, catalogue.cards[rule.card]))
+    return orders.PartiesRuled((*sent, *unseen))
+
+
+def _ordered(catalogue: Catalogue, town: Town, action: SetOrder) -> Change | Refusal:
+    if action.which is OrderList.PARTIES:
+        return _ruled(catalogue, town, tuple(rule for rule in action.order if isinstance(rule, PartyRule)))
     if action.which is not OrderList.BILL:
         return Refusal(Why.NOT_BUILT)
     lines = {str(line.id): line for line in on_list(town)}
