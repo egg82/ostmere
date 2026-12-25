@@ -274,8 +274,8 @@ OWED: Mapping[str, tuple[str, ...]] = {
 
 
 def check(catalogue: Catalogue) -> None:
-    """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing."""
-    counted = {s.id for s in catalogue.states.values() if is_counted(s) and s.level is None}
+    """Raises for a count that nothing works out and no item owes, and for a name that is on the list for nothing. What the hand-over carries a choice into is the story's, `odd` as it is."""
+    counted = {s.id for s in catalogue.states.values() if is_counted(s) and s.level is None} - {r.to for r in catalogue.carried if r.values}
     if both := catalogue.levels.keys() & ROWS.keys():
         raise ValueError(f"{sorted(both)} have a level in the sheets and a row in economy/measures.py")
     owed = [StateId(name) for names in OWED.values() for name in names]

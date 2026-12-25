@@ -1,11 +1,9 @@
 """carried.jsonl: what a stretch leaves in the save as it ends. Every id must be one the sheets have."""
 from collections.abc import Collection, Mapping
-from dataclasses import replace
 
 from ...engine.core.ids import StoreId
 from ..parts.carried import Carry, Keeps
 from ..ids import StateId, StretchId
-from ..records import StateDef
 from .source import Json, Source, exact
 
 
@@ -38,9 +36,3 @@ def carries(src: Source, ids: Mapping[str, Collection[str]]) -> tuple[Carry, ...
         src.problems += [f"{row.stretch}/{name}: carries what isn't there: {i!r}" for i in lost]
         out += [] if lost else [row]
     return tuple(out)
-
-
-def in_story(states: Mapping[StateId, StateDef], rows: tuple[Carry, ...]) -> dict[StateId, StateDef]:
-    """A state that a choice is carried into is set by the hand-over and kept in the story, so nothing counts it, odd as it is."""
-    given = {row.to for row in rows if row.keeps is Keeps.CHOICE}
-    return {name: replace(state, measured=False) if name in given else state for name, state in states.items()}
