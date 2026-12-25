@@ -1,7 +1,7 @@
 // The Rules tab on payloads of fixtures/reset: a server that keeps what it is sent, and the rows, sheets and marks as a person works them.
-import type { Wire } from "../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../fake-dom";
-import { changed, page, wait, type Page } from "./page";
+import type { Wire } from "../../../src/api/reset";
+import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { changed, page, wait, type Page } from "../page";
 
 export type Rule = Wire["Day"]["rules"][number];
 export type View = Wire["View"];

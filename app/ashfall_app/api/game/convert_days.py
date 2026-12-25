@@ -4,7 +4,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
-from . import around, days
+from . import around, days, waits
 from .names import Names
 
 
@@ -24,26 +24,26 @@ def mix(n: Names, m: Mix, retired: CardId | None, finished: frozenset[CardId]) -
     )
 
 
-def _mark(m: Mark) -> days.Mark:
+def _mark(m: Mark) -> waits.Mark:
     if isinstance(m, AmountMark):
-        return days.AmountMark(kind="units", units=m.units)
-    return days.ShareMark(kind="share", share=m.share_bp)
+        return waits.AmountMark(kind="units", units=m.units)
+    return waits.ShareMark(kind="share", share=m.share_bp)
 
 
-def _on_store(n: Names, k: OnStore) -> days.OnStore:
-    return days.OnStore(kind="store", store=k.store, over=k.over, comes_on=_mark(k.at), lets_go=_mark(k.until), name=n(Named.STORE, k.store))
+def _on_store(n: Names, k: OnStore) -> waits.OnStore:
+    return waits.OnStore(kind="store", store=k.store, over=k.over, comes_on=_mark(k.at), lets_go=_mark(k.until), name=n(Named.STORE, k.store))
 
 
-def _when(n: Names, k: RuleKind) -> days.When:
+def _when(n: Names, k: RuleKind) -> waits.When:
     match k:
         case OnStore():
             return _on_store(n, k)
         case SeasonIs(season):
-            return days.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
+            return waits.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
         case NeedIs(state):
-            return days.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
+            return waits.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
         case Otherwise():
-            return days.Otherwise(kind="otherwise")
+            return waits.Otherwise(kind="otherwise")
 
 
 def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:

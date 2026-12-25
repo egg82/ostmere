@@ -9,7 +9,7 @@ from ...game import actions as a
 from ...game.page import Look
 from ...game.work import ScreenKind
 from ...saves.towns.interface import Seen
-from . import days
+from . import days, waits
 from . import requests as r
 
 SCREENS = frozenset(s.value for s in ScreenKind)
@@ -54,8 +54,8 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules | r.SetQueue) -
 def _rule(sent: days.MixRule | days.TapRule) -> Rule:
     if isinstance(sent, days.TapRule):
         w = sent.when
-        assert isinstance(w, days.OnStore | days.NeedIs), "the model takes no other"
-        return TapRule(_need(w) if isinstance(w, days.NeedIs) else _on_store(w), CardId(sent.card))
+        assert isinstance(w, waits.OnStore | waits.NeedIs), "the model takes no other"
+        return TapRule(_need(w) if isinstance(w, waits.NeedIs) else _on_store(w), CardId(sent.card))
     return MixRule(_when(sent.when), MixId(sent.mix))
 
 
@@ -83,28 +83,28 @@ def _part(part: days.Part) -> CardShare | MixShare:
     return CardShare(CardId(part.card), part.share) if isinstance(part, days.CardPart) else MixShare(MixId(part.mix), part.share)
 
 
-def _when(when: days.When) -> RuleKind:
+def _when(when: waits.When) -> RuleKind:
     match when:
-        case days.OnStore():
+        case waits.OnStore():
             return _on_store(when)
-        case days.SeasonIs():
+        case waits.SeasonIs():
             return SeasonIs(when.season_id)
-        case days.NeedIs():
+        case waits.NeedIs():
             return _need(when)
-        case days.Otherwise():
+        case waits.Otherwise():
             return Otherwise()
 
 
-def _need(when: days.NeedIs) -> NeedIs:
+def _need(when: waits.NeedIs) -> NeedIs:
     return NeedIs(StateId(when.need))
 
 
-def _on_store(when: days.OnStore) -> OnStore:
+def _on_store(when: waits.OnStore) -> OnStore:
     return OnStore(StoreId(when.store), when.over, _mark(when.comes_on), _mark(when.lets_go))
 
 
-def _mark(sent: days.AmountMark | days.ShareMark) -> Mark:
-    return AmountMark(sent.units) if isinstance(sent, days.AmountMark) else ShareMark(sent.share)
+def _mark(sent: waits.AmountMark | waits.ShareMark) -> Mark:
+    return AmountMark(sent.units) if isinstance(sent, waits.AmountMark) else ShareMark(sent.share)
 
 
 def _order(sent: r.SetOrder) -> a.Ordered:

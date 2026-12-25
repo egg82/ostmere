@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import type { FakeEl } from "../../fake-dom";
 import { pressed, upNote, wait, type Page } from "../page";
-import { onScreen, onStore, open, press, rows, rulesPage, share, units, withRules, type Rule, type View } from "../rules";
+import { onScreen, onStore, open, press, rows, rulesPage, share, units, withRules, type Rule, type View } from "./rules";
 
 const note = (line: string, id: string): Wire["Note"] => ({ line, text: `About ${id}.`, beside: { to: "part", id }, links: [] });
 const MARK = note("mark", "rule_mark"), COMING = note("coming", "coming");

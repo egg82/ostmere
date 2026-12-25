@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { FakeEl } from "../../fake-dom";
 import { changed, wait, type Page } from "../page";
-import { all, atRest, mark, nudge, onStore, open, press, reads, rows, rulesPage, sent, share, type, unit, units, withCaps, withRules, type Rule } from "../rules";
+import { all, atRest, mark, nudge, onStore, open, press, reads, rows, rulesPage, sent, share, type, unit, units, withCaps, withRules, type Rule } from "./rules";
 
 const OTHER: Rule = { kind: "mix", when: { kind: "otherwise" }, mix: "m1" };
 const rule = (over: boolean, at: object, until: object): Rule => ({ kind: "mix", when: onStore("s00", over, at, until, "buttons"), mix: "m2" });
