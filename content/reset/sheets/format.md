@@ -102,7 +102,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
   `just_back`, it plays one other in all, a finished card's if there is one (GA12). The rest wait, but `at_once` scenes still come on top.
   Somebody who always looks in every few days is only just back the first time, so the story keeps its pace for them.
 - A scene's `when` is read again as the scene starts. If an earlier scene of the visit has ended it, the scene doesn't play and none takes its place, but it still waits, and is picked again if its `when` holds again.
-  A scene that has started is finished: what is left unread of it is shown at the next visit, before anything new and in the order picked, whatever its `when` says by then.
+  A scene that has started is finished: what is left unread of it is shown at the next visit, before anything new and in the order picked, whatever its `when` says by then. Only the coming-home scene comes before it. What has been read never comes back, even if the word of it was lost on the way: the page sends it again with the next.
 - A beat with `"at_once": true` plays on the same visit as the scene that opens it: once the visit's other scenes have played, every such
   beat that can play does, one at a time in file order, looking again after each. It counts towards neither the three nor the one.
 - `"says": "<state>"` gives a scene the lines whose `in` is that state's value as the scene starts, in place of its own id. Every one of
