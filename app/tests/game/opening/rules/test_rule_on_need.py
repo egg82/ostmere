@@ -150,6 +150,6 @@ def test_it_is_the_same_all_the_way_round() -> None:
     shown = wire_view(replace(seen, cards=(), stores=(), names=names)).model_dump(mode="json")
     assert [r["when"] for r in shown["days"][0]["rules"]] == [{**when, "name": "{pct}"}] * 2
     assert shown["days"][0]["rules"][1]["name"] == "the nap"
-    assert shown["rule_needs"][1] == {"need": "tired", "name": "{pct}", "cards": [{"id": c, "name": f"the {c}"} for c in (NAP, DOZE)]}
+    assert shown["rule_needs"][1] == {"need": "tired", "name": "{pct}", "met_by": [{"id": c, "name": f"the {c}"} for c in (NAP, DOZE)]}
     with pytest.raises(ValueError):
         Sent.model_validate({"kind": "set_rules", "owner": PLAYER, "rules": [{"kind": "mix", "when": {**when, "name": "x"}, "mix": "m"}]})

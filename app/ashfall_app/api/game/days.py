@@ -120,8 +120,8 @@ class RuleNeed(Wire):
 
     need: Id
     name: Words
-    cards: list[Thing]
-    """Those that meet it now and that a rule can tap. A rule on this need takes no other card."""
+    met_by: list[Thing]
+    """The cards that meet it now and that a rule can tap. A rule on this need takes no other card."""
 
 
 class TapEntry(Wire):

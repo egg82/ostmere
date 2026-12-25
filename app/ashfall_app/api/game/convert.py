@@ -29,7 +29,7 @@ def wire_view(v: View) -> view.View:
         queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes],
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
         roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone) for f in v.felt],
-        rule_needs=[days.RuleNeed(need=x.state, name=x.name, cards=n.things(Named.CARD, x.cards)) for x in v.rule_needs],
+        rule_needs=[days.RuleNeed(need=x.state, name=x.name, met_by=n.things(Named.CARD, x.cards)) for x in v.rule_needs],
         picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
         map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
         screens=[around.Screen(screen=s.screen, new=s.new) for s in v.screens],

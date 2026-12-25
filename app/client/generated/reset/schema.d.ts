@@ -1652,10 +1652,10 @@ export interface components {
             need: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             /**
-             * Cards
-             * @description Those that meet it now and that a rule can tap. A rule on this need takes no other card.
+             * Met By
+             * @description The cards that meet it now and that a rule can tap. A rule on this need takes no other card.
              */
-            cards: components["schemas"]["Thing"][];
+            met_by: components["schemas"]["Thing"][];
         };
         /**
          * RunEntry

@@ -4813,19 +4813,19 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
-          "cards": {
-            "description": "Those that meet it now and that a rule can tap. A rule on this need takes no other card.",
+          "met_by": {
+            "description": "The cards that meet it now and that a rule can tap. A rule on this need takes no other card.",
             "items": {
               "$ref": "#/components/schemas/Thing"
             },
-            "title": "Cards",
+            "title": "Met By",
             "type": "array"
           }
         },
         "required": [
           "need",
           "name",
-          "cards"
+          "met_by"
         ],
         "title": "RuleNeed",
         "type": "object"
