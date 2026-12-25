@@ -116,9 +116,12 @@ def of_a_day(effect: Effect) -> str:
 
 def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
     """What the economy can't do of a rate. A start is done as it falls due (economy/fires.py), and never as a pay. A pool's is only read. One that falls due
-    as something happens, and is no card's pay and no answer's cost, needs somebody to say when."""
+    as something happens, and is no card's pay and no answer's cost, needs somebody to say when. What is read of raids and of worth is in
+    plan.raiding, and nothing else is."""
     if effect.on is On.ODDS:
         return None if built(effect) else effect.unit or "fraction"
+    if effect.on in (On.RAIDS, On.WORTH):
+        return effect.unit or effect.per.value
     if effect.on is On.HOURS:
         return None if effect.id in passed_on and cost_in_hours(effect) else of_a_day(effect)
     if effect.on is On.STORE and effect.op is Do.SET and any(isinstance(t, StoreTarget) and t.store in POOLS for t in effect.reaches):

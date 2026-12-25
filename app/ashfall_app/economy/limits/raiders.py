@@ -31,6 +31,11 @@ def is_worth(e: Effect) -> bool:
     return e.on is On.WORTH and e.op is Do.SET and e.within in ((LINE,), (LARDER,))
 
 
+def is_stop(e: Effect) -> bool:
+    """That none goes somewhere. It is done by what it takes over, the worths of that place."""
+    return e.on is On.RAIDS and e.op is Do.SET and e.amount == 0 and bool(e.takes_over)
+
+
 def is_most(e: Effect) -> bool:
     """The loads that a raid on the road takes at most, and the share of the larder that it can reach."""
     return e.on is On.CAP and e.reaches == (Flow.RAIDS,) and e.op is Do.SET and (e.unit == "loads" and not e.within or e.unit == "fraction" and e.within == (LARDER,))
