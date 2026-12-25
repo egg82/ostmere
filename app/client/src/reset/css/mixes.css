@@ -178,6 +178,7 @@ button.to-day:hover { background: var(--raise); }
 .to-day :is(.offer-both, .hands-edit):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
 .mix-entry { --edit-top: calc(.7rem + 10px + .3rem + 4px); }
 .mix-entry:has(.hands-edit) > .to-rules { align-self: flex-start; height: 2.4rem; min-height: 2.4rem; margin: var(--edit-top) .75rem 0 .5rem; }
+.mix-entry:has(.hands-edit) .hands-pick { align-self: flex-start; height: 2.4rem; min-height: 2.4rem; margin: var(--edit-top) 0 0 .5rem; }
 .to-day .twice-strip { display: flex; height: 10px; }
 .to-day .hands-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: calc(.3rem + 4px); font-size: var(--t-meta); }
 .to-day .hands-mix-name { font-weight: 500; }
