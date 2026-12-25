@@ -139,6 +139,15 @@ class _Folk:
                 out[crew] = (*out.get(crew, ()), card)
         return out
 
+    @cached_property
+    def of_crews(self) -> Mapping[CrewId, frozenset[CardId]]:
+        """Every card of a crew that somebody is in, whether it could run now or not."""
+        out: dict[CrewId, set[CardId]] = {}
+        for card in self.town.plan.catalogue.cards.values():
+            if (crew := self._crew_named(card)) and self.named[crew]:
+                out.setdefault(crew, set()).add(card.id)
+        return {crew: frozenset(cards) for crew, cards in out.items()}
+
     def own(self, who: PersonId) -> tuple[CardId, ...]:
         """The cards that name nobody else."""
         return tuple(card.id for card in self.open if card.at_share and who == PLAYER
@@ -220,13 +229,13 @@ def _without(plans: tuple[Shares, ...], off: Set[CardId]) -> tuple[Shares, ...]:
 def anothers(town: Town) -> frozenset[CardId]:
     """The jobs of the crews that the player isn't in."""
     folk = _Folk(town)
-    return frozenset(card.id for crew, cards in folk.for_crew.items() if crew != folk.crew_of.get(PLAYER) for card in cards)
+    return frozenset[CardId]().union(*(cards for crew, cards in folk.of_crews.items() if crew != folk.crew_of.get(PLAYER)))
 
 
 def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], frozenset[CardId]]:
     """The jobs of each crew, and those of the crew that the player is in."""
     folk = _Folk(town)
-    by = {crew: frozenset(card.id for card in cards) for crew, cards in folk.for_crew.items()}
+    by = folk.of_crews
     return by, by.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
