@@ -9,7 +9,7 @@ from ashfall_app.game.actions import SceneShown
 from ashfall_app.game.api import Done, act, look, new_save, recorded, view, visit
 from ashfall_app.game.page import LastVisit, Look, told
 from ashfall_app.game.save import Save
-from ashfall_app.game.told import BookPart
+from ashfall_app.game.book import BookPart
 from ashfall_app.story.state import Said
 from tests.design.design_sheets import compiled
 

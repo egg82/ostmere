@@ -5,7 +5,7 @@ from ashfall_app.design.ids import BeatId
 from ashfall_app.design.records import Line, LineMark, Slot
 from ashfall_app.engine.core.ids import LineKey
 from ashfall_app.game.api import new_save, view
-from ashfall_app.game.told import BookPart, PageMark
+from ashfall_app.game.book import BookPart, PageMark
 from ashfall_app.story.state import Said, Since
 from tests.saves.towns.conftest import GAME
 from tests.game.shown.told.test_book_parts import MADE

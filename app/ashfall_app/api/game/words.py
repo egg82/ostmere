@@ -1,5 +1,6 @@
 """Scenes, talk, notes, results and the Book: words that have been said or are being said."""
-from ...game.told import BookPart, HomePart, LinkTo, PageMark, Voice
+from ...game.book import BookPart, PageMark
+from ...game.told import HomePart, LinkTo, Voice
 from .base import Amount, At, Id, SceneId, Thing, Wire, Words
 from .picture import Picture
 

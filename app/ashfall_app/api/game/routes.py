@@ -17,7 +17,8 @@ from ...game.screen import View
 from ...game.work import Named
 from ...saves.towns.interface import ActionsLimited, Behind, NoTown, Now, Refused, Tried, TownUnavailable
 from ...engine.core.ids import CardId, LineKey
-from ...game.told import Beside, BookPart, LinkTo, PartView
+from ...game.book import BookPart, PartView
+from ...game.told import Beside, LinkTo
 from ...design.ids import PersonId
 from ...saves.towns.phases import phase
 from ..errors import not_found, rate_limited, unavailable

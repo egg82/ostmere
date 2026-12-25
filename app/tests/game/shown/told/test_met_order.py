@@ -12,7 +12,7 @@ from ashfall_app.design.records import Screen
 from ashfall_app.game.api import look, view, visit
 from ashfall_app.game.page import Look
 from ashfall_app.game.save import Save, decode, encode
-from ashfall_app.game.told import BookPart
+from ashfall_app.game.book import BookPart
 from tests.game.shown.test_view_small import begun, book
 from tests.story import small
 

@@ -3,6 +3,7 @@ from collections.abc import Iterable
 from hashlib import sha256
 
 from ...game import told
+from ...game.book import PartView
 from ...game.views.notes import NoteSpoken, NoteView
 from ...game.work import Named
 from . import words
@@ -63,7 +64,7 @@ def note(x: NoteView) -> words.Note:
     return words.Note(line=x.line, text=x.text, beside=beside(x.beside), links=[link(k) for k in x.links], leads=beside(x.leads))
 
 
-def chapter(p: told.PartView) -> words.Chapter:
+def chapter(p: PartView) -> words.Chapter:
     return words.Chapter(
         part=p.part, title=p.title,
         pages=[words.BookPage(page=g.page, title=g.title, lines=[line(x) for x in g.lines], person=g.person,
@@ -77,7 +78,7 @@ def revision(parts: list[words.Chapter]) -> str:
     return sha256("".join(p.model_dump_json() for p in parts).encode()).hexdigest()[:16]
 
 
-def book_marks(book: tuple[told.PartView, ...]) -> words.BookMarks:
+def book_marks(book: tuple[PartView, ...]) -> words.BookMarks:
     return words.BookMarks(revision=revision([chapter(p) for p in book]),
                            new_page_ids=[g.page for p in book for g in p.pages if g.new],
                            person_ids=[g.person for p in book for g in p.pages if g.person is not None])
