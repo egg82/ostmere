@@ -12,3 +12,7 @@ export function offered(view: View, mix: Wire["Mix"], parts: readonly Part[]): R
   ];
   return all.filter((r) => !inside.has(keyOf(r)));
 }
+
+/** The cards that make a store and that a mix can take in, those in it too (SC40). */
+export const makersOf = (view: View, store: string): Ref[] =>
+  (view.stores.find((s) => s.store === store)?.made_by ?? []).filter((id) => view.cards.find((c) => c.card === id)?.mixable).map((id) => ({ kind: "card", id }));

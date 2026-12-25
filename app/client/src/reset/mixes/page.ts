@@ -16,9 +16,9 @@ import { idleIn, nameOf } from "./facts";
 import { mixFoot } from "./foot";
 import { Forecast } from "./forecast";
 import { mixHead } from "./head";
-import { offered } from "./offered";
+import { makersOf, offered } from "./offered";
 import { shareRows } from "./rows";
-import { dragged, evenly, joined, kept, keyOf, nudged, refOf, withShare, alike, type Part, type Ref } from "./shares";
+import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, withShare, alike, type Part, type Ref } from "./shares";
 import { shown, stateOf } from "./shown";
 import { conflict } from "./twice";
 import { rulesOpen } from "./rules/ruleset";
@@ -47,6 +47,8 @@ export class MixPage implements Screen {
   /** The mix to open on, until a view is there to open it. */
   private wanted: string | null = null;
   private adding = false;
+  /** The store whose makers the tiles show, in place of all that could be added. */
+  private short: string | null = null;
   private allStores = false;
   /** What a new mix's save goes back to: whoever asked for it, or else the mix that was open. With neither, the page closes. */
   private made: ((mix: string) => void) | null = null;
@@ -71,16 +73,20 @@ export class MixPage implements Screen {
       if (part) this.tune(refOf(part));
       return this.edit((d) => stepped(d, dragged(d.now, i, to), going));
     });
-    this.goal = goalLine(ctx);
+    this.goal = goalLine(ctx, (store) => { this.short = this.short === store ? null : store; this.adding = false; this.redraw(); });
     this.rows = shareRows(ctx, {
       open: (r) => { this.tune(r); this.redraw(); this.rows.focus(r); },
       nudge: (r, way, going) => { this.share(r, (parts) => nudged(parts, r, way), going); },
       set: (r, share) => { this.share(r, (parts) => withShare(parts, r, share), false); },
     });
-    this.tiles = addTiles(ctx, (r) => { this.share(r, (parts) => joined(parts, r), false); });
+    this.tiles = addTiles(ctx, (r) => {
+      // a maker that the mix has already is only opened
+      if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.tune(r); this.redraw(); this.rows.focus(r); return; }
+      this.share(r, (parts) => joined(parts, r), false);
+    });
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
-      add: () => { this.adding = !this.adding; this.redraw(); },
+      add: () => { this.adding = !this.adding; this.short = null; this.redraw(); },
       undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
     });
     this.sheet = askSheet(ctx, {
@@ -172,6 +178,7 @@ export class MixPage implements Screen {
   private restart(): void {
     this.quiet();
     this.allStores = false;
+    this.short = null;
     this.foresee();
     this.redraw();
     this.body.scrollTop = 0;
@@ -274,7 +281,7 @@ export class MixPage implements Screen {
     this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.name, state: stateOf(ctx, now) });
     const s = shown(ctx, now, this.saved.after, after, open);
     this.bar.draw({ view, bar: s.bar, parts: draft.now, chosen: s.open, idle: s.idle });
-    this.goal.draw(s.sides);
+    this.goal.draw(s.sides, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
     this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : food;
     this.notice.hidden = this.notice.textContent === "";
@@ -287,7 +294,8 @@ export class MixPage implements Screen {
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });
     const offers = offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
-    this.tiles.draw(view, this.adding ? offers : null);
+    const shows = this.short === null ? this.adding ? offers : null : makersOf(view, this.short).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
+    this.tiles.draw(view, shows);
     this.plan.draw(view);
     const unanswered = this.retry !== null;
     this.foot.draw({

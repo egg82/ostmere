@@ -48,6 +48,15 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
   idle.append(idleName, " ", idleRight);
   node.append(jobs, after);
   node.setAttribute("role", "group");
+  // Up and down go to the next row's button, or its plus where that one is open.
+  jobs.addEventListener("keydown", (e) => {
+    const way = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (way === 0 || !(e.target instanceof HTMLButtonElement)) return;
+    e.preventDefault();
+    const rows = Array.from(jobs.children);
+    const next = rows[rows.indexOf(e.target.closest("li.mt")!) + way];
+    if (next instanceof HTMLElement) made.get(next.dataset["part"]!)!.focus();
+  });
 
   return {
     node,

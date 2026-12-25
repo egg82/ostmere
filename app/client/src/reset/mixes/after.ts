@@ -1,27 +1,39 @@
 // What an edit does past the rows: the goal's line under the bar while its time moves, the falling stores that no row makes, and the
 // other changed stores behind one button.
-import { el } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import { realStores } from "../shell/parts";
 import { makes, side, storeLine, times, takes, type Line, type Sides } from "./does";
 
-export function goalLine(ctx: ScreenContext): { node: HTMLElement; draw(sides: Sides): void } {
+/** `makers` gets the store that limits the goal, whose button is pressed (SC40). */
+export function goalLine(ctx: ScreenContext, makers: (store: string) => void): { node: HTMLElement; draw(sides: Sides, shown: string | null): void } {
   const node = el("p", "mt-goal");
   node.setAttribute("aria-live", "polite");
+  const name = el("span"), short = el("button", "quiet-button mt-short"), time = el("span");
+  short.type = "button";
+  short.addEventListener("click", () => { makers(short.dataset["store"]!); });
+  node.append(name, " ", short, " ", time);
   return {
     node,
-    draw: ({ view, was, after }) => {
+    draw: ({ view, was, after }, shown) => {
       const moved = view.landings.flatMap((l) => {
         const to = after?.landings.find((a) => a.card === l.card)?.lands_at;
         const from = was === "view" ? l.lands_at : was?.landings.find((a) => a.card === l.card)?.lands_at;
         if (to === undefined || from === undefined || from === to) return [];
-        const right = el("span");
-        if (to === null) right.append(el("b", "", ctx.word("goal_never")));
-        else right.append(...times(ctx, "goal_in", from === null ? null : from - ctx.now(), to - ctx.now()));
-        return [[el("span", "", l.name), right]];
+        const said = to === null ? [el("b", "", ctx.word("goal_never"))] : times(ctx, "goal_in", from === null ? null : from - ctx.now(), to - ctx.now());
+        const limit = (after?.landings.find((a) => a.card === l.card) ?? l).short_of;
+        return [{ name: l.name, said, limit: view.stores.some((s) => s.store === limit?.id) ? limit : null }];
       })[0];
       node.hidden = !moved;
-      node.replaceChildren(...(moved ?? []));
+      if (!moved) return;
+      setText(name, moved.name);
+      short.hidden = !moved.limit;
+      if (moved.limit) {
+        short.dataset["store"] = moved.limit.id;
+        short.setAttribute("aria-expanded", String(shown === moved.limit.id));
+        setText(short, moved.limit.name);
+      }
+      time.replaceChildren(...moved.said);
     },
   };
 }

@@ -50,6 +50,11 @@
 .mt .tile-mark { margin-left: 0.35em; white-space: nowrap; }
 .mt-goal { display: flex; justify-content: space-between; padding: 0.3rem 0.5rem 0.4rem 0.9rem; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .mt-goal b { color: var(--ink-hi); }
+.mt-goal { flex-wrap: wrap; align-items: center; column-gap: 0.5rem; }
+.mt-goal > :last-child { margin-left: auto; }
+.mt-goal > .mt-short { min-height: 44px; padding: 0 0.6rem; font: inherit; }
+.mt-short[aria-expanded="true"] { background: var(--press); box-shadow: inset 0 0 0 1px var(--ink-dim); }
+.mt-short[hidden] { display: none; }
 .mt-goal i { font-style: normal; color: var(--ink-dim); }
 .mix-page .mt-tap { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-hi); font: inherit; font-size: var(--t-body); line-height: 1.25; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
 .mt-tap::after { content: ""; position: absolute; inset: 0; }
