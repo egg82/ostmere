@@ -97,7 +97,7 @@ const part = (s: string): string[] => rows.flatMap((r) => r.querySelectorAll(s).
 assert.deepEqual(rows.map((r) => r.dataset["store"]), ["s00", "s08", "s05", "s01", "s04", "s03", "s02", "s06"]);
 assert.deepEqual(part(".store-lasts"), ["empty", "No dry wood. Out: the porch lamp, the stove, and the kiln. It all lights again as soon as there's some to burn.",
   "empty in 63 days", "", "", ""]);
-assert.deepEqual(part(".store-rate"), ["\u22120.5 an hour", "", "\u22120.004 an hour", "+1.3 an hour", "+5 an hour", "steady"]);
+assert.deepEqual(part(".store-rate"), ["\u22120.5 an hour", "", "\u2212<0.01 an hour", "+1.3 an hour", "+5 an hour", "steady"]);
 assert.deepEqual(part(".store-have"), ["0 / 40", "0 / 40", "6 / 40", "40 / 40", "1204", "9 / 40", "7 / 40", "Not counted yet"]);
 assert.ok(rows.slice(6).every((r) => r.querySelector("button") === null), "a still store is no button");
 
@@ -136,8 +136,8 @@ const list = opened.querySelectorAll(".rate-source");
 assert.equal(list.length, 6);
 assert.equal(list[5]!.textContent, `Other changes ${list[5]!.querySelector(".source-rate")!.textContent}`);
 
-// a rate has one place, two only where one would read 0.0, and a whole one none; a third only where two would read nought
-assert.deepEqual([-5645, 5030, 1740, -25, 30, -96, 5000, 4, 0].map(writeRate), ["\u22125.6", "+5", "+1.7", "\u22120.03", "+0.03", "\u22120.1", "+5", "+0.004", "0"]);
+// a rate has one place, two only where one would read 0.0, and a whole one none; under 0.01 it reads "<0.01" (676)
+assert.deepEqual([-5645, 5030, 1740, -25, 30, -96, 5000, 4, 0].map(writeRate), ["\u22125.6", "+5", "+1.7", "\u22120.03", "+0.03", "\u22120.1", "+5", "+<0.01", "0"]);
 
 // in every payload, every rate is written so
 const names = filesIn("fixtures/reset", ".json").map((f) => f.slice(0, -5));
@@ -146,7 +146,7 @@ for (const name of names) {
   const sent = payload<Wire["Shown"]>(name) as { view?: Wire["View"] | null };
   for (const s of sent.view?.stores ?? []) {
     for (const rate of [...(s.now ? [s.now.rate] : []), ...s.sources.map((x) => x.rate)]) {
-      assert.ok(/^[+\u2212]?(\d+(\.[1-9])?|0\.0[1-9]|0\.00[1-9])$/.test(writeRate(rate)), `${name}: ${s.name}`);
+      assert.ok(/^[+\u2212]?(\d+(\.[1-9])?|0\.0[1-9]|<0\.01)$/.test(writeRate(rate)), `${name}: ${s.name}`);
       checked += 1;
     }
   }

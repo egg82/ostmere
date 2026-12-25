@@ -1,7 +1,7 @@
 // What a job of the mix does, as the lines of its row: its stores, then the skill it raises, each as it was and as it will be.
 import type { Wire } from "../../../api/reset";
 import { writeRate } from "../../head/rates";
-import { itemsRate } from "../../shell/amounts";
+import { itemsRate, underWritten } from "../../shell/amounts";
 import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
@@ -18,6 +18,8 @@ export interface Sides { view: View; owner: string; was: Was; after: Preview | n
 export interface Line { left: (Node | string)[]; right: (Node | string)[]; name?: string; under?: (Node | string)[] }
 
 const HOUR = 3600;
+/** The editor leaves out a rate, or a waste, that is too small to write, on both sides of an edit. */
+const unwritten = (now: number, was: number | null | undefined): boolean => underWritten(now * HOUR) && (was === null || was === undefined || underWritten(was * HOUR));
 type Word = Parameters<ScreenContext["word"]>[0];
 const GAP = "\u0001";
 /** Stands where a number isn't known yet. */
@@ -109,7 +111,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
   if (waste && waste.store === store.store) {
     const before = wasteIn(sides, sides.was, card!);
     const per = (w: Wire["Waste"]): string => itemsRate(w.wasted * HOUR);
-    const wasted = short ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
+    const wasted = short || unwritten(waste.wasted, before?.wasted) ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
     return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
   }
   const now = side(ctx, store, after), was = sides.was === null ? null : side(ctx, store, sides.was);
@@ -119,7 +121,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
   const still = now.until.word === "steady" && now.rate === 0 && (was === null || was.rate === 0);
   return {
     left: [said.length > 0 && !full ? `${store.name}, ` : `${store.name} `, ...said],
-    right: still || short && full ? [] : [change(ctx, was && writeRate(was.rate), writeRate(now.rate)), ` ${ctx.word("heading/an_hour")}`],
+    right: still || short && full || unwritten(now.rate, was?.rate) ? [] : [change(ctx, was && writeRate(was.rate), writeRate(now.rate)), ` ${ctx.word("heading/an_hour")}`],
     name: store.name, under: said,
   };
 }
