@@ -11,7 +11,7 @@ const of = (selector: string, property: string): string | undefined => rules.fil
   .map((r) => new RegExp(`(?:^|;)\\s*${property}:\\s*([^;]+?)\\s*(?:;|$)`).exec(r.body)?.[1]).find((v) => v !== undefined);
 
 // a column of 48, 4 of them the gap before the cell
-assert.match(of(".work-card", "grid-template-columns")!, / 48px$/);
+assert.ok(of(".work-card", "grid-template-columns")!.endsWith(" 48px"));
 assert.equal(of(".card-more", "margin-left"), "4px");
 assert.equal(of(".card-more::after", "width"), "1px");
 // the row's button stops before that column

@@ -225,6 +225,17 @@ for (const phone of [true, false]) {
   assert.deepEqual([noteBox().style["top"], noteBox().style["height"]], ["0px", "80px"], `it stands away from its thing${phone ? "" : " on a wide page"}`);
 }
 
+// a page with no strip on it (Rules) has nothing to lie over: the box takes the nearest gap, so that the note is read at all
+p = await full(undefined, true);
+set(p, ".strip", 0, 0, 0, 0);
+set(p, CARD, 0, 640, 360, 100);
+set(p, '.tab[data-tab="town"]', 0, 520, 360, 120);
+await pressed();
+await pressed();
+assert.equal(upNote(), "a", "no strip and no side free: the note never shows");
+assert.ok(parseFloat(noteBox().style["top"]!) < 520, "over what can be tapped");
+assert.equal(noteBox().classList.contains("over-strip"), false);
+
 // what has scrolled under the pinned strip can't be tapped, and doesn't keep the box off it; what lies over the strip does
 for (const onTop of [false, true]) {
   p = await full(undefined, true);
