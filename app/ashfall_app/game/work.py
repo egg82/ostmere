@@ -153,6 +153,8 @@ class QueueView:
     rows: tuple[QueueRow, ...] = ()
     on: int | None = None
     """The place in `rows` of the entry that the hands are on."""
+    can: bool = False
+    """An entry can start now."""
 
 
 class ScreenKind(Enum):
