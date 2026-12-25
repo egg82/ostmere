@@ -12,13 +12,16 @@ type Preview = Wire["Preview"];
 type Store = View["stores"][number];
 /** How things stood before the edit: today's view, what the server foretold of the mix as saved, or nothing for a mix not saved yet. */
 export type Was = Preview | "view" | null;
-export interface Sides { view: View; owner: string; was: Was; after: Preview | null }
+/** `pending`: the answer to the edit isn't in, so nothing is said of how it will be. */
+export interface Sides { view: View; owner: string; was: Was; after: Preview | null; pending?: boolean }
 /** `under`: what `left` says after the store's name. */
 export interface Line { left: (Node | string)[]; right: (Node | string)[]; name?: string; under?: (Node | string)[] }
 
 const HOUR = 3600;
 type Word = Parameters<ScreenContext["word"]>[0];
 const GAP = "\u0001";
+/** Stands where a number isn't known yet. */
+export const NOT_YET = "\u2026";
 
 /** "was → now", read out as the two words. The same both ways is said once. */
 export function change(ctx: ScreenContext, was: string | null, now: string): HTMLElement {
@@ -50,6 +53,12 @@ export function reach(ctx: ScreenContext, was: number | null | undefined, now: n
   return [change(ctx, was === undefined ? null : said(was), said(now))];
 }
 
+/** "in 30 minutes → …": when something lands, while what it will be isn't known. */
+export function soon(ctx: ScreenContext, was: number | null): (Node | string)[] {
+  if (was === null) return [change(ctx, null, NOT_YET)];
+  return around(ctx, "goal_in", { d: GAP }, change(ctx, span(was), NOT_YET));
+}
+
 function untilNodes(ctx: ScreenContext, was: Until | null, now: Until): (Node | string)[] {
   if (now.d === undefined) return now.word === "" ? [] : [el("b", "", ctx.word(now.word))];
   return times(ctx, now.word as Word, was && was.word === now.word ? was.d ?? null : null, now.d);
@@ -72,9 +81,29 @@ export function wasteIn({ view, owner }: Sides, p: Was, card: string): Wire["Was
 
 const fullMark = (ctx: ScreenContext): Node => el("span", "tile-mark full", ctx.word("full"));
 
+/** A store while the edit's answer is out: each figure as it was, and a gap for what it will be. */
+function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | null, short: boolean): Line {
+  const was = sides.was === null ? null : side(ctx, store, sides.was);
+  const waste = card === null ? null : wasteIn(sides, sides.was, card);
+  if (waste && waste.store === store.store) {
+    const wasted = short ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, itemsRate(waste.wasted * HOUR), NOT_YET)).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
+    return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
+  }
+  const until = was?.until;
+  const said = !until ? [change(ctx, null, NOT_YET)]
+    : until.d !== undefined ? around(ctx, until.word as Word, { d: GAP }, change(ctx, span(until.d), NOT_YET))
+    : until.word === "" ? [] : [change(ctx, ctx.word(until.word), NOT_YET)];
+  return {
+    left: [said.length > 0 ? `${store.name}, ` : store.name, ...said],
+    right: [change(ctx, was && rateWriter(store, was.rate)(was.rate), NOT_YET), ` ${ctx.word("heading/an_hour")}`],
+    name: store.name, under: said,
+  };
+}
+
 /** One store: its name and when it is full or out, or that it is full with what goes to waste; and its rate. `short`: a closed row says no waste. */
 export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: string | null, short: boolean): Line {
   if (!store.now) return { left: [`${store.name}, ${ctx.word("not_counted")}`], right: [] };
+  if (sides.pending) return notYet(ctx, sides, store, card, short);
   const after = sides.after ?? sides.was;
   const waste = card === null ? null : wasteIn(sides, after, card);
   if (waste && waste.store === store.store) {
@@ -120,7 +149,7 @@ export function skillsOf(ctx: ScreenContext, sides: Sides, card: string): Line[]
   if (!to) return [];
   return view.skills.filter((k) => k.raised_by.includes(card)).flatMap((k) => to.skill_levels.filter((s) => s.skill === k.skill)).map((s) => {
     const before = was === "view" ? s.now_at : was?.skill_levels.find((w) => w.skill === s.skill)?.then_at;
-    const right = reach(ctx, before === undefined ? undefined : hence(ctx, before), hence(ctx, s.then_at));
+    const right = sides.pending ? soon(ctx, before === undefined ? null : hence(ctx, before)) : reach(ctx, before === undefined ? undefined : hence(ctx, before), hence(ctx, s.then_at));
     return { left: [`${s.name} ${ctx.word("level", { n: String(s.level) })}`], right };
   });
 }

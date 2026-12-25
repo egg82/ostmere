@@ -219,7 +219,9 @@ export class MixPage extends MixSends implements Screen {
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
     this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.name, state: stateOf(ctx, now) });
-    const s = shown(ctx, now, saved, after, open);
+    // an edit's own forecast, or else that of the mix as saved where it isn't the one running
+    const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
+    const s = shown(ctx, now, saved, after, pending, open);
     this.bar.draw({ view, bar: s.bar, parts: draft.now, chosen: s.open, idle: s.idle });
     this.goal.draw(s.sides, saved, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
