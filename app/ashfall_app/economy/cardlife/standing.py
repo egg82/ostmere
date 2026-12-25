@@ -35,16 +35,20 @@ def one_place(town: Town, card: Card) -> bool:
     return isinstance(card.doer, ByParty) and not card.at_share and not card.at_dawn and first(card.doer.slots, town.facts.holds) == 1
 
 
+def by_every_job(town: Town, card: Card) -> bool:
+    """The rule for every job with one place is for this one too, as things stand: it leaves alone a card that waits for the player."""
+    return isinstance(card.doer, ByParty) and one_place(town, card) and not town.facts.holds(card.doer.waits)
+
+
 def rule_of(economy: Economy, card: CardId | None) -> PartyRule | None:
     return next((rule for rule in economy.orders.parties if rule.card == card), None)
 
 
 def rule_for(town: Town, card: Card) -> PartyRule | None:
-    """The rule that picks for this card now. None where the player does. The one for every job leaves alone a card that waits for them."""
+    """The rule that picks for this card now. None where the player does."""
     if not one_place(town, card):
         return None
-    assert isinstance(card.doer, ByParty)
-    rule = rule_of(town.economy, card.id) or (None if town.facts.holds(card.doer.waits) else rule_of(town.economy, None))
+    rule = rule_of(town.economy, card.id) or (rule_of(town.economy, None) if by_every_job(town, card) else None)
     return rule if rule and rule.who is not Pick.HAND else None
 
 

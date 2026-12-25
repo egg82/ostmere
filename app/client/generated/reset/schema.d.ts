@@ -506,6 +506,11 @@ export interface components {
              * @description It has one place, so it can have a rule of its own once `party_order` has any.
              */
             one_place: boolean;
+            /**
+             * Every Job
+             * @description The rule for every job with one place fills it as things stand. Not while it waits for the player to send somebody.
+             */
+            every_job: boolean;
             /** @description Why the rule that is to fill it sends nobody, as the page's own words name it. */
             unfilled: components["schemas"]["Unfilled"] | null;
             /**

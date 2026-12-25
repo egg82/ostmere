@@ -26,6 +26,7 @@ from .hands.fresh import rolled
 from .loop import Instant, Loop, Over
 from .nights.dawns import Dawn as Dawn
 from .nights.night import Dawned, passed
+from .nights.places import worn
 from .nights.road import rested
 from .orders import Order, ordered
 from .plan import NIGHTFALL
@@ -195,7 +196,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
             case SeasonTurned(by):
-                billed = paying.season_turned(town, by, lambda at: turned(at, True, night=False)[0])
+                billed = paying.season_turned(replace(town, economy=worn(town)), by, lambda at: turned(at, True, night=False)[0])
                 after, sets = billed.economy if held_back(billed.economy) else rested(billed.economy), [*sets, *billed.sets]
                 names += turned(town, True, night=False)[1]
             case VisitBegan():

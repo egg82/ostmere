@@ -6,10 +6,11 @@ import pytest
 import sheet_model
 
 from ashfall_app.design.catalogue import Catalogue, Sum
-from ashfall_app.design.conditions import ALWAYS, Case, Condition
+from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Join, Not, Op
 from ashfall_app.design.ids import PlaceId, StateId, StretchId, SumId
 from ashfall_app.design.records import Blank, Line, Slot, StateDef, StateKind
 from ashfall_app.design.sum_language import Count
+from ashfall_app.economy.steps import RaidsTold
 from ashfall_app.engine.core.ids import LineKey, StoreId
 from ashfall_app.game.calendar import Asks
 from ashfall_app.game.known import Seam
@@ -193,6 +194,30 @@ def test_the_raid_lines_of_the_latest_stretch_that_holds_take_turns() -> None:
         save = replace(got.save, story=raid_heard(got.save.story, frozenset(x.line for x in got.lines))[0])
         told += said(got)
     assert told == ["new.1", "new.3", "new.1", "new.2", "new.2", "new.3", "new.1"]
+
+
+def took(place: str, op: Op = Op.IS) -> Condition:
+    return Atom(Fact.STATE, "raid_took", op, place)
+
+
+def test_only_a_line_that_names_the_larder_or_the_yard_tells_of_a_raid_there() -> None:
+    """Every other speaks of a cart, also one that says it is not the larder's, and one that comes before it in the same place."""
+    lines = (line("cart", Slot.RAID), line("yard", Slot.RAID, 1, Join(True, (flag("late"), took("town")))),
+             line("no.larder", Slot.RAID, 2, Not(took("larder")), at=TWO_ID), line("not.larder", Slot.RAID, 3, took("larder", Op.IS_NOT), at=TWO_ID),
+             line("larder", Slot.RAID, 4, Join(False, (took("larder"), took("food")))))
+    made = catalogue(lines=lines, states=(state("late"), state("raid_took", StateKind.CHOICE)), second_opens=flag("on"))
+    save = with_states(new(made), on=True, late=True)
+    assert [said(look(raided(with_states(save, raid_took=place), place), made, 2)) for place in ("town", "larder", "food")] == [
+        ["yard"], ["larder"], ["no.larder"]]
+
+
+def test_a_raid_that_no_line_tells_of_is_let_go_and_the_next_is_told() -> None:
+    made = catalogue(lines=(line("cart", Slot.RAID),), states=(state("raid_took", StateKind.CHOICE),))
+    save, asked = raided(with_states(new(made), raid_took="larder"), "larder", "food"), World()
+    assert said(look(save, made, 1, asked)) == [] and RaidsTold(1) in asked.applied
+    asked = World()
+    assert said(look(raided(with_states(new(made), raid_took="food"), "food"), made, 1, asked)) == ["cart"]
+    assert not any(isinstance(change, RaidsTold) for change in asked.applied)
 
 
 STRETCHES = tuple(sorted(p.parent.name for p in SHEETS.glob("*/stretch.json")))

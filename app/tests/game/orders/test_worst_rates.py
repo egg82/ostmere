@@ -6,11 +6,12 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Value
-from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId, StretchId
+from ashfall_app.design.ids import PLAYER, BeatId, EffectId, PersonId, StateId, StretchId
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.steps import day_bar, town
 from ashfall_app.engine.core.ids import CardId, OfferId
-from ashfall_app.game.api import advance, new_save
+from ashfall_app.game.api import advance, new_save, view
+from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, encode
@@ -47,6 +48,13 @@ def taken(save: Save, made: Catalogue) -> tuple[dict[EffectId, Fraction], bool]:
 def test_each_way_takes_its_days_a_week_of_the_town_and_none_of_the_players(made: Catalogue, way: str | None, takes: dict[EffectId, int]) -> None:
     assert taken(after_it(made, worst_way=way) if way else after_it(made), made) == (takes, False)
     assert taken(after_it(made, worst_way=way, final_way="roll"), made) == ({}, False)
+
+
+def test_once_answered_it_is_among_the_answers_that_can_be_changed_on_towns_page(made: Catalogue) -> None:
+    save = after_it(made, o_worst="never", worst_way="never")
+    save = replace(save, story=replace(save.story, seen={**save.story.seen, BeatId("worst_board"): since(save.calendar)}))
+    row = next(q for q in view(save, made).questions if q.question == "o_worst")
+    assert (row.change, row.place, row.about) == (True, "town", None) and [a.answer for a in row.answers if a.stands] == ["never"]
 
 
 def test_left_and_teach_leave_the_way_as_it_was(made: Catalogue) -> None:

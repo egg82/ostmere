@@ -771,6 +771,7 @@
 {"person": "marian", "pose": "asleep in her boots", "state": "asleep", "fit": "best", "wants": null}
 {"person": "marian", "pose": "asleep in their boots", "state": "asleep", "fit": "best", "wants": null}
 {"person": "marian", "pose": "asleep in their coat", "state": "asleep", "fit": "best", "wants": null}
+{"person": "marian", "pose": "asleep sitting up", "state": "asleep_sitting", "fit": "best", "wants": null}
 {"person": "marian", "pose": "asleep sitting up, facing the clamp", "state": "asleep_sitting", "fit": "best", "wants": null}
 {"person": "marian", "pose": "asleep, with the door left open a hand's width", "state": "asleep", "fit": "best", "wants": null}
 {"person": "marian", "pose": "at the clamp", "state": "standing", "fit": "best", "wants": null}
@@ -780,6 +781,7 @@
 {"person": "marian", "pose": "by the sacks, with her tally in her hand", "state": "standing", "fit": "near", "wants": "standing_tally"}
 {"person": "marian", "pose": "counting turfs", "state": "standing", "fit": "best", "wants": null}
 {"person": "marian", "pose": "cutting a tally", "state": "standing_knife", "fit": "best", "wants": null}
+{"person": "marian", "pose": "cutting turf with a spade", "state": "bending_spade", "fit": "best", "wants": null}
 {"person": "marian", "pose": "feeding it one sack at a time", "state": "standing_wood", "fit": "near", "wants": "standing_sack"}
 {"person": "marian", "pose": "feeding the fire", "state": "standing_wood", "fit": "best", "wants": null}
 {"person": "marian", "pose": "in shirtsleeves", "state": "standing", "fit": "best", "wants": null}
