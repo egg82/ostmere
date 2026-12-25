@@ -3254,6 +3254,30 @@
         "title": "MapMark",
         "type": "object"
       },
+      "MapName": {
+        "additionalProperties": false,
+        "description": "Words written on the map. They lead nowhere, so they are no button.",
+        "properties": {
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "text",
+          "x",
+          "y"
+        ],
+        "title": "MapName",
+        "type": "object"
+      },
       "MapSheet": {
         "additionalProperties": false,
         "properties": {
@@ -3276,6 +3300,13 @@
             },
             "title": "Marks",
             "type": "array"
+          },
+          "names": {
+            "items": {
+              "$ref": "#/components/schemas/MapName"
+            },
+            "title": "Names",
+            "type": "array"
           }
         },
         "required": [
@@ -3283,7 +3314,8 @@
           "title",
           "new",
           "picture",
-          "marks"
+          "marks",
+          "names"
         ],
         "title": "MapSheet",
         "type": "object"

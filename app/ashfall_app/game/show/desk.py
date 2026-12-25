@@ -70,6 +70,7 @@ class Words:
                 self.looks.setdefault(s.id, []).append(s)
         self.drawn = frozenset(s.id for s in catalogue.screens if s.kind == "poses")
         self.pages = tuple(s for s in catalogue.screens if s.kind == "pages")
+        self.files = tuple(s for s in catalogue.screens if s.kind == "files")
         self.season_card = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "season_card"))
         self.map_opens = tuple(s for s in catalogue.screens if (s.kind, s.id) == ("screen", "map_opens"))
         self.beside: Mapping[LineKey, Beside] = {

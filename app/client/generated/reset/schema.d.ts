@@ -1131,6 +1131,17 @@ export interface components {
             /** Y */
             y: number;
         };
+        /**
+         * MapName
+         * @description Words written on the map. They lead nowhere, so they are no button.
+         */
+        MapName: {
+            text: components["schemas"]["Words"];
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+        };
         /** MapSheet */
         MapSheet: {
             sheet: components["schemas"]["Id"];
@@ -1140,6 +1151,8 @@ export interface components {
             picture: components["schemas"]["Picture"];
             /** Marks */
             marks: components["schemas"]["MapMark"][];
+            /** Names */
+            names: components["schemas"]["MapName"][];
         };
         Mark: components["schemas"]["AmountMark"] | components["schemas"]["ShareMark"];
         /**

@@ -37,6 +37,7 @@ def sheet(n: Names, s: drawn.SheetView) -> wire.MapSheet:
     return wire.MapSheet(
         sheet=s.sheet, title=s.title, new=s.new, picture=picture(n, s.picture),
         marks=[wire.MapMark(place=m.place, name=n(Named.PLACE, m.place), x=m.x, y=m.y) for m in s.marks],
+        names=[wire.MapName(text=x.text, x=x.x, y=x.y) for x in s.names],
     )
 
 

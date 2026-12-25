@@ -14,6 +14,9 @@ TITLES = ("The near side", "Over the bridge", "The dye works and the hill behind
 # the last two stand close
 SPOTS = ((TOWN, 470, 470), (MILL, 170, 250), (QUAY, 760, 620), (LANE, 250, 690), (YARD, 700, 200), (LOFT, 748, 232))
 
+NAMES = [p.MapName(text="The Long Water", x=470, y=560), p.MapName(text="Withy Hill", x=240, y=120)]
+"""Of the first two sheets."""
+
 
 def mark(t: Thing, x: int, y: int) -> p.MapMark:
     return p.MapMark(place=t.id, name=t.name, x=x, y=y)
@@ -22,7 +25,7 @@ def mark(t: Thing, x: int, y: int) -> p.MapMark:
 def sheet(i: int, new: bool = False, marks: tuple[tuple[Thing, int, int], ...] = SPOTS) -> p.MapSheet:
     drawn = p.Picture(drawing=f"map_{i + 1}", shows="A river, two bridges and the roofs along them, drawn from above", width=960,
                       height=832, light=p.Light.DAY, pieces=[p.Piece(piece=f"map_road_{i + 1}", state="whole", x=480, y=560, layer=p.Layer.STANDING, loop=None)], figures=[], focus=None, ash=[], ash_amount=0)
-    return p.MapSheet(sheet=f"n{i + 1}", title=TITLES[i], new=new, picture=drawn, marks=[mark(*m) for m in marks])
+    return p.MapSheet(sheet=f"n{i + 1}", title=TITLES[i], new=new, picture=drawn, marks=[mark(*m) for m in marks], names=NAMES[i:i + 1])
 
 
 def places(new: str | None = None) -> list[p.Place]:
