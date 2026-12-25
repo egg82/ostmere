@@ -46,14 +46,14 @@ for (const which of [".rule-when", ".rule-use"]) {
 press(part(p, 1, ".rule-close"));
 
 // a closed row on a phone at 200% text keeps room for its name: what stands beside it grows no wider than the screen allows
-assert.match(readFileSync("src/reset/css/rules.css", "utf8"), /\.rule-row:not\(\.open\) \.rule-line \{[^}]*min\(5\.7rem, 32vw\) min\(\.5rem, 10px\);[^}]*padding-inline: min\(1rem, 16px\)/);
+assert.ok(/\.rule-row:not\(\.open\) \.rule-line \{[^}]*min\(5\.7rem, 32vw\) min\(\.5rem, 10px\);[^}]*padding-inline: min\(1rem, 16px\)/.test(readFileSync("src/reset/css/rules.css", "utf8")));
 // and opened there, what it runs stands under what it waits on
-assert.match(readFileSync("src/reset/css/rules.css", "utf8"), /@container \(max-width: 16em\) \{[^@]*\.rule-to \+ \.rule-choose \{ grid-column: 2; grid-row: 2; \}/);
+assert.ok(/@container \(max-width: 16em\) \{[^@]*\.rule-to \+ \.rule-choose \{ grid-column: 2; grid-row: 2; \}/.test(readFileSync("src/reset/css/rules.css", "utf8")));
 
 // up and down say which way they go
 const styled = readFileSync("src/reset/css/rules.css", "utf8");
-assert.match(styled, /:is\(\.queue-up, \.queue-down\)::before \{ content: ""/);
-assert.match(styled, /\.queue-down::before \{[^}]*rotate\(225deg\)/);
+assert.ok(/:is\(\.queue-up, \.queue-down\)::before \{ content: ""/.test(styled));
+assert.ok(/\.queue-down::before \{[^}]*rotate\(225deg\)/.test(styled));
 
 // moved and deleted, the whole list each time. The one that moved stays open, with the keyboard on the button that moved it
 open(rows(p)[0]!);
