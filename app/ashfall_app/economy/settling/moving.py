@@ -9,6 +9,7 @@ from ..hands.called import counted, marks, moving_turns
 from ..hands.claims import left_of, worked
 from ..hands.times import worked_at
 from ..limits import cellar
+from ..limits.floors import floor
 from ..limits.pools import pool_left, tallied
 from ..measures import DUG, FULL, WEEK, Seen, digging, last_work, turns
 from ..shares import NONE
@@ -47,7 +48,7 @@ def crossings(at: Instant) -> list[int]:
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
     out += [reaches(x.gets, economy.time, left) for x in at.table.lines if (left := pool_left(at.town.plan, economy.tallies, x.source)) and x.gets > 0]
     for (card, store), left in at.wants.items():
-        more = left - amount_in(economy, store)
+        more = left + floor(at.town, store) - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(hands, economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
