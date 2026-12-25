@@ -15,19 +15,43 @@ export const FALLBACK = -2;
 export interface Shown { view: View; day: Wire["Day"] }
 export interface Entry { rule: Draft; id: number; n: number; number: string }
 
+/** While a job that the player tapped has the hands, what runs once it is done: a rule's place, Next, or otherwise. */
+function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
+  if (day.job === null || day.rule_on !== null || view.queued_on !== null) return null;
+  const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
+  return rule ?? (view.queued_can ? "next" : "otherwise");
+}
+
+const after = (ctx: ScreenContext, { view, day }: Shown): string =>
+  ctx.word("rule_after", { job: view.cards.find((c) => c.card === day.job)?.name ?? "\u2014" });
+
+/** What Next's row says: that it is the one that runs once the tapped job is done, or nothing. */
+export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen) === "next" ? after(ctx, seen) : "");
+
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
-function reason(ctx: ScreenContext, { view, day }: Shown, rule: Draft, n: number): string {
+function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
+  const { view, day } = seen, then = turn(seen);
   if (day.rule_on === n) return ctx.word("rule_on");
   if (day.passed.includes(n)) return ctx.word("rule_passed");
-  if (day.holding.includes(n)) return day.rule_on !== null && day.rule_on < n ? ctx.word("rule_behind", { n: String(day.rule_on + 1) }) : "";
+  if (then === n || (then === "otherwise" && rule.when?.kind === "otherwise")) return after(ctx, seen);
+  if (day.holding.includes(n)) {
+    const ahead = typeof then === "number" ? then : day.rule_on;
+    return ahead !== null && ahead < n ? ctx.word("rule_behind", { n: String(ahead + 1) }) : "";
+  }
   const when = day.and_waits.includes(n) ? rule.and_when : rule.when;
   const named = rule.and_when && when ? nameOf(ctx, view, when) : "";
-  if (!onStore(when)) return named;
+  if (!onStore(when)) return when && when.kind !== "otherwise" ? notThere(ctx, view, when) : "";
   const held = heldIn(ctx, view, when.store);
   if (held === null) return named;
   const cap = capOf(view, when.store);
   const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsHeld(held) });
   return named ? `${named} ${now}` : now;
+}
+
+/** A need or a season that isn't there, a season's name with a small first letter. */
+function notThere(ctx: ScreenContext, view: View, when: Rule["when"]): string {
+  const name = nameOf(ctx, view, when);
+  return ctx.word("rule_not", { what: when.kind === "season" ? name.charAt(0).toLowerCase() + name.slice(1) : name });
 }
 
 function nameOf(ctx: ScreenContext, view: View, when: Rule["when"]): string {
@@ -61,7 +85,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     also: and_when ? thingOf(ctx, view, and_when) : null,
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: id === DRAFT ? "" : id === FALLBACK ? (rest ? ctx.word("rule_on") : "") : reason(ctx, seen, rule, n),
+    why: id === DRAFT ? "" : id === FALLBACK ? (rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "") : reason(ctx, seen, rule, n),
     on: id === FALLBACK ? rest : n >= 0 && day.rule_on === n,
     passed: day.passed.includes(n),
     open: open === id,

@@ -7371,6 +7371,11 @@
             "description": "The place in `queued` of the entry that the hands are on. Null: on none.",
             "title": "Queued On"
           },
+          "queued_can": {
+            "description": "An entry of the queue can start now, so Next has a turn coming.",
+            "title": "Queued Can",
+            "type": "boolean"
+          },
           "orders": {
             "items": {
               "$ref": "#/components/schemas/OrderRows"
@@ -7556,6 +7561,7 @@
           "mixes",
           "queued",
           "queued_on",
+          "queued_can",
           "orders",
           "party_order",
           "bill",

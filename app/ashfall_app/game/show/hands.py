@@ -77,10 +77,12 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None) -> DayV
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
             and all(not isinstance(when, OnStore) or when.store in d.catalogue.stores for when in waits_of(rule))}
     place = {n: i for i, n in enumerate(kept)}
+    # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
+    passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, who: replace(day, tap=None)})), who).passed
     by = now.by if now.by is not None else next((n for n, rule in kept.items()
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
-                   tuple(place[n] for n in now.passed if n in place),
+                   tuple(place[n] for n in passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
                    doing, day.tap, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)))
@@ -98,7 +100,7 @@ def queue(d: Desk) -> QueueView:
     entries = d.save.economy.orders.queue
     kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
     on = _on(d)
-    return QueueView(tuple(_row(d, entries[n]) for n in kept), kept.index(on) if on in kept else None)
+    return QueueView(tuple(_row(d, entries[n]) for n in kept), kept.index(on) if on in kept else None, controlling(d.at.town) is not None)
 
 
 def _row(d: Desk, entry: Queued) -> QueueRow:

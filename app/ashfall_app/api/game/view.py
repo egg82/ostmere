@@ -56,6 +56,8 @@ class View(Wire):
     """The player's queue in its order. An entry that names what isn't on screen is left out."""
     queued_on: int | None
     """The place in `queued` of the entry that the hands are on. Null: on none."""
+    queued_can: bool
+    """An entry of the queue can start now, so Next has a turn coming."""
     orders: list[OrderRows]
     party_order: list[PartyChoice]
     bill: BillCard | None

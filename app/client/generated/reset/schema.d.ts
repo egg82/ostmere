@@ -2690,6 +2690,11 @@ export interface components {
              * @description The place in `queued` of the entry that the hands are on. Null: on none.
              */
             queued_on: number | null;
+            /**
+             * Queued Can
+             * @description An entry of the queue can start now, so Next has a turn coming.
+             */
+            queued_can: boolean;
             /** Orders */
             orders: components["schemas"]["OrderRows"][];
             /** Party Order */

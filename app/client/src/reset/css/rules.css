@@ -58,6 +58,8 @@
 .rule-bar .queue-tools > :is(.queue-up, .queue-down) { width: 44px; padding: 0; }
 .rule-bar .queue-tools > :is(.queue-up, .queue-down)::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border: solid currentcolor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
 .rule-bar .queue-tools > .queue-down::before { transform: translateY(-2px) rotate(225deg); }
+.rule-next .tq-line { padding-inline: 1rem; }
+.rule-next .tq-first { white-space: normal; font-size: var(--t-meta); color: var(--ink); }
 .rule-new { padding: .6rem 1rem; }
 .rule-new > .quiet-button { min-height: 44px; font-size: var(--t-body); }
 .rule-new > [hidden] { display: none; }

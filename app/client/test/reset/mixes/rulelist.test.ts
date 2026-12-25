@@ -13,7 +13,7 @@ const LONG = "Weekdays, with the long fence";
 const p = await rulesPage(withRules([OLD, WET, OTHER, TAP], { passed: [3] }));
 assert.deepEqual(rows(p).map(atRest), [
   ["1", RED, "under 2 until 4", "Sundays", "now 41"],
-  ["2", "The long wet", "", LONG, ""],
+  ["2", "The long wet", "", LONG, "not the long wet"],
   ["", "Otherwise", "", LONG, ""],
   ["4", RED, "under 25% until 75%", "Repaint the north shed (2)", "can't run"],
 ]);
@@ -35,8 +35,8 @@ assert.deepEqual(reads(rows(loose)[0]!, "at"), ["2", "", "units"]);
 
 // a rule that waits on a need, with a mix and with a card, has no marks, at rest or opened
 const when = { kind: "need", need: "n01", name: "damp" } as const;
-const needy = await rulesPage(withRules([{ kind: "mix", and_when: null, when, mix: "m1" }, { kind: "tap", and_when: null, when, card: "c01", name: "Shake out the blankets" }], { rule_on: 0 }));
-assert.deepEqual(rows(needy).slice(0, 2).map(atRest), [["1", "damp", "", LONG, "on now"], ["2", "damp", "", "Shake out the blankets", ""]]);
+const needy = await rulesPage(withRules([{ kind: "mix", and_when: null, when, mix: "m1" }, { kind: "tap", and_when: null, when, card: "c01", name: "Shake out the blankets" }], { rule_on: 0, holding: [0, 1] }));
+assert.deepEqual(rows(needy).slice(0, 2).map(atRest), [["1", "damp", "", LONG, "on now"], ["2", "damp", "", "Shake out the blankets", "rule 1 first"]]);
 assert.ok(rows(needy)[0]!.classList.contains("on"));
 for (const row of rows(needy).slice(0, 2)) {
   open(row);
