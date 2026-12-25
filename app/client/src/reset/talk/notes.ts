@@ -15,7 +15,7 @@ import { linked } from "./leads";
 import { Mention } from "./mention";
 import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
-import { boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
+import { beneath, boxOf, clip, inSight, newestOn, rectOf, seenScreen, sheetUp, shownWhole, stripNode } from "./room";
 import { TAPPED, thingOf, type Used } from "./things";
 
 type Note = Wire["Note"];
@@ -187,11 +187,11 @@ export class Notes {
     button?.focus({ preventScroll: true });
   }
 
-  /** What can be tapped, as far as it is in sight. `but`: the strip, when the box is to lie over it. */
+  /** What can be tapped, as far as it is in sight. `but`: the strip, when the box is to lie over it; what has scrolled under it can't be. */
   private taken(but: HTMLElement | null = null): Box[] {
     const panel = wide() ? document.querySelector<HTMLElement>(".game > .panel") : null;
     return Array.from(document.querySelectorAll<HTMLElement>(TAPPABLE))
-      .filter((n) => !this.box.contains(n) && !but?.contains(n))
+      .filter((n) => !this.box.contains(n) && !but?.contains(n) && !(but && beneath(n, but, this.box)))
       .map((n) => (panel?.contains(n) ? clip(rectOf(n), rectOf(panel)) : rectOf(n))).filter((r) => r.width > 0 && r.height > 0);
   }
 
