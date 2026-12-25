@@ -15,7 +15,7 @@ from ..state import Economy
 from ..stores import Town, acts
 from .counted import CARTS_ROBBED, FUEL_ROBBED
 from .first import AT_BEND, BEND, COME, bound, come
-from .guards import GUARD, PINS, TURNED, guarded, passed_by, patrolled, pinned, posted
+from .guards import GUARD, LINE_GUARD, PINNED, PINS, TURNED, guarded, line_turns_left, passed_by, patrolled, pinned, posted
 from .post import robbed
 from .places import FOOD, LEGS, Leg, fuel, full, set_to, worth
 from .raids import A_RAID, ROAD, without
@@ -67,6 +67,12 @@ class Ahead:
     """What guards each place on the list, by its answer. None for nothing, or for a guard that was moved after its turn was used."""
     pins: PlaceId | None = None
     """The leg that the iron pins are on, whether or not they have turned one away since they were put there."""
+    standing: tuple[str, ...] = ()
+    """What stands at the place this raid would go for and still has a turn: its own guard's answer, PINNED, and the whole road's."""
+    turned: bool = False
+    """Something there turns it away."""
+    fuel: bool = False
+    """It goes for the cart going out, which carries fuel and not food."""
 
 
 def ahead(town: Town) -> Ahead | None:
@@ -76,8 +82,17 @@ def ahead(town: Town) -> Ahead | None:
     town = posted(town)
     place, takes = _next(town)
     guards = {at.place: str(town.facts.value((Fact.STATE, at.guard))) if at.guard and guarded(town, at) else None for at in LEGS}
+    leg = next((leg for leg in LEGS if leg.place == place), None)
     return Ahead(place, takes, guards,
-                 next((at.place for at in LEGS if PINS + at.place in town.economy.tallies), None))
+                 next((at.place for at in LEGS if PINS + at.place in town.economy.tallies), None),
+                 _standing_at(town, leg) if leg else (), leg is not None and _stopped(town, leg), leg == FOOD and bool(fuel(town)))
+
+
+def _standing_at(town: Town, leg: Leg) -> tuple[str, ...]:
+    own = guarded(town, leg) and leg.guard not in town.economy.raids.spent_guards
+    line = leg.within == LINE and line_turns_left(town)
+    return (*((str(town.facts.value((Fact.STATE, leg.guard))),) if leg.guard and own else ()), *((PINNED,) if pinned(town, leg) else ()),
+            *((str(town.facts.value((Fact.STATE, LINE_GUARD))),) if line else ()))
 
 
 def rested(economy: Economy) -> Economy:

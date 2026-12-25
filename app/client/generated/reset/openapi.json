@@ -662,6 +662,7 @@
             "set_order": "#/components/schemas/SetOrder",
             "set_queue": "#/components/schemas/SetQueue",
             "set_rules": "#/components/schemas/SetRules",
+            "size_carts": "#/components/schemas/SizeCarts",
             "split_store": "#/components/schemas/SplitStore"
           },
           "propertyName": "kind"
@@ -702,6 +703,9 @@
           },
           {
             "$ref": "#/components/schemas/PayBill"
+          },
+          {
+            "$ref": "#/components/schemas/SizeCarts"
           },
           {
             "$ref": "#/components/schemas/SceneShown"
@@ -1133,6 +1137,14 @@
             ],
             "description": "The day of a page of `happened`, by which the page names it without its lines. Null: a page of another part.",
             "title": "Day Number"
+          },
+          "stains": {
+            "description": "The stains on a journal page, two at most; none on a page of another part.",
+            "items": {
+              "$ref": "#/components/schemas/PageMark"
+            },
+            "title": "Stains",
+            "type": "array"
           }
         },
         "required": [
@@ -1144,7 +1156,8 @@
           "gone",
           "decided",
           "day_ids",
-          "day_number"
+          "day_number",
+          "stains"
         ],
         "title": "BookPage",
         "type": "object"
@@ -2831,13 +2844,18 @@
             ],
             "description": "Null once the page leaves costs out.",
             "title": "Costs"
+          },
+          "work": {
+            "$ref": "#/components/schemas/HandSeconds",
+            "description": "Hand-seconds, for a price in hours."
           }
         },
         "required": [
           "guard",
           "name",
           "on",
-          "costs"
+          "costs",
+          "work"
         ],
         "title": "Guard",
         "type": "object"
@@ -4174,6 +4192,19 @@
         "title": "Otherwise",
         "type": "object"
       },
+      "PageMark": {
+        "description": "A line's `mark`, or what a page with none may have: the charcoal's own.",
+        "enum": [
+          "blood",
+          "soot",
+          "water",
+          "mud",
+          "smudge",
+          "ink"
+        ],
+        "title": "PageMark",
+        "type": "string"
+      },
       "PagePart": {
         "description": "A part of the page, by the id of the opening's `screen` record that says when it opens.",
         "enum": [
@@ -5230,13 +5261,13 @@
           "raids": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Thing"
+                "$ref": "#/components/schemas/Said"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The place. Null: nowhere."
+            "description": "Where the next one goes. Null: nowhere."
           },
           "loses": {
             "items": {
@@ -5252,6 +5283,25 @@
             "title": "Guards",
             "type": "array"
           },
+          "standing": {
+            "description": "What stands at the place it goes for. Empty: unguarded.",
+            "items": {
+              "$ref": "#/components/schemas/Said"
+            },
+            "title": "Standing",
+            "type": "array"
+          },
+          "turned": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Said"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "It would be turned away there. Null: it would not."
+          },
           "posted": {
             "description": "What the sheets say on the road's page.",
             "items": {
@@ -5264,6 +5314,14 @@
             "description": "False: only `posted` is known, and nothing above says where a raid would go.",
             "title": "Forecast",
             "type": "boolean"
+          },
+          "settings": {
+            "description": "What is picked on this page. Empty: nothing is.",
+            "items": {
+              "$ref": "#/components/schemas/Setting"
+            },
+            "title": "Settings",
+            "type": "array"
           }
         },
         "required": [
@@ -5272,8 +5330,11 @@
           "raids",
           "loses",
           "guards",
+          "standing",
+          "turned",
           "posted",
-          "forecast"
+          "forecast",
+          "settings"
         ],
         "title": "Road",
         "type": "object"
@@ -5417,6 +5478,31 @@
           "work"
         ],
         "title": "RunRow",
+        "type": "object"
+      },
+      "Said": {
+        "additionalProperties": false,
+        "description": "Something by its id, with its name where the sheets have one.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Said",
         "type": "object"
       },
       "SaveMix": {
@@ -6007,6 +6093,26 @@
           "view"
         ],
         "title": "Shown",
+        "type": "object"
+      },
+      "SizeCarts": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "size_carts",
+            "title": "Kind",
+            "type": "string"
+          },
+          "small": {
+            "title": "Small",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "small"
+        ],
+        "title": "SizeCarts",
         "type": "object"
       },
       "Skill": {

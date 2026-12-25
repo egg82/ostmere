@@ -551,7 +551,8 @@
         "one": "candle",
         "units": 7200000
        }
-      ]
+      ],
+      "work": 0
      },
      {
       "guard": "w2",
@@ -564,11 +565,23 @@
         "one": "biscuit",
         "units": 18000000
        }
-      ]
+      ],
+      "work": 0
      }
     ],
+    "standing": [
+     {
+      "id": "s1",
+      "name": "A lamp"
+     }
+    ],
+    "turned": {
+     "id": "s2",
+     "name": null
+    },
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "settings": []
    },
    {
     "road": "r2",
@@ -580,11 +593,15 @@
       "guard": "w3",
       "name": "A gate",
       "on": true,
-      "costs": null
+      "costs": null,
+      "work": 0
      }
     ],
+    "standing": [],
+    "turned": null,
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "settings": []
    }
   ],
   "camp": null,
@@ -1512,7 +1529,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "b257db1385ce5a79",
+   "revision": "1b27385a2a6c1684",
    "new_page_ids": [
     "j3",
     "j4",

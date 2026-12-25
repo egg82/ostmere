@@ -21,7 +21,7 @@ class Pages:
         said = [line(f"{page}_{i}", t, voice, links=[link(LinkTo.PERSON, PEOPLE[0]), link(LinkTo.PLACE, MILL)] if t == LINKED else None)
                 for i, t in enumerate(texts)]
         self.parts[part].append(w.BookPage.model_validate(
-            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], "decided": [], "day_ids": [], "day_number": None, **over}))
+            {"page": page, "title": title, "lines": said, "person": None, "sketch": None, "gone": [], "decided": [], "day_ids": [], "day_number": None, "stains": [], **over}))
         if new:
             self.new.add(page)
 

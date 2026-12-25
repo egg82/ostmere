@@ -10,7 +10,7 @@ from ....design.saying.words import digits
 from ....economy.limits.held import gone_out
 from ....economy.nights.raids import coming
 from ....economy.settling.spans import reaches
-from ....economy.stores import NO_CAP, STRIPS
+from ....economy.stores import NO_CAP, STRIPS, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -70,26 +70,27 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
     seg, new, rated = economy.stores.get(store), store not in d.real.page.looked.stores, store not in d.words.claims
-    if seg is None:
-        return StoreView(store, None, None, None, (), makes, (), None, None, new, rated=rated)
+    if seg is None and not d.first_day:   # past the opening nobody has counted it (SC47)
+        return StoreView(store, None, None, _limit(d, store), (), makes, (), None, None, new, rated=rated)
+    seg = seg or Segment(economy.time, 0, 0, None)
     if not rated:
         return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), _limit(d, store), (), makes, (), None, None, new,
                          rated=rated)
-    rate, cap = d.at.table.rates.get(store, Fraction(0)), _limit(d, store)
+    rate, top = d.at.table.rates.get(store, Fraction(0)), _limit(d, store)
     whole, there = math.floor(rate * RATE_SCALE), seg.start_value
     named = _added_up(named, whole)
-    fills = None if cap is None or cap <= there or rate <= 0 else reaches(rate, economy.time, cap - there)
+    fills = None if top is None or top <= there or rate <= 0 else reaches(rate, economy.time, top - there)
     empties = None if rate >= 0 or there == 0 else reaches(rate, economy.time, -there)
-    limit = None if not whole else max(cap, there) if whole > 0 and cap is not None else 0 if whole < 0 else None
-    return StoreView(store, None, Segment(economy.time, there, whole, limit), cap, named, makes, (),
+    limit = None if not whole else max(top, there) if whole > 0 and top is not None else 0 if whole < 0 else None
+    return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
                      untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else ())
 
 
 def _limit(d: Desk, store: StoreId) -> int | None:
-    """The engine holds a store with no limit to NO_CAP, and the page is told it has none."""
-    cap = d.at.caps.get(store)
-    return None if cap == NO_CAP else cap
+    """The engine holds a store with no limit to NO_CAP, and the page is told it has none. One that never held anything is in no table."""
+    top = d.at.caps[store] if store in d.at.caps else cap(d.at.town, store)
+    return None if top == NO_CAP else top
 
 
 def raid_said(d: Desk, store: StoreId) -> str | None:

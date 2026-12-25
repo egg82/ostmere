@@ -50,7 +50,7 @@ def test_a_cart_of_peat_loses_what_its_own_rate_says(made: Catalogue) -> None:
     last = dawns(made, holding(meals=900), 3, peat, cart=58)[-1]
     said = ahead(town(aboard(holding(meals=900), 58), made, facts_of(made, {**ROAD_TOWN, **peat})))
     assert stolen(last) == [("food", "charcoal", 58)] and counted(made, last) == (True, False)
-    assert said is not None and dict(said.takes) == {CHARCOAL: units(58)}
+    assert said is not None and dict(said.takes) == {CHARCOAL: units(58)} and said.fuel
 
 
 @pytest.mark.parametrize(("has", "lost"), [(40, 40), (192, 96)])
@@ -72,6 +72,11 @@ def test_with_no_cart_out_a_raid_takes_neither_fuel_nor_food(made: Catalogue) ->
 def test_one_that_is_turned_away_takes_no_fuel(made: Catalogue, more: Mapping[Name, Value]) -> None:
     last = dawns(made, holding(meals=900), 3, {**FUEL, **more}, cart=96)[-1]
     assert stolen(last) == [("food", None, 0)] and counted(made, last) == (False, False)
+
+
+def test_the_forecast_names_what_stands_before_the_fuel_and_that_it_turns_it_away(made: Catalogue) -> None:
+    said = ahead(town(holding(meals=900), made, facts_of(made, {**ROAD_TOWN, **FUEL, **LINE, **guard("escort")})))
+    assert said is not None and (said.standing, said.turned, said.fuel) == (("escort",), True, True) and not said.takes
 
 
 def test_a_raid_for_the_wood_coming_home_finds_no_fuel(made: Catalogue) -> None:
