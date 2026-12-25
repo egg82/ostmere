@@ -16,6 +16,7 @@ from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
+from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, ends_before, next_begun, with_bars
 from .cards import finish, held_up, paces, state_of, stops_short, withdrawn
 from .fires import fired
 from .live import LiveFacts
@@ -80,6 +81,10 @@ class Loop:
         """Who has gone out on what since the facts were read. The loop's own facts have it already."""
         self._last: tuple[object, Instant] | None = None
         """The last instant that nothing more came of, and `live.stands` then. It holds for that very economy until a fact changes."""
+        self.bar: SeenBar | None = None
+        """The bar that has just ended, while it may come round again."""
+        self._turns: list[int] = []
+        """When something that was read since then, as the hands were free, would turn at the rates of that bar."""
 
     def _left(self, begun: Economy) -> None:
         for card, state in begun.cards.items():
@@ -125,9 +130,20 @@ class Loop:
         held = how_held(town, wants, caps)
         full = frozenset(s for s, how in held.items() if how.full and not how.wanted_by)
         filled = frozenset(s for u in running for s, _ in u.makes)
-        asked = running, workers, held, room_now(town, workers)
-        day = partial(a_day, town, asked, settled_by)
-        return Instant(town, settled_by(asked), caps, wants, full, filled, workers, on_owed(workers), day)
+        of = running, workers, held, room_now(town, workers)
+        day = partial(a_day, town, of, settled_by)
+        at = Instant(town, settled_by(of), caps, wants, full, filled, workers, on_owed(workers), day)
+        self._passes(at)
+        return at
+
+    def _passes(self, at: Instant) -> None:
+        if self.bar is None:
+            return
+        if at.town.economy.stores != self.bar.then.stores:
+            self.bar = None
+            return
+        there = self.bar.moving(at)
+        self._turns += [*crossings(there), *asked(there)]
 
     def run(self, to: int, watched: frozenset[StateId] | None = None, seen: Callable[[Instant], None] | None = None) -> Finished | None:
         """`watched` has the counts that the story settles by. With it given, the loop stops as one of them changes and as a party leaves,
@@ -166,8 +182,7 @@ class Loop:
             done = next_finish(at)
             if self.economy.time == to and not (done and done[0] == to):
                 return None
-            until: int = min([to, *events(at), *([done[0]] if done else list[int]())])
-            self.economy = after(at, until)
+            until = self._moves(at, [to, *events(at), *([done[0]] if done else list[int]())], seen is None)
             if done and done[0] == until:
                 there, card = replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]]
                 if stops_short(there, card):
@@ -175,6 +190,21 @@ class Loop:
                     continue
                 self.economy, told = finish(there, card)
                 return told
+
+    def _moves(self, at: Instant, stops: list[int], repeats: bool) -> int:
+        """To the first of `stops`, or by as many bars of the pattern as end before anything else."""
+        until, ends, was = min(stops), list[int](), self.bar
+        bar = bar_begun(at) if repeats else None
+        if bar is not None:
+            stops.remove(bar.ends)
+            if was and was.again(bar, at, self.live.counts):
+                ends = ends_before(bar, min(*stops, *self._turns))
+            until = ends[-1] if ends else until
+        economy = after(at, until)
+        self.economy = with_bars(bar, economy, len(ends) - 1) if bar and len(ends) > 1 else economy
+        self._turns = []
+        self.bar = SeenBar(bar, at.table, dict(self.live.counts), next_begun(bar, self.economy)) if bar and until < min(stops) else None
+        return until
 
 
 def next_finish(at: Instant) -> tuple[int, CardId] | None:
@@ -190,6 +220,12 @@ def next_finish(at: Instant) -> tuple[int, CardId] | None:
 
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
+    ends = full_at(at.town, at.table.each)
+    return crossings(at) if ends is None else [*crossings(at), ends]
+
+
+def crossings(at: Instant) -> list[int]:
+    """The same, but for the end of the bar of a line."""
     economy = at.town.economy
     out: list[int | None] = [economy.dusk]
     marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day)), *marks(at.town)]
@@ -209,7 +245,7 @@ def events(at: Instant) -> list[int]:
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
     out += [reaches(hands, economy.time, left_of(economy.claims[n])) for n, hands in at.owed.items()]
     out += [reaches(pace, economy.time, left) for pace, left in turns_at(at.town, at.table.each)]
-    out += [*(case.ends for case in economy.cases), full_at(at.town, at.table.each)]
+    out += [*(case.ends for case in economy.cases)]
     out += [since + WEEK for name, since in economy.tallies.items() if name.startswith(FULL)]
     return [when for when in out if when is not None and when > economy.time]
 
