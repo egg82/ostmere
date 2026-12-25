@@ -12,9 +12,9 @@ def first_day() -> dict[str, object]:
     short = k.Block(reason=None, short=[amount(1, 4)], unmet=[], halves=[], waits_for=[])
     waiting = k.Block(reason=None, unmet=["Ladder level 3 · have 1", "Mend the quay ×2 · have 0"],
                       halves=[k.Need(asked="Ladder level 3", have=1), k.Need(asked="Mend the quay ×2", have=0)], short=[], waits_for=[Wait.NEEDS])
-    felt = [a.Felt(need="n01", name="damp", costs_now="-15% brush speed", tone=Tone.COLD),
-            a.Felt(need="n02", name="peckish", costs_now="+40% biscuits eaten", tone=Tone.HUNGRY),
-            a.Felt(need="n03", name="yawning", costs_now="-35% brush speed", tone=Tone.TIRED)]
+    felt = [a.Felt(need="n01", name="damp", costs_now="-15% brush speed", tone=Tone.COLD, need_out=None),
+            a.Felt(need="n02", name="peckish", costs_now="+40% biscuits eaten", tone=Tone.HUNGRY, need_out=None),
+            a.Felt(need="n03", name="yawning", costs_now="-35% brush speed", tone=Tone.TIRED, need_out=None)]
     return {"camp": camp(), "coming": a.Coming(at=NOW + 420, later=False), "felt": felt, "opened": a.Opened(open_parts=[PagePart.BOOK, PagePart.MIX], open_skills=["k1"]), "cards": [card(1, one_tap=CardTap.START, glows=True), card(2, matters=Matters.SHORT, price=[price(1, 6, 2)], blocked=short),
                                     card(3, blocked=waiting, times=0), card(4, one_tap=CardTap.START, times=8)]}
 

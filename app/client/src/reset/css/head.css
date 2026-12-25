@@ -31,6 +31,10 @@ button.goal-line, .goal-way, .head-tile { cursor: pointer; }
 .chip[data-tone="hungry"] > .chip-word::before { content: "\25D0" / ""; }
 .chip[data-tone="tired"] > .chip-word::before { content: "\263E" / ""; }
 .chip-cost { display: block; color: var(--ink); }
+.chip-out { display: block; color: var(--ink); }
+button.chip-out { display: flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; text-align: left; font: inherit; color: var(--ink-hi); background: transparent; cursor: pointer; }
+button.chip-out::after { content: "\203A"; padding-left: .5rem; font-size: var(--t-story); line-height: 1; }
+button.chip-out:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 .head-tiles { display: flex; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .head-tiles.unfolded { position: sticky; z-index: 4; top: var(--goal-h, 0px); }
@@ -114,7 +118,7 @@ button.goal-line, .goal-way, .head-tile { cursor: pointer; }
 :is(.store-top, .rate-go, .store-turn, .store-more):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 :is(.store-top, .rate-go, .store-turn, .store-more):active { background: var(--press); }
 @media (hover: hover) { :is(.store-top, .rate-go, .store-turn, .store-more):hover { background: var(--press); } }
-@media (hover: hover) { .head-tile:hover, .goal-way:hover, button.goal-line:hover { background: var(--press); } }
+@media (hover: hover) { .head-tile:hover, .goal-way:hover, button.goal-line:hover, button.chip-out:hover { background: var(--press); } }
 :is(.goal-line, .goal-way, .head-tile):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* the camp's level (head/camp.ts): its level, the next thing and the bar to it. It is warm, being the player's, and no control. */

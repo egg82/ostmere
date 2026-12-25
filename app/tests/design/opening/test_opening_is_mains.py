@@ -63,7 +63,9 @@ def test_every_line_has_mains_words() -> None:
             assert line["in"] == "screen", line["id"]   # main had no note beside a thing to take these from (567)
             continue
         assert line["text"] == texts[line["from"].removeprefix("old:")], line["id"]
-    for word in rows("ui-words"):
+    ours = [w for w in rows("ui-words") if w["from"] == "new"]
+    assert [(w["kind"], w["id"]) for w in ours] == [("need_out", "cold")]   # main said nothing of a fire that is out (663)
+    for word in (w for w in rows("ui-words") if w not in ours):
         many = word.get("plural", word["text"])   # main's word is the one said of any number but one
         assert many == texts[word["from"].partition("#")[2]], word["id"]
 

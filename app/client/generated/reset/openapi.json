@@ -2644,15 +2644,52 @@
           },
           "tone": {
             "$ref": "#/components/schemas/Tone"
+          },
+          "need_out": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeltOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "need",
           "name",
           "costs_now",
-          "tone"
+          "tone",
+          "need_out"
         ],
         "title": "Felt",
+        "type": "object"
+      },
+      "FeltOut": {
+        "additionalProperties": false,
+        "description": "What fills the need stands still for want of the store it burns.",
+        "properties": {
+          "text": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes: a job that gives some. Null: none is on screen."
+          }
+        },
+        "required": [
+          "text",
+          "leads"
+        ],
+        "title": "FeltOut",
         "type": "object"
       },
       "Figure": {

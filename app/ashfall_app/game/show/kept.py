@@ -2,12 +2,11 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
-from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join, Op
-from ...design.effects import StoreTarget
 from ...design.ids import StateId
 from ...design.parts.levels import Level, Measures
 from ...economy.cards import state_of
+from ...economy.needs.cures import gives
 from ...economy.skills.tops import NEW, reach
 from ...economy.stores import amount_in
 from ...engine.core.ids import CardId, SkillId, StoreId
@@ -144,7 +143,7 @@ def found_at(d: Desk, short: Iterable[StoreId]) -> Waited | None:
     the player has opened, with all else it waits for holding. None where a card of a stretch that has opened makes the store,
     on screen yet or not."""
     for store in short:
-        if any(card.stretch in d.save.story.opened and makes(d, card, store) for card in d.catalogue.cards.values()):
+        if any(card.stretch in d.save.story.opened and gives(card, store, d.facts.holds) for card in d.catalogue.cards.values()):
             continue
         waited = [level for beat in d.catalogue.beats.values()
                   if beat.id not in d.save.story.seen and any(m.store == store and not m.takes and d.facts.holds(m.when) for m in beat.moves)
@@ -152,11 +151,6 @@ def found_at(d: Desk, short: Iterable[StoreId]) -> Waited | None:
         if waited:
             return _skill(d, min(waited, key=lambda level: (level.level, level.of)))
     return None
-
-
-def makes(d: Desk, card: Card, store: StoreId) -> bool:
-    return (store in card.brings or card.standing is not None and any(s == store for s, _ in card.standing.makes)
-            or any(isinstance(t, StoreTarget) and t.store == store for pay, _ in card.pays if d.facts.holds(pay.when) for t in pay.reaches))
 
 
 def _level_waited(d: Desk, when: Condition) -> Level | None:
