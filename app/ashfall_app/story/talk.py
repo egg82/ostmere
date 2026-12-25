@@ -17,8 +17,8 @@ from .reading import Working
 from .results import said
 from .state import RaidSaid, Said, Story
 
-CHATTER, BESIDE_A_SCENE, NAGS = 2, 1, 1
-"""The most of each in one visit (EN72). Beside a scene there is less chatter."""
+CHATTER, NAGS = 2, 1
+"""The most of each in one visit (EN72)."""
 ONCE_SHOWN = (Slot.CHATTER, Slot.NAG)
 """Daily talk. A line of it with words is said, and sets what it sets, once it has been on screen (rulings 572a, 577)."""
 
@@ -45,7 +45,7 @@ class _Pass:
 
 def talk(work: Working, raids: tuple[Raid, ...], began: bool, with_scene: bool) -> Talked:
     """A visit that `began` has chatter, a nag and, if there were raids, one line for them all. Pages and notes are written whenever the story moves."""
-    chatter = _say(work, list(islice(_fresh(work, Slot.CHATTER, _this_act(work)), BESIDE_A_SCENE if with_scene else CHATTER))) if began else ()
+    chatter = _say(work, _chatter(work, with_scene)) if began else ()
     nags = _say(work, list(islice(_fresh(work, Slot.NAG, work.story.opened), NAGS))) if began else ()
     pages = _say(work, _in_story_order(work, list(_fresh(work, Slot.JOURNAL, work.story.opened))))
     notes = _say(work, _in_story_order(work, list(_fresh(work, Slot.SCREEN, work.story.opened))))
@@ -56,6 +56,19 @@ def talk(work: Working, raids: tuple[Raid, ...], began: bool, with_scene: bool) 
     if once or pages:
         work.change(replace(work.story, said=work.story.said | once, journal=(*work.story.journal, *pages)))
     return Talked((*nags, *chatter, *told), notes)
+
+
+def _chatter(work: Working, with_scene: bool) -> list[Line]:
+    """One that is ready is left for the next visit, but a visit without a scene says one even if it's the last. A line with no
+    words is nothing to say: it only sets, and isn't counted."""
+    ready, picked = 0, list[Line]()
+    for line in _fresh(work, Slot.CHATTER, _this_act(work)):
+        ready += bool(line.text)
+        picked.append(line)
+        if ready > CHATTER:
+            break
+    says = [line for line in picked if line.text][:max(0 if with_scene else 1, ready - 1)]
+    return [line for line in picked if not line.text or line in says]
 
 
 def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:

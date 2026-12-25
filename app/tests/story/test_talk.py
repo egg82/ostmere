@@ -54,9 +54,18 @@ def test_en72_a_visit_has_two_chatter_lines_and_one_nag_the_latest_stretch_first
     assert visits(made, with_states(new(made), on=True), 3) == [["nag.1", "new.1", "old.1"], ["nag.2", "old.2"], []]
 
 
-def test_en72_a_visit_that_plays_a_scene_has_one_chatter_line_and_its_nag() -> None:
-    made = catalogue((beat("one"),), lines=(chat("c.1"), chat("c.2", 2), chat("c.3", 3), chat("c.4", 4), nag("nag.1")))
-    assert visits(made, new(made), 3) == [["nag.1", "c.1"], ["c.2", "c.3"], ["c.4"]]
+def test_en72_a_visit_leaves_a_chatter_line_for_the_next_unless_it_has_no_scene_and_it_is_the_last() -> None:
+    def said(ready: int) -> list[int]:
+        """How many each of three visits says, the first of them with a scene."""
+        made = catalogue((beat("one"),), lines=tuple(chat(f"c.{n}", n) for n in range(1, ready + 1)))
+        return [len(lines) for lines in visits(made, new(made), 3)]
+    assert [said(n) for n in (1, 2, 3, 4)] == [[0, 1, 0], [1, 1, 0], [2, 1, 0], [2, 1, 1]]
+
+
+def test_en72_a_line_without_words_is_not_counted_and_sets_beside_a_scene() -> None:
+    made = catalogue((beat("one"),), lines=(replace(line("quiet", Slot.CHATTER, sets=sets(on=True)), text=""), chat("c.1", 2), chat("c.2", 3)), states=(state("on"),))
+    got = look(new(made), made, 1)
+    assert said(got) == ["c.1"] and got.save.story.states[StateId("on")] is True
 
 
 def test_en71_once_one_version_of_a_line_is_said_no_other_plays() -> None:
