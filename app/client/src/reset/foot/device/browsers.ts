@@ -1,49 +1,59 @@
-// The account's browsers, asked for as the sheet opens: each with when it was last used, this one named, and Remove, which asks first.
+// The account's browsers, asked for as the part opens: each with when it was last used, this one named, and Remove. Once Remove is
+// pressed its button says Keep, so that a second press where the finger is takes it back, and Remove stands to its left.
 // Removing this one ends its session, so the page starts again, as today's does.
 import { ApiFailure } from "../../../api/api";
 import type { Device, Devices } from "../../../api/types";
 import { dateOf } from "../../../game/page/format";
-import { el, setText } from "../../../ui/dom";
-import { refusedWord, type AccountServer } from "./account";
+import { el, keyed, setText } from "../../../ui/dom";
+import { button, row } from "../more/row";
 import type { ScreenContext } from "../../shell/screen";
+import { refusedWord, type AccountServer } from "./account";
+
+interface Item { node: HTMLLIElement; draw(d: Device): void }
 
 export function browsersPart(account: AccountServer, word: ScreenContext["word"], reload: () => void): HTMLElement {
-  const node = el("section", "device-part device-browsers");
-  const list = el("ul", "device-list");
-  const note = el("p", "device-note");
+  let open = true;
+  const part = row("sub device-browsers", () => { open = !open; part.set(open); });
+  const list = el("ul", "sm-devices");
+  const note = el("p", "sm-note device-note");
   note.setAttribute("role", "status");
-  node.append(el("h3", "device-heading", word("heading/devices_list_heading")), el("p", "device-lead", word("devices_list_lead")), list, note);
+  part.body.append(list, note);
+  part.draw(word("heading/devices_list_heading"), "");
+  part.set(open);
   let devices: readonly Device[] = [];
-  let asking: number | null = null;   // the row whose Remove asks once more
+  let asking: number | null = null;
   let busy = false;
+  let items = new Map<string, Item>();
 
-  const tap = (className: string, text: string, then: () => void): HTMLButtonElement => {
-    const button = el("button", className, text);
-    button.type = "button";
-    button.disabled = busy;
-    button.addEventListener("click", then);
-    return button;
+  const item = (d: Device): Item => {
+    const node = el("li", "sm-item device-row"), what = el("p"), name = el("span", "device-name"), under = el("small");
+    let here = d;
+    const go = button("main-button", () => { void run(() => account.removeDevice(here.device_id), here.this_device); });
+    const own = button("quiet-button", () => { asking = asking === here.device_id ? null : here.device_id; draw(); });
+    const acts = el("div", "sm-acts");
+    what.append(name, under);
+    acts.append(go, own);
+    node.append(what, acts);
+    return {
+      node,
+      draw: (now) => {
+        here = now;
+        const asked = asking === now.device_id;
+        setText(name, now.label);
+        setText(under, asked ? word(now.this_device ? "devices_signs_out_this" : "devices_signs_out")
+          : now.this_device ? word("devices_list_this") : word("devices_list_seen", { seen: dateOf(now.last_seen_at) }));
+        setText(go, word("devices_list_remove"));
+        setText(own, word(asked ? "ask_keep" : "devices_list_remove"));
+        go.hidden = !asked;
+        go.disabled = own.disabled = busy;
+      },
+    };
   };
 
-  const row = (d: Device): HTMLLIElement => {
-    const li = el("li", "device-row");
-    const what = el("p", "device-what");
-    what.append(el("span", "device-name", d.label));
-    if (d.this_device) what.append(el("span", "device-this", word("devices_list_this")));
-    li.append(what, el("p", "device-seen", word("devices_list_seen", { seen: dateOf(d.last_seen_at) })));
-    const acts = el("div", "device-acts");
-    if (asking === d.device_id) {
-      li.append(el("p", "device-ask", word("devices_list_remove_ask")));
-      acts.append(tap("quiet-button", word("devices_list_remove_no"), () => { asking = null; draw(); }),
-        tap("main-button", word("devices_list_remove_yes"), () => { void run(() => account.removeDevice(d.device_id), d.this_device); }));
-    } else {
-      acts.append(tap("quiet-button", word("devices_list_remove"), () => { asking = d.device_id; draw(); }));
-    }
-    li.append(acts);
-    return li;
+  const draw = (): void => {
+    items = keyed(list, [...devices], (d) => String(d.device_id), items, item);
+    for (const d of devices) items.get(String(d.device_id))!.draw(d);
   };
-
-  const draw = (): void => { list.replaceChildren(...devices.map(row)); };
 
   /** `signedOut`: the ask removes this browser. */
   const run = async (ask: () => Promise<Devices>, signedOut = false): Promise<void> => {
@@ -68,5 +78,5 @@ export function browsersPart(account: AccountServer, word: ScreenContext["word"]
   };
 
   void run(() => account.devices());
-  return node;
+  return part.node;
 }

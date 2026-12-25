@@ -5,23 +5,26 @@ import { qrSvg } from "../../../ui/devices/qr";
 import { notMadeWord, type AccountServer } from "./account";
 import { ticking } from "../../shell/clock";
 import type { ScreenContext } from "../../shell/screen";
+import { button } from "../more/row";
 
-/** `stop` is for the sheet closing: no countdown runs unseen, and an answer still on its way is dropped. */
+/** `stop` is for the part closing: no countdown runs unseen, and an answer still on its way is dropped. */
 export function codePart(account: AccountServer, word: ScreenContext["word"]): { node: HTMLElement; stop(): void } {
-  const node = el("section", "device-part device-code");
+  const node = el("section", "sm-code device-code");
   const code = el("p", "device-code-text");
   const tile = el("div", "qr-tile");
-  const note = el("p", "device-note");
-  const again = el("button", "quiet-button", word("code_new"));
-  again.type = "button";
-  node.append(el("p", "device-lead", word("code_lead")), code, tile, note, again);
+  const note = el("p", "sm-note device-note");
+  const how = el("p", "sm-note", word("code_how")), once = el("p", "sm-note", word("code_once")), side = el("div");
+  const again = button("quiet-button", () => void make());
+  again.textContent = word("code_new");
+  side.append(how, code, once, note, again);
+  node.append(tile, side);
   let timer: number | undefined, stopped = false;
 
   const gone = (why: string): void => {
     window.clearInterval(timer);
     setText(code, "");
     tile.replaceChildren();
-    tile.hidden = true;
+    tile.hidden = how.hidden = once.hidden = true;
     setText(note, why);
     again.hidden = false;
   };
@@ -30,12 +33,12 @@ export function codePart(account: AccountServer, word: ScreenContext["word"]): {
     const endsAt = performance.now() + made.expires_in_s * 1000;
     const tick = (): void => {
       const left = (endsAt - performance.now()) / 1000;
-      if (left > 0) setText(note, word("code_note", { d: ticking(left) }));
+      if (left > 0) setText(note, word("code_left", { d: ticking(left) }));
       else gone(word("code_gone"));
     };
     setText(code, made.transfer_code);
     tile.replaceChildren(qrSvg(made.qr, made.transfer_code));
-    tile.hidden = false;
+    tile.hidden = how.hidden = once.hidden = false;
     timer = window.setInterval(tick, 1000);
     tick();
   };
@@ -51,7 +54,6 @@ export function codePart(account: AccountServer, word: ScreenContext["word"]): {
     }
   };
 
-  again.addEventListener("click", () => void make());
   void make();
   return { node, stop: () => { stopped = true; window.clearInterval(timer); } };
 }
