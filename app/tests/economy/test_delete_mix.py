@@ -3,7 +3,7 @@ from dataclasses import replace
 
 from ashfall_app.design.ids import PersonId
 from ashfall_app.economy.hands.mixes import delete_mix
-from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, MixShare, Otherwise, SeasonIs, StoreLevel
+from ashfall_app.economy.state import AmountMark, CardShare, Day, Mix, MixRule, MixShare, OnStore, Otherwise, SeasonIs
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.towns import holding
 
@@ -13,8 +13,8 @@ ANN, BO = PersonId("ann"), PersonId("bo")
 
 
 def test_the_rules_that_run_it_go_and_the_latches_stay_with_their_own_rules():
-    low = StoreLevel(StoreId("wood"), False, 1, 2)
-    high = StoreLevel(StoreId("clay"), True, 4, 3)
+    low = OnStore(StoreId("wood"), False, AmountMark(1), AmountMark(2))
+    high = OnStore(StoreId("clay"), True, AmountMark(4), AmountMark(3))
     rules = (MixRule(low, GONE), MixRule(SeasonIs("wet"), KEPT), MixRule(high, KEPT), MixRule(Otherwise(), GONE))
     mixes = (Mix(GONE, "Gone", (DIG,)), Mix(KEPT, "Kept", (DIG,)))
     economy = replace(holding(), mixes=mixes, days={ANN: Day(GONE, rules, (0, 2)), BO: Day(KEPT)})

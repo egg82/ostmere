@@ -12,7 +12,7 @@ from ashfall_app.design.compile.build import compile_found
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.ids import PLAYER, CrewId
 from ashfall_app.economy.skills.tops import NEW, reach
-from ashfall_app.economy.state import CardShare, MixRule, Otherwise, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, MixRule, OnStore, Otherwise, TapRule
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Action, GiveAnswer, RunMix, SaveMix, SceneShown, Send, SetRules, Why
@@ -134,11 +134,10 @@ class Player:
     def rule(self, at: int, order: Row) -> TapRule | MixRule:
         """Only the player's rules tap a card: one of hers runs a mix of its card alone."""
         then: Any = order["then"]
-        when = Otherwise() if order["when"] == "AfterTime" else StoreLevel(
-            StoreId(order["subject"]["store"]), False, order["value"] * QUANTITY_SCALE, order["release"] * QUANTITY_SCALE)
+        when = Otherwise() if order["when"] == "AfterTime" else OnStore(StoreId(order["subject"]["store"]), False, AmountMark(order["value"] * QUANTITY_SCALE), AmountMark(order["release"] * QUANTITY_SCALE))
         if not isinstance(then, str):
             return MixRule(when, MixId(then["mix"]))
-        if not then.startswith("n1_") and isinstance(when, StoreLevel):
+        if not then.startswith("n1_") and isinstance(when, OnStore):
             return TapRule(when, CardId(then))
         if all(m.id != then for m in self.save.economy.mixes):
             self.do(at, SaveMix(MixId(then), (CardShare(CardId(then), 10_000),), then))

@@ -14,7 +14,7 @@ from ashfall_app.design.ids import OPENING, PLAYER, StateId
 from ashfall_app.design.opening.needs import Need, NeedFill, NeedTold, Tone
 from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.design.records import Screen, StateDef, StateKind
-from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, Otherwise, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, Day, Mix, MixRule, OnStore, Otherwise, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, Why
@@ -132,7 +132,7 @@ def test_the_view_offers_the_cure_and_not_the_rest() -> None:
     assert (lacks[MEAL], lacks[SECOND]) == (None, Refusal(Why.BUSY, card=FIRST))
 
 
-ON = StoreLevel(StoreId("fat"), False, units(100), units(200))
+ON = OnStore(StoreId("fat"), False, AmountMark(units(100)), AmountMark(units(200)))
 
 
 def by_entry(s: Save) -> Save:

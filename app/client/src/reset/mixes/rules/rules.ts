@@ -8,7 +8,7 @@ import { percent } from "../facts";
 import { capOf, sharesOf, type Pair } from "./level";
 import { canMake, newRule } from "./rulenew";
 import { ruleRow, SLOTS, type RuleRow } from "./rulerow";
-import { onStore, setRules, type Rule } from "./ruleset";
+import { onStore, setRules, type Mark, type Rule, type StoreRule } from "./ruleset";
 
 function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SLOTS): string {
   if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
@@ -17,9 +17,11 @@ function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SL
   return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n, m, mix });
 }
 
-/** An old rule's amounts, where there is no limit to read them against. */
-const inItems = (shape: string, when: { level_units: number; until_units: number }): string =>
-  shape.replace(/\u0001%?/, () => itemsSet(when.level_units)).replace(/\u0002%?/, () => itemsSet(when.until_units));
+/** A rule's marks as they are, where there is no limit to read an amount against. */
+const inItems = (shape: string, when: StoreRule): string => {
+  const set = (mark: Mark): string => (mark.kind === "units" ? itemsSet(mark.units) : `${percent(mark.share)}%`);
+  return shape.replace(/\u0001%?/, () => set(when.at)).replace(/\u0002%?/, () => set(when.until));
+};
 
 /** The sentence as it is heard. */
 const said = (shape: string, levels: Pair | null, mix: string): string =>
@@ -73,7 +75,7 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
         const { when } = rule;
         const cap = onStore(when) ? capOf(view, when.store) : null;
         const levels = onStore(when) ? sharesOf(when, cap) : null;
-        const shape = when.kind === "store" && !levels ? inItems(lineOf(ctx, when, SLOTS), when) : lineOf(ctx, when, SLOTS);
+        const shape = onStore(when) && !levels ? inItems(lineOf(ctx, when, SLOTS), when) : lineOf(ctx, when, SLOTS);
         rows.get(`${owner} ${keys[at]!}`)!.draw({
           rules: day.rules, at, line: said(shape, levels, sets), shape, mix: sets, cap, passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
         });

@@ -11,7 +11,7 @@ from ...engine.core.ids import CardId, MixId
 from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
 from ..stages import under_way
-from ..state import CardShare, Day, Economy, MixShare, NeedIs, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, StoreLevel, StoreShares, TapRule
+from ..state import CardShare, Day, Economy, MixShare, NeedIs, OnStore, Otherwise, QueuedMix, QueuedRun, Rule, RuleKind, SeasonIs, TapRule
 from ..stores import Town, amount_in
 from .line_runs import can_begin
 
@@ -63,7 +63,7 @@ def rule_holds(town: Town, day: Day, n: int) -> bool:
 
 def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:
     match when:
-        case StoreLevel() | StoreShares():
+        case OnStore():
             return on
         case SeasonIs(season):
             return facts.value((Fact.STATE, "season")) == season

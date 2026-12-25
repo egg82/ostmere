@@ -9,7 +9,7 @@ from ashfall_app.design.conditions import Atom, Fact, Op
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.design.parts.kept import Holder
-from ashfall_app.economy.state import Day, MixRule, OnStore, QueuedMix, StoreLevel, StoreShare, StoreShares, TapRule
+from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, QueuedMix, ShareMark, StoreShare, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE, units
 from tests.economy.hands.test_hands import CUT, DIG, mix, on, town
@@ -20,7 +20,7 @@ LARGER = Atom(Fact.SEEN, "larger", Op.TRUE)
 MADE = small(rate("room", On.CAP, "wood", 40, Per.STANDING, Do.SET), rate("more", On.CAP, "wood", 80, Per.STANDING, Do.SET, LARGER),
              rate("burns", On.STORE, "wood", -2), cards=(DIG, replace(CUT, standing=line("cut", {"wood": 4}).standing)))
 """Wood goes up by two an hour while it is cut, and down by two while it isn't."""
-QUARTER = StoreShares(WOOD, False, 2500, 7500)
+QUARTER = OnStore(WOOD, False, ShareMark(2500), ShareMark(7500))
 
 
 def ruled(when: OnStore, wood: int, made: Catalogue = MADE) -> Played:
@@ -68,13 +68,13 @@ def test_a_larger_cap_alone_sets_a_rule_off() -> None:
 
 
 def test_an_amount_stays_where_it_is() -> None:
-    loop = through(ruled(StoreLevel(WOOD, False, units(10), units(30)), 30), 2 * HOUR)
+    loop = through(ruled(OnStore(WOOD, False, AmountMark(units(10)), AmountMark(units(30))), 30), 2 * HOUR)
     assert turned(larger(loop), 20) == [(False, 26), (True, 10), (False, 30)]
 
 
 @pytest.mark.parametrize("taps", [False, True])
 def test_one_at_the_whole_comes_on_as_the_store_is_full(taps: bool) -> None:
-    when = StoreShares(WOOD, True, 10_000, 5000)
+    when = OnStore(WOOD, True, ShareMark(10_000), ShareMark(5000))
     rule = TapRule(when, CardId("dig")) if taps else MixRule(when, mix("dig").id)
     loop = town(MADE, mix("dig", dig=10_000), mix("cut", cut=10_000), days={PLAYER: Day(mix("cut").id, (rule,))}, facts=OPEN, wood=38)
     assert turned(loop, 13) == [(False, 38), (True, 40), (False, 20)]
@@ -100,7 +100,7 @@ CELLAR = replace(rate("cellar", On.CAP, "meat", 48, Per.STANDING, Do.SET), held_
 ])
 def test_a_cap_that_moves_with_the_other_store_of_the_cellar_is_followed(meat: int, strips: int, moves: Mapping[str, int], over: bool) -> None:
     """Meat's cap is 84 less the strips over 36. The rule turns in the very second that it would with a look at each one."""
-    when = StoreShares(StoreId("meat"), over, 7500, 7500)
+    when = OnStore(StoreId("meat"), over, ShareMark(7500), ShareMark(7500))
     made = small(CELLAR, *(rate(f"r_{s}", On.STORE, s, n) for s, n in moves.items()), cards=(DIG, CUT))
 
     def fresh() -> Played:

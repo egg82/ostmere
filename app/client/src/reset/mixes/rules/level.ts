@@ -2,21 +2,27 @@
 import type { View } from "../../shell/screen";
 import { itemsSet } from "../../shell/amounts";
 import { STEP, WHOLE } from "../shares";
-import type { ShareRule, StoreRule } from "./ruleset";
+import type { Mark, StoreRule } from "./ruleset";
 
 /** What the store can hold, in engine units. Null: it has no limit, or it isn't on screen. */
 export type Cap = number | null;
-export type Pair = Pick<ShareRule, "share" | "until_share">;
+export interface Pair { share: number; until_share: number }
 
 // A store that isn't there or holds nothing has no percent.
 export const capOf = (view: View, store: string): Cap => view.stores.find((s) => s.store === store)?.cap || null;
 
-/** The rule's levels. One from an old save has amounts, which are read against today's limit, and as full past it. Null: there is none to read them against. */
+/** The rule's levels as shares. An amount is read against today's limit, and as full past it. Null: there is none to read it against. */
 export function sharesOf(when: StoreRule, cap: Cap): Pair | null {
-  if (when.kind === "share") return { share: when.share, until_share: when.until_share };
-  const part = (units: number): number => Math.min(WHOLE, (units / cap!) * WHOLE);
-  return cap === null ? null : { share: part(when.level_units), until_share: part(when.until_units) };
+  const part = (mark: Mark): number | null => {
+    if (mark.kind === "share") return mark.share;
+    return cap === null ? null : Math.min(WHOLE, (mark.units / cap) * WHOLE);
+  };
+  const share = part(when.at), until = part(when.until);
+  return share === null || until === null ? null : { share, until_share: until };
 }
+
+/** The two marks of a pair, as they are sent. */
+export const marksOf = (pair: Pair): Pick<StoreRule, "at" | "until"> => ({ at: { kind: "share", share: pair.share }, until: { kind: "share", share: pair.until_share } });
 
 /** What a share comes to in items, or nothing where the limit isn't known. */
 export const amountText = (share: number, cap: Cap): string => (cap === null ? "" : `(${itemsSet(Math.round((share * cap) / WHOLE))})`);

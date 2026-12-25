@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import CardState, Queued, QueuedRun, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardState, OnStore, Queued, QueuedRun, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, Send, SetQueue, SetRules, Why
@@ -22,7 +22,7 @@ from tests.game.opening.cut_in.test_cut_in import made as jobs_made
 RING, CHOP = CardId("ring"), CardId("chop")
 NOW = 2 * HOUR
 """What had the hands has had them for an hour, of the three it takes."""
-ON, OFF = (StoreLevel(StoreId("fat"), over, units(100), units(200)) for over in (False, True))
+ON, OFF = (OnStore(StoreId("fat"), over, AmountMark(units(100)), AmountMark(units(200))) for over in (False, True))
 
 
 def made(**ring: object) -> Catalogue:

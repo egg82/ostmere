@@ -3,10 +3,10 @@ import type { Wire } from "../../../api/reset";
 import type { Action } from "../../shell/actions";
 
 export type Rule = Wire["Day"]["rules"][number];
-export type ShareRule = Extract<Rule["when"], { kind: "share" }>;
-/** A rule on a store. Only a save from before shares has amounts. */
-export type StoreRule = ShareRule | Extract<Rule["when"], { kind: "store" }>;
-export const onStore = (when: Rule["when"]): when is StoreRule => when.kind === "share" || when.kind === "store";
+/** A rule on a store. Each of its two marks is an amount or a share. */
+export type StoreRule = Extract<Rule["when"], { kind: "store" }>;
+export type Mark = StoreRule["at"];
+export const onStore = (when: Rule["when"]): when is StoreRule => when.kind === "store";
 
 /** Every way to the rules is shut until their tab opens. */
 export const rulesOpen = (view: Wire["View"]): boolean => view.screens.some((s) => s.screen === "rules");

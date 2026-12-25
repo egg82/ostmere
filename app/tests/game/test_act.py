@@ -9,7 +9,7 @@ from ashfall_app.design.effects import On, PersonTarget
 from ashfall_app.design.ids import PLAYER, BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import CardShare, MixRule, MixShare, OnStore, Otherwise, StoreLevel, StoreShares
+from ashfall_app.economy.state import AmountMark, CardShare, MixRule, MixShare, OnStore, Otherwise, ShareMark
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, StoreId
 from ashfall_app.game.actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix,
                                       SceneShown, Send, SetOrder, SetRules, SplitStore, Why)
@@ -102,7 +102,7 @@ def test_a_mix_is_saved_run_ruled_and_deleted() -> None:
     assert stands(advance(save, MADE, NOON + HOUR).save, "done") is True
     save = done(save, SaveMix(B, (MixShare(A, 5_000),), "half"), SaveMix(A, ALL))
     assert [(m.id, m.name) for m in save.economy.mixes] == [("a", "first"), ("b", "half")]
-    save = done(save, SetRules(PLAYER, (MixRule(StoreLevel(StoreId("ore"), False, 5, 9), A), MixRule(Otherwise(), B))), DeleteMix(A))
+    save = done(save, SetRules(PLAYER, (MixRule(OnStore(StoreId("ore"), False, AmountMark(5), AmountMark(9)), A), MixRule(Otherwise(), B))), DeleteMix(A))
     assert [r.mix for r in save.economy.days[PLAYER].rules if isinstance(r, MixRule)] == ["b"] and save.economy.days[PLAYER].active is None
     assert [(m.id, m.parts) for m in save.economy.mixes] == [("b", ())]
 
@@ -110,15 +110,15 @@ def test_a_mix_is_saved_run_ruled_and_deleted() -> None:
 @pytest.mark.parametrize("action", [
     SaveMix(A, (CardShare(CardId("chore"), 10_001),), "a"), SaveMix(A, (CardShare(CardId("chore"), 0),), "a"),
     SaveMix(A, (MixShare(A, 10),), "a"), SaveMix(A, ALL), SaveMix(A, (CardShare(CardId("chore"), 1),) * 2, "a"),
-    SetRules(PLAYER, (MixRule(StoreLevel(StoreId("ore"), True, 5, 9), MixId("kept")),)),
-    SetRules(PLAYER, (MixRule(StoreShares(StoreId("ore"), True, 5, 9), MixId("kept")),)),
-    SetRules(PLAYER, (MixRule(StoreShares(StoreId("ore"), False, 5, 10_001), MixId("kept")),)),
+    SetRules(PLAYER, (MixRule(OnStore(StoreId("ore"), True, AmountMark(5), AmountMark(9)), MixId("kept")),)),
+    SetRules(PLAYER, (MixRule(OnStore(StoreId("ore"), True, ShareMark(5), ShareMark(9)), MixId("kept")),)),
+    SetRules(PLAYER, (MixRule(OnStore(StoreId("ore"), False, ShareMark(5), ShareMark(10_001)), MixId("kept")),)),
     SplitStore(StoreId("ore"), ((ConsumerId("wall"), 10_001),)), SplitStore(StoreId("ore"), ((ConsumerId("wall"), 1),) * 2)])
 def test_a_shape_the_page_cant_make_is_refused(action: Action) -> None:
     assert why(done(opened(), SaveMix(MixId("kept"), (), "kept")), action) is Why.BAD_SHAPE
 
 
-@pytest.mark.parametrize("when", [StoreLevel(StoreId("ore"), False, 5, 9), StoreShares(StoreId("ore"), False, 2500, 7500)])
+@pytest.mark.parametrize("when", [OnStore(StoreId("ore"), False, AmountMark(5), AmountMark(9)), OnStore(StoreId("ore"), False, ShareMark(2500), ShareMark(7500))])
 def test_a_rule_on_a_store_with_no_limit_is_refused_and_one_that_was_saved_stays(when: OnStore) -> None:
     save, rule = done(opened(), SaveMix(A, (), "a")), MixRule(when, A)
     loose = replace(MADE, effects={**MADE.effects, EffectId("loose"): replace(rate("loose", On.CAP, "ore", 0), no_cap=True)})

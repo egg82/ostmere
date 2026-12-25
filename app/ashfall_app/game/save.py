@@ -3,7 +3,7 @@ import json
 from dataclasses import dataclass, field
 from typing import NoReturn
 
-from ..economy.state import CardShare, Economy, MixRule, MixShare, NeedIs, Otherwise, QueuedMix, QueuedRun, QueuedTap, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, StoreShares, TapRule
+from ..economy.state import CardShare, Economy, MixRule, MixShare, NeedIs, Otherwise, QueuedMix, QueuedRun, QueuedTap, SeasonIs, AmountMark, OnStore, ShareMark, SkillAt, StoreAt, StoreShare, TapRule
 from ..story.state import RaidTold, Result, Story
 from .calendar import Calendar
 from .codec import Codec, Json, ShapeError, codec
@@ -12,11 +12,12 @@ from .versions import SAVE_FORMAT, STEPS, defaulted, upgraded
 
 TAGS = (
     (CardShare, "card"), (MixShare, "mix"),
-    (StoreLevel, "store"), (SeasonIs, "season"), (Otherwise, "otherwise"), (MixRule, "mix_rule"), (TapRule, "tap_rule"),
+    (OnStore, "store"), (AmountMark, "amount"), (ShareMark, "share"), (SeasonIs, "season"), (Otherwise, "otherwise"), (MixRule, "mix_rule"), (TapRule, "tap_rule"),
     (QueuedTap, "queued_tap"), (QueuedMix, "queued_mix"), (QueuedRun, "queued_run"),
-    (Result, "result"), (RaidTold, "raid"), (StoreAt, "store_at"), (StoreShare, "store_share"), (SkillAt, "skill_at"), (StoreShares, "store_shares"), (NeedIs, "need"),
+    (Result, "result"), (RaidTold, "raid"), (StoreAt, "store_at"), (StoreShare, "store_share"), (SkillAt, "skill_at"), (NeedIs, "need"),
 )
-"""The word a saved value of each class carries where it could be one of several. Released words stay."""
+"""The word a saved value of each class carries where it could be one of several. Released words stay. A store's rule keeps "store", which an old tap rule is read as;
+"store_shares" went with the second kind, unreleased, and `defaulted` still reads it."""
 
 
 class SaveFormatError(ValueError):

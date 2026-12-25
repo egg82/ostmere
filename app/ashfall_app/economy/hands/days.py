@@ -34,26 +34,30 @@ class Mix:
 
 
 @dataclass(frozen=True)
-class StoreLevel:
-    """Holds once the store is over, or under, `level`, and goes on holding until it is back at `until`. Engine units."""
+class AmountMark:
+    """Stays where it is as the store grows. Engine units."""
 
-    store: StoreId
-    over: bool
-    level: int
-    until: int
+    units: int
 
 
 @dataclass(frozen=True)
-class StoreShares:
-    """A StoreLevel whose two levels are parts of what the store has room for at that moment. Basis points."""
+class ShareMark:
+    """A part of what the store has room for at that moment. Basis points."""
+
+    share_bp: int
+
+
+type Mark = AmountMark | ShareMark
+
+
+@dataclass(frozen=True)
+class OnStore:
+    """Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`."""
 
     store: StoreId
     over: bool
-    share_bp: int
-    until_bp: int
-
-
-OnStore = StoreLevel | StoreShares
+    at: Mark
+    until: Mark
 
 
 @dataclass(frozen=True)
@@ -74,7 +78,7 @@ class Otherwise:
     """Always holds."""
 
 
-type RuleKind = StoreLevel | StoreShares | SeasonIs | NeedIs | Otherwise
+type RuleKind = OnStore | SeasonIs | NeedIs | Otherwise
 
 
 @dataclass(frozen=True)
@@ -88,9 +92,9 @@ class MixRule:
 @dataclass(frozen=True)
 class TapRule:
     """While `when` holds, the card is tapped each time it can start, and a line of the mix has all of the hands. Only for the opening's
-    cards (ruling 462). On a store it holds at `level` too, as main's do."""
+    cards (ruling 462). On a store it holds at `at` too, as main's do."""
 
-    when: StoreLevel | StoreShares | NeedIs
+    when: OnStore | NeedIs
     card: CardId
 
 
