@@ -1,17 +1,19 @@
 """Saves of a catalogue at any point of its story, from a seed: not ones a play would reach, and none that need be."""
+from collections.abc import Iterable
 from dataclasses import replace
 from random import Random
 
-from ashfall_app.design.cards import Card
+from ashfall_app.design.cards import Card, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Value
-from ashfall_app.design.ids import OutcomeId
-from ashfall_app.design.records import StateDef, StateKind
+from ashfall_app.design.ids import OutcomeId, StateId
+from ashfall_app.design.records import Beat, StateDef, StateKind
 from ashfall_app.economy.state import CardShare, CardState, Mix, Trip
 from ashfall_app.engine.core.ids import MixId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.calendar import Calendar
+from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.page import CardLook, Ended, LastVisit, Look, Note, Page
 from ashfall_app.game.save import Save
@@ -32,6 +34,8 @@ def random_save(made: Catalogue, seed: int, unread: bool) -> Save:
               if s.rule is None and not s.measured and s.stretch in now and s.id != ENDS and roll.random() < 0.6 and (value := _value(s, roll)) is not None}
     beats = [b for b in made.beats.values() if b.stretch in here]
     seen = {b.id: Since(roll.randint(0, DAYS), 1) for b in beats if roll.random() < 0.8}
+    unmade = _set_by(b for b in beats if b.id not in seen) - _set_by(b for b in beats if b.id in seen)
+    states = {name: value for name, value in states.items() if (name, value) not in unmade}   # as in play, where only a scene that played set it
     story = replace(save.story, states={**save.story.states, **states}, seen=seen, opened=frozenset(here))
     asked = {q.id: Asked(Since(DAYS, 1), seen=Since(DAYS, 1) if roll.random() < 0.5 else None)
              for q in made.questions.values() if q.stretch in here and roll.random() < 0.05}
@@ -45,12 +49,18 @@ def random_save(made: Catalogue, seed: int, unread: bool) -> Save:
     mixes = (Mix(MixId("mine"), "Mine", tuple(CardShare(c, 900) for c in roll.sample(standing, min(3, len(standing))))),)
     save = replace(save, economy=replace(save.economy, cards=touched, stores=stores, mixes=mixes), page=_page(made, roll, cards))
     if unread:
-        scenes = [b for b in beats if any(x.text for x in made.lines.get(str(b.id), ()))]
+        facts = facts_of(settled(save, made, Seam()), made, Seam())
+        scenes = [b for b in beats if b.id in seen and facts.holds(b.when)   # it played: it is seen, and with `was` empty its `when` holds as things are
+                  and any(x.text for x in made.lines.get(str(b.id), ()))]
         beat = roll.choice(scenes)
         said = tuple(Said(x.id, x.text, DAYS) for x in made.lines[str(beat.id)] if x.text)[:5]
         gave = {s: QUANTITY_SCALE for s in roll.sample(sorted(made.stores), 2)}
         save = replace(save, story=replace(save.story, unshown=(Scene(beat.id, said, gave),)))
     return settled(save, made, Seam())
+
+
+def _set_by(beats: Iterable[Beat]) -> set[tuple[StateId, Value]]:
+    return {(name, to.value) for beat in beats for name, to in beat.sets.items() if isinstance(to, SetTo)}
 
 
 def _page(made: Catalogue, roll: Random, cards: list[Card]) -> Page:
