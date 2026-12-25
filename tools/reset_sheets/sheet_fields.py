@@ -30,6 +30,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: scene {s['id']} takes over {r}, which isn't an earlier one" for s in sheet["scene"] for r in s.get("takes_over", []) if r not in drawn]
         out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
+    out += [f"{sheet.id}: sound {s['id']} is of the fire of {r}, which is no rate" for sheet in sheets for s in sheet["screen"] for r in s.get("fire_of", []) if r not in rates]
     ui = shared(root, "ui-words")
     out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui), *upsides(sheets, ui)]
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
