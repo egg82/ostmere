@@ -1,7 +1,7 @@
 // "New mix" closes every list of mixes, opens an empty editor, only saves, and goes back to where it was asked from (SC75, SC78).
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { FakeEvent, type FakeEl } from "../../fake-dom";
+import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait, type Page } from "../page";
 import { add, all, button, edit, fromMore, headName, listed, names, nudge, one, press, save as saveButton } from "./editor";
 import { offered, pick, picked, reads, rows as ruleRows, type } from "./rules";
@@ -160,3 +160,21 @@ assert.deepEqual([set(), picked(row, "use"), sent(p)], [before, `mix ${made}`, [
 press(row.querySelector(".rule-add")!);
 await wait(20);
 assert.equal((p.server.asked.at(-1)!.action as { rules: { mix: string }[] }).rules[0]!.mix, made);
+
+// the focus goes into the editor, to its first control, and comes back to a button that is on screen: the list's own, since its
+// entry is shut away, and so is the head's "New mix" once there is a mix
+const focused = (): FakeEl => fakeDocument.activeElement!;
+const onScreen = (): boolean => { for (let n: FakeEl | null = focused(); n; n = n.parentElement) if (n.hidden) return false; return true; };
+p = await up();
+one(p, ".mix-new").focus();
+press(one(p, ".mix-new"));
+assert.equal(focused(), one(p, ".mix-page").querySelector("button"));
+press(button(p, "\u2039"));
+assert.deepEqual([focused(), onScreen()], [one(p, ".th-mix"), true]);
+p = await up((v) => ({ ...v, mixes: [], days: v.days.map((d) => ({ ...d, active: null, running: null })) }));
+one(p, ".first").focus();
+press(one(p, ".first"));
+assert.equal(focused(), one(p, ".mix-page").querySelector("button"));
+add(p);
+await save(p);
+assert.deepEqual([focused(), onScreen()], [one(p, ".th-mix"), true]);

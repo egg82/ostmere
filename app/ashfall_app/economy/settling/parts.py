@@ -63,7 +63,7 @@ def _gates(uses: Mapping[Source, Use], held: Mapping[StoreId, Held], wants: Pace
     out: list[_Gate] = []
     for store, how in held.items():
         if how.eases and not how.wanted_by:
-            if makers := {s: WHOLE for s, u in uses.items() if (u.takes or s in how.slows) and u.makes and u.makes[0][0] == store}:
+            if makers := {s: WHOLE for s, u in uses.items() if (u.takes and not u.wastes or s in how.slows) and u.makes and u.makes[0][0] == store}:
                 out.append(_Gate(store, True, makers))
         elif how.short and how.backing is None:
             out += _ranks(store, how, [s for s, u in uses.items() if of(u.takes, store)], wants)

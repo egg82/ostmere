@@ -14,7 +14,7 @@ from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy import loop
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.measures import UNLIT
-from ashfall_app.economy.state import CardShare, Day, Finished, Mix, Queued, QueuedTap, Rule, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, Day, Finished, Mix, OnStore, Queued, QueuedTap, Rule, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.api import advance
 from ashfall_app.game.save import Save
@@ -41,7 +41,7 @@ DIG, POT, SAW = short(line("dig", {"stone": 30})), short(line("pot", {"meals": 3
 
 
 def while_few(store: str, card: Card, level: int = 1000) -> TapRule:
-    return TapRule(StoreLevel(StoreId(store), False, units(level), units(level)), card.id)
+    return TapRule(OnStore(StoreId(store), False, AmountMark(units(level)), AmountMark(units(level))), card.id)
 
 
 def room(store: str, holds: int) -> Effect:
@@ -121,11 +121,18 @@ def test_they_stop_short_of_a_full_store(watch: Watch) -> None:
     assert there(watch.same(made, town(made, while_few("meals", DIG))).economy, "stone") == 10
 
 
+def test_they_stop_as_a_full_store_has_room_for_a_line_again(watch: Watch) -> None:
+    """Ten planks fill the store, and three and a half an hour are used: each time one is gone, the bar that rests ends and one of the saw's begins."""
+    made = game(rate("used", On.STORE, "planks", Fraction(-7, 2)), room("planks", 10))
+    after = watch.same(made, town(made, while_few("planks", SAW), while_few("stone", REST), wood=100, planks=10)).economy
+    assert (there(after, "wood"), state_of(after, REST.id).stage) == (90, 80)
+
+
 def test_they_stop_short_of_the_level_of_a_rule(watch: Watch) -> None:
-    """The roots come to twelve in the hundred and third minute, and the hands go to the stone."""
+    """The rule lets go a whole root past its twelve. That is in the hundred and twelfth minute, and the hands go to the stone."""
     made = game(rate("came", On.STORE, "roots", 7), room("stone", 1000))
     after = watch.same(made, town(made, while_few("roots", REST, 12), while_few("stone", DIG))).economy
-    assert (state_of(after, REST.id).stage, there(after, "stone")) == (52, 38)
+    assert (state_of(after, REST.id).stage, there(after, "stone")) == (56, 34)
 
 
 def test_they_stop_short_of_a_need(watch: Watch) -> None:

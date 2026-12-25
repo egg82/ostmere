@@ -13,7 +13,6 @@ from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cards import is_open, state_of
 from ..economy.hands.by_share import lent
-from ..economy.hands.cut_in import line_held
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
 from ..economy.limits.asked import rule_fits, until_fits
@@ -247,8 +246,7 @@ def _queue(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refus
         return orders.QueueSet(queue)
     if not queue or not isinstance(queue[0], QueuedRun):
         return Refusal(Why.BAD_SHAPE)
-    held = line_held(town, catalogue.cards[queue[0].card])
-    return Refusal(Why.BUSY, card=held) if held else orders.QueueSet(queue, starts=True)
+    return lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
 
 
 def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:

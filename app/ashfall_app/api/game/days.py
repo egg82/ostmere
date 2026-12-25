@@ -242,6 +242,8 @@ class Day(Wire):
     """The mix the player chose."""
     running: Id | None
     """The mix that runs now, which a rule may have put over it."""
+    job: Id | None
+    """The card that their own hands are on, whoever put them there. `rule_on` says which rule, if one did."""
     rules: list[Rule]
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""

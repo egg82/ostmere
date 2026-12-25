@@ -14,6 +14,8 @@ export interface DayOver {
   left(): void;
 }
 
+const within = (node: Element): Element[] => (node.parentElement ? [node, ...within(node.parentElement)] : [node]);
+
 /** `redraw` puts the home screen's own parts right once they are back. */
 export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw: () => void): DayOver {
   const days = new MixPage(ctx, drafts, () => { close(); });
@@ -29,7 +31,9 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
     node.replaceChildren(...under);
     redraw();
     scrollPage(cameFrom);
-    const at = opener?.isConnected ? opener as HTMLElement : Array.from(document.querySelectorAll<HTMLElement>(".to-day, .th-mix")).find((b) => !b.hidden);
+    // what opened it may be shut in its list by now, or gone from the head: a button on screen stands for it
+    const shown = (b: Element): boolean => b.isConnected && within(b).every((n) => !(n as HTMLElement).hidden);
+    const at = opener && shown(opener) ? opener as HTMLElement : Array.from(document.querySelectorAll<HTMLElement>(".to-day, .th-mix")).find(shown);
     at?.focus({ preventScroll: true });
   }
 
@@ -45,6 +49,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
       node.replaceChildren(days.node);
       scrollPage(0);
       days.draw(view);
+      days.node.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
     },
     close,
     draw: (view) => { days.draw(view); },

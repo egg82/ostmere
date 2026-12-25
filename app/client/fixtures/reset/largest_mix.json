@@ -2020,6 +2020,7 @@
     "is_crew": false,
     "active": "m1",
     "running": "m2",
+    "job": null,
     "rules": [
      {
       "kind": "mix",
@@ -2095,6 +2096,7 @@
     "is_crew": false,
     "active": "m1",
     "running": "m1",
+    "job": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
@@ -2108,6 +2110,7 @@
     "is_crew": false,
     "active": "m1",
     "running": "m1",
+    "job": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
@@ -2121,6 +2124,7 @@
     "is_crew": true,
     "active": "m1",
     "running": "m1",
+    "job": null,
     "rules": [],
     "passed": [],
     "rule_on": null,

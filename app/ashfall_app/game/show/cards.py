@@ -15,6 +15,7 @@ from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
+from ...economy.hands.line_runs import bar_now, full_at
 from ...economy.hands.mixes import runs, shares_of
 from ...economy.hands.people import could_work
 from ...economy.hands.times import round_now, times_done
@@ -139,6 +140,9 @@ def _turn(d: Desk, card: Card, state: CardState, ready: int | None) -> tuple[int
     """What the mix has done of the round it is on, and when that ends: of a line, or of a card that a share began (ruling 454)."""
     if not d.first_day:
         return None
+    if (now := bar_now(d.at.town.economy)) and now.card == card.id:   # a rule's run of a line, which no entry counts
+        ends = full_at(d.at.town, d.at.table.each)
+        return None if ends is None else (now.done // RATE_SCALE, ends)
     if state.work is not None and not state.tapped and ready is not None and by_share(d.at.town, card):
         return state.work.start_value // RATE_SCALE, ready
     return round_now(d.at.town, d.at.table.each, card)

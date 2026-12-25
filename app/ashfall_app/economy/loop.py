@@ -39,8 +39,9 @@ from .limits import cellar
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.pools import pool_left, tallied
+from .limits.rooms import running_now
 from .skills.learning import lifted, practised, turns_at
-from .stores import (Backing, Town, amount_in, cap, lesser_heat_now, open_backings, put, uses, wanting)
+from .stores import (Backing, Town, amount_in, cap, lesser_heat_now, open_backings, put, wanting)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -125,7 +126,7 @@ class Loop:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
                     self.asks.lesser_heat, self.asks.order, self.asks.billed)
         workers = town.workers(town)
-        running, wants = uses(town, workers), wanting(town)
+        running, wants = running_now(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
         stores = {s for u in running for s, _ in (*u.takes, *u.makes)} | self.economy.stores.keys() | {s for _, s in wants} | behind
         caps = {s: cap(town, s) for s in sorted(stores)}

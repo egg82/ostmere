@@ -12,10 +12,11 @@ from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..limits.floors import spare
+from ..limits.rooms import has_room, room_turns
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
-from ..state import Day, Economy, Queued, QueuedRun, TapRule
+from ..state import Day, Economy, OnStore, Queued, QueuedRun, TapRule
 from ..stores import Town, amount_in, line_use
 
 HOUR = 3600
@@ -106,9 +107,9 @@ def needs_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int] | None:
 
 
 def _open(town: Town, entry: QueuedRun) -> bool:
-    """The line can be worked, and nothing it takes has run out and waits to fill."""
+    """The line can be worked, nothing it takes has run out and waits to fill, and it wouldn't only waste that."""
     needs = needs_of(town, entry)
-    return needs is not None and not any(pause.store in needs for pause in town.economy.pauses)
+    return needs is not None and not any(pause.store in needs for pause in town.economy.pauses) and has_room(town, town.plan.catalogue.cards[entry.card])
 
 
 def rest_of(economy: Economy, card: CardId) -> QueuedRun:
@@ -119,24 +120,26 @@ def rest_of(economy: Economy, card: CardId) -> QueuedRun:
 
 
 def can_begin(town: Town, card: CardId) -> bool:
-    """The stores hold all that the rest of the bar takes, as they must for a card's price."""
+    """The stores hold all that the rest of the bar takes, as they must for a card's price, and one that it makes has room."""
     rest = rest_of(town.economy, card)
     return _open(town, rest) and all(spare(town, store) >= n for store, n in (needs_of(town, rest) or {}).items())
 
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
-    """What each store crosses as an entry can begin, or the line of a rule that is on, as measures.Turn. The line that has the hands has
-    begun: what its rest takes falls with the store, so its mark would be crossed each second."""
+    """What each store crosses as an entry can begin, or the line of a rule that is on or goes by no store, as measures.Turn. The line that
+    has the hands has begun: what its rest takes falls with the store, so its mark would be crossed each second."""
     day = town.economy.days.get(PLAYER, Day(None))
-    ruled = [rule.card for n, rule in enumerate(day.rules) if n in day.on and isinstance(rule, TapRule)]
+    ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and (n in day.on or not isinstance(rule.when, OnStore))]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
-    return [(store, n + amount_in(town.economy, store) - spare(town, store)) for card in dict.fromkeys(lines) if card != day.tap
-            for store, n in (needs_of(town, rest_of(town.economy, card)) or {}).items()]
+    waiting = [card for card in dict.fromkeys(lines) if card != day.tap]
+    return [*((store, n + amount_in(town.economy, store) - spare(town, store)) for card in waiting
+              for store, n in (needs_of(town, rest_of(town.economy, card)) or {}).items()),
+            *(turn for card in waiting for turn in room_turns(town, town.plan.catalogue.cards[card]))]
 
 
 def let_go(town: Town) -> Economy:
-    """The hands leave a line that has run out of what it takes, or is closed. Its count is kept."""
+    """The hands leave a line that has run out of what it takes, has no room for what it makes, or is closed. Its count is kept."""
     now = _run_now(town.economy)
     return town.economy if now is None or _open(town, now) else untapped(town.economy)
 
