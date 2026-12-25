@@ -1406,8 +1406,8 @@
     "text": "Show the rest"
    },
    {
-    "word": "go_on",
-    "text": "Go on"
+    "word": "scene_close",
+    "text": "Close"
    },
    {
     "word": "struck",
@@ -2152,6 +2152,10 @@
    {
     "word": "heading/rule_seasons",
     "text": "Seasons"
+   },
+   {
+    "word": "heading/rule_fit",
+    "text": "Recommended"
    },
    {
     "word": "heading/rule_mixes",

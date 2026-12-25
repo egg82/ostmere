@@ -31,7 +31,7 @@ const TICK_MS = 5000, SECOND_MS = 1000;
 export class Head {
   private readonly goal: GoalLine;
   private readonly coming: ComingLine;
-  private readonly felt = new FeltRow();
+  private readonly felt: FeltRow;
   private readonly camp = new CampBar();
   private readonly low: LowLine;
   private readonly tiles = el("div", "head-tiles");
@@ -48,6 +48,7 @@ export class Head {
 
   constructor(private readonly ctx: ScreenContext, private readonly frame: Frame) {
     this.goal = new GoalLine(ctx);
+    this.felt = new FeltRow(ctx);
     this.coming = new ComingLine(ctx);
     this.low = new LowLine(ctx, (id) => { this.toStore(id); });
     this.cards = FOLDED.map(({ id, make }) => {

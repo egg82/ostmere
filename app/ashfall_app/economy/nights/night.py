@@ -18,7 +18,7 @@ from ..working.feeding import relit
 from ..hands.claims import owe
 from ..live import LiveFacts
 from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
-from ..plan import NIGHTFALL, town_stores
+from ..plan import NIGHTFALL, POST_MEALS, town_stores
 from .raids import raided
 from .places import worn
 from .post import burned, landed
@@ -28,7 +28,7 @@ from ..shares import NONE
 from ..state import Economy
 from ..limits.floors import spare
 from ..limits.held import FED_LAST
-from ..stores import LAMP_OIL, Town, acts, amount_in, amounts, tonight
+from ..stores import LAMP_OIL, MEALS, Town, acts, amount_in, amounts, tonight
 
 LIT = frozenset({OIL_OUT, OIL_LOW})
 """The states whose lamps are out, which a dusk reads as if none were."""
@@ -207,5 +207,9 @@ def _spoiled(town: Town) -> Town:
             parts[store] = max(parts.get(store, NONE), effect.amount)
     town = replace(town, economy=replace(town.economy, tallies=tallies))
     for store, part in sorted(parts.items()):
-        town = _by(town, store, -int(amount_in(town.economy, store) * part))
+        spoiled = int(amount_in(town.economy, store) * part)
+        if store == POST_MEALS:  # EN161: the carts make it up out of the town's meals, as far as there are any.
+            made = min(spoiled, spare(town, MEALS))
+            town, spoiled = _by(town, MEALS, -made), spoiled - made
+        town = _by(town, store, -spoiled)
     return town

@@ -34,16 +34,14 @@ assert.deepEqual(seasons(row), ["season dry"]);
 assert.deepEqual(tiles(row), ["Season one"]);
 assert.equal(headings(row)[1], "Seasons");
 assert.equal(headings(row).length, 3);
-assert.equal(picked(row, "when"), "need n1", "a new rule starts on a need");
+assert.equal(picked(row, "when"), "", "nothing is picked, a season or not");
 
 // the next one, once the card names it
 row = make(await rulesPage(at(card(["wet", "Season two"]))));
 assert.deepEqual(seasons(row), ["season dry", "season wet"]);
 assert.deepEqual(tiles(row), ["Season one", "Season two"]);
 
-// with no needs a new rule starts on a store, not on a season
 const bare = await rulesPage(at(card(null), [OTHER], []));
-assert.equal(picked(make(bare), "when"), `store ${bare.held.view!.stores[0]!.store}`);
 
 // one that only a rule names, with a card or with none
 row = make(await rulesPage(at(null, [inSeason("cold", "Season three"), OTHER])));
@@ -69,10 +67,12 @@ const jobs = (r: FakeEl): string[] => offered(r, "use").filter((v) => v.startsWi
 const p = await rulesPage(at(card(null)));
 const mix = p.held.view!.mixes[0]!.mix;
 row = make(p);
-assert.equal(picked(row, "use"), "tap c01");
+pick(row, "when", "need n1");
+pick(row, "use", "tap c01");
 pick(row, "when", "season dry");
 assert.equal(picked(row, "when"), "season dry");
-assert.equal(picked(row, "use"), `mix ${mix}`);
+assert.equal(picked(row, "use"), "");
+pick(row, "use", `mix ${mix}`);
 assert.deepEqual(jobs(row), []);
 assert.ok(onScreen(row.querySelector(".rule-add")!));
 assert.deepEqual((await sent(p, () => { press(row.querySelector(".rule-add")!); }) as { rules: unknown[] }[])[0]!.rules[0],

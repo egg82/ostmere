@@ -12,6 +12,7 @@
 {"id": "guard_line", "kind": "setting", "text": "Who guards the carts", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-4/card_causeway_line"}
 {"id": "keepers_out", "kind": "setting", "text": "Keepers working", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "keepers_at", "kind": "setting", "text": "Where they work", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "chest_at", "kind": "setting", "text": "Their stones on your working's list", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "vincent_goes", "kind": "setting", "text": "Does Vincent come over?", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "night_face", "kind": "setting", "text": "One face of the mine, at night", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-5/card_oil_store_text"}
 {"id": "old_oil", "kind": "setting", "text": "The chandlery's jars", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iv-5/card_old_oil_jars"}
@@ -78,6 +79,8 @@
 {"id": "keepers_at=causeway", "kind": "value", "text": "Hauling stone for the causeway", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "keepers_at=paper", "kind": "value", "text": "Carrying old paper", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "keepers_at=watch", "kind": "value", "text": "Standing at the watch", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "chest_at=last", "kind": "value", "text": "Last", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "chest_at=first", "kind": "value", "text": "First", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "vincent_goes=yes", "kind": "value", "text": "Yes", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "vincent_goes=no", "kind": "value", "text": "No, he stays at home", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "night_face=open", "kind": "value", "text": "Open", "where": "the card that holds it", "serves": "SC30", "from": "new"}
@@ -235,6 +238,7 @@
 {"id": "rule_now_of", "kind": "state", "text": "now {n} of {cap}", "where": "rules, opened from the mix bar, in an open rule", "serves": "SC75", "from": "new"}
 {"id": "rule_needs", "kind": "heading", "text": "Needs", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
 {"id": "rule_seasons", "kind": "heading", "text": "Seasons", "where": "rules, opened from the mix bar, in the list of what a rule waits on", "serves": "SC75", "from": "new"}
+{"id": "rule_fit", "kind": "heading", "text": "Recommended", "where": "rules, opened from the mix bar, first in the list of what a rule runs: the jobs that meet its need or make its store", "serves": "SC75", "from": "new"}
 {"id": "rule_mixes", "kind": "heading", "text": "Mixes", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_jobs", "kind": "heading", "text": "Jobs", "where": "rules, opened from the mix bar, in the list of what a rule runs", "serves": "SC75", "from": "new"}
 {"id": "rule_up", "kind": "button", "text": "Move up", "where": "rules, opened from the mix bar; the work page's list under Next", "serves": "SC75", "from": "new"}

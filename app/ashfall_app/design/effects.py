@@ -8,6 +8,7 @@ from ..engine.core.ids import CardId, OfferId, SkillId, StoreId
 from .conditions import ALWAYS, Condition
 from .ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId
 from .parts.after import After
+from .parts.cart_load import CartLoad
 from .parts.kept import Holder, Laid
 from .parts.walkers import Floor, Walkers
 
@@ -272,6 +273,7 @@ class Effect:
     past_floor: bool = False
     """Fired, it takes what is in the store, whatever the floor."""
     after: After | None = None
+    load: CartLoad | None = None
     person: PersonId | None = None
     """It acts only on a trip that this person is on."""
     goes_out_with: EffectId | None = None

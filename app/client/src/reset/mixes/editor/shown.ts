@@ -22,12 +22,12 @@ export function stateOf(ctx: ScreenContext, now: Editing): string {
   return other ? ctx.word("mix_on_now", { mix: other.name }) : "";
 }
 
-export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: Preview, tuned: string | null) {
+export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: Preview, pending: boolean, tuned: string | null) {
   const { view, mix, day, draft } = now;
   const running = day.running === mix.mix;
   // With nothing edited, what was is what is foretold now: the two can't differ.
   const was: Was = now.unsaved ? null : running ? "view" : saved;
-  const sides: Sides = { view, owner: day.owner, was, after: edited(draft) || now.unsaved ? after : running ? null : saved };
+  const sides: Sides = { view, owner: day.owner, was, after: edited(draft) || now.unsaved ? after : running ? null : saved, pending };
   const skills: Sides = !edited(draft) && running ? { ...sides, was: after, after } : sides;
   const bar = day.owner !== view.days[0]?.owner ? null : after?.bar ?? (running ? view.bar : null);
   const idle = idleIn(view, bar, draft.now);

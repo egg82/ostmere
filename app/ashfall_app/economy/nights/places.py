@@ -11,6 +11,7 @@ from ..limits.raiders import LARDER, LINE, YARD, is_cart_room, is_cart_share, is
 from ..shares import NONE
 from ..state import GAP, Economy
 from ..stores import Town, acts
+from .post import POST
 from .raids import in_reach
 
 
@@ -42,18 +43,24 @@ def set_to(town: Town, of: Callable[[Effect], bool], leg: Leg | None) -> Fractio
 
 def worth(town: Town, leg: Leg) -> Fraction:
     """To raiders: the place's own, times the loads of a full raid that are there (EN140). The seasons never bring it below
-    nothing. A cart of fuel always sets out full, so the meals in store say nothing of what is on it (EN160)."""
+    nothing. A cart of fuel is weighed as a full raid's worth, whatever meals are in store (EN160), and as nothing where none is out."""
     by_season = sum((r.amount * town.economy.tallies.get(WORN + r.id, 0) for r in town.plan.raiding
                      if is_worn(r) and isinstance(r.amount, Fraction) and r.within == (leg.within,) and acts(town, r)), NONE)
-    return max(NONE, set_to(town, is_worth, leg) + by_season) * (set_to(town, is_most, None) if leg == FOOD and fuel(town) else sum(full(town, leg).values()))
+    if leg == FOOD and (cart := fuel(town)):
+        there = set_to(town, is_most, None) if any(cart.values()) else NONE
+    else:
+        there = sum(full(town, leg).values())
+    return max(NONE, set_to(town, is_worth, leg) + by_season) * there
 
 
 def fuel(town: Town) -> Mapping[StoreId, int]:
-    """While the post is sent fuel, the cart going out carries that and no food (EN160). It is none of the town's."""
+    """While the post is sent fuel, the cart going out carries that and no food (EN160). It is none of the town's. What a raid gets is one
+    load, or what is on the road if that is less: none, where no cart is out."""
     for rate in town.plan.raiding:
         if is_fuel_cart(rate) and acts(town, rate):
             assert isinstance(rate.amount, Fraction)
-            return {t.store: int(-rate.amount * QUANTITY_SCALE) for t in rate.reaches if isinstance(t, StoreTarget)}
+            aboard = sum(load.amount for load in town.economy.loads if load.place == POST)
+            return {t.store: min(int(-rate.amount * QUANTITY_SCALE), aboard) for t in rate.reaches if isinstance(t, StoreTarget)}
     return {}
 
 

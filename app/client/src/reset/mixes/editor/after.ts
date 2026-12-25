@@ -5,7 +5,7 @@ import { el, setText } from "../../../ui/dom";
 import { days, hoursOf, span } from "../../shell/clock";
 import type { ScreenContext } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
-import { change, makes, side, storeLine, takes, times, type Line, type Sides } from "./does";
+import { change, makes, side, soon, storeLine, takes, times, type Line, type Sides } from "./does";
 
 type Preview = Wire["Preview"];
 
@@ -28,7 +28,7 @@ interface Moved { name: string; said: (Node | string)[]; limit: Wire["Thing"] | 
 
 /** The first goal whose time reads differently as edited than as saved. With none, one that an edit leaves past what either preview looked
  * at: how far they looked differs by itself, so it says only the edit's reach, and no move. */
-function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview): Moved | null {
+function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview, pending: boolean): Moved | null {
   const now = ctx.now();
   let past: Moved | null = null;
   for (const l of after.landings) {
@@ -43,10 +43,11 @@ function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview): Moved | 
       continue;
     }
     if (before === then) continue;
+    if (pending) return { name: l.name, said: soon(ctx, from), limit: l.short_of ?? was.short_of };
     const said = from !== null && to !== null ? times(ctx, "goal_in", from, to) : [change(ctx, before, then)];
     return { name: l.name, said, limit: l.short_of ?? was.short_of };
   }
-  return past;
+  return past && pending ? { ...past, said: soon(ctx, null) } : past;
 }
 
 /** `makers` gets the store that limits the goal, whose button is pressed (SC40). */
@@ -59,8 +60,8 @@ export function goalLine(ctx: ScreenContext, makers: (store: string) => void): {
   node.append(name, " ", short, " ", time);
   return {
     node,
-    draw: ({ view, after }, saved, shown) => {
-      const moved = saved && after ? movedGoal(ctx, saved, after) : null;
+    draw: ({ view, after, pending = false }, saved, shown) => {
+      const moved = saved && after ? movedGoal(ctx, saved, after, pending) : null;
       node.hidden = !moved;
       if (!moved) return;
       setText(name, moved.name);

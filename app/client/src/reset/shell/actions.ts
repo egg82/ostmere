@@ -22,9 +22,10 @@ export class Actions {
     return this.inTurn(() => this.settle(() => this.server.open()));
   }
 
-  /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. */
-  act(action: Action): Promise<Refused | null> {
-    const pressed = action.kind === "scene_shown" ? null : this.held.told ?? this.shown();
+  /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. `own`: it was made on what the
+   * page's last answer left, told yet or not. */
+  act(action: Action, own = false): Promise<Refused | null> {
+    const pressed = action.kind === "scene_shown" ? null : (own ? null : this.held.told) ?? this.shown();
     return this.inTurn(async () => {
       if (action.kind === "scene_shown") await this.words;
       const now = this.held.view;
@@ -75,6 +76,9 @@ export class Actions {
     const ask = (): Promise<void> => this.look(ids);
     ask().catch(ask).catch(lost);
   }
+
+  /** An answer has come that the page hasn't been told yet (Held.tellWhen). */
+  get untold(): boolean { return this.held.view !== this.held.told; }
 
   /** Settles once all that has been asked for so far is held, or won't come. */
   answered(): Promise<unknown> { return this.last; }

@@ -26,6 +26,7 @@ from ...economy.limits.floors import floor, spare
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
 from ...economy.limits.rule_lines import lines
+from ...economy.needs.cures import gives
 from ...economy.settling.spans import reaches
 from ...economy.stages import by_level, goes, mixable, reached, under_way
 from ...economy.state import CardState, Day, OnStore
@@ -40,7 +41,7 @@ from .picked import lacks, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
 from .desk import Desk
-from .kept import found_at, makes, waited_on
+from .kept import found_at, waited_on
 from .head import change
 
 HOUR = 3600
@@ -152,7 +153,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         no_room=card.standing is not None and not has_room(town, card),
         mixable=mixable(state, card) and not card.on_tasks, queue_as=queues_as(card, d.facts),
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
-        gives=tuple(store for store in d.stores if makes(d, card, store)))
+        gives=tuple(store for store in d.stores if gives(card, store, d.facts.holds)))
 
 
 

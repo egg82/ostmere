@@ -144,15 +144,12 @@ p.root.querySelector(".question-row")!.click();
 await press(p);
 assert.deepEqual(strip(p), []);
 
-// a note that waits for the strip goes first, and talk comes once it has gone
+// a note that is up is beside its thing and takes nothing from the strip: talk comes at a press as it does without one
 const card = base.cards.find((c) => c.group !== null)!.card;
 p = await up(view({ notes: [{ line: "n", text: "A note.", beside: { to: "card", id: card }, links: [], leads: null }] }));
-set(p, `[data-card="${card}"]`, 0, 80, 360, 660);
+set(p, `[data-card="${card}"]`, 0, 200, 360, 80);
 await press(p);
-assert.deepEqual([upNote(), strip(p)], ["n", []]);
-fakeDocument.body.querySelector(".note .cross")!.click();   // a press too
-await wait(20);
-assert.deepEqual([upNote(), strip(p)], [null, ["t1"]]);
+assert.deepEqual([upNote(), strip(p)], ["n", ["t1"]]);
 
 // a tap on the strip does nothing, on a face either (SC77)
 p = await up(view({ screens: base.screens }));

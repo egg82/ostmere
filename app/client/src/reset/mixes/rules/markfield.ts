@@ -23,8 +23,7 @@ function unitButton(unit: Unit, pressed: () => void): { unit: Unit; b: HTMLButto
   return { unit, b, says };
 }
 
-/** `set` is told whether the mark was stepped to: more steps may come. */
-export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, going: boolean) => void): MarkField {
+export function markField(ctx: ScreenContext, which: Which, set: (to: Mark) => void): MarkField {
   const first = which === "comes_on";
   const node = el("div", `rule-mark rule-mark-${first ? "at" : "until"}`);
   const label = el("span", "rule-lab");
@@ -34,7 +33,7 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, goin
   let typing = false;
   const step = (way: 1 | -1): boolean => {
     const to = stepped(now.when, which, way, now.cap);
-    if (to !== null) set(to, true);
+    if (to !== null) set(to);
     return stepped(now.when, which, way, now.cap) !== null;
   };
   const less = nudge("\u2212", "level-less", () => step(-1));
@@ -43,7 +42,7 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, goin
     const mark = now.when[which];
     if (mark.kind !== unit) {
       const to = turned(mark, unit, now.cap);
-      if (to !== null) set(to, false);
+      if (to !== null) set(to);
       return;
     }
     typing = true;
@@ -57,7 +56,7 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark, goin
     if (!typing) return;
     typing = false;
     const to = keep ? typedMark(input.value, now.when[which].kind) : null;
-    if (to !== null && fits(now.when, which, to, now.cap)) set(to, false);
+    if (to !== null && fits(now.when, which, to, now.cap)) set(to);
     draw();
   };
   input.type = "text";

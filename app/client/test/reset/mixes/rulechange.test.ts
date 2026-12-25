@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { changed, wait, type Page } from "../page";
+import { changed, type Page } from "../page";
 import { all, atRest, ITEM, mark, nudge, onScreen, onStore, open, press, reads, rows, rulesPage, sent, share, type, unit, units, withRules, type Rule } from "./rules";
 
 const HELD: Rule[] = [
@@ -95,15 +95,14 @@ assert.deepEqual(await sent(p, () => { type(rows(p)[0]!, "at", "lots"); }), []);
 assert.deepEqual(reads(rows(p)[0]!, "at"), ["1.5", "1%", "units"]);
 assert.equal(mark(rows(p)[0]!, "at").querySelector(".rule-type")!.hidden, true);
 
-// minus and plus: steps one after another are one change
+// minus and plus: steps one after another read at once, and what follows the first goes as one change
 p = await opened();
 open(rows(p)[0]!);
-const before = p.server.asked.length;
-for (const way of ["more", "more", "more", "less"] as const) nudge(rows(p)[0]!, "until", way);
-assert.equal(p.server.asked.length, before, "not before the last of them");
-assert.equal(reads(rows(p)[0]!, "until")[0], "6", "but it reads at once");
-await wait(450);
-assert.deepEqual(p.server.asked.slice(before).map((a) => a.action), all([lowAt(units(2), units(6)), high, wet, other]));
+const steps = await sent(p, () => {
+  for (const way of ["more", "more", "more", "less"] as const) nudge(rows(p)[0]!, "until", way);
+  assert.equal(reads(rows(p)[0]!, "until")[0], "6", "it reads at once");
+});
+assert.deepEqual(steps, [5, 6].flatMap((n) => all([lowAt(units(2), units(n)), high, wet, other]) as unknown[]));
 
 // a tap on the other unit keeps the same place as that one
 assert.deepEqual(await sent(p, () => { unit(rows(p)[0]!, "until", "share"); }), all([lowAt(units(2), share(3)), high, wet, other]));
@@ -127,11 +126,12 @@ p.server.act = () => Promise.reject(new Error("no network"));
 await sent(p, () => { press(part(p, 0, ".queue-down")); });
 assert.equal(p.root.querySelector(".mix-rules > .refused")!.textContent, "The game didn't answer. What you did may not have been saved.");
 
-// a side tapped before the steps are sent is what is kept
+// a side tapped while a step is on its way is what is kept
 p = await opened();
 open(rows(p)[0]!);
 const sides = await sent(p, () => {
   nudge(rows(p)[0]!, "until", "more");
   press(part(p, 0, ".rule-over"));
-}, 450);
-assert.deepEqual(sides, all([{ ...low, when: onStore("s01", true, share(100), share(50)) }, high, wet, other]));
+});
+assert.deepEqual(sides.at(-1), (all([{ ...low, when: onStore("s01", true, share(100), share(50)) }, high, wet, other]) as unknown[])[0]);
+assert.equal(sides.length, 2);
