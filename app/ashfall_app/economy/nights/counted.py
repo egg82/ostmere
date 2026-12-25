@@ -5,8 +5,8 @@ from dataclasses import replace
 from ...design.conditions import Value
 from ..state import Economy
 
-CARTS_ROBBED, SMALL_CARTS = "carts:robbed", "carts:small"
-"""Tallies: carts robbed on the line since `carried_up`; and one that is there while small carts run, as the line's page sets it."""
+CARTS_ROBBED, FUEL_ROBBED, SMALL_CARTS = "carts:robbed", "carts:fuel", "carts:small"
+"""Tallies: carts robbed on the line since `carried_up`; the carts of fuel for the post that were robbed; and one that is there while small carts run, as the line's page sets it."""
 
 
 def sized(economy: Economy, small: bool) -> Economy:
@@ -16,6 +16,8 @@ def sized(economy: Economy, small: bool) -> Economy:
 
 COUNTED: Mapping[str, Callable[[Economy], Value]] = {
     "cart_lost": lambda economy: CARTS_ROBBED in economy.tallies,
+    "cart_gone": lambda economy: economy.tallies.get(FUEL_ROBBED, 0) >= 1,
+    "carts_gone": lambda economy: economy.tallies.get(FUEL_ROBBED, 0) >= 2,
     "cart_size": lambda economy: "small" if SMALL_CARTS in economy.tallies else "big",
     "raid_took": lambda economy: economy.raids.took,
     "gate_raided": lambda economy: any(place == "town" for place, _, _ in economy.raids.untold),

@@ -8,6 +8,7 @@ from .kinds import NO_STORE
 from .later import town_stores
 
 LINE, LARDER, FLATS, YARD = (PlaceTarget(PlaceId(name)) for name in ("game:line", "game:larder", "game:flats_road", "town"))
+POST = PlaceTarget(PlaceId("post"))
 BEND, CAMP = PlaceTarget(PlaceId("game:road_bend")), CardTarget(CardId("camp"))
 
 
@@ -76,6 +77,12 @@ def is_stop(e: Effect) -> bool:
 def is_most(e: Effect) -> bool:
     """The loads that a raid on the road takes at most, and the share of the larder that it can reach."""
     return e.on is On.CAP and e.reaches == (Flow.RAIDS,) and e.op is Do.SET and (e.unit == "loads" and not e.within or e.unit == "fraction" and e.within == (LARDER,))
+
+
+def is_fuel_cart(e: Effect) -> bool:
+    """What a raid takes of the fuel on its way to the post. None of it is in the town's stores, and item S3 brings the post's (economy/owners.py),
+    so this is not one of those below."""
+    return e.on is On.STORE and e.op is Do.ADD and e.per is Per.EACH and e.each == (Flow.RAIDS,) and e.within == (POST,) and isinstance(e.amount, Fraction)
 
 
 def of_raids(e: Effect) -> bool:
