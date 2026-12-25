@@ -1,5 +1,5 @@
 // The day's rules changed in place (SC75): moved, taken out and their levels set, each by one action with the whole list and no name.
-// A level is read and set as a percent of what its store can hold, 200 here, and kept as an amount.
+// A level is a share of what its store can hold, 200 here. The first rule is from an old save and has amounts, until one is set.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
@@ -8,13 +8,13 @@ import { changed, page, wait, type Page } from "../page";
 const Q = 3_600_000;
 const HELD: Wire["Day"]["rules"] = [
   { kind: "mix", when: { kind: "store", store: "s01", over: false, level_units: 2 * Q, until_units: 4 * Q, name: "red paint" }, mix: "m2" },
-  { kind: "tap", when: { kind: "store", store: "s01", over: true, level_units: 9 * Q, until_units: 7 * Q, name: "red paint" }, card: "c00", name: "Paint" },
+  { kind: "tap", when: { kind: "share", store: "s01", over: true, share: 450, until_share: 350, name: "red paint" }, card: "c00", name: "Paint" },
   { kind: "mix", when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" },
   { kind: "mix", when: { kind: "otherwise" }, mix: "m1" },
 ];
 /** As the page sends them: no name on a card, a store or a season. */
 const [low, high, wet, other] = HELD.map((r) => ({ ...r, ...(r.kind === "tap" ? { name: null } : {}), when: r.when.kind === "otherwise" ? r.when : { ...r.when, name: null } }));
-const bare = (when: Wire["Day"]["rules"][number]["when"], over: object): object => ({ ...when, ...over });
+const now = (over: boolean, share: number, until_share: number): object => ({ kind: "share", store: "s01", name: null, over, share, until_share });
 
 const press = (node: FakeEl): void => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); };
 const opened = async (): Promise<Page> => {
@@ -56,11 +56,11 @@ const type = (row: number, selector: string, to: string): Promise<unknown> => {
   Object.assign(at(row, selector), { value: to });
   return sent(p, at(row, selector), "change");
 };
-assert.deepEqual(await type(0, ".rule-level", "1,5"), all([{ ...low, when: bare(low!.when, { level_units: 3 * Q }) }, high, wet, other]));
-assert.deepEqual(await type(1, ".rule-until", "1"), all([low, { ...high, when: bare(high!.when, { until_units: 2 * Q }) }, wet, other]));
+assert.deepEqual(await type(0, ".rule-level", "1,5"), all([{ ...low, when: now(false, 150, 200) }, high, wet, other]));
+assert.deepEqual(await type(1, ".rule-until", "1"), all([low, { ...high, when: now(true, 450, 100) }, wet, other]));
 // where it lets go is never on the wrong side: the other level follows the one typed
-assert.deepEqual(await type(0, ".rule-level", "6"), all([{ ...low, when: bare(low!.when, { level_units: 12 * Q, until_units: 12 * Q }) }, high, wet, other]));
-assert.deepEqual(await type(1, ".rule-until", "11"), all([low, { ...high, when: bare(high!.when, { level_units: 22 * Q, until_units: 22 * Q }) }, wet, other]));
+assert.deepEqual(await type(0, ".rule-level", "6"), all([{ ...low, when: now(false, 600, 600) }, high, wet, other]));
+assert.deepEqual(await type(1, ".rule-until", "11"), all([low, { ...high, when: now(true, 1100, 1100) }, wet, other]));
 assert.deepEqual(await type(0, ".rule-level", "lots"), []);
 at(0, ".rule-level").dispatchEvent(new FakeEvent("blur"));
 assert.equal(Reflect.get(at(0, ".rule-level"), "value"), "1", "what isn't a number is put back");
@@ -73,11 +73,20 @@ const stepped = async (row: number, ...presses: string[]): Promise<unknown> => {
   await wait(450);
   return p.server.asked.slice(before).map((a) => a.action);
 };
-assert.deepEqual(await stepped(0, ".level-more"), all([{ ...low, when: bare(low!.when, { level_units: 10 * Q, until_units: 10 * Q }) }, high, wet, other]));
-assert.deepEqual(await stepped(0, ".level-more", ".level-more", ".level-more", ".level-less"), all([{ ...low, when: bare(low!.when, { level_units: 20 * Q, until_units: 30 * Q }) }, high, wet, other]));
-assert.deepEqual(await stepped(0, ".level-less"), all([{ ...low, when: bare(low!.when, { level_units: 0 }) }, high, wet, other]));
-// up to full: a mix's rule comes on past its level, so full is a hair under
-assert.deepEqual(await type(1, ".rule-level", "100"), all([low, { ...high, when: bare(high!.when, { level_units: 200 * Q - 1 }) }, wet, other]));
+assert.deepEqual(await stepped(0, ".level-more"), all([{ ...low, when: now(false, 500, 500) }, high, wet, other]));
+assert.deepEqual(await stepped(0, ".level-more", ".level-more", ".level-more", ".level-less"), all([{ ...low, when: now(false, 1000, 1500) }, high, wet, other]));
+assert.deepEqual(await stepped(0, ".level-less"), all([{ ...low, when: now(false, 0, 200) }, high, wet, other]));
+assert.deepEqual(await type(1, ".rule-level", "100"), all([low, { ...high, when: now(true, 10_000, 350) }, wet, other]));
+
+// a limit that doubles moves the amount beside a share, and an old rule's percent
+const larger = await opened();
+const open = larger.server.open.bind(larger.server);
+larger.server.act = () => open().then((got) => changed(got, (v) => ({ ...v, stores: v.stores.map((s) => (s.store === "s01" ? { ...s, cap: 400 * Q } : s)) })));
+const read = (row: number): unknown[] => [Reflect.get(rows(larger)[row]!.querySelector(".rule-level")!, "value"), rows(larger)[row]!.querySelector(".rule-amount")!.textContent];
+assert.deepEqual([read(0), read(1)], [["1", "(2)"], ["4.5", "(9)"]]);
+press(rows(larger)[0]!.querySelector(".rule-down")!);
+await wait(20);
+assert.deepEqual([read(0), read(1)], [["0.5", "(2)"], ["4.5", "(18)"]]);
 
 // no answer: the line says so
 p.server.act = () => Promise.reject(new Error("no network"));

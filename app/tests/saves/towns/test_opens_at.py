@@ -57,6 +57,16 @@ def test_a_card_waits_for_the_task_that_has_the_hands(town: Town) -> None:
 
 
 @pytest.mark.parametrize(("until", "known"), [(95, False), (150, True)])
+def test_a_rule_that_lets_go_at_a_share_of_the_room_there_is(town: Town, until: int, known: bool) -> None:
+    page = Page(town, 20)
+    room = next(s for s in page.view["stores"] if s["store"] == "ore")["cap"]
+    sent = _low(until)
+    sent["rules"][0]["when"] = {"kind": "share", "store": "ore", "over": False, "share": 2000, "until_share": until * ORE * 10_000 // room}
+    page.done(sent)
+    assert (_card(page, "rack")["opens_at"] is not None) is known
+
+
+@pytest.mark.parametrize(("until", "known"), [(95, False), (150, True)])
 def test_a_rule_that_lets_go_of_the_store_first_leaves_no_time(town: Town, until: int, known: bool) -> None:
     page = Page(town, 20)
     page.done(_low(until))

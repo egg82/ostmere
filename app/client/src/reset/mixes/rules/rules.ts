@@ -3,10 +3,12 @@ import type { Wire } from "../../../api/reset";
 import { el, keyed } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
-import { capOf, levelText } from "./level";
+import { itemsSet } from "../../shell/amounts";
+import { percent } from "../facts";
+import { capOf, sharesOf, type Pair } from "./level";
 import { canMake, newRule } from "./rulenew";
 import { ruleRow, SLOTS, type RuleRow } from "./rulerow";
-import { setRules, type Rule } from "./ruleset";
+import { onStore, setRules, type Rule } from "./ruleset";
 
 function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SLOTS): string {
   if (when.kind === "otherwise") return ctx.word("rule_else", { mix });
@@ -14,12 +16,20 @@ function lineOf(ctx: ScreenContext, when: Rule["when"], { n, m, mix }: typeof SL
   return ctx.word(when.over ? "rule_over" : "rule_under", { store: when.name ?? "", n, m, mix });
 }
 
+/** An old rule's amounts, where there is no limit to read them against. */
+const inItems = (shape: string, when: { level_units: number; until_units: number }): string =>
+  shape.replace(/\u0001%?/, () => itemsSet(when.level_units)).replace(/\u0002%?/, () => itemsSet(when.until_units));
+
+/** The sentence as it is heard. */
+const said = (shape: string, levels: Pair | null, mix: string): string =>
+  shape.replace(SLOTS.n, () => percent(levels?.share ?? 0)).replace(SLOTS.m, () => percent(levels?.until_share ?? 0)).replace(SLOTS.mix, () => mix);
+
 /** What each rule is about, whatever its levels, with a count where two are about the same: a row lives through its own changes. */
 function keysOf(rules: readonly Rule[]): string[] {
   const seen = new Map<string, number>();
   return rules.map((r) => {
-    const on = r.when.kind === "store" ? `${r.when.store} ${r.when.over}` : r.when.kind === "season" ? r.when.season_id : "";
-    const what = `${r.kind === "tap" ? r.card : r.mix} ${r.when.kind} ${on}`;
+    const on = onStore(r.when) ? `store ${r.when.store} ${r.when.over}` : r.when.kind === "season" ? `season ${r.when.season_id}` : r.when.kind;
+    const what = `${r.kind === "tap" ? r.card : r.mix} ${on}`;
     const n = (seen.get(what) ?? 0) + 1;
     seen.set(what, n);
     return `${what} ${n}`;
@@ -60,10 +70,11 @@ export function ruleList(ctx: ScreenContext, open: (owner: string, mix: string) 
       day.rules.forEach((rule, at) => {
         const sets = rule.kind === "tap" ? rule.name ?? "" : view.mixes.find((m) => m.mix === rule.mix)?.name ?? "";
         const { when } = rule;
-        const cap = when.kind === "store" ? capOf(view, when.store) : null;
-        const levels = when.kind === "store" ? { n: levelText(when.level_units, cap), m: levelText(when.until_units, cap) } : { n: "", m: "" };
+        const cap = onStore(when) ? capOf(view, when.store) : null;
+        const levels = onStore(when) ? sharesOf(when, cap) : null;
+        const shape = when.kind === "store" && !levels ? inItems(lineOf(ctx, when, SLOTS), when) : lineOf(ctx, when, SLOTS);
         rows.get(`${owner} ${keys[at]!}`)!.draw({
-          rules: day.rules, at, line: lineOf(ctx, when, { ...levels, mix: sets }), shape: lineOf(ctx, when, SLOTS), mix: sets, cap, passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
+          rules: day.rules, at, line: said(shape, levels, sets), shape, mix: sets, cap, passed: day.passed.includes(at) ? ctx.word("rule_passed", { mix: sets }) : null, on: day.rule_on === at,
         });
       });
       if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });

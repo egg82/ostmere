@@ -21,7 +21,7 @@ from ..economy.stages import between, finished, mixable, taps
 from ..economy.state import CardShare, Mix, MixShare, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShares, StoreShare, TapRule, Until
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
-from ..engine.core.ids import CardId, MixId
+from ..engine.core.ids import CardId, MixId, StoreId
 from ..story import steps
 from . import answers
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
@@ -257,7 +257,7 @@ def _until_fits(town: Town, until: Until) -> bool:
         case StoreAt(store, level):
             return store in town.plan.catalogue.shown_stores and level >= 0
         case StoreShare(store, share_bp):
-            return store in town.plan.catalogue.shown_stores and store not in town.plan.uncapped and 0 < share_bp <= WHOLE
+            return _has_room(town, store) and 0 < share_bp <= WHOLE
         case SkillAt(skill, level):
             return level > 0 and any(lift_of(effect) == skill for effect in town.plan.lifts)
 
@@ -272,14 +272,18 @@ def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
     return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE
 
 
+def _has_room(town: Town, store: StoreId) -> bool:
+    """The game shows it and it has a cap."""
+    return store in town.plan.catalogue.shown_stores and store not in town.plan.uncapped
+
+
 def _rule_fits(town: Town, rule: Rule) -> bool:
     catalogue = town.plan.catalogue
     match rule.when:
         case StoreShares(store, over, share, until):
-            return (store in catalogue.shown_stores and store not in town.plan.uncapped and max(share, until) <= WHOLE
-                    and min(share, until) >= 0 and (until <= share if over else until >= share))
+            return _has_room(town, store) and max(share, until) <= WHOLE and min(share, until) >= 0 and (until <= share if over else until >= share)
         case StoreLevel(store, over, level, until):
-            return store in catalogue.shown_stores and min(level, until) >= 0 and (until <= level if over else until >= level)
+            return _has_room(town, store) and min(level, until) >= 0 and (until <= level if over else until >= level)
         case SeasonIs(season):
             return SEASON in catalogue.states and season in catalogue.states[SEASON].values
         case Otherwise():

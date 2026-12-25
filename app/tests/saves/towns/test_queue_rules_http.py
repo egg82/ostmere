@@ -14,7 +14,7 @@ from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.effects import SkillTarget
 from ashfall_app.design.records import Screen, StateKind
 from ashfall_app.economy.stages import OWN_DAYS
-from ashfall_app.economy.state import QueuedTap, TapRule
+from ashfall_app.economy.state import QueuedTap, StoreShares, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.save import encode
 from tests.economy.cardlife.test_odds_points import LIFT
@@ -113,7 +113,17 @@ def test_a_rule_that_taps_is_sent_and_shown_beside_one_with_a_mix(town: Town) ->
     assert page.done(_queue())["days"][0]["rules"] == shown, "and it is still there when the view is read again"
 
 
+def test_a_share_of_a_store_comes_back_from_the_save_as_it_was_sent(town: Town) -> None:
+    page = Page(town)
+    share = {"kind": "share", "store": "ore", "over": True, "share": 10_000, "until_share": 5000}
+    rules = [{"kind": "tap", "when": share, "card": "rack"}, {"kind": "mix", "when": {**share, "over": False, "share": 2500}, "mix": "mine"}]
+    view = page.done(_mix("mine"), {"kind": "set_rules", "owner": "player", "rules": rules})
+    assert view["days"][0]["rules"] == [_named({**rules[0], "name": "name_rack"}, "the ore"), _named(rules[1], "the ore")]
+    assert [r.when for r in town.save().economy.days[PLAYER].rules] == [StoreShares(StoreId("ore"), True, 10_000, 5000), StoreShares(StoreId("ore"), False, 2500, 5000)]
+
+
 @pytest.mark.parametrize("rule", [{"kind": "tap", "when": {"kind": "otherwise"}, "card": "rack"},
+                                  _named({"kind": "mix", "when": {"kind": "share", "store": "ore", "over": True, "share": 2, "until_share": 1}, "mix": "mine"}, "the ore"),
                                   {"kind": "tap", "when": LOW, "card": "rack", "name": "mine"},
                                   _named({"kind": "tap", "when": LOW, "card": "rack"}, "the ore"),
                                   _named({"kind": "mix", "when": LOW, "mix": "mine"}, "the ore"),

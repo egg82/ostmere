@@ -2012,11 +2012,11 @@
      {
       "kind": "tap",
       "when": {
-       "kind": "store",
+       "kind": "share",
        "store": "s01",
        "over": false,
-       "level_units": 2000,
-       "until_units": 4000,
+       "share": 2500,
+       "until_share": 7500,
        "name": "red paint"
       },
       "card": "c01",

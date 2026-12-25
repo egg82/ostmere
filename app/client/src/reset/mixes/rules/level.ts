@@ -1,50 +1,38 @@
-// A rule's level as a part of what its store can hold. The server keeps it as an amount; a store with no limit has its levels in items.
+// A rule's two levels as parts of what its store can hold (SC75), in basis points, as the server keeps them.
 import type { View } from "../../shell/screen";
 import { itemsSet } from "../../shell/amounts";
-import { percent } from "../facts";
-import { STEP, typed, WHOLE } from "../shares";
-import { leveled, units, UNITS_PER_ITEM, type StoreRule } from "./ruleset";
+import { STEP, WHOLE } from "../shares";
+import type { ShareRule, StoreRule } from "./ruleset";
 
 /** What the store can hold, in engine units. Null: it has no limit, or it isn't on screen. */
 export type Cap = number | null;
-export type Pair = Pick<StoreRule, "level_units" | "until_units">;
+export type Pair = Pick<ShareRule, "share" | "until_share">;
 
 // A store that isn't there or holds nothing has no percent.
 export const capOf = (view: View, store: string): Cap => view.stores.find((s) => s.store === store)?.cap || null;
 
-const shareOf = (level: number, cap: number): number => Math.round((level / cap) * WHOLE);
-const unitsOf = (share: number, cap: number): number => Math.round((share * cap) / WHOLE);
-
-/** The number the level is read and typed as. */
-export const levelText = (level: number, cap: Cap): string => (cap === null ? itemsSet(level) : percent(shareOf(level, cap)));
-
-/** What was typed, in engine units. Null: it isn't a level. */
-export function levelTyped(text: string, cap: Cap): number | null {
-  if (cap === null) return units(text);
-  const share = typed(text);
-  return share === null ? null : unitsOf(share, cap);
+/** The rule's levels. One from an old save has amounts, which are read against today's limit. Null: there is none to read them against. */
+export function sharesOf(when: StoreRule, cap: Cap): Pair | null {
+  if (when.kind === "share") return { share: when.share, until_share: when.until_share };
+  return cap === null ? null : { share: (when.level_units / cap) * WHOLE, until_share: (when.until_units / cap) * WHOLE };
 }
 
-/** The next step up or down from a level, or null at the end. */
-export function levelStep(level: number, cap: Cap, way: 1 | -1): number | null {
-  const [size, now] = cap === null ? [UNITS_PER_ITEM, level] : [STEP, shareOf(level, cap)];
-  const next = way > 0 ? (Math.floor(now / size) + 1) * size : (Math.ceil(now / size) - 1) * size;
-  if (next < 0 || (cap !== null && way > 0 && now >= WHOLE)) return null;
-  return cap === null ? next : unitsOf(Math.min(WHOLE, next), cap);
+/** What a share comes to in items, or nothing where the limit isn't known. */
+export const amountText = (share: number, cap: Cap): string => (cap === null ? "" : `(${itemsSet(Math.round((share * cap) / WHOLE))})`);
+
+/** The next step up or down from a share, or null at the end. */
+export function levelStep(share: number, way: 1 | -1): number | null {
+  if (way > 0 ? share >= WHOLE : share <= 0) return null;
+  return Math.min(WHOLE, way > 0 ? (Math.floor(share / STEP) + 1) * STEP : (Math.ceil(share / STEP) - 1) * STEP);
 }
 
-/** The rule with one level set. A mix's rule comes on past its level (economy/hands/mixes.py, _on), and nothing is past full: there it is a hair under. */
-export const withLevel = (when: StoreRule, which: keyof Pair, to: number, cap: Cap): StoreRule =>
-  leveled(when, which, cap === null ? to : Math.min(to, when.over ? cap - 1 : cap));
+/** The pair with one level set. Where it lets go is never on the wrong side of where it starts: the other follows. */
+export function withLevel(pair: Pair, over: boolean, which: keyof Pair, to: number): Pair {
+  const whole = (share: number): number => Math.min(WHOLE, Math.round(share));
+  const next = { share: whole(pair.share), until_share: whole(pair.until_share), [which]: to };
+  const crossed = over ? next.until_share > next.share : next.until_share < next.share;
+  return crossed ? { share: to, until_share: to } : next;
+}
 
 /** Where a new rule starts, as today's do (game/condition/storerule.ts, defaultRule): under a quarter until three quarters, or full until half. */
-export function firstLevels(over: boolean, cap: number): Pair {
-  return over ? { level_units: cap - 1, until_units: unitsOf(5000, cap) } : { level_units: unitsOf(2500, cap), until_units: unitsOf(7500, cap) };
-}
-
-/** The same percents of another limit. */
-export function rescaled(pair: Pair, over: boolean, from: number, to: number): Pair {
-  const top = over ? to - 1 : to;
-  const at = (level: number): number => Math.min(top, unitsOf(shareOf(level, from), to));
-  return { level_units: at(pair.level_units), until_units: at(pair.until_units) };
-}
+export const firstLevels = (over: boolean): Pair => (over ? { share: WHOLE, until_share: 5000 } : { share: 2500, until_share: 7500 });
