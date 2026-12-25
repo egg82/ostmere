@@ -63,6 +63,16 @@ class LiveFacts(KeptFacts):
         self.under = _Under(facts, self.counts)
         super().__init__(rules, {b.id: b.when for b in plan.catalogue.beats.values()}, self.under)
 
+    def copy(self) -> "LiveFacts":
+        """To change with this one left as it is."""
+        out = LiveFacts.__new__(LiveFacts)
+        out.counts = dict(self.counts)
+        out.under = _Under(self.under.facts, out.counts)
+        out.under.gone = dict(self.under.gone)
+        KeptFacts.__init__(out, self._rules, self._whens, out.under)
+        out._as(self)
+        return out
+
     def gone(self, card: CardId, people: tuple[PersonId, ...]) -> tuple[Name, ...]:
         """A party has left. The names that this changes."""
         told: dict[Name, frozenset[str] | int] = {(Fact.SENT, card): frozenset(str(p) for p in people), (Fact.PARTY, card): len(people)}

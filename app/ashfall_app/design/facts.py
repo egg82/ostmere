@@ -87,14 +87,20 @@ class KeptFacts:
     def _keep(self, key: _Key, work: Callable[[], Value], read: Callable[[], frozenset[Name]]) -> Value:
         if key in self._answers:
             return self._answers[key]
-        answer = self._answers[key] = work()
+        answer = work()
         self.evaluations += 1
         if key not in self._reads or isinstance(key, int):
             self._reads[key] = read()
+        self._answers[key] = answer   # after what it read: another request may be taking a copy (`_as`)
         return answer
 
     def busy(self, person: PersonId) -> CardId | None:
         return self._source.busy(person)
+
+    def _as(self, other: "KeptFacts") -> None:
+        """With all that `other` has worked out, over a source that stands as its own does."""
+        self._answers, self._reads, self._held = other._answers.copy(), other._reads.copy(), other._held.copy()
+        self.stands = other.stands
 
     def supposing(self, told: Mapping[Name, Value | frozenset[str]]) -> "KeptFacts":
         """The same save as it is now, were these so. A state in `told` is that whatever its rule says."""

@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from ..design.cards import Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name
+from ..design.facts import KeptFacts
 from ..design.ids import BeatId, PlaceId
 from ..design.records import Beat, OnInstant
 from ..design.saying.sums import Numbers, no_numbers
@@ -79,9 +80,9 @@ def begin(catalogue: Catalogue) -> Story:
     return work.story
 
 
-def settle(story: Story, catalogue: Catalogue, rest: Rest, now: Since) -> Told:
-    """After anything outside the story has changed: rules that stop and stretches that open (EN1, EN9)."""
-    work = Working(story, catalogue, rest, now)
+def settle(story: Story, catalogue: Catalogue, rest: Rest, now: Since, facts: KeptFacts | None = None) -> Told:
+    """After anything outside the story has changed: rules that stop and stretches that open (EN1, EN9). `facts` as `Working` has them."""
+    work = Working(story, catalogue, rest, now, facts=facts)
     work.settle()
     return _told(work)
 

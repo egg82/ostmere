@@ -111,11 +111,14 @@ class _NothingOpen:
 class Working:
     """A story as one step changes it. `facts` always reads it as it is now, and `changed` has every name that differs."""
 
-    def __init__(self, story: Story, catalogue: Catalogue, rest: Rest, now: Since, numbers: Numbers = no_numbers) -> None:
-        """`numbers` is what a line's blanks may ask of the rest of the game. Only a step that says something needs it."""
+    def __init__(self, story: Story, catalogue: Catalogue, rest: Rest, now: Since, numbers: Numbers = no_numbers,
+                 facts: KeptFacts | None = None) -> None:
+        """`numbers` is what a line's blanks may ask of the rest of the game. Only a step that says something needs it. `facts` answer for
+        this very story, are somebody else's too, and are left to them as soon as the story changes."""
         self.catalogue, self.now, self.rest, self.numbers = catalogue, now, rest, numbers
         self._source = StorySource(story, catalogue, now, rest)
-        self.facts = KeptFacts(catalogue.rules, catalogue.whens, self._source)
+        self._lent = facts is not None
+        self.facts = facts or KeptFacts(catalogue.rules, catalogue.whens, self._source)
         self._unopened = KeptFacts(catalogue.rules, catalogue.whens, _NothingOpen(self._source))
         self.changed = frozenset[Name]()
 
@@ -211,6 +214,8 @@ class Working:
 
     def _turn_to(self, story: Story, names: frozenset[Name]) -> None:
         self._source.turn_to(story)
+        if self._lent:
+            self.facts, self._lent = KeptFacts(self.catalogue.rules, self.catalogue.whens, self._source), False
         self.facts.changed(*names)
         self._unopened.changed(*names)
         self.changed |= names
