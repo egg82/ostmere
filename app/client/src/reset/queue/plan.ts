@@ -8,11 +8,14 @@ import { whyNot } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { Forecast } from "../mixes/forecast";
+import { mayRun } from "../mixes/shares";
 import { Doing } from "../work/doing";
 import { entryOf, goalWords, setQueue, untilOf } from "./entries";
 
+const queueable = (view: View) => view.mixes.filter((m) => m.retired === null && mayRun(view, view.days[0]!, m.mix));
+
 /** Whether a mix could be added to the queue: in the opening, from the second mix on. */
-export const canPlan = (view: View): boolean => view.opened !== null && view.mixes.filter((m) => m.retired === null).length > 1;
+export const canPlan = (view: View): boolean => view.opened !== null && queueable(view).length > 1;
 
 type Landing = Wire["Preview"]["goals"][number];
 const MARKS = { 2500: "mark_quarter", 5000: "mark_half", 7500: "mark_three_quarters", 10000: "full" } as const;
@@ -49,7 +52,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
 
   function redraw(): void {
     if (!view) return;
-    const mixes = view.mixes.filter((m) => m.retired === null);
+    const mixes = queueable(view);
     node.hidden = !canPlan(view);
     if (node.hidden) {
       step = null;

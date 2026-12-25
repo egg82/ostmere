@@ -1,6 +1,6 @@
 """What everything that fills or draws on a store gets while the rates hold still (EN35, EN55, EN57, EN124). One table: the rate
 of a store is the sum of its lines, and the screen lists those same lines."""
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from fractions import Fraction
 from functools import cached_property
@@ -12,6 +12,16 @@ type Source = EffectId | CardId | ConsumerId
 type Amounts = tuple[tuple[StoreId, Fraction], ...]
 NONE = Fraction(0)
 WHOLE = Fraction(1)
+
+
+def shared_over(shares: Sequence[int], total: int) -> list[int]:
+    """The shares made to come to `total`, in proportion, the first of them taking what doesn't divide. All nothing stays nothing."""
+    whole = sum(shares)
+    if not whole:
+        return list(shares)
+    given = [share * total // whole for share in shares]
+    spare = total - sum(given)
+    return [share + (n < spare) for n, share in enumerate(given)]
 
 
 @dataclass(frozen=True)

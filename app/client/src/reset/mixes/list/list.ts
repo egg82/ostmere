@@ -8,7 +8,7 @@ import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
 import { nameOf } from "../facts";
-import { PERCENT, refOf, WHOLE } from "../shares";
+import { mayRun, PERCENT, refOf, WHOLE } from "../shares";
 
 type Mix = View["mixes"][number];
 const JOBS = 3;
@@ -104,7 +104,8 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       doing.draw(next);
       const day = next.days.find((d) => d.owner === whose);
       const runs = day?.running ?? day?.active;
-      const mixes = [...next.mixes].sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
+      const offered = next.mixes.filter((m) => !day || m.mix === runs || m.mix === day.active || mayRun(next, day, m.mix));
+      const mixes = offered.sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
       const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const by = day && day.job !== null ? ruled(ctx, next, day) : null;
       if (by) { at = by.at; top.draw(by); }

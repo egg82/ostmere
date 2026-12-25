@@ -9,14 +9,14 @@ from ..design.conditions import Facts, Value
 from ..design.facts import KeptFacts
 from ..design.ids import StateId
 from ..design.until_change.same import Same
-from ..economy import arcana
+from ..economy import arcana, crews_mixes
 from ..economy.state import Economy
 from ..economy.steps import Change, Reopen
 from ..economy.stores import stocked
 from ..story import steps
 from ..story.reading import READ, Working
 from ..story.scenes import Ask
-from ..story.state import Since, Story
+from ..story.state import CREWS_JOBS, Since, Story
 from ..story.steps import Told
 from .calendar import Calendar, since
 from .handover import move as handover
@@ -130,5 +130,9 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
         moved = handover.hand_over(save, catalogue, lambda now: seam.town(now.economy, catalogue, facts_of(now, catalogue, seam)))
         return settled(moved, catalogue, seam)
     save = handover.chosen_late(save, catalogue)
+    if CREWS_JOBS not in save.story.since:
+        economy = crews_mixes.mended(seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)))
+        story = replace(save.story, since={**save.story.since, CREWS_JOBS: since(save.calendar)})
+        save = replace(save, economy=economy, story=story)
     level = seam.known(save.economy, catalogue).arcana()
     return replace(save, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, level))

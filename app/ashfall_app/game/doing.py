@@ -14,6 +14,7 @@ from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cardlife.parties import comes_off
 from ..economy.cardlife.standing import can_rule, one_place
 from ..economy.cards import is_open, state_of
+from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
 from ..economy.hands.people import crews_now, in_town
@@ -55,7 +56,10 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
         case ChangeSetting():
             return _setting(save, catalogue, action, seam)
         case _:
-            asked = change(save, catalogue, seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)), action, seam)
+            town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
+            asked = change(save, catalogue, town, action, seam)
+            if not isinstance(asked, Refusal) and lends(town, asked):
+                asked = Refusal(Why.NOT_OFFERED)
             if isinstance(asked, Refusal):
                 return unnamed(asked, desk(save, catalogue, seam).met) if asked.people else asked
             return _applied(save, catalogue, asked, seam)
