@@ -83,7 +83,7 @@ assert.ok(/^ {2}\.work-card > \.card-place \{ display: none; \}/m.test(css));
 
 // a card under way that a mix feeds says beside its time left how many hours of work a day go into it (SC24)
 const rests = async (hours: number | null): Promise<string[]> => {
-  const r = await row({ ready_at: shown.view.at + 7200, hours_a_day: hours });
+  const r = await row({ ready_at: shown.view.at + 7200, work_a_day: hours === null ? null : hours * 3600 });
   r.node().querySelector(".card-more")!.click();
   return r.p.root.querySelectorAll(".who-when .when").map((n) => n.textContent);
 };

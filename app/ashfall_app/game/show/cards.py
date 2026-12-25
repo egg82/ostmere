@@ -44,27 +44,27 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
     mine = could_work(d.at.town, PLAYER)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
-    glows, hours = glowing(d.at.town, d.cards), _hours_a_day(d)
+    glows, a_day = glowing(d.at.town, d.cards), _work_a_day(d)
     return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), opens_at=_opens_at(d, card, ready), glows=card.id == glows,
-                         hours_a_day=hours.get(card.id))
+                         work_a_day=a_day.get(card.id))
                  for card in d.cards)
 
 
-def _hours_a_day(d: Desk) -> Mapping[CardId, float]:
-    """For each card under way by the hour that a running mix has: the hours of work a day that go into it now, from all
-    whose hands are on it, at the pace of its skill. To the hour, under two to the half, and never to nought."""
+def _work_a_day(d: Desk) -> Mapping[CardId, int]:
+    """For each card under way by the hour that a running mix has: the seconds of work a day that go into it now, from all
+    whose hands are on it, at the pace of its skill. To the hour, under two hours to the half, and never to nought."""
     if d.first_day:
         return {}
     town = d.at.town
     on = [runs(town, who) for who in town.economy.days]
     fed = {card for now in on if now.card is None for card, share in shares_of(town, now.mix).items() if share}
-    out = dict[CardId, float]()
+    out = dict[CardId, int]()
     for card, (rate, _) in paces(town, d.at.table.hands).items():
         kind = town.plan.catalogue.cards[card]
         if card in fed and d.at.table.hands.get(card) and not isinstance(kind.doer, ByParty) and not by_level(kind):
             hours = rate * A_DAY
             step = Fraction(1, 2) if hours < 2 else Fraction(1)
-            out[card] = float(max(Fraction(1, 2), math.floor(hours / step + Fraction(1, 2)) * step))
+            out[card] = int(max(Fraction(1, 2), math.floor(hours / step + Fraction(1, 2)) * step) * HOUR)
     return out
 
 

@@ -145,5 +145,5 @@ class CardView:
     """How often the player did it. None: it doesn't repeat by their hand."""
     done_work: int | None = None
     """Seconds of `work` done in the round that the player's mix is on. None: the mix isn't on it, or the opening is over."""
-    hours_a_day: float | None = None
-    """The hours of work a day that go into it now, for a card under way that a running mix has. None: it has none to say."""
+    work_a_day: int | None = None
+    """Seconds of work a day that go into it now, for a card under way that a running mix has. None: it has none to say."""

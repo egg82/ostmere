@@ -470,7 +470,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c01",
@@ -536,7 +536,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c02",
@@ -602,7 +602,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    }
   ],
   "stores": [

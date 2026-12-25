@@ -1,4 +1,4 @@
-"""`hours_a_day` (SC24): beside the time left on a card under way that a mix feeds, how many hours of work a day go into it now.
+"""`work_a_day` (SC24): beside the time left on a card under way that a mix feeds, how much work a day goes into it now.
 Each case on one small save."""
 from collections.abc import Callable
 from dataclasses import replace
@@ -23,13 +23,13 @@ def said(claimed: int = 0, state: CardState = UNDER_WAY, mine: bool = True, open
     catalogue = made(claimed=claimed)
     save = under_way(catalogue, state, mine=mine)
     [card] = [c for c in view(stretch(save, *([] if opening else ["later"])), catalogue).cards if c.card == SHED]
-    return card.hours_a_day
+    return card.work_a_day
 
 
 @pytest.mark.parametrize(("claimed", "hours"), [(0, 24), (40, 14), (93, 1.5), (95, 1), (99, 0.5)],
                          ids=["the_whole_day", "to_the_hour", "to_the_half_under_two", "down_to_the_half", "never_nought"])
 def test_a_card_that_the_mix_feeds_says_the_hours_that_go_into_it(claimed: int, hours: float) -> None:
-    assert said(claimed) == hours
+    assert said(claimed) == hours * 3600
 
 
 @pytest.mark.parametrize("got", [
@@ -46,4 +46,4 @@ def test_the_rest_say_nothing(got: Callable[[], float | None]) -> None:
 def test_the_page_is_sent_it() -> None:
     catalogue = made()
     got = wire_view(view(stretch(under_way(catalogue, mine=True), "later"), catalogue))
-    assert [c.hours_a_day for c in got.cards if c.card == SHED] == [24]
+    assert [c.work_a_day for c in got.cards if c.card == SHED] == [24 * 3600]

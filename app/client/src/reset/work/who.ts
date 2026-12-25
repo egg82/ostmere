@@ -34,7 +34,7 @@ export function whoPart(ctx: ScreenContext): Part {
 /** The time left, and beside it how many hours of work a day go into the card, while a mix feeds it (SC24). */
 function restsText(ctx: ScreenContext, card: Card): string | null {
   const when = whenText(ctx, card);
-  return when !== null && card.hours_a_day !== null ? `${when} ${ctx.word("time_rests", { h: hoursOf(card.hours_a_day) })}` : when;
+  return when !== null && card.work_a_day !== null ? `${when} ${ctx.word("time_rests", { h: hoursOf(card.work_a_day / 3600) })}` : when;
 }
 
 function landing(ctx: ScreenContext, view: View, card: Card): string[] {

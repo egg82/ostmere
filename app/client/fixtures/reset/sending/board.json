@@ -833,7 +833,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c21",
@@ -879,7 +879,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c22",
@@ -925,7 +925,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c23",
@@ -972,7 +972,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c24",
@@ -1020,7 +1020,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c25",
@@ -1067,7 +1067,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    },
    {
     "card": "c26",
@@ -1111,7 +1111,7 @@
     "opens_at": null,
     "times": null,
     "done_work": null,
-    "hours_a_day": null
+    "work_a_day": null
    }
   ],
   "stores": [
