@@ -1,6 +1,6 @@
 // A rule's one handle, and the small menu it opens: move up, move down, delete. One is open at a time; Escape, Back, the handle and a tap elsewhere shut it.
 import { el, setText, tapFeedback } from "../../../ui/dom";
-import { popup } from "../../shell/popup";
+import { popup } from "../../shell/pick/popup";
 import type { ScreenContext } from "../../shell/screen";
 import type { RuleShown } from "./rulerow";
 import { moved, type Rule } from "./ruleset";
