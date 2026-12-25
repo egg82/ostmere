@@ -18,6 +18,7 @@ from .working.feeding import GIVEN
 from .hands.bar import is_full
 from .limits import levels
 from .nights.counted import COUNTED
+from .nights.lamps import OIL_LOW, OIL_OUT, UNLIT, nights_of_oil, nights_of_oil_turns
 from .nights.post import nights_left, post_dry
 from .plan import FOOD, POST_FUEL, Plan
 from .settling.day import Day
@@ -35,14 +36,11 @@ LEAST_BURNED = 10
 """Meals (ruling 504)."""
 FULL = "full:"
 """A tally by store: when it last became full. Absent while it isn't."""
-UNLIT = "unlit:"
-"""A tally by state: the dusk that last found too little oil for the lamps it stands for. Absent when that dusk found enough."""
 ORE = StoreId("ore")
 DUG = "dug"
 """A tally: the dusk of the last day that somebody was at the ore."""
 PEN_UNFED = StateId("pen_unfed")
 TOOK_PELTS = StateId("raid_took_pelts")
-OIL_OUT, OIL_LOW = StateId("oil_out"), StateId("oil_low")
 BAR_FULL = StateId("bar_full")
 """A tally by the state's own name, from the first claim on the player's day that has failed. It stays."""
 _KINDS, _OF_THIS_ACT = Same[Mapping[str, int]](), Same[Mapping[str, int]]()
@@ -137,7 +135,7 @@ def _out(store: StoreId) -> Row:
 
 
 def _unlit(state: StateId) -> Row:
-    """Read at dusk, by economy/night.py."""
+    """Read at dusk, by economy/nights/lamps.py."""
     return Row(lambda seen: UNLIT + state in seen.town.economy.tallies)
 
 
@@ -243,6 +241,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
     "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
     "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
+    "oil_nights": Row(lambda seen: nights_of_oil(seen.town), lambda seen: nights_of_oil_turns(seen.town)),
     "stores_long": Row(_lasts_long, lambda seen: ((MEALS, _long(seen)),)),
     "stores_hold": Row(_holds), "stores_full": Row(lambda seen: seen.full.issuperset(FOOD)),
     "chitin_full": Row(lambda seen: _full_for_a_week(seen, CHITIN)), "other_full": Row(_other_full),
@@ -266,7 +265,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short", "runs_down"),
     "S1": ("poles_gone",),
     "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
-    "S3": ("old_oil_gone", "oil_nights", "lamps_bound", "lamps_plain"),
+    "S3": ("old_oil_gone", "lamps_bound", "lamps_plain"),
     "S4": ("walked_out", "below_far", "pelts_short", "game:furthest_paces"), "S5": ("hand_past",),
     "S6": ("post_raided", "camp_raided", "watch_raided", "house_raided"), "S7": ("trouble_now", "trouble_who", "night_sleeper", "road_cleared"),
 }
