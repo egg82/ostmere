@@ -52,7 +52,7 @@ assert.equal(new Set(p.lines().map((n) => n.classList.contains("journal") ? "jou
 await wait();
 p.main().click();
 await wait(80);
-assert.equal(p.lines().length, 1, "the close goes straight to its next scene");
+assert.equal(p.lines().length, 10, "the close goes straight to its next scene, under the one before");
 p.main().click();
 await wait();
 assert.ok(p.root.querySelector(".end-screen"), "and ends on its own screen");

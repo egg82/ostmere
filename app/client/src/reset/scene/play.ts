@@ -28,6 +28,8 @@ export interface Play {
   readonly ends: readonly string[];
   /** The lines the server is told the page has shown: as the player goes on, or those before a scene's own as they come. A scene's end is reported by itself. */
   readonly heard: readonly string[];
+  /** The server has more to tell once it hears of this one's end. */
+  readonly more: boolean;
 }
 
 /** The coming home, then what finished jobs said and the scene, less what the player has gone past. They come in the order they happened: every
@@ -60,25 +62,28 @@ export function shortScene(view: View, past: ReadonlySet<string>, drawing: strin
 function ownScreen(view: View, past: ReadonlySet<string>, fits: Fits): Play | null {
   const home = `home ${view.home.map((l) => l.line).join(" ")}`;
   if (view.home.length > 0 && !past.has(home))
-    return { key: home, whole: true, first: view.home.length, sceneId: null, lines: view.home, heads: headsOf(view.home), picture: view.picture, moved: [], ends: [], heard: idsOf(view.home) };
+    return { key: home, whole: true, first: view.home.length, sceneId: null, lines: view.home, heads: headsOf(view.home), picture: view.picture, moved: [], ends: [], heard: idsOf(view.home), more: false };
   const end = tooLong(view, past, fits);
   return end ? endsPlay(view, [end], false) : null;
 }
 
 function endsPlay(view: View, ends: readonly Ended[], whole: boolean): Play {
   const lines = ends.flatMap((e) => e.lines), keys = ends.map(endKey);
-  return { key: keys.join(" "), whole, first: whole ? lines.length : 1, sceneId: null, lines, heads: new Map(), picture: view.picture, moved: [], ends: keys, heard: idsOf(lines) };
+  return { key: keys.join(" "), whole, first: whole ? lines.length : 1, sceneId: null, lines, heads: new Map(), picture: view.picture, moved: [], ends: keys, heard: idsOf(lines), more: false };
 }
 
 const toCome = (scene: Wire["Scene"], past: ReadonlySet<string>): boolean => scene.lines.length > 0 && !past.has(sceneKey(scene.scene_id));
 
 const scenePlay = (scene: Wire["Scene"]): Play =>
-  ({ key: sceneKey(scene.scene_id), whole: false, first: 1, sceneId: scene.scene_id, lines: scene.lines, heads: new Map(), picture: scene.picture, moved: scene.moved, ends: [], heard: [] });
+  ({ key: sceneKey(scene.scene_id), whole: false, first: 1, sceneId: scene.scene_id, lines: scene.lines, heads: new Map(), picture: scene.picture, moved: scene.moved, ends: [], heard: [], more: scene.more });
 
 /** The jobs whose words the server still owes the player, less those the player has gone past on a screen. */
 export function owedBy(view: View, past: ReadonlySet<string>): Ended[] {
   return view.ended.filter((e) => e.unheard && e.lines.length > 0 && !past.has(endKey(e)));
 }
+
+/** What the player has gone past once they have gone on from `play`. */
+export const pastWith = (past: ReadonlySet<string>, play: Play): Set<string> => new Set([...past, play.key, ...play.ends]);
 
 const idsOf = (lines: readonly { line: string }[]): string[] => lines.map((l) => l.line);
 
