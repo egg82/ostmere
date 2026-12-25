@@ -1,7 +1,11 @@
-// Plays what the view lists (SC62 to SC65): each new view, tap and change of the page puts what is heard right.
+// Plays what the view lists (SC62 to SC65): each new view, tap and change of the page puts what is heard right. When a piece
+// of music starts is music.ts's to say.
 import type { SoundSwitch } from "../../audio/mute";
 import type { PageLike } from "../../audio/page";
+import { RESUME_MS } from "../../audio/piece";
 import type { Turn } from "./caption";
+import { begin, FADE_MS, hearing, inOrder, turn, type Music, type Reason } from "./music";
+import { read, readKept, write, writeKept } from "./kept";
 import { pick, type Picked, type Sound } from "./pick";
 import { HELD_BREATH } from "./breath";
 import type { Speaker } from "./speaker";
@@ -13,20 +17,23 @@ export interface PlayingDeps {
   place: () => string;
   /** Asked for on each use: even naming localStorage can throw. */
   storage: () => Pick<Storage, "getItem" | "setItem">;
+  /** Wall-clock milliseconds. */
+  now: () => number;
+  /** From 0 to 1, for the gap between pieces. */
+  draw: () => number;
+  /** A scene has the page. */
+  scene: () => boolean;
+  log: (line: string) => void;
   caption: (words: string) => void;
   captionsInTurn: (turns: readonly Turn[]) => void;
 }
 
-const KEY = "ashfall.reset.sounds";
-
-interface Music {
-  /** Its recordings: another record that wants the same ones carries on. */
-  key: string;
-  recordings: readonly string[];
-  next: number;
-  missing: Set<string>;
-  live: { stop(): void } | null;
-  starting: boolean;
+interface Song {
+  /** Its record, by its recordings: another that wants the same ones carries on. */
+  record: string;
+  recording: string | null;
+  /** Null while it is being got ready. */
+  live: { stop(ms?: number): void } | null;
 }
 
 export class Playing {
@@ -35,26 +42,41 @@ export class Playing {
   private started: Set<string> | null;
   private readonly beds = new Set<string>();
   private readonly shots: { sound: string; cut: () => void }[] = [];
-  private music: Music | null = null;
+  private music: Music;
+  /** Whether what is kept can be written, and so read back. */
+  private stored = true;
+  private song: Song | null = null;
+  /** Since when the page has been hidden or muted. */
+  private quietSince: number | null = null;
   private picked: Picked = pick([], "");
   /** The first list of this opening of the page has been taken. */
   private opened = false;
 
   constructor(private readonly deps: PlayingDeps) {
-    this.started = kept(deps);
+    this.started = read(deps);
+    this.music = begin(readKept(deps), deps.now(), deps.draw);
     deps.page.addEventListener("visibilitychange", () => this.changed());
   }
 
   draw(sounds: readonly Sound[]): void {
     this.sounds = sounds;
     this.put();
+    this.step();
+  }
+
+  /** Each second: the gap between pieces is time that passes. */
+  tick(): void {
+    this.step();
   }
 
   /** A tap, the switch, the page hidden or shown, or another place on screen. */
-  changed(): void {
+  changed(tap = false): void {
+    // a piece cut off too long ends in this, while it is still known since when
     this.deps.speaker.refresh();
-    if (!this.audible()) this.cut(() => true);
+    if (this.audible()) this.quietSince = null;
+    else { this.quietSince ??= this.deps.now(); this.cut(() => true); }
     this.put();
+    this.step(tap);
   }
 
   private audible(): boolean {
@@ -70,7 +92,6 @@ export class Playing {
     const hushed = this.picked.looping.some((s) => s.plays === "silence");
     this.cut((sound) => !heard.has(sound) && (hushed || placed.has(sound)));
     this.putBeds();
-    this.putMusic();
     this.putStarting(this.sounds);
   }
 
@@ -99,36 +120,52 @@ export class Playing {
     }
   }
 
-  private putMusic(): void {
-    const recordings = this.picked.music?.recordings ?? [];
-    const key = recordings.join(" ");
-    if (this.music?.key !== key) {
-      this.music?.live?.stop();
-      this.music = { key, recordings, next: 0, missing: new Set(), live: null, starting: false };
-    }
-    void this.nextPiece(this.music);
+  private step(tap = false): void {
+    if (!this.sounds) return;
+    const { record, music } = pick(this.sounds, this.deps.place());
+    const hushed = record !== null && music !== record;
+    // another look at the game on this device may have heard one since
+    if (this.stored) this.music.kept = readKept(this.deps) ?? this.music.kept;
+    const next = turn(this.music, {
+      at: this.deps.now(), inSight: !this.deps.page.hidden, muted: !this.deps.mute.get(), hushed, scene: this.deps.scene(), tap,
+      record: record?.recordings.join(" ") ?? null, playing: this.song?.record ?? null,
+    }, this.deps.draw);
+    this.music = next.music;
+    this.stored = writeKept(this.deps, this.music.kept);
+    if (next.stop) this.fade(hushed ? "silence" : "record");
+    if (next.start) void this.play(record!.recordings, next.start);
   }
 
-  /** The recordings in turn, each to its end. One that is missing is passed over. */
-  private async nextPiece(music: Music): Promise<void> {
-    if (music.live || music.starting) return;
-    music.starting = true;
-    for (let tried = 0; tried < music.recordings.length && this.music === music; tried++) {
-      const at = (music.next + tried) % music.recordings.length;
-      const recording = music.recordings[at]!;
-      if (music.missing.has(recording)) continue;
-      if (!await this.deps.speaker.load("music", recording)) { music.missing.add(recording); continue; }
-      if (this.music !== music || !this.audible()) break;
-      const live = this.deps.speaker.music(recording, () => {
-        if (music.live !== live) return;
-        music.live = null;
-        music.next = at + 1;
-        queueMicrotask(() => { if (this.music === music) void this.nextPiece(music); });
-      });
-      music.live = live;
-      break;
+  /** One recording, once, to its end. One that is missing is passed over. */
+  private async play(recordings: readonly string[], reason: Reason): Promise<void> {
+    const song: Song = this.song = { record: recordings.join(" "), recording: null, live: null };
+    for (const recording of inOrder(recordings, this.music.kept.heard)) {
+      if (!await this.deps.speaker.load("music", recording)) continue;
+      if (this.song !== song || !this.audible() || this.deps.scene()) break;
+      song.live = this.deps.speaker.music(recording, () => this.ended(song));
+      if (!song.live) break;
+      song.recording = recording;
+      this.music.kept = hearing(this.music.kept, recording);
+      this.stored = writeKept(this.deps, this.music.kept);
+      this.deps.log(`event=music.start reason=${reason} piece=${recording}`);
+      return;
     }
-    music.starting = false;
+    if (this.song === song) this.song = null;
+  }
+
+  private ended(song: Song): void {
+    if (this.song !== song) return;
+    this.song = null;
+    const cut = this.quietSince !== null && this.deps.now() - this.quietSince > RESUME_MS;
+    this.deps.log(`event=music.end reason=${cut ? "cut" : "done"} piece=${song.recording}`);
+  }
+
+  private fade(reason: "record" | "silence"): void {
+    const song = this.song!;
+    this.song = null;
+    if (!song.live) return;
+    song.live.stop(FADE_MS);
+    this.deps.log(`event=music.end reason=${reason} piece=${song.recording}`);
   }
 
   /** What is new in the list: its caption, and for a once sound its one time. A device that has kept nothing yet takes
@@ -139,7 +176,7 @@ export class Playing {
     const fresh = this.picked.starting.filter((s) => !started.has(s.sound));
     const listed = new Set(sounds.map((s) => s.sound));
     this.started = new Set([...started, ...fresh.map((s) => s.sound)].filter((id) => listed.has(id)));
-    keep(this.deps, this.started);
+    write(this.deps, this.started);
     const once = fresh.filter((s) => s.plays === "once");
     const missed = this.opened ? [] : once.slice(0, -1);
     const played = this.opened ? once : once.slice(-1);
@@ -169,17 +206,4 @@ export class Playing {
       }
     }
   }
-}
-
-function kept(deps: PlayingDeps): Set<string> | null {
-  try {
-    const held = deps.storage().getItem(KEY);
-    return held === null ? null : new Set(JSON.parse(held) as string[]);
-  } catch {
-    return null;
-  }
-}
-
-function keep(deps: PlayingDeps, started: ReadonlySet<string>): void {
-  try { deps.storage().setItem(KEY, JSON.stringify([...started])); } catch { /* not kept: the next load takes its list as old */ }
 }

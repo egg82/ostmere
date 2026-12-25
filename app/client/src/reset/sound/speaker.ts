@@ -17,8 +17,8 @@ export interface Speaker {
   load(kind: Kind, recording: string): Promise<boolean>;
   once(recording: string): () => void;
   bed(recording: string, on: boolean): void;
-  /** Plays to its end, then `ended`. Null: it could not begin. */
-  music(recording: string, ended: () => void): { stop(): void } | null;
+  /** Plays to its end, then `ended`; `stop` fades it over `ms`, or the grade's own time. Null: it could not begin. */
+  music(recording: string, ended: () => void): { stop(ms?: number): void } | null;
   /** Everything playing drops out for a breath and comes back. Muted, or with nothing playing: nothing. */
   breathe(): void;
 }
@@ -76,7 +76,7 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
       if (over) return null;
       begun = true;
       piece.setLevel(1, GRADE_S * 1000);
-      return { stop: () => { done(); piece.stop(GRADE_S * 1000); } };
+      return { stop: (ms = GRADE_S * 1000) => { done(); piece.stop(ms); } };
     },
     breathe() {
       if (context && allowed()) held.take(context.currentTime);

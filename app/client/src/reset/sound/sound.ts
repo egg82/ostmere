@@ -12,17 +12,26 @@ async function fetchRecording(recording: string): Promise<ArrayBuffer> {
   return got.arrayBuffer();
 }
 
+/** A scene, or the end: no piece of music starts over one. */
+const SCENES = ".scene-screen, .end-screen";
+const TICK_MS = 1000;
+
 export function pageSound(held: Held): void {
   const mute = browserSoundSwitch();
   const speaker = webSpeaker({ makeContext: () => new AudioContext({ latencyHint: "interactive" }) as SpeakerContext, fetchBytes: fetchRecording, page: document, mute });
   const said = captions();
-  const playing = new Playing({ speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn });
+  const playing = new Playing({
+    speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn,
+    now: Date.now, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
+  });
+  const tick = () => { playing.tick(); setTimeout(tick, TICK_MS); };
+  setTimeout(tick, TICK_MS);
   document.body.append(said.node);
   // any tap may be the first, or may have changed the place on screen, which it has once its own work is done
-  const moved = () => { playing.changed(); said.place(); };
-  const tapped = () => { speaker.unlock(); setTimeout(moved); };
+  const moved = (tap = false) => { playing.changed(tap); said.place(); };
+  const tapped = () => { speaker.unlock(); setTimeout(() => moved(true)); };
   for (const event of ["click", "keydown"]) document.addEventListener(event, tapped, true);
-  addEventListener("popstate", () => setTimeout(moved));
+  addEventListener("popstate", () => setTimeout(() => moved()));
   held.onChange((sent) => {
     if (sent.kind !== "view") return;
     playing.draw(sent.view.sounds);
