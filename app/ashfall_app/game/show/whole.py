@@ -33,11 +33,11 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     refusals = [a.refusal for q in asked for a in q.answers if a.refusal] + [c.lacks for c in jobs if c.lacks] + ([refusal] if refusal else [])
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, refusals)}
     there, drawn = places(d), d.town_picture
-    town, costs, folk = page_name(d, TOWN), bill(d), townsfolk(d)
+    town, costs, folk, raids = page_name(d, TOWN), bill(d), townsfolk(d), roads(d, there)
     assert town is not None, "the town's page always holds"
     return View(
         at=save.economy.time, actions=save.actions, goal=head.goal(d), season=season(d), stores=stores, skills=skills, cards=jobs,
-        questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=roads(d, there), needs=(), words=words,
-        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None, *(x.picture for x in there)) if p for f in p.figures)], folk, skills),
+        questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=raids, needs=(), words=words,
+        town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, moved, lines, greyed.values(), [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None, *(x.picture for x in there)) if p for f in p.figures)], folk, skills, raids),
         home=home, scene=scene, end=head.end(d), ended=ended, top_line=top, talk=talk, notes=said.notes(d), book=book(d), goal_links=(), goal_counts=counted(d),
         picture=drawn, people=folk, places=there, map=sheets(d), sounds=sounds(d), screens=screens(d), queue=hands.queue(d), days=days, greyed_mixes=greyed, finished_parts=hands.over(d, hands.mixes(d)), halves=halves(d, refusals), felt=head.felt(d), rule_needs=hands.rule_needs(d), opened=opened(d), camp=head.camp(d), coming=coming(d))

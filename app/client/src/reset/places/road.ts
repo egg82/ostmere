@@ -21,7 +21,7 @@ function guardRow(ctx: ScreenContext, guard: Road["guards"][number]): HTMLElemen
 function forecast(ctx: ScreenContext, view: View, road: Road, where: HTMLElement): HTMLElement[] {
   const { raids } = road;
   const out: HTMLElement[] = [];
-  if (raids) {
+  if (raids?.name) {
     const text = ctx.word("raid_where", { place: raids.name }), links = [{ to: "place" as const, id: raids.id, words: raids.name }];
     fill(where, [text, ledTo(view, links)], () => linked(ctx, view, text, links));
     out.push(where, ...road.loses.map((a) => {

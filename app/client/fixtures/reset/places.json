@@ -554,7 +554,8 @@
         "one": "candle",
         "units": 7200000
        }
-      ]
+      ],
+      "work": 0
      },
      {
       "guard": "w2",
@@ -567,9 +568,20 @@
         "one": "biscuit",
         "units": 18000000
        }
-      ]
+      ],
+      "work": 0
      }
     ],
+    "standing": [
+     {
+      "id": "s1",
+      "name": "A lamp"
+     }
+    ],
+    "turned": {
+     "id": "s2",
+     "name": null
+    },
     "posted": [],
     "forecast": true
    },
@@ -583,9 +595,12 @@
       "guard": "w3",
       "name": "A gate",
       "on": true,
-      "costs": null
+      "costs": null,
+      "work": 0
      }
     ],
+    "standing": [],
+    "turned": null,
     "posted": [],
     "forecast": true
    }

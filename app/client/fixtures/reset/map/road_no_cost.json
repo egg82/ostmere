@@ -654,21 +654,26 @@
       "guard": "w1",
       "name": "A lamp on the bridge",
       "on": true,
-      "costs": null
+      "costs": null,
+      "work": 0
      },
      {
       "guard": "w2",
       "name": "Somebody sitting up with the dog",
       "on": false,
-      "costs": null
+      "costs": null,
+      "work": 0
      },
      {
       "guard": "w3",
       "name": "A gate across the road",
       "on": false,
-      "costs": null
+      "costs": null,
+      "work": 0
      }
     ],
+    "standing": [],
+    "turned": null,
     "posted": [],
     "forecast": true
    },
@@ -692,21 +697,26 @@
       "guard": "w1",
       "name": "A lamp on the bridge",
       "on": false,
-      "costs": null
+      "costs": null,
+      "work": 0
      },
      {
       "guard": "w2",
       "name": "Somebody sitting up with the dog",
       "on": false,
-      "costs": null
+      "costs": null,
+      "work": 0
      },
      {
       "guard": "w3",
       "name": "A gate across the road",
       "on": false,
-      "costs": null
+      "costs": null,
+      "work": 0
      }
     ],
+    "standing": [],
+    "turned": null,
     "posted": [],
     "forecast": true
    }

@@ -957,6 +957,8 @@ export interface components {
              * @description Null once the page leaves costs out.
              */
             costs: components["schemas"]["Amount"][] | null;
+            /** @description Hand-seconds, for a price in hours. */
+            work: components["schemas"]["HandSeconds"];
         };
         /** @description Work, in seconds of one person's time. */
         HandSeconds: number;
@@ -1812,12 +1814,19 @@ export interface components {
         Road: {
             road: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** @description The place. Null: nowhere. */
-            raids: components["schemas"]["Thing"] | null;
+            /** @description Where the next one goes. Null: nowhere. */
+            raids: components["schemas"]["Said"] | null;
             /** Loses */
             loses: components["schemas"]["Amount"][];
             /** Guards */
             guards: components["schemas"]["Guard"][];
+            /**
+             * Standing
+             * @description What stands at the place it goes for. Empty: unguarded.
+             */
+            standing: components["schemas"]["Said"][];
+            /** @description It would be turned away there. Null: it would not. */
+            turned: components["schemas"]["Said"] | null;
             /**
              * Posted
              * @description What the sheets say on the road's page.
@@ -1886,6 +1895,14 @@ export interface components {
             done_work: components["schemas"]["HandSeconds"];
             /** @description The whole of the run. */
             work: components["schemas"]["HandSeconds"];
+        };
+        /**
+         * Said
+         * @description Something by its id, with its name where the sheets have one.
+         */
+        Said: {
+            id: components["schemas"]["Id"];
+            name: components["schemas"]["Words"] | null;
         };
         /**
          * SaveMix

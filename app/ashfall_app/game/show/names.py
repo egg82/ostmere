@@ -8,10 +8,10 @@ from ...economy.shares import WHOLE
 from ...economy.state import CardShare, Mix, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId
 from ..drawn import PersonView
-from ..screen import BillView, ClaimView, SkillView, StoreView
+from ..screen import BillView, ClaimView, RaidView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
-from ..work import REST, WORK, DayView, Named
+from ..work import REST, TURNED_AWAY, WORK, DayView, Named
 from ..actions import Refusal
 from .desk import Desk
 from .kept import kept_words
@@ -24,7 +24,7 @@ type Names = Mapping[tuple[Named, str], str]
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
           days: tuple[DayView, ...], claims: tuple[ClaimView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
           pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None, drawn: Iterable[str], folk: Iterable[PersonView],
-          skills: Iterable[SkillView]) -> Names:
+          skills: Iterable[SkillView], raids: Sequence[RaidView]) -> Names:
     own = d.words.own
     rows = bill.rows if bill else ()
     mixes = [m for m in d.save.economy.mixes]
@@ -69,8 +69,21 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
             for e in ended if e.outcome}
     out |= {(Named.SETTING, s.state): own[f"setting:{s.state}"] for c in cards for s in c.setting_rows}
     out |= {(Named.BILL, row.line): own.get(f"bill:{row.line}", "") for row in rows}
+    out |= _raid_names(d, raids)
     out |= kept_words(d, refusals)
     return {key: word for key, word in out.items() if word}
+
+
+def _raid_names(d: Desk, raids: Sequence[RaidView]) -> Names:
+    own = d.words.own
+    rows = [g for r in raids for g in r.guard_rows]
+    stores = {s for r in raids for s, _ in r.loses} | {s for g in rows for s, _ in g.cost or ()}
+    out = {(Named.STORE, s): own.get(f"item:{s}", "") for s in stores} | {(Named.ONE_OF, s): d.words.one_of.get(s, "") for s in stores}
+    out |= {(Named.GUARD, g.guard): own.get(f"bill:{g.guard}", "") for g in rows}
+    out |= {(Named.RAID_WHERE, r.place): own.get(f"value:raid_where={r.place}", "") for r in raids if r.place}
+    out |= {(Named.RAID_GUARD, g): own.get(f"value:raid_guard={g}", "") for r in raids for g in r.guards}
+    out |= {(Named.RAID_STATE, TURNED_AWAY): own.get(f"state:{TURNED_AWAY}", "") for r in raids if r.turned}
+    return out
 
 
 def _said(d: Desk, cause: str) -> str:

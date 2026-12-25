@@ -5,7 +5,7 @@ from ...economy.steps import Landing
 from ...game.actions import OrderList
 from ...game.screen import View
 from ...game.told import SeasonView
-from ...game.work import REST, Named
+from ...game.work import REST, TURNED_AWAY, Named
 from . import around, days, view, work
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row
@@ -108,12 +108,17 @@ def _party_order(n: Names, v: View) -> list[days.PartyChoice]:
 
 def _roads(n: Names, v: View) -> list[around.Road]:
     return [around.Road(
-        road=r.road, name=n(Named.PLACE, r.road), raids=None if r.place is None else n.thing(Named.PLACE, r.place),
-        loses=n.amounts(r.loses),
+        road=r.road, name=n(Named.PLACE, r.road), raids=None if r.place is None else _said(n, Named.RAID_WHERE, r.place),
+        loses=n.amounts(r.loses), standing=[_said(n, Named.RAID_GUARD, g) for g in r.guards],
+        turned=_said(n, Named.RAID_STATE, TURNED_AWAY) if r.turned else None,
         guards=[around.Guard(guard=g.guard, name=n(Named.GUARD, g.guard), on=g.on,
-                             costs=None if g.cost is None else n.amounts(g.cost)) for g in r.guard_rows],
+                             costs=None if g.cost is None else n.amounts(g.cost), work=g.hours) for g in r.guard_rows],
         posted=list(r.words), forecast=r.forecast,
     ) for r in v.raids]
+
+
+def _said(n: Names, kind: Named, id: str) -> around.Said:
+    return around.Said(id=id, name=n.maybe(kind, id))
 
 
 def _needs(v: View) -> list[around.NeedBar]:

@@ -661,7 +661,8 @@
         "one": "candle",
         "units": 7200000
        }
-      ]
+      ],
+      "work": 0
      },
      {
       "guard": "w2",
@@ -680,7 +681,8 @@
         "one": null,
         "units": 10800000
        }
-      ]
+      ],
+      "work": 0
      },
      {
       "guard": "w3",
@@ -693,9 +695,12 @@
         "one": "tin kettle",
         "units": 144000000
        }
-      ]
+      ],
+      "work": 0
      }
     ],
+    "standing": [],
+    "turned": null,
     "posted": [],
     "forecast": true
    },
@@ -726,7 +731,8 @@
         "one": "candle",
         "units": 7200000
        }
-      ]
+      ],
+      "work": 0
      },
      {
       "guard": "w2",
@@ -745,7 +751,8 @@
         "one": null,
         "units": 10800000
        }
-      ]
+      ],
+      "work": 0
      },
      {
       "guard": "w3",
@@ -758,9 +765,12 @@
         "one": "tin kettle",
         "units": 144000000
        }
-      ]
+      ],
+      "work": 0
      }
     ],
+    "standing": [],
+    "turned": null,
     "posted": [],
     "forecast": true
    }
