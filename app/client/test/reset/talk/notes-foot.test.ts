@@ -5,7 +5,6 @@ import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
 import { RAIL, UPRIGHT } from "../../../src/ui/layout";
 import { captions } from "../../../src/reset/sound/caption";
-import type { FakeEl } from "../../fake-dom";
 import { noteBox, page, payload, pressed, set, upNote, type Page } from "../page";
 
 type Shown = Wire["Shown"];
@@ -52,7 +51,7 @@ Object.assign(document.documentElement, { clientHeight: 790 });
 Object.assign(globalThis, { addEventListener: () => undefined });
 const c = captions();
 document.body.append(c.node);
-(c.node as unknown as FakeEl).rect = { left: 300, top: 0, width: 300, height: 30, right: 600, bottom: 30 };
+Object.assign(c.node, { rect: { left: 300, top: 0, width: 300, height: 30, right: 600, bottom: 30 } });
 c.show("a stick breaks");
 assert.ok(parseFloat(c.node.style["top"]!) + 30 <= 600, `the caption lies on the note: ${c.node.style["top"]}`);
 
