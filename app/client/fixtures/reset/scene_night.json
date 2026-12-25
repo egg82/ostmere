@@ -1481,6 +1481,10 @@
     "text": "over {d}"
    },
    {
+    "word": "goal_about",
+    "text": "about {d}"
+   },
+   {
     "word": "work_empty",
     "text": "Nothing to do here right now."
    },

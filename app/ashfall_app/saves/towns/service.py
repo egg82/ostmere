@@ -32,8 +32,8 @@ TRIES = 6
 """Every try that loses is another request that landed. Two pages, each with an open, an act and a look under way, are six."""
 
 
-AHEAD = 14 * calendar.DAY
-"""How far a preview looks at most. A full save runs out of `stop_for` long before."""
+AHEAD = calendar.DAY
+"""How far a preview looks. What lies past it goes by its pace (SC40)."""
 
 
 @dataclass(frozen=True)
@@ -131,7 +131,7 @@ class PgTowns:
                 told["result"] = copy.why.value
                 return Refused(copy, now.save)
             to = copy.economy.time + AHEAD
-            found = api.forecast(copy, self._catalogue, to, stop=lambda: stop() or outrun())
+            found = api.forecast(copy, self._catalogue, to, stop=lambda: stop() or outrun(), paced=True)
             assert not isinstance(found, Refusal), "nothing was tried in it"
             told |= {"result": "done", "ahead_s": found.until - copy.economy.time, "landings": sum(x.at is not None for x in found.landings)}
         return Tried(copy, found, now.save, found.until >= to)

@@ -262,7 +262,7 @@ def odds(economy: Economy, catalogue: Catalogue, facts: Facts, card: CardId, par
 
 @dataclass(frozen=True)
 class Landing:
-    """When one card's next stage lands. `at` is None past the horizon, never a guess."""
+    """When one card's next stage lands. `at` is None past the horizon, unless the look was asked for by its pace (SC40)."""
 
     card: CardId
     at: int | None

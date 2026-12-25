@@ -2,27 +2,21 @@
 // other changed stores behind one button.
 import type { Wire } from "../../../api/reset";
 import { el, setText } from "../../../ui/dom";
-import { days, hoursOf, span } from "../../shell/clock";
 import type { ScreenContext } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
+import { beyond, saying } from "../facts";
 import { change, makes, side, soon, storeLine, takes, times, type Line, type Sides } from "./does";
 
 type Preview = Wire["Preview"];
 
-const HOUR = 3600, DAY = 24 * HOUR;
-
-/** How far a preview that was cut short looked: whole days, or whole hours under one. Null: not an hour. */
-function beyond(ctx: ScreenContext, p: Preview): string | null {
-  const reached = p.until_at - ctx.now();
-  if (reached < HOUR) return null;
-  return ctx.word("goal_beyond", { d: reached < DAY ? hoursOf(Math.floor(reached / HOUR)) : days(Math.floor(reached / DAY)) });
+/** A goal's time on one side as written. Past what its forecast looked at it is "about"; with none, nothing of it moved, and it says
+ * how far the forecast looked (SC40). */
+function landsIn(ctx: ScreenContext, at: number | null, p: Preview): string | null {
+  return at === null ? beyond(ctx, p.until_at) : saying(ctx, at - ctx.now(), at > p.until_at);
 }
 
-/** When a goal lands on one side, in seconds from now. "never" is said only of a preview that looked all the way. */
-const landsIn = (ctx: ScreenContext, d: number | null, p: Preview): string | null => {
-  if (d !== null) return ctx.word("goal_in", { d: span(d) });
-  return p.whole ? ctx.word("goal_never") : beyond(ctx, p);
-};
+/** It with its "in". "over …" stands by itself. */
+const inSaid = (ctx: ScreenContext, at: number | null, said: string): string => (at === null ? said : ctx.word("goal_in", { d: said }));
 
 interface Moved { name: string; said: (Node | string)[]; limit: Wire["Thing"] | null }
 
@@ -36,15 +30,16 @@ function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview, pending: 
     if (!was) continue;
     const from = was.lands_at === null ? null : was.lands_at - now, to = l.lands_at === null ? null : l.lands_at - now;
     if (from !== null && from <= 0) continue;
-    const before = landsIn(ctx, from, saved), then = landsIn(ctx, to, after);
-    if (before === null || then === null) continue;
+    const wasSaid = landsIn(ctx, was.lands_at, saved), isSaid = landsIn(ctx, l.lands_at, after);
+    if (wasSaid === null || isSaid === null) continue;
+    const before = inSaid(ctx, was.lands_at, wasSaid), then = inSaid(ctx, l.lands_at, isSaid);
     if (from === null && to === null && !(saved.whole && after.whole)) {
       if (saved !== after) past ??= { name: l.name, said: [then], limit: l.short_of ?? was.short_of };
       continue;
     }
     if (before === then) continue;
-    if (pending) return { name: l.name, said: soon(ctx, from), limit: l.short_of ?? was.short_of };
-    const said = from !== null && to !== null ? times(ctx, "goal_in", from, to) : [change(ctx, before, then)];
+    if (pending) return { name: l.name, said: soon(ctx, from === null ? null : wasSaid), limit: l.short_of ?? was.short_of };
+    const said = from !== null && to !== null ? times(ctx, "goal_in", wasSaid, isSaid) : [change(ctx, before, then)];
     return { name: l.name, said, limit: l.short_of ?? was.short_of };
   }
   return past && pending ? { ...past, said: soon(ctx, null) } : past;
