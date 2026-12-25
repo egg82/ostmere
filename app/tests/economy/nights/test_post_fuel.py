@@ -219,3 +219,10 @@ def test_one_step_is_the_same_as_many_over_several_dawns(made: Catalogue) -> Non
         ends.append(economy)
     assert ends[0] == ends[1]
     assert fuel(ends) == [256, 256] and [there(e, "charcoal") for e in ends] == [516, 516]
+
+
+def test_what_is_eaten_there_is_said_by_the_rates_scope(made: Catalogue) -> None:
+    second = replace(made.effects[EffectId("iii-5/r_post_clamp_cold")], id=EffectId("iii-5/another_clamp"))
+    two = replace(made, effects={**made.effects, second.id: second})
+    facts = {**NEWS, **state(fuel_way="none")}
+    assert fuel(days(two, new(two), HELD, facts)) == [544, 416]

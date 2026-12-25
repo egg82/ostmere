@@ -4,7 +4,7 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Fact
-from ...design.effects import Do, On, Per
+from ...design.effects import Do, Effect, On, Per
 from ...design.ids import EffectId, PlaceId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
@@ -18,8 +18,8 @@ from ..stores import Town, acts, amount_in, amounts, cap, put
 POST, CHARCOAL = PlaceId("post"), StoreId("charcoal")
 PEAT_WORTH = EffectId("iii-1/r_peat_iron")
 """The share of charcoal's good that peat has, which a cart short of peat is counted by."""
-EATEN_THERE = frozenset({EffectId("iii-5/r_post_clamp_cold"), EffectId("iii-6/r_relit_clamp")})
-"""What the cold clamp makes, which the fire has before anything of the store and which is never kept. No field of theirs says so."""
+EATEN_THERE = "post, eaten there"
+"""The `scope` of what the cold clamp makes, which the fire has before anything of the store and which is never kept."""
 FIRST_NIGHT, NIGHTS, A_NIGHT, WENT_OUT, CART = "post:first", "post:nights", "post:night", "post:out", "post:cart"
 """Tallies: the night between the hold and the news has burned; the nights since the news; what the last one took, in engine units; one of
 them was short; and the dusk of the last day that a cart left on."""
@@ -126,7 +126,7 @@ def _night(town: Town) -> int:
         if rate.on is On.NEED and rate.op is Do.TIMES and POST_FUEL in town_stores(rate) and acts(town, rate):
             assert isinstance(rate.amount, Fraction)
             fire *= rate.amount
-    return int(max(NONE, fire - _sum(town, dict.fromkeys(EATEN_THERE, True))) * QUANTITY_SCALE)
+    return int(max(NONE, fire - _sum(town, {rate.id: _eaten(town, rate) for rate in town.plan.at_post})) * QUANTITY_SCALE)
 
 
 def _loaded(town: Town) -> tuple[Economy, int]:
@@ -134,7 +134,7 @@ def _loaded(town: Town) -> tuple[Economy, int]:
     carries what is there of what it is filled with, if that is less than its load."""
     economy, load = town.economy, 0
     for rate in town.plan.at_post:
-        if rate.per is Per.DAY and rate.id not in EATEN_THERE and acts(town, rate):
+        if rate.per is Per.DAY and not _eaten(town, rate) and acts(town, rate):
             size = int(_sum(town, {rate.id: True}) * QUANTITY_SCALE)
             if rate.out_of:
                 size = min(size, spare(replace(town, economy=economy), rate.out_of))
@@ -157,6 +157,11 @@ def _after(town: Town) -> tuple[Town, int]:
     """For looking ahead: no load is counted that what the town has now can't fill."""
     economy, load = _loaded(town)
     return replace(town, economy=economy), load
+
+
+def _eaten(town: Town, rate: Effect) -> bool:
+    """The catalogue has the scope as the sheet says it; the plan's copy, which reaches the heap, has none."""
+    return town.plan.catalogue.effects[rate.id].scope == EATEN_THERE
 
 
 def _sum(town: Town, of: Mapping[EffectId, bool]) -> Fraction:
