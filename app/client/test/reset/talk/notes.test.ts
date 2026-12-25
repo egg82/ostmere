@@ -125,6 +125,6 @@ for (const opened of [null, { open_parts: ["mix" as const], open_skills: [] }]) 
 await beside("card", `[data-card="${quiet.view.cards[0]!.card}"]`);
 const way = noteBox().querySelector(".note-words .way");
 assert.equal(way?.textContent, `About ${quiet.view.cards[0]!.card}.`);
-press(way);
+press(way!);
 await wait(20);
 assert.ok(p.server.looked.includes("card"), "following it dismisses it");
