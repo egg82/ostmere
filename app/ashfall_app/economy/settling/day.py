@@ -4,9 +4,9 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from ...design.effects import On
 from ...engine.core.ids import CardId, StoreId
 from ..limits.rooms import running_now
+from ..limits.spared import spared
 from ..plan import NIGHTFALL
 from ..shares import NONE, Held, Table, Use, Worker
 from ..stores import Town, acts, amounts
@@ -29,7 +29,7 @@ def brought(town: Town) -> Mapping[StoreId, Fraction]:
     """What a night brings in at the dawn that ends it."""
     out: dict[StoreId, Fraction] = {}
     for effect in town.plan.nightly:
-        for store, n in amounts(town, effect) if effect.on is not On.NEED and acts(town, effect) else ():
+        for store, n in amounts(town, effect) if effect.id not in spared(town.plan.nightly) and acts(town, effect) else ():
             if n > 0:
                 out[store] = out.get(store, NONE) + n
     return out
