@@ -8,8 +8,8 @@ import { onScreen, onStore, open, press, rows, rulesPage, share, units, withRule
 const note = (line: string, id: string): Wire["Note"] => ({ line, text: `About ${id}.`, beside: { to: "part", id }, links: [], leads: null });
 const MARK = note("mark", "rule_mark"), COMING = note("coming", "coming");
 const RULES: Rule[] = [
-  { kind: "mix", when: { kind: "need", need: "n01", name: "damp" }, mix: "m1" },
-  { kind: "mix", when: onStore("s00", false, units(1), share(100), "buttons"), mix: "m2" },
+  { kind: "mix", and_when: null, when: { kind: "need", need: "n01", name: "damp" }, mix: "m1" },
+  { kind: "mix", and_when: null, when: onStore("s00", false, units(1), share(100), "buttons"), mix: "m2" },
 ];
 const noted = (notes: Wire["Note"][]): Promise<Page> =>
   rulesPage((v: View) => ({ ...withRules(RULES)(v), coming: { at: v.at + 3600, later: false }, notes }));

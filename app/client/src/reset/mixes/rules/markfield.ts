@@ -2,10 +2,18 @@
 import { el, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import { nudge } from "../nudge";
-import { fits, markIn, markText, stepped, turned, typedMark, valueOf, type Cap, type Unit, type Which } from "./level";
+import { markIn, marked, markText, stepped, turned, typedMark, valueOf, type Cap, type Unit, type Which } from "./level";
 import type { Mark, StoreRule } from "./ruleset";
 
-export interface MarkShown { when: StoreRule; cap: Cap; store: string }
+export interface MarkShown {
+  when: StoreRule;
+  cap: Cap;
+  store: string;
+  /** The heading of the thing this mark starts. */
+  heading: "heading/rule_when" | "heading/rule_and";
+  /** Whether "until" goes along with the start mark. */
+  follows: boolean;
+}
 export interface MarkField { node: HTMLElement; draw(shown: MarkShown): void }
 
 const UNITS: readonly Unit[] = ["units", "share"];
@@ -32,9 +40,9 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark) => v
   let now: MarkShown;
   let typing = false;
   const step = (way: 1 | -1): boolean => {
-    const to = stepped(now.when, which, way, now.cap);
+    const to = stepped(now.when, which, way, now.cap, now.follows);
     if (to !== null) set(to);
-    return stepped(now.when, which, way, now.cap) !== null;
+    return stepped(now.when, which, way, now.cap, now.follows) !== null;
   };
   const less = nudge("\u2212", "level-less", () => step(-1));
   const more = nudge("+", "level-more", () => step(1));
@@ -56,7 +64,7 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark) => v
     if (!typing) return;
     typing = false;
     const to = keep ? typedMark(input.value, now.when[which].kind) : null;
-    if (to !== null && fits(now.when, which, to, now.cap)) set(to);
+    if (to !== null && marked(now.when, which, to, now.cap, now.follows)) set(to);
     draw();
   };
   input.type = "text";
@@ -77,8 +85,8 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark) => v
   node.setAttribute("role", "group");
 
   function draw(): void {
-    const { when, cap, store } = now;
-    const word = ctx.word(first ? "heading/rule_when" : "heading/rule_until");
+    const { when, cap, store, follows } = now;
+    const word = ctx.word(first ? now.heading : "heading/rule_until");
     const mark = when[which];
     setText(label, first ? "" : word);
     node.setAttribute("aria-label", word);
@@ -94,8 +102,8 @@ export function markField(ctx: ScreenContext, which: Which, set: (to: Mark) => v
     }
     less.setAttribute("aria-label", ctx.word("less_share", { card: store }));
     more.setAttribute("aria-label", ctx.word("more_share", { card: store }));
-    less.setAttribute("aria-disabled", String(stepped(when, which, -1, cap) === null));
-    more.setAttribute("aria-disabled", String(stepped(when, which, 1, cap) === null));
+    less.setAttribute("aria-disabled", String(stepped(when, which, -1, cap, follows) === null));
+    more.setAttribute("aria-disabled", String(stepped(when, which, 1, cap, follows) === null));
   }
 
   return { node, draw: (shown) => { now = shown; draw(); } };

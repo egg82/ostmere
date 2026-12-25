@@ -20,7 +20,7 @@ Object.assign(c, { queue_as: "run" });
 base.roads = [{ road: "r1", name: "Road", raids: null, loses: [], guards: [], standing: [], turned: null, posted: [], forecast: false,
   settings: [{ setting: "t2", name: "Boats", at_place: null, option: "big", options: [{ option: "big", name: "Barges", effect: null }, { option: "small", name: "Skiffs", effect: null }], counts_from: null }] }];
 base.queued = [{ kind: "run", card: b.card, name: b.name, done_work: 0, work: 100 }];
-base.days[0]!.rules = [{ kind: "mix", when: { kind: "otherwise" }, mix: "m1" }];
+base.days[0]!.rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }];
 
 const after = (change: Change, from: View = base): View => {
   const v = structuredClone(from);
@@ -87,7 +87,7 @@ const kinds: Record<Action["kind"], Case[]> = {
   }],
   set_rules: [{
     action: { kind: "set_rules", owner: "player", rules: [] },
-    same: [other, (v) => { v.days[0].passed = [0]; v.days[1].rules = [{ kind: "mix", when: { kind: "otherwise" }, mix: "m1" }]; }],
+    same: [other, (v) => { v.days[0].passed = [0]; v.days[1].rules = [{ kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }]; }],
     differs: [(v) => { v.days[0].rules = []; }, (v) => { v.days.splice(0, 1); }],
   }],
   set_queue: [{

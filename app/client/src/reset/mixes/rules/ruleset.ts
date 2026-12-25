@@ -6,10 +6,13 @@ export type Rule = Wire["Day"]["rules"][number];
 /** A rule on a store. Each of its two marks is an amount or a share. */
 export type StoreRule = Extract<Rule["when"], { kind: "store" }>;
 export type Mark = StoreRule["comes_on"];
+/** What a rule waits on, its first thing or its second. */
+export type Waits = NonNullable<Rule["and_when"]>;
+export type Slot = "when" | "and_when";
 /** A rule as it is being made: what it waits on and what it runs are each null until the player picks it. A rule is one, with both. */
-export type Draft = ({ kind: "mix"; mix: string } | { kind: "tap"; card: string; name: string | null } | { kind: null }) & { when: Rule["when"] | null };
+export type Draft = ({ kind: "mix"; mix: string } | { kind: "tap"; card: string; name: string | null } | { kind: null }) & { when: Rule["when"] | null; and_when: Rule["and_when"] };
 export const isRule = (draft: Draft): draft is Rule => draft.kind !== null && draft.when !== null;
-export const onStore = (when: Rule["when"] | null): when is StoreRule => when?.kind === "store";
+export const onStore = (when: Rule["when"] | null | undefined): when is StoreRule => when?.kind === "store";
 
 /** Every way to the rules is shut until their tab opens. */
 export const rulesOpen = (view: Wire["View"]): boolean => view.screens.some((s) => s.screen === "rules");
@@ -17,7 +20,8 @@ export const rulesOpen = (view: Wire["View"]): boolean => view.screens.some((s) 
 /** The server takes no rule with a name in it (api/game/requests.py, SetRules). */
 const unnamed = (rule: Rule): Rule => {
   const when = rule.when.kind === "otherwise" ? rule.when : { ...rule.when, name: null };
-  return rule.kind === "tap" ? { ...rule, when, name: null } : { ...rule, when };
+  const and_when = rule.and_when && { ...rule.and_when, name: null };
+  return rule.kind === "tap" ? { ...rule, when, and_when, name: null } : { ...rule, when, and_when };
 };
 
 export const setRules = (owner: string, rules: readonly Rule[]): Action => ({ kind: "set_rules", owner, rules: rules.map(unnamed) });
