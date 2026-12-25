@@ -40,12 +40,18 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   }
   const when = day.and_waits.includes(n) ? rule.and_when : rule.when;
   const named = rule.and_when && when ? nameOf(ctx, view, when) : "";
-  if (!onStore(when)) return named;
+  if (!onStore(when)) return when && when.kind !== "otherwise" ? notThere(ctx, view, when) : "";
   const held = heldIn(ctx, view, when.store);
   if (held === null) return named;
   const cap = capOf(view, when.store);
   const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsHeld(held) });
   return named ? `${named} ${now}` : now;
+}
+
+/** A need or a season that isn't there, a season's name with a small first letter. */
+function notThere(ctx: ScreenContext, view: View, when: Rule["when"]): string {
+  const name = nameOf(ctx, view, when);
+  return ctx.word("rule_not", { what: when.kind === "season" ? name.charAt(0).toLowerCase() + name.slice(1) : name });
 }
 
 function nameOf(ctx: ScreenContext, view: View, when: Rule["when"]): string {

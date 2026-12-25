@@ -150,7 +150,7 @@ assert.deepEqual([picked(row, "when"), picked(row, "and")], ["store s02", "need 
 const names = (v: View): View => ({
   ...world([{ ...two, when: { ...two.when, name: "buttons" } as Rule["when"], and_when: { kind: "need", need: "n02", name: "cold" } }, OTHER])(v),
 });
-for (const [waits, why] of [[[], /^buttons now \d+%$/], [[0], /^cold$/]] as const) {
+for (const [waits, why] of [[[], /^buttons now \d+%$/], [[0], /^not cold$/]] as const) {
   p = await rulesPage((v) => { const w = names(v); return { ...w, days: w.days.map((d, i) => (i ? d : { ...d, and_waits: [...waits] })) }; });
   row = rows(p)[0]!;
   assert.deepEqual(atRest(row).slice(1, 3), ["buttons", "at or over 50% until 40%"]);
@@ -164,4 +164,4 @@ open(rows(p)[0]!);
 press(opened(p).querySelector(".queue-down")!);
 assert.equal(atRest(rows(p)[0]!)[4], "");
 press(opened(p).querySelector(".rule-close")!);
-assert.equal(atRest(rows(p)[1]!)[4], "cold");
+assert.equal(atRest(rows(p)[1]!)[4], "not cold");
