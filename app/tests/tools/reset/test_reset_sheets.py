@@ -744,6 +744,18 @@ def only_scenes(*beats: Record) -> Sheet:
     return sheet
 
 
+def test_what_is_known_of_somebody_comes_to_their_page_once_and_again_when_it_changes() -> None:
+    sheet = only_scenes(scene("a"), scene("b", "seen:a"))
+    first, then = ({**words(f"known.{n}", "person:lucy"), "when": when} for n, when in (("then", "seen:b"), ("first", "seen:a")))
+    sheet["lines"].extend([first, {**then, "silent": True}])
+    assert not any("person:lucy" in x or "known." in x for x in check.problems([sheet]))
+    run = Run()
+    pages = [play(run, [], 0, [sheet]) for _ in range(3)]
+    assert [("Now known.first" in p, "Now known.then" in p) for p in pages] == [(True, False), (False, True), (False, False)]
+    sheet["lines"].append(words("known.nobody", "person:nobody_here"))
+    assert any("known.nobody plays nowhere" in x for x in check.problems([sheet]))
+
+
 def test_a_visit_with_a_scene_keeps_a_line_of_chatter_for_the_next() -> None:
     def said(ready: int) -> list[int]:
         """How many lines of chatter each of three visits says, the first of them with a scene."""

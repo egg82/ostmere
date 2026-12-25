@@ -236,7 +236,15 @@ class Table(Questions):
             for line in fresh[:most]:
                 self.show(line)
 
+    def known(self) -> None:
+        """What has come to somebody's page in the Book since the last visit."""
+        for where in (w for w in self.book.slots if w.startswith("person:")):
+            for line in self.slot(where):
+                if line["id"] not in self.run.said:
+                    self.show(line)
+
     def close(self) -> None:
+        self.known()
         self.page.append("\nGOAL  " + " ".join(self.words(x) for x in self.slot("goal")))
         self.page += [self.words(x) for x in self.slot("card:heap")]
         for card in self.cards():
