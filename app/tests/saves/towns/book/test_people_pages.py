@@ -137,6 +137,12 @@ def test_what_they_asked_has_the_answer_that_stands_and_none_before_it_is_given(
     assert [q["button"] for q in pages(town)[0]["decided"]] == ["stayed"]
 
 
+def test_what_somebody_else_asked_is_not_on_their_page(town: Town) -> None:
+    town.act(NO, heard(town))
+    town.serve(catalogue=replace(PEOPLED, questions={**PEOPLED.questions, ASK: replace(PEOPLED.questions[ASK], who=())}))
+    assert [(p["person"], p["decided"]) for p in pages(town)] == [(WHO, [])]
+
+
 def test_an_answer_that_can_be_changed_no_more_still_stands_as_it_was_changed(town: Town) -> None:
     after = heard(town)
     after = town.act(NO, after)["view"]["actions"]
