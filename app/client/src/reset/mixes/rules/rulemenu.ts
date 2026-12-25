@@ -1,6 +1,6 @@
 // A rule's one handle, and the small menu it opens: move up, move down, delete. One is open at a time; Escape, Back, the handle and a tap elsewhere shut it.
-import { Layer } from "../../../ui/back";
 import { el, setText, tapFeedback } from "../../../ui/dom";
+import { popup } from "../../shell/popup";
 import type { ScreenContext } from "../../shell/screen";
 import type { RuleShown } from "./rulerow";
 import { moved, type Rule } from "./ruleset";
@@ -13,28 +13,6 @@ function place(menu: HTMLElement, handle: HTMLElement): void {
   const top = by.bottom + height <= window.innerHeight ? by.bottom : by.top - height;
   menu.style.top = `${Math.max(0, Math.min(top, window.innerHeight - height))}px`;
   menu.style.left = `${Math.max(0, by.right - width)}px`;
-}
-
-/** The menu over the whole page, going with its handle as the page scrolls. */
-function overPage(menu: HTMLElement, handle: HTMLElement): { open(): void; shut(): void } {
-  const follow = (): void => { place(menu, handle); };
-  menu.hidden = true;
-  menu.setAttribute("popover", "manual");
-  return {
-    open: () => {
-      menu.hidden = false;
-      menu.showPopover();
-      follow();
-      document.addEventListener("scroll", follow, true);
-      window.addEventListener("resize", follow);
-    },
-    shut: () => {
-      menu.hidePopover();
-      menu.hidden = true;
-      document.removeEventListener("scroll", follow, true);
-      window.removeEventListener("resize", follow);
-    },
-  };
 }
 
 export function ruleMenu(shown: () => RuleShown, send: (rules: Rule[], focus?: number, onHandle?: boolean) => void): RuleMenu {
@@ -58,41 +36,14 @@ export function ruleMenu(shown: () => RuleShown, send: (rules: Rule[], focus?: n
   const up = item("rule-up", () => moved(shown().rules, shown().at, -1), () => shown().at - 1, true);
   const down = item("rule-down", () => moved(shown().rules, shown().at, 1), () => shown().at + 1, true);
   const out = item("rule-out", () => shown().rules.filter((_, i) => i !== shown().at), () => shown().at, false);
-  const elsewhere = (e: Event): void => {
-    const to = e.target as Element;
-    if (node.contains(to)) return;
-    shut();
-    // What takes the focus itself keeps it.
-    if (e.type === "click" && !to.closest("button, input, select, a")) handle.focus();
-  };
-  const back = new Layer(() => { shut(); handle.focus(); });
-  const over = overPage(menu, handle);
-  function shut(): void {
-    if (menu.hidden) return;
-    over.shut();
-    handle.setAttribute("aria-expanded", "false");
-    document.removeEventListener("click", elsewhere, true);
-    document.removeEventListener("focusin", elsewhere, true);
-    back.set(false);
-  }
+  const over = popup(node, handle, menu, () => { place(menu, handle); });
+  const { shut } = over;
   handle.type = "button";
-  handle.setAttribute("aria-expanded", "false");
   handle.addEventListener("click", () => {
     tapFeedback();
-    if (!menu.hidden) { shut(); handle.focus(); return; }
-    over.open();
-    handle.setAttribute("aria-expanded", "true");
-    document.addEventListener("click", elsewhere, true);
-    document.addEventListener("focusin", elsewhere, true);
-    back.set(true);
+    if (over.open) { shut(); handle.focus(); return; }
+    over.show();
     [up, down, out].find((b) => b.getAttribute("aria-disabled") !== "true")!.focus();
-  });
-  node.addEventListener("keydown", (e) => {
-    if ((e as KeyboardEvent).key !== "Escape" || menu.hidden) return;
-    e.preventDefault();
-    e.stopPropagation();
-    shut();
-    handle.focus();
   });
   menu.append(up, down, out);
   node.append(handle, menu);

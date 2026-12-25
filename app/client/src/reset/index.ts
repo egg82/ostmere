@@ -25,6 +25,7 @@ import "./css/places.css";
 import "./css/map.css";
 import "./css/talk.css";
 import "./css/sound.css";
+import "./css/pick.css";
 import "./css/book.css";
 import "./css/foot.css";
 import "./css/device.css";

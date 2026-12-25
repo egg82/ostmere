@@ -57,8 +57,6 @@
   .home-screen:has(.hands-row:not([hidden])) { padding-bottom: calc(var(--bar-h) + 3rem); }
   .home-screen:has(.hands-row:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + 3rem); }
 
-  /* the speaker is the first of the foot's links */
-  .foot > .sound-mute { position: static; z-index: auto; width: 2.75rem; height: 2.75rem; margin-right: auto; background: transparent; }
 }
 
 /* where the tabs are at the top */

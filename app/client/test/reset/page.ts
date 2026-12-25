@@ -97,3 +97,17 @@ export function openSheetOf(p: Page): FakeEl {
   if (open.length !== 1 || !open[0]!.modal) throw new Error(`${open.length} sheets stand open`);
   return open[0]!;
 }
+
+/** The page's picker whose button is `selector`: its button, its list, what it offers and what stands picked. */
+export function pickerAt(p: Page, selector: string): { button: FakeEl; list: FakeEl; options: FakeEl[]; offered: string[]; value: string } {
+  const button = p.root.querySelector(selector)!;
+  const list = button.parentNode!.querySelector(".pick-list")!;
+  const options = list.querySelectorAll(".pick-option");
+  return { button, list, options, offered: options.map((o) => o.getAttribute("data-value")!), value: button.getAttribute("data-value")! };
+}
+
+/** Opens it and taps the option. */
+export function choose(p: Page, selector: string, value: string): void {
+  pickerAt(p, selector).button.click();
+  pickerAt(p, selector).options.find((o) => o.getAttribute("data-value") === value)!.click();
+}

@@ -160,3 +160,22 @@ assert.equal(one(".reminders-controls").hidden, true);
 // closed, the sheet is off the page
 one(".quiet-button").click();
 assert.equal(fakeDocument.body.querySelectorAll("dialog.settings-sheet").length, 0, "the closed sheet is left on the page");
+
+// the sound's one switch is here (SC65), kept over a reload, and nowhere else on the page
+{
+  const kept = new Map<string, string>();
+  Object.assign(globalThis, { localStorage: { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v); }, removeItem: (k: string) => { kept.delete(k); } } });
+  const settings = async (): Promise<FakeEl> => {
+    const p = await page(["quiet"]);
+    assert.equal(p.root.querySelectorAll(".sound-button").length + fakeDocument.body.querySelectorAll(".sound-button").length, 0, "no button on the page");
+    p.root.querySelector('.foot-link[data-part="settings"]')!.click();
+    return fakeDocument.body.querySelector(".settings-sheet .settings-sound")!;
+  };
+  const box = await settings();
+  assert.equal(Reflect.get(box, "checked"), true, "on by default");
+  assert.equal(box.parentNode!.textContent, word("sound_on"));
+  Object.assign(box, { checked: false });
+  box.dispatchEvent(new FakeEvent("change"));
+  assert.equal(kept.get("ashfall.sound"), "0");
+  assert.equal(Reflect.get(await settings(), "checked"), false, "and after a reload");
+}

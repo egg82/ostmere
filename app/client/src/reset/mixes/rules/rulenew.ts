@@ -1,7 +1,8 @@
 // A new rule (SC75): a store, which side of a level and where it lets go, or a need, and what it does. It goes in before the first "otherwise" rule.
 import type { Wire } from "../../../api/reset";
-import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
+import { el, setText, tapFeedback } from "../../../ui/dom";
 import { realStores } from "../../shell/parts";
+import { picker, type Choice } from "../../shell/picker";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
 import { capOf, firstLevels, withLevel, type Cap, type Pair } from "./level";
@@ -10,8 +11,6 @@ import type { Rule } from "./ruleset";
 
 /** api/game/requests.py, MOST_ROWS. */
 const MOST_RULES = 200;
-
-interface Choice { value: string; text: string }
 
 type Need = View["rule_needs"][number];
 
@@ -22,7 +21,7 @@ const NEED = "need ";
 function uses(view: View, day: Wire["Day"], need?: Need): Choice[] {
   const cards = need ? need.met_by : view.cards.filter((c) => c.queue_as !== null).map((c) => ({ id: c.card, name: c.name }));
   const taps = day.owner === view.days[0]!.owner ? cards : [];
-  return [...view.mixes.map((m) => ({ value: `mix ${m.mix}`, text: m.name })), ...taps.map((c) => ({ value: `tap ${c.id}`, text: c.name }))];
+  return [...view.mixes.map((m) => ({ id: `mix ${m.mix}`, text: m.name })), ...taps.map((c) => ({ id: `tap ${c.id}`, text: c.name }))];
 }
 
 /** A store with no limit has nothing to take a part of. */
@@ -32,7 +31,7 @@ const limited = (view: View): ReturnType<typeof realStores> => realStores(view).
 function waits(view: View, day: Wire["Day"]): Choice[] {
   const stores = uses(view, day).length > 0 ? limited(view) : [];
   const needs = view.rule_needs.filter((n) => uses(view, day, n).length > 0);
-  return [...stores.map((s) => ({ value: s.store, text: s.name })), ...needs.map((n) => ({ value: NEED + n.need, text: n.name }))];
+  return [...stores.map((s) => ({ id: s.store, text: s.name })), ...needs.map((n) => ({ id: NEED + n.need, text: n.name }))];
 }
 
 export const canMake = (view: View, day: Wire["Day"]): boolean => waits(view, day).length > 0;
@@ -44,30 +43,20 @@ function placed(rules: readonly Rule[], rule: Rule): Rule[] {
 }
 
 /** `pick` is chosen over what was, if it is offered. */
-interface Picker { node: HTMLElement; draw(label: string, choices: readonly Choice[], pick?: string): void; value(): string }
+interface Field { node: HTMLElement; draw(label: string, choices: readonly Choice[], pick?: string): void; value(): string }
 
-function picker(className: string, changed: () => void, says = el("b")): Picker {
-  const node = el("label", "rule-field");
-  const select = el("select", className);
+function field(className: string, changed: () => void, says?: string): Field {
+  const node = el("div", "rule-field");
   let chosen = "";
-  let rows = new Map<string, { node: HTMLOptionElement }>();
-  select.addEventListener("change", () => { chosen = select.value; changed(); });
-  node.append(says, select);
+  const select = picker(className, (to) => { chosen = to; changed(); }, says ?? "rule-says");
+  node.append(select.node);
   return {
     node,
     value: () => chosen,
     draw: (label, choices, pick) => {
-      setText(says, label);
-      select.setAttribute("aria-label", label);
-      rows = keyed(select, [...choices], (c) => c.value, rows, () => ({ node: el("option") }));
-      for (const c of choices) {
-        const option = rows.get(c.value)!.node;
-        option.value = c.value;
-        setText(option, c.text);
-      }
       chosen = pick ?? chosen;
-      if (!choices.some((c) => c.value === chosen)) chosen = choices[0]?.value ?? "";
-      select.value = chosen;
+      if (!choices.some((c) => c.id === chosen)) chosen = choices[0]?.id ?? "";
+      select.draw(label, choices, chosen);
     },
   };
 }
@@ -124,9 +113,9 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
   let now: { view: View; day: Wire["Day"] } | null = null;
   let shown = false;
   const redraw = (): void => { if (now) draw(now.view, now.day); };
-  const on = picker("rule-store", redraw);
-  const side = picker("rule-side", redraw, el("b", "heard-only"));
-  const use = picker("rule-use", redraw);
+  const on = field("rule-store", redraw);
+  const side = field("rule-side", redraw, "heard-only");
+  const use = field("rule-use", redraw);
   const levels = levelPair(ctx, redraw);
   const [level, until] = levels.nodes;
   /** What was waited on at the last draw: a need that is newly picked has its card picked with it. */
@@ -154,7 +143,7 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
     const need = view.rule_needs.find((n) => NEED + n.need === waited);
     for (const part of [side.node, level!, until!]) part.hidden = need !== undefined;
     if (!need) {
-      side.draw(ctx.word("heading/rule_when"), [{ value: "under", text: ctx.word("rule_falls") }, { value: "over", text: ctx.word("rule_reaches") }]);
+      side.draw(ctx.word("heading/rule_when"), [{ id: "under", text: ctx.word("rule_falls") }, { id: "over", text: ctx.word("rule_reaches") }]);
       levels.draw(side.value() === "over", capOf(view, waited), view.stores.find((s) => s.store === waited)?.name ?? "");
     }
     const card = waited === was ? undefined : need?.met_by[0];
@@ -165,7 +154,8 @@ export function newRule(ctx: ScreenContext, send: (rules: Rule[], focus: number)
   function draw(view: View, day: Wire["Day"]): void {
     now = { view, day };
     const room = day.rules.length < MOST_RULES;
-    node.replaceChildren(!room ? full : shown ? form : open);
+    const part = !room ? full : shown ? form : open;
+    if (node.firstChild !== part) node.replaceChildren(part);   // taking it out and back would shut an open picker
     if (!room) { setText(full, ctx.word("rules_full")); return; }
     if (!shown) { setText(open, ctx.word("new_rule")); return; }
     setText(how, ctx.word("rules_how"));
