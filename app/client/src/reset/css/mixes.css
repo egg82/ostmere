@@ -22,7 +22,8 @@
 .head-pick { flex: 1 1 4rem; min-height: 2.75rem; padding: 0 .65rem 0 .5rem; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-body); color: var(--ink-hi); background: var(--raise); }
 
 .mix-day { padding: 5px .5rem 3px; }
-.day-tracks { position: relative; }
+.day-tracks { position: relative; cursor: pointer; }
+.day-tracks::before { content: ""; position: absolute; inset: -8px 0; }
 .claim-track { display: flex; height: 8px; margin-bottom: 2px; }
 .claim { box-sizing: border-box; border-right: 1px solid var(--bg); background: repeating-linear-gradient(135deg, var(--ink-dim) 0 2px, var(--track) 2px 5px); }
 .claim.fails { background: var(--alarm); }

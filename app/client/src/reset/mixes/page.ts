@@ -65,16 +65,19 @@ export class MixPage extends MixSends implements Screen {
       const part = this.now?.draft.now[i];
       if (part) this.tune(refOf(part));
       return this.edit((d) => stepped(d, dragged(d.now, i, to), going));
+    }, (i) => {
+      const part = this.now?.draft.now[i];
+      if (part) this.openRow(refOf(part));
     });
     this.goal = goalLine(ctx, (store) => { this.short = this.short === store ? null : store; this.adding = false; this.redraw(); });
     this.rows = shareRows(ctx, {
-      open: (r) => { this.tune(r); this.redraw(); this.rows.focus(r); },
+      open: (r) => { this.openRow(r); },
       nudge: (r, way, going) => { this.share(r, (parts) => nudged(parts, r, way), going); },
       set: (r, share) => { this.share(r, (parts) => withShare(parts, r, share), false); },
     });
     this.tiles = addTiles(ctx, (r) => {
       // a maker that the mix has already is only opened
-      if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.tune(r); this.redraw(); this.rows.focus(r); return; }
+      if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.openRow(r); return; }
       this.share(r, (parts) => joined(parts, r), false);
     });
     this.foot = mixFoot(ctx, {
@@ -170,6 +173,12 @@ export class MixPage extends MixSends implements Screen {
 
   private tune(r: Ref): void {
     if (this.now) this.drafts.tune(this.now.mix.mix, keyOf(r));
+  }
+
+  private openRow(r: Ref): void {
+    this.tune(r);
+    this.redraw();
+    this.rows.focus(r);
   }
 
   /** An edit of one job's share, whose row is then the open one. */
