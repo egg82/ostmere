@@ -5,6 +5,7 @@ from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join
 from ...design.effects import Do, Effect, On, StoreTarget
 from ...design.evaluate import first
+from ...design.ids import StateId
 from ...design.opening.needs import Need, NeedTold
 from ...engine.core.ids import StoreId
 from ..stores import Town
@@ -17,6 +18,12 @@ def cures_shown(town: Town, card: Card) -> bool:
 def opened(town: Town) -> tuple[tuple[Need, NeedTold], ...]:
     """The needs that the page may tell of by now, felt at this moment or not."""
     return tuple((need, need.told) for need in town.plan.catalogue.needs if need.told and town.facts.holds(need.told.opens))
+
+
+def unfelt(town: Town, card: Card) -> StateId | None:
+    """The state of the first need that the card meets and nobody has. None where somebody has one that it meets."""
+    met = [told.state for need, told in opened(town) if cures(town, need, card)]
+    return None if any(town.facts.holds(Atom(Fact.STATE, state)) for state in met) else next(iter(met), None)
 
 
 def cures(town: Town, need: Need, card: Card) -> bool:

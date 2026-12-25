@@ -112,11 +112,11 @@ def test_a_card_that_the_need_names_as_its_filler_is_a_cure_too() -> None:
     assert has_hands(tap(at_work(catalogue, fullness=9, energy=1), catalogue, NAP, 2 * HOUR)) == NAP
 
 
-@pytest.mark.parametrize(("fullness", "card"), [(9, MEAL), (1, SECOND), (1, NAP)])
-def test_a_cure_whose_need_does_not_show_and_a_card_that_is_no_cure_are_refused(fullness: int, card: CardId) -> None:
+@pytest.mark.parametrize(("fullness", "card", "unfelt"), [(9, MEAL, "hungry"), (1, SECOND, None), (1, NAP, "tired")])
+def test_a_cure_whose_need_does_not_show_and_a_card_that_is_no_cure_are_refused(fullness: int, card: CardId, unfelt: StateId | None) -> None:
     catalogue = made()
     save = at_work(catalogue, fullness=fullness)
-    assert act(save, catalogue, 2 * HOUR, Send(card, ()), save.actions) == Refusal(Why.BUSY, card=FIRST)
+    assert act(save, catalogue, 2 * HOUR, Send(card, ()), save.actions) == Refusal(Why.BUSY, card=FIRST, unfelt=unfelt)
 
 
 def test_one_cure_does_not_cut_in_on_another() -> None:

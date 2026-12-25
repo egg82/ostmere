@@ -29,7 +29,7 @@ assert.equal(c.node().querySelector(".card-upside")!.hidden, true);
 // the two halves as sent, not the whole line
 c = await row({ matters: "need", unmet_need: "Ladder level 3 · have 1", unmet_halves: { asked: "Ladder level 3", have: 1 }, blocked: null });
 assert.deepEqual(c.node().querySelectorAll(".card-needs .need-have").map((n) => [n.textContent, n.parent!.textContent]).filter(([, t]) => t!.startsWith("Ladder")), [["1", "Ladder level 3 · have 1"]]);
-const block = { reason: null, unmet: ["Stairs 2 · have 0"], halves: [{ asked: "Stairs 2", have: 0 }], short: [], waits_for: [] };
+const block = { reason: null, unmet: ["Stairs 2 · have 0"], halves: [{ asked: "Stairs 2", have: 0 }], short: [], waits_for: [], unfelt: null };
 c = await row({ blocked: block, unmet_need: null, unmet_halves: null });
 assert.ok(c.node().querySelectorAll(".card-need.step").some((n) => n.querySelector(".need-have")?.textContent === "0" && n.textContent === "Stairs 2 · have 0"));
 
@@ -41,7 +41,7 @@ now.cards.find((x) => x.card === "c01")!.upside = "Warmer nights by 2.";
 assert.equal(stands(send, then, now), false);
 
 // short of something, busy or waiting on a need: the row is no button at either size, and a press does nothing
-const none = { reason: null, unmet: [], halves: [], short: [], waits_for: [] };
+const none = { reason: null, unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 for (const change of [{ unmet_need: "Ladder level 3 · have 1", blocked: null }, { blocked: none }, { blocked: { ...none, unmet: ["Stairs 2 · have 0"] } }]) {
   for (const phone of [false, true]) {
     c = await row({ ...change, settings: [], most: 0, one_tap: null, queue_as: null }, phone);

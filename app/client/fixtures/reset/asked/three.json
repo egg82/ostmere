@@ -108,7 +108,8 @@
          "units": 25200000
         }
        ],
-       "waits_for": []
+       "waits_for": [],
+       "unfelt": null
       },
       "stands": false
      },
@@ -130,7 +131,8 @@
        "unmet": [],
        "halves": [],
        "short": [],
-       "waits_for": []
+       "waits_for": [],
+       "unfelt": null
       },
       "stands": false
      }
@@ -2265,6 +2267,10 @@
    {
     "word": "mix_by_rule",
     "text": "rule {n}"
+   },
+   {
+    "word": "run_by_rule",
+    "text": "{name} · rule {n}"
    },
    {
     "word": "rule_behind",

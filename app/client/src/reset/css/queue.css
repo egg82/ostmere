@@ -17,6 +17,8 @@
 .tq-full { margin-left: .25em; color: var(--ink); }
 .tq-pick small { display: block; font-size: var(--t-meta); color: var(--ink); }
 .tq-pick small > span { display: inline-block; margin-right: .7em; }
+.th-by { font-size: var(--t-meta); color: var(--ink); }
+.tq-pick .th-by { display: inline; }
 .tq-pick .tq-note { float: right; margin: 0 0 0 .7em; color: var(--ink-dim); text-align: right; }   /* on the name's line, at its end */
 .tq-pick :is([hidden], small:empty) { display: none; }
 .tq-bar { display: flex; gap: 1px; height: 5px; margin-top: 4px; background: var(--track); }

@@ -164,3 +164,5 @@ class Refusal:
     """What else an opening's card waits for, for GREYED."""
     card: CardId | None = None
     """The card that waits. Its needs have words of their own under Named.NEED, where main has any."""
+    unfelt: StateId | None = None
+    """The state of a need that the card meets and nobody has: it has that need's word, under Named.FELT."""

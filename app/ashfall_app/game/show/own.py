@@ -25,7 +25,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "book_next_new", "book_days", "heading/asked", "day_all", "heading/journal_pages", "heading/waiting_part",
              "heading/next_raid", "raid_where", "raid_takes", "raid_guard", "raid_unguarded", "raid_cost",
              "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
-             "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_on", "mix_by_rule", "rule_behind", "rule_after", "rule_not", "rule_now", "rule_now_of",
+             "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_on", "mix_by_rule", "run_by_rule", "rule_behind", "rule_after", "rule_not", "rule_now", "rule_now_of",
              "heading/rule_needs", "heading/rule_seasons", "heading/rule_fit", "heading/rule_mixes", "heading/rule_jobs",
              "delete_rule", "rule_reaches", "rule_falls", "heading/rule_when", "heading/rule_until",
              "heading/rule_and", "rule_and_none",

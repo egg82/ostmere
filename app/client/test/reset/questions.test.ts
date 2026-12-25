@@ -163,9 +163,9 @@ const HIDDEN = "Ask the weathercock";
 const red = shown.view.questions[0]!.answers[0]!;
 const table: [string, Answer["blocked"], ReturnType<typeof caseOf>, string][] = [
   ["Red", null, "open", ""],
-  ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], halves: [], waits_for: [] }, "greyed", "Not while the ladder's at the quay."],
-  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", one: null, units: 1 }], unmet: [], halves: [], waits_for: [] }, "greyed", "Not enough red paint: 1 more needed"],
-  [HIDDEN, { reason: null, short: [], unmet: [], halves: [], waits_for: [] }, "hidden", ""],
+  ["The quay", { reason: "Not while the ladder's at the quay.", short: [], unmet: [], halves: [], waits_for: [], unfelt: null }, "greyed", "Not while the ladder's at the quay."],
+  ["Green", { reason: null, short: [{ store: "s01", name: "red paint", one: null, units: 1 }], unmet: [], halves: [], waits_for: [], unfelt: null }, "greyed", "Not enough red paint: 1 more needed"],
+  [HIDDEN, { reason: null, short: [], unmet: [], halves: [], waits_for: [], unfelt: null }, "hidden", ""],
 ];
 const answers = table.map(([button, blocked], i) => ({ ...red, answer: `t${i}`, button, blocked }));
 assert.deepEqual(answers.map(caseOf), table.map((t) => t[2]));
