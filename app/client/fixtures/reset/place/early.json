@@ -114,7 +114,8 @@
      "s00"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    }
   ],
   "stores": [
@@ -1970,6 +1971,10 @@
    {
     "word": "add_job",
     "text": "Add job"
+   },
+   {
+    "word": "jobs_hour",
+    "text": "for an hour of work"
    },
    {
     "word": "mix_more",

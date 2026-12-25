@@ -31,7 +31,7 @@ export const WORDS = [
   "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "rule_up", "rule_down", "when_ready", "times_done",
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
   "level", "skill_from", "pin", "people_find",
-  "more_tab", "share_out", "add_job", "mix_more", "share_was", "mix_on_now", "mix_draft", "other_stores",
+  "more_tab", "share_out", "add_job", "jobs_hour", "mix_more", "share_was", "mix_on_now", "mix_draft", "other_stores",
   "turn_on", "turn_off", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "words_once",
   "heading/order_all", "order_own", "order_none", "order_none_waits", "order_who", "order_who=hand", "order_who=rested", "order_who=best", "order_twice", "order_twice=off", "order_twice=on",
   "order_me", "order_me=never", "order_me=dark", "order_me=any", "order_nobody", "order_last", "order_you",

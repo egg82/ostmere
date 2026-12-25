@@ -841,7 +841,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c21",
@@ -896,7 +897,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c22",
@@ -951,7 +953,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c23",
@@ -1007,7 +1010,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c24",
@@ -1064,7 +1068,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c25",
@@ -1120,7 +1125,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c26",
@@ -1173,7 +1179,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    }
   ],
   "stores": [
@@ -3593,6 +3600,10 @@
    {
     "word": "add_job",
     "text": "Add job"
+   },
+   {
+    "word": "jobs_hour",
+    "text": "for an hour of work"
    },
    {
     "word": "mix_more",

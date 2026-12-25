@@ -282,3 +282,6 @@ class Card(Wire):
     hour: Hour | None
     """What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
     are empty while the line is closed."""
+    round_hour: Hour | None
+    """What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for "Add job". Null: the job
+    ends, has no round (`hour` says it) or is a party's."""

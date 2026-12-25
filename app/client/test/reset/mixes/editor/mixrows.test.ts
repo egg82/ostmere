@@ -49,11 +49,16 @@ p = await openedWith({ idle: 1000, empty: [] }, [a, 5000], [b, 4000]);
 assert.deepEqual([empties(p), idle(p)], [[false, false], "10%"]);
 
 // a finished job says its share is idle while nothing in the mix can take it, also until an edit's forecast comes
-const marks = (p: Page): string[] => all(p, "li.mt.finished").flatMap((r) => r.querySelectorAll(r.classList.contains("open") ? ".mt-name .tile-mark" : ".mt-tap .tile-mark")).map((n) => n.textContent);
+const marks = (p: Page): string[] => all(p, "li.mt.finished").flatMap((r) => r.querySelectorAll(r.classList.contains("open") ? ".mt-top > .tile-mark" : ".mt-tap .tile-mark")).map((n) => n.textContent);
 p = await openedWith({ idle: 6000, empty: [a] }, [a, 6000, true], [b, 4000]);
 assert.deepEqual(marks(p), ["Finished. Its share is idle until you give it to another job."]);
 nudge(p, 1, "less");
 assert.deepEqual(marks(p), ["Finished. Its share is idle until you give it to another job."]);
+// on its own row the sentence has a line after the buttons, and what the share was stays beside the name
+nudge(p, 0, "less");
+assert.equal(one(p, ".mt.open .mt-name").textContent.trim().endsWith("was 60%"), true, one(p, ".mt.open .mt-name").textContent);
+assert.equal(all(p, ".mt.open .mt-name .tile-mark").length, 0);
+assert.equal(one(p, ".mt.open .mt-top").children.at(-1)!.textContent, "Finished. Its share is idle until you give it to another job.");
 p = await openedWith({ idle: 0, empty: [] }, [a, 6000, true], [b, 4000]);
 assert.equal(marks(p).length, 1);
 assert.ok(!marks(p)[0]!.includes("idle"), marks(p)[0]);

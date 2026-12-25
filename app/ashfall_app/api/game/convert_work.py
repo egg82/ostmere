@@ -6,7 +6,7 @@ from types import MappingProxyType
 from ...engine.core.ids import StoreId
 from ...game.actions import Refusal, Why
 from ...economy.steps import Odds
-from ...game.views.choices import AnswerView, Asked, CardView, Party, QuestionView
+from ...game.views.choices import AnswerView, Asked, CardView, Hour, Party, QuestionView
 from ...game.work import WORK, Named, SettingView
 from . import work
 from .convert_words import hurts, link
@@ -98,6 +98,10 @@ def setting(n: Names, s: SettingView) -> work.Setting:
     )
 
 
+def _hour(n: Names, h: Hour | None) -> work.Hour | None:
+    return None if h is None else work.Hour(price=priced(n, ((s, need, have) for s, have, need in h.takes)), makes=n.amounts(h.makes))
+
+
 def card(n: Names, c: CardView) -> work.Card:
     return work.Card(
         card=c.card, name=n(Named.CARD, c.card), paragraphs=list(c.lines), upside=c.upside, at_place=n.maybe_thing(Named.PLACE, c.place), group=c.group,
@@ -111,5 +115,5 @@ def card(n: Names, c: CardView) -> work.Card:
         settings=[setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
         work=c.work, one_place=c.one_place, every_job=c.every_job, unfilled=c.unfilled, nobody_on=c.nobody_on, no_room=c.no_room, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), mixable=c.mixable, crews_job=c.crews_job, queue_as=c.queue_as, may_queue=c.may_queue, opens_at=c.opens_at, glows=c.glows, in_sight=c.in_sight,
         times=c.times, done_work=c.done_work, work_a_day=c.work_a_day, gives=list(c.gives), makes=n.amounts(c.makes),
-        hour=None if c.hour is None else work.Hour(price=priced(n, ((s, need, have) for s, have, need in c.hour.takes)), makes=n.amounts(c.hour.makes)),
+        hour=_hour(n, c.hour), round_hour=_hour(n, c.round_hour),
     )

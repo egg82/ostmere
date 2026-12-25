@@ -110,7 +110,8 @@
      "s00"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c01",
@@ -188,7 +189,8 @@
      "s01"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c02",
@@ -266,7 +268,8 @@
      "s02"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c03",
@@ -344,7 +347,8 @@
      "s03"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c04",
@@ -422,7 +426,8 @@
      "s04"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c05",
@@ -500,7 +505,8 @@
      "s05"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c06",
@@ -578,7 +584,8 @@
      "s06"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c07",
@@ -656,7 +663,8 @@
      "s07"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c08",
@@ -732,7 +740,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c09",
@@ -808,7 +817,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c10",
@@ -884,7 +894,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c11",
@@ -960,7 +971,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    }
   ],
   "stores": [
@@ -3466,6 +3478,10 @@
    {
     "word": "add_job",
     "text": "Add job"
+   },
+   {
+    "word": "jobs_hour",
+    "text": "for an hour of work"
    },
    {
     "word": "mix_more",
