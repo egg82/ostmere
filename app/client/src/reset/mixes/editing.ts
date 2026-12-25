@@ -75,10 +75,11 @@ export class Editing {
     return edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) }, ...this.work(mix.mix)] : [];
   }
 
-  /** What the forecast is asked: the mix, as edited or as saved, as if it were on. */
-  trying(saved: boolean): Action[] {
+  /** What the forecast is asked: the mix, as edited or as saved, as if it were on. Nothing to try is the mix that is on, as saved.
+   * `null`: there is no such thing to ask about. */
+  trying(saved: boolean): Action[] | null {
     const { mix, draft, day } = this;
-    if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return [];
+    if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return null;
     const id = this.unsaved ? freeId(this.view) : mix.mix;
     const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.name : null, parts: kept(draft.now) }];
     return [...save, ...(day.running === id ? [] : [{ kind: "run_mix", owner: day.owner, mix: id } as const])];

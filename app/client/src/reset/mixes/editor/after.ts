@@ -1,12 +1,33 @@
 // What an edit does past the rows: the goal's line under the bar while its time moves, the falling stores that no row makes, and the
 // other changed stores behind one button.
+import type { Wire } from "../../../api/reset";
 import { el, setText } from "../../../ui/dom";
+import { span } from "../../shell/clock";
 import type { ScreenContext } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { makes, side, storeLine, reach, takes, type Line, type Sides } from "./does";
 
+type Preview = Wire["Preview"];
+
+/** The first goal whose time reads differently as edited than as saved. A preview that was cut short has not looked past `until_at`,
+ * so a goal it doesn't land is never said to be "never" there. */
+function movedGoal(ctx: ScreenContext, saved: Preview, after: Preview): { name: string; said: (Node | string)[]; limit: Wire["Thing"] | null } | null {
+  const now = ctx.now();
+  for (const l of after.landings) {
+    const was = saved.landings.find((w) => w.card === l.card);
+    if (!was) continue;
+    const from = was.lands_at === null ? null : was.lands_at - now, to = l.lands_at === null ? null : l.lands_at - now;
+    if (from === to || from !== null && from <= 0 || to !== null && from !== null && span(from) === span(to)) continue;
+    if (to === null && !after.whole) continue;
+    const unseen = from === null && !saved.whole;
+    if (unseen && l.lands_at! > saved.until_at) continue;
+    return { name: l.name, said: reach(ctx, unseen ? undefined : from, to), limit: l.short_of ?? was.short_of };
+  }
+  return null;
+}
+
 /** `makers` gets the store that limits the goal, whose button is pressed (SC40). */
-export function goalLine(ctx: ScreenContext, makers: (store: string) => void): { node: HTMLElement; draw(sides: Sides, shown: string | null): void } {
+export function goalLine(ctx: ScreenContext, makers: (store: string) => void): { node: HTMLElement; draw(sides: Sides, saved: Preview | null, shown: string | null): void } {
   const node = el("p", "mt-goal");
   node.setAttribute("aria-live", "polite");
   const name = el("span"), short = el("button", "quiet-button mt-short"), time = el("span");
@@ -15,23 +36,17 @@ export function goalLine(ctx: ScreenContext, makers: (store: string) => void): {
   node.append(name, " ", short, " ", time);
   return {
     node,
-    draw: ({ view, was, after }, shown) => {
-      const moved = view.landings.flatMap((l) => {
-        const to = after?.landings.find((a) => a.card === l.card)?.lands_at;
-        const from = was === "view" ? l.lands_at : was?.landings.find((a) => a.card === l.card)?.lands_at;
-        if (to === undefined || from === undefined || from === to) return [];
-        const said = reach(ctx, from === null ? null : from - ctx.now(), to === null ? null : to - ctx.now());
-        const limit = (after?.landings.find((a) => a.card === l.card) ?? l).short_of;
-        return [{ name: l.name, said, limit: view.stores.some((s) => s.store === limit?.id) ? limit : null }];
-      })[0];
+    draw: ({ view, after }, saved, shown) => {
+      const moved = saved && after ? movedGoal(ctx, saved, after) : null;
       node.hidden = !moved;
       if (!moved) return;
       setText(name, moved.name);
-      short.hidden = !moved.limit;
-      if (moved.limit) {
-        short.dataset["store"] = moved.limit.id;
-        short.setAttribute("aria-expanded", String(shown === moved.limit.id));
-        setText(short, moved.limit.name);
+      const limit = view.stores.some((s) => s.store === moved.limit?.id) ? moved.limit : null;
+      short.hidden = !limit;
+      if (limit) {
+        short.dataset["store"] = limit.id;
+        short.setAttribute("aria-expanded", String(shown === limit.id));
+        setText(short, limit.name);
       }
       time.replaceChildren(...moved.said);
     },

@@ -73,9 +73,11 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
 }
 
 function plain(line: Line): HTMLElement {
-  const li = el("li", "mt plain"), left = el("span", "mt-tap"), right = el("span", "mt-r"), small = el("small");
+  const li = el("li", "mt plain"), left = el("span", "mt-tap"), right = el("span", "mt-r"), small = el("small"), under = el("small");
   small.append(...line.right);
-  left.append(...line.left);
+  under.append(...line.under ?? []);
+  if (line.name === undefined) left.append(...line.left);
+  else left.append(line.name, under);
   right.append(small);
   li.append(left, " ", right);
   return li;

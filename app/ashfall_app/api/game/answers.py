@@ -117,6 +117,8 @@ class Preview(Wire):
     kind: Literal["preview"]
     until_at: At
     """How far ahead it looked."""
+    whole: bool
+    """It looked as far as it ever does, so what isn't in it never comes. False: it was cut short."""
     stores_after: list[StoreAfter]
     landings: list[Landing]
     bar: DayBar

@@ -8,7 +8,7 @@ import { addTiles } from "./editor/add";
 import { goalLine } from "./editor/after";
 import { askSheet, type Asking } from "./editor/ask";
 import { dayBar } from "./bar";
-import { stepped, undone, type Draft, type Drafts } from "./drafts";
+import { edited, stepped, undone, type Draft, type Drafts } from "./drafts";
 import { Editing } from "./editing";
 import { dayName } from "./entry";
 import { idleIn, nameOf } from "./facts";
@@ -31,8 +31,10 @@ export class MixPage extends MixSends implements Screen {
   private readonly under = el("div", "mt-under");
   private readonly more = el("button", "quiet-button mt-stores");
   private readonly forecast: Forecast;
-  /** The mix as saved, asked for only where today's view doesn't say it. */
+  /** The mix as saved. */
   private readonly saved: Forecast;
+  /** What `saved` was last asked about. */
+  private recalled = "";
   private readonly head;
   private readonly bar;
   private readonly goal;
@@ -54,7 +56,7 @@ export class MixPage extends MixSends implements Screen {
     super(ctx, drafts, close);
     this.still = new Still(ctx.press, () => { this.redraw(); });
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
-    this.saved = new Forecast(ctx.actions, () => { this.redraw(); });
+    this.saved = new Forecast(ctx.actions, () => { this.redraw(); }, true);
     this.head = mixHead(ctx, drafts, {
       back: close, person: (id) => { this.owner = id; if (this.now) { this.now.owner = id; this.restart(); } },
       mix: (owner, id) => { this.owner = owner; if (this.now) this.now.owner = owner; this.pick(id); },
@@ -104,6 +106,7 @@ export class MixPage extends MixSends implements Screen {
     this.wanted = mix ?? null;
     this.made = made ?? null;
     this.from = null;
+    this.recalled = "";
     this.adding = mix === "";
     this.now?.picked.delete(owner);
     if (this.now) { this.now.owner = owner; this.restart(); }
@@ -141,8 +144,17 @@ export class MixPage extends MixSends implements Screen {
   protected foresee(): void {
     const { now } = this;
     if (!now) return;
-    this.forecast.try(now.trying(false));
-    this.saved.try(now.day.running === now.mix.mix ? [] : now.trying(true));
+    this.recall(now);
+    this.forecast.try(edited(now.draft) || now.unsaved ? now.trying(false) : null);
+  }
+
+  /** Asks about the mix as saved once for each mix that is opened and again only when the town has been acted on. */
+  private recall(now: Editing): void {
+    const whose = `${now.owner} ${now.mix.mix}`, key = `${whose} ${now.view.actions}`;
+    if (key === this.recalled) return;
+    if (!this.recalled.startsWith(`${whose} `)) this.saved.try(null);
+    this.recalled = key;
+    this.saved.try(now.trying(true));
   }
 
   /** False: it changed nothing. */
@@ -200,14 +212,16 @@ export class MixPage extends MixSends implements Screen {
     const { now, ctx } = this;
     if (!now) return;
     const { view, mix, day, draft } = now;
-    const { after } = this.forecast;
+    // until the edit's own answer is in, and with nothing edited, what the mix comes to is what it came to as saved
+    const saved = now.unsaved ? null : this.saved.after;
+    const after = (edited(draft) || now.unsaved ? this.forecast.after : null) ?? saved;
     const open = this.drafts.tuned(mix.mix);
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
     this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.name, state: stateOf(ctx, now) });
-    const s = shown(ctx, now, this.saved.after, after, open);
+    const s = shown(ctx, now, saved, after, open);
     this.bar.draw({ view, bar: s.bar, parts: draft.now, chosen: s.open, idle: s.idle });
-    this.goal.draw(s.sides, this.short);
+    this.goal.draw(s.sides, saved, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
     this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : food;
     this.notice.hidden = this.notice.textContent === "";

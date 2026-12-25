@@ -7,19 +7,22 @@ import { add, adding, all, button, fromMore, idle, names, newMix, nudge, one, op
 
 const trying: Wire["PreviewRequest"]["trying"][] = [];
 let moved = false;
+/** The town's time, as the view says it. */
+let at = 0;
 /** Two stores that no card makes, and a goal that lands sooner once something is tried. */
 const up = (): Promise<Page> => page(["mixes/small", "mixes/small_after"], (server) => {
   const opened = server.open.bind(server), preview = server.preview.bind(server);
   server.open = async () => changed(await opened(), (v) => {
     const like = v.stores.find((s) => s.now)!;
     const extra = ["fall", "rise"].map((id) => ({ ...like, store: id, name: id, fills_at: null, empties_at: null, now: { ...like.now!, rate: 0 } }));
-    return { ...v, stores: [...v.stores, ...extra], landings: [{ card: "goal", name: "Goal", lands_at: v.at + 10800, short_of: { id: "rise", name: "rise" } }] };
+    at = v.at;
+    return { ...v, stores: [...v.stores, ...extra], landings: [] };
   });
   server.preview = async (request) => {
     trying.push(request.trying);
     const got = await preview(request) as Wire["Preview"];
     const after = (store: string, rate: number): Wire["StoreAfter"] => ({ store, rate: moved ? rate : 0, fills_at: null, empties_at: null });
-    return { ...got, stores_after: [...got.stores_after, after("fall", -2), after("rise", 3)], landings: [{ card: "goal", name: "Goal", lands_at: got.until_at + (moved ? 7200 : 10800), short_of: { id: "rise", name: "rise" } }] };
+    return { ...got, stores_after: [...got.stores_after, after("fall", -2), after("rise", 3)], landings: [{ card: "goal", name: "Goal", lands_at: at + (moved && !request.as_saved ? 7200 : 10800), short_of: { id: "rise", name: "rise" } }] };
   };
 });
 const openRows = (p: Page): number => rows(p).filter((r) => r.classList.contains("open")).length;
@@ -82,7 +85,7 @@ fromMore(p, "Save as new");
 await wait(40);
 assert.equal(fakeDocument.activeElement, one(p, ".mt-more-open"));
 
-// a mix that isn't on is forecast as if it were, and the tiles stay out after a job is added
+// a new mix is forecast as if it were on, and the tiles stay out after a job is added
 newMix(p);
 add(p);
 await wait(600);

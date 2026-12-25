@@ -14,11 +14,12 @@ export class Forecast {
   private next: Action[] | null = null;
   private resting = false;
 
-  constructor(private readonly actions: Actions, private readonly changed: () => void) {}
+  /** `asSaved`: this one asks about the mix as saved, which the server keeps apart from the one about the mix as edited. */
+  constructor(private readonly actions: Actions, private readonly changed: () => void, private readonly asSaved = false) {}
 
   /** What to try now, or nothing: then things stand as they are. The first is asked at once, and while it goes on, the newest a few times a second. */
-  try(trying: Action[]): void {
-    if (trying.length === 0) {
+  try(trying: Action[] | null): void {
+    if (trying === null) {
       this.next = null;
       this.answered = ++this.asked;
       this.take(null, null);
@@ -45,7 +46,7 @@ export class Forecast {
   /** A server still catching up is asked again once it has caught up. */
   private async foretold(trying: Action[]): Promise<Wire["Preview"] | Wire["Refused"]> {
     for (;;) {
-      const got = await this.actions.preview(trying) ?? await this.actions.open();
+      const got = await this.actions.preview(trying, this.asSaved) ?? await this.actions.open();
       if (got) return got;
     }
   }
