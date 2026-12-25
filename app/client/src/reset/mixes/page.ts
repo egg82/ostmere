@@ -285,7 +285,7 @@ export class MixPage implements Screen {
     this.rows.draw(s.rows, s.idle.idle, this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
     this.more.hidden = s.other.length === 0;
     this.more.setAttribute("aria-expanded", String(this.allStores));
-    this.more.textContent = `${ctx.word("heading/stores")} (${s.other.length})`;
+    this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });
     const offers = offered(view, mix, draft.now).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, this.adding ? offers : null);
     this.plan.draw(view);

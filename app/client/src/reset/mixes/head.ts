@@ -49,5 +49,5 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
 /** Whose day it is, and the others to turn to. */
 export function personPick(ctx: ScreenContext, pick: (id: string) => void): { node: HTMLElement; draw(people: Choice[], owner: string): void } {
   const { node, draw } = picker("head-pick", pick);
-  return { node, draw: (people, owner) => { draw(ctx.word("heading/people"), people, owner); } };
+  return { node, draw: (people, owner) => { draw(ctx.word("heading/people"), people, owner); node.hidden = people.length < 2; } };
 }

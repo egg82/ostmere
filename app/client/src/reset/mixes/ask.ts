@@ -54,7 +54,7 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
       even.hidden = !(more && asking.evenly);
       saveNew.hidden = !(more && asking.saveNew);
       drop.hidden = !(more && asking.drop);
-      form.setAttribute("aria-label", ctx.word(more ? "more_tab" : "delete_mix"));
+      form.setAttribute("aria-label", ctx.word(more ? "mix_more" : "delete_mix"));
       setText(label, ctx.word("heading/name_mix"));
       if (asking.kind === "more" && (opening || document.activeElement !== input)) input.value = asking.name;
       if (asking.kind === "delete") setText(title, ctx.word(asking.ruled ? "delete_mix_ruled" : "delete_mix_sure", { mix: asking.mix }));

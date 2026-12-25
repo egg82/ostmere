@@ -4,7 +4,7 @@ import { el, keyed, setText } from "../../ui/dom";
 import type { ScreenContext } from "../shell/screen";
 import { hueOf } from "./bar";
 import { change, type Line } from "./does";
-import { percent } from "./facts";
+import { shared } from "./facts";
 import { nudge } from "./nudge";
 import { keyOf, PERCENT, typed, WHOLE, type Ref } from "./shares";
 
@@ -34,6 +34,8 @@ interface Made { node: HTMLElement; draw(row: Row): void; focus(): void }
 /** Out, and the shares in a hundred. */
 const KEYS = [0, 10, 25, 33, 50, 75] as const;
 const THIRD = 3333;
+/** Less than this reads as no whole percent: what three thirds leave over is not idle time. */
+const HALF = 50;
 
 export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
   const node = el("section", "mix-rows");
@@ -54,8 +56,8 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
       made = keyed(jobs, rows, (r) => keyOf(r.ref), made, (r) => shareRow(ctx, r.ref, on));
       for (const r of rows) made.get(keyOf(r.ref))!.draw(r);
       setText(idleName, ctx.word("idle"));
-      setText(idleShare, `${percent(left)}%`);
-      after.replaceChildren(...(left > 0 ? [idle] : []), ...rest.map(plain));
+      setText(idleShare, `${shared(left)}%`);
+      after.replaceChildren(...(left >= HALF ? [idle] : []), ...rest.map(plain));
     },
     focus: (r) => { ((r && made.get(keyOf(r))) ?? [...made.values()][0])?.focus(); },
   };
@@ -97,7 +99,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
     const to = typed(number.value);
     if (to !== null) on.set(ref, to);
   });
-  number.addEventListener("blur", () => { number.value = percent(at); });
+  number.addEventListener("blur", () => { number.value = shared(at); });
   number.addEventListener("keydown", (e) => { if (e.key === "Enter") number.blur(); });
   chev.setAttribute("aria-hidden", "true");
   keys.setAttribute("role", "group");
@@ -118,10 +120,10 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
       tap.hidden = right.hidden = chev.hidden = r.open;
       top.hidden = does.hidden = keys.hidden = !r.open;
       const marks = r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word(r.empty ? "mix_finished_idle" : "mix_finished"))] : [];
-      const before = r.was === null ? null : percent(r.was);
+      const before = r.was === null || shared(r.was) === shared(at) ? null : shared(r.was);
       if (r.open) {
         setText(word, r.name);
-        was.replaceChildren(...(before === null ? marks : [change(ctx, before, `${percent(at)}%`), ...marks]));
+        was.replaceChildren(...(before === null ? marks : [el("span", "", ctx.word("share_was", { n: before })), ...marks]));
         does.replaceChildren(...r.lines.map((l) => {
           const li = el("li"), a = el("span"), b = el("span");
           a.append(...l.left);
@@ -135,16 +137,16 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
         keys.setAttribute("aria-label", ctx.word("type_share", { card: r.name }));
         less.setAttribute("aria-disabled", String(at === 0));
         more.setAttribute("aria-disabled", String(at === WHOLE));
-        if (document.activeElement !== number) number.value = percent(at);
+        if (document.activeElement !== number) number.value = shared(at);
         KEYS.forEach((key, i) => {
-          setText(chosen[i]!, key === 0 ? ctx.word("queue_out") : String(key));
+          setText(chosen[i]!, key === 0 ? ctx.word("share_out") : String(key));
           chosen[i]!.setAttribute("aria-pressed", String(key === 33 ? Math.abs(at - THIRD) <= 1 : at === key * PERCENT));
         });
       } else {
         const [first] = r.lines;
         setText(name, r.name);
         under.replaceChildren(...marks, ...(first?.left ?? []));
-        share.replaceChildren(change(ctx, before, `${percent(at)}%`));
+        share.replaceChildren(change(ctx, before, `${shared(at)}%`));
         rate.replaceChildren(...(first?.right ?? []));
       }
     },

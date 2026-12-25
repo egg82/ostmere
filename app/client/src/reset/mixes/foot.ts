@@ -24,8 +24,8 @@ export function mixFoot(ctx: ScreenContext, on: FootHooks): { node: HTMLElement;
     more,
     draw: (s) => {
       setText(rules, ctx.word("rules"));
-      setText(more, ctx.word("more_tab"));
-      setText(add, ctx.word("add"));
+      setText(more, ctx.word("mix_more"));
+      setText(add, ctx.word("add_job"));
       setText(save, ctx.word("save"));
       undo.setAttribute("aria-label", ctx.word("undo"));
       rules.hidden = !s.rules;

@@ -18,7 +18,8 @@ export function stateOf(ctx: ScreenContext, now: Editing): string {
   const { view, day, mix } = now;
   if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
   const other = view.mixes.find((m) => m.mix === (day.running ?? day.active));
-  return other ? `${other.name} ${ctx.word("rule_on")}` : "";
+  if (other === mix) return ctx.word("rule_on");
+  return other ? ctx.word("mix_on_now", { mix: other.name }) : "";
 }
 
 export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: Preview, tuned: string | null) {

@@ -9,6 +9,9 @@ type Moving = { rate: number; fills_at: number | null; empties_at: number | null
 /** "4.2", never "0" for a share there is. */
 export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Math.round(bp / 10) / 10) : 0);
 
+/** A share as the drawing has it, in whole percents: a part too small for one still says that it is there. */
+export const shared = (bp: number): string => (bp > 0 && bp < 50 ? percent(bp) : String(Math.round(bp / 100)));
+
 /** When the store is full or out, as a word and the time in its gap. What is so now is said first, while the rate doesn't take it away:
  * a full one that isn't falling, an empty one that nothing is coming to. A forecast looks only as far as `seen`: past that, the day is
  * counted at the rate it starts with, as the view counts it for now. Nothing is said where that count lands inside what was looked at,

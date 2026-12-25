@@ -30,7 +30,7 @@ export function addTiles(ctx: ScreenContext, add: (r: Ref) => void): { node: HTM
     node,
     draw: (view, offers) => {
       node.hidden = offers === null || offers.length === 0;
-      node.setAttribute("aria-label", ctx.word("add"));
+      node.setAttribute("aria-label", ctx.word("add_job"));
       for (const g of groups) {
         const mine = (offers ?? []).filter((o) => o.ref.kind === g.kind);
         g.title.hidden = mine.length === 0;
