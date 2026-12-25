@@ -34,6 +34,7 @@
   .goal-text { white-space: normal; }
   .sound-mute { position: absolute; top: .15rem; right: 1rem; height: 2.4rem; }
   .stage > .scene-head { display: block; padding: 0 1.75rem; }
+  .stage > .scene-head:has(> .camp-bar:not([hidden])) { display: block; }   /* today's sheet hides a head with no need in it, and knows the camp's level by another name */
   .scene-head > .felt > .chip::before { content: none; }   /* today's sheet draws the shape too */
   .scene-head > .felt, .scene-head > .camp-bar { padding: .2rem 0 .3rem; border: 0; }
 
