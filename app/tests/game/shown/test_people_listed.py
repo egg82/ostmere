@@ -5,10 +5,13 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
+from ashfall_app.design.cards import Crew, Member
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PersonId, PlaceId
+from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.effects import PersonTarget
+from ashfall_app.design.ids import CrewId, EffectId, PersonId, PlaceId, StretchId
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.state import CardShare, CardState, Day, Mix, Trip
+from ashfall_app.economy.state import CardShare, CardState, Day, Hurt, Mix, Trip
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.api import view
 from ashfall_app.game.drawn import PersonView
@@ -26,6 +29,7 @@ __all__ = ["made"]
 
 ANN, BOB, PLAYER = PersonId("ann"), PersonId("bob"), PersonId("player")
 DIG, SAW, WALK = CardId("dig"), CardId("saw"), CardId("walk")
+HEARTH = CrewId("hearth")
 
 
 def game(*standing: CardId) -> Catalogue:
@@ -120,3 +124,47 @@ def test_the_real_catalogue_has_the_sentence(made: Catalogue):
     save = random_save(made, 4, unread=False)
     got, there = listed(met(save, *made.people), made)
     assert got.cards and [p for p in there.values() if p.doing is not None]
+
+
+def crewed(made: Catalogue, worded: bool) -> Catalogue:
+    crew = Crew(HEARTH, ALWAYS, None, (Member(PersonTarget(ANN), ALWAYS),), None, (), StretchId("i-0"))
+    word = (Screen("ui-words", "crew:hearth", ALWAYS, {"kind": "crew", "text": "The hearth crew"}),) if worded else ()
+    return replace(made, crews=(crew,), screens=(*made.screens, *word))
+
+
+@pytest.mark.parametrize(("worded", "crew"), [(True, HEARTH), (False, None)])
+def test_a_crew_with_a_word_is_the_row_its_people_stand_under(worded: bool, crew: CrewId | None):
+    made = crewed(game(), worded)
+    got, there = listed(met(begun(made), ANN), made)
+    assert there[ANN].crew == crew
+    [wired] = wire_view(got).people
+    assert (wired.in_crew and (wired.in_crew.id, wired.in_crew.name)) == (crew and ("hearth", "The hearth crew"))
+
+
+def test_out_on_a_job_it_says_the_job():
+    made = game(DIG)
+    ways = replace(made.lines["card:shed"][0], id="name_walk", text="name_walk")
+    made = replace(made, lines={**made.lines, "card:walk": (ways,)})
+    save = met(begun(made), ANN)
+    out = CardState(trip=Trip((ANN,), (), 0, 100, {}))
+    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, WALK: out}))
+    _, there = listed(save, made)
+    assert there[ANN].kept == "name_walk"
+
+
+def test_in_bed_it_has_the_boards_word():
+    made = game()
+    words = Screen("ui-words", "state:cant_now", ALWAYS, {"kind": "state", "text": "Not now."})
+    made = replace(made, screens=(*made.screens, words))
+    save = met(begun(made), ANN)
+    hurt = Hurt(ANN, EffectId("cut"), 0, 100, 100)
+    _, there = listed(replace(save, economy=replace(save.economy, hurts=(hurt,))), made)
+    assert there[ANN].kept == "Not now."
+
+
+def test_the_real_catalogue_puts_people_in_crews(made: Catalogue):
+    save = random_save(made, 4, unread=False)
+    got, there = listed(met(save, *made.people), made)
+    crews = {p.crew for p in there.values()} - {None}
+    assert crews and all(got.names[Named.CREW, c] for c in crews)
+    assert [p.in_crew.name for p in wire_view(got).people if p.in_crew]
