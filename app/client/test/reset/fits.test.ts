@@ -36,7 +36,8 @@ await wait(10);
 // a crew's day has its own word, a person's theirs
 one(p, '.tab[data-tab="town"]').click();
 const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find((d) => !d.is_crew)!;
-assert.equal(one(p, `.to-person[data-owner="${crew.owner}"]`).textContent, `${crew.name}: a day's work`);
+assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .person-said`).textContent, crew.name);
+assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .heard-only`).textContent, `${crew.name}: a day's work`);
 assert.equal(one(p, `.to-person[data-owner="${person.owner}"] .heard-only`).textContent, `${person.name}'s day`);
 
 // a store's note is in the one box, once: by the head's tiles while the stores are folded away, at the store's row on the town
