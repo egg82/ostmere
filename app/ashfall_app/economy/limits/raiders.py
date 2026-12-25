@@ -1,7 +1,7 @@
 """Which rates say anything about raids: how often one comes, where it goes, what stops it and what it takes."""
 from fractions import Fraction
 
-from ...design.effects import Do, Effect, Flow, Measured, On, Per, PlaceTarget
+from ...design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, PlaceTarget
 from ...design.ids import PlaceId
 from .kinds import NO_STORE
 from .later import town_stores
@@ -37,6 +37,11 @@ def is_cart_share(e: Effect) -> bool:
     return e.on is On.CAP and e.reaches == (Flow.RAIDS,) and e.op is Do.SET and e.unit == "fraction_of_load" and not e.within
 
 
+def is_cart_room(e: Effect) -> bool:
+    """The loads that a cart holds. The great one's are its own, and change no raid (EN160)."""
+    return e.on is On.CAP and e.op is Do.SET and e.unit == "loads" and bool(e.reaches) and all(isinstance(t, CardTarget) for t in e.reaches)
+
+
 def is_worth(e: Effect) -> bool:
     return e.on is On.WORTH and e.op is Do.SET and e.within in ((LINE,), (LARDER,))
 
@@ -53,4 +58,4 @@ def is_most(e: Effect) -> bool:
 
 def of_raids(e: Effect) -> bool:
     """Any of these."""
-    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_worth, is_stop, is_most, is_cart_share))
+    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_worth, is_stop, is_most, is_cart_share, is_cart_room))

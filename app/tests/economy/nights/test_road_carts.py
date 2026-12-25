@@ -1,12 +1,13 @@
 """What a raid takes from a cart, and what the guards of the whole road turn away (EN144, EN67)."""
 from collections.abc import Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
-from ashfall_app.design.ids import StateId
+from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.economy.orders import CartsSized
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import apply, measure, town
@@ -30,6 +31,20 @@ def test_a_raid_takes_half_of_a_big_cart_and_all_of_a_small_one(made: Catalogue,
     """Never more than a band can carry, which is 48."""
     start = sized(made, holding(charwood=charwood), small)
     assert there(dawns(made, start, 3, WOOD_ONLY)[-1], "charwood") == left
+
+
+CARTS: Mapping[Name, Value] = {**WOOD_ONLY, (Fact.OPENED, "ii-4"): True, (Fact.SEEN, "post_stands"): True}
+FLEET: Mapping[Name, Value] = {**CARTS, (Fact.OPENED, "iii-9"): True, (Fact.STATE, "cart_way"): "cut", (Fact.STATE, "great_cart"): True}
+
+
+@pytest.mark.parametrize("more", [CARTS, FLEET])
+@pytest.mark.parametrize(("small", "charwood", "left"), [(False, 900, 885), (False, 20, 10), (True, 900, 880), (True, 12, 0)])
+def test_a_cart_is_as_full_as_it_holds_or_as_its_store_was_and_no_fleet_makes_a_raid_bigger(
+        made: Catalogue, more: Mapping[Name, Value], small: bool, charwood: int, left: int) -> None:
+    """With a big cart of 30 loads, half of which one raid takes, and a small one of 20, which goes whole."""
+    holds = {EffectId(name): Fraction(n) for name, n in (("ii-4/r_cart_holds", 30), ("ii-6/r_cart_less", 20))}
+    lesser = replace(made, effects={**made.effects, **{e: replace(made.effects[e], amount=n) for e, n in holds.items()}})
+    assert there(dawns(lesser, sized(lesser, holding(charwood=charwood), small), 3, more)[-1], "charwood") == left
 
 
 def test_the_lines_page_sets_the_carts_and_big_ones_run_until_it_does(made: Catalogue) -> None:

@@ -7,7 +7,7 @@ from ...design.effects import Effect, PlaceTarget, StoreTarget
 from ...design.ids import PlaceId, StateId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.raiders import LARDER, LINE, is_cart_share, is_most
+from ..limits.raiders import LARDER, LINE, is_cart_room, is_cart_share, is_most
 from ..shares import NONE
 from ..stores import Town, acts
 from .raids import in_reach
@@ -37,6 +37,13 @@ def set_to(town: Town, of: Callable[[Effect], bool], leg: Leg | None) -> Fractio
 
 def there(town: Town, leg: Leg) -> int:
     """The whole loads that raiders can reach there. A load of food is one meal (EN141). On the line that is a part of what is on the
-    cart they stop, and all of it until the sheets say which carts run. No rate says how much sets out, so it holds what the store does."""
-    share = set_to(town, is_most, leg) if leg.within == LARDER else set_to(town, is_cart_share, None)
-    return int(in_reach(town, leg.store) * (share or 1)) // QUANTITY_SCALE
+    cart they stop, and all of it until the sheets say which carts run."""
+    if leg.within == LARDER:
+        return int(in_reach(town, leg.store) * (set_to(town, is_most, leg) or 1)) // QUANTITY_SCALE
+    return int(_on_a_cart(town, leg) * (set_to(town, is_cart_share, None) or 1)) // QUANTITY_SCALE
+
+
+def _on_a_cart(town: Town, leg: Leg) -> int:
+    """It leaves when it is full, or with all that its store had (EN160)."""
+    stock, holds = in_reach(town, leg.store), set_to(town, is_cart_room, None)
+    return min(stock, int(holds * QUANTITY_SCALE)) if holds else stock
