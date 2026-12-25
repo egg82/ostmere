@@ -20,6 +20,8 @@ type Colour = tuple[int, int, int]
 OVER = 2
 """Drawn this many times too large and brought down."""
 CHARCOAL: Colour = (45, 38, 33)
+INK: Colour = (38, 30, 34)
+"""Runs into the hide, so little of the tooth shows in it."""
 
 
 class Drift:
@@ -93,6 +95,12 @@ class Hand:
         self.inks: dict[Colour, Image.Image] = {}
         self.glows: list[tuple[Colour, Image.Image]] = []
         self.rubbed: Image.Image | None = None
+        self.on: Image.Image | None = None
+        """The hide it is drawn on, where that isn't the sheet's own."""
+        self.laid: Image.Image | None = None
+        """Another hide, put over the first."""
+        self.trimmed = False
+        """Cut at the hide's edge: for a road that runs off it."""
 
     def _blank(self) -> Image.Image:
         return Image.new("L", self.grain.size, 0)
@@ -145,22 +153,38 @@ class Hand:
         ImageDraw.Draw(laid).ellipse(((x - wide) * OVER, (y - high) * OVER, (x + wide) * OVER, (y + high) * OVER), fill=225)
         self.rubbed = laid
 
+    def lay(self, other: Image.Image) -> None:
+        """With its shadow along its edge."""
+        near = kit.point(other.getchannel("A").filter(ImageFilter.GaussianBlur(4)), lambda v: v * 55 // 100)
+        self.laid = Image.new("RGBA", other.size, (0, 0, 0, 0))
+        self.laid.paste(_tinted(CHARCOAL, near), (1, 4))
+        self.laid.alpha_composite(other)
+
     def drawn(self, hide: Image.Image) -> Image.Image:
         """All of it, on nothing: the hide shows only where it was rubbed clean."""
         size = hide.size
         out = Image.new("RGBA", size, (0, 0, 0, 0))
+        if self.laid:
+            out.alpha_composite(self.laid)
         if self.rubbed:
-            clean = hide.convert("RGB").convert("RGBA")
+            clean = (self.on or hide).convert("RGB").convert("RGBA")
             clean.putalpha(kit.resize(self.rubbed.filter(ImageFilter.GaussianBlur(5 * OVER)), size, Image.Resampling.BOX))
             out.alpha_composite(clean)
         for colour, light in self.glows:
             out.alpha_composite(_tinted(colour, kit.resize(light, size, Image.Resampling.BOX)))
         for colour, ink in self.inks.items():
             smudge = kit.point(ink.filter(ImageFilter.GaussianBlur(3.5 * OVER)), lambda v: v * 30 // 100)
-            bite = ImageChops.subtract(ink.filter(ImageFilter.GaussianBlur(.55 * OVER)), kit.point(self.grain, lambda v: v * 72 // 100))
+            bare = 26 if colour == INK else 72   # of 100: how much of the tooth it leaves
+            bite = ImageChops.subtract(ink.filter(ImageFilter.GaussianBlur(.55 * OVER)), _less(self.grain, bare))
             took = ImageChops.lighter(kit.point(bite, lambda v: min(232, v * 24 // 10)), smudge)
             out.alpha_composite(_tinted(colour, kit.resize(took, size, Image.Resampling.BOX)))
+        if self.trimmed:
+            out.putalpha(ImageChops.multiply(out.getchannel("A"), hide.getchannel("A")))
         return out
+
+
+def _less(grey: Image.Image, share: int) -> Image.Image:
+    return kit.point(grey, lambda v: v * share // 100)
 
 
 def _tinted(colour: Colour, alpha: Image.Image) -> Image.Image:
