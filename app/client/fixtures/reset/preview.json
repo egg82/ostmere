@@ -1,6 +1,7 @@
 {
  "kind": "preview",
  "until_at": 18489600,
+ "whole": true,
  "stores_after": [
   {
    "store": "s00",

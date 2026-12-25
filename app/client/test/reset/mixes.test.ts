@@ -54,10 +54,19 @@ const set = (p: Page, selector: string, to: string, ...events: string[]): void =
   for (const e of events) one(p, selector).dispatchEvent(new FakeEvent(e));
 };
 const refused = (p: Page): FakeEl => one(p, ".mt-under > .refused");
+/** The server's preview of the mix as saved lands the goal when `mixes/small` does, so that an edit's preview moves it. */
+const asSaved: Parameters<typeof page>[1] = (server) => {
+  const preview = server.preview.bind(server);
+  const { landings } = payload<Wire["Shown"]>("mixes/small").view;
+  server.preview = async (request) => {
+    const got = await preview(request) as Wire["Preview"];
+    return request.as_saved ? { ...got, landings } : got;
+  };
+};
 
 // a tap is five in a hundred, out of idle time while there is any and then from the largest; then by number
 const SMALL = ["mixes/small", "mixes/small_after"];
-let p = await opened(SMALL);
+let p = await opened(SMALL, asSaved);
 nudge(p, 0, "more");
 nudge(p, 1, "less");
 type(p, 0, "47");
@@ -103,7 +112,7 @@ assert.deepEqual([shares(p)[0], hidden(p)], ["45%", true]);
 press(all(p, ".twice-one")[0]!);
 assert.deepEqual([shares(p)[0], one(p, ".mix-twice").hidden], ["40%", true]);
 
-// late answers: an earlier question answered last is never shown. The mix isn't on, so what it was is asked too, and is answered
+// late answers: an earlier question answered last is never shown. The mix isn't on, so what it was is asked as saved, and is answered
 const after = payload<Wire["Preview"]>("preview");
 const landing = (days: number): Wire["Preview"] => ({ ...after, landings: [{ ...after.landings[0]!, lands_at: 17_280_000 + days * 86_400 }] });
 const answers: ((got: Wire["Preview"]) => void)[] = [];
@@ -114,10 +123,10 @@ nudge(p, 0, "less");
 await wait(170);
 nudge(p, 0, "less");
 await wait(170);
-assert.equal(answers.length, 3, "one on arrival and one for each edit");
-answers[2]!(landing(9));
+assert.equal(answers.length, 2, "one for each edit");
+answers[1]!(landing(9));
 await wait();
-answers[1]!(landing(5));
+answers[0]!(landing(5));
 await wait();
 assert.ok(one(p, ".mt-goal").textContent.includes("9 days") && !one(p, ".mt-goal").textContent.includes("5 days"));
 
@@ -145,7 +154,7 @@ const holding = rope.view.stores.find((s) => s.store === made)!;
 const moves = { ...after, landings: [{ ...after.landings[0]!, card: rope.view.landings[0]!.card, lands_at: rope.view.at + 9 * 86_400, short_of: { id: made, name: holding.name } }] };
 p = await theirs(["largest_mix"], (server) => {
   server.open = () => Promise.resolve(rope);
-  server.preview = (request) => Promise.resolve(request.trying.some((a) => a.kind === "save_mix") ? moves : landing(2));
+  server.preview = (request) => Promise.resolve(request.as_saved ? { ...moves, landings: [{ ...moves.landings[0]!, lands_at: rope.view.at + 2 * 86_400 }] } : moves);
 });
 nudge(p, 0, "less");
 await wait(200);
@@ -288,7 +297,7 @@ assert.ok(one(p, ".mix-page"));
 const unsure = structuredClone(payload<Wire["Shown"]>("mixes/small"));
 const limit = unsure.view.landings[0]!.short_of!;
 unsure.view.stores.find((s) => s.store === limit.id)!.now = null;
-p = await opened(SMALL, (server) => { server.open = () => Promise.resolve(unsure); });
+p = await opened(SMALL, (server) => { asSaved(server); server.open = () => Promise.resolve(unsure); });
 nudge(p, 0, "less");
 await wait(200);
 assert.ok([...rowTexts(p), ...all(p, ".mt.plain").map((r) => r.textContent)].some((t) => t.includes(`${limit.name}, Not counted yet`)));

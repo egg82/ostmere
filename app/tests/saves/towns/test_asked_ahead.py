@@ -77,3 +77,51 @@ def test_an_action_ends_a_preview_that_is_under_way(town: Town):
     town.serve(stop=meanwhile)
     assert town.post("/preview", {"after": 1, **TRY}).json()["until_at"] < whole
     assert pressed[1]["kind"] == "view"
+
+
+def test_the_mix_as_saved_and_the_mix_as_edited_look_all_the_way_beside_each_other(town: Town):
+    ready(town)
+    for first in (True, False):
+        asked = list[bool]()
+
+        def meanwhile() -> bool:
+            """The other of the pair is asked while this one is under way."""
+            if not asked:
+                asked.append(True)
+                assert town.post("/preview", {"after": 1, "as_saved": not first, **TRY}).json()["whole"]
+            return False
+
+        town.serve(stop=meanwhile)
+        assert town.post("/preview", {"after": 1, "as_saved": first, **TRY}).json()["whole"]
+        assert asked
+
+
+def test_a_newer_preview_of_the_same_side_an_act_and_an_open_cut_a_preview_short(town: Town):
+    ready(town)
+    def newer(side: bool) -> Any:
+        return town.post("/preview", {"after": town.save().actions, "as_saved": side, **TRY})
+
+    def acts(_: bool) -> Any:
+        return town.act({"kind": "set_rules", "owner": "player", "rules": []}, town.save().actions)
+
+    def opens(_: bool) -> Any:
+        return town.open(False)
+
+    for side, what in ((side, what) for side in (False, True) for what in (newer, opens, acts)):
+        done = list[bool]()
+
+        def meanwhile() -> bool:
+            if not done:
+                done.append(True)
+                what(side)
+            return False
+
+        town.serve(stop=meanwhile)
+        got = town.post("/preview", {"after": town.save().actions, "as_saved": side, **TRY}).json()
+        assert done and got["whole"] is False, (side, what.__name__, got)
+
+
+def test_the_mix_as_it_is_on_is_asked_with_nothing_to_try(town: Town):
+    ready(town)
+    got = town.post("/preview", {"after": 1, "as_saved": True, "trying": []}).json()
+    assert got["kind"] == "preview" and got["whole"], got

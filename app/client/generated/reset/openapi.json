@@ -4501,6 +4501,11 @@
             "$ref": "#/components/schemas/At",
             "description": "How far ahead it looked."
           },
+          "whole": {
+            "description": "It looked as far as it ever does, so what isn't in it never comes. False: it was cut short.",
+            "title": "Whole",
+            "type": "boolean"
+          },
           "stores_after": {
             "items": {
               "$ref": "#/components/schemas/StoreAfter"
@@ -4546,6 +4551,7 @@
         "required": [
           "kind",
           "until_at",
+          "whole",
           "stores_after",
           "landings",
           "bar",
@@ -4590,9 +4596,14 @@
               "$ref": "#/components/schemas/Action"
             },
             "maxItems": 20,
-            "minItems": 1,
             "title": "Trying",
             "type": "array"
+          },
+          "as_saved": {
+            "default": false,
+            "description": "The mix editor's look at the mix as saved. It and the look at the mix as edited don't cut each other short.",
+            "title": "As Saved",
+            "type": "boolean"
           }
         },
         "required": [

@@ -1576,6 +1576,11 @@ export interface components {
             kind: "preview";
             /** @description How far ahead it looked. */
             until_at: components["schemas"]["At"];
+            /**
+             * Whole
+             * @description It looked as far as it ever does, so what isn't in it never comes. False: it was cut short.
+             */
+            whole: boolean;
             /** Stores After */
             stores_after: components["schemas"]["StoreAfter"][];
             /** Landings */
@@ -1607,6 +1612,12 @@ export interface components {
             after: number;
             /** Trying */
             trying: components["schemas"]["Action"][];
+            /**
+             * As Saved
+             * @description The mix editor's look at the mix as saved. It and the look at the mix as edited don't cut each other short.
+             * @default false
+             */
+            as_saved: boolean;
         };
         /**
          * Price

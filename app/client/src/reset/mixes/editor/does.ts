@@ -13,7 +13,8 @@ type Store = View["stores"][number];
 /** How things stood before the edit: today's view, what the server foretold of the mix as saved, or nothing for a mix not saved yet. */
 export type Was = Preview | "view" | null;
 export interface Sides { view: View; owner: string; was: Was; after: Preview | null }
-export interface Line { left: (Node | string)[]; right: (Node | string)[] }
+/** `under`: what `left` says after the store's name. */
+export interface Line { left: (Node | string)[]; right: (Node | string)[]; name?: string; under?: (Node | string)[] }
 
 const HOUR = 3600;
 type Word = Parameters<ScreenContext["word"]>[0];
@@ -86,9 +87,12 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
   const full = now.until.word === "full";
   const said = full ? [fullMark(ctx)] : untilNodes(ctx, was?.until ?? null, now.until);
   const hourly = rateWriter(store, now.rate);
+  // "steady" is the whole of it where nothing moved and nothing moves
+  const still = now.until.word === "steady" && now.rate === 0 && (was === null || was.rate === 0);
   return {
     left: [said.length > 0 && !full ? `${store.name}, ` : `${store.name} `, ...said],
-    right: short && full ? [] : [change(ctx, was && hourly(was.rate), hourly(now.rate)), ` ${ctx.word("heading/an_hour")}`],
+    right: still || short && full ? [] : [change(ctx, was && hourly(was.rate), hourly(now.rate)), ` ${ctx.word("heading/an_hour")}`],
+    name: store.name, under: said,
   };
 }
 
