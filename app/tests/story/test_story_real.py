@@ -93,4 +93,6 @@ def test_a_raid_that_took_a_pelt_is_spoken_of_once(made: Catalogue) -> None:
     assert robbed.raids.untold == ()
     first = visit(replace(save, story=story, economy=economy), made, save.calendar.last_seen + 7200, Asks.OPENS, Seam())
     second = visit(first.save, made, first.save.calendar.last_seen + 7200, Asks.OPENS, Seam())
-    assert second.began and [line in {x.line for x in got.lines} for got in (first, second)] == [True, False]
+    third = visit(second.save, made, second.save.calendar.last_seen + 7200, Asks.OPENS, Seam())
+    assert first.scenes and not second.scenes
+    assert third.began and [line in {x.line for x in got.lines} for got in (first, second, third)] == [False, True, False]

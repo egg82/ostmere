@@ -85,7 +85,7 @@ assert.ok(row);
 
 // words that have moved are asked for again
 const moved = structuredClone(p.held.latest!) as Wire["Shown"];
-moved.view.book = { revision: "other", new_page_ids: [] };
+moved.view.book = { revision: "other", new_page_ids: [], person_ids: [] };
 p.held.take(moved);
 await wait(5);
 assert.equal(p.server.books.length, 2);

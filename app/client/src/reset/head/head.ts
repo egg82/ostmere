@@ -144,7 +144,7 @@ export class Head {
   /** The amounts move with the clock. Once a store has filled or run out, what the game says of it now is asked for. */
   private readonly tick = (): void => {
     window.setTimeout(this.tick, TICK_MS);
-    if (!this.goal.node.isConnected || !this.shown?.whole) return;
+    if (document.visibilityState === "hidden" || !this.goal.node.isConnected || !this.shown?.whole) return;   // an open is a visit (SC79), and keep.ts asks once the page is back in sight
     const { view } = this.shown;
     if (this.asked !== view && turned(view, this.ctx.now())) { this.asked = view; void this.ctx.actions.open(); }
     else { this.camp.draw(view, true, this.ctx.now()); this.low.draw(view, phone()); this.drawCards(view); }

@@ -132,7 +132,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 ## Lines
 
 - `in` is where a line plays: a beat (`K1`), a value of a state some beat `says`, a card's stage (`clay_hearth@2`), an answer (`o_bank=hers`), a changed answer
-  (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), or a slot below.
+  (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), what is known of a person on their page of the Book (`person:<id>`, by `telling`, one `seq` for each thing known), or a slot below.
 - All of a scene's versions are picked before its first line plays, so what a line `sets` is read from the next scene on.
 - Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has
   `when: always`, or `"silent": true` where nothing need be said. `silent` only means that no version has to hold: a line marked with it
@@ -155,10 +155,11 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 | Slot | Speaks |
 |---|---|
 | `goal` | the goal line; always one |
-| `chatter` | at most two a visit, the latest stretch's first, each once in a game |
+| `chatter` | at most two a visit, always with one that is ready left for the next, but a visit that plays no scene says one even if it's the last, the latest stretch's first, each once in a game |
 | `nag` | one a visit, each once, when a step has waited a week (GA3); its `when` says so with `visited:` |
 | `journal` | each once, when it becomes true |
 | `screen` | each once, as a note on screen |
+| `person:<person>` | what the player knows of them, on their page in the Book, a `seq` for each thing known, the first at the top; it stands while a version holds. It was told or shown by a scene, stays true whatever comes later, and is always `telling` |
 | `raid` | one a raid on the road, and one for all the raids on the closed gate since the player last looked in, when somebody next looks in, from the latest stretch with one that holds. Of several that hold there, it is the one said least often, the first in order. Only the real game has raids, so `play` never speaks these |
 | `return` | the coming-home scene: an opener, what was finished while the player was away (`built:<card>`; nothing if nothing was), then what is waiting |
 
@@ -482,7 +483,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
 - A `screen` record with neither `lines` nor `sound` has its words in `ui-words.jsonl`, in the row of the kind `screen` with the same `id`. With `beside` they are a note, shown once as any other. Without it they aren't: they stand at the row's `where` for as long as the record's `when` holds.
-- `beside` on a `screen` record that has words is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them) or `coming` (the line that says when something new comes). Without it, the note is about nothing on a page.
+- `beside` on a `screen` record that has words is what the note is about, exactly one of `{"card"}`, `{"store"}`, `{"skill"}` and `{"part"}`. A part is `mix` (the button that makes or edits one), `rules` (the button that opens them), `coming` (the line that says when something new comes) or `settings` (the button that opens them). Without it, the note is about nothing on a page.
 - `caption` on a sound says what is heard, for the few that tell the player something no line or picture says at the time. It shows once, as the sound starts, whether or not anything can be heard. It gives no more than the ear would, and never what it means.
   Of the `once` sounds that came to hold while the page was shut and still hold, only the last in the list is played. The others show their captions one after another, if they have one.
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.

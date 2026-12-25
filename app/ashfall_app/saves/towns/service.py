@@ -13,6 +13,7 @@ from sqlalchemy import Engine
 from ... import logs
 from ...accounts import limits
 from ...clock import Clock
+from ...db import reminders as reminder_rows
 from ...db import towns as rows
 from ...db import unit
 from ...design.catalogue import Catalogue
@@ -113,7 +114,7 @@ class PgTowns:
                 after, said = api.recorded(api.look(read.save, self._catalogue, read.now, look, seen.dismissed, seen.shown), self._catalogue)
             return Worked(None, None if after == read.save else after, said=said)
 
-        self._landed(account_id, "look", work)
+        self._landed(account_id, "look", work, visited=False)
 
     def read(self, account_id: int, after: int) -> Now | Behind | Refused:
         return self._moved(account_id, after, self._stop_for())
@@ -149,13 +150,14 @@ class PgTowns:
             return Behind(read.save, came.save.economy.time, read.now)
         return Refused(Refusal(Why.STALE), came.save) if came.save.actions != after else Now(came.save)
 
-    def _landed[T](self, account_id: int, asked: str, work: Callable[[Read], Worked[T]]) -> T:
-        """`work` on the row as it is, and its save stored over that very row."""
+    def _landed[T](self, account_id: int, asked: str, work: Callable[[Read], Worked[T]], visited: bool = True) -> T:
+        """`work` on the row as it is, and its save stored over that very row. `visited`: the player is here, stamped for reminders by
+        the statement that stores it."""
         for tried in range(1, TRIES + 1):
             row, read = self._read(account_id)
             unit.release()
             done = work(read)
-            if done.save is None or self._stored(account_id, row.rev, done.save, done.acted, done.said):
+            if done.save is None or self._stored(account_id, row.rev, done, done.save, visited):
                 return done.answer
             logs.info(log, "town.retry", account=who(account_id), asked=asked, tried=tried, most=TRIES)
         raise TownUnavailable(f"other requests landed first {TRIES} times")
@@ -180,15 +182,15 @@ class PgTowns:
             told["lines"] = len(found)
         return tuple(record.read(line) for line in found)
 
-    def _stored(self, account_id: int, rev: int, save: Save, acted: bool, said: tuple[Kept, ...]) -> bool:
-        with phase("save", account_id, rev=rev, actions=save.actions, said=len(said)) as told:
+    def _stored[T](self, account_id: int, rev: int, done: Worked[T], save: Save, visited: bool) -> bool:
+        with phase("save", account_id, rev=rev, actions=save.actions, said=len(done.said)) as told:
             new, now = _written(save), self._clock()
             told["chars"] = len(new.state)
             with unit.begin(self._engine) as conn:
-                stored = told["stored"] = rows.replace(conn, account_id, rev, new, now)
-                if stored and said:
-                    rows.keep(conn, account_id, [(x.day, record.write(x.line)) for x in said])
-                if stored and acted and (limited := limits.decided_in(conn, f"town:{account_id}", now)) is not None:
+                stored = told["stored"] = rows.replace(conn, account_id, rev, new, now, reminder_rows.visit(account_id, now) if visited else None)
+                if stored and done.said:
+                    rows.keep(conn, account_id, [(x.day, record.write(x.line)) for x in done.said])
+                if stored and done.acted and (limited := limits.decided_in(conn, f"town:{account_id}", now)) is not None:
                     raise ActionsLimited(limited.retry_after_s)
         return stored
 

@@ -222,3 +222,15 @@ await pressed();
 await pressed();
 assert.equal(upNote(), "a");
 assert.deepEqual([noteBox().style["top"], noteBox().style["height"]], ["0px", "80px"], "it stands away from its thing");
+
+// what has scrolled under the pinned strip can't be tapped, and doesn't keep the box off it; what lies over the strip does
+for (const onTop of [false, true]) {
+  p = await full(undefined, true);
+  set(p, '.tab[data-tab="town"]', 0, 40, 360, 80);
+  set(p, CARD, 0, 120, 360, 620);
+  fakeDocument.under = onTop ? one(p, '.tab[data-tab="town"]') : strip();
+  await pressed();
+  await pressed();
+  assert.equal(upNote(), onTop ? null : "a", onTop ? "the box covers what can be tapped" : "what is under the strip kept the box off it");
+  fakeDocument.under = null;
+}

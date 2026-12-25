@@ -1,4 +1,5 @@
 """A rule or the head of the queue that taps a card, in the opening alone (rulings 462 and 463)."""
+from collections.abc import Iterable
 from dataclasses import replace
 from functools import partial
 
@@ -6,7 +7,7 @@ from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cards import Wait, started, state_of, waits
-from ..limits.rule_lines import moving_turns as moving_turns, turns
+from ..limits import rule_lines
 from ..shares import Table
 from ..stages import finished, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -17,7 +18,7 @@ from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as cou
                         running, tapped, untapped)
 from .mixes import Runs, queued_mix, retired, retired_in, rule_holds, runs, shares_of
 from .tap_pace import paced
-from .until import done_turns, is_there
+from .until import done_turns, is_there, queued_share
 
 
 def begins(town: Town, table: Table) -> Economy:
@@ -109,9 +110,13 @@ def _next(town: Town, table: Table) -> Economy:
     return _tapped(town, card.id) if _tappable(town, card) else town.economy
 
 
+def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
+    return rule_lines.moving_turns(town, table, queued_share(town))
+
+
 def marks(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
-    return [*turns(town), *done_turns(town), *begin_turns(town)]
+    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town)]
 
 
 def called(town: Town) -> Economy:

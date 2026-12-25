@@ -1,5 +1,5 @@
 // The chronicle (SC52): one running page with a heading for each day, each line said that day and what brought it. It opens at
-// its end; the days before come as the reader nears its top, and what is on screen stays where it is.
+// its end, or at a day that a link led to; the days before and after come as the reader nears them, and what is on screen stays where it is.
 import { el, setText } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
@@ -75,8 +75,8 @@ export class Chronicle {
   }
 
   private shown(): BookPage[] {
-    const pages = this.pages(), from = pages.findIndex((p) => p.page === this.kept.from);
-    return from < 0 ? pages.slice(-1) : pages.slice(from);
+    const pages = this.pages(), from = pages.findIndex((p) => p.page === this.kept.from), to = pages.findIndex((p) => p.page === this.kept.to);
+    return from < 0 ? pages.slice(-1) : pages.slice(from, to < 0 ? undefined : to + 1);
   }
 
   private ask(page: string): void {
@@ -96,10 +96,12 @@ export class Chronicle {
     list.hidden = pages.length === 0;
     box.setAttribute("aria-label", kept.book?.chapters.find((c) => c.part === "happened")?.title ?? "");
     box.setAttribute("aria-busy", String(pages.some((p) => !kept.days.has(p.page) && !kept.daysLost.has(p.page))));
+    const there = new Set(pages.map((p) => p.page));
+    for (const [id, day] of this.days) if (!there.has(id)) day.node.remove();
     pages.forEach((page, at) => {
       let day = this.days.get(page.page);
       if (!day) this.days.set(page.page, (day = new Day(this.ctx, page)));
-      day.draw(view, kept.days.get(page.page) ?? [], at === pages.length - 1);
+      day.draw(view, kept.days.get(page.page) ?? [], page.page === kept.today());
       if (list.children[at] !== day.node) list.insertBefore(day.node, list.children[at] ?? null);
     });
     this.place();
@@ -114,14 +116,17 @@ export class Chronicle {
   private scrolled(): void {
     const { box, kept } = this;
     if (box.clientHeight === 0) return;   // put away, not scrolled
-    kept.at = box.scrollHeight - box.clientHeight - box.scrollTop < 4 ? null : box.scrollTop;
+    kept.at = kept.to === null && box.scrollHeight - box.clientHeight - box.scrollTop < 4 ? null : box.scrollTop;
     this.fill();
   }
 
-  /** The day before the oldest, once less than a screen is left above. The newest comes first. */
+  /** The day after the newest on the page and the day before the oldest, once less than a screen is left below or above. What is on the
+   * page comes first, then what is below. */
   private fill(): void {
-    const { box, kept } = this, today = kept.today();
-    if (this.asking || today === null || !kept.days.has(today) || box.clientHeight === 0 || box.scrollTop >= box.clientHeight) return;
+    const { box, kept } = this, newest = this.shown().at(-1)?.page;
+    if (this.asking || newest === undefined || !kept.days.has(newest) || box.clientHeight === 0) return;
+    if (kept.to !== null && box.scrollHeight - box.clientHeight - box.scrollTop < box.clientHeight) { this.onward(); return; }
+    if (box.scrollTop >= box.clientHeight) return;
     const pages = this.pages(), older = pages[pages.findIndex((p) => p.page === kept.from) - 1]?.page;
     if (older === undefined || kept.daysLost.has(older)) return;
     this.asking = true;
@@ -129,6 +134,22 @@ export class Chronicle {
       this.asking = false;
       if (!this.node.isConnected) return;
       if (kept.days.has(older)) this.grow(older);
+      this.moved();
+    });
+  }
+
+  /** A day more at the foot, which moves nothing above it. */
+  private onward(): void {
+    const { kept } = this, pages = this.pages(), next = pages[pages.findIndex((p) => p.page === kept.to) + 1]?.page;
+    if (next === undefined || kept.daysLost.has(next)) return;
+    this.asking = true;
+    void kept.fetchDay(next).then(() => {
+      this.asking = false;
+      if (!this.node.isConnected) return;
+      if (kept.days.has(next) && kept.to !== null) {
+        kept.to = next === kept.today() ? null : next;
+        this.show();
+      }
       this.moved();
     });
   }

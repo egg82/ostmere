@@ -24,19 +24,6 @@ def unreleased(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(job, "RELEASED", False)
 
 
-@pytest.mark.parametrize("released", [False, True])
-def test_once_the_new_game_is_released_a_run_does_nothing_but_say_so(
-        released: bool, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
-    """Keys and no database is a usage error while the old game is played: after the release nothing is even looked for."""
-    monkeypatch.setattr(job, "RELEASED", released)
-    cfg = vapid_config()
-    env = {"VAPID_PUBLIC_KEY": cfg.public_key, "VAPID_PRIVATE_KEY": cfg.private_key, "VAPID_SUBJECT": cfg.subject}
-    logs.setup()
-    assert job.main(env) == (0 if released else 2)
-    out = capsys.readouterr().out
-    assert ("event=reminders.skip why=new_game_released" in out) is released
-
-
 def test_with_no_vapid_config_the_job_logs_a_skip_and_exits_zero(capsys: pytest.CaptureFixture[str]):
     logs.setup()
     assert job.main({}) == 0
@@ -57,7 +44,9 @@ def test_keys_without_a_subject_are_no_config(capsys: pytest.CaptureFixture[str]
     assert "event=reminders.skip" in capsys.readouterr().out
 
 
-def test_keys_but_no_database_is_a_usage_error():
+@pytest.mark.parametrize("released", [False, True])
+def test_keys_but_no_database_is_a_usage_error(released: bool, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(job, "RELEASED", released)
     cfg = vapid_config()
     env = {"VAPID_PUBLIC_KEY": cfg.public_key, "VAPID_PRIVATE_KEY": cfg.private_key, "VAPID_SUBJECT": cfg.subject}
     assert job.main(env) == 2

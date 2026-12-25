@@ -3,7 +3,7 @@
 // `then`. `drop=1` leaves the first thing asked for unanswered. `part=changeable` stands in for a place's page, with the answers on it that can still be changed.
 import { start } from "../src/reset/index";
 import type { Wire } from "../src/api/reset";
-import { changeableCard } from "../src/reset/questions/changeable";
+import { decidedRow } from "../src/reset/questions/changeable";
 import type { ScreenRow } from "../src/reset/shell/screen";
 import { fixtureAccount } from "./reset-account";
 import { fixtureArt } from "./reset-art";
@@ -36,7 +36,7 @@ if (!root) throw new Error("reset.html has no #page");
 const part: ScreenRow = {
   id: "part", when: () => true, make: (ctx) => {
     const node = document.createElement("main");
-    return { node, draw: (view) => node.replaceChildren(...view.changeable.map((c) => changeableCard(ctx, c))) };
+    return { node, draw: (view) => node.replaceChildren(...view.changeable.map((c) => decidedRow(ctx, c))) };
   },
 };
 await start(root, server, fixtureArt, hash.get("part") === "changeable" ? [part] : [], fixtureAccount());

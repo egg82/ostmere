@@ -12,6 +12,9 @@ const KEY = "ostmere.reset.pins";
 
 interface Group { readonly key: string; readonly name: string | null; readonly people: Person[] }
 
+/** The days of others that the player sets: each is that person's or crew's page. */
+const daysToSet = (view: View): Day[] => (partOpen(view, "mix") ? view.days.slice(1) : []);
+
 class Crew {
   readonly node = el("section", "crew");
   private readonly head = el("h3", "crew-name");
@@ -64,7 +67,7 @@ export class Townsfolk {
 
   /** The days the player sets here, by whose they are. */
   private days(view: View): Map<string, Day> {
-    return new Map((this.toDay && partOpen(view, "mix") ? view.days.slice(1) : []).map((d) => [d.owner, d]));
+    return new Map((this.toDay ? daysToSet(view) : []).map((d) => [d.owner, d]));
   }
 
   private say(): void {

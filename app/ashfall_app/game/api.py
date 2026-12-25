@@ -25,9 +25,10 @@ from .save import Save
 from .screen import View
 from .views.choices import Party
 from .show.ahead import ahead, runs_to, skills_beside, tried
-from .show.book import said_page
 from .show.happened import record
 from .show.party import party as party_shown
+from .show.people import said_page
+from .show.seen import people_read
 from .show.whole import shown
 from .town.met import remembered
 from .town.telling import timed
@@ -140,6 +141,7 @@ def look(save: Save, catalogue: Catalogue, now: int, look: Look, dismissed: froz
     """What the player has opened, read or dismissed, and the replies and coming home that have been on screen. It isn't an action: it carries no count and moves none. A question that is
     looked at can be left from the next day on (EN28). Talk that is now shown for the first time sets what it sets (ruling 577),
     after time has been brought up to `now`, as before an action. So are the raids that a raid line told (ruling 599.5)."""
+    look = replace(look, known=people_read(save, catalogue, look.read))
     owed = story.shown_sets(catalogue, [s.line for s in save.page.last.talk if s.line in shown & save.page.unseen])
     seen = cards_seen(save.story, look.questions, since(save.calendar))
     seen, raids = story.raid_heard(seen, shown)

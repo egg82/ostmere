@@ -17,7 +17,7 @@ import type { WordId } from "./words";
 export type View = Wire["View"];
 
 /** What a link on the page leads to. */
-export interface Where { readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules"; readonly id: string }
+export interface Where { readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book"; readonly id: string }
 
 export interface Screen {
   readonly node: HTMLElement;

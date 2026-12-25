@@ -2,7 +2,7 @@
 // answers that can still be changed there, who is there and its cards. One that is finished says what it became and keeps what happened (SC33).
 import { el, place as put, rekey, setText } from "../../ui/dom";
 import { StoreGroup } from "../head/stores";
-import { changeableCard, changeableOn } from "../questions/changeable";
+import { changeableOn, decidedRow } from "../questions/changeable";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { realStores } from "../shell/parts";
 import { CardRow } from "../work/card";
@@ -90,7 +90,7 @@ class PlacePage implements Screen {
     this.counts.hidden = this.counts.childElementCount === 0;
     this.drawCards(view);
     const open = changeableOn(view, { place: id });
-    this.decided.body.replaceChildren(...open.map((c) => changeableCard(ctx, c)));
+    this.decided.body.replaceChildren(...open.map((c) => decidedRow(ctx, c)));
     this.part(this.decided, open.length > 0);
     ctx.fresh.openAll([[id, at?.new ?? false], ...held.map((s) => [s.store, s.new] as const)]);
   }
