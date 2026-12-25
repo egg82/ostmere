@@ -82,7 +82,12 @@ class Board implements Part {
     if (last) this.doing.retell((person) => hurtOf(ctx, last, person));
     setText(this.title, ctx.word("heading/who_can_go"));
     setText(this.size, ctx.word("least_most", { n: String(card.least), m: String(card.most) }));
-    setText(this.empty, card.unfilled ? ctx.word(card.unfilled) : card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) }) : ctx.word("waits_sent"));
+    const rules = this.view!.party_order;
+    const rule = rules.find((r) => r.only_card?.id === card.card) ?? (card.every_job ? rules.find((r) => r.only_card === null) : undefined);
+    const empty = card.unfilled ? ctx.word(card.unfilled) : card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) })
+      : rule && rule.who !== "hand" ? "" : ctx.word("waits_sent");   // a rule that picks sends without being asked
+    this.empty.hidden = empty === "";
+    setText(this.empty, empty);
     for (const t of this.people) this.row(t, card);
     this.foot.draw(card, pick, pick.ids.map((id) => this.people.find((t) => t.id === id)?.name ?? null));
   }

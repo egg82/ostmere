@@ -7,7 +7,7 @@ from itertools import islice
 
 from ..design.cards import Sets
 from ..design.catalogue import Catalogue
-from ..design.conditions import Condition
+from ..design.conditions import Atom, Condition, Fact, Not, Op
 from ..design.evaluate import holds
 from ..design.ids import PlaceId, StretchId
 from ..design.records import Line, Slot
@@ -21,6 +21,9 @@ CHATTER, NAGS = 2, 1
 """The most of each in one visit (EN72)."""
 ONCE_SHOWN = (Slot.CHATTER, Slot.NAG)
 """Daily talk. A line of it with words is said, and sets what it sets, once it has been on screen (rulings 572a, 577)."""
+
+NO_CART = ("larder", "town")
+"""Values of `raid_took` that only a line which names them tells of. Every other line speaks of a cart (format.md, `raid`)."""
 
 type Raid = tuple[PlaceId, StoreId | None, int]
 
@@ -147,6 +150,14 @@ def _in_one_line(raids: Sequence[Raid]) -> int:
 def _raid_line(work: Working) -> list[Line]:
     """Of those that hold in the latest stretch that has one, the one said least often, the first in order (EN68, ruling 599.5).
     It plays again for another raid."""
-    held = [line for line in versions(work.catalogue, Slot.RAID, work.facts) if line.text]
+    took = work.facts.value((Fact.STATE, "raid_took"))
+    held = [line for line in versions(work.catalogue, Slot.RAID, work.facts, lambda line: took not in NO_CART or _names(line.when, took)) if line.text]
     latest = [line for line in held if line.stretch == held[0].stretch]
     return sorted(latest, key=lambda line: work.story.raid_turns.get(line.id, 0))[:1]
+
+
+def _names(when: Condition, took: object) -> bool:
+    """It asks for that value of `raid_took`."""
+    if isinstance(when, Atom):
+        return (when.name, when.op, when.against) == ("raid_took", Op.IS, took)
+    return not isinstance(when, Not) and any(_names(part, took) for part in when.parts)

@@ -34,9 +34,9 @@ def speaks(line: Line, facts: Holds) -> bool:
     return facts.holds(line.hush) and facts.holds(line.when)
 
 
-def versions(catalogue: Catalogue, where: Slot | str, facts: Facts) -> tuple[Line, ...]:
-    """For each `seq`, the first version that holds."""
-    by_seq = groupby(catalogue.lines.get(where, ()), key=lambda line: line.seq)
+def versions(catalogue: Catalogue, where: Slot | str, facts: Facts, fits: Callable[[Line], bool] = lambda _: True) -> tuple[Line, ...]:
+    """For each `seq`, the first version that holds, of those that `fits` lets in."""
+    by_seq = groupby(filter(fits, catalogue.lines.get(where, ())), key=lambda line: line.seq)
     held = (next((line for line in group if speaks(line, facts)), None) for _, group in by_seq)
     return tuple(line for line in held if line is not None)
 

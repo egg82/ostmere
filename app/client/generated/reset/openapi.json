@@ -1536,6 +1536,11 @@
             "title": "One Place",
             "type": "boolean"
           },
+          "every_job": {
+            "description": "The rule for every job with one place fills it as things stand. Not while it waits for the player to send somebody.",
+            "title": "Every Job",
+            "type": "boolean"
+          },
           "unfilled": {
             "anyOf": [
               {
@@ -1717,6 +1722,7 @@
           "links",
           "work",
           "one_place",
+          "every_job",
           "unfilled",
           "nobody_on",
           "no_room",

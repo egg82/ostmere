@@ -1,0 +1,78 @@
+"""The places on the road's list, and what a raid finds at each (EN140, EN141)."""
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+from ...design.effects import Effect, PlaceTarget, StoreTarget
+from ...design.ids import PlaceId, StateId
+from ...engine.core.ids import StoreId
+from ...engine.core.units import QUANTITY_SCALE
+from ..limits.raiders import LARDER, LINE, YARD, is_cart_room, is_cart_share, is_most, is_worn, is_worth
+from ..shares import NONE
+from ..state import GAP, Economy
+from ..stores import Town, acts
+from .raids import in_reach
+
+
+@dataclass(frozen=True)
+class Leg:
+    """Somewhere on the road's list that a raid can go. The larder is on it from the start."""
+
+    place: PlaceId
+    within: PlaceTarget
+    stores: tuple[StoreId, ...]
+    """What raiders take there, the first until it is out. The place's worth is told by the first."""
+    guard: StateId | None
+
+
+LEGS = (Leg(PlaceId("food"), LINE, (StoreId("meals"),), StateId("guard_food")), Leg(PlaceId("wood"), LINE, (StoreId("charwood"),), StateId("guard_wood")),
+        Leg(PlaceId("larder"), LARDER, (StoreId("meals"),), None), Leg(GAP, YARD, (StoreId("charcoal"), StoreId("charwood")), None))
+"""In the list's order. The names are those of RaidState.untold."""
+WORN = "worn:"
+"""A tally by rate: the turns of the season that found it acting."""
+
+
+def set_to(town: Town, of: Callable[[Effect], bool], leg: Leg | None) -> Fraction:
+    """The largest that a rate of the kind sets, for one place on the list or for the whole road."""
+    return max([r.amount for r in town.plan.raiding if of(r) and isinstance(r.amount, Fraction)
+                and (r.within == () if leg is None else r.within == (leg.within,) and (r.unit == "fraction" or StoreTarget(leg.stores[0]) in r.reaches))
+                and acts(town, r)], default=NONE)
+
+
+def worth(town: Town, leg: Leg) -> Fraction:
+    """To raiders: the place's own, times the loads of a full raid that are there (EN140). The seasons never bring it below nothing."""
+    by_season = sum((r.amount * town.economy.tallies.get(WORN + r.id, 0) for r in town.plan.raiding
+                     if is_worn(r) and isinstance(r.amount, Fraction) and r.within == (leg.within,) and acts(town, r)), NONE)
+    return max(NONE, set_to(town, is_worth, leg) + by_season) * sum(full(town, leg).values())
+
+
+def full(town: Town, leg: Leg) -> Mapping[StoreId, int]:
+    """The loads that one raid gets away with there if nothing stops it."""
+    left, out = int(set_to(town, is_most, None)), dict[StoreId, int]()
+    for store in leg.stores:
+        if n := min(left, _there(town, leg, store)):
+            out[store], left = n, left - n
+    return out
+
+
+def worn(town: Town) -> Economy:
+    """The season turns, for the worths that go by the seasons."""
+    tallies = dict(town.economy.tallies)
+    for rate in town.plan.raiding:
+        if is_worn(rate) and acts(town, rate):
+            tallies[WORN + rate.id] = tallies.get(WORN + rate.id, 0) + 1
+    return replace(town.economy, tallies=tallies)
+
+
+def _there(town: Town, leg: Leg, store: StoreId) -> int:
+    """The whole loads that raiders can reach there. A load of food is one meal (EN141). On the line that is a part of what is on the
+    cart they stop, and all of it until the sheets say which carts run."""
+    if leg.within == LINE:
+        return int(_on_a_cart(town, store) * (set_to(town, is_cart_share, None) or 1)) // QUANTITY_SCALE
+    return int(in_reach(town, store) * (set_to(town, is_most, leg) or 1)) // QUANTITY_SCALE
+
+
+def _on_a_cart(town: Town, store: StoreId) -> int:
+    """It leaves when it is full, or with all that its store had (EN160)."""
+    stock, holds = in_reach(town, store), set_to(town, is_cart_room, None)
+    return min(stock, int(holds * QUANTITY_SCALE)) if holds else stock
