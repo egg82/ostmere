@@ -7,7 +7,7 @@ from ...design.catalogue import Catalogue
 from ...design.ids import BeatId
 from ...design.records import OnStage
 from ...story.state import Result, Said, Scene
-from ..page import Ended, Page
+from ..page import Ended, Page, stands
 
 
 def when(page: Page, beat: BeatId) -> float:
@@ -61,7 +61,8 @@ def read(page: Page, scene: Scene, unread: tuple[Scene, ...]) -> Page:
         return kept
     ended = tuple(_since(e, scene.beat, at) if not waits(page, e, unread) else e for e in page.last.ended)
     later = any(not e.replaced and not waits(page, e, unread) and any(s.text for s in e.result.lines) for e in ended)
-    return replace(kept, last=replace(page.last, ended=ended), top_line=None if later else line)
+    said = stands(kept, (scene.lines,), {s.line for s in scene.lines})
+    return replace(said, last=replace(page.last, ended=ended), top_line=None if later else line)
 
 
 def _since(ended: Ended, scene: BeatId, at: float) -> Ended:

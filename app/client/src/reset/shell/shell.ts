@@ -32,8 +32,8 @@ import { column, screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
 
-type OnATab = "card" | "skill" | "rules" | "book" | "day";
-const onATab = (to: Where): to is Where & { readonly page: OnATab } => ["card", "skill", "rules", "book", "day"].includes(to.page);
+type OnATab = "card" | "skill" | "rules" | "book" | "day" | "store";
+const onATab = (to: Where): to is Where & { readonly page: OnATab } => ["card", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide());
 
 export class Shell {
   private readonly asking: Asking;
@@ -121,23 +121,24 @@ export class Shell {
     else this.cover.wait(() => this.show(this.held.view!), () => (this.up?.screen.holding?.() ? null : this.held.latest));
   }
 
-  /** Goes on to where the player asked to go, if no scene is in front of it. A card and a skill are on the home screen's tabs. */
+  /** Goes on to where the player asked to go, if no scene is in front of it. A card, a skill and a wide page's stores are on the home screen's tabs. */
   private arrive(): void {
     const { going, up } = this;
     if (!going || !up || up.row.goalOnly || (onATab(going) && !up.screen.goTo)) return;
     this.going = null;
-    if (going.page === "store") this.head.toStore(going.id);
+    if (going.page === "store" && !wide()) this.head.toStore(going.id);
     else if (going.page === "place" || going.page === "road" || going.page === "rim") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
   }
 
-  /** A card is on the work page, a skill on the town's and a person's page in the Book: whatever else is up is left, and Back comes to it again, as far down
+  /** A card is on the work page, a store on its own, a skill on the town's and a person's page in the Book: whatever else is up is left, and Back comes to it again, as far down
    * (SC2). A skill's row is further down its page, so Back is offered from that page too. */
   private leave(to: OnATab): void {
     const { up, asking, visits } = this;
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
-    if (!up || (to === "card" && tab === "work" && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
+    const own = to === "card" ? "work" : to === "store" ? "stores" : null;
+    if (!up || (own !== null && (tab ?? "work") === own && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
     const at = scrolled(), hand = keyboard(this.root), book = keptOf(this.ctx.actions).keep();
     // The home screen's own, under what is over it.
     const home = up.row.id !== "home" ? this.places.get("home") ?? 0 : this.mounted === up.screen ? at : this.scrolls.get(up.screen) ?? 0;

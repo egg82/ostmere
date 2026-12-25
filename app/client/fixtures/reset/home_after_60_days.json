@@ -252,6 +252,7 @@
    }
   ],
   "top_line": null,
+  "stood": [],
   "talk": [],
   "notes": [],
   "questions": [
@@ -1515,6 +1516,10 @@
    {
     "word": "tab_work",
     "text": "Tasks"
+   },
+   {
+    "word": "tab_stores",
+    "text": "Stores"
    },
    {
     "word": "tab_town",

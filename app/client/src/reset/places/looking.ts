@@ -110,6 +110,7 @@ export class Looking {
     const whole = wide() || isWhole(art);
     this.box.dataset["whole"] = String(whole);
     this.box.style.maxHeight = "";   // what the page gives it, before it is as low as its picture
+    this.box.style.height = wide() ? `${w * art[1] / art[0]}px` : "";   // the whole width's: the column takes off what it has no room for
     this.scale = wide() ? Math.min(w / art[0], this.box.clientHeight / art[1]) : scaleIn([w, this.box.clientHeight], art);
     this.box.style.maxHeight = `${picture.height * this.scale}px`;
     this.box.style.maxWidth = whole ? `${picture.width * this.scale}px` : "";   // no bars at the sides of a town that shows whole

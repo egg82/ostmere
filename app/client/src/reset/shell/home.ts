@@ -1,7 +1,8 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
-import { scrollPage } from "../frame/scroll";
+import { scrollPage, wide } from "../frame/scroll";
 import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
+import { freshStores, storesTab } from "../head/storespage";
 import { bookTab } from "../book/book";
 import { keptOf } from "../book/kept";
 import { browserStore, Drafts } from "../mixes/drafts";
@@ -12,8 +13,8 @@ import { placesTab } from "../places/list";
 import { placePage } from "../places/page";
 import { TOWN } from "../places/town";
 import { newCards, workPage } from "../work/work";
-import { partOpen, townOpen } from "./parts";
-import type { Screen, ScreenContext, View, Where } from "./screen";
+import { partOpen, storesShown, townOpen } from "./parts";
+import type { Screen, ScreenContext, TabId, View, Where } from "./screen";
 import type { Frame } from "../frame/frame";
 import { trailBar } from "./trail";
 import type { WordId } from "./words";
@@ -36,6 +37,8 @@ export interface Tab extends Screen {
   showCard?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
   showSkill?(skill: string): void;
+  /** Brings this store's row on screen, open. The tab is open. */
+  showStore?(id: string, at?: string): void;
   /** Turns to this person's day. The tab is open. */
   showDay?(owner: string): void;
   /** Opens this rule of the day that is up, or a new one that waits on the store. */
@@ -47,8 +50,9 @@ export interface Tab extends Screen {
 }
 
 interface TabRow {
-  /** Which of View.screens opens it. */
-  readonly id: View["screens"][number]["screen"];
+  /** One of View.screens, which opens it, unless it has a `there` of its own. */
+  readonly id: TabId;
+  there?(view: View): boolean;
   readonly word: WordId;
   /** How many new things are on it. */
   count(view: View, ctx: ScreenContext): number;
@@ -57,6 +61,7 @@ interface TabRow {
 
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, make: workPage },
+  { id: "stores", word: "tab_stores", there: (view) => wide() && storesShown(view).length > 0, count: freshStores, make: storesTab },
   { id: "town", word: "tab_town", count: () => 0, make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
   { id: "rules", word: "rules", count: () => 0, make: rulesTab },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
@@ -112,11 +117,12 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
   }
 
-  /** Only a card, a skill, a day's rules or a page of the Book: a place opens over the page, and a store above it. */
+  /** Only a card, a skill, a wide page's store, a day's rules or a page of the Book: a place opens over the page, and one column's stores above it. */
   function goTo(to: Where): void {
     day.close();
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
     if (to.page === "day") { toDay(to.id, to.mix, undefined, to.part); return; }
+    if (to.page === "store") { go("stores"); open()?.tab?.showStore?.(to.id, to.at); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
     go(to.page === "skill" ? "town" : "work");
@@ -140,9 +146,10 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   function draw(next: View): void {
     view = next;
+    tabCtx.drafts.fit(next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     town ||= townOpen(next);
-    const opened = tabs.filter((t) => next.screens.some((s) => s.screen === t.row.id) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town));
+    const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }

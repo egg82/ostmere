@@ -1,9 +1,9 @@
 // Each lesson's thing on the page (SC53): where each kind is, and whether there is one to stand beside at all.
 import type { Wire } from "../../api/reset";
-import { phone } from "../frame/scroll";
+import { phone, wide } from "../frame/scroll";
 import { rulesOpen } from "../mixes/rules/ruleset";
 import { partOpen } from "../shell/parts";
-import type { View } from "../shell/screen";
+import type { TabId, View } from "../shell/screen";
 import { type Beyond, beyond, inSight, rectOf, seenScreen } from "./room";
 
 type Note = Wire["Note"];
@@ -23,7 +23,8 @@ export const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => strin
 /** Where each kind of thing is in the page. */
 const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
   card: (id) => `[data-card="${id}"]`,
-  store: (id) => `.store-row[data-store="${id}"], .head-tiles`,   // the tiles stand for the stores while those are folded away
+  // where the page is one column the tiles stand for the stores while those are folded away
+  store: (id) => `.store-row[data-store="${id}"]${wide() ? "" : ", .head-tiles"}`,
   skill: (id) => `.skill-row[data-skill="${id}"]`,
   question: (id) => `[data-question="${id}"]`,
   part: (id) => ({ mix: ".th", rules: '.tab[data-tab="rules"]', coming: ".coming-line", rule_mark: ".rule-row.open .rule-two" })[id] ?? `[data-part="${id}"]`,
@@ -31,10 +32,10 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
 
 /** The tab each kind of thing is on, for a note to stand by its mark while another is open. A kind left out is on every tab, or inside
  *  something the player opens, and then its note waits. */
-const TAB: Readonly<Partial<Record<Beside, (id: string) => View["screens"][number]["screen"] | null>>> = {
+const TAB: Readonly<Partial<Record<Beside, (id: string) => TabId | null>>> = {
   card: () => "work",
   skill: () => "town",
-  store: () => (phone() ? "town" : null),
+  store: () => (wide() ? "stores" : phone() ? "town" : null),
   part: (id) => (id === "mix" ? "work" : null),
 };
 
