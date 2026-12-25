@@ -47,10 +47,10 @@ Serves: Issue UI ("Add screen changes to it (ids only)"). Carried by: `telemetry
 **SC5.** A short scene is said in the strip under the picture, as today's page says its lines: no screen of its own, no tap to go on. Short means one or two lines that fit in the strip together, none marked `tap`, told where the picture on screen already is. Any other scene plays in the picture's column, with its own picture above and who is speaking and the line under it, where the strip and the stores are. The rest of the page stays around it. On a phone it plays over the page, and is no taller than what it holds: there is never an empty half screen.
 Serves: the owner, who took one short line on a screen of its own for a fault; for long scenes `iii-9/beats.jsonl`, `wedding_eel`, `iv-3/lines-6.jsonl`, `B40.8`, since lines run to 490 characters and scenes to 45 lines. Carried by: `ui/story/story.ts`, `game/story/arrivals.ts`; the long form is new. Checked by: a one-line scene, a two-line one and `wedding_eel`, at 1280 by 800 and on the phone.
 
-**SC6.** The player moves a scene that has the picture's column (SC5) on by tapping anywhere in it, and a line never goes by itself. Lines already shown stay readable by scrolling up. "Show the rest" puts the whole scene on screen at once, stopping at the next thing to tap (SC8).
+**SC6.** The player moves a scene that has the picture's column (SC5) on by tapping anywhere in it, and a line never goes by itself. The scenes of one visit that play there are one run: after a scene's last line the next tap brings the next scene's first, with its own picture, at the top of the column. The button says Next at every step, and Close (`scene_close`) after the last line of the last scene. Only that button leaves; a tap anywhere else does nothing there. Lines already shown stay readable by scrolling up. "Show the rest" puts the whole of the scene that is on, and not of the run, on screen at once, stopping at the next thing to tap (SC8).
 Serves: the 45-line scene above, and issue 949's rule that every line reads in one pass. Carried by: `ui/feedback/reveal.ts`, reworked. Checked by: playing `wedding_eel` by single taps and by "Show the rest".
 
-**SC7.** A visit plays its scenes in the format's order, each with a clear end. Closing the page in the middle loses nothing: the scene starts again from its first line, in the same versions, and counts as seen only once its last line has shown. A short scene has shown once its lines have stood in the strip.
+**SC7.** A visit plays its scenes in the format's order. A new picture shows where one ends and the next begins, and there is no press between them (SC6). A short scene comes in the strip after the run. Closing the page in the middle loses nothing: the scene starts again from its first line, in the same versions, and counts as seen only once its last line has shown. A short scene has shown once its lines have stood in the strip.
 Serves: format.md, Beats and "All of a scene's versions are picked before its first line plays". Carried by: Story; the resume is new. Checked by: reloading halfway through a scene that sets something.
 
 **SC8.** A line marked `tap` waits for the thing it's about. That thing is marked in the picture by more than colour, and a button with its name does the same job.
@@ -71,7 +71,7 @@ Serves: format.md, Beats (`light`, `who`). Carried by: `scene/scene.ts`, `scene/
 **SC13.** A scene whose `where` is "nowhere" and which has no lines shows nothing and takes no tap.
 Serves: `after-the-ending/beats.jsonl`, `strain_pass_1`. Carried by: Story. Checked by: a count of scenes opened with no line, which must be none.
 
-**SC14.** What a scene puts in the stores or takes out is shown by name and amount when it ends.
+**SC14.** What a scene puts in the stores or takes out is shown by name and amount under its last line, in the same step, with no press of its own. What comes to nothing isn't shown.
 Serves: `i-2/beats.jsonl`, `B7`, `i-3/beats.jsonl`, `WA2`. Carried by: Stores, `ui/ledger/`. Checked by: the stores before and after `WA2` against what was shown.
 
 **SC15.** The close plays through as one sitting, one scene after another, and ends on its own screen with a button that goes on.
