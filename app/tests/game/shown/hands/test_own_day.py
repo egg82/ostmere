@@ -2,7 +2,6 @@
 from dataclasses import replace
 
 import pytest
-from pydantic import TypeAdapter
 
 from ashfall_app.api.game import requests as r
 from ashfall_app.api.game.asked import action
@@ -48,9 +47,10 @@ def test_past_the_beat_one_named_has_their_day_and_their_row(made: Catalogue, sa
 
 def test_their_day_is_edited_saved_run_and_ruled_through_the_wire(made: Catalogue):
     save = late(made, 2)
-    for sent in ({"kind": "save_mix", "mix": "hers", "parts": [{"kind": "card", "card": CUT, "share": 10_000}], "name": "hers"},
-                 {"kind": "run_mix", "owner": N1, "mix": "hers"}, {"kind": "set_rules", "owner": N1, "rules": []}):
-        save = done(save, made, action(TypeAdapter(r.Action).validate_python(sent), made))
+    for sent in (r.SaveMix.model_validate({"kind": "save_mix", "mix": "hers", "parts": [{"kind": "card", "card": CUT, "share": 10_000}], "name": "hers"}),
+                 r.RunMix.model_validate({"kind": "run_mix", "owner": N1, "mix": "hers"}),
+                 r.SetRules.model_validate({"kind": "set_rules", "owner": N1, "rules": []})):
+        save = done(save, made, action(sent, made))
     [day] = [d for d in view(save, made).days if d.who == N1]
     assert (day.person, day.active, day.running) == (sole(made), "hers", "hers")
 
