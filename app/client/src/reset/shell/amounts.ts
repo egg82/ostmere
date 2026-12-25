@@ -27,8 +27,17 @@ export const nameFor = (a: { name: string; one: string | null }, shown: string):
 /** A rule's level, as the player set it: it is typed and read back, parts and all. */
 export const itemsSet = (units: number): string => String(Math.ceil((units / UNITS_PER_ITEM) * 10) / 10);
 
-/** So many an hour, to one place: a rate is not a count of things. */
-export const itemsRate = (units: number): string => String(Math.round((units / UNITS_PER_ITEM) * 10) / 10);
+/** Moving, but by less than the two places a rate is written to. */
+export const underWritten = (units: number): boolean => units !== 0 && Math.abs(units) < UNITS_PER_ITEM / 100;
+
+/** So many an hour, without a sign: a rate is not a count of things. One place, two where one would read nought, and
+ * "<0.01" under that, since nothing that moves reads as nought. */
+export function itemsRate(units: number): string {
+  if (underWritten(units)) return "<0.01";
+  const n = Math.abs(units) / UNITS_PER_ITEM;
+  const at = Math.round(n * 10) > 0 ? 10 : 100;
+  return String(Math.round(n * at) / at);
+}
 
 const LIST = new Intl.ListFormat("en");
 /** Names joined with commas and an "and". */

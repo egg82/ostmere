@@ -181,6 +181,14 @@ class Party(Wire):
     """Those a hurt keeps from this card, in the party or not. These times say why better than `kept` and `because` do."""
 
 
+class Hour(Wire):
+    """What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
+    one who can work it where the player can't. For a card that works by itself, what it does in an hour."""
+
+    takes: list[Price]
+    makes: list[Amount]
+
+
 class Card(Wire):
     card: Id
     name: Words
@@ -264,3 +272,6 @@ class Card(Wire):
     makes: list[Amount]
     """What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
     that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure."""
+    hour: Hour | None
+    """What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
+    are empty while the line is closed."""

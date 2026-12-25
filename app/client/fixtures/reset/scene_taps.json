@@ -331,7 +331,8 @@
     "gives": [
      "s00"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c01",
@@ -406,7 +407,8 @@
     "gives": [
      "s01"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c02",
@@ -481,7 +483,8 @@
     "gives": [
      "s02"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [

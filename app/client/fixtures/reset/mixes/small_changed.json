@@ -110,7 +110,8 @@
     "gives": [
      "s00"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c01",
@@ -185,7 +186,8 @@
     "gives": [
      "s01"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c02",
@@ -260,7 +262,8 @@
     "gives": [
      "s02"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c03",
@@ -335,7 +338,8 @@
     "gives": [
      "s03"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c04",
@@ -410,7 +414,8 @@
     "gives": [
      "s04"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    },
    {
     "card": "c05",
@@ -485,7 +490,8 @@
     "gives": [
      "s05"
     ],
-    "makes": []
+    "makes": [],
+    "hour": null
    }
   ],
   "stores": [
