@@ -170,6 +170,7 @@
 {"id": "devices_signs_out", "kind": "state", "text": "Signs it out", "where": "another device, a device once Remove is pressed", "serves": "SC79", "from": "new"}
 {"id": "devices_signs_out_this", "kind": "state", "text": "Only a code or recovery words get you back in", "where": "another device, this device once Remove is pressed", "serves": "SC79", "from": "new"}
 {"id": "goal_beyond", "kind": "state", "text": "over {d}", "where": "mix editor, a goal's time that lies past what the preview looked at; {d} is the time it reached", "serves": "SC39 SC40", "from": "new"}
+{"id": "goal_about", "kind": "state", "text": "about {d}", "where": "mix editor, a time past the day the preview looked at, worked out by that day's pace; {d} is that time in whole days", "serves": "SC39 SC40", "from": "new"}
 {"id": "map_ashwood_road", "kind": "heading", "text": "The Ashwood road", "where": "the map", "serves": "SC34", "from": "new"}
 {"id": "map_waystation", "kind": "heading", "text": "The waystation's map", "where": "the map", "serves": "SC34", "from": "new"}
 {"id": "map_hill_frog", "kind": "heading", "text": "The Frog", "where": "the map", "serves": "SC34", "from": "new"}
