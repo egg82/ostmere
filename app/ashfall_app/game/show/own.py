@@ -37,6 +37,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "go_on", "struck", "gained", 
              "devices_open", "heading/devices_heading", "code_lead", "code_note", "code_gone", "code_new", "make_limited", "heading/words_heading", "words_lead", "words_make", "words_remake", "words_replace_ask", "words_note",
              "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_lead", "devices_list_this", "devices_list_seen", "devices_list_remove", "devices_list_remove_ask", "devices_list_remove_yes", "devices_list_remove_no",
              "settings", "heading/reminders_heading", "reminders_lead", "reminders_away_kind", "reminders_away_kind_said", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_window_said", "reminders_any_time", "reminders_is_on", "reminders_is_off", "reminders_unavailable", "reminders_install", "reminders_denied", "reminders_none", "reminders_failed",
+             "more_tab", "turn_on", "turn_off", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "words_once", "ask_keep", "devices_signs_out", "devices_signs_out_this",
              )
 """A heading is `heading/<id>` and a wait's word `wait/<id>`, since other words share their ids, and the plural of an item is `many/<id>`."""
 

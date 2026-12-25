@@ -106,13 +106,14 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 /* the bar at the foot of a phone, as today's (css/phone-frame.css): five places that are each a tab's own, its sign (css/shared/tab-signs.css) over
    its name, and the mark at the sign's shoulder */
 @media (max-width: 47.99rem) {
-  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .tab { flex-flow: column nowrap; gap: .2rem; padding: 0; font-size: min(var(--t-meta), 5vw); }
   .tab::before { content: ""; width: 1.25rem; height: 1.25rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
   .tab[data-tab="town"] { grid-column: 2; }
   .tab[data-tab="rules"] { grid-column: 3; }
   .tab[data-tab="map"] { grid-column: 4; }
   .tab[data-tab="book"] { grid-column: 5; }
+  .tab.sm-more { grid-column: 6; }
   .tab > .tab-new { position: absolute; top: .3rem; left: calc(50% + .55rem); font-size: min(.75rem, 3.4vw); }
   .tab > .tab-new:not(:has(.heard-only)) { top: .5rem; width: .4rem; min-width: 0; height: .4rem; padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
 }

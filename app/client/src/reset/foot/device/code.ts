@@ -25,6 +25,7 @@ export function codePart(account: AccountServer, word: ScreenContext["word"]): {
     setText(code, "");
     tile.replaceChildren();
     tile.hidden = how.hidden = once.hidden = true;
+    node.classList.toggle("gone", why !== "");
     setText(note, why);
     again.hidden = false;
   };
@@ -37,6 +38,7 @@ export function codePart(account: AccountServer, word: ScreenContext["word"]): {
       else gone(word("code_gone"));
     };
     setText(code, made.transfer_code);
+    node.classList.remove("gone");
     tile.replaceChildren(qrSvg(made.qr, made.transfer_code));
     tile.hidden = how.hidden = once.hidden = false;
     timer = window.setInterval(tick, 1000);

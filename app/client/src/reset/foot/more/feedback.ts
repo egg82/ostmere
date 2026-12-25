@@ -34,6 +34,7 @@ export class FeedbackPart {
     this.field.placeholder = this.word("feedback_prompt");
     this.field.setAttribute("aria-label", this.word("feedback_prompt"));
     setText(this.note, this.word(this.said ?? "feedback_note"));
+    this.note.classList.toggle("bad", this.said === "feedback_later");
     setText(this.send, this.word("feedback_send"));
     this.send.disabled = this.sending || !this.draft;
   }

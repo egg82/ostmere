@@ -12,7 +12,7 @@ import { refusedWord, type AccountServer } from "./account";
 interface Item { node: HTMLLIElement; draw(d: Device): void }
 
 export function browsersPart(account: AccountServer, word: ScreenContext["word"], reload: () => void): HTMLElement {
-  let open = true;
+  let open = false;
   const part = row("sub device-browsers", () => { open = !open; part.set(open); });
   const list = el("ul", "sm-devices");
   const note = el("p", "sm-note device-note");
@@ -53,6 +53,7 @@ export function browsersPart(account: AccountServer, word: ScreenContext["word"]
   const draw = (): void => {
     items = keyed(list, [...devices], (d) => String(d.device_id), items, item);
     for (const d of devices) items.get(String(d.device_id))!.draw(d);
+    part.draw(word("heading/devices_list_heading"), devices.length ? String(devices.length) : "");
   };
 
   /** `signedOut`: the ask removes this browser. */
@@ -70,7 +71,10 @@ export function browsersPart(account: AccountServer, word: ScreenContext["word"]
       asking = null;
     } catch (e) {
       // not_found: it was gone already, and the list asked for again says so
-      if (!(e instanceof ApiFailure && e.code === "not_found")) setText(note, word(refusedWord(e)));
+      if (!(e instanceof ApiFailure && e.code === "not_found")) {
+        setText(note, word(refusedWord(e)));
+        part.set(open = true);   // what went wrong isn't left shut away
+      }
       if (!(e instanceof ApiFailure && e.code === "network")) devices = await account.devices().then((a) => a.devices, () => devices);
     }
     busy = false;
