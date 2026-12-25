@@ -68,7 +68,8 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   const shown = asked.length <= MOST_ASKED ? asked : [...asked.filter(short), ...asked.filter((r) => !short(r))].slice(0, MOST_ASKED);
   if (asked.length > shown.length) shown.push(el("span", "card-need others", `+${asked.length - shown.length}`));
   if (changes.has("price")) shown[0]?.append(changed(ctx, "price"));
-  if (changes.has("need_met")) shown.push(changed(ctx, "need_met"));
+  // the need that was met has gone: its mark stands with what else is asked for, and by itself the card's own says it
+  if (changes.has("need_met") && shown.length > 0) shown.push(changed(ctx, "need_met"));
   return [...rows, ...shown];
 }
 

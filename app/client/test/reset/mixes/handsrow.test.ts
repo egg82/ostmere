@@ -59,7 +59,7 @@ assert.deepEqual(segs(), ["twice-seg hue-0 empty", "twice-seg hue-1 empty"], "a 
 // a full store whose job is still worked on is said once, the first in the mix's order, also for a mix inside the mix
 const full = (card: string, name: string) => ({ card, store: name, name, wasted: 1, one: null });
 const wasted = (): string[] => texts(p, ".to-day .hands-wasted");
-const room = (item: string): string => `There's no room for more ${item}, and somebody is still working on it.`;
+const room = (item: string): string => `Full: ${item}`;   // as the job's own card says it
 p = await up({ days: [{ ...day, full: [full(second, "salt"), full(first, "clay")] }] });
 assert.deepEqual(wasted(), [room("clay")]);
 p = await up({ mixes: [{ ...over, parts: [{ kind: "mix", mix: "m", share: 10_000 }] }, main], days: [{ ...day, running: "n", full: [full(second, "salt")] }] });
