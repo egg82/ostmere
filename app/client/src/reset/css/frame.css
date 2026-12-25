@@ -41,6 +41,13 @@
   .left > .stage { flex: 0 1 auto; min-height: 0; padding: 0; }
   .stage > .scene-box, .scene-box > .looking { display: flex; flex-direction: column; align-items: stretch; flex: 0 1 auto; min-height: 0; padding: 0; }
   .scene-box .looking-box { flex: 0 1 auto; width: 100%; min-height: 30vh; margin-inline: auto; outline: 4px solid #4a4754; outline-offset: -4px; }   /* as today's .scene-frame */
+  /* the box about a tapped person takes its height from the strip, over whose room it lies, and the picture stays as it was; the
+     strip's lines stand at its foot under it, the newest in sight */
+  .scene-box > .looking { position: relative; }
+  .left:has(.scene-box .who-card:not([hidden])) > .stage { overflow: visible; }   /* today's sheet cuts it off, and a tap would scroll the picture to bring the box in */
+  .scene-box .who-card { position: absolute; top: 100%; left: 0; right: 0; z-index: 4; flex-flow: row wrap; align-items: center; }   /* Back beside the person: a low page's strip keeps its newest line under it */
+  .scene-box .who-card > .who { flex: 1 1 12rem; }
+  .left:has(.scene-box .who-card:not([hidden])) .strip > .lines > .said:first-child { margin-top: auto; }
   .game .main-button:not([aria-disabled="true"]) { color: var(--on-ember); }   /* today's sheet has every button take the text's colour */
 
   /* the strip has what the picture leaves (SC77), from the picture down as today's, the newest last */

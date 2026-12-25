@@ -1,6 +1,7 @@
 // A note about nothing on the page stands on a wide page at the foot of the strip's room, where that holds it whole, and a caption goes above
-// it (SC53, SC64).
+// it (SC53, SC64). The person's box about a tap takes its height from the strip.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
 import { RAIL, UPRIGHT } from "../../../src/ui/layout";
 import { captions } from "../../../src/reset/sound/caption";
@@ -54,3 +55,6 @@ document.body.append(c.node);
 (c.node as unknown as FakeEl).rect = { left: 300, top: 0, width: 300, height: 30, right: 600, bottom: 30 };
 c.show("a stick breaks");
 assert.ok(parseFloat(c.node.style["top"]!) + 30 <= 600, `the caption lies on the note: ${c.node.style["top"]}`);
+
+assert.ok(/\.scene-box \.who-card \{ position: absolute; top: 100%;/.test(readFileSync("src/reset/css/frame.css", "utf8")), "the box about a tapped person takes no height from the picture");
+assert.ok(/:has\(\.scene-box \.who-card:not\(\[hidden\]\)\) > \.stage \{ overflow: visible; \}/.test(readFileSync("src/reset/css/frame.css", "utf8")), "nor is it cut off, which a tap would scroll into sight");
