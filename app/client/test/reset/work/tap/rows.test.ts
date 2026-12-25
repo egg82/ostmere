@@ -83,6 +83,9 @@ assert.deepEqual([way().textContent, way().getAttribute("aria-pressed"), way().g
 way().click();
 await wait(5);
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "x9" }], tapped: false });
+// one that waits in Next is flat, even with nothing short: its row would add no second, so "Next 1" is all there is to press
+p = await up(at([{}], { queued: [mine] }));
+assert.deepEqual([role(p, "x0")[1], row(p, "x0").classList.contains("ready"), way().textContent], ["-1", false, "Next 1"]);
 // what the hands are on is not counted, and stays
 p = await up(at([flat], { queued: [...queue, mine], queued_on: 0 }));
 assert.equal(way().textContent, "Next 1");

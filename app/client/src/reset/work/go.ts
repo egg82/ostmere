@@ -9,9 +9,11 @@ import { runOnce } from "./run";
 /** Who goes, or a setting, comes before the start. */
 const asksFirst = (card: Card): boolean => card.settings.length > 0 || card.most > 0;
 
+/** It waits its turn in Next, where a tap would add no second. */
+const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
+
 function startOf(view: View, card: Card): Action | null {
   if (card.blocked !== null || asksFirst(card)) return null;
-  if (view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on)) return null;
   return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);
 }
 
@@ -20,7 +22,7 @@ const stuck = (view: View, card: Card): boolean =>
 
 /** Whether the card is one button: a tap starts it, or opens what it asks first. A job the mix is doing is one too, where a tap takes
  *  the hands to it; the job a tap is running is not. */
-export const canTap = (view: View, card: Card): boolean => runOf(view, card) === null && (startOf(view, card) !== null || !stuck(view, card));
+export const canTap = (view: View, card: Card): boolean => runOf(view, card) === null && !waits(view, card) && (startOf(view, card) !== null || !stuck(view, card));
 
 /** `open` shows what is asked first; `started` is told of a tap that starts it. A card that is no button keeps its node, out of the
  *  tab order, so the focus stays through the change. */
