@@ -169,20 +169,25 @@ def _always(made: Catalogue, where: str) -> bool:
     return any(x.when == ALWAYS and x.hush == ALWAYS and x.text for x in made.lines.get(where, ()))
 
 
-def test_en22_every_line_of_a_cards_last_stage_is_on_its_side_of_the_scenes(made: Catalogue) -> None:
+@pytest.mark.parametrize("part", range(3))
+def test_en22_every_line_of_a_cards_last_stage_is_on_its_side_of_the_scenes(made: Catalogue, part: int) -> None:
     ends = _results(made)
     assert len(ends) > 30 and "push_1" in {card for card, _, _ in ends}
-    for card, stage, ended in ends:
+    late = _late(made)
+    for card, stage, ended in ends[part::3]:
         scenes = landing(made, card, stage)
         book = only(made, scenes)
         got = look(owe(opened(book), card, stage, ended), book, 1, World({card: stage}))
         assert names(got) == [b.id for b in scenes], card
-        assert _sides(made, got), card
+        assert _sides(late, got), card
 
 
-def _sides(made: Catalogue, got: LookedIn) -> bool:
+def _late(made: Catalogue) -> frozenset[LineKey]:
+    return frozenset(line.id for lines in made.lines.values() for line in lines if line.after_scene)
+
+
+def _sides(late: frozenset[LineKey], got: LookedIn) -> bool:
     """Each line that was told is before the scenes or after the last of them, as the sheets have it. There is one at least."""
-    late = {line.id for lines in made.lines.values() for line in lines if line.after_scene}
     found = [(r.after, said.line in late) for r in got.results for said in r.lines]
     return bool(found) and all(after == (names(got)[-1] if is_late else None) for after, is_late in found)
 
@@ -193,7 +198,7 @@ def test_en22_a_real_stage_has_its_lines_on_the_sides_the_sheets_say(made: Catal
     book = only(made, scenes)
     ended = next((o for c, n, o in _results(made) if (c, n) == (card, stage)), None)
     got = look(owe(opened(book), card, stage, ended), book, 1, World({card: stage}))
-    assert scenes and names(got) == [b.id for b in scenes] and _sides(made, got)
+    assert scenes and names(got) == [b.id for b in scenes] and _sides(_late(made), got)
     assert {None if r.after is None else "scene" for r in got.results if r.lines} == kinds
 
 
