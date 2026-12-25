@@ -191,8 +191,9 @@ class Line:
     """That no `hushes` state holds (EN12), for daily talk and a return but for what is waiting. Apart from `when`, which
     reads nothing of a later stretch."""
     after_scene: bool = False
-    leads: Lead | None = None   # of a goal and of what is waiting of the coming home (SC2); None: nowhere
     """Of a card's stage or outcome: it plays after the scenes that stage brought, and by itself if none of them plays (EN22)."""
+    leads: Lead | None = None
+    """Where a goal or a waiting line of the coming home leads (SC2); None: nowhere."""
 
 
 @dataclass(frozen=True)
