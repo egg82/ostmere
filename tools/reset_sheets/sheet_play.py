@@ -238,7 +238,7 @@ class Table(Questions):
 
     def known(self) -> None:
         """What has come to somebody's page in the Book since the last visit."""
-        for where in (w for w in self.book.slots if w.startswith("person:")):
+        for where in (w for w in self.book.slots if w.startswith(("person:", "long_work:"))):
             for line in self.slot(where):
                 if line["id"] not in self.run.said:
                     self.show(line)
