@@ -10,7 +10,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.state import CardShare, Mix, Queued, QueuedTap, StoreLevel, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, Mix, OnStore, Queued, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import SetQueue, SetRules
@@ -65,7 +65,7 @@ def in_queue(save: Save, catalogue: Catalogue) -> Save:
 
 
 def in_a_rule(save: Save, catalogue: Catalogue) -> Save:
-    got = act(save, catalogue, 0, SetRules(PLAYER, (TapRule(StoreLevel(StoreId("ore"), True, units(100), units(90)), RISE),)), save.actions)
+    got = act(save, catalogue, 0, SetRules(PLAYER, (TapRule(OnStore(StoreId("ore"), True, AmountMark(units(100)), AmountMark(units(90))), RISE),)), save.actions)
     assert isinstance(got, Done), got
     return got.save
 

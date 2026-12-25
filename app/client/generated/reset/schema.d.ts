@@ -205,6 +205,18 @@ export interface components {
             units: components["schemas"]["Units"];
         };
         /**
+         * AmountMark
+         * @description Stays where it is as the store grows.
+         */
+        AmountMark: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "units";
+            units: components["schemas"]["Units"];
+        };
+        /**
          * Answer
          * @description One that can't be picked and has no reason to show isn't sent at all.
          */
@@ -711,6 +723,11 @@ export interface components {
              * @description The position in `rules`, from 0, of the one that sets what runs now. Null: none does.
              */
             rule_on: number | null;
+            /**
+             * Holding
+             * @description The positions in `rules`, from 0, of those that hold now, whatever they run.
+             */
+            holding: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
@@ -1110,6 +1127,7 @@ export interface components {
             /** Marks */
             marks: components["schemas"]["MapMark"][];
         };
+        Mark: components["schemas"]["AmountMark"] | components["schemas"]["ShareMark"];
         /**
          * Matters
          * @description Which one number a closed card shows (SC23).
@@ -1268,6 +1286,27 @@ export interface components {
             known: boolean;
             /** Chances */
             chances: components["schemas"]["Chance"][];
+        };
+        /**
+         * OnStore
+         * @description Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`.
+         */
+        OnStore: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "store";
+            store: components["schemas"]["Id"];
+            /** Over */
+            over: boolean;
+            at: components["schemas"]["Mark"];
+            until: components["schemas"]["Mark"];
+            /**
+             * @description The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
+             * @default null
+             */
+            name: components["schemas"]["Words"] | null;
         };
         /** OpenRequest */
         OpenRequest: {
@@ -1906,6 +1945,18 @@ export interface components {
         };
         /** @description A part in basis points: 10000 is the whole. */
         Share: number;
+        /**
+         * ShareMark
+         * @description A part of what the store has room for at that moment.
+         */
+        ShareMark: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "share";
+            share: components["schemas"]["Share"];
+        };
         /** SharePart */
         SharePart: {
             consumer: components["schemas"]["Id"];
@@ -2121,27 +2172,6 @@ export interface components {
             fills_at: components["schemas"]["At"] | null;
             empties_at: components["schemas"]["At"] | null;
         };
-        /**
-         * StoreLevel
-         * @description Holds once the store is over, or under, `level_units`, and goes on holding until it is back at `until_units`.
-         */
-        StoreLevel: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            kind: "store";
-            store: components["schemas"]["Id"];
-            /** Over */
-            over: boolean;
-            level_units: components["schemas"]["Units"];
-            until_units: components["schemas"]["Units"];
-            /**
-             * @description The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
-             * @default null
-             */
-            name: components["schemas"]["Words"] | null;
-        };
         /** StoreReached */
         StoreReached: {
             /**
@@ -2152,27 +2182,6 @@ export interface components {
             store: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             level_units: components["schemas"]["Units"];
-        };
-        /**
-         * StoreShares
-         * @description Holds once the store is over, or under, `share` of what it has room for at that moment, and goes on holding until it is back at `until_share`.
-         */
-        StoreShares: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            kind: "share";
-            store: components["schemas"]["Id"];
-            /** Over */
-            over: boolean;
-            share: components["schemas"]["Share"];
-            until_share: components["schemas"]["Share"];
-            /**
-             * @description As a store's level has it.
-             * @default null
-             */
-            name: components["schemas"]["Words"] | null;
         };
         /** StoreUntil */
         StoreUntil: {
@@ -2267,7 +2276,7 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            /** @description A store's level, as an amount or a share, or a need that the card meets. No other kind is taken. */
+            /** @description A store's two marks, or a need that the card meets. No other kind is taken. */
             when: components["schemas"]["When"];
             card: components["schemas"]["Id"];
             /**
@@ -2438,7 +2447,7 @@ export interface components {
             card: components["schemas"]["Id"];
             wasted: components["schemas"]["Rate"];
         };
-        When: components["schemas"]["StoreLevel"] | components["schemas"]["StoreShares"] | components["schemas"]["SeasonIs"] | components["schemas"]["NeedIs"] | components["schemas"]["Otherwise"];
+        When: components["schemas"]["OnStore"] | components["schemas"]["SeasonIs"] | components["schemas"]["NeedIs"] | components["schemas"]["Otherwise"];
         /**
          * Why
          * @enum {string}

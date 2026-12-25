@@ -3,7 +3,7 @@ from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, Sto
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, DayBar
-from ...game.work import CardShare, DayView, Mix, Named, NeedIs, Otherwise, QueueRow, RuleKind, SeasonIs, StoreLevel, StoreShares
+from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
 from . import around, days
 from .names import Names
 
@@ -24,16 +24,20 @@ def mix(n: Names, m: Mix, retired: CardId | None, finished: frozenset[CardId]) -
     )
 
 
-def _level(n: Names, k: StoreLevel | StoreShares) -> days.StoreLevel | days.StoreShares:
-    if isinstance(k, StoreShares):
-        return days.StoreShares(kind="share", store=k.store, over=k.over, share=k.share_bp, until_share=k.until_bp, name=n(Named.STORE, k.store))
-    return days.StoreLevel(kind="store", store=k.store, over=k.over, level_units=k.level, until_units=k.until, name=n(Named.STORE, k.store))
+def _mark(m: Mark) -> days.Mark:
+    if isinstance(m, AmountMark):
+        return days.AmountMark(kind="units", units=m.units)
+    return days.ShareMark(kind="share", share=m.share_bp)
+
+
+def _on_store(n: Names, k: OnStore) -> days.OnStore:
+    return days.OnStore(kind="store", store=k.store, over=k.over, at=_mark(k.at), until=_mark(k.until), name=n(Named.STORE, k.store))
 
 
 def _when(n: Names, k: RuleKind) -> days.When:
     match k:
-        case StoreLevel() | StoreShares():
-            return _level(n, k)
+        case OnStore():
+            return _on_store(n, k)
         case SeasonIs(season):
             return days.SeasonIs(kind="season", season_id=season, name=n.maybe(Named.SEASON, season))
         case NeedIs(state):
@@ -71,7 +75,7 @@ def reached(n: Names, u: Until) -> days.StoreReached | days.ShareReached | days.
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, active=d.active, running=d.running,
-        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, doing=d.doing,
+        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, holding=list(d.holding), doing=d.doing,
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )
 

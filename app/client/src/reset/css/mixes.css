@@ -65,45 +65,11 @@
 .cannot-run .mix-row:not(.gone), .cannot-run .mix-seg { filter: grayscale(1); color: var(--ink-dim); }
 .mix-notice { padding: .4rem .6rem; margin-bottom: 4px; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }
 .mix-notice.getting-food { border-left-color: var(--rule); }
-.rules-page { max-width: 46rem; margin: 0 auto; padding: .5rem .75rem; }
-.rules-page .head-pick { width: 100%; }
-.rule-head { font: inherit; color: var(--ink); }
-button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-dim); text-underline-offset: .2em; cursor: pointer; }
-.rule-on { display: inline-block; margin-right: .4rem; padding: 0 .5rem; line-height: 1.4; border-radius: 2px; font-size: var(--t-meta); color: var(--on-ember); background: var(--ember); }
-.rule-row.on { box-shadow: inset 3px 0 0 var(--ember); padding-left: .5rem; }
 .mix-tools > .to-rules { margin: .25rem 0 .25rem auto; }
 /* the slot is kept until the tab opens */
 .tabs > .tab[data-tab="rules"][hidden] { display: flex; visibility: hidden; }
 @media (min-width: 1024px) { .rail .tab[data-tab="rules"] { grid-row: 3; } }
-.rule-list { margin: 0; padding-left: 1.5rem; }
-.rule-row { padding: 2px 0; overflow-wrap: anywhere; }
-.rule-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 /* one line: the words run on around the fields, and the buttons take the end of the last line, or a line of their own */
-.rule-body { display: flex; align-items: flex-start; gap: .25rem; line-height: 46px; }
-.rule-line i { font-style: normal; }
-.rule-bit { white-space: nowrap; }
-.rule-set { display: inline-flex; align-items: center; vertical-align: middle; line-height: 1; }
-.rule-set > .row-nudge { width: 44px; min-height: 44px; }
-.rule-number { display: flex; align-items: center; justify-content: center; min-width: 3.4rem; height: 44px; box-sizing: border-box; padding: 0 .25rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); cursor: text; }
-.rule-number > input { width: 2.4rem; height: 100%; box-sizing: border-box; padding: 0; border: 0; font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; text-align: center; color: inherit; background: none; }
-.rule-amount { margin-left: .35rem; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-.rule-amount[hidden], .rule-number > [hidden], .rule-field[hidden] { display: none; }
-.rule-passed { display: block; color: var(--ink-dim); font-size: var(--t-body); }
-.rule-field { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-.rule-field > b, .rule-says { font-weight: 400; color: var(--ink-dim); overflow-wrap: normal; }
-.rule-new { padding-top: 6px; }
-.rule-form { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
-.rule-how, .rule-form .rule-field:has(.rule-store, .rule-use) { flex: 1 0 100%; min-width: 0; margin: 0; }
-.rule-field .pick-button { flex: 1; min-width: 8rem; max-width: 100%; width: 0; min-height: 44px; padding: .2rem .6rem; border: 0; border-radius: 2px; font: inherit; font-size: 1rem; color: var(--ink-hi); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
-.rule-add[aria-disabled="true"] { opacity: .5; cursor: default; }
-.rule-text { flex: 1; min-width: 0; }
-.rule-tools { flex: none; position: relative; padding: 1px 0; line-height: 1; }
-.rule-handle { width: 44px; min-height: 44px; padding: 0; }
-.rule-handle::before { content: "\22ee" / ""; font-size: 1.5rem; }
-.rule-menu { position: fixed; inset: auto; display: grid; width: max-content; max-height: 100dvh; margin: 0; padding: 0; border: 0; overflow: auto; color: var(--ink); background: var(--raise); box-shadow: 0 0 0 1px var(--ink-dim), var(--drop); }
-.rule-menu[hidden] { display: none; }
-.rule-menu > .quiet-button { min-height: 44px; text-align: left; box-shadow: none; }
-.rule-menu > [aria-disabled="true"] { color: var(--ink-dim); cursor: default; opacity: .5; }
 .mix-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 0; }
 .mix-tools > button { font-size: var(--t-body); text-align: left; }
 .mix-tools.first { order: -1; padding-top: 0; }

@@ -36,28 +36,33 @@ class Mix(Wire):
     """A card in it that is gone: the mix is greyed and names it."""
 
 
-class StoreLevel(Wire):
-    """Holds once the store is over, or under, `level_units`, and goes on holding until it is back at `until_units`."""
+class AmountMark(Wire):
+    """Stays where it is as the store grows."""
+
+    kind: Literal["units"]
+    units: Units
+
+
+class ShareMark(Wire):
+    """A part of what the store has room for at that moment."""
+
+    kind: Literal["share"]
+    share: Share
+
+
+type Mark = Annotated[AmountMark | ShareMark, Field(discriminator="kind")]
+
+
+class OnStore(Wire):
+    """Holds once the store is over, or under, `at`, and goes on holding until it is back at `until`."""
 
     kind: Literal["store"]
     store: Id
     over: bool
-    level_units: Units
-    until_units: Units
+    at: Mark
+    until: Mark
     name: Words | None = None
     """The store's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
-
-
-class StoreShares(Wire):
-    """Holds once the store is over, or under, `share` of what it has room for at that moment, and goes on holding until it is back at `until_share`."""
-
-    kind: Literal["share"]
-    store: Id
-    over: bool
-    share: Share
-    until_share: Share
-    name: Words | None = None
-    """As a store's level has it."""
 
 
 class SeasonIs(Wire):
@@ -83,7 +88,7 @@ class Otherwise(Wire):
     kind: Literal["otherwise"]
 
 
-type When = Annotated[StoreLevel | StoreShares | SeasonIs | NeedIs | Otherwise, Field(discriminator="kind")]
+type When = Annotated[OnStore | SeasonIs | NeedIs | Otherwise, Field(discriminator="kind")]
 
 
 class MixRule(Wire):
@@ -99,7 +104,7 @@ class TapRule(Wire):
 
     kind: Literal["tap"]
     when: When
-    """A store's level, as an amount or a share, or a need that the card meets. No other kind is taken."""
+    """A store's two marks, or a need that the card meets. No other kind is taken."""
     card: Id
     name: Words | None = None
     """The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none."""
@@ -107,7 +112,7 @@ class TapRule(Wire):
     @field_validator("when")
     @classmethod
     def _a_level_or_a_need(cls, when: When) -> When:
-        if not isinstance(when, StoreLevel | StoreShares | NeedIs):
+        if not isinstance(when, OnStore | NeedIs):
             raise ValueError("a rule that taps holds by a store's level or a need")
         return when
 
@@ -246,6 +251,8 @@ class Day(Wire):
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     rule_on: int | None
     """The position in `rules`, from 0, of the one that sets what runs now. Null: none does."""
+    holding: list[int]
+    """The positions in `rules`, from 0, of those that hold now, whatever they run."""
     full: list[Waste]
     doing: Words | None
     """Not null while the pot is dry and they are getting food: said in place of what they usually do."""

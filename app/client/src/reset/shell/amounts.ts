@@ -1,7 +1,7 @@
 // Amounts as the player reads them. The wire counts in engine units (app/ashfall_app/engine/core/units.py, QUANTITY_SCALE).
 import type { Wire } from "../../api/reset";
 
-const UNITS_PER_ITEM = 3_600_000;
+export const UNITS_PER_ITEM = 3_600_000;
 
 /** A moving amount at a moment of the story's clock (shell/clock.ts), held at its limit once there. */
 export function heldAt(m: Wire["Motion"], now: number): number {

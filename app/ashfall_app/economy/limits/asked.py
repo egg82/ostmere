@@ -1,7 +1,9 @@
 """Whether what a rule waits on, or what ends an entry of the queue, is something the game has."""
+from math import inf
+
 from ...design.ids import StateId
 from ...engine.core.ids import StoreId
-from ..hands.days import NeedIs, Otherwise, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, StoreShares, Until
+from ..hands.days import Mark, NeedIs, Otherwise, OnStore, Rule, SeasonIs, ShareMark, SkillAt, StoreAt, StoreShare, Until
 from ..needs.cures import opened
 from ..skills.tops import lift_of
 from ..stores import Town
@@ -18,16 +20,26 @@ def has_room(town: Town, store: StoreId) -> bool:
 def rule_fits(town: Town, rule: Rule) -> bool:
     catalogue = town.plan.catalogue
     match rule.when:
-        case StoreShares(store, over, share, until):
-            return has_room(town, store) and max(share, until) <= WHOLE and min(share, until) >= 0 and (until <= share if over else until >= share)
-        case StoreLevel(store, over, level, until):
-            return has_room(town, store) and min(level, until) >= 0 and (until <= level if over else until >= level)
+        case OnStore(store, over, at, until):
+            return has_room(town, store) and _marks_fit(over, at, until)
         case SeasonIs(season):
             return SEASON in catalogue.states and season in catalogue.states[SEASON].values
         case NeedIs(state):
             return any(told.state == state for _, told in opened(town))
         case Otherwise():
             return True
+
+
+def _marks_fit(over: bool, at: Mark, until: Mark) -> bool:
+    """Two marks of one unit are compared. Of two units, which is the further depends on the room, so each is checked by itself."""
+    (at_n, at_top), (until_n, until_top) = (_within(mark) for mark in (at, until))
+    if not (0 <= at_n <= at_top and 0 <= until_n <= until_top):
+        return False
+    return type(at) is not type(until) or (until_n <= at_n if over else until_n >= at_n)
+
+
+def _within(mark: Mark) -> tuple[int, float]:
+    return (mark.share_bp, WHOLE) if isinstance(mark, ShareMark) else (mark.units, inf)
 
 
 def until_fits(town: Town, until: Until) -> bool:

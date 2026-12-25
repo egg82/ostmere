@@ -9,7 +9,7 @@ from ashfall_app.design.cards import Again, ByCrew
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
 from ashfall_app.design.effects import PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import MixRule, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreAt, StoreLevel, StoreShare, TapRule, Until
+from ashfall_app.economy.state import AmountMark, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreAt, StoreShare, TapRule, Until
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.game.actions import Action, DeleteMix, Refusal, SaveMix, SetQueue, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, view
@@ -55,7 +55,7 @@ def played(save: Save, catalogue: Catalogue, *actions: Action) -> Save:
 
 
 def test_a_rule_that_taps_is_refused_for_the_same_reasons() -> None:
-    low = StoreLevel(StoreId("ore"), False, 1, 2)
+    low = OnStore(StoreId("ore"), False, AmountMark(1), AmountMark(2))
     for catalogue, card, why in ((made(True), CardId("nothing"), Why.UNKNOWN_CARD), (made(False), RACK, Why.NOT_OPENING)):
         save = there(catalogue, ore=60)
         assert act(save, catalogue, HOUR, SetRules(PLAYER, (TapRule(low, card),)), save.actions) == Refusal(why)
@@ -88,7 +88,7 @@ def with_bars(save: Save, rule_level: int | None = None) -> tuple[Save, Catalogu
     bars = {CardId(n): replace(job(n, 2), stretch=OPENING, stages=None, again=Again.TAP, doer=ByCrew(PersonTarget(PLAYER))) for n in ("kiln", "rest", "bake")}
     bars[CardId("kiln")] = replace(bars[CardId("kiln")], needs={1: asks})
     whole = replace(catalogue, cards={**catalogue.cards, **bars})
-    rules = () if rule_level is None else (TapRule(StoreLevel(StoreId("ore"), False, rule_level, units(95)), CardId("bake")),)
+    rules = () if rule_level is None else (TapRule(OnStore(StoreId("ore"), False, AmountMark(rule_level), AmountMark(units(95))), CardId("bake")),)
     return played(save, whole, SetRules(PLAYER, rules), SetQueue((QueuedTap(CardId("kiln"), 1), QueuedTap(CardId("rest"), 1)))), whole
 
 

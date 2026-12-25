@@ -13,6 +13,7 @@ export type Used = Exclude<Beside, "question">;
 export const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => string])[] = [
   ['.tab[data-tab="rules"]', "part", () => "rules"],
   ['[data-part="settings"]', "part", () => "settings"],
+  [".rule-two", "part", () => "rule_mark"],
   [".store-row", "store", (n) => n.dataset["store"]!],
   [".skill-row", "skill", (n) => n.dataset["skill"]!],
   ["[data-card]", "card", (n) => n.dataset["card"]!],
@@ -24,7 +25,7 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
   store: (id) => `.store-row[data-store="${id}"], .head-tiles`,   // the tiles stand for the stores while those are folded away
   skill: (id) => `.skill-row[data-skill="${id}"]`,
   question: (id) => `[data-question="${id}"]`,
-  part: (id) => ({ mix: ".to-day", rules: '.tab[data-tab="rules"]', coming: ".coming-line" })[id] ?? `[data-part="${id}"]`,
+  part: (id) => ({ mix: ".to-day", rules: '.tab[data-tab="rules"]', coming: ".coming-line", rule_mark: ".rule-row.open .rule-two" })[id] ?? `[data-part="${id}"]`,
 };
 
 /** The note's thing, where it is in sight. A note about nothing that is on a page stands on the home screen. */
@@ -58,4 +59,5 @@ const PARTS: Readonly<Record<string, (view: View) => boolean>> = {
   rules: rulesOpen,
   coming: () => true,   // head.ts draws it beside a time alone, and it waits for one: it is never loose
   settings: () => true,   // the foot of every tab has it
+  rule_mark: () => true,   // it waits for a rule on a store to be open, and is never loose
 };

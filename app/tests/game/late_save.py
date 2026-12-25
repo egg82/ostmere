@@ -4,28 +4,8 @@ from dataclasses import dataclass, replace
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
-from ashfall_app.economy.state import (
-    CardShare,
-    CardState,
-    Case,
-    Claim,
-    Learned,
-    Day,
-    Economy,
-    Hurt,
-    Ill,
-    Load,
-    Mix,
-    MixRule,
-    MixShare,
-    Orders,
-    Otherwise,
-    PartyRule,
-    RaidState,
-    SeasonIs,
-    StoreLevel,
-    Trip,
-)
+from ashfall_app.economy.state import (AmountMark, CardShare, CardState, Case, Claim, Day, Economy, Hurt, Ill, Learned,
+                                       Load, Mix, MixRule, MixShare, OnStore, Orders, Otherwise, PartyRule, RaidState, SeasonIs, Trip)
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.state import Pause
@@ -98,7 +78,7 @@ def economy(ids: Ids) -> Economy:
     cards = {card: CardState(stage=min(n % 6, ids.stages[n]), pile={StoreId(ids.wood[0]): n * 10**6}, last_trip=trip, turns=n)
              for n, card in enumerate(names)}
     cards[names[1]] = CardState(work=segment(1), trip=trip, held=True, first_shown=NOW, next_party=tuple(people[:2]))
-    rules = (MixRule(StoreLevel(StoreId(ids.wood[0]), False, 10**9, 2 * 10**9), MixId("evening")),
+    rules = (MixRule(OnStore(StoreId(ids.wood[0]), False, AmountMark(10**9), AmountMark(2 * 10**9)), MixId("evening")),
              MixRule(SeasonIs("wet"), MixId("evening")), MixRule(Otherwise(), MixId("evening")))
     return Economy(
         time=NOW,

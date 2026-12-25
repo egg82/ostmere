@@ -2,8 +2,8 @@
 from ...design.catalogue import Catalogue
 from ...design.conditions import Value
 from ...design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId, StretchId
-from ...economy.state import (CardShare, MixRule, MixShare, NeedIs, Otherwise, PartyRule, QueuedMix, QueuedRun, QueuedTap, Rule, RuleKind,
-                              SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, StoreShares, TapRule, Until)
+from ...economy.state import (AmountMark, CardShare, Mark, MixRule, MixShare, NeedIs, OnStore, Otherwise, PartyRule, ShareMark, QueuedMix, QueuedRun, QueuedTap, Rule, RuleKind,
+                              SeasonIs, SkillAt, StoreAt, StoreShare, TapRule, Until)
 from ...engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ...game import actions as a
 from ...game.page import Look
@@ -54,7 +54,7 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules | r.SetQueue) -
 def _rule(sent: days.MixRule | days.TapRule) -> Rule:
     if isinstance(sent, days.TapRule):
         w = sent.when
-        assert isinstance(w, days.StoreLevel | days.StoreShares | days.NeedIs), "the model takes no other"
+        assert isinstance(w, days.OnStore | days.NeedIs), "the model takes no other"
         return TapRule(_need(w) if isinstance(w, days.NeedIs) else _on_store(w), CardId(sent.card))
     return MixRule(_when(sent.when), MixId(sent.mix))
 
@@ -85,7 +85,7 @@ def _part(part: days.Part) -> CardShare | MixShare:
 
 def _when(when: days.When) -> RuleKind:
     match when:
-        case days.StoreLevel() | days.StoreShares():
+        case days.OnStore():
             return _on_store(when)
         case days.SeasonIs():
             return SeasonIs(when.season_id)
@@ -99,10 +99,12 @@ def _need(when: days.NeedIs) -> NeedIs:
     return NeedIs(StateId(when.need))
 
 
-def _on_store(when: days.StoreLevel | days.StoreShares) -> StoreLevel | StoreShares:
-    if isinstance(when, days.StoreShares):
-        return StoreShares(StoreId(when.store), when.over, when.share, when.until_share)
-    return StoreLevel(StoreId(when.store), when.over, when.level_units, when.until_units)
+def _on_store(when: days.OnStore) -> OnStore:
+    return OnStore(StoreId(when.store), when.over, _mark(when.at), _mark(when.until))
+
+
+def _mark(sent: days.AmountMark | days.ShareMark) -> Mark:
+    return AmountMark(sent.units) if isinstance(sent, days.AmountMark) else ShareMark(sent.share)
 
 
 def _order(sent: r.SetOrder) -> a.Ordered:
