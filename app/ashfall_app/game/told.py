@@ -249,6 +249,14 @@ class ComingView:
 
 
 @dataclass(frozen=True)
+class FeltOutView:
+    """What fills a need stands still for want of the store it burns."""
+
+    text: str
+    leads: Beside | None
+
+
+@dataclass(frozen=True)
 class FeltView:
     """A need of the player's own that is on (cold, hungry, tired)."""
 
@@ -257,6 +265,7 @@ class FeltView:
     cost: str
     """What it costs while it is on, its number filled in."""
     tone: Tone
+    need_out: FeltOutView | None = None
 
 
 @dataclass(frozen=True)

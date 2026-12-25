@@ -137,6 +137,14 @@ class NeedBar(Wire):
     """Null: it doesn't go short. The lowest goes first."""
 
 
+class FeltOut(Wire):
+    """What fills the need stands still for want of the store it burns."""
+
+    text: Words
+    leads: Beside | None
+    """Where a tap on it goes: a job that gives some. Null: none is on screen."""
+
+
 class Felt(Wire):
     """A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent."""
 
@@ -145,6 +153,7 @@ class Felt(Wire):
     costs_now: Words
     """What it costs while it is on, drawn beside the name."""
     tone: Tone
+    need_out: FeltOut | None
 
 
 class Camp(Wire):

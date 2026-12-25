@@ -13,7 +13,7 @@ from ashfall_app.engine.core.segments import Segment
 from ashfall_app.economy.state import CardState
 from ashfall_app.game.api import advance, view
 from ashfall_app.game.save import Save
-from ashfall_app.game.told import FeltView
+from ashfall_app.game.told import FeltOutView, FeltView
 from tests.api.reset.view_made import made_view
 from tests.game.joined import book, start
 from tests.game.opening.player import begun, catalogue
@@ -51,8 +51,8 @@ def test_a_need_is_told_while_it_is_on_and_has_opened_in_the_records_order() -> 
 
 def test_the_wire_has_each() -> None:
     sent = wire_view(replace(made_view(), felt=(COLD, TIRED))).model_dump(mode="json")["felt"]
-    assert sent == [{"need": "cold", "name": "cold", "costs_now": "-20% hands speed", "tone": "cold"},
-                    {"need": "tired", "name": "tired", "costs_now": "-50% hands speed", "tone": "tired"}]
+    assert sent == [{"need": "cold", "name": "cold", "costs_now": "-20% hands speed", "tone": "cold", "need_out": None},
+                    {"need": "tired", "name": "tired", "costs_now": "-50% hands speed", "tone": "tired", "need_out": None}]
 
 
 def low(save: Save, *stores: str) -> Save:
@@ -64,4 +64,4 @@ def test_the_real_openings_three() -> None:
     save = advance(low(begun(made).save, "warmth", "fullness", "energy"), made, 1).save
     assert view(save, made).felt == (HUNGRY, TIRED), "nobody has lit the fire, so cold hasn't opened"
     lit = replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("strike_fire"): CardState(stage=1)}))
-    assert view(lit, made).felt == (COLD, HUNGRY, TIRED)
+    assert view(lit, made).felt == (replace(COLD, need_out=FeltOutView("the fire's out: no dry wood", None)), HUNGRY, TIRED)

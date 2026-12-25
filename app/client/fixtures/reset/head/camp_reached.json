@@ -754,19 +754,22 @@
     "need": "n01",
     "name": "damp",
     "costs_now": "-15% brush speed",
-    "tone": "cold"
+    "tone": "cold",
+    "need_out": null
    },
    {
     "need": "n02",
     "name": "peckish",
     "costs_now": "+40% biscuits eaten",
-    "tone": "hungry"
+    "tone": "hungry",
+    "need_out": null
    },
    {
     "need": "n03",
     "name": "yawning",
     "costs_now": "-35% brush speed",
-    "tone": "tired"
+    "tone": "tired",
+    "need_out": null
    }
   ],
   "rule_needs": [],

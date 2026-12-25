@@ -9,10 +9,12 @@ from ....design.conditions import Atom, Condition, Fact
 from ....design.effects import Do, Effect, On, StoreTarget
 from ....design.evaluate import holds
 from ....design.ids import EffectId, StateId, StretchId
+from ....design.opening.needs import Need, NeedTold
 from ....design.parts.levels import Level
 from ....design.parts.tap import Lead
 from ....design.records import Slot
 from ....design.saying.words import digits
+from ....economy.needs.cures import gives_burned
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
 from ....economy.skills.tops import NEW, reach, speed, steps
 from ....economy.state import Learned
@@ -20,9 +22,10 @@ from ....engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ....story.lines import speaks
-from ...told import CampView, EndView, FeltView, Spoken, Voice
+from ...told import Beside, CampView, EndView, FeltOutView, FeltView, LinkTo, Spoken, Voice
 from ...screen import SkillView, StoreView
 from ...views.choices import CardView
+from ...work import queues_as
 from ..desk import Desk
 from ..kept import asked_skills
 from .store import raid_said, store_view
@@ -61,10 +64,21 @@ def felt(d: Desk) -> tuple[FeltView, ...]:
 
 
 def _felt(d: Desk) -> Iterator[FeltView]:
-    for told in (need.told for need in d.catalogue.needs):
-        if told and d.facts.holds(told.opens) and d.facts.holds(Atom(Fact.STATE, told.state)):
+    for need in d.catalogue.needs:
+        if (told := need.told) and d.facts.holds(told.opens) and d.facts.holds(Atom(Fact.STATE, told.state)):
             cost = d.words.own[f"need_cost:{told.state}"].replace("{pct}", change(told.times))
-            yield FeltView(told.state, d.words.own[f"need:{told.state}"], cost, told.tone)
+            yield FeltView(told.state, d.words.own[f"need:{told.state}"], cost, told.tone, _out(d, need, told))
+
+
+def _out(d: Desk, need: Need, told: NeedTold) -> FeltOutView | None:
+    """Said while the rate that fills the need is paused on its store, with the way to the first job that gives some of it."""
+    text = d.words.own.get(f"need_out:{told.state}")
+    fill = need.fill
+    if text is None or fill is None or fill.rate is None or all(str(p.runner) != str(fill.rate) for p in d.at.town.economy.pauses):
+        return None
+    rate = d.catalogue.effects[fill.rate]
+    card = next((c.id for c in d.cards if queues_as(c, d.facts) and gives_burned(c, rate, d.facts.holds)), None)
+    return FeltOutView(text, None if card is None else Beside(LinkTo.CARD, card))
 
 
 def change(times: Fraction) -> str:
