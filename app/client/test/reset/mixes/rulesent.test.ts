@@ -88,8 +88,8 @@ assert.equal(s.asked[1]!.after, s.asked[0]!.after + 1);
 
 // the page isn't told the answer while a finger is down: the list stays, and the next change is counted from the answer
 s = await slow();
-let tell: (() => void) | null = null;
-s.p.held.tellWhen = (run) => { tell = run; };
+const untold: (() => void)[] = [];
+s.p.held.tellWhen = (run) => { untold.push(run); };
 down(s.p, 1);
 await s.answer();
 assert.deepEqual(order(s.p), ["2", "1", "3", "4"]);
@@ -97,7 +97,7 @@ down(s.p, 1);
 await wait(0);
 assert.deepEqual([order(s.p), s.asked[1]!.after], [["2", "3", "1", "4"], s.asked[0]!.after + 1]);
 await s.answer();
-(tell as unknown as () => void)();
+untold.at(-1)!();
 assert.deepEqual(order(s.p), ["2", "3", "1", "4"]);
 
 // delete, then move: the second request has both
