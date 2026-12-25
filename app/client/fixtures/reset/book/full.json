@@ -1864,7 +1864,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "11d62564f63f8c43",
+   "revision": "3ef7727798d67305",
    "new_page_ids": [
     "j200",
     "j201",
@@ -2619,6 +2619,10 @@
    {
     "word": "heading/done_cards",
     "text": "Done"
+   },
+   {
+    "word": "heading/talked",
+    "text": "Days you talked"
    },
    {
     "word": "heading/notes",

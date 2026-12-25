@@ -132,7 +132,7 @@ Join with `&` and `|`, negate with `!`, group with brackets. A sheet names only 
 ## Lines
 
 - `in` is where a line plays: a beat (`K1`), a value of a state some beat `says`, a card's stage (`clay_hearth@2`), an answer (`o_bank=hers`), a changed answer
-  (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), or a slot below.
+  (`o_bank>his`), a job's result (`hunt=hurt`), text on a card or button (`card:<id>`, its label first), what is known of a person on their page of the Book (`person:<id>`, by `telling`, one `seq` for each thing known), or a slot below.
 - All of a scene's versions are picked before its first line plays, so what a line `sets` is read from the next scene on.
 - Lines with the same `in` and `seq` are versions of one line. **The first whose `when` holds plays.** The last has
   `when: always`, or `"silent": true` where nothing need be said. `silent` only means that no version has to hold: a line marked with it

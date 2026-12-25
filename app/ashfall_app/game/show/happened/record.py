@@ -69,6 +69,11 @@ def read_out(save: Save, catalogue: Catalogue, beat: BeatId, seam: Seam) -> tupl
 
 
 def dated(save: Save, lines: Iterable[Kept]) -> Save:
-    """With the days of `lines` among those that have a page."""
+    """With the days of `lines` among those that have a page, and among those of whoever spoke."""
+    lines = tuple(lines)
     days = {*save.page.days, *(x.day for x in lines)}
-    return replace(save, page=replace(save.page, days=tuple(sorted(days))))
+    spoke = {who: {*on} for who, on in save.page.spoke.items()}
+    for x in lines:
+        if x.line.person is not None:
+            spoke.setdefault(x.line.person, set()).add(x.day)
+    return replace(save, page=replace(save.page, days=tuple(sorted(days)), spoke={who: tuple(sorted(on)) for who, on in spoke.items()}))

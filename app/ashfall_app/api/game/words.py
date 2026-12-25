@@ -153,6 +153,18 @@ class BookMarks(Wire):
     """Whose pages the Book holds (SC52). A tapped person in a picture links to theirs (SC60)."""
 
 
+class Decided(Wire):
+    """A question of a person's that has an answer."""
+
+    question: Id
+    asked: list[Words]
+    """What its card says besides its buttons. The last says what is asked."""
+    answer: Words
+    """The button of the answer that stands."""
+    change: bool
+    """It can be changed for now, and is among the view's changeable ones."""
+
+
 class BookPage(Wire):
     page: Id
     title: Words
@@ -163,6 +175,10 @@ class BookPage(Wire):
     """A piece's drawing. Null: the page is finished without one."""
     gone: list[Words]
     """Sentences saying what has gone from the page."""
+    decided: list[Decided]
+    """What the person asked and was given an answer to."""
+    days: list[Id]
+    """The chronicle's pages of the days the person spoke, oldest first."""
 
 
 class Chapter(Wire):

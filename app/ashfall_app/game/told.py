@@ -6,7 +6,7 @@ from ..design.ids import BeatId, OutcomeId, PersonId, StateId, StretchId
 from ..design.opening.needs import Tone
 from ..design.opening.opens import PagePart
 from ..design.records import HomePart
-from ..engine.core.ids import CardId, LineKey, SkillId, StoreId
+from ..engine.core.ids import CardId, LineKey, OfferId, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import Picture
 
@@ -186,6 +186,19 @@ class BookPart(Enum):
 
 
 @dataclass(frozen=True)
+class Decided:
+    """A question that has an answer."""
+
+    question: OfferId
+    asked: tuple[str, ...]
+    """What its card says now besides its buttons."""
+    answer: str
+    """The button of the answer that stands."""
+    change: bool
+    """It can be changed for now (SC20)."""
+
+
+@dataclass(frozen=True)
 class PageView:
     page: str
     title: str
@@ -196,6 +209,10 @@ class PageView:
     """A piece id. None: the page has none and is finished without it (SC73)."""
     gone: tuple[str, ...]
     """Sentences saying what has gone from the page (SC52)."""
+    decided: tuple[Decided, ...] = ()
+    """What the person asked."""
+    days: tuple[str, ...] = ()
+    """The pages of the days they spoke, oldest first."""
 
 
 @dataclass(frozen=True)

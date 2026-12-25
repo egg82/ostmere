@@ -2128,7 +2128,7 @@
    "A bar counts what has got there and what is still on the way. Only what has got there is used."
   ],
   "book": {
-   "revision": "c11743da979e528c",
+   "revision": "96b5872351ae19ab",
    "new_page_ids": [
     "j3",
     "j4",
@@ -2791,6 +2791,10 @@
    {
     "word": "heading/done_cards",
     "text": "Done"
+   },
+   {
+    "word": "heading/talked",
+    "text": "Days you talked"
    },
    {
     "word": "heading/notes",

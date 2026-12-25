@@ -25,3 +25,9 @@ ConsumerId = NewType("ConsumerId", str)
 economy knows, such as the camp fire."""
 
 PLAYER = PersonId("player")
+KNOWN_OF = "person:"
+"""With a person's id after it: where the lines play that say what is known of them (SC52)."""
+
+
+def person_slot(person: PersonId) -> str:
+    return f"{KNOWN_OF}{person}"

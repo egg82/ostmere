@@ -151,6 +151,17 @@ def can_change(work: Working, question: Question) -> bool:
     return bool(question.changes) and question.id not in work.story.asked and work.settled(question) and work.facts.holds(question.until)
 
 
+def given(work: Working, question: Question) -> Answer | None:
+    """The answer that stands, of a question that has been given one and isn't asked again now."""
+    was = work.story.answered.get(question.id)
+    if was is None or was.answer is None or question.id in work.story.asked:
+        return None
+    # after a change the question's own state still says the first answer
+    sets = (question.changes, question.answers) if was.changed or can_change(work, question) else (question.answers, question.changes)
+    now = next((a for each in sets if (a := _standing(work, question, each))), None)
+    return now or next((a for each in sets for a in each if a.id == was.answer), None)
+
+
 def shown(work: Working) -> tuple[Shown, ...]:
     """Every question on screen and every answer that can be changed, as the catalogue has them."""
     return tuple(Shown(q, work.story.asked.get(q.id), choices(work, q)) for q in work.catalogue.questions.values()

@@ -11,21 +11,22 @@ from ..page import Page
 from .telling import next_scene, waits
 
 
-def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None) -> frozenset[PersonId]:
+def met(story: Story, page: Page, was: Story, catalogue: Catalogue, town: Picture | None, on_screen: bool = True) -> frozenset[PersonId]:
     """By one of four ways (rulings 521 and 549): a scene they are in has been read, a line of theirs has been said, a question of theirs
-    has been opened, or the town's picture draws them now or has been on screen drawing them. `was` is `story` before the scenes nobody has read, and `town` the picture then."""
+    has been opened, or the town's picture draws them now or has been on screen drawing them. `was` is `story` before the scenes nobody has read, and `town` the picture then.
+    `on_screen`: with those who speak in the scene that is on screen and not yet read to its end."""
     scenes = {who for beat in was.seen if (b := catalogue.beats.get(beat)) for who in b.who if who not in b.heard}
     asked = {who for offer in page.looked.questions if offer in catalogue.questions for who in catalogue.questions[offer].who}
     drawn = {f.person for f in town.figures} if town else set[PersonId]()
-    return frozenset({PLAYER} | scenes | asked | _speakers(catalogue, _heard(story, page)) | page.looked.people | drawn)
+    return frozenset({PLAYER} | scenes | asked | _speakers(catalogue, _heard(story, page, on_screen)) | page.looked.people | drawn)
 
 
-def _heard(story: Story, page: Page) -> Set[LineKey]:
+def _heard(story: Story, page: Page, on_screen: bool) -> Set[LineKey]:
     """What has been said on screen. What comes with a scene nobody has read, or after it, hasn't been yet."""
     last, told = page.last, _told(story, page)
     behind = {s.line for s in (*last.talk, *(s for e in last.ended for s in e.result.lines))} - told
     held = {s.line for scene in story.unread for s in scene.lines} | behind
-    return story.said - held | told | {s.line for s in _playing(story, page)}
+    return story.said - held | told | ({s.line for s in _playing(story, page)} if on_screen else set[LineKey]())
 
 
 def _told(story: Story, page: Page) -> set[LineKey]:
