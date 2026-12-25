@@ -1,6 +1,7 @@
 // The day's rules, first to last (SC75): the list on the page, which one is open, and the new one.
 import type { Wire } from "../../../api/reset";
-import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
+import { el, place as placeIn, rekey, setText, tapFeedback } from "../../../ui/dom";
+import { queueList } from "../../queue/list";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { Ahead, marksOn } from "./ahead";
@@ -8,7 +9,7 @@ import { found, isSet, rowHooks, rowOf, idAt, type List, type ToDay } from "./ch
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
 import { setRules, type Draft, type Rule } from "./ruleset";
-import { DRAFT, entries, shownOf } from "./shown";
+import { DRAFT, entries, shownOf, type Entry, type Shown } from "./shown";
 
 /** api/game/requests.py, MOST_ROWS. */
 const MOST_RULES = 200;
@@ -63,6 +64,8 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const start = el("button", "quiet-button rule-make");
   const full = el("p", "rule-full");
   const doing = new Doing(ctx, () => { ol.setAttribute("aria-busy", String(doing.busy)); });
+  const queue = queueList(ctx, true), next = el("li", "rule-next");
+  next.append(queue.node);
   const place = el("p", "heard-only rule-place");
   place.setAttribute("role", "status");
   const ahead = new Ahead(ctx.actions, doing, () => { list.redraw(); }, () => { rested(ctx, list, place); });
@@ -120,14 +123,28 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     const holds = ol.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     const before = list.rows;
     const all = entries(seen, list.draft, (n) => idAt(list, n));
-    list.rows = keyed(ol, all, (e) => `${day.owner} ${e.id}`, list.rows, (e) => ruleRow(ctx, rowHooks(list, e.id)));
+    list.rows = rekey(all, (e) => `${day.owner} ${e.id}`, list.rows, (e) => ruleRow(ctx, rowHooks(list, e.id)));
     for (const [key, row] of before) if (list.rows.get(key) !== row) row.shut();
     for (const e of all) rowOf(list, e.id)!.draw(shownOf(ctx, seen, e, list.open, isSet(list, e.id)));
+    placeIn(ol, withNext(seen, all));
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
     start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !canMake(view);
     full.hidden = day.rules.length < MOST_RULES;
     setText(start, ctx.word("new_rule"));
     setText(full, ctx.word("rules_full"));
+  }
+
+  /** The rows' nodes, and in the player's own day Next's right before otherwise, because that is when its turn comes (SC75). */
+  function withNext({ view, day }: Shown, all: Entry[]): HTMLElement[] {
+    const nodes = all.map((e) => rowOf(list, e.id)!.node);
+    const own = day.owner === view.days[0]!.owner;
+    if (own) queue.draw(view, true);
+    if (!own || queue.node.hidden) next.remove();
+    else {
+      const other = all.findIndex((e) => e.rule.when?.kind === "otherwise");
+      nodes.splice(other < 0 ? nodes.length : other, 0, next);
+    }
+    return nodes;
   }
 
   return { node, draw, show };

@@ -13,22 +13,24 @@ const HOUR = 3600;
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, open: boolean): void }
 interface Press { open(at: number): void; ask(action: Action): void; place(at: number, to: number): void; store(id: string): void }
 
-/** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. */
-export interface QueueList { node: HTMLElement; draw(view: View, inline: boolean): void }
+/** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. `note` is said on
+ * that line in Next's row of the rules. */
+export interface QueueList { node: HTMLElement; draw(view: View, inline: boolean, note?: string): void }
 
-export function queueList(ctx: ScreenContext): QueueList {
+/** `inRules`: Next's row of the Rules tab, whose line has the count, with no way to add to the list (SC75). */
+export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const node = el("section", "tq-queue-list"), head = el("button", "tq-line"), body = el("div", "tq-body");
   const list = el("ol", "tq-rows"), foot = el("div", "tq-foot"), plan = queuePlan(ctx);
   const title = el("b"), first = el("span", "tq-first"), rest = el("span", "tq-n"), chev = el("span", "tq-chev");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
   let lines = new Map<string, Line>(), keys: string[] = [];
-  let unfolded = false, picked: string | null = null, shown: { view: View; inline: boolean } | null = null;
+  let unfolded = false, picked: string | null = null, shown: { view: View; inline: boolean; note: string } | null = null;
   head.type = "button";
   head.append(title, " ", first, " ", rest, chev);
   foot.append(plan.node);
   body.append(list, foot);
   node.append(head, body, doing.said);
-  const redraw = (): void => { if (shown) draw(shown.view, shown.inline); };
+  const redraw = (): void => { if (shown) draw(shown.view, shown.inline, shown.note); };
   head.addEventListener("click", () => {
     tapFeedback();
     unfolded = !unfolded;
@@ -58,20 +60,20 @@ export function queueList(ctx: ScreenContext): QueueList {
     },
   };
 
-  function draw(view: View, inline: boolean): void {
-    shown = { view, inline };
+  function draw(view: View, inline: boolean, note = ""): void {
+    shown = { view, inline, note };
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view);
+    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
-    foot.hidden = !canPlan(view);
+    foot.hidden = inRules || !canPlan(view);
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
     setText(title, ctx.word("heading/queue"));
-    setText(first, unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : [])].join(" "));
-    setText(rest, unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
+    setText(first, inRules ? note : unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : [])].join(" "));
+    setText(rest, inRules ? String(queued.length) : unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => keys[at]!, lines, () => line(ctx, press));
