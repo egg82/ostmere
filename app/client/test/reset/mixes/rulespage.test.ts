@@ -64,4 +64,4 @@ assert.equal(all(p, ".mix-page").length, 1);
 const alone = await opened(true, 1);
 press(one(alone, '.tab[data-tab="rules"]'));
 await wait();
-assert.ok(one(alone, ".rules-page .pick").hidden);
+assert.ok(one(alone, ".rules-page .own-pick").hidden);

@@ -18,11 +18,12 @@ const EDGE = 4;
 
 let made = 0;
 
-/** As wide as its button at least, on the side of it with more room when the whole doesn't fit under, and never past the screen. */
+/** As wide as its button at least, on the side of it with more room, so upward from the foot, and never past the screen. */
 function place(list: HTMLElement, button: HTMLElement): void {
-  const by = button.getBoundingClientRect(), tall = list.scrollHeight;
+  list.style.left = "0px";   // where it last stood would narrow it as it is measured
+  const by = button.getBoundingClientRect(), tall = list.scrollHeight + list.offsetHeight - list.clientHeight;
   const under = window.innerHeight - by.bottom - EDGE, over = by.top - EDGE;
-  const down = tall <= under || under >= over;
+  const down = under >= over;
   const height = Math.min(tall, down ? under : over);
   list.style.minWidth = `${Math.min(by.width, window.innerWidth - 2 * EDGE)}px`;
   list.style.maxHeight = `${height}px`;
@@ -32,7 +33,7 @@ function place(list: HTMLElement, button: HTMLElement): void {
 
 export function picker(className: string, picked: (value: string) => void, says = "heard-only"): Picker {
   const id = `pick-${++made}`;
-  const node = el("span", "pick"), label = el("label", says), button = el("button", `pick-button ${className}`);
+  const node = el("span", "own-pick"), label = el("label", says), button = el("button", `pick-button ${className}`);
   const shown = el("span", "pick-value"), list = el("span", "pick-list");
   let options = new Map<string, { node: HTMLElement }>();
   let all: readonly Choice[] = [], value = "", typed = "", forget = 0;
