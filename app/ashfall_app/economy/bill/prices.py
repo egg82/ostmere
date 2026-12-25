@@ -119,7 +119,8 @@ def counted(effect: Effect) -> bool:
 
 
 def _answer(town: Town, line: BillLine, question: Question) -> Price:
-    """What the answer that would set the line's state to what it is now costs. Another line's guard counts only if it comes earlier."""
+    """What the answer that would set the line's state to what it is now costs, and not what moving a guard over does. Another line's guard
+    counts only if it comes earlier."""
     state, lines = StateId(line.id), in_order(town)
     later = lines[lines.index(line) + 1:] if line in lines else ()
     told: dict[Name, Value | frozenset[str]] = {
@@ -128,7 +129,7 @@ def _answer(town: Town, line: BillLine, question: Question) -> Price:
     facts, now = town.facts.supposing(told), town.facts.value((Fact.STATE, state))
     asked = replace(town, facts=facts)
     stores, hours = dict[StoreId, int](), list[Effect]()
-    for answer in (*question.changes, *question.answers):
+    for answer in question.answers:
         if applied(answer.sets, lambda _: None).get(state) != now:
             continue
         for effect in first(answer.cost, facts.holds) or ():

@@ -7,6 +7,7 @@ from ..design.conditions import Fact, Facts, Name, Value
 from ..design.effects import Effect
 from ..design.facts import KeptFacts
 from ..design.ids import PersonId, StateId
+from ..design.parts.worked_out import OF_THE_WORKING
 from ..engine.core.ids import CardId
 from .state import CardState, Economy, Trip
 from .stores import Town, acts
@@ -32,7 +33,7 @@ def over(town: Town, put: Mapping[Name, Value | frozenset[str]]) -> Facts:
         return town.facts
     catalogue = town.plan.catalogue
     rules = {str(s.id): s.rule for s in catalogue.states.values()
-             if s.rule is not None and (s.fixed is None or not town.facts.holds(s.fixed))}
+             if s.rule is not None and s.id not in OF_THE_WORKING and (s.fixed is None or not town.facts.holds(s.fixed))}
     return KeptFacts(rules, {b.id: b.when for b in catalogue.beats.values()}, _Over(town.facts, put))
 
 

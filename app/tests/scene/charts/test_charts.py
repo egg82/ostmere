@@ -1,5 +1,6 @@
 """tools/scene/charts draws the map's sheets from the points in maps.jsonl (SC34): every ground item has its drawing, each lies
 where it was drawn once the page stands it, and the same rows give the same bytes."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -12,7 +13,8 @@ from ashfall_app.game.show.map.sheets import HIGH, WIDE
 SCENE = Path(__file__).resolve().parents[4] / "tools" / "scene"
 sys.path.insert(0, str(SCENE))
 from charts import build   # tools/scene, on the path from the line above
-from charts.hand import Hand, tooth
+from charts.hand import CHARCOAL, FADED, INK, Hand, tooth
+from charts.paper import paper
 
 SMALL = (120, 100)
 
@@ -29,6 +31,11 @@ def test_every_ground_item_of_a_sheet_has_its_drawing_and_no_other():
     for name, sheet in build.sheets().items():
         assert [g["id"] for g in sheet["ground"]] == list(build.SHEETS[name]), "in the order they lie in"
     assert build.SIZE == (WIDE, HIGH)
+
+
+def test_every_sheet_of_the_map_is_drawn():
+    every = [json.loads(line)["id"] for line in (build.ROOT / "content/reset/sheets/maps.jsonl").read_text().splitlines()]
+    assert every and sorted(every) == sorted(build.SHEETS)
 
 
 def test_the_table_has_a_row_for_each_case():
@@ -59,6 +66,70 @@ def test_the_same_seed_gives_the_same_drawing_and_another_seed_another():
     assert strokes("a").tobytes() == strokes("a").tobytes() != strokes("b").tobytes()
 
 
+def test_every_sheet_has_a_hide_to_be_drawn_on():
+    assert build.BARE.keys() == build.SHEETS.keys()
+
+
+def test_a_road_that_runs_off_the_hide_is_cut_at_its_edge():
+    hide = Image.new("RGBA", SMALL)
+    hide.paste((200, 190, 160, 255), (30, 0, 120, 100))
+    off: list[int] = []
+    for trimmed in (False, True):
+        h = Hand(tooth(SMALL, "a"), "a")
+        h.trimmed = trimmed
+        h.stroke([(5, 50), (90, 50)], 8, 1)
+        box = h.drawn(hide).getbbox()
+        assert box
+        off.append(box[0])
+    assert off[0] < 10 and off[1] == 30
+
+
+def test_a_second_hide_covers_what_was_there_and_is_drawn_on_in_its_turn():
+    first, second = Image.new("RGBA", SMALL, (200, 190, 160, 255)), Image.new("RGBA", SMALL)
+    second.paste((90, 100, 110, 255), (0, 0, 120, 50))
+    over, mark = Hand(tooth(SMALL, "a"), "a"), Hand(tooth(SMALL, "a"), "b")
+    over.lay(second)
+    assert over.drawn(first).getpixel((60, 20)) == (90, 100, 110, 255)
+    mark.on = second
+    mark.rub(60, 20, 12, 8)
+    assert mark.drawn(first).convert("RGB").getpixel((60, 20)) == (90, 100, 110)
+
+
 def test_nothing_is_written_inside_the_repo(capsys: pytest.CaptureFixture[str]):
     assert build.main([str(build.ROOT / "art")]) == 1
     assert not (build.ROOT / "art").exists()
+
+
+HELD = {"stick": "86ff9a6ed0b5f55f", "ink": "d8f815c535a59c7e"}
+"""One mark in each stick and ink the finished sheets are drawn with: their files are on the volume, so a change here would
+part them from what draws them."""
+
+
+@pytest.mark.parametrize("name", ["stick", "ink"])
+def test_what_drew_the_finished_sheets_still_draws_the_same(name: str):
+    h = Hand(tooth(SMALL, "a"), "a")
+    h.rub(50, 50, 10, 8)
+    h.stroke([(10, 20), (90, 70)], lifts=2, colour=INK if name == "ink" else CHARCOAL)
+    assert hashlib.sha256(h.drawn(Image.new("RGB", SMALL, "white")).tobytes()).hexdigest()[:16] == HELD[name]
+
+
+def test_paper_is_a_sheet_with_an_edge_and_no_nail_in_it():
+    """A nail is the one thing on a hide that is grey: old paper is brown all over."""
+    size = (240, 208)
+    sheet = paper(size, "a")
+    assert sheet.size == size and sheet.tobytes() == paper(size, "a").tobytes() != paper(size, "b").tobytes()
+    assert [sheet.getchannel("A").getpixel(at) for at in ((0, 0), (120, 104))] == [0, 255]
+
+    def grey(img: Image.Image) -> int:
+        dots = zip(*(band.tobytes() for band in img.split()), strict=True)
+        return sum(1 for red, _, blue, seen in dots if seen == 255 and red - blue < 14)
+    assert grey(sheet) == 0 < grey(build.BARE["ashwood_road"](size, "a"))
+
+
+def test_faded_ink_runs_into_the_sheet_as_ink_does():
+    took: list[bytes] = []
+    for colour in (INK, FADED):
+        h = Hand(tooth(SMALL, "a"), "a")
+        h.stroke([(10, 50), (110, 50)], 8, colour=colour)
+        took.append(h.drawn(Image.new("RGBA", SMALL, "white")).getchannel("A").tobytes())
+    assert took[0] == took[1]

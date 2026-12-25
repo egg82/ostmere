@@ -14,6 +14,7 @@ from ..bill.first_day import held as held_back
 from ..bill.paying import Billed, take
 from ..cardlife.hurts import healed
 from ..changes import held, shift
+from ..working.feeding import relit
 from ..hands.claims import owe
 from ..live import LiveFacts
 from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
@@ -121,12 +122,16 @@ def banked(dawned: Dawned) -> Economy:
     return town.economy
 
 
+def worked(dawned: Dawned) -> Economy:
+    return relit(dawned.town)
+
+
 def printed(dawned: Dawned) -> Economy:
     """What the lines count by the day (item E9)."""
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, printed)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, worked, printed)
 
 
 def passed(dawned: Dawned) -> Billed:

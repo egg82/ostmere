@@ -270,6 +270,7 @@
 {"id": "card_place.v5", "in": "card:o_place", "seq": 1, "who": "telling", "when": "taken_is=giles", "text": "Giles has been sleeping wherever he drops. Where should his bed be?", "from": "new"}
 {"id": "card_place.v6", "in": "card:o_place", "seq": 1, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "card_place_told", "in": "card:o_place", "seq": 2, "who": "telling", "when": "always", "text": "Their own people will remember which bed you chose for them.", "from": "path"}
+{"id": "row_o_place", "in": "row:o_place", "seq": 1, "who": "telling", "when": "always", "text": "Where is the bed made up?", "from": "new"}
 {"id": "btn_place_kin", "in": "card:o_place.kin", "seq": 1, "who": "telling", "when": "always", "text": "With his own people", "from": "new"}
 {"id": "card_place_kin", "in": "card:o_place.kin", "seq": 2, "who": "telling", "when": "taken_is=lewis", "text": "He sleeps behind the forge wall, beside the people he works with. Looking after him takes about {h} hours a day out of their work between them. You can move him on any day.", "from": "new", "fills": {"h": {"from": "r_place_kin", "example": "seven"}}}
 {"id": "card_place_kin.v2", "in": "card:o_place.kin", "seq": 2, "who": "telling", "when": "taken_is=hugh & pair_at=camp", "text": "He sleeps in town, beside Isabella, who's come in from the camp. Looking after him takes about {h} hours a day out of her work and his crew's. You can move him on any day.", "from": "new", "fills": {"h": {"from": "r_place_kin", "example": "seven"}}}
