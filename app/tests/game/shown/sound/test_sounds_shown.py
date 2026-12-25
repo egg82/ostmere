@@ -4,8 +4,12 @@ from dataclasses import replace
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact
 from ashfall_app.design.ids import BeatId, StretchId
 from ashfall_app.design.records import Screen
+from ashfall_app.economy.state import CardState
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import view
 from ashfall_app.game.drawn import Plays, SoundView
+from ashfall_app.game.save import Save
+from ashfall_app.story.state import Since
 from tests.design.design_sheets import compiled_found
 from tests.game.past_opening import past_opening
 from tests.game.shown.test_view_small import begun
@@ -64,12 +68,34 @@ def test_a_page_sound_names_its_page_and_a_caption_is_the_first_that_holds() -> 
     assert (everywhere.place, everywhere.caption, everywhere.pieces) == (None, "said", ())
 
 
+def test_the_first_two_days_have_a_fire_from_when_it_is_lit_music_that_goes_on_past_the_hand_over_and_one_howl() -> None:
+    made = compiled_found()[0]
+    new = begun(made)
+    lit = replace(new, economy=replace(new.economy, cards={**new.economy.cards, CardId("strike_fire"): CardState(1)}))
+    since = Since(0, 1)
+    seen = {**lit.story.seen, **{BeatId(b): since for b in ("t_evening", "t_h1")}}
+    evening = replace(lit, story=replace(lit.story, seen=seen))
+
+    def said(save: Save) -> list[tuple[Plays, tuple[str, ...], str | None]]:
+        return [(s.plays, s.pieces, s.place) for s in view(save, made).sounds]
+
+    fire = (Plays.BED, ("small_fire",), "town")
+    music = (Plays.MUSIC, ("still_first_mood", "still_first_mood_b", "music_spaces_between"), None)
+    assert said(new) == []
+    assert said(lit) == [fire]
+    assert said(evening) == [fire, music, (Plays.ONCE, ("wolf_howl",), None)]
+    assert said(past_opening(evening, made)) == [music]   # the same recordings, which the page carries on (sound.test.ts)
+
+
 def test_every_sound_of_the_first_two_stretches_with_a_recording_is_sent_with_it() -> None:
     made = compiled_found()[0]
     mine = {s.id: s for s in made.screens if s.kind == "screen" and "asset" in s.fields and s.stretch in ("i-0", "i-1")}
     assert mine
+    new = begun(made)
+    first = replace(new, economy=replace(new.economy, cards={**new.economy.cards, CardId("strike_fire"): CardState(1)}),
+                    story=replace(new.story, seen={**new.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_evening", "t_h1")}}))
     save = past_opening(begun(made), made)
     since = next(iter(save.story.since.values()))
     seen = {**save.story.seen, **{BeatId(b): since for b in ("SL1", "B5")}}
-    got = {s.sound: s.pieces for s in view(replace(save, story=replace(save.story, seen=seen)), made).sounds}
+    got = {s.sound: s.pieces for each in (first, replace(save, story=replace(save.story, seen=seen))) for s in view(each, made).sounds}
     assert [i for i in mine if not got.get(i)] == []
