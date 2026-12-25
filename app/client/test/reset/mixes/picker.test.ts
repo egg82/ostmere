@@ -1,20 +1,20 @@
-// The page's own picker (shell/pick/picker.ts), on the list of mixes: what it says it is, the keys a select takes, where the focus goes,
+// The page's own picker (shell/pick/picker.ts), on the editor's row of people: what it says it is, the keys a select takes, where the focus goes,
 // what shuts it, and that it stays up where it was while the view is drawn again.
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { page, pickerAt, wait, type Page } from "../page";
 
-const p = await page(["mixes/small"]);
+const p = await page(["largest_mix"]);
 p.root.querySelector('.tab[data-tab="mix"]')?.click();
-p.root.querySelector(".th-edit")?.click();
+p.root.querySelectorAll(".th-head .tq-side")[1]!.click();   // the player's mix: a rule runs the other
 await wait(30);
 
-const at = (): ReturnType<typeof pickerAt> => pickerAt(p, ".mix-pick");
+const at = (): ReturnType<typeof pickerAt> => pickerAt(p, ".head-pick");
 const focused = (): string | null => fakeDocument.activeElement?.getAttribute("data-value") ?? null;
 const key = (on: FakeEl, name: string): void => { on.dispatchEvent(new FakeEvent("keydown", { key: name })); };
 const isOpen = (): boolean => at().button.getAttribute("aria-expanded") === "true" && !at().list.hidden;
 const ids = at().offered;
-assert.ok(ids.length >= 2, "the save has mixes to pick from");
+assert.ok(ids.length >= 2, "the save has people to pick from");
 const [first, second] = ids as [string, string];
 const last = ids.at(-1)!;
 

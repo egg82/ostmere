@@ -146,10 +146,10 @@ def add_town_routes(router: APIRouter) -> None:
         account, towns = session.account(request), services.of(request).towns
         with _answered():
             catalogue = towns.catalogue()
-            got = towns.attempt(account, tuple(asked.action(a, catalogue) for a in sent.trying), sent.after)
+            got = towns.attempt(account, tuple(asked.action(a, catalogue) for a in sent.trying), sent.after, sent.as_saved)
             if not isinstance(got, Tried):
                 return _not_now(got, catalogue, account, services.of(request).accounts)
-            return preview(_view(got.save, catalogue, account), got.forecast, api.goals(got.save, catalogue),
+            return preview(_view(got.save, catalogue, account), got.forecast, got.whole, api.goals(got.save, catalogue),
                            api.skills(got.stood, got.save, catalogue))
 
 

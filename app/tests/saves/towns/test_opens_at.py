@@ -74,3 +74,15 @@ def test_a_rule_that_lets_go_of_the_store_first_leaves_no_time(town: Town, until
     page = Page(town, 20)
     page.done(_low(until))
     assert (_card(page, "rack")["opens_at"] is not None) is known
+
+
+def test_a_line_run_once_by_hand_says_when_it_lets_the_hands_go(town: Town) -> None:
+    page = Page(town, 400)
+    town.serve(catalogue=BY_HAND)
+    page.done({"kind": "set_queue", "queue": [{"kind": "run", "card": "dig"}]})
+    assert page.view["days"][0]["job"] == "dig"
+    when = _card(page, "rack")["opens_at"]
+    assert when is not None and when > page.view["at"]
+    assert _card(page, "haul")["opens_at"] == when
+    assert _at(page, when - 1)["one_tap"] is None
+    assert _at(page, when)["one_tap"] == "start"

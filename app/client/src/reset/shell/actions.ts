@@ -44,9 +44,9 @@ export class Actions {
   }
 
   /** How things would stand after these. Nothing is saved. */
-  async preview(trying: Action[]): Promise<Wire["Preview"] | Refused | null> {
+  async preview(trying: Action[], asSaved = false): Promise<Wire["Preview"] | Refused | null> {
     const after = this.count();
-    const got = await this.server.preview({ after, trying });
+    const got = await this.server.preview({ after, trying, as_saved: asSaved });
     return got.kind === "preview" ? got : got.kind === "refused" ? this.late(got, after) : null;
   }
 

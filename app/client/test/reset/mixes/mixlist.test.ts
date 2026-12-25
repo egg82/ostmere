@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
-import { page, payload, pickerAt, wait, type Page } from "../page";
+import { page, payload, wait, type Page } from "../page";
 
 const base = payload<Wire["Shown"]>("first_day").view;
 const job = (card: string, share: number) => ({ kind: "card" as const, card, share, name: card, finished: false });
@@ -33,7 +33,7 @@ assert.deepEqual(rows(p)[1]!.querySelector(".tq-jobs")!.children.map((n) => n.te
 p = await up("n");
 assert.deepEqual(said(p), [["Night", true, "false", "on now, rule 2"], ["Main", false, "true", "Otherwise"]]);
 await press(rows(p)[1]!.querySelector(".tq-side")!);
-assert.deepEqual(pickerAt(p, ".mix-pick").options.map((o) => o.textContent), ["Main", "Night \u00b7 now \u00b7 rule 2", "New mix"], "the editor's list says so too");
+assert.deepEqual(p.root.querySelectorAll(".mix-head .tq-row").map((r) => [r.querySelector(".tq-name")!.textContent, r.querySelector(".tq-note")!.textContent]), [["Night", "on now, rule 2"], ["Main", "Otherwise"]], "the editor's list says so too");
 p = await up("n");
 assert.deepEqual(rows(p).map((r) => r.querySelector(".tq-pick")!.children[0]!.textContent), ["", "\u2713"]);
 
@@ -50,8 +50,8 @@ assert.deepEqual(asked.map((a) => (a as { action: unknown }).action), [{ kind: "
 // Edit opens that mix, and New mix an empty one
 await press(handle(p));
 await press(rows(p)[1]!.querySelector(".tq-side")!);
-assert.equal(p.root.querySelectorAll(".mix-page .row-share").length, main.parts.length);
+assert.equal(p.root.querySelectorAll(".mix-page li.mt[data-part]").length, main.parts.length);
 p = await up("m");
 await press(handle(p));
 await press(p.root.querySelector(".th-head .mix-new")!);
-assert.equal(p.root.querySelectorAll(".mix-page .row-share").length, 0);
+assert.equal(p.root.querySelectorAll(".mix-page li.mt[data-part]").length, 0);

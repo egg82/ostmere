@@ -1,7 +1,7 @@
 // The Rules tab (SC75): one day's list on a tab of its own, the rule that is on marked, a tap on a rule's mix, and the ways to it.
 import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { changed, page, wait, type Page, choose, pickerAt } from "../page";
+import { changed, page, wait, type Page, choose } from "../page";
 import { atRest, press, rows } from "./rules";
 
 const one = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
@@ -43,7 +43,7 @@ const rule = all(p, ".rule-mix")[1]!;
 rule.focus();
 press(rule);
 await wait();
-assert.equal(pickerAt(p, ".mix-pick").value, "m1");
+assert.equal(one(p, ".mt-mix > .th-name").textContent, p.held.view!.mixes.find((m) => m.mix === "m1")!.name);
 fakeDocument.activeElement = null;   // as a browser does once the list leaves the page
 press(one(p, ".mix-head .head-sign"));
 await wait();
@@ -52,7 +52,7 @@ assert.ok(fakeDocument.activeElement === rule, "back on the rule, not on the mix
 press(all(p, ".rule-mix")[1]!);
 await wait();
 // the editor's button leads back to the list, and Back returns to the editor
-press(one(p, ".mix-tools .to-rules"));
+press(one(p, ".mt-foot .to-rules"));
 await wait();
 assert.equal(all(p, ".mix-page").length, 0);
 assert.equal(all(p, ".rule-row").length, 4);

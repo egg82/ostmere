@@ -4,7 +4,6 @@ import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
 import { Drafts, edited, type Draft } from "./drafts";
 import { nameOf } from "./facts";
-import { partsShown, type Showing } from "./offered";
 import { kept, keyOf, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
@@ -12,11 +11,10 @@ type Day = Wire["Day"];
 const LONGEST_NAME = 40;
 const NONE: Mix = { mix: "", name: "", parts: [], retired: null };
 
-export interface Shown { ref: Ref; name: string; share: number; order: number | null; waste: Wire["Waste"] | null; gone: boolean; finished: boolean }
-
 export class Editing {
   owner = "";
-  showing: Showing = { kind: "mix" };
+  /** What the player has called the new mix. */
+  named: string | null = null;
   /** The mix picked for somebody and not saved yet. */
   readonly picked = new Map<string, string>();
 
@@ -67,17 +65,29 @@ export class Editing {
     return { people, mixes, ruled: view.days.some(ruled) };
   }
 
-  /** What saving would send, and what the forecast is asked about. */
-  trying(): Action[] {
+  /** What saving sends. It puts no mix to work, but for the first of a day. */
+  saving(): Action[] {
     const { mix, draft } = this;
     if (this.unsaved) {
-      return kept(draft.now).length > 0 ? this.tryingAsNew(this.given) : [];
+      return kept(draft.now).length > 0 ? this.savingAsNew(this.name) : [];
     }
     if (this.stopped) return [];
-    return [
-      ...(edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) } as const] : []),
-      ...this.work(mix.mix),
-    ];
+    return edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) }, ...this.work(mix.mix)] : [];
+  }
+
+  /** What the forecast is asked: the mix, as edited or as saved, as if it were on. Nothing to try is the mix that is on, as saved.
+   * `null`: there is no such thing to ask about. */
+  trying(saved: boolean): Action[] | null {
+    const { mix, draft, day } = this;
+    if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return null;
+    const id = this.unsaved ? freeId(this.view) : mix.mix;
+    const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.name : null, parts: kept(draft.now) }];
+    return [...save, ...(day.running === id ? [] : [{ kind: "run_mix", owner: day.owner, mix: id } as const])];
+  }
+
+  /** The new mix's name: the one the player gave, or else the one it would be given. */
+  get name(): string {
+    return this.unsaved ? this.named ?? this.given : this.mix.name;
   }
 
   /** What a new mix is called until the player names it: today's name for the first, and after it its cards in order, with a number where another has that name. */
@@ -95,29 +105,10 @@ export class Editing {
     return this.goes ? [{ kind: "run_mix", owner: this.day.owner, mix }] : [];
   }
 
-  tryingAsNew(name: string): Action[] {
+  savingAsNew(name: string): Action[] {
     const mix = freeId(this.view);
     return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) },
       ...this.work(mix)];
-  }
-
-  /** What `after` or the view says of the day is said of this mix: it runs, or is the one that saving puts to work. */
-  runs(after: Wire["Preview"] | null): boolean {
-    return this.unsaved ? this.goes && after !== null : this.day.running === this.mix.mix || this.goes && after !== null;
-  }
-
-  /** `after`: the server's word on the edit, whose waste then takes the place of today's. */
-  tiles(after: Wire["Preview"] | null): Shown[] {
-    const { view, mix, day } = this;
-    const parts = this.draft.now;
-    const runs = this.runs(after);
-    const full = !runs ? [] : after ? after.rows_full.find((r) => r.owner === day.owner)?.full ?? [] : day.full;
-    const over = new Set(this.finished.map(keyOf));
-    return partsShown(view, mix, parts, this.showing).map((ref) => {
-      const at = parts.findIndex((p) => keyOf(refOf(p)) === keyOf(ref));
-      const waste = ref.kind === "card" ? full.find((w) => w.card === ref.id) ?? null : null;
-      return { ref, name: nameOf(view, mix, ref), share: shareOf(parts, ref), order: at < 0 ? null : at, gone: mix.retired?.id === ref.id, finished: over.has(keyOf(ref)), waste };
-    });
   }
 }
 

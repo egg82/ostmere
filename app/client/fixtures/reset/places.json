@@ -2595,6 +2595,34 @@
     "text": "More"
    },
    {
+    "word": "share_out",
+    "text": "Out"
+   },
+   {
+    "word": "add_job",
+    "text": "Add job"
+   },
+   {
+    "word": "mix_more",
+    "text": "More"
+   },
+   {
+    "word": "share_was",
+    "text": "was {n}%"
+   },
+   {
+    "word": "mix_on_now",
+    "text": "{mix} on now"
+   },
+   {
+    "word": "mix_draft",
+    "text": "draft"
+   },
+   {
+    "word": "other_stores",
+    "text": "Stores ({n})"
+   },
+   {
     "word": "turn_on",
     "text": "On"
    },

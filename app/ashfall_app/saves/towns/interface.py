@@ -61,6 +61,8 @@ class Tried:
     forecast: Forecast
     stood: Save
     """As it is, without the actions."""
+    whole: bool
+    """It looked as far as a preview ever looks. False: it was cut short, and what isn't in the forecast may still come."""
 
 
 @dataclass(frozen=True)
@@ -101,7 +103,7 @@ class Towns(Protocol):
         """The save as it would be now, for a question about it. It stores nothing, not even what a `Behind` reached: `open` does that."""
         ...
 
-    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
+    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int, as_saved: bool) -> Tried | Behind | Refused:
         """As `read`, with the actions done on a copy and looked ahead from."""
         ...
 
@@ -131,5 +133,5 @@ class NullTowns:
     def read(self, account_id: int, after: int) -> Now | Behind | Refused:
         raise TownUnavailable("the new game isn't here")
 
-    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int) -> Tried | Behind | Refused:
+    def attempt(self, account_id: int, trying: tuple[Action, ...], after: int, as_saved: bool) -> Tried | Behind | Refused:
         raise TownUnavailable("the new game isn't here")

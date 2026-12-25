@@ -30,7 +30,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
   const go = (to: typeof step): void => {
     tapFeedback();
     step = to;
-    forecast.try(to && to.mix ? [{ kind: "run_mix", owner: "player", mix: to.mix }] : []);
+    forecast.try(to && to.mix ? [{ kind: "run_mix", owner: "player", mix: to.mix }] : null);
     redraw();
     focusFirst(to ? ".plan-mix" : ".plan-open");
   };
