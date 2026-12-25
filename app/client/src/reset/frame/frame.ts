@@ -45,6 +45,8 @@ export class Frame {
   private place: string | null = null;
   /** The tab and the place that the stores under the picture were last drawn beside. */
   private at = "";
+  /** The newest view. The strip is drawn from it when the rest of the page still stands at the one before (shell.ts). */
+  private newest: View | null = null;
 
   constructor(private readonly ctx: ScreenContext) {
     this.strip = new Strip(ctx, this.node);
@@ -136,12 +138,13 @@ export class Frame {
     const here = home && (phone() ? STRIP_TABS.includes(tab) : tab === "work" && view.opened !== null);
     this.strip.node.hidden = !wide() && !here;
     if (this.telling) this.strip.covers();
-    else this.strip.draw(view, phone() ? here : !WIDE_TABS.includes(tab));
+    else this.strip.draw(this.newest ?? view, phone() ? here : !WIDE_TABS.includes(tab));
     this.talk.draw(view, this.telling);
   }
 
   /** Says this view's scene in the strip, if it is a short one. The strip's room is what the picture and the stores leave. */
   say(view: View, past: Set<string>): void {
+    this.newest = view;
     if (this.place === null) this.drawBeside(view, TOWN, null);
     const picture = this.pictureOf(view, this.place ?? TOWN);
     this.strip.take(view, past, picture?.drawing ?? null);

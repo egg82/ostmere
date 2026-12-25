@@ -1,6 +1,7 @@
 // SC22: while the player stays on the work page no card on it changes group or order; the groups are made afresh when it is opened or
 // come back to; a card comes or goes only with no finger down and 1.5 seconds after the last press.
 import assert from "node:assert/strict";
+import { BRIEF_MS } from "../../../src/reset/shell/asitwas";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, FakeEvent } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";
@@ -73,6 +74,7 @@ assert.deepEqual(groups(p), want(), "back from a day opens the page afresh");
 
 p = await page(["thirty_cards"]);
 p.held.take(payload<Wire["CatchingUp"]>("catching_up"));
+await wait(BRIEF_MS + 50);
 send(p, met);
 assert.deepEqual(groups(p), want(), "a new visit after time away opens it afresh");
 

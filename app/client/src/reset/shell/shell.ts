@@ -12,7 +12,7 @@ import { Asking } from "../questions/asking";
 import { Sight } from "../talk/sight";
 import { Notes } from "../talk/notes";
 import type { Actions } from "./actions";
-import { AsItWas } from "./asitwas";
+import { Cover } from "./asitwas";
 import type { Art } from "./art";
 import type { Server } from "./server";
 import { Last } from "../work/last";
@@ -55,17 +55,18 @@ export class Shell {
   /** The same by row, for a screen that is made again. */
   private readonly places = new Map<string, number>();
   private shownAt = 0;
+  /** The view that the page round a scene was last drawn from, and since when it had been on screen. */
+  private stood: { view: View; at: number } | null = null;
   /** Where the keyboard was on each screen that isn't in the page, by the row's key, or by the screen for one over a row. */
   private readonly hands = new Map<string | Screen, (now: HTMLElement) => boolean>();
   /** The scene beside it. */
   private telling: Screen | null = null;
   private mountedAt: string | Screen = "";
-  /** Up while the server works through the time away. The screen that was up is hidden under it, and what is unsaved on it stays. */
-  private asItWas: AsItWas | null = null;
+  private readonly cover: Cover;
   /** Where the player asked to go, while a scene is still in front of it. */
   private going: Where | null = null;
 
-  constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, private readonly art: Art,
+  constructor(private readonly root: HTMLElement, private readonly held: Held, actions: Actions, art: Art,
     send: Server["feedback"], account: AccountServer, pages: readonly ScreenRow[] = [], clock: () => number = () => performance.now()) {
     const asking = this.asking = new Asking(() => this.ctx.done(), () => this.ctx.visited.tab);
     this.rows = screens(asking, { fits: (view, ends) => this.ctx.fits(view, ends), stood: (end) => this.ctx.stood(end) }, this.past, pages, (ctx) => homeScreen(ctx, this.frame));
@@ -93,6 +94,7 @@ export class Shell {
         else this.arrive();
       },
     };
+    this.cover = new Cover(root, art, () => { this.goUnder(); }, () => { this.comeBack(); });
     this.visits = new Visits(this.ctx, () => this.ctx.done());
     this.frame = new Frame(this.ctx);
     root.replaceChildren(this.frame.node);
@@ -115,7 +117,8 @@ export class Shell {
   private changed(sent: Sent): void {
     if (this.up?.screen.holding?.()) return;
     if (sent.kind === "view") this.show(sent.view);
-    else this.showTownAsItWas(sent);
+    else if (this.cover.up || !this.shown) this.cover.draw(sent);
+    else this.cover.wait(() => this.show(this.held.view!), () => (this.up?.screen.holding?.() ? null : this.held.latest));
   }
 
   /** Goes on to where the player asked to go, if no scene is in front of it. A card and a skill are on the home screen's tabs. */
@@ -157,15 +160,32 @@ export class Shell {
     return row.id === "question" ? this.asking.current! : row.id;
   }
 
-  private show(view: View): void {
+  /** What the page is drawn from. With a scene nobody has read the server sends the town as it was before it: when the strip tells of that
+   * scene at once, the page stands as it is till the answer. */
+  private drawnFrom(sent: View): { view: View; at: number } {
+    const { stood } = this;
     const was = this.shown;
-    if (this.shown !== view) this.shownAt = performance.now();
-    this.shown = view;
-    this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
-    this.uncover();
-    this.frame.say(view, this.past);
+    this.shown ??= sent;   // the strip's words are a view's
+    this.frame.say(sent, this.past);
+    if (stood && this.frame.strip.waits(sent) && !this.rowOf(stood.view).goalOnly) return stood;
+    return { view: sent, at: sent === was ? this.shownAt : performance.now() };
+  }
+
+  private rowOf(view: View): ScreenRow {
     const row = this.rows.find((r) => r.when(view));
     if (!row) throw new Error("no screen for this view");
+    return row;
+  }
+
+  private show(sent: View): void {
+    const was = this.shown;
+    this.cover.off();
+    const from = this.drawnFrom(sent), { view } = from;
+    this.shown = view;
+    this.shownAt = from.at;
+    this.ctx.lightings.hear([view.picture, ...view.places.filter((p) => p.place !== TOWN).map((p) => p.picture)]);   // the town place's is view.picture (places/page.ts)
+    const row = this.rowOf(view);
+    if (!row.goalOnly || (wide() && !this.mounted)) this.stood = from;
     if (row.goalOnly && wide() && !this.mounted) this.standRound(view);
     const over = row.goalOnly ? null : this.over(row);
     this.visits.keep((o) => o === "home" || (o === "waiting" && this.asking.listed) || this.asking.has(o));
@@ -263,30 +283,16 @@ export class Shell {
     this.under.clear();
   }
 
-  private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>): void {
-    if (!this.asItWas) {
-      shutSheet();
-      this.asItWas = new AsItWas(this.art, sent);
-      if (this.mounted) this.scrolls.set(this.mounted, scrolled());
-      this.hide(true);
-      this.mounted?.away?.();
-      this.root.prepend(this.asItWas.node);
-      this.root.setAttribute("aria-busy", "true");
-      scrollPage(0);
-    }
-    this.asItWas.draw(sent);
+  /** The page goes under the town as it was: hidden, and what is unsaved on it stays. */
+  private goUnder(): void {
+    shutSheet();
+    if (this.mounted) this.scrolls.set(this.mounted, scrolled());
+    this.frame.node.hidden = true;
+    this.mounted?.away?.();
   }
 
-  private uncover(): void {
-    if (!this.asItWas) return;
-    this.asItWas.end();
-    this.asItWas = null;
-    this.hide(false);
-    this.root.removeAttribute("aria-busy");
+  private comeBack(): void {
+    this.frame.node.hidden = false;
     if (this.mounted) scrollPage(this.scrolls.get(this.mounted) ?? 0);
-  }
-
-  private hide(hidden: boolean): void {
-    this.frame.node.hidden = hidden;
   }
 }
