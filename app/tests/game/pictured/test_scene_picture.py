@@ -12,8 +12,10 @@ from ashfall_app.game.api import advance, view, visit
 from ashfall_app.game.calendar import Kept
 from ashfall_app.game.drawn import Light, Picture
 from ashfall_app.game.save import Save
+from ashfall_app.game.work import Named
 from tests.game.opening.ends.test_evening_told import THINGS, settled
 from tests.game.opening.test_handover import made
+from tests.game.shown.leaks import leaks
 from tests.story import small
 from tests.town.sheets import STRETCHES, one, person, side, spot, thing, town
 
@@ -144,3 +146,18 @@ def test_whom_the_scene_only_hears_is_not_in_its_picture() -> None:
     made_ = book("a")
     heard = replace(made_, beats={k: replace(v, heard=(ANN,)) for k, v in made_.beats.items()})
     assert [f.person for f in told(heard, unread(heard)).figures] == [PLAYER, BOB]
+
+
+def test_somebody_nobody_has_met_is_not_in_a_scenes_picture_unless_the_scene_has_them() -> None:
+    """SC52: she stands where the scene is told, is no part of it, and the town's picture has never drawn her."""
+    made_ = book("B1", backdrop="post")
+    cat = town(people=[person("cat", side("yard"), side("yard"))], spots=[spot("yard", 2, (500, 50), where="post")], pictures=[one("post")])
+    made_ = replace(made_, screens=(*made_.screens, *cat.screens), people={**made_.people, **cat.people})
+    save, her = unread(made_), PersonId("cat")
+    got = view(save, made_)
+    assert got.scene is not None and got.scene.picture is not None and her not in {f.person for f in got.scene.picture.figures}
+    assert (Named.PERSON, "cat") not in got.names and leaks(got, save, made_) == []
+    met = replace(save, page=replace(save.page, looked=replace(save.page.looked, people=frozenset({her}))))
+    now = view(met, made_)
+    assert now.scene is not None and now.scene.picture is not None and her in {f.person for f in now.scene.picture.figures}
+    assert (Named.PERSON, "cat") in now.names
