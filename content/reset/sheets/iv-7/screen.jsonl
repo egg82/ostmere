@@ -6,4 +6,4 @@
 {"id": "snd_chalk", "when": "seen:setters_asked", "sound": "chalk on a board, out of doors", "piece": ["chalk_a", "chalk_b"], "asset": ["chalk_a", "chalk_b"], "why": "setters_asked", "plays": "once"}
 {"id": "snd_ring", "when": "seen:last_lamp", "sound": "a pan being scrubbed with ash, out of doors, and a few people talking low", "piece": ["scrub", "voices_outdoors"], "asset": ["scrub", "voices_outdoors"], "why": "last_lamp", "plays": "once"}
 {"id": "snd_gate", "when": "road_over", "sound": "a heavy gate being shut and barred from inside, once", "piece": ["gate_shut_bar", "wood_knock"], "asset": ["gate_shut_bar", "wood_knock"], "why": "B45, where the player is at the gate. Nothing plays where they fell", "plays": "once"}
-{"id": "scr_map_cold", "when": "cold_open", "lines": ["scr_cold_open"], "why": "B45: the cold opens on the map, as far as the last cairn"}
+{"id": "scr_map_cold", "when": "cold_open", "lines": ["scr_cold_open"], "why": "B45: the cold opens on the map, as far as the last cairn", "leads": {"tab": "map"}}

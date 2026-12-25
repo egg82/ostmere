@@ -32,6 +32,14 @@ def test_somebody_who_stands_nowhere_is_found(change: Record, wrong: str) -> Non
     assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: lucy: {wrong}"]
 
 
+@pytest.mark.parametrize(("to", "wrong"), [({"card": "clay_hearth"}, []), (None, []), ({"card": "barn"}, ["it can't lead to {'card': 'barn'}"]), ({"person": "lucy"}, ["it can't lead to {'person': 'lucy'}"])])
+def test_a_line_leads_only_to_something_there(to: Record | None, wrong: list[str]) -> None:
+    sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]
+    line = next(x for x in sheets[0]["lines"] if x["in"] == "goal")
+    line["leads"] = to
+    assert places.problems(sheets, ROOT) == [f"{sheets[0].id}: {line['id']}: {w}" for w in wrong]
+
+
 @pytest.mark.parametrize("there", [{"person": "lucy"}, {"piece": "camp_fire"}, {"card": "clay_hearth"}])
 def test_somebody_can_go_with_a_person_a_thing_or_a_card(there: Record) -> None:
     sheets = [copy.deepcopy(SHEETS[0]), *SHEETS[1:]]

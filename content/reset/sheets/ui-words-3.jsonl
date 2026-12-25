@@ -207,3 +207,4 @@
 {"id": "map_lens", "kind": "heading", "text": "The lens office", "where": "the map", "serves": "SC34", "from": "new"}
 {"id": "map_quay", "kind": "heading", "text": "The old quay", "where": "the map", "serves": "SC34", "from": "new"}
 {"id": "map_thin", "kind": "heading", "text": "thin", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "hurt_open", "kind": "state", "text": "Hurt", "where": "cards and the party board, in place of `hurt` where nobody knows for how long", "serves": "SC27", "from": "new"}
