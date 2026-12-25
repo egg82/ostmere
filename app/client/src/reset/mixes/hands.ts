@@ -2,7 +2,7 @@
 // row opens the mix, and the name is the list of mixes, where another can be put to work.
 import { el, setText } from "../../ui/dom";
 import { partOpen } from "../shell/parts";
-import { picker } from "../shell/picker";
+import { picker } from "../shell/pick/picker";
 import type { ScreenContext, View } from "../shell/screen";
 import { endsOf, leftText, runOf, type Card } from "../work/facts";
 import type { Drafts } from "./drafts";

@@ -1,6 +1,6 @@
 // The top line: back, whose day it is, which mix they have, undo and save.
 import { el } from "../../ui/dom";
-import { picker, type Choice } from "../shell/picker";
+import { picker, type Choice } from "../shell/pick/picker";
 import type { ScreenContext } from "../shell/screen";
 
 export interface HeadShown { people: Choice[]; owner: string; mixes: Choice[]; mix: string; undo: boolean; save: boolean; saving: boolean }

@@ -2,7 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { el, setText, tapFeedback } from "../../../ui/dom";
 import { realStores } from "../../shell/parts";
-import { picker, type Choice } from "../../shell/picker";
+import { picker, type Choice } from "../../shell/pick/picker";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
 import { capOf, firstLevels, withLevel, type Cap, type Pair } from "./level";
