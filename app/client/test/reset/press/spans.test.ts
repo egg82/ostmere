@@ -54,6 +54,35 @@ for (const [kind, sel] of Object.entries(KINDS)) {
   assert.ok(told > 0, `${kind}: the page is told once the finger is up`);
 }
 
+// Space held down on a button is a press too: its click comes as the key comes up
+const key = (on: FakeEl, type: string, k = " "): boolean => on.dispatchEvent(Object.assign(new FakeEvent(type), { key: k }));
+for (const sel of [".card-tap", '.tab[data-tab="book"]']) {
+  const p = await page(["place/hard"]);
+  const on = p.root.querySelectorAll(sel).find(seen)!;
+  let clicks = 0;
+  on.addEventListener("click", () => { clicks += 1; });
+  key(on, "keydown");
+  send(p);
+  await wait(80);
+  assert.ok(!drawn(p), `${sel}: drawn under the key`);
+  key(on, "keyup");
+  assert.ok(on.isConnected, `${sel}: what was pressed left the page`);
+  on.click();
+  assert.equal(clicks, 1, sel);
+  await wait(80);
+  assert.ok(drawn(p), `${sel}: the page is told once the key is up`);
+}
+// a key whose end goes elsewhere, the focus with it, holds nothing on, and no other key holds anything
+for (const [k, end] of [[" ", true], ["Tab", false]] as const) {
+  const p = await page(["place/hard"]);
+  const on = p.root.querySelectorAll(".card-tap").find(seen)!;
+  key(on, "keydown", k);
+  if (end) on.dispatchEvent(new FakeEvent("blur"));
+  send(p);
+  await wait(80);
+  assert.ok(drawn(p), k);
+}
+
 // only the last of those that came is drawn, and a finger down again at once holds it on
 let p = await page(["place/hard"]);
 const tab = (): FakeEl => p.root.querySelector('.tab[data-tab="work"]')!;
