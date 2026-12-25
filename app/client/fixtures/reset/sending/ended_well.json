@@ -1493,6 +1493,7 @@
     "rules": [],
     "passed": [],
     "rule_on": null,
+    "holding": [],
     "full": [],
     "doing": null
    }
@@ -3131,43 +3132,59 @@
    },
    {
     "word": "rule_under",
-    "text": "Under {n}% {store}, until {m}%: {mix}"
+    "text": "under {n} until {m}"
    },
    {
     "word": "rule_over",
-    "text": "{n}% {store} or more, until down to {m}%: {mix}"
-   },
-   {
-    "word": "rule_season",
-    "text": "{season}: {mix}"
-   },
-   {
-    "word": "rule_need",
-    "text": "When {need}: {mix}, until it's met"
+    "text": "at or over {n} until {m}"
    },
    {
     "word": "rule_else",
-    "text": "Otherwise: {mix}"
+    "text": "Otherwise"
    },
    {
     "word": "rule_passed",
-    "text": "{mix} can't run, so this rule is passed over."
+    "text": "can't run"
    },
    {
     "word": "rule_on",
     "text": "on now"
    },
    {
+    "word": "rule_behind",
+    "text": "rule {n} first"
+   },
+   {
+    "word": "rule_now",
+    "text": "now {n}"
+   },
+   {
+    "word": "rule_now_of",
+    "text": "now {n} of {cap}"
+   },
+   {
+    "word": "heading/rule_needs",
+    "text": "Needs"
+   },
+   {
+    "word": "heading/rule_mixes",
+    "text": "Mixes"
+   },
+   {
+    "word": "heading/rule_jobs",
+    "text": "Jobs"
+   },
+   {
     "word": "delete_rule",
-    "text": "Delete rule"
+    "text": "Delete"
    },
    {
     "word": "rule_reaches",
-    "text": "reaches"
+    "text": "At or over"
    },
    {
     "word": "rule_falls",
-    "text": "is under"
+    "text": "Under"
    },
    {
     "word": "heading/rule_when",
@@ -3180,10 +3197,6 @@
    {
     "word": "new_rule",
     "text": "New rule"
-   },
-   {
-    "word": "rules_how",
-    "text": "The first rule that holds sets your mix, and it goes on working while you're away."
    },
    {
     "word": "rules_full",
