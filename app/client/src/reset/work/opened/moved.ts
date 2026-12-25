@@ -1,13 +1,13 @@
 // The rows of an open card, one for each store that the job takes or gives: now and after, and how the store goes (SC23).
-import { el, only } from "../../ui/dom";
-import { given, storeOf, taken } from "../head/moves";
-import { lasts } from "../head/rates";
-import { storeLine } from "../mixes/editor/does";
-import { fill } from "../places/townsrow";
-import type { ScreenContext, View } from "../shell/screen";
-import { ledTo, named } from "../talk/leads";
-import { shortBy, type Card } from "./facts";
-import { madeBy } from "./tile";
+import { el, only } from "../../../ui/dom";
+import { given, storeOf, taken } from "../../head/moves";
+import { lasts } from "../../head/rates";
+import { storeLine } from "../../mixes/editor/does";
+import { fill } from "../../places/townsrow";
+import type { ScreenContext, View } from "../../shell/screen";
+import { ledTo, named } from "../../talk/leads";
+import { shortBy, type Card } from "../facts";
+import { madeBy } from "../tile";
 
 /** `says`: now and after. `goes`: the store whose rate and end stand under it. `there`: the part of what it asks that there is, where that is short. */
 interface Move { key: string; id: string; name: string; says: (Node | string)[]; goes: View["stores"][number] | undefined; there: number | null }

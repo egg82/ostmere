@@ -1,12 +1,12 @@
 // An open card's stages in order, with what each takes, what is in the pile and what the next waits for (SC25, EN35, EN37), and the
 // price (SC26). A card with one stage or none has the price alone.
-import { el, keyed, only, rekey, setText } from "../../ui/dom";
-import type { ScreenContext, View } from "../shell/screen";
-import { needed, priceText, workText, type Card } from "./facts";
-import type { Change } from "./looked";
-import { markOf } from "./mark";
+import { el, keyed, only, rekey, setText } from "../../../ui/dom";
+import type { ScreenContext, View } from "../../shell/screen";
+import { needed, priceText, workText, type Card } from "../facts";
+import type { Change } from "../looked";
+import { markOf } from "../mark";
 import { moveRow, movesOf } from "./moved";
-import type { Part } from "./parts";
+import type { Part } from "../parts";
 
 export function stagesPart(ctx: ScreenContext): Part {
   const node = el("section", "stages");

@@ -53,16 +53,16 @@ assert.equal(card(p, "c01").querySelectorAll("li.job-stage").length, 5);
 assert.equal(card(p, "c01").querySelector(".stage"), null, "`stage` is the frame's column, whose css clips whatever else goes by it");
 assert.deepEqual(card(p, "c01").querySelectorAll(".stage-top").map((n) => n.textContent), ["1Built", "2Built", "3NextNew stageCan go on now", "4", "5"]);
 assert.deepEqual(card(p, "c01").querySelectorAll(".waits").map((n) => n.textContent), ["Four painters, and there are three.", "A dry day."]);
-assert.deepEqual(card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent), ["2 / 6", "2 / 2"]);
+assert.deepEqual(card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent), ["2 / 6", "now 45 →  after 43", ""], "short, paid, and what it gives, of which nobody is sure how much");
 assert.equal(card(p, "c01").querySelector(".price-title")!.textContent, "Changed");
 head(p, "c20").click();
 assert.deepEqual(card(p, "c20").querySelectorAll(".price-both").map((n) => n.textContent), ["Now 6 red paint", "Then 9 red paint"]);
 head(p, "c04").click();
 assert.ok(card(p, "c04").textContent.includes("1.6 marbles an hour wasted"));
-// one that takes nothing has no price, not an empty one
+// one that takes nothing has no price, but the row of the store it fills
 p.held.take(changed(p.held.latest!, (v) => ({ ...v, cards: v.cards.map((c) => (c.card === "c04" ? { ...c, price: [], work: 0, price_if_tapped: null, stages: [] } : c)) })));
 await wait();
-assert.equal(card(p, "c04").querySelectorAll(".price-title, ul.price").length, 0);
+assert.deepEqual(card(p, "c04").querySelectorAll(".price-title, .price-name").map((n) => n.textContent), ["marbles"]);
 
 // opened is looked at, at once; the mark stays while the player is on the page, and one that was only seen is told on leaving
 assert.deepEqual(p.server.looked, ["c01"]);
@@ -87,8 +87,8 @@ const priced = async (...have: (number | null)[]): Promise<string[]> => {
   head(p, "c01").click();
   return [...head(p, "c01").closest(".work-card")!.querySelectorAll(".card-need").filter((n) => n.classList.contains("short") && !n.classList.contains("step")).map((n) => n.textContent), ...card(p, "c01").querySelectorAll(".price-n").map((n) => n.textContent)];
 };
-assert.deepEqual(await priced(18.1 * 3_600_000, null), ["thing 1 18", "18 / 18", "18"]);
-assert.deepEqual(await priced(17.99 * 3_600_000), ["thing 0 17 / 18", "17 / 18"]);
+assert.deepEqual(await priced(18.1 * 3_600_000, null), ["thing 1 18", "now 41 →  after 23", "18", ""]);
+assert.deepEqual(await priced(17.99 * 3_600_000), ["thing 0 17 / 18", "17 / 18", ""]);
 
 // one tap: what is sent, and why not, at the card
 p = await page(["thirty_cards", "refused/short"]);
