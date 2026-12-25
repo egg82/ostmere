@@ -22,10 +22,10 @@ DAY = 24 * HOUR
 
 
 def raided_town(made: Catalogue, **states: str) -> Save:
-    """A Drift with the road to the post open, its second raid told, and food and wood in store."""
+    """A Drift with the road to the post open, its second raid told, the bill begun, and food and wood in store."""
     save = visit(past_opening(new_save(made, 7, 20 * HOUR), made), made, 0, True).save
     said = {StateId(k): v for k, v in {"season": "drift", "site": True, **states}.items()}
-    story = replace(save.story, states={**save.story.states, **said}, seen={**save.story.seen, BeatId("raid_2"): Since(0, 1)},
+    story = replace(save.story, states={**save.story.states, **said}, seen={**save.story.seen, BeatId("raid_2"): Since(0, 1), BeatId("clear_turn"): Since(0, 1)},
                     opened=save.story.opened | {StretchId("ii-5")})
     held = {StoreId(s): Segment(0, units(n), 0) for s, n in (("meals", 400), ("charwood", 400))}
     return replace(save, story=story, economy=replace(save.economy, stores={**save.economy.stores, **held}))
@@ -61,6 +61,13 @@ def test_a_guard_that_stands_turns_it_away_and_has_its_cost(made: Catalogue) -> 
     save = raided_town(made, guard_line="escort", season="still")
     (line,) = road(replace(save, story=replace(save.story, opened=save.story.opened | {StretchId("iv-4")})), made).guard_rows
     assert line.guard == "guard_line" and (line.cost or line.hours)
+
+
+def test_a_guard_that_no_bill_has_yet_has_no_cost_to_show(made: Catalogue) -> None:
+    save = raided_town(made, guard_food="escort", guard_wood="escort")
+    assert len(road(save, made).guard_rows) == 2
+    early = replace(save, story=replace(save.story, seen={b: at for b, at in save.story.seen.items() if b != "clear_turn"}))
+    assert road(early, made).guard_rows == () and road(early, made).guards == ("escort",)
 
 
 def test_a_word_that_the_sheets_lack_goes_by_its_id_and_fills_when_it_comes(made: Catalogue) -> None:

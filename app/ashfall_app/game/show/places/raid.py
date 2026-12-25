@@ -2,7 +2,7 @@
 from ....design.cards import BillLine
 from ....design.conditions import Fact
 from ....design.ids import BillId, PlaceId, StateId
-from ....economy.bill.prices import ENDED, price
+from ....economy.bill.prices import ENDED, joined, price
 from ....economy.hands.claims import owed_for
 from ....economy.limits.raiders import is_line_unread
 from ....economy.nights.guards import LINE_GUARD, PINNED
@@ -32,12 +32,13 @@ def _unread(d: Desk) -> bool:
 
 
 def _rows(d: Desk, raid: Ahead) -> tuple[GuardView, ...]:
-    """Those that are paid for. One that is off has a price for each answer, and so none of its own."""
+    """Those that are paid for: a guard whose line isn't on the bill yet costs nothing. One that is off has a price for each answer, and
+    so none of its own."""
     lines = {b.id: b for b in d.catalogue.bill}
     on = [g for g in GUARDS if d.facts.value((Fact.STATE, g)) not in (None, "none")]
     if raid.pins:
         on.append(StateId(PINNED))
-    return tuple(_row(d, lines[BillId(g)]) for g in on)
+    return tuple(_row(d, line) for g in on if joined(d.at.town, line := lines[BillId(g)]))
 
 
 def _row(d: Desk, line: BillLine) -> GuardView:
