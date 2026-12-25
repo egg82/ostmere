@@ -42,7 +42,7 @@ const open = async (change: (v: Wire["View"]) => Wire["View"] = start): Promise<
     };
   });
   await as(p, change);
-  one(p, ".to-day").click();
+  one(p, ".mix-entry button").click();
   await wait(5);
   asked.length = 0;
   return p;

@@ -64,7 +64,7 @@ assert.deepEqual(groups(p), want(), "and holds them again from there");
 
 // a day opened over the tab, and the town as it was while the server works through the time away
 p = await page(["thirty_cards"]);
-p.root.querySelector(".to-day")!.click();
+p.root.querySelector(".mix-entry button")!.click();
 assert.ok(p.root.querySelector(".mix-page"), "a day is over the tab");
 send(p, met);
 p.root.querySelectorAll(".mix-page button").find((b) => b.textContent === "\u2039")!.click();
@@ -123,6 +123,7 @@ for (const down of [false, true]) {
   timed();
   tap();
   send(p, [...over, news("n1")]);
+  pass(50);   // the tap is over, and the page is told
   for (let n = 0; n < 19; n++) { pass(400); tap(); }
   assert.deepEqual(groups(p), first, "tapped every 0.4 s, it waits");
   if (down) finger("pointerdown");

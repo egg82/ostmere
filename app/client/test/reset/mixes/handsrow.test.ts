@@ -30,6 +30,8 @@ assert.deepEqual([texts(p, ".to-day .hands-edit").length, texts(p, ".to-day .off
 assert.deepEqual([texts(p, ".to-day .day-over"), texts(p, ".to-day .hands-draft"), texts(p, ".to-day .hands-then")], [[], [], []], "nothing to say, so nothing said");
 assert.equal(all(p, ".plan-open").length, 0, "+ Plan is not on the work page");
 press(all(p, ".to-day")[0]!);
+assert.equal(all(p, ".mix-page").length, 0, "the row itself is nothing to press");
+press(all(p, ".mix-entry button")[0]!);
 assert.ok(all(p, ".mix-page").length === 1, "one tap opens the mix");
 assert.equal(all(p, ".mix-page .plan-open").length, 1, "+ Plan is in it");
 
@@ -72,7 +74,7 @@ assert.deepEqual(wasted(), [], "no mix runs");
 // no mix yet: a new one left unsaved shows its parts as chips
 p = await up({ mixes: [], days: [{ ...day, active: null, running: null }] });
 assert.deepEqual([texts(p, ".to-day .offer-both"), texts(p, ".to-day .offer-name"), texts(p, ".to-day .hands-edit")], [["New mix"], [], []]);
-press(all(p, ".to-day")[0]!);
+press(all(p, ".mix-entry button")[0]!);
 const added = [0, 1].map(() => {
   press(all(p, "button").find((b) => b.textContent === "Add")!);
   const tile = all(p, ".mix-tile")[0]!;

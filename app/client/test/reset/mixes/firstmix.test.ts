@@ -19,11 +19,11 @@ const add = (p: Page): string => {
 
 let p = await page(["quiet"], (server) => { server.open = () => Promise.resolve(structuredClone(none)); });
 assert.equal(entry(p), "New mix");
-press(all(p, ".to-day")[0]!);
+press(all(p, ".mix-entry button")[0]!);
 const names = [add(p), add(p)];
 press(button(p, "\u2039"));
 assert.equal(entry(p), "New mix \u00b7 Not saved yet");
-press(all(p, ".to-day")[0]!);
+press(all(p, ".mix-entry button")[0]!);
 assert.deepEqual(all(p, ".mix-row").map((n) => n.querySelector(".row-name")!.children[0]!.textContent), names, "what was left is still there");
 
 press(button(p, "Save"));
@@ -33,7 +33,7 @@ assert.ok(all(p, ".mix-ask").every((n) => n.hidden), "nothing is asked first");
 
 // a later one is offered its cards' names, and the player's own goes over them
 p = await page(["mixes/small", "mixes/small_after"]);
-press(all(p, ".to-day")[0]!);
+press(all(p, ".mix-entry button")[0]!);
 press(button(p, "Save as new"));
 const given = all(p, ".mix-row").map((n) => n.querySelector(".row-name")!.children[0]!.textContent).join(" + ").slice(0, 40).trim();
 assert.equal(Reflect.get(all(p, ".ask-name")[0]!, "value"), given);
@@ -43,6 +43,6 @@ assert.equal(Reflect.get(all(p, ".mix-ask")[0]!.querySelector(".main-button")!, 
 const alone = structuredClone(none), [byItself] = alone.view.cards.filter((c) => c.most === 0);
 byItself!.mixable = false;
 p = await page(["quiet"], (server) => { server.open = () => Promise.resolve(alone); });
-press(all(p, ".to-day")[0]!);
+press(all(p, ".mix-entry button")[0]!);
 const offers = all(p, ".mix-tile .tile-name").map((n) => n.textContent);
 assert.ok(offers.length > 0 && !offers.includes(byItself!.name), `${byItself!.name} is not among ${offers.join(", ")}`);

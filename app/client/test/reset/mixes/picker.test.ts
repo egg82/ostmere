@@ -6,7 +6,7 @@ import { page, pickerAt, wait, type Page } from "../page";
 
 const p = await page(["mixes/small"]);
 p.root.querySelector('.tab[data-tab="mix"]')?.click();
-p.root.querySelector(".to-day")?.click();
+p.root.querySelector(".mix-entry button")?.click();
 await wait(30);
 
 const at = (): ReturnType<typeof pickerAt> => pickerAt(p, ".mix-pick");

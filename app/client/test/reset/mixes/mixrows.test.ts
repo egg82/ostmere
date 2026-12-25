@@ -22,7 +22,7 @@ const openedWith = async (bar: Partial<Wire["DayBar"]>, ...parts: [string, numbe
   const mix = got.view.mixes.find((m) => m.mix === got.view.days[0]!.active)!;
   mix.parts = parts.map(([card, share, finished = false]) => ({ kind: "card", card, share, name: got.view.cards.find((c) => c.card === card)!.name, finished }));
   const p = await page(["mixes/small", "mixes/small_after"], (server) => { server.open = () => Promise.resolve(got); });
-  press(one(p, ".to-day"));
+  press(one(p, ".mix-entry button"));
   return p;
 };
 
@@ -120,7 +120,7 @@ assert.equal(one(p, ".mix-body > .plan").hidden, shown.view.opened === null);
   mix.parts = [{ kind: "card", card: a, share: 5000, name: "Gone off screen", finished: true }, { kind: "card", card: b, share: 3000, name: "Still on", finished: false }];
   got.view.cards = got.view.cards.filter((x) => x.card !== a);
   const q = await page(["mixes/small", "mixes/small_after"], (server) => { server.open = () => Promise.resolve(got); });
-  press(one(q, ".to-day"));
+  press(one(q, ".mix-entry button"));
   const [done, on] = all(q, ".mix-row") as [FakeEl, FakeEl];
   assert.ok(done.className.split(" ").includes("finished") && !on.className.split(" ").includes("finished"));
   assert.ok(done.textContent.startsWith("Gone off screen"), done.textContent);

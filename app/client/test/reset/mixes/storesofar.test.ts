@@ -23,7 +23,7 @@ async function row(cap: number, now: { value: number; rate: number; limit: numbe
     stores_after: [{ store: store.store, rate: then.rate, fills_at: at(then.fills), empties_at: at(then.empties) }],
   };
   const p = await page(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
-  press(p.root.querySelector(".to-day")!);
+  press(p.root.querySelector(".mix-entry button")!);
   press(p.root.querySelector(".mix-tile")!);
   await wait(200);
   return { until: p.root.querySelector(".store-until")!.textContent, over: p.root.querySelector(".effect-full")!.textContent };

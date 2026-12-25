@@ -47,7 +47,7 @@ const save = async (p: Page): Promise<void> => { press(button(p, "Save")); await
 
 // 1: the last entry of the list in the editor's head and on a phone's row, however many mixes there are
 let p = await up();
-press(all(p, ".to-day")[0]!);
+press(all(p, "button.to-day, .to-day button")[0]!);
 assert.equal(texts(p, ".mix-pick").at(-1), NEW);
 assert.equal(texts(p, ".mix-pick").length, base.mixes.length + 1);
 press(button(p, "\u2039"));
@@ -73,7 +73,7 @@ press(button(p, "\u2039"));
 choose(p, ".mix-entry .hands-pick", "");
 assert.deepEqual(rows(p), []);
 press(button(p, "\u2039"));
-press(all(p, ".to-day")[0]!);
+press(all(p, "button.to-day, .to-day button")[0]!);
 assert.ok(pickerAt(p, ".mix-pick").value !== "", "the row opens the mix at work again");
 
 // from the head's list, saving comes back to the mix that was open
@@ -86,7 +86,7 @@ assert.equal(pickerAt(p, ".mix-pick").value, was);
 
 // "save as a new mix" only saves too, and shows the copy
 p = await up();
-press(all(p, ".to-day")[0]!);
+press(all(p, "button.to-day, .to-day button")[0]!);
 press(button(p, "Save as new"));
 one(p, ".mix-ask").dispatchEvent(new FakeEvent("submit"));
 await wait(20);
@@ -95,7 +95,7 @@ assert.equal(pickerAt(p, ".mix-pick").value, (p.server.asked[0]!.action as { mix
 
 // saving an old mix that isn't on only saves it, and the page stays on it: the list is what puts a mix to work
 p = await up((v) => ({ ...v, mixes: [...v.mixes, { ...v.mixes[0]!, mix: "other", name: "Other" }] }));
-press(all(p, ".to-day")[0]!);
+press(all(p, "button.to-day, .to-day button")[0]!);
 const off = "other";
 choose(p, ".mix-pick", off);
 assert.equal(button(p, "Save").disabled, true, "nothing is edited, so there is nothing to save");
@@ -111,7 +111,7 @@ assert.deepEqual(sent(p), ["save_mix", "run_mix"]);
 
 // the first mix of a day that has none goes to work
 p = await up((v) => ({ ...v, mixes: [], days: v.days.map((d) => ({ ...d, active: null, running: null })) }));
-press(all(p, ".to-day")[0]!);
+press(all(p, "button.to-day, .to-day button")[0]!);
 addCard(p);
 await save(p);
 assert.deepEqual(sent(p), ["save_mix", "run_mix"]);

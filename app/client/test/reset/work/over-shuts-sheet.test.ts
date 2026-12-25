@@ -9,8 +9,9 @@ for (const pressed of [false, true]) {
   await tap(p, "x1", ".card-more");
   const open = sheet(p, "x1");
   assert.ok(open.open);
-  // a finger that went down just now holds the tile where it is
-  if (pressed) open.dispatchEvent(new FakeEvent("pointerdown"));
+  // a press on something a moment ago holds the tile where it is
+  if (pressed) for (const type of ["pointerdown", "pointerup"]) open.querySelector("button")!.dispatchEvent(new FakeEvent(type));
+  await wait(60);   // the press and its click are over
   send(p, at([{}]));
   await wait();
   assert.equal(row(p, "x1") !== undefined, pressed, "the case is the one meant");

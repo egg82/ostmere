@@ -24,7 +24,7 @@ export class Actions {
 
   /** Null once it is applied and its view is held, or why nothing was. Rejects when no answer came. */
   act(action: Action): Promise<Refused | null> {
-    const pressed = action.kind === "scene_shown" ? null : this.shown();
+    const pressed = action.kind === "scene_shown" ? null : this.held.told ?? this.shown();
     return this.inTurn(async () => {
       if (action.kind === "scene_shown") await this.words;
       const now = this.held.view;

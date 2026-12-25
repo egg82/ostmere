@@ -56,7 +56,7 @@ const uses: readonly [string, (p: Page) => void | Promise<void>][] = [
   ["skill", (at) => { press(one(at, '[data-tab="town"]')); press(one(at, ".skill-row .skill-name")); }],
   ["store", (at) => { press(one(at, '.store-row[data-store="s00"] .store-name')); }],
   ["mix", async (at) => {
-    press(one(at, ".to-day"));
+    press(one(at, ".mix-entry button"));
     for (let n = 0; n < 2; n++) { if (all(at, ".mix-tile").length === 0) press(button(at, "Add")); press(all(at, ".mix-tile")[0]!); }
     press(button(at, "Save"));
     await wait(20);
