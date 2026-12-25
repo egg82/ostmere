@@ -78,3 +78,10 @@ def test_the_states_hold_cards_of_every_kind() -> None:
     told = [(c.may_queue, c.opens_at is None, c.lacks is None) for seed in range(6) for busy in (False, True)
             for c in cards(town(seed, busy)).values() if c.queue_as is not None]
     assert {(True, True, False), (False, True, False), (False, True, True)} <= set(told)
+
+
+def test_the_wood_to_lay_may_be_queued_with_no_damp_wood_and_nobody_gathering_it() -> None:
+    save = town(1, False, every=True)
+    save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, StoreId("damp_wood"): put(0, 0)}))
+    card = cards(save)[CardId("lay_to_dry")]
+    assert card.may_queue and card.opens_at is None and card.lacks is not None
