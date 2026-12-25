@@ -48,7 +48,7 @@ export function roadPage(ctx: ScreenContext, id: string): Screen {
       const road = view.roads.find((r) => r.road === id);
       setText(title, road?.name ?? "");
       setText(head, ctx.word("heading/next_raid"));
-      const said = (road?.words ?? []).map((t) => el("p", "road-words", t));
+      const said = (road?.posted ?? []).map((t) => el("p", "road-words", t));
       only(body, [...said, ...(road?.forecast ? forecast(ctx, view, road, where) : [])]);
       head.hidden = !road?.forecast;
     },

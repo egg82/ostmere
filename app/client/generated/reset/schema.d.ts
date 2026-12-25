@@ -1786,11 +1786,14 @@ export interface components {
             loses: components["schemas"]["Amount"][];
             /** Guards */
             guards: components["schemas"]["Guard"][];
-            /** Words */
-            words: components["schemas"]["Words"][];
+            /**
+             * Posted
+             * @description What the sheets say on the road's page.
+             */
+            posted: components["schemas"]["Words"][];
             /**
              * Forecast
-             * @description False: only the words are known, and nothing above says where a raid would go.
+             * @description False: only `posted` is known, and nothing above says where a raid would go.
              */
             forecast: boolean;
         };

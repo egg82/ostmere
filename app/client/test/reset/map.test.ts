@@ -129,7 +129,7 @@ assert.equal(pageOf(view("map/road"), { to: "road", id: "r9", words: "no road" }
 p = await page(["map/road"], (server) => {
   const open = server.open;
   server.open = async () => changed(await open(), (v) => ({ ...v,
-    roads: v.roads.map((r) => ({ ...r, raids: null, loses: [], guards: [], words: ["Nobody is looking."], forecast: false })) }));
+    roads: v.roads.map((r) => ({ ...r, raids: null, loses: [], guards: [], posted: ["Nobody is looking."], forecast: false })) }));
 });
 tab(p);
 one(p, '.road-row[data-road="r1"]').click();

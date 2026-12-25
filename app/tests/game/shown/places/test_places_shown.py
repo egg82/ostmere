@@ -183,7 +183,7 @@ def test_words_for_a_road_stand_on_the_roads_page(made: Catalogue):
     got = shown_with(made, cards={"meet_walk": CardState(trip=trip, ends=90)})
     [road] = [r for r in got.raids if r.road == POST]
     assert road.words == (row.fields["text"],) and not road.forecast
-    assert [r.words for r in wire_view(got).roads] == [[row.fields["text"]]]
+    assert [r.posted for r in wire_view(got).roads] == [[row.fields["text"]]]
 
 
 def test_a_place_says_each_jobs_name_once():

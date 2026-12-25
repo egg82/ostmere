@@ -40,7 +40,7 @@ def screens(new: ScreenKind | None = None) -> list[a.Screen]:
 def road(t: Thing, raids: Thing | None, loses: list[Amount], costs: bool, on: tuple[bool, ...]) -> a.Road:
     rows = (("w1", "A lamp on the bridge", [amount(6, 2)]), ("w2", "Somebody sitting up with the dog", [amount(7, 5), amount(1, 3)]),
             ("w3", "A gate across the road", [amount(2, 40)]))
-    return a.Road(road=t.id, name=t.name, raids=raids, loses=loses, words=[], forecast=True,
+    return a.Road(road=t.id, name=t.name, raids=raids, loses=loses, posted=[], forecast=True,
                   guards=[a.Guard(guard=g, name=n, on=up, costs=c if costs else None) for (g, n, c), up in zip(rows, on)])
 
 
