@@ -35,7 +35,7 @@ def if_empty(d: Desk, card: Card) -> Party | None:
     """Those who leave with nothing more from the player (SC27), as the board would say of them if they were picked. Those the player has
     named are set aside, and nobody is tapped."""
     state = state_of(d.save.economy, card.id)
-    if not isinstance(card.doer, ByParty) or state.trip or not_built(card):
+    if not isinstance(card.doer, ByParty) or state.trip or state.next_party is None or not_built(card):
         return None
     town = d.at.town
     unnamed = replace(town, economy=replace(town.economy, cards={**town.economy.cards, card.id: replace(state, next_party=())}))

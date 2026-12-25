@@ -5,6 +5,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from ...design.ids import StateId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.state import Pause
 from ...engine.core.units import QUANTITY_SCALE
@@ -36,6 +37,8 @@ class Instant:
     """Hands on each of Economy.claims that is being worked off."""
     day: Callable[[StoreId], Day]
     """What a store does over a whole day at this instant."""
+    unread: frozenset[StateId] = frozenset()
+    """Levels that nobody reads from here to where time stops: neither counted nor stopped for."""
 
 
 def noted(at: Instant) -> Economy:

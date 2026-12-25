@@ -1,6 +1,6 @@
 """Who goes out on a card, who can't and why, and how long they are gone (EN41, EN42, EN43, EN46, EN106)."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 from fractions import Fraction
 
@@ -104,16 +104,36 @@ def party_now(town: Town, card: Card) -> Party:
     places = first(doer.slots, town.facts.holds) or 0
     could = (*doer.come, *(p for p in doer.if_empty if p not in doer.come))
     cant = {c.person: c for p in could if (c := why_not(town, card, p))}
-    picked = tuple(p for p in state.next_party if not _lost(town, p))
+    picked = tuple(p for p in state.next_party or () if not _lost(town, p))
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
-    alone = doer.least == 0 and state.tapped
-    by_itself = not state.next_party and not alone and not town.facts.holds(doer.waits)
+    alone = doer.least == 0 and state.tapped and state.next_party is not None
+    by_itself = state.next_party == () and not alone and not town.facts.holds(doer.waits)
     people = picked or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself else ())
     least = 1 if len(people) == 1 and people[0] in doer.alone else doer.least
     along = tuple(p for p in asked if p not in people and all(c.person != p for c in kept_from))
     return Party(people, along, least, places, tuple(cant.values()), not (picked or alone or by_itself), tuple(missing))
+
+
+def comes_off(town: Town, card: Card) -> bool:
+    """Naming nobody takes off who goes next (EN38): those the player named, and on an unlimited card whoever it sends by itself.
+    A card that goes once has nobody to take off once it is out."""
+    state = state_of(town.economy, card.id)
+    if card.stages is not None:
+        return bool(state.next_party) and not state.trip
+    if not isinstance(card.doer, ByParty) or card.at_share or card.at_dawn or state.next_party is None:
+        return False
+    return bool(state.next_party) or not party_now(town, card).unsent
+
+
+def restarts(town: Town, card: Card) -> bool:
+    """The player has stopped it, and started again it would send somebody with nobody named."""
+    state = state_of(town.economy, card.id)
+    if state.next_party is not None:
+        return False
+    cards = {**town.economy.cards, card.id: replace(state, next_party=(), tapped=True)}
+    return not party_now(replace(town, economy=replace(town.economy, cards=cards)), card).unsent
 
 
 def _lost(town: Town, person: PersonId) -> bool:

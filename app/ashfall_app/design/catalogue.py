@@ -1,6 +1,7 @@
 """The catalogue: every record of content/reset/sheets, compiled, in one file in the image. Nothing else holds content."""
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from enum import Enum
 from functools import cached_property
 from itertools import groupby
 
@@ -27,6 +28,16 @@ class CatalogueError(ValueError):
     def __init__(self, problems: tuple[str, ...]) -> None:
         super().__init__("; ".join(problems))
         self.problems = problems
+
+
+class Settles(Enum):
+    """What the story does once and for all as a condition comes to hold, or no longer does."""
+
+    OPENS = "opens"
+    ENDS = "ends"
+    PLAYS = "plays"
+    ASKS = "asks"
+    FIXES = "fixes"
 
 
 @dataclass(frozen=True)
@@ -201,18 +212,28 @@ class Catalogue:
         return {m.store: m for beat in self.beats.values() for m in beat.moves if m.inside and m.takes and self.effects.keys() >= {*m.inside}}
 
     @cached_property
-    def settles_by(self) -> frozenset[StateId]:
-        """The states the game counts whose change can settle something in the story for good. Time stops as one changes, since what
+    def settlers(self) -> Mapping[tuple[Settles, str], frozenset[StateId]]:
+        """By what of the story can settle for good, the states the game counts whose change can do so. Time stops as one changes, since what
         held for a while and holds no longer would else be missed."""
-        whens = [s.opens for s in self.stretches] + [s.ends for s in self.stretches] + [*self.whens.values()]
-        whens += [w for q in self.questions.values() for w in (q.when, q.again) if w is not None]
-        whens += [s.fixed for s in self.states.values() if s.fixed is not None]
-        todo = {str(s.id) for s in self.states.values() if s.fixed is not None} | _states(whens)
+        whens: dict[tuple[Settles, str], tuple[Condition, ...]] = {(Settles.OPENS, str(s.id)): (s.opens,) for s in self.stretches}
+        whens |= {(Settles.ENDS, str(s.id)): (s.ends,) for s in self.stretches}
+        whens |= {(Settles.PLAYS, beat): (when,) for beat, when in self.whens.items()}
+        whens |= {(Settles.ASKS, str(q.id)): tuple(w for w in (q.when, q.again) if w is not None) for q in self.questions.values()}
+        whens |= {(Settles.FIXES, str(s.id)): (s.fixed,) for s in self.states.values() if s.fixed is not None}
+        return {of: self._counted(_states(read) | ({of[1]} if of[0] is Settles.FIXES else set[str]())) for of, read in whens.items()}
+
+    def _counted(self, todo: set[str]) -> frozenset[StateId]:
+        """The states the game counts among these and all that their rules read."""
         out = set[str]()
         while todo:
             out.add(name := todo.pop())
             todo |= _states(case.when for case in self.rules.get(name, ())) - out
         return frozenset(s.id for s in self.states.values() if s.measured and s.id in out)
+
+    @cached_property
+    def settles_by(self) -> frozenset[StateId]:
+        """All that `settlers` has."""
+        return frozenset[StateId]().union(*self.settlers.values())
 
 
 def _states(whens: Iterable[Condition]) -> set[str]:

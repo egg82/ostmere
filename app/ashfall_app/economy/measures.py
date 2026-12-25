@@ -53,6 +53,7 @@ class Seen:
     full: frozenset[StoreId]
     workers: tuple[Worker, ...]
     day: Callable[[StoreId], Day]
+    unread: frozenset[StateId] = frozenset()
 
     @cached_property
     def kinds(self) -> Mapping[str, int]:
@@ -292,8 +293,8 @@ def rows_of(catalogue: Catalogue) -> dict[StateId, Row]:
 
 
 def counts(seen: Seen) -> dict[StateId, Value]:
-    return {**{name: row.value(seen) for name, row in rows_of(seen.town.plan.catalogue).items()}, **levels.held(seen.town, seen.table)}
+    return {**{name: row.value(seen) for name, row in rows_of(seen.town.plan.catalogue).items()}, **levels.held(seen.town, seen.table, seen.unread)}
 
 
 def turns(seen: Seen) -> list[Turn]:
-    return [*(turn for row in rows_of(seen.town.plan.catalogue).values() for turn in row.turns(seen)), *levels.turns(seen.town.plan.catalogue)]
+    return [*(turn for row in rows_of(seen.town.plan.catalogue).values() for turn in row.turns(seen)), *levels.turns(seen.town.plan.catalogue, seen.unread)]

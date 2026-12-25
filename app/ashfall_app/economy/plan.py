@@ -19,6 +19,7 @@ from .hands.leaving import owed_by_card
 from .limits.kinds import NO_STORE, fires, shares_in, spoils
 from .limits.later import LATER, NOT_THE_TOWNS
 from .limits.later import town_stores as town_stores
+from .limits.unread import for_the_story
 from .skills.tops import lift_of
 from .stages import goes
 
@@ -267,6 +268,10 @@ class Plan:
     @cached_property
     def numbered(self) -> Mapping[CardId, int | None]:
         return numbered(self.catalogue)
+
+    @cached_property
+    def for_the_story(self) -> frozenset[StateId]:
+        return for_the_story(self.catalogue)
 
     @cached_property
     def measured(self) -> frozenset[StateId]:

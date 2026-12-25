@@ -143,7 +143,7 @@ def run(economy: Economy, catalogue: Catalogue, facts: Facts, to: int, seed: int
     Between events every rate is constant, so splitting a span anywhere gives the same economy. `to` is never past the next dawn. A store that empties and refills in a repeating
     pattern is solved as a cycle, not stepped (EN79). `seed` is the save's, for the roll of a card that finishes.
     `seen` is shown every instant at which a rate or a count could change, and changes nothing. `bar` is the last step's, if the story made nothing of it."""
-    loop = Loop(economy, catalogue, facts, bar=bar)
+    loop = Loop(economy, catalogue, facts, bar=bar, watched=None if seen else watched)
     billed = paying.settle(loop.now().town)
     before = dict(loop.live.counts)
     if billed.economy != loop.economy:
