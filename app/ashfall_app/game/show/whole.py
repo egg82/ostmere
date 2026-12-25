@@ -18,7 +18,7 @@ from .desk import TOWN, desk
 from .folk import townsfolk
 from .names import names
 from .places import opened, page_name, places, screens
-from .sounds import sounds
+from .sound.sounds import sounds
 
 
 def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None = None) -> View:

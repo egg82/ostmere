@@ -1,12 +1,12 @@
 """The sounds whose `when` holds (SC62, SC63). The page picks what of them is heard."""
 from collections.abc import Mapping
 
-from ...design.evaluate import first
-from ...design.ids import PlaceId
-from ...design.records import Screen
-from ...design.sides import listed, words
-from ..drawn import Plays, SoundView
-from .desk import Desk
+from ....design.evaluate import first
+from ....design.ids import PlaceId
+from ....design.records import Screen
+from ....design.sides import listed, words
+from ...drawn import Plays, SoundView
+from ..desk import Desk
 
 STOP = "stop"
 

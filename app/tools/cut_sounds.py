@@ -10,13 +10,14 @@ import json
 import subprocess
 import time
 from pathlib import Path
+from typing import Any
 
 NUMBERED = ("freesound", "bbc-remarc")
 LOUDNESS = {"bed": -28.0, "silence": -28.0, "music": -20.0, "once": -18.0}
 """LUFS (the audio-curation skill, section 4)."""
 PEAK = -1.0
 
-type Row = dict[str, object]
+type Row = dict[str, Any]
 
 
 def lines(path: Path) -> list[Row]:
@@ -62,7 +63,7 @@ def loudness(cut: list[str]) -> tuple[float, float]:
 
 def make(src: Path, row: Row, plays: str, to: Path) -> None:
     span = row.get("cut")
-    cut = [*(["-ss", str(span[0]), "-to", str(span[1])] if isinstance(span, list) else []), "-i", str(src)]
+    cut = [*(["-ss", str(span[0]), "-to", str(span[1])] if span else []), "-i", str(src)]
     loud, peak = loudness(cut)
     gain = min(LOUDNESS[plays] - loud, PEAK - peak)
     subprocess.run(["ffmpeg", "-v", "error", "-y", *cut, "-vn", "-map_metadata", "-1", "-af", f"volume={gain:.2f}dB",
