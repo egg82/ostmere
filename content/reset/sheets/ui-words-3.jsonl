@@ -127,3 +127,13 @@
 {"id": "wall_camp", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "wall_watch", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "wall_house", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
+{"id": "queue_place", "kind": "button", "text": "Next {n}", "where": "a card that waits in the list under Next: its place there; a press takes it out", "serves": "SC23", "from": "new"}
+{"id": "queue_out", "kind": "button", "text": "Out", "where": "the list under Next: takes the row out", "serves": "SC23", "from": "new"}
+{"id": "share_out", "kind": "button", "text": "Out", "where": "mix editor, the first of an open row's keys: takes the job out of the mix", "serves": "SC38", "from": "new"}
+{"id": "add_job", "kind": "button", "text": "Add job", "where": "mix editor", "serves": "SC38", "from": "new"}
+{"id": "mix_more", "kind": "button", "text": "More", "where": "mix editor: the name, sharing evenly, saving as new and deleting", "serves": "SC38", "from": "new"}
+{"id": "share_was", "kind": "state", "text": "was {n}%", "where": "mix editor, under the name of a job whose share has changed", "serves": "SC39", "from": "new"}
+{"id": "mix_on_now", "kind": "state", "text": "{mix} on now", "where": "mix editor's head, while another mix than the one being edited is on", "serves": "SC39", "from": "new"}
+{"id": "mix_draft", "kind": "state", "text": "draft", "where": "the list of mixes: this one has changes that aren't saved", "serves": "SC37", "from": "new"}
+{"id": "mix_by_rule", "kind": "state", "text": "rule {n}", "where": "the list of mixes and the editor's head: the rule that runs this mix", "serves": "SC37", "from": "new"}
+{"id": "other_stores", "kind": "button", "text": "Stores ({n})", "where": "mix editor, after the jobs: the other stores an edit changes", "serves": "SC39", "from": "new"}
