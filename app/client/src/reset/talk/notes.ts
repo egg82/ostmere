@@ -3,7 +3,9 @@
 // goes with its cross, or when its thing is used: every tap and every done action comes here.
 // Where no gap holds it, on a phone none beside its thing, it lies over the strip (591): only from the first press after the strip's newest line has been on screen.
 // A sheet is modal and over everything, so no note is up while one is.
+import { httpApi } from "../../api/api";
 import type { Wire } from "../../api/reset";
+import { NEW_ACCOUNT } from "../../game/account/keeps";
 import { el } from "../../ui/dom";
 import { keptOf } from "../book/kept";
 import { phone, wide } from "../frame/scroll";
@@ -46,6 +48,8 @@ export class Notes {
   private readonly passed = new Passed();
   private up: { line: string; thing: HTMLElement } | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
+  /** The note beside the settings (SC79), once it has been shown: the account is then past it, and no later view has it. */
+  private mention: Note | null = null;
   private since: number | null = null;
   private timer = 0;
   private frame = 0;
@@ -120,7 +124,7 @@ export class Notes {
     const { ctx, view } = this.latest;
     this.waits = false;
     if (sheetUp()) return this.clear();
-    const waiting = view.notes.filter((n) => !this.gone.has(n.line));
+    const waiting = this.all(view).filter((n) => !this.gone.has(n.line));
     const found = (n: Note): { n: Note; thing: HTMLElement } | null => {
       const thing = thingOf(view, n);
       return thing ? { n, thing } : null;
@@ -149,8 +153,21 @@ export class Notes {
     if (this.place(next.thing)) {
       if (!this.told.has(next.n.line)) this.say.textContent = next.n.text;
       this.told.add(next.n.line);
+      this.mentioned(next.n);
     } else this.box.hidden = true;   // its thing has the ring while it waits
     this.look();
+  }
+
+  private all(view: View): readonly Note[] {
+    const kept = this.mention;
+    return kept && !view.notes.some((n) => n.line === kept.line) ? [...view.notes, kept] : view.notes;
+  }
+
+  /** One that doesn't arrive leaves the account to be sent the note again. */
+  private mentioned(n: Note): void {
+    if (this.mention || n.beside?.to !== "part" || n.beside.id !== "settings") return;
+    this.mention = n;
+    httpApi.putMePresentation({ ...NEW_ACCOUNT, reminder_mentioned: true }).catch(() => undefined);
   }
 
   /** The strip's newest line counts as seen while the strip is on screen with nothing of ours over it. */
@@ -292,7 +309,7 @@ export class Notes {
 
   /** This thing has been used: its note counts as dismissed. */
   used(ctx: ScreenContext, view: View, to: Used, id: string): void {
-    const lines = view.notes.filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
+    const lines = this.all(view).filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
     if (lines.length === 0) return;
     for (const line of lines) this.gone.add(line);
     ctx.actions.look({ note_ids: lines }).catch(() => undefined);
