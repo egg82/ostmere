@@ -150,13 +150,13 @@
 {"id": "l_night_2b", "in": "t_night_2", "seq": 2, "who": "telling", "when": "always", "text": "then nothing. lucy heard it. she sleeps, or seems to.", "from": "old:l_night_2b"}
 {"id": "l_morning_3", "in": "t_morning_3", "seq": 1, "who": "telling", "when": "always", "text": "lucy's up first, the fire fed. the stool's chip lies by the fire.", "from": "old:l_morning_3"}
 {"id": "l_walk_out.v2", "in": "t_walk_out", "seq": 1, "who": "telling", "when": "o_cart_opening=go", "text": "the path is all ash. her prints come down it, and yours go up.", "from": "new"}
-{"id": "l_walk_out", "in": "t_walk_out", "seq": 1, "who": "telling", "when": "o_cart_opening=she_goes", "text": "the gap stands empty. the ridge is far.", "from": "old:l_walk_out"}
+{"id": "l_walk_out", "in": "t_walk_out", "seq": 1, "who": "telling", "when": "always", "text": "the gap stands empty. the ridge is far.", "from": "old:l_walk_out"}
 {"id": "l_walk_out_2.v2", "in": "t_walk_out_2", "seq": 1, "who": "telling", "when": "o_cart_opening=go", "text": "fog fills the low ground behind you. the camp's smoke stands up out of it, straight.", "from": "new"}
-{"id": "l_walk_out_2", "in": "t_walk_out_2", "seq": 1, "who": "telling", "when": "o_cart_opening=she_goes", "text": "fog slides off the ridge and fills the low ground.", "from": "old:l_walk_out_2"}
+{"id": "l_walk_out_2", "in": "t_walk_out_2", "seq": 1, "who": "telling", "when": "always", "text": "fog slides off the ridge and fills the low ground.", "from": "old:l_walk_out_2"}
 {"id": "l_walk_out_3.v2", "in": "t_walk_out_3", "seq": 1, "who": "telling", "when": "o_cart_opening=go", "text": "it's steeper now. you stop twice to get your breath.", "from": "new"}
-{"id": "l_walk_out_3", "in": "t_walk_out_3", "seq": 1, "who": "telling", "when": "o_cart_opening=she_goes", "text": "the fire burns down a notch. no one comes back through the gap.", "from": "old:l_walk_out_3"}
+{"id": "l_walk_out_3", "in": "t_walk_out_3", "seq": 1, "who": "telling", "when": "always", "text": "the fire burns down a notch. no one comes back through the gap.", "from": "old:l_walk_out_3"}
 {"id": "l_walk_out_4.v2", "in": "t_walk_out_4", "seq": 1, "who": "telling", "when": "o_cart_opening=go", "text": "the top of the ridge is close, and very quiet.", "from": "new"}
-{"id": "l_walk_out_4", "in": "t_walk_out_4", "seq": 1, "who": "telling", "when": "o_cart_opening=she_goes", "text": "the light goes flat. still no one on the ridge path.", "from": "old:l_walk_out_4"}
+{"id": "l_walk_out_4", "in": "t_walk_out_4", "seq": 1, "who": "telling", "when": "always", "text": "the light goes flat. still no one on the ridge path.", "from": "old:l_walk_out_4"}
 {"id": "l_b4_1", "in": "t_b4_went", "seq": 1, "who": "telling", "when": "always", "text": "the ash holds the cart's shape. no cart.", "from": "old:l_b4_1"}
 {"id": "l_b4_2", "in": "t_b4_went", "seq": 2, "who": "telling", "when": "always", "text": "drag marks run off over the edge.", "from": "old:l_b4_2"}
 {"id": "l_b4_3", "in": "t_b4_went", "seq": 3, "who": "telling", "when": "always", "text": "wolf prints crowd the ground around it.", "from": "old:l_b4_3"}
