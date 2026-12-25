@@ -1,0 +1,33 @@
+// A store that a job or an answer moves: what there is now and what there will be after, each number once (SC17, SC23).
+import type { Wire } from "../../api/reset";
+import { el } from "../../ui/dom";
+import { around, change } from "../mixes/editor/does";
+import { heldAt, itemsHeld, itemsNeeded } from "../shell/amounts";
+import type { ScreenContext, View } from "../shell/screen";
+import { type Card, handsOn, shortBy } from "./facts";
+
+type Store = View["stores"][number];
+const GAP = "\u0001";
+
+const storeOf = (view: View, id: string): Store | undefined => view.stores.find((s) => s.store === id);
+
+/** "11 → 8". What there is of what is asked, "5 / 12", where that is short, or where the store itself doesn't change as it is read. */
+export function taken(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLElement {
+  if (p.have_units === null) return el("b", "need-have", itemsNeeded(p.need_units));
+  const now = storeOf(view, p.store)?.now, there = now ? heldAt(now, ctx.now()) : p.have_units - p.laid_units;
+  const was = itemsHeld(there), then = itemsHeld(Math.max(0, there - (p.need_units - p.laid_units)));
+  if (shortBy(p) > 0 || was === then) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(p.have_units), cap: itemsNeeded(p.need_units) }));
+  return change(ctx, was, then);
+}
+
+/** "2 → 4 / 12", the last its limit. Null: how much comes isn't sure, or nobody has counted what there is. */
+export function given(ctx: ScreenContext, view: View, card: Card, store: Store): (Node | string)[] | null {
+  const units = card.makes.find((m) => m.store === store.store)?.units;
+  if (units === undefined || !store.now) return null;
+  const there = heldAt(store.now, ctx.now());
+  // of a round that the hands are on the view has what was left as it was sent
+  const from = handsOn(view, card) ? heldAt(store.now, view.at) : there;
+  const then = Math.max(there, store.cap === null ? from + units : Math.min(store.cap, from + units));
+  const moved = change(ctx, itemsHeld(there), itemsHeld(then));
+  return store.cap === null ? [moved] : around(ctx, "amount", { n: GAP, cap: itemsHeld(store.cap) }, moved);
+}
