@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
+import { within } from "../../src/reset/places/map";
 import { Opened } from "../../src/reset/shell/fresh";
 import { pageOf } from "../../src/reset/talk/leads";
 import type { FakeEl } from "../fake-dom";
@@ -40,6 +41,13 @@ word.click();
 assert.equal(all(p, ".visit-page").length, 0);
 assert.ok(/\.map-words \{[^}]*pointer-events: none/.test(readFileSync("src/reset/css/map.css", "utf8")));
 assert.equal(one(p, ".drawn-map .picture-drawn").getAttribute("aria-label"), single.picture.shows, "read out as the sheet says it, with no time of day");
+
+// writing near an edge is pushed back onto the sheet whole, never broken inside a word, and stands clear of the hide's edge
+assert.deepEqual([within(4, 60, 360, 10), within(355, 60, 360, 10), within(180, 60, 360, 10)], [40, 320, 180]);
+assert.equal(within(20, 400, 360, 10), 180, "one that is too wide stands in the middle");
+const sheetRules = readFileSync("src/reset/css/map.css", "utf8");
+assert.ok(/\.map-word \{[^}]*min-width: min-content[^}]*overflow-wrap: normal/.test(sheetRules));
+assert.ok(/\.drawn-map > h2\.group-title \{[^}]*padding-inline: 1rem/.test(sheetRules), "the title begins where the tabs over it do");
 
 // the Rim is the outline of its parts together, and each cairn's lamp is a small mark that isn't pressed
 p = await page(["map/one"], (server) => {
@@ -167,7 +175,7 @@ p = await rim("map/rim_full", (server) => {
   server.open = async () => {
     const got = await open();
     if (got.kind !== "view") return got;
-    return { ...got, view: { ...got.view, notes: [{ line: "x1", text: got.view.rim_top[0]!, beside: null, links: [] }] } };
+    return { ...got, view: { ...got.view, notes: [{ line: "x1", text: got.view.rim_top[0]!, beside: null, links: [], leads: null }] } };
   };
 });
 assert.equal(all(p, ".rim-page").length, 1);

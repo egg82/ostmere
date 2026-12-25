@@ -1,14 +1,15 @@
 // One page of the Book: its title, its words with every name that leads somewhere, its sketch if it has one, whose it is
 // and what has gone from it (SC52, SC73).
+import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
 import { changeableOn, decidedRow } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
-import { linked, named, pageOf, whereIs } from "../talk/leads";
+import { leads, linked, named, pageOf, way, whereIs } from "../talk/leads";
 import { theirDays } from "./theirdays";
 import type { BookPage, Kept, Part } from "./kept";
 
-type Line = BookPage["lines"][number];
+type Line = Wire["Line"];
 
 /** A person's face where the view has them. */
 export function faceOf(ctx: ScreenContext, view: View, person: string, name: string): HTMLElement {
@@ -16,8 +17,8 @@ export function faceOf(ctx: ScreenContext, view: View, person: string, name: str
 }
 
 /** Changes when something drawn on the page would. */
-export function leafKey(view: View, page: Pick<BookPage, "lines"> & Partial<Pick<BookPage, "person" | "decided">>): string {
-  const to = page.lines.flatMap((l) => l.links).map((l) => pageOf(view, l)?.id
+export function leafKey(view: View, page: { lines: readonly Line[] } & Partial<Pick<BookPage, "person" | "decided">>): string {
+  const to = page.lines.flatMap((l) => [...l.links, ...(l.leads ? [l.leads] : [])]).map((l) => pageOf(view, l)?.id
     ?? (l.to === "question" ? [view.questions.some((q) => q.question === l.id), view.changeable.some((c) => c.question === l.id)] : null));
   const changes = page.person ? givenOn(view, { person: page.person, decided: page.decided ?? [] }) : [];
   return JSON.stringify([page, to, changes, page.lines.map((l) => l.person && whereIs(view, l.person)?.id)]);
@@ -31,7 +32,8 @@ export function written(ctx: ScreenContext, view: View, line: Line, cls = "book-
     p.append(who, " ");
   }
   if (!line.struck) {
-    p.append(...linked(ctx, view, line.text, line.links));
+    const go = line.leads && leads(ctx, view, line.leads);   // where a tap on the note goes (SC2)
+    p.append(...(go ? [way(go, line.text, (g) => { g(); })] : linked(ctx, view, line.text, line.links)));
     return p;
   }
   const drawn = el("s", "", line.text);
@@ -62,16 +64,8 @@ type Given = Parameters<typeof decidedRow>[1];
 function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Given[] {
   const theirs = page.person === null ? [] : changeableOn(view, { person: page.person });
   const rows = page.decided.map((q): Given => (q.change ? view.changeable.find((c) => c.question === q.question) : undefined)
-    ?? { question: q.question, paragraphs: q.paragraphs, answers: [{ button: q.button, stands: true }], fixed: true });
+    ?? { question: q.question, row_line: q.row_line, in_full: q.paragraphs, answers: [{ button: q.button, stands: true }], fixed: true });
   return [...rows, ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))];
-}
-
-/** An answer that is fixed, in plain text; one that can be changed is today's row. */
-function given(ctx: ScreenContext, d: Given): HTMLElement {
-  if (!("fixed" in d)) return decidedRow(ctx, d);
-  const node = el("p", "bf-ask");
-  node.append(d.paragraphs.join(" "), el("span", "", d.answers.find((a) => a.stands)?.button ?? ""));
-  return node;
 }
 
 export interface Leaf {
@@ -98,7 +92,7 @@ export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage,
     node.append(gone);
   }
   const asked = givenOn(view, page);
-  if (asked.length > 0) node.append(under(ctx, "asked", "leaf-decided", asked.map((d) => given(ctx, d))));
+  if (asked.length > 0) node.append(under(ctx, "asked", "leaf-decided", asked.map((d) => decidedRow(ctx, d))));
   if (page.person === null || page.day_ids.length === 0) return { node };
   const days = theirDays(ctx, kept, { page: page.page, person: page.person, day_ids: page.day_ids });
   node.append(under(ctx, "talked", "leaf-days", [days.node]));

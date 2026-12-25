@@ -122,7 +122,7 @@ assert.deepEqual([line().hidden, line().textContent], [false, word("waits_sent")
 own().click();
 await wait(10);
 assert.deepEqual(sent(), [picks(["rested", false, "never", null], ["hand", false, "never", "c21"])]);
-assert.deepEqual([parts(), values(), own().textContent], [[true, false, false, false], ["hand", "off", "never"], word("order_none")]);
+assert.deepEqual([parts(), values(), own().textContent], [[true, false, false, false], ["hand", "off", "never"], word("order_none_waits")]);
 assert.deepEqual([line().hidden, line().textContent], [false, word("waits_sent")]);
 
 // with a rule of its own that picks, the line that nobody goes unless sent is gone, and why the rule sends nobody still shows

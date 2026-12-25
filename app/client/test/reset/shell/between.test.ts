@@ -15,7 +15,7 @@ const behind = payload<Wire["CatchingUp"]>("catching_up");
 
 Object.defineProperties(FakeEl.prototype, { clientHeight: { get: () => 30 }, scrollHeight: { get: () => 10 } });
 
-const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const tells = (id: string): View["scene"] => ({ ...scene, scene_id: id, lines: [line(id)], picture: base.picture, moved: [], more: false });
 const view = (more: Partial<View> = {}): View => ({ ...base, home: [], ended: [], talk: [], scene: null, top_line: null, notes: [note], ...more });
 const all = view(), less = (id: string): View => view({ scene: tells(id), cards: base.cards.slice(0, 1), notes: [] });

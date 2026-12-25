@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -46,6 +43,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "unheard": true,
     "reply": false
    },
@@ -59,6 +57,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "unheard": true,
     "reply": false
    },
@@ -72,6 +71,7 @@
     "struck": false,
     "tap": null,
     "links": [],
+    "leads": null,
     "unheard": true,
     "reply": false
    }
@@ -84,7 +84,8 @@
      "to": "card",
      "id": "c01"
     },
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "n2",
@@ -93,7 +94,8 @@
      "to": "store",
      "id": "s01"
     },
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "n3",
@@ -102,7 +104,8 @@
      "to": "question",
      "id": "q3"
     },
-    "links": []
+    "links": [],
+    "leads": null
    },
    {
     "line": "n4",
@@ -114,7 +117,8 @@
       "id": "l1",
       "words": "The mill"
      }
-    ]
+    ],
+    "leads": null
    }
   ],
   "questions": [
@@ -4217,7 +4221,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "b257db1385ce5a79",
    "new_page_ids": [
     "j3",
     "j4",
@@ -5439,6 +5443,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",

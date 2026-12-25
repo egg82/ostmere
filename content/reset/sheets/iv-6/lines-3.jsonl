@@ -3,6 +3,7 @@
 {"id": "card_fresh_turn", "in": "card:o_fresh", "seq": 3, "who": "telling", "when": "always", "text": "You close the wound today, and they're on their feet tomorrow. It costs {h} hours of your own work. Whatever you were at waits until tomorrow.", "from": "new", "fills": {"h": {"from": "r_fresh_turn", "example": "twelve"}}}
 {"id": "btn_fresh_finish", "in": "card:o_fresh", "seq": 4, "who": "telling", "when": "always", "text": "Finish the day's work", "from": "new"}
 {"id": "card_fresh_finish", "in": "card:o_fresh", "seq": 5, "who": "telling", "when": "always", "text": "You finish what you were at today. They're off their feet for {d} days. By tonight the wound can't be closed any more.", "from": "new", "fills": {"d": {"from": "r_fresh_down", "example": "two"}}}
+{"id": "row_o_fresh", "in": "row:o_fresh", "seq": 1, "who": "telling", "when": "always", "text": "Which do you see to, the wound or the work?", "from": "new"}
 {"id": "o_fresh_turn.1", "in": "o_fresh=turn", "seq": 1, "who": "telling", "when": "always", "text": "You leave your work where it is and see to the arm. By the evening there's a line across it, and nothing else.", "from": "new"}
 {"id": "o_fresh_finish.1", "in": "o_fresh=finish", "seq": 1, "who": "telling", "when": "always", "text": "You tie the cloth tighter and go back to your work. You finish it by dark.", "from": "new"}
 {"id": "o_fresh_turn.2", "in": "o_fresh=turn", "seq": 2, "who": "john", "when": "hurt_who=john", "text": "Thank you. I'll be back on the carts tomorrow.", "from": "new"}

@@ -264,11 +264,11 @@ OWED: Mapping[str, tuple[str, ...]] = {
            "game:mark"),
     "E8": ("name_never",), "E9": ("page_unread",),
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short", "runs_down"),
-    "S1": ("cart_gone", "carts_gone", "poles_gone", "post_raided", "camp_raided", "watch_raided", "house_raided"),
+    "S1": ("poles_gone",),
     "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
     "S3": ("post_fuel", "old_oil_gone", "oil_nights", "lamps_bound", "lamps_plain"),
     "S4": ("walked_out", "below_far", "pelts_short", "game:furthest_paces"), "S5": ("hand_past",),
-    "S7": ("trouble_now", "trouble_who", "night_sleeper", "road_cleared"),
+    "S6": ("post_raided", "camp_raided", "watch_raided", "house_raided"), "S7": ("trouble_now", "trouble_who", "night_sleeper", "road_cleared"),
 }
 """The ONE list of counts that a later item brings, by that item (L3 takes its own out of the catalogue). It only gets shorter. The state keeps what the save has."""
 

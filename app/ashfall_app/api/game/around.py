@@ -3,7 +3,7 @@ from ...design.opening.needs import Tone
 from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
 from .base import Amount, At, HandSeconds, Id, Motion, Rate, Share, Thing, Units, Wire, Words
-from .words import Link
+from .words import Beside
 
 
 class Count(Wire):
@@ -13,7 +13,8 @@ class Count(Wire):
 
 class Goal(Wire):
     text: Words
-    links: list[Link]
+    leads: Beside | None
+    """Where a tap on it goes (SC44). Null: nowhere."""
     tallies: list[Count]
 
 

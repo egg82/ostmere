@@ -19,7 +19,7 @@ const upTab = (p: Page): string | undefined => all(p, ".tab").find((t) => t.getA
 // the goal waits on a card of the work page, and is above every tab, a place's page and a question
 const hard = payload<Shown>("place/hard");
 const id = hard.view.cards.find((c) => c.group !== null)!.card;
-const view: Shown = { ...hard, view: { ...hard.view, goal: { text: "Go there", links: [{ to: "card", id, words: "there" }], tallies: [] }, questions: [...hard.view.questions, { ...hard.view.questions[0]!, question: "q9" }] } };
+const view: Shown = { ...hard, view: { ...hard.view, goal: { text: "Go there", leads: { to: "card", id }, tallies: [] }, questions: [...hard.view.questions, { ...hard.view.questions[0]!, question: "q9" }] } };
 const p = await page(["place/hard"], (s) => { s.open = () => Promise.resolve(view); });
 Object.assign(window, { scrollTo: (_x: number, y: number) => { scroll(y); } });
 const go = async (): Promise<void> => { one(p, ".goal-line").click(); await wait(10); };

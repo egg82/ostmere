@@ -293,6 +293,7 @@
 {"id": "o_build_2_richard.1", "in": "o_build_2=richard", "seq": 1, "who": "richard", "when": "always", "text": "Will somebody hold the ladder for me?", "from": "new"}
 {"id": "o_build_2_left.1", "in": "o_build_2=left", "seq": 1, "who": "richard", "when": "always", "text": "I went up by myself last night. One of those poles is a thumb short of the wall.", "from": "new"}
 {"id": "card_open_book_told", "in": "card:o_open_book", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel has gone to bed, and their book is still on the bench by the fire. Nobody has asked you to do anything about it.", "from": "new"}
+{"id": "row_o_open_book", "in": "row:o_open_book", "seq": 1, "who": "telling", "when": "always", "text": "Do you open Sorrel's book?", "from": "new"}
 {"id": "btn_open_book_open", "in": "card:btn_open_book_open", "seq": 1, "who": "telling", "when": "always", "text": "Open it", "from": "new"}
 {"id": "card_open_book_open", "in": "card:card_open_book_open", "seq": 1, "who": "telling", "when": "always", "text": "You'd read a page or two of what Sorrel writes down.", "from": "new"}
 {"id": "o_open_book_open.1", "in": "o_open_book=open", "seq": 1, "who": "telling", "when": "always", "text": "You open it by the fire. Each page has a question at the top, and under it the names of the people who answered.", "from": "new"}

@@ -203,12 +203,11 @@ class RaidState:
 
     @property
     def took(self) -> str | None:
-        """Which place on the road the raid to be told next took from. None where it was turned away, or came to the town. The larder's
-        is said though nothing went: no guard stands there."""
+        """Which place on the road the raid to be told next took from. None where it was turned away, or came to the town."""
         place, store, _ = self.untold[0] if self.untold else (None, None, 0)
         if place == GAP:
             return "town"
-        return str(place) if place != "town" and (store or place == "larder") else None
+        return str(place) if store and place != "town" else None
 
 
 @dataclass(frozen=True)

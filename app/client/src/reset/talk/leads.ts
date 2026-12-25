@@ -5,6 +5,8 @@ import { partOpen, storesShown } from "../shell/parts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 
 type Link = Wire["Link"];
+/** What `links` and `leads` both say: which thing, of which kind. */
+type To = Wire["Beside"] & { words?: string };
 type Go = () => void;
 
 /** Where this person is. Null: away from every place with a page, or nobody the player has met. */
@@ -29,7 +31,7 @@ function cardAt(view: View, id: string): Where | null {
   return card.group !== null ? { page: "card", id } : card.at_place && placeAt(view, card.at_place.id);
 }
 
-export function pageOf(view: View, link: Link): Where | null {
+export function pageOf(view: View, link: To): Where | null {
   switch (link.to) {
     case "place": return placeAt(view, link.id);
     case "card": return cardAt(view, link.id);
@@ -50,14 +52,18 @@ function changedAt(view: View, question: string): Where | null {
 }
 
 /** Null: what it names isn't on any page there is. */
-export function leads(ctx: ScreenContext, view: View, link: Link): Go | null {
+export function leads(ctx: ScreenContext, view: View, link: To): Go | null {
+  if (link.to === "tab") {
+    const tab = view.screens.find((s) => s.screen === link.id)?.screen;
+    return tab ? () => { ctx.toTab(tab); } : null;
+  }
   if (link.to === "question" && view.questions.some((q) => q.question === link.id)) return () => { ctx.asking.open(link.id); };
   const to = link.to === "question" ? changedAt(view, link.id) : pageOf(view, link);
   return to && (() => { ctx.goTo(to); });
 }
 
 /** Every name on the page that leads somewhere is made here. `here`: the place whose page it is written on, which it doesn't lead to. */
-function way(go: Go, words: string, went: (go: Go) => void): HTMLButtonElement {
+export function way(go: Go, words: string, went: (go: Go) => void): HTMLButtonElement {
   const node = el("button", "way", words);
   node.type = "button";
   node.addEventListener("click", () => { tapFeedback(); went(go); });

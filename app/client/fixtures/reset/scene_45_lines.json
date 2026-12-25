@@ -6,13 +6,10 @@
   "town": "Lower Example",
   "goal": {
    "text": "Paint the mill door before the rain comes.",
-   "links": [
-    {
-     "to": "place",
-     "id": "l1",
-     "words": "the mill door"
-    }
-   ],
+   "leads": {
+    "to": "place",
+    "id": "l1"
+   },
    "tallies": [
     {
      "have": 1,
@@ -43,7 +40,8 @@
      "face": null,
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x1",
@@ -54,7 +52,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x2",
@@ -65,7 +64,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x3",
@@ -76,7 +76,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x4",
@@ -87,7 +88,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x5",
@@ -102,7 +104,8 @@
       "x": 300,
       "y": 360
      },
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x6",
@@ -113,7 +116,8 @@
      "face": null,
      "struck": true,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x7",
@@ -124,7 +128,8 @@
      "face": null,
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x8",
@@ -135,7 +140,8 @@
      "face": "face_p03",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x9",
@@ -146,7 +152,8 @@
      "face": "face_p03",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x10",
@@ -157,7 +164,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x11",
@@ -168,7 +176,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x12",
@@ -179,7 +188,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x13",
@@ -190,7 +200,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x14",
@@ -201,7 +212,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x15",
@@ -212,7 +224,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x16",
@@ -223,7 +236,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x17",
@@ -234,7 +248,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x18",
@@ -245,7 +260,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x19",
@@ -256,7 +272,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x20",
@@ -267,7 +284,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x21",
@@ -278,7 +296,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x22",
@@ -289,7 +308,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x23",
@@ -300,7 +320,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x24",
@@ -311,7 +332,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x25",
@@ -322,7 +344,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x26",
@@ -333,7 +356,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x27",
@@ -344,7 +368,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x28",
@@ -355,7 +380,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x29",
@@ -366,7 +392,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x30",
@@ -377,7 +404,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x31",
@@ -388,7 +416,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x32",
@@ -399,7 +428,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x33",
@@ -410,7 +440,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x34",
@@ -421,7 +452,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x35",
@@ -432,7 +464,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x36",
@@ -443,7 +476,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x37",
@@ -454,7 +488,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x38",
@@ -465,7 +500,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x39",
@@ -476,7 +512,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x40",
@@ -487,7 +524,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x41",
@@ -498,7 +536,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x42",
@@ -509,7 +548,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x43",
@@ -520,7 +560,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x44",
@@ -531,7 +572,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     }
    ],
    "picture": {
@@ -1698,7 +1740,7 @@
   "rim_top": [],
   "rim_under": [],
   "book": {
-   "revision": "17e0511dcc88160e",
+   "revision": "b257db1385ce5a79",
    "new_page_ids": [
     "j3",
     "j4",
@@ -2920,6 +2962,10 @@
    {
     "word": "order_none",
     "text": "Use the rule for every job"
+   },
+   {
+    "word": "order_none_waits",
+    "text": "No rule: you pick"
    },
    {
     "word": "order_who",

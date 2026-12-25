@@ -1,6 +1,9 @@
 """The Book's parts (SC52): one row of them, each from when it has something in it, but the chronicle, which is there from the first."""
 from dataclasses import replace
 
+import pytest
+
+from ashfall_app.api.game.convert_words import chapter
 from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
@@ -10,7 +13,7 @@ from ashfall_app.engine.core.ids import CardId, LineKey
 from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.page import Note
 from ashfall_app.game.save import Save
-from ashfall_app.game.told import BookPart, PartView
+from ashfall_app.game.told import Beside, BookPart, LinkTo, PartView
 from ashfall_app.story.state import Said
 from tests.saves.towns.conftest import GAME
 from tests.story.small import flag, line
@@ -123,3 +126,14 @@ def test_done_is_there_for_the_long_work_alone_which_is_never_new():
     assert book[BookPart.LONG_WORK].title == "The long work"
     [page] = book[BookPart.LONG_WORK].pages
     assert not page.new
+
+
+@pytest.mark.parametrize(("tab", "there"), [("work", Beside(LinkTo.TAB, "work")), ("no_such_tab", None)])
+def test_a_notes_copy_leads_where_the_note_does_while_that_is_there(tab: str, there: Beside | None) -> None:
+    record = Screen("screen", "older", ALWAYS, {"lines": (OLD.line,), "leads": {"tab": tab}})
+    made = replace(MADE, screens=(*MADE.screens, record))
+    sent = view(noted(Note(OLD)), made)
+    [chapter_] = [chapter(p) for p in sent.book if p.part is BookPart.NOTES]
+    [line_] = chapter_.pages[0].lines
+    assert sent.notes[0].leads == there
+    assert (line_.leads and (line_.leads.to, line_.leads.id)) == (there and (there.to, there.id))

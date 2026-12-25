@@ -97,6 +97,7 @@
 {"id": "mary_serves.12.v2", "in": "mary_serves", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "mary_serves.13", "in": "mary_serves", "seq": 13, "who": "constance", "when": "always", "text": "Then somebody should say so out loud, so that everybody knows what they're getting.", "from": "new"}
 {"id": "card_bowls_told", "in": "card:o_bowls", "seq": 1, "who": "telling", "when": "always", "text": "This is how the pot's shared out at every supper from now on. You can change it at any supper, but people will remember which you said first.", "from": "new"}
+{"id": "row_o_bowls", "in": "row:o_bowls", "seq": 1, "who": "telling", "when": "always", "text": "How is the pot shared out?", "from": "new"}
 {"id": "btn_bowls_equal", "in": "card:btn_bowls_equal", "seq": 1, "who": "telling", "when": "always", "text": "One bowl each, all the same", "from": "new"}
 {"id": "card_bowls_equal", "in": "card:card_bowls_equal", "seq": 1, "who": "telling", "when": "always", "text": "Nobody gets more than anybody else, and nobody can say it isn't fair. The sick get no extra, so they're in bed for as long as they would have been anyway. It'll look as if you didn't stand up for Mary.", "from": "new"}
 {"id": "btn_bowls_sick", "in": "card:btn_bowls_sick", "seq": 1, "who": "telling", "when": "always", "text": "More for the sick", "from": "new"}
@@ -110,6 +111,7 @@
 {"id": "o_bowls_to_sick.1", "in": "o_bowls>sick", "seq": 1, "who": "mary", "when": "always", "text": "Good. I'll want the big spoon back, for the sick.", "from": "new"}
 {"id": "o_bowls_left.1", "in": "o_bowls=left", "seq": 1, "who": "constance", "when": "always", "text": "Everyone gets one bowl, sick or well, and I'll say each name as I pour it.", "from": "path"}
 {"id": "card_martin_why_told", "in": "card:o_martin_why", "seq": 1, "who": "telling", "when": "always", "text": "Martin says that the sick get more. He hasn't said why.", "from": "new"}
+{"id": "row_o_martin_why", "in": "row:o_martin_why", "seq": 1, "who": "telling", "when": "always", "text": "Do you ask Martin why?", "from": "new"}
 {"id": "btn_martin_why_ask", "in": "card:btn_martin_why_ask", "seq": 1, "who": "telling", "when": "always", "text": "Ask Martin why", "from": "new"}
 {"id": "card_martin_why_ask", "in": "card:card_martin_why_ask", "seq": 1, "who": "telling", "when": "always", "text": "It takes a few minutes, and it doesn't settle anything about the bowls. You can ask him before you choose or after.", "from": "new"}
 {"id": "o_martin_why_ask.1", "in": "o_martin_why=ask", "seq": 1, "who": "telling", "when": "always", "text": "Martin's drying the bowls by himself. You ask him why the sick should get more. He dries two more before he answers.", "from": "new"}
@@ -134,6 +136,7 @@
 {"id": "oil_spoon.11", "in": "oil_spoon", "seq": 11, "who": "catherine", "when": "always", "text": "Is there enough for all of that?", "from": "new"}
 {"id": "oil_spoon.12", "in": "oil_spoon", "seq": 12, "who": "ursula", "when": "always", "text": "No. That's a day's oil.", "from": "new"}
 {"id": "card_oil_told", "in": "card:o_oil", "seq": 1, "who": "telling", "when": "always", "text": "The traps give about {n} oil a day. It can go to one of these at a time, and you can change which at any supper.", "from": "new", "fills": {"n": {"from": "r_traps_oil", "example": "eight"}}}
+{"id": "row_o_oil", "in": "row:o_oil", "seq": 1, "who": "telling", "when": "always", "text": "Where does the eel oil go?", "from": "new"}
 {"id": "btn_oil_legs", "in": "card:btn_oil_legs", "seq": 1, "who": "telling", "when": "always", "text": "Give it to the children", "from": "new"}
 {"id": "card_oil_legs", "in": "card:card_oil_legs", "seq": 1, "who": "telling", "when": "always", "text": "Toby, Maud and Ivo get a spoonful each every day. Their legs have started to bow, and this straightens them. It takes {n} oil a day and the rest goes into the store, but Ralph and the lamps go without.", "from": "new", "fills": {"n": {"from": "r_oil_legs", "example": "three"}}}
 {"id": "btn_oil_ralph", "in": "card:btn_oil_ralph", "seq": 1, "who": "telling", "when": "always", "text": "Give it to Ralph", "from": "new"}
@@ -207,6 +210,7 @@
 {"id": "table_forms.11", "in": "table_forms", "seq": 11, "who": "constance", "when": "always", "text": "A {n}. I'll tell anybody who asks me.", "from": "new", "fills": {"n": {"from": "r_table_tenth", "example": "tenth"}}}
 {"id": "table_forms.12", "in": "table_forms", "seq": 12, "who": "ulric", "when": "always", "text": "It's for the next thin week. You'd sooner there was some, wouldn't you?", "from": "new"}
 {"id": "card_hoard_told", "in": "card:o_hoard", "seq": 1, "who": "telling", "when": "always", "text": "About {n}% of the pot now goes into the cellar every day, and the three at the far end look after it. You can leave it there, or you can have it back in the pot.", "from": "new", "fills": {"n": {"from": "r_table_tenth over the pot's meals a day, as a percent", "example": "10"}}}
+{"id": "row_o_hoard", "in": "row:o_hoard", "seq": 1, "who": "telling", "when": "always", "text": "What's done with the food in the cellar?", "from": "new"}
 {"id": "btn_hoard_stand", "in": "card:btn_hoard_stand", "seq": 1, "who": "telling", "when": "always", "text": "Let it stand", "from": "new"}
 {"id": "card_hoard_stand", "in": "card:card_hoard_stand", "seq": 1, "who": "telling", "when": "always", "text": "The pot's a little thinner every night. If a thin week comes, the food will be there, but it'll be theirs to give out. You can still decide to draw on it later, for as long as the Still lasts.", "from": "new"}
 {"id": "btn_hoard_draw", "in": "card:btn_hoard_draw", "seq": 1, "who": "telling", "when": "always", "text": "Draw on it for the pot", "from": "new"}
@@ -225,6 +229,7 @@
 {"id": "pale_ask.2", "in": "pale_ask", "seq": 2, "who": "telling", "when": "always", "text": "Sorrel's come down with another one. They've stopped in front of the line, and they haven't put it down.", "from": "new"}
 {"id": "pale_ask.3", "in": "pale_ask", "seq": 3, "who": "sorrel", "when": "always", "text": "May I ask who puts the pale stones here?", "from": "path"}
 {"id": "card_pale_told", "in": "card:o_pale", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel's waiting to hear, and will act on what you tell them. It can't be changed afterwards.", "from": "new"}
+{"id": "row_o_pale", "in": "row:o_pale", "seq": 1, "who": "telling", "when": "always", "text": "What do you tell Sorrel?", "from": "new"}
 {"id": "btn_pale_you", "in": "card:btn_pale_you", "seq": 1, "who": "telling", "when": "always", "text": "Say, \"You did.\"", "from": "new"}
 {"id": "card_pale_you", "in": "card:card_pale_you", "seq": 1, "who": "telling", "when": "o_book=give", "text": "Sorrel will know who it is. They can write it in their book and read it there every morning, so the page will take them a little longer each day.", "from": "new"}
 {"id": "card_pale_you.1.v2", "in": "card:card_pale_you", "seq": 1, "who": "telling", "when": "always", "text": "Sorrel will know who it is, for today. They have no book to write it in, so it'll be gone by tomorrow, and they'll have to ask somebody again.", "from": "new"}

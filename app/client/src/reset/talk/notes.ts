@@ -11,7 +11,7 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
-import { linked } from "./leads";
+import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
 import { Passed } from "./passed";
 import { type Box, over, placeBy, type Spot } from "./place";
@@ -169,8 +169,8 @@ export class Notes {
   }
 
   private fill(ctx: ScreenContext, view: View, n: Note): void {
-    const words = el("p", "note-words");
-    words.append(...linked(ctx, view, n.text, n.links));
+    const words = el("p", "note-words"), go = n.leads && leads(ctx, view, n.leads);
+    words.append(...(go ? [way(go, n.text, (g) => { this.dismiss(ctx, n.line); g(); })] : linked(ctx, view, n.text, n.links)));
     this.box.dataset["note"] = n.line;
     this.lie(null);
     this.full = [...words.childNodes];

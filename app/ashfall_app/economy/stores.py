@@ -120,10 +120,10 @@ def mouths(town: Town) -> int:
 def acts(town: Town, effect: Effect) -> bool:
     """It holds, and nothing that holds has taken over (EN5). An unpaid line of the bill is not among the facts."""
     known = {} if town.economy.unpaid else _ACTING.of(town.facts.stands, dict[EffectId, bool])
-    return known[effect.id] if effect.id in known else known.setdefault(effect.id, _holds(town, effect) and not any(_holds(town, e) for e in town.plan.overruled.get(effect.id, ())))
+    return known[effect.id] if effect.id in known else known.setdefault(effect.id, stands(town, effect) and not any(stands(town, e) for e in town.plan.overruled.get(effect.id, ())))
 
 
-def _holds(town: Town, effect: Effect) -> bool:
+def stands(town: Town, effect: Effect) -> bool:
     return effect.id not in town.stopped and town.facts.holds(effect.when)
 
 

@@ -9,7 +9,7 @@ type View = Wire["View"];
 type To = NonNullable<Wire["Note"]["beside"]>["to"];
 const quiet = payload<Wire["Shown"]>("quiet");
 const COMING = { at: quiet.view.at + 3600, later: false };
-const note = (line: string, to: To, id: string): Wire["Note"] => ({ line, text: `About ${id}.`, beside: { to, id }, links: [] });
+const note = (line: string, to: To, id: string): Wire["Note"] => ({ line, text: `About ${id}.`, beside: { to, id }, links: [], leads: null });
 const NOTES = [note("mix", "part", "mix"), note("rules", "part", "rules"), note("coming", "part", "coming"),
   note("skill", "skill", "k1"), note("store", "store", "s00")];
 
@@ -119,3 +119,12 @@ for (const opened of [null, { open_parts: ["mix" as const], open_skills: [] }]) 
   await wait(1600);
   assert.equal(upNote(), "mix");
 }
+
+// a note that leads somewhere is its words to tap, which goes there (SC2)
+({ p } = await open((v) => ({ ...v, notes: [{ ...note("card", "card", v.cards[0]!.card), leads: { to: "tab", id: v.screens.at(-1)!.screen } }] })));
+await beside("card", `[data-card="${quiet.view.cards[0]!.card}"]`);
+const way = noteBox().querySelector(".note-words .way");
+assert.equal(way?.textContent, `About ${quiet.view.cards[0]!.card}.`);
+press(way!);
+await wait(20);
+assert.ok(p.server.looked.includes("card"), "following it dismisses it");

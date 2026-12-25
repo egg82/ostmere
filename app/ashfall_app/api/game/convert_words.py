@@ -3,10 +3,15 @@ from collections.abc import Iterable
 from hashlib import sha256
 
 from ...game import told
+from ...game.views.notes import NoteSpoken, NoteView
 from ...game.work import Named
 from . import words
 from .convert_drawn import picture
 from .names import Names
+
+
+def beside(b: told.Beside | None) -> words.Beside | None:
+    return None if b is None else words.Beside(to=b.to, id=b.id)
 
 
 def link(k: told.Link) -> words.Link:
@@ -17,6 +22,7 @@ def line(s: told.Spoken) -> words.Line:
     return words.Line(
         line=s.line, text=s.text, voice=s.voice, person=s.person, name=s.name, face=s.face, struck=s.struck,
         tap=None if s.tap is None else words.TapOn(name=s.tap.name, x=s.tap.x, y=s.tap.y), links=[link(k) for k in s.links],
+        leads=beside(s.leads) if isinstance(s, (told.HomeSpoken, NoteSpoken)) else None,
     )
 
 
@@ -53,8 +59,8 @@ def ended(n: Names, e: told.EndedView) -> words.Ended:
     )
 
 
-def note(x: told.NoteView) -> words.Note:
-    return words.Note(line=x.line, text=x.text, beside=None if x.beside is None else words.Beside(to=x.beside.to, id=x.beside.id), links=[link(k) for k in x.links])
+def note(x: NoteView) -> words.Note:
+    return words.Note(line=x.line, text=x.text, beside=beside(x.beside), links=[link(k) for k in x.links], leads=beside(x.leads))
 
 
 def chapter(p: told.PartView) -> words.Chapter:
@@ -62,7 +68,7 @@ def chapter(p: told.PartView) -> words.Chapter:
         part=p.part, title=p.title,
         pages=[words.BookPage(page=g.page, title=g.title, lines=[line(x) for x in g.lines], person=g.person,
                               sketch=g.sketch, gone=list(g.gone), day_ids=list(g.days), day_number=g.day_number,
-                              decided=[words.Decided(question=q.question, paragraphs=list(q.asked), button=q.answer, change=q.change) for q in g.decided]) for g in p.pages],
+                              decided=[words.Decided(question=q.question, row_line=q.row_line, paragraphs=list(q.asked), button=q.answer, change=q.change) for q in g.decided]) for g in p.pages],
     )
 
 

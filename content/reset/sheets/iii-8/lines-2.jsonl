@@ -234,7 +234,9 @@
 {"id": "o_teller.2.v2", "in": "card:o_teller", "seq": 2, "who": "telling", "when": "o_book=give", "text": "Sorrel wakes up not knowing anybody. Somebody could tell them their name, where they are and where the water is, and give them their page to read.", "from": "new"}
 {"id": "o_teller.2.v3", "in": "card:o_teller", "seq": 2, "who": "telling", "when": "always", "text": "Sorrel wakes up not knowing anybody. Somebody could tell them their name, where they are and where the water is. There's no page to give them, and with one they'd be ready for work sooner.", "from": "new"}
 {"id": "o_teller.3", "in": "card:o_teller", "seq": 3, "who": "lucy", "when": "always", "text": "It has to be someone who's here every morning. Half of them you're out on the road, or you've died and you're waking up at the stone.", "from": "path"}
+{"id": "row_o_teller", "in": "row:o_teller", "seq": 1, "who": "telling", "when": "always", "text": "Who sits with Sorrel at first light?", "from": "new"}
 {"id": "card_teller_2_told", "in": "card:o_teller_2", "seq": 1, "who": "telling", "when": "always", "text": "Kate wants to know again who should sit with Sorrel at first light. It would be every morning from then on.", "from": "new"}
+{"id": "row_o_teller_2", "in": "row:o_teller_2", "seq": 1, "who": "telling", "when": "always", "text": "Who sits with Sorrel at first light now?", "from": "new"}
 {"id": "o_teller.bridget", "in": "o_teller=bridget", "seq": 1, "who": "telling", "when": "always", "text": "Bridget looks at the stick across her knees for a while.", "from": "new"}
 {"id": "o_teller.bridget.2", "in": "o_teller=bridget", "seq": 2, "who": "bridget", "when": "always", "text": "I've sat with somebody like this before. Not for long.", "from": "path"}
 {"id": "o_teller.ambrose", "in": "o_teller=ambrose", "seq": 1, "who": "ambrose", "when": "always", "text": "There's a place next to mine, at the end of the bench. Sorrel can have that. It's out of the draught.", "from": "new"}
@@ -269,6 +271,7 @@
 {"id": "card_asking_again.v2", "in": "card:card_asking_again", "seq": 1, "who": "telling", "when": "always", "text": "You don't tell her what it was about. You tell John to ask her himself, and he'll have to do it at the far table, in front of everybody who eats there.", "from": "new"}
 {"id": "card_asking_follows", "in": "card:o_asking", "seq": 1, "who": "telling", "when": "asker=john", "text": "What should John do about Elizabeth? Whatever you say, he's going to do it by tomorrow night.", "from": "new"}
 {"id": "card_asking_follows.v2", "in": "card:o_asking", "seq": 1, "who": "telling", "when": "always", "text": "What do you say to Elizabeth? Whatever it is, she'll have done something about it by tomorrow night.", "from": "new"}
+{"id": "row_o_asking", "in": "row:o_asking", "seq": 1, "who": "telling", "when": "always", "text": "What does John do about Elizabeth?", "from": "new"}
 {"id": "o_asking.told", "in": "o_asking=told", "seq": 1, "who": "john", "when": "asker=john", "text": "You'd tell her? All right. I'll be out at the racks. I won't look round.", "from": "new"}
 {"id": "o_asking.told.v2", "in": "o_asking=told", "seq": 1, "who": "elizabeth", "when": "always", "text": "He was what? Where is he?", "from": "new"}
 {"id": "o_asking.again", "in": "o_asking=again", "seq": 1, "who": "john", "when": "asker=john", "text": "Leave out the road. All right. What do I put there instead?", "from": "new"}
@@ -280,6 +283,7 @@
 {"id": "card_message_ivo", "in": "card:card_message_ivo", "seq": 1, "who": "telling", "when": "always", "text": "He tells the elder about the frog in the water barrel. Nobody asks her what the Warm folk are short of.", "from": "new"}
 {"id": "card_message_lucy", "in": "card:card_message_lucy", "seq": 1, "who": "telling", "when": "always", "text": "He asks the elder what the Warm folk are short of. She doesn't hear about the frog, and Ivo will mind.", "from": "new"}
 {"id": "card_message_told", "in": "card:o_message", "seq": 1, "who": "telling", "when": "always", "text": "What should Owen take back to the elder? He can only hold one message. She'll hear it as soon as he's home, and she's bound to have something to say to it.", "from": "new"}
+{"id": "row_o_message", "in": "row:o_message", "seq": 1, "who": "telling", "when": "always", "text": "What does Owen take back to the elder?", "from": "new"}
 {"id": "o_message.ivo", "in": "o_message=ivo", "seq": 1, "who": "ivo", "when": "always", "text": "Don't leave Edward out!", "from": "new"}
 {"id": "o_message.ivo.2", "in": "o_message=ivo", "seq": 2, "who": "owen", "when": "always", "text": "I won't. He's at the end.", "from": "new"}
 {"id": "o_message.lucy", "in": "o_message=lucy", "seq": 1, "who": "lucy", "when": "always", "text": "Somebody has to ask what they're short of, so we stop guessing.", "from": "path"}
@@ -304,6 +308,7 @@
 {"id": "o_lay.3.v6", "in": "card:o_lay", "seq": 3, "who": "telling", "when": "ralph_at=flats", "text": "It would be more, but Ralph's drains have saved some.", "from": "new"}
 {"id": "o_lay.3.v7", "in": "card:o_lay", "seq": 3, "who": "telling", "when": "flats_known", "text": "It would be more, but Ursula knows where the firm ground is.", "from": "new"}
 {"id": "o_lay.3.v8", "in": "card:o_lay", "seq": 3, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
+{"id": "row_o_lay", "in": "row:o_lay", "seq": 1, "who": "telling", "when": "always", "text": "What is the causeway laid with?", "from": "new"}
 {"id": "o_lay.stone", "in": "o_lay=stone", "seq": 1, "who": "lucy", "when": "always", "text": "I'll want every barrow we've got, and the crew in their oldest boots.", "from": "new"}
 {"id": "o_lay.fascines", "in": "o_lay=fascines", "seq": 1, "who": "richard", "when": "always", "text": "Who's cutting the brush? And how long do you want the bundles, the width of the road or longer?", "from": "new"}
 {"id": "o_lay.piles", "in": "o_lay=piles", "seq": 1, "who": "lucy", "when": "always", "text": "That's good iron going in the mud. All right. I'll tell the forge how many we want.", "from": "new"}
@@ -323,6 +328,7 @@
 {"id": "card_posts_follow", "in": "card:card_posts_follow", "seq": 1, "who": "telling", "when": "always", "text": "It's one more section to lay. Nothing on that line sinks, so a section of stone takes {s}. It crosses at the bend, where the raiders can reach it, and that'll be the worst place on the causeway until it has a guard.", "from": "new", "fills": {"s": {"from": "section's stones with posts_way=follow", "example": "nine hundred"}}}
 {"id": "card_posts_straight", "in": "card:card_posts_straight", "seq": 1, "who": "telling", "when": "always", "text": "It's the shorter way, and it keeps clear of the bend. The ground's soft, so 25% of the stone goes down twice, and a section takes {s}.", "from": "new", "fills": {"s": {"from": "section's stones with posts_way=straight", "example": "eleven hundred and twenty-five"}}}
 {"id": "card_posts_told", "in": "card:o_posts", "seq": 1, "who": "telling", "when": "always", "text": "Which way should the causeway go from here? People will be crossing by it for a long time. You can change your mind until the next section's down.", "from": "new"}
+{"id": "row_o_posts", "in": "row:o_posts", "seq": 1, "who": "telling", "when": "always", "text": "Which way does the causeway go?", "from": "new"}
 {"id": "o_posts.follow", "in": "o_posts=follow", "seq": 1, "who": "ralph", "when": "always", "text": "Keep to the smooth side of the posts. That's the side people walked on.", "from": "new"}
 {"id": "o_posts.straight", "in": "o_posts=straight", "seq": 1, "who": "lucy", "when": "always", "text": "Straight. Good. The string can stay where it is.", "from": "new"}
 {"id": "o_posts.left", "in": "o_posts=left", "seq": 1, "who": "lucy", "when": "always", "text": "I've stood on the end and looked along the string. We're going straight.", "from": "new"}
@@ -334,6 +340,7 @@
 {"id": "card_bay_door", "in": "card:card_bay_door", "seq": 1, "who": "telling", "when": "always", "text": "The end's boarded off for them. It takes {t} timber and a day's work for two people. A section of the causeway laid in brush takes {b} timber.", "from": "new", "fills": {"t": "input:end_bay.timber", "b": {"from": "section's timber with lay_way=fascines", "example": "a hundred and forty-four"}}}
 {"id": "card_bay_household", "in": "card:card_bay_household", "seq": 1, "who": "telling", "when": "always", "text": "They have two beds in with everybody else, and no wall.", "from": "new"}
 {"id": "card_bay_told", "in": "card:o_bay", "seq": 1, "who": "telling", "when": "always", "text": "Where should Elizabeth and John sleep, once they're married? They'll be there for good.", "from": "new"}
+{"id": "row_o_bay", "in": "row:o_bay", "seq": 1, "who": "telling", "when": "always", "text": "Where do Elizabeth and John sleep?", "from": "new"}
 {"id": "o_bay.door", "in": "o_bay=door", "seq": 1, "who": "oliver", "when": "always", "text": "I'll need somebody to hold the other end of the boards. Which way do you want the door to open?", "from": "new"}
 {"id": "o_bay.door.2", "in": "o_bay=door", "seq": 2, "who": "elizabeth", "when": "always", "text": "Out. There's only room for the beds.", "from": "new"}
 {"id": "o_bay.household", "in": "o_bay=household", "seq": 1, "who": "elizabeth", "when": "always", "text": "John, you're on the side with the draught.", "from": "new"}

@@ -12,6 +12,7 @@
    "struck": false,
    "tap": null,
    "links": [],
+   "leads": null,
    "brought_by": {
     "to": "card",
     "id": "c1",
@@ -28,6 +29,7 @@
    "struck": false,
    "tap": null,
    "links": [],
+   "leads": null,
    "brought_by": null
   },
   {
@@ -46,6 +48,7 @@
      "words": "The quay"
     }
    ],
+   "leads": null,
    "brought_by": null
   },
   {
@@ -58,6 +61,7 @@
    "struck": false,
    "tap": null,
    "links": [],
+   "leads": null,
    "brought_by": null
   },
   {
@@ -70,6 +74,7 @@
    "struck": false,
    "tap": null,
    "links": [],
+   "leads": null,
    "brought_by": {
     "to": "question",
     "id": "c1",

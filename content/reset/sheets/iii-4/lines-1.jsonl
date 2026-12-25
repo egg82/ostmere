@@ -156,6 +156,7 @@
 {"id": "btn_cradle_richard", "in": "card:btn_cradle_richard", "seq": 1, "who": "telling", "when": "always", "text": "Leave it to Richard", "from": "new"}
 {"id": "card_cradle_richard", "in": "card:card_cradle_richard", "seq": 1, "who": "telling", "when": "always", "text": "He finishes it by himself. It costs nothing, and it won't rock.", "from": "new"}
 {"id": "card_cradle_told", "in": "card:o_cradle", "seq": 1, "who": "telling", "when": "always", "text": "The baby will sleep in whatever he ends up with.", "from": "new"}
+{"id": "row_o_cradle", "in": "row:o_cradle", "seq": 1, "who": "telling", "when": "always", "text": "Who makes the cradle?", "from": "new"}
 {"id": "o_cradle.oliver", "in": "o_cradle=oliver", "seq": 1, "who": "oliver", "when": "oliver_is=town & oliver_fit", "text": "I've got two bits of elm that'll do for rockers. It wants to rock slowly, so I'll cut them long.", "from": "new"}
 {"id": "o_cradle.oliver.v2", "in": "o_cradle=oliver", "seq": 1, "who": "oliver", "when": "oliver_is=town", "text": "I've got two bits of elm that'll do for rockers. I can shave them down with this hand, if they're pegged to the bench.", "from": "new"}
 {"id": "o_cradle.oliver.v3", "in": "o_cradle=oliver", "seq": 1, "who": "telling", "when": "always", "text": "Oliver looks out two bits of elm for the rockers.", "from": "new"}
@@ -176,6 +177,7 @@
 {"id": "btn_greens_neither", "in": "card:btn_greens_neither", "seq": 1, "who": "telling", "when": "always", "text": "Don't ask her", "from": "new"}
 {"id": "card_greens_neither", "in": "card:card_greens_neither", "seq": 1, "who": "telling", "when": "always", "text": "Mary sprouts a measure of her barley seed for people to eat green, so there's one sowing less of it in the store. The gums ease in {d} days.", "from": "new", "fills": {"d": {"from": "r_gums_slow", "example": "five"}}}
 {"id": "card_greens_told", "in": "card:o_greens", "seq": 1, "who": "telling", "when": "always", "text": "Greens are what sore gums want. Picking them will take {p}% of your day, whatever you do about Elizabeth. How you ask her will matter later.", "from": "new", "fills": {"p": {"from": "r_greens_share, as a percent", "example": "10"}}}
+{"id": "row_o_greens", "in": "row:o_greens", "seq": 1, "who": "telling", "when": "always", "text": "How do you ask Elizabeth about the greens?", "from": "new"}
 {"id": "o_greens.table", "in": "o_greens=table", "seq": 1, "who": "telling", "when": "always", "text": "You ask her across the table, and people stop eating.", "from": "new"}
 {"id": "o_greens.table.2", "in": "o_greens=table", "seq": 2, "who": "elizabeth", "when": "always", "text": "I don't lend them out, if that's what you're asking.", "from": "new"}
 {"id": "o_greens.table.3", "in": "o_greens=table", "seq": 3, "who": "telling", "when": "always", "text": "Nobody laughs. Alice has put her spoon down.", "from": "new"}
@@ -207,6 +209,7 @@
 {"id": "card_newt_back", "in": "card:card_newt_back", "seq": 1, "who": "telling", "when": "davy_is=town & deep_down!=davy", "text": "Davy lets it go at the lift head. It costs nothing, and it won't come up again.", "from": "new"}
 {"id": "card_newt_back.v2", "in": "card:card_newt_back", "seq": 1, "who": "telling", "when": "always", "text": "Somebody lets it go at the lift head. It costs nothing, and it won't come up again.", "from": "new"}
 {"id": "card_newt_told", "in": "card:o_newt", "seq": 1, "who": "telling", "when": "always", "text": "Where it sleeps will matter later.", "from": "new"}
+{"id": "row_o_newt", "in": "row:o_newt", "seq": 1, "who": "telling", "when": "always", "text": "Where does the newt sleep?", "from": "new"}
 {"id": "o_newt.keep", "in": "o_newt=keep", "seq": 1, "who": "mary", "when": "always", "text": "Put it at the far end, next to the big joint. If it wakes up, I want to be told.", "from": "new"}
 {"id": "o_newt.keep.2", "in": "o_newt=keep", "seq": 2, "who": "ivo", "when": "always", "text": "Can I say goodnight to it?", "from": "new"}
 {"id": "o_newt.back", "in": "o_newt=back", "seq": 1, "who": "telling", "when": "davy_is=town & deep_down!=davy", "text": "Davy tips the bucket up at the lift head, and the salamander walks off down the rock. Ivo lies on his front and shouts after it.", "from": "new"}
@@ -233,6 +236,7 @@
 {"id": "btn_quiet_no", "in": "card:btn_quiet_no", "seq": 1, "who": "telling", "when": "always", "text": "Tell him no", "from": "new"}
 {"id": "card_quiet_no", "in": "card:card_quiet_no", "seq": 1, "who": "telling", "when": "always", "text": "It costs nothing today. Nicholas watches the clamp by himself, and the post isn't guarded. If the clamp burns through, the charcoal you lose comes off what the post sends you. You can still change this until it does.", "from": "new"}
 {"id": "card_quiet_told", "in": "card:o_quiet", "seq": 1, "who": "telling", "when": "always", "text": "The post is the easiest place there is to rob while it's this quiet, unless somebody's on guard. You can change what you do for Nicholas at any dusk until the quiet's over, or the clamp burns through. It will matter later.", "from": "new"}
+{"id": "row_o_quiet", "in": "row:o_quiet", "seq": 1, "who": "telling", "when": "always", "text": "What do you do for Nicholas in the quiet?", "from": "new"}
 {"id": "o_quiet.cord", "in": "o_quiet=cord", "seq": 1, "who": "edward", "when": "edward_is=town", "text": "Which hand does he sleep on? I'll make it for the other one.", "from": "new"}
 {"id": "o_quiet.cord.v2", "in": "o_quiet=cord", "seq": 1, "who": "lucy", "when": "always", "text": "Which hand do you sleep on? We'll make it for the other one.", "from": "new"}
 {"id": "o_quiet.cord.2", "in": "o_quiet=cord", "seq": 2, "who": "nicholas", "when": "always", "text": "I sleep on both of them!", "from": "new"}

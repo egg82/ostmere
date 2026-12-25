@@ -33,6 +33,9 @@ def person_slot(person: PersonId) -> str:
     return f"{KNOWN_OF}{person}"
 
 
+ROW_OF = "row:"
+"""With a question's id after it: where the lines play that say it in one line, in the closed row of an answered one (SC20)."""
+
 LONG_WORK = "long_work:"
 """With a row after it: where the lines play that say how one row of the town's long work stands (SC52)."""
 LONG_WORK_ROWS = ("dead", "paper", "road", "record", "north")

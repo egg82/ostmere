@@ -10,7 +10,7 @@ import { page, payload, wait, watching, type Page } from "../page";
 type View = Wire["View"];
 const base = payload<Wire["Shown"]>("talk/hard").view;
 const card = base.cards.find((c) => c.group !== null)!.card;
-const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const end = (at: number, ids: string[], unheard = true): Wire["Ended"] => ({ card, name: "the job", result: null, lines: ids.map(line), hurts: [], left_undone: false, replaced: false, at, unheard });
 const view = (ended: Wire["Ended"][]): View => ({ ...base, opened: null, scene: null, home: [], talk: [], ended });
 

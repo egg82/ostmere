@@ -9,7 +9,7 @@ type View = Wire["View"];
 type Ended = Wire["Ended"];
 type Scene = Wire["Scene"];
 const base = payload<Wire["Shown"]>("talk/hard").view, made = payload<Wire["Shown"]>("scene_day").view.scene!;
-const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const end = (of: string, at: number, ids: string[]): Ended =>
   ({ card: of, name: `the ${of}`, result: null, lines: ids.map(line), hurts: [], left_undone: false, replaced: false, at, unheard: true });
 const scene = (id: string, at: number, ids: string[]): Scene => ({ ...made, scene_id: id, at, more: false, lines: ids.map(line), picture: null, moved: [] });

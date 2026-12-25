@@ -60,3 +60,11 @@ def test_what_it_changes_is_the_lines_of_its_card(made: Catalogue) -> None:
 
 def test_the_sheets_drift_says_what_it_changes(made: Catalogue) -> None:
     assert len(carded(made, "drift").changes) == 2
+
+
+@pytest.mark.parametrize("name", ["still", "clear"])
+def test_the_sheets_still_and_clear_come_by_themselves_with_their_days(made: Catalogue, name: str) -> None:
+    assert carded(made, name).changes
+    coming, drift = (made.lines[f"card:season_{s}"] for s in (name, "drift"))
+    filled = [line.blanks for line in (*coming, *drift) if "n" in line.blanks]
+    assert len(filled) == 2 and filled[0]["n"].sum == filled[1]["n"].sum

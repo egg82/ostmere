@@ -37,9 +37,8 @@ def test_where_nothing_is_there_to_take_none_is_told_of(made: Catalogue) -> None
 
 
 @pytest.mark.parametrize(("guards", "places"), [
-    ({}, ["wood"] * 4), (FOOD, ["wood"] * 4), (WOOD, ["wood", "food", "food", "food"]), (BOTH, ["wood", "food", "larder", "larder"]),
-    ({**BOTH, **BURNED}, ["wood", "food", "larder", "larder"]),
-    ({**BOTH, **BURNED, **SAFE}, ["wood", "food"])])
+    ({}, ["wood"] * 4), (FOOD, ["wood"] * 4), (WOOD, ["wood", "food", "food", "food"]), (BOTH, ["wood", "food"]),
+    ({**BOTH, (Fact.SEEN, "Y8"): True}, ["wood", "food", "larder", "larder"]), ({**BOTH, **BURNED, **SAFE}, ["wood", "food"])])
 def test_a_guarded_place_turns_one_away_and_the_others_pass_it_by(made: Catalogue, guards: Mapping[Name, Value], places: list[str]) -> None:
     assert went(dawns(made, holding(meals=900, charwood=900), 8, guards)[-1]) == places
 

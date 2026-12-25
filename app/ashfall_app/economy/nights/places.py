@@ -7,7 +7,7 @@ from ...design.effects import Effect, PlaceTarget, StoreTarget
 from ...design.ids import PlaceId, StateId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.raiders import LARDER, LINE, YARD, is_cart_room, is_cart_share, is_most, is_worn, is_worth
+from ..limits.raiders import LARDER, LINE, YARD, is_cart_room, is_cart_share, is_fuel_cart, is_most, is_worn, is_worth
 from ..shares import NONE
 from ..state import GAP, Economy
 from ..stores import Town, acts
@@ -28,6 +28,7 @@ class Leg:
 LEGS = (Leg(PlaceId("food"), LINE, (StoreId("meals"),), StateId("guard_food")), Leg(PlaceId("wood"), LINE, (StoreId("charwood"),), StateId("guard_wood")),
         Leg(PlaceId("larder"), LARDER, (StoreId("meals"),), None), Leg(GAP, YARD, (StoreId("charcoal"), StoreId("charwood")), None))
 """In the list's order. The names are those of RaidState.untold."""
+FOOD = LEGS[0]
 WORN = "worn:"
 """A tally by rate: the turns of the season that found it acting."""
 
@@ -40,10 +41,20 @@ def set_to(town: Town, of: Callable[[Effect], bool], leg: Leg | None) -> Fractio
 
 
 def worth(town: Town, leg: Leg) -> Fraction:
-    """To raiders: the place's own, times the loads of a full raid that are there (EN140). The seasons never bring it below nothing."""
+    """To raiders: the place's own, times the loads of a full raid that are there (EN140). The seasons never bring it below
+    nothing. A cart of fuel always sets out full, so the meals in store say nothing of what is on it (EN160)."""
     by_season = sum((r.amount * town.economy.tallies.get(WORN + r.id, 0) for r in town.plan.raiding
                      if is_worn(r) and isinstance(r.amount, Fraction) and r.within == (leg.within,) and acts(town, r)), NONE)
-    return max(NONE, set_to(town, is_worth, leg) + by_season) * sum(full(town, leg).values())
+    return max(NONE, set_to(town, is_worth, leg) + by_season) * (set_to(town, is_most, None) if leg == FOOD and fuel(town) else sum(full(town, leg).values()))
+
+
+def fuel(town: Town) -> Mapping[StoreId, int]:
+    """While the post is sent fuel, the cart going out carries that and no food (EN160). It is none of the town's."""
+    for rate in town.plan.raiding:
+        if is_fuel_cart(rate) and acts(town, rate):
+            assert isinstance(rate.amount, Fraction)
+            return {t.store: int(-rate.amount * QUANTITY_SCALE) for t in rate.reaches if isinstance(t, StoreTarget)}
+    return {}
 
 
 def full(town: Town, leg: Leg) -> Mapping[StoreId, int]:
