@@ -55,6 +55,7 @@ class PlacePage implements Screen {
 
   constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string) => void) {
     this.picture = new Looking(ctx);
+    this.picture.toDay = toDay;
     this.storeGroup = new StoreGroup(ctx);
     this.looked = new Looked(ctx);
     this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN, toDay) : null;
