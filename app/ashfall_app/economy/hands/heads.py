@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 
 from ...engine.core.ids import StoreId
-from ..cards import WAITS, Wait, asks, is_open, state_of
+from ..cards import WAITS, Wait, asks, goes_now, is_open, state_of
 from ..limits.floors import floor
 from ..stages import under_way
 from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
@@ -30,7 +30,7 @@ def tap_takes(town: Town, entry: QueuedTap) -> Mapping[StoreId, int]:
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
     if under_way(state):
         return {}
-    return {store: left for store, n in asks(town, card, None).items() if (left := n - state.pile.get(store, 0)) > 0}
+    return {store: left for store, n in asks(town, card, goes_now(town, card)).items() if (left := n - state.pile.get(store, 0)) > 0}
 
 
 def tap_turns(town: Town) -> list[tuple[StoreId, int]]:

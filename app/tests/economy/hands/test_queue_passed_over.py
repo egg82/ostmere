@@ -6,14 +6,18 @@ from random import Random
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import AmountMark, Day, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule, StoreAt, TapRule
+from ashfall_app.economy.cards import Wait, waits
+from ashfall_app.economy.hands.heads import tap_turns
+from ashfall_app.economy.state import AmountMark, CardState, Day, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, StoreAt, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
 from tests.economy.hands.test_hands_queue import REST, cutting, run
 from tests.economy.hands.test_queue_runs import LINES
+from tests.economy.floors.test_floors import floor
 from tests.economy.hands.test_queue_stuck import COMES, DRY, FED, SOUP
-from tests.economy.small import HOUR, OPEN, Played, small, there, through
-from tests.economy.towns import units
+from tests.economy.small import HOUR, OPEN, Played, begun, small, there, through
+from tests.economy.test_cards_start import FOOD, JOB, WALK, A, B, way
+from tests.economy.towns import holding, units
 
 ROOTS, WOOD = StoreId("roots"), StoreId("wood")
 POTS, DIGS = QueuedRun(CardId("pot")), QueuedRun(CardId("dig"))
@@ -44,6 +48,24 @@ def test_with_the_hands_free_it_starts_the_second_its_store_has_it() -> None:
     loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=(run("soup"),)))
     assert through(loop, 5 * HOUR - 1).economy.cards[CardId("soup")].stage == 0
     assert through(loop, 5 * HOUR).economy.cards[CardId("soup")].stage == 1 and there(loop.economy, "stone") == 3
+
+
+def test_with_a_floor_under_its_store_it_starts_the_second_the_store_has_its_price_and_the_floor() -> None:
+    """Three roots and the one that is never taken are there at the fourth hour, and nothing else turns at four."""
+    loop = town(small(COMES, floor(1, "roots"), cards=(*LINES, REST, SOUP)), mix("dig", dig=10_000),
+                days={PLAYER: Day(MixId("dig"))}, facts=OPEN)
+    loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=(run("soup"),)))
+    assert through(loop, 6 * HOUR + 1).economy.cards[CardId("soup")].stage == 1
+
+
+@pytest.mark.parametrize("strips", [14, 15])
+def test_a_party_job_in_the_queue_turns_at_what_it_takes_to_start_with_its_food(strips: int) -> None:
+    """Six strips for each of the two who go and three for the far way: the start test asks all of it, and so does the mark."""
+    walk = replace(holding(strips=strips), cards={JOB: CardState(next_party=(A, B))})
+    walk = replace(walk, orders=replace(walk.orders, queue=(QueuedTap(JOB, 1),)))
+    town = begun(walk, small(*FOOD, cards=(WALK,)), way("far"), out=12).now().town
+    assert (Wait.PILE in waits(town, WALK)) == (strips < 15)
+    assert tap_turns(town) == [(StoreId("strips"), units(15))]
 
 
 def test_nothing_is_kept_aside_for_it() -> None:
