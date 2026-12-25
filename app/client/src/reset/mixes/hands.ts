@@ -51,6 +51,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   now.append(job, track);
   const mixes = mixList(ctx, drafts, mix, { edit: open, place: upward(node), className: "tq-up" });
   const queue = drop(count, "tq-up tq-queue", upward(node));
+  next.leaving = () => { if (queue.popup.open) { queue.popup.shut(); count.focus(); } };
   node.append(now, first, mixes.node, queue.node, mixes.said);
   first.addEventListener("click", () => { open(owner, ""); });
 

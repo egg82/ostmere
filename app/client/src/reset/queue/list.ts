@@ -15,7 +15,12 @@ interface Press { open(at: number): void; ask(action: Action): void; place(at: n
 
 /** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. `note` is said on
  * that line in Next's row of the rules. */
-export interface QueueList { node: HTMLElement; draw(view: View, inline: boolean, note?: string): void }
+export interface QueueList {
+  node: HTMLElement;
+  draw(view: View, inline: boolean, note?: string): void;
+  /** A tap in it is about to open something else: what it stands in gets out of the way. */
+  leaving?: () => void;
+}
 
 /** `inRules`: Next's row of the Rules tab, whose line has the count, with no way to add to the list (SC75). */
 export function queueList(ctx: ScreenContext, inRules = false): QueueList {
@@ -49,6 +54,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     },
     store: (id) => {
       tapFeedback();
+      made.leaving?.();
       ctx.goTo({ page: "store", id });
     },
     place: (at, to) => {
@@ -82,7 +88,8 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     else if (held && !held.isConnected) list.querySelector<HTMLElement>(".tq-pick")?.focus({ preventScroll: true });
   }
 
-  return { node, draw };
+  const made: QueueList = { node, draw };
+  return made;
 }
 
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry is never passed over for that. */

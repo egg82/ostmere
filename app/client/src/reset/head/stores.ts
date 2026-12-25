@@ -6,6 +6,7 @@ import { TOWN } from "../places/town";
 import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Folded } from "./head";
+import { low } from "./low";
 import { lasts, pressing, type Store } from "./rates";
 import { keyOf, kept, orderOf, placeOf, savedBy, type Order } from "./storeorder";
 import { StoreRow } from "./storerow";
@@ -36,7 +37,8 @@ export function storesCard(ctx: ScreenContext): Folded {
 function under(ctx: ScreenContext, view: View): HTMLElement {
   const node = el("span", "tile-under");
   const store = pressing(ctx, view), how = store && lasts(ctx, store);
-  if (!store || !how) return node;
+  const line = phone() ? low(ctx, view) : null;   // what a phone's line says isn't said again here
+  if (!store || !how || (line && keyOf(line) === keyOf(store))) return node;
   node.classList.add(how.shape);
   node.append(el("span", "tile-may-cut", store.at_place ? `${store.name}, ${store.at_place.name}` : store.name), " ", el("span", "lasts-words", how.text));
   return node;

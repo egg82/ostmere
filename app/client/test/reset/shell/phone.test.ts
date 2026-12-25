@@ -64,6 +64,15 @@ await show(p, view({ stores: falls(5 * HOUR) }));
 assert.ok(line(p).hidden);
 assert.equal(scrolledBy, 0);
 
+// what the line says isn't said again under "Stores"; what it doesn't say still is (SC78)
+const under = (): string => p.root.querySelector('.head-tile[data-card="stores"] .tile-under')!.textContent;
+await show(p, view({ stores: falls(5 * HOUR) }));
+assert.ok(under().includes(held.name), "no line, so the tile says it");
+clock += 1600;
+await show(p, view({ stores: falls(HOUR - 60) }));
+assert.ok(!line(p).hidden);
+assert.equal(under(), "");
+
 // a tap on it opens that store
 await show(p, view({ stores: falls(60) }));
 line(p).click();
