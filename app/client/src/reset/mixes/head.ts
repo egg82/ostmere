@@ -1,40 +1,49 @@
-// The top line: back, whose day it is, which mix they have, undo and save.
-import { el } from "../../ui/dom";
+// The top line: back, whose day it is, the mix being edited, which opens the list of mixes, and which mix is on.
+import { el, setText } from "../../ui/dom";
 import { picker, type Choice } from "../shell/pick/picker";
-import type { ScreenContext } from "../shell/screen";
+import type { ScreenContext, View } from "../shell/screen";
+import type { Drafts } from "./drafts";
+import { named } from "./hands";
+import { mixList } from "./list/list";
 
-export interface HeadShown { people: Choice[]; owner: string; mixes: Choice[]; mix: string; undo: boolean; save: boolean; saving: boolean }
-export interface HeadHooks { back(): void; person(id: string): void; mix(id: string): void; undo(): void; save(): void }
+export interface HeadShown { view: View; people: Choice[]; owner: string; name: string; state: string }
+export interface HeadHooks { back(): void; person(id: string): void; mix(owner: string, id: string): void }
 
-export function mixHead(ctx: ScreenContext, on: HeadHooks): { node: HTMLElement; save: HTMLElement; draw(shown: HeadShown): void } {
-  const node = el("header", "mix-head");
-  const button = (className: string, press: () => void): HTMLButtonElement => {
-    const b = el("button", className);
-    b.type = "button";
-    b.addEventListener("click", press);
-    return b;
+/** The list hangs under the name on a wide page, and stands on the foot of a phone. */
+function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => void {
+  return (panel) => {
+    const wide = window.matchMedia("(min-width: 48rem)").matches;
+    const by = button.getBoundingClientRect(), over = head.getBoundingClientRect();
+    panel.style.top = wide ? `${by.bottom + 4}px` : "auto";
+    panel.style.bottom = wide ? "auto" : "0";
+    panel.style.left = wide ? `${over.left}px` : "0";
+    panel.style.width = wide ? `${over.width}px` : "100%";
+    panel.style.maxHeight = wide ? `${window.innerHeight - by.bottom - 8}px` : "calc(100dvh - 2.75rem)";
   };
-  const back = button("quiet-button head-sign", on.back);
-  const undo = button("quiet-button head-sign", on.undo);
-  const save = button("main-button", on.save);
-  const person = personPick(ctx, on.person);
-  const mix = picker("head-pick mix-pick", (id) => { on.mix(id); });
-  back.textContent = "\u2039";
-  undo.textContent = "\u21b6";
-  node.append(back, person.node, mix.node, undo, save);
+}
 
-  function draw(shown: HeadShown): void {
-    back.setAttribute("aria-label", ctx.word("back"));
-    undo.setAttribute("aria-label", ctx.word("undo"));
-    person.draw(shown.people, shown.owner);
-    mix.draw(ctx.word("heading/which_mix"), shown.mixes, shown.mix);
-    undo.disabled = !shown.undo;
-    save.textContent = ctx.word("save");
-    save.disabled = !shown.save;
-    if (shown.saving) save.setAttribute("aria-busy", "true");
-    else save.removeAttribute("aria-busy");
-  }
-  return { node, save, draw };
+export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { node: HTMLElement; draw(shown: HeadShown): void; shut(): void } {
+  const node = el("header", "mix-head");
+  const back = el("button", "quiet-button head-sign", "\u2039");
+  const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on");
+  back.type = mix.type = "button";
+  back.addEventListener("click", on.back);
+  mix.append(name, el("span", "tq-chev"));
+  const person = personPick(ctx, on.person);
+  const list = mixList(ctx, drafts, mix, { edit: on.mix, place: hang(node, mix), className: "tq-up mt-mixlist" });
+  node.append(back, person.node, list.node, state, list.said);
+
+  return {
+    node,
+    shut: list.shut,
+    draw: (shown) => {
+      back.setAttribute("aria-label", ctx.word("back"));
+      person.draw(shown.people, shown.owner);
+      named(ctx, mix, name, shown.name);
+      setText(state, shown.state);
+      list.draw(shown.view, shown.owner);
+    },
+  };
 }
 
 /** Whose day it is, and the others to turn to. */

@@ -4,6 +4,7 @@ import { alike, type Part } from "./shares";
 
 const MOST_STEPS = 60;
 const KEY = "ostmere.mix-drafts";
+const TUNED = "ostmere.mix-tuned";
 
 export interface Draft {
   readonly from: readonly Part[];
@@ -26,6 +27,7 @@ type Store = Pick<Storage, "getItem" | "setItem">;
 
 export class Drafts {
   private readonly by: Map<string, Draft>;
+  private readonly last = new Map<string, string>();
 
   /** `store` is null where the browser keeps nothing: then a draft lasts as long as the page. */
   constructor(private readonly store: Store | null) {
@@ -42,6 +44,22 @@ export class Drafts {
   elsewhere(mix: string, saved: readonly Part[]): boolean {
     const d = this.of(mix, saved);
     return edited(d) && !alike(d.from, saved);
+  }
+
+  /** The job of the mix that was tuned last, whose row opens on arrival. */
+  tuned(mix: string): string | null {
+    try {
+      return (JSON.parse(this.store?.getItem(TUNED) ?? "{}") as Record<string, string>)[mix] ?? this.last.get(mix) ?? null;
+    } catch {
+      return this.last.get(mix) ?? null;
+    }
+  }
+
+  tune(mix: string, part: string): void {
+    this.last.set(mix, part);
+    try {
+      this.store?.setItem(TUNED, JSON.stringify(Object.fromEntries(this.last)));
+    } catch { /* the store is full or shut */ }
   }
 
   has(mix: string): boolean {

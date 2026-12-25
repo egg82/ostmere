@@ -1,61 +1,74 @@
-// What the page asks before it goes on: a new mix's name, or whether a mix is really to be deleted.
+// The sheet over the editor: what is rarer than tuning (the name, sharing evenly, saving as new, deleting), and whether a mix is really
+// to be deleted.
 import { el, setText } from "../../ui/dom";
 import { listed } from "../shell/amounts";
 import { noAnswer } from "../shell/refusal";
 import type { ScreenContext } from "../shell/screen";
 
-export type Asking = { kind: "name"; given: string } | { kind: "delete"; mix: string; ruled: boolean; users: string[] };
+export type Asking = { kind: "more"; name: string; users: string[]; evenly: boolean; saveNew: boolean; drop: boolean } | { kind: "delete"; mix: string; ruled: boolean; users: string[] };
+export interface SheetHooks { rename(name: string): void; evenly(): void; saveNew(name: string): void; drop(): void; yes(): void; no(): void }
 export interface Sheet {
   readonly node: HTMLElement;
   /** `unanswered`: what was asked for got no answer. `refused`: why it wasn't done, or nothing. */
-  draw(asking: Asking | null, mix: string, unanswered: boolean, refused: string): void;
+  draw(asking: Asking | null, unanswered: boolean, refused: string): void;
 }
 
-export function askSheet(ctx: ScreenContext, on: { yes(name: string): void; no(): void }): Sheet {
-  const node = el("form", "mix-ask");
-  const title = el("p", "ask-title");
-  const users = el("p", "ask-users");
-  const field = el("label", "ask-field");
-  const label = el("span");
-  const input = el("input", "ask-name");
-  const said = el("p", "refused");
-  const yes = el("button", "main-button");
-  const no = el("button", "quiet-button");
+export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
+  const node = el("div", "mt-shade"), form = el("form", "sheet mt-sheet");
+  const title = el("p", "ask-title"), users = el("p", "ask-users"), said = el("p", "refused");
+  const field = el("label", "ask-field"), label = el("span"), input = el("input", "ask-name");
+  const button = (className: string, press: () => void): HTMLButtonElement => {
+    const b = el("button", className);
+    b.type = "button";
+    b.addEventListener("click", press);
+    return b;
+  };
+  const even = button("quiet-button", () => { on.evenly(); }), saveNew = button("quiet-button", () => { on.saveNew(input.value.trim()); });
+  const drop = button("quiet-button", () => { on.drop(); }), yes = button("main-button", () => { on.yes(); }), no = button("quiet-button", () => { on.no(); });
+  const actions = el("div", "sheet-actions");
   let shown: Asking["kind"] | null = null;
   input.type = "text";
   input.autocomplete = "off";
-  yes.type = "submit";
-  no.type = "button";
+  input.maxLength = 40;
+  form.setAttribute("role", "dialog");
   said.setAttribute("role", "status");
   field.append(label, input);
-  node.append(title, users, field, said, yes, no);
-  const ready = (): void => { yes.disabled = shown === "name" && input.value.trim() === ""; };
-  input.addEventListener("input", ready);
-  no.addEventListener("click", on.no);
-  node.addEventListener("submit", (e) => { e.preventDefault(); if (!yes.disabled) on.yes(input.value.trim()); });
+  actions.append(no, yes);
+  form.append(title, field, even, saveNew, drop, users, said, actions);
+  node.append(form);
+  input.addEventListener("change", () => { if (input.value.trim() !== "") on.rename(input.value.trim()); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); input.blur(); });
+  node.addEventListener("click", (e) => { if (e.target === node) on.no(); });
+  node.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); on.no(); } });
 
   return {
     node,
-    draw: (asking, mix, unanswered, refused) => {
+    draw: (asking, unanswered, refused) => {
       const opening = shown !== (asking?.kind ?? null);
       shown = asking?.kind ?? null;
       node.hidden = asking === null;
       if (!asking) return;
-      if (opening) input.value = asking.kind === "name" ? asking.given : "";
-      const naming = asking.kind === "name";
-      field.hidden = !naming;
-      title.hidden = naming;
+      const more = asking.kind === "more";
+      field.hidden = !more;
+      title.hidden = yes.hidden = more;
+      even.hidden = !(more && asking.evenly);
+      saveNew.hidden = !(more && asking.saveNew);
+      drop.hidden = !(more && asking.drop);
+      form.setAttribute("aria-label", ctx.word(more ? "more_tab" : "delete_mix"));
       setText(label, ctx.word("heading/name_mix"));
-      if (!naming) setText(title, ctx.word(asking.ruled ? "delete_mix_ruled" : "delete_mix_sure", { mix }));
-      users.hidden = naming || asking.users.length === 0;
-      if (!naming) setText(users, ctx.word("mix_users", { people: listed(asking.users) }));
-      setText(yes, ctx.word(naming ? "save" : "delete_yes"));
-      setText(no, ctx.word(naming ? "back" : "delete_no"));
+      if (asking.kind === "more" && (opening || document.activeElement !== input)) input.value = asking.name;
+      if (asking.kind === "delete") setText(title, ctx.word(asking.ruled ? "delete_mix_ruled" : "delete_mix_sure", { mix: asking.mix }));
+      users.hidden = asking.users.length === 0;
+      setText(users, ctx.word("mix_users", { people: listed(asking.users) }));
+      setText(even, ctx.word("share_evenly"));
+      setText(saveNew, ctx.word("save_new"));
+      setText(drop, ctx.word("delete_mix"));
+      setText(yes, ctx.word("delete_yes"));
+      setText(no, ctx.word(more ? "close" : "delete_no"));
       setText(said, refused);
       if (unanswered) noAnswer(ctx, said, yes);
       said.hidden = said.textContent === "";
-      ready();
-      if (opening) (naming ? input : no).focus();
+      if (opening) no.focus();
     },
   };
 }

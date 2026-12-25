@@ -1,81 +1,37 @@
-// What the mix page says of stores, goals and the day, from the payloads alone: what is now beside what the server says would be.
+// What the mix page reads of stores and the day, from the payloads alone.
 import type { Wire } from "../../api/reset";
-import { rateWriter } from "../head/rates";
-import { heldAt, itemsHeld } from "../shell/amounts";
-import { span } from "../shell/clock";
+import { heldAt } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
-import { realStores } from "../shell/parts";
 import { idleOf, keyOf, refOf, WHOLE, type Part, type Ref } from "./shares";
 
-type Preview = Wire["Preview"];
 type Moving = { rate: number; fills_at: number | null; empties_at: number | null; untimed?: boolean };
 
 /** "4.2", never "0" for a share there is. */
 export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Math.round(bp / 10) / 10) : 0);
 
-export interface StoreLine { id: string; name: string; now: string; after: string | null; way: "up" | "down" | "still" | "uncounted"; until: string; changed: boolean }
+/** When the store is full or out, as a word and the time in its gap. What is so now is said first, while the rate doesn't take it away:
+ * a full one that isn't falling, an empty one that nothing is coming to. A forecast looks only as far as `seen`: past that, the day is
+ * counted at the rate it starts with, as the view counts it for now. Nothing is said where that count lands inside what was looked at,
+ * which found no such day. A store can be full for a moment and still run out: the one that goes with its rate is said, but of a store
+ * that rises and is only forecast to run out, that. */
+export interface Until { word: "" | "full" | "store_empty" | "steady" | "fills" | "empties"; d?: number }
 
-/** When the store is full or out. What is so now is said first, while the rate doesn't take it away: a full one that isn't falling,
- * an empty one that nothing is coming to. A forecast looks only as far as `seen`: past that, the day is counted at the rate it starts with, as
- * the view counts it for now. Nothing is said where that count lands inside what was looked at, which found no such day. A store can be
- * full for a moment and still run out: the one that goes with its rate is said, but of a store that rises and is only forecast to run out, that. */
-function untilText(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number): string {
+export function until(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number): Until {
   const have = heldAt(store.now!, ctx.now());
-  if (store.cap !== null && have >= store.cap && s.rate >= 0) return ctx.word("full");
-  if (have <= 0 && (s.rate < 0 || s.rate === 0 && s.fills_at === null)) return ctx.word("store_empty");
-  if (s.untimed) return "";
+  if (store.cap !== null && have >= store.cap && s.rate >= 0) return { word: "full" };
+  if (have <= 0 && (s.rate < 0 || s.rate === 0 && s.fills_at === null)) return { word: "store_empty" };
+  if (s.untimed) return { word: "" };
   const full = s.rate > 0 && (s.fills_at !== null || s.empties_at === null) || s.rate === 0 && (s.empties_at === null || s.fills_at !== null);
   let at = full ? s.fills_at : s.empties_at;
   if (at === null) {
-    if (s.rate === 0) return ctx.word("steady");
+    if (s.rate === 0) return { word: "steady" };
     const end = full ? store.cap : 0;
-    if (end === null) return "";
+    if (end === null) return { word: "" };
     at = ctx.now() + (end - have) / s.rate;
-    if (at > ctx.now() && at <= seen) return "";
+    if (at > ctx.now() && at <= seen) return { word: "" };
   }
-  if (at <= ctx.now()) return ctx.word(full ? "full" : "store_empty");
-  return ctx.word(full ? "fills" : "empties", { d: span(at - ctx.now()) });
-}
-
-/** Every store with a rate, those that the edit changes first. */
-export function storeLines(ctx: ScreenContext, view: View, after: Preview | null): StoreLine[] {
-  const lines = realStores(view).map((s): StoreLine => {
-    if (!s.now) return { id: s.store, name: s.name, now: ctx.word("not_counted"), after: null, until: "", way: "uncounted", changed: false };
-    const then = after?.stores_after.find((a) => a.store === s.store);
-    const was: Moving = { rate: s.now.rate, fills_at: s.fills_at, empties_at: s.empties_at, untimed: s.untimed };
-    const as = then ?? was, hourly = rateWriter(s, as.rate);
-    return {
-      id: s.store, name: s.name, now: hourly(was.rate), after: then ? hourly(then.rate) : null, until: untilText(ctx, s, as, then ? after!.until_at : ctx.now()),
-      way: as.rate > 0 ? "up" : as.rate < 0 ? "down" : "still", changed: then !== undefined && then.rate !== was.rate,
-    };
-  });
-  return [...lines.filter((l) => l.changed), ...lines.filter((l) => !l.changed)];
-}
-
-export interface GoalLine { card: string; name: string; now: string; after: string | null; limit: Wire["Thing"] | null; limited: string }
-
-/** Each open goal: when it lands now and with the edit, and the store that limits it. */
-export function goalLines(ctx: ScreenContext, view: View, after: Preview | null): GoalLine[] {
-  const when = (l: Wire["Landing"]): string => (l.lands_at === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(l.lands_at - ctx.now()) }));
-  return view.landings.map((l) => {
-    const then = after?.landings.find((a) => a.card === l.card);
-    const limit = (then ?? l).short_of;
-    const store = view.stores.find((s) => s.store === limit?.id);
-    return {
-      card: l.card, name: l.name, now: when(l), after: then ? when(then) : null, limit,
-      limited: store?.now ? ctx.word("goal_limited", { store: store.name, n: itemsHeld(heldAt(store.now, ctx.now())) }) : limit?.name ?? "",
-    };
-  });
-}
-
-export interface SkillLine { skill: string; name: string; now: string; after: string }
-
-/** Each skill's next level, when it comes as things stand and with the edit, those that the edit changes first. */
-export function skillLines(ctx: ScreenContext, after: Preview | null): SkillLine[] {
-  const when = (at: number | null): string => (at === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(at - ctx.now()) }));
-  const lines = (after?.skill_levels ?? []).map((s): SkillLine =>
-    ({ skill: s.skill, name: `${s.name} ${ctx.word("level", { n: String(s.level) })}`, now: when(s.now_at), after: when(s.then_at) }));
-  return [...lines.filter((l) => l.now !== l.after), ...lines.filter((l) => l.now === l.after)];
+  if (at <= ctx.now()) return { word: full ? "full" : "store_empty" };
+  return { word: full ? "fills" : "empties", d: at - ctx.now() };
 }
 
 export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: { text: string; over: boolean }[]; over: boolean }
