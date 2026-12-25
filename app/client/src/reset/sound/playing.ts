@@ -3,6 +3,7 @@ import type { SoundSwitch } from "../../audio/mute";
 import type { PageLike } from "../../audio/page";
 import type { Turn } from "./caption";
 import { pick, type Picked, type Sound } from "./pick";
+import { HELD_BREATH } from "./breath";
 import type { Speaker } from "./speaker";
 
 export interface PlayingDeps {
@@ -159,6 +160,7 @@ export class Playing {
     for (const s of sounds) {
       for (const recording of s.recordings.filter((r) => !taken.has(r))) {
         taken.add(recording);
+        if (recording === HELD_BREATH) { this.deps.speaker.breathe(); continue; }
         void this.deps.speaker.load("once", recording).then((ready) => {
           // before the first tap this waits, and may no longer be wanted
           if (!ready || !this.audible() || !this.picked.once.some((o) => o.sound === s.sound)) return;

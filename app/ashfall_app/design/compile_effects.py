@@ -10,6 +10,7 @@ from .effects import (Bound, CardTarget, Cause, Do, Effect, Meant, Measured, On,
 from .parts.kept import Holder, Laid
 from .ids import EffectId, PersonId, StateId
 from .parts.after import After
+from .parts.cart_load import CartLoad
 from .targets import Reach, Record, Targets, UnknownTarget, exact, names, top_of
 
 type Parse = Callable[[str], Condition]
@@ -27,6 +28,7 @@ class EffectCompiler:
         made = self._acts(f"{stretch}/{record['id']}", record)
         assert made is not None, "a rate can't be `said`"
         after: Record | None = record.get("after")
+        load: Record | None = record.get("load")
         pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
         return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        out_of=self._out_of(record), pool=pool, goes_out_with=beside, shown_as=_shown_as(record.get("shown_as")),
@@ -39,7 +41,8 @@ class EffectCompiler:
                        but=tuple(PersonId(i) for i in names(record, "but")), cards=tuple(CardId(i) for i in names(record, "cards")),
                        claim_as=None if record.get("claim_as") is None else str(record["claim_as"]),
                        head_start=_whole(record.get("head_start")),
-                       after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))))
+                       after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))),
+                       load=None if load is None else CartLoad(*(self.rate_id(stretch, str(load[key])) for key in ("rate", "worth"))))
 
     def _out_of(self, record: Record) -> StoreId | None:
         """A `from` that names no store says what supplies an amount the game works out, in words for people."""

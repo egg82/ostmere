@@ -2,7 +2,7 @@
 // bottom, as many as fit whole, and between them replies and this visit's talk (talk/talk.ts). Its room is set by css/frame.css, and what it says never changes it.
 import { el } from "../../ui/dom";
 import { told } from "../party/ended";
-import { endKey, owedBy, playOf, shortScene } from "../scene/play";
+import { endKey, owedBy, playOf, shortScene, type Play } from "../scene/play";
 import { lineNode } from "../scene/saying";
 import type { ScreenContext, View } from "../shell/screen";
 import { phone, wide } from "./scroll";
@@ -74,11 +74,18 @@ export class Strip {
     if (high > 0) this.room = { wide, high };
   }
 
-  /** Says the scene that is next, if it is a short one of the picture that is up. In one column that isn't a phone's every scene has the page. */
+  /** The scene that is next, if it is one to say here: a short one of the picture that is up. In one column that isn't a phone's every scene has the page. */
+  short(view: View, past: ReadonlySet<string>, drawing: string | null): Play | null {
+    if (!wide() && !phone()) return null;
+    const owed = owedBy(view, past);
+    return shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))]));
+  }
+
+  /** Says that scene. */
   take(view: View, past: Set<string>, drawing: string | null): void {
     this.past = past;
     const owed = owedBy(view, past);
-    const scene = wide() || phone() ? shortScene(view, past, drawing, (lines) => this.holds([...lines, ...owed.flatMap((e) => e.lines).filter((l) => !lines.includes(l))])) : null;
+    const scene = this.short(view, past, drawing);
     if (!scene) return;
     this.sayEnds(view, owed);   // they came before it, and after it they would push it out
     past.add(scene.key);

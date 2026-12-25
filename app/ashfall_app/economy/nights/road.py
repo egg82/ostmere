@@ -147,7 +147,9 @@ def _takes(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     """Nothing where it is turned away, nor from the larder before raiders have a way in (EN141)."""
     if _stopped(town, leg) or leg.within == LARDER and not set_to(town, is_most, leg):
         return {}
-    return leg == FOOD and fuel(town) or _loads(town, leg)
+    if leg == FOOD and (cart := fuel(town)):
+        return {store: n for store, n in cart.items() if n}
+    return _loads(town, leg)
 
 
 def _stopped(town: Town, leg: Leg) -> bool:

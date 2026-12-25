@@ -2184,7 +2184,8 @@
      }
     ],
     "lamps": [],
-    "rim": []
+    "rim": [],
+    "dunes": false
    }
   ],
   "rim_top": [],
@@ -2242,8 +2243,8 @@
     "text": "Show the rest"
    },
    {
-    "word": "go_on",
-    "text": "Go on"
+    "word": "scene_close",
+    "text": "Close"
    },
    {
     "word": "struck",

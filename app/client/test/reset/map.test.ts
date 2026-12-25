@@ -56,12 +56,17 @@ p = await page(["map/one"], (server) => {
     const got = await open();
     if (got.kind !== "view") return got;
     const rim = [{ points: [{ x: 10, y: 20 }] }, { points: [{ x: 10, y: 20 }, { x: 30, y: 40 }] }];
-    return { ...got, view: { ...got.view, map: got.view.map.map((s) => ({ ...s, rim, lamps: [{ x: 5, y: 6, lamp: "unlit" as const }] })) } };
+    const dunes = true;
+    return { ...got, view: { ...got.view, map: got.view.map.map((s) => ({ ...s, rim, dunes, lamps: [{ x: 5, y: 6, lamp: "unlit" as const }] })) } };
   };
 });
 tab(p);
 assert.deepEqual(all(p, ".rim-part").map((n) => [n.getAttribute("d"), n.getAttribute("stroke-width")]),
-  [["M10 20 h0", "98"], ["M10 20 L30 40", "98"], ["M10 20 h0", "90"], ["M10 20 L30 40", "90"]], "all the wide ones before any narrow one");
+  [["M10 20 h0", "98"], ["M10 20 L30 40", "98"], ["M10 20 h0", "90"], ["M10 20 L30 40", "90"],
+    ["M10 20 h0", "134"], ["M10 20 L30 40", "134"], ["M10 20 h0", "110"], ["M10 20 L30 40", "110"]],
+  "all the wide ones before any narrow one; then the dunes, a band 6 to 18 outside the Rim's own line");
+assert.deepEqual(one(p, ".map-over").children.map((n) => n.tagName), ["mask", "rect", "pattern", "mask", "rect", "circle"],
+  "the dunes lie over nothing that is pressed or lit: each band a mask and what it shows, and the lamps last");
 assert.equal(all(p, ".map-lamp.unlit").length, 1);
 assert.equal(one(p, ".map-over").getAttribute("aria-hidden"), "true");
 

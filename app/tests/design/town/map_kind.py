@@ -37,13 +37,13 @@ def _part(p: RimPart) -> Row:
 
 def _rim(m: MapSheet) -> Row:
     lamps: Row = {} if m.lamps is None else {"lamps": {"when": back.when(m.lamps.when), "line": [[*p] for p in m.lamps.line]}}
-    since: Row = {} if m.rim_from is None else {"rim_from": back.when(m.rim_from)}
+    since: Row = {key: back.when(when) for key, when in (("rim_from", m.rim_from), ("rim_dunes", m.rim_dunes)) if when is not None}
     return lamps | since | ({"rim": [_part(x) for x in m.rim]} if m.rim else {})
 
 
 def _rim_said(r: Row) -> Row:
     lamps = {"lamps": {"when": condition(r["lamps"]["when"]), "line": r["lamps"]["line"]}} if "lamps" in r else {}
-    since = {"rim_from": condition(r["rim_from"])} if "rim_from" in r else {}
+    since = {key: condition(r[key]) for key in ("rim_from", "rim_dunes") if key in r}
     rim = {"rim": [_thing(x, "id") | ({"to": x["to"]} if "to" in x else {}) for x in r["rim"]]} if "rim" in r else {}
     return lamps | since | rim
 

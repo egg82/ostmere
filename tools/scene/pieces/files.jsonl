@@ -1538,6 +1538,8 @@
 {"piece": "map_whole_land_footings", "state": "2", "file": "2", "frames": null, "ms": null}
 {"piece": "map_whole_land_lamp_house", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_whole_land_lamp_house", "state": "2", "file": "2", "frames": null, "ms": null}
+{"piece": "map_whole_land_house_lamp", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_whole_land_house_lamp", "state": "2", "file": "2", "frames": null, "ms": null}
 {"piece": "map_whole_land_hollow_road", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_whole_land_scarps", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_whole_land_herd", "state": "1", "file": "1", "frames": null, "ms": null}
@@ -1554,7 +1556,6 @@
 {"piece": "map_whole_land_stop", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_whole_land_stop", "state": "2", "file": "2", "frames": null, "ms": null}
 {"piece": "map_whole_land_gate_house", "state": "1", "file": "1", "frames": null, "ms": null}
-{"piece": "map_whole_land_dunes", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_water", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_causeway_end", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_towers", "state": "1", "file": "1", "frames": null, "ms": null}
@@ -1576,6 +1577,9 @@
 {"piece": "map_city_quay_street", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_row_warm", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_row_burned", "state": "1", "file": "1", "frames": null, "ms": null}
-{"piece": "map_city_steam", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_stamp", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_water", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_lens", "state": "1", "file": "1", "frames": null, "ms": null}
+{"piece": "map_city_steam_row", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_north_line", "state": "1", "file": "1", "frames": null, "ms": null}
 {"piece": "map_city_north_gate", "state": "1", "file": "1", "frames": null, "ms": null}

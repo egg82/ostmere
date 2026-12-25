@@ -89,3 +89,5 @@ class MapSheet:
     rim: tuple[RimPart, ...] = ()
     rim_from: Condition | None = None
     """When the Rim is first drawn."""
+    rim_dunes: Condition | None = None
+    """While it holds, low dunes run round the outside of the Rim's line."""

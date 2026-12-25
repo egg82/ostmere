@@ -1,4 +1,4 @@
-// The lines said so far, oldest first, in a box that scrolls. A screen reader hears each as it is added, once: a line is put in
+// The lines said so far, oldest first, in a box that scrolls, each scene's in a part of its own. A screen reader hears each as it is added, once: a line is put in
 // whole and its words are never touched again.
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
@@ -16,6 +16,8 @@ export interface Following { view: View; went(go: () => void): void }
 export class Saying {
   readonly node = el("div", "saying");
   private last: Line | undefined;
+  /** The lines of the scene that is on. */
+  private part = el("div", "scene-part");
 
   constructor(private readonly ctx: ScreenContext) {
     this.node.setAttribute("role", "log");
@@ -26,12 +28,19 @@ export class Saying {
 
   clear(): void {
     this.node.replaceChildren();
+  }
+
+  /** What is added from here on is another scene's. Those before it stay over it. */
+  begin(): void {
+    this.part.classList.add("old");
+    this.part = el("div", "scene-part");
+    this.node.append(this.part);
     this.last = undefined;
   }
 
   /** Adds these and brings the first of them into view: the last when they all fit. */
   add(lines: readonly Line[], following: Following | null = null, heads: ReadonlyMap<string, WordId> = new Map()): void {
-    for (const old of Array.from(this.node.children)) old.classList.add("old");
+    for (const old of Array.from(this.part.children)) old.classList.add("old");
     const made = lines.flatMap((l) => {
       const head = heads.get(l.line);
       const node = lineNode(this.ctx, l, !head && sameVoice(l, this.last), following);
@@ -47,7 +56,7 @@ export class Saying {
     const list = el("ul", "moved");
     list.append(...amounts.map((a) => el("li", a.out ? "out" : "in", a.text)));
     const more = this.moreBelow();   // lines still to be read: they stay where they are
-    this.node.append(list);
+    this.part.append(list);
     if (!more) this.node.scrollTop = this.node.scrollHeight;
   }
 
@@ -64,7 +73,7 @@ export class Saying {
   }
 
   private put(nodes: HTMLElement[]): void {
-    this.node.append(...nodes);
+    this.part.append(...nodes);
     const first = nodes[0];
     if (first) this.node.scrollTop = first.offsetTop - 8;   // the browser stops at the end of the scroll
   }
