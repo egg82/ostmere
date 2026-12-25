@@ -120,7 +120,7 @@ Serves: format.md, Cards ("a bet the player can see") and `needs`; `ii-7/play.js
 **SC26.** Every price is the one that will be charged. Where it depends on something, the card shows the one that holds now, and shows both when the player's next tap would change it.
 Serves: format.md, Cards (`inputs`); iv-6 gap 14. Carried by: Cards. Checked by: comparing price shown with price paid for every card a played save meets.
 
-**SC27.** A card that needs people lists everybody who could go. Somebody who can't is greyed with the reason, and the card says the least and most it takes, and who goes if the player sends nobody. Somebody the player hasn't met isn't listed, and is counted without a name among those who go by themselves. Whoever goes along by the card's `with` is named among those too, after the ones who fill its places: people the player has met by name, and the player last, as "you".
+**SC27.** A card that needs people lists everybody who could go. Somebody who can't is greyed with the reason, and the card says the least and most it takes, and who goes if the player sends nobody. Somebody the player hasn't met isn't listed, and is counted without a name among those who go by themselves. Whoever goes along by the card's `with` is named among those too, after the ones who fill its places: people the player has met by name, and the player last, as "you". The rule for jobs with one place (EN44) has a row of its own at the head of the party board once it opens, with its three parts, and a card with one place shows which rule fills it and can be given its own there. A job the rule can't fill says why in one line where the people are listed.
 Serves: `iv-1/play.jsonl`, `city_walk`; format.md (`leaves_out`, `least`, `if_empty`). Carried by: new, the party board. Checked by: `city_walk` with one person hurt and one away.
 
 **SC28.** The odds shown are for the party as it's picked now. Beside each other name are the odds with that person along. All of it is on screen before anybody is sent.
@@ -143,8 +143,8 @@ Serves: `iii-5/screen.jsonl`, `nights_left`, `ii-5/screen.jsonl`, `line_page`, `
 **SC33.** A place that is finished folds to one line saying what it became. Its page still holds what happened there.
 Serves: a playtest finding, about streets already finished with. Carried by: `ui/book/completed.ts`, by place. Checked by: a street, before and after its last job.
 
-**SC34.** The map shows only what the sheets have opened, and draws new ground, sheets and lines when they come.
-Serves: `ii-7/screen.jsonl`, `map_sheets`, `iv-7/screen.jsonl`, `scr_map_cold`, `v-6/screen.jsonl`, `map_rim`. Carried by: Town map and world map. Checked by: stills of the map at the end of each act.
+**SC34.** The map shows only what the sheets have opened, and draws new ground, sheets and lines when they come. `maps.jsonl` has its sheets, one row each: what is drawn on it and when, the places that can be pressed, and the names that can't. A name that leads nowhere is plain writing and never looks like a button. What was read once stays drawn.
+Serves: `maps.jsonl`, `ii-7/screen.jsonl`, `map_sheets`, `iv-7/screen.jsonl`, `scr_map_cold`, `v-6/screen.jsonl`, `map_rim`. Carried by: Town map and world map. Checked by: stills of the map at the end of each act.
 
 **SC35.** A road's page shows where the next raid would go, what it would take, what guards it and what each guard costs. After `o_go_on` it leaves the cost out.
 Serves: `ii-5/screen.jsonl`, `line_page`, `ii-6/screen.jsonl`, `cart_sizes`, `iii-4/screen.jsonl`, `post_quiet_line`. Carried by: Combat (supply), with a new page. Checked by: the page's forecast against the next raid with nothing changed.

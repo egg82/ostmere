@@ -169,3 +169,26 @@
 {"id": "devices_signs_out", "kind": "state", "text": "Signs it out", "where": "another device, a device once Remove is pressed", "serves": "SC79", "from": "new"}
 {"id": "devices_signs_out_this", "kind": "state", "text": "Only a code or recovery words get you back in", "where": "another device, this device once Remove is pressed", "serves": "SC79", "from": "new"}
 {"id": "goal_beyond", "kind": "state", "text": "over {d}", "where": "mix editor, a goal's time that lies past what the preview looked at; {d} is the time it reached", "serves": "SC39 SC40", "from": "new"}
+{"id": "map_ashwood_road", "kind": "heading", "text": "The Ashwood road", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_waystation", "kind": "heading", "text": "The waystation's map", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_hill_frog", "kind": "heading", "text": "The Frog", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_hill_loaf", "kind": "heading", "text": "The Loaf", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_ashwood", "kind": "heading", "text": "The Ashwood", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "map_old_road", "kind": "heading", "text": "The old road", "where": "the map", "serves": "SC34", "from": "new"}
+{"id": "order_all", "kind": "heading", "text": "Jobs with one place", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_own", "kind": "button", "text": "A rule for this job", "where": "a card with one place", "serves": "SC27", "from": "new"}
+{"id": "order_none", "kind": "button", "text": "Use the rule for every job", "where": "a card with one place that has a rule of its own", "serves": "SC27", "from": "new"}
+{"id": "order_who", "kind": "setting", "text": "Who goes", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_who=hand", "kind": "value", "text": "You pick each time", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_who=rested", "kind": "value", "text": "The most rested", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_who=best", "kind": "value", "text": "The best at it", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_twice", "kind": "setting", "text": "The same person twice running", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_twice=off", "kind": "value", "text": "Can go", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_twice=on", "kind": "value", "text": "Never", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me", "kind": "setting", "text": "You", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me=never", "kind": "value", "text": "Never go", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me=dark", "kind": "value", "text": "Not after dark", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_me=any", "kind": "value", "text": "Can go", "where": "party board, the rule for jobs with one place", "serves": "SC27", "from": "new"}
+{"id": "order_nobody", "kind": "state", "text": "Waiting: nobody who can go is free.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
+{"id": "order_last", "kind": "state", "text": "Waiting: the only one free went last time.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}
+{"id": "order_you", "kind": "state", "text": "Waiting: you're the only one free, and the rule leaves you out.", "where": "a job with one place that the rule can't fill", "serves": "SC27", "from": "new"}

@@ -1,4 +1,4 @@
-{"id": "snd_pegs", "when": "seen:B50", "sound": "a mallet on a wooden peg", "piece": "mallet_on_peg", "asset": "mallet_on_peg", "why": "B50", "plays": "once"}
+{"id": "snd_pegs", "when": "seen:B50", "sound": "a mallet on a wooden peg", "piece": "mallet_alone", "asset": "mallet_alone", "why": "B50", "plays": "once"}
 {"id": "snd_clay_out", "when": "seen:clay_out", "sound": "dry clay and stones coming apart", "piece": "rubble_small", "asset": "rubble_small", "why": "clay_out", "plays": "once"}
 {"id": "snd_bucket_beat", "when": "course_way=row", "sound": "a slow beat tapped on a bucket", "piece": "bucket_beat", "asset": "bucket_beat", "why": "o_stone_row, in the mornings", "plays": "bed", "at": "town"}
 {"id": "snd_fifth", "when": "stage:hearth>=3", "sound": "one heavy stone set down on others", "piece": "stones_set_on_stone", "asset": "stones_set_on_stone", "why": "the Hearth reaching a fifth, and again at each fifth", "plays": "once"}
