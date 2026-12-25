@@ -3,9 +3,10 @@ from collections.abc import Iterable
 from fractions import Fraction
 
 from ...engine.core.ids import StoreId
+from ...engine.core.units import QUANTITY_SCALE
 from ..settling.spans import moved, reaches
 from ..shares import NONE, Table
-from ..state import OnStore, Rule, StoreShares, TapRule
+from ..state import OnStore, Rule, StoreShare, StoreShares, TapRule
 from ..stores import Town, amount_in, cap
 from . import cellar
 
@@ -35,8 +36,11 @@ def turns(town: Town) -> list[tuple[StoreId, int]]:
     return [(when.store, line + when.over) for rule, when in rules_on_stores(town) for line in lines(town, rule, when)]
 
 
-def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
-    """The seconds at which a store crosses a share of a cap that is itself on the move, as one of two in a cellar is."""
+def moving_turns(town: Town, table: Table, queued: StoreShare | None) -> Iterable[int | None]:
+    """The seconds at which a store crosses a share of a cap that is itself on the move, as one of two in a cellar is. The queue's
+    share is in whole things, so between its steps down it is a still amount: the second of the next one is given."""
+    if queued and (falls := cellar.cap_falls(town, table, queued.store)) > 0:
+        yield _step_down(town, queued, falls)
     for rule, when in rules_on_stores(town):
         if isinstance(when, StoreShares) and (falls := cellar.cap_falls(town, table, when.store)):
             yield from cellar.cap_turns(town, table, when.store)
@@ -61,3 +65,11 @@ def _crosses(town: Town, table: Table, ruled: tuple[Rule, StoreShares], falls: F
     while (past(at) >= 0) == over:
         at += 1
     return at
+
+
+def _step_down(town: Town, queued: StoreShare, falls: Fraction) -> int | None:
+    """When a falling cap makes the share one whole thing fewer."""
+    room = cap(town, queued.store)
+    things = -(-queued.share_bp * (room // QUANTITY_SCALE) // 10_000)
+    under = ((things - 1) * 10_000 // queued.share_bp + 1) * QUANTITY_SCALE
+    return reaches(falls, town.economy.time, room - under + 1)
