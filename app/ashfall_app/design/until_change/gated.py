@@ -2,7 +2,7 @@
 from collections.abc import Callable
 from typing import Protocol
 
-from .conditions import Atom, Condition, Fact, Join, Name, Op, Value
+from ..conditions import Atom, Condition, Fact, Join, Name, Op, Value
 
 
 class HasWhen(Protocol):

@@ -25,7 +25,7 @@ from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back, drilled
 from .skills.tops import faster
-from .stores import Town, amount_in, put, shut, walked_now
+from .stores import Town, amount_in, put, shut
 from .went import as_set, before_marks
 
 HOUR = 3600
@@ -59,6 +59,13 @@ def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     if trip and state_of(town.economy, card.id).trip is None:
         out = walked_now(town, card, fed(town, card, trip, out))
     return {store: n for store, n in out.items() if n}
+
+
+def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
+    """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
+    would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
+    walked meat. As it is for now: item S4 brings the walked strips."""
+    return food
 
 
 def goes_now(town: Town, card: Card) -> Trip | None:

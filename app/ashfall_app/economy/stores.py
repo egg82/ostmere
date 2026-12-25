@@ -100,13 +100,6 @@ def shut(town: Town, card: Card) -> bool:
     return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
 
 
-def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
-    """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
-    would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
-    walked meat. As it is for now: item S4 brings the walked strips."""
-    return food
-
-
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
     """How many there are now of what a rate counts."""
     return sum((Fraction(count_of(t, town.economy, town.facts, town.plan.catalogue.crews)) for t in each), NONE) if each else WHOLE

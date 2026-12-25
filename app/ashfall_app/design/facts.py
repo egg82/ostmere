@@ -6,7 +6,7 @@ from typing import Protocol, cast
 from ..engine.core.ids import CardId
 from .conditions import Cases, Condition, Fact, Name, Value
 from .evaluate import first, holds, reads
-from .gated import Gated, HasWhen
+from .until_change.gated import Gated, HasWhen
 from .ids import PersonId
 
 DAWNED: Name = (Fact.DAYS, "")
