@@ -101,7 +101,7 @@ button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; bac
 .rule-tools { flex: none; position: relative; padding: 1px 0; line-height: 1; }
 .rule-handle { width: 44px; min-height: 44px; padding: 0; }
 .rule-handle::before { content: "\22ee" / ""; font-size: 1.5rem; }
-.rule-menu { position: absolute; z-index: 4; top: 100%; right: 0; display: grid; width: max-content; background: var(--raise); box-shadow: 0 0 0 1px var(--ink-dim), var(--drop); scroll-margin-bottom: calc(var(--bar-h, 0px) + 4px); }
+.rule-menu { position: fixed; inset: auto; display: grid; width: max-content; max-height: 100dvh; margin: 0; padding: 0; border: 0; overflow: auto; color: var(--ink); background: var(--raise); box-shadow: 0 0 0 1px var(--ink-dim), var(--drop); }
 .rule-menu[hidden] { display: none; }
 .rule-menu > .quiet-button { min-height: 44px; text-align: left; box-shadow: none; }
 .rule-menu > [aria-disabled="true"] { color: var(--ink-dim); cursor: default; opacity: .5; }

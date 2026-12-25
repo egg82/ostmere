@@ -127,3 +127,19 @@ m.server.act = (body) => { m.server.asked.push(body); return m.server.open().the
 press(part(0, ".rule-down"));
 await wait(20);
 assert.deepEqual([shownMenus(), fakeDocument.activeElement], [[], part(1, ".rule-handle")], "the handle of the rule that moved");
+
+// the menu lies over everything, under its handle, or above it where the screen ends
+const at740 = async (top: number): Promise<FakeEl> => {
+  const q = await opened();
+  const row = rows(q)[1]!, menu = row.querySelector(".rule-menu")!;
+  Object.assign(row.querySelector(".rule-handle")!, { rect: { left: 300, right: 344, top, bottom: top + 44, width: 44, height: 44 } });
+  Object.assign(menu, { rect: { left: 0, right: 120, top: 0, bottom: 132, width: 120, height: 132 } });
+  press(row.querySelector(".rule-handle")!);
+  assert.deepEqual([menu.getAttribute("popover"), menu.onTop], ["manual", true]);
+  return menu;
+};
+assert.deepEqual([(await at740(100)).style["top"], (await at740(100)).style["left"]], ["144px", "224px"]);
+assert.equal((await at740(650)).style["top"], "518px");
+const shutAgain = await at740(650);
+press(shutAgain.querySelector(".rule-down")!);
+assert.equal(shutAgain.onTop, false);
