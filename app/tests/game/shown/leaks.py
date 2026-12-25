@@ -13,7 +13,7 @@ from ashfall_app.design.cards import Again, Sets, SetTo
 from ashfall_app.design.conditions import Condition, Fact, Facts
 from ashfall_app.design.effects import On, StoreTarget
 from ashfall_app.design.evaluate import reads
-from ashfall_app.design.ids import OPENING, EffectId, PlaceId, StateId
+from ashfall_app.design.ids import OPENING, EffectId, PersonId, PlaceId, StateId, person_slot
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.economy.limits.pot import NO_MEAL
 from ashfall_app.economy.state import CardShare
@@ -84,9 +84,18 @@ def may(save: Save, catalogue: Catalogue) -> May:
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
     met = _met(save, catalogue, told)
     doing = _doing(save, catalogue, facts, cards, met - {"player"}, held)
+    known = _known(save, catalogue, met)
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
-               frozenset(_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held)),
-               frozenset(s.line for s in told), frozenset(b.id for b in bill), doing)
+               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *(x.text for x in known)}),
+               frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing)
+
+
+def _known(save: Save, catalogue: Catalogue, met: Set[str]) -> list[Line]:
+    """SC52: what is known of each person met, by the facts from before the scenes that nobody has read. Of each `seq` the first that holds."""
+    then, out = facts_of(_was(save, catalogue), catalogue, Seam()), dict[tuple[str, object], Line]()
+    for x in (x for p in sorted(met) for x in catalogue.lines.get(person_slot(PersonId(p)), ()) if then.holds(x.when)):
+        out.setdefault((str(x.where), x.seq), x)
+    return list(out.values())
 
 
 def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met: Set[str], held: bool) -> dict[str, frozenset[str]]:
