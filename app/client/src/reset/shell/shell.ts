@@ -32,6 +32,9 @@ import { screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
 
+/** How long the server may be catching up before the page that is up gives way to the town as it was. */
+export const BRIEF_MS = 2000;
+
 const onATab = (to: Where): to is Where & { readonly page: "card" | "skill" | "rules" } => to.page === "card" || to.page === "skill" || to.page === "rules";
 
 export class Shell {
@@ -62,6 +65,8 @@ export class Shell {
   private mountedAt: string | Screen = "";
   /** Up while the server works through the time away. The screen that was up is hidden under it, and what is unsaved on it stays. */
   private asItWas: AsItWas | null = null;
+  /** Runs while the server is catching up and the page still stands. */
+  private lasting: number | undefined;
   /** Where the player asked to go, while a scene is still in front of it. */
   private going: Where | null = null;
 
@@ -115,7 +120,20 @@ export class Shell {
   private changed(sent: Sent): void {
     if (this.up?.screen.holding?.()) return;
     if (sent.kind === "view") this.show(sent.view);
-    else this.showTownAsItWas(sent);
+    else if (this.asItWas || !this.shown) this.showTownAsItWas(sent);
+    else this.standWhile(this.held.view!);
+  }
+
+  /** The server is catching up and a view is up: most often that is over at once, so the page stays, and only gives way if it lasts. */
+  private standWhile(view: View): void {
+    const { lasting } = this;
+    this.lasting = undefined;
+    this.show(view);
+    this.lasting = lasting ?? window.setTimeout(() => {
+      this.lasting = undefined;
+      const now = this.held.latest;
+      if (now?.kind === "catching_up" && !this.up?.screen.holding?.()) this.showTownAsItWas(now, 0);
+    }, BRIEF_MS);
   }
 
   /** Goes on to where the player asked to go, if no scene is in front of it. A card and a skill are on the home screen's tabs. */
@@ -277,10 +295,10 @@ export class Shell {
     this.under.clear();
   }
 
-  private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>): void {
+  private showTownAsItWas(sent: Exclude<Sent, { kind: "view" }>, saidAfter?: number): void {
     if (!this.asItWas) {
       shutSheet();
-      this.asItWas = new AsItWas(this.art, sent);
+      this.asItWas = new AsItWas(this.art, sent, saidAfter);
       if (this.mounted) this.scrolls.set(this.mounted, scrolled());
       this.hide(true);
       this.mounted?.away?.();
@@ -292,6 +310,8 @@ export class Shell {
   }
 
   private uncover(): void {
+    window.clearTimeout(this.lasting);
+    this.lasting = undefined;
     if (!this.asItWas) return;
     this.asItWas.end();
     this.asItWas = null;

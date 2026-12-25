@@ -18,13 +18,14 @@ export class AsItWas {
   private sent: Wire["CatchingUp"];
   private readonly later: number;
 
-  constructor(art: Art, sent: Wire["CatchingUp"]) {
+  /** `saidAfter`: ms until the words come. */
+  constructor(art: Art, sent: Wire["CatchingUp"], saidAfter = SAID_AFTER_MS) {
     this.sent = sent;
     this.from = sent.reached_at;
     this.picture = new Pictured(art);
     this.words.setAttribute("role", "status");
     this.node.append(this.words, this.picture.node, this.name);
-    this.later = window.setTimeout(() => { this.said = true; this.say(); }, SAID_AFTER_MS);
+    this.later = window.setTimeout(() => { this.said = true; this.say(); }, saidAfter);
   }
 
   private said = false;
