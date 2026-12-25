@@ -49,6 +49,7 @@
 .mt small > span { white-space: nowrap; }
 .mt .tile-mark { margin-left: 0.35em; white-space: nowrap; }
 .mt.finished .tile-mark { white-space: normal; }   /* a sentence, not a word */
+.mt .tile-mark:first-child { margin-left: 0; }   /* it starts a line, under the name */
 .mt-top > .tile-mark { flex: 0 0 100%; margin-left: 0; }   /* on the open row it has a line under the name and the buttons */
 .mt-goal { display: flex; justify-content: space-between; padding: 0.3rem 0.5rem 0.4rem 0.9rem; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .mt-goal b { color: var(--ink-hi); }
