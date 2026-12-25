@@ -46,6 +46,9 @@ export class MixPage implements Screen {
   /** The mix to open on, until a view is there to open it. */
   private wanted: string | null = null;
   private chosen: Ref | null = null;
+  /** What a new mix's save goes back to: whoever asked for it, or else the mix that was open. With neither, the page closes. */
+  private made: ((mix: string) => void) | null = null;
+  private from: string | null = null;
   private saving = false;
   private asking: Asking | null = null;
   /** What got no answer, to be asked again. */
@@ -53,11 +56,11 @@ export class MixPage implements Screen {
   private readonly sheet;
   private readonly still: Still;
 
-  constructor(private readonly ctx: ScreenContext, private readonly drafts: Drafts, close: () => void) {
+  constructor(private readonly ctx: ScreenContext, private readonly drafts: Drafts, private readonly close: () => void) {
     this.still = new Still(ctx.press, () => { this.redraw(); });
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
     this.head = mixHead(ctx, {
-      back: close, person: (id) => { this.show(id); }, mix: (id) => { this.now?.picked.set(this.owner, id); this.restart(); },
+      back: close, person: (id) => { this.owner = id; if (this.now) { this.now.owner = id; this.restart(); } }, mix: (id) => { this.pick(id); },
       undo: () => { this.chosen = null; this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
     });
     this.bar = dayBar(ctx, (i, to, going) => { this.chosen = null; return this.edit((d) => stepped(d, dragged(d.now, i, to), going)); });
@@ -85,11 +88,27 @@ export class MixPage implements Screen {
     this.node.append(this.title, this.head.node, this.bar.node, this.body, this.said, this.effect.node);
   }
 
-  /** Opens on this person's day, on this mix where one is asked for. */
-  show(owner: string, mix?: string): void {
+  /** Opens on this person's day, on this mix where one is asked for: "" is a new one, and `made` is told what it was saved as. */
+  show(owner: string, mix?: string, made?: (mix: string) => void): void {
     this.owner = owner;
     this.wanted = mix ?? null;
+    this.made = made ?? null;
+    this.from = null;
+    this.now?.picked.delete(owner);
     if (this.now) { this.now.owner = owner; this.restart(); }
+  }
+
+  /** From the head's list. */
+  private pick(mix: string): void {
+    if (!this.now) return;
+    if (mix === "") { this.from = this.now.mix.mix; this.empty(); }
+    this.now.picked.set(this.owner, mix);
+    this.restart();
+  }
+
+  /** A new mix starts with nothing in it. The first one of all keeps what was left, as the way in says it does. */
+  private empty(): void {
+    if (this.now?.view.mixes.length) this.drafts.drop("");
   }
 
   draw(view: View): void {
@@ -100,8 +119,9 @@ export class MixPage implements Screen {
     this.now.owner = this.owner;
     const wanted = this.wanted;
     this.wanted = null;
-    if (wanted) this.now.picked.set(this.owner, wanted);
-    if (news || wanted) this.foresee();
+    if (wanted !== null) this.now.picked.set(this.owner, wanted);
+    if (wanted === "") this.empty();
+    if (news || wanted !== null) this.foresee();
     this.redraw();
   }
 
@@ -171,14 +191,27 @@ export class MixPage implements Screen {
 
   private async save(): Promise<void> {
     if (!this.now) return;
-    const from = this.now.mix.mix, { owner } = this;
-    await this.send(this.now.trying(), from, () => { this.now?.picked.delete(owner); }, () => this.save());
+    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.trying();
+    await this.send(doing, from, () => { if (unsaved) this.back(doing); }, () => this.save());
   }
 
   private async saveAs(name: string): Promise<void> {
     if (!this.now) return;
-    const from = this.now.mix.mix, { owner } = this;
-    await this.send(this.now.tryingAsNew(name), from, () => { this.now?.picked.delete(owner); this.asking = null; }, () => this.saveAs(name));
+    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.tryingAsNew(name), { owner } = this;
+    await this.send(doing, from, () => {
+      this.asking = null;
+      if (unsaved) this.back(doing);
+      else this.now?.picked.set(owner, savedAs(doing));
+    }, () => this.saveAs(name));
+  }
+
+  private back(saved: readonly Action[]): void {
+    this.now?.picked.delete(this.owner);
+    const { made, from } = this;
+    this.from = null;
+    if (from !== null) this.now?.picked.set(this.owner, from);
+    if (made) { this.close(); made(savedAs(saved)); }
+    else if (from === null) this.close();
   }
 
   private async drop(mix: string): Promise<void> {
@@ -273,13 +306,16 @@ export class MixPage implements Screen {
     return this.ctx.word(some ? "makes" : "makes_none", { store });
   }
 
-  /** Each mix by its name, and what sets it apart: that it can't run, isn't saved, or runs now by a rule. */
-  private mixes({ view, day, mix }: Editing): { id: string; text: string }[] {
+  /** Each mix by its name, and what sets it apart: that it can't run, isn't saved, or runs now by a rule. The new one is last. */
+  private mixes(now: Editing): { id: string; text: string }[] {
+    const { view, day } = now;
     const { ctx } = this;
     const says = (m: Wire["Mix"]): string[] => [
       m.name, ...(m.retired ? [ctx.word("retired")] : []), ...(this.drafts.has(m.mix) ? [ctx.word("draft")] : []),
       ...(m.mix === day.running && day.running !== day.active ? [ctx.word("now")] : [])];
-    if (view.mixes.length === 0) return [{ id: mix.mix, text: ctx.word("new_mix") }];
-    return view.mixes.map((m) => ({ id: m.mix, text: says(m).join(" \u00b7 ") }));
+    const added = now.unsaved && view.mixes.length > 0 && now.given || ctx.word("new_mix");
+    return [...view.mixes.map((m) => ({ id: m.mix, text: says(m).join(" \u00b7 ") })), { id: "", text: added }];
   }
 }
+
+const savedAs = (doing: readonly Action[]): string => doing.flatMap((a) => (a.kind === "save_mix" ? [a.mix] : []))[0]!;

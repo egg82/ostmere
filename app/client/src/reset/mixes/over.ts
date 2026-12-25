@@ -7,7 +7,7 @@ import { MixPage } from "./page";
 
 export interface DayOver {
   readonly up: boolean;
-  open(owner: string, view: View, mix?: string): void;
+  open(owner: string, view: View, mix?: string, made?: (mix: string) => void): void;
   close(): void;
   draw(view: View): void;
   /** The home screen is going. */
@@ -35,13 +35,13 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
 
   return {
     get up() { return days.node.isConnected; },
-    open(owner, view, mix) {
+    open(owner, view, mix, made) {
       cameFrom = scrolled();
       opener = document.activeElement;
       under = Array.from(node.children);
       layer.set(true);
       ctx.visited.day = owner;
-      days.show(owner, mix);
+      days.show(owner, mix, made);
       node.replaceChildren(days.node);
       scrollPage(0);
       days.draw(view);

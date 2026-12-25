@@ -1,8 +1,8 @@
 """Whether what a rule waits on, or what ends an entry of the queue, is something the game has."""
 from ...design.ids import StateId
 from ...engine.core.ids import StoreId
-from ..hands.days import NeedIs, Otherwise, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, StoreShares, TapRule, Until
-from ..needs.cures import cures, opened
+from ..hands.days import NeedIs, Otherwise, Rule, SeasonIs, SkillAt, StoreAt, StoreLevel, StoreShare, StoreShares, Until
+from ..needs.cures import opened
 from ..skills.tops import lift_of
 from ..stores import Town
 
@@ -25,7 +25,7 @@ def rule_fits(town: Town, rule: Rule) -> bool:
         case SeasonIs(season):
             return SEASON in catalogue.states and season in catalogue.states[SEASON].values
         case NeedIs(state):
-            return any(told.state == state and (not isinstance(rule, TapRule) or cures(town, need, catalogue.cards[rule.card])) for need, told in opened(town))
+            return any(told.state == state for _, told in opened(town))
         case Otherwise():
             return True
 

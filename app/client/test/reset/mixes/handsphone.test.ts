@@ -26,7 +26,7 @@ let p = await up({});
 assert.equal(p.root.querySelectorAll(".work-page .to-day").length, 1, "the phone's row stands for the other one");
 assert.equal(at(p, ".hands-job").textContent, two.name);   // the first to end
 assert.equal(at(p, ".hands-done").style.transform, "scaleX(0.75)");
-assert.deepEqual(pickerAt(p, ".hands-pick").options.map((o) => o.textContent), ["Main", "Night"]);
+assert.deepEqual(pickerAt(p, ".hands-pick").options.map((o) => o.textContent), ["Main", "Night", "New mix"]);
 assert.equal(pickerAt(p, ".hands-pick").value, "m");
 
 // another mix from the list is put to work

@@ -151,7 +151,8 @@ button.rule-head { min-width: 44px; min-height: 44px; padding: 0; border: 0; bac
 .mix-entry { display: flex; border-bottom: 1px solid var(--rule); }
 .mix-entry[hidden] { display: none; }
 .mix-entry > .to-day { flex: 1; min-width: 0; border-bottom: 0; }
-.mix-entry > .to-rules { flex: none; align-self: flex-end; margin: 0 .75rem .6rem -.5rem; padding: 0 .8rem; font-size: var(--t-meta); }
+.mix-entry .hands-pick { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mix-entry .quiet-button { flex: none; align-self: flex-end; margin: 0 .75rem .6rem -.5rem; padding: 0 .8rem; font-size: var(--t-meta); }
 /* today's hands row (css/panel.css, ".hands"), as one button: what is raised in it is drawn, not pressed by itself */
 .to-day { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; min-height: 4.6rem; padding: .7rem 1rem; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--rule); cursor: pointer; text-align: left; font: inherit; color: var(--ink); background: none; }
 .to-day:hover { background: var(--raise); }

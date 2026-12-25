@@ -122,8 +122,27 @@ def test_a_line_that_cant_run_is_told_as_passed_over() -> None:
     assert (day.running, day.passed, day.on) == (CHOPPING.id, (0,), 1)
 
 
-@pytest.mark.parametrize("rule", [MixRule(HUNGRY, DOZING.id), TapRule(HUNGRY, MEAL), TapRule(TIRED, MEAL), MixRule(NeedIs(StateId("nothing")), DOZING.id)],
-                         ids=["unopened, a mix", "unopened, its card", "a card that meets another", "no such need"])
+def test_a_need_takes_a_card_that_does_not_meet_it_and_lets_go_at_its_own_level() -> None:
+    """The meal gives no energy: the rule keeps it in the hands while tired lasts, a look on the way changes nothing, and a level past the need's own lets it go."""
+    catalogue = made()
+    save = ruled(catalogue, TapRule(TIRED, MEAL))
+    assert advance(save, catalogue, 2 * HOUR - 1).save.economy.days[PLAYER].tap is None
+    came = advance(save, catalogue, 2 * HOUR).save
+    assert came.economy.days[PLAYER].tap == MEAL
+    alone = advance(save, catalogue, 3 * HOUR).save.economy
+    looked = save
+    for at in (HOUR, 2 * HOUR, 2 * HOUR + 1, 2 * HOUR + 60, 3 * HOUR):
+        looked = visit(looked, catalogue, at, True).save
+    assert (looked.economy.stores, looked.economy.days) == (alone.stores, alone.days)
+    at_three = advance(save, catalogue, 3 * HOUR + 60).save
+    full = {**at_three.economy.stores, StoreId("energy"): begun(catalogue, energy=9).economy.stores[StoreId("energy")]}
+    rested = visit(replace(at_three, economy=replace(at_three.economy, stores=full)), catalogue, 3 * HOUR + 60, True).save
+    later = advance(rested, catalogue, 5 * HOUR).save
+    assert later.economy.days[PLAYER].on == () and later.economy.days[PLAYER].tap is None
+
+
+@pytest.mark.parametrize("rule", [MixRule(HUNGRY, DOZING.id), TapRule(HUNGRY, MEAL), MixRule(NeedIs(StateId("nothing")), DOZING.id)],
+                         ids=["unopened, a mix", "unopened, its card", "no such need"])
 def test_what_cant_be_asked_is_refused(rule: Rule) -> None:
     catalogue = made(hungry_opens=False)
     got = act(save := begun(catalogue), catalogue, 0, SetRules(PLAYER, (rule,)), save.actions)
