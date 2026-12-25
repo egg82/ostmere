@@ -255,7 +255,7 @@ Serves: `pages.jsonl` (`name`), which changes at B14; #38. Carried by: Living wo
 **SC72.** The town page can group its people, search them and pin some, and stays quick to read with everybody the sheets bring. A person's row leads to their day where the player sets it, and only then has an arrow, the mix's name and its split. The stars for pinning show while "Pin" is pressed. The pinned stand first either way.
 Serves: the cast at the end of the story; #86. Carried by: `ui/town/`. Checked by: finding one person by name in the late save, on the phone.
 
-**SC73.** A journal page may carry a sketch. A page without one looks finished, and no page waits for one. It may carry stains too, at most two, clear of the words and the sketch, as in the old game. The `mark` of each line on it is drawn at these odds: blood always, soot, mud and water nine times in ten. A page with no `mark` has one of its own three times in ten: a charcoal smudge until `seen:reading_on`, and an ink blot from then on. The roll is seeded, so a page never changes once it's drawn.
+**SC73.** A journal page may carry a sketch. A page without one looks finished, and no page waits for one. It may carry stains too, at most two, clear of the words and the sketch, as in the old game. No stain goes over the fold between two pages. It may run off the outer edges. The `mark` of each line on it is drawn at these odds: blood always, soot, mud and water nine times in ten. A page with no `mark` has one of its own three times in ten: a charcoal smudge until `seen:reading_on`, and an ink blot from then on. The roll is seeded, so a page never changes once it's drawn.
 Serves: issue 949 (the art stays); #30. Carried by: `ui/book/`. Checked by: a look at a page of each kind.
 
 ## Sound
