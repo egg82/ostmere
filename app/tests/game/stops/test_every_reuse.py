@@ -18,9 +18,13 @@ from tests.design.design_sheets import compiled
 from tests.game.shown.random_saves import random_save
 from tests.game.stops.checked import check_every_reuse
 from tests.game.stops.cooking import CHOP, ROOTS, SPAN, Made, at_dusk, crossing_a_mark, learning, mix, over_a_line, pot, running_out
+from tests.game.stops.made_up import made_up
 
 REAL = {2: (120, 12), 3: (120, 12), 14: (120, 12), 19: (120, 12), 26: (120, 12), 31: (240, 12)}
 """Seeds of towns, with how many seconds each goes on and the fewest reuses in them: three of act i, two of ii and iii, and the opening."""
+
+SEEDS = (1, 7, 17, 48, 63, 108, 172)
+"""Of made-up towns. Each goes red for a clause of alike.py that is left out; 108 found a pile that had all it wanted taken for one that hadn't."""
 
 
 @pytest.fixture(scope="module")
@@ -52,3 +56,11 @@ def test_a_real_town_is_reused_only_as_it_would_settle(made: Catalogue, seed: in
     checked = check_every_reuse(monkeypatch)
     api.advance(save, made, save.economy.time + REAL[seed][0])
     assert checked["town"] >= REAL[seed][1] and checked["still"]
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_a_town_from_a_seed_is_reused_only_as_it_would_settle(seed: int, monkeypatch: pytest.MonkeyPatch) -> None:
+    small, save = made_up(seed)
+    checked = check_every_reuse(monkeypatch)
+    api.advance(save, small, save.economy.time + SPAN)
+    assert checked["town"] >= 10

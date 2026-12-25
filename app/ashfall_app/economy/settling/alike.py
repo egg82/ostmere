@@ -135,7 +135,9 @@ def _same_cards(known: Known, was: Economy, now: Economy) -> bool:
         return False
     plan = known.ways[0][1].town.plan
     return all(state is (other := now.cards[card]) or _same_card(plan, card, state, other, was) for card, state in was.cards.items()) and all(
-        _same_want(known, was, now, card, store) for _, at in known.ways for card, store in at.wants)
+        _same_want(known, was, now, card, store) for _, at in known.ways for card, store in at.wants) and all(
+        there == now.cards[card].pile[store] or all((card, store) in at.wants for _, at in known.ways)
+        for card, state in was.cards.items() for store, there in state.pile.items())
 
 
 def _same_card(plan: Plan, card: CardId, was: CardState, now: CardState, economy: Economy) -> bool:
