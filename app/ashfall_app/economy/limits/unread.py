@@ -1,9 +1,11 @@
 """The levels that nothing but the story reads. Once the story is done with one, whether it holds makes no difference to anybody until time
 stops, and then every count is worked out afresh."""
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator
 from dataclasses import fields, is_dataclass
+from typing import Any
 
 from ...design.catalogue import Catalogue
+from ...design.compile.source import is_record
 from ...design.ids import StateId
 
 STORYS = ("digest", "stretches", "states", "beats", "questions", "lines", "line_ids", "stores", "sums", "screens", "edge")
@@ -18,15 +20,15 @@ def for_the_story(made: Catalogue) -> frozenset[StateId]:
     return frozenset(state for state, level in made.levels.items() if level.ends is None and str(state) not in named)
 
 
-def _names(value: object) -> Iterator[str]:
+def _names(value: Any) -> Iterator[str]:
+    held: Iterable[Any] = ()
     if isinstance(value, str):
         yield value
     elif is_dataclass(value):
-        for part in fields(value):
-            yield from _names(getattr(value, part.name))
-    elif isinstance(value, Mapping):
-        for key, held in value.items():   # pyright: ignore[reportUnknownVariableType]
-            yield from (*_names(key), *_names(held))   # pyright: ignore[reportUnknownArgumentType]
-    elif isinstance(value, (tuple, frozenset)):
-        for held in value:   # pyright: ignore[reportUnknownVariableType]
-            yield from _names(held)   # pyright: ignore[reportUnknownArgumentType]
+        held = (getattr(value, part.name) for part in fields(value))
+    elif is_record(value):
+        held = (*value.keys(), *value.values())
+    elif type(value) in (tuple, frozenset):
+        held = value
+    for inner in held:
+        yield from _names(inner)

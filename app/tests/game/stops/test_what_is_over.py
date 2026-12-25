@@ -1,5 +1,6 @@
 """What the story is done with stops nobody: a scene that has played, a stretch that has opened. The stops are counted, on the real sheets."""
 import re
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from ashfall_app.economy import loop
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.plan import plan_of
-from ashfall_app.economy.state import CardShare, Day, Mix
+from ashfall_app.economy.state import CardShare, Day, Finished, Mix
 from ashfall_app.economy.stores import acts
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game import api, going
@@ -59,9 +60,9 @@ def seen_stops(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
         out["events"] += 1
         return events(at)
 
-    def ran(self: Loop, *args: object) -> object:
+    def ran(self: Loop, to: int, counts: frozenset[StateId] | None = None, seen: Callable[[loop.Instant], None] | None = None) -> Finished | None:
         out["runs"] += 1
-        return run(self, *args)   # pyright: ignore[reportArgumentType]
+        return run(self, to, counts, seen)
     monkeypatch.setattr(loop, "events", counted)
     monkeypatch.setattr(Loop, "run", ran)
     return out
