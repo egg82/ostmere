@@ -1,5 +1,6 @@
 """The rates that fire: `once` as its `when` first holds, or each time that it comes to hold, and `each` as its card finishes, after its marks. A card's own
 pays come from the story, which reads their `when` after the marks, and go through changes.pay."""
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
@@ -10,6 +11,7 @@ from .hands.leaving import owed_by
 from ..design.cards import Card
 from ..design.conditions import Fact
 from ..design.effects import Effect
+from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .food import is_food
@@ -55,6 +57,17 @@ def fired(town: Town) -> Economy:
             cards = {**economy.cards, ident: replace(economy.cards[ident], owed=False, harmed=False)}
             town = replace(town, economy=replace(economy, cards=cards))
     return answered(town)
+
+
+def comes_with(town: Town, card: Card) -> Mapping[StoreId, int]:
+    """What the rates that fire as the card finishes would put in each store, before its room limits it, whoever goes."""
+    out = dict[StoreId, int]()
+    for effect in town.plan.with_card.get(card.id, ()):
+        if effect.as_they_leave or effect.walkers or effect.person or starts(effect) or is_food(card, effect) or not acts(town, effect) or signed(effect) < 0:
+            continue
+        for store in town_stores(effect):
+            out[store] = out.get(store, 0) + int(signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE)
+    return out
 
 
 def _with(town: Town, card: Card, state: CardState) -> Town:

@@ -94,6 +94,15 @@ def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
     return total
 
 
+def gain(town: Town, gifts: tuple[Effect, ...]) -> Moved:
+    """What `pay` would put in each store for all of these, before its room limits it."""
+    total = dict[StoreId, int]()
+    for store, n in (one for effect in gifts for one in _firing(town, on_heap(effect, town.plan.catalogue.heaps))):
+        if n > 0:
+            total[store] = total.get(store, 0) + int(n * QUANTITY_SCALE)
+    return total
+
+
 def claimed(town: Town, effect: Effect) -> Economy:
     """A cost or gift that is no amount in a store: hours owed from now (EN139), or days off somebody's sickness. Any other comes to
     nothing yet."""

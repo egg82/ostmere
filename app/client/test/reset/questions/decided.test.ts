@@ -11,7 +11,7 @@ const shown = payload<Wire["Shown"]>("thirty_cards");
 const asked = payload<Wire["Shown"]>("questions").view.changeable[0]!;
 const base = asked.answers[0]!;
 const answer = (id: string, button: string, stands: boolean, units: number): Wire["Answer"] => ({ ...base, answer: id, button, stands, blocked: null, cost_work: 0, work_name: null, work_one: null,
-  cost: units === 0 ? [] : [{ ...shown.view.stores[0]!, name: "pegs", one: "peg", store: "s01", need_units: units * 3_600_000, have_units: 0 }] });
+  cost: units === 0 ? [] : [{ ...shown.view.stores[0]!, name: "pegs", one: "peg", store: "s01", laid_units: 0, need_units: units * 3_600_000, have_units: 0 }] });
 const mine: Wire["Changeable"] = { ...asked, question: "q4", place: "town", person: null, paragraphs: [], row_line: "The mill wheel", in_full: ["Which way round?", "Say."],
   answers: [answer("a1", "Sunwise", true, 2), answer("a2", "Against", false, 3), answer("a3", "Neither", false, 0)] };
 const who = shown.view.people.find((p) => p.at_place?.id !== "town")!;
