@@ -88,9 +88,9 @@ export const inHand = (view: View): Card | undefined => view.cards.find((c) => c
 /** Work is being done on it now. A job in the running mix may wait. */
 export const worked = (view: View, card: Card): boolean => card.ready_at !== null || card.back_at !== null || card.out.length > 0 || handsOn(view, card);
 
-/** A line with no bar has hands on it now: the player's own, or a mix's that runs, while there is something to take and room. */
+/** A line with no bar is being done: every store that it takes holds something, and the player's own hands are on it, or a mix's that runs while there is room. */
 export const atHour = (view: View, card: Card): boolean => card.hour !== null
-  && (handsOn(view, card) || (!card.no_room && card.hour.price.every((p) => (p.have_units ?? 0) > 0) && workersOf(view, card.card).length > 0));
+  && card.hour.price.every((p) => (p.have_units ?? 0) > 0) && (handsOn(view, card) || (!card.no_room && workersOf(view, card.card).length > 0));
 
 /** It is begun and not done, whether or not anybody is on it now. */
 export const underWay = (view: View, card: Card): boolean => card.nobody_on || card.group === "under_way" || worked(view, card);

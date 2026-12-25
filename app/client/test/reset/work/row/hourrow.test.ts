@@ -53,3 +53,24 @@ assert.ok(node.querySelector(".card-fill")?.classList.contains("whole"));
 assert.equal(node.querySelector(".card-foot")!.textContent, "");
 assert.equal(node.querySelectorAll(".card-needs .card-need").length, 1, "it still says its hour");
 assert.equal(row(p, "x0").querySelector(".card-fill"), null, "control: nobody on it");
+
+// red is for a row that nobody is doing: a filled one never has it, and one whose store has run out is filled no more
+const shortOf = (n: number): View => ({ ...view, cards: [...view.cards.slice(0, 1), { ...view.cards[1]!, hour: hour([price("damp", 6, n)], [["roots", 6]]) }] });
+const thin = await up({ ...shortOf(2), days: [{ ...mine, job: "x1" }] });
+assert.ok(row(thin, "x1").classList.contains("running"));
+assert.deepEqual(needs("x1"), [["damp \u22126 an hour", true]], "control: red while nobody is on it");
+const red = (on: typeof thin): boolean[] => row(on, "x1").querySelectorAll(".card-needs .card-need").map((n) => n.classList.contains("short"));
+assert.deepEqual(red(thin), [false], "no red on a filled row");
+const out = await up({ ...shortOf(0), days: [{ ...mine, job: "x1" }] });
+assert.ok(!row(out, "x1").classList.contains("running"), "with the store out the row is done no more");
+assert.equal(row(out, "x1").querySelector(".card-fill"), null);
+assert.deepEqual(red(out), [true]);
+
+// a mix's row is being done while there is room for one of the things it makes, and the full one still says so
+const both = { ...view.cards[0]!, gives: ["roots", "ash"], no_room: false, hour: hour([price("damp", 6, 2)], [["roots", 6], ["ash", 4]]) };
+const run: View["mixes"][number] = { mix: "m1", name: "m1", retired: null, parts: [{ kind: "card", card: "x0", share: 10_000, name: "card 0", finished: false }] };
+const mixed = await up({ ...view, cards: [both], mixes: [run], days: [{ ...mine, job: null, active: "m1", running: "m1" }] });
+assert.ok(row(mixed, "x0").classList.contains("running"));
+assert.ok(row(mixed, "x0").querySelector(".card-fill")?.classList.contains("whole"));
+assert.deepEqual(row(mixed, "x0").querySelectorAll(".card-full").map((n) => n.textContent), ["full"]);
+assert.deepEqual(row(mixed, "x0").querySelectorAll(".card-needs .card-need").map((n) => n.classList.contains("short")), [false]);

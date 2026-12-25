@@ -17,7 +17,7 @@ const MOST_ASKED = 4;
 /** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; a row that is neither is flat, and "busy"
  *  where only the hands keep it. `can`: a tap starts it, takes it up again, or opens what it asks first. */
 export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
-  const running = worked(view, card) || atHour(view, card), flat = !running && !can, busy = flat && held(view, card);
+  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, busy = flat && held(view, card);
   return { running, ready: can, busy, unready: flat && !busy };
 }
 
@@ -53,7 +53,8 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
-  const hour = card.hour?.price.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p)) ?? [];
+  const done = atHour(view, card);
+  const hour = card.hour?.price.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p, done)) ?? [];
   if (handsOn(view, card)) return [...rows, ...hour];
   // what the job's pile holds all of is said by the opened card alone
   const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => {
@@ -76,10 +77,10 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
 }
 
 /** "roots −6 an hour". */
-function hourTaken(ctx: ScreenContext, p: Wire["Price"]): HTMLElement {
+function hourTaken(ctx: ScreenContext, p: Wire["Price"], done: boolean): HTMLElement {
   const row = el("span", "card-need");
   row.append(`${p.name} `, el("b", "need-have", ctx.word("per_hour", { n: `\u2212${itemsRate(p.need_units)}` })));
-  row.classList.toggle("short", shortBy(p) > 0);
+  row.classList.toggle("short", !done && shortBy(p) > 0);
   return row;
 }
 
