@@ -102,8 +102,8 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const notes = el("div", "home-notes");
   let view: View | null = null;
   let on: TabRow["id"] | null = null;
-  /** Town has had something on it: its tab stays from then on. */
-  let town = false;
+  /** The `wide()` that Town last had something on it in: its tab stays while the page is so. */
+  let town: boolean | null = null;
   const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button), ctx.more.tab);
@@ -148,8 +148,8 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     view = next;
     tabCtx.drafts.fit(next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
-    town ||= townOpen(next);
-    const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town));
+    if (townOpen(next)) town = wide();
+    const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town === wide()));
     const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
