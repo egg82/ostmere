@@ -130,7 +130,7 @@ let row: FakeEl;
 [p, row] = await rules();
 const stores = base.stores.map((s) => s.store);
 assert.deepEqual(offered(row, "when").slice(0, 2), ["need n01", "need n02"]);
-assert.equal(offered(row, "when")[2], `store ${stores[0]}`);
+assert.deepEqual(offered(row, "when").slice(2, 4), ["season dry", `store ${stores[0]}`]);
 const jobs = base.cards.map((c) => `tap ${c.card}`);
 const mixes = base.mixes.map((m) => `mix ${m.mix}`);
 const addButton = (): string | null => row.querySelector(".rule-add")!.getAttribute("aria-disabled");

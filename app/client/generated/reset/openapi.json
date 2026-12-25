@@ -5246,6 +5246,9 @@
       "Season": {
         "additionalProperties": false,
         "properties": {
+          "season_id": {
+            "$ref": "#/components/schemas/Id"
+          },
           "name": {
             "anyOf": [
               {
@@ -5275,6 +5278,17 @@
             ],
             "description": "Null before the sign."
           },
+          "next_id": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "With `next`."
+          },
           "days_left": {
             "anyOf": [
               {
@@ -5289,9 +5303,11 @@
           }
         },
         "required": [
+          "season_id",
           "name",
           "effects",
           "next",
+          "next_id",
           "days_left"
         ],
         "title": "Season",

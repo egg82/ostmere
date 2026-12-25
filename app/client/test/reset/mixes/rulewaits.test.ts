@@ -24,7 +24,7 @@ const stores = view.stores.map((s) => `store ${s.store}`);
 const mixes = view.mixes.map((m) => `mix ${m.mix}`);
 const taps = view.cards.filter((c) => c.queue_as !== null).map((c) => `tap ${c.card}`);
 let row = make(p);
-assert.deepEqual(offered(row, "when"), ["need n01", "need n02", ...stores], "the needs come first, by name");
+assert.deepEqual(offered(row, "when"), ["need n01", "need n02", "season dry", ...stores], "the needs come first, by name");
 assert.deepEqual(row.querySelector(".rule-when")!.parentNode!.querySelectorAll(".mix-tile").slice(0, 2).map((t) => t.textContent), ["damp", "cold"]);
 assert.equal(picked(row, "when"), "need n01");
 assert.deepEqual(levelled(row), [false, false, false], "a need has its own levels");
