@@ -94,7 +94,8 @@ def test_each_dawn_comes_once_and_knows_whether_its_day_was_visited() -> None:
         return steps.dawn(economy, catalogue, facts, due, seed)
 
     after = go(start(made), made, END, Seam(dawn=dawn)).save
-    assert seen == [(FIRST, {Dawn.VISITED, Dawn.SEEN_WEEK}), (FIRST + DAY, {Dawn.SEEN_WEEK}), (FIRST + 2 * DAY, {Dawn.SEEN_WEEK})]
+    each = {Dawn.SEEN_WEEK, Dawn.FIRST_DAYS}
+    assert seen == [(FIRST, {Dawn.VISITED, *each}), (FIRST + DAY, each), (FIRST + 2 * DAY, each)]
     assert (after.calendar.dawns, after.calendar.days, there(after.economy, "fat")) == (3, 3, 18)
 
 
