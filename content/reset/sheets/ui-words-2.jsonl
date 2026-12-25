@@ -236,6 +236,7 @@
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_passed", "kind": "state", "text": "can't run", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
 {"id": "rule_behind", "kind": "state", "text": "rule {n} first", "where": "rules, opened from the mix bar: it holds, but the earlier rule {n} is the one that runs", "serves": "SC75", "from": "new"}
+{"id": "rule_after", "kind": "state", "text": "after {job}", "where": "rules, opened from the mix bar: it is the one that runs once {job}, which the player has tapped, is done", "serves": "SC75", "from": "new"}
 {"id": "rule_not", "kind": "state", "text": "not {what}", "where": "rules, opened from the mix bar: why a rule on a need or a season isn't on; {what} is its name, a season's with a small first letter. Also on the row of a card that meets a need which isn't there", "serves": "SC23 SC75", "from": "new"}
 {"id": "rule_now", "kind": "state", "text": "now {n}", "where": "rules, opened from the mix bar: why a rule on a store isn't on; {n} is in the kind that its first mark is kept in", "serves": "SC75", "from": "new"}
 {"id": "rule_now_of", "kind": "state", "text": "now {n} of {cap}", "where": "rules, opened from the mix bar, in an open rule", "serves": "SC75", "from": "new"}
