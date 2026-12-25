@@ -1,5 +1,6 @@
 """EN38, EN41 to EN43 and SC27: a party is sent, named for the next trip, and taken off, and why it can't be."""
 from dataclasses import replace
+from fractions import Fraction
 from typing import Any
 
 import pytest
@@ -197,6 +198,12 @@ def test_a_refusals_people_and_jobs_have_their_names_in_the_view() -> None:
     assert names[Named.PERSON, B] and names[Named.KEEPS, OTHER] == "name_other"
 
 
-def test_a_crews_card_with_outcomes_is_still_not_built() -> None:
-    game = made(walk(doer=ByCrew(None), outcomes=(Outcome(OutcomeId("won"), ALWAYS, (), {}),)))
-    assert why(start(game), game).why is Why.NOT_BUILT
+def test_a_crews_card_with_outcomes_is_sent_by_its_tap() -> None:
+    """Ruling 339."""
+    won = Outcome(OutcomeId("won"), ALWAYS, (Case(ALWAYS, Fraction(1)),), {})
+    game = made(walk(hours=None, doer=ByCrew(None), outcomes=(won,)))
+    save = start(game)
+    assert tap(save, game) is CardTap.START and state_of(save.economy, WALK).work is None
+    assert why(save, game, A).why is Why.BAD_SHAPE
+    going = sent(save, game)
+    assert state_of(going.economy, WALK).work is not None and tap(going, game) is None

@@ -147,8 +147,6 @@ def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
         return Refusal(Why.GONE)
     if isinstance(card.doer, ByParty) and not card.at_share:
         return _party(town, card, card.doer, action.people)
-    if card.outcomes:
-        return Refusal(Why.NOT_BUILT)
     if action.people:
         return Refusal(Why.BAD_SHAPE)
     return (lacks(town, card) or Sent(card.id)) if _can_tap(town, card) else Refusal(Why.GONE)
