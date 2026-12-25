@@ -278,11 +278,12 @@ def chosen(economy: Economy, card: CardId, setting: StateId) -> Economy:
     return replace(economy, cards={**economy.cards, card: replace(state, fell=state.fell - {setting})})
 
 
-def send(economy: Economy, card: CardId, people: tuple[PersonId, ...]) -> Economy:
-    """Who goes next. Nobody named takes off those who go again by themselves (EN38), or is the tap that starts a card."""
+def send(economy: Economy, card: CardId, people: tuple[PersonId, ...], stops: bool = False) -> Economy:
+    """Who goes next. Nobody named starts a card that was stopped, stops an unlimited one (`stops`), takes off those who were named
+    (EN38), or is the tap that starts a card."""
     state = state_of(economy, card)
-    off = not people and (state.trip is not None or bool(state.next_party))
-    state = replace(state, next_party=people, tapped=state.tapped or not people and not off)
+    off = not people and state.next_party is not None and (stops or state.trip is not None or bool(state.next_party))
+    state = replace(state, next_party=None if off and stops else people, tapped=state.tapped or not people and not off)
     return replace(economy, cards={**economy.cards, card: state})
 
 

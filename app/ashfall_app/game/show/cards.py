@@ -10,7 +10,7 @@ from ...design.evaluate import first
 from ...design.effects import Do
 from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
-from ...economy.cardlife.parties import why_not
+from ...economy.cardlife.parties import comes_off, restarts, why_not
 from ...economy.cards import Wait, asks, goes_now, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.cut_in import busy_with, line_held
@@ -34,7 +34,7 @@ from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView
 from .party import if_empty
-from .picked import comes_off, lacks, not_built
+from .picked import lacks, not_built
 from .seen import could_start
 from ..work import CardChange, CardGroup, CardTap, Matters, Queueing, SettingView, StageView, queues_as
 from .desk import Desk
@@ -208,6 +208,8 @@ def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:
         return CardTap.START if Wait.TAP in why or lent(state_of(town.economy, card.id), card, town.facts) else None
     if comes_off(town, card):
         return CardTap.STOP
+    if restarts(town, card):
+        return CardTap.START
     return CardTap.START if Wait.PARTY in why and not card.doer.least and not not_built(card) else None
 
 

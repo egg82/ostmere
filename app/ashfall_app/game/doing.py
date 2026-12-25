@@ -11,6 +11,7 @@ from ..design.ids import OPENING, PLAYER, BillId, CrewId, PersonId
 from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
+from ..economy.cardlife.parties import comes_off
 from ..economy.cards import is_open, state_of
 from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
@@ -33,7 +34,7 @@ from .known import Seam
 from .save import Save
 from .show.desk import desk
 from .show.party import unnamed
-from .show.picked import comes_off, lacks, picked
+from .show.picked import lacks, picked
 from .town.telling import read
 from .work import Queueing, queues_as
 
@@ -159,9 +160,10 @@ def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) 
     got = picked(town, card, people)
     if isinstance(got, Refusal):
         return got
-    if not people and card.stages is None and state_of(town.economy, card.id).trip:
-        return Refusal(Why.GONE if got.now.unsent else Why.NOT_BUILT)   # its own people would go again: the economy keeps no stop for them
-    if got.refusal is None and not people and doer.least:
+    state = state_of(town.economy, card.id)
+    if not people and card.stages is None and state.trip and got.now.unsent:
+        return Refusal(Why.GONE)
+    if got.refusal is None and not people and doer.least and state.next_party is not None:
         return Refusal(Why.PARTY_SIZE)
     return got.refusal or Sent(card.id, people)
 
