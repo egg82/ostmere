@@ -41,7 +41,7 @@
 .told { margin: 1rem 0 0; font-style: italic; color: var(--ink-hi); }
 .leave { margin: .4rem 0 1rem; color: var(--ink); }
 
-.foot-bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin: auto -1rem 0; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--rule); }
+.foot-bar { position: sticky; z-index: 2; bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin: auto -1rem 0; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--rule); }
 .foot-bar > .main-button { flex: 0 1 auto; min-width: min(60%, 12rem); overflow-wrap: normal; }
 .chosen { flex: 1 0 100%; margin: 0; }
 .chosen > b { margin-right: .5rem; font-weight: 500; color: var(--ink-hi); }
