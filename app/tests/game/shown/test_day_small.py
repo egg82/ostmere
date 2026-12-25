@@ -5,7 +5,7 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.api.game.days import CardPart
+from ashfall_app.api.game.day.days import CardPart
 from ashfall_app.design.cards import Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case

@@ -1,6 +1,6 @@
 """How one person's or crew's time is saved: the mixes, the rules over them and the tap that has the hands."""
-from collections.abc import Mapping
-from dataclasses import dataclass, field
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field, replace
 
 from ...design.ids import StateId
 from ...engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -78,7 +78,8 @@ class Otherwise:
     """Always holds."""
 
 
-type RuleKind = OnStore | SeasonIs | NeedIs | Otherwise
+type Waits = OnStore | SeasonIs | NeedIs
+type RuleKind = Waits | Otherwise
 
 
 @dataclass(frozen=True)
@@ -87,6 +88,8 @@ class MixRule:
 
     when: RuleKind
     mix: MixId
+    and_when: Waits | None = None
+    """The rule holds while this does too. Each of the two comes on and lets go by itself."""
 
 
 @dataclass(frozen=True)
@@ -94,11 +97,18 @@ class TapRule:
     """While `when` holds, the card is tapped each time it can start, and a line of the mix has all of the hands. Only for the opening's
     cards (ruling 462). On a store it holds at `at` too, as main's do."""
 
-    when: OnStore | NeedIs
+    when: Waits
     card: CardId
+    and_when: Waits | None = None
+    """As a MixRule's. One of the two is a store or a need."""
 
 
 type Rule = MixRule | TapRule
+
+
+def waits_of(rule: Rule) -> tuple[RuleKind, ...]:
+    """What it waits on, one thing or two."""
+    return (rule.when,) if rule.and_when is None else (rule.when, rule.and_when)
 
 
 @dataclass(frozen=True)
@@ -164,7 +174,7 @@ class Day:
     active: MixId | None
     rules: tuple[Rule, ...] = ()
     on: tuple[int, ...] = ()
-    """The positions in `rules` of the rules on a store that are latched on."""
+    """The positions in `rules` of the rules whose `when` is on a store and latched on."""
     tap: CardId | None = None
     """The opening's card that was tapped, or the line that a rule or an entry of the queue runs. It has all of the hands until its bar is full."""
     bars: Mapping[CardId, int] = field(default_factory=dict[CardId, int])
@@ -173,3 +183,18 @@ class Day:
     """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""
     made: tuple[int, ...] = ()
     """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""
+    and_on: tuple[int, ...] = ()
+    """As `on`, of each rule's `and_when`. A rule holds by both: ask mixes.rule_holds."""
+
+
+def stores_on(day: Day, n: int) -> bool:
+    """Every store that the rule waits on has set it off. A need or a season among them isn't asked."""
+    rule = day.rules[n]
+    return (n in day.on or not isinstance(rule.when, OnStore)) and (n in day.and_on or not isinstance(rule.and_when, OnStore))
+
+
+def only(day: Day, kept: Sequence[int]) -> Day:
+    """The day with the rules at those positions alone, and all that it knows of each by its position."""
+    def places(of: tuple[int, ...]) -> tuple[int, ...]:
+        return tuple(new for new, old in enumerate(kept) if old in of)
+    return replace(day, rules=tuple(day.rules[n] for n in kept), on=places(day.on), and_on=places(day.and_on), made=places(day.made))

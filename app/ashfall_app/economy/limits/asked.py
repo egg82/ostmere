@@ -3,7 +3,8 @@ from math import inf
 
 from ...design.ids import StateId
 from ...engine.core.ids import StoreId
-from ..hands.days import Mark, NeedIs, Otherwise, OnStore, Rule, SeasonIs, ShareMark, SkillAt, StoreAt, StoreShare, Until
+from ..hands.days import (Mark, NeedIs, Otherwise, OnStore, Rule, RuleKind, SeasonIs, ShareMark, SkillAt, StoreAt, StoreShare, Until, Waits,
+                          waits_of)
 from ..needs.cures import opened
 from ..skills.tops import lift_of
 from ..stores import Town
@@ -23,8 +24,21 @@ def _takes(town: Town, store: StoreId, *marks: Mark) -> bool:
 
 
 def rule_fits(town: Town, rule: Rule) -> bool:
+    return all(_waits_fit(town, when) for when in waits_of(rule)) and (rule.and_when is None or _two_fit(rule, rule.and_when))
+
+
+def _two_fit(rule: Rule, second: Waits) -> bool:
+    """Two different things."""
+    return not isinstance(rule.when, Otherwise) and _of(rule.when) != _of(second)
+
+
+def _of(when: Waits) -> tuple[type, str]:
+    return type(when), when.store if isinstance(when, OnStore) else when.state if isinstance(when, NeedIs) else when.season
+
+
+def _waits_fit(town: Town, when: RuleKind) -> bool:
     catalogue = town.plan.catalogue
-    match rule.when:
+    match when:
         case OnStore(store, over, at, until):
             return _takes(town, store, at, until) and _marks_fit(over, at, until)
         case SeasonIs(season):

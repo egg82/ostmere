@@ -1,6 +1,7 @@
 """Pieces of the made-up payloads (made.py). Nothing here is from the sheets: the people, places and words are invented for the
 screens to be tried on, and one id is never a name."""
-from ashfall_app.api.game import around as a, days as d, picture as p, words as w, work as k
+from ashfall_app.api.game import around as a, picture as p, words as w, work as k
+from ashfall_app.api.game.day import days as d
 from ashfall_app.api.game.base import Amount, Motion, Price, Thing
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
 from ashfall_app.game.drawn import Layer, Light
@@ -97,5 +98,5 @@ def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:
     owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
-    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "job": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "doing": None,
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "job": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "doing": None,
                                  "full": [], **over})

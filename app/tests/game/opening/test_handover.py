@@ -22,7 +22,7 @@ from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
-from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, ShareMark, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, SeasonIs, ShareMark, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -525,6 +525,18 @@ def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends(
         rules = (TapRule(when, CardId("forage")) if taps else MixRule(when, all_of.id) for when in (*(at_most(s, 5, 9) for s in stores), was))
         now = over(with_rules(*rules, mixes=(all_of,))).economy
         assert [r.when for r in now.days[PLAYER].rules] == [*(at_most(s, 5, 9) for s in ("meat", "smoked_strips", "roots")), share]
+
+
+def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes_the_rule() -> None:
+    """The latches of the one after them go with it to its new place."""
+    all_of, tired, season = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired")), SeasonIs("wet")
+    both, tap = MixRule(at_most("catch", 5, 9), all_of.id, at_most("smoked", 1, 4)), TapRule(season, CardId("forage"), at_most("roots", 5, 9))
+    gone = (replace(both, and_when=tired), replace(both, when=tired), replace(both, and_when=at_most("heap_of_old", 5, 9)))
+    was = with_rules(*gone, both, tap, on=(0, 3), mixes=(all_of,))
+    days = {who: replace(day, and_on=(1, 3, 4)) for who, day in was.economy.days.items()}
+    now = over(replace(was, economy=replace(was.economy, days=days))).economy.days[PLAYER]
+    assert now.rules == (MixRule(at_most("meat", 5, 9), all_of.id, at_most("smoked_strips", 1, 4)), MixRule(season, all_of.id, at_most("roots", 5, 9)))
+    assert (now.on, now.and_on) == ((0,), (0, 1))
 
 
 def test_a_rule_on_a_need_goes_with_the_needs() -> None:

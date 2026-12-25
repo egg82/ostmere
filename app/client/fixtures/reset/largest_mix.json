@@ -2194,6 +2194,7 @@
        },
        "name": "red paint"
       },
+      "and_when": null,
       "mix": "m2"
      },
      {
@@ -2203,6 +2204,7 @@
        "season_id": "wet",
        "name": "The long wet"
       },
+      "and_when": null,
       "mix": "m1"
      },
      {
@@ -2210,6 +2212,7 @@
       "when": {
        "kind": "otherwise"
       },
+      "and_when": null,
       "mix": "m1"
      },
      {
@@ -2228,6 +2231,7 @@
        },
        "name": "red paint"
       },
+      "and_when": null,
       "card": "c01",
       "name": "Repaint the north shed (2)"
      }
@@ -2235,6 +2239,7 @@
     "passed": [],
     "rule_on": 0,
     "holding": [],
+    "and_waits": [],
     "full": [
      {
       "store": "s04",
@@ -2257,6 +2262,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    },
@@ -2271,6 +2277,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    },
@@ -2285,6 +2292,7 @@
     "passed": [],
     "rule_on": null,
     "holding": [],
+    "and_waits": [],
     "full": [],
     "doing": null
    }
@@ -3816,6 +3824,14 @@
    {
     "word": "heading/rule_until",
     "text": "Until"
+   },
+   {
+    "word": "heading/rule_and",
+    "text": "And"
+   },
+   {
+    "word": "rule_and_none",
+    "text": "Nothing else"
    },
    {
     "word": "new_rule",

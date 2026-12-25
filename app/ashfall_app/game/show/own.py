@@ -28,6 +28,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_on", "mix_by_rule", "rule_behind", "rule_now", "rule_now_of",
              "heading/rule_needs", "heading/rule_seasons", "heading/rule_fit", "heading/rule_mixes", "heading/rule_jobs",
              "delete_rule", "rule_reaches", "rule_falls", "heading/rule_when", "heading/rule_until",
+             "heading/rule_and", "rule_and_none",
              "new_rule", "rules_full", "heading/rule_run",
              "coming_new", "coming_later", "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
              "rate_none", "wasted_here", "stores_more", "wood_out", "not_counted", "catching_up", "sound_on", "sound_off", "nobody_on",

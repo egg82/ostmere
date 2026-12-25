@@ -236,6 +236,12 @@ def _without(plans: tuple[Shares, ...], off: Set[CardId]) -> tuple[Shares, ...]:
     return tuple(out)
 
 
+def anothers(town: Town) -> frozenset[CardId]:
+    """The jobs of the crews that the player isn't in."""
+    folk = _Folk(town)
+    return frozenset(card.id for crew, cards in folk.for_crew.items() if crew != folk.crew_of.get(PLAYER) for card in cards)
+
+
 def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
     """The cards that `who` could have hands on now, waiting for nothing else: they are here and fit, and nothing has their whole day."""
     folk = _Folk(town)

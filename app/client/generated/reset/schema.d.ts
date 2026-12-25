@@ -233,6 +233,7 @@ export interface components {
             kind: "units";
             units: components["schemas"]["Units"];
         };
+        AndWhen: components["schemas"]["OnStore"] | components["schemas"]["SeasonIs"] | components["schemas"]["NeedIs"];
         /**
          * Answer
          * @description One that can't be picked and has no reason to show isn't sent at all.
@@ -813,6 +814,11 @@ export interface components {
              * @description The positions in `rules`, from 0, of those that hold now, whatever they run.
              */
             holding: number[];
+            /**
+             * And Waits
+             * @description The positions in `rules`, from 0, of those that wait for their `and_when` alone. Any other that doesn't hold waits for its `when`.
+             */
+            and_waits: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
@@ -1382,6 +1388,11 @@ export interface components {
              */
             kind: "mix";
             when: components["schemas"]["When"];
+            /**
+             * @description The rule holds while this does too, by its own two marks. Not the store, need or season of `when` again, and none beside otherwise.
+             * @default null
+             */
+            and_when: components["schemas"]["AndWhen"] | null;
             mix: components["schemas"]["Id"];
         };
         /**
@@ -2551,8 +2562,13 @@ export interface components {
              * @enum {string}
              */
             kind: "tap";
-            /** @description A store's two marks, or a need that the card meets. No other kind is taken. */
+            /** @description A store's two marks, a need, or beside one of those a season. No other kind is taken. */
             when: components["schemas"]["When"];
+            /**
+             * @description As a MixRule's. Of two things one is a store or a need.
+             * @default null
+             */
+            and_when: components["schemas"]["AndWhen"] | null;
             card: components["schemas"]["Id"];
             /**
              * @description The card's, which may not be on screen. Every rule that is shown has it; one that is sent has none.
