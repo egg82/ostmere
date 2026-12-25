@@ -744,7 +744,6 @@
       },
       "AmountMark": {
         "additionalProperties": false,
-        "description": "Stays where it is as the store grows.",
         "properties": {
           "kind": {
             "const": "units",
@@ -3696,7 +3695,7 @@
       },
       "OnStore": {
         "additionalProperties": false,
-        "description": "Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`.\nWhere the two are nearer than one thing, or on the wrong side, it lets go a whole thing past `comes_on`.",
+        "description": "Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`; never nearer than one thing past `comes_on`.",
         "properties": {
           "kind": {
             "const": "store",
@@ -5517,7 +5516,6 @@
       },
       "ShareMark": {
         "additionalProperties": false,
-        "description": "A part of what the store has room for at that moment.",
         "properties": {
           "kind": {
             "const": "share",

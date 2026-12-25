@@ -204,10 +204,7 @@ export interface components {
             /** @description Below 0 only for what a scene took out. */
             units: components["schemas"]["Units"];
         };
-        /**
-         * AmountMark
-         * @description Stays where it is as the store grows.
-         */
+        /** AmountMark */
         AmountMark: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -1284,8 +1281,7 @@ export interface components {
         };
         /**
          * OnStore
-         * @description Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`.
-         *     Where the two are nearer than one thing, or on the wrong side, it lets go a whole thing past `comes_on`.
+         * @description Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`; never nearer than one thing past `comes_on`.
          */
         OnStore: {
             /**
@@ -1941,10 +1937,7 @@ export interface components {
         };
         /** @description A part in basis points: 10000 is the whole. */
         Share: number;
-        /**
-         * ShareMark
-         * @description A part of what the store has room for at that moment.
-         */
+        /** ShareMark */
         ShareMark: {
             /**
              * @description discriminator enum property added by openapi-typescript

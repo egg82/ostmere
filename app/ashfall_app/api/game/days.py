@@ -37,15 +37,11 @@ class Mix(Wire):
 
 
 class AmountMark(Wire):
-    """Stays where it is as the store grows."""
-
     kind: Literal["units"]
     units: Units
 
 
 class ShareMark(Wire):
-    """A part of what the store has room for at that moment."""
-
     kind: Literal["share"]
     share: Share
 
@@ -54,8 +50,7 @@ type Mark = Annotated[AmountMark | ShareMark, Field(discriminator="kind")]
 
 
 class OnStore(Wire):
-    """Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`.
-    Where the two are nearer than one thing, or on the wrong side, it lets go a whole thing past `comes_on`."""
+    """Holds once the store is over, or under, `comes_on`, and goes on holding until it is back at `lets_go`; never nearer than one thing past `comes_on`."""
 
     kind: Literal["store"]
     store: Id
