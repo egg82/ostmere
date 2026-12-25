@@ -1,0 +1,12 @@
+/* The page's own picker (shell/pick/picker.ts): the button, its arrow, and the list over the page. */
+.own-pick { display: contents; }
+.own-pick[hidden] { display: none; }
+.pick-button { display: flex; align-items: center; gap: .4rem; min-width: 0; text-align: left; cursor: pointer; }
+.pick-button[hidden] { display: none; }
+.pick-button::after { content: ""; flex: none; margin-left: auto; border: .3rem solid transparent; border-top-color: var(--ink-dim); border-bottom-width: 0; }
+.pick-value { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pick-list { position: fixed; inset: auto; margin: 0; padding: 0; box-sizing: border-box; max-width: calc(100vw - 8px); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--ink-dim); border-radius: 2px; font-size: var(--t-body); color: var(--ink-hi); background: var(--raise); }
+.pick-option { display: flex; align-items: center; min-height: 2.75rem; padding: .3rem .75rem; box-sizing: border-box; cursor: pointer; overflow-wrap: anywhere; }
+.pick-option:hover { background: var(--press); }
+.pick-option[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--ink-hi); background: var(--track); }
+.pick-option:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
