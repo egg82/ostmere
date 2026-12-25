@@ -40,7 +40,8 @@
      "face": null,
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x2",
@@ -55,7 +56,8 @@
       "x": 140,
       "y": 380
      },
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x3",
@@ -70,7 +72,8 @@
       "x": 300,
       "y": 360
      },
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x4",
@@ -81,7 +84,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x5",
@@ -92,7 +96,8 @@
      "face": null,
      "struck": true,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x6",
@@ -103,7 +108,8 @@
      "face": null,
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x7",
@@ -118,7 +124,8 @@
       "x": 620,
       "y": 470
      },
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x8",
@@ -133,7 +140,8 @@
       "x": 900,
       "y": 520
      },
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x9",
@@ -144,7 +152,8 @@
      "face": null,
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     }
    ],
    "picture": {

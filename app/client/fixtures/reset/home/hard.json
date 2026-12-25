@@ -38,8 +38,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "opener",
-    "leads": null
+    "leads": null,
+    "home_part": "opener"
    },
    {
     "line": "xh2",
@@ -51,8 +51,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "finished",
-    "leads": null
+    "leads": null,
+    "home_part": "finished"
    },
    {
     "line": "xh3",
@@ -64,8 +64,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "finished",
-    "leads": null
+    "leads": null,
+    "home_part": "finished"
    },
    {
     "line": "xh5",
@@ -83,8 +83,8 @@
       "words": "something to ask you"
      }
     ],
-    "home_part": "waiting",
-    "leads": null
+    "leads": null,
+    "home_part": "waiting"
    },
    {
     "line": "xh6",
@@ -102,8 +102,8 @@
       "words": "What colour, then?"
      }
     ],
-    "home_part": "waiting",
-    "leads": null
+    "leads": null,
+    "home_part": "waiting"
    },
    {
     "line": "xh7",
@@ -121,8 +121,8 @@
       "words": "The south shed"
      }
     ],
-    "home_part": "waiting",
-    "leads": null
+    "leads": null,
+    "home_part": "waiting"
    },
    {
     "line": "xh8",
@@ -145,8 +145,8 @@
       "words": "the shed"
      }
     ],
-    "home_part": "waiting",
-    "leads": null
+    "leads": null,
+    "home_part": "waiting"
    },
    {
     "line": "xh9",
@@ -164,8 +164,8 @@
       "words": "marbles"
      }
     ],
-    "home_part": "waiting",
-    "leads": null
+    "leads": null,
+    "home_part": "waiting"
    },
    {
     "line": "xh4",
@@ -177,8 +177,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "lost",
-    "leads": null
+    "leads": null,
+    "home_part": "lost"
    }
   ],
   "scene": {
@@ -193,7 +193,8 @@
      "face": "face_p01",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     }
    ],
    "picture": {

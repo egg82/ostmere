@@ -6,7 +6,7 @@ import { page, payload, wait, type Page } from "../page";
 
 const words = payload<Wire["BookShown"]>("book/visit_words");
 const notes = words.chapters.find((c) => c.part === "notes")!.pages[0]!;
-const [first, second] = notes.lines as [Wire["BookLine"], Wire["BookLine"]];
+const [first, second] = notes.lines as [Wire["Line"], Wire["Line"]];
 const view = payload<Wire["Shown"]>("book/visit").view;
 /** The Book with its first note leading to `leads`. */
 const led = (leads: Wire["Beside"] | null, revision = view.book.revision): Wire["BookShown"] => ({
@@ -16,8 +16,8 @@ const led = (leads: Wire["Beside"] | null, revision = view.book.revision): Wire[
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const press = async (p: Page, sel: string): Promise<void> => { p.root.querySelector(sel)!.click(); await wait(20); };
-const line = (p: Page, l: Wire["BookLine"]): FakeEl => all(p, ".book-line").find((n) => n.textContent === l.text)!;
-const plain = (p: Page, l: Wire["BookLine"], why: string): void => {
+const line = (p: Page, l: Wire["Line"]): FakeEl => all(p, ".book-line").find((n) => n.textContent === l.text)!;
+const plain = (p: Page, l: Wire["Line"], why: string): void => {
   assert.ok(line(p, l), `${why}: its words are gone`);
   assert.equal(line(p, l).querySelectorAll("button, .way").length, 0, why);
 };

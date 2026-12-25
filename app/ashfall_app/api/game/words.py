@@ -21,6 +21,11 @@ class TapOn(Wire):
     y: int
 
 
+class Beside(Wire):
+    to: LinkTo
+    id: Id
+
+
 class Line(Wire):
     """One line. A tap shows the next; nothing goes by itself."""
 
@@ -37,6 +42,9 @@ class Line(Wire):
     tap: TapOn | None
     """Null: any tap goes on. "Show the rest" stops here otherwise."""
     links: list[Link]
+    leads: Beside | None
+    """Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+    of every other line."""
 
 
 class Cause(Wire):
@@ -63,25 +71,11 @@ class TalkLine(Line):
     """What an answer brought, or a question that was left: said at once and always. If not, it is a nag or chatter."""
 
 
-class Beside(Wire):
-    to: LinkTo
-    id: Id
-
-
-class BookLine(Line):
-    """A line of a page of the Book."""
-
-    leads: Beside | None
-    """Of a note, where a tap on it goes (SC2). Null: nowhere, or it is no note."""
-
-
 class HomeLine(Line):
     """A line of the coming-home scene."""
 
     home_part: HomePart
     """Which part of it the line is, for the heading over the part."""
-    leads: Beside | None
-    """Of what is waiting, where a tap on it goes (SC2). Null: nowhere."""
 
 
 class Scene(Wire):
@@ -179,7 +173,7 @@ class Decided(Wire):
 class BookPage(Wire):
     page: Id
     title: Words
-    lines: list[BookLine]
+    lines: list[Line]
     person: Id | None
     """Whose page it is."""
     sketch: Id | None

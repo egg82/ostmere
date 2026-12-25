@@ -125,7 +125,7 @@ assert.ok(/^\.rail \.skill-row\.noted \{ outline-offset: 2px; \}/m.test(readFile
 // a phone's hands row and pinned strip lie over what scrolls under them: a thing wholly under one isn't in sight, and doesn't hold
 // back the next note. The row's own thing is in sight where it is.
 for (const bar of [".th-foot", ".strip"]) {
-  p = await open([note("a", "card", card), note("b", "part", "mix")], { top_line: { line: "x1", voice: "telling", person: null, name: null, face: null, text: "A line.", links: [], struck: false, tap: null }, opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
+  p = await open([note("a", "card", card), note("b", "part", "mix")], { top_line: { line: "x1", voice: "telling", person: null, name: null, face: null, text: "A line.", links: [], leads: null, struck: false, tap: null }, opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
   Object.assign(globalThis, { getComputedStyle: (n: FakeEl) => ({ bottom: "0px", position: n.matches(".strip") ? "sticky" : n.matches(".th-foot") ? "fixed" : "static" }) });
   set(p, ".strip", 0, 0, 360, 80);
   set(p, ".th-foot", 0, 640, 360, 48);
@@ -140,7 +140,7 @@ for (const bar of [".th-foot", ".strip"]) {
 const LONG = "Word ".repeat(40).trim();
 Object.defineProperty(FakeEl.prototype, "scrollHeight", { configurable: true, get(this: FakeEl) { return this.textContent.length > 125 ? 100 : 40; } });
 Object.defineProperty(FakeEl.prototype, "clientHeight", { configurable: true, get: () => 60 });
-const line = (id: string, text: string): Wire["View"]["top_line"] => ({ line: id, voice: "telling", person: null, name: null, face: null, text, links: [], struck: false, tap: null });
+const line = (id: string, text: string): Wire["View"]["top_line"] => ({ line: id, voice: "telling", person: null, name: null, face: null, text, links: [], leads: null, struck: false, tap: null });
 const full = async (text?: string, phone = false): Promise<Page> => {
   const made = await open([note("a", "card", card, text)], { top_line: line("x1", "The first line."), opened: { open_parts: ["mix", "book"], open_skills: [] } }, phone);
   set(made, ".strip", 0, 0, 360, 80);

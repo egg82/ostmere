@@ -48,7 +48,8 @@
       "face": null,
       "struck": false,
       "tap": null,
-      "links": []
+      "links": [],
+      "leads": null
      },
      {
       "line": "x8",
@@ -59,7 +60,8 @@
       "face": "face_p03",
       "struck": false,
       "tap": null,
-      "links": []
+      "links": [],
+      "leads": null
      }
     ],
     "hurts": [],
@@ -82,7 +84,8 @@
       "face": null,
       "struck": false,
       "tap": null,
-      "links": []
+      "links": [],
+      "leads": null
      }
     ],
     "hurts": [],

@@ -1027,101 +1027,6 @@
         "title": "Block",
         "type": "object"
       },
-      "BookLine": {
-        "additionalProperties": false,
-        "description": "A line of a page of the Book.",
-        "properties": {
-          "line": {
-            "$ref": "#/components/schemas/Id"
-          },
-          "text": {
-            "$ref": "#/components/schemas/Words"
-          },
-          "voice": {
-            "$ref": "#/components/schemas/Voice"
-          },
-          "person": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Id"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The speaker, for `person` alone."
-          },
-          "name": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "What the speaker is called as this is said. It can change within a scene."
-          },
-          "face": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Id"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "struck": {
-            "description": "Drawn struck through, and a screen reader is told so.",
-            "title": "Struck",
-            "type": "boolean"
-          },
-          "tap": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/TapOn"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Null: any tap goes on. \"Show the rest\" stops here otherwise."
-          },
-          "links": {
-            "items": {
-              "$ref": "#/components/schemas/Link"
-            },
-            "title": "Links",
-            "type": "array"
-          },
-          "leads": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Beside"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Of a note, where a tap on it goes (SC2). Null: nowhere, or it is no note."
-          }
-        },
-        "required": [
-          "line",
-          "text",
-          "voice",
-          "person",
-          "name",
-          "face",
-          "struck",
-          "tap",
-          "links",
-          "leads"
-        ],
-        "title": "BookLine",
-        "type": "object"
-      },
       "BookMarks": {
         "additionalProperties": false,
         "description": "What the page holds of the Book without its words, which are a request of their own (BookShown).",
@@ -1166,7 +1071,7 @@
           },
           "lines": {
             "items": {
-              "$ref": "#/components/schemas/BookLine"
+              "$ref": "#/components/schemas/Line"
             },
             "title": "Lines",
             "type": "array"
@@ -2413,6 +2318,17 @@
             "title": "Links",
             "type": "array"
           },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
+          },
           "brought_by": {
             "anyOf": [
               {
@@ -2435,6 +2351,7 @@
           "struck",
           "tap",
           "links",
+          "leads",
           "brought_by"
         ],
         "title": "DayLine",
@@ -2956,10 +2873,6 @@
             "title": "Links",
             "type": "array"
           },
-          "home_part": {
-            "$ref": "#/components/schemas/HomePart",
-            "description": "Which part of it the line is, for the heading over the part."
-          },
           "leads": {
             "anyOf": [
               {
@@ -2969,7 +2882,11 @@
                 "type": "null"
               }
             ],
-            "description": "Of what is waiting, where a tap on it goes (SC2). Null: nowhere."
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
+          },
+          "home_part": {
+            "$ref": "#/components/schemas/HomePart",
+            "description": "Which part of it the line is, for the heading over the part."
           }
         },
         "required": [
@@ -2982,8 +2899,8 @@
           "struck",
           "tap",
           "links",
-          "home_part",
-          "leads"
+          "leads",
+          "home_part"
         ],
         "title": "HomeLine",
         "type": "object"
@@ -3203,6 +3120,17 @@
             },
             "title": "Links",
             "type": "array"
+          },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
           }
         },
         "required": [
@@ -3214,7 +3142,8 @@
           "face",
           "struck",
           "tap",
-          "links"
+          "links",
+          "leads"
         ],
         "title": "Line",
         "type": "object"
@@ -6661,6 +6590,17 @@
             "title": "Links",
             "type": "array"
           },
+          "leads": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Beside"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and\nof every other line."
+          },
           "unheard": {
             "description": "The page hasn't said it has shown it.",
             "title": "Unheard",
@@ -6682,6 +6622,7 @@
           "struck",
           "tap",
           "links",
+          "leads",
           "unheard",
           "reply"
         ],

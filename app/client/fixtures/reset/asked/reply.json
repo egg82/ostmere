@@ -40,7 +40,8 @@
      "face": "face_p00",
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     }
    ],
    "picture": {

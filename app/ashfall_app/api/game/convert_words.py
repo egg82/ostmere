@@ -22,11 +22,8 @@ def line(s: told.Spoken) -> words.Line:
     return words.Line(
         line=s.line, text=s.text, voice=s.voice, person=s.person, name=s.name, face=s.face, struck=s.struck,
         tap=None if s.tap is None else words.TapOn(name=s.tap.name, x=s.tap.x, y=s.tap.y), links=[link(k) for k in s.links],
+        leads=beside(s.leads) if isinstance(s, (told.HomeSpoken, NoteSpoken)) else None,
     )
-
-
-def book_line(s: told.Spoken) -> words.BookLine:
-    return words.BookLine(**dict(line(s)), leads=beside(s.leads) if isinstance(s, NoteSpoken) else None)
 
 
 def day_line(s: told.DaySpoken) -> words.DayLine:
@@ -38,7 +35,7 @@ def talk_line(s: told.TalkSpoken) -> words.TalkLine:
 
 
 def home_line(s: told.HomeSpoken) -> words.HomeLine:
-    return words.HomeLine(**dict(line(s)), home_part=s.home_part, leads=beside(s.leads))
+    return words.HomeLine(**dict(line(s)), home_part=s.home_part)
 
 
 def scene(n: Names, s: told.SceneView) -> words.Scene:
@@ -69,7 +66,7 @@ def note(x: NoteView) -> words.Note:
 def chapter(p: told.PartView) -> words.Chapter:
     return words.Chapter(
         part=p.part, title=p.title,
-        pages=[words.BookPage(page=g.page, title=g.title, lines=[book_line(x) for x in g.lines], person=g.person,
+        pages=[words.BookPage(page=g.page, title=g.title, lines=[line(x) for x in g.lines], person=g.person,
                               sketch=g.sketch, gone=list(g.gone), day_ids=list(g.days), day_number=g.day_number,
                               decided=[words.Decided(question=q.question, paragraphs=list(q.asked), button=q.answer, change=q.change) for q in g.decided]) for g in p.pages],
     )

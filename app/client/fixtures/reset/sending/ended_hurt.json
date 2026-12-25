@@ -48,7 +48,8 @@
       "face": "face_p02",
       "struck": false,
       "tap": null,
-      "links": []
+      "links": [],
+      "leads": null
      }
     ],
     "hurts": [

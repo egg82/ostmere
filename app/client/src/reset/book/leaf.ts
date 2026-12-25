@@ -9,7 +9,7 @@ import { leads, linked, named, pageOf, way, whereIs } from "../talk/leads";
 import { theirDays } from "./theirdays";
 import type { BookPage, Kept, Part } from "./kept";
 
-type Line = Wire["Line"] & { leads?: Wire["Beside"] | null };   // a note has where it leads
+type Line = Wire["Line"];
 
 /** A person's face where the view has them. */
 export function faceOf(ctx: ScreenContext, view: View, person: string, name: string): HTMLElement {

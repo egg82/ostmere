@@ -14,7 +14,7 @@ def talked(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | N
 
 
 def home(part: HomePart, i: int | str, text: str, links: list[w.Link] | None = None, leads: w.Beside | None = None) -> w.HomeLine:
-    return w.HomeLine(**dict(line(i, text, links=links)), home_part=part, leads=leads)
+    return w.HomeLine(**{**dict(line(i, text, links=links)), "leads": leads}, home_part=part)
 
 
 def note(i: int, text: str, beside: w.Beside | None = None, links: list[w.Link] | None = None) -> w.Note:

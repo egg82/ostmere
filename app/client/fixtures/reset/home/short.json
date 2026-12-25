@@ -38,8 +38,8 @@
     "struck": false,
     "tap": null,
     "links": [],
-    "home_part": "opener",
-    "leads": null
+    "leads": null,
+    "home_part": "opener"
    },
    {
     "line": "xh2",
@@ -57,8 +57,8 @@
       "words": "something to ask you"
      }
     ],
-    "home_part": "waiting",
-    "leads": null
+    "leads": null,
+    "home_part": "waiting"
    }
   ],
   "scene": null,

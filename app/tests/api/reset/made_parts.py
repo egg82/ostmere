@@ -26,7 +26,7 @@ LONG = ("The kettle has been on since before anybody was up, and the painter is 
 def line(i: int | str, text: str, voice: Voice = Voice.TELLING, who: Thing | None = None, name: str | None = None, struck: bool = False,
          tap: w.TapOn | None = None, links: list[w.Link] | None = None) -> w.Line:
     return w.Line(line=f"x{i}", text=text, voice=voice, person=who.id if who else None, name=name or (who.name if who else None),
-                  face=f"face_{who.id}" if who else None, struck=struck, tap=tap, links=links or [])
+                  face=f"face_{who.id}" if who else None, struck=struck, tap=tap, links=links or [], leads=None)
 
 
 def picture(drawing: str = "town", light: Light = Light.DAY, figures: int = 8) -> p.Picture:

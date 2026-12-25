@@ -77,14 +77,13 @@ export function lineNode(ctx: ScreenContext, line: Line, same: boolean, followin
   node.dataset.line = line.line;
   if (!same) node.append(whoSays(ctx, line));
   else node.classList.add("same");
-  const to = "leads" in line ? (line.leads as Wire["Beside"] | null) : null;
   const words = el("p", "words");
   if (line.struck) {
     const drawn = el("s", "", line.text);
     drawn.setAttribute("aria-hidden", "true");
     words.append(drawn, el("span", "heard-only", ctx.word("struck", { text: line.text })));
-  } else if (following && to) {   // what is waiting, tapped anywhere (SC54)
-    const go = leads(ctx, following.view, to);
+  } else if (following && line.leads) {   // what is waiting, tapped anywhere (SC54)
+    const go = leads(ctx, following.view, line.leads);
     if (go) { node.append(rowOf(line.text, () => { following.went(go); })); return node; }
     words.textContent = line.text;
   } else if (following && line.links.length > 0) {

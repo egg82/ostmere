@@ -321,31 +321,6 @@ export interface components {
             waits_for: components["schemas"]["Wait"][];
         };
         /**
-         * BookLine
-         * @description A line of a page of the Book.
-         */
-        BookLine: {
-            line: components["schemas"]["Id"];
-            text: components["schemas"]["Words"];
-            voice: components["schemas"]["Voice"];
-            /** @description The speaker, for `person` alone. */
-            person: components["schemas"]["Id"] | null;
-            /** @description What the speaker is called as this is said. It can change within a scene. */
-            name: components["schemas"]["Words"] | null;
-            face: components["schemas"]["Id"] | null;
-            /**
-             * Struck
-             * @description Drawn struck through, and a screen reader is told so.
-             */
-            struck: boolean;
-            /** @description Null: any tap goes on. "Show the rest" stops here otherwise. */
-            tap: components["schemas"]["TapOn"] | null;
-            /** Links */
-            links: components["schemas"]["Link"][];
-            /** @description Of a note, where a tap on it goes (SC2). Null: nowhere, or it is no note. */
-            leads: components["schemas"]["Beside"] | null;
-        };
-        /**
          * BookMarks
          * @description What the page holds of the Book without its words, which are a request of their own (BookShown).
          */
@@ -369,7 +344,7 @@ export interface components {
             page: components["schemas"]["Id"];
             title: components["schemas"]["Words"];
             /** Lines */
-            lines: components["schemas"]["BookLine"][];
+            lines: components["schemas"]["Line"][];
             /** @description Whose page it is. */
             person: components["schemas"]["Id"] | null;
             /** @description A piece's drawing. Null: the page is finished without one. */
@@ -818,6 +793,11 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
             /** @description What brought it. Null: no card or answer did, or it is from before that was kept. */
             brought_by: components["schemas"]["Cause"] | null;
         };
@@ -1012,10 +992,13 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
             /** @description Which part of it the line is, for the heading over the part. */
             home_part: components["schemas"]["HomePart"];
-            /** @description Of what is waiting, where a tap on it goes (SC2). Null: nowhere. */
-            leads: components["schemas"]["Beside"] | null;
         };
         /**
          * HomePart
@@ -1094,6 +1077,11 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
         };
         /**
          * Link
@@ -2366,6 +2354,11 @@ export interface components {
             tap: components["schemas"]["TapOn"] | null;
             /** Links */
             links: components["schemas"]["Link"][];
+            /**
+             * @description Where a tap on it goes (SC2), of what is waiting of the coming home and of a note's copy in the Book. Null: nowhere, and
+             *     of every other line.
+             */
+            leads: components["schemas"]["Beside"] | null;
             /**
              * Unheard
              * @description The page hasn't said it has shown it.

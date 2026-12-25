@@ -40,7 +40,8 @@
      "face": null,
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     },
     {
      "line": "x2",
@@ -51,7 +52,8 @@
      "face": null,
      "struck": false,
      "tap": null,
-     "links": []
+     "links": [],
+     "leads": null
     }
    ],
    "button": "Paint on",

@@ -125,7 +125,7 @@ for (const fate of ["lost", "stale"] as const) {
 
 // the coming home, a job's words and the end screen are told by a look: asked again once, and shown again if neither got there
 // Two lines of a finished job in the opening, which are told as a scene: no payload holds them.
-const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Wire["Line"] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const job = (v: Wire["View"]): Wire["View"] => ({ ...v, home: [], opened: { open_parts: [], open_skills: [] }, scene: null, top_line: null,
   ended: [{ card: "c1", name: "the job", result: null, lines: [line("a"), line("b")], hurts: [], left_undone: false, replaced: false, at: 5, unheard: true }] });
 for (const [name, first_screen, change] of [["home/hard", ".home-part", (v: Wire["View"]) => ({ ...v, scene: null })], ["first_day", ".scene-screen", job], ["edge_end", ".end-screen", null]] as const) {

@@ -44,8 +44,8 @@
       "words": "The mill door"
      }
     ],
-    "home_part": "waiting",
-    "leads": null
+    "leads": null,
+    "home_part": "waiting"
    }
   ],
   "scene": null,

@@ -13,7 +13,7 @@ const plain: Card = {
   queue_as: "tap", opens_at: null, ready_at: null, back_at: null, out: [], settings: [], most: 0, least: 0, nobody_on: false, count: null,
 };
 const opening = { open_parts: [], open_skills: [] };
-const line = (id: string): Wire["Ended"]["lines"][number] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], line: id, text: `said ${id}` });
+const line = (id: string): Wire["Ended"]["lines"][number] => ({ voice: "telling", person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, line: id, text: `said ${id}` });
 const ended = (card: string, id: string): Wire["Ended"] => ({ card, name: `the ${card}`, result: null, lines: [line(id)], hurts: [], left_undone: false, replaced: false, at: 0, unheard: false });
 const at = (cards: Partial<Card>[], more: Partial<View> = {}): View =>
   ({ ...base, opened: opening, days: [], mixes: [], queued: [], queued_on: null, ended: [], notes: [], cards: cards.map((c, i) => ({ ...plain, card: `x${i}`, name: `card ${i}`, ...c })), ...more });
