@@ -79,6 +79,7 @@ def _raid_names(d: Desk, raids: Sequence[RaidView]) -> Names:
     rows = [g for r in raids for g in r.guard_rows]
     stores = {s for r in raids for s, _ in r.loses} | {s for g in rows for s, _ in g.cost or ()}
     out = {(Named.STORE, s): own.get(f"item:{s}", "") for s in stores} | {(Named.ONE_OF, s): d.words.one_of.get(s, "") for s in stores}
+    out |= {(Named.SETTING, r.setting.state): own[f"setting:{r.setting.state}"] for r in raids if r.setting}
     out |= {(Named.GUARD, g.guard): own.get(f"bill:{g.guard}", "") for g in rows}
     out |= {(Named.RAID_WHERE, r.place): own.get(f"value:raid_where={r.place}", "") for r in raids if r.place}
     out |= {(Named.RAID_GUARD, g): own.get(f"value:raid_guard={g}", "") for r in raids for g in r.guards}

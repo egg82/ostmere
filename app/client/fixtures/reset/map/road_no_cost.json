@@ -672,7 +672,26 @@
     "standing": [],
     "turned": null,
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "setting": {
+     "setting": "s9",
+     "name": "Boats on the run",
+     "at_place": null,
+     "option": "wide",
+     "options": [
+      {
+       "option": "wide",
+       "name": "Barges",
+       "effect": "A barge takes 3 days and carries more."
+      },
+      {
+       "option": "narrow",
+       "name": "Skiffs",
+       "effect": "Skiffs go 2x as often and carry less."
+      }
+     ],
+     "counts_from": null
+    }
    },
    {
     "road": "r2",
@@ -715,7 +734,8 @@
     "standing": [],
     "turned": null,
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "setting": null
    }
   ],
   "camp": null,

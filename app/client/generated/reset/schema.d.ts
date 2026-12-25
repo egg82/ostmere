@@ -194,7 +194,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SceneShown"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -1863,6 +1863,8 @@ export interface components {
              * @description False: only `posted` is known, and nothing above says where a raid would go.
              */
             forecast: boolean;
+            /** @description What is picked on this page. Null: nothing is. */
+            setting: components["schemas"]["Setting"] | null;
         };
         /**
          * RowFull
@@ -2162,6 +2164,16 @@ export interface components {
              */
             kind: "view";
             view: components["schemas"]["View"];
+        };
+        /** SizeCarts */
+        SizeCarts: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "size_carts";
+            /** Small */
+            small: boolean;
         };
         /** Skill */
         Skill: {

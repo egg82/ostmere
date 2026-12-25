@@ -662,6 +662,7 @@
             "set_order": "#/components/schemas/SetOrder",
             "set_queue": "#/components/schemas/SetQueue",
             "set_rules": "#/components/schemas/SetRules",
+            "size_carts": "#/components/schemas/SizeCarts",
             "split_store": "#/components/schemas/SplitStore"
           },
           "propertyName": "kind"
@@ -702,6 +703,9 @@
           },
           {
             "$ref": "#/components/schemas/PayBill"
+          },
+          {
+            "$ref": "#/components/schemas/SizeCarts"
           },
           {
             "$ref": "#/components/schemas/SceneShown"
@@ -5245,6 +5249,17 @@
             "description": "False: only `posted` is known, and nothing above says where a raid would go.",
             "title": "Forecast",
             "type": "boolean"
+          },
+          "setting": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Setting"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What is picked on this page. Null: nothing is."
           }
         },
         "required": [
@@ -5256,7 +5271,8 @@
           "standing",
           "turned",
           "posted",
-          "forecast"
+          "forecast",
+          "setting"
         ],
         "title": "Road",
         "type": "object"
@@ -6015,6 +6031,26 @@
           "view"
         ],
         "title": "Shown",
+        "type": "object"
+      },
+      "SizeCarts": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "size_carts",
+            "title": "Kind",
+            "type": "string"
+          },
+          "small": {
+            "title": "Small",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "small"
+        ],
+        "title": "SizeCarts",
         "type": "object"
       },
       "Skill": {

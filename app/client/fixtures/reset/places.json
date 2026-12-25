@@ -580,7 +580,8 @@
      "name": null
     },
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "setting": null
    },
    {
     "road": "r2",
@@ -599,7 +600,8 @@
     "standing": [],
     "turned": null,
     "posted": [],
-    "forecast": true
+    "forecast": true,
+    "setting": null
    }
   ],
   "camp": null,

@@ -26,7 +26,7 @@ from ..engine.core.ids import CardId, MixId
 from ..story import steps
 from . import answers
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SplitStore, Why)
+                      SetQueue, SetRules, SizeCarts, SplitStore, Why)
 from .answers import Given
 from .calendar import since
 from .going import kept
@@ -35,6 +35,7 @@ from .known import Seam
 from .save import Save
 from .show.desk import desk
 from .show.party import unnamed
+from .show.places.carts import offered
 from .show.picked import lacks, picked
 from .town.telling import read
 from .work import Queueing, queues_as
@@ -65,7 +66,7 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
     return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | SetOrder | PayBill
+type _Order = Send | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | SetOrder | PayBill | SizeCarts
 
 
 def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -98,6 +99,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
             return _ordered(catalogue, town, action)
         case PayBill(line):
             return _paid(town, line)
+        case SizeCarts(small):
+            return orders.CartsSized(small) if offered(catalogue, town.facts) else Refusal(Why.GONE)
 
 
 def _ruled(catalogue: Catalogue, town: Town, sent: tuple[PartyRule, ...]) -> Change | Refusal:

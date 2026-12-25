@@ -13,7 +13,7 @@ from .drawn import PersonView, Picture, PlaceView, SheetView, SoundView
 from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, PartView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
 from .views.notes import NoteView
-from .work import DayView, GuardView, Named, QueueView, ScreenView
+from .work import DayView, GuardView, Named, QueueView, ScreenView, SettingView
 
 
 @dataclass(frozen=True)
@@ -121,6 +121,8 @@ class RaidView:
     forecast: bool = True
     """Off where only the words are known: the four above and `turned` say nothing then."""
     turned: bool = False
+    setting: SettingView | None = None
+    """What is picked on the road's page."""
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,7 @@ from . import around, days, view, work
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row
 from .convert_drawn import people, picture, places, sheet, sound
-from .convert_work import answers, card
+from .convert_work import answers, card, setting
 from .convert_words import beside, book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
 from .names import Names
 
@@ -113,7 +113,7 @@ def _roads(n: Names, v: View) -> list[around.Road]:
         turned=_said(n, Named.RAID_STATE, TURNED_AWAY) if r.turned else None,
         guards=[around.Guard(guard=g.guard, name=n(Named.GUARD, g.guard), on=g.on,
                              costs=None if g.cost is None else n.amounts(g.cost), work=g.hours) for g in r.guard_rows],
-        posted=list(r.words), forecast=r.forecast,
+        posted=list(r.words), forecast=r.forecast, setting=None if r.setting is None else setting(n, r.setting),
     ) for r in v.raids]
 
 

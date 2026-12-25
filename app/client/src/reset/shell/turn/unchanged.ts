@@ -23,6 +23,7 @@ function reading(action: Action, view: View): unknown {
     case "set_rules": return ruled(view, action.owner)?.rules ?? null;
     case "set_queue": return queue(view, action);
     case "set_order": return action.which === "parties" ? rules(view, action) : null;
+    case "size_carts": return view.roads.find((r) => r.setting !== null)?.setting ?? null;
     // the page sends none of these, and a scene takes its turn's count without being asked about
     case "place_person":
     case "split_store":

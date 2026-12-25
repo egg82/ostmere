@@ -17,6 +17,8 @@ const [a, b, c] = base.cards as [Card, Card, Card];
 Object.assign(a, { one_tap: "start", price: [{ store: "s01", name: "paint", one: null, need_units: 100, have_units: 500 }],
   settings: [{ setting: "t1", name: "Colour", at_place: null, option: "o1", options: [{ option: "o1", name: "Red", effect: null }, { option: "o2", name: "Green", effect: null }], counts_from: null }] });
 Object.assign(c, { queue_as: "run" });
+base.roads = [{ road: "r1", name: "Road", raids: null, loses: [], guards: [], standing: [], turned: null, posted: [], forecast: false,
+  setting: { setting: "t2", name: "Boats", at_place: null, option: "big", options: [{ option: "big", name: "Barges", effect: null }, { option: "small", name: "Skiffs", effect: null }], counts_from: null } }];
 base.queued = [{ kind: "run", card: b.card, name: b.name, done_work: 0, work: 100 }];
 base.days[0]!.rules = [{ kind: "mix", when: { kind: "otherwise" }, mix: "m1" }];
 
@@ -102,6 +104,11 @@ const kinds: Record<Action["kind"], Case[]> = {
     action: { kind: "set_queue", queue: [run(b.card)], tapped: true },
     same: [(v) => { v.cards[0].one_tap = "stop"; }],
     differs: [(v) => { v.cards[1].blocked = { reason: "no", unmet: [], short: [], waits_for: [] }; }],
+  }],
+  size_carts: [{
+    action: { kind: "size_carts", small: true },
+    same: [other, (v) => { v.roads[0].posted = ["x"]; v.roads[0].forecast = true; }],
+    differs: [(v) => { v.roads[0].setting.option = "small"; }, (v) => { v.roads[0].setting = null; }, (v) => { v.roads = []; }],
   }],
   place_person: [refused({ kind: "place_person", person: "p01", crew: "g1" })],
   set_order: [refused({ kind: "set_order", which: "chain", ids: [], picks: [] })],

@@ -4,6 +4,7 @@ from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
 from .base import Amount, At, HandSeconds, Id, Motion, Rate, Share, Thing, Units, Wire, Words
 from .words import Beside
+from .work import Setting
 
 
 class Count(Wire):
@@ -135,6 +136,8 @@ class Road(Wire):
     """What the sheets say on the road's page."""
     forecast: bool
     """False: only `posted` is known, and nothing above says where a raid would go."""
+    setting: Setting | None
+    """What is picked on this page. Null: nothing is."""
 
 
 class NeedBar(Wire):

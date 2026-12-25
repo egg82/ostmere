@@ -1,6 +1,6 @@
 """The payloads for the drawn map, a road's page and the Rim screen (made.py): one sheet, all five, new ground, a road with its
 costs and without, the Rim at its fullest and after the ending. Made up like made_parts.py."""
-from ashfall_app.api.game import around as a, picture as p
+from ashfall_app.api.game import around as a, picture as p, work as k
 from ashfall_app.api.game.base import Amount, Thing
 from ashfall_app.game.work import ScreenKind
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
@@ -37,15 +37,20 @@ def screens(new: ScreenKind | None = None) -> list[a.Screen]:
     return [a.Screen(screen=s, new=s is new) for s in kinds]
 
 
-def road(t: Thing, raids: Thing | None, loses: list[Amount], costs: bool, on: tuple[bool, ...]) -> a.Road:
+def road(t: Thing, raids: Thing | None, loses: list[Amount], costs: bool, on: tuple[bool, ...], setting: k.Setting | None = None) -> a.Road:
     rows = (("w1", "A lamp on the bridge", [amount(6, 2)]), ("w2", "Somebody sitting up with the dog", [amount(7, 5), amount(1, 3)]),
             ("w3", "A gate across the road", [amount(2, 40)]))
-    return a.Road(road=t.id, name=t.name, raids=None if raids is None else a.Said(id=raids.id, name=raids.name), loses=loses, posted=[], standing=[], turned=None, forecast=True,
+    return a.Road(road=t.id, name=t.name, raids=None if raids is None else a.Said(id=raids.id, name=raids.name), loses=loses, posted=[], standing=[], turned=None, forecast=True, setting=setting,
                   guards=[a.Guard(guard=g, name=n, on=up, costs=c if costs else None, work=0) for (g, n, c), up in zip(rows, on)])
 
 
+BOATS = k.Setting(setting="s9", name="Boats on the run", at_place=None, option="wide", counts_from=None,
+                  options=[k.Option(option="wide", name="Barges", effect="A barge takes 3 days and carries more."),
+                           k.Option(option="narrow", name="Skiffs", effect="Skiffs go 2x as often and carry less.")])
+
+
 def roads(costs: bool = True) -> list[a.Road]:
-    return [road(BRIDGE, MILL, [amount(7, 14), amount(1, 2.5)], costs, (True, False, False)),
+    return [road(BRIDGE, MILL, [amount(7, 14), amount(1, 2.5)], costs, (True, False, False), BOATS),
             road(QUAY_ROAD, QUAY, [amount(3, 120)], costs, (False, False, False))]
 
 
