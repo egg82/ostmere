@@ -2719,6 +2719,14 @@
     "text": "Out"
    },
    {
+    "word": "share_ask",
+    "text": "How much of your day goes into it?"
+   },
+   {
+    "word": "nobody_row",
+    "text": "Nobody is working on this"
+   },
+   {
     "word": "add_job",
     "text": "Add job"
    },

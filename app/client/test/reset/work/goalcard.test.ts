@@ -1,4 +1,4 @@
-// The card that says why the goal's work is waiting stands ahead of the three groups, in none of them, and offers nothing (SC24).
+// The card that says why the goal's work is waiting stands ahead of the three groups, in none of them, and offers nothing: a tap only opens it (SC23, SC24).
 import assert from "node:assert/strict";
 import { at, row, up } from "./tiles";
 
@@ -10,6 +10,6 @@ assert.ok(goal.querySelector(".group-title")!.hidden);
 assert.deepEqual(boxes.filter((b) => !b.hidden).map((b) => b.querySelector(".group-n")!.textContent), ["1"]);
 const card = row(p, "x1");
 assert.ok(card.classList.contains("unready") && card.classList.contains("marked"));
-assert.ok(card.querySelector(".card-tap")!.disabled);
+assert.ok(!card.querySelector(".card-tap")!.disabled);
 assert.ok(card.querySelector(".card-more")!.hidden);
 assert.ok(!row(p, "x0").querySelector(".card-tap")!.disabled && !row(p, "x0").querySelector(".card-more")!.hidden);
