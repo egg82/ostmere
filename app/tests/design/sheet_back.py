@@ -97,7 +97,7 @@ def question(q: Question) -> Said:
 
 def effect(e: Effect) -> Said:
     acts = {"on": e.on.value, "of": e.of, "op": e.op.value, "per": None if e.per.value == "standing" else e.per.value,
-            "scope": e.scope, "unit": e.unit, "in": (e.held_in and e.held_in.value) or (e.meant and e.meant.value), "every": e.every if e.every != 1 else None, "person": e.person}
+            "scope": e.scope, "unit": e.unit, "in": (e.held_in and e.held_in.value) or (e.meant and e.meant.value), "every": e.every if e.every != 1 else None, "person": e.person, "leaves": e.leaves}
     return {"when": when(e.when), "amount": "game" if isinstance(e.amount, Measured) else e.amount, "acts": acts}
 
 

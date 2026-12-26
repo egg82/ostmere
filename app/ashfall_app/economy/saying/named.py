@@ -16,11 +16,12 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..hands.bar import bar_of
 from ..hands.people import Folk, in_town
 from ..limits.inside import inside
-from ..limits.pools import left_standing
+from ..limits.pools import left_standing, pools, stands
 from ..limits.wood import fire_burn_night
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
 from ..nights.jars import lamp_nights_left
 from ..settling.counts import LAMPS_BEFORE
+from ..stages import finished
 from ..state import CardState
 from ..stores import EATS, LAMP_OIL, MEALS, STRIPS, amount_in, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
@@ -159,13 +160,12 @@ def _deer_back(town: TownAsked) -> Fraction:
 
 
 def _pool(town: TownAsked) -> Answer:
-    """What the pool holds, less what each stage of fishing took. It is full again as the smaller fishing starts afresh, and stages
-    of the other from before that can't be told from later ones."""
-    if _state_of(town, FISHING[1]).turns and _state_of(town, FISHING[0]).stage:
-        raise NoNumber("nothing says when the fish were taken")
-    taken = sum((_state_of(town, name).stage * amount(pay) for name in FISHING
-                 for pay, _ in town.catalogue.cards[CardId(name)].pays if of(pay, "fish")), Fraction(0))
-    return max(Fraction(0), amount(town.catalogue.effects[EffectId("ii-1/r_pool_holds")]) - taken)
+    """What is left in the stream's pool. None once the card that is done when it empties is done."""
+    pool, = pools(town.catalogue)
+    scope = CardId(str(pool.scope))
+    if finished(_state_of(town, scope), town.catalogue.cards[scope]):
+        return Fraction(0)
+    return Fraction(stands(pool, town.at.town.economy.tallies), QUANTITY_SCALE)
 
 
 def _trees(town: TownAsked) -> Answer:
@@ -259,7 +259,7 @@ NEAR_TREES = StateId("near_trees")
 BANKED = StateId("short_night")
 EVERY_NIGHT = 1_000
 """More days than the causeway has sections."""
-HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
+HUNT, FORGE = "hunt_deer", "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
 BANK = "bank_stones"
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")

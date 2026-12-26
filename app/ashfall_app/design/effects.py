@@ -278,6 +278,8 @@ class Effect:
     load: CartLoad | None = None
     person: PersonId | None = None
     """It acts only on a trip that this person is on."""
+    leaves: Fraction | None = None
+    """On a card's pay out of a pool: what it always leaves in it (EN112)."""
     goes_out_with: EffectId | None = None
     """Where an empty store shuts what burns, this goes out beside that one (StateDef.goes_out)."""
     shown_as: ShownAs | None = None

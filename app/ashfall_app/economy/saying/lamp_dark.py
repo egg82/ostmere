@@ -6,7 +6,7 @@ from ...design.conditions import Fact
 from ...design.facts import KeptFacts
 from ...design.saying.lamps import FAR, NEAR, STOPPED, count, stops_at
 from ...design.saying.sums import Answer, NoNumber
-from ...design.saying.words import SAID
+from ...design.saying.words import SAID, listed
 from .asked import TownAsked
 
 
@@ -16,16 +16,16 @@ def lamp_said(town: TownAsked, lamp: int, noun: str = "") -> str:
     return name or f"the {SAID['ordinal'](Fraction(lamp))}{noun}"
 
 
-def _listed(far_state: str) -> Callable[[TownAsked], Answer]:
-    def listed(town: TownAsked) -> str:
+def _dark(far_state: str) -> Callable[[TownAsked], Answer]:
+    def dark(town: TownAsked) -> str:
         facts = town.facts
         assert isinstance(facts, KeptFacts)
         near, far = count(facts, "near_dark"), count(facts, far_state)
         found = [lamp_said(town, lamp) for lamp in (*range(NEAR + 1 - near, NEAR + 1), *range(FAR + 1 - far, FAR + 1))]
         if not found:
             raise NoNumber("no lamp is dark")
-        return f"{', '.join(found[:-1])} and {found[-1]}" if len(found) > 1 else found[0]
-    return listed
+        return listed(found)
+    return dark
 
 
 def _stops(town: TownAsked, lamp: int) -> str:
@@ -51,6 +51,6 @@ def _last_lamp_lit(town: TownAsked) -> str:
 
 
 DARK: Mapping[str, Callable[[TownAsked], Answer]] = {
-    "dark_lamps_names": _listed("far_tonight"), "lamps_going_dark": _listed("far_dark"),
+    "dark_lamps_names": _dark("far_tonight"), "lamps_going_dark": _dark("far_dark"),
     "last_lamp_reach": _last_lamp_reach, "last_lamp_lit": _last_lamp_lit,
 }

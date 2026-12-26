@@ -16,6 +16,7 @@ from .nights.jars import R_JAR
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
+from .limits.pools import of_pools
 from .nights.counted import SILVER, STONE
 from .limits.kinds import COMB, HER_SHARE, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
@@ -52,7 +53,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S4": {On.CAP: {"nights": 6, "half_nights": 4, "steps": 3, "runs": 2, "loads_a_stay": 1, "walk_bag": 2, "cache": 1},
            On.NEED: {"game": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1}},
-    "S5": {On.CAP: {"pool": 1}, On.YIELD: {"sheets": 1}},
+    "S5": {On.YIELD: {"sheets": 1}},
     "S6": {On.CAP: {"road_end": 1, "hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
@@ -103,8 +104,8 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     """How many there are of each, but for those that plan.py names one by one."""
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
-        e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling,
-                       *plan.raiding, *(e for e in map(catalogue.effects.get, (CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, *TURNS)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
+        e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
+                       *plan.raiding, *of_pools(catalogue), *(e for e in map(catalogue.effects.get, (CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, *TURNS)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

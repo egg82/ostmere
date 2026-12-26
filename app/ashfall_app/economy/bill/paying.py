@@ -11,7 +11,7 @@ from ...design.sets import applied
 from ...engine.core.ids import StoreId
 from ..again import comes_due
 from ..cards import state_of
-from ..changes import shift
+from ..changes import refilled, shift
 from ..hands.claims import owe
 from ..limits.floors import spare
 from ..stages import finished
@@ -85,6 +85,7 @@ def season_turned(town: Town, by: BeatId | None, afresh: Callable[[Town], Econom
     """What the old season's cards were left at, then the new season's cards by `afresh`, then the turn's bill."""
     left, sets = _left_undone(town)
     town = _supposing(replace(town, economy=first_day.turned(left, town.plan.catalogue, by)), sets)
+    town = replace(town, economy=refilled(town))
     town = replace(town, economy=afresh(town))
     got = take(replace(town, economy=first_day.begun(town) or town.economy), Due.TURN)
     return Billed(got.economy, (*sets, *got.sets))
