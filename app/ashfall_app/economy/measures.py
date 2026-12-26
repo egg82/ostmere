@@ -18,7 +18,7 @@ from .working.feeding import GIVEN
 from .hands.bar import is_full
 from .limits import levels
 from .nights.counted import COUNTED
-from .nights.lamps import OIL_LOW, OIL_OUT, UNLIT, face_fell, nights_of_oil, nights_of_oil_turns
+from .nights.lamps import OIL_LOW, OIL_OUT, UNLIT, face_fell, walk_owed, nights_of_oil, nights_of_oil_turns
 from .nights.post import nights_left, post_dry
 from .plan import FOOD, POST_FUEL, Plan
 from .settling.day import Day
@@ -251,6 +251,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     **{name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in (PEN_UNFED, TOOK_PELTS)},
     **{name: Row(lambda seen, of=of: of(seen.town.economy)) for name, of in COUNTED.items()},
     **{name: Row(lambda seen, of=of: of(seen.town)) for name, of in GIVEN.items()}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW), "face_fell": Row(lambda seen: face_fell(seen.town.economy)),
+    "relight_due": Row(lambda seen: walk_owed(seen.town.economy)),
     "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS} | {

@@ -7,13 +7,13 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Fact
-from ...design.ids import StateId
+from ...design.ids import EffectId, StateId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.held import FED_LAST
 from ..plan import FAR_OIL
 from ..shares import NONE
-from ..state import Economy
+from ..state import Claim, Economy
 from ..settling.counts import FAR_LAMPS, TANKED
 from ..stores import LAMP_OIL, Town, amount_in, put, tonight
 
@@ -29,6 +29,17 @@ NIGHT_FACE, OPEN, SHUT = StateId("night_face"), "open", "shut"
 OIL_FALLS = StateId("oil_falls")
 HOUSE = "where_house"
 """The beat from which `oil_low` means an empty store with no way to close the gap in use (EN129)."""
+RELIGHT = EffectId("iv-7/r_dark_relight")
+"""The walk out to light the far pair again. The pair is dark until it is done (`relight_due`)."""
+
+
+def walk_owed(economy: Economy) -> bool:
+    return any(claim.source == RELIGHT and claim.done_at is None for claim in economy.claims)
+
+
+def waits_for_oil(economy: Economy, claim: Claim) -> bool:
+    """Nobody walks out while there is no oil for the pair."""
+    return claim.source == RELIGHT and UNLIT + OIL_LOW in economy.tallies
 
 
 def went_dark(economy: Economy) -> bool:
@@ -105,7 +116,8 @@ def way_taken(town: Town) -> Economy:
 
 def darkened(town: Town) -> Economy:
     """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Where the far
-    pair would go dark and their tank holds a night of theirs, they burn it instead, and `oil_low` waits (EN130)."""
+    pair would go dark and their tank holds a night of theirs, they burn it instead, and `oil_low` waits (EN130). A pair that waits
+    for its walk burns none."""
     if face_shuts(town):
         return town.economy
     lit = _untanked(town, True)
@@ -118,8 +130,10 @@ def darkened(town: Town) -> Economy:
     pair = int((whole - _wanted(_pair_dark(lit))[0]) * QUANTITY_SCALE)
     stores = town.economy.stores
     if low and 0 < pair <= amount_in(town.economy, FAR_OIL):
-        low, stores = False, {**stores, FAR_OIL: put(amount_in(town.economy, FAR_OIL) - pair, town.economy.time)}
-        tallies[TANKED] = town.economy.time
+        low = False
+        if not walk_owed(town.economy):
+            stores = {**stores, FAR_OIL: put(amount_in(town.economy, FAR_OIL) - pair, town.economy.time)}
+            tallies[TANKED] = town.economy.time
     elif tallies.get(TANKED) != town.economy.time:
         tallies.pop(TANKED, None)
     unlit = {OIL_OUT: there < whole - road, OIL_LOW: low}

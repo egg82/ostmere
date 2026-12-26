@@ -15,9 +15,10 @@ from ashfall_app.game.calendar import Asks, since
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.visits import visit
-from ashfall_app.story.state import HANDED
+from ashfall_app.story.state import HANDED, Finish, Since
+from ashfall_app.story.steps import card_done
 from tests.economy.nights.test_raids import HUNG, nights
-from tests.economy.towns import holding
+from tests.economy.towns import facts_of, holding
 from tests.game.past_opening import past_opening
 from tests.story.small import World, look, names, new
 
@@ -96,3 +97,14 @@ def test_a_raid_that_took_a_pelt_is_spoken_of_once(made: Catalogue) -> None:
     third = visit(second.save, made, second.save.calendar.last_seen + 7200, Asks.OPENS, Seam())
     assert first.scenes and not second.scenes
     assert third.began and [line in {x.line for x in got.lines} for got in (first, second, third)] == [False, True, False]
+
+
+@pytest.mark.parametrize(("spacing", "lamps"), [("every", (4, 4, 4)), ("second", (2, 2, 2)), ("third", (2, 1, 1))])
+def test_each_stretch_of_road_leaves_its_lamps_standing(made: Catalogue, spacing: str, lamps: tuple[int, ...]) -> None:
+    """724: what the road's count adds up is set as each stretch is finished."""
+    story, facts, left = new(made).story, facts_of(made, {}), {(Fact.STATE, "spacing"): spacing}
+    for n, standing in enumerate(lamps, 1):
+        card = made.cards[CardId(f"road_{n}")]
+        assert card.stages is not None
+        story = card_done(story, made, facts, Finish(card.id, card.stages, None, 0), Since(1, 1), left).story
+        assert story.states[StateId(f"lamps_{n}")] == standing
