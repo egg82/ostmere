@@ -846,7 +846,7 @@ export interface components {
             active: components["schemas"]["Id"] | null;
             /** @description The mix that runs now, which a rule may have put over it. */
             running: components["schemas"]["Id"] | null;
-            /** @description The card that their own hands are on, whoever put them there. `rule_on` says which rule, if one did. */
+            /** @description The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did. */
             job: components["schemas"]["Id"] | null;
             /** Rules */
             rules: components["schemas"]["Rule"][];

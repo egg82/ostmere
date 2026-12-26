@@ -5,6 +5,7 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
+from ...economy.cardlife.has_them import job_of
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cardlife.theirs import named_alone
@@ -12,7 +13,7 @@ from ...economy.cards import all_day, state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, running
-from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, waiting
+from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, shares_of, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -87,13 +88,20 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
+    job = day.tap
+    if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
+        job = job_of(d.at.town, whose)
+        if key != whose and job in shares_of(d.at.town, now.mix):
+            job = None  # a crew's own mix has it, so that mix is what has them
     by = now.by if now.by is not None else next((n for n, rule in kept.items()
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
+    if whose != PLAYER and job is not None:
+        by = None   # no rule of theirs is what has them
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
-                   doing, day.tap, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
+                   doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person)
 
 

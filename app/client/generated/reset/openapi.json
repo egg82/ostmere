@@ -2464,7 +2464,7 @@
                 "type": "null"
               }
             ],
-            "description": "The card that their own hands are on, whoever put them there. `rule_on` says which rule, if one did."
+            "description": "The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did."
           },
           "rules": {
             "items": {

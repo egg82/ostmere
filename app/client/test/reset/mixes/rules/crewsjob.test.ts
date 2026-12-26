@@ -1,0 +1,43 @@
+// While a crew's job has somebody (781), their page shows that job with its time and its bar, and their mix says that it comes after,
+// never that it is on. Next is the player's alone.
+import assert from "node:assert/strict";
+import type { Wire } from "../../../../src/api/reset";
+import { changed, choose, page, wait } from "../../page";
+import { onStore, rows, rulesPage, share, units, atRest, withCaps, type View } from "../rules";
+import { all, one, press } from "../editor/helpers";
+
+/** A second day, Ann's, on the player's first mix, with the second card as the job that has her. */
+const hers = (v: View, over: Partial<Wire["Day"]> = {}): View => {
+  const job = { ...v.cards[1]!, ready_at: v.at + 3600, done_work: 0, work: 7200 };
+  const mix = v.days[0]!.running ?? v.mixes[0]!.mix;
+  const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, job: job.card, active: mix, running: mix, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, ...over };
+  return { ...v, cards: v.cards.map((c) => (c.card === job.card ? job : c)), days: [{ ...v.days[0]!, job: null }, day] };
+};
+const run = { kind: "run" as const, card: "cut", name: "Cut", work: 40, done_work: 10, lacks: [], laid: [] };
+
+// the rules page: the first rule of theirs that holds runs once the job is done, whatever the player's Next holds
+const rule = { kind: "mix" as const, and_when: null, when: onStore("s00", false, units(3), share(100), "buttons"), mix: "m2" };
+let p = await rulesPage((v) => withCaps({ s00: 10 })({ ...hers(v, { rules: [rule, { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" }], holding: [0] }), queued_on: 0, queued: [run], queued_can: true }));
+choose(p, ".rules-page .head-pick", "ann");
+const job = p.held.view!.cards[1]!.name;
+assert.deepEqual(rows(p).map((r) => atRest(r)[4]!), [`after ${job}`, ""]);
+
+// their day in the editor
+p = await page(["mixes/small"], (server) => {
+  const open = server.open.bind(server);
+  server.open = async () => changed(await open(), (v) => hers(v));
+});
+press(all(p, ".th-edit")[0]!);
+await wait(200);
+assert.equal(one(p, ".mt-job").hidden, true);
+choose(p, ".mix-head .head-pick", "ann");
+await wait(200);
+const card = p.held.view!.cards[1]!;
+assert.equal(one(p, ".mt-job").hidden, false);
+assert.equal(one(p, ".mt-job-name").textContent, card.name);
+assert.ok(one(p, ".mt-job-when").textContent.length > 0);
+assert.ok(one(p, ".mt-job .card-fill"));
+assert.equal(one(p, ".mt-on").textContent, `after ${card.name}`);
+const notes = all(p, ".mt-mixlist .tq-note").map((n) => n.textContent);
+assert.ok(notes.some((n) => n.startsWith(`after ${card.name}`)) && !notes.some((n) => n.includes("on now")), notes.join("|"));
+assert.equal(all(p, ".mt-mixlist .tq-row.on").length, 0);

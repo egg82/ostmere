@@ -20,6 +20,10 @@ export const whole = (bp: number): number => (bp > 0 ? Math.max(1, Math.round(bp
 export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
   (day.rule_on === null ? [] : [ctx.word("mix_by_rule", { n: String(day.rule_on + 1) })]);
 
+/** What a mix says while a job has the hands, which is never that it is on (SC78). */
+export const afterJob = (ctx: ScreenContext, view: View, day: View["days"][number]): string =>
+  ctx.word("rule_after", { job: view.cards.find((c) => c.card === day.job)?.name ?? "\u2014" });
+
 /** Stands for the name in the word, so that the rule after it can be set small. */
 const MARK = "\u0001";
 
@@ -138,14 +142,15 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       id = mix.mix;
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
-      node.classList.toggle("on", runs);
+      const held = runs && day.job !== null;
+      node.classList.toggle("on", runs && !held);
       pick.setAttribute("aria-pressed", String(chosen));
       setText(tick, chosen ? "\u2713" : "");
       setText(name, mix.name);
       setText(side, ctx.word("edit"));
       side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
       const notes = [
-        ...(runs ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(runs ? [held ? afterJob(ctx, view, day) : ctx.word("rule_on"), ...byRule(ctx, day)] : []),
         ...(chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),

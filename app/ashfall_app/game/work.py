@@ -132,7 +132,8 @@ class DayView:
     doing: str | None
     """While the pot is dry, what the row says in place of what they usually do (EN56)."""
     job: CardId | None
-    """The card that their own hands are on, whether a tap, a rule or the queue put them there."""
+    """The card that has their hands before their mix does: of the player, one that a tap, a rule or the queue put them on; of anybody
+    else, a job they are out on, one of their own that ends, or their crew's under way (781)."""
     and_waits: tuple[int, ...] = ()
     """The positions in `rules` of those that wait for the second of their two things alone."""
     may_add: tuple[CardId, ...] = ()
