@@ -144,6 +144,11 @@ class Catalogue:
         for since in self.counted_from.values():
             for card in since.cards.values():
                 out[card] = out.get(card, frozenset()) | {since.stage}
+        for effect in self.effects.values():
+            if effect.after and (card := effect.after.card) and CardTarget(card) in effect.each:
+                stages = self.cards[card].stages
+                assert stages is not None, f"{effect.id} waits by the stages of a card that has no last one"
+                out[card] = out.get(card, frozenset()) | frozenset(range(1, stages + 1))
         return out
 
     @cached_property
@@ -215,6 +220,11 @@ class Catalogue:
     def levels(self) -> Mapping[StateId, Level]:
         """The states that an amount sets."""
         return {s.id: s.level for s in self.states.values() if s.level is not None}
+
+    @cached_property
+    def priced_in_points(self) -> frozenset[CardId]:
+        return frozenset(t.card for e in self.effects.values() if e.on is On.WORTH and e.unit == "points"
+                         for t in e.reaches if isinstance(t, CardTarget))
 
     @cached_property
     def from_inside(self) -> Mapping[StoreId, Move]:

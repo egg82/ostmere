@@ -276,6 +276,8 @@ class Effect:
     """Fired, it takes what is in the store, whatever the floor."""
     after: After | None = None
     load: CartLoad | None = None
+    draws: bool = False
+    """It takes what comes into its store as it comes, until it has had its amount, and leaves alone what was there."""
     person: PersonId | None = None
     """It acts only on a trip that this person is on."""
     leaves: Fraction | None = None

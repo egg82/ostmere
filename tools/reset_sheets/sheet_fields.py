@@ -93,10 +93,11 @@ def _sounds(sheet: Sheet) -> Iterator[str]:
 
 
 def _named(sheet: Sheet) -> Iterator[str]:
-    """A rate that pays after another's hours, and an answer whose cost a rate takes, each name one of their own sheet. A hurt names who has it."""
+    """A rate that waits after another's hours or after a card, and an answer whose cost a rate takes, each name one of their own sheet. A hurt names who has it."""
     own, flags = {r["id"] for r in sheet["rates"]}, {s["id"] for s in sheet["states"] if s["kind"] == "flag"}
+    cards = {c["id"] for c in sheet["play"]}
     yield from (f"rate {r['id']}: a hurt is of a person, not of the flag {r['acts']['of']}" for r in sheet["rates"] if "hurt" in r and r["acts"]["of"] in flags)
-    yield from (f"rate {r['id']}: it can't pay after {r['after']}" for r in sheet["rates"] if "after" in r and not (r["after"]["rate"] in own and r["after"]["days"] > 0))
+    yield from (f"rate {r['id']}: it can't pay after {r['after']}" for r in sheet["rates"] if "after" in r and not ((r["after"]["card"] in cards if "card" in r["after"] else r["after"].get("rate") in own) and r["after"]["days"] > 0))
     for offer in sheet["offers"]:
         answers: list[Record] = [*offer["answers"], *change_of(offer)["answers"]]
         yield from (f"offer {offer['id']}: no rate here called {a['claimed_by']}" for a in answers if "claimed_by" in a and a["claimed_by"] not in own)

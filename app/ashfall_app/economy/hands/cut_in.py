@@ -4,8 +4,10 @@ from dataclasses import replace
 from ...design.cards import Card
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
+from ..cardlife.comes_round import called_off
 from ..cardlife.parties import comes_off
 from ..cards import Wait, all_day, send, state_of, waits
+from ..changes import unlaid
 from ..needs.cures import cures_shown
 from ..stages import takes_hands
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -56,8 +58,9 @@ def ready(town: Town, card: Card) -> bool:
 def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     """`send`, after the card that is cut in on has given up the hands."""
     job = town.plan.catalogue.cards[card]
-    stops = not people and job.stages is None and comes_off(town, job)
-    return send(_cut(town, card) if not people and cuts_in(town, job) else town.economy, card, people, stops)
+    stops = not people and (job.stages is None or job.between is not None) and comes_off(town, job)
+    economy = send(_cut(town, card) if not people and cuts_in(town, job) else town.economy, card, people, stops)
+    return unlaid(replace(town, economy=economy), card) if stops and called_off(state_of(economy, card), job) else economy
 
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:

@@ -175,6 +175,7 @@
 {"id": "need_met", "kind": "state", "text": "Can go on now", "where": "cards, where what a stage waited for has come", "serves": "SC22", "from": "new"}
 {"id": "stage_new", "kind": "state", "text": "New stage", "where": "cards", "serves": "SC22", "from": "new"}
 {"id": "ready_in", "kind": "state", "text": "About {t} left", "where": "cards", "serves": "SC23", "from": "new"}
+{"id": "goes_in", "kind": "state", "text": "Goes again in {t}", "where": "cards: one that goes again by itself after some days, between two times", "serves": "SC23", "from": "new"}
 {"id": "waiting_for", "kind": "state", "text": "Waiting for {n} more {what}", "where": "cards", "serves": "SC23", "from": "new"}
 {"id": "trees_left", "kind": "state", "text": "About {n} loads of wood left standing near the camp", "where": "cut_wood's card, once K1 has been seen, while near_trees has any left", "serves": "SC47", "from": "new"}
 {"id": "wood_out", "kind": "state", "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn.", "where": "the dry wood store, while wood_out holds; {list} is the out_ words of what has stopped, in the order they went out", "serves": "SC46", "from": "new"}
@@ -487,6 +488,8 @@
 {"id": "cause_post_made", "kind": "cause", "text": "Made at the post", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_post_carts", "kind": "cause", "text": "Carts to the post", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_warm_beds", "kind": "cause", "text": "The warm beds", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_ash_beds", "kind": "cause", "text": "Dug into the beds", "where": "stores", "serves": "SC46", "from": "new"}
+{"id": "cause_ash_larder", "kind": "cause", "text": "Into the larder walls", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_moving_air", "kind": "cause", "text": "Moving the air", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_heating_water", "kind": "cause", "text": "Heating the water", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_moths", "kind": "cause", "text": "The moths", "where": "stores", "serves": "SC46", "from": "new"}

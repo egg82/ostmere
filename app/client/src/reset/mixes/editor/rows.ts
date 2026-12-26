@@ -4,7 +4,6 @@ import { el, keyed, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import { hueOf } from "../bar";
 import { change, type Line } from "./does";
-import { shared } from "../facts";
 import { partJobs } from "../job";
 import { nudge } from "../nudge";
 import { keyFace, KEYS, OUT, THIRD } from "../keys";
@@ -12,9 +11,11 @@ import { takesOut } from "../takeout";
 import { keyOf, PERCENT, typed, WHOLE, type Ref } from "../shares";
 
 export interface Row {
-  ref: Ref; name: string; /** Its place on the bar. */ order: number; share: number; /** Its share as saved, where that differs. */ was: number | null;
+  ref: Ref; name: string; /** Its place on the bar. */ order: number; share: number; /** Its share in the whole percents it is said in. */ said: number;
+  /** What that was as saved, where its share has changed and that differs. */ was: number | null;
   open: boolean; gone: boolean; finished: boolean; /** Nothing can take its share now. */ empty: boolean;
   /** All of them when open, the first when closed. */ lines: Line[];
+  /** What it is short of, where it waits. */ waits: HTMLElement[];
 }
 
 export interface Hooks {
@@ -29,16 +30,13 @@ export interface Rows {
   readonly node: HTMLElement;
   /** The jobs that have a part of the day, between the mix's rows and idle time. */
   readonly parts: ReturnType<typeof partJobs>;
-  /** `rest` are lines of stores that no row makes. */
+  /** `idle` in whole percents. `rest` are lines of stores that no row makes. */
   draw(rows: Row[], idle: number, rest: readonly Line[], label: string): void;
   /** Puts the keyboard on this one, or else on the first. */
   focus(r: Ref | null): void;
 }
 
 interface Made { node: HTMLElement; draw(row: Row): void; focus(): void }
-
-/** Less than this reads as no whole percent: what three thirds leave over is not idle time. */
-const HALF = 50;
 
 export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
   const node = el("section", "mix-rows");
@@ -69,9 +67,9 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
       made = keyed(jobs, rows, (r) => keyOf(r.ref), made, (r) => shareRow(ctx, r.ref, on));
       for (const r of rows) made.get(keyOf(r.ref))!.draw(r);
       setText(idleName, ctx.word("idle"));
-      setText(idleShare, `${shared(left)}%`);
+      setText(idleShare, `${left}%`);
       // with no mix, a job's line says what part of the day is spoken for, and the rest is the day's own
-      const free = left >= HALF && (rows.length > 0 || parts.node.childElementCount === 0);
+      const free = left > 0 && (rows.length > 0 || parts.node.childElementCount === 0);
       after.replaceChildren(...(free ? [idle] : []), ...rest.map(plain));
     },
     focus: (r) => { ((r && made.get(keyOf(r))) ?? [...made.values()][0])?.focus(); },
@@ -98,16 +96,9 @@ function said(line: Line): HTMLElement {
   return li;
 }
 
-function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
-  const node = el("li", "mt");
-  const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
-  const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
-  const does = el("ul", "mt-does"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
-  let at = 0, open = false;
-  const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
-  const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
-  const field = el("label", "row-field"), number = el("input", "row-share");
-  const chosen = KEYS.map((key) => {
+/** The open row's line of keys, one button to each. */
+function keysInto(keys: HTMLElement, ctx: ScreenContext, ref: Ref, on: Hooks): HTMLButtonElement[] {
+  return KEYS.map((key) => {
     const b = el("button");
     b.type = "button";
     b.addEventListener("click", () => {
@@ -117,6 +108,18 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
     keys.append(b);
     return b;
   });
+}
+
+function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
+  const node = el("li", "mt");
+  const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
+  const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
+  const does = el("ul", "mt-does"), waits = el("div", "mt-waits"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
+  let at = 0, told = 0, open = false;
+  const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
+  const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
+  const field = el("label", "row-field"), number = el("input", "row-share");
+  const chosen = keysInto(keys, ctx, ref, on);
   tap.type = "button";
   tap.setAttribute("aria-expanded", "false");
   tap.addEventListener("click", () => { on.open(ref); });
@@ -128,7 +131,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
     const to = typed(number.value);
     if (to !== null) on.set(ref, to);
   });
-  number.addEventListener("blur", () => { number.value = shared(at); });
+  number.addEventListener("blur", () => { number.value = String(told); });
   number.addEventListener("keydown", (e) => { if (e.key === "Enter") number.blur(); });
   chev.setAttribute("aria-hidden", "true");
   keys.setAttribute("role", "group");
@@ -138,19 +141,20 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   field.append(number, el("span", "", "%"));
   set.append(less, field, more);
   top.append(title, set, over);
-  node.append(tap, " ", right, chev, top, does, keys);
+  node.append(tap, " ", right, chev, top, does, waits, keys);
   node.dataset["part"] = keyOf(ref);
   return {
     node,
     focus: () => { (open ? more : tap).focus(); },
     draw: (r) => {
-      at = r.share;
+      [at, told] = [r.share, r.said];
       open = r.open;
       node.className = `mt ${hueOf(r.order)}${r.open ? " open" : ""}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${at === 0 ? " none" : ""}`;
       tap.hidden = right.hidden = chev.hidden = r.open;
       top.hidden = does.hidden = keys.hidden = !r.open;
+      waits.replaceChildren(...r.waits);
       const marks = r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word(r.empty ? "mix_finished_idle" : "mix_finished"))] : [];
-      const before = r.was === null || shared(r.was) === shared(at) ? null : shared(r.was);
+      const before = r.was === null ? null : String(r.was);
       if (r.open) {
         setText(word, r.name);
         was.replaceChildren(...(before === null ? [] : [el("span", "", ctx.word("share_was", { n: before }))]), ...(r.gone ? marks : []));
@@ -163,7 +167,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
         keys.setAttribute("aria-label", ctx.word("type_share", { card: r.name }));
         less.setAttribute("aria-disabled", String(at === 0));
         more.setAttribute("aria-disabled", String(at === WHOLE));
-        if (document.activeElement !== number) number.value = shared(at);
+        if (document.activeElement !== number) number.value = String(told);
         KEYS.forEach((key, i) => {
           keyFace(ctx, key, chosen[i]!);
           chosen[i]!.setAttribute("aria-pressed", String(key === 33 ? Math.abs(at - THIRD) <= 1 : at === key * PERCENT));
@@ -172,7 +176,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
         const [first] = r.lines;
         setText(name, r.name);
         under.replaceChildren(...marks, ...(first?.left ?? []));
-        share.replaceChildren(change(ctx, before, `${shared(at)}%`));
+        share.replaceChildren(change(ctx, before, `${told}%`));
         rate.replaceChildren(...(first?.right ?? []));
       }
     },

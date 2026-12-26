@@ -594,6 +594,8 @@ export interface components {
             unmet_link: components["schemas"]["Link"] | null;
             /** @description `unmet_need`, apart. */
             unmet_halves: components["schemas"]["Need"] | null;
+            /** @description When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it. */
+            goes_at: components["schemas"]["At"] | null;
             /**
              * Mixable
              * @description save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.
@@ -853,6 +855,11 @@ export interface components {
              * @description On somebody else's day, the lines of it that aren't their mix's: jobs, and the work of a crew of several.
              */
             job_parts: components["schemas"]["JobPart"][];
+            /**
+             * Line Waits
+             * @description On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day.
+             */
+            line_waits: components["schemas"]["LineWait"][];
             /**
              * Claims
              * @description On somebody else's day, the claims beside `job` or `job_parts`.
@@ -1276,6 +1283,14 @@ export interface components {
              *     of every other line.
              */
             leads: components["schemas"]["Beside"] | null;
+        };
+        /**
+         * LineWait
+         * @description A line that a store holds, with what it is short of.
+         */
+        LineWait: {
+            card: components["schemas"]["Id"];
+            blocked: components["schemas"]["Block"];
         };
         /**
          * Link
@@ -2970,7 +2985,7 @@ export interface components {
          * @description Why a card's next stage hasn't started.
          * @enum {string}
          */
-        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "nothing";
+        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing";
         /**
          * Waste
          * @description A card in the running mix whose store is full.

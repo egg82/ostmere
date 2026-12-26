@@ -16,8 +16,9 @@ from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
-from .cards import finish, held_up, state_of, stops_short, withdrawn
-from .changes import came_home_empty
+from .cardlife.comes_round import coming
+from .cards import finish, state_of, withdrawn
+from .changes import came_home_empty, held_up, stops_short
 from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
@@ -40,11 +41,13 @@ from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.rooms import room_now, running_now
+from .limits.runs import takes
 from .nights.guards import pins_down
 from .limits.pelts import combed
 from .limits.pools import nothing_over
 from .skills.learning import lifted
-from .stores import (Backing, Town, cap, open_backings, wanting)
+from .cardlife.piles import wanting
+from .stores import (Backing, Town, cap, open_backings)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""
@@ -170,7 +173,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start)
+                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes)
         workers = town.workers(town)
         running, wants = running_now(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}
@@ -285,4 +288,4 @@ class Loop:
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     ends = full_at(at.town, at.table.each)
-    return crossings(at) if ends is None else [*crossings(at), ends]
+    return [*crossings(at), *coming(at.town.economy, at.town.plan.catalogue), *(() if ends is None else (ends,))]

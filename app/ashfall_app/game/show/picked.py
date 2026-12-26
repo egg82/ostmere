@@ -41,7 +41,7 @@ def picked(town: Town, card: Card, people: tuple[PersonId, ...]) -> Picked | Ref
         return Refusal(Why.BAD_SHAPE)
     if not set(people) <= set(could_go(card.doer)):
         return Refusal(Why.NOT_OFFERED)
-    stops = not people and card.stages is None and parties.comes_off(town, card)
+    stops = not people and (card.stages is None or card.between is not None) and parties.comes_off(town, card)
     was, economy = state_of(town.economy, card.id), send(town.economy, card.id, people, stops)
     named = replace(state_of(economy, card.id), trip=None)
     there = replace(town, economy=replace(economy, cards={**economy.cards, card.id: named}))
@@ -95,8 +95,18 @@ def _line_lacks(town: Town, card: Card) -> Refusal | None:
         return Refusal(Why.BUSY, card=held)
     if busy_with(town) == card.id or can_begin(town, card.id):
         return None
+    return _line_short(town, card) or Refusal(Why.GREYED, card=card.id, unfelt=unfelt(town, card))
+
+
+def _line_short(town: Town, card: Card) -> Refusal | None:
     short = tuple((s, less) for s, n in price_of(town, card.id).items() if (less := n - spare(town, s)) > 0)
-    return Refusal(Why.SHORT, short=short) if short else Refusal(Why.GREYED, card=card.id, unfelt=unfelt(town, card))
+    return Refusal(Why.SHORT, short=short) if short else None
+
+
+def line_waits(town: Town, card: Card) -> Refusal | None:
+    """What a line that a dry store holds is short of, in a crew's hands as in the player's (823). None for one that runs."""
+    needs = price_of(town, card.id)
+    return _line_short(town, card) if any(pause.store in needs for pause in town.economy.pauses) else None
 
 
 def _short_of(town: Town, card: Card, takes: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:
@@ -108,4 +118,5 @@ def _cant_start(town: Town, card: Card, takes: Mapping[StoreId, int]) -> Refusal
     short = _short_of(town, card, takes)
     if short:
         return Refusal(Why.SHORT, short=short)
-    return Refusal(Why.GREYED) if set(waits(town, card)) - {Wait.PARTY, Wait.PILE} else None
+    others = tuple(why for why in waits(town, card) if why not in (Wait.PARTY, Wait.PILE))
+    return Refusal(Why.GREYED, waits=others) if others else None

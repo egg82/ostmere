@@ -1,6 +1,7 @@
 // The jobs and mixes to add, as tiles over the foot. They stay until "Add job" is pressed again.
 import type { Wire } from "../../../api/reset";
 import { el, keyed, setText } from "../../../ui/dom";
+import { wide } from "../../frame/scroll";
 import { itemsRate, underWritten } from "../../shell/amounts";
 import { shortBy } from "../../work/facts";
 import type { ScreenContext, View } from "../../shell/screen";
@@ -19,6 +20,10 @@ function rateOf(name: string, n: string): HTMLElement {
   said.append(`${name} `, el("b", "", n));
   return said;
 }
+
+/** Whether the tiles are up as a person or a mix is picked. Null: the next draw says, which has them up where the mix is new and empty
+ * (827): on a wide page always, on a phone on "New mix" alone. */
+export const byItself = (mix?: string): false | null => (wide() || mix === "" ? null : false);
 
 /** What an hour takes, red where the store holds less, then what it makes. */
 function figures(ctx: ScreenContext, view: View, hour: Wire["Card"]["hour"]): HTMLElement[] {

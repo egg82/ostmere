@@ -16,6 +16,7 @@ from ..economy.state import RuleKind as RuleKind
 from ..economy.state import SeasonIs as SeasonIs
 from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as OnStore, ShareMark as ShareMark
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
+from .actions import Refusal
 
 
 class CardGroup(Enum):
@@ -159,6 +160,8 @@ class DayView:
     """Of anybody but the player: what the mix that is on has of their day, in basis points (814). None: all of it, or no mix."""
     job_has: int | None = None
     """Of anybody but the player: what `job` has of the day beside claims, in basis points (814). None: no job, or no claims."""
+    line_waits: tuple[tuple[CardId, Refusal], ...] = ()
+    """Of a crew of several: its lines that a store holds, each with what it is short of (823)."""
 
 
 @dataclass(frozen=True)

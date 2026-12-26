@@ -1815,6 +1815,17 @@
             ],
             "description": "`unmet_need`, apart."
           },
+          "goes_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it."
+          },
           "mixable": {
             "description": "save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.",
             "title": "Mixable",
@@ -1985,6 +1996,7 @@
           "unmet_need",
           "unmet_link",
           "unmet_halves",
+          "goes_at",
           "mixable",
           "crews_job",
           "theirs",
@@ -2478,6 +2490,14 @@
             "title": "Job Parts",
             "type": "array"
           },
+          "line_waits": {
+            "description": "On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day.",
+            "items": {
+              "$ref": "#/components/schemas/LineWait"
+            },
+            "title": "Line Waits",
+            "type": "array"
+          },
           "claims": {
             "description": "On somebody else's day, the claims beside `job` or `job_parts`.",
             "items": {
@@ -2600,6 +2620,7 @@
           "running",
           "job",
           "job_parts",
+          "line_waits",
           "claims",
           "crew_has",
           "mix_has",
@@ -3667,6 +3688,24 @@
           "leads"
         ],
         "title": "Line",
+        "type": "object"
+      },
+      "LineWait": {
+        "additionalProperties": false,
+        "description": "A line that a store holds, with what it is short of.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "blocked": {
+            "$ref": "#/components/schemas/Block"
+          }
+        },
+        "required": [
+          "card",
+          "blocked"
+        ],
+        "title": "LineWait",
         "type": "object"
       },
       "Link": {
@@ -8163,6 +8202,7 @@
           "tap",
           "party",
           "day",
+          "days",
           "nothing"
         ],
         "title": "Wait",

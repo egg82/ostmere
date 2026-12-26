@@ -46,7 +46,6 @@
 {"name": "game:clay_worth_second", "means": "what the second load is worth today, in roots"}
 {"name": "game:days_run_west", "means": "days his run west takes, there and back"}
 {"name": "game:days_baldwin_came", "means": "days since Baldwin came, today's included"}
-{"name": "game:furthest_paces", "means": "furthest any walk below has got, in paces"}
 {"name": "game:near_runs", "means": "how many near runs"}
 {"name": "game:far_table_give", "means": "the first of o_far_table.broken's gives, to the nearest ten"}
 {"name": "game:city_walkers_gone", "means": "how many went to the city"}
@@ -156,7 +155,7 @@
 {"name": "game:page_first_name", "means": "whose page it is, the first of the two"}
 {"name": "game:page_second_name", "means": "whose page it is, the second of the two"}
 {"name": "game:short_if_sick_first", "means": "went_cold with the sick's thing at this end"}
-{"name": "game:run_price_base", "means": "r_price_refused: an eighth of the price after the notches, in roots"}
+{"name": "game:run_price_base", "means": "the base of a run's price, in roots: r_price_full less the notches, never under r_price_floor, then r_price_elder while it holds. r_price_split, r_price_split_clear, r_price_ask and r_price_refused are each a share of it, and the shares are added together"}
 {"name": "game:clay_worth_next", "means": "r_run_ahead: what a load of clay will be worth one run on"}
 {"name": "game:lamps_before_fill_in", "means": "lamps on the road before fill_in"}
 {"name": "game:store_nights_one_face", "means": "nights the store lasts with one face shut at night"}

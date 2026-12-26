@@ -106,13 +106,24 @@ def shown_as(e: Effect) -> Said | None:
     return {kind[type(e.shown_as)]: e.shown_as.word if isinstance(e.shown_as, Cause) else named(e.shown_as)} if e.shown_as else None
 
 
+def waited(want: dict[str, Any], acts: Mapping[str, Any], at: str) -> None:
+    """A rate's `after` as the catalogue has it: its rate whole, and a card's wait, unless by the stage, at the end of its `when`."""
+    after = want["after"]
+    if "rate" in after:
+        want["after"] = after | {"rate": f"{at}/{after['rate']}"}
+    elif acts.get("for") != "stage":
+        when = want["when"]
+        parts = when[1] if when[0] == "and" else (when,)
+        want["when"] = ("and", (*parts, ("not", ("atom", f"days:{after['card']}<{after['days']}"))))
+
+
 def rate(e: Effect) -> Said:
     return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "cuts": list(e.cuts), "days": e.days, "sized_hh": e.sized_hh,
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
-                        "past_floor": e.past_floor, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start, "same_pace": e.same_pace,
+                        "past_floor": e.past_floor, "draws": "new" if e.draws else None, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start, "same_pace": e.same_pace,
                         "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as, "claim_as": e.claim_as,
                         "but": list(e.but), "cards": list(e.cards), "in_place_of": e.in_place_of, "first_waits_for": e.first_waits_for,
-                        "after": e.after and {"rate": e.after.rate, "days": e.after.days}, "load": e.load and {"rate": e.load.rate, "worth": e.load.worth}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
+                        "after": e.after and {k: v for k, v in (("rate", e.after.rate), ("card", e.after.card), ("days", e.after.days)) if v is not None}, "load": e.load and {"rate": e.load.rate, "worth": e.load.worth}, "upto": e.upto.value if isinstance(e.upto, Bound) else e.upto}
 
 
 def _doer(card: Card) -> Said:

@@ -4,7 +4,8 @@ from ..shares import Table
 from .balance import table
 from .day import Asked
 
-KEPT = 12
+KEPT = 40
+"""A request asks after some four towns (alike.py) in turns, and a full one has ten tables."""
 _last: tuple[tuple[Asked, Table], ...] = ()
 
 

@@ -20,17 +20,17 @@ from ..engine.core.units import QUANTITY_SCALE
 from .bill.lines import stopped
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
-from .limits.pools import out_of_reach, pool_left
+from .limits.pools import out_of_reach, pool_left, taken_in
 from .needs.felt import by_hand, filling, with_work
 from .limits.kinds import CART_DAYS, less_given, multiplies, stays_dark
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .nights.counted import rest_of_deep
-from .settling.counts import count_of, less_tank_fed
+from .settling.counts import count_of, less_tank_fed, unwaited
 from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
-from .stages import between, price
+from .stages import between
 from .state import CardState, Economy, Queued, Trip
 
 OPENS_WITH = Fraction(36)
@@ -72,6 +72,7 @@ class Town:
     order: Callable[["Town"], tuple[Card, ...]]
     billed: Callable[["Town"], Mapping[StoreId, Fraction]]
     cant_start: Callable[["Town", Queued], bool]
+    takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:
@@ -146,7 +147,7 @@ def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
 def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     """What goes into each store for one `per` of the effect, below 0 for out of it."""
     fed = less_tank_fed(effect, town.economy, town.facts)
-    each = number_of(town if fed is town.facts else replace(town, facts=fed), effect.each) * signed(effect)
+    each = (number_of(town if fed is town.facts else replace(town, facts=fed), effect.each) - unwaited(effect, fed)) * signed(effect)
     return rest_of_deep(town.economy, effect.scope, less_given(town.plan.catalogue, effect, ((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget)), lambda g: acts(town, g)))
 
 
@@ -165,7 +166,7 @@ def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
 def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
     for effect in (*town.facts.holding(town.plan.gated_even), *(town.facts.holding(town.plan.gated_nightly) if town.economy.time >= town.economy.dusk else ())):
-        if acts(town, effect) and pool_left(town.plan, town.economy.tallies, effect.id) != 0:
+        if acts(town, effect) and pool_left(town.plan, town.economy, town.facts, effect.id) != 0:
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
@@ -175,6 +176,7 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out += [use for card in town.facts.holding(town.plan.gated_standing) if (use := line_use(town, card, card.id in has_a_share))]
     out = with_work(out, {card: made for card, rates in town.plan.catalogue.by_hand.items()
                           if (made := by_hand(e for e in rates if acts(town, e)))}, {card.id for card in town.plan.standing})
+    out += taken_in(town.plan, town.economy, town.facts, out, lambda e: acts(town, e), lambda s: amount_in(town.economy, s) > cap(town, s))
     eaten = mouths(town) * EATS
     return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
 
@@ -238,7 +240,7 @@ def room_by(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
-    single = [price(card, town.facts) for card in town.builds] + [town.billed(town)]
+    single = [town.takes(town, card) for card in town.builds] + [town.billed(town)]
     for question in town.plan.catalogue.questions.values():
         for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
             cost: dict[StoreId, Fraction] = {}
@@ -251,17 +253,6 @@ def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     for price_of in single:
         for store, n in price_of.items():
             out[store] = max(out.get(store, NONE), n)
-    return out
-
-
-def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
-    """What each open build's pile still wants of its next stage, in engine units."""
-    out: dict[tuple[CardId, StoreId], int] = {}
-    for card in town.builds:
-        pile = town.economy.cards.get(card.id, CardState()).pile
-        for store, n in price(card, town.facts).items():
-            if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:
-                out[card.id, store] = left
     return out
 
 

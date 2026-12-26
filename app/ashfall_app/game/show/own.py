@@ -9,7 +9,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "have", "short_of", "waiting_empty", "changed", "dismiss", "new_entry",
              "tab_work", "tab_stores", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
              "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/could_start",
-             "ready_in", "out_until", "waiting_for", "wait/store", "wait/have", "stage_of", "stage_done", "stage_next",
+             "ready_in", "goes_in", "out_until", "waiting_for", "wait/store", "wait/have", "stage_of", "stage_done", "stage_next",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_beyond", "goal_about",
              "work_empty", "start", "stop", "hours", "many/hours",
              "need_met", "stage_new", "moved_on", "ask_gone", "cant_now", "no_answer", "try_again", "goes_on_here", "asked_by_many",
