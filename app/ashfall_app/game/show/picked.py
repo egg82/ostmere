@@ -107,7 +107,7 @@ def _line_short(town: Town, card: Card) -> Refusal | None:
 
 def _dry(town: Town, card: Card) -> Mapping[StoreId, int]:
     """What each store that has run out under the line lacks of the hour's worth it must hold again (stores.is_short)."""
-    takes = price_of(town, card.id)
+    takes = price_of(town, card.id).keys() & town.economy.stores.keys()  # one that was never held is not named to the player
     return {p.store: less for p in town.economy.pauses if p.store in takes and (less := p.resume_at - amount_in(town.economy, p.store)) > 0}
 
 

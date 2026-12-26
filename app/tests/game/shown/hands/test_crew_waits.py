@@ -9,7 +9,7 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Not
 from ashfall_app.design.effects import Do, On, Per
-from ashfall_app.design.ids import OPENING, PLAYER, BeatId, CrewId
+from ashfall_app.design.ids import OPENING, PLAYER, BeatId, CrewId, StretchId
 from ashfall_app.economy.state import CardShare, Day, Segment
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
@@ -123,11 +123,11 @@ def town() -> tuple[Save, Catalogue]:
     made = compiled()
     save = past_opening(late(made, 0), made)
     ids = [s.id for s in made.stretches]
-    opened = ids[: ids.index("v-5") + 1]
+    opened = ids[: ids.index(StretchId("v-5")) + 1]
     scenes = [b.id for b in made.beats.values() if b.stretch in opened] + [BeatId(b) for b in ("B29", "door_shut", "news")]
     home = {state: "town" for state in made.states if state.endswith(("_is", "_at"))}
     story = replace(save.story, states={**save.story.states, **home}, opened=save.story.opened | set(opened), seen={b: Since(0, 1) for b in scenes} | dict(save.story.seen), unshown=())
-    dry = {s: Segment(save.economy.time, 0, 0) for card in LINES for s, _ in made.cards[CardId(card)].standing.takes}
+    dry = {s: Segment(save.economy.time, 0, 0) for card in LINES if (work := made.cards[CardId(card)].standing) for s, _ in work.takes}
     days = {**save.economy.days, **{CrewId(crew): Day(None) for crew, _ in LINES.values()}}
     save = replace(save, story=story, economy=replace(save.economy, stores={**save.economy.stores, **dry}, days=days))
     save = settled(save, made, Seam())
