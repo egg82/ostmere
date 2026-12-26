@@ -70,26 +70,43 @@ def _alone(text: str, step: Step) -> tuple[str, str]:
         return _shown(text, step)
 
 
-def _wrong() -> int:
+type Alone = Callable[[str, Step], tuple[str, str]]
+
+
+@pytest.fixture(scope="module")
+def towns() -> list[str]:
+    return [encode(save) for save in _towns()]
+
+
+@pytest.fixture(scope="module")
+def alone(towns: list[str]) -> Alone:
+    """`_alone`, each asked once in the module, with every town's own steps asked before any test is timed."""
+    asked = cache(_alone)
+    for text in towns:
+        for step in STEPS:
+            text = asked(text, step)[0]
+    return asked
+
+
+def _wrong(towns: list[str], alone: Alone) -> int:
     """How many steps came out another way than alone, where the first town is taken in turn with each that is alike."""
-    first, *others = [encode(save) for save in _towns()]
-    alone = cache(_alone)
+    first, *others = towns
     taken = list[tuple[str, Step, tuple[str, str]]]()
     for other in others:
-        towns = [first, other]
+        pair = [first, other]
         for step in STEPS:
-            for i, text in enumerate(towns):
+            for i, text in enumerate(pair):
                 got = _shown(text, step)
                 taken.append((text, step, got))
-                towns[i] = got[0]
+                pair[i] = got[0]
     return sum(alone(text, step) != got for text, step, got in taken)
 
 
-def test_towns_taken_in_turn_are_as_each_is_alone() -> None:
-    assert len(KEPT) == 3 and _wrong() == 0
+def test_towns_taken_in_turn_are_as_each_is_alone(towns: list[str], alone: Alone) -> None:
+    assert len(KEPT) == 3 and _wrong(towns, alone) == 0
 
 
-def test_a_part_of_the_story_left_out_of_what_facts_are_kept_by_is_seen(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_part_of_the_story_left_out_of_what_facts_are_kept_by_is_seen(towns: list[str], alone: Alone, monkeypatch: pytest.MonkeyPatch) -> None:
     at = READ.index("states")
 
     def but_states(a: Any, b: Any) -> bool:
@@ -97,12 +114,10 @@ def test_a_part_of_the_story_left_out_of_what_facts_are_kept_by_is_seen(monkeypa
     facts = KEPT[0]
     monkeypatch.setattr(facts, "_alike", but_states)
     monkeypatch.setattr(facts, "_last", ())
-    assert _wrong() > 0
+    assert _wrong(towns, alone) > 0
 
 
-def test_towns_asked_for_at_once_are_as_each_is_alone() -> None:
-    towns = [encode(save) for save in _towns()]
-
+def test_towns_asked_for_at_once_are_as_each_is_alone(towns: list[str], alone: Alone) -> None:
     def play(text: str) -> list[tuple[str, Step, tuple[str, str]]]:
         out = list[tuple[str, Step, tuple[str, str]]]()
         for step in STEPS:
@@ -111,5 +126,4 @@ def test_towns_asked_for_at_once_are_as_each_is_alone() -> None:
         return out
     with ThreadPoolExecutor(2) as pool:
         taken = [each for played in pool.map(play, [*towns, *towns]) for each in played]
-    alone = cache(_alone)
     assert [i for i, (text, step, got) in enumerate(taken) if alone(text, step) != got] == []
