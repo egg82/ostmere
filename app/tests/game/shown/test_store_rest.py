@@ -60,8 +60,10 @@ def named(made: Catalogue, shown_as: ShownAs, store: str = "dry_wood") -> tuple[
 def test_a_rate_shown_as_a_person_has_their_row_once_the_player_has_met_them(made: Catalogue) -> None:
     met = desk(late_save(Ids.of(made)), made, Seam()).met
     known, away = min(met - {PLAYER}), min(set(made.people) - met)
-    _, rows_of = named(made, PersonTarget(known))
-    assert [name for source, name in rows_of if source == known] and "" not in dict(rows_of)
+    rest = [s.rate for x in wire_view(view(late_save(Ids.of(made)), made)).stores if x.store == "dry_wood" for s in x.sources if not s.source]
+    got, rows_of = named(made, PersonTarget(known))
+    [sent] = [s for s in wire_view(got).stores if s.store == "dry_wood"]
+    assert [name for source, name in rows_of if source == known] and [r.rate for r in sent.sources if not r.source] == rest
     assert away not in dict(named(made, PersonTarget(away))[1])
 
 
