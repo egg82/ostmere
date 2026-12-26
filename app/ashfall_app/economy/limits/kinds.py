@@ -14,7 +14,8 @@ from ..hands.hours import HAND_HOURS
 from ..nights.jars import in_jars as in_jars
 from .later import town_stores
 
-NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
+CART_DAYS = StoreId("cart_days")
+NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), CART_DAYS}
 """What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
 
 _GIFTS: Same[tuple[Effect, ...]] = Same()
