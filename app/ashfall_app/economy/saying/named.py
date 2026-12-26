@@ -6,13 +6,16 @@ from fractions import Fraction
 
 from ...design.conditions import Atom, Fact, Name, Value
 from ...design.effects import On, Per
+from ...design.evaluate import first
 from ...design.facts import KeptFacts
-from ...design.ids import EffectId, StateId
+from ...design.ids import PLAYER, EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import words
 from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..hands.bar import bar_of
+from ..hands.people import Folk, in_town
 from ..limits.inside import inside
 from ..limits.pools import left_standing
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
@@ -74,12 +77,33 @@ def _sections(town: TownAsked, supposed: Mapping[Name, Value]) -> Fraction:
     return Fraction(more)
 
 
-def _day_left(town: TownAsked, both: bool) -> Fraction:
-    """In percent. A claim's own amount is read before it is paid, and the stretch to the post counts only while it holds."""
-    rates = town.catalogue.effects
-    reach = rates[EffectId("iii-5/r_reach_claim")]
-    claimed = amount(rates[EffectId("iii-4/r_claim")]) + (amount(reach) if town.facts.holds(reach.when) else 0)
-    return 100 - claimed - (amount(rates[EffectId("iii-8/r_claim_2")]) if both else 0)
+def _people_ridge(town: TownAsked) -> Fraction:
+    """Those in town at this moment (737). `in_town` always has the player, so where they are is asked of the roster too."""
+    now = town.at.town
+    away, mine = Folk(now).away, town.catalogue.people.get(PLAYER, ())
+    return Fraction(sum(who not in away and (who != PLAYER or bool(first(mine, town.facts.holds))) for who in in_town(now)))
+
+
+def _day_left(town: TownAsked, second: bool) -> Fraction:
+    """In percent, never under nought: the whole less each claim the day bar shows now (SC42), asked and short alike, and `second`
+    less what the second working would claim. A job in the mix is no claim (738)."""
+    bar = bar_of(town.at.town, town.at.workers, town.at.table, PLAYER)
+    claimed = 100 * sum((c.gets + c.short for c in bar.claims), Fraction(0)) if bar else Fraction(0)
+    more = amount(town.catalogue.effects[EffectId("iii-8/r_claim_2")]) if second else 0
+    return max(Fraction(0), 100 - claimed - more)
+
+
+def _stones_laid(town: TownAsked) -> Fraction:
+    """On the near bank's section under way, in whole stones. Its part of the days that `needs` counts since the answer comes to the
+    days times the day's rate, less a section for each one done."""
+    by, days = town.facts.value((Fact.STATE, "bank_by")), town.facts.value((Fact.DAYS, "o_carriers"))
+    if not isinstance(by, str) or not isinstance(days, int):
+        return Fraction(0)
+    card = town.catalogue.cards[CardId(BANK)]
+    section = next(case.value[BANKED_STONE] for case in card.inputs if case.value and BANKED_STONE in case.value)
+    done = min(_state_of(town, BANK).stage, (card.stages or 1) - 1)
+    carried = days * amount(town.catalogue.effects[EffectId(f"iii-7/r_bank_{by}")]) - done * section
+    return Fraction(math.floor(min(section, max(Fraction(0), carried))))
 
 
 def _off_work(person: str) -> Callable[[TownAsked], Answer]:
@@ -236,6 +260,7 @@ EVERY_NIGHT = 1_000
 """More days than the causeway has sections."""
 HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
+BANK, BANKED_STONE = "bank_stones", StoreId("stones")
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "bank_stones": _bank_stones, "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
@@ -254,7 +279,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
     "section_left": lambda town: _sections(town, {}),
     "section_left_before_last": lambda town: _sections(town, {(Fact.STATE, "last_three"): False}),
-    "day_left_first_pct": lambda town: _day_left(town, both=False), "day_left_pct": lambda town: _day_left(town, both=True),
-    "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
+    "day_left_first_pct": lambda town: _day_left(town, second=False), "day_left_pct": lambda town: _day_left(town, second=True),
+    "stones_laid_section": _stones_laid, "people_ridge": _people_ridge, "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

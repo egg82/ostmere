@@ -450,7 +450,6 @@
 {"stretch": "iv-7", "from": "strip_lead's makes, lead", "source": "makes:strip_lead.lead"}
 {"stretch": "iv-7", "from": "the days until the furthest lamps go out, from what is in the oil store", "source": "game:days_lamps_out"}
 {"stretch": "iv-7", "from": "the floor of Constance's reserve of oil, after she has raised it a step", "source": "rate:iv-7/r_oil_floor + rate:iv-7/r_oil_floor_raised"}
-{"stretch": "iv-7", "from": "the hour a whole day after the tap", "source": "game:answer_hour"}
 {"stretch": "iv-7", "from": "the hours until the player wakes, from the party's walk home", "source": "game:hours_till_wake"}
 {"stretch": "iv-7", "from": "the lamps at the spacing that is set", "source": [{"when": "spacing=third", "source": "4"}, {"when": "spacing=every", "source": "12"}, {"when": "always", "source": "6"}]}
 {"stretch": "iv-7", "from": "the lamps, the every-cairn card", "source": "12"}
