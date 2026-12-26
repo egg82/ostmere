@@ -558,7 +558,6 @@
 {"id": "claim_lighting_after", "kind": "claim", "text": "What the lighting left you with", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_guard", "kind": "claim", "text": "Sleeping after a night on guard", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_stones", "kind": "claim", "text": "Carrying warm stones", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
-{"id": "claim_ash_beds", "kind": "claim", "text": "Carrying ash to the beds", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_film_air", "kind": "claim", "text": "Moving the air over the racks", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_water", "kind": "claim", "text": "Cleaning the water by hand", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_new_beds", "kind": "claim", "text": "Keeping the frost off the new beds", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}

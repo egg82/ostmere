@@ -11,7 +11,6 @@
 {"id": "dried_caps", "kind": "item", "text": "dried mushroom", "plural": "dried mushrooms", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "walked_meat", "kind": "item", "text": "walked meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-1/screen.702", "comes_by": "job"}
 {"id": "meals", "kind": "item", "text": "meal", "plural": "meals", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611"}
-{"id": "stakes", "kind": "item", "text": "stake", "plural": "stakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.804"}
 {"id": "cord", "kind": "item", "text": "cord", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "pelts", "kind": "item", "text": "pelt", "plural": "pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "wolf_pelts", "kind": "item", "text": "good wolf pelt", "plural": "good wolf pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "job"}
@@ -233,12 +232,12 @@
 {"id": "go_on", "kind": "button", "text": "Go on", "where": "the close's own last screen", "serves": "SC15", "from": "new"}
 {"id": "scene_close", "kind": "button", "text": "Close", "where": "scenes, after the last line of a visit's last scene", "serves": "SC6", "from": "new"}
 {"id": "tab_work", "kind": "button", "text": "Tasks", "where": "tabs", "serves": "SC1 SC3 SC76", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.cards"}
-{"id": "tab_stores", "kind": "button", "text": "Stores", "where": "tabs, on a wide screen", "serves": "SC1 SC3 SC46", "from": "new"}
+{"id": "tab_stores", "kind": "button", "text": "Stores", "where": "tabs", "serves": "SC1 SC3 SC46", "from": "new"}
 {"id": "tab_town", "kind": "button", "text": "Town", "where": "tabs", "serves": "SC1 SC3", "from": "new"}
 {"id": "tab_map", "kind": "button", "text": "Map", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.book.map"}
 {"id": "tab_book", "kind": "button", "text": "Book", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.tab.book"}
 {"id": "rules", "kind": "button", "text": "Rules", "where": "tabs, and the mix bar", "serves": "SC75 SC76", "from": "today:app/ashfall_app/rules/opening.toml#ui.chronicle.rules"}
-{"id": "settings", "kind": "button", "text": "Settings", "where": "tabs", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.heading"}
+{"id": "settings", "kind": "button", "text": "Settings", "where": "on a phone in the Book, over its parts; on a wide screen at the foot of the left column", "serves": "SC1 SC3", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.heading"}
 {"id": "i-1/snd_howls", "kind": "caption", "text": "One wolf howls far off, and another nearer.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-2/snd_wolves", "kind": "caption", "text": "Something is breathing out there, on three sides.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-3/snd_howls", "kind": "caption", "text": "Howls come from three places.", "where": "under the picture", "serves": "SC64", "from": "new"}
@@ -302,7 +301,7 @@
 {"id": "ward_post", "kind": "bill", "text": "Wolf-ward round the Ashwood post", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "ward_walk", "kind": "bill", "text": "Wolf-ward for the walkers", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "stakes_hair", "kind": "bill", "text": "Wolf hair along the stakes", "where": "the season's bill", "serves": "EN64", "from": "new"}
-{"id": "stakes_rot", "kind": "bill", "text": "New stakes for the palisade", "where": "the season's bill", "serves": "EN64", "from": "new"}
+{"id": "stakes_rot", "kind": "bill", "text": "New poles for the palisade", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "wall_footings", "kind": "bill", "text": "Clearing the wall's footings", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "retie", "kind": "bill", "text": "Tying the near runs", "where": "the season's bill", "serves": "EN64", "from": "new"}
 {"id": "shoes", "kind": "bill", "text": "New shoes for the piles", "where": "the season's bill", "serves": "EN64", "from": "new"}

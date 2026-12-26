@@ -212,11 +212,11 @@
 {"id": "card_bar_collar", "in": "card:card_bar_collar", "seq": 1, "who": "telling", "when": "always", "text": "The bar gets 2x the iron.", "from": "new"}
 {"id": "btn_bar_no", "in": "card:btn_bar_no", "seq": 1, "who": "telling", "when": "always", "text": "Don't make one", "from": "new"}
 {"id": "card_bar_no", "in": "card:card_bar_no", "seq": 1, "who": "telling", "when": "always", "text": "It costs nothing. You can change your mind, until Martin puts the iron in the fire himself.", "from": "new"}
-{"id": "card_bar1_told", "in": "card:o_bar_1", "seq": 1, "who": "telling", "when": "always", "text": "You make the bar with Martin, and put the heat in with your own hand. Pick one thing to change about it. Once the iron's in the fire you can't change it again. A bar leaves something behind, however it goes, and that will matter later.", "from": "new"}
+{"id": "card_bar1_told", "in": "card:o_bar_1", "seq": 1, "who": "telling", "when": "always", "text": "You make the bar with Martin, and put the heat in with your own hand. Pick one thing to change about it. Once the iron's in the fire you can't change it again. A bar leaves something behind, however it goes.", "from": "new"}
 {"id": "row_o_bar_1", "in": "row:o_bar_1", "seq": 1, "who": "telling", "when": "always", "text": "What do you change about the first bar?", "from": "new"}
-{"id": "card_bar2_told", "in": "card:o_bar_2", "seq": 1, "who": "telling", "when": "always", "text": "Pick one thing to change for the second bar. You can do the same again. It leaves something behind, however it goes, and that will matter later.", "from": "new"}
+{"id": "card_bar2_told", "in": "card:o_bar_2", "seq": 1, "who": "telling", "when": "always", "text": "Pick one thing to change for the second bar. You can do the same again. It leaves something behind, however it goes.", "from": "new"}
 {"id": "row_o_bar_2", "in": "row:o_bar_2", "seq": 1, "who": "telling", "when": "always", "text": "What do you change about the second bar?", "from": "new"}
-{"id": "card_bar3_told", "in": "card:o_bar_3", "seq": 1, "who": "telling", "when": "always", "text": "Pick one thing to change for the third bar. You can do the same again. It leaves something behind, however it goes, and that will matter later.", "from": "new"}
+{"id": "card_bar3_told", "in": "card:o_bar_3", "seq": 1, "who": "telling", "when": "always", "text": "Pick one thing to change for the third bar. You can do the same again. It leaves something behind, however it goes.", "from": "new"}
 {"id": "row_o_bar_3", "in": "row:o_bar_3", "seq": 1, "who": "telling", "when": "always", "text": "What do you change about the third bar?", "from": "new"}
 {"id": "o_bar_1.split", "in": "o_bar_1=split", "seq": 1, "who": "lewis", "when": "always", "text": "Keep back from that side, then. It spits.", "from": "new"}
 {"id": "o_bar_1.split.2", "in": "o_bar_1=split", "seq": 2, "who": "martin", "when": "always", "text": "I'll shovel. You take the bellows, Lewis.", "from": "new"}
@@ -252,7 +252,7 @@
 {"id": "o_bar_3.to_clean", "in": "o_bar_3>clean", "seq": 1, "who": "lewis", "when": "always", "text": "Give him your bucket, Martin. He'll be there all day. Sorry. You'll be there all day.", "from": "new"}
 {"id": "o_bar_3.to_collar", "in": "o_bar_3>collar", "seq": 1, "who": "martin", "when": "always", "text": "This piece I've picked out will do to go with it. Hold it while I find the other.", "from": "new"}
 {"id": "card_broke_told.0", "in": "card:o_broke", "seq": 0, "who": "thompson", "when": "always", "text": "What broke the bars?", "from": "path"}
-{"id": "card_broke_told", "in": "card:o_broke", "seq": 1, "who": "telling", "when": "always", "text": "He wants to know before he'll teach you anything. Your answer will matter later.", "from": "new"}
+{"id": "card_broke_told", "in": "card:o_broke", "seq": 1, "who": "telling", "when": "always", "text": "He wants to know before he'll teach you anything.", "from": "new"}
 {"id": "btn_broke_iron", "in": "card:btn_broke_iron", "seq": 1, "who": "telling", "when": "always", "text": "The iron did", "from": "new"}
 {"id": "card_broke_iron", "in": "card:card_broke_iron", "seq": 1, "who": "telling", "when": "always", "text": "You tell him that the iron couldn't hold the heat.", "from": "new"}
 {"id": "btn_broke_looked", "in": "card:btn_broke_looked", "seq": 1, "who": "telling", "when": "always", "text": "You looked away", "from": "new"}
@@ -263,7 +263,7 @@
 {"id": "o_broke.left.v3", "in": "o_broke=left", "seq": 1, "who": "telling", "when": "bar_way_3=split", "text": "Thompson waits by the bench until the last piece is cold enough to pick up. He picks it up, and puts it in the bucket.", "from": "new"}
 {"id": "o_broke.left", "in": "o_broke=left", "seq": 1, "who": "telling", "when": "always", "text": "Thompson waits by the bench until the cracked half is cold enough to pick up. He picks it up, and puts it in the scrap pile.", "from": "new"}
 {"id": "card_anchor_told", "in": "card:o_anchor", "seq": 1, "who": "telling", "when": "always", "text": "Your hand ties heat or light to a stone, and the stone keeps it going after you walk away. That is a held working, and the stone is its anchor. It takes part of your day, every day.", "from": "path"}
-{"id": "card_anchor_told.2", "in": "card:o_anchor", "seq": 2, "who": "telling", "when": "always", "text": "You can move it later, but you'd need to cut and set another anchor. Where it stands will matter later.", "from": "new"}
+{"id": "card_anchor_told.2", "in": "card:o_anchor", "seq": 2, "who": "telling", "when": "always", "text": "You can move it later, but you'd need to cut and set another anchor.", "from": "new"}
 {"id": "row_o_anchor", "in": "row:o_anchor", "seq": 1, "who": "telling", "when": "always", "text": "Where does the anchor stand?", "from": "new"}
 {"id": "btn_anchor_forge", "in": "card:btn_anchor_forge", "seq": 1, "who": "telling", "when": "always", "text": "At the forge", "from": "new"}
 {"id": "card_anchor_forge", "in": "card:card_anchor_forge", "seq": 1, "who": "telling", "when": "always", "text": "The forge burns less charcoal for every iron it makes. It takes {p}% of your day. What it moves comes out of the warm ground under the town, and that ground gets colder.", "from": "new", "fills": {"p": {"from": "r_claim", "example": "15"}}}

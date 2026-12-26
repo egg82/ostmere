@@ -60,7 +60,7 @@
 {"id": "elk_in.5", "in": "elk_in", "seq": 5, "who": "elizabeth", "when": "always", "text": "Changes you how?", "from": "new"}
 {"id": "elk_in.6", "in": "elk_in", "seq": 6, "who": "mary", "when": "always", "text": "She didn't say. She wouldn't have it in the house.", "from": "new"}
 {"id": "card_walked", "in": "card:o_walked", "seq": 1, "who": "telling", "when": "always", "text": "What should be done with the walked elk?", "from": "new"}
-{"id": "card_walked_told", "in": "card:o_walked", "seq": 2, "who": "telling", "when": "always", "text": "Mary will remember what you did with it. If nobody does anything for a day, it'll get up and go by itself.", "from": "new"}
+{"id": "card_walked_told", "in": "card:o_walked", "seq": 2, "who": "telling", "when": "always", "text": "If nobody does anything for a day, it'll get up and go by itself.", "from": "new"}
 {"id": "btn_walked_burn", "in": "card:o_walked=burn", "seq": 1, "who": "telling", "when": "always", "text": "Burn it", "from": "new"}
 {"id": "card_walked_burn", "in": "card:o_walked=burn", "seq": 2, "who": "telling", "when": "always", "text": "Nothing that's growing in it gets out.", "from": "new"}
 {"id": "btn_walked_walk", "in": "card:o_walked=walk", "seq": 1, "who": "telling", "when": "always", "text": "Let it walk", "from": "new"}
@@ -91,7 +91,7 @@
 {"id": "card_smoke_walked.2", "in": "card:smoke_walked", "seq": 2, "who": "telling", "when": "always", "text": "It's smoked hard, for longer than anything on the other rack. It's only for walks.", "from": "new"}
 {"id": "smoke_walked_1", "in": "smoke_walked@1", "seq": 1, "who": "telling", "when": "always", "text": "The walked meat comes down off its rack. It's black, and it goes in a sack with a red string round the neck.", "from": "new"}
 {"id": "card_walk_food", "in": "card:o_walk_food", "seq": 1, "who": "telling", "when": "always", "text": "What goes in the walkers' bags?", "from": "new"}
-{"id": "card_walk_food_told", "in": "card:o_walk_food", "seq": 2, "who": "telling", "when": "always", "text": "It holds for every walk after this one. Whoever goes will know what they're eating.", "from": "new"}
+{"id": "card_walk_food_told", "in": "card:o_walk_food", "seq": 2, "who": "telling", "when": "always", "text": "It holds for every walk after this one.", "from": "new"}
 {"id": "btn_walk_food_plain", "in": "card:o_walk_food=plain", "seq": 1, "who": "telling", "when": "always", "text": "Plain strips", "from": "new"}
 {"id": "card_walk_food_plain", "in": "card:o_walk_food=plain", "seq": 2, "who": "telling", "when": "always", "text": "They come out of the food the town smokes for itself. The walked meat stays in its sack.", "from": "new"}
 {"id": "btn_walk_food_walked", "in": "card:o_walk_food=walked", "seq": 1, "who": "telling", "when": "always", "text": "The walked meat", "from": "new"}

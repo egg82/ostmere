@@ -244,7 +244,7 @@
 {"id": "o_sickbeds_to_barley.1", "in": "o_sickbeds>barley", "seq": 1, "who": "catherine", "when": "always", "text": "Before you pull them up, I'll have what's there. Don't let anybody give it to the hens.", "from": "new"}
 {"id": "o_sickbeds_left.1.v2", "in": "o_sickbeds=left", "seq": 1, "who": "mary", "when": "mary_is=hurt", "text": "I'd put the barley in before I lay down. Tell me sooner, next time.", "from": "new"}
 {"id": "o_sickbeds_left.1", "in": "o_sickbeds=left", "seq": 1, "who": "mary", "when": "always", "text": "I had the barley in my hand and the bed was open, so that's where it went. Would you tell me sooner, next time?", "from": "path"}
-{"id": "card_ladle_told", "in": "card:o_ladle", "seq": 1, "who": "telling", "when": "always", "text": "It's only until Mary's up. Once the first pot's been served, it can't be changed. She'll want to know who had it.", "from": "new"}
+{"id": "card_ladle_told", "in": "card:o_ladle", "seq": 1, "who": "telling", "when": "always", "text": "It's only until Mary's up. Once the first pot's been served, it can't be changed.", "from": "new"}
 {"id": "row_o_ladle", "in": "row:o_ladle", "seq": 1, "who": "telling", "when": "always", "text": "Who has the pot until Mary's up?", "from": "new"}
 {"id": "btn_ladle_edith", "in": "card:btn_ladle_edith", "seq": 1, "who": "telling", "when": "always", "text": "Give Edith the pot", "from": "new"}
 {"id": "card_ladle_edith", "in": "card:card_ladle_edith", "seq": 1, "who": "telling", "when": "gate_now=edith", "text": "Edith cooks meat, and the pot will have about {m} more meals in it each night. She can't stand the gate as well, so Richard does it for her, and loses the next day's work.", "from": "new", "fills": {"m": {"from": "r_edith_meat", "example": "twelve"}}}

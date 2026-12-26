@@ -31,7 +31,7 @@
 {"id": "o_loads_to_line.1", "in": "o_loads>line", "seq": 1, "who": "lucy", "when": "always", "text": "The next cart's for the post. What's up at the house already can stay there.", "from": "new"}
 {"id": "o_loads_left.1", "in": "o_loads=left", "seq": 1, "who": "lucy", "when": "always", "text": "Nobody told me which, so the post's carts are going first. The house gets a cart when there's one free.", "from": "new"}
 {"id": "card_o_sing", "in": "card:o_sing", "seq": 1, "who": "joan", "when": "always", "text": "There's a verse for each of you who's out, and all it says is the name and the place. On the nights you're out, do I sing you?", "from": "path"}
-{"id": "card_sing_told", "in": "card:o_sing", "seq": 2, "who": "telling", "when": "always", "text": "You can tell her the other thing on any evening. People here will remember which you chose.", "from": "new"}
+{"id": "card_sing_told", "in": "card:o_sing", "seq": 2, "who": "telling", "when": "always", "text": "You can tell her the other thing on any evening.", "from": "new"}
 {"id": "btn_sing_yes", "in": "card:btn_sing_yes", "seq": 1, "who": "telling", "when": "always", "text": "Sing me", "from": "new"}
 {"id": "card_sing_yes", "in": "card:card_sing_yes", "seq": 1, "who": "telling", "when": "always", "text": "On the nights you're away, your name goes in with the others.", "from": "new"}
 {"id": "btn_sing_out", "in": "card:btn_sing_out", "seq": 1, "who": "telling", "when": "always", "text": "Leave me out", "from": "new"}
@@ -137,7 +137,6 @@
 {"id": "wake_stone_1.4", "in": "wake_stone@1", "seq": 4, "who": "telling", "when": "always", "text": "Sorrel has their bedding on their back already. They walk behind you the whole way.", "from": "new"}
 {"id": "built_wake_stone", "in": "built:wake_stone", "seq": 1, "who": "telling", "when": "always", "text": "The hearth at the house on the hill is alight.", "from": "new"}
 {"id": "card_o_lit", "in": "card:o_lit", "seq": 1, "who": "anne", "when": "always", "text": "Are we to keep that fire in, up at the house?", "from": "new"}
-{"id": "card_lit_told", "in": "card:o_lit", "seq": 2, "who": "telling", "when": "always", "text": "Anyone caught on that road after dark will look for this fire.", "from": "path"}
 {"id": "card_lit_told.3", "in": "card:o_lit", "seq": 3, "who": "telling", "when": "always", "text": "You've copied one part of the wall onto a sheet, so you have the first sheet of the old road's map. You keep it whichever you choose.", "from": "new"}
 {"id": "btn_lit_keep", "in": "card:btn_lit_keep", "seq": 1, "who": "telling", "when": "always", "text": "Keep it lit", "from": "new"}
 {"id": "card_lit_keep", "in": "card:card_lit_keep", "seq": 1, "who": "telling", "when": "always", "text": "It burns {n} charwood a day. There's a light for people to walk to after dark, and the map on the wall can still be read. One more sheet of it comes clear each day, until you have {s}.", "from": "new", "fills": {"n": {"from": "r_lit_fuel", "example": "12"}, "s": {"from": "sheets of the map in all", "example": "five"}}}
