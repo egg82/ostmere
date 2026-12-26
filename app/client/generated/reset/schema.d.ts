@@ -594,6 +594,8 @@ export interface components {
             unmet_link: components["schemas"]["Link"] | null;
             /** @description `unmet_need`, apart. */
             unmet_halves: components["schemas"]["Need"] | null;
+            /** @description When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it. */
+            goes_at: components["schemas"]["At"] | null;
             /**
              * Mixable
              * @description save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.

@@ -1815,6 +1815,17 @@
             ],
             "description": "`unmet_need`, apart."
           },
+          "goes_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it."
+          },
           "mixable": {
             "description": "save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.",
             "title": "Mixable",
@@ -1985,6 +1996,7 @@
           "unmet_need",
           "unmet_link",
           "unmet_halves",
+          "goes_at",
           "mixable",
           "crews_job",
           "theirs",

@@ -72,6 +72,8 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   if (changes.has("price")) shown[0]?.append(changed(ctx, "price"));
   // the need that was met has gone: its mark stands with what else is asked for, and by itself the card's own says it
   if (changes.has("need_met") && shown.length > 0) shown.push(changed(ctx, "need_met"));
+  // under what it waits for, and never one of those that are counted off past four
+  if (card.goes_at !== null) shown.push(el("span", "card-need", ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) })));
   return [...rows, ...shown];
 }
 

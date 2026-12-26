@@ -392,6 +392,7 @@
     "unmet_need": null,
     "unmet_link": null,
     "unmet_halves": null,
+    "goes_at": null,
     "mixable": true,
     "crews_job": false,
     "theirs": null,
@@ -473,6 +474,7 @@
     "unmet_need": null,
     "unmet_link": null,
     "unmet_halves": null,
+    "goes_at": null,
     "mixable": true,
     "crews_job": false,
     "theirs": null,
@@ -554,6 +556,7 @@
     "unmet_need": null,
     "unmet_link": null,
     "unmet_halves": null,
+    "goes_at": null,
     "mixable": true,
     "crews_job": false,
     "theirs": null,
@@ -1633,6 +1636,10 @@
    {
     "word": "ready_in",
     "text": "About {t} left"
+   },
+   {
+    "word": "goes_in",
+    "text": "Goes again in {t}"
    },
    {
     "word": "out_until",

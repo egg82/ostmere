@@ -8,6 +8,7 @@ from ashfall_app.game.doing import Given, do
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.whole import shown
+from ashfall_app.game.views.choices import CardView
 from tests.economy.small import DAY, HOUR
 from tests.game.runs.test_run_again import RUN, TWO, hurt, looked_in, on, sent_once, trip
 from tests.story import small as story
@@ -19,10 +20,13 @@ WILLIAM, RALPH = TWO
 ISABELLA = PersonId("isabella")
 
 
-def line(save: Save, made: Catalogue) -> str:
+def view_of(save: Save, made: Catalogue) -> CardView:
     read = replace(save, story=replace(save.story, unshown=()))
-    view = shown(read, made, Seam())
-    return next(c for c in view.cards if c.card == RUN).unmet_need or ""
+    return next(c for c in shown(read, made, Seam()).cards if c.card == RUN)
+
+
+def line(save: Save, made: Catalogue) -> str:
+    return view_of(save, made).unmet_need or ""
 
 
 def due(save: Save, made: Catalogue) -> Save:

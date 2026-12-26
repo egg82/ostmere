@@ -15,7 +15,7 @@ const LEAST_MS = 1000;
 export function untilNext(view: View, idle = false): number {
   // Only the run the hands are on ends by itself: one that stands would be asked for without end.
   const run = view.queued_on === null ? undefined : view.queued[view.queued_on];
-  const ends = view.cards.flatMap((c) => [c.ready_at, c.back_at]).filter((t) => t !== null).map((t) => t - view.at);
+  const ends = view.cards.flatMap((c) => [c.ready_at, c.back_at, c.goes_at]).filter((t) => t !== null).map((t) => t - view.at);
   if (run?.kind === "run") ends.push(run.work - run.done_work);
   return Math.max(idle ? STEADY_MS : LEAST_MS, Math.min(idle ? IDLE_STEADY_MS : STEADY_MS, ...ends.map((s) => s * 1000)));
 }
