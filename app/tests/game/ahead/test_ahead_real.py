@@ -8,6 +8,9 @@ from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.stages import goes, only_read
 from ashfall_app.economy.steps import Forecast
+from ashfall_app.economy.stores import put
+from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import advance, forecast, new_save, party, visit
 from ashfall_app.game.views.choices import Party
 from ashfall_app.game.show.desk import desk
@@ -23,6 +26,10 @@ HALF = 12 * HOUR
 
 def test_what_it_says_of_a_new_game_is_what_then_happens(made: Catalogue) -> None:
     save = visit(past_opening(new_save(made, 7, 20 * HOUR), made), made, 0, True).save
+    stores = dict(save.economy.stores)
+    for store in map(StoreId, ("damp_wood", "dry_wood", "stones", "roots")):  # as near to the room of 72 as to 36, so one fills
+        stores[store] = put(stores[store].start_value + units(36), save.economy.time)
+    save = replace(save, economy=replace(save.economy, stores=stores))
     got = forecast(save, made, HALF)
     assert isinstance(got, Forecast) and got.until == HALF and got.landings and got.fills
     then = advance(save, made, HALF)
