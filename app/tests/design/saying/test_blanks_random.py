@@ -43,12 +43,15 @@ def rolled(made: Catalogue, seed: int) -> Save:
     states |= {StateId(name): any(states.get(StateId(q)) == a for q, a, flag in pages if flag == name) for name in PAGES}   # only an answer sets one
     stores = {s: Segment(0, units(rng.randrange(0, 50)), 0, None) for s in sorted(made.stores)}
     cards = {c.id: CardState(stage=rng.randrange(0, c.stages + 1)) for c in made.cards.values() if c.stages}
+    cards |= {CardId(name): CardState(stage=made.cards[CardId(name)].stages or 1) for name in ("sick_stones", "sick_lamps", "sick_bed")}
+    states[StateId("anchor_at")] = {"ember": "forge", "lamp": "gallery", "quick": "beds"}[str(states[StateId("o_hand")])]   # the sick's thing can join its list
+    states[StateId("thin_still")] = True
     end = save.economy.time + 9 * 86_400
     hurts = tuple(Hurt(PersonId(who), EffectId(f"ii-2/r_cant_{who}"), save.economy.time, end, end) for who in ("martin", "edith"))
     economy = replace(save.economy, stores=stores, cards=cards, hurts=hurts, tallies={**save.economy.tallies, LAMPS_BEFORE: 6})
     season = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + rng.randrange(2, 10))
     now = since(save.calendar)
-    save = replace(save, story=replace(save.story, season=season, seen={**save.story.seen, BeatId("wolves_1"): now, BeatId("fog_turn"): now},
+    save = replace(save, story=replace(save.story, season=season, seen={**save.story.seen, **{BeatId(beat): now for beat in ("wolves_1", "fog_turn", "working_stands", "news", "spare")}},
                                        since={**save.story.since, **{f"post_{site}": now for site in ("road", "elk", "patch")}}))
     return replace(save, story=replace(save.story, states={**save.story.states, **states}, opened=frozenset(s.id for s in made.stretches)), economy=economy)
 
