@@ -91,10 +91,9 @@ def written(economy: Economy, new: Mapping[CardId, CardState]) -> tuple[Economy,
 
 
 def left(before: Economy, after: Economy) -> tuple[Name, ...]:
-    """Every name that somebody's leaving, or a job's start, has changed."""
+    """Every name that somebody's leaving has changed."""
     gone = (card for card, state in after.cards.items() if state.trip != state_of(before, card).trip)
-    new = ((Fact.BEGUN, str(card)) for card, state in after.cards.items() if state.begun != state_of(before, card).begun)
-    return (*((fact, str(card)) for card in gone for fact in (Fact.SENT, Fact.PARTY)), *new)
+    return tuple((fact, str(card)) for card in gone for fact in (Fact.SENT, Fact.PARTY))
 
 
 def _seen(state: CardState) -> tuple[object, ...]:

@@ -90,6 +90,8 @@ class Catalogue:
     heaps: Mapping[StoreId, Heap] = field(default_factory=dict[StoreId, Heap])
     maps: tuple[MapSheet, ...] = ()
     """In the order they are looked through."""
+    awaited: frozenset[CardId] = frozenset()
+    """The jobs whose `begun:` something reads, so that the story looks as one of them starts."""
 
     @cached_property
     def behind(self) -> Mapping[StoreId, StoreId]:

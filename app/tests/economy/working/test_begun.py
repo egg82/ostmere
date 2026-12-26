@@ -24,7 +24,7 @@ BEGUN: Name = (Fact.BEGUN, "job")
 UNDER = StateId("under_way")
 JOB_CARD: Card = replace(card("job", {"dry_wood": 2}), stages=2, work_hh=(Case(ALWAYS, Fraction(2)),))
 RULED = StateDef(UNDER, StateKind.FLAG, (), None, (Case(parse("begun:job"), True), Case(ALWAYS, False)))
-MADE = replace(small(cards=(JOB_CARD,)), states={UNDER: RULED})
+MADE = replace(small(cards=(JOB_CARD,)), states={UNDER: RULED}, awaited=frozenset({JOB}))
 FACTS: Mapping[Name, Value] = {**OPEN, BEGUN: False}
 
 
