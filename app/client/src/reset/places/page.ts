@@ -140,10 +140,11 @@ class PlacePage implements Screen {
     this.part(this.people, there.length > 0 || !at?.became);
   }
 
-  /** The town's are only those that send a party, and somebody else's jobs: the rest of its cards are on the work page. */
+  /** The town's are those that send a party, somebody else's jobs, and those that only hold a setting: the rest of its cards are
+     * on the work page. */
   private drawCards(view: View): void {
     const { looked } = this;
-    const mine = view.cards.filter((c) => c.at_place?.id === this.place && (this.place !== TOWN || c.most > 0 || c.theirs !== null));
+    const mine = view.cards.filter((c) => c.at_place?.id === this.place && (this.place !== TOWN || c.most > 0 || c.theirs !== null || c.group === null && c.settings.length > 0));
     // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
     for (const [id, row] of this.rows) if (!mine.some((c) => c.card === id)) row.shut();
     const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.place));
