@@ -2,6 +2,7 @@
 (EN112), what takes a store's new stock as it comes (`draws`), and what a standing card makes of something that it counts down (format.md, "Rates" and `thins`)."""
 from collections.abc import Callable, Mapping
 from fractions import Fraction
+from math import prod
 
 from ...design.cards import Card
 from ...design.conditions import Fact
@@ -17,7 +18,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..plan import Plan
 from ..settling.counts import count_of
 from ..settling.spans import moved
-from ..shares import NONE, Line, Source, Use
+from ..shares import NONE, WHOLE, Line, Source, Use
 from ..state import CardState, Economy
 from .later import LATER, town_stores
 
@@ -25,8 +26,13 @@ POOLED = "pool:"
 """A tally by rate: what it has moved of its `pool`, or what the cards of a pool have taken out of it."""
 MADE = "made:"
 """A tally by standing card with `thins`: what it has made of the first thing it makes."""
+ASHED, BEDDED = "ashed:", "bedded:"
+"""Tallies by the rate of what an ashed bed yields, from a turn into the Clear to the next turn: the beds that got their full ash,
+and the beds counted (EN165)."""
 _INTAKES: Same[Mapping[Source, Effect]] = Same()
+_SOWN: Same[frozenset[EffectId]] = Same()
 BEDS, LATE_BEDS = StoreId("beds"), StateTarget(StateId("late_beds"))
+BEDS_STORE = StoreTarget(BEDS)
 BEDS_GROWN = StateId("beds_grown")
 """Set as the Clear after the late beds were sown ends. From then on they are beds like any other."""
 
@@ -82,6 +88,37 @@ def let_go(catalogue: Catalogue, tallies: Mapping[str, int]) -> Mapping[str, int
     """The tallies with the count of every intake that begins again at its start: one that is `once` in all never does."""
     counts = {POOLED + source for source, effect in intakes(catalogue).items() if effect.per is not Per.ONCE}
     return {name: n for name, n in tallies.items() if name not in counts}
+
+
+def crops(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """What multiplies the yield of the beds that have been ashed."""
+    return tuple(e for e in catalogue.effects.values() if e.on is On.YIELD and e.op is Do.TIMES and BEDS_STORE in e.each)
+
+
+def of_sown(catalogue: Catalogue) -> frozenset[EffectId]:
+    """The meals a day that sown beds make: each rate that adds them after a card that pays beds."""
+    return _SOWN.of(catalogue, lambda: frozenset(
+        e.id for e in catalogue.effects.values() if e.on is On.YIELD and e.op is Do.ADD and e.per is Per.DAY and e.after and e.after.card
+        and StoreTarget(StoreId("meals")) in e.reaches and any(BEDS_STORE in pay.reaches for pay, _ in catalogue.cards[e.after.card].pays)))
+
+
+def ash_turned(catalogue: Catalogue, economy: Economy, facts: KeptFacts, clear: bool) -> Mapping[str, int]:
+    """The tallies without the last Clear's share of ashed beds, and at a turn into the Clear with this one's."""
+    out = {name: n for name, n in economy.tallies.items() if not name.startswith((ASHED, BEDDED))}
+    for intake in (e for e in intakes(catalogue).values() if clear and BEDS_STORE in e.each):
+        assert isinstance(intake.amount, Fraction)
+        beds = _planted(BEDS, economy, facts) // QUANTITY_SCALE
+        if full := min(beds, economy.tallies.get(POOLED + intake.id, 0) // int(intake.amount * QUANTITY_SCALE)):
+            out |= {name + crop.id: n for crop in crops(catalogue) for name, n in ((ASHED, full), (BEDDED, beds))}
+    return out
+
+
+def from_ash(catalogue: Catalogue, effect: EffectId, tallies: Mapping[str, int]) -> Fraction:
+    """What the ashed beds multiply a rate by: of what each crop rate adds, the share of the beds that were full."""
+    if effect not in of_sown(catalogue):
+        return WHOLE
+    return prod((1 + (crop.amount - 1) * Fraction(tallies[ASHED + crop.id], tallies[BEDDED + crop.id])
+                 for crop in crops(catalogue) if ASHED + crop.id in tallies and isinstance(crop.amount, Fraction)), start=WHOLE)
 
 
 def pools(catalogue: Catalogue) -> tuple[Effect, ...]:
