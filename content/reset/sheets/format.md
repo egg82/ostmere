@@ -440,6 +440,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
 - What a sound plays is said one way only: `missing: `, a `piece`, `same_as`, `"plays": "stop"`, or `"plays": "silence"` and none of the others.
   `same_as` is an earlier sound, as "<stretch>/<id>", never one that has a `same_as` itself. Its `asset` is what plays, by this record's own `when` and `plays`. One recording wanted by two records at once plays once.
   `keeps`, on a silence, lists the sounds it leaves playing. With none, it takes everything away.
+- `link_words` and `link` on a row of `ui-words.jsonl` go together: the words in its `text` that are a link, and the address it opens.
 - A `screen` record with neither `lines` nor `sound` has its words in `ui-words.jsonl`, in the row of the kind `screen` with the same `id`. With `beside` they are a note, shown once as any other. Without it they aren't: they stand at the row's `where` for as long as the record's `when` holds.
 - `reached` on a page is the line that says how one gets there, a list of `{"when", "text"}`, first match first, whose last always holds. `became` is the one line a place folds to while it is finished or shut, in the same shape, and it is folded only while one of them holds: `null` for a place that never is. The town has neither.
 - `page` on a `screen` record without `beside` is the page its words stand on: a place's id, or `road:<place>` for the page of the road to it. A blank in a row of `ui-words.jsonl` may have `fills`, as a line's does.
