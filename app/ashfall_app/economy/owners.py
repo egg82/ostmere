@@ -5,6 +5,7 @@ from collections.abc import Mapping, Set
 
 from ..design.catalogue import Catalogue
 from ..design.effects import CrewTarget, Do, Effect, Event, Flow, Measured, On, Per, StateTarget, StoreTarget, Target
+from ..design.compile.cards import stage_hours
 from ..design.compile.heaps import at_place, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId
@@ -52,7 +53,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
             On.STORE: {"loads": 2, "fires season": 6}, On.YIELD: {"fraction": 1},
             On.HOURS: {"season": 55}},
     "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 4, "fraction": 3, "sacks": 1, "legs_guarded": 1,
-                    "flag": 1, "teams": 1}, On.ODDS: {"bad_nights": 2},
+                    "teams": 1}, On.ODDS: {"bad_nights": 2},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
            On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
@@ -116,7 +117,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
-                       *plan.raiding, *of_pools(catalogue), *of_runs(catalogue), *of_beds(catalogue), *(e for e in catalogue.effects.values() if brought_home(e, catalogue) != e), *intakes(catalogue).values(), *crops(catalogue), *(e for e in map(catalogue.effects.get, (*BY_WORKS, CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, IN_THE_POT, FIRST_GOODS, *TURNS, *SAID, *BY_PARTY, *ELSEWHERE)) if e), *(e for e in catalogue.effects.values() if is_gift(e) or e.instead_of), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
+                       *plan.raiding, *of_pools(catalogue), *of_runs(catalogue), *of_beds(catalogue), *(e for e in catalogue.effects.values() if brought_home(e, catalogue) != e), *intakes(catalogue).values(), *crops(catalogue), *(e for e in map(catalogue.effects.get, (*BY_WORKS, CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, IN_THE_POT, FIRST_GOODS, *TURNS, *SAID, *BY_PARTY, *ELSEWHERE)) if e), *(e for e in catalogue.effects.values() if is_gift(e) or e.instead_of or stage_hours(e) in catalogue.cards), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

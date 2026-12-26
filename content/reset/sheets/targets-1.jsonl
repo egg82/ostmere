@@ -147,6 +147,7 @@
 {"field": "for", "phrase": "split with the town", "kind": "person", "ids": ["marian"]}
 {"field": "for", "phrase": "stage", "kind": "card", "ids": ["i-5/pull_beams", "i-6/more_beds", "ii-1/fish_all", "ii-1/fish_some", "iii-7/pool_fish", "iii-9/dig", "v-2/loose_cauk"]}
 {"field": "for", "phrase": "stage", "rates": ["ii-1/r_warm_meals"], "kind": "card", "ids": ["ii-1/warm_ground"]}
+{"field": "for", "phrase": "stage", "rates": ["ii-2/r_site_elk_track"], "kind": "card", "ids": ["ii-4/post_roof"]}
 {"field": "for", "phrase": "stay_change", "kind": "event", "ids": ["game:change:o_beds"]}
 {"field": "for", "phrase": "stone", "kind": "event", "ids": ["game:stone_warmed"]}
 {"field": "for", "phrase": "stone section", "kind": "none", "ids": []}

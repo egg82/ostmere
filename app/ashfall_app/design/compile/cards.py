@@ -1,11 +1,11 @@
 """Cards, crews and the season's bill."""
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from fractions import Fraction
 
 from ...engine.core.ids import CardId, OfferId, SkillId, StoreId
 from ..cards import (Again, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeason, Mark, Member, Outcome, SaysLeft, Setting, Standing)
-from ..conditions import ALWAYS, Cases, Condition, Not, Value
-from ..effects import CrewTarget, Effect, PersonTarget, StateTarget, Target, Who
+from ..conditions import ALWAYS, Case, Cases, Condition, Not, Value
+from ..effects import CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, StateTarget, StoreTarget, Target, Who
 from ..ids import PLAYER, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 from ..sets import read_sets
 from ..sum_index import item_key
@@ -45,6 +45,19 @@ def ends_in_time(card: Card) -> None:
         raise ValueError("it has no end, and in one case asks no work, price or time")
 
 
+def stage_hours(effect: Effect) -> CardId | None:
+    """The card whose every stage this rate asks so many hand-hours more of, while it holds."""
+    if not (effect.on is On.NEED and effect.op is Do.ADD and effect.per is Per.EACH and effect.at_end
+            and effect.reaches == (StoreTarget(StoreId("hand_hours")),) and len(effect.each) == 1):
+        return None
+    return effect.each[0].card if isinstance(effect.each[0], CardTarget) else None
+
+
+def more_hours(card: CardId, effects: Iterable[Effect]) -> Cases[Fraction]:
+    found = [effect for effect in effects if stage_hours(effect) == card]
+    return tuple(Case(e.when, e.amount) for e in found if isinstance(e.amount, Fraction))
+
+
 def choices(values: list[Value]) -> tuple[Value, ...]:
     return tuple(values)
 
@@ -82,7 +95,8 @@ class Cards:
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
             self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False),
-            self.practice(r), r.get("on_tasks", False))
+            self.practice(r), r.get("on_tasks", False),
+            more_hh=more_hours(CardId(name), self.effects.values()) if r["stages"] else ())
         ends_in_time(made)
         return made
 
