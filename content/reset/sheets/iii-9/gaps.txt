@@ -22,7 +22,7 @@
 8. Where Bridget is while the dig goes deeper isn't in the path, which gives near for closed and far for the quarry and for one opened again.
    Proposed: far. Closed later, whatever it was, she comes back near. If she sits with Sorrel (teller_by) she still does.
    Ruled (design session 27): yes, far.
-9. No number anywhere: the dig's 36 hand-hours a stage, the day for props before the deepest, what older_dig brings up (null; proposed 12 loads of tools a day), its 24 hand-hours, the far table's 2 people on the guard, 6 hand-hours to fit shoes, a quarter of the player's day for an evening.
+9. No number anywhere: the dig's 36 hand-hours a stage, the day for props before the deepest, what older_dig brings up (null; proposed 12 loads of tools a day), its 24 hand-hours, the far table's 2 people on the guard, 6 hand-hours to fit shoes, a quarter of the player's day (6 hours, design 96) for an evening.
    Proposed: starting sizes.
    Ruled (design session 27): yes, all of them starting sizes.
 10. The last race waits out the ridge, so one_long_leg comes the day after the turn at the earliest, however early they began.
