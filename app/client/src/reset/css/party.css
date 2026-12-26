@@ -76,8 +76,9 @@
 .hurt-until { display: block; font-size: var(--t-meta); color: var(--ink-hi); }
 .card-result .hurt-until { display: inline; }
 .hurt-until::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--alarm); clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
-.gone-card { position: relative; display: block; box-sizing: border-box; min-height: 3.25rem; padding: .5rem .9rem; }
-.gone-name { margin: 0; font-size: var(--t-body); font-weight: 500; }
+.gone-name { margin: 0; font: inherit; }
+.work-card.gone-card > div.card-tap { cursor: default; transform: none; --edge: color-mix(in srgb, var(--ink-dim) 22%, transparent); }
+.gone-card .hurt-until::before { background: currentcolor; }
 :is(.candidate, .choice):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 @media (min-width: 48rem) {

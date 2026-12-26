@@ -38,7 +38,7 @@ for (const shape of [UPRIGHT, RAIL]) {
   assert.ok(top.querySelector(".card-upside")!.hidden && top.querySelector(".card-needs")!.hidden);
   assert.equal(p.root.querySelectorAll(".work-page .said").length, 0, "lines on a card");
   assert.deepEqual(strip(p), ["a", "b", "c"]);
-  // heard, and then no longer sent: it stands as it was until the page is next opened
+  // heard, and then no longer sent: a card stands as it was until the page is next opened, and a line its own time (gonelines.test.ts)
   await take(p, view([end(card, 5, ["a", "b"], { ...went, unheard: false })]));
   await take(p, view([]));
   like(tile(p), /^It held/);
