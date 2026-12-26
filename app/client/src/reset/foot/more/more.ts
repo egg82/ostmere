@@ -205,6 +205,7 @@ export class More {
     if (!this.menu) this.rows.feedback.node.append(this.rows.feedback.body);
     this.up = false;
     this.at = null;
+    this.panel.dispatchEvent(new Event("close"));   // as a dialog says it: what waits for the page comes back (talk/notes.ts)
     this.panel.remove();
     this.shade.remove();
     this.layer.set(false);

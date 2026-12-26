@@ -5,7 +5,7 @@ import type { Wire } from "../../../src/api/reset";
 import { RAIL, UPRIGHT } from "../../../src/ui/layout";
 import { over, placeBy, pointAt, type Box } from "../../../src/reset/talk/place";
 import { FakeEl, FakeEvent, fakeDocument } from "../../fake-dom";
-import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
+import { noteBox, openMore, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 
 // Beside its thing, over the fewest things to tap; the sides in this order where they are alike: under, over, right, left
 {
@@ -151,6 +151,14 @@ assert.equal(upNote(), null, "a note lies behind the sheet");
 sheet.close();
 await wait(20);
 assert.equal(upNote(), "a", "the sheet closed with no press, and the note didn't come back");
+
+// the settings are a sheet too, though no dialog: no note lies on them, and it is back when they are shut by a key
+openMore(p.root);
+await pressed();
+assert.equal(upNote(), null, "a note lies on the settings");
+fakeDocument.body.querySelector(".sm-sheet")!.dispatchEvent(Object.assign(new FakeEvent("keydown"), { key: "Escape" }));
+await wait(20);
+assert.equal(upNote(), "a", "the settings shut with no press, and the note didn't come back");
 
 // nor under a scene, which has the page to itself
 const scene = document.createElement("div");
