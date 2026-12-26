@@ -2,8 +2,7 @@
 import { el } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import { hueOf } from "../bar";
-import { percent } from "../facts";
-import { WHOLE, type Part } from "../shares";
+import { wholes, WHOLE, type Part } from "../shares";
 
 export function conflict(ctx: ScreenContext, on: { take(): void; keep(): void }): { node: HTMLElement; draw(both: { saved: readonly Part[]; mine: readonly Part[] } | null): void } {
   const node = el("section", "mix-twice");
@@ -31,9 +30,9 @@ function version(press: () => void): { button: HTMLElement; draw(word: string, p
   return {
     button,
     draw: (word, parts) => {
-      const strip = el("span", "twice-strip");
+      const strip = el("span", "twice-strip"), said = wholes(parts).parts;
       parts.forEach((p, i) => {
-        const seg = el("span", `twice-seg ${hueOf(i)}`, p.share / WHOLE >= 0.12 ? `${percent(p.share)}%` : "");
+        const seg = el("span", `twice-seg ${hueOf(i)}`, p.share / WHOLE >= 0.12 ? `${said[i]}%` : "");
         seg.style.width = `${(p.share / WHOLE) * 100}%`;
         strip.append(seg);
       });

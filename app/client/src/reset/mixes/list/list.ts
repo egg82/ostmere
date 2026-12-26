@@ -8,13 +8,10 @@ import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
 import { nameOf, noMixOn } from "../facts";
-import { offers, PERCENT, refOf, WHOLE } from "../shares";
+import { offers, refOf, wholes, WHOLE } from "../shares";
 
 type Mix = View["mixes"][number];
 const JOBS = 3;
-
-/** A share in whole per cent. One that there is never reads as none. */
-export const whole = (bp: number): number => (bp > 0 ? Math.max(1, Math.round(bp / PERCENT)) : 0);
 
 /** The rule that runs what the day is on, by its number in their list. */
 export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] =>
@@ -166,8 +163,8 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       const what = JSON.stringify(said);
       if (what === drawn) return;
       drawn = what;
-      const more = said.length - JOBS;
-      jobs.replaceChildren(...[...said.slice(0, JOBS).map((p) => `${p.name} ${whole(p.share)}%`), ...(more > 0 ? [`+${more}`] : [])].flatMap((text) => [el("span", "", text), " "]));
+      const more = said.length - JOBS, percent = wholes(said).parts;
+      jobs.replaceChildren(...[...said.slice(0, JOBS).map((p, i) => `${p.name} ${percent[i]}%`), ...(more > 0 ? [`+${more}`] : [])].flatMap((text) => [el("span", "", text), " "]));
       bar.replaceChildren(...said.map((p, i) => {
         const seg = el("i", hueOf(i));
         seg.style.width = `${(p.share / WHOLE) * 100}%`;

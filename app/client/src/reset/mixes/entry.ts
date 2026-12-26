@@ -7,9 +7,9 @@ import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
 import { named } from "./hands";
-import { mixList, ruled, sayRuled, whole } from "./list/list";
+import { mixList, ruled, sayRuled } from "./list/list";
 import { daySays, type DaySays } from "./says";
-import { refOf, WHOLE } from "./shares";
+import { refOf, wholes, WHOLE } from "./shares";
 
 /** Whose day it is, by the word for a person or for a crew. A crew of one named person is that person. */
 export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
@@ -46,6 +46,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   node.append(split, parts, first, mixes.node, edit, state, mixes.said);
 
   function drawParts(shown: Part[]): void {
+    const said = wholes(shown.map((p) => ({ share: p.share ?? 0 }))).parts;
     legend = keyed(parts, shown, (p) => p.key, legend, () => {
       const li = el("li");
       li.append(el("span", "th-part"), " ", el("b"));
@@ -55,7 +56,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       const li = legend.get(p.key)!.node;
       li.className = hueOf(i);
       setText(li.querySelector(".th-part")!, p.name);
-      setText(li.querySelector("b")!, p.share === null ? "" : `${whole(p.share)}%`);
+      setText(li.querySelector("b")!, p.share === null ? "" : `${said[i]}%`);
     });
     split.replaceChildren(...shown.flatMap((p, i) => {
       if (p.share === null) return [];

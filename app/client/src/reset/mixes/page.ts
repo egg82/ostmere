@@ -4,7 +4,7 @@ import type { DayLeft, Screen, ScreenContext, View } from "../shell/screen";
 import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { queuePlan } from "../queue/plan";
-import { addTiles } from "./editor/add";
+import { addTiles, byItself } from "./editor/add";
 import { goalLine } from "./editor/after";
 import { askSheet, type Asking } from "./editor/ask";
 import { CrewBack } from "./editor/crewback";
@@ -21,7 +21,7 @@ import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
 import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
-import { dayIdle, shown, stateOf } from "./editor/shown";
+import { dayIdle, idleSaid, shown, stateOf } from "./editor/shown";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
@@ -49,7 +49,8 @@ export class MixPage extends MixSends implements Screen {
   private wanted: string | null = null;
   /** `wanted` is what a link out of this page left. */
   private resumed = false;
-  private adding = false;
+  /** Null: on a wide page, until the next draw has the mix, which has the tiles up where it is new and empty (827). */
+  private adding: boolean | null = false;
   /** The store whose makers the tiles show, in place of all that could be added. */
   private short: string | null = null;
   private allStores = false;
@@ -119,9 +120,9 @@ export class MixPage extends MixSends implements Screen {
     this.from = null;
     this.resumed = false;
     this.recalled = "";
-    this.adding = mix === "";
     this.now?.picked.delete(owner);
     if (this.now) { this.now.owner = owner; this.restart(); }
+    this.adding = byItself(mix);   // after the restart, which still has the mix of before
   }
 
   /** As a link out of it left the page: a new mix keeps what is in it. */
@@ -133,6 +134,7 @@ export class MixPage extends MixSends implements Screen {
 
   private turn(owner: string): void {
     this.owner = owner;
+    this.adding = byItself();
     if (this.now) { this.now.owner = owner; this.restart(); }
   }
 
@@ -140,7 +142,7 @@ export class MixPage extends MixSends implements Screen {
   private pick(mix: string): void {
     if (!this.now) return;
     if (mix === "") { this.from = this.now.mix.mix; this.empty(); }
-    this.adding = mix === "";
+    this.adding = byItself(mix);
     this.now.picked.set(this.owner, mix);
     this.restart();
   }
@@ -270,7 +272,7 @@ export class MixPage extends MixSends implements Screen {
     this.node.setAttribute("aria-busy", String(this.forecast.waiting));
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
     this.rows.parts.draw(view, day.owner, now.seeded ? mix.parts : []);
-    this.rows.draw(s.rows, dayIdle(view, day, now.seeded ? draft : null) ?? s.idle.idle, this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
+    this.rows.draw(s.rows, idleSaid(dayIdle(view, day, now.seeded ? draft : null), draft.now, s.idle), this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
     this.more.hidden = s.other.length === 0;
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });
@@ -278,14 +280,15 @@ export class MixPage extends MixSends implements Screen {
       const card = view.cards.find((c) => ref.kind === "card" && c.card === ref.id);
       return { ref, name: nameOf(view, mix, ref), hour: card?.hour ?? card?.round_hour };
     });
-    const shows = this.short === null ? this.adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
+    const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0;
+    const shows = this.short === null ? adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
     this.plan.draw(view);
     const unanswered = this.retry !== null;
     const save = unanswered || now.saving().length > 0 && !elsewhere, two = save && now.shared;
     const mine = day.owner === view.days[0]?.owner ? ctx.word("save_mine") : ctx.word("save_theirs", { who: day.name });
     this.foot.draw({
-      rules: rulesOpen(view), more: kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || this.adding, adding: this.adding,
+      rules: rulesOpen(view), more: kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
       undo: draft.steps.length > 0, save, saving: this.saving, says: two ? mine : ctx.word("save"), all: two && !unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
