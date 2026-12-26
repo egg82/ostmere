@@ -20,7 +20,7 @@ _LOADED: Same[frozenset[EffectId]] = Same()
 def fires(effect: Effect) -> bool:
     """It is `once`, or `each` time a card finishes, or for each thing a standing card uses or makes. Any other waits for something
     that no card does, such as a raid or a state's count going up."""
-    if set(town_stores(effect)) & NO_STORE or effect.out_of is not None or effect.after is not None:
+    if set(town_stores(effect)) & NO_STORE or effect.out_of is not None and effect.per is not Per.ONCE or effect.after is not None:
         return False
     if effect.per is Per.EACH:
         return bool(effect.each) and all(isinstance(t, CardTarget) for t in effect.each)

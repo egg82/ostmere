@@ -44,7 +44,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "S2": {On.YIELD: {"times": 7, "fraction": 4}},
     "S3": {On.CAP: {"lamps": 2, "elsewhere": 6, "lamp_can": 1}, On.ODDS: {"fraction": 3},
            On.NEED: {"measures": 3, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 14},
-           On.STORE: {"elsewhere": 2, "from": 2}, On.HOURS: {"visit": 1}},
+           On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
     "S4": {On.CAP: {"nights": 6, "half_nights": 4, "steps": 3, "runs": 2, "loads_a_stay": 1, "walk_bag": 2, "cache": 1},
            On.NEED: {"game": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1, "packs_of_two_pelts": 1}},
@@ -85,7 +85,7 @@ def kind(effect: Effect) -> str | None:
     # Whose it is, the town's or the place's, no field says yet.
     if not town_stores(effect) or effect.on is On.YIELD and effect.per is Per.DAY and at_place(effect):
         return "elsewhere"
-    if effect.out_of is not None:
+    if effect.out_of is not None and effect.per is not Per.ONCE:
         return "from"
     if any(isinstance(t, Measured) and t not in COUNTS or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
         return "counted"

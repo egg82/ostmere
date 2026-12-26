@@ -24,7 +24,7 @@ from .needs.felt import by_hand, filling, with_work
 from .limits.kinds import less_given, shares_in
 from .limits.spared import spared
 from .plan import HOURS, Plan
-from .settling.counts import count_of
+from .settling.counts import count_of, less_tank_fed
 from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
@@ -146,7 +146,8 @@ def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
 
 def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     """What goes into each store for one `per` of the effect, below 0 for out of it."""
-    each = number_of(town, effect.each) * signed(effect)
+    fed = less_tank_fed(effect, town.economy, town.facts)
+    each = number_of(town if fed is town.facts else replace(town, facts=fed), effect.each) * signed(effect)
     return less_given(town.plan.catalogue, effect, ((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget)), lambda g: acts(town, g))
 
 
