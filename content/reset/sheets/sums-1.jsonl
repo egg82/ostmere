@@ -556,7 +556,7 @@
 {"stretch": "iii-5", "from": "input:forge_again.old_iron over all its stages", "source": "input:forge_again.old_iron*all"}
 {"stretch": "iii-5", "from": "input:forge_again.stones over all its stages", "source": "input:forge_again.stones*all"}
 {"stretch": "iii-5", "from": "last_work, as its phrase in ui-words", "source": "say:last_work"}
-{"stretch": "iii-5", "from": "nights until the sixth after the hold", "source": "game:nights_to_sixth"}
+{"stretch": "iii-5", "from": "nights until the sixth after the hold", "source": "game:nights_to_sixth", "as": "noun:night"}
 {"stretch": "iii-5", "from": "nights_left", "source": "nights_left"}
 {"stretch": "iii-5", "from": "nights_left with one cart fewer", "source": "max(0, nights_left - 1)", "as": "words"}
 {"stretch": "iii-5", "from": "people on the ridge", "source": "game:people_ridge"}
