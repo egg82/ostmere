@@ -8,14 +8,14 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.api.game.work import Card
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.cards import ByParty
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.hands.line_runs import whole
 from ashfall_app.economy.hands.times import WORKED
 from ashfall_app.economy.state import CardShare, CardState, Mix
 from ashfall_app.game.api import view
-from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.game.show.desk import desk
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from tests.game.late_save import Ids, late_save, segment
@@ -43,10 +43,10 @@ def says(card: Card) -> bool:
 def test_every_line_says_a_round_or_an_hour(made: Catalogue, late: Save, kept: tuple[Save, ...]) -> None:
     by_hour = set[str]()
     for save, made in ((late, made), *((save, catalogue()[0]) for save in kept)):
-        facts = facts_of(save, made, Seam())
+        town = desk(save, made, Seam()).at.town
         for card in lines_in(save, made):
             assert says(card), card.card
-            has_round = whole(made.cards[CardId(card.card)], facts) > 0
+            has_round = whole(town, made.cards[CardId(card.card)]) > 0
             assert (card.hour is None) is has_round, card.card
             by_hour |= set() if has_round else {card.card}
     assert len(by_hour) > 5, by_hour
@@ -72,7 +72,7 @@ def test_the_hour_does_not_move_with_the_jobs_share_of_the_mix(made: Catalogue, 
 
 @pytest.mark.parametrize("share", [10_000, 5_000], ids=["all_of_the_day", "half"])
 def test_the_hour_is_what_the_stores_move_in_an_hour_of_all_the_players_day(made: Catalogue, kept: tuple[Save, ...], share: int) -> None:
-    """A mix of the one line: the stores move by the share of the hour that the row says whole."""
+    """A mix of the one line: the stores move by the share of the hour that the row says whole, of a round where it has one (854)."""
     checked, mix = set[str](), MixId("one")
     story = replace(kept[-1].story, opened=frozenset(s.id for s in made.stretches))
     save = replace(kept[-1], story=story)
@@ -90,12 +90,13 @@ def test_the_hour_is_what_the_stores_move_in_an_hour_of_all_the_players_day(made
     def moved(of: Save, line: str) -> dict[str, int]:
         return {s.store: r.rate * 3600 for s in wire_view(view(of, made)).stores for r in s.sources if r.source == line}
 
-    by_hand = [c.card for c in lines_in(on("", 0), made) if c.hour and not ((work := made.cards[CardId(c.card)].standing) and work.by_itself)]
+    by_hand = [c.card for c in lines_in(on("", 0), made) if (c.hour or c.round_hour) and made.cards[CardId(c.card)].stretch != OPENING and not ((work := made.cards[CardId(c.card)].standing) and work.by_itself)]
     for line in by_hand:
         done = on(line, share)
         [card] = [c for c in wire_view(view(done, made)).cards if c.card == line]
-        assert card.hour
-        said = {**{p.store: -p.need_units for p in card.hour.price}, **{m.store: m.units for m in card.hour.makes}}
+        hour = card.hour or card.round_hour
+        assert hour
+        said = {**{p.store: -p.need_units for p in hour.price}, **{m.store: m.units for m in hour.makes}}
         before, after = moved(on(line, 0), line), moved(done, line)
         for store, rate in after.items():
             assert rate - before.get(store, 0) == pytest.approx(said[store] * share / 10_000, abs=7_200), (line, store)   # a rate is whole units a second
@@ -107,11 +108,11 @@ def test_a_job_that_comes_round_again_and_again_says_an_hour_of_its_round(made: 
     """One that ends says nothing, and neither does a party's, which "Add job" never offers."""
     said, ends = set[str](), set[str]()
     for save, of in ((late, made), *((save, catalogue()[0]) for save in kept)):
-        facts = facts_of(save, of, Seam())
+        town = desk(save, of, Seam()).at.town
         for card in wire_view(view(save, of)).cards:
             kind = of.cards[CardId(card.card)]
             again = (kind.standing is not None or kind.stages is None) and not isinstance(kind.doer, ByParty)
-            assert (card.round_hour is not None) is (again and whole(kind, facts) > 0), card.card
+            assert (card.round_hour is not None) is (again and whole(town, kind) > 0), card.card
             (said if card.round_hour else ends if kind.stages else set[str]()).add(card.card)
     assert said and ends
 

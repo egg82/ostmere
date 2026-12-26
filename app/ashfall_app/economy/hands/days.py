@@ -163,7 +163,7 @@ class QueuedRun:
     done: int = 0
     """In thousandths of a hand-second. The game counts it, and what an action says of it is not read."""
     of: int = 0
-    """The round as it was when it began, for a line of a later stretch: its length goes by the line's rate, which may change (854)."""
+    """The round as it was when it began, since what it is worked out from may change under it (854). Nothing before it has begun."""
 
 
 type Queued = QueuedTap | QueuedMix | QueuedRun

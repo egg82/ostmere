@@ -120,13 +120,26 @@ def test_thirty_steps_are_one(town: Save, made: Catalogue) -> None:
     assert later(run, made, 3000, 30).economy == later(run, made, 3000).economy
 
 
-def test_a_second_tap_is_refused_for_the_hands_and_a_rate_that_changes_leaves_the_round(town: Save, made: Catalogue) -> None:
+def test_a_second_tap_is_refused_for_the_hands(town: Save, made: Catalogue) -> None:
     run = later(tap(town, made, "dig_roots"), made, 60)
     got = act(run, made, run.economy.time, SetQueue((QueuedRun(CardId("cut_wood")), QueuedRun(CardId("dig_roots"))), True), run.actions)
     assert not isinstance(got, Done) and got.why is Why.BUSY
     assert (why := shown(run, made, "cut_wood").lacks) and why.why is Why.BUSY
-    half = replace(made, cards={**made.cards, CardId("dig_roots"): replace(made.cards[CardId("dig_roots")], when=ALWAYS)})
-    assert decode(encode(run)) == run and shown(run, half, "dig_roots").ready_at == shown(run, made, "dig_roots").ready_at
+
+
+def test_a_run_under_way_keeps_its_length_when_a_round_of_its_line_changes(town: Save, made: Catalogue) -> None:
+    """The line now makes half as much an hour, so a whole one takes twice as long. This run ends when it was to; the next is longer."""
+    run = later(tap(town, made, "dig_roots"), made, 60)
+    card = made.cards[CardId("dig_roots")]
+    assert card.standing
+    makes = tuple((store, n / 2) for store, n in card.standing.makes)
+    half = replace(made, cards={**made.cards, card.id: replace(card, standing=replace(card.standing, makes=makes))})
+    before, after = shown(run, made, "dig_roots"), shown(decode(encode(run)), half, "dig_roots")
+    assert (after.work, after.done_work, after.ready_at) == (before.work, before.done_work, before.ready_at)
+    assert before.ready_at is not None and view(run, half).queue.rows[0].work == before.work
+    end = later(run, half, before.ready_at - run.economy.time)
+    assert view(end, half).days[0].job is None and not end.economy.orders.queue
+    assert shown(end, half, "dig_roots").work == 2 * before.work
 
 
 def test_next_and_the_rules_stay_shut(town: Save, made: Catalogue) -> None:

@@ -94,12 +94,21 @@ def test_the_wire_says_what_is_short_by_name_and_what_it_waits_for() -> None:
 
 @pytest.mark.parametrize("ore", [60, 200])
 def test_after_the_opening_the_tap_is_kept(ore: int) -> None:
+    """Of a job on Tasks. An everyday one is refused as in the opening (854)."""
     catalogue = made(False)
+    catalogue = replace(catalogue, cards={**catalogue.cards, RACK: replace(catalogue.cards[RACK], on_tasks=True)})
     save = there(catalogue, ore=ore)
     assert shown(save, catalogue) == (CardTap.START, None)
     got = act(save, catalogue, HOUR, Send(RACK, ()), save.actions)
     assert isinstance(got, Done)
     assert advance(got.save, catalogue, LONG).save.economy.cards[RACK].stage == 1
+
+
+def test_after_the_opening_an_everyday_job_that_is_short_is_refused_too() -> None:
+    catalogue = made(False)
+    save = there(catalogue, ore=60)
+    got = act(save, catalogue, HOUR, Send(RACK, ()), save.actions)
+    assert got == Refusal(Why.SHORT, short=((StoreId("ore"), units(41)),)) and shown(save, catalogue) == (None, got)
 
 
 @pytest.mark.parametrize("opening", [True, False])

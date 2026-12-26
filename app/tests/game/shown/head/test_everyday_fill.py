@@ -48,11 +48,12 @@ def filled(shown: View, job: CardId) -> Segment:
     return bar
 
 
-def test_a_job_of_the_mix_fills_at_its_own_pace_from_where_the_store_stands(shown: View) -> None:
-    bar, store = filled(shown, CUT), row(shown, "damp_wood")
-    assert store.now is not None
-    assert (bar.start, bar.start_value) == (shown.at, store.now.start_value % QUANTITY_SCALE)
-    assert bar.rate == dict(store.sources)[str(CUT)] > 0
+def test_a_job_of_the_mix_fills_with_the_round_that_the_players_hands_are_on(shown: View) -> None:
+    """854: a tap's bar and the mix's are one, so it is the round and no more where the store stands."""
+    bar, job = filled(shown, CUT), card(shown, CUT)
+    assert job.done_work is not None and job.ready_at is not None and bar.start == shown.at and bar.rate > 0
+    assert abs(bar.start_value - job.done_work * QUANTITY_SCALE // job.work) <= QUANTITY_SCALE // job.work
+    assert abs(bar.start_value + bar.rate * (job.ready_at - shown.at) - QUANTITY_SCALE) <= bar.rate
 
 
 def test_the_store_has_gone_up_by_one_as_the_bar_is_full(cutting: Save, shown: View, made: Catalogue) -> None:
