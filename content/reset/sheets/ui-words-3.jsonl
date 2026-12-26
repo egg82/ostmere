@@ -150,7 +150,6 @@
 {"id": "done_finished", "kind": "heading", "text": "Finished", "where": "Book, Done: over the finished cards, under the town's long work", "serves": "SC52", "from": "new"}
 {"id": "asked", "kind": "heading", "text": "Asked", "where": "Book, a person's page: what they asked and what was answered", "serves": "SC52", "from": "new"}
 {"id": "day_all", "kind": "button", "text": "All of day {n}", "where": "Book, a person's page: from what they said on a day to the whole day", "serves": "SC52", "from": "new"}
-{"id": "more_tab", "kind": "button", "text": "More", "where": "the row of tabs on a phone, last", "serves": "SC79", "from": "new"}
 {"id": "turn_on", "kind": "button", "text": "On", "where": "the settings: sound, motion, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
 {"id": "turn_off", "kind": "button", "text": "Off", "where": "the settings: sound, motion, and a kind of notification", "serves": "SC65 SC79", "from": "new"}
 {"id": "sound_muted", "kind": "state", "text": "Muted", "where": "the foot of the left column, in place of Sound while it is off", "serves": "SC65", "from": "new"}
