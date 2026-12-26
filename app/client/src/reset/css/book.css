@@ -2,6 +2,7 @@
    (.bf-bar). It is the height of the window and each of these scrolls in itself. The journal's pages are in the journal's
    hand on its parchment. */
 .book-screen, .bf, .bf-page { width: 100%; box-sizing: border-box; }
+.book-screen { container: book / inline-size; }
 .book-body { padding: 0 1rem; }
 .bf-parts .book-part { flex: none; min-height: 44px; min-width: 44px; white-space: nowrap; padding: 0; cursor: pointer; font: inherit; text-align: left; color: var(--ink-dim); background: none; border: 0; }
 .bf-parts .book-part[aria-pressed="true"] { color: var(--ink-hi); }
@@ -106,11 +107,9 @@
 .bf-at { min-width: 5rem; text-align: center; font-variant-numeric: tabular-nums; }
 .bf-bar button { overflow-wrap: normal; }
 
-@media (max-width: 1023px) {
-  /* the goal, the needs, the camp's level and the foot step aside in the Book */
-  .game[data-tab="book"] :is(.foot, .coming-line, .goal-bar, .felt, .camp-bar) { display: none; }
-  .bf { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-h, 0px) - var(--under, 0px)); }
-  .bf-side { flex: none; }
+/* Under 51rem of the Book's own box its page would have less than 22rem beside its lists (the column of parts, the 15.3rem of
+   faces or days and the gaps): the parts are one row over it. Every phone's page is that narrow. */
+@container book (max-width: 51rem) {
   /* the tab says Book already: the parts have its room, each of them in sight */
   .bf-side > .screen-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .bf-parts { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 1rem; border-bottom: 1px solid var(--rule); }
@@ -119,6 +118,12 @@
   .bf-parts > .book-part[aria-pressed="true"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 2px; background: var(--ink-hi); }
   .bf-parts .part-name { position: relative; }
   .bf-parts .book-count { position: absolute; left: calc(100% - 6px); top: .15rem; font-size: var(--t-meta); line-height: 1; }
+}
+@media (max-width: 1023px) {
+  /* the goal, the needs, the camp's level and the foot step aside in the Book */
+  .game[data-tab="book"] :is(.foot, .coming-line, .goal-bar, .felt, .camp-bar) { display: none; }
+  .bf { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-h, 0px) - var(--under, 0px)); }
+  .bf-side { flex: none; }
   .bf-page { flex: 1 1 0; min-height: min(8rem, 22dvh); overflow-y: auto; overscroll-behavior: contain; }
   .bf-index { display: none; }
   .bf.sheet-up > .bf-index { display: block; flex: 1 1 0; min-height: min(8rem, 22dvh); overflow-y: auto; overscroll-behavior: contain; padding: .6rem 1rem; }
@@ -135,13 +140,6 @@
 @media (min-width: 1024px) {
   .bf { display: grid; grid-template-columns: 10rem minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 2rem; height: calc(100dvh - 2.8rem - var(--under, 0px)); }
   .bf.three { grid-template-columns: 10rem 15.3rem minmax(0, 1fr); }
-  .bf-side { grid-area: 1 / 1; }
-  .bf-side > .screen-title { margin: 0; padding: .1rem 0 .6rem; }
-  .bf-parts { display: grid; }
-  .bf-parts .book-part { padding: 0 .7rem; border-radius: 2px; }
-  .bf-parts .part-name { float: left; }
-  .bf-parts .book-count { float: right; }
-  .bf-parts .book-part[aria-pressed="true"] { background: var(--raise); box-shadow: inset 2px 0 0 var(--ink-hi); }
   .bf-bar, .bf-bar[hidden] { display: contents; }
   .bf-next { grid-area: 2 / 1; justify-self: start; margin-top: 1rem; }
   .bf-next[hidden] { display: none; }
@@ -152,4 +150,26 @@
   .bf.faces .bf-way { display: none; }
   .book-spread { --page-h: max(20rem, calc(100dvh - 8rem)); }
   .bf-page { grid-row: 1 / 4; grid-column: -2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  @container book not (max-width: 51rem) {
+    .bf-side { grid-area: 1 / 1; }
+    .bf-side > .screen-title { margin: 0; padding: .1rem 0 .6rem; }
+    .bf-parts { display: grid; }
+    .bf-parts .book-part { padding: 0 .7rem; border-radius: 2px; }
+    .bf-parts .part-name { float: left; }
+    .bf-parts .book-count { float: right; }
+    .bf-parts .book-part[aria-pressed="true"] { background: var(--raise); box-shadow: inset 2px 0 0 var(--ink-hi); }
+  }
+  /* the row over them, "Next new" at its end; the faces or days and the page share the width */
+  @container book (max-width: 51rem) {
+    .bf { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 0; }
+    .bf.three { grid-template-columns: 15.3rem minmax(0, 1fr) auto; }
+    .bf-side { grid-area: 1 / 1 / 2 / -2; }
+    .bf-next { grid-area: 1 / -2; align-self: center; margin: 0 0 0 1.5rem; }
+    .bf-index { grid-area: 2 / 1 / -1 / 2; margin-right: 1.5rem; }
+    .bf-page { grid-row: 2; grid-column: 1 / -1; }
+    .bf.three > .bf-page { grid-column: 2 / -1; }
+    .bf-way { grid-row: 3; grid-column: 1 / -1; }
+    .bf.three .bf-way { grid-column: 2 / -1; }
+    .book-spread { --page-h: max(20rem, calc(100dvh - 11rem)); }
+  }
 }
