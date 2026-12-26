@@ -84,9 +84,34 @@ def _add_credits(router: APIRouter) -> None:
         return Credits(credits=[Credit(name=name, licence=licence) for name, licence in found])
 
 
+def _add_looks_ahead(router: APIRouter) -> None:
+    @router.post("/town/preview", response_model=answers.PreviewReply, operation_id="preview_town", responses=_ERRORS)
+    def preview_town(request: Request, sent: PreviewRequest) -> answers.PreviewReply:
+        """What the actions would do, on a copy. Nothing is stored or counted."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            catalogue = towns.catalogue()
+            got = towns.attempt(account, tuple(asked.action(a, catalogue) for a in sent.trying), sent.after, sent.as_saved)
+            if not isinstance(got, Tried):
+                return _not_now(got, catalogue, account, services.of(request).accounts)
+            return preview(_view(got.save, catalogue, account), got.forecast, got.whole, api.goals(got.save, catalogue),
+                           api.skills(got.stood, got.save, catalogue, got.forecast))
+    @router.post("/town/times", response_model=answers.TimesReply, operation_id="ask_times", responses=_ERRORS)
+    def ask_times(request: Request, sent: TimesRequest) -> answers.TimesReply:
+        """When the card would be done after each action by itself. Nothing is stored or counted."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            catalogue = towns.catalogue()
+            got = towns.times(account, CardId(sent.card), tuple(asked.action(a, catalogue) for a in sent.trying), sent.after)
+            if not isinstance(got, Timed):
+                return _not_now(got, catalogue, account, services.of(request).accounts)
+            return answers.Times(kind="times", whens=[None if x is None else answers.When(lands_at=x[0], until_at=x[1]) for x in got.each])
+
+
 def add_town_routes(router: APIRouter) -> None:
     _add_glance(router)
     _add_credits(router)
+    _add_looks_ahead(router)
     @router.post("/town", response_model=answers.Reply, operation_id="begin_town", responses=_BEGIN)
     def begin(request: Request, sent: BeginRequest) -> answers.Reply:
         """A new game, opened. Makes the account and its cookie when this browser has none."""
@@ -152,29 +177,6 @@ def add_town_routes(router: APIRouter) -> None:
             if isinstance(found, Refusal):
                 return _not_now(Refused(found, got.save), catalogue, account, services.of(request).accounts)
             return party_shown(sent.card, found)
-
-    @router.post("/town/preview", response_model=answers.PreviewReply, operation_id="preview_town", responses=_ERRORS)
-    def preview_town(request: Request, sent: PreviewRequest) -> answers.PreviewReply:
-        """What the actions would do, on a copy. Nothing is stored or counted."""
-        account, towns = session.account(request), services.of(request).towns
-        with _answered():
-            catalogue = towns.catalogue()
-            got = towns.attempt(account, tuple(asked.action(a, catalogue) for a in sent.trying), sent.after, sent.as_saved)
-            if not isinstance(got, Tried):
-                return _not_now(got, catalogue, account, services.of(request).accounts)
-            return preview(_view(got.save, catalogue, account), got.forecast, got.whole, api.goals(got.save, catalogue),
-                           api.skills(got.stood, got.save, catalogue, got.forecast))
-
-    @router.post("/town/times", response_model=answers.TimesReply, operation_id="ask_times", responses=_ERRORS)
-    def ask_times(request: Request, sent: TimesRequest) -> answers.TimesReply:
-        """When the card would be done after each action by itself. Nothing is stored or counted."""
-        account, towns = session.account(request), services.of(request).towns
-        with _answered():
-            catalogue = towns.catalogue()
-            got = towns.times(account, CardId(sent.card), tuple(asked.action(a, catalogue) for a in sent.trying), sent.after)
-            if not isinstance(got, Timed):
-                return _not_now(got, catalogue, account, services.of(request).accounts)
-            return answers.Times(kind="times", times=[None if x is None else answers.When(lands_at=x[0], until_at=x[1]) for x in got.each])
 
 
 def _for_account(v: View, accounts: Accounts, account: int) -> View:

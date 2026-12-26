@@ -205,13 +205,13 @@ def test_the_book_is_that_of_the_view_the_page_holds_and_moves_nothing(town: Tow
 def test_one_request_says_when_each_try_would_have_a_job_done(town: Town, caplog: pytest.LogCaptureFixture):
     ready(town)
     before = town.row()
-    send = {"kind": "send", "card": "chore", "person_ids": []}
+    send: dict[str, Any] = {"kind": "send", "card": "chore", "person_ids": []}
     caplog.clear()
     with caplog.at_level(logging.INFO, "ashfall.towns"):
         got = town.post("/times", {"after": 1, "card": "chore", "trying": [NO, send, send]}).json()
     assert [getattr(r, "fields")["phase"] for r in caplog.records if r.message == "town.phase"].count("forward") == 1
     assert got["kind"] == "times"
-    refused, first, second = got["times"]
+    refused, first, second = got["whens"]
     assert refused is None, "one that can't be told shows none"
     seen = town.post("/preview", {"after": 1, "trying": [send]}).json()
     assert first == second == {"lands_at": next(x["lands_at"] for x in seen["landings"] if x["card"] == "chore"), "until_at": seen["until_at"]}

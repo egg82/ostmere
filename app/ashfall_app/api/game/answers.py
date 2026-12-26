@@ -150,7 +150,7 @@ class When(Wire):
 
 class Times(Wire):
     kind: Literal["times"]
-    times: list[When | None]
+    whens: list[When | None]
     """One for each action of the request, in its order. None: its time can't be told."""
 
 

@@ -26,7 +26,7 @@ const p = await page(["thirty_cards"], (s) => {
     tried.push(...trying);
     await held;
     // one share's time can't be told
-    return { kind: "times", times: trying.map((_, i) => (i === 3 ? null : { lands_at: view.at + 7200, until_at: view.at + 86_400 })) };
+    return { kind: "times", whens: trying.map((_, i) => (i === 3 ? null : { lands_at: view.at + 7200, until_at: view.at + 86_400 })) };
   };
   s.act = async (request) => { sent.push(request.action); return { kind: "view", view } as Wire["Shown"]; };
 });

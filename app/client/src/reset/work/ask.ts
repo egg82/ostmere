@@ -43,7 +43,7 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
   // one request answers for all the keys, so that their times come in together
   const times = new Asking<Wire["Times"]>((trying) => ctx.actions.times(shown!.card.card, trying), () => ctx.actions.open(), () => {
     timed.forEach(({ when }, i) => {
-      const one = times.after?.times[i];
+      const one = times.after?.whens[i];
       setText(when, one ? landsIn(ctx, one.lands_at, one) ?? "" : "");
     });
   });
