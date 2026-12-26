@@ -8,13 +8,13 @@ from typing import Any
 import pytest
 from tests.design.design_sheets import compiled
 
-from ashfall_app.design.cards import SetTo
+from ashfall_app.design.cards import ByCrew, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile import checks, checks_names
 from ashfall_app.design.compile.released import kept, read_released
 from ashfall_app.design.compile.source import both
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.effects import SceneTarget
+from ashfall_app.design.effects import CrewTarget, SceneTarget
 from ashfall_app.design.ids import BeatId, EffectId, StateId
 from ashfall_app.design.parse import parse
 from ashfall_app.engine.core.ids import CardId
@@ -22,7 +22,7 @@ from ashfall_app.engine.core.ids import CardId
 pytestmark = pytest.mark.usefixtures("made")
 
 ALL: tuple[Callable[[Catalogue], Iterable[str]], ...] = (
-    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.counted, checks.whole, checks.worded, checks.besides, checks.told_apart)
+    checks_names.names, checks_names.given, checks_names.reached, checks.ruled, checks.counted, checks.whole, checks.worded, checks.besides, checks.told_apart, checks.works)
 
 
 @pytest.mark.parametrize("check", ALL, ids=lambda c: c.__name__)
@@ -198,3 +198,16 @@ def test_heard_is_of_the_scenes_who() -> None:
     planted = replace(made, beats={**made.beats, beat.id: replace(beat, heard=(*beat.heard, other))})
     assert found(checks.stood, planted, str(beat.id))
     assert not list(checks.stood(made))
+
+
+@pytest.mark.parametrize(("card", "problem"), [("no_such", "works no_such, which isn't there"), ("dig_roots", "has works, and card dig_roots is its own")])
+def test_a_crew_works_only_cards_there_are_and_has_none_of_its_own(card: str, problem: str) -> None:
+    made = compiled()
+    crew = next(c for c in made.crews if c.works)
+    name = CardId(card)
+    if name in made.cards:
+        own = replace(made.cards[name], doer=ByCrew(CrewTarget(crew.crew)), stretch=crew.stretch)
+        made = replace(made, cards={**made.cards, name: own})
+    else:
+        made = replace(made, crews=(replace(crew, works=(name,)),))
+    assert problem in found(checks.works, made, f"/{crew.crew}")

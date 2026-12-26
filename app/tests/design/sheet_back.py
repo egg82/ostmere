@@ -178,7 +178,7 @@ def card(c: Card) -> Said:
 
 def crew(c: Crew) -> Said:
     return {"crew": c.crew, "when": when(c.when), "lead": c.lead, "members": [member(m) for m in c.members], "size": c.size,
-            "hold": list(c.hold)}
+            "hold": list(c.hold), **({"works": list(c.works)} if c.works else {})}
 
 
 def bill(b: BillLine) -> Said:

@@ -64,6 +64,8 @@ def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
     """Every crew with a day of its own has a name for its row, and no name is left over. The opening's crews have no row."""
     want = {f"crew:{c['crew']}" for s in sheets if s.id != OPENING for c in s["crews"]} - {"crew:party", "crew:water_office_clerks"}
     have = {w["id"] for w in ui if w["kind"] == "crew"}
+    cards = {c["id"] for s in sheets for c in s["play"]}
+    yield from (f"{s.id}: crew {c['crew']} works {i}, which is no card" for s in sheets for c in s["crews"] for i in c.get("works", []) if i not in cards)
     yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no crew with a row'}" for i in sorted(want ^ have))
 
 
