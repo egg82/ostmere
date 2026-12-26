@@ -45,6 +45,9 @@ const rules = await rulesPage((v) => ({
 }));
 assert.deepEqual(ruleRows(rules).map((r) => [r.querySelector(".rule-stopped")!.textContent, atRest(r)[4] === "on now", r.classList.contains("on")]), [[SAID, false, false], [SAID, false, false]]);
 
+// the reason has the row's width under both sides, not the narrow one of what the rule runs
+assert.deepEqual(ruleRows(rules).map((r) => r.querySelector(".rule-stopped")!.parentElement!.className), ["rule-line", "rule-line"]);
+
 // the list a rule picks its mix from: dimmed and said, and picked like any other (908)
 await press(ruleRows(rules)[0]!.querySelector(".rule-tap")!);
 const tiles = (mix: string): FakeEl[] => rules.root.querySelectorAll(".mix-tile").filter((t) => t.getAttribute("data-value") === `mix ${mix}`);
