@@ -74,14 +74,20 @@ def test_under_a_tenth_of_four_is_under_half_a_piece(smoked: Fraction, starts: b
     assert (got.economy.days[PLAYER].and_on, held(got, CATCH)) == (((0,), 2) if starts else ((), 6))
 
 
-@pytest.mark.parametrize("smoked_lets", [10_000, 2000], ids=["lets go full", "lets go low"])
-def test_an_hour_away_in_one_settle_is_as_in_many(smoked_lets: int) -> None:
+@pytest.fixture(scope="module", params=[10_000, 2000], ids=["lets go full", "lets go low"])
+def in_one(request: pytest.FixtureRequest) -> tuple[Save, Save]:
+    """As ruled, and an hour later in one settle."""
+    save = ruled(opening(19450, catch=6, smoked=0, damp_wood=10), 4500, request.param)
+    return save, advance(save, catalogue()[0], save.economy.time + HOUR).save
+
+
+def test_an_hour_away_in_one_settle_is_as_in_many(in_one: tuple[Save, Save]) -> None:
     """The smoked is eaten a piece an hour, so it comes on again and a second bar is done."""
-    made, save = catalogue()[0], ruled(opening(19450, catch=6, smoked=0, damp_wood=10), 4500, smoked_lets)
-    many, start = save, save.economy.time
+    save, one = in_one
+    made, many, start = catalogue()[0], save, save.economy.time
     for at in (start + HOUR // 2, start + HOUR):
         many = advance(many, made, at).save
-    assert jobs(many) - jobs(save) == 2 and many.economy == advance(save, made, start + HOUR).save.economy
+    assert jobs(many) - jobs(save) == 2 and many.economy == one.economy
 
 
 @pytest.fixture(scope="module")
