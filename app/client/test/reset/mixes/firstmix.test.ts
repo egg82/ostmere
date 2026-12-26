@@ -13,7 +13,7 @@ assert.equal(entry(p), "New mix");
 press(all(p, ".th-head .first")[0]!);
 const added = [add(p), add(p)];
 press(button(p, "\u2039"));
-assert.equal(entry(p), "New mix \u00b7 Not saved yet");
+assert.equal(entry(p), "New mix \u00b7 Unsaved changes");
 press(all(p, ".th-head .first")[0]!);
 assert.deepEqual(names(p), added, "what was left is still there");
 
