@@ -3,8 +3,8 @@ from collections.abc import Iterable, Mapping, Sequence
 
 from ...design.effects import CardTarget
 from ...design.ids import EffectId
-from ...economy.hands.mix_names import names_of
 from ...economy.hands.days import waits_of
+from ...economy.saying.mix_names import names_of
 from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId
 from ..drawn import PersonView

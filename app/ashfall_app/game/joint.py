@@ -10,7 +10,7 @@ from ..design.facts import KeptFacts
 from ..design.ids import StateId
 from ..design.until_change.same import Same
 from ..economy import arcana, crews_mixes
-from ..economy.hands import mix_names
+from ..economy.saying import mix_names
 from ..economy.state import Economy
 from ..economy.steps import Change, Reopen
 from ..economy.stores import stocked
