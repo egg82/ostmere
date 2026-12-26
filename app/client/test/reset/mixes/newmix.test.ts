@@ -42,6 +42,17 @@ const save = async (p: Page): Promise<void> => {
   await until(() => b.getAttribute("aria-busy") === null);
 };
 
+/** Out of a new mix by the page's link to the rules, and the page's own Back: it is as it was. */
+async function outAndBack(p: Page): Promise<void> {
+  const was = names(p);
+  press(button(p, "Rules"));
+  await wait(20);
+  assert.ok(!editing(p));
+  press(one(p, ".trail-bar button"));
+  await wait(20);
+  assert.deepEqual([headName(p), names(p)], [NEW, was]);
+}
+
 // 1: the last entry of the list in the editor's head and in the wide head, however many mixes there are
 let p = await up();
 press(one(p, ".th-edit"));
@@ -80,6 +91,7 @@ press(one(p, ".mt-mix"));
 press(one(p, ".mix-head .mix-new"));
 assert.ok(adding(p), "from the editor's own list too");
 add(p);
+await outAndBack(p);
 await save(p);
 assert.ok(editing(p));
 assert.equal(headName(p), was);
@@ -162,6 +174,7 @@ row = ruleRows(p)[0]!;
 assert.deepEqual([set(), picked(row, "use"), sent(p)], [before, used, []], "left unsaved, the rule is as it was");
 pick(row, "use", "new");
 add(p);
+await outAndBack(p);
 await save(p);
 assert.ok(!editing(p));
 row = ruleRows(p)[0]!;

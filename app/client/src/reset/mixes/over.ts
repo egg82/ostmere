@@ -30,6 +30,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
 
   function close(): void {
     if (!days.node.isConnected) return;
+    days.via.drop();
     layer.set(false);
     ctx.visited.day = null;
     node.replaceChildren(...under);
@@ -48,8 +49,10 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
       opener = document.activeElement;
       under = Array.from(node.children);
       layer.set(true);
-      ctx.visited.day = owner;
-      days.show(owner, mix, made);
+      const left = ctx.visited.day;   // still there while the page isn't up: this is Back to it
+      ctx.visited.day = { owner };
+      if (left) days.resume(left);
+      else days.show(owner, mix, made);
       node.replaceChildren(days.node);
       scrollPage(0);
       days.draw(view);
@@ -63,6 +66,6 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
       drafts.fit(view);
       if (!days.node.isConnected && ctx.visited.day === null) dropSpare(view);
     },
-    left: () => { layer.set(false); ctx.visited.day = null; },
+    left: () => { days.via.drop(); layer.set(false); ctx.visited.day = null; },
   };
 }

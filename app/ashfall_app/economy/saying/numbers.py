@@ -4,14 +4,18 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.cards import ByParty, Card, Standing
-from ...design.evaluate import first
-from ...design.ids import PLAYER, EffectId
+from ...design.conditions import Fact
+from ...design.evaluate import first, reads
+from ...design.facts import KeptFacts
+from ...design.ids import PLAYER, EffectId, OutcomeId
 from ...design.saying.sums import Answer, NeverOut, NoNumber
+from ...design.sum_index import item_key
 from ...design.sum_language import Ref
 from ...engine.core.ids import AnswerId, OfferId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.odds import odds_of, percents
 from ..cardlife.parties import hours_of, with_rates
-from ..cards import base
+from ..cards import base, goes_now, state_of
 from ..changes import price as price_of
 from ..hands.gives import an_hour
 from ..plan import plan_of
@@ -65,6 +69,10 @@ def _pays(town: TownNumbers, ref: Ref) -> Answer:
     return amount(held[0])
 
 
+def _leaves(town: TownNumbers, ref: Ref) -> Answer:
+    return there(next((e.leaves for e, _ in town.card(ref).pays if of(e, ref.parts[1])), None), ref)
+
+
 def _standing(town: TownNumbers, ref: Ref) -> Standing:
     return there(town.card(ref).standing, ref)
 
@@ -86,6 +94,35 @@ def _out(town: TownNumbers, ref: Ref) -> Answer:
 def _flats(town: TownNumbers, ref: Ref) -> Answer:
     card = town.card(ref)
     return hours_of(town.at.town, card, base(card, town.facts))[1] / HOUR
+
+
+def _odds(town: TownNumbers, ref: Ref) -> Answer:
+    """In a hundred, as the card shows it: what the roll of a party that is out goes by, else of those who would leave now.
+    An outcome's own figure where the sum supposes only how many go, or it can't come to them for who they are."""
+    card, facts = town.card(ref), town.facts
+    wanted = there(next((o for o in card.outcomes if item_key(o.id) == ref.parts[1]), None), ref)
+    if not ref.assume and (state := state_of(town.at.town.economy, card.id)).trip:
+        whole = sum(n for _, n in state.chances)
+        return _shown(tuple((name, Fraction(n, whole)) for name, n in state.chances), wanted.id, ref)
+    # A sum that supposes something has facts of its own, and so a town of its own to settle: only where it is needed.
+    named = any(a.name in (None, "sent") for a in ref.assume)
+    party = () if named or (trip := goes_now(town.at.town, card)) is None else trip.people
+    if party:
+        assert isinstance(facts, KeptFacts)
+        facts = facts.supposing({(Fact.SENT, card.id): frozenset(str(p) for p in party), (Fact.PARTY, card.id): len(party)})
+    if not facts.holds(card.odds_known):
+        raise NoNumber(ref.text)
+    counted = any(a.name is None for a in ref.assume)
+    if counted or (Fact.SENT, card.id) in reads(wanted.when) and not facts.holds(wanted.when):
+        return Fraction(round(there(first(wanted.odds, facts.holds), ref) * 100))
+    return _shown(odds_of(town.at.town, card, party, facts).chances, wanted.id, ref)
+
+
+def _shown(chances: tuple[tuple[OutcomeId, Fraction], ...], wanted: OutcomeId, ref: Ref) -> Answer:
+    if not chances:
+        raise NoNumber(ref.text)
+    shown = dict(zip((name for name, _ in chances), percents(tuple(c for _, c in chances)), strict=True))
+    return Fraction(shown.get(wanted, 0))
 
 
 def _party(card: Card, ref: Ref) -> ByParty:
@@ -113,8 +150,8 @@ def _stock_lasts(town: TownNumbers, ref: Ref) -> Answer:
 
 
 KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
-    "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "now": _now, "out": _out, "flats": _flats, "lasts": _lasts,
-    "stock_lasts": _stock_lasts,
+    "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "leaves": _leaves, "now": _now, "out": _out, "flats": _flats, "lasts": _lasts,
+    "stock_lasts": _stock_lasts, "odds": _odds,
     "work": lambda town, ref: there(first(town.card(ref).work_hh, town.facts.holds), ref),
     "stages": lambda town, ref: Fraction(there(town.card(ref).stages, ref)),
     "there": lambda town, ref: Fraction(base(town.card(ref), town.facts), HOUR),

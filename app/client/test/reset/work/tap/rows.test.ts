@@ -8,7 +8,7 @@ import { at, price, row, send, sheet, tap, up, type Card, type View } from "../t
 const UNIT = 3_600_000;
 const store = (name: string, have: number): View["stores"][number] => ({
   store: name, name, at_place: null, new: false, now: { since: 0, value: have * UNIT, rate: 0, limit: null }, cap: 18 * UNIT, fills_at: null, empties_at: null,
-  sources: [], made_by: [], split: [], rated: true, went_out: [], wants: [], untimed: false, wolves: null, carted: 0,
+  sources: [], made_by: [], split: [], rated: true, rounded_up: false, went_out: [], wants: [], untimed: false, wolves: null, carted: 0,
 });
 const press = (p: Page, id: string) => row(p, id).querySelector(".card-tap")!;
 const raised = (p: Page, id: string): boolean => row(p, id).classList.contains("ready");

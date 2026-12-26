@@ -78,7 +78,7 @@ class CardState:
     held: bool = False
     """Its last stage is done and somebody could be hurt by what comes, so it finishes and rolls at a visit (EN51). Whoever is out stays out."""
     first_shown: int | None = None
-    """When a visit first had the card on screen. A danger's clock starts here (EN51)."""
+    """When a visit first had the card on screen: the order of the everyday jobs goes by it."""
     next_party: tuple[PersonId, ...] | None = ()
     """Who goes on the next trip of a card that goes again by itself, until the player changes them (EN89). None: the player has
     stopped an unlimited card, and nobody goes until it is started or somebody is picked (EN38)."""

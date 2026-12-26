@@ -170,8 +170,8 @@ def _owed(town: Town) -> Town:
 
 
 def _spoiled(town: Town) -> Town:
-    """The largest part that any rate takes of a store, and no other's. A rate that is `per: season` acts at the first dawn of a season
-    that it holds at, and has then acted even where another took more."""
+    """The largest part that any rate takes of a store, and no other's; of the post's, each rate takes its own (EN161). A rate that is
+    `per: season` acts at the first dawn of a season that it holds at, and has then acted even where another took more."""
     season = f"{SPOILED}{town.facts.value((Fact.STATE, 'season'))}:"
     tallies = {name: at for name, at in town.economy.tallies.items() if not name.startswith(SPOILED) or name.startswith(season)}
     parts: dict[StoreId, Fraction] = {}
@@ -182,7 +182,8 @@ def _spoiled(town: Town) -> Town:
             tallies[season + effect.id] = town.economy.time
         for store in town_stores(effect):
             assert isinstance(effect.amount, Fraction)
-            parts[store] = max(parts.get(store, NONE), effect.amount)
+            before = parts.get(store, NONE)
+            parts[store] = before + effect.amount if store == POST_MEALS else max(before, effect.amount)
     town = replace(town, economy=replace(town.economy, tallies=tallies))
     for store, part in sorted(parts.items()):
         spoiled = int(amount_in(town.economy, store) * part)

@@ -2468,7 +2468,58 @@
                 "type": "null"
               }
             ],
-            "description": "The card that their own hands are on, whoever put them there. `rule_on` says which rule, if one did."
+            "description": "The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did."
+          },
+          "job_parts": {
+            "description": "On somebody else's day, the lines of it that aren't their mix's: jobs, and the work of a crew of several.",
+            "items": {
+              "$ref": "#/components/schemas/JobPart"
+            },
+            "title": "Job Parts",
+            "type": "array"
+          },
+          "claims": {
+            "description": "On somebody else's day, the claims beside `job` or `job_parts`.",
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "crew_has": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The crew of several that has them while their own mix gets no hours. It may have no row of its own."
+          },
+          "mix_has": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On somebody else's day, what the mix that runs has of it, in basis points: at 0 it is not on. Null: all of it, or no mix.",
+            "title": "Mix Has"
+          },
+          "job_has": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What `job` has of the day beside claims, in basis points. Null: no job, or no claims.",
+            "title": "Job Has"
           },
           "rules": {
             "items": {
@@ -2548,6 +2599,11 @@
           "active",
           "running",
           "job",
+          "job_parts",
+          "claims",
+          "crew_has",
+          "mix_has",
+          "job_has",
           "rules",
           "passed",
           "rule_on",
@@ -3394,6 +3450,24 @@
         "maxLength": 120,
         "minLength": 1,
         "type": "string"
+      },
+      "JobPart": {
+        "additionalProperties": false,
+        "description": "A job that has a part of somebody's day.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "card",
+          "share"
+        ],
+        "title": "JobPart",
+        "type": "object"
       },
       "Kept": {
         "additionalProperties": false,
@@ -7138,6 +7212,11 @@
             "title": "Rated",
             "type": "boolean"
           },
+          "rounded_up": {
+            "description": "True: what there is of it is said rounded up, so that 0 is only said when none is left. A price or a bar over it isn't.",
+            "title": "Rounded Up",
+            "type": "boolean"
+          },
           "went_out": {
             "description": "What has gone out for want of it, in the order it went.",
             "items": {
@@ -7178,6 +7257,7 @@
           "made_by",
           "split",
           "rated",
+          "rounded_up",
           "went_out",
           "untimed",
           "wolves"

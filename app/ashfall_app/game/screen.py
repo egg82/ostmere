@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from ..design.effects import Target
-from ..design.ids import BillId, ConsumerId, EffectId, PlaceId
+from ..design.ids import BillId, ConsumerId, PlaceId
 from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
@@ -14,7 +14,7 @@ from .views.book import PartView
 from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
 from .views.notes import NoteView
-from .work import DayView, GuardView, Named, QueueView, ScreenView, SettingView
+from .work import ClaimView as ClaimView, DayView, GuardView, Named, QueueView, ScreenView, SettingView
 
 
 @dataclass(frozen=True)
@@ -39,6 +39,8 @@ class StoreView:
     """Drawn as the camp's bar (`View.camp`), and as no store."""
     rated: bool = True
     """False for hours and carts, which are no store to the player: only how much is left (525)."""
+    rounded_up: bool = False
+    """Its count is said rounded up, its price and its bars aren't (774)."""
     went_out: tuple[str, ...] = ()
     """The words for what has gone out for want of it, in the order it went (477)."""
     untimed: bool = False
@@ -66,13 +68,6 @@ class SkillView:
     """What the next level brings, or that there is none. None for a level that makes nothing faster."""
     raised_by: tuple[CardId, ...]
     """The cards on screen that raise it."""
-
-
-@dataclass(frozen=True)
-class ClaimView:
-    source: EffectId | CardId
-    share_bp: int
-    fails: bool
 
 
 @dataclass(frozen=True)

@@ -103,13 +103,11 @@ def test_the_deer_are_one_for_each_stage_left_and_twice_that_from_the_next_clear
     assert [asked(made, back, name) for name in ("herd_deer", "deer_now")] == [8, 8]
 
 
-def test_the_pool_has_what_it_holds_less_what_each_stage_of_fishing_took(made: Catalogue) -> None:
+def test_the_pool_has_what_has_not_been_taken_from_it_and_nothing_once_fished_out(made: Catalogue) -> None:
     save = begun(made)
-    fished = [worked(save, fish_all=a, fish_some=s) for a, s in ((0, 0), (2, 0), (0, 3), (1, 2), (5, 0))]
-    assert [asked(made, at, "beds_dead_pool") for at in fished] == [60, 36, 30, 28, 0]
-    again = replace(worked(save, fish_all=2), economy=replace(save.economy, cards={
-        CardId("fish_all"): CardState(stage=2), CardId("fish_some"): CardState(turns=1)}))
-    assert asked(made, again, "beds_dead_pool") is None
+    taken = [replace(save, economy=replace(save.economy, tallies={**save.economy.tallies, "pool:ii-1/r_pool_holds": units(n)})) for n in (0, 24, 30, 60)]
+    assert [asked(made, at, "beds_dead_pool") for at in taken] == [60, 36, 30, 0]
+    assert asked(made, worked(save, fish_all=5), "beds_dead_pool") == 0
 
 
 def test_the_loads_of_wood_near_the_camp_are_those_not_yet_cut(made: Catalogue) -> None:

@@ -554,6 +554,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -591,6 +592,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -628,6 +630,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -660,6 +663,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -697,6 +701,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -734,6 +739,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -780,6 +786,7 @@
      }
     ],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -820,6 +827,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -858,6 +866,11 @@
     "active": "m1",
     "running": "m1",
     "job": null,
+    "job_parts": [],
+    "claims": [],
+    "crew_has": null,
+    "mix_has": null,
+    "job_has": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
@@ -883,6 +896,11 @@
     "active": "m2",
     "running": null,
     "job": null,
+    "job_parts": [],
+    "claims": [],
+    "crew_has": null,
+    "mix_has": null,
+    "job_has": null,
     "rules": [],
     "passed": [],
     "rule_on": null,
@@ -2205,6 +2223,10 @@
    {
     "word": "rule_on",
     "text": "on now"
+   },
+   {
+    "word": "with_crew",
+    "text": "with {crew}"
    },
    {
     "word": "mix_by_rule",

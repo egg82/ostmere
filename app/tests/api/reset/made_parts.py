@@ -58,7 +58,7 @@ def store(thing: Thing, have: float, cap: int | None, sources: list[a.Source], *
     """The rate is what the sources come to, and the times follow from it, so neither can be written wrong."""
     rate, units, most = sum(x.rate for x in sources), int(have * Q), None if cap is None else cap * Q
     base = {
-        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "wants": [], "rated": True, "went_out": [], "untimed": False, "wolves": None, "carted": 0,
+        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "wants": [], "rated": True, "rounded_up": False, "went_out": [], "untimed": False, "wolves": None, "carted": 0,
         "now": Motion(since=NOW, value=units, rate=rate, limit=0 if rate < 0 else most),
         "fills_at": NOW + (most - units) // rate if most is not None and rate > 0 and units < most else None,
         "empties_at": NOW + units // -rate if rate < 0 and units > 0 else None,
@@ -98,5 +98,5 @@ def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:
     owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
-    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "person": None, "active": "m1", "running": "m1", "job": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "may_add": [], "doing": None,
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "person": None, "active": "m1", "running": "m1", "job": None, "job_parts": [], "job_has": None, "claims": [], "crew_has": None, "mix_has": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "may_add": [], "doing": None,
                                  "full": [], **over})

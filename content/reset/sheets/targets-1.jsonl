@@ -1,7 +1,9 @@
 {"field": "for", "phrase": "after_dark", "kind": "measured", "ids": ["game:dark_now"]}
 {"field": "for", "phrase": "answer_read_at_home", "kind": "event", "ids": ["game:answer"]}
 {"field": "for", "phrase": "arcana_level", "kind": "measured", "ids": ["game:arcana_gained"]}
-{"field": "for", "phrase": "bed", "rates": ["i-6/r_covers_bed", "i-6/r_stones_bed", "ii-1/r_warm_meals", "ii-6/r_frost_covers", "ii-6/r_frost_stones"], "kind": "card", "ids": ["i-6/more_beds"]}
+{"field": "for", "phrase": "bed", "rates": ["i-6/r_covers_bed", "i-6/r_stones_bed"], "kind": "card", "ids": ["i-6/more_beds"]}
+{"field": "for", "phrase": "bed", "rates": ["ii-1/r_warm_meals"], "kind": "card", "ids": ["ii-1/warm_ground"]}
+{"field": "for", "phrase": "bed", "rates": ["ii-6/r_frost_covers", "ii-6/r_frost_stones"], "kind": "state", "ids": ["late_beds"]}
 {"field": "for", "phrase": "bed", "rates": ["i-6/r_ash_beds", "i-6/r_ash_beds_crop"], "kind": "store", "ids": ["beds"]}
 {"field": "for", "phrase": "bed", "rates": ["iii-4/r_tired_ash"], "kind": "measured", "ids": ["game:quickened_beds"]}
 {"field": "for", "phrase": "bed with no pelt", "kind": "card", "ids": ["v-1/clear_beds"]}

@@ -6,7 +6,7 @@
 - Everything else is exact down to halves, thirds and quarters, and past that the nearest whole number.
 """
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from fractions import Fraction
 from math import floor
 
@@ -22,6 +22,11 @@ PLURALS = {"person": "people", "loaf": "loaves"}
 AN = ("a", "e", "i", "o", "u", "hour")
 STARTS = re.compile(r"(^|[.!?…])[\s\"'“”‘’(]*$")
 HALF, THIRD = Fraction(1, 2), Fraction(1, 3)
+
+
+def listed(names: Sequence[str]) -> str:
+    """Names as a line lists them, one or more."""
+    return f"{', '.join(names[:-1])} and {names[-1]}" if len(names) > 1 else names[0]
 
 
 def whole(n: int) -> str:

@@ -156,7 +156,7 @@
 {"id": "btn_fish_all", "in": "card:o_fish=all", "seq": 1, "who": "telling", "when": "always", "text": "Take them all", "from": "new"}
 {"id": "card_fish_all", "in": "card:o_fish=all", "seq": 2, "who": "telling", "when": "always", "text": "About {n} meals, all smoked, for the walks. You can stop on any day until the last one's out.", "from": "new", "fills": {"n": {"from": "the fish in the pool", "example": "60"}}}
 {"id": "btn_fish_some", "in": "card:o_fish=some", "seq": 1, "who": "telling", "when": "always", "text": "Leave the small ones", "from": "new"}
-{"id": "card_fish_some", "in": "card:o_fish=some", "seq": 2, "who": "telling", "when": "always", "text": "About {n} meals now. The small ones left in the pool breed, and there'll be more fish next Still.", "from": "new", "fills": {"n": {"from": "the fish in the pool, less 20", "example": "40"}}}
+{"id": "card_fish_some", "in": "card:o_fish=some", "seq": 2, "who": "telling", "when": "always", "text": "About {n} meals now. The small ones left in the pool breed, and there'll be more fish next Still.", "from": "new", "fills": {"n": {"from": "the fish in the pool, less what fish_some leaves", "example": "40"}}}
 {"id": "card_fish_to_some", "in": "card:o_fish>some", "seq": 2, "who": "telling", "when": "always", "text": "Whatever is still in the pool stays there.", "from": "new"}
 {"id": "o_fish_all.1", "in": "o_fish=all", "seq": 1, "who": "edward", "when": "always", "text": "I'll want Ivo to carry, and a bigger basket.", "from": "new"}
 {"id": "o_fish_some.1", "in": "o_fish=some", "seq": 1, "who": "edward", "when": "always", "text": "Good. Ivo, wet your hands first, and then you can put it in.", "from": "new"}

@@ -18,6 +18,9 @@ export const itemsHeld = (units: number): string => whole(units, Math.floor);
 /** What something takes or what is missing, never said to be less than it is: a short store is never short of 0. */
 export const itemsNeeded = (units: number): string => whole(units, Math.ceil);
 
+/** A store's count as it is said. One that the view has as rounded up says 0 only when none is left. */
+export const itemsStored = (store: Wire["Store"] | undefined, units: number): string => (store?.rounded_up ? itemsNeeded : itemsHeld)(units);
+
 /** A thing's name beside a number, by the number as it is shown. */
 export const nameFor = (a: { name: string; one: string | null }, shown: string): string => (shown === "1" ? a.one ?? a.name : a.name);
 

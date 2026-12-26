@@ -196,6 +196,7 @@ cost:o_read.roads.scribes_days   an answer's cost as it stands now
 work:lamp_glass              a card's work_hh for one stage
 stages:hall  stage:hall      how many stages a card has, and how many are done
 pays:drag_fetch.meals        what a card pays of one item
+leaves:fish_some.fish        what a card's pay of one item leaves in its pool (`leaves`)
 gives:B22.meals  takes:grown.stakes   what a scene gives or takes; in that scene's own lines, what it actually moved
                              (a take stops at what was there, and `all` is the amount), so no min() with a store is needed
 makes:cut_wood.damp_wood     what a standing card makes in a hand-hour; uses:cook_pot.roots what it takes for one of the first thing it makes
@@ -394,8 +395,10 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `by_itself` is how many it makes an hour with nobody on it, and such a card is never given a share.
 - `retired_by` is a condition. It and a `when` in `share_to` are the only ones that may name a later sheet's records. While it holds the card isn't in the mix, and its share goes to the card that `share_to` names, or is idle if there is none. `share_to` is a card, or a list of `{"when", "card"}`, first match first. The new card takes the share of everybody who had one on the old, even if its `who` is one person: that is whose skill counts.
 - `pool` names the rate that says how much the card can make in all. When that is spent, the card ends, unless a rate puts some back, as `r_home_regrow` does: then it makes only what has come back, and the rest of its share goes to the rest of the mix.
+- `leaves` in the `acts` of a card's pay is what that pay never takes the pool it draws from below. With no more than that in the pool the card isn't offered (EN112).
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
 - An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, or `claim` where it is hours, places or carts and no store at all.
+- `"rounds": "up"` on an item in `ui-words.jsonl`: wherever the page says how much of it is held, a part counts as a whole one. Prices, the bars of a need, the levels a rule waits for and percentages go by what is really there.
 
 ## Crews and the season's bill
 
@@ -423,6 +426,11 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - A line's name in `ui-words.jsonl` has its `id` and the kind `bill`. A setting may have the same `id`, and a cause whose word changes later has a row for each word, each later one with a `when` of its own, of which the last that holds is shown. No other two rows do. What a rate is `shown_as` has the kind `cause`.
   A row of the kind `upside` has a card's `id` and says what the card is good for, in at most 40 characters, with no capital and no full stop. It stands on the card's tile (SC23). Every card has one that takes `inputs` and is started from its tile: not a standing card, nor one that asks who goes or has a `setting`, since that opens and says it in full. It tells nothing that the card's own text doesn't. The opening's are in its own files.
   A crew's name is `crew:<id>`, of the kind `crew`. The two with none, `party` and `water_office_clerks`, have no row in the list of days.
+
+## Names on a working's list
+
+- `on_list_<id>` in `ui-words.jsonl` is what a line calls a thing on a working's list, where `<id>` is the `of` of its `r_need_` or `r_join_` rate. What goes short is every thing on the list that gets less than its whole need today, in the list's order, joined with commas and "and". `sixth_takes` is said with the same names: its `pans` and `watch` are whatever `fifth_is` is.
+- `laid_<ward>` is a ward's name where a line lists the wards that a bill paid for, in the bill's order.
 
 ## Rules for writers
 

@@ -2,9 +2,10 @@
 import { el } from "../../../ui/dom";
 import type { Action } from "../../shell/actions";
 import { whyNot } from "../../shell/refusal";
-import type { ScreenContext } from "../../shell/screen";
+import type { ScreenContext, View } from "../../shell/screen";
 import type { Drafts } from "../drafts";
 import type { Editing } from "../editing";
+import { alike } from "../shares";
 import type { Asking } from "./ask";
 
 export abstract class MixSends {
@@ -17,6 +18,8 @@ export abstract class MixSends {
   protected asking: Asking["kind"] | null = null;
   /** What got no answer, to be asked again. */
   protected retry: (() => void) | null = null;
+  /** The request of those that `retry` asks again first. */
+  protected unanswered: Action | null = null;
   protected readonly said = el("p", "refused");
 
   constructor(protected readonly ctx: ScreenContext, protected readonly drafts: Drafts, protected readonly close: () => void) {}
@@ -30,7 +33,7 @@ export abstract class MixSends {
     await this.send(doing, from, () => {
       if (unsaved) this.back(doing);
       else if (doing[0]?.kind === "save_own") this.now?.picked.set(owner, doing[0].mix);
-    }, () => this.save(forAll));
+    });
   }
 
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
@@ -38,7 +41,7 @@ export abstract class MixSends {
     if (!this.now || name === (this.now.named ?? this.now.mix.name)) return;
     const { mix, unsaved } = this.now;
     if (unsaved) { this.now.named = name; this.redraw(); return; }
-    await this.send([{ kind: "save_mix", mix: mix.mix, name, parts: mix.parts }], null, () => {}, () => this.rename(name));
+    await this.send([{ kind: "save_mix", mix: mix.mix, name, parts: mix.parts }], null, () => {});
   }
 
   /** `name`: what the player typed for the copy, or "". */
@@ -50,48 +53,63 @@ export abstract class MixSends {
       this.asking = null;
       if (unsaved) this.back(doing);
       else this.now?.picked.set(owner, savedAs(doing));
-    }, () => this.saveAs(name));
+    });
   }
 
   private back(saved: readonly Action[]): void {
     this.now?.picked.delete(this.owner);
-    const { made, from } = this;
+    const { made, from } = this, mix = savedAs(saved);
     this.from = null;
-    if (from !== null) this.now?.picked.set(this.owner, from);
-    if (made) { this.close(); made(savedAs(saved)); }
-    else if (from === null) this.close();
+    // what was changed while it was on its way is left to save: the editor stays on it, unless it was asked for elsewhere
+    const stays = !made && this.drafts.has(mix), on = stays ? mix : from;
+    if (on !== null) this.now?.picked.set(this.owner, on);
+    if (made) { this.close(); made(mix); }
+    else if (on === null) this.close();
   }
 
   protected async drop(mix: string): Promise<void> {
-    await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; }, () => this.drop(mix));
+    await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; });
   }
 
-  /** One request after another, and `done` once all are in; `from` is the mix whose draft that settles. */
-  protected async send(doing: Action[], from: string | null, done: () => void, again: () => Promise<void>): Promise<void> {
+  /** One request after another, and `done` once all are in; `from` is the mix whose draft is sent. */
+  protected async send(doing: Action[], from: string | null, done: () => void): Promise<void> {
     if (this.saving) return;
     this.saving = true;
     this.retry = null;
     this.said.textContent = "";
     this.redraw();
+    let at = 0;
     try {
-      for (const action of doing) {
+      for (; at < doing.length; at++) {
+        const action = doing[at]!;
+        if (from !== null && (action.kind === "save_mix" || action.kind === "save_own")) this.drafts.sending(from, action);
         const got = await this.ctx.actions.act(action);
         if (got) {
           if (got.why === "stale" && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
           this.said.textContent = whyNot(this.ctx, got);
           return;
         }
-        if (from !== null && (action.kind === "save_mix" || action.kind === "save_own" || action.kind === "delete_mix")) this.drafts.drop(from);
+        if (from !== null && action.kind === "delete_mix") this.drafts.drop(from);
+        else this.drafts.landed(this.ctx.actions.view!.mixes);
       }
       done();
     } catch {
-      this.retry = () => { void again(); };
+      // the same requests again, from the one that got no answer: the server does none of them twice
+      this.unanswered = doing[at]!;
+      this.retry = () => { void this.send(doing.slice(at), from, done); };
     } finally {
       this.saving = false;
       this.foresee();
       this.redraw();
     }
   }
+}
+
+/** The view has what this request saves, so it was done and only its answer was lost. */
+export function inView(mixes: View["mixes"], action: Action): boolean {
+  if (action.kind !== "save_mix" && action.kind !== "save_own") return false;
+  const saved = mixes.find((m) => m.mix === action.mix);
+  return saved !== undefined && alike(saved.parts, action.parts) && (action.name === null || saved.name === action.name);
 }
 
 const savedAs = (doing: readonly Action[]): string => doing.flatMap((a) => (a.kind === "save_mix" ? [a.mix] : []))[0]!;
