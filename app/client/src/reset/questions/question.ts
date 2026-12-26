@@ -8,7 +8,7 @@ import type { Screen, ScreenContext, View } from "../shell/screen";
 import { answersOf, type Answers } from "./answers";
 import { isChange, type Asked } from "./asking";
 import { ledTo, prose } from "../talk/leads";
-import { costLine, since, whoAsks } from "./says";
+import { caseOf, costLine, since, whoAsks } from "./says";
 
 type Answer = Wire["Answer"];
 
@@ -26,6 +26,12 @@ function askersOf(q: Asked, view: View): string {
   if (isChange(q)) return "";
   const names = q.asks.map((who) => ({ to: "person" as const, id: who.id, words: who.name }));
   return JSON.stringify([q.new, ledTo(view, names), q.asks.map((who) => view.people.find((p) => p.person === who.id)?.face)]);
+}
+
+/** What a pick is kept against: the answers there are, and whether the picked one can be and what it costs. */
+function sawOf(q: Asked, a: Answer): string {
+  return JSON.stringify([q.answers.filter((x) => caseOf(x) !== "hidden").map((x) => [x.answer, x.button]),
+    caseOf(a), a.cost.map((c) => [c.store, c.need_units]), a.work_name, a.cost_work]);
 }
 
 class QuestionScreen implements Screen {
@@ -87,10 +93,10 @@ class QuestionScreen implements Screen {
     this.who = askersOf(asked, view);
     this.text.replaceChildren(...(isChange(asked) ? [] : [whoAsks(this.ctx, asked, view, true)]), ...prose(this.ctx, view, asked.paragraphs, isChange(asked) ? [] : asked.links));
     this.text.dataset["question"] = asked.question;
-    this.answers = answersOf(this.ctx, { answers: asked.answers, view, change: isChange(asked), pick: (a) => this.pick(a) });
+    this.answers = answersOf(this.ctx, { answers: asked.answers, view, change: isChange(asked), pick: (a) => { this.pick(a); tapFeedback(); } });
     this.side.replaceChildren(this.answers.node, ...this.after(asked));
     this.node.classList.toggle("wide", this.answers.node.className === "sides");
-    this.pick(null);
+    this.pick(this.recalled(asked));
     if (first) this.text.focus({ preventScroll: true });
   }
 
@@ -140,12 +146,19 @@ class QuestionScreen implements Screen {
     if (a && this.asked) this.choose(a);
     this.chosen.hidden = this.confirm.hidden = a === null;
     this.node.classList.toggle("picked", a !== null);
-    if (a) tapFeedback();
+  }
+
+  /** The pick that was left here, while it is still what the player saw. */
+  private recalled(q: Asked): Answer | null {
+    const kept = this.ctx.asking.picks.get(q.question);
+    const a = q.answers.find((x) => x.answer === kept?.answer);
+    return a && sawOf(q, a) === kept?.saw ? a : null;
   }
 
   /** What is picked, and what it takes, as the bar below says it. */
   private choose(a: Answer): void {
     this.picked = a;
+    this.ctx.asking.picks.set(this.asked!.question, { answer: a.answer, saw: sawOf(this.asked!, a) });
     const cost = costLine(a);
     this.chosen.replaceChildren(el("b", "", a.button), ...(cost ? [" ", el("span", "", cost)] : []));
   }
@@ -176,6 +189,7 @@ class QuestionScreen implements Screen {
       this.sending = false;
       this.confirm.removeAttribute("aria-busy");
     }
+    ctx.asking.picks.delete(asked.question);   // answered, or refused: then it is to be picked again
     if (!refused) return ctx.asking.close(picked);
     this.standing = "";   // refused: the page is made anew from how things stand, and the pick is to be made again
     setText(this.moved, whyNot(ctx, refused));

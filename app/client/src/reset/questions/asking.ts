@@ -21,6 +21,8 @@ export class Asking {
 
   /** The tab the last question was opened from: what its answer took is told there and nowhere else (SC17). */
   from: string | null = null;
+  /** What is picked and not confirmed, by question, and what of it the player saw (SC2). It claims nothing. */
+  readonly picks = new Map<string, { answer: string; saw: string }>();
 
   /** `tab`: the one that is up. */
   constructor(private readonly redraw: () => void, private readonly tab: () => string | null) {}
