@@ -14,6 +14,7 @@ from ...design.ids import BeatId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment, value_at
 from ...engine.core.units import QUANTITY_SCALE
+from ..food import stewed
 from ..stages import price
 from ..state import Economy
 from ..stores import Town, acts, put
@@ -91,7 +92,7 @@ def loads_in(town: Town, card: CardId, store: StoreId, taken: int) -> int:
 def takes(town: Town, card: Card) -> Mapping[StoreId, Fraction]:
     """What the next stage takes from the stores: the card's inputs, and for a card priced in points, roots for what its clay and
     its bed don't make up of the price today, rounded up once (EN88)."""
-    out = price(card, town.facts)
+    out = stewed(town, card.id, price(card, town.facts))
     if card.id not in town.plan.catalogue.priced_in_points or (found := price_of(town, card.id)) is None:
         return out
     loads = loads_in(town, card.id, CLAY, int(out.get(CLAY, Fraction(0)) * QUANTITY_SCALE))
