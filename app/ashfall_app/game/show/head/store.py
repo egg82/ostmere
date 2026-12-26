@@ -11,6 +11,7 @@ from ....economy.limits.floors import floor
 from ....economy.limits.held import gone_out
 from ....economy.nights.post import leaving
 from ....economy.nights.raids import coming
+from ....economy.nights.weekly import on_order
 from ....economy.plan import NIGHTFALL
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
@@ -100,8 +101,9 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     rate = d.at.table.rates.get(store, Fraction(0))
     taken = [(str(source), n) for source, of, n in leaving(d.at.town) if of == store]
     carts = _carted(taken, seg.start_value if seg else 0, rate)
-    total = rate + sum(by for _, by in carts)
-    of = _by_row(d, shown, (*((line.source, line.gets) for line in lines), *((source, by) for source, by in carts if by)))
+    ordered = [(str(source), n / (7 * 24)) for source, of, n in on_order(d.at.town) if of == store]
+    total = rate + sum(by for _, by in (*carts, *ordered))
+    of = _by_row(d, shown, (*((line.source, line.gets) for line in lines), *((source, by) for source, by in (*carts, *ordered) if by)))
     rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
     named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))

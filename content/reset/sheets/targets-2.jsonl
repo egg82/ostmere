@@ -161,3 +161,4 @@
 {"field": "of", "phrase": "reserve_oil", "kind": "store", "ids": ["reserve_oil"]}
 {"field": "for", "phrase": "grown_days", "kind": "state", "ids": ["grown_days"]}
 {"field": "for", "phrase": "short_party", "kind": "measured", "ids": ["game:short_party"]}
+{"field": "for", "phrase": "hers_carts", "kind": "state", "ids": ["hers_carts"]}

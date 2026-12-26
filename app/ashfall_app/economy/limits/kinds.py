@@ -45,6 +45,11 @@ def fires(effect: Effect) -> bool:
     return effect.per is Per.ONCE or effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
 
 
+def by_lots(effect: Effect) -> bool:
+    """What comes in whole lots once in seven dawns (nights/weekly.py): a rate by the week `for` a state, which says how many."""
+    return effect.per is Per.WEEK and effect.on is On.STORE and any(isinstance(t, StateTarget) for t in effect.each)
+
+
 def by_store(rates: Iterable[Effect]) -> dict[StoreId, tuple[Effect, ...]]:
     """By each store that they reach, in their order."""
     out: dict[StoreId, tuple[Effect, ...]] = {}
