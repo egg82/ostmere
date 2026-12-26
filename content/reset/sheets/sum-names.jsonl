@@ -113,7 +113,6 @@
 {"name": "game:days_grace_born", "means": "days since Grace was born"}
 {"name": "game:watch_sacks_night", "means": "sacks of charcoal the watch burns a night"}
 {"name": "game:woodshed_nights", "means": "nights of charcoal in the town's woodshed"}
-{"name": "game:lenses_brought", "means": "lenses brought in off the road"}
 {"name": "game:coat_nights", "means": "nights past the last cairn this walker's coat is good for"}
 {"name": "game:beacon_share_total", "means": "the player's share for the lamps there are, with the second share if it holds"}
 {"name": "game:lodge_share_new", "means": "share for each new lamp, counted on from lamps_bound and lamps_plain"}
