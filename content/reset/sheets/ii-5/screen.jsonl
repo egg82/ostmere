@@ -3,6 +3,8 @@
 {"id": "arcana_top", "when": "jumped", "lines": ["card_arcana.1103"], "beside": {"skill": "arcana"}, "why": "Arcana's top lifts at either B23; a line on the skill's page"}
 {"id": "pelt_counts", "when": "jumped", "lines": ["card_coats.1104"], "why": "Singed coats are a store of their own and can't be combed"}
 {"id": "snd_moths", "when": "seen:moths & !days:moths>=1", "sound": "the gate's own sounds drop out for a breath, and come back", "piece": "held_breath", "asset": "held_breath", "why": "Y5, dead sound where the dust is", "plays": "once"}
-{"id": "snd_dust_room", "when": "dust_full", "sound": "no sound at all while the store is on screen", "why": "GA42, a silent store", "plays": "silence", "at": "town"}
+{"id": "snd_dust_room", "when": "dust_full", "sound": "no sound at all while the store is on screen", "why": "GA42, a silent store", "plays": "silence", "at": "town", "keeps": ["i-2/snd_fog", "ii-4/snd_drift", "i-5/snd_clear"]}
 {"id": "snd_wolves", "when": "pack_sits", "sound": "many animals breathing, very low, under the yard's sounds", "piece": "animal_breath_paws", "asset": "animal_breath_paws", "why": "Y6, all the while they sit there", "plays": "bed", "at": "town"}
 {"id": "snd_frost", "when": "season=clear", "sound": "no wind, and wood ticking in the cold", "piece": "small_crack", "asset": "small_crack", "why": "The Clear, all through", "plays": "bed"}
+{"id": "music_down_the_yard", "when": "always", "sound": "the slow, strange tune", "piece": "hand_tune", "asset": "hand_tune", "on_line": "B23.4", "why": "It is the largest thing the player's hand has done, nobody there speaks of it, and a slow tune over it keeps it a wonder and not a fight.", "plays": "music"}
+{"id": "music_in_the_hollow", "when": "always", "sound": "the slow, strange tune", "piece": "hand_tune", "asset": "hand_tune", "on_line": "B23_far.5", "why": "The same moment as d04 for a player who came to it the other way; nobody hears both.", "plays": "music"}

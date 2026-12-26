@@ -7,3 +7,4 @@
 {"id": "snd_row_burns", "when": "row_is=broken & !days:row_burns>=1", "sound": "a big fire a long way off, low and steady, with now and then a dull thump", "piece": "big_fire_far", "asset": "big_fire_far", "why": "row_burns from its fifth line to the end, under the talk", "plays": "bed", "at": "watch"}
 {"id": "scr_old_oil_gone", "when": "old_oil_gone", "lines": ["screen.old_oil_gone"], "why": "answer 109: the old oil is burned"}
 {"id": "scr_oil_out", "when": "oil_out", "lines": ["screen.oil_out"], "why": "answer 110: the store can't feed tonight's lamps"}
+{"id": "music_one_name", "when": "always", "sound": "the plain, warm tune", "piece": "company_tune", "asset": "company_tune", "on_line": "naming.5", "off_line": {"line": "naming.14", "how": "fade"}, "why": "The tune of people coming in to the fire, for the newest one in and with everybody home; it is gone five lines before the music that is played in the scene itself (naming.19).", "plays": "music"}
