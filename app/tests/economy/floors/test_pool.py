@@ -9,6 +9,8 @@ from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.economy.state import CardState, Economy, Trip
 from ashfall_app.economy.steps import SeasonTurned, Sent, apply
 from ashfall_app.design.ids import EffectId, PersonId
+from ashfall_app.design.sum_language import Ref
+from ashfall_app.economy.saying.numbers import TownNumbers
 from ashfall_app.story.lines import versions
 from ashfall_app.economy.cards import is_open
 from ashfall_app.engine.core.ids import CardId
@@ -115,6 +117,11 @@ def test_a_party_out_on_fish_some_is_not_shut_out_of_it(made: Catalogue) -> None
     economy = town(14)
     out = CardState(stage=1, trip=Trip((PersonId("edward"),), (), 0, 0, {}))
     assert offered(made, replace(economy, cards={**economy.cards, CardId("fish_some"): out}))
+
+
+def test_what_fish_some_leaves_is_read_off_its_pay(made: Catalogue) -> None:
+    asked = TownNumbers(town(60), made, facts_of(made, OPEN))
+    assert asked(Ref("leaves", ("fish_some", "fish"), "leaves:fish_some.fish")) == 20
 
 
 def turned(made: Catalogue, economy: Economy, season: str, **more: Value) -> Economy:

@@ -132,7 +132,7 @@
 {"stretch": "ii-1", "from": "r_warm_meals", "source": "4", "as": "ordinal"}
 {"stretch": "ii-1", "from": "smoke_walked pays", "source": "pays:smoke_walked.walked_meat"}
 {"stretch": "ii-1", "from": "the fish in the pool", "source": "game:beds_dead_pool"}
-{"stretch": "ii-1", "from": "the fish in the pool, less 20", "source": "game:beds_dead_pool - 20"}
+{"stretch": "ii-1", "from": "the fish in the pool, less what fish_some leaves", "source": "game:beds_dead_pool - leaves:fish_some.fish"}
 {"stretch": "ii-1", "from": "warm_ground pays", "source": "pays:warm_ground.beds"}
 {"stretch": "ii-2", "from": "Marian's share, one basket in this many", "source": "round(1 / rate:ii-2/r_site_patch_share)"}
 {"stretch": "ii-2", "from": "days laid up by the boar", "source": "rate:ii-2/r_boar_down"}
