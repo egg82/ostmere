@@ -1,6 +1,7 @@
 // The groups have headings only with four cards or more, an everyday job and a place's row not counted, in two groups or more;
 // the everyday block has its own whenever anything stands above it. All judged as the page is opened (SC22).
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { at, send, up, type Card, type View } from "../tiles";
 import type { Page } from "../../page";
 
@@ -26,3 +27,8 @@ assert.deepEqual(headed(p).map((t) => t.replace(/ \d+$/, "")), ["Under way", "Co
 p = await up(at([GOING, NEXT, NEXT]));
 send(p, at([GOING, NEXT, NEXT, NEXT]));
 assert.deepEqual(headed(p), [], "none comes while the page is open");
+
+// with no headings there is no gap between the groups; one that has its heading stands off from what is above it
+const css = readFileSync("src/reset/css/work.css", "utf8");
+assert.ok(/^\.work-group \+ \.work-group:has\(> \.group-title:not\(\[hidden\]\)\), \.work-goal:not\(\[hidden\]\) \+ \.work-group:has\(> \.group-title:not\(\[hidden\]\)\) \{ margin-top: 1\.25rem; \}$/m.test(css));
+assert.ok(!/\.work-group \+ \.work-group[ ,{]/.test(css), "a gap without a heading");
