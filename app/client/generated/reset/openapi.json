@@ -2509,6 +2509,18 @@
             "description": "On somebody else's day, what the mix that runs has of it, in basis points: at 0 it is not on. Null: all of it, or no mix.",
             "title": "Mix Has"
           },
+          "job_has": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What `job` has of the day beside claims, in basis points. Null: no job, or no claims.",
+            "title": "Job Has"
+          },
           "rules": {
             "items": {
               "$ref": "#/components/schemas/Rule"
@@ -2591,6 +2603,7 @@
           "claims",
           "crew_has",
           "mix_has",
+          "job_has",
           "rules",
           "passed",
           "rule_on",

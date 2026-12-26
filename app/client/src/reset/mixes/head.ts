@@ -10,7 +10,7 @@ import { wholeJob } from "./job";
 import { mixList } from "./list/list";
 
 export interface HeadShown { view: View; people: Choice[]; owner: string; mix: string; name: string; state: string; users: string[] }
-export interface HeadHooks { back(): void; person(id: string): void; mix(owner: string, id: string): void }
+export interface HeadHooks { back(): void; person(id: string): void; crew(id: string): void; mix(owner: string, id: string): void }
 
 /** The list hangs under the name on a wide page, and stands on the foot of a phone. */
 function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => void {
@@ -38,7 +38,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   const crew = el("button", "quiet-button mt-crew");
   let crews = "";
   crew.type = "button";
-  crew.addEventListener("click", () => { on.person(crews); });
+  crew.addEventListener("click", () => { on.crew(crews); });
   node.append(back, person.node, list.node, has, crew, state, users, job.node, list.said);
 
   return {
@@ -50,7 +50,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       named(ctx, mix, name, shown.name);
       setText(state, shown.state);
       const day = shown.view.days.find((d) => d.owner === shown.owner);
-      const part = day?.running === shown.mix ? day.mix_has : null;
+      const part = day?.running === shown.mix && day.job === null ? day.mix_has : null;   // "after {job}" is no 0%
       has.hidden = part === null;
       setText(has, part === null ? "" : `${shared(part)}%`);
       const by = shown.view.days.find((d) => d.owner === day?.crew_has);

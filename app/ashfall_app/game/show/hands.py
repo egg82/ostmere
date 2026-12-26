@@ -5,7 +5,7 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
-from ...economy.cardlife.has_them import Jobs, jobs_of, said
+from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cardlife.theirs import named_alone
@@ -75,15 +75,17 @@ def days(d: Desk) -> tuple[DayView, ...]:
     people = [PLAYER, *(w for w in here if w in rows and w in d.met and w != PLAYER and w not in sole.values())]
     fed, word = getting_food(d.at.town), d.words.own.get("state:getting_food")
     jobs, players = jobs_of_crews(d.at.town)
-    theirs, crews = [w for w in rows if w in crews and w not in here and w not in sole], crews | {*sole}
-    named = named_alone(d.at.town)
+    working = crews_days(d.at.town)
+    theirs = dict.fromkeys((*(w for w in rows if w in crews and w not in here and w not in sole), *(w for w in working if w in crews)))
+    crews, named = crews | {*sole}, named_alone(d.at.town)
     return tuple(_day(d, who, who in crews, word if who in fed else None,
                       (jobs.get(CrewId(who), frozenset()) if who in crews else players)
                       | {card for card, names in named.items() if sole.get(CrewId(who), who) in names},
-                      sole.get(CrewId(who))) for who in (*people, *theirs, *sole))
+                      sole.get(CrewId(who)), working.get(CrewId(who), Jobs())) for who in (*people, *theirs, *sole))
 
 
-def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add: frozenset[CardId], person: PersonId | None) -> DayView:
+def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add: frozenset[CardId], person: PersonId | None,
+         crews: Jobs) -> DayView:
     key = day_key(d.at.town, who) if person else who
     day, now, known = d.save.economy.days.get(key, Day(None)), runs(d.at.town, key), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
@@ -92,7 +94,7 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
-    job, got = day.tap, Jobs()
+    job, got = day.tap or crews.whole, crews
     if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
         rows = shares_of(d.at.town, now.mix)
         got = jobs_of(d.at.town, d.at.workers, d.at.table, whose, rows)
@@ -102,14 +104,14 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
     if whose != PLAYER and job is not None:
         by = None   # no rule of theirs is what has them
-    on = said(replace(got, whole=job), whose not in (None, PLAYER) and now.mix in known)
+    on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
-                   on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix)
+                   on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job)
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:

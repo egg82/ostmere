@@ -30,6 +30,7 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
 
   function close(): void {
     if (!days.node.isConnected) return;
+    days.via.drop();
     layer.set(false);
     ctx.visited.day = null;
     node.replaceChildren(...under);
@@ -65,6 +66,6 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
       drafts.fit(view);
       if (!days.node.isConnected && ctx.visited.day === null) dropSpare(view);
     },
-    left: () => { layer.set(false); ctx.visited.day = null; },
+    left: () => { days.via.drop(); layer.set(false); ctx.visited.day = null; },
   };
 }

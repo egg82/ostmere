@@ -169,6 +169,8 @@ class Day(Wire):
     """The crew of several that has them while their own mix gets no hours. It may have no row of its own."""
     mix_has: int | None
     """On somebody else's day, what the mix that runs has of it, in basis points: at 0 it is not on. Null: all of it, or no mix."""
+    job_has: int | None
+    """What `job` has of the day beside claims, in basis points. Null: no job, or no claims."""
     rules: list[Rule]
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""

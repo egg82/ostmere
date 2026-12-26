@@ -1,7 +1,7 @@
 // Edits that aren't saved: the steps undo goes back through, and what is kept when the player leaves. A draft remembers the saved mix
 // it was made from, so that one changed elsewhere since is never written over unasked.
 import type { View } from "../shell/screen";
-import { alike, anothers, holds, kept, keyOf, mayRun, refOf, type Part } from "./shares";
+import { alike, anothers, holds, kept, keyOf, linesOf, mayRun, refOf, type Part } from "./shares";
 
 const MOST_STEPS = 60;
 const KEY = "ostmere.mix-drafts";
@@ -114,8 +114,8 @@ export class Drafts {
     this.landed(view.mixes);
     const shut = new Set(view.cards.filter((c) => !c.mixable).map((c) => c.card));
     for (const [mix, d] of this.by) {
-      const saved = new Set(view.mixes.find((m) => m.mix === mix)?.parts.map((p) => keyOf(refOf(p))));
       const day = rowOf(view, mix, d.owner);
+      const saved = new Set((mix === "" ? linesOf(view, day) : view.mixes.find((m) => m.mix === mix)?.parts ?? []).map((p) => keyOf(refOf(p))));
       const barred = (p: Part): boolean => p.kind === "card" ? shut.has(p.card) || anothers(view, day, p.card) : !mayRun(view, day, p.mix);
       const fitted = (parts: readonly Part[]) => without(parts, (p) => !saved.has(keyOf(refOf(p))) && barred(p));
       const next = { ...d, from: fitted(d.from), steps: d.steps.map(fitted), now: fitted(d.now) };

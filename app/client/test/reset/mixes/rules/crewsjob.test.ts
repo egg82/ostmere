@@ -8,7 +8,7 @@ import { all, one, press } from "../editor/helpers";
 
 /** A second day, Ann's, on the player's first mix, with the second card as the job that has her. */
 const hers = (v: View, over: Partial<Wire["Day"]> = {}): View => {
-  const job = { ...v.cards[1]!, ready_at: v.at + 3600, done_work: 0, work: 7200 };
+  const job = { ...v.cards[1]!, ready_at: v.at + 3600, done_work: 0, work: 7200, stages: [{ stage: 1, done: false, takes: [], waits: [] }] };
   const mix = v.days[0]!.running ?? v.mixes[0]!.mix;
   const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, job: job.card, active: mix, running: mix, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, ...over };
   return { ...v, cards: v.cards.map((c) => (c.card === job.card ? job : c)), days: [{ ...v.days[0]!, job: null }, day] };

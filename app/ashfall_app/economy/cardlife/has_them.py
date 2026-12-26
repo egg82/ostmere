@@ -5,9 +5,12 @@ from collections.abc import Mapping, Sequence, Set
 from dataclasses import dataclass
 from fractions import Fraction
 
+from ...design.cards import ByParty
+from ...design.effects import CrewTarget
 from ...design.ids import CrewId, PersonId
 from ...engine.core.ids import CardId
 from ..hands.bar import Claimed, bar_of
+from ..hands.mixes import runs
 from ..hands.people import Folk
 from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
@@ -30,7 +33,8 @@ class Jobs:
 
 
 def jobs_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId, mix: Mapping[CardId, Fraction]) -> Jobs:
-    """For anybody but the player, whose own is `Day.tap`. `mix` has the shares of the mix that is on for them."""
+    """For anybody but the player, whose own is `Day.tap`. `mix` has the shares of the mix that is on for them: with none there, every line
+    of their day is one that the sheets give them (818)."""
     bar = bar_of(town, workers, table, who)
     if bar is None:
         return Jobs()
@@ -45,7 +49,7 @@ def jobs_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId
     for card, n in on:
         if not cards[card].standing and n + claimed == WHOLE and (card == out or cards[card].stages is not None):
             return Jobs(card, (), claims, crew)
-    parts = tuple((card, n) for card, n in on if card in work or not cards[card].standing and card not in mix)
+    parts = tuple((card, n) for card, n in on if card in work or card not in mix and (not mix or not cards[card].standing))
     return Jobs(None, parts, claims, crew)
 
 
@@ -56,6 +60,8 @@ class Said:
     claims: tuple[tuple[Claimed, int], ...]
     mix: int | None
     """What their mix has of the day. None: all of it, or they have no mix on."""
+    job: int | None
+    """What the job that has them has of the day. None: no job has them, or no claims stand beside it."""
 
 
 def said(got: Jobs, mix: bool) -> Said:
@@ -65,7 +71,23 @@ def said(got: Jobs, mix: bool) -> Said:
     parts = tuple((card, n) for (card, _), n in zip(got.parts, each))
     claims = tuple(zip(got.claims, each[len(parts):]))
     theirs = 0 if got.crew is not None or got.whole is not None else rest
-    return Said(parts, claims, theirs if mix and theirs < ALL else None)
+    return Said(parts, claims, theirs if mix and theirs < ALL else None, rest if got.whole is not None and claims else None)
+
+
+def crews_days(town: Town) -> Mapping[CrewId, Jobs]:
+    """Each crew of several that has a job or a line, in the order of the catalogue (818): the job that has all of it, or the lines that
+    it works where no mix of its own names them."""
+    folk = Folk(town)
+    out_on = {who.crew: card.id for card in (town.plan.catalogue.cards[c] for c in folk.away.values())
+              if not isinstance(card.doer, ByParty) and isinstance(who := card.doer.crew, CrewTarget)}
+    working, out = set(folk.crew_of.values()), dict[CrewId, Jobs]()
+    for crew in (c for c in folk.records if c not in folk.sole):
+        if crew in out_on:
+            out[crew] = Jobs(out_on[crew])
+        elif crew in working and folk.for_crew.get(crew):
+            now, plan = runs(town, crew), next(iter(folk.work_of(crew)), {})
+            out[crew] = Jobs(None, () if now.mix or now.card else tuple((card, n) for card, n in plan.items() if n))
+    return out
 
 
 def _percents(of: Sequence[Fraction]) -> list[int]:

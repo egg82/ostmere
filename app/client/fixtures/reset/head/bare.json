@@ -303,6 +303,7 @@
     "claims": [],
     "crew_has": null,
     "mix_has": null,
+    "job_has": null,
     "rules": [],
     "passed": [],
     "rule_on": null,

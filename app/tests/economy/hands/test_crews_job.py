@@ -173,3 +173,9 @@ def test_somebody_with_no_mix_in_a_crew_has_its_lines() -> None:
     got = found(loop, None)
     assert got.crew == STONE and [c for c, _ in got.parts] == [QUARRY.id, SAW.id]
     assert page(loop, None) == ([5_000, 5_000], [], None)
+
+
+def test_somebody_with_no_mix_on_has_the_lines_that_the_sheets_give_them() -> None:
+    loop = town((ANN,), {}, (), size=1, own=None)
+    at = loop.now()
+    assert jobs_of(at.town, at.workers, at.table, ANN, {}).parts == ((CARVE.id, 1),)

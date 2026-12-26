@@ -42,9 +42,10 @@ function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
  *  says: a mix that is that job alone is not said again. No mix that gets none of the day is said (814). While
  *  a crew has them "with {crew}" stands there, and the button opens that crew's day (811). */
 export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside: string | null = null): void {
-  const crew = view.days.find((d) => d.owner === day.crew_has), by = crew ? ctx.word("with_crew", { crew: crew.name }) : "";
+  const held = day.job !== null;   // a job that has the day is all the row says, as of a mix that is that job alone (SC72)
+  const crew = held ? undefined : view.days.find((d) => d.owner === day.crew_has), by = crew ? ctx.word("with_crew", { crew: crew.name }) : "";
   button.dataset["owner"] = crew?.owner ?? day.owner;
-  const on = noMixOn(day) ? undefined : mixOf(view, day), [first, ...rest] = on?.parts ?? [];
+  const on = held || noMixOn(day) ? undefined : mixOf(view, day), [first, ...rest] = on?.parts ?? [];
   const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
   fill(button, [says, mix?.name, split, whose, by], () => {
     const nodes = [...lead()];
@@ -59,7 +60,7 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
       at.append(mix.name, bar);
       nodes.push(at);
     }
-    if (by) nodes.push(el("span", "person-mix", by));
+    if (by) nodes.push(el("span", "person-mix person-with", by));
     nodes.push(el("span", "heard-only", whose));
     return nodes;
   });

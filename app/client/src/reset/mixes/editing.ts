@@ -3,8 +3,9 @@ import type { Wire } from "../../api/reset";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
+import type { Asking } from "./editor/ask";
 import { nameOf } from "./facts";
-import { holds, kept, keyOf, offers, refOf, shareOf, type Ref } from "./shares";
+import { alike, evenly, holds, kept, keyOf, linesOf, offers, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -26,8 +27,14 @@ export class Editing {
   /** The one picked, or else the day's own. A day with none opens on a new mix, never on another day's. */
   get mix(): Mix {
     const id = this.picked.get(this.owner), held = this.day.active ?? this.day.running;
-    if (id === "") return NONE;
-    return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes.find((m) => m.mix === held) ?? NONE;
+    const found = id === "" ? undefined : this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes.find((m) => m.mix === held);
+    return found ?? this.none;
+  }
+
+  /** A new mix as this day starts one. */
+  private get none(): Mix {
+    const parts = linesOf(this.view, this.day) as Mix["parts"];
+    return parts.length > 0 ? { ...NONE, parts } : NONE;
   }
 
   /** A new one, or one that the day's list still offers (list/list.ts). */
@@ -38,7 +45,17 @@ export class Editing {
 
   /** A new mix, not saved. */
   get unsaved(): boolean {
-    return this.mix === NONE;
+    return this.mix.mix === "";
+  }
+
+  /** A new mix that is still the day's own lines: there is nothing to save or to foretell until it is edited. */
+  get untouched(): boolean {
+    return this.unsaved && this.mix.parts.length > 0 && !edited(this.draft);
+  }
+
+  /** A new mix that started with the day's lines, which are its rows. */
+  get seeded(): boolean {
+    return this.unsaved && this.mix.parts.length > 0;
   }
 
   /** Saving puts a mix to work only on a day that has none: nothing else would run. */
@@ -49,7 +66,9 @@ export class Editing {
   get draft(): Draft {
     const { mix, day } = this, kept = this.drafts.of(mix.mix, mix.parts);
     // a new mix begun on one day is not another's; the first one of all is anybody's
-    return mix === NONE && this.view.mixes.length > 0 && kept.owner !== undefined && kept.owner !== day.owner ? fresh(NONE.parts) : kept;
+    const anothers = mix.mix === "" && this.view.mixes.length > 0 && kept.owner !== undefined && kept.owner !== day.owner;
+    // the day's lines move with the town, and an untouched draft with them
+    return anothers || mix.mix === "" && mix.parts.length > 0 && !edited(kept) ? fresh(mix.parts) : kept;
   }
 
   /** The jobs in it that are finished, or gone for good. */
@@ -86,7 +105,7 @@ export class Editing {
   saving(forAll = false): Action[] {
     const { mix, draft } = this;
     if (this.unsaved) {
-      return kept(draft.now).length > 0 ? this.savingAsNew(this.named) : [];
+      return kept(draft.now).length > 0 && !this.untouched ? this.savingAsNew(this.named) : [];
     }
     if (this.stopped || !edited(draft)) return [];
     const parts = kept(draft.now);
@@ -109,6 +128,14 @@ export class Editing {
     if (!this.unsaved) return this.mix.name;
     const id = freeId(this.view);
     return this.named ?? foreseen?.mix_names.find((m) => m.mix === id)?.name ?? "";
+  }
+
+  /** What the sheet that asks about the mix says. `after`: what was foreseen of it. */
+  asked(asking: Asking["kind"], after: Wire["Preview"] | null): Asking {
+    const { people, mixes, ruled } = this.users;
+    if (asking === "delete") return { kind: "delete", mix: this.mix.name, ruled, users: [...people, ...mixes] };
+    const parts = this.draft.now;
+    return { kind: "more", name: this.nameIn(after), users: people, evenly: !alike(parts, evenly(parts, this.finished)), saveNew: !this.stopped && kept(parts).length > 0, drop: !this.unsaved };
   }
 
   private work(mix: string): Action[] {

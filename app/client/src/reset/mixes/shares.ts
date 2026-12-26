@@ -1,4 +1,5 @@
 // The shares of one mix as the player sets them. Nothing here touches the page or knows what a share is worth.
+import type { View } from "../shell/screen";
 import type { Wire } from "../../api/reset";
 import { apportion } from "../../game/mixes/mix";
 
@@ -131,3 +132,11 @@ export const anothers = (view: Pick<Wire["View"], "cards">, day: Wire["Day"], ca
 /** Whether a list of mixes offers this one to the row. One with nothing in it is only the day it was saved for (790). */
 export const offers = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: Wire["Mix"]): boolean =>
   mix.parts.some((p) => p.share > 0) && mayRun(view, day, mix.mix);
+
+/** The lines of a day with no mix of its own, which a mix begun on it starts with: saving one added job takes nobody off them (818). */
+export function linesOf(view: Pick<View, "cards" | "days">, day: View["days"][number]): Part[] {
+  if (day.owner === view.days[0]?.owner || day.active !== null || day.running !== null) return [];
+  // a job that ends has stages, and stays a line beside the mix
+  return day.job_parts.filter((line) => view.cards.some((c) => c.card === line.card && c.mixable && c.stages.length === 0))
+    .map((line) => part({ kind: "card", id: line.card }, line.share));
+}

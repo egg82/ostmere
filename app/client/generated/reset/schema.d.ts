@@ -865,6 +865,11 @@ export interface components {
              * @description On somebody else's day, what the mix that runs has of it, in basis points: at 0 it is not on. Null: all of it, or no mix.
              */
             mix_has: number | null;
+            /**
+             * Job Has
+             * @description What `job` has of the day beside claims, in basis points. Null: no job, or no claims.
+             */
+            job_has: number | null;
             /** Rules */
             rules: components["schemas"]["Rule"][];
             /**
