@@ -1,15 +1,22 @@
 // When a piece of music starts, and which (SC62): for its record, for a return or after a gap, and for nothing else.
 // Apart from the playing: each step is a function of what was, what is now and the draw for the gap.
 
+import type { Chosen } from "../../prefs/choices";
+
+/** How often music plays, as the settings have it (SC79). */
+export type Every = NonNullable<Chosen["plays"]>;
+
 // The owner sets these by ear.
 /** Away this long, and the next visit is a return. */
 export const AWAY_MS = 4 * 60 * 60_000;
 /** A return's piece comes this long after the visit's first tap. */
 export const RETURN_MS = 20_000;
-/** The least quiet, in sight, from the end of one piece to the next. */
-export const GAP_MIN_MS = 8 * 60_000;
-/** The most. */
-export const GAP_MAX_MS = 15 * 60_000;
+/** The least and the most quiet, in sight, from the end of one piece to the next. Seldom: no piece starts for a gap. */
+export const GAPS: Readonly<Record<Every, readonly [number, number] | null>> = {
+  seldom: null,
+  sometimes: [8 * 60_000, 15 * 60_000],
+  often: [2 * 60_000, 4 * 60_000],
+};
 /** A piece whose record no longer holds fades out over this long. */
 export const FADE_MS = 4000;
 /** After such a fade, the new record's piece waits this long. */
@@ -28,6 +35,8 @@ export interface Kept {
   quiet: number;
   /** The recordings heard, the latest last. */
   heard: readonly string[];
+  /** The choice the quiet was drawn under. None kept: Sometimes. */
+  every?: Every;
 }
 
 export interface Music {
@@ -48,7 +57,9 @@ export interface Music {
 export interface Now {
   at: number;
   inSight: boolean;
+  /** The sound is off, or the music's level is at 0. */
   muted: boolean;
+  every: Every;
   /** A silence that doesn't keep the record. */
   hushed: boolean;
   scene: boolean;
@@ -59,11 +70,15 @@ export interface Now {
   playing: string | null;
 }
 
-const gap = (draw: () => number) => GAP_MIN_MS + draw() * (GAP_MAX_MS - GAP_MIN_MS);
+function gap(draw: () => number, every: Every): number {
+  // under Seldom no piece starts for it, and leaving Seldom draws it anew
+  const [least, most] = GAPS[every] ?? GAPS.sometimes!;
+  return least + draw() * (most - least);
+}
 
 /** An opening of the page. A device that has kept nothing has not been away. */
 export function begin(kept: Kept | null, at: number, draw: () => number): Music {
-  return { kept: kept ?? { seen: at, quiet: gap(draw), heard: [] }, record: undefined, owed: null, clear: 0, at, inSight: false, busy: false, tapped: false };
+  return { kept: kept ?? { seen: at, quiet: gap(draw, "sometimes"), heard: [] }, record: undefined, owed: null, clear: 0, at, inSight: false, busy: false, tapped: false };
 }
 
 /** `stop`: the piece that is playing is to fade out. `start`: one is to begin, for this reason. A reason that comes while the
@@ -85,7 +100,8 @@ export function turn(music: Music, now: Now, draw: () => number): { music: Music
   if (owed?.from === null && now.tap) owed = { reason: owed.reason, from: now.at + RETURN_MS };
 
   const free = !busy && !now.scene && tapped && !silent && now.record !== null;
-  let quiet = Math.max(0, music.kept.quiet - counted);
+  // a choice that has changed takes the quiet that is running
+  let quiet = (music.kept.every ?? "sometimes") === now.every ? Math.max(0, music.kept.quiet - counted) : gap(draw, now.every);
   let start: Reason | null = null;
   if (owed) {
     if (owed.from !== null && now.at >= owed.from) {
@@ -93,13 +109,13 @@ export function turn(music: Music, now: Now, draw: () => number): { music: Music
       // a return is for the visit's start: a piece already going is that
       else if (busy && owed.reason === "return") owed = null;
     }
-  } else if (quiet === 0 && !busy) {
+  } else if (quiet === 0 && !busy && GAPS[now.every]) {
     if (free) start = "gap";
-    else if (silent || now.record === null) quiet = gap(draw);
+    else if (silent || now.record === null) quiet = gap(draw, now.every);
   }
-  if (start) { owed = null; quiet = gap(draw); }
+  if (start) { owed = null; quiet = gap(draw, now.every); }
   const seen = now.inSight || music.inSight ? now.at : music.kept.seen;
-  return { music: { kept: { ...music.kept, seen, quiet }, record: now.record, owed, clear, at: now.at, inSight: now.inSight, busy: busy || start !== null, tapped }, start, stop };
+  return { music: { kept: { ...music.kept, seen, quiet, every: now.every }, record: now.record, owed, clear, at: now.at, inSight: now.inSight, busy: busy || start !== null, tapped }, start, stop };
 }
 
 /** A record's recordings in the order to try them: the one heard longest ago first, so never the same twice running. */
@@ -108,3 +124,10 @@ export const inOrder = (recordings: readonly string[], heard: readonly string[])
 
 export const hearing = (kept: Kept, recording: string): Kept =>
   ({ ...kept, heard: [...kept.heard.filter((r) => r !== recording), recording] });
+
+/** One that ended unheard is where it was among the heard before it started, if it was there at all. */
+export function unhearing(kept: Kept, recording: string, before: readonly string[]): Kept {
+  const heard = kept.heard.filter((r) => r !== recording), was = before.indexOf(recording);
+  if (was >= 0) heard.splice(was, 0, recording);
+  return { ...kept, heard };
+}

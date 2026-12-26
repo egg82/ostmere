@@ -2516,6 +2516,34 @@
     "text": "Off"
    },
    {
+    "word": "level_music",
+    "text": "Music"
+   },
+   {
+    "word": "level_others",
+    "text": "Other sounds"
+   },
+   {
+    "word": "level_now",
+    "text": "{n}%"
+   },
+   {
+    "word": "music_plays",
+    "text": "Music plays"
+   },
+   {
+    "word": "music_seldom",
+    "text": "Seldom"
+   },
+   {
+    "word": "music_sometimes",
+    "text": "Sometimes"
+   },
+   {
+    "word": "music_often",
+    "text": "Often"
+   },
+   {
     "word": "sound",
     "text": "Sound"
    },

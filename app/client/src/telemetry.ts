@@ -165,6 +165,18 @@ export function noteEnd(): void {
   event("preview_end");
 }
 
+let playing: string | null = null;
+
+/** The piece of music that is playing, by its id, or none: a changed setting is reported with it. */
+export function notePiece(piece: string | null): void {
+  playing = piece;
+}
+
+/** A setting of the page that has been changed and let go (SC79): its id and its new value. */
+export function noteSetting(setting: string, value: string | number): void {
+  event("setting", { setting, value, piece: playing });
+}
+
 /** Called when a decision is about to be sent; the headers carry the timing the server logs. */
 export function stepHeaders(decision: Decision | null): Record<string, string> {
   const isDecision = decision !== null;

@@ -13,6 +13,7 @@ export function breath() {
   const beds = new Set<string>();
   const shots = new Set<{ until: number }>();
   let songs = 0;
+  const others = (now: number): boolean => beds.size > 0 || [...shots].some((s) => s.until > now);
   return {
     into(context: ContextLike): GainLike {
       if (!out) (out = context.createGain()).connect(context.destination);
@@ -33,9 +34,11 @@ export function breath() {
       songs++;
       return () => { if (!over) songs--; over = true; };
     },
+    /** A bed or a one shot, music apart. */
+    others,
     /** With nothing playing: nothing. */
     take(now: number): void {
-      if (!out || (beds.size === 0 && songs === 0 && ![...shots].some((s) => s.until > now))) return;
+      if (!out || (songs === 0 && !others(now))) return;
       const { gain } = out, { down, silent, back } = BREATH_S;
       gain.cancelScheduledValues(now);
       gain.setValueAtTime(gain.value, now);

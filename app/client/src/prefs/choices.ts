@@ -3,10 +3,16 @@
 // on and off has its own key (audio/mute.ts).
 import { device, type Kept } from "./kept";
 
+/** A level of sound, 0 to 100 in steps of 5 (SC65). */
+const LEVELS: readonly number[] = Array.from({ length: 21 }, (_, i) => i * 5);
+
 export const CHOICES = {
   size: [1, 1.2, 1.4],
   journal: ["hand", "plain"],
   motion: ["on", "off"],
+  music: LEVELS,
+  others: LEVELS,
+  plays: ["seldom", "sometimes", "often"],
 } as const;
 
 export type Setting = keyof typeof CHOICES;

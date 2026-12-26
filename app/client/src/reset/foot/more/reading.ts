@@ -2,6 +2,7 @@
 // (prefs/) and working as it is pressed.
 import { choose, chosen, type Chosen, type Setting } from "../../../prefs/choices";
 import { apply, deviceStill, onDevice } from "../../../prefs/page";
+import { noteSetting } from "../../../telemetry";
 import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
@@ -38,7 +39,7 @@ export class ReadingPart {
   private line({ setting, name, units, now }: Line<Setting>): () => void {
     const node = el("div", `sm-line sm-${setting}`), label = el("p", "sm-lab"), strip = el("div", "sm-two");
     const buttons = units.map(([value]) => {
-      const unit: HTMLButtonElement = button(value === "hand" ? "sm-unit sm-hand" : "sm-unit", () => this.hold(unit, () => { choose(setting, value); apply(); this.draw(); }));
+      const unit: HTMLButtonElement = button(value === "hand" ? "sm-unit sm-hand" : "sm-unit", () => this.hold(unit, () => { if (value !== (chosen()[setting] ?? now())) noteSetting(setting, value); choose(setting, value); apply(); this.draw(); }));
       return unit;
     });
     strip.setAttribute("role", "group");
