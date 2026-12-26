@@ -126,7 +126,7 @@ await stays("waiting, a question gone", ".waiting-screen .given button", undefin
 
 // the next mix: its buttons, whose times move
 const first = payload<Shown>("first_day").view;
-const planned: View = { ...first, queued: [], queued_on: null, mixes: ["m1", "m2"].map((mix) => ({ mix, name: mix, retired: null, parts: [] })) };
+const planned: View = { ...first, queued: [], queued_on: null, mixes: ["m1", "m2"].map((mix) => ({ mix, name: mix, retired: null, parts: [{ kind: "card" as const, card: "c01", share: 5000, name: null, finished: false }] })) };
 const paint = { store: "s01", name: "red paint" };
 const goals: Wire["Preview"]["goals"] = [{ until: { kind: "store", ...paint, level_units: 144_000_000 }, lands_at: first.at + 18_000 },
   { until: { kind: "share", ...paint, share: 5000 }, lands_at: first.at + 21_600 }];
