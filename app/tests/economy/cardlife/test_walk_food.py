@@ -26,7 +26,7 @@ def walks(made: Catalogue) -> list[Card]:
 
 
 def town_of(made: Catalogue, card: Card, kitchen: str, economy: Economy | None = None, **stock: int) -> Played:
-    rates = {name: e for name, e in made.effects.items() if name.startswith("ii-1/")}
+    rates = {name: e for name, e in made.effects.items() if name.startswith("ii-1/") and not (e.after and e.after.card)}
     only = replace(made, cards={card.id: replace(card, when=ALWAYS, needs={})}, effects=rates, people={})
     facts = {(Fact.OPENED, "ii-1"): True, (Fact.OPENED, card.stretch): True, (Fact.OPENED, "one"): True,
              (Fact.SEEN, "I1"): True, (Fact.STATE, "o_kitchen"): kitchen}
