@@ -50,7 +50,7 @@
 .work-card > .card-queue { background: var(--press); box-shadow: var(--drop), inset 0 0 0 1px var(--edge); cursor: pointer; }
 .work-card > .card-tap:active, .work-card.pressed > .card-tap { --own: inset 0 0 0 1px var(--edge); transform: translateY(2px); }
 /* being done: the ground is dark on both sides of the fill's soft end, so the words over it never lose their contrast */
-.work-card.running > .card-tap { background: var(--track); }
+.work-card.running:not(.every-day) > .card-tap { background: var(--track); }
 .work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
 .work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .work-card.running .card-foot:empty::before { display: none; }
@@ -62,7 +62,7 @@
 @media (hover: hover) {
   .work-card > .card-tap:hover { --edge: var(--ink-dim); }
   .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
-  .work-card.running > .card-tap:hover { background: var(--raise); }
+  .work-card.running:not(.every-day) > .card-tap:hover { background: var(--raise); }
 }
 /* large text: too few letters to a line for the time beside them */
 @container (max-width: 17em) {
