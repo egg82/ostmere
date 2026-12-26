@@ -4,6 +4,7 @@ import { chosen } from "../../prefs/choices";
 import type { Held } from "../shell/held";
 import { placeOnScreen } from "../shell/place";
 import { captions } from "./caption";
+import type { LevelKind } from "./levels";
 import { Playing } from "./playing";
 import { webSpeaker, type SpeakerContext } from "./speaker";
 
@@ -32,6 +33,10 @@ export function pageSound(held: Held): void {
   const moved = (tap = false) => { playing.changed(tap); said.place(); };
   const tapped = () => { speaker.unlock(); setTimeout(() => moved(true)); };
   for (const event of ["click", "keydown"]) document.addEventListener(event, tapped, true);
+  // a level of the settings (foot/more/sound.ts): what sounds moves with it, and once let go it is heard
+  const level = (event: Event) => (event.target as HTMLElement).dataset?.["level"] as LevelKind | undefined;
+  document.addEventListener("input", (event) => { if (level(event)) speaker.levels(); });
+  document.addEventListener("change", (event) => { const kind = level(event); if (kind) playing.sample(kind); });
   addEventListener("popstate", () => setTimeout(() => moved()));
   held.onChange((sent) => {
     if (sent.kind !== "view") return;

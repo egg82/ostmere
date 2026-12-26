@@ -17,6 +17,7 @@ import { holdUnder, letGo } from "./hold";
 import { NotifyPart } from "./notify";
 import { ReadingPart } from "./reading";
 import { button, row, type Row } from "./row";
+import { SoundLevels } from "./sound";
 
 type Id = "feedback" | "reading" | "notify" | "device" | "credits";
 const NAMES: Readonly<Record<Id, WordId>> = { feedback: "feedback_open", reading: "heading/reading", notify: "heading/reminders_heading", device: "devices_open", credits: "heading/credits" };
@@ -35,7 +36,7 @@ export class More {
   private readonly heading = el("h2");
   private readonly shut = button("sm-x", () => this.close());
   private readonly soundRow = el("div", "sm-soundrow");
-  private readonly soundName = el("span");
+  private readonly levels: SoundLevels;
   private readonly on = button("sm-unit", () => this.sound(true));
   private readonly off = button("sm-unit", () => this.sound(false));
   private readonly soundCell = button("sm-cell sm-sound", () => this.sound(!this.mute.get()));
@@ -52,7 +53,7 @@ export class More {
   /** The sheet or a popup is up, whether it holds the settings' rows, and the one row that is open. */
   private up = false;
   private menu = false;
-  private at: Id | null = null;
+  private at: Id | "sound" | null = null;
   /** Drawn once, so there are words to draw with. */
   private drawn = false;
 
@@ -62,6 +63,7 @@ export class More {
     this.notify = new NotifyPart(word, () => { if (this.drawn) this.draw(); });
     this.device = devicePart(account, word);
     this.credits = new CreditsPart(() => server.credits(), word, () => this.draw());
+    this.levels = new SoundLevels(word, () => this.turn(this.at === "sound" ? null : "sound"));
     this.rows = Object.fromEntries(IDS.map((id) => [id, row(`sm-${id}-row`, () => this.turn(this.at === id ? null : id))])) as Record<Id, Row>;
     for (const id of IDS) this.rows[id].body.append(this[id].node);
     this.tab.dataset["part"] = this.settingsCell.dataset["part"] = "settings";   // what a note names it by (talk/things.ts)
@@ -71,7 +73,7 @@ export class More {
     mark.setAttribute("aria-hidden", "true");
     both.setAttribute("role", "group");
     both.append(this.on, this.off);
-    this.soundRow.append(mark, this.soundName, both);
+    this.soundRow.append(mark, this.levels.name, both, this.levels.node);
     this.title.append(this.heading, this.shut);
     this.shut.textContent = "\u00d7";
     this.panel.setAttribute("role", "dialog");
@@ -123,7 +125,8 @@ export class More {
 
   private drawSound(): void {
     const on = this.mute.get();
-    setText(this.soundName, this.word("sound"));
+    this.levels.draw(this.at === "sound");
+    this.soundRow.classList.toggle("open", this.at === "sound");
     setText(this.soundCell, this.word(on ? "sound" : "sound_muted"));
     this.soundCell.setAttribute("aria-label", this.word(on ? "sound_on" : "sound_off"));
     this.soundCell.setAttribute("aria-pressed", String(on));
@@ -184,7 +187,7 @@ export class More {
     for (const node of [this.shade, this.panel]) node.style.setProperty("--bar-h", `${tall}px`);
   }
 
-  private turn(id: Id | null): void {
+  private turn(id: Id | "sound" | null): void {
     if (this.at === "device") this.device.close();
     if (this.at !== id) letGo(this.panel);
     this.at = id;
@@ -193,6 +196,8 @@ export class More {
     if (id === "credits") void this.credits.open();
     // the popup has its one body alone, which the row has hidden while it was shut
     this.draw();
+    // Sound is the last row, and opens downwards
+    if (id === "sound") this.panel.scrollTop = this.panel.scrollHeight;
     if (id === "feedback") this.feedback.field.focus();
     this.keys();
   }
