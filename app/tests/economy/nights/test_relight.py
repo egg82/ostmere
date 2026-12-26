@@ -66,10 +66,10 @@ def test_the_oil_gone_back_for_a_night_gone_again_and_back_for_good(made: Catalo
         loop = on(oil(loop, n), 24, 24)
         assert far(loop) == "dark" and len(walks(loop)) == 1 and walked(loop) == 0, "no oil for the pair, so nobody sets out"
     loop = oil(loop, PLENTY)
-    seen = []
+    seen = list[str]()
     for _ in range(72):
         loop = on(loop, 1)
-        seen.append(far(loop))
+        seen.append(str(far(loop)))
         assert len(walks(loop)) <= 1
     assert seen[-1] == "lit" and not walks(loop)
     assert seen == sorted(seen), "dark until it is lit, and lit once"
