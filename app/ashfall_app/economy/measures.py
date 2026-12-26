@@ -250,7 +250,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
     **{name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in (PEN_UNFED, TOOK_PELTS)},
     **{name: Row(lambda seen, of=of: of(seen.town.economy)) for name, of in COUNTED.items()},
-    **{name: Row(lambda seen, of=of: of(seen.town)) for name, of in (GIVEN | LENSES).items()}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW), "face_fell": Row(lambda seen: face_fell(seen.town.economy)),
+    **{name: Row(lambda seen, of=of: of(seen.town)) for name, of in {**GIVEN, **LENSES}.items()}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW), "face_fell": Row(lambda seen: face_fell(seen.town.economy)),
     "relight_due": Row(lambda seen: walk_owed(seen.town.economy)), "oil_holds": Row(lambda seen: days_of_oil(seen.town, seen.day(LAMP_OIL).comes) is None),
     "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
