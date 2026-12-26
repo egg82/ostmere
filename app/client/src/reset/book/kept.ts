@@ -15,6 +15,8 @@ export class Kept {
   /** The part that is up, and the page that is open over it. */
   part: Part | null = null;
   page: string | null = null;
+  /** Which page of that day is open in the journal's spread: the one with these words, or its last. Null: its first. */
+  cutAt: { readonly block: number; readonly from: number } | "end" | null = null;
   /** The page asked for before the words came, and whether a link asked. */
   wanted: { id: string; linked: boolean } | null = null;
   /** The page a link led to, whose Back leaves the Book. */
@@ -52,8 +54,8 @@ export class Kept {
 
   /** Where the player is in it, to be put back. */
   keep(): () => void {
-    const { part, page, listAt, pageAt, said, linked, from, at, to } = this;
-    return () => { Object.assign(this, { part, page, listAt, pageAt, said, linked, from, at, to, wanted: null }); };
+    const { part, page, cutAt, listAt, pageAt, said, linked, from, at, to } = this;
+    return () => { Object.assign(this, { part, page, cutAt, listAt, pageAt, said, linked, from, at, to, wanted: null }); };
   }
 
   /** The pages not yet shown, in the Book's order. */

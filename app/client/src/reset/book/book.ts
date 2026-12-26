@@ -47,7 +47,7 @@ class BookTab implements Tab {
       if (!words) this.chronicle.again();
       if (this.view) this.draw(this.view);
     });
-    this.bar = bar(ctx, () => { if (this.view) this.open(kept.unread(this.view)[0] ?? null); });
+    this.bar = bar(ctx, () => { this.nextNew(); });
     this.page.append(this.lost.node, this.chronicle.node, this.front.node, this.over.node);
     this.frame.append(this.head.node, this.days.node, this.faces.node, this.page, this.bar.node);
     this.node.append(this.frame);
@@ -57,6 +57,14 @@ class BookTab implements Tab {
       if (by === null || e.altKey || e.ctrlKey || e.metaKey) return;   // Alt and an arrow is the browser's own Back
       if (this.turn(by)) e.preventDefault();
     });
+  }
+
+  /** A new day that is up already is new until its last page: on to the next of them. */
+  private nextNew(): void {
+    if (!this.view) return;
+    const first = this.kept.unread(this.view)[0] ?? null;
+    if (first !== null && first === this.kept.page && this.kept.part === "journal" && this.turn(1)) return;
+    this.open(first);
   }
 
   draw(view: View): void {
@@ -127,6 +135,7 @@ class BookTab implements Tab {
     this.kept.page = found.page.page;
     this.kept.linked = linked ? found.page.page : null;
     this.kept.pageAt = 0;
+    this.kept.cutAt = null;
     this.render();
     this.node.scrollIntoView({ block: "start" });   // the home screen's newest question and the rest stand above it
     this.node.querySelector<HTMLElement>(".leaf-title")?.focus();   // which brings it into view where large text has the parts fill the screen
@@ -168,7 +177,9 @@ class BookTab implements Tab {
     if (chapter?.part === "notes") kept.page = chapter.pages.at(-1)?.page ?? null;   // one page, which is the part
     if (chapter?.part === "journal" && kept.page === null) {
       const unread = new Set(kept.unread(view));
-      kept.page = (chapter.pages.find((p) => unread.has(p.page)) ?? chapter.pages.at(-1))?.page ?? null;
+      const first = chapter.pages.find((p) => unread.has(p.page));
+      kept.page = (first ?? chapter.pages.at(-1))?.page ?? null;
+      kept.cutAt = first ? null : "end";   // with nothing new, the journal's end
     }
     const up = this.over.draw(view), runs = !up && chapter?.part === "happened";
     this.layer.set(up && chapter?.part !== "notes" && chapter?.part !== "journal");

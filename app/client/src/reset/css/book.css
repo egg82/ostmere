@@ -83,6 +83,10 @@
 .book-spread > .book-leaf { flex: 1 1 0; min-width: 0; margin: 0; box-shadow: none; }
 .book-spread > .book-leaf:first-child { background: linear-gradient(to left, rgba(43, 36, 28, .12), transparent 3rem), var(--parchment); }
 .book-spread > .book-leaf:last-child { background: linear-gradient(to right, rgba(43, 36, 28, .12), transparent 3rem), var(--parchment); }
+/* where the pages are tried for height (book/sheets.ts): at the spread's width, each leaf as tall as what is on it */
+.book-open { position: relative; }
+.spread-probe { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; }
+.spread-probe > .book-spread { align-items: flex-start; }
 
 .book-lost { padding: 0 1rem; }
 /* a link led here: the frame leaves the Back under it its room (.trail-bar of work.css) */
