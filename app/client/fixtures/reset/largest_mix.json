@@ -2607,8 +2607,7 @@
       "finished": false
      }
     ],
-    "retired": null,
-    "spare": false
+    "retired": null
    },
    {
     "mix": "m2",
@@ -2630,10 +2629,10 @@
     "retired": {
      "id": "c31",
      "name": "Repaint the weathercock"
-    },
-    "spare": false
+    }
    }
   ],
+  "spare_mixes": [],
   "queued": [
    {
     "kind": "tap",

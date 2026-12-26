@@ -1,9 +1,9 @@
 // An emptied mix that nothing names is dropped by the page, but not while it is open in the editor or has an unsaved draft: then when
 // that is closed (803).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { page, payload, wait, type Page } from "../page";
-import { all, press } from "./editor/helpers";
+import type { Wire } from "../../../../src/api/reset";
+import { page, payload, wait, type Page } from "../../page";
+import { all, press } from "../editor/helpers";
 
 const base = payload<Wire["Shown"]>("first_day").view;
 const spare = { mix: "s", name: "idle", parts: [], retired: null };

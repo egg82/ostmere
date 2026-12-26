@@ -1,7 +1,7 @@
 // After a Save with nothing in the mix, the day's head on Tasks says idle time in the word the editor has for it (789).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { page, payload, type Page } from "../page";
+import type { Wire } from "../../../../src/api/reset";
+import { page, payload, type Page } from "../../page";
 
 const base = payload<Wire["Shown"]>("first_day").view;
 const none = { mix: "m", name: "idle", parts: [], retired: null };
