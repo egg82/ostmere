@@ -154,6 +154,8 @@ def acts_on_cards(effect: Effect) -> tuple[str, ...]:
 def multiplied(effects: Mapping[EffectId, Effect], by: EffectId, store: str) -> tuple[EffectId, ...]:
     """EN127: the needs for a store that a multiplying rate acts on."""
     rate = effects[by]
+    if rate.cuts:
+        return rate.cuts
     return tuple(e.id for e in effects.values() if e.on in (On.NEED, On.LESSER_NEED) and e.id != by
                  and e.id not in rate.skips and reaches_store(e, store))
 

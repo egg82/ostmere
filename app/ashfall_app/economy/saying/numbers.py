@@ -14,8 +14,9 @@ from ..cardlife.parties import hours_of, with_rates
 from ..cards import base
 from ..changes import price as price_of
 from ..hands.gives import an_hour
+from ..plan import plan_of
 from ..stages import OWN_DAYS, own_days, price
-from ..stores import acts_now, amount_in, cap, mouths
+from ..stores import acts_now, amount_in, cap, cut, mouths
 from .asked import HOUR, TownAsked, amount, of, there
 from .named import NAMED
 
@@ -30,7 +31,9 @@ class TownNumbers(TownAsked):
 
 
 def _rate(town: TownNumbers, ref: Ref) -> Answer:
-    return amount(town.catalogue.effects[EffectId("/".join(ref.parts))])
+    effect = town.catalogue.effects[EffectId("/".join(ref.parts))]
+    named = any(effect.id in other.cuts for other in plan_of(town.catalogue).scaling)
+    return amount(effect) * (cut(town.at.town, effect) if named else 1)  # The town as it stands costs much to work out.
 
 
 def _input(town: TownNumbers, ref: Ref) -> Answer:
