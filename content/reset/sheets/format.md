@@ -189,7 +189,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `cost` is paid once, when the answer is given. Where it depends on something it is a list of `{"when", "cost"}`, read as a card's `inputs` are. What an answer costs every day or night is a rate that reads how things stand now, so it
   holds for a changed answer and for `left` as well.
 - A cost in hand-hours is a line in the mix that is worked off first, by the people it names or else by the town. It takes all that the standing claims leave of their day until it is done. `own_days` claims the player's share for that long. Neither greys an answer, and what the answer does starts at once.
-  Both come after the standing claims on the day and before the shares the player sets, and so does a cost in `percent_of_your_day`, in the acts that still have it. What doesn't fit runs on into the next day.
+  Both come after the standing claims on the day and before the shares the player sets. What doesn't fit runs on into the next day.
 - A cost in `hours_of_your_work` is work of the player's own and never one block of a day. As the answer is given it goes to the top of Next under the answer's name, as an answer's job does (SC81), in as many steps as a stage of that many hours has (SC23), and a tap elsewhere or a rule has its turn between them. What the answer does starts at once, as with any cost.
 - `claimed_by` on an answer names the rate of the same sheet that takes its cost. The answer shows the cost and charges nothing.
 - Where an answer opens a card that takes the same things, the card is the price and the answer has none.
@@ -299,6 +299,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
   `start` until then. `play` leaves it there, and `check`'s random players move it now and then. A card with two things to set has a list of them.
   `values` may be a list of `{"when", "values"}`, read as `slots` are, where something takes a value away. A setting with only one value to offer isn't on the card.
   `"face": true` on one says that it is who does something. It is then no answer but a place on the card's party board (SC27), with the setting's word as its name.
+  `"row"` on one says that it speaks of a list on the card, and is no answer either: `last` is whichever of its values stands last in that list, which the player moves by the handle (SC23), and `off` is the one that the player has switched off there. Everything it may name is a row of the list.
   While the card is on screen, a state whose value isn't offered now is set to the first value that is, once the card's own marks are done, and the card says so. It stays there until the player changes it, even if the old value is offered again. A state with no value is left alone, and so is every state whose card isn't on screen.
   A setting is read as the job, the trip or the stage starts, and stays as it was for that one. A change counts from the next.
 - `marks` is a list of `{"when", "sets"}`: what the save remembers once the card is done, such as who went and what they carried.

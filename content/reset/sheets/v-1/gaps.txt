@@ -117,8 +117,8 @@ What four coats cost, and what home goes short of. Pelts come in at six a day (m
 coat | plain boots | dressed boots | days of pelts, the beds included | what home goes short of
 pelts    | 16 pelts | 12 and 12 lamp-nights of eel oil | 6, or 5.3 dressed | the beds wait 2.7 days for the last of their pelts, 2 dressed, if the coats go first
 oilcloth | 16 pelts' worth of oilcloth: two coats in town, one city walk for the other two, or none with o_haul=archivist or salvager or a shelf copied | 12 and the oil | 3.3 | two people for a day; nothing off the beds
-stones   | 4 pelts, for boots | 12 lamp-nights of eel oil | 4, or 3.3 dressed | ten in a hundred of the player's share for each walker while they are out
-A light on the road costs: spirit, two bowls a lamp a night, 24 for twelve; warm lamps, 15 in a hundred of one person's day, with the oil they burn; left, nothing but the nights and the lenses. The bed costs one load in five. Half a ration frees a carrying place.
+stones   | 4 pelts, for boots | 12 lamp-nights of eel oil | 4, or 3.3 dressed | ten in a hundred of the player's share for each walker while they are out (2 hours, design 97)
+A light on the road costs: spirit, two bowls a lamp a night, 24 for twelve; warm lamps, 15 in a hundred of one person's day (the player's: 4 hours, design 97), with the oil they burn; left, nothing but the nights and the lenses. The bed costs one load in five. Half a ration frees a carrying place.
 Somebody is right to want: pelts, when there are pelts laid by or the road is dark. Oilcloth, when the beds are short or the Chequer's cloth is already home. Stones, when the road burns spirit or Marian goes, and the player has share to spare.
 By hand: the plainest set (pelts, plain boots, everything left) is seven less two, and two nights reach the first rise, which is the first night past the cairn, with one to spare. The fewest in any row is two, so no set fails. One coat worn by each walker, pelts first, then stones, then oilcloth: low_night is the poorest coat that is worn.
 
@@ -250,7 +250,7 @@ From the readers' rulings (sessions 43 and 44)
 coat | plain boots | dressed boots | nights as they stand, plain set | what it keeps on costing
 pelts    | 4 pelts, two thirds of a day's pelts | 3 pelts, half a day's, and 3 lamp-nights of oil | 3, and the half night over | nothing
 oilcloth | 4 sheets, half a walk: 1 hand-day | 3 sheets, three quarters of a hand-day, and the oil. The first two coats come out of the town's 8 sheets for nothing | 3 | nothing
-stones   | 1 pelt, a sixth of a day's | the oil | 3 | ten in a hundred of the player's share for each walker while they're out
+stones   | 1 pelt, a sixth of a day's | the oil | 3 | ten in a hundred of the player's share for each walker while they're out (2 hours, design 97)
 The sewing is the same for all three, half a hand-day a stage. None is best in every row: pelts are the warmest and the beds want them, the first two oilcloth coats cost no hands and are the coldest under spirit, stones take the fewest pelts and are the only coat that goes on costing.
 57. A second coat is the player's to have made: nobody makes it for them, and after a week the nag says so once. Ruled (design session 47).
 58. frost_3_down counts its seven days from when the first push sets out, and its line counts them from the evening they're home. The line is right: the build counts from that evening. The tool is about two days short, and nothing waits on it. Ruled (design session 48).
