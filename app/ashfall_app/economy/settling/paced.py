@@ -7,6 +7,7 @@ from fractions import Fraction
 from ...design.cards import Card
 from ...design.conditions import Facts
 from ...engine.core.ids import CardId, SkillId, StoreId
+from ...engine.core.units import RATE_SCALE
 from ..cards import Wait, asks, goes_now, paces, started, state_of, waits
 from ..limits.floors import spare
 from ..loop import Instant, Loop
@@ -30,17 +31,18 @@ def by_pace(began: Economy, at: Instant, facts: Facts, found: Forecast, levelled
         return found.until + math.ceil(Fraction(left * span, moved)) if moved > 0 else None
 
     fills, empties = dict(found.fills), dict(found.empties)
+    averages = dict[StoreId, Fraction]()
     for store, room in at.caps.items():
         there = amount_in(now, store)
         moved = there - amount_in(began, store)
         if store in empties:
             continue
         if there and (out := then(there, -moved)) is not None:
-            empties[store] = out
+            empties[store], averages[store] = out, Fraction(moved, span * RATE_SCALE)
         elif store not in fills and there < room < NO_CAP and (full := then(room - there, moved)) is not None:
-            fills[store] = full
+            fills[store], averages[store] = full, Fraction(moved, span * RATE_SCALE)
     landings = tuple(x if x.at is not None else _lands(began, at, facts, x, found.until, then) for x in found.landings)
-    return replace(found, landings=landings, fills=fills, empties=empties, levels=_levels(began, at, then, levelled))
+    return replace(found, landings=landings, fills=fills, empties=empties, levels=_levels(began, at, then, levelled), averages=averages)
 
 
 def _levels(began: Economy, at: Instant, then: Then, levelled: Mapping[SkillId, int]) -> Mapping[SkillId, int]:

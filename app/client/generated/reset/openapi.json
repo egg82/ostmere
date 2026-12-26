@@ -6891,7 +6891,19 @@
             "$ref": "#/components/schemas/Id"
           },
           "rate": {
-            "$ref": "#/components/schemas/Rate"
+            "$ref": "#/components/schemas/Rate",
+            "description": "As it begins."
+          },
+          "day_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Rate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The average over the look, where `fills_at` or `empties_at` lies past it and goes by it (SC40). None: no time goes by it."
           },
           "fills_at": {
             "anyOf": [
@@ -6917,6 +6929,7 @@
         "required": [
           "store",
           "rate",
+          "day_rate",
           "fills_at",
           "empties_at"
         ],

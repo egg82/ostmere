@@ -5,7 +5,7 @@ import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { inSaid, landsIn } from "../facts";
-import { change, makes, side, soon, storeLine, takes, times, type Line, type Sides } from "./does";
+import { both, change, makes, soon, storeLine, takes, times, type Line, type Sides } from "./does";
 
 type Preview = Wire["Preview"];
 
@@ -68,8 +68,11 @@ export function restLines(ctx: ScreenContext, sides: Sides, cards: readonly stri
   const made = new Set(cards.flatMap((c) => makes(sides.view, c)).map((s) => s.store));
   const taken = new Set(open === null ? [] : takes(ctx, sides, open).map((s) => s.store));
   const left = realStores(sides.view).filter((s) => s.now && !made.has(s.store) && !taken.has(s.store));
-  const falls = left.filter((s) => side(ctx, s, sides.after ?? sides.was).rate < 0);
-  const other = left.filter((s) => !falls.includes(s) && sides.was !== null && side(ctx, s, sides.after ?? sides.was).rate !== side(ctx, s, sides.was).rate);
+  const falls = left.filter((s) => both(ctx, sides, s).now.rate < 0);
+  const other = left.filter((s) => {
+    const { now, was } = both(ctx, sides, s);
+    return !falls.includes(s) && was !== null && now.rate !== was.rate;
+  });
   const line = (s: (typeof left)[number]): Line => storeLine(ctx, sides, s, null, false);
   return { falling: falls.map(line), other: other.map(line) };
 }

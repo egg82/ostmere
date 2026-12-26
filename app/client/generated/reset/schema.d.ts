@@ -2488,7 +2488,10 @@ export interface components {
         /** StoreAfter */
         StoreAfter: {
             store: components["schemas"]["Id"];
+            /** @description As it begins. */
             rate: components["schemas"]["Rate"];
+            /** @description The average over the look, where `fills_at` or `empties_at` lies past it and goes by it (SC40). None: no time goes by it. */
+            day_rate: components["schemas"]["Rate"] | null;
             fills_at: components["schemas"]["At"] | null;
             empties_at: components["schemas"]["At"] | null;
         };

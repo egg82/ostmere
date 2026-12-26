@@ -18,7 +18,7 @@ async function row(cap: number, now: { value: number; rate: number; limit: numbe
   const got: Wire["Preview"] = {
     kind: "preview", until_at: view.at + 1_209_600, whole: true, bar: view.bar, landings: [], goals: [], skill_levels: [],
     rows_full: waste.length ? [{ owner: view.days[0]!.owner, full: waste }] : [],
-    stores_after: [{ store: store.store, rate: then.rate, fills_at: at(then.fills), empties_at: at(then.empties) }],
+    stores_after: [{ store: store.store, rate: then.rate, day_rate: null, fills_at: at(then.fills), empties_at: at(then.empties) }],
   };
   const p = await page(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
   press(one(p, ".th-edit"));

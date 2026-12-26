@@ -61,11 +61,23 @@ function untilNodes(ctx: ScreenContext, was: Until | null, now: Until): (Node | 
 
 const foretold = (p: Preview | null | "view", store: string): Wire["StoreAfter"] | undefined => (p === "view" || p === null ? undefined : p.stores_after.find((s) => s.store === store));
 
-/** The store on one side of the edit. */
-export function side(ctx: ScreenContext, store: Store, p: Was): { rate: number; until: Until } {
+interface Side { rate: number; until: Until }
+
+/** The store on one side of the edit. Beside an "about" time the rate is that look's average, not this moment's (SC40). */
+export function side(ctx: ScreenContext, store: Store, p: Was): Side {
   const then = foretold(p, store.store);
   const as = then ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at, untimed: store.untimed };
-  return { rate: as.rate, until: until(ctx, store, as, then ? (p as Preview).until_at : null) };
+  const said = until(ctx, store, as, then ? (p as Preview).until_at : null);
+  return { rate: said.about ? then!.day_rate ?? as.rate : as.rate, until: said };
+}
+
+/** The store as it will be and as it was. The view counts at this moment's rate, so beside an answer it stands only while its time
+ * is within that answer's look: past it the two would be worked out differently (SC40). */
+export function both(ctx: ScreenContext, { was, after }: Sides, store: Store): { now: Side; was: Side | null } {
+  const to = after ?? was;
+  const now = side(ctx, store, to), before = was === null ? null : side(ctx, store, was);
+  const past = was === "view" && typeof to === "object" && to !== null && before!.until.d !== undefined && ctx.now() + before!.until.d > to.until_at;
+  return { now, was: past ? null : before };
 }
 
 export function wasteIn({ view, owner }: Sides, p: Was, card: string): Wire["Waste"] | null {
@@ -108,7 +120,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
     const wasted = short || unwritten(waste.wasted, before?.wasted) ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
     return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
   }
-  const now = side(ctx, store, after), was = sides.was === null ? null : side(ctx, store, sides.was);
+  const { now, was } = both(ctx, sides, store);
   const full = now.until.word === "full";
   const said = full ? [fullMark(ctx)] : untilNodes(ctx, was?.until ?? null, now.until);
   // "steady" is the whole of it where nothing moved and nothing moves
@@ -130,8 +142,8 @@ export function makes(view: View, card: string): Store[] {
 export function takes(ctx: ScreenContext, sides: Sides, card: string): Store[] {
   return realStores(sides.view).filter((s) => {
     if (!s.now || !s.split.some((c) => c.consumer === card) || makes(sides.view, card).includes(s)) return false;
-    const now = side(ctx, s, sides.after ?? sides.was);
-    return now.rate < 0 || sides.was !== null && now.rate !== side(ctx, s, sides.was).rate;
+    const { now, was } = both(ctx, sides, s);
+    return now.rate < 0 || was !== null && now.rate !== was.rate;
   });
 }
 
