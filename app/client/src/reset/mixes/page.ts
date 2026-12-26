@@ -265,7 +265,7 @@ export class MixPage extends MixSends implements Screen {
     this.bar.draw({ view, bar: s.bar, parts: draft.now, chosen: s.open, idle: s.idle });
     this.goal.draw(s.sides, saved, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
-    this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_mix", { card: mix.retired.name }) : food;
+    this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_heir", { card: mix.retired.name, new: mix.retired.heir.name }) : food;
     this.notice.hidden = this.notice.textContent === "";
     this.notice.classList.toggle("getting-food", !now.stopped);
     this.node.classList.toggle("cannot-run", now.stopped);

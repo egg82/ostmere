@@ -69,7 +69,7 @@ assert.ok(one(alone, ".rules-page .own-pick").hidden);
 // a mix whose card is gone still reads by its name in the rule that runs it
 const retired = await page(["largest_mix"], (server) => {
   const open = server.open.bind(server);
-  server.open = async () => changed(await open(), (v) => ({ ...v, mixes: v.mixes.map((m) => (m.mix === "m2" ? { ...m, retired: { id: "c01", name: "Repaint the north shed (2)" } } : m)) }));
+  server.open = async () => changed(await open(), (v) => ({ ...v, mixes: v.mixes.map((m) => (m.mix === "m2" ? { ...m, retired: { id: "c01", name: "Repaint the north shed (2)", heir: { id: "c02", name: "Limewash" } } } : m)) }));
 });
 retired.root.querySelector('.tab[data-tab="rules"]')!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
 await wait();

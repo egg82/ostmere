@@ -706,7 +706,7 @@ export interface components {
             name: components["schemas"]["Words"] | null;
             /**
              * Finished
-             * @description Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.
+             * @description Its job is done, or gone for good, and its share goes to the others. One that only waits isn't.
              * @default false
              */
             finished: boolean;
@@ -1466,8 +1466,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Parts */
             parts: components["schemas"]["Part"][];
-            /** @description A card in it that is gone: the mix is greyed and names it. */
-            retired: components["schemas"]["Thing"] | null;
+            /** @description A card in it that is over: the mix has stopped, and runs again once it is saved without it. */
+            retired: components["schemas"]["Retired"] | null;
         };
         /**
          * MixEntry
@@ -2095,6 +2095,15 @@ export interface components {
             view: components["schemas"]["View"] | null;
         };
         Reply: components["schemas"]["Shown"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
+        /**
+         * Retired
+         * @description A job whose place another took, by what the player did.
+         */
+        Retired: {
+            id: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            heir: components["schemas"]["Thing"];
+        };
         /**
          * Road
          * @description Where the next raid on a road would go.

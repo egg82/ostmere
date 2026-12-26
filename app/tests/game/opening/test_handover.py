@@ -20,7 +20,7 @@ from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, StateId, StretchId
 from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
-from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.hands.people import Folk, in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
 from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, SeasonIs, ShareMark, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
@@ -163,14 +163,14 @@ REFUND = {play: refund(play) for play in PLAYS}
 
 
 def absent(*names: str) -> Callable[[str], None]:
-    """Nothing of it is left: no store, card, share or state, and no card or rate of it that still acts."""
+    """Nothing of it is left but its row in a mix that had it (SC43): no store, card or state, no hands on it, and no card or rate of it that still acts."""
     def check(play: str) -> None:
         was, now = pair(play)
         facts = facts_of(now, made(), Seam())
         assert any(CardId(n) in made().cards or StoreId(n) in was.economy.stores or StateId(n) in was.story.states for n in names)
         for name in names:
             assert StoreId(name) not in now.economy.stores and CardId(name) not in now.economy.cards and StateId(name) not in now.story.states
-            assert all(name not in shares(now, m.id) for m in now.economy.mixes)
+            assert all(name not in plan for plan in Folk(Seam().town(now.economy, made(), facts)).day_of(PLAYER))
             assert CardId(name) not in made().cards or not facts.holds(made().cards[CardId(name)].when)
     return check
 
@@ -445,16 +445,29 @@ def test_two_cards_that_become_one_bring_both_shares_and_cook_roots_keeps_its_ow
     assert shares(now, "two") == {"cut_wood": 5_000, "cook_roots": 1_000}
 
 
-def test_the_pot_takes_the_share_of_cook_roots_once_it_stands() -> None:
-    """The two go on until then, and what they wait for is a later stretch's (cook_roots, n1_eating)."""
+def test_a_mix_with_cook_roots_stops_once_the_pot_hangs() -> None:
+    """It goes on until then, and what it waits for is a later stretch's (SC43)."""
     was = before("base")
     now = over(replace(was, economy=replace(was.economy, mixes=(Mix(MixId("both"), "both", (
         CardShare(CardId("cook_roots"), 2_500), CardShare(CardId("woodcutting"), 7_500))),))))
     mix = MixId("both")
-    for stage, card in ((0, "cook_roots"), (1, "cook_pot")):
-        economy = replace(now.economy, cards={**now.economy.cards, CardId("cook_pot"): CardState(stage=stage)})
+    going = {"cook_roots": Fraction(1, 4), "cut_wood": Fraction(3, 4)}
+    for stage, shares in ((0, going), (1, {})):
+        economy = replace(now.economy, cards={**now.economy.cards, CardId("hang_pot"): CardState(stage=stage)})
         town = Seam().town(economy, made(), facts_of(replace(now, economy=economy), made(), Seam()))
-        assert shares_of(town, mix)[CardId(card)] == Fraction(1, 4) and len(shares_of(town, mix)) == 2
+        assert shares_of(town, mix) == shares
+
+
+def test_a_job_that_ends_with_the_opening_keeps_its_row_and_the_others_have_its_share() -> None:
+    was, mix = before("base"), MixId("own")
+    parts = (("woodcutting", 3_000), ("forage", 1_000), ("scavenge", 2_000), ("lay_to_dry", 4_000))
+    now = over(replace(was, economy=replace(was.economy, mixes=(Mix(mix, "own", tuple(CardShare(CardId(c), n) for c, n in parts)),), days={PLAYER: Day(mix)})))
+    shown = view(now, made())
+    assert [(p.card, p.share_bp) for p in shown.mixes[0].parts if isinstance(p, CardShare)] == [
+        ("cut_wood", 3_000), ("dig_roots", 1_000), ("scavenge", 2_000), ("lay_to_dry", 4_000)]
+    assert shown.finished_parts == {"lay_to_dry"} and not shown.greyed_mixes
+    (plan,) = Folk(Seam().town(now.economy, made(), facts_of(now, made(), Seam()))).day_of(PLAYER)
+    assert plan == {"cut_wood": Fraction(1, 2), "dig_roots": Fraction(1, 6), "scavenge": Fraction(1, 3)}
 
 
 def test_only_a_carried_until_may_read_a_later_stretch_and_it_must_be_there() -> None:

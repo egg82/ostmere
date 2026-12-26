@@ -2096,7 +2096,7 @@
           },
           "finished": {
             "default": false,
-            "description": "Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.",
+            "description": "Its job is done, or gone for good, and its share goes to the others. One that only waits isn't.",
             "title": "Finished",
             "type": "boolean"
           }
@@ -4123,13 +4123,13 @@
           "retired": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Thing"
+                "$ref": "#/components/schemas/Retired"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "A card in it that is gone: the mix is greyed and names it."
+            "description": "A card in it that is over: the mix has stopped, and runs again once it is saved without it."
           }
         },
         "required": [
@@ -5860,6 +5860,28 @@
             "$ref": "#/components/schemas/CatchingUp"
           }
         ]
+      },
+      "Retired": {
+        "additionalProperties": false,
+        "description": "A job whose place another took, by what the player did.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "heir": {
+            "$ref": "#/components/schemas/Thing"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "heir"
+        ],
+        "title": "Retired",
+        "type": "object"
       },
       "Road": {
         "additionalProperties": false,

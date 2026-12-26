@@ -191,8 +191,8 @@ class View:
     screens: tuple[ScreenView, ...]
     days: tuple[DayView, ...]
     """The player's first."""
-    greyed_mixes: Mapping[MixId, CardId]
-    """Each with the retired card it holds (SC43)."""
+    greyed_mixes: Mapping[MixId, tuple[CardId, CardId]]
+    """Each that has stopped, with the job in it that is over and the one that took its place (SC43)."""
     finished_parts: frozenset[CardId] = frozenset()
     """The cards in the mixes whose job is done or gone for good."""
     spare_mixes: frozenset[MixId] = frozenset()

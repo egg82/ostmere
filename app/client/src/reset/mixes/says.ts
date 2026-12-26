@@ -41,6 +41,6 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
     draft: drafts.has(id) ? ctx.word("draft") : "",
     over: dayLines(ctx, view.bar).words.find((w) => w.over)?.text ?? "",
     idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : "",
-    stopped: running?.retired ? ctx.word("retired_mix", { card: running.retired.name }) : "",
+    stopped: running?.retired ? ctx.word("retired_heir", { card: running.retired.name, new: running.retired.heir.name }) : "",
   };
 }

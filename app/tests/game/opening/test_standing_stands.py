@@ -33,10 +33,10 @@ POT = CardId("cook_pot")
 
 
 def with_the_hearth(save: Save) -> Save:
-    """As the finish of the hearth's first layer leaves it, with something for the pot."""
+    """As the finish of the hearth's first layer and the tap that hangs the pot leave it, with something for the pot."""
     economy = save.economy
     stores = dict(economy.stores) | {StoreId(s): put(20 * QUANTITY_SCALE, economy.time) for s in ("roots", "meat", "meals")}
-    cards = {**economy.cards, CardId("clay_hearth"): CardState(stage=1)}
+    cards = {**economy.cards, CardId("clay_hearth"): CardState(stage=1), CardId("hang_pot"): CardState(stage=1)}
     return replace(save, economy=replace(economy, stores=dict(sorted(stores.items())), cards=cards))
 
 
@@ -74,10 +74,11 @@ def with_the_stream(save: Save) -> Save:
     return having_seen(replace(save, economy=replace(save.economy, stores=dict(sorted(stores.items())))), "K1")
 
 
-def test_the_hearths_cooking_and_the_eating_of_roots_end_when_the_pot_stands() -> None:
-    save = having_seen(with_the_hearth(pair(PLAYS[0])[1]), "t_cook", "t_hungry")
+def test_the_hearths_cooking_ends_when_the_pot_hangs_and_the_eating_of_roots_when_it_stands() -> None:
+    bare = having_seen(pair(PLAYS[0])[1], "t_cook", "t_hungry")
+    save = with_the_hearth(bare)
     ends = (made().cards[CardId("cook_roots")].when, made().effects[EffectId("i-0/need_eating")].when)
-    assert [holds(save, when) for when in ends] == [True, True]
+    assert [[holds(at, when) for when in ends] for at in (bare, save)] == [[True, True], [False, True]]
     later = advance(on(save, POT), made(), save.economy.time + HOUR).save
     assert [holds(later, when) for when in ends] == [False, False]
 
@@ -105,12 +106,12 @@ def test_a_card_that_works_by_itself_never_stands() -> None:
 
 
 def test_a_retired_card_keeps_that_it_stood() -> None:
-    save = with_the_stream(pair(PLAYS[0])[1])
-    stream = advance(on(save, CardId("stream_bed")), made(), save.economy.time + HOUR).save
-    assert stage(stream, CardId("stream_bed")) == 1
-    gone = having_seen(stream, "carried_up")
-    assert retired(Seam().town(gone.economy, made(), facts_of(gone, made(), Seam())), CardId("stream_bed"))
-    assert stage(advance(gone, made(), gone.economy.time + HOUR).save, CardId("stream_bed")) == 1
+    save, stones = pair(PLAYS[0])[1], CardId("scavenge")
+    stood = advance(on(save, stones), made(), save.economy.time + HOUR).save
+    assert stage(stood, stones) == 1
+    gone = with_the_stream(stood)
+    assert retired(Seam().town(gone.economy, made(), facts_of(gone, made(), Seam())), stones)
+    assert stage(advance(gone, made(), gone.economy.time + HOUR).save, stones) == 1
 
 
 def test_a_share_on_the_pot_stands_it_and_people_eat() -> None:

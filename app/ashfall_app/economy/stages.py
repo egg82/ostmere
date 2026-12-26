@@ -79,9 +79,15 @@ def taps(card: Card, facts: Facts) -> bool:
     return not card.at_dawn and (players_start(card) or mine or rolls or bool(own_days(card, facts)))
 
 
+def in_seconds(card: Card) -> bool:
+    """The player's own short card (SC43): its bar takes less than a minute, so a tap has the hands and no share is asked."""
+    works = [case.value for case in card.work_hh]
+    return card.standing is None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER) and bool(works) and all(0 < work < Fraction(1, 60) for work in works)
+
+
 def takes_hands(card: Card, facts: Facts) -> bool:
     """A tap of it has all of the player's hands until its bar is full."""
-    return taps(card, facts) and card.stretch == OPENING and isinstance(card.doer, ByCrew) and not card.passes and not own_days(card, facts)
+    return taps(card, facts) and (card.stretch == OPENING or in_seconds(card)) and isinstance(card.doer, ByCrew) and not card.passes and not own_days(card, facts)
 
 
 def unlisted(card: Card) -> bool:

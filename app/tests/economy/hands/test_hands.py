@@ -31,6 +31,13 @@ def gone(name: str, fact: str) -> Card:
     return replace(made, standing=replace(made.standing, retired_by=Atom(Fact.SEEN, fact, Op.TRUE)))
 
 
+def placed(name: str, state: str) -> Card:
+    """Another job takes its place once the player has set that."""
+    made = gone(name, state)
+    assert made.standing
+    return replace(made, standing=replace(made.standing, retired_by=Atom(Fact.STATE, state, Op.TRUE), share_to=(Case(ALWAYS, CardId("dig")),)))
+
+
 def of_crew(made: Card, crew: CrewId, slots: int | None = None) -> Card:
     return replace(made, doer=ByCrew(CrewTarget(crew), slots))
 
@@ -142,15 +149,15 @@ LOW = OnStore(StoreId("wood"), False, AmountMark(units(3)), AmountMark(units(6))
 
 
 def test_the_first_rule_that_holds_runs_and_one_with_a_retired_card_is_passed() -> None:
-    made = small(cards=(DIG, CUT, POT, gone("old", "forge")))
+    made = small(cards=(DIG, CUT, POT, placed("old", "forge")))
     rules = tuple(MixRule(Otherwise(), MixId(name)) for name in ("old", "dry"))
     mixes = (mix("old", old=5000, dig=5000), mix("dry", pot=10_000), mix("mine", cut=10_000))
-    late = town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}, facts={**OPEN, (Fact.SEEN, "forge"): True}, roots=0)
+    late = town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}, facts={**OPEN, (Fact.STATE, "forge"): True}, roots=0)
     ran = runs(late.now().town, PLAYER)
     assert (ran.mix, ran.passed, ran.by) == ("dry", (0,), 1)
     assert runs(town(made, *mixes, days={PLAYER: Day(MixId("mine"), rules)}).now().town, PLAYER).passed == ()
-    active = town(made, *mixes, days={PLAYER: "old"}, facts={**OPEN, (Fact.SEEN, "forge"): True})
-    assert on(active) == {PLAYER: {"dig": Fraction(1, 2)}}
+    active = town(made, *mixes, days={PLAYER: "old"}, facts={**OPEN, (Fact.STATE, "forge"): True})
+    assert on(active) == {}
 
 
 def test_a_rule_holds_from_its_level_until_the_store_is_back() -> None:

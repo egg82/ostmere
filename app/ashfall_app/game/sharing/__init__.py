@@ -13,7 +13,7 @@ from ...economy.hands.first_shares import others_mixes
 from ...economy.hands.mixes import has_share, runs
 from ...economy.hands.people import anothers, day_key, jobs_of_crews
 from ...economy.limits.floors import spare
-from ...economy.stages import between, mixable, own_days, taps, under_way
+from ...economy.stages import between, in_seconds, mixable, own_days, taps, under_way
 from ...economy.state import CardShare, CardState, Day, Economy, Mix, QueuedMix, TapRule
 from ...economy.stores import Town
 from ...engine.core.ids import MixId, StoreId
@@ -33,7 +33,7 @@ def asks_share(town: Town, card: Card) -> bool:
     """A job after the opening that the player's running mix would work and has no share of (765): begun already, waiting for a
     tap, or tapped while short of a store and not begun. Not one whose people are picked, a crew's, one with no work in it or a line."""
     picked = isinstance(card.doer, ByParty) and not card.at_share
-    if card.stretch == OPENING or picked or card.standing is not None or own_days(card, town.facts) or not first(card.work_hh, town.facts.holds):
+    if card.stretch == OPENING or in_seconds(card) or picked or card.standing is not None or own_days(card, town.facts) or not first(card.work_hh, town.facts.holds):
         return False
     state = state_of(town.economy, card.id)
     if not mixable(state, card) or has_share(town, PLAYER, card.id):
