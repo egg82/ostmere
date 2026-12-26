@@ -210,15 +210,22 @@ def base(card: Card, facts: Facts) -> int:
     return (first(card.hours_out or (), facts.holds) or 0) * HOUR
 
 
+def work_of(town: Town, card: Card) -> int:
+    """The work of the stage that it is on or that comes next, in thousandths of a hand-second."""
+    state = state_of(town.economy, card.id)
+    facts = town.facts if state.work is None else as_set(town, state)
+    return int((card.work(facts.holds) or Fraction(0)) * HOUR) * RATE_SCALE
+
+
 def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple[Fraction, int]]:
     """Hands on each stage under way that is worked by the hour, and the thousandths of a hand-second it still wants. One that passes at its skill's
     pace goes on as if one pair of hands were on it."""
     out: dict[CardId, tuple[Fraction, int]] = {}
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and not state.held and is_open(town, town.plan.catalogue.cards[card]):
-            whole = int((town.plan.catalogue.cards[card].work(as_set(town, state).holds) or Fraction(0)) * HOUR)
+            whole = work_of(town, town.plan.catalogue.cards[card])
             quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
-            out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole * RATE_SCALE - state.work.start_value)
+            out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole - state.work.start_value)
     return out
 
 
@@ -235,8 +242,8 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     trip = replace(state.trip, back_at=economy.time) if state.trip and (last or home) else state.trip
     after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP and not runs_by_tap(card), before=before_marks(town, card.id) if last else {}, trip=None if last or home else trip,
                     last_trip=trip if last or home else state.last_trip, next_party=trip.people if home and trip else state.next_party, owed=last or between_loads(town, card, stage))
-    if started_once(card) and (day := economy.days.get(PLAYER, Day(None))).tap == card.id:
-        economy = replace(economy, days={**economy.days, PLAYER: replace(day, tap=None)})
+    if (day := economy.days.get(PLAYER, Day(None))).tap == card.id:
+        economy = replace(economy, days={**economy.days, PLAYER: replace(day, tap=None if started_once(card) else day.tap, step=None)})
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     for store, n in brought.items():
