@@ -27,10 +27,20 @@ def not_yet(economy: Economy, catalogue: Catalogue, card: Card) -> bool:
     return visit is None or economy.time >= visit + LAPSE or economy.time < _due(catalogue, card, state)
 
 
+def called_off(state: CardState, card: Card) -> bool:
+    """It went by itself until the player took its people off. Nothing is put by for it."""
+    return goes_again(state, card) and state.next_party is None
+
+
+def puts_by(economy: Economy, catalogue: Catalogue, card: Card) -> bool:
+    """Its pile may fill now: neither between two goes, nor lapsed, nor stopped."""
+    return not not_yet(economy, catalogue, card) and not called_off(economy.cards.get(card.id, CardState()), card)
+
+
 def goes_at(economy: Economy, catalogue: Catalogue, card: Card) -> int | None:
     """When it next goes by itself (EN89). None for one that doesn't, is out, has had its days or is stopped."""
     state = economy.cards.get(card.id, CardState())
-    if not goes_again(state, card) or state.trip or state.next_party is None:
+    if not goes_again(state, card) or state.trip or called_off(state, card):
         return None
     return due if (due := _due(catalogue, card, state)) > economy.time else None
 

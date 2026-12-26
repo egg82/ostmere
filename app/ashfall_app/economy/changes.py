@@ -55,6 +55,15 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards if by > 0 else economy.cards)
 
 
+def unlaid(town: Town, card: CardId) -> Economy:
+    """With what its pile held back in the stores."""
+    state = town.economy.cards[card]
+    economy = replace(town.economy, cards={**town.economy.cards, card: replace(state, pile={})})
+    for store, n in state.pile.items():
+        economy = shift(replace(town, economy=economy), store, n)
+    return economy
+
+
 def move(town: Town, change: Move) -> tuple[Economy, Moved]:
     """Whoever asks for it has looked at its `when`."""
     count = 1 if change.each is None else town.facts.value((Fact.STATE, change.each))
