@@ -82,7 +82,7 @@ export class Foot {
     if (n === 0) return ctx.word("nobody_going");
     if (n > card.most) return `${ctx.word("party_full")}: ${ctx.word("amount", { n: String(n), cap: String(card.most) })}`;
     // between two goes of a card that goes by itself, the days are all that stops it (EN89)
-    if (card.goes_at !== null && party?.blocked?.waits_for.includes("days") && party.cannot_go.length === 0 && n >= card.least) return ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) });
+    if (card.goes_at !== null && party?.blocked?.waits_for.join() === "days" && party.cannot_go.length === 0 && n >= card.least) return ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) });
     const said = party ? reasons(ctx, { ...party, cannot_go: party.cannot_go.map((k) => ({ ...k, because: hurtOf(ctx, party, k.person) ?? k.because })) }) : [];
     if (said.length === 0 && n < card.least) return ctx.word("need_more_people", { n: String(card.least - n) });
     return [...said, ...(card.most > 1 && n === card.most ? [ctx.word("party_full")] : [])].join(" ");

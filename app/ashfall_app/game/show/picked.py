@@ -108,4 +108,5 @@ def _cant_start(town: Town, card: Card, takes: Mapping[StoreId, int]) -> Refusal
     short = _short_of(town, card, takes)
     if short:
         return Refusal(Why.SHORT, short=short)
-    return Refusal(Why.GREYED) if set(waits(town, card)) - {Wait.PARTY, Wait.PILE} else None
+    others = tuple(why for why in waits(town, card) if why not in (Wait.PARTY, Wait.PILE))
+    return Refusal(Why.GREYED, waits=others) if others else None
