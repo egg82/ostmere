@@ -7,7 +7,7 @@ from ...engine.core.ids import StoreId
 from ..cards import ByCrew, Card
 from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
-from ..effects import PersonTarget, StateTarget
+from ..effects import CrewTarget, PersonTarget, StateTarget
 from ..evaluate import first, holds
 from ..ids import KNOWN_OF, OPENING, PLAYER, ROW_OF, StateId
 from ..records import Slot, StateKind
@@ -26,7 +26,17 @@ def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str]
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
             *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made),
-            *linked(made), *placed(made))
+            *linked(made), *placed(made), *works(made))
+
+
+def works(made: Catalogue) -> Iterator[str]:
+    """A crew's `works` are cards there are, and no card of its stretch or an earlier one is the crew's by its own `crew`."""
+    order = {s.id: s.order for s in made.stretches}
+    for crew in (c for c in made.crews if c.works):
+        at = f"{crew.stretch}/{crew.crew}"
+        yield from (f"{at}: works {card}, which isn't there" for card in crew.works if card not in made.cards)
+        yield from (f"{at}: has works, and card {card.id} is its own" for card in made.cards.values()
+                    if isinstance(card.doer, ByCrew) and card.doer.crew == CrewTarget(crew.crew) and order[card.stretch] <= order[crew.stretch])
 
 
 def linked(made: Catalogue) -> Iterator[str]:

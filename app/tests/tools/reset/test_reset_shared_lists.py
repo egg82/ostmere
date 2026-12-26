@@ -103,6 +103,13 @@ def test_a_crew_with_no_name_and_a_name_with_no_crew_are_found() -> None:
     assert list(fields.crews(SHEETS, named)) == ["ui-words: crew:party is the name of no crew with a row", "ui-words: crew:road is missing"]
 
 
+def test_a_crew_works_only_cards_there_are() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    crew = next(c for s in sheets for c in s["crews"] if c.get("works"))
+    crew["works"] = ["gone"]
+    assert any(f"crew {crew['crew']} works gone, which is no card" in p for p in fields.crews(sheets, shared(ROOT, "ui-words")))
+
+
 def test_a_card_with_no_upside_and_an_upside_that_is_wrong_are_found() -> None:
     ui = shared(ROOT, "ui-words")
     assert list(fields.upsides(SHEETS, ui)) == []
