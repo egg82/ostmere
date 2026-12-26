@@ -4,4 +4,4 @@
 {"id": "snd_fiddle", "when": "seen:open_supper & !seen:bucket", "sound": "one slow fiddle tune out of doors", "piece": "fiddle_phrase", "asset": "fiddle_phrase", "why": "SL37", "plays": "music"}
 {"id": "ash_hand", "when": "seen:bucket", "lines": ["card_ash_hand.1001"], "why": "Which ash is any use on a bed"}
 {"id": "standing_orders", "when": "seen:orders", "lines": ["card_orders.1002"], "why": "Standing orders, a feature of the party board"}
-{"id": "way_top", "when": "seen:B22", "lines": ["card_way.1003"], "why": "Wayfinding's first top lifts; a line on its page, never a question. John and Anne show greyed beside it"}
+{"id": "way_top", "when": "seen:B22", "lines": ["card_way.1003"], "beside": {"skill": "wayfinding"}, "why": "Wayfinding's first top lifts; a line on its page, never a question. John and Anne show greyed beside it"}
