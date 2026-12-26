@@ -137,3 +137,11 @@ def test_the_player_is_in_no_party_that_leaves_meanwhile() -> None:
     save = started(catalogue)
     got = act(save, catalogue, 0, Send(away.id, (PLAYER,)), save.actions)
     assert isinstance(got, Refusal) and [p for p, _ in got.people] == [PLAYER]
+
+
+def test_the_other_jobs_wait_for_the_hands_and_can_be_put_in_next() -> None:
+    """What the page makes a flat row with "When ready" alone of (SC23)."""
+    catalogue = catalogue_of()
+    [card] = [c for c in view(started(catalogue), catalogue).cards if c.card == SHED]
+    assert card.lacks is not None and card.lacks.why is Why.BUSY
+    assert (card.may_queue, card.opens_at) == (True, LASTS)
