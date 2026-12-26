@@ -36,11 +36,10 @@ await wait(10);
 assert.equal(sheet().querySelector(".sm-credits > .sm-note")!.textContent, word("no_answer"));
 assert.deepEqual(names(), []);
 
-// a wide page: the last but one of the foot's buttons, opening beside itself
+// a wide page: a row of what the foot's Settings opens beside itself
 p = await page(["quiet"], () => { Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => undefined }) }); });
 counting(p);
-const cell = p.root.querySelectorAll(".foot > .sm-cell").at(-2)!;
-assert.equal(cell.children[0]!.textContent, word("heading/credits"));
-cell.click();
+p.root.querySelector(".foot > .sm-cell")!.click();
+sheet().querySelector(".sm-credits-row > .sm-head")!.click();
 await until(() => names().length > 0);
-assert.equal(sheet().querySelector("h2")!.textContent, word("heading/credits"));
+assert.equal(sheet().querySelector("h2")!.textContent, word("settings"));

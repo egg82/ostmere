@@ -4,8 +4,10 @@ import { bindSilence, type PageLike } from "../../audio/page";
 import { createPlayer, type ContextLike, type Player } from "../../audio/player";
 import { BEDS, PIECES, SLOTS } from "../../audio/slots";
 import type { Breath } from "./breath";
+import type { levels } from "./levels";
 
-export type Kind = "once" | "bed" | "music";
+/** A taste is a bed's recording for a sample: a player of its own, so that the bed of that recording is left be. */
+export type Kind = "once" | "bed" | "music" | "taste";
 
 export interface LoadingDeps {
   fetchBytes: (recording: string) => Promise<ArrayBuffer>;
@@ -17,12 +19,12 @@ export interface LoadingDeps {
 function slotsFor(kind: Kind, asset: string) {
   return {
     slots: kind === "once" ? { ...SLOTS, tap: { ...SLOTS.tap, asset } } : SLOTS,
-    beds: kind === "bed" ? { ...BEDS, wind: { ...BEDS.wind, asset } } : BEDS,
+    beds: kind === "bed" || kind === "taste" ? { ...BEDS, wind: { ...BEDS.wind, asset } } : BEDS,
     pieces: kind === "music" ? { evening: { ...PIECES.evening, asset } } : PIECES,
   };
 }
 
-export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: Breath) {
+export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: Breath, mix: ReturnType<typeof levels>) {
   const players = new Map<string, Player>();
   const loads = new Map<string, Promise<boolean>>();
   const refreshes: (() => void)[] = [];
@@ -38,7 +40,7 @@ export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: B
 
   async function make(kind: Kind, recording: string): Promise<boolean> {
     const c = await opened;
-    const destination = held.into(c);
+    const destination = mix.into(c, kind === "music" ? "music" : "others", held.into(c));
     let ready = false;
     const player = createPlayer({
       ...slotsFor(kind, recording),

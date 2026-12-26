@@ -41,6 +41,7 @@ function bootFailed() {
 </script>
 <!-- The game (app/client/, bundled by CI into ashfall_app/build/client and served at /build/<build>/; the server
      writes its build into these two paths at start). -->
+<script src="/build/{{build}}/first.js"></script>
 <link rel="stylesheet" href="/build/{{build}}/game.css" onerror="bootFailed()">
 <script type="module" src="/build/{{build}}/game.js" onerror="bootFailed()"></script>
 <style>

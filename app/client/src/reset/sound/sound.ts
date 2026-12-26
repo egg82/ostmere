@@ -1,8 +1,10 @@
 // The page's sound: the captions, and what the view lists, played.
 import { browserSoundSwitch } from "../../audio/mute";
+import { chosen } from "../../prefs/choices";
 import type { Held } from "../shell/held";
 import { placeOnScreen } from "../shell/place";
 import { captions } from "./caption";
+import type { LevelKind } from "./levels";
 import { Playing } from "./playing";
 import { webSpeaker, type SpeakerContext } from "./speaker";
 
@@ -21,8 +23,8 @@ export function pageSound(held: Held): void {
   const speaker = webSpeaker({ makeContext: () => new AudioContext({ latencyHint: "interactive" }) as SpeakerContext, fetchBytes: fetchRecording, page: document, mute });
   const said = captions();
   const playing = new Playing({
-    speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn,
-    now: Date.now, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
+    speaker, mute, choices: () => chosen(), page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn,
+    now: Date.now, after: (fn, ms) => { setTimeout(fn, ms); }, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
   });
   const tick = () => { playing.tick(); setTimeout(tick, TICK_MS); };
   setTimeout(tick, TICK_MS);
@@ -31,6 +33,10 @@ export function pageSound(held: Held): void {
   const moved = (tap = false) => { playing.changed(tap); said.place(); };
   const tapped = () => { speaker.unlock(); setTimeout(() => moved(true)); };
   for (const event of ["click", "keydown"]) document.addEventListener(event, tapped, true);
+  // a level of the settings (foot/more/sound.ts): what sounds moves with it, and once let go it is heard
+  const level = (event: Event) => (event.target as HTMLElement).dataset?.["level"] as LevelKind | undefined;
+  document.addEventListener("input", (event) => { if (level(event)) speaker.levels(); });
+  document.addEventListener("change", (event) => { const kind = level(event); if (kind) playing.sample(kind); });
   addEventListener("popstate", () => setTimeout(() => moved()));
   held.onChange((sent) => {
     if (sent.kind !== "view") return;

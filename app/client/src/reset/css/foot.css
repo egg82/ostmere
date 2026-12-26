@@ -1,5 +1,5 @@
-/* "More" (foot/more/): the sheet over the tabs, or the rail's four buttons and what opens beside each. The dialog's classes under
-   it are every other sheet's. */
+/* The settings (foot/more/): the sheet over the tabs, or the rail's three buttons and what opens beside two of them. The dialog's
+   classes under it are every other sheet's. */
 .sm-shade { position: fixed; z-index: 11; inset: 0 0 var(--bar-h); background: rgba(8, 7, 8, .62); }
 .sm-sheet { position: fixed; z-index: 12; left: 0; right: 0; bottom: var(--bar-h); max-width: 46rem; margin-inline: auto; max-height: calc(100dvh - var(--bar-h) - 2.5rem); overflow-y: auto; font: 400 var(--t-body)/1.4 "Alegreya Sans", system-ui, sans-serif; background: var(--raise); color: var(--ink); border-radius: 6px 6px 0 0; }
 .sm-sheet :is([hidden]), .foot [hidden] { display: none !important; }
@@ -39,6 +39,12 @@
 .sm-unit { flex: 1 1 auto; min-width: 3.25rem; min-height: 2.75rem; padding: 0 .4rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
 @media (hover: hover) { .sm-unit:hover { color: var(--ink-hi); background: var(--press); } }
 .sm-unit[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
+.sm-reading { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+/* px, whatever the text's size: the three stay where they are while it changes under the finger, and the strips under them end
+   on their edge */
+.sm-size .sm-unit { flex: none; width: calc(4.3rem / var(--ts, 1)); min-width: 0; min-height: calc(2.75rem / var(--ts, 1)); padding: 0; }
+.sm-reading .sm-two { margin-right: calc(1.1rem / var(--ts, 1) - 1.1rem); }
+.sm-unit.sm-hand { font-family: "Reenie Beanie", "Segoe Print", cursive; font-size: 1.35rem; }
 .sm-times { margin: .3rem -1.1rem 0; padding: .8rem 1.1rem 0; border-top: 1px solid var(--rule); }   /* a line the full width: the times are every kind's */
 .sm-hours { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .sm-hours > .pick-button { flex: 1 1 4.5rem; min-width: 0; min-height: 2.75rem; text-align: left; font: inherit; color: var(--ink-hi); background: var(--press); border: 0; border-radius: 2px; padding: 0 .6rem; cursor: pointer; }
@@ -72,9 +78,27 @@
 .sm-words .sr, .sm-device .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .sm-soundrow { position: sticky; z-index: 1; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 3.5rem; padding: 0 min(1.1rem, 5vw); background: var(--raise); color: var(--ink-hi); border-top: 1px solid var(--rule); }
-.sm-soundrow > span:nth-child(2) { flex: 1; }
+.sm-soundrow .sm-sname { flex: 1; width: auto; min-width: 0; min-height: 3.5rem; padding: 0; }
+.sm-soundrow .sm-sname > span:first-child { flex: none; }
+.sm-sname[aria-expanded="true"] > .sm-chev { margin-top: .25rem; transform: rotate(225deg); }
+/* open, it is a row like the others: stuck to the foot it would lie over them */
+.sm-soundrow.open { position: static; }
+.sm-levels { flex: 1 1 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-bottom: 1rem; }
+.sm-soundrow.off .sm-levels { opacity: .45; }
+.sm-level { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) 2.8rem; align-items: center; gap: .6rem; min-height: 2.75rem; }
+.sm-much { text-align: right; font-variant-numeric: tabular-nums; }
+.sm-level input { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+.sm-level input:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.sm-level input::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--ember) var(--v), var(--track) var(--v)); box-shadow: 0 0 0 1px var(--ink-dim); }
+.sm-level input::-webkit-slider-thumb { appearance: none; width: 1.1rem; height: 1.5rem; margin-top: calc(2px - .75rem); border: 0; border-radius: 2px; background: var(--ink-hi); }
+.sm-level input::-moz-range-track { height: 4px; background: var(--track); box-shadow: 0 0 0 1px var(--ink-dim); }
+.sm-level input::-moz-range-progress { height: 4px; background: var(--ember); }
+.sm-level input::-moz-range-thumb { width: 1.1rem; height: 1.5rem; border: 0; border-radius: 2px; background: var(--ink-hi); }
 .sm-soundrow .sm-two { flex-wrap: nowrap; }
 .sm-soundrow .sm-unit { min-width: min(3.25rem, 15vw); }
+/* On and Off and all the row opens to end where Reading's strips do, the row's padding taken off */
+.sm-soundrow > .sm-two, .sm-levels { margin-right: calc(1.1rem / var(--ts, 1) - min(1.1rem, 5vw)); }
+.sm-plays > .sm-two { margin-left: auto; }
 .sm-row:has(+ .sm-soundrow) { border-bottom: 0; }
 .sm-mark, .sm-cell.sm-sound::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M8 15V4l7-1.5V13'/%3E%3Cellipse cx='6' cy='15' rx='2.2' ry='1.8'/%3E%3Cellipse cx='13' cy='13' rx='2.2' ry='1.8'/%3E%3C/svg%3E"); flex: none; width: 1.25rem; height: 1.25rem; background: currentcolor; mask: var(--icon) center / contain no-repeat; }
 .off > .sm-mark, .sm-cell.sm-sound.off::before { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M8 15V4l7-1.5V13M2 2l16 16'/%3E%3Cellipse cx='6' cy='15' rx='2.2' ry='1.8'/%3E%3Cellipse cx='13' cy='13' rx='2.2' ry='1.8'/%3E%3C/svg%3E"); }
@@ -123,6 +147,4 @@
 @media (max-width: 47.99rem) {
   .sheet[open] { margin: auto 0 0; width: 100%; max-width: none; max-height: calc(100dvh - 2.5rem); border-radius: 6px 6px 0 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sheet[open] { animation: none; }
-}
+:where([data-motion="off"]) .sheet[open] { animation: none; }

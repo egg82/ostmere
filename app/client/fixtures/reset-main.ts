@@ -1,6 +1,7 @@
 // FIXTURE entry, never shipped (node build.mjs --fixtures build-dev): the new game's page on payloads of fixtures/reset, opened as
 // reset.html#open=scene_taps&then=scene_day,close_end. `open` is a file's name; each scene that ends or answer given brings the next of
 // `then`. `drop=1` leaves the first thing asked for unanswered. `part=changeable` stands in for a place's page, with the answers on it that can still be changed.
+import { follow } from "../src/prefs/page";
 import { start } from "../src/reset/index";
 import type { Wire } from "../src/api/reset";
 import { decidedRow } from "../src/reset/questions/changeable";
@@ -39,4 +40,5 @@ const part: ScreenRow = {
     return { node, draw: (view) => node.replaceChildren(...view.changeable.map((c) => decidedRow(ctx, c))) };
   },
 };
+follow();
 await start(root, server, fixtureArt, hash.get("part") === "changeable" ? [part] : [], fixtureAccount());

@@ -35,7 +35,7 @@ for (const [light, name] of LIGHTS) {
   const own = new RegExp(String.raw`\.picture\[data-light="${light}"\] \{ --ease: ([\d.]+)s; \}`).exec(css);
   assert.equal(own ? Number(own[1]) : usual(), today(name).seconds, `${light}: it comes on in the seconds today's ${name} does`);
 }
-assert.ok(/@media \(prefers-reduced-motion: reduce\) \{[^@]*\.picture\.eases > \.picture-drawn, \.picture\.eases > \.wash \{ transition: none; \}/.test(css), "no light comes on where no motion is asked for");
+assert.ok(/:where\(\[data-motion="off"\]\) \.picture\.eases > \.picture-drawn, :where\(\[data-motion="off"\]\) \.picture\.eases > \.wash \{ transition: none; \}/.test(css), "no light comes on where no motion is asked for");
 assert.equal(lightWord("dark"), "night");
 assert.equal(lightWord("cold"), "day", "the cold before the fire is by day");
 assert.equal(lightWord("dusk"), "dusk");

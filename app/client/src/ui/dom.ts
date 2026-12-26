@@ -1,4 +1,5 @@
 // Small DOM helpers. Text only ever goes in through textContent.
+import { deviceStill } from "../prefs/page";
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = "", text = ""): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
@@ -93,9 +94,10 @@ export function acted(node: HTMLElement): void {
   node.dispatchEvent(new Event(ACTED, { bubbles: true }));
 }
 
-/** The OS asks for less motion: a fade is an instant change, an effect shows its still form. There is no in-game toggle. */
+/** Less motion, as the root says (prefs/page.ts): a fade is an instant change, an effect shows its still form. */
 export function reducedMotion(): boolean {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const said = typeof document !== "undefined" ? document.documentElement?.dataset?.["motion"] : undefined;
+  return said === undefined ? deviceStill() : said === "off";
 }
 
 export function tapFeedback(): void {

@@ -29,6 +29,4 @@ body { margin: 0; color: var(--ink); background: var(--bg); font: 400 var(--t-bo
 .main-button[aria-disabled="true"] { cursor: default; color: var(--ink); background: var(--raise); box-shadow: inset 0 0 0 1px var(--ink-dim); transform: none; }
 .tap-why { display: block; }
 :is(.main-button, .quiet-button, .saying):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  .main-button, .quiet-button { transition: none; }
-}
+:where([data-motion="off"]) .main-button, :where([data-motion="off"]) .quiet-button { transition: none; }

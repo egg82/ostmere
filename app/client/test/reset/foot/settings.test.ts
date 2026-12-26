@@ -114,7 +114,7 @@ hour(0, 7);
 hour(1, 22);
 await wait(20);
 assert.deepEqual([stored!.send_from_hour, stored!.send_until_hour], [7, 22]);
-const [any, set] = one(".sm-line > .sm-two").children;
+const [any, set] = one(".sm-notify .sm-line > .sm-two").children;
 any!.click();
 await wait(20);
 assert.equal(stored!.send_from_hour, stored!.send_until_hour);

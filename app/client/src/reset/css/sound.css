@@ -4,6 +4,4 @@
 .sound-caption { margin: 0; padding: .35rem .75rem; font-style: italic; line-height: 1.35; text-align: center; color: var(--ink-hi); background: var(--raise); border: 1px solid var(--ink-dim); border-radius: 2px; animation: caption-in .2s ease-out; }
 .sound-caption + .sound-caption { margin-top: 2px; }
 @keyframes caption-in { from { opacity: 0; transform: translateY(.4rem); } }
-@media (prefers-reduced-motion: reduce) {
-  .sound-caption { animation: none; }
-}
+:where([data-motion="off"]) .sound-caption { animation: none; }

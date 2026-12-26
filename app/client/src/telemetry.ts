@@ -1,6 +1,6 @@
-// What the page tells the server and Umami about itself, and nothing else: pageviews, five kinds of event, client
-// errors, and where the player left. Ids, counts and durations only; never the state string or any text the player
-// sees. Every call is a silent no-op when the config is missing, the tracker is blocked, or a report fails to send.
+// What the page tells the server and Umami about itself, and nothing else: pageviews, events (a screen, a beginning,
+// orders and rules, a game, a step, an end, a changed setting), client errors, and where the player left. Ids, counts and
+// durations only; never the state string or any text the player sees. Every call is a silent no-op when the config is missing, the tracker is blocked, or a report fails to send.
 // Server side: ashfall_app/page_config.py (the config) and client_errors.py (the reports).
 
 import type { Decision } from "./api/types";
@@ -163,6 +163,18 @@ export function noteGame(action: "new" | "switch" | "delete" | "restore", saveId
 export function noteEnd(): void {
   reachedEnd = 1;
   event("preview_end");
+}
+
+let playing: string | null = null;
+
+/** The piece of music that is playing, by its id, or none: a changed setting is reported with it. */
+export function notePiece(piece: string | null): void {
+  playing = piece;
+}
+
+/** A setting of the page that has been changed and let go (SC79): its id and its new value. */
+export function noteSetting(setting: string, value: string | number): void {
+  event("setting", { setting, value, piece: playing });
 }
 
 /** Called when a decision is about to be sent; the headers carry the timing the server logs. */

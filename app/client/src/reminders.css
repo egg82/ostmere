@@ -26,7 +26,7 @@
 .hour-slider.off .hour-label { color: var(--ink-dim); }
 .reminder-mention { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .4rem .75rem; color: var(--ink); }
 .reminder-mention button { min-height: 2.75rem; }
-@media (prefers-reduced-motion: reduce) { .hour-handle, .hour-span { transition: none; } }
+:where([data-motion="off"]) .hour-handle, :where([data-motion="off"]) .hour-span { transition: none; }
 .reminders-kind { margin-bottom: 1rem; }   /* a kind: a kept choice like Settings' own (.settings-choice), its line, what only it needs */
 .reminders-hands-said { margin: .1rem 0 0; color: var(--ink-dim); font-size: var(--t-meta); }
 .reminders-away[hidden] { display: none; }

@@ -156,7 +156,7 @@ class AssetFiles(RevalidatedFiles):
 
 def bundle_present() -> bool:
     """The bundle's files are in the image and not empty."""
-    return all((CLIENT / name).is_file() and (CLIENT / name).stat().st_size > 0 for name in ("game.js", "game.css", "new.js", "new.css", "front.js", "front.css"))
+    return all((CLIENT / name).is_file() and (CLIENT / name).stat().st_size > 0 for name in ("game.js", "game.css", "new.js", "new.css", "front.js", "front.css", "first.js"))
 
 
 def serve_bundle(app: FastAPI, version: str) -> None:
