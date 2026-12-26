@@ -1,4 +1,4 @@
-"""How a rate counts walkers, and how one raises what others give to a least figure: content/reset/sheets/effect-fields.jsonl."""
+"""How a rate counts walkers, and how one raises what others give to a least figure: content/reset/sheets/vocabulary/effect-fields.jsonl."""
 from dataclasses import dataclass
 
 from ...engine.core.ids import CardId

@@ -23,7 +23,7 @@ TILE = 40
 
 def problems(sheets: list[Sheet], root: Path) -> list[str]:
     words = defaultdict[str, set[str | None]](set)
-    for word in shared(root, "acts-vocabulary"):
+    for word in shared(root / "vocabulary", "acts-vocabulary"):
         words[word["field"]].add(word["value"])
     targets = shared(root, "targets")
     own = shared(root / OPENING, "targets") if (root / OPENING).exists() else list[Record]()

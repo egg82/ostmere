@@ -218,6 +218,8 @@ class Run:
             sent = self.sent.get(name, [])
             return sent if kind == "sent" else len(sent)
         stage = self.stages.get(name, 0)
+        if kind == "begun":
+            return stage > 0 or bool(self.sent.get(name))
         return {"stage": stage, "done": 0 < self.full.get(name, 0) <= stage}[kind]
 
     def since_sign(self, scene: str) -> int | None:

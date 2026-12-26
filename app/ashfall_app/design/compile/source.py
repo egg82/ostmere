@@ -17,7 +17,7 @@ type Json = dict[str, Any]
 type Row = tuple[str, Json]
 """A record and its stretch, "" for a file that serves them all."""
 
-PATH = re.compile(r"(?:(?P<stretch>[^/]+)/)?(?P<kind>[a-z-]+?)(?:-(?P<n>\d+))?\.jsonl?$")
+PATH = re.compile(r"(?:vocabulary/|(?P<stretch>[^/]+)/)?(?P<kind>[a-z-]+?)(?:-(?P<n>\d+))?\.jsonl?$")
 ACTS = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 LAST = {"the-close": (5, 100), "after-the-ending": (6, 0)}
 PARTS = {"all": exact(1), "half": exact("1/2")}

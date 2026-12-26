@@ -165,7 +165,6 @@
 {"id": "ring_after.4", "in": "ring_after", "seq": 4, "who": "bedesman", "when": "always", "text": "They go on the beds. Pass me that bucket.", "from": "new"}
 {"id": "burning.1", "in": "burning", "seq": 1, "who": "telling", "when": "always", "text": "There's a fire built at the ring tonight, as long as a man. There's nobody on it. Anne is standing beside it.", "from": "new"}
 {"id": "burning.2", "in": "burning", "seq": 2, "who": "telling", "when": "axe_found", "text": "The road crew are standing with her. One of them has Robert's axe.", "from": "new"}
-{"id": "burning.2.1", "in": "burning", "seq": 2, "who": "telling", "when": "o_search=search & !axe_found", "text": "People went out in the dark to look for Robert, and came back with nothing. There's nothing of his to put on it.", "from": "new"}
 {"id": "burning.2.2", "in": "burning", "seq": 2, "who": "telling", "when": "always", "text": "Nothing of Robert's was ever found out there, so there's nothing of his to put on it.", "from": "new"}
 {"id": "burning.3", "in": "burning", "seq": 3, "who": "telling", "when": "o_lamp=sit", "text": "Before anybody says anything, Anne looks round for you.", "from": "new"}
 {"id": "burning.3.2", "in": "burning", "seq": 3, "who": "telling", "when": "always", "text": "Lucy has come out to stand with her. Before anybody says anything, Anne looks round for you.", "from": "new"}
