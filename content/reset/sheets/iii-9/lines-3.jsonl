@@ -198,7 +198,7 @@
 {"id": "o_far_table.reserve.v2", "in": "o_far_table=reserve", "seq": 1, "who": "constance", "when": "always", "text": "Then I'll keep it for all of them, the same way I've kept it for us. I'll tell them at supper what's in it.", "from": "new"}
 {"id": "o_far_table.reserve.2", "in": "o_far_table=reserve", "seq": 2, "who": "ulric", "when": "always", "text": "You'll want somebody on the palisade who's awake. I'll do that.", "from": "new"}
 {"id": "o_far_table.grown", "in": "o_far_table=grown", "seq": 1, "who": "constance", "when": "always", "text": "Then we'll pay for it. You'll have the names for the guard before you've finished your supper.", "from": "new"}
-{"id": "o_far_table.grown.2", "in": "o_far_table=grown", "seq": 2, "who": "ulric", "when": "always", "text": "You said that in front of four people. I'll remember it.", "from": "new"}
+{"id": "o_far_table.grown.2", "in": "o_far_table=grown", "seq": 2, "who": "ulric", "when": "always", "text": "You said that in front of four people.", "from": "new"}
 {"id": "o_far_table.left", "in": "o_far_table=left", "seq": 1, "who": "telling", "when": "always", "text": "The cellar key has gone from where it was lying. Constance has it on a cord round her neck. She looks at you, and then she goes back to her bowl.", "from": "new"}
 {"id": "o_far_table.to_broken", "in": "o_far_table>broken", "seq": 1, "who": "ulric", "when": "o_far_table=grown", "text": "You said we could keep our door. Four people heard you.", "from": "new"}
 {"id": "o_far_table.to_broken.v2", "in": "o_far_table>broken", "seq": 1, "who": "ulric", "when": "always", "text": "Nobody said we couldn't keep it. Now you're saying it.", "from": "new"}

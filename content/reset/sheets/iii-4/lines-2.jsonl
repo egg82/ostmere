@@ -211,7 +211,7 @@
 {"id": "btn_bar_collar", "in": "card:btn_bar_collar", "seq": 1, "who": "telling", "when": "always", "text": "Make the bar thicker", "from": "new"}
 {"id": "card_bar_collar", "in": "card:card_bar_collar", "seq": 1, "who": "telling", "when": "always", "text": "The bar gets 2x the iron.", "from": "new"}
 {"id": "btn_bar_no", "in": "card:btn_bar_no", "seq": 1, "who": "telling", "when": "always", "text": "Don't make one", "from": "new"}
-{"id": "card_bar_no", "in": "card:card_bar_no", "seq": 1, "who": "telling", "when": "always", "text": "It costs nothing. You can change your mind, until Martin puts the iron in the fire himself.", "from": "new"}
+{"id": "card_bar_no", "in": "card:card_bar_no", "seq": 1, "who": "telling", "when": "always", "text": "It costs nothing. You can change your mind, until the iron goes in the fire.", "from": "new"}
 {"id": "card_bar1_told", "in": "card:o_bar_1", "seq": 1, "who": "telling", "when": "always", "text": "You make the bar with Martin, and put the heat in with your own hand. Pick one thing to change about it. Once the iron's in the fire you can't change it again. A bar leaves something behind, however it goes.", "from": "new"}
 {"id": "row_o_bar_1", "in": "row:o_bar_1", "seq": 1, "who": "telling", "when": "always", "text": "What do you change about the first bar?", "from": "new"}
 {"id": "card_bar2_told", "in": "card:o_bar_2", "seq": 1, "who": "telling", "when": "always", "text": "Pick one thing to change for the second bar. You can do the same again. It leaves something behind, however it goes.", "from": "new"}

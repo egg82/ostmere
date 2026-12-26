@@ -54,7 +54,7 @@
 {"id": "B35.13", "in": "B35", "seq": 13, "who": "elder", "when": "always", "text": "Whose are you?", "from": "new"}
 {"id": "B35.14", "in": "B35", "seq": 14, "who": "william", "when": "always", "text": "I was my wife's, and she's dead now, and anybody on the mill road could have told you whose I was, because I went up it every week smelling of her oven.", "from": "new"}
 {"id": "B35.15", "in": "B35", "seq": 15, "who": "elder", "when": "always", "text": "Give me her name.", "from": "new"}
-{"id": "B35.16", "in": "B35", "seq": 16, "who": "telling", "when": "always", "text": "He's glad to be asked, and he tells her.", "from": "new"}
+{"id": "B35.16", "in": "B35", "seq": 16, "who": "telling", "when": "always", "text": "He tells her.", "from": "new"}
 {"id": "B35.17", "in": "B35", "seq": 17, "who": "telling", "when": "b35_by=elder", "text": "She scratches the name on the rock at the edge of the shaft. She leans over and says it, down into the rock. Then she picks up her bowl, and Owen brings you the oil and the ruddle.", "from": "new"}
 {"id": "B35.17.v2", "in": "B35", "seq": 17, "who": "telling", "when": "notches<2", "text": "She scratches the name on the lip of the crack. She leans in and says it, into the rock. Then she picks up the stick, and Owen brings you the oil and the ruddle.", "from": "new"}
 {"id": "B35.17.v3", "in": "B35", "seq": 17, "who": "telling", "when": "always", "text": "She scratches the name on the lip of the crack. She leans in and says it, into the rock. Then she gathers up the sticks, and Owen brings you the oil and the ruddle.", "from": "new"}
