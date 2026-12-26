@@ -49,10 +49,17 @@ def filled(shown: View, job: CardId) -> Segment:
 
 
 def test_a_job_of_the_mix_fills_at_its_own_pace_from_where_the_store_stands(shown: View) -> None:
-    bar, store = filled(shown, CUT), row(shown, "damp_wood")
+    bar, store = filled(shown, SNARES), row(shown, "meat")
     assert store.now is not None
     assert (bar.start, bar.start_value) == (shown.at, store.now.start_value % QUANTITY_SCALE)
-    assert bar.rate == dict(store.sources)[str(CUT)] > 0
+    assert bar.rate == dict(store.sources)[str(SNARES)] > 0
+
+
+def test_a_job_whose_store_something_else_takes_from_goes_on_from_one_view_to_the_next(cutting: Save, shown: View, made: Catalogue) -> None:
+    one, store = filled(shown, CUT), row(shown, "damp_wood")
+    assert store.now is not None and one.rate == dict(store.sources)[str(CUT)] > store.now.rate   # the wall takes from it
+    two = filled(view(later(cutting, made, 10), made), CUT)
+    assert (two.start_value - one.start_value - 10 * one.rate) % QUANTITY_SCALE == 0
 
 
 def test_the_store_has_gone_up_by_one_as_the_bar_is_full(cutting: Save, shown: View, made: Catalogue) -> None:
