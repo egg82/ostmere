@@ -9,6 +9,7 @@ from sheet_model import Record, Sheet, change_of, shared
 from sheet_pieces import problems as pieces
 from sheet_places import problems as places
 from sheet_sources import problems as sources
+from sheet_standing import needs
 from sheet_standing import problems as standing
 
 OPEN: dict[str, set[None]] = {"per": {None}, "scope": {None}}
@@ -33,7 +34,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     out += [f"{sheet.id}: sound {s['id']} is of the fire of {r}, which is no rate" for sheet in sheets for s in sheet["screen"] for r in s.get("fire_of", []) if r not in rates]
     out += [f"{sheet.id}: rate {r['id']} cuts {x}, which {'is no rate' if x not in rates else 'only a times can'}" for sheet in sheets for r in sheet["rates"] for x in r.get("cuts", []) if x not in rates or r["acts"]["op"] != "times"]
     ui = shared(root, "ui-words")
-    out += [*twice(ui), *crews(sheets, ui), *closed(sheets, ui), *abilities(sheets, shared(root, "abilities")), *claims(sheets, ui), *upsides(sheets, ui)]
+    out += [*twice(ui), *crews(sheets, ui), *closed(sheets, ui), *abilities(sheets, shared(root, "abilities")), *claims(sheets, ui), *upsides(sheets, ui), *needs(sheets, shared(root, "needs"), ui)]
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
 
 
