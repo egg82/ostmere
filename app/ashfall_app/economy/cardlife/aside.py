@@ -27,16 +27,14 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
 
 
 def _started(town: Town, card: CardId) -> bool:
-    """Tapped, or with a share in a mix that is on."""
-    return town.economy.cards.get(card, CardState()).tapped or any(has_share(town, who, card) for who in town.economy.days)
-
-
-def started(town: Town, card: CardId) -> bool:
-    """The same, whatever line has the hands for its one round: a mix comes on again after it."""
+    """Tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands."""
     economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
+    if economy.cards.get(card, CardState()).tapped:
+        return True
     queue = tuple(entry for entry in economy.orders.queue if not isinstance(entry, QueuedRun))
     days = {**economy.days, PLAYER: replace(day, tap=None)} if PLAYER in economy.days else economy.days
-    return _started(replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue))), card)
+    after = replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue)))
+    return any(has_share(after, who, card) for who in days)
 
 
 def _first(town: Town, card: Card) -> int:
@@ -57,6 +55,14 @@ def kept(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapping[Sto
     for card, store in _wanted(town, wants, lines) if lines else ():
         out.setdefault(store, (card, lines[store]))
     return out
+
+
+def goes_to(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: StoreId) -> CardId | None:
+    """The one started job that a full store's spare goes whole to (863): the job started first where a line that works by itself takes the
+    store too (852), and else the first of the plan. None where no job that wants it has started."""
+    if (first := kept(town, wants).get(store)) is not None:
+        return first[0]
+    return next((card for card, s in wants if s == store and _started(town, card)), None)
 
 
 def set_aside(town: Town) -> Economy:

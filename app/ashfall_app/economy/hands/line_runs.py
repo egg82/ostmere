@@ -12,7 +12,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..cardlife.run_in import lasts
 from ..limits.floors import spare
-from ..limits.rooms import has_room, room_turns
+from ..limits.rooms import has_begun, has_room, room_turns
 from ..settling.spans import moved, reaches
 from ..shares import NONE, WHOLE, Worker
 from ..skills.tops import faster
@@ -55,14 +55,14 @@ def length(town: Town, entry: QueuedRun) -> int:
     card = town.plan.catalogue.cards[entry.card]
     if entry.of or entry.done and by_sheet(card, town.facts):
         return entry.of or by_sheet(card, town.facts)
-    return _bar(town, card, 0) if card.standing and lasts(town.economy.tallies, card) else whole(town, card)
+    return _bar(town, card, 0) if lasts(town.economy.tallies, card) else whole(town, card)
 
 
 def quicker(town: Town, card: Card) -> Fraction:
     """How many times the player's hands count on the round that a tap has them on, or would have, so that it lasts as long as it is to.
     A run that began by the opening's record goes on at its own pace."""
     run = rest_of(town.economy, card.id)
-    begun = card.standing is not None and not run.of and (run.done > 0 or has_hands(town.economy, card.id))
+    begun = not run.of and (run.done > 0 or has_hands(town.economy, card.id))
     if (seconds := lasts(town.economy.tallies, card)) is None or begun:
         return WHOLE
     return max(WHOLE, length(town, run) / (seconds * RATE_SCALE * _pace(town, card)))
@@ -217,7 +217,7 @@ def can_begin(town: Town, card: CardId) -> bool:
     The line that a rule has the hands on has begun."""
     if not _open(town, rest_of(town.economy, card)):
         return False
-    return town.economy.days.get(PLAYER, Day(None)).ruled == card or all(spare(town, store) >= n for store, n in price_of(town, card).items())
+    return has_begun(town, card) or all(spare(town, store) >= n for store, n in price_of(town, card).items())
 
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
@@ -227,7 +227,7 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and stores_on(day, n)]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
-    waiting = [card for card in dict.fromkeys(lines) if card not in (day.tap, day.ruled)]
+    waiting = [card for card in dict.fromkeys(lines) if not has_begun(town, card)]
     return [*((store, n + amount_in(town.economy, store) - spare(town, store)) for card in waiting
               for store, n in price_of(town, card).items()),
             *(turn for card in waiting for turn in room_turns(town, town.plan.catalogue.cards[card]))]

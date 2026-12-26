@@ -1,25 +1,26 @@
-"""The first rounds of an everyday job that a tap gives the player's hands are short (863). Each brings and takes what its whole piece does,
+"""The first rounds of a line that a tap gives the player's hands are short (863), where its whole round is under an hour (867). Each brings and takes what its whole piece does,
 and the hands count for as many times more while they are on it, so nothing that is worked out by the hand-hour changes."""
 from collections.abc import Mapping
 from dataclasses import replace
 
 from ...design.cards import Card
 from ...design.ids import PLAYER
-from ...engine.core.ids import CardId
 from ..stages import runs_by_tap
 from ..state import Day, Economy
 
 LASTS = (20, 45, 90, 180)
 """Seconds of each, from a job's first round by hand on."""
-WITHOUT = frozenset((CardId("walk_snares"),))
 BY_HAND = "by_hand:"
 """A tally by job: how many of these are done. It stands still once all of them are."""
 
 
 def lasts(tallies: Mapping[str, int], card: Card) -> int | None:
-    """The seconds of the round by hand that the job is on or that comes next. None for one that is as long as its work."""
+    """The seconds of the round by hand that the job is on or that comes next. None for one that is as long as its work: every everyday job
+    that is no line, and a line of which an hour of hands makes no more than one thing. That is as the sheet has it, before any skill, so
+    a level gained on the way changes nothing."""
     done = tallies.get(BY_HAND + card.id, 0)
-    return LASTS[done] if done < len(LASTS) and card.id not in WITHOUT and runs_by_tap(card) else None
+    short = card.standing is not None and runs_by_tap(card) and card.standing.makes[0][1] > 1
+    return LASTS[done] if short and done < len(LASTS) else None
 
 
 def one_more(economy: Economy, card: Card) -> Economy:

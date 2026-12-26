@@ -6,12 +6,13 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId
-from ashfall_app.economy.cardlife.run_in import BY_HAND
+from ashfall_app.economy.cardlife.run_in import BY_HAND, lasts
 from ashfall_app.economy.hands.claims import on_owed
 from ashfall_app.economy.hands.line_runs import quickened
 from ashfall_app.economy.settling.balance import table
 from ashfall_app.economy.shares import Part, Use, Worker
 from ashfall_app.economy.skills.tops import lift_of, steps
+from ashfall_app.economy.stages import runs_by_tap
 from ashfall_app.economy.state import Learned
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -24,7 +25,9 @@ from tests.game.taps.test_tap_a_round import JOBS, LATE, LINES, first, later, ma
 
 __all__ = ["made", "town", "whole"]
 SHORT = (20, 45, 90, 180)
-EACH = tuple(card for card in (*LINES, *JOBS, *LATE) if card != "walk_snares")
+LONG = ("walk_snares", *JOBS, *LATE)
+"""Each takes an hour of hands or more for one round (867)."""
+EACH = tuple(card for card in LINES if card not in LONG)
 
 
 @pytest.fixture(scope="module")
@@ -87,18 +90,34 @@ def test_the_tile_the_bar_and_the_queue_say_the_seconds_it_takes(fresh: Save, ma
     assert abs(tile.fill.start_value * 4 - ONE) < ONE // 100 and abs(tile.fill.rate * 20 - ONE) < ONE // 100
 
 
-def test_the_exception_keeps_its_hour_and_a_mix_counts_nothing(fresh: Save, made: Catalogue) -> None:
-    assert shown(fresh, made, "walk_snares").work >= 300
+@pytest.mark.parametrize("card", LONG)
+def test_a_round_of_an_hour_or_more_lasts_all_of_it_from_the_first_tap_on(fresh: Save, made: Catalogue, card: str) -> None:
+    save = alone(stocked(fresh, made, card))
+    run = tap(save, made, card)
+    ready, work = shown(run, made, card).ready_at, shown(run, made, card).work
+    assert work >= HOUR and ready is not None and ready - save.economy.time == work
+    end = later(run, made, work)
+    assert end.economy.days[PLAYER].tap is None and f"by_hand:{card}" not in end.economy.tallies
+
+
+def test_every_everyday_job_of_the_sheets_has_the_short_rounds_but_those_of_an_hour_or_more(whole: Catalogue) -> None:
+    """A line makes its first thing by the hand-hour, and one that makes no more than one of them takes an hour for it."""
+    jobs = [c for c in whole.cards.values() if runs_by_tap(c)]
+    long = {c.id for c in jobs if (c.standing.makes[0][1] <= 1 if c.standing else min(case.value for case in c.work_hh) >= 1)}
+    assert {*LONG} <= long and {c.id for c in jobs if lasts({}, c) is None} == long
+    assert {lasts({BY_HAND + c.id: n}, c) for c in jobs if c.id not in long for n in range(4)} == {*SHORT}
+
+
+def test_a_mix_counts_nothing(fresh: Save, made: Catalogue) -> None:
     assert not [name for name in later(fresh, made, HOUR).economy.tallies if name.startswith("by_hand:")]
 
 
-@pytest.mark.parametrize("card", ["cook_pot", "hand_on_stone"], ids=["line", "job"])
 @pytest.mark.parametrize("saved", [False, True], ids=["away", "saved"])
-def test_a_save_and_time_away_in_mid_round_change_nothing(fresh: Save, made: Catalogue, card: str, saved: bool) -> None:
-    run = later(tap(fresh, made, card), made, 7)
+def test_a_save_and_time_away_in_mid_round_change_nothing(fresh: Save, made: Catalogue, saved: bool) -> None:
+    run = later(tap(fresh, made, "cook_pot"), made, 7)
     one = later(run, made, 60)
     assert one.economy == (later(decode(encode(run)), made, 60) if saved else later(run, made, 60, 30)).economy
-    assert one.economy.tallies[f"by_hand:{card}"] == 1
+    assert one.economy.tallies["by_hand:cook_pot"] == 1
 
 
 def test_a_round_that_is_left_keeps_what_is_done(fresh: Save, made: Catalogue) -> None:
