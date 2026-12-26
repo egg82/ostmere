@@ -108,7 +108,11 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       doing.draw(next);
       const day = next.days.find((d) => d.owner === whose);
       const runs = day?.running ?? day?.active;
-      const offered = next.mixes.filter((m) => !day || m.mix === runs || m.mix === day.active || offers(next, day, m));
+      // an emptied mix is offered by what its draft has in it (808)
+      const offered = next.mixes.filter((m) => {
+        const held = m.parts.length === 0 ? { ...m, parts: drafts.work(m.mix) } : m;
+        return !day || m.mix === runs || m.mix === day.active || offers({ cards: next.cards, mixes: next.mixes.map((x) => (x === m ? held : x)) }, day, held);
+      });
       const mixes = offered.sort((a, b) => Number(b.mix === runs) - Number(a.mix === runs));
       const focused = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       const by = day && day.job !== null ? ruled(ctx, next, day) : null;
@@ -127,19 +131,20 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
 function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; edit(mix: string): void }): Row {
   const node = el("li", "tq-row"), pick = el("button", "tq-pick"), side = el("button", "tq-side");
   const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), jobs = el("small", "tq-jobs"), bar = el("span", "tq-bar");
-  let id = "", drawn = "";
+  let id = "", drawn = "", waits = false;
   pick.type = side.type = "button";
   tick.setAttribute("aria-hidden", "true");
   bar.setAttribute("aria-hidden", "true");
   words.append(name, " ", note, " ", jobs, bar);
   pick.append(tick, words);
   node.append(pick, side);
-  pick.addEventListener("click", () => { on.pick(id); });
+  pick.addEventListener("click", () => { (waits ? on.edit : on.pick)(id); });
   side.addEventListener("click", () => { on.edit(id); });
   return {
     node,
     draw: (mix, view, owner) => {
       id = mix.mix;
+      waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
       const held = runs && day.job !== null;

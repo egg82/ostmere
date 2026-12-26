@@ -11,9 +11,9 @@ const day = { ...base.days[0]!, active: "s", running: "s", job: null };
 const kept = new Map<string, string>();
 const storage = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v); } };
 
-const up = (change: Partial<Wire["View"]>, drafted = false): Promise<Page> => page(["first_day"], (server) => {
+const up = (change: Partial<Wire["View"]>, drafted = false, stored?: unknown[]): Promise<Page> => page(["first_day"], (server) => {
   const draft = { from: [], steps: [[]], now: [{ kind: "card", card: base.cards.find((c) => c.mixable)!.card, share: 1000 }] };
-  kept.set("ostmere.mix-drafts", JSON.stringify(drafted ? [["s", draft]] : []));
+  kept.set("ostmere.mix-drafts", JSON.stringify(stored ?? (drafted ? [["s", draft]] : [])));
   Object.assign(window, { localStorage: storage });
   const got = payload<Wire["Shown"]>("first_day");
   server.open = () => Promise.resolve({ ...got, view: { ...got.view, mixes: [spare], spare_mixes: [], days: [day], ...change } });
@@ -37,3 +37,8 @@ assert.deepEqual(sent(p), []);
 press(all(p, ".mix-head .head-sign")[0]!);
 await wait();
 assert.deepEqual(sent(p), drop);
+
+// a draft with no job in it goes with the mix, and is forgotten: a new mix may take its id (803, 808)
+const bare = await up({ spare_mixes: ["s"] }, false, [["s", { from: [{ kind: "card", card: "gone", share: 1000 }], steps: [], now: [] }]]);
+assert.deepEqual(sent(bare), drop);
+assert.equal(kept.get("ostmere.mix-drafts"), "[]");
