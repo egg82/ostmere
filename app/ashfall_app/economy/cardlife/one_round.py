@@ -2,12 +2,14 @@
 no bar in an hour."""
 import math
 from collections.abc import Mapping
+from dataclasses import replace
 
 from ...design.cards import ByParty, Card
 from ...design.evaluate import first
 from ...design.scenes.landing import falls_due, last_stage
 from ..cards import asks, goes_now, state_of
 from ..changes import gain
+from ..food import noted
 from ..fires import comes_with
 from ..limits.floors import spare
 from ..needs.felt import by_hand
@@ -46,7 +48,9 @@ def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
     how it ends, or on who comes back, isn't in it."""
     if card.standing:
         return {store: n for store, n in makes_of(town, rest_of(town.economy, card.id)).items() if n}
-    at = state_of(town.economy, card.id).stage + 1
+    state = state_of(town.economy, card.id)
+    town = replace(town, economy=noted(town, card, state.paid if state.trip else takes(town, card)))
+    at = state.stage + 1
     last = last_stage(card, at)
     out = dict(gain(town, tuple(e for e, stage in card.pays if falls_due(card, e, stage, at, last) and town.facts.holds(e.when))))
     for more in ({s: int(n * QUANTITY_SCALE) for s, n in card.brings.items()} if last else {}, comes_with(town, card, at, last)):

@@ -13,7 +13,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .limits.floors import spare
 from .plan import town_stores
 from .settling.signs import signed
-from .state import CardState, Trip
+from .state import CardState, Economy, Trip
 from .stores import Town, acts, scaled
 from .went import acts_on, as_it_went, walkers
 
@@ -21,6 +21,19 @@ IN_THE_POT = EffectId("ii-1/r_walk_stew_raw")
 """The raw food that a walk takes in place of its strips, as much of it."""
 STRIPS, MEALS = StoreId("smoked_strips"), StoreId("meals")
 _SPARING: Same[tuple[Effect, ...]] = Same()
+COOKED = EffectId("ii-1/r_walk_stew")
+"""What a walk that took meals brings less. It goes by what the party paid, not by what the kitchen is now (EN111)."""
+ATE = "ate_meals:"
+"""A tally by pay, for a pay that COOKED is on: there while the walk it pays took meals."""
+
+
+def noted(town: Town, card: Card, paid: Mapping[StoreId, int]) -> Economy:
+    """With it noted for the pays of `card`, which come once `paid` is gone from it."""
+    keys = [ATE + pay.id for pay, _ in card.pays if any(rate.id == COOKED for rate in town.plan.on_pay.get(pay.id, ()))]
+    if not keys:
+        return town.economy
+    tallies = {name: n for name, n in town.economy.tallies.items() if name not in keys}
+    return replace(town.economy, tallies={**tallies, **dict.fromkeys(keys, 1)} if paid.get(MEALS) else tallies)
 
 
 def stewed[N: (int, Fraction)](town: Town, card: CardId, price: Mapping[StoreId, N]) -> Mapping[StoreId, N]:

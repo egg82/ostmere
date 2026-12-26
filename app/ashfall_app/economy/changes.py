@@ -14,6 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.odds import can_hurt
 from .cardlife.sick import for_one, given
+from .food import ATE, COOKED
 from .hands.claims import owe
 from .hands.hours import cost_in_hours
 from .owners import kind
@@ -108,7 +109,8 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
         effect = replace(effect, each=counted)
     by = Fraction(1)
     for other in town.plan.on_pay.get(effect.id, ()):
-        by *= other.amount if acts(_as_paid(town, other), other) and isinstance(other.amount, Fraction) else 1
+        holds = ATE + effect.id in town.economy.tallies if other.id == COOKED else acts(_as_paid(town, other), other)
+        by *= other.amount if holds and isinstance(other.amount, Fraction) else 1
     found = _left_of_load(town, effect, tuple((store, n * by) for store, n in amounts(town, effect)))
     if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what it may still take.
         return tuple((store, min(n, Fraction(open_to(pool, effect, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
