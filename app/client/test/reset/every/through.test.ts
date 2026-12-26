@@ -70,3 +70,16 @@ for (const [i, name] of [[0, "In"], [2, "Main"]] as const) {
   // one Back closed the editor, and no step is left over
   assert.ok(p.root.querySelectorAll(".trail-bar").every((n) => n.hidden));
 }
+
+// and by way of a link out of that editor: Back to the editor, and Back again to the card
+buttons("x0")[0]!.click();
+await wait(20);
+p.root.querySelectorAll(".mix-page button").find((b) => b.textContent === "Rules")!.click();
+await wait(20);
+assert.equal(p.root.querySelector(".mix-page"), null);
+history.back();
+await wait(20);
+assert.ok(p.root.querySelector(".mix-page"), "not back in the editor");
+history.back();
+await wait(20);
+assert.ok(openSheetOf(p).textContent.includes("Change In"), "not back on the card");

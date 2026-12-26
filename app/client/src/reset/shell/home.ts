@@ -105,6 +105,8 @@ function fromTop(home: HTMLElement, page: HTMLElement, turn: () => void): void {
 /** The day over a tab, opened by a link or not: what the link asked to have run after its Back is kept till then. */
 function linkedDay(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw: () => void) {
   let returns: Where["back"];
+  /** The last one a day was left with: a link's Back brings the day again, and its own Back still goes there. */
+  let kept: Where["back"];
   const day = dayOver(ctx, node, drafts, () => {
     redraw();
     const back = returns;
@@ -113,7 +115,8 @@ function linkedDay(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw
   });
   return {
     day,
-    forget: (): void => { returns = undefined; },
+    forget: (): void => { if (day.up) kept = returns; returns = undefined; },
+    again: (): void => { returns = kept; },
     follow: (to: Where, open: (owner: string, mix?: string, made?: (mix: string) => void, part?: string) => void): void => {
       if (to.mix && to.part) drafts.tune(to.mix, to.part);
       open(to.id, to.mix, undefined, to.part);
@@ -142,7 +145,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   frame.control(node, page, nav, ctx.more.foot);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
-  const { day, forget, follow } = linkedDay(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
+  const { day, forget, again, follow } = linkedDay(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string, mix?: string, made?: (mix: string) => void, part?: string): void {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
@@ -193,7 +196,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     frame.draw(next, true);
     ctx.more.draw();
     back.draw();
-    if (last.day !== null) toDay(last.day);   // Back to a day that a link led away from
+    if (last.day !== null) { toDay(last.day); again(); }   // Back to a day that a link led away from
   }
   function recount(): void {
     if (!view) return;
