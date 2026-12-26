@@ -41,7 +41,7 @@ from .seen import could_start
 from ..sharing import asks_share, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
-from .everyday import everyday
+from .tasks.everyday import everyday
 from .kept import found_at, waited_on
 from .next.opens import may_queue, opens_at
 from .head import change
@@ -60,8 +60,15 @@ def cards(d: Desk) -> tuple[CardView, ...]:
                          queue_as=None if card.id in barred else queues_as(card, d.facts))
                  for card in d.cards)
     block = everyday(d)
-    return tuple(_theirs(d, card, others[card.card]) if card.card in others
-                 else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False) if card.card in block else _asking(d, card) for card in made)
+    return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others
+                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False) if card.card in block else _asking(d, card) for card in made), block)
+
+
+def _in_order(made: tuple[CardView, ...], block: tuple[CardId, ...]) -> tuple[CardView, ...]:
+    """The block's cards change places among themselves into its order. Every other card stays where it was."""
+    jobs = {card.card: card for card in made if card.group is CardGroup.EVERY_DAY}
+    turns = iter([jobs[card] for card in block if card in jobs])
+    return tuple(next(turns) if card.card in jobs else card for card in made)
 
 
 def _asking(d: Desk, card: CardView) -> CardView:

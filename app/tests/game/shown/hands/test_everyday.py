@@ -10,13 +10,14 @@ from ashfall_app.design.effects import CrewTarget
 from ashfall_app.design.ids import BeatId, CrewId, PlaceId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
-from ashfall_app.game.api import new_save, view
+from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.save import Save
+from ashfall_app.game.show.tasks.everyday import of_every_day
 from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
 from tests.game.opening.test_handover import made as opening_made, pair
 from tests.game.past_opening import past_opening
-from tests.game.test_start_share import offered
+from tests.game.test_start_share import later, offered
 from tests.story.conftest import made
 
 __all__ = ["made", "offered"]
@@ -28,13 +29,13 @@ def block(save: Save, made: Catalogue) -> list[str]:
 
 @pytest.fixture(scope="module")
 def stood(offered: Save, made: Catalogue) -> list[str]:
-    return block(offered, made)
+    return block(unshown(offered), made)
 
 
 def test_the_block_is_the_towns_jobs_that_the_mix_can_hold_in_the_openings_order(stood: list[str], made: Catalogue) -> None:
     assert stood == [c for c in made.cards if c in stood]
     assert {"cut_wood", "dig_roots", "walk_snares", "cut_poles"} <= set(stood)
-    assert "drying_wall" not in stood   # it works by itself, and no mix takes it
+    assert "drying_wall" in stood   # 782: it works by itself, and stands in the block all the same
 
 
 def test_no_card_of_the_block_asks_for_anything_as_a_job_to_be_started_does(offered: Save, made: Catalogue) -> None:
@@ -58,9 +59,45 @@ def test_a_save_just_past_the_opening_has_it_at_once(made: Catalogue) -> None:
     assert "cut_wood" in block(save, made)
 
 
+@pytest.mark.parametrize("card,belongs", [
+    ("cook_roots", True), ("hand_on_stone", True), ("shovel_roofs", True), ("warm_beds", True), ("greens_hand", True),
+    ("drying_wall", True), ("fresh_liver", False), ("older_dig", False), ("teach_on", False)])
+def test_which_cards_are_everyday_jobs_by_the_sheets(card: str, belongs: bool, made: Catalogue) -> None:
+    """783, by name against the real sheets; drying_wall by 782."""
+    assert of_every_day(made.cards[CardId(card)]) is belongs
+
+
+def looked(save: Save, made: Catalogue) -> Save:
+    """An hour on, with every scene read, and then the page asked again."""
+    save = later(save, made, HOUR)
+    return visit(save, made, save.economy.time, False).save
+
+
+def unshown(save: Save) -> Save:
+    """As a save is until the page has had the block: nothing says when a card was first shown."""
+    cards = {c: replace(state, first_shown=None) for c, state in save.economy.cards.items()}
+    return replace(save, economy=replace(save.economy, cards=cards))
+
+
+def test_a_job_that_is_shown_later_joins_at_the_end_though_the_sheets_have_it_earlier(offered: Save, made: Catalogue) -> None:
+    wood = CardId("cut_wood")
+    away = replace(made, cards={**made.cards, wood: replace(made.cards[wood], place=PlaceId("lift"))})
+    first = looked(unshown(offered), away)
+    before = block(first, away)
+    assert before.index("dig_roots") >= 0 and wood not in before
+    assert block(looked(first, made), made) == [*before, wood]
+
+
+def test_jobs_shown_together_keep_the_sheets_order(offered: Save, made: Catalogue) -> None:
+    seen = looked(unshown(offered), made)
+    there = block(seen, made)
+    assert there and len({seen.economy.cards[CardId(c)].first_shown for c in there}) == 1
+    assert there == [c for c in made.cards if c in there]
+
+
 def test_the_openings_roast_is_one_of_them_and_comes_first() -> None:
     save = pair("base")[1]
     story = replace(save.story, seen={**save.story.seen, BeatId("t_cook"): Since(0, 1)})
     lit = replace(save.economy, cards={**save.economy.cards, CardId("strike_fire"): CardState(stage=1)})
     there = block(replace(save, economy=lit, story=story), opening_made())
-    assert there == ["cook_roots", "cut_wood", "scavenge", "dig_roots", "walk_snares"]
+    assert there == ["cook_roots", "cut_wood", "drying_wall", "scavenge", "dig_roots", "walk_snares"]

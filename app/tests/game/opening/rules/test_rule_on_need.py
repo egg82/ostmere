@@ -15,6 +15,7 @@ from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Do, On, Per, PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER, StateId
 from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, AmountMark, NeedIs, OnStore, Otherwise, Rule, SeasonIs, TapRule
+from ashfall_app.economy.cards import state_of
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, SetRules, Why
@@ -106,7 +107,7 @@ def test_it_stands_under_a_rule_before_it() -> None:
     catalogue = made()
     save = ruled(catalogue, MixRule(Otherwise(), CHOPPING.id), TapRule(TIRED, NAP), energy=2)
     later = advance(save, catalogue, 5 * HOUR).save
-    assert later.economy.days[PLAYER].tap is None and NAP not in later.economy.cards and view(later, catalogue).days[0].on == 0
+    assert later.economy.days[PLAYER].tap is None and state_of(later.economy, NAP).stage == 0 and view(later, catalogue).days[0].on == 0
 
 
 def test_a_rule_that_holds_behind_an_earlier_one_is_told_as_holding_and_not_as_the_one_on() -> None:
