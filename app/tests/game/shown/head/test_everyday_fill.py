@@ -49,10 +49,32 @@ def filled(shown: View, job: CardId) -> Segment:
 
 
 def test_a_job_of_the_mix_fills_at_its_own_pace_from_where_the_store_stands(shown: View) -> None:
-    bar, store = filled(shown, CUT), row(shown, "damp_wood")
+    bar, store = filled(shown, SNARES), row(shown, "meat")
     assert store.now is not None
     assert (bar.start, bar.start_value) == (shown.at, store.now.start_value % QUANTITY_SCALE)
-    assert bar.rate == dict(store.sources)[str(CUT)] > 0
+    assert bar.rate == dict(store.sources)[str(SNARES)] > 0
+
+
+def test_the_players_round_goes_on_from_one_view_to_the_next(cutting: Save, shown: View, made: Catalogue) -> None:
+    """854: their own hands' round, which the wall that draws on the store does not move."""
+    one = filled(shown, CUT)
+    assert one.rate > 0
+    two = filled(view(later(cutting, made, 10), made), CUT)
+    assert (two.start_value - one.start_value - 10 * one.rate) % QUANTITY_SCALE == 0
+
+
+def test_a_job_whose_store_something_else_takes_from_goes_by_the_clock(cutting: Save, made: Catalogue) -> None:
+    """The wall fills by itself while another line draws on what it dries."""
+    wall, poles = made.cards[WALL], made.cards[POLES]
+    assert wall.standing is not None and poles.standing is not None
+    takes = tuple((store, wall.standing.makes[0][1]) for store, _ in wall.standing.makes[:1])
+    taker = replace(poles, when=wall.when, needs={}, standing=replace(poles.standing, takes=takes, by_itself=wall.standing.by_itself))
+    made = replace(made, cards={**made.cards, POLES: taker})
+    drawn = later(cutting, made, 1)
+    one, store = filled(view(drawn, made), WALL), row(view(drawn, made), "dry_wood")
+    assert store.now is not None and one.rate == dict(store.sources)[str(WALL)] > store.now.rate
+    two = filled(view(later(drawn, made, 10), made), WALL)
+    assert (two.start_value - one.start_value - 10 * one.rate) % QUANTITY_SCALE == 0
 
 
 def test_the_store_has_gone_up_by_one_as_the_bar_is_full(cutting: Save, shown: View, made: Catalogue) -> None:

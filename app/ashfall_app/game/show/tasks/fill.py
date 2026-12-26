@@ -14,8 +14,10 @@ from ..desk import Desk
 
 
 def fill(d: Desk, card: CardId) -> Segment | None:
-    """In engine units, QUANTITY_SCALE to a whole fill, going at the pace of now. Of a line that the
-    player's hands are on it is their round (854); of any other, one whole one of the first thing it makes, so it stands where the store is. Of a job in rounds it is one round, at whose end it pays. None: it stands
+    """In engine units, QUANTITY_SCALE to a whole fill, going at the pace of now. Of a line that the player's hands are on it is their
+    round (854). Of any other line a fill is one whole one of the first thing it makes, so it stands where the store is between two; where
+    something else moves the store too, it goes by the clock at the job's own pace, or each view would set it back. Of a job in rounds it
+    is one round, at whose end it pays. None: it stands
     empty, since nothing is being made or there is no room for it."""
     kind = d.catalogue.cards[card]
     return _line(d, kind) if kind.standing else _round(d, kind)
@@ -36,7 +38,8 @@ def _line(d: Desk, card: Card) -> Segment | None:
     if rate <= 0 or _full(d, store):
         return None
     economy = d.at.town.economy
-    return Segment(economy.time, amount_in(economy, store) % QUANTITY_SCALE, rate)
+    alone = all(line.source == card.id or not line.gets for line in d.at.table.lines if line.store == store)
+    return Segment(economy.time, (amount_in(economy, store) if alone else economy.time * rate) % QUANTITY_SCALE, rate)
 
 
 def _round(d: Desk, card: Card) -> Segment | None:
