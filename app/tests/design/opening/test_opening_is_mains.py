@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 from tests.design.opening.opening_sheets import NEW_NAMES, OPENING, Row, rows
-from tests.design.opening.rewritten import CUT, GOES, REWRITTEN
+from tests.design.opening.rewritten import CUT, GOES, REWRITTEN, capitals
 
 RULES = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
 FILES = ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")
@@ -68,7 +68,7 @@ def test_every_line_has_mains_words() -> None:
         if line["from"] == "new":
             assert line["in"] == "screen", line["id"]   # main had no note beside a thing to take these from (567)
             continue
-        assert line["text"] == texts[line["from"].removeprefix("old:")], line["id"]
+        assert line["text"] == capitals(texts[line["from"].removeprefix("old:")]), line["id"]
     ours = [w for w in rows("ui-words") if w["from"] == "new"]
     assert [(w["kind"], w["id"]) for w in ours] == [("need_out", "cold")]   # main said nothing of a fire that is out (663)
     for word in (w for w in rows("ui-words") if w not in ours):
