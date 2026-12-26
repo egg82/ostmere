@@ -7,6 +7,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Value
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, PersonId, StateId, StretchId
+from ashfall_app.economy.cards import send
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.steps import day_bar, town
 from ashfall_app.engine.core.ids import CardId, OfferId
@@ -66,8 +67,9 @@ def test_left_and_teach_leave_the_way_as_it_was(made: Catalogue) -> None:
 
 @pytest.fixture(scope="module")
 def taught(made: Catalogue) -> tuple[Save, Advanced]:
-    """The lesson picked, and two days on with nobody there."""
+    """The lesson picked and started (SC81), and two days on with nobody there."""
     save = after_it(made, o_worst="teach")
+    save = replace(save, economy=send(save.economy, LESSON, ()))
     return save, advance(save, made, 2 * DAY)
 
 
