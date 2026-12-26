@@ -62,7 +62,7 @@ def fired(town: Town) -> Economy:
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:
             town = _with(town, town.plan.catalogue.cards[ident], state)
-            if not last_stage(town.plan.catalogue.cards[ident], state.stage):  # a load: the rest waits for the card's end
+            if between_loads(town, town.plan.catalogue.cards[ident], state.stage):  # the rest waits for the card's end
                 town = replace(town, economy=replace(town.economy, cards={**town.economy.cards, ident: replace(town.economy.cards[ident], owed=False)}))
                 continue
             went = replace(town, facts=as_it_went(town, ident, state.last_trip, state.settings))
@@ -81,6 +81,11 @@ def fired(town: Town) -> Economy:
     return answered(town)
 
 
+def between_loads(town: Town, card: Card, stage: int) -> bool:
+    """`stage` was one of the card's loads and not the end of it, and something comes with each."""
+    return not last_stage(card, stage) and any(falls_due(card, e, None, stage, False) for e in town.plan.with_card.get(card.id, ()))
+
+
 def comes_with(town: Town, card: Card, at: int, last: bool) -> Mapping[StoreId, int]:
     """What the rates that fire as that stage finishes would put in each store, before its room limits it, whoever goes."""
     out = dict[StoreId, int]()
@@ -93,7 +98,7 @@ def comes_with(town: Town, card: Card, at: int, last: bool) -> Mapping[StoreId, 
 
 
 def _with(town: Town, card: Card, state: CardState) -> Town:
-    trip, last = state.trip or state.last_trip, last_stage(card, state.stage)
+    trip, last = state.trip or state.last_trip, not between_loads(town, card, state.stage)
     went = replace(town, facts=as_it_went(town, card.id, trip, state.settings))
     folded = {e.id for pay, _ in card.pays for e in off_loads(town.plan.catalogue).get(pay.id, ())}
     for effect in town.plan.with_card.get(card.id, ()):
