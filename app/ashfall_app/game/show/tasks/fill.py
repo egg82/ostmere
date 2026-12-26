@@ -1,0 +1,44 @@
+"""What one fill of an everyday job's bar stands for, and how far into it the job is (851)."""
+from fractions import Fraction
+
+from ....design.cards import Card
+from ....economy.cardlife import one_round
+from ....economy.cards import paces
+from ....economy.hands.line_runs import whole
+from ....economy.stores import amount_in, cap
+from ....engine.core.ids import CardId, StoreId
+from ....engine.core.segments import Segment
+from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ..desk import Desk
+
+
+def fill(d: Desk, card: CardId) -> Segment | None:
+    """In engine units, QUANTITY_SCALE to a whole fill, going at the pace of now. Of a line a fill is one whole one of the first thing
+    it makes, so it stands where the store is between two. Of a job in rounds it is one round, at whose end it pays. None: it stands
+    empty, since nothing is being made or there is no room for it."""
+    kind = d.catalogue.cards[card]
+    return _line(d, kind) if kind.standing else _round(d, kind)
+
+
+def _full(d: Desk, store: StoreId) -> bool:
+    return amount_in(d.at.town.economy, store) >= cap(d.at.town, store)
+
+
+def _line(d: Desk, card: Card) -> Segment | None:
+    assert card.standing is not None
+    if not card.standing.makes:
+        return None
+    store = card.standing.makes[0][0]
+    rate = int(sum((line.gets for line in d.at.table.lines if line.source == card.id and line.store == store), Fraction(0)) * RATE_SCALE)
+    if rate <= 0 or _full(d, store):
+        return None
+    economy = d.at.town.economy
+    return Segment(economy.time, amount_in(economy, store) % QUANTITY_SCALE, rate)
+
+
+def _round(d: Desk, card: Card) -> Segment | None:
+    pace, left = paces(d.at.town, d.at.table.hands).get(card.id, (Fraction(0), 0))
+    if pace <= 0 or any(_full(d, store) for store in list(one_round.makes(d.at.town, card))[:1]):
+        return None
+    bar = whole(card, d.at.town.facts)
+    return Segment(d.at.town.economy.time, (bar - left) * QUANTITY_SCALE // bar, int(pace * RATE_SCALE * QUANTITY_SCALE / bar))

@@ -2,7 +2,7 @@
 from ...economy.cards import Wait
 from ...economy.cardlife.standing import Unfilled
 from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
-from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
+from .base import Amount, At, HandSeconds, Id, Motion, Price, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
 
 
@@ -293,6 +293,8 @@ class Card(Wire):
     hour: Hour | None
     """What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
     are empty while the line is closed."""
+    fill: Motion | None
+    """An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does."""
     round_hour: Hour | None
     """What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for "Add job". Null: the job
     ends, has no round (`hour` says it) or is a party's."""

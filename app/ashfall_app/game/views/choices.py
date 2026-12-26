@@ -7,6 +7,7 @@ from ...design.ids import PersonId, PlaceId, StateId
 from ...economy.cardlife.standing import Unfilled
 from ...economy.steps import Odds
 from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
+from ...engine.core.segments import Segment
 from ..actions import Refusal
 from ..told import HurtView, Link
 from ..work import CardChange, CardGroup, CardTap, Matters, Named, Queueing, SettingView, StageView
@@ -148,6 +149,8 @@ class CardView:
     no_room: bool
     mixable: bool
     """A mix can take it in."""
+    fill: Segment | None = None
+    """An everyday job's bar (show/tasks/fill.py)."""
     unmet_need: str | None = None
     """The first unmet need of the next stage that has words."""
     unmet_link: Link | None = None
