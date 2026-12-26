@@ -1,4 +1,4 @@
-"""The hearth the working feeds and the places left outside, by the rates that name them (design's 161st)."""
+"""The hearth the working feeds, the places left outside and the galleries under glass, by the rates that name them."""
 from dataclasses import replace
 from fractions import Fraction
 from types import SimpleNamespace
@@ -14,7 +14,8 @@ from ashfall_app.economy.limits.carts import cart_days
 from ashfall_app.economy.limits.wood import in_dry_wood
 from ashfall_app.economy.saying.numbers import KINDS
 from ashfall_app.economy.state import Economy
-from ashfall_app.economy.stores import amounts
+from ashfall_app.economy.state import Economy
+from ashfall_app.economy.stores import uses
 from ashfall_app.game.town.now import burnt_out
 from tests.economy.needs.test_cuts_act import HOUR, town
 from tests.economy.small import Played, rate, there, through
@@ -36,7 +37,7 @@ def fed(how: str) -> Facts:
 @pytest.fixture(scope="module", name="made")
 def told(made: Catalogue) -> Catalogue:
     """What the game works out from the working and the season is told outright."""
-    worked_out = ("fed_last", "sixth_is", "dune_now")
+    worked_out = ("fed_last", "sixth_is", "dune_now", "anchor_at", "lists_on", "fed_gallery")
     return replace(made, states={s: state for s, state in made.states.items() if str(s) not in worked_out})
 
 
@@ -111,3 +112,27 @@ def test_what_is_said_of_a_load_stays_the_load(made: Catalogue) -> None:
     asked = SimpleNamespace(catalogue=made, at=SimpleNamespace(town=at))
     said = KINDS["rate"](asked, Ref("rate", ("after-the-ending", "r_rim_need_camp_drift"), ""))  # type: ignore[arg-type]
     assert said == 6
+
+
+GALLERIES: Facts = {**{(Fact.OPENED, s): True for s in ("iii-1", "iii-4", "iii-5", "iii-6", "iv-5")},
+                    (Fact.DONE, "first_face"): True, (Fact.SEEN, "working_stands"): True, (Fact.STATE, "night_face"): "open"}
+
+
+def gallery_fat(made: Catalogue, lists: bool, gets: str, glass: bool, hand: str, *seen: str) -> Fraction:
+    """What an hour of the galleries' lamps leaves of fat, the saving counted."""
+    facts: Facts = {**GALLERIES, **{(Fact.SEEN, beat): True for beat in seen}, (Fact.STATE, "lists_on"): lists,
+                    (Fact.STATE, "anchor_at"): "gallery", (Fact.STATE, "fed_gallery"): gets, (Fact.DONE, "lamp_glass"): glass,
+                    (Fact.STATE, "o_hand"): hand}
+    lamps = ("iii-1/r_fat_galleries", "iii-4/r_at_gallery", "iii-5/r_fed_gallery", "iii-5/r_fed_gallery_low")
+    rows = [u for u in uses(town(made, facts, holding(NIGHT, fat=30, lamp_nights=30)), ()) if str(u.source).partition("@")[0] in lamps]
+    return sum((n for u in rows for s, n in u.makes if s == "fat"), Fraction(0)) - sum(n for u in rows for s, n in u.takes if s == "fat")
+
+
+@pytest.mark.parametrize("lists", [False, True])
+@pytest.mark.parametrize(("glass", "hand", "burn"), [(False, "lamp", Fraction(1)), (True, "none", Fraction(2, 3)), (True, "lamp", Fraction(1, 2))])
+def test_the_glass_cuts_what_is_saved_of_the_galleries_too(made: Catalogue, lists: bool, glass: bool, hand: str, burn: Fraction) -> None:
+    assert [gallery_fat(made, lists, gets, glass, hand) for gets in ("whole", "lesser")] == [0, -burn / 2]
+
+
+def test_from_the_fog_on_the_glass_leaves_no_fat_to_save(made: Catalogue) -> None:
+    assert [gallery_fat(made, True, "whole", glass, "none", "fog_turn") for glass in (False, True)] == [0, 0]

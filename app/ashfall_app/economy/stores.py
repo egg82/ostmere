@@ -133,7 +133,8 @@ def acts_now(town: Town, effect: Effect) -> bool:
 
 def cut(town: Town, effect: Effect, days: bool = False) -> Fraction:
     """What multiplies it by name: each acting rate that has it in `cuts`. `days` asks those of `cart_days` alone, which leave amounts be."""
-    return prod((o.amount for o in town.plan.scaling if effect.id in o.cuts and (StoreTarget(CART_DAYS) in o.reaches) is days and isinstance(o.amount, Fraction) and acts(town, o)), start=WHOLE)
+    name = effect.id.partition("@")[0]  # A saving that goes by how far the working reaches is `rate@gets` (limits/kinds.reached).
+    return prod((o.amount for o in town.plan.scaling if name in o.cuts and (StoreTarget(CART_DAYS) in o.reaches) is days and isinstance(o.amount, Fraction) and acts(town, o)), start=WHOLE)
 
 
 def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
