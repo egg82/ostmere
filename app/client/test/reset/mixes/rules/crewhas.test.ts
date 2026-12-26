@@ -9,7 +9,7 @@ import { all, one, press } from "../editor/helpers";
 /** Ann's day on the player's first mix, with the second card as her crew's line and a claim beside it, and the crew's own row. */
 const hers = (v: View, over: Partial<Wire["Day"]> = {}, rowed = true): View => {
   const mix = v.days[0]!.running ?? v.mixes[0]!.mix;
-  const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew",
+  const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew", mix_has: 0,
     job_parts: [{ card: v.cards[1]!.card, share: 6200 }], claims: [{ source: "rounds", name: "Rounds", share: 1800, fails: false }], ...over };
   const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", is_crew: true, active: null, running: null, rules: [] };
   return { ...v, days: [v.days[0]!, day, ...(rowed ? [crew] : [])] };
@@ -35,6 +35,7 @@ assert.ok(lines[0]!.includes(name) && lines[0]!.includes("62%") && lines[1]!.inc
 assert.ok(one(p, ".mix-rows .idle").textContent.includes("20%"));
 assert.equal(one(p, ".mt-crew").textContent, "with Stone crew");
 assert.equal(one(p, ".mt-on").textContent, "");
+assert.equal(one(p, ".mt-has").textContent, "0%");
 assert.ok(!saidOn(p));
 assert.equal(all(p, ".mt-mixlist .tq-row.on").length, 0);
 assert.ok(all(p, ".mix-rows .mt").length > all(p, ".mix-rows .plain").length, "their mix is still there to change");
@@ -62,3 +63,25 @@ const rule = { kind: "mix" as const, and_when: null, when: { kind: "otherwise" a
 const r = await rulesPage((v) => hers(v, { rules: [rule], holding: [0], rule_on: 0 }));
 choose(r, ".rules-page .head-pick", "ann");
 assert.ok(!rows(r).map((row) => atRest(row)[4]!).some((why) => why.includes("on now")), rows(r).map((row) => atRest(row).join(" ")).join("|"));
+
+// what is beside the mix's name is the server's (814): at a part the mix is on and its rows are still shares of the mix
+const has = (q: Awaited<ReturnType<typeof open>>): string | null => (one(q, ".mt-has").hidden ? null : one(q, ".mt-has").textContent);
+p = await open({ crew_has: null, mix_has: 4000, job_parts: [{ card: job, share: 4200 }] });
+assert.equal(has(p), "40%");
+assert.equal(one(p, ".mt-on").textContent, "on now");
+assert.equal(all(p, ".mt-mixlist .tq-row.on").length, 1);
+assert.ok(one(p, ".mix-rows .idle").textContent.includes("20%"), "the idle row is the mix's own, not what the lines leave");
+
+p = await open({ crew_has: null, mix_has: null, job_parts: [], claims: [] });
+assert.equal(has(p), null);
+
+// two jobs that only together leave it nothing: two lines, no "after", and it isn't on
+p = await open({ crew_has: null, job_parts: [{ card: job, share: 5000 }, { card: p.held.view!.cards[0]!.card, share: 5000 }], claims: [] });
+assert.equal(has(p), "0%");
+assert.equal(all(p, ".mix-rows .mt-part").length, 2);
+assert.equal(one(p, ".mt-on").textContent, "");
+assert.ok(!saidOn(p));
+assert.equal(all(p, ".mt-mixlist .tq-row.on").length, 0);
+const none = await rulesPage((v) => hers(v, { crew_has: null, rules: [rule], holding: [0], rule_on: 0 }));
+choose(none, ".rules-page .head-pick", "ann");
+assert.ok(!rows(none).map((row) => atRest(row)[4]!).some((why) => why.includes("on now")));

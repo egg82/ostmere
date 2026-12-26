@@ -5,10 +5,11 @@ import { picker, type Choice } from "../shell/pick/picker";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
 import { named } from "./hands";
+import { shared } from "./facts";
 import { wholeJob } from "./job";
 import { mixList } from "./list/list";
 
-export interface HeadShown { view: View; people: Choice[]; owner: string; name: string; state: string; users: string[] }
+export interface HeadShown { view: View; people: Choice[]; owner: string; mix: string; name: string; state: string; users: string[] }
 export interface HeadHooks { back(): void; person(id: string): void; mix(owner: string, id: string): void }
 
 /** The list hangs under the name on a wide page, and stands on the foot of a phone. */
@@ -27,7 +28,7 @@ function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => v
 export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { node: HTMLElement; draw(shown: HeadShown): void; shut(): void } {
   const node = el("header", "mix-head");
   const back = el("button", "quiet-button head-sign", "\u2039");
-  const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users");
+  const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users"), has = el("span", "mt-r mt-has");
   back.type = mix.type = "button";
   back.addEventListener("click", on.back);
   mix.append(name, el("span", "tq-chev"));
@@ -38,7 +39,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   let crews = "";
   crew.type = "button";
   crew.addEventListener("click", () => { on.person(crews); });
-  node.append(back, person.node, list.node, crew, state, users, job.node, list.said);
+  node.append(back, person.node, list.node, has, crew, state, users, job.node, list.said);
 
   return {
     node,
@@ -48,8 +49,11 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       person.draw(shown.people, shown.owner);
       named(ctx, mix, name, shown.name);
       setText(state, shown.state);
-      const has = shown.view.days.find((d) => d.owner === shown.owner)?.crew_has;
-      const by = shown.view.days.find((d) => d.owner === has);
+      const day = shown.view.days.find((d) => d.owner === shown.owner);
+      const part = day?.running === shown.mix ? day.mix_has : null;
+      has.hidden = part === null;
+      setText(has, part === null ? "" : `${shared(part)}%`);
+      const by = shown.view.days.find((d) => d.owner === day?.crew_has);
       crews = by?.owner ?? "";
       crew.hidden = !by;
       setText(crew, by ? ctx.word("with_crew", { crew: by.name }) : "");

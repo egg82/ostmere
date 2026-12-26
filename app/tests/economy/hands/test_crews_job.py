@@ -9,7 +9,7 @@ from ashfall_app.design.cards import ByCrew, Card, Crew, Member
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import CrewTarget, Effect, PersonTarget
 from ashfall_app.design.ids import CrewId, PersonId, StretchId
-from ashfall_app.economy.cardlife.has_them import Jobs, jobs_of
+from ashfall_app.economy.cardlife.has_them import Jobs, Said, jobs_of, said
 from ashfall_app.economy.hands.bar import bar_of
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import hands_now
@@ -31,12 +31,12 @@ UNDER_WAY = CardState(work=Segment(0, 0, 0))
 
 
 def town(people: Sequence[PersonId], states: dict[CardId, CardState], cards: Sequence[Card] = (WALLS,),
-         crews_mix: Sequence[CardShare] = (), size: int | None = None, effects: Sequence[Effect] = ()) -> Loop:
+         crews_mix: Sequence[CardShare] = (), size: int | None = None, effects: Sequence[Effect] = (), own: MixId | None = MixId("own")) -> Loop:
     crew = Crew(STONE, ALWAYS, None, tuple(Member(PersonTarget(who), ALWAYS) for who in people), size, (), StretchId("i-0"))
     made = replace(small(*effects, cards=(CARVE, *cards), stores=("spoons", "nails")),
                    people={p: (Case(ALWAYS, True),) for p in (ANN, BOB, CAT)}, crews=(crew,))
     mixes = [Mix(MixId("own"), "own", (CardShare(CARVE.id, 10_000),))]
-    days: dict[PersonId | CrewId, Day] = {ANN: Day(MixId("own"))}
+    days: dict[PersonId | CrewId, Day] = {ANN: Day(own)}
     if crews_mix:
         mixes.append(Mix(MixId("crews"), "crews", tuple(crews_mix)))
         days[STONE] = Day(MixId("crews"))
@@ -46,10 +46,10 @@ def town(people: Sequence[PersonId], states: dict[CardId, CardState], cards: Seq
     return loop
 
 
-def found(loop: Loop) -> Jobs:
+def found(loop: Loop, own: MixId | None = MixId("own")) -> Jobs:
     """Ann's, whose lines, claims, mix and idle time come to the whole day."""
     at = loop.now()
-    mix = shares_of(at.town, MixId("own"))
+    mix = shares_of(at.town, own)
     got, of = jobs_of(at.town, at.workers, at.table, ANN, mix), bar_of(at.town, at.workers, at.table, ANN)
     assert of is not None
     claimed = sum((n for _, n in claims(got)), Fraction(0))
@@ -58,6 +58,12 @@ def found(loop: Loop) -> Jobs:
         assert of.lines[got.whole] + claimed == 1
     elif got.crew is not None:
         assert sum((n for _, n in got.parts), Fraction(0)) + claimed + of.idle == 1
+    page = said(got, own is not None)
+    percents = [n for _, n in page.parts] + [n for _, n in page.claims]
+    assert all(n > 0 and n % 100 == 0 for n in percents) and sum(percents) <= 10_000
+    # a crew leaves the rest idle; a job that has them has no share on the page
+    if page.mix is not None and got.crew is None and got.whole is None:
+        assert sum(percents) + page.mix == 10_000
     return got
 
 
@@ -131,3 +137,39 @@ def test_a_crews_lines_have_somebody_with_a_mix_of_their_own_until_they_run_dry(
 
 def test_a_crew_of_one_is_not_a_crew_that_has_them() -> None:
     assert found(town((ANN,), {}, (QUARRY,), size=1)).crew is None
+
+
+def page(loop: Loop, own: MixId | None = MixId("own")) -> tuple[list[int], list[int], int | None]:
+    got: Said = said(found(loop, own), own is not None)
+    return [n for _, n in got.parts], [n for _, n in got.claims], got.mix
+
+
+def test_thirds_come_to_the_whole_and_the_mix_that_gets_none_has_nought() -> None:
+    assert page(town((ANN, BOB, CAT), {WALLS.id: UNDER_WAY}, (WALLS, QUARRY, SAW))) == ([3_400, 3_300, 3_300], [], 0)
+
+
+def test_claims_alone_are_lines_and_the_mix_has_the_rest() -> None:
+    eighteen = town((ANN,), {WALLS.id: CardState(stage=1)}, size=1, effects=(takes("rounds", 18, "percent", PersonTarget(ANN)),))
+    assert claims(found(eighteen)) == [("rounds", Fraction(18, 100))]
+    assert page(eighteen) == ([], [1_800], 8_200)
+
+
+def test_a_mix_that_has_the_whole_day_has_no_number() -> None:
+    assert page(town((ANN,), {WALLS.id: CardState(stage=1)}, size=1)) == ([], [], None)
+
+
+def test_a_job_that_has_them_leaves_the_mix_nought() -> None:
+    assert page(town((ANN,), {WALLS.id: UNDER_WAY}, size=1)) == ([], [], 0)
+
+
+def test_two_jobs_that_only_together_leave_the_mix_nothing_are_two_lines() -> None:
+    patch, hoe = (replace(card(n), doer=ByCrew(PersonTarget(ANN)), work_hh=HOURS) for n in ("patch", "hoe"))
+    got = town((ANN,), {patch.id: UNDER_WAY, hoe.id: UNDER_WAY}, (patch, hoe), size=1)
+    assert found(got).whole is None and page(got) == ([5_000, 5_000], [], 0)
+
+
+def test_somebody_with_no_mix_in_a_crew_has_its_lines() -> None:
+    loop = town((ANN, BOB), {}, (QUARRY, SAW), own=None)
+    got = found(loop, None)
+    assert got.crew == STONE and [c for c, _ in got.parts] == [QUARRY.id, SAW.id]
+    assert page(loop, None) == ([5_000, 5_000], [], None)

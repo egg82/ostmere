@@ -860,6 +860,11 @@ export interface components {
             claims: components["schemas"]["Claim"][];
             /** @description The crew of several that has them while their own mix gets no hours. It may have no row of its own. */
             crew_has: components["schemas"]["Id"] | null;
+            /**
+             * Mix Has
+             * @description On somebody else's day, what the mix that runs has of it, in basis points: at 0 it is not on. Null: all of it, or no mix.
+             */
+            mix_has: number | null;
             /** Rules */
             rules: components["schemas"]["Rule"][];
             /**

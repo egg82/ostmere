@@ -6,7 +6,7 @@ import { restLines } from "./after";
 import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was } from "./does";
 import { edited } from "../drafts";
 import type { Editing } from "../editing";
-import { idleIn, nameOf } from "../facts";
+import { idleIn, nameOf, noMixOn } from "../facts";
 import { byRule } from "../list/list";
 import type { Row } from "./rows";
 import { keyOf, refOf, shareOf, WHOLE, type Ref } from "../shares";
@@ -21,10 +21,10 @@ export function dayIdle(view: View, day: View["days"][number]): number | null {
   return day.crew_has === null ? null : Math.max(0, WHOLE - [...day.job_parts, ...day.claims].reduce((sum, line) => sum + line.share, 0));
 }
 
-/** "on now" of the mix being edited, or which other one is. Nothing while a crew has them, since none of theirs is (811). */
+/** "on now" of the mix being edited, or which other one is. Nothing while none of theirs is on. */
 export function stateOf(ctx: ScreenContext, now: Editing): string {
   const { view, day, mix } = now;
-  if (day.crew_has !== null) return "";
+  if (noMixOn(day)) return "";
   if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
   const other = view.mixes.find((m) => m.mix === (day.running ?? day.active));
   if (other === mix) return ctx.word("rule_on");

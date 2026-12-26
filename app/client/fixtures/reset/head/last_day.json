@@ -343,6 +343,7 @@
     "job_parts": [],
     "claims": [],
     "crew_has": null,
+    "mix_has": null,
     "rules": [],
     "passed": [],
     "rule_on": null,

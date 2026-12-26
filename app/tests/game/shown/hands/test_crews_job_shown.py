@@ -45,7 +45,7 @@ def day(size: int | None, state: CardState, beside: bool = False, word: bool = T
 def test_their_day_names_the_crews_job_until_it_ends(size: int | None) -> None:
     under_way = day(size, CardState(work=Segment(0, 0, 0)))
     assert (under_way.job, under_way.on) == (WALLS.id, None) and under_way.running == ANN
-    assert under_way.crew_has == (None if size else HEARTH)
+    assert under_way.crew_has == (None if size else HEARTH) and under_way.mix_has == 0
     assert day(size, CardState(stage=1)).job is None
 
 
@@ -57,4 +57,8 @@ def test_a_job_with_a_part_of_their_day_is_a_line_of_it_and_not_what_has_them() 
 @pytest.mark.parametrize("word", [True, False])
 def test_the_crews_lines_leave_their_mix_unsaid_and_name_the_crew(word: bool) -> None:
     lines = day(None, CardState(stage=1), beside=True, word=word)
-    assert (lines.job, lines.job_parts, lines.crew_has) == (None, ((QUARRY.id, 10_000),), HEARTH)
+    assert (lines.job, lines.job_parts, lines.crew_has, lines.mix_has) == (None, ((QUARRY.id, 10_000),), HEARTH, 0)
+
+
+def test_a_mix_that_has_their_whole_day_is_sent_no_number() -> None:
+    assert day(1, CardState(stage=1)).mix_has is None

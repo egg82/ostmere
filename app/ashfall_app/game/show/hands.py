@@ -5,7 +5,7 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
-from ...economy.cardlife.has_them import Jobs, jobs_of
+from ...economy.cardlife.has_them import Jobs, jobs_of, said
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cardlife.theirs import named_alone
@@ -102,14 +102,14 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
     if whose != PLAYER and job is not None:
         by = None   # no rule of theirs is what has them
+    on = said(replace(got, whole=job), whose not in (None, PLAYER) and now.mix in known)
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
-                   tuple((card, round(part * ALL)) for card, part in got.parts),
-                   tuple(ClaimView(c.source, round(c.gets * ALL), c.short > 0) for c in got.claims), got.crew)
+                   on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix)
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:

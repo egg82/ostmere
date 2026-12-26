@@ -7,7 +7,7 @@ import { Doing } from "../../work/doing";
 import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
-import { nameOf } from "../facts";
+import { nameOf, noMixOn } from "../facts";
 import { offers, PERCENT, refOf, WHOLE } from "../shares";
 
 type Mix = View["mixes"][number];
@@ -147,15 +147,15 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
-      const held = runs && day.job !== null, crews = runs && day.crew_has !== null;
-      node.classList.toggle("on", runs && !held && !crews);
+      const held = runs && day.job !== null, off = runs && noMixOn(day);
+      node.classList.toggle("on", runs && !held && !off);
       pick.setAttribute("aria-pressed", String(chosen));
       setText(tick, chosen ? "\u2713" : "");
       setText(name, mix.name);
       setText(side, ctx.word("edit"));
       side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
       const notes = [
-        ...(held ? [afterJob(ctx, view, day), ...byRule(ctx, day)] : runs && !crews ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(held ? [afterJob(ctx, view, day), ...byRule(ctx, day)] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
         ...(chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),

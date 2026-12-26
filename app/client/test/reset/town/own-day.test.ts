@@ -67,3 +67,10 @@ assert.equal(had.length, 1);
 assert.equal(had[0]!.querySelector(".person-mix")!.textContent, `with ${crew.name}`);
 assert.equal(had[0]!.querySelector(".mix-split"), null);
 assert.equal(had[0]!.dataset["owner"], crew.owner);
+
+// with no crew to name, a mix that gets none of the day isn't said either (814)
+day.crew_has = null;
+day.mix_has = 0;
+p = await town(job.card);
+const none = [...p.root.querySelectorAll(".townsfolk .to-person")].filter((b) => b.parent!.querySelector(".person-name")?.textContent.startsWith(them.name));
+assert.equal(none[0]!.querySelector(".person-mix"), null);

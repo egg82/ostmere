@@ -155,6 +155,8 @@ class DayView:
     """Of anybody but the player: the claims beside `job` or `job_parts`, each with its own part and not a sum of those before (810)."""
     crew_has: str | None = None
     """The crew of several whose work has them, while their own mix gets no hours: the mix is then nowhere said to be on (811)."""
+    mix_has: int | None = None
+    """Of anybody but the player: what the mix that is on has of their day, in basis points (814). None: all of it, or no mix."""
 
 
 @dataclass(frozen=True)

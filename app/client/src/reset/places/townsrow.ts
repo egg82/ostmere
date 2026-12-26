@@ -2,6 +2,7 @@
 import { el, only, place } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
 import { dayName } from "../mixes/entry";
+import { noMixOn } from "../mixes/facts";
 import { WHOLE } from "../mixes/shares";
 import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { face } from "../scene/face";
@@ -38,12 +39,12 @@ function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
 }
 
 /** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. `beside` is the job the row already
- *  says: a mix that is that job alone is not said again. While a crew has them no mix is said: "with {crew}" stands there, and the button
- *  opens that crew's day (811). */
+ *  says: a mix that is that job alone is not said again. No mix that gets none of the day is said (814). While
+ *  a crew has them "with {crew}" stands there, and the button opens that crew's day (811). */
 export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside: string | null = null): void {
   const crew = view.days.find((d) => d.owner === day.crew_has), by = crew ? ctx.word("with_crew", { crew: crew.name }) : "";
   button.dataset["owner"] = crew?.owner ?? day.owner;
-  const on = day.crew_has === null ? mixOf(view, day) : undefined, [first, ...rest] = on?.parts ?? [];
+  const on = noMixOn(day) ? undefined : mixOf(view, day), [first, ...rest] = on?.parts ?? [];
   const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
   fill(button, [says, mix?.name, split, whose, by], () => {
     const nodes = [...lead()];
