@@ -15,6 +15,8 @@ const view: Wire["View"] = at([
   { ...LINE, price: [price("meal", 2, 9)], round_hour: hourly([price("meal", 12, 9)]) },
   { group: "every_day", one_tap: "start", queue_as: null, work: 3600, mixable: true, round_hour: hourly([price("salt", 12, 20)]) },
   { ...LINE, price: [price("salt", 2, 0)], blocked: { reason: null, unmet: [], halves: [], short: [{ store: "salt", name: "salt", one: null, units: 7_200_000 }], waits_for: [], unfelt: null } },
+  // a job that is no line, with a round of four seconds: the server says it by the hour too
+  { card: "cook_roots", group: "every_day", one_tap: "start", queue_as: null, work: 4, mixable: true, paragraphs: [], price: [price("roots", 3, 9)], round_hour: hourly([price("roots", 2700, 9)]) },
 ], { days: [{ ...base.days[0]!, owner: "player", job: null }] });
 
 const sent: Wire["Action"][] = [];
@@ -27,6 +29,11 @@ const open = (id: string): boolean => sheet(p, id)?.open === true;
 const needs = (id: string): string => row(p, id).querySelector(".card-needs")!.textContent;
 
 // a round's price, not an hour's
+assert.ok(needs("cook_roots").includes("roots") && !/an hour|2,?700/.test(needs("cook_roots")), needs("cook_roots"));
+row(p, "cook_roots").querySelector(".card-more")!.click();
+await wait(20);
+assert.ok(sheet(p, "cook_roots").textContent.includes("roots") && !/2,?700/.test(sheet(p, "cook_roots").textContent), sheet(p, "cook_roots").textContent);
+sheet(p, "cook_roots").close();
 assert.ok(needs("x1").includes("meal") && !needs("x1").includes("an hour"), needs("x1"));
 assert.ok(row(p, "x3").classList.contains("unready"), "a store short");
 assert.ok(row(p, "x0").classList.contains("ready"));

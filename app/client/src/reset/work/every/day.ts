@@ -1,5 +1,5 @@
-// What the block of the everyday jobs says of one of them (SC24): its share of the day, what it brings for an hour of work, and
-// whether it waits.
+// What the block of the everyday jobs says of one of them (SC24): its share of the day, and whether it waits. One with a round
+// says what the round asks and gives, as in the opening (854).
 import { OUT, THIRD } from "../../mixes/keys";
 import { rowSaid, shared } from "../../mixes/facts";
 import { PERCENT, shareIn } from "../../mixes/shares";
@@ -29,10 +29,6 @@ export function shareSaid(ctx: ScreenContext, view: View, card: Card): string {
   const share = shareNow(view, card.card);
   return share > 0 ? ctx.word("share_day", { n: rowSaid(view.mixes, running(view), card.card) ?? shared(share) }) : ctx.word("share_none");
 }
-
-/** The card as its tile reads it: a job that is done round after round asks and brings by the hour (SC46). A line's card has what one
- *  round of it asks and gives (854). */
-export const byHour = (card: Card): Card => (everyDay(card) && card.queue_as !== "run" && card.round_hour ? { ...card, hour: card.round_hour, price: [] } : card);
 
 /** A store is short, or all it makes is full. Never for having no share. */
 export function waits(view: View, card: Card): boolean {
