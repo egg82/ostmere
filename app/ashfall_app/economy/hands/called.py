@@ -10,7 +10,7 @@ from ..cardlife.run_in import one_more
 from ..cards import Wait, all_day, started, state_of, waits
 from ..limits import rule_lines
 from ..shares import Table
-from ..stages import finished, runs_by_tap, takes_hands, under_way
+from ..stages import finished, runs_by_tap, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
@@ -38,7 +38,8 @@ def _handed(town: Town) -> Economy:
     if (taken := all_day(town)) and day.tap != taken[0]:
         return _given_up(economy, day, taken[0])
     for card, state in economy.cards.items():
-        if day.tap is None and state.tapped and takes_hands(town.plan.catalogue.cards[card], town.facts) and under_way(state):
+        job = town.plan.catalogue.cards[card]
+        if day.tap is None and state.tapped and not started_once(job) and takes_hands(job, town.facts) and under_way(state):
             return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card)})
     return economy
 
@@ -52,7 +53,7 @@ def _given_up(economy: Economy, day: Day, to: CardId) -> Economy:
 
 
 def _tappable(town: Town, card: Card) -> bool:
-    return waits(town, card) == (Wait.TAP,) or lent(state_of(town.economy, card.id), card, town.facts)
+    return waits(town, card) == (Wait.TAP,) or lent(town, card)
 
 
 def _left(town: Town) -> Economy:
@@ -116,7 +117,7 @@ def _next(town: Town) -> Economy:
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
     now = _without_own(town, before_next(town, day))
-    left_off = lent(state_of(town.economy, card.id), card, town.facts) if isinstance(head, QueuedTap) else rest_of(town.economy, card.id).done > 0
+    left_off = lent(town, card) if isinstance(head, QueuedTap) else rest_of(town.economy, card.id).done > 0
     if now.mix is not None and not left_off or now.card is not None and not card.passes:
         return town.economy
     if isinstance(head, QueuedRun):

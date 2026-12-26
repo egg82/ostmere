@@ -7,7 +7,7 @@ import { changed, page, payload, wait } from "../page";
 import { at, row, sheet, tap, type Card } from "../work/tiles";
 
 const base = payload<Wire["Shown"]>("thirty_cards").view;
-const JOB: Partial<Card> = { group: "every_day", one_tap: null, work: 0, mixable: true };
+const JOB: Partial<Card> = { group: "every_day", one_tap: null, work: 0, mixable: true, tap_takes: 45 };
 const hourly = (price: Card["price"]): Card["hour"] => ({ price, makes: [] });
 const part = (card: string, share: number): Wire["Part"] => ({ kind: "card", card, share, name: null, finished: false });
 const MIXES: Wire["Mix"][] = [
@@ -38,7 +38,7 @@ const said = (id: string): string[] => keys(id).map((b) => b.querySelector("b")!
 const groups = p.root.querySelectorAll(".work-group").filter((g) => !g.hidden);
 assert.equal(groups.at(-1)!.querySelector(".group-title")!.textContent.trim(), "Every day");
 assert.deepEqual(groups.at(-1)!.querySelectorAll(".card-title").map((n) => n.textContent), ["card 1", "card 2", "card 3", "card 4", "card 5"]);
-assert.deepEqual(["x1", "x2", "x3", "x4"].map(foot), ["20% of your day", "25% of your day", "not in your mix", "by itself"]);
+assert.deepEqual(["x1", "x2", "x3", "x4"].map(foot), ["45s", "45s", "45s", "by itself"]);
 assert.ok(["x1", "x2", "x3", "x4"].every((id) => row(p, id).classList.contains("every-day") && !row(p, id).classList.contains("unready")));
 assert.ok(row(p, "x5").classList.contains("unready"), "a store short");
 assert.ok(row(p, "x5").querySelector(".card-needs")!.textContent.includes("stones"));

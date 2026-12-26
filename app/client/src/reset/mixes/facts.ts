@@ -1,7 +1,7 @@
 // What the mix page reads of stores and the day, from the payloads alone.
 import type { Wire } from "../../api/reset";
 import { heldAt } from "../shell/amounts";
-import { days, hoursOf, span } from "../shell/clock";
+import { days, hoursOf, lasting, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { idleOf, keyOf, refOf, shareIn, wholes, WHOLE, type Part, type Ref } from "./shares";
 
@@ -17,8 +17,8 @@ const HOUR = 3600, DAY = 24 * HOUR;
 /** An answer is a few seconds old when it is read, and its day isn't written as 23 hours for that. */
 const SLACK = 60;
 
-/** A time from now as it is written. `about`: it goes by the pace of the day that a forecast looked at, and is in whole days (SC40). */
-export const saying = (ctx: ScreenContext, d: number, about: boolean): string => (about ? ctx.word("goal_about", { d: days(Math.max(1, Math.round(d / DAY))) }) : span(d));
+/** A time from now as it is written: of a store or a goal by `span`, a guess. `about`: it goes by the pace of the day that a forecast looked at, and is in whole days (SC40). */
+export const saying = (ctx: ScreenContext, d: number, about: boolean, written = span): string => (about ? ctx.word("goal_about", { d: days(Math.max(1, Math.round(d / DAY))) }) : written(d));
 
 /** "over" and how far a forecast looked: whole days, or whole hours under one. Null: not an hour. */
 export function beyond(ctx: ScreenContext, seen: number): string | null {
@@ -29,8 +29,8 @@ export function beyond(ctx: ScreenContext, seen: number): string | null {
 
 /** When a goal or a skill's level lands on one side of an edit, as written. Past what its forecast looked at it is "about"; with none,
  * nothing of it moved, and it says how far the forecast looked (SC40). */
-export function landsIn(ctx: ScreenContext, at: number | null, p: Pick<Wire["Preview"], "until_at">): string | null {
-  return at === null ? beyond(ctx, p.until_at) : saying(ctx, at - ctx.now(), at > p.until_at);
+export function landsIn(ctx: ScreenContext, at: number | null, p: Pick<Wire["Preview"], "until_at">, written = lasting): string | null {
+  return at === null ? beyond(ctx, p.until_at) : saying(ctx, at - ctx.now(), at > p.until_at, written);
 }
 
 /** It with its "in". "over …" stands by itself. */

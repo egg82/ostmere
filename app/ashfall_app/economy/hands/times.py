@@ -1,21 +1,28 @@
 """How often a card that repeats was done, and the round that the player's hands are on. One with a bar of its own counts its stages. A
 line of the mix has none, so what the player's hands put in is kept, and a round is each whole bar of it, however the work was asked for."""
-from collections.abc import Sequence
+import math
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import replace
+from fractions import Fraction
 
 from ...design.cards import Again, Card
 from ...design.conditions import Facts
+from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER
+from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..cardlife.run_in import lasts
 from ..cards import state_of
 from ..settling.spans import moved, reaches
-from ..shares import NONE, Line, Worker
-from ..stages import runs_by_tap
-from ..state import Economy
+from ..skills.tops import faster
+from ..shares import NONE, WHOLE, Line, Worker
+from ..stages import runs_by_tap, takes_hands
+from ..state import Day, Economy
 from ..stores import Town
-from .line_runs import Each, bar_now, by_sheet, has_hands, hurried, left, length, put_in, rate_of, rest_of, running, seconds, whole
-from .people import hands_now
+from .line_runs import HOUR, Each, bar_now, by_sheet, has_hands, hurried, left, length, put_in, quicker, rate_of, rest_of, running, seconds, whole
+from .pace import fit
+from .people import Folk, hands_now
 
 WORKED = "worked:"
 """A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill. For a line of a later
@@ -103,6 +110,31 @@ def bar_shown(town: Town, each: Each, card: Card) -> int:
     if lasts(town.economy.tallies, card) is None and (on := round_on(town, each, card)):
         return on[1] // RATE_SCALE
     return seconds(town, card, length(town, rest_of(town.economy, card.id)))
+
+
+def tap_takes(town: Town, each: Each, cards: Iterable[Card]) -> Mapping[CardId, int]:
+    """The seconds until the bar is full that a tap of each would give the player's hands now, with what is done of it kept and whoever
+    else is on the job staying there. Not of the one that they are on, nor of any while the player can't work."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    free = replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=None, slowed=None)}))
+    folk, out = Folk(free), dict[CardId, int]()
+    able, claims = fit(free, PLAYER) * folk.quick(PLAYER), folk.claims_of(PLAYER)
+    if PLAYER in folk.away:
+        return out
+    for card in cards:
+        if card.stretch == OPENING or day.tap == card.id or not (runs_by_tap(card) or takes_hands(card, town.facts)):
+            continue
+        hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE))
+        if card.standing:
+            work, hands = left(town, rest_of(town.economy, card.id)), hands * quicker(town, card)
+        else:
+            state = state_of(town.economy, card.id)
+            work = int((first(card.work_hh, town.facts.holds) or NONE) * HOUR) * RATE_SCALE - (state.work.start_value if state.work else state.given)
+            hands += sum((n.get(card.id, NONE) for who, n in each.items() if who != PLAYER), NONE)
+        pace = hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
+        if work > 0 and pace > 0:
+            out[card.id] = math.ceil(Fraction(work, RATE_SCALE) / pace)
+    return out
 
 
 def times_done(economy: Economy, card: Card, facts: Facts) -> int | None:

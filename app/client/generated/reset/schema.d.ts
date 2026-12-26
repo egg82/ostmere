@@ -577,10 +577,11 @@ export interface components {
             laid_for: components["schemas"]["Thing"] | null;
             /**
              * Share Ask
-             * @description The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.
-             *     With `nobody_on` it is begun already, and the closed row says that nobody is on it.
+             * @description The player's mix has no share of this job: its card asks for one, and `start_share` gives it. With `one_tap` a tap starts it at once.
              */
             share_ask: boolean;
+            /** Tap Takes */
+            tap_takes: number | null;
             /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
             one_tap: components["schemas"]["CardTap"] | null;
             /**

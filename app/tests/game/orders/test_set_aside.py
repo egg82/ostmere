@@ -45,8 +45,8 @@ def offered(made: Catalogue) -> Save:
 
 
 def started(save: Save, made: Catalogue) -> Save:
-    """Tapped while short of the store, and then given its share."""
-    tapped = did(save, made, Send(JOB, ()))
+    """Tapped while short of the store in an older save, which no tap can do now (869), and then given its share."""
+    tapped = replace(save, economy=replace(save.economy, cards={**save.economy.cards, JOB: replace(state_of(save.economy, JOB), tapped=True)}))
     return did(tapped, made, StartShare(JOB, MAIN, parts(tapped)))
 
 

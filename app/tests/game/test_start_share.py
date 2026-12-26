@@ -68,7 +68,9 @@ def test_the_job_asks_for_a_share_before_and_after_it_is_paid(offered: Save, pai
     before = card(view(offered, made))
     assert before.share_ask and not before.nobody_on
     begun = card(view(decode(encode(paid)), made))
-    assert begun.share_ask and begun.nobody_on and begun.group is not CardGroup.UNDER_WAY
+    assert begun.share_ask and not begun.nobody_on and begun.ready_at is not None, "the tap has the hands on it, and the keys stay (869)"
+    left = card(view(replace(paid, economy=replace(paid.economy, days={**paid.economy.days, PLAYER: replace(paid.economy.days[PLAYER], tap=None)})), made))
+    assert left.share_ask and left.nobody_on and left.one_tap is not None and left.group is not CardGroup.UNDER_WAY
     assert not card(view(offered, made), CardId("cut_wood")).share_ask
 
 
@@ -90,6 +92,7 @@ def test_one_action_pays_starts_and_gives_the_share(offered: Save, made: Catalog
     going = did(offered, made, StartShare(JOB, MAIN, parts(offered)))
     assert amount_in(going.economy, WOOD) < amount_in(offered.economy, WOOD)
     assert state_of(going.economy, JOB).work is not None and going.actions == offered.actions + 1
+    assert going.economy.days[PLAYER].tap is None, "a share takes no hands from the mix"
     assert card(view(going, made)).ready_at is not None
     assert next(m for m in going.economy.mixes if m.id == MAIN).parts == parts(offered)
 
@@ -114,11 +117,14 @@ def test_a_share_saved_in_the_running_mix_starts_the_job(offered: Save, made: Ca
     assert isinstance(got, Refusal) and got.why is Why.GONE
 
 
-def test_a_job_tapped_short_of_a_store_asks_too_and_is_not_tapped_again(offered: Save, made: Catalogue) -> None:
+def test_a_job_started_short_in_an_older_save_asks_too_and_is_not_tapped_again(offered: Save, made: Catalogue) -> None:
     economy = offered.economy
     bare = {**economy.cards, JOB: replace(economy.cards[JOB], pile={})}
     empty = {**economy.stores, WOOD: replace(economy.stores[WOOD], start_value=0)}
-    tapped = did(replace(offered, economy=replace(economy, cards=bare, stores=empty)), made, Send(JOB, ()))
+    dry = replace(offered, economy=replace(economy, cards=bare, stores=empty))
+    got = act(dry, made, economy.time, Send(JOB, ()), dry.actions)
+    assert isinstance(got, Refusal) and got.why is Why.SHORT, "as in the opening (869)"
+    tapped = replace(dry, economy=replace(dry.economy, cards={**bare, JOB: replace(bare[JOB], tapped=True)}))
     assert state_of(tapped.economy, JOB).tapped and state_of(tapped.economy, JOB).work is None
     assert card(view(tapped, made)).share_ask
     mixed = did(tapped, made, StartShare(JOB, MAIN, parts(tapped)))

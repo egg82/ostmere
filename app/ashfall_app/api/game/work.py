@@ -242,8 +242,8 @@ class Card(Wire):
     """What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store."""
     laid_for: Thing | None   # the started build that takes what it makes while its stores are full: `laid_by` stands in place of `full`
     share_ask: bool
-    """The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.
-    With `nobody_on` it is begun already, and the closed row says that nobody is on it."""
+    """The player's mix has no share of this job: its card asks for one, and `start_share` gives it. With `one_tap` a tap starts it at once."""
+    tap_takes: int | None   # seconds that a tap would have the player's hands on it; null: it has them, or no tap of it takes them, or the opening is on
     one_tap: CardTap | None
     """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
     blocked: Block | None

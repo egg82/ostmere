@@ -15,7 +15,7 @@ from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send
+from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, Why
 from ashfall_app.game.api import act, advance, new_save, view
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -119,10 +119,12 @@ def test_the_four_stand_for_a_week_with_full_stores_and_have_no_hands(week: list
 @pytest.mark.parametrize("name", FOUR)
 def test_one_tap_starts_it_and_every_stage_follows_over_a_store_that_ran_dry(name: CardId, town: Save, made: Catalogue) -> None:
     card = made.cards[name]
-    save = did(dried(town, made, name), made, Send(name, ()))
-    assert state_of(save.economy, name).tapped and state_of(save.economy, name).work is None, "started short, it waits"
+    if isinstance(card.doer, ByCrew) and card.doer.crew is None:
+        short = act(dried(town, made, name), made, town.economy.time, Send(name, ()), town.actions)
+        assert isinstance(short, Refusal) and short.why is Why.SHORT, "as in the opening (869)"
+    save = did(filled(town, made, name), made, Send(name, ()))
     for stage in range(card.stages or 0):
-        assert state_of(save.economy, name).stage == stage and state_of(save.economy, name).work is None
+        assert state_of(save.economy, name).stage == stage and (stage == 0 or state_of(save.economy, name).work is None)
         save = later(filled(save, made, name), made, 1)
         assert state_of(save.economy, name).work is not None, "it begins by itself once the stores can pay"
         for _ in range(60):

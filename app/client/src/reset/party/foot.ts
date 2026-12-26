@@ -3,7 +3,7 @@ import { scrollPageBy } from "../frame/scroll";
 import { el, setText } from "../../ui/dom";
 import { MoreCue } from "../../ui/morecue";
 import { itemsNeeded } from "../shell/amounts";
-import { span } from "../shell/clock";
+import { lasting, span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import type { ScreenContext } from "../shell/screen";
 import { amount, type Card } from "../work/facts";
@@ -113,6 +113,6 @@ function withFull(stops: string, full: string): string {
 function tripOf(ctx: ScreenContext, party: Party): string {
   const food = itemsNeeded(party.food_units);
   const takes = [...(party.food_units > 0 ? [`${food} ${ctx.word(food === "1" ? "meals" : "many/meals")}`] : []), ...party.fuel.map(amount)];
-  const parts = [...(party.trip > 0 ? [ctx.word("out_until", { t: span(party.trip) })] : []), ...(takes.length > 0 ? [takes.join(", ")] : [])];
+  const parts = [...(party.trip > 0 ? [ctx.word("out_until", { t: lasting(party.trip) })] : []), ...(takes.length > 0 ? [takes.join(", ")] : [])];
   return [parts.join(" \u00b7 "), ...(party.cold.length > 0 ? [ctx.word("party_cold")] : [])].filter((t) => t !== "").join(". ");
 }

@@ -1,7 +1,7 @@
 // What a card says of itself, from the view alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
 import { itemsNeeded, itemsRate, nameFor } from "../shell/amounts";
-import { span } from "../shell/clock";
+import { lasting, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
 export type Card = Wire["Card"];
@@ -36,7 +36,7 @@ export function priceText(price: Wire["Amount"][], most = price.length): string 
 
 /** A price in work: under a tenth of an hour as a length of time, and from there in hours to one place. */
 export function workText(ctx: ScreenContext, work: number): string {
-  if (work < 360) return span(work);
+  if (work < 360) return lasting(work);
   const hours = Math.round(work / 360) / 10;
   return `${hours} ${ctx.word(hours === 1 ? "hours" : "many/hours")}`;
 }
@@ -84,12 +84,12 @@ export function endsOf(view: View, card: Card): number | null {
 }
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */
-export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: span(seconds) }));
+export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: lasting(seconds) }));
 
 /** When it ends or its people are back: the later news first, since a job that is out ends when they are back. */
 export function whenText(ctx: ScreenContext, card: Card): string | null {
   if (card.nobody_on) return ctx.word("nobody_on");
-  if (card.back_at !== null) return ctx.word("out_until", { t: span(card.back_at - ctx.now()) });
+  if (card.back_at !== null) return ctx.word("out_until", { t: lasting(card.back_at - ctx.now()) });
   if (card.ready_at !== null) return leftText(ctx, card.ready_at - ctx.now());
   return null;
 }
@@ -110,11 +110,14 @@ export const underWay = (view: View, card: Card): boolean => card.nobody_on || c
 /** It is under way, or is in a mix that runs. */
 export const going = (view: View, card: Card): boolean => underWay(view, card) || workersOf(view, card.card).length > 0;
 
-/** Something else has the hands, for a card of the opening or an everyday job that is short of nothing: it can't be started yet, though it could be soon. */
+/** Something else has the hands, for a card that is short of nothing: it can't be started yet, though it could be soon. */
 export const held = (view: View, card: Card): boolean =>
-  (view.opened !== null || card.group === "every_day") && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0)
-  // the mix's round of an everyday job is none that a tap goes on with
-  && !(card.group === "every_day" ? handsOn(view, card) : worked(view, card));
+  card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0)
+  // after the opening the mix's round and what others do is none that a tap goes on with
+  && !(view.opened === null ? handsOn(view, card) : worked(view, card));
+
+/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands it is started, and the keys stay in the opened card (869). */
+export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start";
 
 /** Begun, with no share in the player's mix (765). */
 export const unworked = (card: Card): boolean => card.share_ask && card.nobody_on;
