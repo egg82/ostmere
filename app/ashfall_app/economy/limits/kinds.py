@@ -4,7 +4,7 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
-from ...design.conditions import Atom, Fact, Op
+from ...design.conditions import Atom, Fact, Join, Op
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId
@@ -19,6 +19,10 @@ NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_
 
 _GIFTS: Same[tuple[Effect, ...]] = Same()
 _LOADED: Same[frozenset[EffectId]] = Same()
+
+
+NIGHTS_OF_WOOD = StoreId("nights_of_wood")
+"""A count of nights, not a store: limits/wood.py takes it out of the dry wood."""
 
 
 def fires(effect: Effect) -> bool:
@@ -52,8 +56,34 @@ def none_comes_back(effect: Effect) -> bool:
 
 def shares_in(share: Effect, rate: Effect) -> bool:
     """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
-    return (rate.on is On.STORE and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
+    return ((rate.on is On.STORE or share.id == HER_SHARE and rate.on is On.YIELD) and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
             and bool(set(town_stores(share)) & set(town_stores(rate))))
+
+
+HER_SHARE = EffectId("ii-2/r_site_patch_share")
+
+
+def her_share_off(effect: Effect) -> Effect:
+    """The sheets give the part of what is burned at the post that is Marian's. What the town has of it is the rest."""
+    if effect.id != HER_SHARE:
+        return effect
+    assert isinstance(effect.amount, Fraction)
+    return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount)
+
+
+POST_SAVED = EffectId("iii-4/r_at_post")
+
+
+def reached(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The post's saving as what multiplies its fire's need (761): all of it saved while the working reaches the whole need,
+    half while it reaches the lesser, as `fed_post` says."""
+    saved = catalogue.effects.get(POST_SAVED)
+    if saved is None:
+        return ()
+    assert isinstance(saved.amount, Fraction)
+    return tuple(replace(saved, id=EffectId(f"{POST_SAVED}@{gets}"), op=Do.TIMES, unit=None, amount=1 - saved.amount * part,
+                         when=Join(True, (saved.when, Atom(Fact.STATE, "fed_post", Op.IS, gets))))
+                 for gets, part in (("whole", 1), ("lesser", Fraction(1, 2))))
 
 
 def spoils(effect: Effect) -> bool:

@@ -61,4 +61,4 @@ def test_with_no_gate_nothing_is_penned() -> None:
 def test_the_real_cage_brings_half_on_an_unfed_dawn(made: Catalogue) -> None:
     cage = made.effects[EffectId("iii-2/r_cage_chitin")]
     assert [e.id for e in plan_of(made).scaling if shares_in(e, cage)] == ["iii-2/r_cage_unfed"]
-    assert [e.id for e in plan_of(made).scaling if e.on is On.YIELD] == ["iii-2/r_cage_unfed"]
+    assert [e.id for e in plan_of(made).scaling if e.on is On.YIELD] == ["ii-2/r_site_patch_share", "iii-2/r_cage_unfed"]
