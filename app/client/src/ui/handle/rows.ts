@@ -2,7 +2,7 @@
 // the place of another row named by its key. A row that can't be moved has no handle, and its room stays empty.
 // While a drag is on the list isn't drawn again, so no other row can come under the finger; the drop is by key, so it
 // moves the row that was taken up, or nothing.
-import { el, reducedMotion } from "../dom";
+import { el, reducedMotion, setText } from "../dom";
 import { RowDrag } from "./drag";
 import { glide } from "./glide";
 import { moveHandle, moveMenu } from "./handle";
@@ -123,6 +123,9 @@ function gripOf(row: HTMLElement, { list, drag, grips, rowOf, beside, step, many
   };
   const handle = moveHandle("", false, () => { toggle(key); }, go);
   drag.attach(handle, () => key);
+  // built once: a list that is drawn again under an open menu keeps the button that the keyboard is on
+  const items = moveMenu({ up: "", down: "", cls: "quiet-button" }, { first: false, last: false, move: go });
+  const [up, down] = [...items.children] as [HTMLButtonElement, HTMLButtonElement];
   menu.hidden = true;
   grips.set(row, () => {
     const labels = list.labels(), shown = isOpen(key) && many();
@@ -131,9 +134,12 @@ function gripOf(row: HTMLElement, { list, drag, grips, rowOf, beside, step, many
     handle.setAttribute("aria-expanded", String(shown));
     menu.hidden = !shown;
     if (!shown) { menu.replaceChildren(); return; }
-    const had = menu.contains(document.activeElement) ? [...menu.querySelectorAll("button")].indexOf(document.activeElement as HTMLButtonElement) : -1;
-    menu.replaceChildren(moveMenu({ ...labels, cls: "quiet-button" }, { first: beside(key, -1) === undefined, last: beside(key, 1) === undefined, move: go }));
-    if (had >= 0) handle.focus();
+    setText(up, labels.up);
+    setText(down, labels.down);
+    up.disabled = beside(key, -1) === undefined;
+    down.disabled = beside(key, 1) === undefined;
+    if (menu.firstElementChild !== items) menu.replaceChildren(items);
+    if ([up, down].some((b) => b.disabled && b === document.activeElement)) handle.focus();
   });
   return {
     cell,

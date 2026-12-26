@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { UPRIGHT } from "../../../src/ui/layout";
-import { pointer, type FakeEl } from "../../fake-dom";
+import { fakeDocument, pointer, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait } from "../page";
 import { press as tapOn, rows as ruleRows, rulesPage, withRules } from "../mixes/rules";
 import { carry, handleOf, key, lay } from "./handle";
@@ -54,6 +54,13 @@ const shown = (row: FakeEl): boolean => { const h = handleOf(row); return h !== 
   tapOn(buttonsOf(rows()[1]!)[1]!);
   await wait(60);
   assert.equal(sent(), "a c b", "Move down");
+
+  // a view that comes in while the menu is open leaves its buttons, and the keyboard on the one it is on
+  await queued(tap("a"), tap("b"), tap("c"));
+  const down = buttonsOf(rows()[1]!)[1]!;
+  down.focus();
+  await queued(tap("a"), tap("b"), tap("c"));
+  assert.ok(buttonsOf(rows()[1]!)[1] === down && fakeDocument.activeElement === down);
 
   await queued(tap("a"), tap("b"), tap("c"));
   key(rows()[2]!, "ArrowUp");

@@ -21,5 +21,5 @@
 .mix-rows .mt { padding-left: calc(5px + 2.75rem); }
 .mt > .row-grip { position: absolute; z-index: 1; left: 5px; top: .25rem; }
 .mt .mt-tap::after { left: calc(5px + 2.75rem); }
-.mt > .row-menu { grid-column: 1 / -1; }
+.mt > .row-menu { grid-column: 1 / -1; position: relative; z-index: 1; }   /* over the row's tap (.mt-tap::after) */
 .mt > .row-menu > .rule-menu { padding-left: 0; }
