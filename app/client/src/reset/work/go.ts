@@ -4,6 +4,7 @@ import { cardFirst } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
+import { everyDay } from "./every/day";
 import { type Card, going, handsOn, shortBy, underWay } from "./facts";
 import { runOnce } from "./run";
 
@@ -15,7 +16,7 @@ const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.
 
 function startOf(view: View, card: Card): Action | null {
   // taking up what was left asks nothing again: its settings were read as the stage started
-  if (card.share_ask || card.blocked !== null || asksFirst(card) && !card.nobody_on) return null;
+  if (everyDay(card) || card.share_ask || card.blocked !== null || asksFirst(card) && !card.nobody_on) return null;
   // short of a store before anything is begun, it opens with what is short (775)
   if (!underWay(view, card) && card.price.some((p) => shortBy(p) > 0)) return null;
   return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);
@@ -26,7 +27,8 @@ const stuck = (view: View, card: Card): boolean =>
 
 /** Whether a tap starts the card, or opens what it asks first; any other tap only opens it. A job the mix is doing can be started too,
  *  where a tap takes the hands to it; the job the hands are on can't. */
-export const canTap = (view: View, card: Card): boolean => !handsOn(view, card) && !waits(view, card) && (card.share_ask || startOf(view, card) !== null || !stuck(view, card));
+export const canTap = (view: View, card: Card): boolean =>
+  everyDay(card) || !handsOn(view, card) && !waits(view, card) && (card.share_ask || startOf(view, card) !== null || !stuck(view, card));
 
 /** `open` shows the card; `started` is told of a tap that starts it. If other work took the hands since the row was drawn, the start goes in Next,
  *  where the row says so. */

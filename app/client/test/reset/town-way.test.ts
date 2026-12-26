@@ -17,7 +17,7 @@ const scroll = (y?: number): number => {
 const tap = async (p: Page, sel: string): Promise<void> => { one(p, sel).click(); await wait(10); };
 
 const hard = payload<Shown>("place/hard");
-const job = hard.view.cards.find((c) => c.at_place?.id === "town")!;   // made a standing job that the town's page lists
+const job = hard.view.cards.find((c) => c.at_place?.id === "town")!;   // made a standing job at the town, which gets no row
 const q = hard.view.questions[0]!;
 const sheets = payload<Shown>("map/one").view.map;   // with the town's mark on it
 const view: Shown = { ...hard, view: { ...hard.view,
@@ -34,28 +34,11 @@ function onTown(from: string): void {
   assert.equal(all(p, ".visit-page").length, 0, `a visit from ${from}`);
   assert.ok(all(p, ".place-page .townsfolk").length > 0, `no townsfolk from ${from}`);
 }
-let work: FakeEl;
-
-// work.ts: the row on Tasks comes to the town's work, and either Back is Tasks as far down
-const row = (): FakeEl => all(p, ".to-place").find((n) => n.textContent.includes(job.at_place!.name))!;
-for (const back of [async () => { history.back(); await wait(10); }, () => tap(p, ".trail-bar > button")]) {
-  scroll(340);
-  row().click();
-  await wait(10);
-  onTown("the row on Tasks");
-  work = one(p, ".place-part.work_here");
-  assert.deepEqual(work.scrolls.at(-1), { block: "start" });
-  await back();
-  assert.equal(upTab(p), "work");
-  assert.equal(scroll(), 340);
-  assert.equal(all(p, ".trail-bar").length, 0);
-}
-
-// talk/leads.ts: the goal's line, and a name in a question, which Back comes to again
-const asked = work!.scrolls.length;
+// talk/leads.ts: the goal's line, and a name in a question, which Back comes to again. Tasks has no row for the town (769).
+assert.equal(all(p, ".to-place").filter((n) => n.textContent.includes(job.at_place!.name)).length, 0);
 await tap(p, ".goal-line");
 onTown("the goal");
-assert.equal(work!.scrolls.length, asked, "any other link opens the page at its top");
+assert.deepEqual(one(p, ".place-part.work_here").scrolls, [], "a link opens the page at its top");
 await tap(p, ".trail-bar > button");
 await tap(p, ".newest .question-row");
 await tap(p, ".question-screen .way");

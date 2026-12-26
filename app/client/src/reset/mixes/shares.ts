@@ -19,6 +19,13 @@ const same = (p: Part, r: Ref): boolean => keyOf(refOf(p)) === keyOf(r);
 export const shareOf = (parts: readonly Part[], r: Ref): number => parts.find((p) => same(p, r))?.share ?? 0;
 export const idleOf = (parts: readonly Part[]): number => WHOLE - parts.reduce((sum, p) => sum + p.share, 0);
 
+/** A card's share of a mix, inside other mixes too. */
+export function shareIn(mixes: readonly Wire["Mix"][], mix: string | null, card: string, seen: readonly string[] = []): number {
+  if (mix === null || seen.includes(mix)) return 0;
+  return (mixes.find((m) => m.mix === mix)?.parts ?? []).reduce((sum, p) =>
+    sum + (p.kind === "card" ? (p.card === card ? p.share : 0) : p.kind === "mix" ? (p.share * shareIn(mixes, p.mix, card, [...seen, mix])) / WHOLE : 0), 0);
+}
+
 /** What each of these gives of `lacks`. The largest gives until it is level with the next, then those two give alike, and so on down: so no
  * run of presses goes back and forth between two of about a size. What doesn't divide falls to the first of them. */
 function given(shares: readonly number[], lacks: number): number[] {

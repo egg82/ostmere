@@ -8,6 +8,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.records import Screen
+from ashfall_app.economy.cards import state_of
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.actions import Refusal, Send, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
@@ -50,5 +51,5 @@ def test_the_first_keeps_the_hands_to_its_end_and_then_the_second_can_be_tapped(
     save = with_the_first(catalogue)
     for hours in (*cuts, 5):
         save = advance(save, catalogue, hours * HOUR).save
-    assert save.economy.cards[FIRST].stage == 1 and SECOND not in save.economy.cards
+    assert save.economy.cards[FIRST].stage == 1 and state_of(save.economy, SECOND).stage == 0
     assert isinstance(act(visit(save, catalogue, 5 * HOUR, True).save, catalogue, 5 * HOUR, Send(SECOND, ()), save.actions), Done)

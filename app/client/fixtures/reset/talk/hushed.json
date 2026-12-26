@@ -2572,6 +2572,26 @@
    {
     "word": "devices_signs_out_this",
     "text": "Only a code or recovery words get you back in"
+   },
+   {
+    "word": "heading/every_day",
+    "text": "Every day"
+   },
+   {
+    "word": "share_day",
+    "text": "{n}% of your day"
+   },
+   {
+    "word": "share_none",
+    "text": "not in your mix"
+   },
+   {
+    "word": "share_itself",
+    "text": "by itself"
+   },
+   {
+    "word": "jobs_more",
+    "text": "{n} more jobs"
    }
   ]
  }

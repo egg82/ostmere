@@ -1935,11 +1935,12 @@
         "type": "string"
       },
       "CardGroup": {
-        "description": "The work page's three (SC22).",
+        "description": "The work page's three (SC22), and what stands beside them.",
         "enum": [
           "changed",
           "under_way",
           "could_start",
+          "every_day",
           "goal"
         ],
         "title": "CardGroup",

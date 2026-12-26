@@ -26,7 +26,7 @@ const p = await page(["thirty_cards"], (s) => {
   s.act = async (request) => { sent.push(request.action); return { kind: "view", view } as Wire["Shown"]; };
 });
 const titles = (): string[] => p.root.querySelectorAll(".work-card .card-title").map((n) => n.textContent);
-const keys = () => sheet(p, "x1").querySelectorAll(".card-ask .mt-keys > button");
+const keys = () => sheet(p, "x1").querySelectorAll(".card-ask .mt-keys > button").filter((b) => !b.hidden);
 
 // the begun one says that nobody is on it and stands first of what could be started
 assert.equal(row(p, "x1").querySelector(".card-upside")!.textContent, "Nobody is working on this");
