@@ -195,6 +195,8 @@ class Crew:
     size: int | StateId | None
     hold: tuple[PersonId, ...]
     stretch: StretchId
+    works: tuple[CardId, ...] = ()
+    """Of a crew that no card names: the cards for anyone that are its own while no mix is set for it."""
 
 
 class Due(Enum):
