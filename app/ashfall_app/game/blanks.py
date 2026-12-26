@@ -70,8 +70,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
-        game:run_price_after game:run_price
-        game:clay_worth_first game:clay_worth_second
         game:furthest_paces
         game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
         game:daily_jobs game:people_free game:scribes_free game:trade_clay_sacks
@@ -92,7 +90,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:lucy_marks game:lucy_marks_named game:roll_names game:questions_passed
         game:questions_put game:shed_nights game:days_season_turned game:stores_list
         game:spoons_silver game:far_place_name game:places_outside game:player_name game:page_first_name game:page_second_name
-        game:run_price_base game:clay_worth_next
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk""".split()),
     "E10": tuple("""
