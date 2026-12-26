@@ -160,8 +160,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
    its name, and the mark at the sign's shoulder */
 @media (max-width: 47.99rem) {
   .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .tab { flex-flow: column nowrap; gap: .2rem; padding: 0; font-size: min(var(--t-meta), 5vw); }
-  .tab::before { content: ""; width: 1.25rem; height: 1.25rem; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+  .tab { flex-flow: column nowrap; gap: .2rem; padding: 0; font-size: min(var(--t-meta), 4.2vw); }
+  .tab::before { content: ""; width: calc(1.25rem / var(--ts, 1)); height: calc(1.25rem / var(--ts, 1)); background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
   .tab[data-tab="town"] { grid-column: 2; }
   .tab[data-tab="rules"] { grid-column: 3; }
   .tab[data-tab="map"] { grid-column: 4; }

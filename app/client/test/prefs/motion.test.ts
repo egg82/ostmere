@@ -6,7 +6,7 @@ import { follow } from "../../src/prefs/page";
 import { reducedMotion } from "../../src/ui/dom";
 
 const held = new Map<string, string>(), device = { still: true }, hears: (() => void)[] = [];
-const root = { dataset: {} as Record<string, string | undefined> };
+const root = { dataset: {} as Record<string, string | undefined>, style: { setProperty: () => undefined } };
 Object.assign(globalThis, {
   localStorage: { getItem: (k: string) => held.get(k) ?? null, setItem: (k: string, v: string) => { held.set(k, v); }, removeItem: (k: string) => { held.delete(k); } },
   document: { documentElement: root },
@@ -33,3 +33,4 @@ follow();
 turns(true);
 assert.equal(root.dataset["motion"], "on");
 assert.equal(reducedMotion(), false, "the code still asks the device");
+delete root.dataset["motion"];   // the stand-ins stay for the files after this one

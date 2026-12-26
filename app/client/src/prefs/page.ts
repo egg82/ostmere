@@ -9,7 +9,9 @@ export function deviceStill(): boolean {
 }
 
 export function apply(): void {
-  document.documentElement.dataset["motion"] = chosen().motion ?? (deviceStill() ? "off" : "on");
+  const root = document.documentElement, picked = chosen();
+  root.dataset["motion"] = picked.motion ?? (deviceStill() ? "off" : "on");
+  root.style.setProperty("--ts", String(picked.size ?? 1));
 }
 
 export function follow(): void {

@@ -13,7 +13,7 @@
 .book-row { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 5rem; padding: .45rem .15rem .35rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-meta); line-height: 1.2; text-align: center; color: var(--ink); background: none; overflow-wrap: anywhere; }
 .book-row.new { color: var(--ink-hi); background: var(--raise); }
 .book-row[aria-pressed="true"] { color: var(--ink-hi); background: var(--press); box-shadow: inset 0 0 0 2px var(--ember-hot); }
-.book-row > .face { width: 2.5rem; height: 2.5rem; margin-bottom: .3rem; }
+.book-row > .face { width: calc(2.5rem / var(--ts, 1)); height: calc(2.5rem / var(--ts, 1)); margin-bottom: .3rem; }
 .row-title { max-width: 100%; }
 /* done: the long work over the finished cards */
 .bf-done { display: grid; gap: 1.5rem; max-width: 34rem; }
@@ -56,7 +56,7 @@
 .leaf-part { max-width: 40rem; margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
 .leaf-sub { margin: 0; font-weight: 500; font-size: var(--t-body); color: var(--ink-dim); }
 .leaf-part > div { margin-top: .5rem; }
-.leaf-head > .face { width: 3rem; height: 3rem; font-size: var(--t-display); }
+.leaf-head > .face { width: calc(3rem / var(--ts, 1)); height: calc(3rem / var(--ts, 1)); font-size: var(--t-display); }
 /* a person's few days keep a ground of their own, and under them what they said on the one pressed */
 .leaf-days .bf-day { background: var(--raise); }
 .bf-said { margin-top: .8rem; padding-left: .8rem; border-left: 1px solid var(--ink-dim); }

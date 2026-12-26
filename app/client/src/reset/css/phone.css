@@ -13,7 +13,7 @@
   .left > .strip { position: sticky; z-index: 4; top: 0; width: 100%; max-width: 46rem; height: calc(3 * 1.35 * var(--t-body) + .5rem + 1px + env(safe-area-inset-top)); margin: 0 auto; padding: calc(.25rem + env(safe-area-inset-top)) 1rem .25rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
   .strip, .strip .words, .strip .who > .name { font-size: var(--t-body); line-height: 1.35; }
   .strip .said + .said { margin-top: 0; }
-  .strip .who > .face { width: 1.35em; height: 1.35em; margin: 0 .4rem 0 0; font-size: var(--t-body); }
+  .strip .who > .face { width: calc(1.35em / var(--ts, 1)); height: calc(1.35em / var(--ts, 1)); margin: 0 .4rem 0 0; font-size: var(--t-body); }
   .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
 
 
@@ -28,7 +28,7 @@
   .newest { padding: .4rem 1rem; }
   .newest-question > .question-row { grid-template-columns: auto minmax(0, 1fr) auto; align-content: center; gap: 0 .5rem; min-height: 3.25rem; padding: .2rem .6rem; }
   .newest-question :is(.asks, .asker) { display: contents; }
-  .newest-question .face { float: none; grid-area: 1 / 1 / 3; align-self: center; width: 2.25rem; height: 2.25rem; margin: 0; }
+  .newest-question .face { float: none; grid-area: 1 / 1 / 3; align-self: center; width: calc(2.25rem / var(--ts, 1)); height: calc(2.25rem / var(--ts, 1)); margin: 0; }
   .newest-question .face ~ .face, .newest-question :is(.since-when, .row-holds) { display: none; }
   .newest-question .asker > span:not(.face) { grid-area: 1 / 2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t-meta); }
   .newest-question .since { grid-area: 1 / 3; }
