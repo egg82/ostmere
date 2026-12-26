@@ -1,13 +1,16 @@
 """A whole visit on the late save with a compiled catalogue's ids in it."""
+from collections.abc import Mapping
 from dataclasses import fields, replace
+from fractions import Fraction
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.settling import tables
+from ashfall_app.economy.shares import Held, Table, Use, Worker
 from ashfall_app.economy.state import Day, Mix
-from ashfall_app.engine.core.ids import MixId
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game import api
 from ashfall_app.game.actions import Refusal, SaveMix
 from ashfall_app.game.calendar import Asks
@@ -50,7 +53,12 @@ def mixing(made: Catalogue) -> Save:
 def test_a_mix_saved_in_the_late_town_works_each_rate_table_out_once(made: Catalogue, mixing: Save, monkeypatch: pytest.MonkeyPatch) -> None:
     """The town as it is and as it was before the unread scenes are asked after in turns, so the tables of both have to stay."""
     worked, real = list[tables.Asked](), tables.table
-    monkeypatch.setattr(tables, "table", lambda *asked: worked.append(asked) or real(*asked))
+
+    def noting(uses: tuple[Use, ...], workers: tuple[Worker, ...], held: Mapping[StoreId, Held], places: Mapping[CardId, Fraction]) -> Table:
+        worked.append((uses, workers, held, places))
+        return real(uses, workers, held, places)
+
+    monkeypatch.setattr(tables, "table", noting)
     monkeypatch.setattr(tables, "_last", ())
     got = api.act(mixing, made, mixing.economy.time, SaveMix(MixId("main"), BEFORE[:2], None), mixing.actions)
     assert not isinstance(got, Refusal)
