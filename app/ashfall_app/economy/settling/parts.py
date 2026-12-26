@@ -220,6 +220,7 @@ def parts(uses: tuple[Use, ...], held: Mapping[StoreId, Held], wants: Paces,
     wants = {**wants, **{apart[s]: n for s, n in kept.items()}, **{s: wants[s] - n for s, n in kept.items()}}
     still = {use.source for use in uses if use.makes and (how := held.get(use.makes[0][0]))
              and (use.takes or use.source in how.slows) and how.over and not how.wanted_by}
+    still |= {source for how in held.values() for source in how.left_by}
     found = _Parts(known, held, {**wants, **dict.fromkeys(still, NONE)})
     paces = _in_order(known, held, found.asked, found.found())
     back = {s for s, on in found.limits.items() if paces[s] < wants[s]

@@ -15,10 +15,18 @@ from .opening.needs import Need
 from .opening.opens import Opens
 from .parts.carried import Carry, Keeps
 from .parts.counted import Heap, StageSince
-from .parts.levels import Level
+from .parts.levels import Level, Measures
 from .parts.maps import MapSheet
 from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
+
+def _atoms(of: Condition) -> Iterable[Atom]:
+    if isinstance(of, Join):
+        for part in of.parts:
+            yield from _atoms(part)
+    elif isinstance(of, Atom):
+        yield of
+
 
 CATALOGUE_FORMAT = 1
 """Raised when a field comes to mean something else and its type stays the same. codec.py sees any change of type itself."""
@@ -103,11 +111,14 @@ class Catalogue:
 
     @cached_property
     def named_stores(self) -> frozenset[StoreId]:
-        """Those that a card names. One with room for one that nothing spends only counts that something has happened: no store."""
+        """Those that a card names. One with room for one that no card takes or needs only counts that something has happened."""
         ones = {t.store for e in self.effects.values() if e.on is On.CAP and e.op is Do.SET and e.amount == 1
                 for t in e.reaches if isinstance(t, StoreTarget)}
         spent = {s for card in self.cards.values() for case in card.inputs for s in case.value}
         spent |= {s for card in self.cards.values() if card.standing for s, _ in card.standing.takes}
+        states = (self.states[StateId(a.name)] for card in self.cards.values() for needs in card.needs.values()
+                  for a in _atoms(needs) if a.fact is Fact.STATE)
+        spent |= {StoreId(s.level.of) for s in states if s.level and s.level.measures is Measures.STORE}
         return self.shown_stores - (ones - spent)
 
     @cached_property

@@ -3,11 +3,11 @@ older card and takes its people on."""
 from collections.abc import Mapping
 from dataclasses import replace
 
-from ..design.cards import Again, EachSeason
+from ..design.cards import Again, Card, EachSeason
 from ..design.conditions import Fact, Name
 from ..engine.core.ids import CardId, StoreId
 from .cards import base, set_now, state_of
-from .stages import finished
+from .stages import finished, players_start
 from .state import CardState, Economy
 from .stores import Town
 
@@ -17,19 +17,20 @@ def afresh(state: CardState) -> CardState:
     return CardState(turns=state.turns + 1, first_shown=state.first_shown, fell=state.fell, holding=state.holding)
 
 
-def _again(state: CardState) -> CardState:
-    """The same for a card that comes back by itself: what its open stage was given counts toward the first one (ruling 335)."""
+def _again(state: CardState, card: Card) -> CardState:
+    """The same for a card that comes back by itself: what its open stage was given counts toward the first one (ruling 335). A job
+    whose start is the player's and that wasn't done keeps that start (SC81)."""
     pile: dict[StoreId, int] = dict(state.pile)
     for store, n in state.paid.items() if state.work else ():
         pile[store] = pile.get(store, 0) + n
-    return replace(afresh(state), pile=pile, given=state.given + (state.work.start_value if state.work else 0))
+    return replace(afresh(state), tapped=state.tapped and players_start(card) and not finished(state, card), pile=pile, given=state.given + (state.work.start_value if state.work else 0))
 
 
-def comes_due(state: CardState) -> CardState:
+def comes_due(state: CardState, card: Card) -> CardState:
     """Its time has come. Whoever is out on it finishes first."""
     if state.trip or state.ends is not None or state.held:
         return replace(state, due=True)
-    return _again(state) if state.stage or state.work else state
+    return _again(state, card) if state.stage or state.work else state
 
 
 def turned(town: Town, turn: bool, night: bool = True) -> tuple[Economy, tuple[Name, ...]]:
@@ -40,12 +41,12 @@ def turned(town: Town, turn: bool, night: bool = True) -> tuple[Economy, tuple[N
         state = state_of(town.economy, card.id)
         if isinstance(card.again, EachSeason):
             if turn and card.again.season == season:
-                new[card.id] = comes_due(state)
+                new[card.id] = comes_due(state, card)
         elif card.again is Again.NIGHT and night:
             if state.trip and state.trip.left_at < town.economy.time:
                 new[card.id] = replace(state, due=True)
             elif finished(state, card) and town.facts.holds(card.when):
-                new[card.id] = _again(state)
+                new[card.id] = _again(state, card)
     return written(town.economy, new)
 
 
@@ -59,11 +60,11 @@ def returned(town: Town) -> tuple[Economy, tuple[Name, ...]]:
             holding = town.facts.holds(card.again)
             if holding != state.holding:
                 state = replace(state, holding=holding)
-                state = comes_due(state) if holding else state
+                state = comes_due(state, card) if holding else state
         if state.due and state.work is None and state.trip is None:
             state = replace(state, due=False)
             if card.again is not Again.NIGHT or town.facts.holds(card.when):
-                state = _again(state)
+                state = _again(state, card)
         if state != was:
             new[card.id] = state
     return written(town.economy, new)

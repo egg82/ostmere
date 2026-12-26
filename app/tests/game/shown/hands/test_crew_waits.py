@@ -10,7 +10,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Not
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import OPENING, PLAYER, BeatId, CrewId, StretchId
-from ashfall_app.economy.state import CardShare, Day, Segment
+from ashfall_app.economy.state import CardShare, CardState, Day, Segment
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.actions import RunMix, SaveMix, Why
@@ -80,7 +80,8 @@ def quarrying(size: int | None) -> Catalogue:
 
 def shown(made: Catalogue, wood: int, share: int | None = None) -> View:
     save = met(begun(made), ANN, BOB)
-    save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, WOOD: Segment(0, units(wood), 0)}))
+    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("shed"): CardState(tapped=True)},
+                                         stores={**save.economy.stores, WOOD: Segment(0, units(wood), 0)}))
     for action in (SaveMix(MixId("m"), (CardShare(QUARRY.id, share),)), RunMix(HEARTH, MixId("m"))) if share else ():
         done = act(save, made, save.economy.time, action, save.actions)
         assert isinstance(done, Done), done
