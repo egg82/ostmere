@@ -808,6 +808,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Is Crew */
             is_crew: boolean;
+            /** @description On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day. */
+            person: components["schemas"]["Id"] | null;
             /** @description The mix the player chose. */
             active: components["schemas"]["Id"] | null;
             /** @description The mix that runs now, which a rule may have put over it. */
@@ -1717,6 +1719,8 @@ export interface components {
             doing: components["schemas"]["Words"] | null;
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
+            /** @description The card that they are on. Null: on none that may be named. */
+            card: components["schemas"]["Id"] | null;
         };
         /**
          * Pick

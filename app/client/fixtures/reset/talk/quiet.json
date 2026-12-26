@@ -628,6 +628,7 @@
     "owner": "player",
     "name": "You",
     "is_crew": false,
+    "person": null,
     "active": "m1",
     "running": "m1",
     "job": null,
@@ -820,7 +821,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p01",
@@ -835,7 +837,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
-    "kept": "In bed until Thursday, with a paint tin's dent in one foot."
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "card": null
    },
    {
     "person": "p02",
@@ -850,7 +853,8 @@
      "name": "The quay"
     },
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
-    "kept": "Out at the quay until tomorrow."
+    "kept": "Out at the quay until tomorrow.",
+    "card": null
    },
    {
     "person": "p03",
@@ -865,7 +869,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    }
   ],
   "places": [

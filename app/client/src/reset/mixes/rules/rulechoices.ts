@@ -1,5 +1,6 @@
 // What a rule of a day can wait on and can run, and the rule that each pick makes (SC75).
 import type { Wire } from "../../../api/reset";
+import { mayRun } from "../shares";
 import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { Choice } from "../../shell/pick/picker";
@@ -62,7 +63,7 @@ export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule
   const fit = jobs.filter((c) => fits(c) > 0).sort((a, b) => fits(b) - fits(a));
   return [
     { id: "fit", title: fit.length > 0 ? ctx.word("heading/rule_fit") : "", choices: tiles(fit) },
-    { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.map((m) => ({ id: `mix ${m.mix}`, text: m.name })), { id: "new", text: ctx.word("new_mix") }] },
+    { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.filter((m) => mayRun(view, day, m.mix) || rule.kind === "mix" && rule.mix === m.mix).map((m) => ({ id: `mix ${m.mix}`, text: m.name })), { id: "new", text: ctx.word("new_mix") }] },
     { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: tiles(jobs.filter((c) => fits(c) === 0)) },
   ];
 }
@@ -89,11 +90,13 @@ function waitOf(view: View, value: string, was: Rule["when"] | null | undefined)
   return onThe(view, id, was);
 }
 
+const firstMix = (view: View, day: Wire["Day"]): string => view.mixes.find((m) => mayRun(view, day, m.mix))?.mix ?? "";
+
 /** A job that has nothing left to be tapped for gives way: a new rule's to nothing, a listed one's to a mix. */
 function tapless(view: View, rule: Draft, draft: boolean): Draft {
   const { when, and_when } = rule;
   if (rule.kind === "mix" || tappable(when, and_when)) return rule;
-  return draft ? { kind: null, when, and_when } : { kind: "mix", when, and_when, mix: view.mixes[0]?.mix ?? "" };
+  return draft ? { kind: null, when, and_when } : { kind: "mix", when, and_when, mix: firstMix(view, view.days[0]!) };
 }
 
 /** Whether the card is one that meets this need. */
@@ -113,7 +116,7 @@ export function waitsOn(view: View, day: Wire["Day"], rule: Draft, value: string
   }
   if (draft) return { kind: null, when, and_when };
   const met = taps(view, day) ? view.rule_needs.find((n) => n.need === when.need)!.met_by[0] : undefined;
-  return met ? { kind: "tap", when, and_when, card: met.id, name: met.name } : { kind: "mix", when, and_when, mix: view.mixes[0]?.mix ?? "" };
+  return met ? { kind: "tap", when, and_when, card: met.id, name: met.name } : { kind: "mix", when, and_when, mix: firstMix(view, day) };
 }
 
 /** The rule with this second thing, or with nothing else. */

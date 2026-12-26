@@ -48,11 +48,11 @@ def test_the_towns_list_and_the_day_say_so_and_the_players_day_does_not() -> Non
     got = view(dry, made())
     [listed] = [p for p in got.people if p.person == LUCY]
     assert listed.doing is not None and listed.doing.endswith(f": {word}")
-    assert {d.who: d.doing for d in got.days} == {PLAYER: None, LUCY: word}
+    assert {d.person or d.who: d.doing for d in got.days} == {PLAYER: None, LUCY: word}
     wired = wire_view(got)
     assert [d.doing for d in wired.days] == [None, word]
     usual = view(before, made())
-    assert {d.who: d.doing for d in usual.days} == {PLAYER: None, LUCY: None}
+    assert {d.person or d.who: d.doing for d in usual.days} == {PLAYER: None, LUCY: None}
     assert all(word not in (p.doing or "") for p in usual.people)
     assert leaks(got, dry, made()) == []
     assert leaks(replace(usual, people=got.people), before, made()) != [], "said while there is food, the leak check sees it"

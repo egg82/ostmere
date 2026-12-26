@@ -1,7 +1,7 @@
 // What could be added to the mix.
 import type { Wire } from "../../../api/reset";
 import type { View } from "../../shell/screen";
-import { holds, keyOf, refOf, type Part, type Ref } from "../shares";
+import { holds, keyOf, mayRun, refOf, type Part, type Ref } from "../shares";
 
 type Day = View["days"][number];
 
@@ -13,7 +13,7 @@ export function offered(view: View, mix: Wire["Mix"], parts: readonly Part[], da
   const inside = new Set(parts.map((p) => keyOf(refOf(p))));
   const all: Ref[] = [
     ...view.cards.filter((c) => c.mixable && c.most === 0 && mayTake(day, c)).map((c): Ref => ({ kind: "card", id: c.card })),
-    ...view.mixes.filter((m) => m.retired === null && !holds(view.mixes, m.mix, mix.mix)).map((m): Ref => ({ kind: "mix", id: m.mix })),
+    ...view.mixes.filter((m) => m.retired === null && !holds(view.mixes, m.mix, mix.mix) && mayRun(view, day, m.mix)).map((m): Ref => ({ kind: "mix", id: m.mix })),
   ];
   return all.filter((r) => !inside.has(keyOf(r)));
 }

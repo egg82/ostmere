@@ -491,6 +491,7 @@
     "owner": "player",
     "name": "You",
     "is_crew": false,
+    "person": null,
     "active": "m1",
     "running": "m1",
     "job": null,
@@ -680,7 +681,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p01",
@@ -692,7 +694,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
-    "kept": "In bed until Thursday, with a paint tin's dent in one foot."
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "card": null
    },
    {
     "person": "p02",
@@ -704,7 +707,8 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p03",
@@ -716,7 +720,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p04",
@@ -728,7 +733,8 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Attercliffe: mixing red paint by the back shed",
-    "kept": "Out at the quay until tomorrow."
+    "kept": "Out at the quay until tomorrow.",
+    "card": null
    },
    {
     "person": "p05",
@@ -740,7 +746,8 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Attercliffe: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p06",
@@ -752,7 +759,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p07",
@@ -764,7 +772,8 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Attercliffe: mixing red paint by the back shed",
-    "kept": "Holding the ladder for somebody else."
+    "kept": "Holding the ladder for somebody else.",
+    "card": null
    },
    {
     "person": "p08",
@@ -776,7 +785,8 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Attercliffe: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p09",
@@ -788,7 +798,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p10",
@@ -800,7 +811,8 @@
      "name": "Lower Example"
     },
     "doing": "Orla Featherstonehaugh: mixing red paint by the back shed",
-    "kept": "Won't go near the mill again."
+    "kept": "Won't go near the mill again.",
+    "card": null
    },
    {
     "person": "p11",
@@ -812,7 +824,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Featherstonehaugh: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p12",
@@ -824,7 +837,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p13",
@@ -836,7 +850,8 @@
      "name": "Lower Example"
     },
     "doing": "Pim Featherstonehaugh: mixing red paint by the back shed",
-    "kept": "Standing at the paint shed's door."
+    "kept": "Standing at the paint shed's door.",
+    "card": null
    },
    {
     "person": "p14",
@@ -848,7 +863,8 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Featherstonehaugh: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p15",
@@ -860,7 +876,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p16",
@@ -872,7 +889,8 @@
      "name": "Lower Example"
     },
     "doing": "Wen Featherstonehaugh: mixing red paint by the back shed",
-    "kept": "In bed until Thursday, with a paint tin's dent in one foot."
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "card": null
    },
    {
     "person": "p17",
@@ -884,7 +902,8 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Featherstonehaugh: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p18",
@@ -896,7 +915,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p19",
@@ -908,7 +928,8 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Featherstonehaugh: mixing red paint by the back shed",
-    "kept": "Out at the quay until tomorrow."
+    "kept": "Out at the quay until tomorrow.",
+    "card": null
    },
    {
     "person": "p20",
@@ -920,7 +941,8 @@
      "name": "Lower Example"
     },
     "doing": "Orla Moss: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p21",
@@ -932,7 +954,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p22",
@@ -944,7 +967,8 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Moss: mixing red paint by the back shed",
-    "kept": "Holding the ladder for somebody else."
+    "kept": "Holding the ladder for somebody else.",
+    "card": null
    },
    {
     "person": "p23",
@@ -956,7 +980,8 @@
      "name": "Lower Example"
     },
     "doing": "Pim Moss: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p24",
@@ -968,7 +993,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p25",
@@ -980,7 +1006,8 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Moss: mixing red paint by the back shed",
-    "kept": "Won't go near the mill again."
+    "kept": "Won't go near the mill again.",
+    "card": null
    },
    {
     "person": "p26",
@@ -992,7 +1019,8 @@
      "name": "Lower Example"
     },
     "doing": "Wen Moss: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p27",
@@ -1004,7 +1032,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p28",
@@ -1016,7 +1045,8 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Moss: mixing red paint by the back shed",
-    "kept": "Standing at the paint shed's door."
+    "kept": "Standing at the paint shed's door.",
+    "card": null
    },
    {
     "person": "p29",
@@ -1028,7 +1058,8 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Moss: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p30",
@@ -1040,7 +1071,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p31",
@@ -1052,7 +1084,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Vandersteen: mixing red paint by the back shed",
-    "kept": "In bed until Thursday, with a paint tin's dent in one foot."
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "card": null
    },
    {
     "person": "p32",
@@ -1064,7 +1097,8 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Vandersteen: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p33",
@@ -1076,7 +1110,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p34",
@@ -1088,7 +1123,8 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Vandersteen: mixing red paint by the back shed",
-    "kept": "Out at the quay until tomorrow."
+    "kept": "Out at the quay until tomorrow.",
+    "card": null
    },
    {
     "person": "p35",
@@ -1100,7 +1136,8 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Vandersteen: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p36",
@@ -1112,7 +1149,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p37",
@@ -1124,7 +1162,8 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Vandersteen: mixing red paint by the back shed",
-    "kept": "Holding the ladder for somebody else."
+    "kept": "Holding the ladder for somebody else.",
+    "card": null
    },
    {
     "person": "p38",
@@ -1136,7 +1175,8 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Vandersteen: mixing red paint by the back shed",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p39",
@@ -1148,7 +1188,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    }
   ],
   "places": [

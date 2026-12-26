@@ -3,6 +3,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 from .. import RELEASED as RELEASED
+from ..economy.shares import shared_over
 from .codec import Json
 
 @dataclass(frozen=True)
@@ -75,11 +76,8 @@ def _hands_only(mix: Json) -> Json:
     rest = [p for p in parts if isinstance(p, dict) and p.get("card") not in ALONE]
     if len(rest) == len(parts):
         return mix
-    shares = [_share(p) for p in rest]
-    total, kept = sum(_share(p) for p in parts if isinstance(p, dict)), sum(shares)
-    given = [share * total // kept for share in shares] if kept else shares
-    spare = total - sum(given) if kept else 0
-    return {**mix, "parts": [{**p, "share_bp": share + (n < spare)} for n, (p, share) in enumerate(zip(rest, given, strict=True))]}
+    given = shared_over([_share(p) for p in rest], sum(_share(p) for p in parts if isinstance(p, dict)))
+    return {**mix, "parts": [{**p, "share_bp": share} for p, share in zip(rest, given, strict=True)]}
 
 
 def _share(part: dict[str, Json]) -> int:

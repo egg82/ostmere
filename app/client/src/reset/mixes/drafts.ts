@@ -1,7 +1,7 @@
 // Edits that aren't saved: the steps undo goes back through, and what is kept when the player leaves. A draft remembers the saved mix
 // it was made from, so that one changed elsewhere since is never written over unasked.
 import type { View } from "../shell/screen";
-import { alike, keyOf, refOf, type Part } from "./shares";
+import { alike, anothers, holds, keyOf, mayRun, refOf, type Part } from "./shares";
 
 const MOST_STEPS = 60;
 const KEY = "ostmere.mix-drafts";
@@ -11,6 +11,8 @@ export interface Draft {
   readonly from: readonly Part[];
   readonly steps: readonly (readonly Part[])[];
   readonly now: readonly Part[];
+  /** Whose row it was last edited on. */
+  readonly owner?: string | undefined;
 }
 
 export const fresh = (saved: readonly Part[]): Draft => ({ from: saved, steps: [], now: saved });
@@ -79,13 +81,16 @@ export class Drafts {
     return d !== undefined && edited(d);
   }
 
-  /** Drops from each draft a job that no mix can take in any more and the saved mix hasn't got. */
-  fit(view: Pick<View, "cards" | "mixes">): void {
+  /** Drops from each draft what the saved mix hasn't got and can't come in any more: a job that no mix can take, and a job or a mix
+   * that the draft's row can't. */
+  fit(view: Pick<View, "cards" | "mixes" | "days">): void {
     const shut = new Set(view.cards.filter((c) => !c.mixable).map((c) => c.card));
     for (const [mix, d] of this.by) {
       const saved = new Set(view.mixes.find((m) => m.mix === mix)?.parts.map((p) => keyOf(refOf(p))));
-      const fitted = (parts: readonly Part[]) => without(parts, (p) => p.kind === "card" && shut.has(p.card) && !saved.has(keyOf(refOf(p))));
-      const next = { from: fitted(d.from), steps: d.steps.map(fitted), now: fitted(d.now) };
+      const day = rowOf(view, mix, d.owner);
+      const barred = (p: Part): boolean => p.kind === "card" ? shut.has(p.card) || anothers(view, day, p.card) : !mayRun(view, day, p.mix);
+      const fitted = (parts: readonly Part[]) => without(parts, (p) => !saved.has(keyOf(refOf(p))) && barred(p));
+      const next = { ...d, from: fitted(d.from), steps: d.steps.map(fitted), now: fitted(d.now) };
       if (JSON.stringify(next) !== JSON.stringify(d)) this.keep(mix, next);
     }
   }
@@ -105,6 +110,13 @@ export class Drafts {
       this.store?.setItem(KEY, JSON.stringify([...this.by].filter(([, d]) => edited(d))));
     } catch { /* the store is full or shut: the draft lasts as long as the page */ }
   }
+}
+
+/** The row the draft was edited on, or else a crew's whose day names the mix, or else the player's. */
+function rowOf(view: Pick<View, "mixes" | "days">, mix: string, owner: string | undefined): View["days"][number] {
+  const names = (d: View["days"][number]): boolean => [d.active, ...d.rules.map((r) => (r.kind === "mix" ? r.mix : null))]
+    .some((m) => m !== null && holds(view.mixes, m, mix));
+  return view.days.find((d) => d.owner === owner) ?? view.days.find((d) => d.is_crew && names(d)) ?? view.days[0]!;
 }
 
 function read(store: Store | null): [string, Draft][] {

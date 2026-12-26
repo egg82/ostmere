@@ -5,7 +5,7 @@ from enum import Enum
 
 from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
-from ..design.ids import OPENING, PlaceId, StateId
+from ..design.ids import OPENING, PersonId, PlaceId, StateId
 from ..economy.stages import taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
@@ -136,6 +136,8 @@ class DayView:
     may_add: tuple[CardId, ...] = ()
     """The crews' jobs that are theirs to take into a mix: for a crew, its own; for anybody else, those of the player's crew, on top
     of every job that no crew has (CardView.crews_job)."""
+    person: PersonId | None = None
+    """On a crew of one named person: whose day it is."""
 
 
 @dataclass(frozen=True)

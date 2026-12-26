@@ -13,6 +13,8 @@ interface Group { readonly key: string; readonly name: string | null; readonly p
 
 /** The days of others that the player sets: each is that person's or crew's page. */
 const daysToSet = (view: View): Day[] => (partOpen(view, "mix") ? view.days.slice(1) : []);
+/** The row that a day is on: a person's, a crew of one's being its person's, or a crew's name. */
+const rowOf = (day: Day): string => day.person ?? day.owner;
 
 class Crew {
   readonly node = el("section", "crew");
@@ -75,7 +77,7 @@ export class Townsfolk {
 
   /** The days the player sets here, by whose they are. */
   private days(view: View): Map<string, Day> {
-    return new Map((this.toDay ? daysToSet(view) : []).map((d) => [d.owner, d]));
+    return new Map((this.toDay ? daysToSet(view) : []).map((d) => [rowOf(d), d]));
   }
 
   private say(): void {
@@ -84,11 +86,11 @@ export class Townsfolk {
     const days = this.days(view), typed = this.search.value.trim().toLowerCase();
     const shown = view.people.filter((p) => (typed === "" ? p.at_place?.id === this.town || this.pins.has(p.person) || days.has(p.person)
       : p.name.toLowerCase().includes(typed)));
-    const groups = this.groups(shown, Array.from(days.values()).filter((d) => !view.people.some((p) => p.person === d.owner) && d.name.toLowerCase().includes(typed)));
+    const groups = this.groups(shown, Array.from(days.values()).filter((d) => !view.people.some((p) => p.person === rowOf(d)) && d.name.toLowerCase().includes(typed)));
     const open = (owner: string): void => { this.toDay?.(owner); };
     this.pinMode.setAttribute("aria-pressed", String(this.pinning));
     const doing = this.still.say(new Map(shown.map((p) => [p.person, p.doing ?? ""])));
-    const food = this.food.say(new Map(Array.from(days.values(), (d) => [d.owner, d.doing ?? ""])));
+    const food = this.food.say(new Map(Array.from(days, ([key, d]) => [key, d.doing ?? ""])));
     this.crews = rekey(groups, (g) => g.key, this.crews, () => new Crew());
     this.rows = rekey(shown, (p) => p.person, this.rows, (p) => new TownsRow(this.ctx, p.person, () => { this.turn(p.person); }));
     for (const g of groups) {
@@ -114,7 +116,7 @@ export class Townsfolk {
       return g;
     };
     for (const p of shown) (this.pins.has(p.person) ? group("pinned", null) : group(p.in_crew?.id ?? "", p.in_crew?.name ?? null)).people.push(p);
-    for (const d of headed) group(d.owner, d.name);
+    for (const d of headed) group(rowOf(d), d.name);
     return Array.from(groups.values()).filter((g) => g.people.length > 0 || g.name !== null);
   }
 
