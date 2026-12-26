@@ -5,6 +5,7 @@ from ..design.cards import Card, Sets
 from ..design.conditions import Condition, Fact, Name, Value
 from ..design.effects import Effect
 from ..design.facts import KeptFacts
+from ..design.parts.worked_out import OF_STORES
 from ..design.ids import PersonId
 from ..design.scenes.landing import falls_due, last_stage
 from ..engine.core.ids import CardId
@@ -49,6 +50,6 @@ def done(work: Working, card: Card, finish: Finish, went: Went) -> tuple[Effect,
             then.put(outcome.sets)
     for mark in card.marks if last else ():
         if then.holds(mark.when):
-            then.put(mark.sets)
+            then.put({state: value for state, value in mark.sets.items() if state not in OF_STORES})
     return tuple(e for e, stage in card.pays if falls_due(card, e, stage, finish.stage, last)
                  and (then.holds(e.when) if finish.pays is None else e.id in finish.pays))

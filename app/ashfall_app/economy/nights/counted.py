@@ -1,9 +1,11 @@
 """What the sheets count of raids and carts, read off the economy alone."""
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 from ...design.conditions import Value
 from ...design.ids import EffectId, StateId
+from ...engine.core.ids import CardId, StoreId
 from ..state import Economy
 
 CARTS_ROBBED, FUEL_ROBBED, SMALL_CARTS = "carts:robbed", "carts:fuel", "carts:small"
@@ -12,13 +14,28 @@ STRETCHES = tuple(StateId(f"lamps_{n}") for n in (1, 2, 3))
 """The lamps that stand on the road, by stretch. `spacing` is only how the next is lit."""
 STONE, SILVER = EffectId("iv-7/r_lodge_stones"), EffectId("iv-7/r_lodge_silver")
 """What binding takes of the store, and the silver that stands for one stone of it."""
-BOUND, PLAIN, SPENT, UNCOUNTED, LIT = "lodge:bound", "lodge:plain", "lodge:stones_spent", "lodge:uncounted", "lodge:lit:"
-"""Tallies (nights/bound.py): the lamps bound and plain, the lifted stones under them, one that is there while a standing lamp was never counted, and, before a stretch's name, how many of its lamps were."""
+BOUND, PLAIN, LIT = "lodge:bound", "lodge:plain", "lodge:lit:"
+"""Tallies (nights/bound.py): the lamps bound and plain, and, before a stretch's name, how many of its lamps were counted."""
+DEEP_STRIP, DEEP_IN = CardId("deep_strip"), "deep:stored"
+"""The card that brings up whatever is left in the deep stacks, and a tally: the loads of `deep_loads` that are in their stores."""
+DEEP = ((StoreId("ward_stones"), 0, 6), (StoreId("lens"), 6, 12), (StoreId("silver"), 12, 24))
+"""The stacks' loads by store: those after the first number, up to the second (EN162)."""
+LESS_DEEP = "less_deep_loads"
+"""The sheets' scope of the pays that are the stacks' whole stock."""
+
+
+def rest_of_deep(economy: Economy, scope: str | None, moves: Iterable[tuple[StoreId, Fraction]]) -> tuple[tuple[StoreId, Fraction], ...]:
+    """What the stripping pays, less the loads that came up before it."""
+    if scope != LESS_DEEP:
+        return tuple(moves)
+    stored = economy.tallies.get(DEEP_IN, 0)
+    up = {store: max(0, min(stored, last) - first) for store, first, last in DEEP}
+    return tuple((store, max(Fraction(0), n - up[store])) for store, n in moves)
 
 
 def _lodge(name: str) -> Callable[[Economy], Value]:
-    """No number where no stretch was counted, or where one that stands wasn't."""
-    return lambda economy: None if UNCOUNTED in economy.tallies else economy.tallies.get(name)
+    """No number where no lamp was counted."""
+    return lambda economy: economy.tallies.get(name)
 
 
 def sized(economy: Economy, small: bool) -> Economy:
