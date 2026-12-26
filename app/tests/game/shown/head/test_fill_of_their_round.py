@@ -2,7 +2,7 @@
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.economy.state import CardShare
 from ashfall_app.game.actions import SaveMix
@@ -68,5 +68,6 @@ def test_it_stands_while_a_tap_has_the_hands_elsewhere(town: Save, made: Catalog
 
 def test_it_stands_empty_with_no_room_for_it(town: Save, made: Catalogue) -> None:
     away = mix(later(town, made, 500), made, "cut_wood", "scavenge")
-    held = {**away.economy.stores, "roots": replace(away.economy.stores["roots"], start_value=10**6 * QUANTITY_SCALE, rate=0)}
+    roots = StoreId("roots")
+    held = {**away.economy.stores, roots: replace(away.economy.stores[roots], start_value=10**6 * QUANTITY_SCALE, rate=0)}
     assert bar(replace(away, economy=replace(away.economy, stores=held)), made) == (0, 0)
