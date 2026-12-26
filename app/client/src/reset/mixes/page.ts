@@ -132,7 +132,7 @@ export class MixPage extends MixSends implements Screen {
 
   draw(view: View): void {
     const news = this.now?.view.actions !== view.actions;
-    this.now ??= new Editing(view, this.drafts, this.ctx.word("first_mix"));
+    this.now ??= new Editing(view, this.drafts);
     this.now.view = view;
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
@@ -214,7 +214,7 @@ export class MixPage extends MixSends implements Screen {
     const { people, mixes, ruled } = now.users;
     if (this.asking === "delete") return { kind: "delete", mix: now.mix.name, ruled, users: [...people, ...mixes] };
     const parts = now.draft.now;
-    return { kind: "more", name: now.name, users: people, evenly: !alike(parts, evenly(parts, now.finished)), saveNew: !now.stopped && kept(parts).length > 0, drop: !now.unsaved };
+    return { kind: "more", name: now.nameIn(this.forecast.after), users: people, evenly: !alike(parts, evenly(parts, now.finished)), saveNew: !now.stopped && kept(parts).length > 0, drop: !now.unsaved };
   }
 
   protected redraw(): void {
@@ -227,7 +227,7 @@ export class MixPage extends MixSends implements Screen {
     const open = this.drafts.tuned(mix.mix);
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
-    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.name, state: stateOf(ctx, now) });
+    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.nameIn(this.forecast.after) || ctx.word("new_mix"), state: stateOf(ctx, now) });
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);

@@ -1391,6 +1391,11 @@ export interface components {
             until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
             lands_at: components["schemas"]["At"];
         };
+        /** MixName */
+        MixName: {
+            mix: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+        };
         /** MixPart */
         MixPart: {
             /**
@@ -1848,6 +1853,11 @@ export interface components {
              * @description Each skill that the player's mix raises as things stand or as edited, but none at its top.
              */
             skill_levels: components["schemas"]["SkillAhead"][];
+            /**
+             * Mix Names
+             * @description Every mix of the copy, a new one too, by the name it would go by.
+             */
+            mix_names: components["schemas"]["MixName"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**

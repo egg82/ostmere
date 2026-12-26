@@ -54,4 +54,5 @@ def preview(v: View, f: Forecast, whole: bool, goals: tuple[GoalView, ...], skil
         landings=landings(n, f.landings),
         bar=bar(n, v.day), rows_full=[answers.RowFull(owner=d.who, full=day(n, d).full) for d in v.days if d.full],
         goals=[_goal(g) for g in goals],
-        skill_levels=[answers.SkillAhead(skill=s.skill, name=s.name, level=s.level, now_at=s.now_at, then_at=s.then_at) for s in skills])
+        skill_levels=[answers.SkillAhead(skill=s.skill, name=s.name, level=s.level, now_at=s.now_at, then_at=s.then_at) for s in skills],
+        mix_names=[answers.MixName(mix=m.id, name=n(Named.MIX, m.id)) for m in v.mixes])
