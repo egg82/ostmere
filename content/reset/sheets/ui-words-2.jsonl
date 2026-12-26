@@ -342,6 +342,8 @@
 {"id": "sound_off", "kind": "state", "text": "Sound off", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.off"}
 {"id": "sound_device", "kind": "state", "text": "This device", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.device"}
 {"id": "credits", "kind": "heading", "text": "Credits", "where": "the settings, above Sound", "serves": "SC79", "from": "new"}
+{"id": "credits_art", "kind": "state", "text": "The art is Time Fantasy, by Jason Perry.", "where": "the settings, first under Credits. The name is a link to finalbossblues.com", "serves": "SC79", "from": "new"}
+{"id": "credits_stains", "kind": "state", "text": "The stains in the journal are by Starshine Scribbles (CC BY 4.0).", "where": "the settings, under Credits, after the art", "serves": "SC79", "from": "new"}
 {"id": "credits_lead", "kind": "state", "text": "Some of the sounds and music are by these people.", "where": "the settings, under Credits, over the names", "serves": "SC79", "from": "new"}
 {"id": "text_size", "kind": "state", "text": "Text size", "where": "settings", "serves": "SC70", "from": "new"}
 {"id": "less_motion", "kind": "state", "text": "Less movement", "where": "settings", "serves": "SC70", "from": "new"}
@@ -568,6 +570,7 @@
 {"id": "claim_chest_stones", "kind": "claim", "text": "Warming the keepers' chest stones", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_wound", "kind": "claim", "text": "Closing a fresh wound", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_road_lamps", "kind": "claim", "text": "Warming the road's lamps", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_bind_lamps", "kind": "claim", "text": "Binding the road's lamps", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_bind_again", "kind": "claim", "text": "Binding the road's lamps again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_walker_stones", "kind": "claim", "text": "Warming stones for the walkers", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_stand_in", "kind": "claim", "text": "Walking in somebody's place", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
