@@ -9,7 +9,7 @@ from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.actions import Send
 from ashfall_app.game.calendar import Asks
-from ashfall_app.game.doing import do
+from ashfall_app.game.doing import Given, do
 from ashfall_app.game.going import go
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -35,6 +35,7 @@ def sent_once(made: Catalogue, clay: int = 500, roots: int = 900) -> Save:
     save = replace(save, story=replace(save.story, opened=save.story.opened | {"iii-1", "iii-8"}, seen=seen))
     save = looked_in(save, made)
     given = do(save, made, Send(RUN, TWO), Seam())
+    assert isinstance(given, Given)
     return go(given.save, made, save.economy.time, Seam()).save
 
 
@@ -111,6 +112,7 @@ def test_the_carriers_taken_off_the_card_stop_the_runs(made: Catalogue) -> None:
 
     given = do(save, made, Send(RUN, ()), Seam())
 
+    assert isinstance(given, Given)
     assert left(given.save, made, 6) == left(save, made, 0)
 
 

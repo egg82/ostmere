@@ -1,5 +1,6 @@
 """A card that goes again by itself, so long after its last party left (EN89), while somebody still looks in (EN90)."""
 from dataclasses import replace
+from fractions import Fraction
 
 from ...design.cards import Card
 from ..stages import goes_again, under_way
@@ -39,4 +40,5 @@ def coming(town: Town) -> list[int]:
 def _due(town: Town, card: Card, state: CardState) -> int:
     assert card.between is not None
     days = town.plan.catalogue.effects[card.between].amount
+    assert isinstance(days, Fraction)
     return 0 if state.last_trip is None else state.last_trip.left_at + int(days * DAY)

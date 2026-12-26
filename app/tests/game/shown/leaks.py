@@ -173,7 +173,7 @@ def _told(save: Save, held: bool) -> list[Said]:
 
 def _done(save: Save, catalogue: Catalogue, card: CardId) -> bool:
     record, state = catalogue.cards[card], save.economy.cards.get(card)
-    return record.stages is not None and state is not None and state.stage >= record.stages
+    return record.stages is not None and record.between is None and state is not None and state.stage >= record.stages
 
 
 def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bool:
