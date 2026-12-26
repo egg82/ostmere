@@ -1,19 +1,23 @@
 // The cards of the work page, group by group. Each stands where it stood as the page was opened (slots.ts), comes or goes only
 // with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
 import { scrollPageBy, scrolled } from "../frame/scroll";
-import { el, place, rekey } from "../../ui/dom";
+import { el, place, rekey, setText } from "../../ui/dom";
 import { goneNodes } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
 import { CardRow } from "./card";
-import { going, type Card } from "./facts";
+import { folding } from "./every/day";
+import { going, unworked, type Card } from "./facts";
 import type { Looked } from "./looked";
 import { Slots } from "./slots";
 
 type Group = NonNullable<Card["group"]>;
 /** The goal's own card stands ahead of the three groups, under no heading (SC24). */
-const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" | null }[] = [
+const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" | "heading/every_day" | null }[] = [
   { group: "goal", word: null }, { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
+  { group: "every_day", word: "heading/every_day" },
 ];
+/** Fewer cards than this have no headings (SC22). */
+const HEADED_FROM = 4;
 function section({ group, word }: (typeof GROUPS)[number]) {
   const box = el("section", word ? `work-group ${group}` : "work-goal");
   const title = el("h2", "group-title");
@@ -25,7 +29,7 @@ function section({ group, word }: (typeof GROUPS)[number]) {
 
 export class Deck {
   private readonly groups = GROUPS.map(section);
-  private readonly slots = new Slots(GROUPS.map((g) => g.group));
+  private readonly slots = new Slots(GROUPS.map((g) => g.group), ["every_day"]);
   private rows = new Map<string, CardRow>();
   private late: number | undefined;
   /** The jobs that ended since the page was opened: each keeps its place and its line, though the server may tell of it no more. */
@@ -33,11 +37,27 @@ export class Deck {
   /** Since when a card has been waiting to come or go. */
   private since: number | null = null;
 
+  /** The jobs of the block that stand folded into its last row. */
+  private folded = new Set<string>();
+  /** Whether the groups have headings, as judged when the page was opened (SC22). */
+  private headed = false;
+  /** The everyday block has its own whenever any other card stands above it, however few. */
+  private blockHeaded = false;
+  private readonly more = el("li", "jobs-more-row");
+  private readonly moreKey = el("button", "quiet-button jobs-more");
+
   /** `again` draws the page once more, for what waits. */
-  constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement, private readonly looked: Looked, private readonly again: () => void) {}
+  constructor(private readonly ctx: ScreenContext, private readonly page: HTMLElement, private readonly looked: Looked, private readonly again: () => void) {
+    this.moreKey.type = "button";
+    this.moreKey.addEventListener("click", () => { this.folded.clear(); this.again(); });
+    this.more.append(this.moreKey);
+  }
 
   get boxes(): HTMLElement[] { return this.groups.map((g) => g.box); }
-  row(card: string): CardRow | undefined { return this.rows.get(card); }
+  row(card: string): CardRow | undefined {
+    if (this.folded.delete(card)) this.again();
+    return this.rows.get(card);
+  }
   /** Whether it is on the page, or will be as the page is next opened. */
   shows(card: string): boolean { return !this.slots.open || this.slots.has(card); }
   /** The next draw is an opening of the page. */
@@ -46,7 +66,7 @@ export class Deck {
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening all stand together, as on today's page. */
   private groupOf(c: Card, view: View): Group {
-    if (c.group === "goal") return "goal";
+    if (c.group === "goal" || c.group === "every_day") return c.group;
     if (view.opened !== null) return "could_start";
     if (this.looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
     return c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start";
@@ -61,7 +81,10 @@ export class Deck {
     const there = new Map(view.cards.map((c) => [c.card, c]));
     // one that has gone to its place stands here until the page is opened again
     const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
-    const wanted = new Map(cards.map((c) => [c.card, this.groupOf(c, view)]));
+    // a begun job that nobody is on stands first of what could be started
+    const first = [...cards].sort((a, b) => Number(unworked(b)) - Number(unworked(a)));
+    const wanted = new Map(first.map((c) => [c.card, this.groupOf(c, view)]));
+    if (!slots.open) this.folded = folding(view, cards);
     const now = ctx.press.now(), since = this.since ?? now, wait = ctx.press.wait(since), opened = slots.open;
     const stand = slots.take(wanted, wait === 0);
     window.clearTimeout(this.late);
@@ -79,16 +102,27 @@ export class Deck {
       const mine = stand.get(g.group)!;
       g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => e.card !== null && !next.has(e.card)) }) : []));
       const n = mine.length + g.gone.childElementCount;
-      g.title.replaceChildren(...(g.word ? [ctx.word(g.word), " ", el("span", "group-n", String(n))] : []));
-      g.title.hidden = opening || g.word === null;
+      // the block is in no count
+      g.title.replaceChildren(...(g.word ? [ctx.word(g.word), ...(g.group === "every_day" ? [] : [" ", el("span", "group-n", String(n))])] : []));
       g.box.hidden = n === 0;
-      place(g.list, mine.map((id) => next.get(id)!.node));
+      const folds = g.group === "every_day" ? mine.filter((id) => this.folded.has(id)).length : 0;
+      if (folds > 0) setText(this.moreKey, ctx.word("jobs_more", { n: String(folds) }));
+      place(g.list, [...mine.map((id) => next.get(id)!.node), ...(folds > 0 ? [this.more] : [])]);
+      if (g.group === "every_day" && folds === 0) this.more.remove();
     }
+    // everyday jobs aren't counted among the four cards, but their block is a group
+    if (!opened) {
+      const cards = order.filter((id) => wanted.get(id) !== "every_day").length, filled = this.groups.filter((g) => g.word && !g.box.hidden).length;
+      this.headed = !opening && cards >= HEADED_FROM && filled >= 2;
+      this.blockHeaded = !opening && this.groups.some((g) => g.group !== "every_day" && !g.box.hidden);
+    }
+    for (const g of this.groups) g.title.hidden = g.word === null || !(g.group === "every_day" ? this.blockHeaded : this.headed);
     const placed = new Set(Array.from(next.keys()).flatMap((id) => there.get(id)?.at_place?.id ?? [])).size > 1;
     for (const [id, row] of next) {
       const c = there.get(id);
       // one that is over stands as it was until it may go, and can't be tapped
       row.node.classList.toggle("over", !c);
+      row.node.hidden = this.folded.has(id);
       if (c) { row.node.removeAttribute("inert"); row.draw(c, view, placed); } else { row.shut(); row.node.setAttribute("inert", ""); }
     }
     return steady;

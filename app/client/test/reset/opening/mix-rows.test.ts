@@ -11,10 +11,10 @@ const p: Page = await page(["first_day"], (server) => {
   server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", until_stages: 1, lacks: [], all_day: false }], queued_on: null, cards } });
 });
 const row = (n: number): FakeEl => p.root.querySelectorAll(".work-card")[n]!;
-const ready = (n: number): boolean => row(n).querySelector(".card-tap")!.getAttribute("aria-disabled") === "false";
+const ready = (n: number): boolean => row(n).classList.contains("ready");
 const bar = (n: number): boolean => row(n).querySelector(".card-fill") !== null;
 
-assert.deepEqual([row(0).classList.contains("running"), ready(0), bar(0)], [true, true, true], "the mix has the hands on it: it is filled, and a button still");
+assert.deepEqual([row(0).classList.contains("running"), ready(0), bar(0)], [true, true, true], "the mix has the hands on it: it is filled, and a tap starts it still");
 assert.equal(row(0).querySelector(".card-foot")!.textContent, "9s");
 assert.equal(row(0).querySelector(".card-track")!.style.getPropertyValue("--done"), "0.5", "half its work is done, though at a share it takes nine more seconds");
 assert.deepEqual([ready(1), bar(1)], [true, false], "nothing is on the other");

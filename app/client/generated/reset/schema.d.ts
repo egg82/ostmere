@@ -214,7 +214,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -555,6 +555,12 @@ export interface components {
              * @description What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store.
              */
             no_room: boolean;
+            /**
+             * Share Ask
+             * @description The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.
+             *     With `nobody_on` it is begun already, and the closed row says that nobody is on it.
+             */
+            share_ask: boolean;
             /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
             one_tap: components["schemas"]["CardTap"] | null;
             /**
@@ -646,10 +652,10 @@ export interface components {
         CardChange: "first_shown" | "new_stage" | "need_met" | "price";
         /**
          * CardGroup
-         * @description The work page's three (SC22).
+         * @description The work page's three (SC22), and what stands beside them.
          * @enum {string}
          */
-        CardGroup: "changed" | "under_way" | "could_start" | "goal";
+        CardGroup: "changed" | "under_way" | "could_start" | "every_day" | "goal";
         /** CardPart */
         CardPart: {
             /**
@@ -794,11 +800,12 @@ export interface components {
         /** Credit */
         Credit: {
             name: components["schemas"]["Words"];
-            licence: components["schemas"]["Words"];
+            /** @description Null where none asks to be named. */
+            licence: components["schemas"]["Words"] | null;
         };
         /**
          * Credits
-         * @description Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.
+         * @description Whose sounds and music are heard and get a credit: each once, A to Z. It says nothing of any sound.
          */
         Credits: {
             /** Credits */
@@ -2448,6 +2455,22 @@ export interface components {
              * @description What the next stage waits for. Empty for every later one.
              */
             waits: components["schemas"]["Words"][];
+        };
+        /**
+         * StartShare
+         * @description A job takes a share of the player's running mix and starts, all of it or nothing. `parts` is the mix `mix` with the share in
+         *     it, as `save_mix` would send it; with no mix yet, `mix` is the page's own id for a new one.
+         */
+        StartShare: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "start_share";
+            card: components["schemas"]["Id"];
+            mix: components["schemas"]["Id"];
+            /** Parts */
+            parts: components["schemas"]["Part"][];
         };
         /** Store */
         Store: {

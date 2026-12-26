@@ -24,9 +24,12 @@ def test_the_nights_to_the_sixth_count_down_from_the_news(made: Catalogue, days:
     assert asked(heard(made, days), made, "nights_to_sixth") == nights
 
 
-def test_the_line_says_how_many_nights_from_now(made: Catalogue) -> None:
-    assert "which is 5 nights from now" in said(heard(made, 0), made, "o_fetch.6")
-    assert "which is 0 nights from now" in said(heard(made, 5), made, "o_fetch.6")
+@pytest.mark.parametrize(("days", "nights"), [(0, "five nights"), (4, "a night"), (5, "no nights")])
+def test_the_lines_say_the_nights_in_words_with_their_noun(made: Catalogue, days: int, nights: str) -> None:
+    save = heard(made, days)
+    assert f"which is {nights} from now" in said(save, made, "o_fetch.6")
+    for line in ("runs_short.4", "runs_short.4.2"):
+        assert f"It's {nights} until the buyer comes." in said(save, made, line)
 
 
 def test_before_the_news_nothing_counts_them(made: Catalogue) -> None:

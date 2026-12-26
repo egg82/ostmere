@@ -6,6 +6,7 @@ import type { TabContext } from "../shell/home";
 import type { Screen, View } from "../shell/screen";
 import { DrawnMap } from "./map";
 import { placePage } from "./page";
+import { TOWN } from "./town";
 import { Ways } from "./ways";
 
 export function placesTab(ctx: TabContext): Screen & { fresh(view: View): number } {
@@ -21,7 +22,8 @@ export function placesTab(ctx: TabContext): Screen & { fresh(view: View): number
 
   function draw(view: View): void {
     shown = view;
-    const last = view.places.find((p) => p.place === ctx.visited.place)?.place ?? null;
+    // the town's page is the Town tab's alone; a reload from before that could still name it
+    const last = view.places.find((p) => p.place === ctx.visited.place && p.place !== TOWN)?.place ?? null;
     if (last !== (up?.id ?? null)) {
       up?.screen.left?.();
       up = last === null ? null : { id: last, screen: placePage(ctx, last) };

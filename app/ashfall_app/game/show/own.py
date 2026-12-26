@@ -36,13 +36,14 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
              "level", "skill_from", "pin", "people_find",
              "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",
-             "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_lead",
+             "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_art", "credits_stains", "credits_lead",
              "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_this", "devices_list_seen", "devices_list_remove",
              "heading/reminders_heading", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_any_time", "reminders_install", "reminders_denied", "reminders_failed",
-             "settings", "heading/reading", "text_size", "size_normal", "size_large", "size_larger", "by_hand", "by_type", "motion", "share_out", "add_job", "jobs_hour", "mix_more", "share_was",
+             "settings", "heading/reading", "text_size", "size_normal", "size_large", "size_larger", "by_hand", "by_type", "motion", "share_out", "share_ask", "nobody_row", "add_job", "jobs_hour", "mix_more", "share_was",
              "mix_on_now", "mix_draft", "other_stores", "turn_on", "turn_off", "level_music", "level_others", "level_now", "music_plays", "music_seldom", "music_sometimes", "music_often", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "heading/order_all", "order_own", "order_none", "order_none_waits", "order_who", "order_who=hand", "order_who=rested", "order_who=best", "order_twice", "order_twice=off", "order_twice=on",
              "order_me", "order_me=never", "order_me=dark", "order_me=any", "order_nobody", "order_last", "order_you",
              "words_once", "ask_keep", "devices_signs_out", "devices_signs_out_this",
+             "heading/every_day", "share_day", "share_none", "share_itself", "jobs_more",
              )
 """A heading is `heading/<id>` and a wait's word `wait/<id>`, since other words share their ids, and the plural of an item is `many/<id>`."""
 

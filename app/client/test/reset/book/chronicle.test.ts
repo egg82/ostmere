@@ -231,5 +231,6 @@ assert.equal(all(p, ".bf-bar button").length, 0, "under 8 days and nothing new: 
   assert.equal(name.textContent, who.name);
   name.click();
   await wait(10);
-  assert.equal(p.root.querySelectorAll(".visit-page").length, 1);
+  if (who.at_place!.id === "town") assert.equal(p.root.querySelectorAll(".place-page .townsfolk").length, 1, "the town's page is the Town tab");
+  else assert.equal(p.root.querySelectorAll(".visit-page").length, 1);
 }

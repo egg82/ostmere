@@ -6,6 +6,7 @@ import { hueOf } from "../bar";
 import { change, type Line } from "./does";
 import { shared } from "../facts";
 import { nudge } from "../nudge";
+import { keyFace, KEYS, OUT, THIRD } from "../keys";
 import { keyOf, PERCENT, typed, WHOLE, type Ref } from "../shares";
 
 export interface Row {
@@ -19,6 +20,7 @@ export interface Hooks {
   /** One press of plus or minus; `going` says that it is the same press as the last. */
   nudge(r: Ref, way: 1 | -1, going: boolean): void;
   set(r: Ref, share: number): void;
+  out(r: Ref): void;
 }
 
 export interface Rows {
@@ -31,9 +33,6 @@ export interface Rows {
 
 interface Made { node: HTMLElement; draw(row: Row): void; focus(): void }
 
-/** Out, and the shares in a hundred. */
-const KEYS = [0, 10, 25, 33, 50, 75] as const;
-const THIRD = 3333;
 /** Less than this reads as no whole percent: what three thirds leave over is not idle time. */
 const HALF = 50;
 
@@ -104,7 +103,10 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   const chosen = KEYS.map((key) => {
     const b = el("button");
     b.type = "button";
-    b.addEventListener("click", () => { on.set(ref, key === 33 ? THIRD : key * PERCENT); });
+    b.addEventListener("click", () => {
+      if (key === OUT) on.out(ref);
+      else on.set(ref, key === 33 ? THIRD : key * PERCENT);
+    });
     keys.append(b);
     return b;
   });
@@ -155,7 +157,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
         more.setAttribute("aria-disabled", String(at === WHOLE));
         if (document.activeElement !== number) number.value = shared(at);
         KEYS.forEach((key, i) => {
-          setText(chosen[i]!, key === 0 ? ctx.word("share_out") : String(key));
+          keyFace(ctx, key, chosen[i]!);
           chosen[i]!.setAttribute("aria-pressed", String(key === 33 ? Math.abs(at - THIRD) <= 1 : at === key * PERCENT));
         });
       } else {

@@ -44,6 +44,11 @@ def starts(effect: Effect) -> bool:
     return effect.on is On.STORE and effect.op is Do.SET and effect.per is Per.ONCE and effect.scope is None and effect.unit is None
 
 
+def none_comes_back(effect: Effect) -> bool:
+    """A scoped store set to none, once: nothing comes back from there, and what a card took stays taken."""
+    return effect.on is On.STORE and effect.op is Do.SET and effect.per is Per.ONCE and effect.scope is not None and effect.amount == 0
+
+
 def shares_in(share: Effect, rate: Effect) -> bool:
     """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
     return (rate.on is On.STORE and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))

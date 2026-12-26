@@ -17,6 +17,7 @@ import { partOpen, storesShown, townOpen } from "./parts";
 import type { Screen, ScreenContext, TabId, View, Where } from "./screen";
 import type { Frame } from "../frame/frame";
 import { trailBar } from "./trail";
+import { toTitle } from "./focus";
 import type { WordId } from "./words";
 
 export interface TabContext extends ScreenContext {
@@ -39,6 +40,8 @@ export interface Tab extends Screen {
   showSkill?(skill: string): void;
   /** Brings this store's row on screen, open. The tab is open. */
   showStore?(id: string, at?: string): void;
+  /** Brings the work that is at this place on screen. The tab is open. */
+  showWork?(): void;
   /** Turns to this person's day. The tab is open. */
   showDay?(owner: string): void;
   /** Opens this rule of the day that is up, or a new one that waits on the store. */
@@ -91,6 +94,14 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
   t.count.hidden = n === 0 && !first;
 }
 
+/** Turns to a page and starts at its top. A keyboard in `home` that the turn takes away is put at the page's title. */
+function fromTop(home: HTMLElement, page: HTMLElement, turn: () => void): void {
+  const byHand = home.contains(document.activeElement);
+  turn();
+  scrollPage(0);
+  if (byHand && !home.contains(document.activeElement)) toTitle(page);
+}
+
 /** Opens on the first tab there is, which is the work page. */
 export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const node = el("div", "home-screen");
@@ -117,7 +128,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
   }
 
-  /** Only a card, a skill, a wide page's store, a day's rules or a page of the Book: a place opens over the page, and one column's stores above it. */
+  /** Only what a tab has: a card, a skill, the town's page, a wide page's store, a day's rules or a page of the Book. Another place opens over the page, and one column's stores above it. */
   function goTo(to: Where): void {
     day.close();
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
@@ -125,6 +136,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (to.page === "store") { go("stores"); open()?.tab?.showStore?.(to.id, to.at); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
+    if (to.page === "place") { fromTop(node, page, () => go("town")); if (to.part === "work_here") open()?.tab?.showWork?.(); return; }
     go(to.page === "skill" ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
     else open()?.tab?.showCard?.(to.id);

@@ -29,7 +29,7 @@ await wait(80);
 await through(p);   // a scene still to play comes first
 assert.equal(p.root.querySelectorAll(".tab").find((t) => t.getAttribute("aria-current") === "page")?.dataset["tab"], "rules");
 
-({ p, line } = await led({ to: "place", id: home.view.places[0]!.place }));
+({ p, line } = await led({ to: "place", id: home.view.places.find((x) => x.place !== "town")!.place }));
 line.querySelector("button.goes")!.click();
 await wait(80);
 await through(p);

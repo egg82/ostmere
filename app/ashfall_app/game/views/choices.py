@@ -182,3 +182,5 @@ class CardView:
     """What an hour of work takes and makes, for a line with no round. None: it has a round."""
     round_hour: Hour | None = None
     """What a round takes and makes by the hour, for a job that has one and never ends. None: any other, or a party's."""
+    share_ask: bool = False
+    """The player's mix has no share of this job, so a tap asks how much of the day it gets (765)."""

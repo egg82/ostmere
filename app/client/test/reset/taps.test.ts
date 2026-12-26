@@ -12,6 +12,9 @@ const shown = (p: Page, sel: string): FakeEl => { const n = all(p, sel).find(see
 const nameOf = (id: string): string => (id === "town" ? hard.town : hard.places.find((x) => x.place === id)!.name);
 const title = (p: Page, sel: string): string => shown(p, `${sel} .screen-title`).textContent.replace(/ New$/, "");
 
+/** Where a place's page stands: the town's is the Town tab, any other is over the tab. */
+const pageAt = (id: string): string => (id === "town" ? ".place-page" : ".visit-page");
+
 /** A fresh home screen, a tap counter, and the check against the table. */
 async function from(row: string, most: number, on = "place/hard"): Promise<{ p: Page; tap: (sel: string, words?: string) => void; done: () => void }> {
   const p = await page([on]);
@@ -67,7 +70,7 @@ const asked = hard.questions.at(-1)!.links.find((l) => l.to === "place")!.id;
 t = await from("a place the question names", 2);   // its row has one line
 t.tap(".question-row");
 t.tap(".question-text .way", hard.questions.at(-1)!.links.find((l) => l.id === asked)!.words);
-assert.equal(title(t.p, ".visit-page"), nameOf(asked));
+assert.equal(title(t.p, pageAt(asked)), nameOf(asked));
 t.done();
 
 // the place you were last at, however you got to it: picked on the map's tab, or opened by a name. Its page is under the list. Only the
@@ -99,7 +102,7 @@ for (const place of hard.places) {
   t = await from(`place ${place.place}`, 2);
   t.tap('.tab[data-tab="map"]');
   t.tap(`.place-row[data-place="${place.place}"]`);
-  assert.equal(title(t.p, ".visit-page"), nameOf(place.place));
+  assert.equal(title(t.p, pageAt(place.place)), nameOf(place.place));
   t.done();
 }
 
@@ -109,7 +112,7 @@ for (const mark of drawn) {
   t = await from(`drawn map ${mark.place}`, 2, "map/one");
   t.tap('.tab[data-tab="map"]');
   t.tap(`.map-name[data-place="${mark.place}"]`);
-  assert.equal(title(t.p, ".visit-page"), mark.name);
+  assert.equal(title(t.p, pageAt(mark.place)), mark.name);
   t.done();
 }
 

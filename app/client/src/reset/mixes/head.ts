@@ -1,12 +1,13 @@
-// The top line: back, whose day it is, the mix being edited, which opens the list of mixes, and which mix is on.
+// The top line: back, whose day it is, the mix being edited, which opens the list of mixes, which mix is on, and who else uses this one.
 import { el, setText } from "../../ui/dom";
+import { listed } from "../shell/amounts";
 import { picker, type Choice } from "../shell/pick/picker";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
 import { named } from "./hands";
 import { mixList } from "./list/list";
 
-export interface HeadShown { view: View; people: Choice[]; owner: string; name: string; state: string }
+export interface HeadShown { view: View; people: Choice[]; owner: string; name: string; state: string; users: string[] }
 export interface HeadHooks { back(): void; person(id: string): void; mix(owner: string, id: string): void }
 
 /** The list hangs under the name on a wide page, and stands on the foot of a phone. */
@@ -25,13 +26,13 @@ function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => v
 export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { node: HTMLElement; draw(shown: HeadShown): void; shut(): void } {
   const node = el("header", "mix-head");
   const back = el("button", "quiet-button head-sign", "\u2039");
-  const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on");
+  const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users");
   back.type = mix.type = "button";
   back.addEventListener("click", on.back);
   mix.append(name, el("span", "tq-chev"));
   const person = personPick(ctx, on.person);
   const list = mixList(ctx, drafts, mix, { edit: on.mix, place: hang(node, mix), className: "tq-up mt-mixlist" });
-  node.append(back, person.node, list.node, state, list.said);
+  node.append(back, person.node, list.node, state, users, list.said);
 
   return {
     node,
@@ -41,6 +42,8 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       person.draw(shown.people, shown.owner);
       named(ctx, mix, name, shown.name);
       setText(state, shown.state);
+      users.hidden = shown.users.length === 0;
+      setText(users, ctx.word("mix_users", { people: listed(shown.users) }));
       list.draw(shown.view, shown.owner);
     },
   };

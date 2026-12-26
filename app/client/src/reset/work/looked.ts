@@ -1,6 +1,7 @@
 // What is new on the page this visit. A mark stays until the player leaves the page, so nothing moves while they read; the
 // server is told of a card when it is opened, and of every other card that was on screen when the player leaves.
 import type { ScreenContext } from "../shell/screen";
+import { everyDay } from "./every/day";
 import type { Card } from "./facts";
 
 export type Change = Card["changes"][number];
@@ -64,7 +65,7 @@ export class Looked {
 
   /** How many of the cards there are now, on the page as `shows` has it, are still to be looked at. */
   fresh(shows: (card: string) => boolean = () => true): number {
-    return (this.from ?? []).filter((c) => this.marks.has(c.card) && !this.told.has(c.card) && !toldOf.has(c) && shows(c.card)).length;
+    return (this.from ?? []).filter((c) => !everyDay(c) && this.marks.has(c.card) && !this.told.has(c.card) && !toldOf.has(c) && shows(c.card)).length;
   }
 
   /** `top` is what has to be on screen, whole, for the card to have been seen. */

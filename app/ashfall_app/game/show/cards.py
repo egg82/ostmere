@@ -38,8 +38,10 @@ from ..views.choices import CardView, Hour
 from .party import if_empty
 from .picked import lacks, not_built
 from .seen import could_start
+from ..sharing import asks_share, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
+from .tasks.everyday import everyday
 from .kept import found_at, waited_on
 from .next.opens import may_queue, opens_at
 from .head import change
@@ -57,7 +59,28 @@ def cards(d: Desk) -> tuple[CardView, ...]:
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id),
                          queue_as=None if card.id in barred else queues_as(card, d.facts))
                  for card in d.cards)
-    return tuple(_theirs(d, card, others[card.card]) if card.card in others else card for card in made)
+    block = everyday(d)
+    return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others
+                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False) if card.card in block else _asking(d, card) for card in made), block)
+
+
+def _in_order(made: tuple[CardView, ...], block: tuple[CardId, ...]) -> tuple[CardView, ...]:
+    """The block's cards change places among themselves into its order. Every other card stays where it was."""
+    jobs = {card.card: card for card in made if card.group is CardGroup.EVERY_DAY}
+    turns = iter([jobs[card] for card in block if card in jobs])
+    return tuple(next(turns) if card.card in jobs else card for card in made)
+
+
+def _asking(d: Desk, card: CardView) -> CardView:
+    """One that is begun with no share is a job to be started, and not one under way (765). While a store is short
+    there is nothing to start: a share is asked once the stores can pay (784)."""
+    job = d.catalogue.cards[card.card]
+    waiting = tapped_short(state_of(d.save.economy, card.card))
+    if not ((card.nobody_on or card.one_tap is CardTap.START or waiting) and asks_share(d.at.town, job)):
+        return card
+    if short_of(d.at.town, job):
+        return replace(card, one_tap=None)
+    return replace(card, share_ask=True, group=CardGroup.COULD_START if card.group is CardGroup.UNDER_WAY else card.group)
 
 
 def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:

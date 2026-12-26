@@ -7,7 +7,8 @@ import { queueWay } from "../queue/way";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
-import { type Card, going } from "./facts";
+import { type Card, going, unworked } from "./facts";
+import { byHour, everyDay } from "./every/day";
 import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
@@ -85,7 +86,7 @@ export class CardRow {
   draw(card: Card, view: View, placed = false): void {
     this.shown = { card, view, placed };
     const { ctx } = this;
-    const goal = card.group === "goal";   // only there to be read: it waits, and nothing on it takes a tap
+    const goal = card.group === "goal";   // only there to be read: it waits, and a tap only opens it
     // somebody else's job takes no press; a setting on it is still the player's (SC30)
     const fixed = goal || card.theirs !== null && card.settings.length === 0;
     const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = mixHue(view, card);
@@ -96,12 +97,18 @@ export class CardRow {
     // a mark with no count of its own stands in the name, so that it wraps with the last word
     if (count[0] === "") this.name.append(...count.slice(1));
     this.count.replaceChildren(...(count[0] === "" ? [] : count));
+    const every = everyDay(card), tile = byHour(card);
+    this.node.classList.toggle("every-day", every);
     for (const line of [this.upside, this.good]) {
       setText(line, card.upside ?? "");
       line.hidden = card.upside === null;
     }
     // on the row what it gives says what it is good for
     this.upside.hidden ||= madeBy(view, card).length > 0;
+    if (unworked(card)) {
+      setText(this.upside, ctx.word("nobody_row"));
+      this.upside.hidden = false;
+    }
     const tally = card.times ? ctx.word("times_done", { n: String(card.times) }) : "";
     setText(this.tally, tally);   // a row has no line for it
     this.tally.hidden = tally === "";
@@ -111,22 +118,24 @@ export class CardRow {
     const same = typeof where === "string" ? where : where.textContent;
     if (this.place.textContent !== same) this.place.replaceChildren(where);
     this.whose.replaceChildren(...(card.theirs ?? []).flatMap((t, i) => [i === 0 ? "" : ", ", named(ctx, view, "person", t.id, t.name, this.here)]));
-    this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
+    this.needs.replaceChildren(...needsOf(ctx, view, tile, changes).flatMap((n) => [n, " "]));
     this.result.replaceChildren(...(view.opened === null && !going(view, card) ? resultOf(ctx, told(view).filter((e) => e.card === card.card)) : []));
     this.result.hidden = this.result.childElementCount === 0;
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
-    this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
+    this.gives.replaceChildren(...givesOf(ctx, view, tile).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
-    this.top.disabled = this.more.hidden = fixed;
+    this.more.hidden = fixed;
+    this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
-    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
+    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, tile, can);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
     this.way.draw(card, view);
     this.go.draw(card, view);
     this.bar.draw(card, view);
+    this.bar.node.hidden = every;   // it never ends
     this.why.hidden = !card.in_sight;
     fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
     this.dot.hidden = changes.size === 0;

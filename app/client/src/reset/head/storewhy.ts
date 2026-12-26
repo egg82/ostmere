@@ -4,28 +4,21 @@ import { percent } from "../mixes/facts";
 import { ruleMarks } from "../mixes/rules/level";
 import { canMake } from "../mixes/rules/rulechoices";
 import { onStore, rulesOpen } from "../mixes/rules/ruleset";
-import { keyOf, refOf, WHOLE } from "../mixes/shares";
+import { keyOf, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
 import type { ScreenContext, View, Where } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
 import { emptyAt, wasteAt } from "./storeorder";
 
-/** A card's share of a mix, inside other mixes too. */
-function shareIn(view: View, mix: string | null, card: string, seen: string[]): number {
-  if (mix === null || seen.includes(mix)) return 0;
-  return (view.mixes.find((m) => m.mix === mix)?.parts ?? []).reduce((sum, p) =>
-    sum + (p.kind === "card" ? (p.card === card ? p.share : 0) : p.kind === "mix" ? (p.share * shareIn(view, p.mix, card, [...seen, mix])) / WHOLE : 0), 0);
-}
-
 /** Whose job it is, the player's own day first. Null: nobody does it. */
 function doneBy(view: View, card: string): { share: number; to: Where } | null {
   // an old mix can keep a share for a job that takes no hands now, one that goes on by itself among them
   for (const day of view.cards.some((c) => c.card === card && c.mixable) ? view.days : []) {
-    const share = shareIn(view, day.running, card, []);
+    const share = shareIn(view.mixes, day.running, card);
     // the job's own row, or the row of the mix inside that holds it
     const held = view.mixes.find((m) => m.mix === day.running)?.parts.map(refOf) ?? [];
-    const row = held.find((r) => (r.kind === "card" ? r.id === card : shareIn(view, r.id, card, [day.running!]) > 0));
+    const row = held.find((r) => (r.kind === "card" ? r.id === card : shareIn(view.mixes, r.id, card, [day.running!]) > 0));
     if (share > 0) return { share, to: { page: "day", id: day.owner, mix: day.running!, part: row && keyOf(row) } };
   }
   const day = view.days.find((d) => d.job === card);

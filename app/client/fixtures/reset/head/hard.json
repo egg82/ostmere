@@ -91,6 +91,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -171,6 +172,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -251,6 +253,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -331,6 +334,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -411,6 +415,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -491,6 +496,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -571,6 +577,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -651,6 +658,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -731,6 +739,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -809,6 +818,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -887,6 +897,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -965,6 +976,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -3424,6 +3436,14 @@
     "text": "Credits"
    },
    {
+    "word": "credits_art",
+    "text": "The art is Time Fantasy, by Jason Perry."
+   },
+   {
+    "word": "credits_stains",
+    "text": "The stains in the journal are by Starshine Scribbles (CC BY 4.0)."
+   },
+   {
     "word": "credits_lead",
     "text": "Some of the sounds and music are by these people."
    },
@@ -3549,7 +3569,15 @@
    },
    {
     "word": "share_out",
-    "text": "Out"
+    "text": "Take out"
+   },
+   {
+    "word": "share_ask",
+    "text": "How much of your day goes into it?"
+   },
+   {
+    "word": "nobody_row",
+    "text": "Nobody is working on this"
    },
    {
     "word": "add_job",
@@ -3754,6 +3782,26 @@
    {
     "word": "devices_signs_out_this",
     "text": "Only a code or recovery words get you back in"
+   },
+   {
+    "word": "heading/every_day",
+    "text": "Every day"
+   },
+   {
+    "word": "share_day",
+    "text": "{n}% of your day"
+   },
+   {
+    "word": "share_none",
+    "text": "not in your mix"
+   },
+   {
+    "word": "share_itself",
+    "text": "by itself"
+   },
+   {
+    "word": "jobs_more",
+    "text": "{n} more jobs"
    }
   ]
  }

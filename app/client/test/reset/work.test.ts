@@ -12,7 +12,7 @@ import { changed, openSheetOf, page, payload, wait, watching, type Page } from "
 const head = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!;
 /** Its sheet if that is open, and its tile if not. */
 const card = (p: Page, id: string): FakeEl => (head(p, id).getAttribute("aria-expanded") === "true" ? openSheetOf(p) : head(p, id).closest(".work-card")!);
-const groups = (p: Page): number[] => p.root.querySelectorAll(".work-group").map((g) => (g.hidden ? 0 : g.querySelectorAll(".work-card").length));
+const groups = (p: Page): number[] => p.root.querySelectorAll(".work-group").filter((g) => !g.classList.contains("every_day")).map((g) => (g.hidden ? 0 : g.querySelectorAll(".work-card").length));
 const tab = (p: Page, id: string): FakeEl => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 
 // one new card among thirty, last from the server: first on the page, and the only one marked

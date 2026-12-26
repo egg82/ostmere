@@ -3,8 +3,8 @@
 export class Slots<G extends string> {
   private held: Map<G, string[]> | null = null;
 
-  /** `groups` from the top of the page down. */
-  constructor(private readonly groups: readonly G[]) {}
+  /** `groups` from the top of the page down. Those in `asSent` stand in the server's order, whoever comes. */
+  constructor(private readonly groups: readonly G[], private readonly asSent: readonly G[] = []) {}
 
   /** The page has been opened, and not left. */
   get open(): boolean { return this.held !== null; }
@@ -27,7 +27,7 @@ export class Slots<G extends string> {
     if (this.held && !free) return this.held;
     const standing = new Set(Array.from(this.held?.values() ?? []).flat());
     const come = Array.from(wanted.keys()).filter((id) => !standing.has(id));
-    this.held = new Map(this.groups.map((g) => [g, [
+    this.held = new Map(this.groups.map((g) => [g, this.asSent.includes(g) ? Array.from(wanted.keys()).filter((id) => wanted.get(id) === g) : [
       ...come.filter((id) => wanted.get(id) === g),   // one that comes in comes at the top
       ...(this.held?.get(g) ?? []).filter((id) => wanted.has(id)),
     ]]));

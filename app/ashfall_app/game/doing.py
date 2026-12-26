@@ -1,13 +1,11 @@
 """Every action but an answer: whether it can be done now, and doing it. An action is applied whole or refused, and `doing` is the ONE
 table of who does which."""
-from collections import Counter
-from collections.abc import Iterable
 from dataclasses import replace
 
 from ..design.cards import ByParty, Card, SetTo
 from ..design.catalogue import Catalogue
 from ..design.evaluate import first
-from ..design.ids import OPENING, PLAYER, BillId, CrewId, PersonId
+from ..design.ids import BillId, PersonId
 from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
@@ -16,35 +14,30 @@ from ..economy.cardlife.standing import can_rule, one_place
 from ..economy.cards import is_open, state_of
 from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
-from ..economy.hands.mixes import retired_in, shares_of
-from ..economy.hands.people import crews_now, in_town
-from ..economy.limits.asked import rule_fits, until_fits
-from ..economy.stages import between, finished, mixable, taps
-from ..economy.state import CardShare, Mix, MixShare, PartyRule, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
+from ..economy.hands.mixes import retired_in
+from ..economy.hands.people import crews_now, day_key, in_town
+from ..economy.stages import between, finished, taps
+from ..economy.state import PartyRule, QueuedMix
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
-from ..engine.core.ids import CardId, MixId
 from ..story import steps
-from . import answers
+from . import answers, sharing
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SizeCarts, SplitStore, Why)
+                      SetQueue, SetRules, SizeCarts, SplitStore, StartShare, Why)
 from .answers import Given
 from .calendar import since
 from .going import kept
 from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
+from .sharing.asked import added, has, here, mix_asked, queue_asked, rules_asked
 from .show.desk import desk
-from .show.own import own_words
 from .show.party import unnamed
 from .show.places.carts import offered
 from .show.picked import lacks, picked
 from .town.telling import read
-from .work import Queueing, queues_as
 
 WHOLE = 10_000
-MOST_QUEUED = 64
-"""As many as main's queue takes (its api/limits.py, MAX_QUEUE)."""
 
 
 def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | Refusal:
@@ -56,6 +49,8 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
             return _shown(save, catalogue, action, seam)
         case ChangeSetting():
             return _setting(save, catalogue, action, seam)
+        case StartShare():
+            return sharing.started(save, catalogue, action, seam, do)
         case _:
             town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
             asked = change(save, catalogue, town, action, seam)
@@ -80,19 +75,19 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
         case Send():
             return _sent(catalogue, town, action)
         case SaveMix():
-            return _mix(catalogue, town, action)
+            return mix_asked(catalogue, town, action)
         case DeleteMix(mix):
             if any(isinstance(entry, QueuedMix) and entry.mix == mix for entry in town.economy.orders.queue):
                 return Refusal(Why.QUEUED)
-            return orders.MixDeleted(mix) if _has(town, mix) else Refusal(Why.GONE)
+            return orders.MixDeleted(mix) if has(town, mix) else Refusal(Why.GONE)
         case RunMix(who, mix):
-            if not _has(town, mix) or not _here(town, who):
+            if not has(town, mix) or not here(town, who):
                 return Refusal(Why.GONE)
-            return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(who, mix)
+            return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(day_key(town, who), mix)
         case SetRules():
-            return _rules(town, action)
+            return rules_asked(town, action)
         case SetQueue():
-            return _queue(catalogue, town, action)
+            return queue_asked(catalogue, town, action)
         case PlacePerson(person, crew):
             crews = crews_now(town)
             if person not in in_town(town) or crew not in crews:
@@ -116,7 +111,7 @@ def _ruled(catalogue: Catalogue, town: Town, sent: tuple[PartyRule, ...]) -> Cha
     if len(set(for_cards)) < len(sent):
         return Refusal(Why.BAD_SHAPE)
     saved = town.economy.orders.parties
-    for rule in _added(sent, saved):
+    for rule in added(sent, saved):
         card = catalogue.cards.get(rule.card) if rule.card else None
         if rule.card and (card is None or not is_open(town, card)):
             return Refusal(Why.GONE)
@@ -198,94 +193,6 @@ def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) 
 def _can_tap(town: Town, card: Card) -> bool:
     state = state_of(town.economy, card.id)
     return taps(card, town.facts) and between(state, card) and not state.tapped or lent(state, card, town.facts)
-
-
-def _has(town: Town, mix: MixId) -> bool:
-    return any(m.id == mix for m in town.economy.mixes)
-
-
-def _here(town: Town, who: PersonId | CrewId) -> bool:
-    return who == PLAYER or who in in_town(town) or who in crews_now(town)
-
-
-def _mix(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Refusal:
-    """A card that isn't open can stay in a mix that has it, but not come into one."""
-    was = next((m for m in town.economy.mixes if m.id == action.mix), None)
-    name = action.name if action.name is not None else was.name if was else "" if town.economy.mixes else own_words(catalogue).get("first_mix", "")
-    inside = [part.card if isinstance(part, CardShare) else part.mix for part in action.parts]
-    mixes = {m.id: m.parts for m in town.economy.mixes} | {action.mix: action.parts}
-    if len(set(inside)) < len(inside) or any(p.share_bp <= 0 for p in action.parts) or sum(p.share_bp for p in action.parts) > WHOLE:
-        return Refusal(Why.BAD_SHAPE)
-    if any(isinstance(p, MixShare) and (p.mix not in mixes or _holds(mixes, p.mix, action.mix)) for p in action.parts):
-        return Refusal(Why.BAD_SHAPE)
-    kept = {p.card for p in (was.parts if was else ()) if isinstance(p, CardShare)}
-    for part in action.parts:
-        if isinstance(part, CardShare) and part.card not in kept:
-            card = catalogue.cards.get(part.card)
-            if card is None or not mixable(state_of(town.economy, card.id), card) or not town.facts.holds(card.when):
-                return Refusal(Why.GONE)
-    return orders.MixSaved(Mix(action.mix, name, action.parts))
-
-
-def _holds(mixes: dict[MixId, tuple[CardShare | MixShare, ...]], mix: MixId, sought: MixId) -> bool:
-    """`sought` is `mix` or somewhere inside it. The saved mixes have no circle but one that goes through `sought`."""
-    return mix == sought or any(_holds(mixes, p.mix, sought) for p in mixes.get(mix, ()) if isinstance(p, MixShare))
-
-
-def _added[Row](sent: Iterable[Row], saved: Iterable[Row]) -> tuple[Row, ...]:
-    """The rows that the save doesn't have, a row sent more often than it is saved among them. Only these are checked: the page sends
-    whole lists, so a saved row is never refused, whatever is on screen or whatever hour it is."""
-    return tuple((Counter(sent) - Counter(saved)).elements())
-
-
-def _uncounted(entry: Queued) -> Queued:
-    """A run's `done` is the game's count and no part of what the player asked for."""
-    return replace(entry, done=0) if isinstance(entry, QueuedRun) else entry
-
-
-def _rules(town: Town, action: SetRules) -> Change | Refusal:
-    was = town.economy.days.get(action.who)
-    added = _added(action.rules, was.rules if was else ())
-    if not _here(town, action.who) or not all(isinstance(rule, TapRule) or _has(town, rule.mix) for rule in added):
-        return Refusal(Why.GONE)
-    if why := next((why for rule in added if isinstance(rule, TapRule) and (why := _shut(town, rule.card, action.who))), None):
-        return Refusal(why)
-    if not all(rule_fits(town, rule) for rule in added):
-        return Refusal(Why.BAD_SHAPE)
-    return orders.RulesSet(action.who, action.rules)
-
-
-def _queue(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:
-    queue = action.queue
-    if len(queue) > MOST_QUEUED:
-        return Refusal(Why.QUEUE_FULL)
-    for entry in _added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
-        if isinstance(entry, QueuedTap | QueuedRun):
-            if why := _shut(town, entry.card, PLAYER):
-                return Refusal(why)
-            if queues_as(catalogue.cards[entry.card], town.facts) is not (Queueing.RUN if isinstance(entry, QueuedRun) else Queueing.TAP):
-                return Refusal(Why.BAD_SHAPE)
-        elif not _has(town, entry.mix):
-            return Refusal(Why.GONE)
-        elif any(catalogue.cards[card].stretch != OPENING for card in shares_of(town, entry.mix)):
-            return Refusal(Why.NOT_OPENING)
-        elif not until_fits(town, entry.until):
-            return Refusal(Why.BAD_SHAPE)
-    if not action.tapped:
-        return orders.QueueSet(queue)
-    if not queue or not isinstance(queue[0], QueuedRun):
-        return Refusal(Why.BAD_SHAPE)
-    return lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
-
-
-def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
-    """Why the queue or a rule can't tap that card. None: it `queues_as` something, for the player."""
-    card = town.plan.catalogue.cards.get(name)
-    if card is None:
-        return Why.UNKNOWN_CARD
-    if card.stretch != OPENING:
-        return Why.NOT_OPENING
-    return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE
 
 
 def _split(save: Save, catalogue: Catalogue, action: SplitStore, seam: Seam) -> Change | Refusal:

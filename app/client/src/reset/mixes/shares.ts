@@ -19,6 +19,13 @@ const same = (p: Part, r: Ref): boolean => keyOf(refOf(p)) === keyOf(r);
 export const shareOf = (parts: readonly Part[], r: Ref): number => parts.find((p) => same(p, r))?.share ?? 0;
 export const idleOf = (parts: readonly Part[]): number => WHOLE - parts.reduce((sum, p) => sum + p.share, 0);
 
+/** A card's share of a mix, inside other mixes too. */
+export function shareIn(mixes: readonly Wire["Mix"][], mix: string | null, card: string, seen: readonly string[] = []): number {
+  if (mix === null || seen.includes(mix)) return 0;
+  return (mixes.find((m) => m.mix === mix)?.parts ?? []).reduce((sum, p) =>
+    sum + (p.kind === "card" ? (p.card === card ? p.share : 0) : p.kind === "mix" ? (p.share * shareIn(mixes, p.mix, card, [...seen, mix])) / WHOLE : 0), 0);
+}
+
 /** What each of these gives of `lacks`. The largest gives until it is level with the next, then those two give alike, and so on down: so no
  * run of presses goes back and forth between two of about a size. What doesn't divide falls to the first of them. */
 function given(shares: readonly number[], lacks: number): number[] {
@@ -43,6 +50,9 @@ export function withShare(parts: readonly Part[], r: Ref, share: number): Part[]
   const gives = given(all.map((p) => (same(p, r) ? 0 : p.share)), set - shareOf(parts, r) - Math.max(0, idleOf(parts)));
   return all.map((p, i) => ({ ...p, share: same(p, r) ? set : p.share - gives[i]! }));
 }
+
+/** Without this one: its share is idle time. */
+export const takenOut = (parts: readonly Part[], r: Ref): Part[] => parts.filter((p) => !same(p, r));
 
 /** One press of plus or minus: to the next whole step first, then by steps. */
 export function nudged(parts: readonly Part[], r: Ref, way: 1 | -1): Part[] {

@@ -30,6 +30,7 @@ from .show.sound.credits import credits as credits
 from .show.party import party as party_shown
 from .show.people import said_page
 from .show.desk import desk
+from .show.tasks.everyday import jobs_shown
 from .show.seen import people_read
 from .show.whole import shown
 from .town.met import in_order, remembered
@@ -133,7 +134,7 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     seen = visits.visit(save, catalogue, now, asks, Seam())
     page = told(seen.save.page, seen.began, _said(seen, catalogue), seen.notes, story.kept_lines(catalogue), story.raid_lines(catalogue))
     page = timed(page, seen.save.story.unread, catalogue, now)
-    return replace(seen, save=here(replace(seen.save, page=page), catalogue, Seam()))
+    return replace(seen, save=jobs_shown(here(replace(seen.save, page=page), catalogue, Seam()), catalogue, Seam()))
 
 
 def _said(seen: visits.LookedIn, catalogue: Catalogue) -> LastVisit:

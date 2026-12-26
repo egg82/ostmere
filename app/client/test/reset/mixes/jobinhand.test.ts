@@ -22,11 +22,11 @@ const text = (p: Page, selector: string): string => p.root.querySelector(selecto
 const tile = (p: Page): FakeEl => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === line.card)!.closest(".work-card")!;
 const strip = (p: Page): string[] => [text(p, ".th-job"), p.root.querySelector(".th-bar")!.children[0]!.style.width!, text(p, ".th-mix .th-name")];
 
-// a rule runs a line: the strip names it and its rule, and the row is filled and no button
+// a rule runs a line: the strip names it and its rule, and the row is filled and no tap starts it
 let p = await up({});
 assert.deepEqual(strip(p), [line.name, "75%", "rule 2"]);
 assert.ok(tile(p).classList.contains("running"));
-assert.equal(tile(p).querySelector(".card-tap")!.getAttribute("aria-disabled"), "true");
+assert.equal(tile(p).classList.contains("ready"), false);
 
 // no end that anybody can say: it is named and filled all the same, and asks for nothing more
 p = await up({}, { ready_at: null, done_work: null, price: [{ store: "wood", name: "wood", one: "wood", laid_units: 0, need_units: 1000, have_units: 1000 }] });

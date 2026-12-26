@@ -8,7 +8,9 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import EffectId
 from ashfall_app.design.parts.worked_out import counted
+from ashfall_app.economy.limits.later import LATER
 from ashfall_app.economy.nights.post import post_dry
+from ashfall_app.economy.owners import lacking, owing
 from ashfall_app.economy.steps import town
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import StoreId
@@ -57,3 +59,18 @@ def test_a_load_is_told_by_the_field_and_not_by_the_rates_id(made: Catalogue) ->
     held = days(two, new(two, peat=40), HELD)[-1]
     out = days(two, held, facts)[-1]
     assert there(out, "peat") == 0 and there(out, "post_fuel") == 512 - 160 + 24
+
+
+IRON = EffectId("iii-1/r_peat_iron")
+
+
+@pytest.mark.parametrize(("share", "peat", "brought"), [  # A whole load is the cart's own 58; a short one is the share of what there is.
+    ("3/5", 0, 0), ("3/5", 40, 24), ("3/5", 500, 58), ("1/2", 40, 20)])
+def test_a_short_peat_cart_counts_by_the_share_its_row_says(made: Catalogue, share: str, peat: int, brought: int) -> None:
+    iron = replace(made.effects[IRON], amount=Fraction(share))
+    so = replace(made, effects={**made.effects, IRON: iron})
+    facts = {**NEWS, **state(fuel_way="peat")}
+    held = days(so, new(so, peat=peat), HELD)[-1]
+    out = days(so, held, facts)[-1]
+    assert there(out, "post_fuel") == 512 - 160 + brought and IRON not in LATER
+    assert lacking(made.effects[IRON], frozenset()) and (On.WORTH, "standing") not in owing(made)

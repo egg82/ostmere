@@ -44,6 +44,16 @@ class SaveMix:
 
 
 @dataclass(frozen=True)
+class StartShare:
+    """A job takes a share of the player's running mix and starts, in one (765): `parts` is that mix with the share in it. A job
+    that is begun already is charged nothing more."""
+
+    card: CardId
+    mix: MixId
+    parts: tuple[Part, ...]
+
+
+@dataclass(frozen=True)
 class DeleteMix:
     """Every rule that runs the mix goes with it, in the same action, and it leaves every mix that holds it (economy/hands/mixes.py)."""
 
@@ -121,7 +131,7 @@ class SceneShown:
 
 
 type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
-               | SplitStore | PayBill | SizeCarts | SceneShown)
+               | SplitStore | PayBill | SizeCarts | SceneShown | StartShare)
 
 
 class Why(Enum):

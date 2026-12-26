@@ -1,16 +1,24 @@
 """Whether a line that takes something has room for what it makes. One that would only waste what it takes gives up the hands. What a
 hand-hour teaches or adds to the camp is no reason to go on."""
+from collections.abc import Mapping
 from dataclasses import replace
+from fractions import Fraction
 
-from ...design.cards import Card
-from ...design.ids import PLAYER
-from ...engine.core.ids import StoreId
+from ...design.cards import ByParty, Card
+from ...design.effects import PlaceTarget
+from ...design.ids import PLAYER, PlaceId
+from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..plan import town_stores
 from ..shares import Use, Worker
-from ..state import Day
+from ..stages import finished
+from ..state import CardState, Day
 from ..stores import Town, amount_in, cap, line_use, uses, wanting
 from .cellar import packed
+
+
+FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
+"""The cards that each open one of what a crew's `per` counts. No field in the sheets says so."""
 
 
 def has_room(town: Town, card: Card) -> bool:
@@ -54,3 +62,15 @@ def _made(town: Town, card: Card) -> frozenset[StoreId] | None:
     by_hand = {store for effect in town.plan.catalogue.by_hand.get(card.id, ()) for store in town_stores(effect)}
     filled = {store for store, fill in needs.items() if store in by_hand or fill and fill.card == card.id}
     return frozenset(store for store, _ in use.makes) | filled
+
+
+def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fraction]:
+    """The most hands there is a place for on a crew's card, for those that say so. The rest of their hands go on to the rest of the mix."""
+    out: dict[CardId, Fraction] = {}
+    for card in dict.fromkeys(c for worker in workers for plan in worker.plans for c in plan):
+        doer = town.plan.catalogue.cards[card].doer
+        if not isinstance(doer, ByParty) and doer.slots is not None:
+            each = FACES[doer.per.place] if isinstance(doer.per, PlaceTarget) else ()
+            opened = sum(finished(town.economy.cards.get(c, CardState()), town.plan.catalogue.cards[c]) for c in each) if each else 1
+            out[card] = Fraction(doer.slots * opened)
+    return out
