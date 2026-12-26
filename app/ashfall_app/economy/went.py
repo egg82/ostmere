@@ -10,6 +10,7 @@ from ..design.ids import PersonId, StateId
 from ..design.parts.worked_out import counted
 from ..engine.core.ids import CardId
 from .state import CardState, Economy, Trip
+from .nights.counted import STRETCHES
 from .stores import Town, acts
 
 HOME = "home:"
@@ -68,8 +69,10 @@ def walkers(effect: Effect, card: CardId, trip: Trip | None, before: Mapping[Sta
 
 
 def before_marks(town: Town, card: CardId) -> Mapping[StateId, Value]:
-    """What the rates that fire with this card read as it stood before the walk's own marks."""
-    out: dict[StateId, Value] = {}
+    """What the rates that fire with this card, and the lamps it lights, read as it stood before the walk's own marks."""
+    lights = {s for mark in town.plan.catalogue.cards[card].marks for s in mark.sets}
+    stood = {s: town.facts.value((Fact.STATE, s)) for s in STRETCHES if s in lights}
+    out: dict[StateId, Value] = {s: n if isinstance(n, int) else 0 for s, n in stood.items()}
     for effect in town.plan.with_card.get(card, ()):
         if effect.walkers and (most := effect.walkers.most) and most.card == card:
             value = town.facts.value((Fact.STATE, most.less))
