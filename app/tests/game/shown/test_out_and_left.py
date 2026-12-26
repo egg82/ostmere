@@ -82,7 +82,8 @@ def test_what_is_left_standing_is_on_the_card_that_cuts_it(made: Catalogue, cut:
     assert not told(replace(save, story=replace(save.story, seen=unseen)))
 
 
-def test_a_card_says_what_is_left_when_its_own_field_says_and_in_its_word(made: Catalogue) -> None:
+@pytest.mark.parametrize(("when", "word"), [(ALWAYS, "trees_left"), (Not(ALWAYS), "trees_left"), (ALWAYS, "queued")])
+def test_a_card_says_what_is_left_when_its_own_field_says_and_in_its_word(made: Catalogue, when: Condition, word: str) -> None:
     """`says_left` on the card (528): no card is known by name here."""
     save, cut = late_save(Ids.of(made)), CardId("cut_wood")
 
@@ -92,11 +93,9 @@ def test_a_card_says_what_is_left_when_its_own_field_says_and_in_its_word(made: 
         own = replace(card, standing=replace(card.standing, says_left=SaysLeft(*fields[0]) if fields else None))
         [shown] = [c for c in view(save, replace(made, cards={**made.cards, cut: own})).cards if c.card == cut]
         return list(shown.lines)
-    plain = told()
-    assert told((ALWAYS, "trees_left")) == [*plain, "About 60 loads of wood left standing near the camp"]
-    assert told((Not(ALWAYS), "trees_left")) == plain
     [other] = [str(s.fields["text"]) for s in made.screens if s.kind == "ui-words" and s.id == "state:queued"]
-    assert told((ALWAYS, "queued")) == [*plain, other]
+    said = {"trees_left": "About 60 loads of wood left standing near the camp", "queued": other}[word]
+    assert told((when, word)) == [*told(), *([said] if when == ALWAYS else [])]
 
 
 def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue) -> None:
