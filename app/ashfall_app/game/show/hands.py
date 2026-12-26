@@ -12,7 +12,7 @@ from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import all_day, state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
-from ...economy.hands.line_runs import has_hands, running, whole
+from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
@@ -143,7 +143,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     if isinstance(entry, QueuedMix):
         return QueueRow(entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
-    bar = (entry.of or whole(town, card)) // RATE_SCALE if isinstance(entry, QueuedRun) else 0
+    bar = length(town, entry) // RATE_SCALE if isinstance(entry, QueuedRun) else 0
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id):
         return QueueRow(entry, bar)
     state = state_of(town.economy, card.id)
