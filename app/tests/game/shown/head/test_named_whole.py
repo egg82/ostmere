@@ -1,0 +1,74 @@
+"""A card names everything it makes and takes from the moment it is on screen, whether the town has had it or not (SC80). Over
+the real catalogue: only the Stores page and the head's tiles wait until there has been some."""
+from dataclasses import replace
+
+import pytest
+
+from ashfall_app.api.game.convert import wire_view
+from ashfall_app.design.cards import Card
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.game.api import view
+from ashfall_app.game.known import Seam
+from ashfall_app.game.save import Save
+from ashfall_app.game.screen import View
+from ashfall_app.game.show import cards
+from ashfall_app.game.show.desk import Desk, desk
+from ashfall_app.game.views.choices import CardView
+from tests.game.past_opening import past_opening
+from tests.game.shown.hands.test_crew_waits import LINES, short_on, town
+from tests.game.shown.random_saves import random_save
+from tests.story import small
+from tests.story.conftest import made
+
+__all__ = ["made", "town"]
+
+
+def named(card: CardView) -> set[StoreId]:
+    hours = [h for h in (card.hour, card.round_hour) if h]
+    return {*(s for s, _, _ in card.inputs), *card.gives, *(s for s, _ in card.makes),
+            *(s for h in hours for s, _, _ in h.takes), *(s for h in hours for s, _ in h.makes)}
+
+
+def bare(save: Save) -> Save:
+    return replace(save, economy=replace(save.economy, stores={}))
+
+
+def rows(at: Desk, of: list[Card]) -> dict[CardId, set[StoreId]]:
+    return {card.id: named(cards._card(at, card, None, False)) for card in of}
+
+
+PARTS = 4
+
+
+@pytest.mark.parametrize("part", range(PARTS))
+def test_a_cards_row_is_the_same_whatever_the_stores_page_has(made: Catalogue, part: int) -> None:
+    new = small.new(made)
+    later, off = past_opening(new, made), dict[CardId, set[StoreId]]()
+    for n, stretch in list(enumerate(made.stretches))[part::PARTS]:
+        here = frozenset(s.id for s in made.stretches[:n + 1])
+        save = bare(new if n == 0 else replace(later, story=replace(later.story, opened=here)))
+        now = desk(save, made, Seam())
+        every = replace(now)
+        every.__dict__["stores"] = tuple(sorted(made.shown_stores))
+        of = [c for c in made.cards.values() if c.stretch == stretch.id]
+        had, all_of_it = rows(now, of), rows(every, of)
+        off |= {card: all_of_it[card] - had[card] for card in had if all_of_it[card] != had[card]}
+    assert off == {}
+
+
+@pytest.mark.parametrize("seed", [2, 4, 9])
+def test_every_store_a_card_names_has_its_word(made: Catalogue, seed: int) -> None:
+    got: View = view(bare(random_save(made, seed, False)), made)
+    stores = set[str]().union(*(named(c) for c in got.cards))
+    assert stores - {s.store for s in got.stores}, "the save shows nothing that was never had"
+    assert stores <= {i for kind, i in dict(got.names) if kind.value == "store"}
+    assert wire_view(got).cards
+
+
+@pytest.mark.parametrize("card", list(LINES))
+def test_a_dry_line_names_a_store_that_was_never_had(town: tuple[Save, Catalogue], card: str) -> None:
+    save, made = town
+    store = StoreId(LINES[card][1])
+    never = {s: there for s, there in save.economy.stores.items() if s != store}
+    assert store in short_on(replace(save, economy=replace(save.economy, stores=never)), made, card)

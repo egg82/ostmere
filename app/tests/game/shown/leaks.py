@@ -57,6 +57,19 @@ class May:
     """Lines of the season's bill that have joined it and not left."""
     doing: Mapping[str, frozenset[str]]
     """Who may be in the town's list of people, each with the sentences that may stand in place of their name."""
+    named: frozenset[str]
+    """Stores that a card on screen makes or takes (SC80): their words may be said. The Stores page holds `stores` alone."""
+
+
+def _card_stores(catalogue: Catalogue, card: CardId) -> Iterator[str]:
+    """Every store that the card's records say it takes or makes."""
+    record = catalogue.cards[card]
+    yield from (s for case in record.inputs for s in case.value)
+    yield from record.brings
+    for s, _ in (*record.standing.takes, *record.standing.makes) if record.standing else ():
+        yield s
+    with_it = (e for e in catalogue.effects.values() if CardTarget(card) in e.each)
+    yield from (t.store for e in (*(e for e, _ in record.pays), *with_it) for t in (*e.reaches, *e.within) if isinstance(t, StoreTarget))
 
 
 def may(save: Save, catalogue: Catalogue) -> May:
@@ -95,7 +108,8 @@ def may(save: Save, catalogue: Catalogue) -> May:
     known = (*_known(save, catalogue, met), *_worked(save, catalogue))
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
                frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *_store_needs(save, catalogue, cards | mixed | ended, stores | moved), *(x.text for x in known)}),
-               frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing)
+               frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing,
+               frozenset(s for c in cards for s in _card_stores(catalogue, CardId(c))))
 
 
 def _known(save: Save, catalogue: Catalogue, met: Set[str]) -> list[Line]:
@@ -303,7 +317,7 @@ def _blanked(text: str) -> re.Pattern[str]:
 def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     """Each thing in the view that `may` doesn't have, as where it is and its id."""
     ok = may(save, catalogue)
-    kinds: dict[Named, frozenset[str]] = {Named.CARD: ok.cards, Named.STORE: ok.stores, Named.PERSON: ok.people}
+    kinds: dict[Named, frozenset[str]] = {Named.CARD: ok.cards, Named.STORE: ok.stores | ok.named, Named.PERSON: ok.people}
     texts = {" ".join(t.split()) for t in ok.texts} | {""} | {p.capitalize() for p in ok.people}
     filled = re.compile("|".join(BLANK.sub(".+", re.escape(t)) for t in texts if _has_words(t)) or "(?!)")
     out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]

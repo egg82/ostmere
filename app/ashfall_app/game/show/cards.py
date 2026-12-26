@@ -150,8 +150,8 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         no_room=card.standing is not None and not has_room(town, card),
         mixable=mixable(state, card) and not card.on_tasks,
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
-        gives=tuple(store for store in d.stores if gives(card, store, d.facts.holds)),
-        makes=tuple((store, n) for store, n in one_round.makes(town, card).items() if store in d.stores),
+        gives=tuple(sorted(store for store in d.catalogue.shown_stores if gives(card, store, d.facts.holds))),
+        makes=_amounts(d, one_round.makes(town, card)),
         hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)))
     return _by_days(d, card, state, made)
 
@@ -168,8 +168,12 @@ def _hour(d: Desk, state: CardState, said: tuple[Mapping[StoreId, int], Mapping[
     if said is None:
         return None
     takes, makes = said
-    return Hour(tuple((store, one_round.towards(d.at.town, state, store), n) for store, n in takes.items() if store in d.stores),
-                tuple((store, n) for store, n in makes.items() if store in d.stores))
+    return Hour(tuple((store, one_round.towards(d.at.town, state, store), n) for store, n in _amounts(d, takes)), _amounts(d, makes))
+
+
+def _amounts(d: Desk, of: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:
+    """Every store a card makes or takes is named on it, had or not (SC80). A need is no store to the player."""
+    return tuple((store, n) for store, n in of.items() if store in d.catalogue.shown_stores)
 
 
 def _left_at(state: CardState, ready: int | None) -> int | None:
