@@ -10,6 +10,7 @@ from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import SeasonTurned, apply, dawn, run
+from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import DAY, there
 from tests.economy.towns import facts_of, holding, past
 
@@ -64,10 +65,19 @@ FROST: dict[Name, Value] = {(Fact.OPENED, "ii-3"): True, (Fact.OPENED, "ii-6"): 
 """Eight new beds under covers, and a bed that isn't one of them."""
 
 
-@pytest.mark.parametrize(("seen", "left"), [(False, 22), (True, 0)])
-def test_beds_sown_since_the_last_clear_take_none_until_it_has_ended(made: Catalogue, seen: bool, left: int) -> None:
-    facts: dict[Name, Value] = {**ASH, (Fact.DONE, "beds_half"): True, (Fact.SEEN, "still_turn"): seen}
-    assert ash(holding(beds=8, pale_ash=0), made, facts, 4) == left
+@pytest.mark.parametrize(("beds", "grown", "n", "left"), [
+    pytest.param(8, False, 4, 22, id="the four sown late aren't counted"),
+    pytest.param(8, True, 4, 0, id="from the flag every bed is"),
+    pytest.param(12, True, 9, 12, id="and one sown after it")])
+def test_beds_sown_since_the_last_clear_take_none_until_they_have_grown(made: Catalogue, beds: int, grown: bool, n: int, left: int) -> None:
+    facts: dict[Name, Value] = {**ASH, (Fact.DONE, "beds_half"): True, (Fact.STATE, "beds_grown"): grown}
+    assert ash(holding(beds=beds, pale_ash=0), made, facts, n) == left
+
+
+@pytest.mark.parametrize("grown", [False, True])
+def test_the_card_for_the_late_beds_ash_goes_as_they_have_grown(made: Catalogue, grown: bool) -> None:
+    facts: dict[Name, Value] = {**ASH, (Fact.DONE, "beds_half"): True, (Fact.SEEN, "larder_after"): True, (Fact.STATE, "beds_grown"): grown}
+    assert facts_of(made, facts).holds(made.cards[CardId("ash_late_beds")].when) is not grown
 
 
 @pytest.mark.parametrize("turned", [False, True])

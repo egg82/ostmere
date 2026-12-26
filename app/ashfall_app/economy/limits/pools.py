@@ -8,7 +8,7 @@ from ...design.conditions import Fact
 from ...design.catalogue import Catalogue
 from ...design.effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget
 from ...design.facts import KeptFacts
-from ...design.ids import BeatId, EffectId, StateId
+from ...design.ids import EffectId, StateId
 from ...design.parts.kept import Holder
 from ...design.sum_index import item_key
 from ...design.until_change.same import Same
@@ -27,8 +27,8 @@ MADE = "made:"
 """A tally by standing card with `thins`: what it has made of the first thing it makes."""
 _INTAKES: Same[Mapping[Source, Effect]] = Same()
 BEDS, LATE_BEDS = StoreId("beds"), StateTarget(StateId("late_beds"))
-BEDS_SAFE = BeatId("still_turn")
-"""The scene that ends the Clear after the late beds were sown. From it on they are beds like any other."""
+BEDS_GROWN = StateId("beds_grown")
+"""Set as the Clear after the late beds were sown ends. From then on they are beds like any other."""
 
 
 def intakes(catalogue: Catalogue) -> Mapping[Source, Effect]:
@@ -54,9 +54,9 @@ def pool_left(plan: Plan, economy: Economy, facts: KeptFacts, source: Source) ->
 
 
 def _planted(store: StoreId, economy: Economy, facts: KeptFacts) -> int:
-    """What an intake counts of a store, in engine units: of the beds, not those sown since the last Clear."""
+    """What an intake counts of a store, in engine units: of the beds, not those of `late_beds` until they have grown."""
     there = economy.stores[store].start_value if store in economy.stores else 0
-    if store != BEDS or facts.value((Fact.SEEN, BEDS_SAFE)):
+    if store != BEDS or facts.value((Fact.STATE, BEDS_GROWN)):
         return there
     return max(0, there - count_of(LATE_BEDS, economy, facts, ()) * QUANTITY_SCALE)
 
