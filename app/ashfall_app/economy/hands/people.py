@@ -14,7 +14,7 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cardlife.hurts import off_work
-from ..cardlife.own_jobs import firsts, rounds
+from ..cardlife.own_jobs import firsts, rounds, sent
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
@@ -165,7 +165,7 @@ class Folk:
 
     def work_of(self, crew: CrewId, also: tuple[CardId, ...] = ()) -> tuple[Shares, ...]:
         """A job that takes the crew away from the town has all of them, one at a time. Else it is their mix, and with none equal parts of
-        their own cards. `also` shares it with them."""
+        their own cards and those they are `sent` to. `also` shares it too."""
         cards = self.for_crew.get(crew, ())
         if away := next((card.id for card in cards if card.hours_out is not None), None):
             return ({away: WHOLE},)
@@ -173,7 +173,7 @@ class Folk:
             return self._that_can(shares_of(self.town, mix), {card.id for card in cards} | {*self.for_all, *also})
         if (day := self.day_key(crew)) != crew and ((now := runs(self.town, day)).mix is not None or now.card is not None):
             cards = tuple(card for card in cards if not card.standing)   # their mix is the crew's day: only a job under way goes before it
-        return alike((*(card.id for card in cards), *also))
+        return alike((*(card.id for card in cards), *sent(self.town, crew, self.for_all), *also))
 
     def _that_can(self, shares: Shares, cards: set[CardId]) -> tuple[Shares, ...]:
         """The share of a card that can't run now goes to the others. One that is gone for good leaves its share idle."""
