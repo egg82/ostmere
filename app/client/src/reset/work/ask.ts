@@ -5,7 +5,7 @@ import { el, setText } from "../../ui/dom";
 import { freeId } from "../mixes/editing";
 import { landsIn } from "../mixes/facts";
 import { Forecast, Way } from "../mixes/forecast";
-import { KEYS, THIRD } from "../mixes/keys";
+import { keyFace, SHARES, THIRD } from "../mixes/keys";
 import { kept, PERCENT, withShare } from "../mixes/shares";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
@@ -30,7 +30,7 @@ function startShare(view: View, card: string, share: number): Action {
 }
 
 /** `keys`: which there are, in a hundred. `marked`: the one that stands for how things are, or null. */
-export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice(1), marked: (card: Wire["Card"]) => number | null = () => null): Part {
+export function askPart(ctx: ScreenContext, keys: readonly number[] = SHARES, marked: (card: Wire["Card"]) => number | null = () => null): Part {
   const node = el("section", "card-ask");
   const question = el("p"), row = el("div", "mt-keys");
   const way = new Way();
@@ -74,6 +74,7 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice
       const now = JSON.stringify([view.actions, trying]), ask = now !== asked;
       asked = now;
       made.forEach(({ key, b, forecast, paint }, i) => {
+        keyFace(ctx, key, b, b.querySelector("b")!);
         b.setAttribute("aria-pressed", String(marked(card) === key));
         if (ask) forecast.try([trying[i]!]);
         else paint();

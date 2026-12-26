@@ -2552,7 +2552,15 @@
    },
    {
     "word": "share_out",
-    "text": "Out"
+    "text": "Take out"
+   },
+   {
+    "word": "share_ask",
+    "text": "How much of your day goes into it?"
+   },
+   {
+    "word": "nobody_row",
+    "text": "Nobody is working on this"
    },
    {
     "word": "share_ask",
