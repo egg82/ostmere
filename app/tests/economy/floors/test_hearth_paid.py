@@ -22,7 +22,7 @@ def test_the_last_layer_is_paid_for_and_b5_comes(made: Catalogue) -> None:
     seen = {**save.story.seen, BeatId("K2"): Since(0, 0), BeatId("K3"): Since(0, 0)}
     states = {**save.story.states, StateId("o_bank"): "hers"}
     stores = {**save.economy.stores, **{StoreId(s): put(units(n), now) for s, n in PAID.items()}}
-    economy = replace(save.economy, stores=stores, cards={**save.economy.cards, HEARTH: CardState(stage=2)})
+    economy = replace(save.economy, stores=stores, cards={**save.economy.cards, HEARTH: CardState(stage=2, tapped=True)})
     save = replace(save, story=replace(save.story, seen=seen, states=states), economy=economy)
     save = visit(save, made, now + DAY, True).save
     assert save.economy.cards[HEARTH].stage == 3

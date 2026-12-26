@@ -12,7 +12,7 @@ from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.loop import Asks
 from ashfall_app.economy.shares import Worker
-from ashfall_app.economy.state import CardShare, Day, Economy, Mix
+from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.small import HOUR, OPEN, Played, card, line, pinned, rate, small, there, through, went
 from tests.economy.towns import holding
@@ -102,7 +102,8 @@ def left_over(rest: int) -> Played:
                         replace(card("tongs"), inputs=(Case(ALWAYS, {StoreId("charcoal"): Fraction(1)}),), stages=1)))
     loop = play(made, holding(charcoal=0, logs=0), "burn", "smelt")
     loop.now()
-    loop.economy = replace(loop.economy, stores=holding(charcoal=rest, logs=0).stores, parted=frozenset({StoreId("charcoal")}))
+    loop.economy = replace(loop.economy, stores=holding(charcoal=rest, logs=0).stores, parted=frozenset({StoreId("charcoal")}),
+                           cards={**loop.economy.cards, CardId("tongs"): CardState(tapped=True)})
     return loop
 
 

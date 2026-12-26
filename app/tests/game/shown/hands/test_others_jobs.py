@@ -12,7 +12,8 @@ from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import StateTarget
 from ashfall_app.economy.cardlife.theirs import theirs
-from ashfall_app.economy.stages import taps
+from ashfall_app.economy.stages import costs, taps
+from ashfall_app.economy.state import CardState
 from ashfall_app.economy.stores import Town
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import view
@@ -65,7 +66,8 @@ def with_pupil(made: Catalogue, card: str, value: str) -> Town:
     doer = made.cards[CardId(card)].doer
     assert not isinstance(doer, ByParty) and isinstance(doer.crew, StateTarget)
     save = kept()[-1]
-    save = replace(save, story=replace(save.story, states={**save.story.states, doer.crew.state: value}))
+    started = replace(save.economy, cards={**save.economy.cards, CardId(card): CardState(tapped=costs(made.cards[CardId(card)]))})
+    save = replace(save, economy=started, story=replace(save.story, states={**save.story.states, doer.crew.state: value}))
     return desk(save, made, Seam()).at.town
 
 

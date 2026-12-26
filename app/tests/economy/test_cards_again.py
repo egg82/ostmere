@@ -108,7 +108,7 @@ SEASONS = {**OPEN, (Fact.STATE, "season"): "drift"}
 def test_a_season_starts_an_unfinished_card_afresh_with_what_its_stage_was_given() -> None:
     runs = job({"wood": 4}, 6, stages=3, again=EachSeason("drift"))
     made = small(cards=(runs,))
-    loop = begun(holding(wood=8), made, hands={"job": 1})
+    loop = begun(send(holding(wood=8), JOB, ()), made, hands={"job": 1})
     assert ends(loop, 7).stage == 1 and loop.run(8 * HOUR) is None
     turned = at_dawn(loop.economy, runs, SEASONS, Dawn.TURN).economy
     state = state_of(turned, JOB)
@@ -133,7 +133,7 @@ def test_whoever_is_out_as_the_season_turns_finishes_first() -> None:
 
 def test_a_card_undone_by_a_scene_keeps_only_when_it_was_first_shown() -> None:
     made = small(cards=(job({"wood": 4}, stages=2),))
-    loop = begun(holding(time=5, wood=4), made)
+    loop = begun(send(holding(time=5, wood=4), JOB, ()), made)
     facts = facts_of(made, OPEN)
     shown = show(loop.economy, (JOB,))
     done = begun(shown, made)

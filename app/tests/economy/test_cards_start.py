@@ -174,21 +174,21 @@ def test_a_crew_that_nobody_leaves_with_takes_its_things_at_the_end() -> None:
 
 def test_of_two_builds_on_one_store_the_first_in_order_pays() -> None:
     first, second = (job({"wood": 6}, name, work_hh=(Case(ALWAYS, Fraction(6)),)) for name in ("a", "b"))
-    made = small(cards=(first, second))
+    made, both = small(cards=(first, second)), send(send(holding(wood=8), first.id, ()), second.id, ())
     for order, pays in (((first, second), "a"), ((second, first), "b")):
         def turned(_: Town, order: tuple[Card, ...] = order) -> tuple[Card, ...]:
             return order
-        loop = begun(holding(wood=8), made, hands={"a": 1, "b": 1}, order=turned)
+        loop = begun(both, made, hands={"a": 1, "b": 1}, order=turned)
         assert ends(loop, 7).card == pays and there(loop.economy, "wood") == 2
         assert loop.run(DAY) is None
-    story = begun(holding(wood=8), made, hands={"a": 1, "b": 1})
+    story = begun(both, made, hands={"a": 1, "b": 1})
     assert ends(story, 7).card == "a"
 
 
 def test_a_price_over_the_least_that_is_kept_is_paid_the_second_there_is_enough() -> None:
     least = rate("least", On.FLOOR, "roots", 1, Per.STANDING, Do.SET)
     made = small(least, cards=(job({"roots": 3}), line("dig", {"roots": 3600})), stores=("roots",))
-    done = ends(begun(holding(), made, hands={"dig": 1}), 1)
+    done = ends(begun(send(holding(), JOB, ()), made, hands={"dig": 1}), 1)
     assert (done.card, done.at) == (JOB, 4)
 
 
