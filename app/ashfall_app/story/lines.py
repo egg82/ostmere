@@ -7,15 +7,16 @@ from itertools import groupby
 from typing import Protocol
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Condition, Facts, Value
+from ..design.conditions import Condition, Fact, Facts, Value
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
-from ..design.ids import BUILT, PLAYER, BeatId, PersonId
+from ..design.ids import BUILT, PLAYER, BeatId, PersonId, StateId
 from ..design.records import Blank, Line, Screen, Slot
 from ..design.saying.sums import Answer, NeverOut, NoNumber, comes_to
 from ..design.saying.words import digits, said, words
+from ..design.sets import applied
 from ..design.sum_language import Ref
-from ..engine.core.ids import CardId, StoreId
+from ..engine.core.ids import CardId, OfferId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .reading import Working
 
@@ -23,6 +24,8 @@ CARD, TELLING = "card:", "telling"
 """What a card's own lines play in, and the game's own voice."""
 FIGURED = (Slot.GOAL, Slot.SCREEN)
 """With cards and their buttons, where a plain number that voice says is in digits. Everywhere else it is in words (EN74)."""
+BY_ANSWER = frozenset({"game:last_lamp_reach"})
+"""Names that differ from one of a card's answers to the next, so that an answer's own words ask them as though it were given."""
 
 
 class Holds(Protocol):
@@ -83,7 +86,12 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
 
     def numbers(facts: KeptFacts) -> Callable[[Ref], Answer]:
         rest = work.numbers(facts)
-        return lambda ref: _moves(work, line, ref, moved) if ref.kind in ("gives", "takes") else rest(ref)
+
+        def ask(ref: Ref) -> Answer:
+            if ref.kind in ("gives", "takes"):
+                return _moves(work, line, ref, moved)
+            return work.numbers(_as_answered(work.catalogue, line, facts))(ref) if ref.text in BY_ANSWER else rest(ref)
+        return ask
     try:
         answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(word, work.catalogue, work.facts))
     except NeverOut:
@@ -91,6 +99,21 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
             raise
         return said(blank.never, "", plain, before)
     return said(_counted(line, blank, answer), blank.style, plain, before, blank.zero)
+
+
+def _as_answered(catalogue: Catalogue, line: Line, facts: KeptFacts) -> KeptFacts:
+    """With the states its answer sets, where the line is one of an answer's own words in any version."""
+    question = catalogue.questions.get(OfferId(str(line.where).removeprefix(CARD)))
+    words = {other.id for other in catalogue.lines.get(line.where, ()) if other.seq == line.seq}
+    given = next((a for a in (question.answers if question else ()) if words.intersection(a.card)), None)
+    if given is None:
+        return facts
+
+    def now(name: StateId) -> Value:
+        value = facts.value((Fact.STATE, name))
+        assert not isinstance(value, frozenset)
+        return value
+    return facts.supposing({(Fact.STATE, str(name)): value for name, value in applied(given.sets, now).items()})
 
 
 def _counted(line: Line, blank: Blank, answer: Answer) -> Answer:

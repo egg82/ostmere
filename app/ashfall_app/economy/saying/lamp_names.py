@@ -15,6 +15,7 @@ from ..nights.counted import BOUND, STRETCHES
 from ..settling.counts import BEACON_SHARE, FAR_PAIR, FILL_IN, standing
 from ..stores import acts
 from .asked import TownAsked, amount
+from .lamp_dark import DARK
 
 SECOND_WORKING = EffectId("iv-7/r_beacon_second")
 LODGE_SHARE = EffectId("iv-7/r_lodge_share")
@@ -68,6 +69,7 @@ def _lamps_back(off: str) -> Callable[[TownAsked], Answer]:
 
 
 LAMPS: Mapping[str, Callable[[TownAsked], Answer]] = {
+    **DARK,
     "lodge_stones_total": _lodge_stones_total, "lodge_share_new": _lodge_share_new,
     "beacon_share_total": _beacon_share_total,
     "last_lamp_filled": _last_lamp_filled,
