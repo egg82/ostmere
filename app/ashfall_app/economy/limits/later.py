@@ -8,7 +8,6 @@ from ...engine.core.ids import StoreId
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "E3": ("iv-3/r_unpick_arcana",),
     "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low", "iv-3/r_bedstones_full"),
-    "E10": ("iii-5/r_melt_next", "iii-5/r_melt_after"),
     "S1": ("ii-4/r_hers_carts", "ii-4/r_hers_cart",
            "ii-7/r_post_bare", "v-3/r_ounce_turned", "v-3/r_house_turned"),
     "S2": ("iii-5/r_greens_early", "iii-5/r_greens_tired", "iii-4/r_bank_bare", "iii-4/r_barley_sprout", "iii-7/r_greens_pot",
