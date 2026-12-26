@@ -47,7 +47,8 @@ const rule = (selector: string, from = 0): string => {
   if (start < 0) throw new Error(`no rule for ${selector}`);
   return css.slice(start, css.indexOf("}", start));
 };
-const reduce = css.indexOf("@media (prefers-reduced-motion: reduce)");
-const still = rule(".game .card.pressed", reduce);
+const STILL = ':where([data-motion="off"]) ';
+const reduce = css.indexOf(STILL);
+const still = rule(`${STILL}.game .card.pressed`, reduce);
 expect("reduced motion: no sink, the colour kept", [/transform: none/.test(still), /background/.test(still)], [true, false]);
 console.log("cardpress: ok");

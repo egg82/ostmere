@@ -283,7 +283,7 @@ jobs:
           for k in 0 1 2; do wait "${pids[$k]}" || rc=1; cat "$RUNNER_TEMP/part$k.log"; done
           exit $rc
       - run: npm run build
-      - run: test -s build/game.js && test -s build/game.css && test -s build/new.js && test -s build/new.css
+      - run: test -s build/game.js && test -s build/game.css && test -s build/new.js && test -s build/new.css && test -s build/first.js
 
   # The app image, built beside the tests. On main it is pushed by digest alone, a tag Flux never sees; `release` names
   # it once everything is green.

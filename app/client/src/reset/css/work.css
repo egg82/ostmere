@@ -100,7 +100,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .card-tap .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); animation: card-fill var(--left) linear both; }
 .card-tap .card-fill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--hue, var(--ember)); }
 @keyframes card-fill { from { width: calc(var(--from) * 100%); } to { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .card-tap .card-fill { animation: none; } }
+:where([data-motion="off"]) .card-tap .card-fill { animation: none; }
 .card-tap .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
 .card-tap .card-fill.whole { width: 100%; animation: none; background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }   /* a line with no bar, being done */
 .card-tap .card-fill.whole::after { content: none; }

@@ -10,6 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <!-- While a deploy rolls, the bundle can be asked of the other build, which hasn't got it: the page is asked for again (index.html says more). -->
+<script src="/build/{{build}}/first.js"></script>
 <link rel="stylesheet" href="/build/{{build}}/new.css">
 <script type="module" src="/build/{{build}}/new.js" onerror="setTimeout(function () { location.reload(); }, 5000)"></script>
 </head>

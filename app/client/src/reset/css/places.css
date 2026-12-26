@@ -43,7 +43,7 @@
 .person-work .card-fill { width: calc(var(--done) * 100%); transform: none; background: var(--ember); animation: card-fill var(--left) linear both; }
 .person-work .card-fill.still { animation: none; }
 .person-work .card-fill.whole { width: 100%; animation: none; }
-@media (prefers-reduced-motion: reduce) { .person-work .card-fill { animation: none; } }
+:where([data-motion="off"]) .person-work .card-fill { animation: none; }
 .person-does, .person-at, .person-kept { display: block; font-size: var(--t-meta); }
 .person-does { color: var(--ink); }
 .person-at, .person-kept { color: var(--ink-dim); }

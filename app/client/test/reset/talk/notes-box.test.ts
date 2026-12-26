@@ -166,7 +166,7 @@ assert.equal(upNote(), "a");
 {
   const css = readFileSync("src/reset/css/talk.css", "utf8"), light = css.split("\n").filter((l) => /^(@media[^{]*\{ )?\.noted|^@keyframes noted/.test(l)).join("\n");
   assert.ok(/box-shadow: 0 0 /.test(light) && !/outline|border|inset/.test(light), light);
-  assert.ok(/prefers-reduced-motion: reduce\) \{ \.noted \{ animation: none;/.test(css));
+  assert.ok(/:where\(\[data-motion="off"\]\) \.noted \{ animation: none;/.test(css));
 }
 
 // a phone's hands row and pinned strip lie over what scrolls under them: a thing wholly under one isn't in sight, and doesn't hold
