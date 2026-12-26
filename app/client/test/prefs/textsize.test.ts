@@ -18,6 +18,11 @@ const faces = sheets.flatMap(([, text]) => [...text.matchAll(/\.face \{[^}]*?wid
 assert.ok(faces.length >= 8, `only ${faces.length} face sizes read`);
 assert.deepEqual(faces.filter((v) => /\d(r?em)\b/.test(v) && !v.includes("/ var(--ts, 1)")), [], "a face grows with the text");
 
+// the three sizes' buttons keep one box while the size changes under the finger: their height and their edge are px
+const foot = readFileSync("src/reset/css/foot.css", "utf8");
+assert.match(foot, /^\.sm-size \.sm-unit \{[^}]*min-height: calc\(2\.75rem \/ var\(--ts, 1\)\)/m, "a size's button grows taller as it is pressed");
+assert.match(foot, /^\.sm-size \.sm-two \{ margin-right: calc\(1\.1rem \/ var\(--ts, 1\) - 1\.1rem\); \}/m, "the sizes move sideways with the sheet's padding");
+
 const held = new Map<string, string>(), set = new Map<string, string>(), dataset: Record<string, string> = {};
 Object.assign(globalThis, {
   localStorage: { getItem: (k: string) => held.get(k) ?? null, setItem: (k: string, v: string) => { held.set(k, v); }, removeItem: (k: string) => { held.delete(k); } },
