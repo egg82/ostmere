@@ -3044,6 +3044,10 @@
     "text": "on now"
    },
    {
+    "word": "with_crew",
+    "text": "with {crew}"
+   },
+   {
     "word": "mix_by_rule",
     "text": "rule {n}"
    },

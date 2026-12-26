@@ -111,9 +111,14 @@ def test_claims_and_a_job_that_has_the_rest_are_after_it_with_the_claims_as_line
 
 
 def test_a_job_that_leaves_the_mix_a_tenth_is_a_line() -> None:
-    nine = replace(ALONE, id=CardId("most"), work_hh=HOURS)
-    got = found(town((ANN, BOB), {WALLS.id: UNDER_WAY}, (WALLS, nine), (CardShare(WALLS.id, 9_000),)))
-    assert (got.whole, got.parts) == (None, ((WALLS.id, Fraction(9, 10)),))
+    nine = town((ANN,), {WALLS.id: UNDER_WAY}, crews_mix=(CardShare(WALLS.id, 9_000), CardShare(CARVE.id, 1_000)), size=1)
+    assert nine.now().table.each[ANN] == {WALLS.id: Fraction(9, 10), CARVE.id: Fraction(1, 10)}
+    assert found(nine) == Jobs(None, ((WALLS.id, Fraction(9, 10)),))
+
+
+def test_what_a_crews_mix_leaves_of_a_job_is_idle_and_no_mix_of_theirs_gets_it() -> None:
+    got = found(town((ANN, BOB), {WALLS.id: UNDER_WAY}, crews_mix=(CardShare(WALLS.id, 9_000),)))
+    assert (got.whole, got.parts, got.crew) == (None, ((WALLS.id, Fraction(9, 10)),), STONE)
 
 
 def test_a_crews_lines_have_somebody_with_a_mix_of_their_own_until_they_run_dry() -> None:
