@@ -54,8 +54,10 @@ def test_a_setter_owes_the_walk_each_time_the_far_pair_goes_dark(made: Catalogue
     assert len(owed(still, name)) == 1
     relit = once(made, at("iv-7"), replace(still.economy, tallies=lit.tallies))
     assert len(owed(relit, name)) == 1
-    again = once(made, at("iv-7"), replace(relit.economy, tallies=dark.tallies))
-    assert [(claim.who, claim.whole) for claim in owed(again, name)] == [("setters", 12 * HOUR)] * 2
+    assert len(owed(once(made, at("iv-7"), replace(relit.economy, tallies=dark.tallies)), name)) == 1, "dark until it is walked"
+    walked = once(made, at("iv-7"), replace(relit.economy, claims=()))
+    again = once(made, at("iv-7"), replace(walked.economy, tallies=dark.tallies))
+    assert [(claim.who, claim.whole) for claim in owed(again, name)] == [("setters", 12 * HOUR)]
 
 
 def test_an_amount_of_nothing_is_read_and_owes_nothing(made: Catalogue) -> None:

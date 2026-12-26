@@ -223,7 +223,6 @@
 {"stretch": "iv-4", "from": "hours_out of lens_proving, with the live rates on it, in words with the unit", "source": "(out:lens_proving - flats:lens_proving) / 24", "as": "days"}
 {"stretch": "iv-4", "from": "hours_out of lens_store, with the live rates on it, in words with the unit", "source": "(out:lens_store - flats:lens_store) / 24", "as": "days"}
 {"stretch": "iv-4", "from": "hours_out of lens_strip, with the live rates on it, in words with the unit", "source": "(out:lens_strip - flats:lens_strip) / 24", "as": "days"}
-{"stretch": "iv-4", "from": "lamps in the town, less one", "source": "game:lamps_town - 1"}
 {"stretch": "iv-4", "from": "pairs of boots by the fire", "source": "game:boots_by_fire"}
 {"stretch": "iv-4", "from": "r_chest_hours", "source": "rate:iv-4/r_chest_hours"}
 {"stretch": "iv-4", "from": "r_down_escort", "source": "rate:iv-4/r_down_escort"}
@@ -505,11 +504,11 @@
 {"stretch": "v-2", "from": "days until William's next run, in V-4", "source": "game:days_william_next"}
 {"stretch": "v-2", "from": "home crews, the stages of crews_off", "source": "stages:crews_off"}
 {"stretch": "v-2", "from": "input:carry_home.walk_days", "source": "input:carry_home.walk_days"}
-{"stretch": "v-2", "from": "lamp-nights in the reserve, from iv-7's table", "source": "game:reserve_lamp_nights"}
+{"stretch": "v-2", "from": "lamp-nights in the reserve, from iv-7's table", "source": "game:reserve_lamp_nights + rate:iv-7/r_floor_count"}
 {"stretch": "v-2", "from": "lamp-nights in the share, from iv-7's table", "source": "rate:iv-7/r_floor_count"}
 {"stretch": "v-2", "from": "meals off tahr_hunt", "source": "pays:tahr_hunt.meals"}
 {"stretch": "v-2", "from": "nights of food in the full store", "source": "game:store_food_nights"}
-{"stretch": "v-2", "from": "nights the share lasted, from iv-7's table", "source": [{"when": "o_cold=carry", "source": "7"}, {"when": "o_cold=beacon", "source": "11"}, {"when": "always", "source": "4"}]}
+{"stretch": "v-2", "from": "nights the share lasted, from iv-7's table", "source": [{"when": "o_cold=carry", "source": "7"}, {"when": "o_cold=beacon", "source": "11"}, {"when": "always", "source": "3"}]}
 {"stretch": "v-2", "from": "oil_nights", "source": "oil_nights"}
 {"stretch": "v-2", "from": "points of cauk a stage", "source": "pays:loose_cauk.cauk"}
 {"stretch": "v-2", "from": "points of loose cauk left", "source": "(stages:loose_cauk - stage:loose_cauk) * pays:loose_cauk.cauk"}

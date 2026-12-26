@@ -57,6 +57,15 @@ def test_it_is_what_the_hands_are_on() -> None:
     assert card.ready_at == LASTS
 
 
+def test_only_the_entry_under_way_says_it_has_the_whole_day() -> None:
+    """The row has nothing to press by that word; the same card queued again waits like any other."""
+    catalogue = catalogue_of()
+    save = started(catalogue)
+    orders = replace(save.economy.orders, queue=(QueuedTap(CLIMB, 1), QueuedTap(CLIMB, 2)))
+    got = view(replace(save, economy=replace(save.economy, orders=orders)), catalogue)
+    assert [(row.all_day, row.lacks) for row in got.queue.rows] == [(True, ()), (False, ())]
+
+
 def test_one_that_nobody_queued_is_in_hand_too_with_no_entry() -> None:
     catalogue = catalogue_of()
     done = act(before(catalogue, queued=False), catalogue, 0, Send(CLIMB, ()), 0)

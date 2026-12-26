@@ -2,13 +2,28 @@
 from collections.abc import Callable, Mapping, Sequence
 
 from ...design.conditions import Fact
-from ...design.effects import CardTarget, CrewTarget, Measured, StateTarget, Target
+from ...design.effects import CardTarget, CrewTarget, Effect, Measured, On, StateTarget, StoreTarget, Target
 from ...design.facts import KeptFacts
+from ...design.ids import EffectId, StateId
+from ...engine.core.ids import CardId, StoreId
 from ...design.cards import Crew
 from ..state import Economy
 
 COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): lambda economy: int(economy.time >= economy.dusk)}
 """What the town counts for itself, by the word a rate counts it with."""
+ROAD_LAMPS, BRIGHT_LAMPS = Measured("game:road_lamps"), Measured("game:road_lamps_bright")
+PLAIN_LAMPS = StateTarget(StateId("lamps_plain"))
+STANDING = tuple(StateId(f"lamps_{n}") for n in (1, 2, 3))
+"""The lamps that stand on the road, by stretch. `spacing` is only how the next is lit."""
+DIMMED = {"none": 0, "one": 1, "two": 2}
+FAR_PAIR = 2
+BEACON_SHARE = EffectId("iv-7/r_beacon_share")
+FILL_IN, FILLED = CardId("fill_in"), StateId("crew_filled")
+LAMPS_BEFORE = "lamps_before_fill_in"
+"""A tally: the lamps that stood before the road was filled in (724). Absent on a save that was past that before it was kept."""
+FAR_LAMPS, TANKED = StateId("far_lamps"), "tanked"
+"""The far pair, and a tally: the dusk at which their own tank was last drawn on for a night of theirs (EN130)."""
+LAMP_OIL_TARGET = StoreTarget(StoreId("lamp_nights"))
 
 
 def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence[Crew]) -> int:
@@ -16,14 +31,59 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence
     hasn't comes to none, so its rates stand still until then."""
     if target in COUNTS:
         return COUNTS[target](economy)
+    if target in (ROAD_LAMPS, BRIGHT_LAMPS):
+        return _road_lamps(facts, target == BRIGHT_LAMPS)
     if isinstance(target, StateTarget):
-        return _whole(facts.value((Fact.STATE, target.state)))
+        n = _whole(facts.value((Fact.STATE, target.state)))
+        return max(0, n - _out(facts)) if target == PLAIN_LAMPS else n
     if isinstance(target, CardTarget):
         return _whole(facts.value((Fact.STAGE, target.card)))
     if isinstance(target, CrewTarget):
         size = next((c.size for c in crews if c.crew == target.crew and facts.holds(c.when)), None)
         return _whole(facts.value((Fact.STATE, size)) if isinstance(size, str) else size)
     return 0
+
+
+def less_tank_fed(effect: Effect, economy: Economy, facts: KeptFacts) -> KeptFacts:
+    """A pair that burns its own tank tonight is off what the town's store feeds, as a dark pair is."""
+    if economy.tallies.get(TANKED) != economy.dusk or effect.on is not On.NEED or LAMP_OIL_TARGET not in effect.reaches:
+        return facts
+    return facts.supposing({(Fact.STATE, FAR_LAMPS): "dark"})
+
+
+def counted_for(effect: Effect, facts: KeptFacts) -> KeptFacts:
+    """The facts as one rate counts by them. Until the road is relit, the plain lamps that stand in are lit lamps to every rate but the
+    player's share of keeping them going, which is off them as off lamps that are out."""
+    if effect.id != BEACON_SHARE or not facts.value((Fact.STATE, "crew_relit")) or facts.value((Fact.DONE, "relight_road")):
+        return facts
+    return facts.supposing({(Fact.STATE, "lamps_dark"): _whole(facts.value((Fact.STATE, "lamps_gone")))})
+
+
+def _road_lamps(facts: KeptFacts, bright: bool) -> int:
+    """The lamps that stand, less what is out (EN129). The dimmed ones are the furthest, as the dark ones are."""
+    lamps = _standing(facts)
+    if facts.value((Fact.STATE, "lamps_lit")) == "second":
+        lamps //= 2
+    dimmed = DIMMED.get(str(facts.value((Fact.STATE, "dimmed"))), 0) if bright else 0
+    return max(0, lamps - max(_out(facts), dimmed))
+
+
+def lamps_to_keep(economy: Economy, facts: KeptFacts) -> Mapping[str, int]:
+    """The lamps that stand, until `fill_in` starts or a crew fills the road in, whichever is first."""
+    card = economy.cards.get(FILL_IN)
+    started = card is not None and bool(card.stage or card.work)
+    lamps = _standing(facts)
+    return {} if started or not lamps or facts.value((Fact.STATE, FILLED)) else {LAMPS_BEFORE: lamps}
+
+
+def _standing(facts: KeptFacts) -> int:
+    return sum(_whole(facts.value((Fact.STATE, stretch))) for stretch in STANDING)
+
+
+def _out(facts: KeptFacts) -> int:
+    """The far pair may be among the lamps that are out, and none comes off twice."""
+    pair = FAR_PAIR if facts.value((Fact.STATE, FAR_LAMPS)) == "dark" else 0
+    return max(pair, _whole(facts.value((Fact.STATE, "lamps_dark"))))
 
 
 def _whole(value: object) -> int:

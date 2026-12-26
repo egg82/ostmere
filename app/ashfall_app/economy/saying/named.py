@@ -1,9 +1,10 @@
 """The `game:` names of format.md's sums that the town works out, each by the rule that moves the thing itself."""
 import math
 from collections.abc import Callable, Mapping, Sized
+from dataclasses import replace
 from fractions import Fraction
 
-from ...design.conditions import Atom, Fact
+from ...design.conditions import Atom, Fact, Name, Value
 from ...design.effects import On, Per
 from ...design.ids import EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
@@ -13,9 +14,11 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.inside import inside
 from ..limits.pools import left_standing
+from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
 from ..plan import HOURS
+from ..settling.counts import LAMPS_BEFORE
 from ..state import CardState
-from ..stores import DRY_WOOD, EATS, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths
+from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
 
 def _fire_burn_night(town: TownAsked) -> Answer:
@@ -145,6 +148,53 @@ def _roots_fit(town: TownAsked) -> Answer:
     return Fraction(_fits(town, ROOTS) // ROOTS_A_MEAL)
 
 
+def _store_nights(state: str, value: str) -> Callable[[TownAsked], Answer]:
+    """As `oil_nights` counts them, were this state so."""
+    def nights(town: TownAsked) -> Answer:
+        now = town.at.town
+        supposed: dict[Name, Value] = {(Fact.STATE, state): value}
+        if (found := nights_of_oil(replace(now, facts=now.facts.supposing(supposed)))) is None:
+            raise NoNumber("no lamp burns")
+        return Fraction(found)
+    return nights
+
+
+def _mine_lamp_oil(town: TownAsked) -> Fraction:
+    """What the mine's lamps and Ralph's own take of tonight's oil. A face that doesn't burn adds nothing."""
+    wants = tonight(town.at.town, LAMP_OIL)
+    return sum((wants.get(EffectId(name), Fraction(0)) for name in MINE_LAMPS), Fraction(0))
+
+
+def _jars_burned_nights(town: TownAsked) -> Fraction:
+    """How long the causeway and the walks would have burned what went up with the row, in whole nights. The row's marks have
+    counted the jars that came home by then."""
+    if town.facts.value((Fact.STATE, "row_is")) != "broken":
+        raise NoNumber("the row hasn't burned")
+    rate = town.catalogue.effects
+    lost = amount(rate[EffectId("iv-5/r_row_jars")]) - Fraction(str(town.facts.value((Fact.STATE, "jars"))))
+    burns = "r_old_oil_burn" if town.facts.value((Fact.STATE, "season")) == "still" else "r_old_oil_burn_clear"
+    return Fraction(math.floor(lost * amount(rate[EffectId("iv-5/r_jar")]) / amount(rate[EffectId(f"iv-5/{burns}")])))
+
+
+def _lamps_before_fill_in(town: TownAsked) -> Fraction:
+    lamps = town.at.town.economy.tallies.get(LAMPS_BEFORE)
+    if lamps is None:
+        raise NoNumber("nothing kept how many lamps stood")
+    return Fraction(lamps)
+
+
+def _days_lamps_out(town: TownAsked) -> Fraction:
+    days = days_of_oil(town.at.town, town.at.day(LAMP_OIL).comes)
+    if days is None:
+        raise NoNumber("the oil store doesn't fall")
+    return Fraction(days)
+
+
+def _gate_watch_lit(town: TownAsked) -> Fraction:
+    dark = town.facts.value((Fact.STATE, "causeway_dark"))
+    return Fraction(GATE_WATCH_LAMPS - (dark if isinstance(dark, int) else 0))
+
+
 def _fits(town: TownAsked, store: StoreId) -> Fraction:
     """What a gift to the cellar brings: what the store and its cellar have room for now, and no more than the cellar alone holds."""
     now = town.at.town
@@ -152,6 +202,11 @@ def _fits(town: TownAsked, store: StoreId) -> Fraction:
 
 
 ROOTS = StoreId("roots")
+OLD_OIL, BURN, KEEP = "old_oil", "burn", "keep"
+RESERVE_OIL = StoreId("reserve_oil")
+MINE_LAMPS = "iv-5/r_oil_mine", "iv-5/r_oil_mine_shut", "iv-7/r_ralph_lamp"
+GATE_WATCH_LAMPS = 41
+"""On the causeway from the gate to the watch: ruled (718), a fixed number that no oil works out."""
 ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
@@ -168,6 +223,12 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "pack_size": _pack, "map_sheets": _map_sheets,
     "herd_deer": lambda town: (_deer_back if town.facts.holds(Atom(Fact.SEEN, "X1")) else _deer_left)(town), "deer_now": _deer_back, "beds_dead_pool": _pool,
     "cellar_room_roots": _roots_fit, "cellar_room_strips": lambda town: _fits(town, STRIPS),
+    "store_nights": _store_nights(NIGHT_FACE, OPEN), "store_nights_one_face": _store_nights(NIGHT_FACE, SHUT),
+    "store_nights_old_oil": _store_nights(OLD_OIL, BURN), "store_nights_no_old_oil": _store_nights(OLD_OIL, KEEP),
+    "reserve_lamp_nights": lambda town: Fraction(amount_in(town.at.town.economy, RESERVE_OIL), QUANTITY_SCALE),
+    "mine_lamp_oil": _mine_lamp_oil, "jars_burned_nights": _jars_burned_nights,
+    "road_burn_night": lambda town: road_night(town.at.town, pair_lit=True), "road_burn_as_stands": lambda town: road_night(town.at.town),
+    "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

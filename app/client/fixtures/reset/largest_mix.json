@@ -2623,7 +2623,8 @@
       "have_units": 86400000,
       "laid_units": 0
      }
-    ]
+    ],
+    "all_day": false
    },
    {
     "kind": "run",

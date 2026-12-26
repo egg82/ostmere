@@ -112,3 +112,9 @@ assert.ok(!list(p).hidden && fold(p).getAttribute("aria-expanded") === "true");
 narrow = false;
 p = await up();
 assert.ok(fold(p).hidden && !list(p).hidden, "a wide page never folds");
+
+// one that rises now and is to run out between two carts stands by that time, which is the one its row says (707)
+move = (stores) => { set(stores[1]!, 100, { empties_at: stores[1]!.now!.since + 15 * HOUR }); };
+p = await up();
+assert.equal(row(p, "s01").querySelector(".store-lasts")!.textContent, "empty in 15 hours");
+assert.deepEqual(ids(p, ".store-list"), ["s05", "s04", "s01", "s03", "s02", "s00", "s06"]);

@@ -45,7 +45,8 @@ def fired(town: Town) -> Economy:
             town = replace(town, economy=replace(town.economy, spent=spent))
     for effect in (*town.plan.owed_once, *town.plan.owed_anew):
         if effect.id not in town.economy.spent and acts(town, effect):
-            economy = owe(town, effect)
+            owed = any(claim.source == effect.id and claim.done_at is None for claim in town.economy.claims)
+            economy = town.economy if owed else owe(town, effect)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
     for effect in town.plan.first_shares:
         if effect.id not in town.economy.spent and acts(town, effect):
@@ -101,5 +102,8 @@ def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
         by = int(times * signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE)
         least = -there.stock if effect.past_floor else -spare(town, store)
         by = max(by, least) if there.room is None else max(least, min(by, there.room))
+        if effect.out_of:  # Carried over from another store (EN130's tank from the reserve): no more than is there.
+            by = min(by, held(town, effect.out_of).stock)
+            town = replace(town, economy=shift(town, effect.out_of, -by))
         town = replace(town, economy=shift(town, store, by))
     return town
