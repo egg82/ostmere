@@ -102,7 +102,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   const node = el("li", "mt");
   const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
   const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
-  const does = el("ul", "mt-does"), keys = el("div", "mt-keys"), over = el("span", "tile-mark");
+  const does = el("ul", "mt-does"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
   let at = 0, open = false;
   const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
   const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
@@ -136,7 +136,8 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   right.append(share, " ", rate);
   title.append(word, " ", was);
   field.append(number, el("span", "", "%"));
-  top.append(title, less, field, more, over);
+  set.append(less, field, more);
+  top.append(title, set, over);
   node.append(tap, " ", right, chev, top, does, keys);
   node.dataset["part"] = keyOf(ref);
   return {

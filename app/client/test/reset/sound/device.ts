@@ -7,7 +7,7 @@ import type { Speaker } from "../../../src/reset/sound/speaker";
 export const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN;
 
 export const sound = (id: string, plays: Sound["plays"], recordings: string[], more: Partial<Sound> = {}): Sound =>
-  ({ sound: id, plays, recordings, place: null, keeps: [], caption: null, ...more });
+  ({ sound: id, plays, recordings, place: null, keeps: [], caption: null, placed: null, ...more });
 export const bed = sound("wind", "bed", ["wind"]);
 export const tunes = sound("tunes", "music", ["one", "two", "three"]);
 export const moods = sound("moods", "music", ["low", "lower"]);
@@ -65,7 +65,10 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
         music.push(r);
         if (inMs !== undefined) ramp(`${r} in ${inMs}`);
         song = { left: lasts, done };
-        return { stop: (ms) => { fades.push(ms ?? -1); if (inMs !== undefined) ramp(`${r} out ${ms}`); song = null; done(); } };
+        return {
+          stop: (ms) => { fades.push(ms ?? -1); if (inMs !== undefined) ramp(`${r} out ${ms}`); song = null; done(); },
+          level: (to: number, ms: number) => ramp(`${r} level ${to.toFixed(2)} ${ms}`),
+        };
       },
     };
     let cutAt: number | null = null;
@@ -86,6 +89,8 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
       state,
       async draw(next = state.sounds) { state.sounds = next; playing.draw(next); await flush(); },
       async sample(kind: "music" | "others") { playing.sample(kind); await flush(); },
+      async open(next: Sound[], lines: string[]) { await page.draw(next); playing.open(next, lines); await flush(); },
+      show(lines: string[]) { playing.show(lines); },
       async tap() { playing.changed(true); await flush(); },
       async hide(hidden: boolean) { state.hidden = hidden; shown(); await flush(); },
       async mute(muted: boolean) { state.muted = muted; playing.changed(true); await flush(); },

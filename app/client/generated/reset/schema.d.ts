@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -983,6 +983,18 @@ export interface components {
              * @enum {string}
              */
             kind: "delete_mix";
+            mix: components["schemas"]["Id"];
+        };
+        /**
+         * DropMix
+         * @description A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.
+         */
+        DropMix: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "drop_mix";
             mix: components["schemas"]["Id"];
         };
         /**
@@ -1857,6 +1869,29 @@ export interface components {
             crew: components["schemas"]["Id"];
         };
         /**
+         * Placed
+         * @description The lines a sound is placed on: only those that are in the view.
+         */
+        Placed: {
+            /**
+             * On Line
+             * @description It starts with the first of these that is shown, and no second one starts it again.
+             */
+            on_line: components["schemas"]["Id"][];
+            /**
+             * Far Line
+             * @description From this earlier line it is there already, far off.
+             */
+            far_line: components["schemas"]["Id"][];
+            /** @description It ends at this line. Null: it plays out. */
+            off_line: components["schemas"]["Id"] | null;
+            /**
+             * Cut
+             * @description At `off_line` it is cut, and fades otherwise.
+             */
+            cut: boolean;
+        };
+        /**
          * Plays
          * @enum {string}
          */
@@ -2466,6 +2501,8 @@ export interface components {
             keeps: components["schemas"]["Id"][];
             /** @description Shown with it, when nothing else on screen tells the player this. */
             caption: components["schemas"]["Words"] | null;
+            /** @description Null: it plays by its condition. Else only with its lines. */
+            placed: components["schemas"]["Placed"] | null;
         };
         /** Source */
         Source: {
@@ -2827,6 +2864,11 @@ export interface components {
             days: components["schemas"]["Day"][];
             /** Mixes */
             mixes: components["schemas"]["Mix"][];
+            /**
+             * Spare Mixes
+             * @description Nothing in them and nothing names them: the page drops each once it is neither open nor in draft (803).
+             */
+            spare_mixes: components["schemas"]["Id"][];
             /**
              * Queued
              * @description The player's queue in its order. An entry that names what isn't on screen is left out.

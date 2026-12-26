@@ -2,7 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { heldAt, itemsHeld } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
-import { percent } from "../facts";
+import { emptied, percent } from "../facts";
 import { afterJob } from "../list/list";
 import { capOf, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
@@ -81,19 +81,24 @@ function heldIn(ctx: ScreenContext, view: View, store: string): number | null {
   return at ? heldAt(at, ctx.now()) : null;
 }
 
+/** Its mix has been emptied, so the row that is on says that the day is idle under it (802). */
+const idles = ({ view }: Shown, rule: Draft): boolean =>
+  rule.kind === "mix" && view.mixes.some((m) => m.mix === rule.mix && emptied(view, m.parts));
+
 export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }: Entry, open: number | null, set: (slot: Slot) => boolean): RuleShown {
   const { view, day } = seen, { when, and_when } = rule;
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
   const rest = day.rule_on === null && day.job === null && day.running === day.active;
+  const on = id === FALLBACK ? rest : n >= 0 && day.rule_on === n;
   return {
     rule, number, marks: (on: StoreRule) => ruleMarks(ctx, on),
     thing: when ? thingOf(ctx, view, when) : { name: "", store: null },
     also: and_when ? thingOf(ctx, view, and_when) : null,
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: id === DRAFT ? "" : id === FALLBACK ? (rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "") : reason(ctx, seen, rule, n),
-    on: id === FALLBACK ? rest : n >= 0 && day.rule_on === n,
+    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id === FALLBACK ? (rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "") : reason(ctx, seen, rule, n),
+    on,
     passed: day.passed.includes(n),
     open: open === id,
     draft: id === DRAFT,

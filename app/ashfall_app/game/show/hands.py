@@ -13,7 +13,7 @@ from ...economy.cards import all_day, state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, running
-from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, shares_of, waiting
+from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -55,6 +55,10 @@ def over(d: Desk, mixes: tuple[Mix, ...]) -> frozenset[CardId]:
     town = d.at.town
     cards = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare)}
     return frozenset(c for c in cards if retired(town, c) or finished(state_of(town.economy, c), d.catalogue.cards[c]))
+
+
+def spare_mixes(d: Desk) -> frozenset[MixId]:
+    return frozenset(m.id for m in d.save.economy.mixes if spare(d.save.economy, m.id))
 
 
 def greyed(d: Desk) -> dict[MixId, CardId]:

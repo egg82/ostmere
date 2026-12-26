@@ -200,6 +200,8 @@ class View:
     """Each with the retired card it holds (SC43)."""
     finished_parts: frozenset[CardId] = frozenset()
     """The cards in the mixes whose job is done or gone for good."""
+    spare_mixes: frozenset[MixId] = frozenset()
+    """The mixes with nothing in them that nothing names (803)."""
     felt: tuple[FeltView, ...] = ()
     rule_needs: tuple[RuleNeedView, ...] = ()
     """What a rule can wait on besides a store and the season."""

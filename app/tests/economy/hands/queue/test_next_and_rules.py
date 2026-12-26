@@ -25,8 +25,8 @@ def test_an_otherwise_rule_with_an_empty_mix_holds_back_nothing_in_next(entry: Q
 
 
 @pytest.mark.parametrize("entry", [cutting(20), run("rest")], ids=["a mix", "a run"])
-def test_a_rule_with_a_condition_under_an_empty_otherwise_rule_still_goes_before_next(entry: Queued) -> None:
-    loop = through(lined(entry, rules=(EMPTY, MixRule(under("roots"), MixId("pot")))), HOUR)
+def test_a_rule_with_a_condition_over_an_empty_otherwise_rule_still_goes_before_next(entry: Queued) -> None:
+    loop = through(lined(entry, rules=(MixRule(under("roots"), MixId("pot")), EMPTY)), HOUR)
     assert has(loop) == "pot" and loop.economy.orders.queue == (entry,)
 
 
