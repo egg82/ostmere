@@ -44,8 +44,15 @@ def whole(town: Town, card: Card) -> int:
     return math.ceil(math.ceil(an_hour * SHORTEST / HOUR) / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
 
 
+def length(town: Town, entry: QueuedRun) -> int:
+    """The bar of this run. One with work done and no length kept began in the opening, so it is its record's, whatever stretch the card is
+    of now."""
+    card = town.plan.catalogue.cards[entry.card]
+    return entry.of or entry.done and by_sheet(card, town.facts) or whole(town, card)
+
+
 def left(town: Town, entry: QueuedRun) -> int:
-    return max(0, (entry.of or whole(town, town.plan.catalogue.cards[entry.card])) - entry.done)
+    return max(0, length(town, entry) - entry.done)
 
 
 def running(economy: Economy) -> tuple[int, QueuedRun] | None:
@@ -72,9 +79,10 @@ def _run_now(economy: Economy) -> QueuedRun | None:
 
 
 def _begun(town: Town, entry: QueuedRun) -> QueuedRun:
-    """With the length that its round has from its beginning to its end, whatever changes under it."""
-    card = town.plan.catalogue.cards[entry.card]
-    return entry if entry.done and entry.of else replace(entry, of=whole(town, card))
+    """With the length that its round has from its beginning to its end. The opening's go by their records."""
+    if town.plan.catalogue.cards[entry.card].stretch == OPENING:
+        return entry
+    return replace(entry, of=length(town, entry if entry.done else replace(entry, of=0)))
 
 
 def tapped(town: Town, card: CardId) -> Economy:

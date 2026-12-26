@@ -3,6 +3,8 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.settling import alike
+from ashfall_app.economy.settling.instant import Instant
+from ashfall_app.economy.state import Economy
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR
@@ -24,8 +26,8 @@ def test_a_town_that_is_reused_comes_to_the_same(town: Save, made: Catalogue, mo
     used = list[object]()
     like = alike.Settled.like
 
-    def counted(self: alike.Settled, *args: object) -> object:
-        if (got := like(self, *args)) is not None:   # pyright: ignore[reportArgumentType]
+    def counted(self: alike.Settled, economy: Economy, stands: object) -> Instant | None:
+        if (got := like(self, economy, stands)) is not None:
             used.append(got)
         return got
 

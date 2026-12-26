@@ -35,8 +35,14 @@ def has_room(town: Town, card: Card) -> bool:
 
 def all_full(town: Town, card: Card) -> bool:
     """No store that the line fills has room for a whole thing, and no open build wants any of it: a round would be for nothing."""
-    use, wanted = line_use(town, card, True), {store for _, store in wanting(town)}
-    return use is not None and all(store not in wanted and amount_in(town.economy, store) >= _mark(town, store) for store, _ in use.makes)
+    work, wanted = card.standing, {store for _, store in wanting(town)}
+
+    def full(store: StoreId) -> bool:
+        return store not in wanted and amount_in(town.economy, store) >= _mark(town, store)
+    if work is None or not full(work.makes[0][0]):
+        return False   # its first make alone answers for most, without working out what an hour of it does
+    use = line_use(town, card, True)
+    return use is not None and all(full(store) for store, _ in use.makes)
 
 
 def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
