@@ -21,7 +21,8 @@ assert.deepEqual(faces.filter((v) => /\d(r?em)\b/.test(v) && !v.includes("/ var(
 // the three sizes' buttons keep one box while the size changes under the finger: their height and their edge are px
 const foot = readFileSync("src/reset/css/foot.css", "utf8");
 assert.ok(/^\.sm-size \.sm-unit \{[^}]*min-height: calc\(2\.75rem \/ var\(--ts, 1\)\)/m.test(foot), "a size's button grows taller as it is pressed");
-assert.ok(/^\.sm-size \.sm-two \{ margin-right: calc\(1\.1rem \/ var\(--ts, 1\) - 1\.1rem\); \}/m.test(foot), "the sizes move sideways with the sheet's padding");
+// all three strips of the Reading row, so that they end on one edge
+assert.ok(/^\.sm-reading \.sm-two \{ margin-right: calc\(1\.1rem \/ var\(--ts, 1\) - 1\.1rem\); \}/m.test(foot), "the sizes move sideways with the sheet's padding, or end past the two under them");
 
 const held = new Map<string, string>(), set = new Map<string, string>(), dataset: Record<string, string> = {};
 Object.assign(globalThis, {
