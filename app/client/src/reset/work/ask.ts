@@ -80,7 +80,7 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
         keyFace(ctx, key, b, b.querySelector("b")!);
         b.hidden = key === OUT && has === 0;
         b.setAttribute("aria-pressed", String((every ? (has > 0 && keyShare(key) === has) : marked(card) === key)));
-        if (every) return;
+        if (every || key === OUT) return;
         if (ask) forecast.try([trying[i]!]);
         else paint();
       });
