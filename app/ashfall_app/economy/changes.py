@@ -24,6 +24,7 @@ from .limits.floors import spare
 from .limits.pools import POOLED, drawn_from, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
 from .stores import Town, acts, amount_in, amounts, cap, put, wanting
+from .went import back_home
 
 type Moved = Mapping[StoreId, int]
 
@@ -125,6 +126,15 @@ def ends(town: Town, card: Card, stage: int) -> tuple[bool, int]:
             if spent or pool.scope == card.id:
                 return spent, card.stages if spent else min(stage, card.stages - 1)
     return card.stages is None or stage >= card.stages, stage
+
+
+def came_home_empty(town: Town, card: Card) -> Economy:
+    """The stage found nothing over what its pay leaves in the pool (EN112): whoever went is home, and it is as if the stage had
+    not been. Nothing is set and nothing is told."""
+    state = town.economy.cards[card.id]
+    economy = back_home(town.economy, (*state.trip.people, *state.trip.along)) if state.trip else town.economy
+    after = replace(state, work=None, ends=None, trip=None, whole_day=False, paid={}, pays=None, lit=False)
+    return replace(economy, cards={**economy.cards, card.id: after})
 
 
 def refilled(town: Town) -> Economy:

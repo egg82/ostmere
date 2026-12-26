@@ -17,6 +17,7 @@ from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
 from .cards import finish, held_up, state_of, stops_short, withdrawn
+from .changes import came_home_empty
 from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
@@ -42,6 +43,7 @@ from .limits.rooms import room_now, running_now
 from .limits.runs import takes
 from .nights.guards import pins_down
 from .limits.pelts import combed
+from .limits.pools import nothing_over
 from .skills.learning import lifted
 from .stores import (Backing, Town, cap, open_backings, wanting)
 
@@ -231,6 +233,9 @@ class Loop:
             ends = self._moves(at, [to, *events(at), *(when for when, _ in finishes)], seen is None)
             if done and done[0] <= ends[-1]:
                 there, card = replace(at.town, economy=self.economy), self.plan.catalogue.cards[done[1]]
+                if nothing_over(self.plan.catalogue, card, self.economy.tallies):
+                    self.economy = came_home_empty(there, card)
+                    continue
                 if stops_short(there, card):
                     self.economy = held_up(self.economy, card.id)
                     continue
