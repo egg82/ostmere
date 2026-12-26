@@ -85,7 +85,7 @@ def crews_days(town: Town) -> Mapping[CrewId, Jobs]:
         if crew in out_on:
             out[crew] = Jobs(out_on[crew])
         elif crew in working and folk.for_crew.get(crew):
-            now, plan = runs(town, crew), next(iter(folk.work_of(crew)), {})
+            now, plan = runs(town, crew), next(iter(folk.work_of(crew)), dict[CardId, Fraction]())
             out[crew] = Jobs(None, () if now.mix or now.card else tuple((card, n) for card, n in plan.items() if n))
     return out
 
