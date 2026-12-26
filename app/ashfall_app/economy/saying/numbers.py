@@ -99,15 +99,14 @@ def _flats(town: TownNumbers, ref: Ref) -> Answer:
 def _odds(town: TownNumbers, ref: Ref) -> Answer:
     """In a hundred, as the card shows it: what the roll of a party that is out goes by, else of those who would leave now.
     An outcome's own figure where the sum supposes only how many go, or it can't come to them for who they are."""
-    card, at = town.card(ref), town.at.town
+    card, facts = town.card(ref), town.facts
     wanted = there(next((o for o in card.outcomes if item_key(o.id) == ref.parts[1]), None), ref)
-    state = state_of(at.economy, card.id)
-    if state.trip and not ref.assume:
+    if not ref.assume and (state := state_of(town.at.town.economy, card.id)).trip:
         whole = sum(n for _, n in state.chances)
         return _shown(tuple((name, Fraction(n, whole)) for name, n in state.chances), wanted.id, ref)
-    trip, named = goes_now(at, card), any(a.name in (None, "sent") for a in ref.assume)
-    party = () if named or trip is None else trip.people
-    facts = town.facts
+    # A sum that supposes something has facts of its own, and so a town of its own to settle: only where it is needed.
+    named = any(a.name in (None, "sent") for a in ref.assume)
+    party = () if named or (trip := goes_now(town.at.town, card)) is None else trip.people
     if party:
         assert isinstance(facts, KeptFacts)
         facts = facts.supposing({(Fact.SENT, card.id): frozenset(str(p) for p in party), (Fact.PARTY, card.id): len(party)})
@@ -116,7 +115,7 @@ def _odds(town: TownNumbers, ref: Ref) -> Answer:
     counted = any(a.name is None for a in ref.assume)
     if counted or (Fact.SENT, card.id) in reads(wanted.when) and not facts.holds(wanted.when):
         return Fraction(round(there(first(wanted.odds, facts.holds), ref) * 100))
-    return _shown(odds_of(at, card, party, facts).chances, wanted.id, ref)
+    return _shown(odds_of(town.at.town, card, party, facts).chances, wanted.id, ref)
 
 
 def _shown(chances: tuple[tuple[OutcomeId, Fraction], ...], wanted: OutcomeId, ref: Ref) -> Answer:

@@ -5,7 +5,7 @@ from enum import Enum
 
 from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
-from ..design.ids import OPENING, PersonId, PlaceId, StateId
+from ..design.ids import OPENING, EffectId, PersonId, PlaceId, StateId
 from ..economy.stages import taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
@@ -111,6 +111,13 @@ class GuardView:
 
 
 @dataclass(frozen=True)
+class ClaimView:
+    source: EffectId | CardId
+    share_bp: int
+    fails: bool
+
+
+@dataclass(frozen=True)
 class DayView:
     """The day of one person or crew that has a row (SC41, SC43)."""
 
@@ -132,7 +139,8 @@ class DayView:
     doing: str | None
     """While the pot is dry, what the row says in place of what they usually do (EN56)."""
     job: CardId | None
-    """The card that their own hands are on, whether a tap, a rule or the queue put them there."""
+    """The card that has their hands before their mix does: of the player, one that a tap, a rule or the queue put them on; of anybody
+    else, a job they are out on, or one that ends and has every hour of their day (781)."""
     and_waits: tuple[int, ...] = ()
     """The positions in `rules` of those that wait for the second of their two things alone."""
     may_add: tuple[CardId, ...] = ()
@@ -140,6 +148,17 @@ class DayView:
     of every job that no crew has (CardView.crews_job). With either, the jobs that name the row's person and nobody else."""
     person: PersonId | None = None
     """On a crew of one named person: whose day it is."""
+    job_parts: tuple[tuple[CardId, int], ...] = ()
+    """Of anybody but the player: the lines of their day that aren't their mix's, each with its part in basis points (807, 811): jobs,
+    and the work of a crew of several that they are in. None of them comes before the mix."""
+    claims: tuple[ClaimView, ...] = ()
+    """Of anybody but the player: the claims beside `job` or `job_parts`, each with its own part and not a sum of those before (810)."""
+    crew_has: str | None = None
+    """The crew of several whose work has them, while their own mix gets no hours: the mix is then nowhere said to be on (811)."""
+    mix_has: int | None = None
+    """Of anybody but the player: what the mix that is on has of their day, in basis points (814). None: all of it, or no mix."""
+    job_has: int | None = None
+    """Of anybody but the player: what `job` has of the day beside claims, in basis points (814). None: no job, or no claims."""
 
 
 @dataclass(frozen=True)

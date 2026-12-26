@@ -16,12 +16,13 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import BeatId, OutcomeId, PersonId
-from ashfall_app.design.saying.sums import READ, Answer, NoNumber, comes_to
+from ashfall_app.design.saying.sums import READ, Answer, NoNumber, comes_to, supposed
 from ashfall_app.design.saying.words import words
 from ashfall_app.design.sum_language import Num, Ref, nodes
 from ashfall_app.economy.saying.named import NAMED
 from ashfall_app.economy.saying.numbers import HEADS, KINDS
 from ashfall_app.economy.cardlife.odds import percents
+from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.economy.steps import odds
 from ashfall_app.engine.core.ids import CardId, OfferId, StoreId
@@ -196,3 +197,22 @@ def test_what_act_iiis_lines_count_from_the_story(made: Catalogue) -> None:
     first = next(a for a in gift if a.id == "broken").gives[0].amount
     said = [spoken(save, made, lines[x], Seam()) for x in ("card_far_table_broken", "card_far_table_broken.v2")]
     assert first == 1632 and all("1630" in each for each in said), said
+
+
+def test_odds_that_suppose_how_many_go_work_out_no_town(made: Catalogue, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Each line that supposes something reads facts of its own, so a town settled for each of them was half of a late view."""
+    save = past_opening(new_save(made, 7, 20 * 3600), made)
+    facts, ask = facts_of(save, made, Seam()), numbers(save, made, Seam())
+    assert isinstance(facts, KeptFacts)
+    counted = [ref for ref in refs(made).values() if ref.kind == "odds" and any(a.name is None for a in ref.assume)]
+
+    def settled(_: Loop) -> None:
+        pytest.fail("a town was worked out")
+
+    monkeypatch.setattr(Loop, "now", settled)
+    for ref in counted:
+        try:
+            ask(facts.supposing(supposed(ref)))(ref)
+        except NoNumber:
+            pass
+    assert len(counted) > 5
