@@ -3,10 +3,8 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.effects import Do, Effect, On, Per, StoreTarget
-from ...engine.core.units import QUANTITY_SCALE
 from ..plan import HOURS
 from ..stores import DRY_WOOD, Town, acts, amounts
-from .floors import spare
 from .kinds import NIGHTS_OF_WOOD
 
 
@@ -18,11 +16,10 @@ def fire_burn_night(town: Town) -> Fraction:
 
 
 def in_dry_wood(town: Town, effect: Effect) -> Effect:
-    """A take of nights of wood as the take of dry wood it is now, never more than there is. A burning's rate says so by
-    its unit and an answer's cost by its store."""
+    """A take of nights of wood as the take of dry wood it is now. A burning's rate says so by its unit and an answer's
+    cost by its store. All of it is what is due: what takes it stops at what is there (changes.pay, fires.py)."""
     counted = effect.unit == NIGHTS_OF_WOOD or any(isinstance(t, StoreTarget) and t.store == NIGHTS_OF_WOOD for t in effect.reaches)
     if not counted or effect.on is not On.STORE or effect.op is not Do.TAKE:
         return effect
     assert isinstance(effect.amount, Fraction)
-    there = Fraction(spare(town, DRY_WOOD), QUANTITY_SCALE)
-    return replace(effect, reaches=(StoreTarget(DRY_WOOD),), unit=None, amount=min(effect.amount * fire_burn_night(town), there))
+    return replace(effect, reaches=(StoreTarget(DRY_WOOD),), unit=None, amount=effect.amount * fire_burn_night(town))
