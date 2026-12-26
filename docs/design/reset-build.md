@@ -105,8 +105,7 @@ pictures; a picture draws them wherever their records put them.
 | `lines` | which version of a line plays, and the line as the player sees it | 71 72 73 74 75 80 156 |
 | `talk` | where chatter, nags, journal pages, notes and raid lines come from; none are said yet | 68 72 80 |
 
-`Story.dropped` keeps the scenes that were dropped. Whatever asks whether a scene is still to come must read it. A card
-that `game/known.py`'s `on_screen` doesn't give is still counted as on screen by `story/dropping.py`, from the card.
+`Story.dropped` keeps the scenes that were dropped. Whatever asks whether a scene is still to come must read it.
 
 ### `game`: the two halves as one game
 
@@ -185,7 +184,7 @@ A visit (`game/visits.py`):
 2. `story.steps.arrive` is called until `more` is False, applying the asks between calls and handing each call the
    `Progress` the last one gave. It is given each store's stock and room, and works out `Scene.moved` itself
    (`design/scenes/moves.py`).
-3. The economy gets `RaidsTold` and `CardsShown` for what was told and shown.
+3. The economy gets `RaidsTold` for what was told.
 
 `story.steps.shown` takes a scene off `Story.unshown` when its last line has been on screen.
 

@@ -18,7 +18,7 @@ from .cardlife.away import looked_in, night_away
 from .cardlife.hurts import up_again
 from .cardlife.odds import Odds, odds_now
 from .cards import chosen, let_on, light, set_now, state_of
-from .changes import RaidsTold, held as held_in, in_piles, move, pay, price as price_of, show, tell_raids
+from .changes import RaidsTold, held as held_in, in_piles, move, pay, price as price_of, tell_raids
 from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
 from .hands.cut_in import sent
@@ -38,13 +38,6 @@ from .limits import pelts
 @dataclass(frozen=True)
 class Reopen:
     card: CardId
-
-
-@dataclass(frozen=True)
-class CardsShown:
-    """A visit has these on screen."""
-
-    cards: tuple[CardId, ...]
 
 
 @dataclass(frozen=True)
@@ -87,7 +80,7 @@ class VisitBegan:
     """A visit has begun, and none of its scenes has played."""
 
 
-type Change = (Effect | Move | Reopen | CardsShown | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | paying.Paid
+type Change = (Effect | Move | Reopen | RaidsTold | Sent | Chosen | LightCame | Watched | VisitBegan | SeasonTurned | paying.Paid
                | Firing | Order)
 """All that a visit or an action can do to the economy: a cost or gift, a scene's gives and takes, a finished card undone, what the
 player has now been shown, and what they have ordered."""
@@ -192,8 +185,6 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = let_on(town.economy)
             case Firing():
                 after = fired(town)
-            case CardsShown(cards):
-                after = show(town.economy, cards)
             case Sent(card, people):
                 after = sent(town, card, people)
             case Chosen(card, setting):

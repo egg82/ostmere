@@ -3,7 +3,7 @@ already been brought up to `now`."""
 from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
-from ..economy.steps import CardsShown, Change, LightCame, RaidsTold, SeasonTurned, VisitBegan
+from ..economy.steps import Change, LightCame, RaidsTold, SeasonTurned, VisitBegan
 from ..story import steps
 from ..story.reading import SEASON
 from ..story.state import Progress, Result, Said, Scene
@@ -55,7 +55,6 @@ def visit(save: Save, catalogue: Catalogue, now: int, asks: Asks, seam: Seam) ->
     if save.story.season.turns != turns:
         by = next((s.beat for t in reversed(told) for s in t.scenes if SEASON in catalogue.beats[s.beat].sets), None)
         save = _applied(save, catalogue, (SeasonTurned(by),), seam)
-    save = _shown(save, catalogue, seam)
     return LookedIn(save, look.began, calendar.away, told[0].home, tuple(s for t in told for s in t.scenes),
                     tuple(r for t in told for r in t.results), tuple(line for t in told for line in t.lines),
                     tuple(note for t in told for note in t.notes))
@@ -72,12 +71,6 @@ def _step(save: Save, catalogue: Catalogue, arrival: Arrival, progress: Progress
 def raids_told(save: Save, catalogue: Catalogue, raids: int, seam: Seam) -> Save:
     """The line that tells the oldest `raids` has been on screen."""
     return _applied(save, catalogue, (RaidsTold(raids),), seam)
-
-
-def _shown(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
-    """What the economy learns the player has now been told and shown."""
-    cards = seam.known(save.economy, catalogue).on_screen(facts_of(save, catalogue, seam))
-    return _applied(save, catalogue, (CardsShown(cards),) if cards else (), seam)
 
 
 def _applied(save: Save, catalogue: Catalogue, changes: tuple[Change, ...], seam: Seam) -> Save:
