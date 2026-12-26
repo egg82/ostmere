@@ -51,22 +51,24 @@ BED: dict[str, Value] = {"fifth_is": "bed", "fed_trade": "whole"}
 
 
 def said(made: Catalogue, **states: Value) -> tuple[object, ...]:
-    """The roots the run takes, what the card's price line has, what its pile wants and what the words say."""
+    """The roots the run takes, what the card's bars have, what its pile wants, and what the words say it costs now and would after."""
     town = town_of(made, 0, states)
     line, pile = one_round.takes(town, made.cards[RUN]).get(ROOTS, 0), wanting(town).get((RUN, ROOTS), 0)
-    words = RUNS["run_price"](TownAsked(town.economy, made, town.facts))
+    words, after = (RUNS[name](TownAsked(town.economy, made, town.facts)) for name in ("run_price", "run_price_after"))
     taken = asks(town, made.cards[RUN], None).get(ROOTS, 0)
-    return taken / QUANTITY_SCALE, line / QUANTITY_SCALE, pile / QUANTITY_SCALE, words
+    return taken / QUANTITY_SCALE, line / QUANTITY_SCALE, pile / QUANTITY_SCALE, words, after
 
 
-def test_the_beds_roots_come_off_the_price_of_every_run(made: Catalogue) -> None:
-    table: list[tuple[dict[str, Value], int]] = [
-        ({}, 60), (BED, 48), (BED | {"fed_trade": "lesser"}, 54),
-        (BED | {"fed_trade": "cold"}, 60), (BED | {"fifth_is": "pans"}, 60),
-        ({"refused_runs": 1}, 68), (BED | {"refused_runs": 1}, 56), (BED | {"fed_trade": "lesser", "refused_runs": 1}, 62),   # 60 x 1.13
-        ({"refused_runs": 2}, 76), (BED | {"refused_runs": 2}, 64), (BED | {"fed_trade": "lesser", "refused_runs": 2}, 70),   # 60 x 1.26
+def test_the_beds_roots_come_off_what_every_run_takes_and_not_off_the_price_said(made: Catalogue) -> None:
+    table: list[tuple[dict[str, Value], int, int]] = [
+        ({}, 60, 60), (BED, 48, 60), (BED | {"fed_trade": "lesser"}, 54, 60),
+        (BED | {"fed_trade": "cold"}, 60, 60), (BED | {"fifth_is": "pans"}, 60, 60),
+        ({"refused_runs": 1}, 68, 68), (BED | {"refused_runs": 1}, 56, 68), (BED | {"fed_trade": "lesser", "refused_runs": 1}, 62, 68),   # 60 x 1.13
+        ({"refused_runs": 2}, 76, 76), (BED | {"refused_runs": 2}, 64, 76), (BED | {"fed_trade": "lesser", "refused_runs": 2}, 70, 76),   # 60 x 1.26
     ]
-    assert [said(made, trade_pay="roots", **states) for states, _ in table] == [(n, n, n, n) for _, n in table]
+    found = [said(made, trade_pay="roots", **states) for states, _, _ in table]
+    assert [f[:4] for f in found] == [(taken, taken, taken, price) for _, taken, price in table]
+    assert [f[4] for f in found[:5]] == [90] * 5   # r_price_ask, with no bed off it
 
 
 def test_the_bed_comes_off_before_the_one_rounding_and_never_below_none(made: Catalogue) -> None:
