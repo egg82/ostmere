@@ -5,7 +5,7 @@ import { hueOf } from "../mixes/bar";
 import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
 import { itemsRate, underWritten } from "../shell/amounts";
-import { lasting, span } from "../shell/clock";
+import { counted, lasting, span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
@@ -151,7 +151,7 @@ export function footOf(ctx: ScreenContext, view: View, card: Card): string {
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
   const ends = endsOf(view, card);
-  if (ends !== null) return lasting(ends - ctx.now());
+  if (ends !== null) return counted(ends - ctx.now());
   return card.work > 0 ? lasting(card.work) : "";
 }
 
