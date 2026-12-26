@@ -381,7 +381,7 @@
 {"id": "work_paid=o_cold_page", "kind": "value", "text": "put a working on the lamps north of the city", "where": "the close, {work}", "serves": "SC47", "from": "new"}
 {"id": "nobody_on", "kind": "state", "text": "Nobody is working on this. Give it a share of your mix.", "where": "a card under way that the player can work on, in place of its end time, while nobody has hands on it and it waits for nothing else", "serves": "SC25", "from": "new"}
 {"id": "nobody_row", "kind": "state", "text": "Nobody is working on this", "where": "the closed row of a card that is begun and has no share in the mix, in place of its upside", "serves": "SC23", "from": "new"}
-{"id": "share_ask", "kind": "state", "text": "How much of your day goes into it?", "where": "a card opened by the tap that would start it, or that would take it up again, while it has no share in the mix: over the keys", "serves": "SC23", "from": "new"}
+{"id": "share_ask", "kind": "state", "text": "How much of your day goes into it?", "where": "the opened card of a job that the player's mix can hold, over the keys of a share", "serves": "SC23", "from": "new"}
 {"id": "claim_first", "kind": "state", "text": "{claim} comes out of your day first. Your mix shares out the rest.", "where": "the strip, once in a game, when a claim first stands on the player's day; {claim} is that claim's own words", "serves": "SC42", "from": "new"}
 {"id": "every_day", "kind": "heading", "text": "Every day", "where": "Tasks, over the everyday jobs", "serves": "SC24", "from": "new"}
 {"id": "share_day", "kind": "state", "text": "{n}% of your day", "where": "an everyday job's tile, where another card has its time", "serves": "SC24", "from": "new"}
