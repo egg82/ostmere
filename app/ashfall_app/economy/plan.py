@@ -78,7 +78,7 @@ class Plan:
     @cached_property
     def _brought(self) -> tuple[Effect, ...]:
         waited = {EffectId(name) for names in NOT_THE_TOWNS.values() for name in names}
-        return tuple(e for e in (in_jars(on_heap(a_night(her_share_off(e)), self.catalogue.heaps), self.catalogue.effects) for e in self.catalogue.effects.values())
+        return tuple(e for e in (in_jars(on_heap(a_night(her_share_off(e)), self.catalogue.heaps), self.catalogue.effects) for said in self.catalogue.effects.values() for e in reached(said))
                      if e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped)
 
     @cached_property
@@ -212,7 +212,7 @@ class Plan:
     def scaling(self) -> tuple[Effect, ...]:
         """What multiplies the needs of a store, and the yields by the day that multiply what a rate brings in."""
         needs = tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
-        return needs + reached(self.catalogue) + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in HOURS and e.unit is None
+        return needs + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in HOURS and e.unit is None
                              and any(shares_in(e, flow) for flow in self._flows))
 
     @cached_property

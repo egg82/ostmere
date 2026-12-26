@@ -72,17 +72,20 @@ def her_share_off(effect: Effect) -> Effect:
 
 
 POST_SAVED = EffectId("iii-4/r_at_post")
+SAVED_BY = {EffectId("iii-4/r_at_forge"): "fed_forge", EffectId("iii-4/r_at_gallery"): "fed_gallery", POST_SAVED: "fed_post"}
+"""What the working saves where it stands, by the state that says what it reaches there."""
 
 
-def reached(catalogue: Catalogue) -> tuple[Effect, ...]:
-    """The post's saving as what multiplies its fire's need (761): all of it saved while the working reaches the whole need,
-    half while it reaches the lesser, as `fed_post` says."""
-    saved = catalogue.effects.get(POST_SAVED)
-    if saved is None:
-        return ()
-    assert isinstance(saved.amount, Fraction)
-    return tuple(replace(saved, id=EffectId(f"{POST_SAVED}@{gets}"), op=Do.TIMES, unit=None, amount=1 - saved.amount * part,
-                         when=Join(True, (saved.when, Atom(Fact.STATE, "fed_post", Op.IS, gets))))
+def reached(effect: Effect) -> tuple[Effect, ...]:
+    """A saving before the lists, as far as the working reaches the place (761, 779): all of it while it gets the whole need, half
+    while it gets the lesser. The post's is a share of its fire's need, so there it multiplies what is left of that."""
+    state = SAVED_BY.get(effect.id)
+    if state is None:
+        return (effect,)
+    assert isinstance(effect.amount, Fraction)
+    share = effect.on is On.NEED
+    return tuple(replace(effect, id=EffectId(f"{effect.id}@{gets}"), when=Join(True, (effect.when, Atom(Fact.STATE, state, Op.IS, gets))),
+                         **({"op": Do.TIMES, "unit": None, "amount": 1 - effect.amount * part} if share else {"amount": effect.amount * part}))
                  for gets, part in (("whole", 1), ("lesser", Fraction(1, 2))))
 
 
