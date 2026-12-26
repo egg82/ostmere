@@ -96,16 +96,9 @@ function said(line: Line): HTMLElement {
   return li;
 }
 
-function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
-  const node = el("li", "mt");
-  const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
-  const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
-  const does = el("ul", "mt-does"), waits = el("div", "mt-waits"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
-  let at = 0, told = 0, open = false;
-  const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
-  const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
-  const field = el("label", "row-field"), number = el("input", "row-share");
-  const chosen = KEYS.map((key) => {
+/** The open row's line of keys, one button to each. */
+function keysInto(keys: HTMLElement, ctx: ScreenContext, ref: Ref, on: Hooks): HTMLButtonElement[] {
+  return KEYS.map((key) => {
     const b = el("button");
     b.type = "button";
     b.addEventListener("click", () => {
@@ -115,6 +108,18 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
     keys.append(b);
     return b;
   });
+}
+
+function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
+  const node = el("li", "mt");
+  const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
+  const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
+  const does = el("ul", "mt-does"), waits = el("div", "mt-waits"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
+  let at = 0, told = 0, open = false;
+  const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
+  const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
+  const field = el("label", "row-field"), number = el("input", "row-share");
+  const chosen = keysInto(keys, ctx, ref, on);
   tap.type = "button";
   tap.setAttribute("aria-expanded", "false");
   tap.addEventListener("click", () => { on.open(ref); });
