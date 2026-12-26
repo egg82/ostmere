@@ -310,7 +310,7 @@ def forty_people() -> r.Shown:
         notes=[w.Note(line="x90", text="Each coat takes a day to dry.", beside=w.Beside(to=LinkTo.CARD, id="c01"), links=[], leads=None),
                w.Note(line="x91", text=LONG, beside=None, links=[], leads=None),
                w.Note(line="x92", text="The mill has its own page.", beside=None, links=[link(LinkTo.PLACE, MILL, "The mill")], leads=None)],
-        sounds=[p.Sound(sound=s, plays=how, recordings=files, place=at, keeps=["y1"] if how is Plays.SILENCE else [], caption=c)
+        sounds=[p.Sound(sound=s, plays=how, recordings=files, place=at, keeps=["y1"] if how is Plays.SILENCE else [], caption=c, placed=None)
                 for s, how, files, at, c in sounds])
 
 

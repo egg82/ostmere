@@ -1824,6 +1824,29 @@ export interface components {
             crew: components["schemas"]["Id"];
         };
         /**
+         * Placed
+         * @description The lines a sound is placed on: only those that are in the view.
+         */
+        Placed: {
+            /**
+             * On Line
+             * @description It starts with the first of these that is shown, and no second one starts it again.
+             */
+            on_line: components["schemas"]["Id"][];
+            /**
+             * Far Line
+             * @description From this earlier line it is there already, far off.
+             */
+            far_line: components["schemas"]["Id"][];
+            /** @description It ends at this line. Null: it plays out. */
+            off_line: components["schemas"]["Id"] | null;
+            /**
+             * Cut
+             * @description At `off_line` it is cut, and fades otherwise.
+             */
+            cut: boolean;
+        };
+        /**
          * Plays
          * @enum {string}
          */
@@ -2433,6 +2456,8 @@ export interface components {
             keeps: components["schemas"]["Id"][];
             /** @description Shown with it, when nothing else on screen tells the player this. */
             caption: components["schemas"]["Words"] | null;
+            /** @description Null: it plays by its condition. Else only with its lines. */
+            placed: components["schemas"]["Placed"] | null;
         };
         /** Source */
         Source: {

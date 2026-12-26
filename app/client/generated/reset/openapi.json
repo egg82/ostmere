@@ -5137,6 +5137,52 @@
         "title": "PlacePerson",
         "type": "object"
       },
+      "Placed": {
+        "additionalProperties": false,
+        "description": "The lines a sound is placed on: only those that are in the view.",
+        "properties": {
+          "on_line": {
+            "description": "It starts with the first of these that is shown, and no second one starts it again.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "On Line",
+            "type": "array"
+          },
+          "far_line": {
+            "description": "From this earlier line it is there already, far off.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Far Line",
+            "type": "array"
+          },
+          "off_line": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "It ends at this line. Null: it plays out."
+          },
+          "cut": {
+            "description": "At `off_line` it is cut, and fades otherwise.",
+            "title": "Cut",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on_line",
+          "far_line",
+          "off_line",
+          "cut"
+        ],
+        "title": "Placed",
+        "type": "object"
+      },
       "Plays": {
         "enum": [
           "once",
@@ -6717,6 +6763,17 @@
               }
             ],
             "description": "Shown with it, when nothing else on screen tells the player this."
+          },
+          "placed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Placed"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: it plays by its condition. Else only with its lines."
           }
         },
         "required": [
@@ -6725,7 +6782,8 @@
           "recordings",
           "place",
           "keeps",
-          "caption"
+          "caption",
+          "placed"
         ],
         "title": "Sound",
         "type": "object"
