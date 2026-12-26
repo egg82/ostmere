@@ -7,7 +7,7 @@ from functools import cached_property, lru_cache
 from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
 from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
-from ..design.compile.heaps import POST_FUEL as POST_FUEL, POST_MEALS as POST_MEALS, on_heap
+from ..design.compile.heaps import FAR_OIL as FAR_OIL, POST_FUEL as POST_FUEL, POST_MEALS as POST_MEALS, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
 from ..design.until_change.gated import Gated
