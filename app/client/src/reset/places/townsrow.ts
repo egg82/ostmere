@@ -17,7 +17,7 @@ export function dayButton(owner: string, open: (owner: string) => void): HTMLBut
   const button = el("button", "to-person");
   button.type = "button";
   button.dataset["owner"] = owner;
-  button.addEventListener("click", () => { open(owner); });
+  button.addEventListener("click", () => { open(button.dataset["owner"]!); });
   return button;
 }
 
@@ -38,11 +38,14 @@ function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
 }
 
 /** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. `beside` is the job the row already
- *  says: a mix that is that job alone is not said again. */
+ *  says: a mix that is that job alone is not said again. While a crew has them no mix is said: "with {crew}" stands there, and the button
+ *  opens that crew's day (811). */
 export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside: string | null = null): void {
-  const on = mixOf(view, day), [first, ...rest] = on?.parts ?? [];
+  const crew = view.days.find((d) => d.owner === day.crew_has), by = crew ? ctx.word("with_crew", { crew: crew.name }) : "";
+  button.dataset["owner"] = crew?.owner ?? day.owner;
+  const on = day.crew_has === null ? mixOf(view, day) : undefined, [first, ...rest] = on?.parts ?? [];
   const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
-  fill(button, [says, mix?.name, split, whose], () => {
+  fill(button, [says, mix?.name, split, whose, by], () => {
     const nodes = [...lead()];
     if (mix) {
       const at = el("span", "person-mix"), bar = el("span", "mix-split");
@@ -55,6 +58,7 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
       at.append(mix.name, bar);
       nodes.push(at);
     }
+    if (by) nodes.push(el("span", "person-mix", by));
     nodes.push(el("span", "heard-only", whose));
     return nodes;
   });

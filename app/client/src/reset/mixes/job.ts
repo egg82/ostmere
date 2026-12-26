@@ -46,20 +46,34 @@ export function wholeJob(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
   return { node, draw: (view, owner) => { draw({ view, owner }); } };
 }
 
+interface Line { node: HTMLElement; draw(of: Item, view: View): void }
+type Item = { key: string; share: number; card: Card | null; name: string | null };
+
+/** A job's line, or a claim's, which is its name alone, or where the sheets have none, what it takes. */
+function line(ctx: ScreenContext, job: boolean): Line {
+  const li = el("li", `mt plain mt-part${job ? "" : " mt-claim"}`), part = el("span", "mt-r"), name = el("span", "mt-job-name");
+  const show = job ? timed(ctx, li) : null;
+  if (!show) li.append(name);
+  li.append(part);
+  return { node: li, draw: ({ card, share, name: said }, view) => {
+    if (card) show!(card, view);
+    else setText(name, said ?? ctx.word("claims", { n: shared(share) }));
+    part.hidden = !card && said === null;
+    setText(part, `${shared(share)}%`);
+  } };
+}
+
 export function partJobs(ctx: ScreenContext): { node: HTMLElement; draw(view: View, owner: string): void } {
   const node = el("ul", "mt-list");
-  interface Line { node: HTMLElement; draw(card: Card, view: View, share: number): void }
   let made = new Map<string, Line>();
-  const line = (): Line => {
-    const li = el("li", "mt plain mt-part"), part = el("span", "mt-r"), show = timed(ctx, li);
-    li.append(part);
-    return { node: li, draw: (card, view, share) => { show(card, view); setText(part, `${shared(share)}%`); } };
-  };
   const draw = ticking(node, ({ view, owner }: { view: View; owner: string }) => {
-    const parts = view.days.find((d) => d.owner === owner)?.job_parts ?? [];
-    const rows = parts.flatMap(({ card: id, share }) => view.cards.filter((c) => c.card === id).map((card) => ({ card, share })));
-    made = keyed(node, rows, (r) => r.card.card, made, line);
-    for (const r of rows) made.get(r.card.card)!.draw(r.card, view, r.share);
+    const day = view.days.find((d) => d.owner === owner);
+    const rows: Item[] = [
+      ...(day?.job_parts ?? []).flatMap(({ card: id, share }) => view.cards.filter((c) => c.card === id).map((card) => ({ key: id, share, card, name: null }))),
+      ...(day?.claims ?? []).map((c, i) => ({ key: `claim ${i} ${c.source}`, share: c.share, card: null, name: c.name })),
+    ];
+    made = keyed(node, rows, (r) => r.key, made, (r) => line(ctx, r.card !== null));
+    for (const r of rows) made.get(r.key)!.draw(r, view);
   });
   return { node, draw: (view, owner) => { draw({ view, owner }); } };
 }

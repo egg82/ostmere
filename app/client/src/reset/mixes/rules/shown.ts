@@ -38,7 +38,7 @@ export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen)
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
-  if (day.rule_on === n) return ctx.word("rule_on");
+  if (day.rule_on === n) return day.crew_has === null ? ctx.word("rule_on") : "";
   if (day.passed.includes(n)) return ctx.word("rule_passed");
   if (then === n || (then === "otherwise" && rule.when?.kind === "otherwise")) return after(ctx, seen);
   if (day.holding.includes(n)) {
@@ -89,8 +89,8 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const { view, day } = seen, { when, and_when } = rule;
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
-  const rest = day.rule_on === null && day.job === null && day.running === day.active;
-  const on = id === FALLBACK ? rest : n >= 0 && day.rule_on === n;
+  const rest = day.rule_on === null && day.job === null && day.crew_has === null && day.running === day.active;
+  const on = id === FALLBACK ? rest : n >= 0 && day.rule_on === n && day.crew_has === null;
   return {
     rule, number, marks: (on: StoreRule) => ruleMarks(ctx, on),
     thing: when ? thingOf(ctx, view, when) : { name: "", store: null },

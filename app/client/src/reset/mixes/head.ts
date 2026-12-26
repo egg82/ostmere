@@ -34,7 +34,11 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   const person = personPick(ctx, on.person);
   const list = mixList(ctx, drafts, mix, { edit: on.mix, place: hang(node, mix), className: "tq-up mt-mixlist" });
   const job = wholeJob(ctx);
-  node.append(back, person.node, list.node, state, users, job.node, list.said);
+  const crew = el("button", "quiet-button mt-crew");
+  let crews = "";
+  crew.type = "button";
+  crew.addEventListener("click", () => { on.person(crews); });
+  node.append(back, person.node, list.node, crew, state, users, job.node, list.said);
 
   return {
     node,
@@ -44,6 +48,11 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       person.draw(shown.people, shown.owner);
       named(ctx, mix, name, shown.name);
       setText(state, shown.state);
+      const has = shown.view.days.find((d) => d.owner === shown.owner)?.crew_has;
+      const by = shown.view.days.find((d) => d.owner === has);
+      crews = by?.owner ?? "";
+      crew.hidden = !by;
+      setText(crew, by ? ctx.word("with_crew", { crew: by.name }) : "");
       users.hidden = shown.users.length === 0;
       setText(users, ctx.word("mix_users", { people: listed(shown.users) }));
       list.draw(shown.view, shown.owner);
