@@ -24,6 +24,8 @@ from tests.economy.towns import facts_of, holding, past
 
 type Facts = dict[Name, Value]
 NIGHT, MIDNIGHT, DAWN = 18 * HOUR, 24 * HOUR, 30 * HOUR
+OVER = 136
+"""Dry wood enough that the store stays over its room all night, so that nothing comes in."""
 HEARTH: Facts = {(Fact.OPENED, "i-1"): True, (Fact.OPENED, "iii-9"): True, (Fact.STAGE, "clay_hearth"): 1,
                  (Fact.STATE, "sixth_is"): "hearth"}
 PLACES = ("post", "camp", "watch")
@@ -42,7 +44,7 @@ def told(made: Catalogue) -> Catalogue:
     return replace(made, states={s: state for s, state in made.states.items() if str(s) not in worked_out})
 
 
-def night(made: Catalogue, turns: tuple[tuple[int, str], ...], stops: tuple[int, ...] = (), wood: int = 100) -> Economy:
+def night(made: Catalogue, turns: tuple[tuple[int, str], ...], stops: tuple[int, ...] = (), wood: int = OVER) -> Economy:
     """A night with what the working gives the hearth, from each of `turns` on."""
     economy = past(holding(NIGHT, dry_wood=wood))
     ends = sorted({*stops, *(at for at, _ in turns[1:]), DAWN})
@@ -53,7 +55,7 @@ def night(made: Catalogue, turns: tuple[tuple[int, str], ...], stops: tuple[int,
 
 
 def burned(made: Catalogue, *turns: tuple[int, str], stops: tuple[int, ...] = ()) -> Fraction:
-    return 100 - there(night(made, turns, stops), "dry_wood")
+    return OVER - there(night(made, turns, stops), "dry_wood")
 
 
 @pytest.fixture(scope="module")
