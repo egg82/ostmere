@@ -3,24 +3,24 @@ and what starts a job, each refusing as it does alone, and nothing is kept unles
 from collections.abc import Callable
 from dataclasses import replace
 
-from ..design.cards import ByParty, Card
-from ..design.catalogue import Catalogue
-from ..design.evaluate import first
-from ..design.ids import OPENING, PLAYER
-from ..economy.cards import asks, is_open, state_of
-from ..economy.hands.first_shares import others_mixes
-from ..economy.hands.mixes import has_share, runs
-from ..economy.hands.people import anothers, jobs_of_crews
-from ..economy.limits.floors import spare
-from ..economy.stages import between, mixable, own_days, taps, under_way
-from ..economy.state import CardShare, CardState, Day, Economy, Mix, TapRule
-from ..economy.stores import Town
-from ..engine.core.ids import MixId, StoreId
-from .actions import Action, Refusal, RunMix, SaveMix, Send, SetRules, StartShare, Why
-from .answers import Given
-from .joint import facts_of
-from .known import Seam
-from .save import Save
+from ...design.cards import ByParty, Card
+from ...design.catalogue import Catalogue
+from ...design.evaluate import first
+from ...design.ids import OPENING, PLAYER
+from ...economy.cards import asks, is_open, state_of
+from ...economy.hands.first_shares import others_mixes
+from ...economy.hands.mixes import has_share, runs
+from ...economy.hands.people import anothers, jobs_of_crews
+from ...economy.limits.floors import spare
+from ...economy.stages import between, mixable, own_days, taps, under_way
+from ...economy.state import CardShare, CardState, Day, Economy, Mix, TapRule
+from ...economy.stores import Town
+from ...engine.core.ids import MixId, StoreId
+from ..actions import Action, Refusal, RunMix, SaveMix, Send, SetRules, StartShare, Why
+from ..answers import Given
+from ..joint import facts_of
+from ..known import Seam
+from ..save import Save
 
 type Do = Callable[[Save, Catalogue, Action, Seam], Given | Refusal]
 
