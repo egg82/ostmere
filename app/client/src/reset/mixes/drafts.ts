@@ -15,6 +15,8 @@ export interface Draft {
   readonly owner?: string | undefined;
   /** What was last sent to be saved from it, under the mix's id or a new one: a saved mix that reads so is the player's own. */
   readonly sent?: Saved | undefined;
+  /** What was sent before that and isn't known to have landed, oldest first: its answer may be all that was lost. */
+  readonly earlier?: readonly Saved[] | undefined;
 }
 
 export type Saved = Pick<View["mixes"][number], "mix" | "parts">;
@@ -93,17 +95,22 @@ export class Drafts {
   }
 
   sending(mix: string, sent: Saved): void {
-    this.keep(mix, { ...(this.by.get(mix) ?? fresh(sent.parts)), sent });
+    const d = this.by.get(mix) ?? fresh(sent.parts), was = d.sent;
+    const other = was && (was.mix !== sent.mix || !alike(was.parts, sent.parts));
+    this.keep(mix, { ...d, sent, earlier: other ? [...(d.earlier ?? []), was] : d.earlier });
   }
 
   /** A draft whose save is in the saved mixes is done, answered or not. What was edited since stays, made from what was saved. */
   landed(mixes: View["mixes"]): void {
-    for (const [mix, { sent, ...d }] of [...this.by]) {
-      const saved = sent && mixes.find((m) => m.mix === sent.mix);
-      if (!saved || !alike(saved.parts, sent.parts)) continue;
+    for (const [mix, { sent, earlier, ...d }] of [...this.by]) {
+      const all = sent ? [...(earlier ?? []), sent] : [];
+      let at = all.length - 1;
+      while (at >= 0 && !mixes.some((m) => m.mix === all[at]!.mix && alike(m.parts, all[at]!.parts))) at--;
+      if (at < 0) continue;
+      const done = all[at]!, later = all.slice(at + 1);
       this.drop(mix);
-      this.went.set(mix, saved.mix);
-      if (!alike(d.now, sent.parts)) this.keep(saved.mix, { ...d, from: saved.parts });
+      this.went.set(mix, done.mix);
+      if (!alike(d.now, done.parts)) this.keep(done.mix, { ...d, from: done.parts, sent: later.pop(), earlier: later });
     }
   }
 
@@ -124,7 +131,8 @@ export class Drafts {
 
   /** What was sent from it stays noted, whatever it is edited to, until it lands or the draft is dropped. */
   keep(mix: string, d: Draft): void {
-    this.by.set(mix, { sent: this.by.get(mix)?.sent, ...d });
+    const was = this.by.get(mix);
+    this.by.set(mix, { sent: was?.sent, earlier: was?.earlier, ...d });
     this.write();
   }
 
