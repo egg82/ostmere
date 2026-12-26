@@ -14,8 +14,10 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.cards import card_view
 from ashfall_app.game.show.desk import desk
+from ashfall_app.story.state import Since
 from tests.game.late_save import Ids, late_save
 from tests.game.past_opening import past_opening
+from tests.game.shown.test_people_listed import late as kept_late
 from tests.story import small
 from tests.story.conftest import made
 
@@ -60,3 +62,22 @@ def test_a_store_past_its_room_that_its_makers_will_keep_is_never_said_to_run_ou
     assert found.now.limit == 36 * QUANTITY_SCALE, "what the page counts on comes down to the room and no further"
     later = visit(save, made, save.economy.time + 200 * 3600, False).save
     assert amount_in(later.economy, StoreId("dry_wood")) >= 36 * QUANTITY_SCALE
+
+
+@pytest.fixture(scope="module")
+def building(made: Catalogue) -> Save:
+    """i-2 open with its scenes seen, so that builds are up that take what a full store has no room for."""
+    save = past_opening(kept_late(made, 0), made)
+    upto = [s.id for s in made.stretches][:3]
+    seen = {**{b.id: Since(0, 1) for b in made.beats.values() if b.stretch in upto}, **save.story.seen}
+    return replace(save, story=replace(save.story, seen=seen, opened=save.story.opened | set(upto), unshown=()))
+
+
+def test_a_store_past_its_room_that_builds_are_up_for_is_not_said_to_run_out(made: Catalogue, building: Save) -> None:
+    """Builds take only what a full store has no room for: they never draw the stock down from there."""
+    save = holding(building, dry_wood=37)
+    assert [c for (c, s), _ in desk(save, made, Seam()).at.table.piles.items() if s == "dry_wood"], "no build takes any: nothing is tried"
+    [found] = [s for s in wire_view(view(save, made)).stores if s.store == "dry_wood" and s.at_place is None]
+    assert found.now is not None and found.now.rate < 0 and found.empties_at is None
+    later = visit(save, made, save.economy.time + 20 * 3600, False).save   # past 18h 30m, when it was said to run out
+    assert amount_in(later.economy, StoreId("dry_wood")) >= 35 * QUANTITY_SCALE, "a night takes a little: it has not run out"

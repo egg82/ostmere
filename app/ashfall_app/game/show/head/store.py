@@ -87,7 +87,8 @@ def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction,
     if load or over:
         past = rate if over else Fraction(0)
         if top is not None and there >= top:   # it is made again as soon as there is room
-            rate = sum((line.want for line in d.at.table.lines if line.store == store), Fraction(0))
+            rate = sum((line.want for line in d.at.table.lines   # a build takes only what a full store has no room for
+                        if line.store == store and (line.source, store) not in d.at.table.piles), Fraction(0))
         fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL, past)
         if total <= 0:
             return None, empties
