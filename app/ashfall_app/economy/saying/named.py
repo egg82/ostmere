@@ -6,6 +6,7 @@ from fractions import Fraction
 
 from ...design.conditions import Atom, Fact, Name, Value
 from ...design.effects import On, Per
+from ...design.facts import KeptFacts
 from ...design.ids import EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import words
@@ -59,6 +60,18 @@ def _great_workings(town: TownAsked) -> Answer:
     if not found:
         raise NoNumber("no working paid for")
     return " and to ".join(found)
+
+
+def _sections(town: TownAsked, supposed: Mapping[Name, Value]) -> Fraction:
+    """How many more `section_due` lets be laid, one after another, on a night long enough after the Drift turned."""
+    facts, more = town.facts, 0
+    assert isinstance(facts, KeptFacts)   # the instant's own facts don't work a supposed rule out afresh
+    laid = facts.value((Fact.STATE, "laid_here"))
+    start = laid if isinstance(laid, int) else 0
+    while facts.supposing({**supposed, (Fact.DAYS, "turn_drift"): EVERY_NIGHT, (Fact.STATE, "laid_here"): start + more}).holds(
+            Atom(Fact.STATE, "section_due")):
+        more += 1
+    return Fraction(more)
 
 
 def _off_work(person: str) -> Callable[[TownAsked], Answer]:
@@ -211,6 +224,8 @@ ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
 BANKED = StateId("short_night")
+EVERY_NIGHT = 1_000
+"""More days than the causeway has sections."""
 HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
@@ -229,6 +244,8 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "mine_lamp_oil": _mine_lamp_oil, "jars_burned_nights": _jars_burned_nights,
     "road_burn_night": lambda town: road_night(town.at.town, pair_lit=True), "road_burn_as_stands": lambda town: road_night(town.at.town),
     "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
+    "section_left": lambda town: _sections(town, {}),
+    "section_left_before_last": lambda town: _sections(town, {(Fact.STATE, "last_three"): False}),
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""
