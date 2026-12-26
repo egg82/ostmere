@@ -154,6 +154,8 @@ class CardView:
     """To the skill's row, where that need is a level of a skill."""
     unmet_halves: Asked | None = None
     """`unmet_need`, apart."""
+    goes_at: int | None = None
+    """When a card that goes by itself next does. None: it doesn't, or its days are over."""
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None

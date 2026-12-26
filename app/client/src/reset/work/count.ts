@@ -9,7 +9,7 @@ export function counter(ctx: ScreenContext, again: () => void): (view: View) => 
   let timer: number | undefined;
   return (view) => {
     window.clearTimeout(timer);
-    const left = view.cards.flatMap((c) => endsOf(view, c) ?? []).map((t) => t - ctx.now());
+    const left = view.cards.flatMap((c) => [endsOf(view, c), c.goes_at]).filter((t) => t !== null).map((t) => t - ctx.now());
     if (left.some((s) => s > 0 && s < 60)) timer = window.setTimeout(again, COUNT_MS);
   };
 }

@@ -5,13 +5,13 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..state import CardState
 from ..stores import Town
-from .comes_round import not_yet
+from .comes_round import puts_by
 
 
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
     """What each open build's pile still wants of its next stage, in engine units."""
     out: dict[tuple[CardId, StoreId], int] = {}
-    for card in (c for c in town.builds if not not_yet(town.economy, town.plan.catalogue, c)):
+    for card in (c for c in town.builds if puts_by(town.economy, town.plan.catalogue, c)):
         pile = town.economy.cards.get(card.id, CardState()).pile
         for store, n in town.takes(town, card).items():
             if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:

@@ -29,6 +29,8 @@ BOTH_WAYS: Mapping[Event, int] = {Event("game:crossing_one_way"): 2}
 
 LOST = frozenset({"dead", "hollowed", "gone"})
 """What a person's own state says of somebody who isn't coming back."""
+TO_THE_CAMP = (PersonId("isabella"), "pair_at", "camp", ("pair_changed", "pair_settled"))
+"""Who lives elsewhere for good once a state says where and either flag holds. No sheet has a field for it (830)."""
 
 
 class Why(Enum):
@@ -144,6 +146,9 @@ def restarts(town: Town, card: Card) -> bool:
 
 def _lost(town: Town, person: PersonId) -> bool:
     """Not somebody who comes back to wait for."""
+    mover, at, there, fixed = TO_THE_CAMP
+    if person == mover and town.facts.value((Fact.STATE, at)) == there and any(town.facts.value((Fact.STATE, f)) for f in fixed):
+        return True
     states = {name for case in town.plan.catalogue.people.get(person, ()) for name in reads(case.when) if name[0] is Fact.STATE}
     return any(town.facts.value(state) in LOST for state in states)
 
