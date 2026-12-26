@@ -478,7 +478,7 @@
 {"stretch": "v-1", "from": "r_fell_hours", "source": "rate:v-1/r_fell_hours"}
 {"stretch": "v-1", "from": "r_frost_3_days", "source": "rate:v-1/r_frost_3_days"}
 {"stretch": "v-1", "from": "r_grace_sooner", "source": "rate:v-1/r_grace_sooner"}
-{"stretch": "v-1", "from": "r_lodge_share for each new lamp, counted on from lamps_bound, and lamps_plain at iv-7's price for each", "source": "game:lodge_share_new"}
+{"stretch": "v-1", "from": "r_lodge_share for each cairn that has no lamp yet", "source": "game:lodge_share_new"}
 {"stretch": "v-1", "from": "r_lodge_silver", "source": "rate:iv-7/r_lodge_silver"}
 {"stretch": "v-1", "from": "r_lodge_stones, counted on from lamps_bound", "source": "game:lodge_stones_total"}
 {"stretch": "v-1", "from": "r_piers_place", "source": "rate:v-1/r_piers_place"}
