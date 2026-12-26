@@ -18,7 +18,7 @@ from .days import only
 from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
-from .mixes import Runs, before_next, controlling, queued_mix, retired, retired_in, rule_holds, runs, shares_now, shares_of
+from .mixes import Runs, before_next, controlling, queued_mix, retired, rule_holds, runs, shares_now, shares_of
 from .pace import paced
 from .until import done_turns, is_there, queued_share
 
@@ -99,9 +99,7 @@ def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:
 def _gone(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
         return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card])
-    if isinstance(entry, QueuedRun):
-        return retired(town, entry.card) or not left(town, entry)
-    return bool(retired_in(town, entry.mix))
+    return isinstance(entry, QueuedRun) and (retired(town, entry.card) or not left(town, entry))
 
 
 def _done(town: Town, entry: Queued) -> bool:
