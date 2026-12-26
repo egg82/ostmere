@@ -23,7 +23,7 @@ from ...economy.changes import price as due
 from ...economy.hands.mixes import retired
 from ...economy.limits.pot import NO_MEAL, stocked
 from ...economy.loop import Instant, Loop
-from ...economy.stages import finished, goes, unlisted
+from ...economy.stages import TOWN as TOWN, finished, goes, unlisted
 from ...economy.stores import Town, shut
 from ...engine.core.ids import CardId, LineKey, StoreId
 from ...story.lines import TELLING, fill, versions
@@ -41,7 +41,6 @@ from .before import before, unread
 from .own import own_words
 
 
-TOWN = PlaceId("town")
 
 
 class Words:

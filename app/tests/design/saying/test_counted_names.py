@@ -133,7 +133,7 @@ def been_down(save: Save) -> Save:
 
 def test_r478_the_cellars_room_for_roots_is_the_roots_that_still_fit_two_to_a_meal_and_none_over(made: Catalogue) -> None:
     save = cellared(made, "roots")
-    top = 36 + 96
+    top = 72 + 96
     assert [asked(made, stocked(save, roots=top - n), "cellar_room_roots") for n in (0, 1, 2, 5)] == [0, 0, 1, 2]
     assert asked(made, stocked(save, roots=top + 40), "cellar_room_roots") == 0
 

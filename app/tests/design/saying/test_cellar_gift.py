@@ -36,6 +36,6 @@ def test_r478_the_gift_of_strips_is_the_number_on_its_card(made: Catalogue, meat
     assert said == min(48, room) == brought(made, save, "smoked_strips")
 
 
-@pytest.mark.parametrize(("roots", "meals"), [(0, 48), (40, 46), (131, 0)])
+@pytest.mark.parametrize(("roots", "meals"), [(0, 48), (76, 46), (167, 0)])
 def test_r493_the_roots_number_stops_at_the_cellars_own(made: Catalogue, roots: int, meals: int) -> None:
     assert asked(made, stocked(cellared(made, "roots"), roots=roots), "cellar_room_roots") == meals

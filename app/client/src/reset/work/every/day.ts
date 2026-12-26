@@ -1,10 +1,10 @@
-// What the block of the everyday jobs says of one of them (SC24): its share of the day, what it brings for an hour of work, and
-// whether it waits.
+// What the block of the everyday jobs says of one of them (SC24): its share of the day, and whether it waits. One with a round
+// says what the round asks and gives, as in the opening (854).
 import { OUT, THIRD } from "../../mixes/keys";
 import { rowSaid, shared } from "../../mixes/facts";
 import { PERCENT, shareIn } from "../../mixes/shares";
 import type { ScreenContext, View } from "../../shell/screen";
-import { atHour, type Card, shortBy, worked } from "../facts";
+import { atHour, type Card, handsOn, shortBy } from "../facts";
 
 /** With more than this in the block, those with no share fold into one row. */
 export const MOST_OPEN = 8;
@@ -30,14 +30,13 @@ export function shareSaid(ctx: ScreenContext, view: View, card: Card): string {
   return share > 0 ? ctx.word("share_day", { n: rowSaid(view.mixes, running(view), card.card) ?? shared(share) }) : ctx.word("share_none");
 }
 
-/** The card as its tile reads it: a job that is done round after round asks and brings by the hour too, as a line does (SC46). */
-export const byHour = (card: Card): Card => (everyDay(card) && card.round_hour ? { ...card, hour: card.round_hour, price: [] } : card);
-
 /** A store is short, or all it makes is full. Never for having no share. */
 export function waits(view: View, card: Card): boolean {
   if (alone(card)) return false;
-  const short = !atHour(view, card) && (card.hour?.price.some((p) => shortBy(p) > 0) ?? false);
-  return short || card.no_room && !worked(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
+  // a round that the hands are on has paid its price
+  const short = !atHour(view, card) && (card.hour?.price.some((p) => shortBy(p) > 0) ?? false)
+    || !handsOn(view, card) && (card.price.some((p) => shortBy(p) > 0) || (card.blocked?.short.length ?? 0) > 0);
+  return short || card.no_room && !handsOn(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
 }
 
 /** Those that fold as the page is opened. */

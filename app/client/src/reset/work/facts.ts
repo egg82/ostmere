@@ -77,10 +77,10 @@ export function runOf(view: View, card: Card): { work: number; done_work: number
 /** The player's own hands are on it, whether a tap, a rule or Next put them there. */
 export const handsOn = (view: View, card: Card): boolean => view.days[0]?.job === card.card || runOf(view, card) !== null;
 
-/** When what is under way on it ends, on the story's clock. */
+/** When what is under way on it ends, on the story's clock: a skilled hand ends it sooner than what is left of its work. */
 export function endsOf(view: View, card: Card): number | null {
   const run = runOf(view, card);
-  return run ? view.at + run.work - run.done_work : card.ready_at;
+  return card.ready_at ?? (run ? view.at + run.work - run.done_work : null);
 }
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */
@@ -110,9 +110,11 @@ export const underWay = (view: View, card: Card): boolean => card.nobody_on || c
 /** It is under way, or is in a mix that runs. */
 export const going = (view: View, card: Card): boolean => underWay(view, card) || workersOf(view, card.card).length > 0;
 
-/** Something else has the hands, for a card of the opening that is short of nothing: it can't be started yet, though it could be soon. */
+/** Something else has the hands, for a card of the opening or an everyday job that is short of nothing: it can't be started yet, though it could be soon. */
 export const held = (view: View, card: Card): boolean =>
-  view.opened !== null && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && !worked(view, card);
+  (view.opened !== null || card.group === "every_day") && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0)
+  // the mix's round of an everyday job is none that a tap goes on with
+  && !(card.group === "every_day" ? handsOn(view, card) : worked(view, card));
 
 /** Begun, with no share in the player's mix (765). */
 export const unworked = (card: Card): boolean => card.share_ask && card.nobody_on;

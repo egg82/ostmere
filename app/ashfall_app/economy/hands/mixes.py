@@ -6,7 +6,7 @@ from fractions import Fraction
 from ...design.cards import Card
 from ...design.conditions import Atom, Fact, Facts
 from ...design.evaluate import first
-from ...design.ids import PLAYER, CrewId, PersonId
+from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
 from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
@@ -210,8 +210,16 @@ def latched(town: Town) -> Mapping[PersonId | CrewId, Day]:
     runs_out = {entry.card for entry in economy.orders.queue if isinstance(entry, QueuedRun)}
     return {who: replace(day, tap=day.tap if day.tap is not None and (day.tap in runs_out or day.tap in day.bars or day.tap in economy.cards and under_way(economy.cards[day.tap])) else None,
                          on=tuple(n for n, rule in enumerate(day.rules) if _on(town, rule, rule.when, n in day.on)),
-                         and_on=tuple(n for n, rule in enumerate(day.rules) if _on(town, rule, rule.and_when, n in day.and_on)))
+                         and_on=tuple(n for n, rule in enumerate(day.rules) if _on(town, rule, rule.and_when, n in day.and_on)),
+                         ruled=_ruled(town, who, day))
             for who, day in economy.days.items()}
+
+
+def _ruled(town: Town, who: PersonId | CrewId, day: Day) -> CardId | None:
+    if not any(isinstance(rule, TapRule) for rule in day.rules):
+        return None
+    now = runs(town, who)
+    return now.card if now.by is not None and now.card is not None and town.plan.catalogue.cards[now.card].stretch != OPENING else None
 
 
 def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:

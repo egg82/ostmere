@@ -6,10 +6,11 @@ from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
+from ..cardlife.run_in import one_more
 from ..cards import Wait, all_day, started, state_of, waits
 from ..limits import rule_lines
 from ..shares import Table
-from ..stages import finished, takes_hands, under_way
+from ..stages import finished, runs_by_tap, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
@@ -61,6 +62,8 @@ def _left(town: Town) -> Economy:
     economy, now = town.economy, running(town.economy)
     if not economy.orders.queue:
         return economy
+    if now and now[1].of and not left(town, now[1]):
+        economy = one_more(economy, town.plan.catalogue.cards[now[1].card])
     queue = tuple(entry for entry in economy.orders.queue if not _gone(town, entry))
     while (head := controlling(_queued(town, queue))) and _done(town, head):
         n = queue.index(head)
@@ -119,7 +122,7 @@ def _next(town: Town) -> Economy:
     if now.mix is not None and not left_off or now.card is not None and not card.passes:
         return town.economy
     if isinstance(head, QueuedRun):
-        return tapped(town.economy, card.id) if can_begin(town, card.id) else town.economy
+        return tapped(town, card.id) if can_begin(town, card.id) else town.economy
     return _tapped(town, card.id) if _tappable(town, card) else town.economy
 
 
@@ -140,8 +143,8 @@ def called(town: Town) -> Economy:
         if not isinstance(rule, TapRule) or not rule_holds(town, day, n):
             continue
         card = town.plan.catalogue.cards[rule.card]
-        if card.standing and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
-            return tapped(town.economy, card.id)
+        if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
+            return tapped(town, card.id)
         if _tappable(town, card) and (card.passes or _free(town, day, n)):
             return _tapped(town, card.id)
     return town.economy

@@ -147,6 +147,8 @@ class CardView:
     """Why the rule that is to fill it sends nobody."""
     nobody_on: bool
     no_room: bool
+    laid_for: CardId | None
+    """The started build that gets what it makes while its stores are full."""
     mixable: bool
     """A mix can take it in."""
     fill: Segment | None = None

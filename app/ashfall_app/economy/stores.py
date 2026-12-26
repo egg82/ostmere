@@ -61,7 +61,6 @@ class Backing:
 @dataclass(frozen=True)
 class Town:
     """The economy at one instant, with everything that is asked of the rest of the game about it."""
-
     economy: Economy
     plan: Plan
     facts: KeptFacts
@@ -74,6 +73,7 @@ class Town:
     billed: Callable[["Town"], Mapping[StoreId, Fraction]]
     cant_start: Callable[["Town", Queued], bool]
     takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
+    started: Callable[["Town", CardId], bool]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:

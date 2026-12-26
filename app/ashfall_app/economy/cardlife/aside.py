@@ -4,10 +4,11 @@ from collections.abc import Mapping
 from dataclasses import replace
 
 from ...design.cards import Card
+from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..hands.mixes import has_share
 from ..limits.floors import spare
-from ..state import CardState, Economy
+from ..state import CardState, Day, Economy, QueuedRun
 from ..stores import Town, amount_in, put
 from .piles import wanting
 
@@ -28,6 +29,14 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
 def _started(town: Town, card: CardId) -> bool:
     """Tapped, or with a share in a mix that is on."""
     return town.economy.cards.get(card, CardState()).tapped or any(has_share(town, who, card) for who in town.economy.days)
+
+
+def started(town: Town, card: CardId) -> bool:
+    """The same, whatever line has the hands for its one round: a mix comes on again after it."""
+    economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
+    queue = tuple(entry for entry in economy.orders.queue if not isinstance(entry, QueuedRun))
+    days = {**economy.days, PLAYER: replace(day, tap=None)} if PLAYER in economy.days else economy.days
+    return _started(replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue))), card)
 
 
 def _first(town: Town, card: Card) -> int:

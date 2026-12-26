@@ -29,10 +29,18 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
         full = there >= top or packed(town, store)
         slows = tuple(card for card, made in getting.items() if made == store)
         job, left_by = aside.get(store, (None, ()))
-        wanted_by = tuple(card for card, s in wants if s == store) if job is None else (job,)
+        wanted_by = (job,) if job is not None else _first_started(town, wants, store, full)
         out[store] = Held(full or job is not None, there == 0 or parted and dry, full or parted and not dry, slows, there > top, wanted_by,
                           behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), left_by)
     return out
+
+
+def _first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: StoreId, full: bool) -> tuple[CardId, ...]:
+    """A full store's spare goes whole to the first started build that wants it, the one that `rooms.laid_for` names (863).
+    Where none has started, to all that want it."""
+    open_ = tuple(card for card, s in wants if s == store)
+    first_ = next((card for card in open_ if town.started(town, card)), None) if full else None
+    return open_ if first_ is None else (first_,)
 
 
 def gone_out(town: Town, table: Table, store: StoreId) -> tuple[str, ...]:

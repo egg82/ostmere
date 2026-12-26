@@ -566,8 +566,7 @@ export interface components {
             unfilled: components["schemas"]["Unfilled"] | null;
             /**
              * Nobody On
-             * @description It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
-             *     of its end time.
+             * @description It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time.
              */
             nobody_on: boolean;
             /**
@@ -575,6 +574,7 @@ export interface components {
              * @description What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store.
              */
             no_room: boolean;
+            laid_for: components["schemas"]["Thing"] | null;
             /**
              * Share Ask
              * @description The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.
