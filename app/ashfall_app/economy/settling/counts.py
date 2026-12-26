@@ -12,6 +12,11 @@ from ..state import Economy
 COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): lambda economy: int(economy.time >= economy.dusk)}
 """What the town counts for itself, by the word a rate counts it with."""
 ROAD_LAMPS, BRIGHT_LAMPS = Measured("game:road_lamps"), Measured("game:road_lamps_bright")
+HAND_LAMPS = Measured("game:road_lamps_by_hand")
+"""Until the cold has a way of its own, each lamp on the road is a plain one warmed by hand."""
+SAME_AS = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
+"""The words that are one kept state under another name."""
+COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, *SAME_AS})
 PLAIN_LAMPS = StateTarget(StateId("lamps_plain"))
 STANDING = tuple(StateId(f"lamps_{n}") for n in (1, 2, 3))
 """The lamps that stand on the road, by stretch. `spacing` is only how the next is lit."""
@@ -31,7 +36,8 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence
     hasn't comes to none, so its rates stand still until then."""
     if target in COUNTS:
         return COUNTS[target](economy)
-    if target in (ROAD_LAMPS, BRIGHT_LAMPS):
+    target = SAME_AS.get(target, target)
+    if target in (ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS):
         return _road_lamps(facts, target == BRIGHT_LAMPS)
     if isinstance(target, StateTarget):
         n = _whole(facts.value((Fact.STATE, target.state)))

@@ -10,17 +10,17 @@ from ashfall_app.economy.hands.gives import handed
 from ashfall_app.economy.hands.hours import is_less
 from ashfall_app.economy.measures import OWED
 from ashfall_app.economy.plan import plan_of
+from ashfall_app.economy.settling.counts import COUNTED
 
 UNCHARGED: Mapping[str, tuple[str, ...]] = {
     "left without words on purpose (476)": ("ii-4/r_run_share", "iv-7/r_lodge_share", "iv-7/r_seat_stone", "iv-7/r_bind_cairn"),
-    "nothing counts what it names yet": ("iv-7/r_road_plain_share", "iv-7/r_beacon_share", "iv-7/r_lodge_plain_share", "iv-7/r_lodge_drift",
-                                         "v-1/r_stones_share"),
+    "nothing counts what it names yet": ("iv-7/r_lodge_plain_share", "iv-7/r_lodge_drift"),
     "nothing in the economy says when it happens yet": ("ii-7/r_room_share",),
 }
 
 def counted(effect: Effect) -> bool:
     owed = {state for states in OWED.values() for state in states}
-    return not any(isinstance(t, Measured) or isinstance(t, StateTarget) and t.state in owed for t in effect.each)
+    return not any(isinstance(t, Measured) and t not in COUNTED or isinstance(t, StateTarget) and t.state in owed for t in effect.each)
 
 
 def test_what_takes_part_of_the_players_day_is_charged_or_listed(made: Catalogue) -> None:
