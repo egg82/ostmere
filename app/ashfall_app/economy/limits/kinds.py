@@ -71,6 +71,16 @@ def shares_in(share: Effect, rate: Effect) -> bool:
 HER_SHARE = EffectId("ii-2/r_site_patch_share")
 
 
+def multiplies(by: Effect, effect: Effect, store: StoreId) -> bool:
+    """One without `cuts`: a need is multiplied by every rate that reaches the store, but for one with a scope the need isn't in,
+    and one that leaves it alone (EN127). What a rate brings in is multiplied by the yields that share its scope (iii-2/r_cage_unfed)."""
+    if by.cuts or StoreTarget(store) not in by.reaches or effect.id in by.skips:
+        return False
+    if by.on is On.NEED:
+        return effect.on is On.NEED and (not by.within or bool(set(by.within) & set(effect.within)))
+    return shares_in(by, effect)
+
+
 def her_share_off(effect: Effect) -> Effect:
     """The sheets give the part of what is burned at the post that is Marian's. What the town has of it is the rest."""
     if effect.id != HER_SHARE:

@@ -226,6 +226,8 @@ class Effect:
     when: Condition = ALWAYS
     takes_over: tuple[EffectId, ...] = ()
     """These don't act while this one's `when` holds (EN5)."""
+    cuts: tuple[EffectId, ...] = ()
+    """On a need's `times`: the rates it multiplies, needs or takes from a store, and nothing else."""
     each: tuple[Target, ...] = ()
     """What `for` counts, any of them, never empty for EACH unless SHOWN. With another `per` it multiplies. An EACH with no `for` counts what it reaches. For EACH, a card, scene, Event or RAIDS fires it each time that
     happens. Anything else multiplies it by how many there are now."""

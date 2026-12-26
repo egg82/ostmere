@@ -4,6 +4,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 from functools import cached_property
+from math import prod
 
 from ..design.cards import Card
 from ..design.catalogue import Catalogue
@@ -21,7 +22,7 @@ from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import by_hand, filling, with_work
-from .limits.kinds import less_given, shares_in, stays_dark
+from .limits.kinds import less_given, multiplies, stays_dark
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .nights.counted import rest_of_deep
@@ -130,19 +131,15 @@ def acts_now(town: Town, effect: Effect) -> bool:
     return acts(town, effect) and (effect.per is not Per.NIGHT or town.economy.time >= town.economy.dusk)
 
 
+def cut(town: Town, effect: Effect) -> Fraction:
+    """What multiplies it by name: every acting rate that has it in `cuts`, whatever store it is taken from."""
+    return prod((o.amount for o in town.plan.scaling if effect.id in o.cuts and isinstance(o.amount, Fraction) and acts(town, o)), start=WHOLE)
+
+
 def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
-    """What multiplies a need: every rate that reaches the store, but for one with a scope the need isn't in, and one that
-    leaves it alone (EN127). What a rate brings in is multiplied by the yields that share its scope (iii-2/r_cage_unfed)."""
-    by = WHOLE
-    for other in town.plan.scaling:
-        if other.on is On.NEED:
-            fits = effect.on is On.NEED and (not other.within or bool(set(other.within) & set(effect.within)))
-        else:
-            fits = shares_in(other, effect)
-        if fits and StoreTarget(store) in other.reaches and effect.id not in other.skips and acts(town, other):
-            assert isinstance(other.amount, Fraction)
-            by *= other.amount
-    return by
+    """What multiplies what a rate moves of a store: the rates that name it, and those without `cuts` that reach it."""
+    found = (o.amount for o in town.plan.scaling if multiplies(o, effect, store) and isinstance(o.amount, Fraction) and acts(town, o))
+    return prod(found, start=cut(town, effect))
 
 
 def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
