@@ -76,10 +76,21 @@ def stood(save: Save, name: CardId) -> bool:
     return replace(state_of(save.economy, name), pile={}, first_shown=None) == CardState()
 
 
-def test_the_four_stand_for_a_week_with_full_stores_and_have_no_hands(town: Save, made: Catalogue) -> None:
-    save = filled(town, made, *FOUR)
-    for _ in range(7):
-        save = filled(later(save, made, DAY), made, *FOUR)
+def days_of(save: Save, made: Catalogue, n: int) -> list[Save]:
+    """Each day's end, with the stores filled again."""
+    out = [filled(save, made, *FOUR)]
+    for _ in range(n):
+        out.append(filled(later(out[-1], made, DAY), made, *FOUR))
+    return out[1:]
+
+
+@pytest.fixture(scope="module")
+def week(town: Save, made: Catalogue) -> list[Save]:
+    return days_of(town, made, 7)
+
+
+def test_the_four_stand_for_a_week_with_full_stores_and_have_no_hands(week: list[Save], made: Catalogue) -> None:
+    for save in week:
         there = town_of(save, made)
         for name in FOUR:
             assert stood(save, name) and waits(there, made.cards[name]) == (Wait.TAP,), name
@@ -115,29 +126,41 @@ def test_a_share_in_a_mix_on_anybodys_day_starts_it_for_good(who: PersonId | Cre
     assert all(stood(save, other) for other in FOUR if other != job)
 
 
-def test_a_stage_under_way_from_an_older_save_is_finished_and_no_more_is(town: Save, made: Catalogue) -> None:
-    job = CardId("larder_floor")
+@pytest.fixture(scope="module")
+def older(town: Save, made: Catalogue) -> Save:
+    """A stage of larder_floor under way that nobody has tapped, six days on."""
     began = CardState(work=Segment(town.economy.time, 0, 0))
-    save = filled(town, made, *FOUR)
-    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, job: began}))
-    for _ in range(6):
-        save = filled(later(save, made, DAY), made, *FOUR)
+    save = replace(town, economy=replace(town.economy, cards={**town.economy.cards, CardId("larder_floor"): began}))
+    return days_of(save, made, 6)[-1]
+
+
+def test_a_stage_under_way_from_an_older_save_is_finished_and_no_more_is(older: Save, made: Catalogue) -> None:
+    job, save = CardId("larder_floor"), older
     state = state_of(save.economy, job)
     assert (state.stage, state.work, state.tapped) == (1, None, False)
     assert state_of(did(save, made, Send(job, ())).economy, job).work is not None
 
 
-def test_no_job_that_costs_something_starts_by_itself_and_each_starts_by_its_tap(town: Save, made: Catalogue) -> None:
-    """All of them at once, as open as can be, with nothing to wait for but the player."""
+@pytest.fixture(scope="module")
+def all_open(town: Save, made: Catalogue) -> tuple[Catalogue, Save]:
+    """All of them at once, as open as can be, with nothing to wait for but the player, half a day on."""
     names = jobs(made)
-    assert {"wall_gap", "steep_roofs", "hall", "road_start"} <= {*names} and len(names) > 100
     opened = {n: replace(made.cards[n], when=ALWAYS, needs={}, settings=(), full_heat=False, takes_over=()) for n in names}
     bare = replace(made, cards={**made.cards, **opened})
-    save = later(filled(town, bare, *names), bare, 12 * HOUR)
+    return bare, later(filled(town, bare, *names), bare, 12 * HOUR)
+
+
+def test_no_job_that_costs_something_starts_by_itself(all_open: tuple[Catalogue, Save], made: Catalogue) -> None:
+    (bare, save), names = all_open, jobs(made)
+    assert {"wall_gap", "steep_roofs", "hall", "road_start"} <= {*names} and len(names) > 100
     begun = [n for n in names if not stood(save, n)]
     assert begun == []
     there = town_of(save, bare)
     assert [n for n in names if waits(there, bare.cards[n]) != (Wait.TAP,)] == []
+
+
+def test_each_of_them_starts_by_its_tap(all_open: tuple[Catalogue, Save], made: Catalogue) -> None:
+    (bare, save), names = all_open, jobs(made)
     sent = replace(save, economy=reduce(lambda economy, name: send(economy, name, ()), names, save.economy))
     after = later(filled(sent, bare, *names), bare, 1)
     late = town_of(after, bare)
