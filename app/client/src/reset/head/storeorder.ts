@@ -30,11 +30,12 @@ export function wasteAt(view: View, s: Store, now: number): Waste[] {
 export const changes = (view: View, s: Store, now: number): boolean =>
   s.now !== null && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.went_out.length > 0 || wasteAt(view, s, now).length > 0);
 
-/** Empty and drawn on, falling, wasting, rising, the rest; and within falling and rising the soonest first. */
+/** Empty and drawn on, falling or to run out, wasting, rising, the rest; and within falling and rising the soonest first. */
 function rank(view: View, s: Store, now: number): [number, number] {
   const rate = rateOf(s);
   if (drawnOn(s, now)) return [0, 0];
-  if (rate < 0) return [1, s.empties_at ?? Number.MAX_SAFE_INTEGER];
+  // one that rises between two carts has a time it runs out, and its row says that one
+  if (rate < 0 || (!s.untimed && s.empties_at !== null && !fullAt(s, now))) return [1, s.empties_at ?? Number.MAX_SAFE_INTEGER];
   if (wasteAt(view, s, now).length > 0) return [2, 0];
   if (rate > 0) return [3, s.fills_at ?? Number.MAX_SAFE_INTEGER];
   return [4, 0];
