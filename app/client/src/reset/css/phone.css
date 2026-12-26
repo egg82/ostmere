@@ -59,6 +59,7 @@
   .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + 52px); }
 }
 @media (hover: hover) {
+  .th-open.stopped > .th-name { color: var(--ink-dim); }
   .th-open:hover { background: var(--rule); }
   .th-open.first:hover { background: var(--ember-hot); }
 }
