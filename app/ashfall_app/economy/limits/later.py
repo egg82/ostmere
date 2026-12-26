@@ -5,19 +5,22 @@ from ...design.effects import Effect, StoreTarget
 from ...design.ids import EffectId
 from ...engine.core.ids import StoreId
 
+FIRST_GOODS = EffectId("iii-8/r_first_goods")
+"""Paid as its scene takes the first run's load (limits/runs.py), and never as a rate that fires."""
+
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "E3": ("iv-3/r_unpick_arcana",),
     "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low", "iv-3/r_bedstones_full"),
     "E10": ("i-6/r_ash_beds", "ii-6/r_frost_beds", "iii-5/r_melt_small", "iii-5/r_melt_next",
             "iii-5/r_melt_after"),
-    "S1": ("ii-4/r_hers_carts", "ii-2/r_site_road_raids", "ii-4/r_hers_cart",
+    "S1": ("ii-4/r_hers_carts", "ii-4/r_hers_cart",
            "ii-7/r_post_bare", "v-3/r_ounce_turned", "v-3/r_house_turned"),
     "S2": ("iii-5/r_greens_early", "iii-5/r_greens_tired", "iii-4/r_bank_bare", "iii-4/r_barley_sprout", "iii-7/r_greens_pot",
            "ii-7/r_edward_beds", "iii-4/r_hold_ash", "iii-5/r_wall_fog",
            "iii-5/r_wall_kept", "iii-5/r_forge_down", "iii-8/r_salt_light"),
     "S3": ("iii-5/r_home_regrow", 
            "iv-6/r_pupil_metal", "iv-7/r_crack_lens", "iii-6/carry_post/pays/0"),
-    "S4": ("iii-4/r_deep_paper", "iii-5/r_sacks_saved", "iii-8/r_first_goods", "iii-8/r_run_oil", "iii-8/r_run_ruddle", "iii-8/r_haul_melt",
+    "S4": ("iii-4/r_deep_paper", "iii-5/r_sacks_saved", "iii-8/r_run_oil", "iii-8/r_run_ruddle", "iii-8/r_haul_melt",
            "iii-8/r_haul_dig", "iii-8/r_fed_bed", "iii-8/r_fed_bed_low", "iii-8/r_fed_pans_low", "iv-1/r_sheet_load", "iv-1/r_clerk_load",
            "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again",
            "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_water_shut", "iv-6/r_cold_shut",

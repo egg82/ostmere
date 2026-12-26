@@ -8,14 +8,16 @@ from ...design.conditions import Fact, Name, Value
 from ...design.effects import CardTarget, On
 from ...design.facts import KeptFacts
 from ...design.saying.sums import Answer, NoNumber
-from ...engine.core.ids import CardId, StoreId
+from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.runs import DAY, loads_in, price_of, worth
+from ..limits.runs import CLAY, DAY, loads_in, price_of, worth
 from ..stages import price, under_way
 from ..state import CardState
 from .asked import TownAsked, amount
 
-RUN, CLAY = CardId("trade_run"), StoreId("clay")
+RUN = CardId("trade_run")
+SACKS_A_LOAD = 4
+"""The sheets' own words for the fill (chatter.3389)."""
 
 
 def _price(town: TownAsked, supposed: Mapping[Name, Value]) -> tuple[Fraction, Fraction]:
@@ -27,21 +29,29 @@ def _price(town: TownAsked, supposed: Mapping[Name, Value]) -> tuple[Fraction, F
     return found
 
 
-def _worth(town: TownAsked, loads: int = 0, seconds: int = 0) -> Fraction:
-    found = worth(replace(town.at.town, facts=town.facts), CLAY, loads, seconds)
+def _worth(town: TownAsked, loads: int = 0, seconds: int = 0, before: int = 0) -> Fraction:
+    found = worth(replace(town.at.town, facts=town.facts), CLAY, loads, seconds, before)
     if found is None:
         raise NoNumber("clay has no worth yet")
     return found
 
 
 def _ahead(town: TownAsked) -> Answer:
-    """What the first load will be worth on the run after this one: less for what this one pays, and the days between won back."""
-    taking = 0
-    if not under_way(town.at.town.economy.cards.get(RUN, CardState())):
-        taken = price(town.catalogue.cards[RUN], town.facts).get(CLAY, Fraction(0))
-        taking = loads_in(town.at.town, RUN, CLAY, int(taken * QUANTITY_SCALE))
+    """What a first load is worth as the run after this one goes. With one under way its loads are off, and it wins back until the
+    next goes. With none, the next goes at a tap: this run's loads off, and then the days between won back."""
     apart = next(e for e in town.catalogue.effects.values() if e.on is On.TIME and e.unit == "days" and CardTarget(RUN) in e.reaches)
-    return _worth(town, taking, int(amount(apart) * DAY))
+    between, economy = int(amount(apart) * DAY), town.at.town.economy
+    state = economy.cards.get(RUN, CardState())
+    if under_way(state):
+        assert state.trip is not None
+        return _worth(town, before=max(0, state.trip.left_at + between - economy.time))
+    taken = price(town.catalogue.cards[RUN], town.facts).get(CLAY, Fraction(0))
+    return _worth(town, loads_in(town.at.town, RUN, CLAY, int(taken * QUANTITY_SCALE)), between)
+
+
+def _sacks(town: TownAsked) -> Answer:
+    taken = price(town.catalogue.cards[RUN], town.facts).get(CLAY, Fraction(0))
+    return Fraction(SACKS_A_LOAD * loads_in(town.at.town, RUN, CLAY, int(taken * QUANTITY_SCALE)))
 
 
 RUNS: Mapping[str, Callable[[TownAsked], Answer]] = {
@@ -52,4 +62,5 @@ RUNS: Mapping[str, Callable[[TownAsked], Answer]] = {
     "clay_worth_first": _worth,
     "clay_worth_second": lambda town: _worth(town, 1),
     "clay_worth_next": _ahead,
+    "trade_clay_sacks": _sacks,
 }

@@ -71,6 +71,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
         questions |= {q.id for q in catalogue.questions.values() if q.changes and facts.holds(q.until)
                       and (q.id in save.story.answered or save.story.states.get(StateId(q.id)) is not None)}
     stores = {*save.economy.stores, *(s for c in cards for case in catalogue.cards[CardId(c)].inputs for s in case.value)}
+    stores |= {StoreId("roots") for c in cards if c in catalogue.priced_in_points}   # EN88: its price is made up in roots
     bill = [b for b in catalogue.bill if facts.holds(b.joins) and not (b.leaves and facts.holds(b.leaves))]
     costs = [e for q in questions for a in (*catalogue.questions[OfferId(q)].answers, *catalogue.questions[OfferId(q)].changes)
              for case in a.cost for e in case.value]

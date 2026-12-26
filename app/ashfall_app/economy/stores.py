@@ -30,7 +30,7 @@ from .settling.counts import count_of, less_tank_fed
 from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
-from .stages import between, price
+from .stages import between
 from .state import CardState, Economy, Queued, Trip
 
 OPENS_WITH = Fraction(36)
@@ -72,6 +72,7 @@ class Town:
     order: Callable[["Town"], tuple[Card, ...]]
     billed: Callable[["Town"], Mapping[StoreId, Fraction]]
     cant_start: Callable[["Town", Queued], bool]
+    takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:
@@ -238,7 +239,7 @@ def room_by(town: Town, caps: tuple[Effect, ...], opens: Fraction) -> Fraction:
 
 def _asked(town: Town) -> Mapping[StoreId, Fraction]:
     """The largest that one stage of an open build, or one answer to an open question, takes of each store."""
-    single = [price(card, town.facts) for card in town.builds] + [town.billed(town)]
+    single = [town.takes(town, card) for card in town.builds] + [town.billed(town)]
     for question in town.plan.catalogue.questions.values():
         for answer in question.answers if town.facts.value((Fact.OPEN, question.id)) else ():
             cost: dict[StoreId, Fraction] = {}
@@ -259,7 +260,7 @@ def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
     out: dict[tuple[CardId, StoreId], int] = {}
     for card in town.builds:
         pile = town.economy.cards.get(card.id, CardState()).pile
-        for store, n in price(card, town.facts).items():
+        for store, n in town.takes(town, card).items():
             if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:
                 out[card.id, store] = left
     return out

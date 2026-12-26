@@ -40,8 +40,7 @@
 {"stretch": "iii-8", "from": "the days since Baldwin came, less three, as a word with a capital", "source": "game:days_baldwin_came - 3", "as": "capital"}
 {"stretch": "iii-8", "from": "the days since Baldwin came, less two, as a word with a capital", "source": "game:days_baldwin_came - 2", "as": "capital"}
 {"stretch": "iii-8", "from": "the days since Baldwin came, today's included, as a word with a capital", "source": "game:days_baldwin_came", "as": "capital"}
-{"stretch": "iii-8", "from": "the furthest any walk below has got, in paces", "source": "game:furthest_paces"}
-{"stretch": "iii-8", "from": "the loads of clay in trade_pay, as sacks", "source": "game:trade_clay_sacks"}
+{"stretch": "iii-8", "from": "the loads of clay in trade_pay, as sacks, four to a load", "source": "game:trade_clay_sacks", "as": "noun:sack"}
 {"stretch": "iii-8", "from": "the people r_camp_far_watch pays for", "source": "-rate:iii-8/r_camp_far_watch / 24", "as": "words"}
 {"stretch": "iii-8", "from": "the stones in a section, bank_stones", "source": "rate:iii-7/r_bank_section"}
 {"stretch": "iii-8", "from": "tie_brush's makes, bundles", "source": "makes:tie_brush.bundles"}

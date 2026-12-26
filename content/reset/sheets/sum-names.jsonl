@@ -46,7 +46,6 @@
 {"name": "game:clay_worth_second", "means": "what the second load is worth today, in roots"}
 {"name": "game:days_run_west", "means": "days his run west takes, there and back"}
 {"name": "game:days_baldwin_came", "means": "days since Baldwin came, today's included"}
-{"name": "game:furthest_paces", "means": "furthest any walk below has got, in paces"}
 {"name": "game:near_runs", "means": "how many near runs"}
 {"name": "game:far_table_give", "means": "the first of o_far_table.broken's gives, to the nearest ten"}
 {"name": "game:city_walkers_gone", "means": "how many went to the city"}

@@ -23,7 +23,7 @@ from .hands.by_share import by_share
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .limits.runs import spent_on
-from .stages import between, by_level, finished, goes, needs_met, own_days, price, takes_hands, taps
+from .stages import between, by_level, finished, goes, needs_met, own_days, takes_hands, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back, drilled
@@ -58,7 +58,7 @@ def state_of(economy: Economy, card: CardId) -> CardState:
 
 def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     """What starting takes, from the pile and then the store: the stage's price, and food for those who leave with it."""
-    out = {store: int(n * QUANTITY_SCALE) for store, n in price(card, town.facts).items() if n}
+    out = {store: int(n * QUANTITY_SCALE) for store, n in town.takes(town, card).items() if n}
     if trip and state_of(town.economy, card.id).trip is None:
         out = walked_now(town, card, fed(town, card, trip, out))
     return {store: n for store, n in out.items() if n}

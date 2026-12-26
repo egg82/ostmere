@@ -1,21 +1,28 @@
 """What a trade run costs in points, a point being a root, and what a load of clay is worth toward it: the rates on worth that reach
-a card or a store. What the run takes stays the card's own inputs."""
-from collections.abc import Mapping
+a card or a store, and what that makes a run take beside its card's own inputs."""
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 from fractions import Fraction
-from math import prod
+from math import ceil, prod
 
 from ...design.catalogue import Catalogue
 from ...design.effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget
-from ...design.conditions import Fact
+from ...design.cards import Card
+from ...design.conditions import ALWAYS, Fact
+from ...design.records import Move
+from ...design.ids import BeatId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment, value_at
 from ...engine.core.units import QUANTITY_SCALE
+from ..stages import price
 from ..state import Economy
 from ..stores import Town, acts, put
+from .later import FIRST_GOODS
 
 SHARE, OF_FIRST, LOWEST = "fraction_of_base", "share_of_first_load", "lowest"
 DAY = 86_400
+CLAY, ROOTS = StoreId("clay"), StoreId("roots")
+"""What a run is paid in, a point being a root."""
 PRICE = frozenset({(Do.SET, "points"), (Do.ADD, "points"), (Do.ADD, SHARE), (Do.TIMES, None)})
 """The ways a rate on a card's worth bends its price, each by what it does and what it counts."""
 WORTH = frozenset({(Do.SET, "points"), (Do.TIMES, None), (Do.ADD, OF_FIRST)})
@@ -48,9 +55,9 @@ def price_of(town: Town, card: CardId) -> tuple[Fraction, Fraction] | None:
     return base, base * (1 + shares)
 
 
-def worth(town: Town, store: StoreId, loads: int = 0, seconds: int = 0) -> Fraction | None:
-    """What a load of the store is worth, after so many more loads are paid now and then so long has passed. None for a store that
-    no rate gives a worth."""
+def worth(town: Town, store: StoreId, loads: int = 0, seconds: int = 0, before: int = 0) -> Fraction | None:
+    """What a load of the store is worth, `before` so long has passed, so many more loads are paid then, and `seconds` go by after
+    that. Never over a first load's. None for a store that no rate gives a worth."""
     rates = {(e.op, e.unit == OF_FIRST): e for e in of_runs(town.plan.catalogue) if StoreTarget(store) in e.reaches and acts(town, e)}
     first, each, back = rates.get((Do.SET, False)), rates.get((Do.TIMES, False)), rates.get((Do.ADD, True))
     if first is None or each is None:
@@ -59,16 +66,51 @@ def worth(town: Town, store: StoreId, loads: int = 0, seconds: int = 0) -> Fract
     rate = int(_amount(back) * _amount(first) * WORTH_SCALE / DAY) if back else 0
     now = town.economy.time
     kept = town.economy.worths.get(store)
-    there = value_at(Segment(kept.start, kept.start_value, rate, full), now) if kept else full
-    after = Segment(now, int(there * _amount(each) ** loads), rate, full)
-    return Fraction(value_at(after, now + seconds), WORTH_SCALE)
+    there = value_at(Segment(kept.start, kept.start_value, rate, full), now + before) if kept else full
+    return min(Fraction(full), there * _amount(each) ** loads + rate * seconds) / WORTH_SCALE
 
 
 def loads_in(town: Town, card: CardId, store: StoreId, taken: int) -> int:
-    """The whole loads in so much of a store, in engine units, that a card takes. A load is the rate that is said `per: used`."""
+    """The whole loads in so much of a store, in engine units, that a card takes."""
+    size = _load(town, card, store)
+    return taken // size if size else 0
+
+
+def takes(town: Town, card: Card) -> Mapping[StoreId, Fraction]:
+    """What the next stage takes from the stores: the card's inputs, and for a card priced in points, roots for what its clay isn't
+    worth of the price today, rounded up once (EN88)."""
+    out = price(card, town.facts)
+    if card.id not in town.plan.catalogue.priced_in_points or (found := price_of(town, card.id)) is None:
+        return out
+    loads = loads_in(town, card.id, CLAY, int(out.get(CLAY, Fraction(0)) * QUANTITY_SCALE))
+    roots = ceil(found[1] - sum(worth(town, CLAY, loads=n) or 0 for n in range(loads)))
+    return {**out, ROOTS: out.get(ROOTS, Fraction(0)) + roots} if roots > 0 else out
+
+
+def first_load(catalogue: Catalogue) -> Move | None:
+    """The take of clay in the scene that pays the first run. None for a catalogue without it."""
+    paid = catalogue.effects.get(FIRST_GOODS)
+    beats = (catalogue.beats[BeatId(str(name))] for fact, name in (paid.when.reads if paid else ()) if fact is Fact.SEEN)
+    return next((m for beat in beats for m in beat.moves if m.takes and m.store == CLAY), None)
+
+
+def first_goods(town: Town, card: CardId, went: Mapping[StoreId, int],
+                move: Callable[[Town, Move], tuple[Economy, Mapping[StoreId, int]]]) -> tuple[Economy, Mapping[StoreId, int]]:
+    """The first run's roots, once its load of clay has gone: the price's base less what that load was worth, or that share of a
+    load's worth for part of one. It lowers the clay's worth as any load does."""
+    found, first = price_of(town, card), worth(town, CLAY)
+    assert found is not None and first is not None
+    taken = -went.get(CLAY, 0)
+    roots = ceil(found[0] - first * min(Fraction(1), Fraction(taken, _load(town, card, CLAY))))
+    economy, paid = move(town, Move(ALWAYS, ROOTS, Fraction(roots), takes=True))
+    return spent_on(town, card, {CLAY: taken}, economy), {**went, **paid}
+
+
+def _load(town: Town, card: CardId, store: StoreId) -> int:
+    """A load in engine units, as the rate that is said `per: used` has it. 0 while none acts."""
     for e in town.plan.catalogue.effects.values():
         if e.on is On.SHOWN and e.per is Per.USED and CardTarget(card) in e.within and StoreTarget(store) in e.reaches and acts(town, e):
-            return taken // int(_amount(e) * QUANTITY_SCALE)
+            return int(_amount(e) * QUANTITY_SCALE)
     return 0
 
 
@@ -77,7 +119,7 @@ def spent_on(town: Town, card: CardId, took: Mapping[StoreId, int], economy: Eco
     worths = dict(economy.worths)
     for store, taken in took.items():
         if (loads := loads_in(town, card, store, taken)) and (left := worth(town, store, loads=loads)) is not None:
-            worths[store] = put(int(left * WORTH_SCALE), economy.time)
+            worths[store] = put(ceil(left * WORTH_SCALE), economy.time)
     return replace(economy, worths=worths)
 
 

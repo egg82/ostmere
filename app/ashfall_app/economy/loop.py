@@ -39,6 +39,7 @@ from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.rooms import room_now, running_now
+from .limits.runs import takes
 from .nights.guards import pins_down
 from .limits.pelts import combed
 from .skills.learning import lifted
@@ -168,7 +169,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start)
+                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes)
         workers = town.workers(town)
         running, wants = running_now(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}

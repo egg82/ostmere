@@ -33,6 +33,7 @@ from .plan import NIGHTFALL
 from .state import Economy, Finished, Orders, RaidState
 from .stores import Town, stocked
 from .limits import pelts
+from .limits.runs import first_goods, first_load
 
 
 @dataclass(frozen=True)
@@ -180,6 +181,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
         match change:
             case Move():
                 after, went = move(town, change)
+                if change is first_load(town.plan.catalogue):
+                    after, went = first_goods(replace(town, economy=after), CardId("trade_run"), went, move)
             case Effect():
                 after, went = pay(town, change)
                 after = paying.answered(replace(town, economy=after), change)
