@@ -509,7 +509,7 @@
 {"stretch": "v-2", "from": "lamp-nights in the share, from iv-7's table", "source": "rate:iv-7/r_floor_count"}
 {"stretch": "v-2", "from": "meals off tahr_hunt", "source": "pays:tahr_hunt.meals"}
 {"stretch": "v-2", "from": "nights of food in the full store", "source": "game:store_food_nights"}
-{"stretch": "v-2", "from": "nights the share lasted, from iv-7's table", "source": [{"when": "o_cold=carry", "source": "7"}, {"when": "o_cold=beacon", "source": "11"}, {"when": "always", "source": "4"}]}
+{"stretch": "v-2", "from": "nights the share lasted, from iv-7's table", "source": [{"when": "o_cold=carry", "source": "7"}, {"when": "o_cold=beacon", "source": "11"}, {"when": "always", "source": "3"}]}
 {"stretch": "v-2", "from": "oil_nights", "source": "oil_nights"}
 {"stretch": "v-2", "from": "points of cauk a stage", "source": "pays:loose_cauk.cauk"}
 {"stretch": "v-2", "from": "points of loose cauk left", "source": "(stages:loose_cauk - stage:loose_cauk) * pays:loose_cauk.cauk"}

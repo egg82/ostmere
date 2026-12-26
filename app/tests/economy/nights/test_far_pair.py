@@ -1,7 +1,9 @@
 """The road's lamps as they burn (EN129), a dark far pair off the need, and the far pair's own tank (EN130)."""
+import json
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
+from pathlib import Path
 
 import pytest
 
@@ -99,3 +101,11 @@ def test_a_town_saved_with_no_tank_has_an_empty_one(made: Catalogue) -> None:
     assert stocked(old, made).stores[StoreId("far_oil")].start_value == 0
     loop = went(north(made, 0), 13)
     assert StoreId("far_oil") not in loop.economy.stores and far(loop) == "dark" and "oil_low" in dark(loop)
+
+
+def test_the_nights_the_share_is_said_to_have_lasted_are_the_nights_it_lasts() -> None:
+    """720: 15 lamp-nights, whole nights of the far two."""
+    rows = [json.loads(line) for line in (Path(__file__).parents[4] / "content/reset/sheets/sums-2.jsonl").read_text().splitlines()]
+    row = next(r for r in rows if r["from"] == "nights the share lasted, from iv-7's table")
+    said = {case["when"]: int(case["source"]) for case in row["source"]}
+    assert said == {"o_cold=carry": 15 // (PAIR // 2), "o_cold=beacon": 15 * 3 // PAIR, "always": 15 // PAIR}
