@@ -37,7 +37,7 @@ def bare(save: Save) -> Save:
 
 
 def rows(at: Desk, of: list[Card]) -> dict[CardId, set[StoreId]]:
-    return {card.id: named(cards._card(at, card, None, False)) for card in of}
+    return {card.id: named(cards.card_view(at, card, None, False)) for card in of}
 
 
 PARTS = 4
@@ -65,9 +65,10 @@ def test_a_count_that_is_no_store_is_never_named(made: Catalogue) -> None:
     every = frozenset(s.id for s in made.stretches)
     now = desk(replace(later, story=replace(later.story, opened=every)), made, Seam())
     counts = made.shown_stores - made.named_stores
+    assert counts == {"n1_worked"}
     of = [c for c in made.cards.values() if c.standing and counts & {s for s, _ in c.standing.makes}]
     assert of, "no card's record puts anything in a count"
-    assert {s for card in of for s in named(cards._card(now, card, None, False)) & counts} == set()
+    assert {s for card in of for s in named(cards.card_view(now, card, None, False)) & counts} == set()
 
 
 def test_a_need_line_names_a_store_whether_it_was_ever_held_or_not(made: Catalogue) -> None:
@@ -76,8 +77,8 @@ def test_a_need_line_names_a_store_whether_it_was_ever_held_or_not(made: Catalog
     now = desk(bare(replace(later, story=replace(later.story, opened=every))), made, Seam())
     had = replace(now)
     had.__dict__["stores"] = tuple(sorted(made.named_stores))
-    parts = [part for c in made.cards.values() for needs in c.needs.values() for part in kept._parts(needs) if not now.facts.holds(part)]
-    said = [(kept._need(now, part), kept._need(had, part)) for part in parts]
+    parts = [part for c in made.cards.values() for needs in c.needs.values() for part in kept.need_parts(needs) if not now.facts.holds(part)]
+    said = [(kept.need_line(now, part), kept.need_line(had, part)) for part in parts]
     assert any(all_of_it and all_of_it.words for _, all_of_it in said), "no card waits for a store"
     assert [all_of_it for none_of_it, all_of_it in said if none_of_it != all_of_it] == []
 

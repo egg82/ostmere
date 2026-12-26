@@ -104,18 +104,18 @@ class Waited:
 def asked_skills(d: Desk, card: CardId) -> frozenset[SkillId]:
     """The skills the card's next stage asks a level of, met or not."""
     needs = d.catalogue.cards[card].needs.get(state_of(d.save.economy, card).stage + 1)
-    return frozenset(SkillId(level.of) for part in _parts(needs) if (level := _asks_level(d, part)) and level.measures is Measures.SKILL)
+    return frozenset(SkillId(level.of) for part in need_parts(needs) if (level := _asks_level(d, part)) and level.measures is Measures.SKILL)
 
 
 def waited_on(d: Desk, card: CardId) -> tuple[Waited, ...]:
     """A line for each need of the next stage that isn't met and has words, as main's card draws them: stores and clocks, then
     skills, then steps. A store is named had or not (SC80)."""
     needs = d.catalogue.cards[card].needs.get(state_of(d.save.economy, card).stage + 1)
-    lacking = sorted((part for part in _parts(needs) if not d.facts.holds(part)), key=lambda part: _drawn(d, part))
-    return tuple(said for part in lacking if (said := _need(d, part)))
+    lacking = sorted((part for part in need_parts(needs) if not d.facts.holds(part)), key=lambda part: _drawn(d, part))
+    return tuple(said for part in lacking if (said := need_line(d, part)))
 
 
-def _parts(needs: Condition | None) -> tuple[Condition, ...]:
+def need_parts(needs: Condition | None) -> tuple[Condition, ...]:
     if needs is None:
         return ()
     return needs.parts if isinstance(needs, Join) and needs.every else (needs,)
@@ -137,7 +137,7 @@ def _asks_level(d: Desk, part: Condition) -> Level | None:
     return None if level is None or level.at_most else level
 
 
-def _need(d: Desk, part: Condition) -> Waited | None:
+def need_line(d: Desk, part: Condition) -> Waited | None:
     level = _asks_level(d, part)
     if level and level.measures is Measures.SKILL:
         return _skill(d, level)
@@ -181,7 +181,7 @@ def found_at(d: Desk, short: Iterable[StoreId]) -> Waited | None:
 
 def _level_waited(d: Desk, when: Condition) -> Level | None:
     """The skill level that is all `when` still lacks."""
-    lacking = [part for part in _parts(when) if not d.facts.holds(part)]
+    lacking = [part for part in need_parts(when) if not d.facts.holds(part)]
     if len(lacking) != 1 or not isinstance(part := lacking[0], Atom) or part.fact is not Fact.STATE:
         return None
     state = d.catalogue.states.get(StateId(part.name))

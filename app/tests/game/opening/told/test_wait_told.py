@@ -61,7 +61,8 @@ def test_each_kind_of_need_has_mains_words(card: str, want: list[tuple[str, int 
 
 
 def test_a_store_that_no_work_makes_is_told_as_the_level_it_is_found_at() -> None:
-    assert told("strike_fire", "ring_it") == [mains("ui.card.needs_skill", 1, skill="skill_scavenging", n=2)]
+    assert told("strike_fire", "ring_it") == [
+        mains("ui.card.needs_skill", 1, skill="skill_scavenging", n=2), mains("ui.card.needs", 0, store="store_nails", n=1)]
 
 
 def test_every_unmet_need_is_told_and_a_short_one_says_what_there_is() -> None:
@@ -82,7 +83,8 @@ def parts(card: str, *done: str, held: dict[str, int] | None = None, opened: tup
 @pytest.mark.parametrize(("card", "done", "want"), [
     ("ring_it", (), [("ui.card.needs_step", 0, {"card": "clear_spot", "n": 2})]),
     ("make_stool", (), [("ui.card.needs_skill", 1, {"skill": "skill_woodcutting", "n": 2})]),
-    ("strike_fire", ("ring_it",), [("ui.card.needs_skill", 1, {"skill": "skill_scavenging", "n": 2})]),
+    ("strike_fire", ("ring_it",), [("ui.card.needs_skill", 1, {"skill": "skill_scavenging", "n": 2}),
+                                  ("ui.card.needs", 0, {"store": "store_nails", "n": 1})]),
     ("look_out", (), [("ui.card.opens", None, {"when": "ui.when.night_end"})]),
 ])
 def test_what_a_need_asks_and_what_there_is_are_sent_apart(card: str, done: tuple[str, ...],
@@ -116,13 +118,15 @@ def test_stores_come_before_steps_as_main_draws_them() -> None:
         mains("ui.card.needs_step", 0, card="ring_it", n=1)]
 
 
-def test_a_store_that_has_not_opened_is_never_named() -> None:
-    assert told("strike_fire") == [mains("ui.card.needs_skill", 1, skill="skill_scavenging", n=2), mains("ui.card.needs_step", 0, card="ring_it", n=1)]
-    assert told("strike_fire", "ring_it", held={"flint": 1}) == [], "it waits for a store that the player hasn't been shown"
+def test_a_store_is_named_whether_it_has_opened_or_not() -> None:
+    assert told("strike_fire") == told("strike_fire", opened=("flint", "nails"))
+    assert told("strike_fire", "ring_it", held={"flint": 1}) == [mains("ui.card.needs", 0, store="store_nails", n=1)]
 
 
-def wired(card: str, *done: str, held: dict[str, int] | None = None, opened: tuple[str, ...] = ()) -> Block:
+def wired(card: str, *done: str, held: dict[str, int] | None = None, opened: tuple[str, ...] = (),
+          wordless: str = "") -> Block:
     made, save = real()
+    made = replace(made, screens=tuple(s for s in made.screens if s.id != f"item:{wordless}"))
     shown = {**made.opens.stores, **{StoreId(s): ALWAYS for s in opened}}
     made = replace(made, opens=replace(made.opens, stores=shown))
     finished = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in done}
@@ -134,8 +138,8 @@ def wired(card: str, *done: str, held: dict[str, int] | None = None, opened: tup
     return got
 
 
-def sent(card: str, *done: str, **held: int) -> tuple[str | None, list[str]]:
-    got = wired(card, *done, held=held)
+def sent(card: str, *done: str, wordless: str = "", **held: int) -> tuple[str | None, list[str]]:
+    got = wired(card, *done, held=held, wordless=wordless)
     return got.reason, got.unmet
 
 
@@ -144,13 +148,14 @@ def test_the_wire_sends_the_lines_and_no_general_one_beside_them() -> None:
 
 
 def test_the_wire_sends_the_general_line_where_there_is_none() -> None:
-    reason, unmet = sent("strike_fire", "ring_it", flint=1)
+    reason, unmet = sent("strike_fire", "ring_it", wordless="nails", flint=1)
     assert unmet == [] and reason
 
 
-def closed(card: str, *done: str, later: bool = False, **held: int) -> CardView:
+def closed(card: str, *done: str, later: bool = False, wordless: str = "", **held: int) -> CardView:
     """The card's face. `later`: as a card of a stretch after the opening."""
     made, save = real()
+    made = replace(made, screens=tuple(s for s in made.screens if s.id != f"item:{wordless}"))
     shown = replace(made.cards[CardId(card)], when=ALWAYS)
     made = replace(made, cards={**made.cards, CardId(card): replace(shown, stretch=StretchId("later")) if later else shown})
     finished = {CardId(c): CardState(stage=made.cards[CardId(c)].stages or 1) for c in done}
@@ -173,5 +178,5 @@ def test_a_need_goes_before_a_short_pile() -> None:
 
 
 def test_a_need_with_no_words_leaves_the_price() -> None:
-    got = closed("strike_fire", "ring_it", dry_wood=12, flint=1)
+    got = closed("strike_fire", "ring_it", wordless="nails", dry_wood=12, flint=1)
     assert (got.matters, got.unmet_need) == (Matters.PRICE, None)

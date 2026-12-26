@@ -1,10 +1,10 @@
 // A store that the town has never held is drawn by its name and its number wherever a job that makes it is, and leads nowhere: the
 // Stores page has no row of it (SC80).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import type { FakeEl } from "../../fake-dom";
-import { all, press, rows } from "../mixes/editor/helpers";
-import { changed, choose, openSheetOf, page, payload, wait, type Page } from "../page";
+import type { Wire } from "../../../../src/api/reset";
+import type { FakeEl } from "../../../fake-dom";
+import { all, press, rows } from "../../mixes/editor/helpers";
+import { changed, choose, openSheetOf, page, payload, wait, type Page } from "../../page";
 
 const ITEM = 3_600_000;
 const view = payload<Wire["Shown"]>("largest_mix").view;
