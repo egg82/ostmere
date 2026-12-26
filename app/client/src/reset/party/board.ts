@@ -133,7 +133,11 @@ class Board implements Part {
     if (!card || doing.busy) return;
     const picked = pick.ids.includes(id);
     if (!picked && this.last?.others.find((o) => o.person === id)?.kept) return;
-    if (!picked && card.most > 1 && pick.ids.length >= card.most) return pulse(this.foot.note, "here");   // it says that there is no room
+    if (!picked && card.most > 1 && pick.ids.length >= card.most) {
+      this.foot.noPlace(pick);
+      this.show();
+      return pulse(this.foot.note, "here");
+    }
     tapFeedback();
     this.theirs = true;
     doing.forget();

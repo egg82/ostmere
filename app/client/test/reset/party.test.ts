@@ -164,3 +164,21 @@ const why = "Hurt, up in 2 days. Can work a full day in 5 days.";
 assert.deepEqual(card(p, "c21").querySelectorAll(".card-need").map((n) => n.textContent), [`Sunniva Attercliffe: ${why}`]);
 c = await open(p, "c21");
 assert.equal(person(c, "p02").querySelector(".why-kept")!.textContent, why);
+
+// there is no room for more: said by itself where nothing keeps the party from going, and to a tap on somebody there is no place for
+const rope = { reason: "The rope is wet.", unfelt: null, unmet: [], halves: [], short: [], waits_for: [] };
+for (const blocked of [null, rope]) {
+  p = await page(["sending/board"], (s) => {
+    const party = s.party;
+    s.party = async (r) => { const got = await party(r); return got.kind === "party" ? { ...got, party: { ...got.party, blocked, cannot_go: [] } } : got; };
+  });
+  c = await open(p, "c20");
+  person(c, "p05").click();
+  await wait();
+  assert.equal(note(c), blocked ? "The rope is wet." : "No room for more");
+  person(c, "p06").click();
+  assert.equal(note(c), blocked ? "The rope is wet. No room for more" : "No room for more");
+  person(c, "p05").click();
+  await wait();
+  assert.equal(note(c), blocked ? "The rope is wet." : "", "with a place free again there is nothing to say of room");
+}

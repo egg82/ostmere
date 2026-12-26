@@ -25,6 +25,8 @@ export class Foot {
   private readonly cues: MoreCue[];
   /** What was last known of the ways it can end, so that the names stay while the figures are asked for. */
   private last: Party | null = null;
+  /** The party as it was when somebody was tapped whom it had no place for. */
+  private turned: readonly string[] | null = null;
 
   constructor(private readonly ctx: ScreenContext, private readonly doing: Doing, tap: () => void) {
     this.button.type = "button";
@@ -45,6 +47,9 @@ export class Foot {
     return pick.party !== null && pick.party.blocked === null && pick.ids.length > 0 && pick.ids.length >= card.least && pick.ids.length <= card.most;
   }
 
+  /** A tap found no place: that there is no room is said beside whatever else stands, until the party changes. */
+  noPlace({ ids }: Pick): void { this.turned = ids; }
+
   draw(card: Card, pick: Pick, names: readonly (string | null)[]): void {
     const { ctx } = this;
     const { party, trouble } = pick;
@@ -57,7 +62,8 @@ export class Foot {
     this.odds.hidden = this.odds.childElementCount === 0;
     setText(this.trip, party && pick.ids.length > 0 ? tripOf(ctx, party) : "");
     this.trip.hidden = this.trip.textContent === "";
-    setText(this.note, trouble ? trouble.text : this.stops(card, pick));
+    const stops = trouble ? trouble.text : this.stops(card, pick);
+    setText(this.note, this.turned === pick.ids && pick.ids.length === card.most ? withFull(stops, ctx.word("party_full")) : stops);
     this.note.hidden = this.note.textContent === "";
     setText(this.button, ctx.word(...this.label(pick, names)));
     if (this.doing.busy) this.button.setAttribute("aria-busy", "true");
@@ -85,7 +91,9 @@ export class Foot {
     if (card.goes_at !== null && party?.blocked?.waits_for.join() === "days" && party.cannot_go.length === 0 && n >= card.least) return ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) });
     const said = party ? reasons(ctx, { ...party, cannot_go: keptNow(ctx, party) }) : [];
     if (said.length === 0 && n < card.least) return ctx.word("need_more_people", { n: String(card.least - n) });
-    return [...said, ...(card.most > 1 && n === card.most ? [ctx.word("party_full")] : [])].join(" ");
+    if (said.length > 0) return said.join(" ");
+    // only where nothing else stands (SC27), which isn't known while the party is asked about
+    return party && card.most > 1 && n === card.most && this.doing.said.textContent === "" ? ctx.word("party_full") : "";
   }
 
   private label(pick: Pick, names: readonly (string | null)[]): Parameters<ScreenContext["word"]> {
@@ -94,6 +102,11 @@ export class Foot {
     if (pick.ids[0] === PLAYER) return ["go"];
     return names[0] ? ["send_one", { person: names[0] }] : ["send"];   // no answer has named them yet
   }
+}
+
+function withFull(stops: string, full: string): string {
+  if (stops === "" || stops === full) return full;
+  return `${/[.!?]$/.test(stops) ? stops : `${stops}.`} ${full}`;
 }
 
 /** When they would be back, what they take with them, and that the cold makes it longer. */
