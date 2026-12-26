@@ -242,7 +242,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `cart_days` is the carts that a need ties up. `unit` is what `amount` is counted in, and it counts: 24 hand-hours are a day's work, and a percentage is of what the rate acts on.
 - A rate that is `per: season` on another rate's number acts at each turn after its `when` first held.
 - A number that is a fraction and no exact decimal is written as one, `"1/3"` or `"2/3"`, here and in a card's `work_hh` and `odds`, and is worked exactly. Every other number is exact as it stands.
-- A store opens with a cap of 36, and its cap is never less than the largest single cost asked of it while it is open. All that the season's bill can take from it at one time counts as a single cost.
+- A store opens with a cap of 36, unless it is a find, and its cap is never less than the largest single cost asked of it while it is open. All that the season's bill can take from it at one time counts as a single cost.
   `"no_cap": true` on the rate that opens a store means that it has none and holds whatever is put in: Constance's two reserves.
 
 ## Cards
@@ -345,7 +345,8 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `pool` names the rate that says how much the card can make in all. When that is spent, the card ends, unless a rate puts some back, as `r_home_regrow` does: then it makes only what has come back, and the rest of its share goes to the rest of the mix.
 - `leaves` in the `acts` of a card's pay is what that pay never takes the pool it draws from below. With no more than that in the pool the card isn't offered (EN112).
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
-- An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, or `claim` where it is hours, places or carts and no store at all.
+- An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, `find`, or `claim` where it is hours, places or carts and no store at all.
+- An item that comes by `find` is put by for one use and then gone, whoever brings it. It has no cap, and no rate on it runs by the hour, day, night or week (SC46).
 - `"rounds": "up"` on an item in `ui-words.jsonl`: wherever the page says how much of it is held, a part counts as a whole one. Prices, the bars of a need, the levels a rule waits for and percentages go by what is really there.
 
 ## Crews and the season's bill
