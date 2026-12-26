@@ -71,10 +71,11 @@ export class Frame {
     this.stand();
   }
 
-  /** The foot stands under `page`, the tabs last. */
+  /** The foot stands under `page`, the tabs last. A home screen made again: all that the last one put here goes. */
   control(node: HTMLElement, page: HTMLElement, tabs: HTMLElement, foot: HTMLElement): void {
     this.home?.tabs.remove();
     this.home?.foot.remove();
+    this.lead.replaceChildren();
     this.home = { node, page, tabs, foot };
   }
 

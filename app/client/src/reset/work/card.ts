@@ -23,6 +23,8 @@ export class CardRow {
   private readonly count = el("span", "card-count");
   private readonly name = el("span", "card-title");
   private readonly place = el("span", "card-place");
+  /** Who does somebody else's job. */
+  private readonly whose = el("span", "card-whose");
   private readonly upside = el("span", "card-upside");
   private readonly needs = el("span", "card-needs");
   private readonly gives = el("span", "card-gives");
@@ -75,7 +77,7 @@ export class CardRow {
     this.sheet.addEventListener("click", (e) => { if ((e.target as Element).closest(".way")) this.sheet.close(); }, true);
     this.sheet.addEventListener("close", () => { this.closed(); });
     this.said.append(this.go.said, this.way.said);
-    this.node.append(this.top, this.place, this.dot, this.more, this.way.button, this.why, this.said, this.sheet);
+    this.node.append(this.top, this.place, this.whose, this.dot, this.more, this.way.button, this.why, this.said, this.sheet);
     this.more.addEventListener("click", () => { this.show(); });
   }
 
@@ -84,7 +86,9 @@ export class CardRow {
     this.shown = { card, view, placed };
     const { ctx } = this;
     const goal = card.group === "goal";   // only there to be read: it waits, and nothing on it takes a tap
-    const changes = this.looked.marked(card.card), can = !goal && canTap(view, card), hue = mixHue(view, card);
+    // somebody else's job takes no press; a setting on it is still the player's (SC30)
+    const fixed = goal || card.theirs !== null && card.settings.length === 0;
+    const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = mixHue(view, card);
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
     this.more.setAttribute("aria-label", `${ctx.word("more")}: ${card.name}`);
@@ -106,6 +110,7 @@ export class CardRow {
     const where = placed && at ? named(ctx, view, "place", at.id, at.name) : "";
     const same = typeof where === "string" ? where : where.textContent;
     if (this.place.textContent !== same) this.place.replaceChildren(where);
+    this.whose.replaceChildren(...(card.theirs ?? []).flatMap((t, i) => [i === 0 ? "" : ", ", named(ctx, view, "person", t.id, t.name, this.here)]));
     this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
     this.result.replaceChildren(...(view.opened === null && !going(view, card) ? resultOf(ctx, told(view).filter((e) => e.card === card.card)) : []));
     this.result.hidden = this.result.childElementCount === 0;
@@ -113,7 +118,7 @@ export class CardRow {
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
-    this.top.disabled = this.more.hidden = goal;
+    this.top.disabled = this.more.hidden = fixed;
     this.node.classList.toggle("goal", goal);
     const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);

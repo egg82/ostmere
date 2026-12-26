@@ -2,11 +2,10 @@
 import type { Wire } from "../../../api/reset";
 import { rateOf, writeRate } from "../../head/rates";
 import { itemsRate, underWritten } from "../../shell/amounts";
-import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { el } from "../../../ui/dom";
-import { saying, until, type Until } from "../facts";
+import { inSaid, landsIn, saying, until, type Until } from "../facts";
 
 type Preview = Wire["Preview"];
 type Store = View["stores"][number];
@@ -47,13 +46,6 @@ export function times(ctx: ScreenContext, word: Word, from: string | null, to: s
   return around(ctx, word, { d: GAP }, change(ctx, from !== null && from !== to && from.endsWith(unit) ? from.slice(0, -unit.length) : from, to));
 }
 
-/** When something lands, in seconds from now, as it was and as it will be. `null` is never, and no `was` is nothing to set it against. */
-export function reach(ctx: ScreenContext, was: number | null | undefined, now: number | null): (Node | string)[] {
-  if (now !== null && was !== null) return times(ctx, "goal_in", was === undefined ? null : span(was), span(now));
-  const said = (d: number | null): string => (d === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(d) }));
-  return [change(ctx, was === undefined ? null : said(was), said(now))];
-}
-
 /** "in 30 minutes → …": when something lands, while what it will be isn't known. */
 export function soon(ctx: ScreenContext, was: string | null): (Node | string)[] {
   if (was === null) return [change(ctx, null, NOT_YET)];
@@ -69,11 +61,23 @@ function untilNodes(ctx: ScreenContext, was: Until | null, now: Until): (Node | 
 
 const foretold = (p: Preview | null | "view", store: string): Wire["StoreAfter"] | undefined => (p === "view" || p === null ? undefined : p.stores_after.find((s) => s.store === store));
 
-/** The store on one side of the edit. */
-export function side(ctx: ScreenContext, store: Store, p: Was): { rate: number; until: Until } {
+interface Side { rate: number; until: Until }
+
+/** The store on one side of the edit. Beside an "about" time the rate is that look's average, not this moment's (SC40). */
+export function side(ctx: ScreenContext, store: Store, p: Was): Side {
   const then = foretold(p, store.store);
   const as = then ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at, untimed: store.untimed };
-  return { rate: as.rate, until: until(ctx, store, as, then ? (p as Preview).until_at : null) };
+  const said = until(ctx, store, as, then ? (p as Preview).until_at : null);
+  return { rate: said.about ? then!.day_rate ?? as.rate : as.rate, until: said };
+}
+
+/** The store as it will be and as it was. The view counts at this moment's rate, so beside an answer it stands only while its time
+ * is within that answer's look: past it the two would be worked out differently (SC40). */
+export function both(ctx: ScreenContext, { was, after }: Sides, store: Store): { now: Side; was: Side | null } {
+  const to = after ?? was;
+  const now = side(ctx, store, to), before = was === null ? null : side(ctx, store, was);
+  const past = store.carted === 0 && was === "view" && typeof to === "object" && to !== null && before!.until.d !== undefined && ctx.now() + before!.until.d > to.until_at;
+  return { now, was: past ? null : before };
 }
 
 export function wasteIn({ view, owner }: Sides, p: Was, card: string): Wire["Waste"] | null {
@@ -116,7 +120,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
     const wasted = short || unwritten(waste.wasted, before?.wasted) ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
     return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
   }
-  const now = side(ctx, store, after), was = sides.was === null ? null : side(ctx, store, sides.was);
+  const { now, was } = both(ctx, sides, store);
   const full = now.until.word === "full";
   const said = full ? [fullMark(ctx)] : untilNodes(ctx, was?.until ?? null, now.until);
   // "steady" is the whole of it where nothing moved and nothing moves
@@ -138,22 +142,30 @@ export function makes(view: View, card: string): Store[] {
 export function takes(ctx: ScreenContext, sides: Sides, card: string): Store[] {
   return realStores(sides.view).filter((s) => {
     if (!s.now || !s.split.some((c) => c.consumer === card) || makes(sides.view, card).includes(s)) return false;
-    const now = side(ctx, s, sides.after ?? sides.was);
-    return now.rate < 0 || sides.was !== null && now.rate !== side(ctx, s, sides.was).rate;
+    const { now, was } = both(ctx, sides, s);
+    return now.rate < 0 || was !== null && now.rate !== was.rate;
   });
 }
-
-const hence = (ctx: ScreenContext, at: number | null): number | null => (at === null ? null : at - ctx.now());
 
 /** Each skill the card raises, at its next level and when that lands. */
 export function skillsOf(ctx: ScreenContext, sides: Sides, card: string): Line[] {
   const { view, was, after } = sides;
   const to = after ?? (was === "view" ? null : was);
   if (!to) return [];
-  return view.skills.filter((k) => k.raised_by.includes(card)).flatMap((k) => to.skill_levels.filter((s) => s.skill === k.skill)).map((s) => {
-    const before = was === "view" ? s.now_at : was?.skill_levels.find((w) => w.skill === s.skill)?.then_at;
-    const ahead = before === undefined ? null : hence(ctx, before);
-    const right = sides.pending ? soon(ctx, ahead === null ? null : span(ahead)) : reach(ctx, before === undefined ? undefined : hence(ctx, before), hence(ctx, s.then_at));
-    return { left: [`${s.name} ${ctx.word("level", { n: String(s.level) })}`], right };
-  });
+  return view.skills.filter((k) => k.raised_by.includes(card)).flatMap((k) => to.skill_levels.filter((s) => s.skill === k.skill))
+    .map((s) => ({ left: [`${s.name} ${ctx.word("level", { n: String(s.level) })}`], right: levelLands(ctx, sides, to, s) }));
+}
+
+/** When the level lands as it was and as it will be (SC40). Before the mix as saved has been foretold, only a time within the look's
+ * reach stands for how it was: past it that goes by the starting rates, which isn't how the edit's is worked out. */
+function levelLands(ctx: ScreenContext, { was, pending }: Sides, to: Preview, s: Preview["skill_levels"][number]): (Node | string)[] {
+  const before = was === "view" ? (s.now_at !== null && s.now_at <= to.until_at ? { at: s.now_at, by: to } : null)
+    : was && { at: was.skill_levels.find((w) => w.skill === s.skill)?.then_at, by: was };
+  const from = before && before.at !== undefined ? { at: before.at, said: landsIn(ctx, before.at, before.by) } : null;
+  if (pending) return soon(ctx, from && from.at !== null ? from.said : null);
+  const said = landsIn(ctx, s.then_at, to);
+  if (said === null) return [];
+  if (from && from.at !== null && s.then_at !== null) return times(ctx, "goal_in", from.said, said);
+  const old = from && from.said !== null ? inSaid(ctx, from.at, from.said) : null;
+  return [change(ctx, old, inSaid(ctx, s.then_at, said))];
 }

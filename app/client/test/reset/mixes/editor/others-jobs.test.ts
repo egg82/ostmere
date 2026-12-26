@@ -8,13 +8,14 @@ import { all, newMix, one, press } from "./helpers";
 
 type View = Wire["View"];
 const base = payload<Wire["Shown"]>("thirty_cards").view;
-const plain: Wire["Card"] = { ...base.cards[0]!, group: "could_start", changes: ["first_shown"], crews_job: false, mixable: true, most: 0, at_place: null };
+const plain: Wire["Card"] = { ...base.cards[0]!, group: "could_start", changes: ["first_shown"], crews_job: false, theirs: null, mixable: true, most: 0, at_place: null };
 const card = (id: string, name: string, more: Partial<Wire["Card"]> = {}): Wire["Card"] => ({ ...plain, card: id, name, ...more });
 const view = (v: View): View => ({
   ...v, opened: null, queued: [], queued_on: null, ended: [], notes: [], days: v.days.map((d, i) => (i === 0 ? { ...d, may_add: ["ours"] } : d)),
   cards: [
-    card("mine", "Forage"), card("theirs", "Forage", { crews_job: true }), card("ours", "Cut", { crews_job: true }),
-    card("away", "Dig", { crews_job: true, group: null, changes: [], at_place: { id: "far", name: "Far" } }),
+    card("mine", "Forage"), card("theirs", "Forage", { crews_job: true, theirs: [] }), card("ours", "Cut", { crews_job: true }),
+    card("away", "Dig", { crews_job: true, theirs: [], group: null, changes: [], at_place: { id: "far", name: "Far" } }),
+    card("named", "Learn", { theirs: [], group: null, changes: [] }),
   ],
 });
 
@@ -31,7 +32,7 @@ assert.equal(p.root.querySelector(".standing")!.hidden, true, "no line to a plac
 const offeredJobs = (): string[] => all(p, ".mix-tile").map((t) => t.dataset["part"]!).filter((id) => id.startsWith("card:")).sort();
 press(one(p, ".th-edit"));
 press(one(p, ".mt-add"));
-assert.deepEqual(offeredJobs(), ["card:mine", "card:ours"], "nor in Add job");
+assert.deepEqual(offeredJobs(), ["card:mine", "card:ours"], "nor in Add job, nor a job that names another person");
 
 // a new mix offers no more than an old one
 const fresh = await page(["mixes/small"], (server) => {

@@ -578,6 +578,11 @@ export interface components {
              * @description A crew has it: "Add job" offers it only on a row whose `may_add` names it.
              */
             crews_job: boolean;
+            /**
+             * Theirs
+             * @description Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.
+             */
+            theirs: components["schemas"]["Thing"][] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -1391,6 +1396,11 @@ export interface components {
             until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
             lands_at: components["schemas"]["At"];
         };
+        /** MixName */
+        MixName: {
+            mix: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+        };
         /** MixPart */
         MixPart: {
             /**
@@ -1848,6 +1858,11 @@ export interface components {
              * @description Each skill that the player's mix raises as things stand or as edited, but none at its top.
              */
             skill_levels: components["schemas"]["SkillAhead"][];
+            /**
+             * Mix Names
+             * @description Every mix of the copy, a new one too, by the name it would go by.
+             */
+            mix_names: components["schemas"]["MixName"][];
         };
         PreviewReply: components["schemas"]["Preview"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
         /**
@@ -2488,7 +2503,10 @@ export interface components {
         /** StoreAfter */
         StoreAfter: {
             store: components["schemas"]["Id"];
+            /** @description As it begins. */
             rate: components["schemas"]["Rate"];
+            /** @description The average over the look, where `fills_at` or `empties_at` lies past it and goes by it (SC40). None: no time goes by it. */
+            day_rate: components["schemas"]["Rate"] | null;
             fills_at: components["schemas"]["At"] | null;
             empties_at: components["schemas"]["At"] | null;
         };

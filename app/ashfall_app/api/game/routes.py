@@ -163,7 +163,7 @@ def add_town_routes(router: APIRouter) -> None:
             if not isinstance(got, Tried):
                 return _not_now(got, catalogue, account, services.of(request).accounts)
             return preview(_view(got.save, catalogue, account), got.forecast, got.whole, api.goals(got.save, catalogue),
-                           api.skills(got.stood, got.save, catalogue))
+                           api.skills(got.stood, got.save, catalogue, got.forecast))
 
 
 def _for_account(v: View, accounts: Accounts, account: int) -> View:

@@ -1,0 +1,85 @@
+// One device for the music's tests: its clock, what it keeps, and a speaker that only notes what it is asked.
+import { Playing } from "../../../src/reset/sound/playing";
+import type { Sound } from "../../../src/reset/sound/pick";
+import type { Speaker } from "../../../src/reset/sound/speaker";
+
+export const SEC = 1000, MIN = 60 * SEC, HOUR = 60 * MIN;
+
+export const sound = (id: string, plays: Sound["plays"], recordings: string[], more: Partial<Sound> = {}): Sound =>
+  ({ sound: id, plays, recordings, place: null, keeps: [], caption: null, ...more });
+export const bed = sound("wind", "bed", ["wind"]);
+export const tunes = sound("tunes", "music", ["one", "two", "three"]);
+export const moods = sound("moods", "music", ["low", "lower"]);
+export const lone = sound("lone", "music", ["solo"]);
+export const hush = sound("dust", "silence", ["drip"], { keeps: ["wind"] });
+
+export const flush = async () => { for (let i = 0; i < 6; i++) await null; };
+
+interface Line { at: number; what: string }
+
+/** One device: its clock and what it keeps last through every opening of the page. */
+export function device(options: { draws?: number[]; lasts?: number; broken?: boolean } = {}) {
+  const lasts = options.lasts ?? 3 * MIN, draws = [...(options.draws ?? [])];
+  const stored = new Map<string, string>();
+  const clock = { at: 1_000 * HOUR };
+  const lines: Line[] = [];
+  const beds: string[] = [], fades: number[] = [];
+
+  function open(sounds: Sound[] = [bed, tunes], missing: string[] = []) {
+    const state = { hidden: false, muted: false, scene: false, sounds };
+    let song: { left: number; done: () => void } | null = null;
+    let shown: () => void = () => undefined;
+    const speaker: Speaker = {
+      unlock: () => undefined, breathe: () => undefined, once: () => () => undefined,
+      // today's speaker ends a piece that was cut off for over 30 s as sound comes back
+      refresh: () => { if (!state.hidden && !state.muted && cutAt !== null) { if (clock.at - cutAt > 30 * SEC) end(); cutAt = null; } else if (state.hidden || state.muted) cutAt ??= clock.at; },
+      load: async (_, r) => !missing.includes(r),
+      bed: (r, on) => { beds.push(`${r} ${on ? "on" : "off"}`); },
+      music: (_, done) => {
+        song = { left: lasts, done };
+        return { stop: (ms) => { fades.push(ms ?? -1); song = null; done(); } };
+      },
+    };
+    let cutAt: number | null = null;
+    function end() { const over = song; song = null; over?.done(); }
+    const playing = new Playing({
+      speaker, mute: { get: () => !state.muted, set: (on) => { state.muted = !on; } },
+      page: { get hidden() { return state.hidden; }, addEventListener: (_, fn) => { shown = fn; } },
+      place: () => "town", scene: () => state.scene,
+      now: () => clock.at, draw: () => draws.shift() ?? 0.5,
+      log: (line) => lines.push({ at: clock.at, what: line }),
+      storage: () => {
+        if (options.broken) throw new Error("no storage");
+        return { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => { stored.set(k, v); } };
+      },
+      caption: () => undefined, captionsInTurn: () => undefined,
+    });
+    const page = {
+      state,
+      async draw(next = state.sounds) { state.sounds = next; playing.draw(next); await flush(); },
+      async tap() { playing.changed(true); await flush(); },
+      async hide(hidden: boolean) { state.hidden = hidden; shown(); await flush(); },
+      async mute(muted: boolean) { state.muted = muted; playing.changed(true); await flush(); },
+      /** A second at a time, as the page's own timer goes. */
+      async pass(ms: number) {
+        for (let t = 0; t < ms; t += SEC) {
+          clock.at += SEC;
+          if (song && !state.hidden && !state.muted && (song.left -= SEC) <= 0) end();
+          playing.tick();
+          await flush();
+        }
+      },
+    };
+    return page;
+  }
+
+  const starts = () => lines.filter((l) => l.what.startsWith("event=music.start"));
+  return {
+    clock, lines, beds, fades, stored, open, starts,
+    /** A page opened, its first view taken, and tapped. */
+    async visit(sounds?: Sound[]) { const page = open(sounds); await page.draw(); await page.tap(); return page; },
+    heard: () => starts().map((l) => l.what.replace(/.*piece=/, "")),
+    why: () => starts().map((l) => l.what.replace(/.*reason=(\S+).*/, "$1")),
+    said: () => lines.map((l) => l.what.replace("event=music.", "")),
+  };
+}

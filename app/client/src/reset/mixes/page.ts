@@ -13,7 +13,7 @@ import { Editing } from "./editing";
 import { dayName } from "./entry";
 import { idleIn, nameOf } from "./facts";
 import { mixFoot } from "./editor/foot";
-import { Forecast } from "./forecast";
+import { Forecast, Way } from "./forecast";
 import { mixHead } from "./head";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
@@ -55,8 +55,9 @@ export class MixPage extends MixSends implements Screen {
   constructor(ctx: ScreenContext, drafts: Drafts, close: () => void) {
     super(ctx, drafts, close);
     this.still = new Still(ctx.press, () => { this.redraw(); });
-    this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
-    this.saved = new Forecast(ctx.actions, () => { this.redraw(); }, true);
+    const way = new Way(); // the two previews are out one at a time, in the order they were asked
+    this.forecast = new Forecast(ctx.actions, () => { this.redraw(); }, false, way);
+    this.saved = new Forecast(ctx.actions, () => { this.redraw(); }, true, way);
     this.head = mixHead(ctx, drafts, {
       back: close, person: (id) => { this.owner = id; if (this.now) { this.now.owner = id; this.restart(); } },
       mix: (owner, id) => { this.owner = owner; if (this.now) this.now.owner = owner; this.pick(id); },
@@ -132,7 +133,7 @@ export class MixPage extends MixSends implements Screen {
 
   draw(view: View): void {
     const news = this.now?.view.actions !== view.actions;
-    this.now ??= new Editing(view, this.drafts, this.ctx.word("first_mix"));
+    this.now ??= new Editing(view, this.drafts);
     this.now.view = view;
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
@@ -214,7 +215,7 @@ export class MixPage extends MixSends implements Screen {
     const { people, mixes, ruled } = now.users;
     if (this.asking === "delete") return { kind: "delete", mix: now.mix.name, ruled, users: [...people, ...mixes] };
     const parts = now.draft.now;
-    return { kind: "more", name: now.name, users: people, evenly: !alike(parts, evenly(parts, now.finished)), saveNew: !now.stopped && kept(parts).length > 0, drop: !now.unsaved };
+    return { kind: "more", name: now.nameIn(this.forecast.after), users: people, evenly: !alike(parts, evenly(parts, now.finished)), saveNew: !now.stopped && kept(parts).length > 0, drop: !now.unsaved };
   }
 
   protected redraw(): void {
@@ -227,7 +228,7 @@ export class MixPage extends MixSends implements Screen {
     const open = this.drafts.tuned(mix.mix);
     const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
-    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.name, state: stateOf(ctx, now) });
+    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.nameIn(this.forecast.after) || ctx.word("new_mix"), state: stateOf(ctx, now) });
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);

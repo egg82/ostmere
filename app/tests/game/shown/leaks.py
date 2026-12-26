@@ -119,6 +119,8 @@ def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met:
         jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:getting_food")]
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:idle")]   # on no card
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:at_work")]   # on nothing that may be named
+    jobs += [str(s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words" and s.id.startswith("claim:")]   # a claim's own word (702)
+    jobs += [c.words for c in save.economy.claims if c.words]   # or the button of the answer that made it
     then = facts_of(_was(save, catalogue), catalogue, Seam())   # a scene nobody has read may give a name
     names = {p: {case.value for s in catalogue.screens if (s.kind, s.id) == ("people", p) and "name" in s.fields and then.holds(s.when)
                  for case in words(s.fields["name"])} or {p.capitalize()} for p in met}

@@ -111,7 +111,7 @@ def test_a_mix_is_saved_run_ruled_and_deleted() -> None:
 
 @pytest.mark.parametrize("action", [
     SaveMix(A, (CardShare(CardId("chore"), 10_001),), "a"), SaveMix(A, (CardShare(CardId("chore"), 0),), "a"),
-    SaveMix(A, (MixShare(A, 10),), "a"), SaveMix(A, ALL), SaveMix(A, (CardShare(CardId("chore"), 1),) * 2, "a"),
+    SaveMix(A, (MixShare(A, 10),), "a"), SaveMix(A, (CardShare(CardId("chore"), 1),) * 2, "a"),
     SetRules(PLAYER, (MixRule(OnStore(StoreId("ore"), True, AmountMark(5), AmountMark(9)), MixId("kept")),)),
     SetRules(PLAYER, (MixRule(OnStore(StoreId("ore"), True, ShareMark(5), ShareMark(9)), MixId("kept")),)),
     SetRules(PLAYER, (MixRule(OnStore(StoreId("ore"), False, ShareMark(5), ShareMark(10_001)), MixId("kept")),)),

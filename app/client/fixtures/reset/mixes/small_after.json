@@ -6,48 +6,56 @@
   {
    "store": "s00",
    "rate": 1400,
+   "day_rate": null,
    "fills_at": 17739900,
    "empties_at": null
   },
   {
    "store": "s01",
    "rate": 750,
+   "day_rate": null,
    "fills_at": 18233100,
    "empties_at": null
   },
   {
    "store": "s02",
    "rate": 100,
+   "day_rate": null,
    "fills_at": null,
    "empties_at": 20304000
   },
   {
    "store": "s03",
    "rate": 1700,
+   "day_rate": null,
    "fills_at": 17643745,
    "empties_at": null
   },
   {
    "store": "s04",
    "rate": 1050,
+   "day_rate": null,
    "fills_at": null,
    "empties_at": null
   },
   {
    "store": "s05",
    "rate": 400,
+   "day_rate": null,
    "fills_at": 19511100,
    "empties_at": null
   },
   {
    "store": "s06",
    "rate": 2000,
+   "day_rate": null,
    "fills_at": 17578775,
    "empties_at": null
   },
   {
    "store": "s07",
    "rate": 1350,
+   "day_rate": null,
    "fills_at": 17738100,
    "empties_at": null
   }
@@ -196,6 +204,12 @@
    "level": 2,
    "now_at": 17798400,
    "then_at": null
+  }
+ ],
+ "mix_names": [
+  {
+   "mix": "m1",
+   "name": "Weekdays"
   }
  ]
 }

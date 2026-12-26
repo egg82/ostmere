@@ -403,6 +403,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - A person's day is 24 hand-hours. A crew's standing card is a line in the mix, and a build that names the crew takes its hours until its own are spent. When claims pass the
   hands there are, the last in the mix goes short first. An empty crew's standing card stops, and a build that waits on it is worked by anybody free.
 - A crew whose mix the player hasn't set gives equal parts to its standing cards and open builds that can run. Somebody with no mix and no crew at work does the same with the town's cards. Only the player's own spare time stays idle.
+- A job that ends and whose `crew` is one person other than the player, by name or by a state, comes first in that person's day until it is done, whatever their mix or their crew's says. While it can't run, as for want of a store, they go on with their own day. One that goes round without end is never first.
 - A crew has work while a standing card or a build of its own can run. `scribes` have it while there is anything to read, and `causeway` always. A crew with none takes no hours, and its people work the cards for anyone, by their own shares.
 - `crew_last=hides` is the `racks` crew, and `crew_last=readers` is `scribes`.
 - The bill is taken at the times in `pays`: `turn`, `day_10`, and `weekly` after that. The day of the turn is day 1, so `day_10` is nine dawns later, and `weekly` is every seven dawns from there. `day_10` and `weekly` are taken only if the player has looked in during the seven days before, and one that isn't taken is never owed. It runs in `order`, which the player can change. A line is paid
@@ -507,7 +508,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   It may be a list of `{"when", "caption"}`, first match first. A noise that tells nothing has none.
 - `plays` on a sound: `once`, `bed` (while its `when` holds), `music`, `silence` (takes the others away while it holds, and may have a `piece` or `same_as` that plays instead), or `stop`, which ends the beds in its `ends` for as long as its `when` holds. A `bed` may have a `fire_of`, a list of rates as on a scene record, but later stretches' rates may be in it too: once every one of them that holds is out, the bed is silent, and it comes back when one burns. With none that holds, it plays as usual.
   At most two beds play at once, the latest stretch's first. One piece of music plays at a time, that of the latest stretch whose `when` holds,
-  and one with several in `asset` plays them in turn, each to its end. On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
+  and one with several in `asset` has them for different times: each is played once to its end, with a long gap after it (SC62). On any other sound several are parts of one sound. `at` is the page a sound belongs to, if it is heard only there.
 
 ## The opening's own files and fields
 

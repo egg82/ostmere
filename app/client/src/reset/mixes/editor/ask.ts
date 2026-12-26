@@ -24,12 +24,14 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
     return b;
   };
   // not as the field is left: what takes the focus says whose name it is, this mix's or the copy's
-  const keep = (): void => { if (shown === "more" && input.value.trim() !== "") on.rename(input.value.trim()); };
+  // only what the player has changed: the name the sheet opened with may be the game's, which is never sent back as theirs
+  const typed = (): string => (input.value.trim() === opened ? "" : input.value.trim());
+  const keep = (): void => { if (shown === "more" && typed() !== "") on.rename(typed()); };
   const close = (): void => { keep(); on.no(); };
-  const even = button("quiet-button", () => { keep(); on.evenly(); }), saveNew = button("quiet-button", () => { on.saveNew(input.value.trim()); });
+  const even = button("quiet-button", () => { keep(); on.evenly(); }), saveNew = button("quiet-button", () => { on.saveNew(typed()); });
   const drop = button("quiet-button", () => { on.drop(); }), yes = button("main-button", () => { on.yes(); }), no = button("quiet-button", close);
   const actions = el("div", "sheet-actions");
-  let shown: Asking["kind"] | null = null;
+  let shown: Asking["kind"] | null = null, opened = "";
   input.type = "text";
   input.autocomplete = "off";
   input.maxLength = 40;
@@ -58,7 +60,7 @@ export function askSheet(ctx: ScreenContext, on: SheetHooks): Sheet {
       drop.hidden = !(more && asking.drop);
       form.setAttribute("aria-label", ctx.word(more ? "mix_more" : "delete_mix"));
       setText(label, ctx.word("heading/name_mix"));
-      if (asking.kind === "more" && opening) input.value = asking.name;
+      if (asking.kind === "more" && opening) input.value = opened = asking.name;
       if (asking.kind === "delete") setText(title, ctx.word(asking.ruled ? "delete_mix_ruled" : "delete_mix_sure", { mix: asking.mix }));
       users.hidden = asking.users.length === 0;
       setText(users, ctx.word("mix_users", { people: listed(asking.users) }));

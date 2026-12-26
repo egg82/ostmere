@@ -135,7 +135,7 @@ class DayView:
     """The positions in `rules` of those that wait for the second of their two things alone."""
     may_add: tuple[CardId, ...] = ()
     """The crews' jobs that are theirs to take into a mix: for a crew, its own; for anybody else, those of the player's crew, on top
-    of every job that no crew has (CardView.crews_job)."""
+    of every job that no crew has (CardView.crews_job). With either, the jobs that name the row's person and nobody else."""
     person: PersonId | None = None
     """On a crew of one named person: whose day it is."""
 
@@ -244,5 +244,6 @@ class SkillAheadView:
     level: int
     """The next one."""
     now_at: int | None
-    """None: it never comes."""
+    """By the rates the mix begins with. None: it never comes."""
     then_at: int | None
+    """By the look at the copy (SC40). None: nothing of it moved in that look."""

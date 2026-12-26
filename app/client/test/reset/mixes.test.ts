@@ -113,7 +113,7 @@ assert.deepEqual([shares(p)[0], hidden(p)], ["45%", true]);
 press(all(p, ".twice-one")[0]!);
 assert.deepEqual([shares(p)[0], one(p, ".mix-twice").hidden], ["40%", true]);
 
-// late answers: an earlier question answered last is never shown. The mix isn't on, so what it was is asked as saved, and is answered
+// late answers: one question is out at a time, and the answer to an older edit is never shown. The mix isn't on, so what it was is asked as saved, and is answered
 const after = payload<Wire["Preview"]>("preview");
 const landing = (days: number): Wire["Preview"] => ({ ...after, landings: [{ ...after.landings[0]!, lands_at: 17_280_000 + days * 86_400 }] });
 const answers: ((got: Wire["Preview"]) => void)[] = [];
@@ -122,12 +122,14 @@ p = await theirs(["largest_mix"], (server) => {
 });
 nudge(p, 0, "less");
 await wait(170);
-nudge(p, 0, "less");
+nudge(p, 0, "more"); // a second less is no edit: the first left it at none
 await wait(170);
-assert.equal(answers.length, 2, "one for each edit");
-answers[1]!(landing(9));
-await wait();
+assert.equal(answers.length, 1, "the newest waits for the one that is out");
 answers[0]!(landing(5));
+await wait();
+assert.ok(!one(p, ".mt-goal").textContent.includes("5 days"), one(p, ".mt-goal").textContent);
+assert.equal(answers.length, 2, "and goes when that one is back");
+answers[1]!(landing(9));
 await wait();
 assert.ok(one(p, ".mt-goal").textContent.includes("9 days") && !one(p, ".mt-goal").textContent.includes("5 days"));
 
@@ -183,7 +185,7 @@ addCard(p, maker);
 await wait(200);
 assert.ok(/\+0\.04(?!\d)/.test(rowTexts(p)[0]!), "a slow rate is never written as nought, and has two places");
 assert.deepEqual(foreseen.at(-1)!.map((a) => a.kind), ["save_mix", "run_mix"]);
-assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the server refuses a new mix with no name");
+assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name === null), "the server names a new mix that the player hasn't");
 assert.equal(hidden(p), false);
 
 // SC40: the forecast says when a store fills or runs out, past its day by that day's pace; with no time from it, nothing of it moved: "over" the day
@@ -191,7 +193,7 @@ const inSeconds = (at: number, s: { fills?: number; empties?: number }): object 
 const beyond = async (rate: number, now: Partial<Wire["Motion"]>, looked: { fills?: number; empties?: number } = {}): Promise<string> => {
   const shown = structuredClone(none);
   shown.view.stores = [{ ...shown.view.stores[0]!, cap: 3_600_000_000, fills_at: null, empties_at: null, now: { since: shown.view.at, value: 0, rate: 40, limit: 3_600_000_000, ...now } }];
-  const got = { ...quicker, until_at: shown.view.at + 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
+  const got = { ...quicker, until_at: shown.view.at + 86_400, stores_after: [{ store: slow.store, rate, day_rate: null, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
   const q = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
   addCard(q, maker);
   await wait(200);
@@ -271,7 +273,7 @@ assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix
 assert.ok(!listed(p).includes(payload<Wire["Shown"]>("mixes/small").view.mixes.find((m) => m.mix === "m2")!.name));
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
 ruledView.days[1]!.rules = [{ kind: "mix", and_when: null, when: { kind: "store", store: "s04", over: true, comes_on: { kind: "units", units: 1 }, lets_go: { kind: "units", units: 0 }, name: "marbles" }, mix: "m1" }];
-assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
+assert.deepEqual(new Editing(ruledView, new Drafts(null)).users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
 
 // no answer: the line says so and the button asks again
 p = await opened(SMALL);

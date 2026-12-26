@@ -2,9 +2,7 @@
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
-from fractions import Fraction
 
-from ...economy.settling.spans import reaches
 from ...economy.steps import Forecast
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
@@ -37,12 +35,10 @@ def _goal(g: GoalView) -> rows.MixGoal:
 
 def _after(s: StoreView, f: Forecast) -> answers.StoreAfter:
     rate, fills, empties = math.floor(f.rates.get(s.store, 0) * RATE_SCALE), f.fills.get(s.store), f.empties.get(s.store)
-    if s.carted and s.now is not None:  # The forecast leaves the carts' share out, so the times are counted here, as the view's are.
-        rate += s.carted
-        by = Fraction(rate, RATE_SCALE)
-        fills = None if s.cap is None else reaches(by, s.now.start, s.cap - s.now.start_value)
-        empties = reaches(by, s.now.start, -s.now.start_value)
-    return answers.StoreAfter(store=s.store, rate=rate, fills_at=fills, empties_at=empties)
+    day = None if (average := f.averages.get(s.store)) is None else math.floor(average * RATE_SCALE)
+    if s.carted:  # A load is no rate of the look's: the share is put in, and the times are the view's of the tried copy (707).
+        rate, day, fills, empties = rate + s.carted, None, s.fills_at, s.empties_at
+    return answers.StoreAfter(store=s.store, rate=rate, day_rate=day, fills_at=fills, empties_at=empties)
 
 
 def preview(v: View, f: Forecast, whole: bool, goals: tuple[GoalView, ...], skills: tuple[SkillAheadView, ...]) -> answers.Preview:
@@ -54,4 +50,5 @@ def preview(v: View, f: Forecast, whole: bool, goals: tuple[GoalView, ...], skil
         landings=landings(n, f.landings),
         bar=bar(n, v.day), rows_full=[answers.RowFull(owner=d.who, full=day(n, d).full) for d in v.days if d.full],
         goals=[_goal(g) for g in goals],
-        skill_levels=[answers.SkillAhead(skill=s.skill, name=s.name, level=s.level, now_at=s.now_at, then_at=s.then_at) for s in skills])
+        skill_levels=[answers.SkillAhead(skill=s.skill, name=s.name, level=s.level, now_at=s.now_at, then_at=s.then_at) for s in skills],
+        mix_names=[answers.MixName(mix=m.id, name=n(Named.MIX, m.id)) for m in v.mixes])

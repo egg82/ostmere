@@ -41,7 +41,7 @@
 .card-more { grid-area: 1 / 3; position: relative; margin-left: 4px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: inherit; background: transparent; }
 .card-more::before { content: "\22EF"; }
 .card-more::after { content: ""; position: absolute; left: 0; top: .45rem; bottom: .45rem; width: 1px; background: var(--edge); }
-.card-said, .card-why, .card-place { grid-column: 1 / -1; min-width: 0; }
+.card-said, .card-why, .card-place, .card-whose { grid-column: 1 / -1; min-width: 0; }
 .card-why { padding: 0 .7rem .5rem; }
 .card-why > p { margin: 0; }
 .card-why > p + p { margin-top: .4rem; }
@@ -83,8 +83,8 @@
 .work-card.goal .card-title { color: var(--ink-dim); }
 .work-card.goal :is(.card-track, .card-foot) { display: none; }   /* it has no time to show */
 .work-card.goal > .card-why { color: var(--ink-hi); }
-.work-card > .card-place { padding: 0 .7rem; font-size: var(--t-meta); color: var(--ink-dim); }
-:is(.card-place, .sheet-at):empty { display: none; }
+.work-card > :is(.card-place, .card-whose) { padding: 0 .7rem; font-size: var(--t-meta); color: var(--ink-dim); }
+:is(.card-place, .card-whose, .sheet-at):empty { display: none; }
 /* a box of its own and no reach past it: talk.css's would take taps from the row above */
 :is(.card-place, .sheet-at) > .way { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 :is(.card-place, .sheet-at) > .way::after { content: none; }

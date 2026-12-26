@@ -30,7 +30,7 @@ const empty = mix("empty");
 assert.deepEqual(offered(view, empty, [], player).filter((r) => r.kind === "mix").map((r) => r.id), ["mine"]);
 
 // a row with no mix of its own opens on one that it can take, and not on hers
-assert.equal(new Editing(view, new Drafts(null), "First").mix.mix, "mine");
+assert.equal(new Editing(view, new Drafts(null)).mix.mix, "mine");
 
 // a draft kept from before: the player's loses her job and her mix, hers keeps them
 const stale = [job("any", 4000), job("theirs", 4000), inner("hers", 2000)];

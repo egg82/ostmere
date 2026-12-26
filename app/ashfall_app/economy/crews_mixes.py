@@ -1,5 +1,6 @@
-"""Another crew's job in a mix: a job of a crew that the day's owner isn't in. No day but that crew's own names a mix that holds it,
-straight or through another mix. Which jobs are a crew's is what hands/people.py says of them now."""
+"""Another's job in a mix: a job of a crew that the day's owner isn't in, or one that names another person. No day but that crew's or
+person's own names a mix that holds it, straight or through another mix. Which jobs are a crew's is what hands/people.py says of
+them now, and which are a person's what cardlife/theirs.py does."""
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 
@@ -7,7 +8,8 @@ from ..design.cards import ByParty
 from ..design.catalogue import Catalogue
 from ..design.ids import PLAYER, CrewId, PersonId
 from ..engine.core.ids import CardId, MixId
-from .hands.people import anothers, crews_now, jobs_of_crews
+from .cardlife.theirs import named_alone
+from .hands.people import anothers, crews_now, jobs_of_crews, one_named
 from .orders import MixRun, MixSaved, QueueSet, RulesSet, ordered
 from .shares import shared_over
 from .state import CardShare, Day, Economy, Mix, MixRule, MixShare, QueuedMix
@@ -58,12 +60,15 @@ def _names_a_crew(catalogue: Catalogue, name: CardId) -> bool:
 def _barred(town: Town) -> Callable[[Who], frozenset[CardId]]:
     by, players = jobs_of_crews(town)
     jobs = frozenset[CardId]().union(*by.values())
+    named, sole = named_alone(town), one_named(town)
 
     def barred(who: Who) -> frozenset[CardId]:
+        person = sole.get(CrewId(who), who)
+        others = frozenset(card for card, people in named.items() if person not in people)
         if who == PLAYER:
-            return jobs - players
+            return jobs - players | others
         own = [who] if who in by else [crew for crew, people in crews_now(town).items() if who in people]
-        return jobs - frozenset[CardId]().union(*(by.get(CrewId(crew), frozenset()) for crew in own))
+        return jobs - frozenset[CardId]().union(*(by.get(CrewId(crew), frozenset()) for crew in own)) | others
 
     return barred
 

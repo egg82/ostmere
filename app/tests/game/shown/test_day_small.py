@@ -93,11 +93,11 @@ def test_what_an_answer_takes_goes_by_its_button_as_it_read_when_it_was_given():
 
 @pytest.mark.parametrize(("mixes", "names", "called"), [
     (((CardShare(SHED, 1700),),), ("",), "name_shed"),
-    (((MixShare(MixId("m1"), 5000),), (CardShare(SHED, 5000),)), ("", "Days"), "name_shed"),
+    (((MixShare(MixId("m1"), 5000),), (CardShare(SHED, 5000),)), ("", "Days"), "Days 2"),
     (((),), ("",), "the idle"),
     (((CardShare(SHED, 1700),),), ("Mine",), "Mine"),
 ])
-def test_a_mix_the_game_made_goes_by_its_first_card(mixes: tuple[tuple[Part, ...], ...], names: tuple[str, ...], called: str):
+def test_a_mix_the_game_made_goes_by_what_is_in_it(mixes: tuple[tuple[Part, ...], ...], names: tuple[str, ...], called: str):
     made = book()
     made = replace(made, screens=(*made.screens, word("state", "idle")))
     assert wire_view(view(having(made, *mixes, names=names), made)).mixes[0].name == called

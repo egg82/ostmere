@@ -1736,6 +1736,21 @@
             "title": "Crews Job",
             "type": "boolean"
           },
+          "theirs": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Thing"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.",
+            "title": "Theirs"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1882,6 +1897,7 @@
           "unmet_halves",
           "mixable",
           "crews_job",
+          "theirs",
           "queue_as",
           "glows",
           "in_sight",
@@ -3943,6 +3959,23 @@
         "title": "MixGoal",
         "type": "object"
       },
+      "MixName": {
+        "additionalProperties": false,
+        "properties": {
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "mix",
+          "name"
+        ],
+        "title": "MixName",
+        "type": "object"
+      },
       "MixPart": {
         "additionalProperties": false,
         "properties": {
@@ -5149,6 +5182,14 @@
             },
             "title": "Skill Levels",
             "type": "array"
+          },
+          "mix_names": {
+            "description": "Every mix of the copy, a new one too, by the name it would go by.",
+            "items": {
+              "$ref": "#/components/schemas/MixName"
+            },
+            "title": "Mix Names",
+            "type": "array"
           }
         },
         "required": [
@@ -5160,7 +5201,8 @@
           "bar",
           "rows_full",
           "goals",
-          "skill_levels"
+          "skill_levels",
+          "mix_names"
         ],
         "title": "Preview",
         "type": "object"
@@ -6891,7 +6933,19 @@
             "$ref": "#/components/schemas/Id"
           },
           "rate": {
-            "$ref": "#/components/schemas/Rate"
+            "$ref": "#/components/schemas/Rate",
+            "description": "As it begins."
+          },
+          "day_rate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Rate"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The average over the look, where `fills_at` or `empties_at` lies past it and goes by it (SC40). None: no time goes by it."
           },
           "fills_at": {
             "anyOf": [
@@ -6917,6 +6971,7 @@
         "required": [
           "store",
           "rate",
+          "day_rate",
           "fills_at",
           "empties_at"
         ],
