@@ -85,6 +85,12 @@ def runs_by_tap(card: Card) -> bool:
     return not card.standing.by_itself and bool(card.standing.makes) if card.standing else any(case.value for case in card.work_hh)
 
 
+def takes_to_begin(card: Card) -> bool:
+    """An everyday job that is no line and takes something as its round starts. The player's tap begins it, or a share that somebody has
+    on it (857 b)."""
+    return card.standing is None and any(case.value for case in card.inputs) and runs_by_tap(card)
+
+
 def taps(card: Card, facts: Facts) -> bool:
     """A job whose start is the player's (SC81), a card with stages that the player does, and one whose outcome a crew brings, wait to be sent
     (ruling 339). A party's own is whoever picks it."""

@@ -25,6 +25,7 @@ __all__ = ["whole"]
 
 LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "cut_stakes", "smoke_meat", "walk_snares")
 JOBS = ("hand_on_stone", "shovel_roofs")
+LATE = ("warm_beds", "greens_hand")
 MIX = MixId("m")
 FLOOR = 300
 
@@ -32,7 +33,7 @@ FLOOR = 300
 @pytest.fixture(scope="module")
 def made(whole: Catalogue) -> Catalogue:
     """The real catalogue, with every job of i-1 to i-3 open."""
-    return replace(whole, cards={**whole.cards, **{CardId(c): replace(whole.cards[CardId(c)], when=ALWAYS, needs={}) for c in (*LINES, *JOBS)}})
+    return replace(whole, cards={**whole.cards, **{CardId(c): replace(whole.cards[CardId(c)], when=ALWAYS, needs={}) for c in (*LINES, *JOBS, *LATE)}})
 
 
 @pytest.fixture(scope="module")
@@ -75,7 +76,7 @@ def first(save: Save, made: Catalogue, card: str) -> int:
     return amount_in(save.economy, work.makes[0][0])
 
 
-@pytest.mark.parametrize("card", (*LINES, *JOBS))
+@pytest.mark.parametrize("card", (*LINES, *JOBS, *LATE))
 def test_one_tap_is_one_round_and_the_mix_goes_on(town: Save, made: Catalogue, card: str) -> None:
     before = shown(town, made, card)
     assert before.lacks is None and not before.share_ask
@@ -185,6 +186,18 @@ def test_a_run_written_before_a_round_had_a_length_loads(town: Save, made: Catal
     run = replace(town, economy=replace(town.economy, orders=replace(town.economy.orders, queue=(QueuedRun(CardId("forage"), 5),))))
     written = encode(run)
     assert written.count(',"of":0') == 1 and decode(written.replace(',"of":0', "")) == run
+
+
+def test_a_job_that_takes_something_waits_for_a_tap_or_a_share(town: Save, made: Catalogue) -> None:
+    """857 (b): nobody's job that takes its price as its round starts doesn't start it by itself."""
+    card, wood = CardId("hand_on_stone"), StoreId("damp_wood")
+    idle = later(town, made, 60)
+    assert idle.economy.cards.get(card, CardState()).work is None and shown(idle, made, card).one_tap is not None
+    none = replace(made, cards={**made.cards, card: replace(made.cards[card], inputs=())})
+    assert amount_in(idle.economy, wood) == amount_in(later(town, none, 60).economy, wood)
+    mix = did(idle, made, SaveMix(MIX, (CardShare(card, 3333),), "m"))
+    assert later(mix, made, 60).economy.cards[card].work is not None
+    assert later(tap(idle, made, card), made, 1).economy.cards[card].work is not None
 
 
 def test_every_job_that_a_tap_runs_is_known_here(made: Catalogue) -> None:

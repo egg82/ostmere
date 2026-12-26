@@ -24,7 +24,7 @@ from .hands.by_share import by_share
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .limits.runs import spent_on
-from .stages import between, by_level, finished, goes, needs_met, own_days, players_start, runs_by_tap, takes_hands, taps
+from .stages import between, by_level, finished, goes, needs_met, own_days, players_start, runs_by_tap, takes_hands, takes_to_begin, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back, drilled
@@ -81,7 +81,7 @@ def _short(town: Town, card: Card) -> bool:
 
 
 def _untapped(town: Town, card: Card) -> bool:
-    return taps(card, town.facts) and not state_of(town.economy, card.id).tapped and not by_share(town, card)
+    return (taps(card, town.facts) or takes_to_begin(card)) and not state_of(town.economy, card.id).tapped and not by_share(town, card)
 
 
 def _day_taken(town: Town, card: Card) -> bool:
