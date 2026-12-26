@@ -69,7 +69,7 @@ def counted_for(effect: Effect, facts: KeptFacts) -> KeptFacts:
 
 def _road_lamps(facts: KeptFacts, bright: bool, warmed: bool = False) -> int:
     """The lamps that stand, less what is out (EN129). The dimmed ones are the furthest, as the dark ones are."""
-    lamps = _standing(facts)
+    lamps = standing(facts)
     if facts.value((Fact.STATE, "lamps_lit")) == "second":
         lamps //= 2
     dimmed = DIMMED.get(str(facts.value((Fact.STATE, "dimmed"))), 0) if bright else 0
@@ -81,11 +81,11 @@ def lamps_to_keep(economy: Economy, facts: KeptFacts) -> Mapping[str, int]:
     """The lamps that stand, until `fill_in` starts or a crew fills the road in, whichever is first."""
     card = economy.cards.get(FILL_IN)
     started = card is not None and bool(card.stage or card.work)
-    lamps = _standing(facts)
+    lamps = standing(facts)
     return {} if started or not lamps or facts.value((Fact.STATE, FILLED)) else {LAMPS_BEFORE: lamps}
 
 
-def _standing(facts: KeptFacts) -> int:
+def standing(facts: KeptFacts) -> int:
     return sum(_whole(facts.value((Fact.STATE, stretch))) for stretch in STRETCHES)
 
 
