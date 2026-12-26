@@ -160,7 +160,7 @@
 {"id": "o_vigil_left.1", "in": "o_vigil=left", "seq": 1, "who": "lucy", "when": "always", "text": "Nobody said who was sitting up with him, so I did. He wasn't on his own.", "from": "path"}
 {"id": "o_fat_pot.1", "in": "o_fat=pot", "seq": 1, "who": "mary", "when": "always", "text": "Good. Some of it goes in tonight, and I want to see every bowl wiped clean.", "from": "new"}
 {"id": "o_fat_lamps.1", "in": "o_fat=lamps", "seq": 1, "who": "mary", "when": "always", "text": "Take the tub, then. I'll want it back when it's empty.", "from": "new"}
-{"id": "o_fat_lamps.2", "in": "o_fat=lamps", "seq": 2, "who": "lucy", "when": "always", "text": "Two split stakes will do for lamps, one for each gatepost. I'll want some of Edward's cord to light them with.", "from": "new"}
+{"id": "o_fat_lamps.2", "in": "o_fat=lamps", "seq": 2, "who": "lucy", "when": "always", "text": "Two split poles will do for lamps, one for each gatepost. I'll want some of Edward's cord to light them with.", "from": "new"}
 {"id": "o_fat_left.1", "in": "o_fat=left", "seq": 1, "who": "mary", "when": "always", "text": "The bear fat's in the stew. It was about to go off, and I won't feed anybody fat that's gone off.", "from": "path"}
 {"id": "o_fat>pot.1", "in": "o_fat>pot", "seq": 1, "who": "mary", "when": "always", "text": "Bring the tub back to the fire. Whatever's left in it can go in the stew.", "from": "new"}
 {"id": "o_fat>lamps.1", "in": "o_fat>lamps", "seq": 1, "who": "mary", "when": "always", "text": "There's some left at the bottom of the tub. Take it before I start on supper.", "from": "new"}
@@ -323,7 +323,7 @@
 {"id": "card_hunt_bear.5", "in": "card:hunt_bear", "seq": 5, "who": "telling", "when": "seen:B11", "text": "The bear leaves when the Drift ends. Days left: {n}.", "from": "new", "fills": {"n": {"from": "days the Drift has left", "example": "2"}}}
 {"id": "card_hunt_bear.5.2", "in": "card:hunt_bear", "seq": 5, "who": "telling", "when": "always", "text": "The bear leaves when the Drift ends. Nobody can say yet when that will be.", "from": "new"}
 {"id": "card_tallow_lamps.1", "in": "card:tallow_lamps", "seq": 1, "who": "telling", "when": "always", "text": "Make lamps for the gate", "from": "new"}
-{"id": "card_tallow_lamps.2", "in": "card:tallow_lamps", "seq": 2, "who": "telling", "when": "always", "text": "Split two stakes, pour fat into them, and stand one on each gatepost.", "from": "new"}
+{"id": "card_tallow_lamps.2", "in": "card:tallow_lamps", "seq": 2, "who": "telling", "when": "always", "text": "Split two poles, pour fat into them, and stand one on each gatepost.", "from": "new"}
 {"id": "card_dig_cellar.1", "in": "card:dig_cellar", "seq": 1, "who": "telling", "when": "seen:DI2", "text": "Dig out the steps", "from": "new"}
 {"id": "card_dig_cellar.1.2", "in": "card:dig_cellar", "seq": 1, "who": "telling", "when": "always", "text": "Dig a food store by the ruin wall", "from": "new"}
 {"id": "card_dig_cellar.2.3", "in": "card:dig_cellar", "seq": 2, "who": "telling", "when": "stage:dig_cellar>=3", "text": "There's a slab across the bottom of the steps. The hole has to be wider before anybody can get a pole under it.", "from": "new"}

@@ -46,8 +46,8 @@
 {"id": "grown.1", "in": "grown", "seq": 1, "who": "telling", "when": "always", "text": "John is at the gate with a stick, drawing the tracks he found round the post.", "from": "new"}
 {"id": "grown.2", "in": "grown", "seq": 2, "who": "john", "when": "boar_many", "text": "They were at the post last night. There were eight of them before, and there's twice that now. They walked right up to the fire.", "from": "new"}
 {"id": "grown.2.2", "in": "grown", "seq": 2, "who": "john", "when": "always", "text": "There aren't many left. I think it was three. They still got some of the stakes out.", "from": "new"}
-{"id": "grown.3", "in": "grown", "seq": 3, "who": "richard", "when": "boar_went=scattered", "text": "Would you call it {n} stakes to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "6"}}}
-{"id": "grown.3.2", "in": "grown", "seq": 3, "who": "richard", "when": "always", "text": "Would you call it {n} stakes to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "20"}}}
+{"id": "grown.3", "in": "grown", "seq": 3, "who": "richard", "when": "boar_went=scattered", "text": "Would you call it {n} poles to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "6"}}}
+{"id": "grown.3.2", "in": "grown", "seq": 3, "who": "richard", "when": "always", "text": "Would you call it {n} poles to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "20"}}}
 {"id": "grown.4", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=wait", "text": "We said we'd hunt them properly. When are we going?", "from": "new"}
 {"id": "grown.4.2", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=left", "text": "Nobody's said what we're doing about the boar. Are we going after them?", "from": "new"}
 {"id": "grown.4.3", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=now & boar_went=scattered", "text": "You chased most of them off. Do you want to go after the last few?", "from": "new"}

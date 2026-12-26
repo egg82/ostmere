@@ -382,6 +382,7 @@
 {"field": "of", "value": "piece_home", "what": "the states v-3 id"}
 {"field": "of", "value": "player", "what": "the person in ui-words"}
 {"field": "of", "value": "player_is", "what": "the states i-2 id"}
+{"field": "of", "value": "poles", "what": "the item in ui-words"}
 {"field": "of", "value": "pool_fish", "what": "the play iii-7 id"}
 {"field": "of", "value": "post", "what": "the Ashwood post, or its crew"}
 {"field": "of", "value": "post_bar", "what": "the states v-5 id"}
@@ -450,7 +451,6 @@
 {"field": "of", "value": "spellcraft", "what": "the skill in ui-words"}
 {"field": "of", "value": "spirit_still", "what": "the play iii-8 id"}
 {"field": "of", "value": "splice", "what": "the play iii-1 id"}
-{"field": "of", "value": "stakes", "what": "the item in ui-words"}
 {"field": "of", "value": "stamp_office_street", "what": "the mark of anybody working in that street"}
 {"field": "of", "value": "stand_board", "what": "the play v-5 id"}
 {"field": "of", "value": "stayer", "what": "the states v-3 id"}
