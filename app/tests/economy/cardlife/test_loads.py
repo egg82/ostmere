@@ -85,3 +85,14 @@ def test_the_card_says_what_a_load_will_move(made: Catalogue) -> None:
     for way, said in (("dry", {CAPS: units(30)}), ("eat", {MEALS: units(30)})):
         shown = next(c for c in view(holding(picking(made, way, 40), CAPS, 1), made).cards if c.card == PICK)
         assert dict(shown.makes) == said, way
+
+
+def test_a_save_in_the_middle_keeps_its_loads_and_strings_the_rest(made: Catalogue) -> None:
+    """Two loads done with nothing strung, which is what the old rule left until the card was done."""
+    half = to_load(picking(made, "eat", 0), made, 2)
+    assert state_of(half.economy, PICK).stage == 2 and not has(half, CAPS)
+    story = replace(half.story, states={**half.story.states, StateId("caps_way"): "dry"})
+    dry = settled(replace(half, story=story), made, Seam())
+    for load in (3, 4):
+        dry = strung(dry, made, load)
+        assert has(dry, MEALS) <= has(half, MEALS), load
