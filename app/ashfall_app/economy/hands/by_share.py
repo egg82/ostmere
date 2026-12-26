@@ -1,9 +1,9 @@
 """A share of a mix that starts a card. In the opening, one of the player's own, for those with no count that take the hands (ruling 454).
-After it, one of anybody's day, for a job that costs something (SC81). Every other card waits for its tap."""
+After it, one of anybody's day, for a job whose start is the player's (SC81). Every other card waits for its tap."""
 from ...design.cards import Again, ByCrew, Card
 from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER
-from ..stages import costs, takes_hands, under_way
+from ..stages import players_start, takes_hands, under_way
 from ..state import CardState
 from ..stores import Town
 from .mixes import has_share
@@ -15,7 +15,7 @@ def can_share(card: Card) -> bool:
 
 def by_share(town: Town, card: Card) -> bool:
     """It needs no tap now."""
-    if costs(card):
+    if players_start(card):
         return any(has_share(town, who, card.id) for who in town.economy.days)
     return can_share(card) and has_share(town, PLAYER, card.id)
 

@@ -7,7 +7,7 @@ from ..design.cards import Again, Card, EachSeason
 from ..design.conditions import Fact, Name
 from ..engine.core.ids import CardId, StoreId
 from .cards import base, set_now, state_of
-from .stages import costs, finished
+from .stages import finished, players_start
 from .state import CardState, Economy
 from .stores import Town
 
@@ -18,12 +18,12 @@ def afresh(state: CardState) -> CardState:
 
 
 def _again(state: CardState, card: Card) -> CardState:
-    """The same for a card that comes back by itself: what its open stage was given counts toward the first one (ruling 335). A job that
-    costs something and wasn't done keeps the player's start (SC81)."""
+    """The same for a card that comes back by itself: what its open stage was given counts toward the first one (ruling 335). A job
+    whose start is the player's and that wasn't done keeps that start (SC81)."""
     pile: dict[StoreId, int] = dict(state.pile)
     for store, n in state.paid.items() if state.work else ():
         pile[store] = pile.get(store, 0) + n
-    return replace(afresh(state), tapped=state.tapped and costs(card) and not finished(state, card), pile=pile, given=state.given + (state.work.start_value if state.work else 0))
+    return replace(afresh(state), tapped=state.tapped and players_start(card) and not finished(state, card), pile=pile, given=state.given + (state.work.start_value if state.work else 0))
 
 
 def comes_due(state: CardState, card: Card) -> CardState:
