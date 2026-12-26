@@ -71,7 +71,7 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turned: (
         kept.cutAt = shown[0]!.spans?.[0] ?? null;
       }
       turns = at;
-      reading(view, shown);
+      reading(kept, fresh, view, shown);
       const key = JSON.stringify([paired, shown.map((s) => [leafKey(view, s.page), s.first, s.spans])]);
       if (key !== drawn) {
         drawn = key;
@@ -88,27 +88,27 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turned: (
       return true;
     },
   };
+}
 
-  /** A day says it is new while it is up, and is read once its last page is shown. */
-  function reading(view: View, shown: Turns["shown"]): void {
-    for (const id of fresh.keys()) if (!shown.some((s) => s.page.page === id)) fresh.delete(id);
-    for (const { page, last } of shown) {
-      if (!fresh.has(page.page)) fresh.set(page.page, kept.unread(view).includes(page.page));
-      if (last) kept.read(view, page.page);
-    }
+/** A day says it is new while it is up, and is read once its last page is shown. */
+function reading(kept: Kept, fresh: Map<string, boolean>, view: View, shown: Turns["shown"]): void {
+  for (const id of fresh.keys()) if (!shown.some((s) => s.page.page === id)) fresh.delete(id);
+  for (const { page, last } of shown) {
+    if (!fresh.has(page.page)) fresh.set(page.page, kept.unread(view).includes(page.page));
+    if (last) kept.read(view, page.page);
   }
+}
 
-  /** Two leaves side by side: after the newest page, the second is bare. */
-  function open(leaves: readonly HTMLElement[]): HTMLElement {
-    const pair = el("div", "book-spread");
-    pair.append(...leaves);
-    if (leaves.length === 1) {
-      const bare = el("div", "book-leaf hand");
-      bare.setAttribute("aria-hidden", "true");
-      pair.append(bare);
-    }
-    return pair;
+/** Two leaves side by side: after the newest page, the second is bare. */
+function open(leaves: readonly HTMLElement[]): HTMLElement {
+  const pair = el("div", "book-spread");
+  pair.append(...leaves);
+  if (leaves.length === 1) {
+    const bare = el("div", "book-leaf hand");
+    bare.setAttribute("aria-hidden", "true");
+    pair.append(bare);
   }
+  return pair;
 }
 
 /** A finger drawn across: rightward is back, as a leaf is turned. */
