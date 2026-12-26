@@ -11,9 +11,11 @@ from ashfall_app.economy.stores import Town, amount_in, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import ChangeSetting
+from ashfall_app.game.api import view
 from ashfall_app.game.doing import Given, do
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.game.show.seen import card_looks
 from ashfall_app.story.state import Since
 from tests.economy.small import DAY
 from tests.game.joined import start
@@ -130,3 +132,11 @@ def test_a_month_away_is_the_same_in_one_step_and_in_thirty(made: Catalogue, tow
 def test_a_save_from_before_the_setting_buys_none_until_it_is_set(made: Catalogue, town: Save) -> None:
     assert CARTS not in town.story.states
     assert came(town, made, 9) == []
+
+
+def test_both_causes_are_on_stores_as_the_card(made: Catalogue, town: Save) -> None:
+    save = setting(town, made, 1)
+    looked = save.page.looked
+    seen = replace(looked, cards={**looked.cards, **card_looks(save, made, (CARD,))})
+    rows = {s.store: dict(s.sources) for s in view(replace(save, page=replace(save.page, looked=seen)), made).stores}
+    assert rows[MEALS][CARD] < 0 < rows[CHARCOAL][CARD]
