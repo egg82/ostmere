@@ -8,6 +8,7 @@ import { wide } from "../frame/scroll";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { realStores } from "../shell/parts";
 import { CardRow } from "../work/card";
+import { counter } from "../work/count";
 import { Looked } from "../work/looked";
 import { Looking } from "./looking";
 import { personRow, type PersonRow } from "./person";
@@ -56,11 +57,13 @@ class PlacePage implements Screen {
   private readonly nobody = el("p", "nobody");
   private there = new Map<string, PersonRow>();
   private shown: View | null = null;
+  private readonly count: (view: View) => void;
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
 
   constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string) => void) {
     this.picture = new Looking(ctx);
+    this.count = counter(ctx, () => { if (this.node.isConnected && this.shown) this.draw(this.shown); });
     this.storeList = new Stores(ctx);
     this.looked = new Looked(ctx);
     this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN, toDay) : null;
@@ -99,6 +102,7 @@ class PlacePage implements Screen {
     this.counts.replaceChildren(...(at?.counts ?? []).map((t) => el("li", "", t)));
     this.counts.hidden = this.counts.childElementCount === 0;
     this.drawCards(view);
+    this.count(view);
     const open = changeableOn(view, { place: id });
     this.answered = decidedRows(ctx, open, this.answered);
     only(this.decided.body, Array.from(this.answered.values(), (r) => r.node));

@@ -5,7 +5,7 @@ import { hueOf } from "../mixes/bar";
 import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
 import { itemsRate, underWritten } from "../shell/amounts";
-import { span } from "../shell/clock";
+import { lasting, span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
@@ -147,12 +147,12 @@ export const fullHere = (ctx: ScreenContext, made: Made): boolean => made.row !=
 /** What is left while it is under way, else how long it takes: the time alone. A line with no bar has none. */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
   if (alone(card)) return ctx.word("share_itself");
-  if (card.tap_takes !== null && !handsOn(view, card) && (everyDay(card) || !worked(view, card))) return span(card.tap_takes);
+  if (card.tap_takes !== null && !handsOn(view, card) && (everyDay(card) || !worked(view, card))) return lasting(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
   const ends = endsOf(view, card);
-  if (ends !== null) return span(ends - ctx.now());
-  return card.work > 0 ? span(card.work) : "";
+  if (ends !== null) return lasting(ends - ctx.now());
+  return card.work > 0 ? lasting(card.work) : "";
 }
 
 // The one steady ring, on the card that the engine says is the next to tap. A question that waits has the page's one outline, so it hides this.
