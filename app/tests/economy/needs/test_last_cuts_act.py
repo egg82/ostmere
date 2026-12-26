@@ -1,0 +1,113 @@
+"""The hearth the working feeds and the places left outside, by the rates that name them (design's 161st)."""
+from dataclasses import replace
+from fractions import Fraction
+from types import SimpleNamespace
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.effects import Do, On
+from ashfall_app.design.ids import EffectId
+from ashfall_app.design.sum_language import Ref
+from ashfall_app.economy.limits.carts import cart_days
+from ashfall_app.economy.limits.wood import in_dry_wood
+from ashfall_app.economy.saying.numbers import KINDS
+from ashfall_app.economy.state import Economy
+from ashfall_app.economy.stores import amounts
+from ashfall_app.game.town.now import burnt_out
+from tests.economy.needs.test_cuts_act import HOUR, town
+from tests.economy.small import Played, rate, there, through
+from tests.economy.towns import holding, past
+
+type Facts = dict[Name, Value]
+NIGHT, MIDNIGHT, DAWN = 18 * HOUR, 24 * HOUR, 30 * HOUR
+HEARTH: Facts = {(Fact.OPENED, "i-1"): True, (Fact.OPENED, "iii-9"): True, (Fact.STAGE, "clay_hearth"): 1,
+                 (Fact.STATE, "sixth_is"): "hearth"}
+PLACES = ("post", "camp", "watch")
+RIM: Facts = {(Fact.OPENED, "after-the-ending"): True, (Fact.STATE, "o_go_on"): True, (Fact.STATE, "season_now"): "drift",
+              (Fact.STATE, "dune_order"): "none", (Fact.STATE, "dune_now"): "none"}
+
+
+def fed(how: str) -> Facts:
+    return {**HEARTH, (Fact.STATE, "fed_last"): how}
+
+
+@pytest.fixture(scope="module", name="made")
+def told(made: Catalogue) -> Catalogue:
+    """What the game works out from the working and the season is told outright."""
+    worked_out = ("fed_last", "sixth_is", "dune_now")
+    return replace(made, states={s: state for s, state in made.states.items() if str(s) not in worked_out})
+
+
+def night(made: Catalogue, turns: tuple[tuple[int, str], ...], stops: tuple[int, ...] = (), wood: int = 100) -> Economy:
+    """A night with what the working gives the hearth, from each of `turns` on."""
+    economy = past(holding(NIGHT, dry_wood=wood))
+    ends = sorted({*stops, *(at for at, _ in turns[1:]), DAWN})
+    for stop in ends:
+        how = [how for at, how in turns if at <= economy.time][-1]
+        economy = through(Played(economy, made, fed(how)), stop).economy
+    return economy
+
+
+def burned(made: Catalogue, *turns: tuple[int, str], stops: tuple[int, ...] = ()) -> Fraction:
+    return 100 - there(night(made, turns, stops), "dry_wood")
+
+
+@pytest.fixture(scope="module")
+def unfed(made: Catalogue) -> Fraction:
+    return burned(made, (NIGHT, "cold"))
+
+
+def test_the_working_takes_the_hearth_s_wood_off_the_night(made: Catalogue, unfed: Fraction) -> None:
+    hearth = 2 * 12
+    for how, kept in (("lesser", hearth // 2), ("whole", hearth)):
+        assert unfed - burned(made, (NIGHT, how)) == kept
+    for first, then in (("cold", "whole"), ("whole", "cold")):
+        assert unfed - burned(made, (NIGHT, first), (MIDNIGHT, then)) == hearth // 2
+
+
+def test_one_long_step_and_many_leave_one_town_s_wood(made: Catalogue) -> None:
+    """An old save in the middle is such a stop: nothing of how fast a store moves is kept."""
+    turns = ((NIGHT, "cold"), (MIDNIGHT, "lesser"))
+    many = burned(made, *turns, stops=tuple(range(NIGHT + 2_500, DAWN, 2_500)))
+    assert abs(burned(made, *turns) - many) < Fraction(1, 100)
+
+
+@pytest.mark.parametrize(("how", "cold"), [("whole", False), ("cold", True)])
+def test_a_hearth_that_burns_nothing_is_not_out(made: Catalogue, how: str, cold: bool) -> None:
+    now = Played(past(holding(NIGHT, dry_wood=0)), made, fed(how)).now()
+    assert ("i-1/r_hearth" in burnt_out(now)) is cold
+
+
+@pytest.mark.parametrize(("facts", "takes"), [
+    (fed("whole"), True), ({(Fact.OPENED, "iii-9"): True, (Fact.STAGE, "clay_hearth"): 1}, False)])
+def test_a_night_of_wood_is_what_burns_and_nothing_where_nothing_does(made: Catalogue, facts: Facts, takes: bool) -> None:
+    asked = rate("night_of_wood", On.STORE, "nights_of_wood", 1, op=Do.TAKE)
+    wood = in_dry_wood(town(made, facts, past(holding(NIGHT, dry_wood=100))), asked).amount
+    assert isinstance(wood, Fraction)
+    assert (wood > 0) is takes
+
+
+def rim(made: Catalogue, inside: tuple[str, ...], dune: str) -> list[Fraction]:
+    """The cart-days of each place's load now."""
+    facts: Facts = {**RIM, **{(Fact.STATE, f"in_{p}"): p in inside for p in PLACES}, (Fact.STATE, "dune_now"): dune}
+    at = town(made, facts, holding())
+    return [cart_days(at, made.effects[EffectId(f"after-the-ending/r_rim_need_{p}_drift")]) for p in PLACES]
+
+
+@pytest.mark.parametrize(("inside", "dune", "days"), [
+    (("post", "camp", "watch"), "none", (4, 12, 8)),
+    (("watch",), "none", (6, 18, 8)),
+    (("camp",), "camp", (6, 18, 12)),
+    (("post", "watch"), "camp", (4, 18, 8))])
+def test_a_place_outside_or_cut_off_ties_up_the_carts_half_as_long_again(
+        made: Catalogue, inside: tuple[str, ...], dune: str, days: tuple[int, ...]) -> None:
+    assert rim(made, inside, dune) == list(days)
+
+
+def test_what_is_said_of_a_load_stays_the_load(made: Catalogue) -> None:
+    at = town(made, {**RIM, (Fact.STATE, "in_camp"): False}, holding())
+    asked = SimpleNamespace(catalogue=made, at=SimpleNamespace(town=at))
+    said = KINDS["rate"](asked, Ref("rate", ("after-the-ending", "r_rim_need_camp_drift"), ""))  # type: ignore[arg-type]
+    assert said == 6
