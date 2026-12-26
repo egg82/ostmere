@@ -8,9 +8,10 @@ from ashfall_app.design.cards import Again, ByParty, Card, EachSeason
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Value
 from ashfall_app.design.ids import PersonId
 from ashfall_app.economy.cards import send, state_of
+from ashfall_app.economy.changes import show
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import CardState, Economy, Finished
-from ashfall_app.economy.steps import CardsShown, Dawn, Reopen, Step, apply, dawn, run
+from ashfall_app.economy.steps import Dawn, Reopen, Step, apply, dawn, run
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import DAY, HAND_HOUR, HOUR, OPEN, begun, card, small
@@ -134,7 +135,7 @@ def test_a_card_undone_by_a_scene_keeps_only_when_it_was_first_shown() -> None:
     made = small(cards=(job({"wood": 4}, stages=2),))
     loop = begun(holding(time=5, wood=4), made)
     facts = facts_of(made, OPEN)
-    shown = apply(loop.economy, made, facts, (CardsShown((JOB,)),)).economy
+    shown = show(loop.economy, (JOB,))
     done = begun(shown, made)
     assert ends(done, 1)
     assert state_of(apply(done.economy, made, facts, (Reopen(JOB),)).economy, JOB) == CardState(turns=1, first_shown=5)
