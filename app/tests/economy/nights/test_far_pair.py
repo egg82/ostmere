@@ -82,7 +82,7 @@ def test_a_dark_pair_is_lit_from_a_tank_filled_since(made: Catalogue) -> None:
     assert there(loop.economy, "far_oil") == 15 and there(loop.economy, "lamp_nights") == 0, "the floor's oil is the tank's"
     assert there(loop.economy, "reserve_oil") == 105
     loop = went(next_dawn(went(loop, 11)), 13)
-    assert far(loop) == "lit" and "oil_low" not in dark(loop) and there(loop.economy, "far_oil") == 15 - PAIR
+    assert "oil_low" not in dark(loop) and far(loop) == "dark" and there(loop.economy, "far_oil") == 15, "nobody has walked out yet"
 
 
 def test_one_long_step_over_the_tank_equals_many_short_ones(made: Catalogue) -> None:

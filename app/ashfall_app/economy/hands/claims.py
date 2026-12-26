@@ -11,6 +11,7 @@ from ...design.ids import PLAYER, CrewId, EffectId, PersonId
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
+from ..nights.lamps import waits_for_oil
 from ..shares import NONE, WHOLE, Part, Worker
 from ..stages import goes_on
 from ..state import Claim, Economy
@@ -32,7 +33,7 @@ def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[Ca
         for person in who:
             _take(out, person, Part(effect.id, n / A_DAY / len(who), card))
     for at, claim in enumerate(town.economy.claims):
-        if claim.done_at is None:
+        if claim.done_at is None and not waits_for_oil(town.economy, claim):
             for person in _owing(claim, here, crews):
                 _take(out, person, Part(claim.source, WHOLE, None, at), waits=True)
     return out
