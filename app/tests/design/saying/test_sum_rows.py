@@ -8,7 +8,7 @@ pytestmark = pytest.mark.usefixtures("made")
 
 
 def test_every_row_of_sums_is_a_blanks() -> None:
-    said = {fill["from"] for kind in ("lines", "ui-words") for _, r in raw()[kind]
+    said: set[str] = {fill["from"] for kind in ("lines", "ui-words") for _, r in raw()[kind]
             for fill in r.get("fills", {}).values() if isinstance(fill, dict) and "from" in fill}
     assert [r["from"] for _, r in raw()["sums"] if r["from"] not in said] == []
 

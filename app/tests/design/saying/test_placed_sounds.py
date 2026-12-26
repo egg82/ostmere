@@ -47,7 +47,7 @@ def test_they_are_carried_and_the_real_sheets_pass() -> None:
     ({"plays": "silence"}, "only a once, a bed or music is placed"),
 ])
 def test_a_placed_sound_with_a_fault_is_said(fields: dict[str, Any], fault: str) -> None:
-    found = list(placed(changed("music_sun", fields)))
+    found = [said for said in placed(changed("music_sun", fields)) if said.startswith("i-5/music_sun:")]
     assert len(found) == 1 and fault in found[0], found
 
 

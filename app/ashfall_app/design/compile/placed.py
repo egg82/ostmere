@@ -28,8 +28,8 @@ def _faults(sound: Screen, lines: Mapping[str, Line]) -> Iterator[str]:
     fields = sound.fields
     if fields["plays"] not in PLACEABLE:
         yield f"only a once, a bed or music is placed, and this plays {fields['plays']}"
-    off = parts(fields["off_line"]) if "off_line" in fields else {}
-    if off and (set(off) != {"line", "how"} or off["how"] not in HOW):
+    off = parts(fields.get("off_line"))
+    if "off_line" in fields and (set(off) != {"line", "how"} or off["how"] not in HOW):
         yield "off_line is a line and how, cut or fade"
         return
     on = _named(fields.get("on_line"))

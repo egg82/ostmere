@@ -402,7 +402,7 @@
 {"stretch": "iii-2", "from": "dig_ore_iron's makes, ore, after the live rates on it", "source": "now:dig_ore_iron.ore"}
 {"stretch": "iii-2", "from": "dig_stone's makes, stones, or the rate that sets it now", "source": "now:dig_stone.stones"}
 {"stretch": "iii-2", "from": "fell_timber_iron's makes, timber", "source": "makes:fell_timber_iron.timber"}
-{"stretch": "iii-2", "from": "iii-1's r_colony_fat, or r_cage_first", "source": "-rate:iii-1/r_colony_fat"}
+{"stretch": "iii-2", "from": "iii-1's r_colony_fat after r_yard_panes, or r_cage_first", "source": "-rate:iii-1/r_colony_fat"}
 {"stretch": "iii-2", "from": "input:cage_gate.iron", "source": "input:cage_gate.iron"}
 {"stretch": "iii-2", "from": "input:cage_gate.iron times r_iron_charcoal", "source": "abs(input:cage_gate.iron * rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "input:cage_gate.iron times r_iron_ore", "source": "abs(input:cage_gate.iron * rate:iii-2/r_iron_ore)"}
