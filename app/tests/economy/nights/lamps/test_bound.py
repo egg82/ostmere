@@ -120,3 +120,10 @@ def test_each_bound_lamp_is_bound_again_each_drift(made: Catalogue, stones: int,
     after = lit(made, holding(ward_stones=stones), "road_1", {1: 4})
     at = town(made, after, LODGE | {(Fact.STATE, "lamps_1"): 4}).now().town
     assert count_of(StateTarget(StateId("lamps_bound")), at.economy, at.facts, ()) == bound
+
+
+@pytest.mark.parametrize(("out", "left"), [(0, 4), (3, 1), (4, 0), (12, 0)])
+def test_734_a_bound_lamp_that_is_out_is_not_counted(made: Catalogue, out: int, left: int) -> None:
+    after = lit(made, holding(ward_stones=10), "road_1", {1: 4})
+    at = town(made, after, LODGE | {(Fact.STATE, "lamps_1"): 4, (Fact.STATE, "lamps_dark"): out}).now().town
+    assert count_of(StateTarget(StateId("lamps_bound")), at.economy, at.facts, ()) == left

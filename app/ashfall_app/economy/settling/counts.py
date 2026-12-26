@@ -41,8 +41,8 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence
         return _road_lamps(facts, target == BRIGHT_LAMPS, target == HAND_LAMPS)
     if isinstance(target, StateTarget):
         n = _whole(facts.value((Fact.STATE, target.state)))
-        if target == BOUND_LAMPS:  # The lamps B47 put out are the furthest, and those past the bound ones go first.
-            return max(0, n - max(0, _whole(facts.value((Fact.STATE, "lamps_dark"))) - (_standing(facts) - n)))
+        if target == BOUND_LAMPS:
+            return max(0, n - _whole(facts.value((Fact.STATE, "lamps_dark"))))
         return max(0, n - _out(facts)) if target == PLAIN_LAMPS else n
     if isinstance(target, CardTarget):
         return _whole(facts.value((Fact.STAGE, target.card)))
