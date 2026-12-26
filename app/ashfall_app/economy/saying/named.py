@@ -93,6 +93,19 @@ def _day_left(town: TownAsked, second: bool) -> Fraction:
     return max(Fraction(0), 100 - claimed - more)
 
 
+def _stones_laid(town: TownAsked) -> Fraction:
+    """On the near bank's section under way, in whole stones. Its part of the days that `needs` counts since the answer comes to the
+    days times the day's rate, less a section for each one done."""
+    by, days = town.facts.value((Fact.STATE, "bank_by")), town.facts.value((Fact.DAYS, "o_carriers"))
+    if not isinstance(by, str) or not isinstance(days, int):
+        return Fraction(0)
+    card = town.catalogue.cards[CardId(BANK)]
+    section = next(case.value[BANKED_STONE] for case in card.inputs if case.value and BANKED_STONE in case.value)
+    done = min(_state_of(town, BANK).stage, (card.stages or 1) - 1)
+    carried = days * amount(town.catalogue.effects[EffectId(f"iii-7/r_bank_{by}")]) - done * section
+    return Fraction(math.floor(min(section, max(Fraction(0), carried))))
+
+
 def _off_work(person: str) -> Callable[[TownAsked], Answer]:
     """Dawns until a hurt no longer keeps them off any work. Its days end at a dawn."""
     def days(town: TownAsked) -> Answer:
@@ -247,6 +260,7 @@ EVERY_NIGHT = 1_000
 """More days than the causeway has sections."""
 HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
+BANK, BANKED_STONE = "bank_stones", StoreId("stones")
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "bank_stones": _bank_stones, "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
@@ -266,6 +280,6 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "section_left": lambda town: _sections(town, {}),
     "section_left_before_last": lambda town: _sections(town, {(Fact.STATE, "last_three"): False}),
     "day_left_first_pct": lambda town: _day_left(town, second=False), "day_left_pct": lambda town: _day_left(town, second=True),
-    "people_ridge": _people_ridge, "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
+    "stones_laid_section": _stones_laid, "people_ridge": _people_ridge, "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

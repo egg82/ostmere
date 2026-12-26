@@ -63,7 +63,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:days_count_today_nest game:days_count_today_came game:pot_portions
         game:candle_ends game:pins_box game:pins_today
         game:meat_sides_before game:stones_martin_today
-        game:days_to_drift game:lesser_fed game:stones_laid_section
+        game:days_to_drift game:lesser_fed
         game:run_price_after game:run_price game:short_on_list
         game:day_pole_note game:clay_worth_first game:clay_worth_second
         game:days_run_west game:days_baldwin_came game:furthest_paces game:times_counted_food
