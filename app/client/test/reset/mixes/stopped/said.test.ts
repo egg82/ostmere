@@ -41,9 +41,16 @@ assert.equal((await headed(1))[0], "", "of the other");
 const rules = await rulesPage((v) => ({
   ...withRules([{ kind: "mix", when: { kind: "store", store: v.stores[0]!.store, over: true, comes_on: { kind: "share", share: 5000 }, lets_go: { kind: "share", share: 4000 }, name: null }, and_when: null, mix: v.mixes[0]!.mix },
     { kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: v.mixes[0]!.mix }], { active: v.mixes[0]!.mix, running: v.mixes[0]!.mix, passed: [0], job: null })(v),
-  mixes: v.mixes.map((m, i) => (i ? m : { ...m, retired })),
+  mixes: [...v.mixes.map((m, i) => (i ? m : { ...m, retired })), night],
 }));
 assert.deepEqual(ruleRows(rules).map((r) => [r.querySelector(".rule-stopped")!.textContent, atRest(r)[4] === "on now", r.classList.contains("on")]), [[SAID, false, false], [SAID, false, false]]);
+
+// the list a rule picks its mix from: dimmed and said, and picked like any other (908)
+await press(ruleRows(rules)[0]!.querySelector(".rule-tap")!);
+const tiles = (mix: string): FakeEl[] => rules.root.querySelectorAll(".mix-tile").filter((t) => t.getAttribute("data-value") === `mix ${mix}`);
+const [gone, fine] = [rules.held.view!.mixes[0]!, night].map((m) => tiles(m.mix)[0]!) as [FakeEl, FakeEl];
+assert.deepEqual([gone, fine].map((t) => [t.classList.contains("stopped"), t.querySelector(".tile-note")!.textContent]), [[true, SAID], [false, ""]]);
+assert.equal(gone.getAttribute("aria-disabled"), null);
 
 // the town's row: the mix is greyed
 const hard = payload<Wire["Shown"]>("place/hard").view;
