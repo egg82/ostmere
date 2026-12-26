@@ -6619,7 +6619,7 @@
       },
       "Sound": {
         "additionalProperties": false,
-        "description": "A sound that should play while it is in the view, in the order given. The page takes the first two beds and the first\nmusic that belong where it is. One seen in the view before isn't started again.",
+        "description": "A sound that should play while it is in the view, in the order given. The page takes the first three beds and the first\nmusic that belong where it is. One seen in the view before isn't started again.",
         "properties": {
           "sound": {
             "$ref": "#/components/schemas/Id"

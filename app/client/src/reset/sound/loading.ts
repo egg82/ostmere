@@ -3,6 +3,7 @@ import type { SoundSwitch } from "../../audio/mute";
 import { bindSilence, type PageLike } from "../../audio/page";
 import { createPlayer, type ContextLike, type Player } from "../../audio/player";
 import { BEDS, PIECES, SLOTS } from "../../audio/slots";
+import type { underScene } from "./beds";
 import type { Breath } from "./breath";
 import type { levels } from "./levels";
 
@@ -24,7 +25,7 @@ function slotsFor(kind: Kind, asset: string) {
   };
 }
 
-export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: Breath, mix: ReturnType<typeof levels>) {
+export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: Breath, mix: ReturnType<typeof levels>, under: ReturnType<typeof underScene>) {
   const players = new Map<string, Player>();
   const loads = new Map<string, Promise<boolean>>();
   const refreshes: (() => void)[] = [];
@@ -40,7 +41,8 @@ export function loading(deps: LoadingDeps, opened: Promise<ContextLike>, held: B
 
   async function make(kind: Kind, recording: string): Promise<boolean> {
     const c = await opened;
-    const destination = mix.into(c, kind === "music" ? "music" : "others", held.into(c));
+    const level = mix.into(c, kind === "music" ? "music" : "others", held.into(c));
+    const destination = kind === "bed" ? under.into(c, level) : level;
     let ready = false;
     const player = createPlayer({
       ...slotsFor(kind, recording),

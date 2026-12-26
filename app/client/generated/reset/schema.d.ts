@@ -2394,7 +2394,7 @@ export interface components {
         };
         /**
          * Sound
-         * @description A sound that should play while it is in the view, in the order given. The page takes the first two beds and the first
+         * @description A sound that should play while it is in the view, in the order given. The page takes the first three beds and the first
          *     music that belong where it is. One seen in the view before isn't started again.
          */
         Sound: {
