@@ -35,7 +35,7 @@ name().click();
 assert.equal(name().getAttribute("aria-expanded"), "true");
 assert.equal(body().hidden, false);
 assert.deepEqual(body().querySelectorAll(".sm-lab").map((n) => n.textContent), [word("level_music"), word("level_others"), word("music_plays")]);
-assert.deepEqual(inputs().map((i) => ["type", "min", "max", "step"].map((a) => i.getAttribute(a) ?? String((i as unknown as Record<string, string>)[a]))), [["range", "0", "100", "5"], ["range", "0", "100", "5"]]);
+assert.deepEqual((inputs() as unknown[]).map((i) => { const { type, min, max, step } = i as Record<string, string>; return [type, min, max, step]; }), [["range", "0", "100", "5"], ["range", "0", "100", "5"]]);
 assert.deepEqual(inputs().map((i) => i.value), ["100", "100"]);
 assert.deepEqual(said(), [word("level_now", { n: "100" }), word("level_now", { n: "100" })]);
 assert.deepEqual(often().map((b) => b.textContent), [word("music_seldom"), word("music_sometimes"), word("music_often")]);
