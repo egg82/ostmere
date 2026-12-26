@@ -62,7 +62,7 @@ export class Playing {
   private readonly samples: ReturnType<typeof sampler>;
 
   constructor(private readonly deps: PlayingDeps) {
-    this.samples = sampler(deps.speaker, deps.now, deps.after, () => this.audible());
+    this.samples = sampler(deps.speaker, deps.after, () => this.audible());
     this.started = read(deps);
     this.music = begin(readKept(deps), deps.now(), deps.draw);
     deps.page.addEventListener("visibilitychange", () => this.changed());
@@ -76,7 +76,6 @@ export class Playing {
 
   /** Each second: the gap between pieces is time that passes. */
   tick(): void {
-    this.samples.tick();
     this.step();
   }
 

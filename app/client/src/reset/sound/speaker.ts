@@ -20,8 +20,9 @@ export interface Speaker {
   load(kind: Kind, recording: string): Promise<boolean>;
   once(recording: string): () => void;
   bed(recording: string, on: boolean): void;
-  /** Plays to its end, then `ended`; `stop` fades it over `ms`, or the grade's own time. Null: it could not begin. */
-  music(recording: string, ended: () => void): { stop(ms?: number): void } | null;
+  /** Plays to its end, then `ended`; `stop` fades it over `ms`, and it comes in over `inMs`, each else the grade's own
+   * time. Null: it could not begin. */
+  music(recording: string, ended: () => void, inMs?: number): { stop(ms?: number): void } | null;
   /** Everything playing drops out for a breath and comes back. Muted, or with nothing playing: nothing. */
   breathe(): void;
   /** A bed or a one shot is sounding. */
@@ -77,7 +78,7 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
       loop.setLevel(on ? 1 : 0, on ? WIND_FADE_MS : FIRE_CATCH_MS);
       held.bed(recording, on);
     },
-    music(recording, ended) {
+    music(recording, ended, inMs = GRADE_S * 1000) {
       const piece = recordings.player("music", recording)?.piece("evening");
       if (!piece) return null;
       let over = false, begun = false;
@@ -85,7 +86,7 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
       piece.onEnd(() => { over = true; done(); if (begun) ended(); });
       if (over) return null;
       begun = true;
-      piece.setLevel(1, GRADE_S * 1000);
+      piece.setLevel(1, inMs);
       return { stop: (ms = GRADE_S * 1000) => { done(); piece.stop(ms); } };
     },
     taste(recording, inMs, outMs) {

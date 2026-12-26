@@ -11,10 +11,11 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   await page.sample("music");
   assert.deepEqual(d.music, ["one"]);
   assert.equal(d.stored.get("ashfall.reset.music"), kept, "a sample was kept as something");
-  await page.pass(7 * SEC);
-  assert.deepEqual(d.fades, [], "cut short");
-  await page.pass(2 * SEC);
-  assert.equal(d.fades.length, 1, "it went on");
+  // in at once, and out over the last second of its 8
+  await page.pass(6 * SEC);
+  assert.deepEqual(d.ramps, ["one in 300 @60"]);
+  await page.pass(3 * SEC);
+  assert.deepEqual(d.ramps, ["one in 300 @60", "one out 1000 @67"]);
   assert.equal(d.lines.length, 0, "logged as a piece");
   await page.pass(10.5 * MIN);
   assert.deepEqual(d.heard(), ["one"], "the gap ran on, and the sampled piece still comes first");
@@ -32,6 +33,17 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   const played = d.music.length;
   await page.sample("music");
   assert.equal(d.music.length, played, "a sample over the piece");
+}
+
+// let go again: the next has its whole 8 seconds
+{
+  const d = device();
+  const page = await d.visit([tunes]);
+  await page.sample("music");
+  await page.pass(5 * SEC);
+  await page.sample("music");
+  await page.pass(9 * SEC);
+  assert.deepEqual(d.ramps.slice(2), ["one in 300 @5", "one out 1000 @12"]);
 }
 
 // Other sounds: two seconds of a small fire, in over 0.2 s and out over 0.5 s, and no bed: it takes no place and ends none

@@ -3,16 +3,15 @@
 // is not heard, and starts no gap and ends none.
 import type { Speaker } from "./speaker";
 
-/** About this long of the piece. */
-const SAMPLE_MS = 8000;
 const FIRE = "small_fire";
 /** From its start to silence, and how long it takes to come and to go. */
+const PIECE_MS = { all: 8000, in: 300, out: 1000 };
 const FIRE_MS = { all: 2000, in: 200, out: 500 };
 
 export type After = (fn: () => void, ms: number) => void;
 
-export function sampler(speaker: Speaker, now: () => number, after: After, wanted: () => boolean) {
-  let live: { stop(): void; until: number } | null = null;
+export function sampler(speaker: Speaker, after: After, wanted: () => boolean) {
+  let live: { stop(): void } | null = null;
   let fire: { stop(): void } | null = null;
   /** Which asking this is: a later one, or a stop, leaves an earlier load unplayed. */
   let asked = 0, askedFire = 0;
@@ -49,14 +48,12 @@ export function sampler(speaker: Speaker, now: () => number, after: After, wante
       for (const recording of recordings) {
         if (!await speaker.load("music", recording)) continue;
         if (mine !== asked || !wanted()) return;
-        const made = speaker.music(recording, () => undefined);
-        if (made) live = { stop: () => made.stop(), until: now() + SAMPLE_MS };
+        const made = speaker.music(recording, () => undefined, PIECE_MS.in);
+        if (!made) return;
+        const sampled = live = { stop: () => made.stop(PIECE_MS.out) };
+        after(() => { if (live === sampled) stopPiece(); }, PIECE_MS.all - PIECE_MS.out);
         return;
       }
-    },
-    /** Each second. */
-    tick(): void {
-      if (live && now() >= live.until) stopPiece();
     },
   };
 }

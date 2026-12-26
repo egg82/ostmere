@@ -58,10 +58,11 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
       load: async (_, r) => !missing.includes(r),
       taste: (r, inMs, outMs) => { ramp(`${r} in ${inMs}`); return { stop: () => ramp(`${r} out ${outMs}`) }; },
       bed: (r, on) => { beds.push(`${r} ${on ? "on" : "off"}`); },
-      music: (r, done) => {
+      music: (r, done, inMs) => {
         music.push(r);
+        if (inMs !== undefined) ramp(`${r} in ${inMs}`);
         song = { left: lasts, done };
-        return { stop: (ms) => { fades.push(ms ?? -1); song = null; done(); } };
+        return { stop: (ms) => { fades.push(ms ?? -1); if (inMs !== undefined) ramp(`${r} out ${ms}`); song = null; done(); } };
       },
     };
     let cutAt: number | null = null;

@@ -20,10 +20,12 @@ interface Node { gain?: { value: number }; to: Node | null; buffer?: unknown }
 function graph() {
   const destination: Node = { to: null };
   const sources: Node[] = [];
+  /** When each ramp ends, on the context's clock. */
+  const ramps: number[] = [];
   const gainNode = () => {
     const node = {
       to: null as Node | null, connect(to: unknown) { node.to = to as Node; },
-      gain: { value: 1, cancelScheduledValues: () => undefined, setValueAtTime: (v: number) => { node.gain.value = v; }, linearRampToValueAtTime: (v: number) => { node.gain.value = v; } },
+      gain: { value: 1, cancelScheduledValues: () => undefined, setValueAtTime: (v: number) => { node.gain.value = v; }, linearRampToValueAtTime: (v: number, t: number) => { node.gain.value = v; ramps.push(t); } },
     };
     return node;
   };
@@ -43,7 +45,7 @@ function graph() {
     return gain;
   };
   /** What each of a one shot, a bed and a piece is heard at. */
-  return { context, mix: () => sources.map((s) => +heard(s).toFixed(6)) };
+  return { context, ramps, mix: () => sources.map((s) => +heard(s).toFixed(6)) };
 }
 
 async function playing() {
@@ -103,6 +105,18 @@ const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20))];
   speaker.bed("small_fire", true);
   sample.stop();
   assert.deepEqual(g.mix(), [0, TODAY[1]]);
+}
+
+// a sample of music is in over the time it is given, not the piece's own
+{
+  held.clear();
+  const g = graph();
+  const speaker = webSpeaker({ makeContext: () => g.context, fetchBytes: async () => new ArrayBuffer(8),
+    page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => true, set: () => undefined } });
+  speaker.unlock();
+  await speaker.load("music", "one");
+  speaker.music("one", () => undefined, 300);
+  assert.equal(g.ramps.at(-1), 0.3);
 }
 
 // only a step of five is a level
