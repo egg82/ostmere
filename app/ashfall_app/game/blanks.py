@@ -57,12 +57,8 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E6": tuple("""
         odds: game:odds_door""".split()),
     "E8": tuple("""
-        game:days_till_short_four game:days_courses_up""".split()),
+        game:days_courses_up""".split()),
     "E9": tuple("""
-        game:days_count_today_nest game:days_count_today_came
-        game:candle_ends game:pins_box game:pins_today
-        game:stones_martin_today
-        game:days_to_drift
         game:run_price_after game:run_price game:short_on_list
         game:day_pole_note game:clay_worth_first game:clay_worth_second
         game:days_run_west game:days_baldwin_came game:furthest_paces game:times_counted_food
@@ -85,7 +81,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:lucy_marks game:lucy_marks_named game:roll_names game:questions_passed
         game:questions_put game:last_lamp_lit game:shed_nights game:hand_share game:days_season_turned game:stores_list
         game:spoons_silver game:far_place_name game:places_outside game:player_name game:page_first_name game:page_second_name
-        game:onion_days_sooner game:run_price_base game:clay_worth_next
+        game:run_price_base game:clay_worth_next
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk
         game:lamps_back_beds game:lamps_back_stones game:lamps_back_working game:old_oil""".split()),
@@ -94,8 +90,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "S1": tuple("""
         game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
         game:loads_arrived_week game:bar_last_read game:short_bar_place""".split()),
-    "S3": tuple("""
-        game:forge_coal_more""".split()),
 }
 """The names nothing works out yet, by the item that brings each, a kind of name whole as `kind:`. It may only shrink. A line that
 says one shows story/lines.py's UNKNOWN."""

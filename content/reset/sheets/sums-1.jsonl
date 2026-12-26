@@ -451,7 +451,6 @@
 {"stretch": "iii-3", "from": "days until the stores are eaten, by what is in them now, with the word day or days and never less than one", "source": "max(1, down(stock_lasts:meals))", "as": "noun:day"}
 {"stretch": "iii-3", "from": "days until the stores can't fill every bowl, at what the town eats and brings in now", "source": "down(lasts:meals)", "as": "words"}
 {"stretch": "iii-3", "from": "days until the stores can't fill every bowl, in words", "source": "down(lasts:meals)", "as": "words"}
-{"stretch": "iii-3", "from": "days until they can't fill the last four", "source": "game:days_till_short_four"}
 {"stretch": "iii-3", "from": "days:bowl_sign to drift_turn: beats.jsonl", "source": "max(1, 3 - days:bowl_sign)", "as": "words"}
 {"stretch": "iii-3", "from": "everybody who eats, with r_mouths_four", "source": "people:eating"}
 {"stretch": "iii-3", "from": "hours until the player wakes after a death below, as r_wake_cage", "source": "rate:ii-7/r_wake_cage"}
@@ -501,8 +500,6 @@
 {"stretch": "iii-4", "from": "cost:o_bar_3.clean.percent_of_your_day", "source": "cost:o_bar_3.clean.percent_of_your_day / 100", "as": "fraction"}
 {"stretch": "iii-4", "from": "cost:o_bar_3.collar.percent_of_your_day", "source": "cost:o_bar_3.collar.percent_of_your_day / 100", "as": "fraction"}
 {"stretch": "iii-4", "from": "cost:o_bar_3.split.percent_of_your_day", "source": "cost:o_bar_3.split.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "days since the count first gave today, no more than since she began chalking it up, in words", "source": "game:days_count_today_nest"}
-{"stretch": "iii-4", "from": "days since the count first gave today, no more than since she came, in words", "source": "game:days_count_today_came"}
 {"stretch": "iii-4", "from": "dress_stone's makes, cut_stone", "source": "makes:dress_stone.cut_stone"}
 {"stretch": "iii-4", "from": "how many live in the town, in words", "source": "people:town"}
 {"stretch": "iii-4", "from": "o_anchor, in words", "source": "say:o_anchor"}
@@ -540,7 +537,6 @@
 {"stretch": "iii-4", "from": "what martin_two takes, the red ore", "source": "takes:martin_two.ruddle", "as": "words"}
 {"stretch": "iii-5", "from": "burn_charcoal's makes, charcoal", "source": "makes:burn_charcoal.charcoal"}
 {"stretch": "iii-5", "from": "burn_charcoal's takes, damp_wood", "source": "uses:burn_charcoal.damp_wood"}
-{"stretch": "iii-5", "from": "candle ends", "source": "game:candle_ends"}
 {"stretch": "iii-5", "from": "days since B29", "source": "days:B29"}
 {"stretch": "iii-5", "from": "days since the elk came onto the ground", "source": "days:elk_lean", "as": "words"}
 {"stretch": "iii-5", "from": "drive_elk's odds that they go", "source": "odds:drive_elk.they_go_and_one_is_killed"}
@@ -560,8 +556,6 @@
 {"stretch": "iii-5", "from": "nights_left", "source": "nights_left"}
 {"stretch": "iii-5", "from": "nights_left with one cart fewer", "source": "max(0, nights_left - 1)", "as": "words"}
 {"stretch": "iii-5", "from": "people on the ridge", "source": "game:people_ridge"}
-{"stretch": "iii-5", "from": "pins left in the box", "source": "game:pins_box"}
-{"stretch": "iii-5", "from": "pins made today", "source": "game:pins_today"}
 {"stretch": "iii-5", "from": "r_ash_next", "source": "rate:iii-5/r_ash_next"}
 {"stretch": "iii-5", "from": "r_cart_drivers", "source": "abs(rate:iii-5/r_cart_drivers)"}
 {"stretch": "iii-5", "from": "r_cart_drivers_two", "source": "abs(rate:iii-5/r_cart_drivers_two)"}
@@ -627,7 +621,6 @@
 {"stretch": "iii-5", "from": "r_shift_left, as a percent less", "source": "rate:iii-5/r_shift_left * 100"}
 {"stretch": "iii-5", "from": "sides of meat in the cold store before", "source": "game:meat_sides_before"}
 {"stretch": "iii-5", "from": "sides of meat saved, half of what was there", "source": "game:meat_sides_before / 2"}
-{"stretch": "iii-5", "from": "stones Martin has carried today", "source": "game:stones_martin_today"}
 {"stretch": "iii-5", "from": "the ash the hold took", "source": "cost:o_seam.ash.pale_ash"}
 {"stretch": "iii-5", "from": "the ash the reach took", "source": "cost:o_far.ash.pale_ash", "as": "words"}
 {"stretch": "iii-5", "from": "the charcoal at home over r_post_burn_clear", "source": "down(store:charcoal / -rate:iii-5/r_post_burn_clear)", "as": "words"}
@@ -643,11 +636,9 @@
 {"stretch": "iii-5", "from": "what the thing it stands at takes today", "source": "game:working_takes"}
 {"stretch": "iii-5", "from": "what the working moves in a day, at today's feeds (r_moves, r_feed_*)", "source": "game:working_moves"}
 {"stretch": "iii-5", "from": "whichever of Davy, Lettice, Baldwin and Nest live at the post", "source": "game:post_dwellers"}
-{"stretch": "iii-6", "from": "baskets of charcoal a day more that the forge burns, now it gets less heat", "source": "game:forge_coal_more", "as": "words"}
 {"stretch": "iii-6", "from": "carry_post's hours_out over its stages", "source": "there:carry_post / stages:carry_post", "as": "words"}
 {"stretch": "iii-6", "from": "cost:o_nets.traps.ursulas_days", "source": "cost:o_nets.traps.ursulas_days"}
 {"stretch": "iii-6", "from": "cost:o_read.roads.scribes_days", "source": "cost:o_read.roads.scribes_days"}
-{"stretch": "iii-6", "from": "days sooner that the onions run out, with ten more at the pot", "source": "game:onion_days_sooner", "as": "words"}
 {"stretch": "iii-6", "from": "grind_lens's work_hh", "source": "work:grind_lens"}
 {"stretch": "iii-6", "from": "ii-4's r_boil_fuel", "source": "rate:ii-4/r_boil_fuel"}
 {"stretch": "iii-6", "from": "ii-4's r_clamp_tally", "source": [{"when": "patch_terms=lapsed", "source": "2 / 5"}, {"when": "always", "source": "1 / 3"}], "as": "in every"}
@@ -699,7 +690,6 @@
 {"stretch": "iii-6", "from": "r_winifred_slow", "source": "rate:iii-6/r_winifred_slow"}
 {"stretch": "iii-7", "from": "constance_up's when", "source": "4", "as": "words"}
 {"stretch": "iii-7", "from": "days:ladle_night", "source": "days:ladle_night"}
-{"stretch": "iii-7", "from": "eel_sign to III-8's Drift, at most", "source": "game:days_to_drift"}
 {"stretch": "iii-7", "from": "fed_sick with the sick's thing at this end", "source": "game:lesser_fed"}
 {"stretch": "iii-7", "from": "fresh_liver's pays", "source": "1", "as": "days"}
 {"stretch": "iii-7", "from": "pool_fish's pays", "source": "pays:pool_fish.meals"}
