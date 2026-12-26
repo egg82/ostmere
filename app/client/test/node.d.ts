@@ -18,3 +18,4 @@ declare module "node:child_process" {
 declare module "node:child_process" {
   export function execFileSync(file: string, args: string[], options: { encoding: "utf8"; stdio: string[] }): string;
 }
+declare function setImmediate(run: () => void): void;

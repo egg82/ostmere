@@ -47,7 +47,7 @@ def walked(loop: Played) -> int:
     return walks(loop)[0].work.start_value
 
 
-def on(loop: Played, hours: int, step: int = 1) -> Played:
+def on(loop: Played, hours: int, step: int = 1, folk: Mapping[Name, Value] = FOLK) -> Played:
     """So many hours on, a step at a time, through every dawn."""
     made = loop.plan.catalogue
     end = loop.economy.time + hours * HOUR
@@ -55,7 +55,7 @@ def on(loop: Played, hours: int, step: int = 1) -> Played:
         to_dawn = loop.economy.dusk + NIGHTFALL - loop.economy.time
         loop = went(loop, Fraction(min(step * HOUR, to_dawn, end - loop.economy.time), HOUR))
         if loop.economy.time == loop.economy.dusk + NIGHTFALL:
-            loop = town(made, dawn(loop.economy, made, facts_of(made, FOLK), frozenset(), 1).economy)
+            loop = Played(dawn(loop.economy, made, facts_of(made, folk), frozenset(), 1).economy, made, folk)
     return loop
 
 

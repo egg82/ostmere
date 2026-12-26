@@ -37,9 +37,10 @@ def told(**states: Value) -> Mapping[Name, Value]:
     return {**ROAD, **{(Fact.STATE, name): value for name, value in states.items()}}
 
 
-def north(made: Catalogue, oil: int, tank: int = 0, facts: Mapping[Name, Value] = ROAD) -> Played:
+def north(made: Catalogue, oil: int, tank: int = 0, facts: Mapping[Name, Value] = ROAD, **tallies: int) -> Played:
     stores = {"lamp_nights": oil} | ({"far_oil": tank} if tank else {})
-    return begun(past(holding(**stores), "iv-5/r_oil_start"), made, facts)
+    economy = replace(holding(**stores), tallies={f"lodge:{name}": n for name, n in tallies.items()})
+    return begun(past(economy, "iv-5/r_oil_start"), made, facts)
 
 
 def whole(made: Catalogue) -> Fraction:
@@ -142,8 +143,8 @@ def test_the_dark_pair_is_among_the_lamps_that_are_out(made: Catalogue) -> None:
         assert far(went(town, 13)) == "dark"
         now = town.now().town
         assert count_of(Measured("game:road_lamps"), now.economy, now.facts, made.crews) == lamps
-    for states, plain in (({"lamps_plain": 4}, 4), ({"lamps_plain": 4, **GONE}, 1), ({"lamps_plain": 2, **GONE}, 0)):
-        now = north(made, 200, facts=told(**FULL, **states)).now().town
+    for counted, states, plain in ((4, {}, 4), (4, GONE, 1), (2, GONE, 0)):
+        now = north(made, 200, facts=told(**FULL, **states), plain=counted).now().town
         assert count_of(StateTarget(StateId("lamps_plain")), now.economy, now.facts, made.crews) == plain
 
 

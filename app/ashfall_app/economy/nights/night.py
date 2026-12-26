@@ -19,6 +19,7 @@ from ..hands.claims import owe
 from ..live import LiveFacts
 from ..measures import DAYS, DUG, PEN_UNFED, PENNED
 from ..plan import NIGHTFALL, POST_MEALS, town_stores
+from .lenses import cracked
 from .raids import raided
 from .places import worn
 from .post import burned, landed
@@ -100,12 +101,16 @@ def worked(dawned: Dawned) -> Economy:
     return relit(dawned.town)
 
 
+def glass(dawned: Dawned) -> Economy:
+    return cracked(dawned.town, dawned.visited, dawned.seed)
+
+
 def printed(dawned: Dawned) -> Economy:
     """What the lines count by the day (item E9)."""
     return dawned.town.economy
 
 
-SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, worked, printed)
+SEAMS: tuple[Callable[[Dawned], Economy], ...] = (mixed, mended, banked, worked, glass, printed)
 
 
 def passed(dawned: Dawned) -> Billed:

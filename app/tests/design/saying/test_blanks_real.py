@@ -24,7 +24,7 @@ from ashfall_app.engine.core.ids import CardId, OfferId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
-from ashfall_app.game.blanks import GAME, OWED, numbers, owed
+from ashfall_app.game.blanks import GAME, OWED, WHO, numbers, owed
 from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -40,7 +40,7 @@ def refs(book: Catalogue) -> dict[str, Ref]:
 
 def sourced(ref: Ref) -> bool:
     if ref.kind in ("game", "people"):
-        return ref.parts[0] in ({*GAME, *NAMED} if ref.kind == "game" else HEADS)
+        return ref.parts[0] in ({*GAME, *NAMED, *WHO} if ref.kind == "game" else HEADS)
     return ref.kind in STORY or ref.kind in KINDS
 
 

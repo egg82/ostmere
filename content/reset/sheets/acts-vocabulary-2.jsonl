@@ -648,7 +648,7 @@
 {"field": "for", "value": "place with its bar not full", "what": "each place the light reaches whose bar isn't full"}
 {"field": "for", "value": "plain lamp standing in (lamps_gone)", "what": "each plain lamp standing in for one that went out, lamps_gone of them"}
 {"field": "for", "value": "plain_lamp", "what": "each road lamp with no stone, lamps_plain of them"}
-{"field": "for", "value": "plain_lamp_warmed", "what": "each plain road lamp warmed by hand"}
+{"field": "for", "value": "plain_lamp_warmed", "what": "each plain road lamp the player warms by hand: the far pair only while road_oil is unset"}
 {"field": "for", "value": "point of the named partner material", "what": "each point of the partner material that `what` names"}
 {"field": "for", "value": "raid", "what": "each raid"}
 {"field": "for", "value": "raid on a fuel cart", "what": "each raid that stops a fuel cart"}

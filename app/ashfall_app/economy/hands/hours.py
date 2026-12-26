@@ -5,6 +5,7 @@ from fractions import Fraction
 from ...design.effects import COMES_TO_HOLD, CardTarget, CrewTarget, Do, Effect, Flow, Measured, On, PersonTarget, Per, StateTarget, StoreTarget
 from ...design.ids import PLAYER, EffectId
 from ...engine.core.ids import CardId, StoreId
+from ..settling.counts import COUNTED
 
 HAND_HOURS = StoreId("hand_hours")
 A_DAY = 24
@@ -36,7 +37,7 @@ def _in_hours(effect: Effect) -> bool:
 
 
 def _plain(effect: Effect) -> bool:
-    return bool(effect.reaches) and not isinstance(effect.amount, Measured) and not any(isinstance(t, CrewTarget | Measured) for t in effect.each)
+    return bool(effect.reaches) and not isinstance(effect.amount, Measured) and not any(isinstance(t, CrewTarget | Measured) and t not in COUNTED for t in effect.each)
 
 
 def _of_their_day(effect: Effect) -> bool:
@@ -60,7 +61,7 @@ def held_daily(effect: Effect) -> bool:
     if effect.on is On.HOURS:
         return is_less(effect) and (_of_their_day(effect) or _of_the_towns_week(effect))
     if effect.per is Per.EACH and effect.on is On.SHARE:
-        return _takes(effect) and bool(effect.each) and all(isinstance(t, StateTarget) for t in effect.each)
+        return _takes(effect) and bool(effect.each) and all(isinstance(t, StateTarget) or t in COUNTED for t in effect.each)
     if effect.per is not Per.DAY or not _known(effect):
         return False
     if effect.on is On.SHARE:

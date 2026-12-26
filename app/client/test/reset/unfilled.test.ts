@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { FakeEl } from "../fake-dom";
+import { skipClock } from "../skip-clock";
 import { filesIn, page, wait } from "./page";
 
 const SHEETS = "../../content/reset/sheets";
@@ -30,7 +31,15 @@ function examples({ text = "", fills = {} }: Line): string[] {
 const left = filesIn(SHEETS, ".jsonl").flatMap((f) => readFileSync(`${SHEETS}/${f}`, "utf8").split("\n")).filter((r) => r.includes('"example"'))
   .flatMap((r) => examples(JSON.parse(r) as Line));
 assert.ok(left.length > 4000, `${left.length} examples`);
-const faults = (said: string): string[] => [...(said.match(/.{0,30}\{.{0,30}/g) ?? []), ...left.filter((x) => said.includes(x))];
+// Looked for by their first eight letters, which each has (the words round it are that long): what is said is read once.
+const starts = new Map<string, string[]>();
+for (const x of left) starts.set(x.slice(0, 8), [...(starts.get(x.slice(0, 8)) ?? []), x]);
+function heardIn(said: string): string[] {
+  const out = new Set<string>();
+  for (let i = 0; i + 8 <= said.length; i++) for (const x of starts.get(said.slice(i, i + 8)) ?? []) if (said.startsWith(x, i)) out.add(x);
+  return [...out];
+}
+const faults = (said: string): string[] => [...(said.includes("{") ? said.match(/.{0,30}\{.{0,30}/g)! : []), ...heardIn(said)];
 
 const SPOKEN = ["aria-label", "title", "alt", "placeholder", "aria-description"];
 const says = (n: FakeEl): string[] => [n.textContent, ...n.querySelectorAll("*").flatMap((x) => SPOKEN.map((a) => x.getAttribute(a) ?? "")).filter(Boolean)];
@@ -63,15 +72,18 @@ const [plain] = examples({ text: "They counted {n} brushes in the yard", fills: 
 assert.equal(plain, "They counted six brushes in the ");
 assert.equal(faults(`x ${left[0]!} y`).length > 0 && faults("You have {n} left").length === 1, true);
 assert.deepEqual(faults("You have 6 left"), []);
+assert.equal(heardIn(left.join("\n")).length, new Set(left).size);   // every one of them is found
 
 const names = filesIn("fixtures/reset", ".json").map((f) => f.slice(0, -5));
 assert.ok(names.length > 25);
 let pressed = 0;
+const stop = skipClock();
 for (const name of names) {
   const { text, presses } = await said(name);
   assert.ok(presses < MOST_PRESSES, `${name} never ends`);
   assert.deepEqual(faults(text), [], name);
   pressed += presses;
 }
+stop();
 assert.ok(pressed > names.length * 5, `only ${pressed} buttons were pressed`);
 console.log(`unfilled: ${names.length} payloads, ${pressed} presses`);

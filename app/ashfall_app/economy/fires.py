@@ -8,6 +8,7 @@ from .hands.claims import owe
 from .hands.first_shares import start_crews, start_with
 from .hands.fresh import answered, hurt_on
 from .hands.leaving import owed_by
+from .nights.mend import mended
 from ..design.cards import Card
 from ..design.conditions import Fact
 from ..design.effects import Effect
@@ -16,6 +17,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .food import is_food
 from .limits.kinds import starts
+from .nights.bound import lit
 from .nights.post import sent_fuel
 from .plan import town_stores
 from .settling.signs import signed
@@ -48,6 +50,7 @@ def fired(town: Town) -> Economy:
             owed = any(claim.source == effect.id and claim.done_at is None for claim in town.economy.claims)
             economy = town.economy if owed else owe(town, effect)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
+    town = replace(town, economy=mended(town))
     for effect in town.plan.first_shares:
         if effect.id not in town.economy.spent and acts(town, effect):
             town = replace(town, economy=start_with(town, effect))
@@ -55,6 +58,7 @@ def fired(town: Town) -> Economy:
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:
             town = _with(town, town.plan.catalogue.cards[ident], state)
+            town = replace(town, economy=lit(replace(town, facts=as_it_went(town, ident, state.last_trip, state.settings)), state))
             economy = hurt_on(town, ident) if state.harmed else town.economy
             cards = {**economy.cards, ident: replace(economy.cards[ident], owed=False, harmed=False)}
             town = replace(town, economy=replace(economy, cards=cards))
