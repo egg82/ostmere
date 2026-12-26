@@ -40,30 +40,67 @@ def light(save: Save) -> Light:
     return got.light
 
 
-def lights(save: Save, hours: Iterable[int], watched_from: int | None) -> list[Light]:
-    """At each of these hours after the save's: by a visit every ten minutes from that hour on, or by one that plays it all back."""
-    start, out, now = save.economy.time, list[Light](), save
-    if watched_from:
-        now = advance(save, made(), start + watched_from * 3_600).save
+def lit(now: Save) -> Light:
+    """Its light, the scene landed."""
+    assert StretchId("i-0") in now.story.ended
+    return light(now)
+
+
+def played_back(save: Save, hour: int) -> Save:
+    """By a visit that plays it all back, so many hours after the save's."""
+    return advance(save, made(), save.economy.time + hour * 3_600).save
+
+
+def ten_minutes_on(now: Save) -> Save:
+    return decode(encode(advance(now, made(), now.economy.time + 600).save))
+
+
+def watched(save: Save, now: Save, hours: Iterable[int]) -> list[Light]:
+    """At each of these hours after the save's, by a visit every ten minutes from `now` on."""
+    start, out = save.economy.time, list[Light]()
     for hour in hours:
-        if watched_from is not None:
-            while now.economy.time < start + hour * 3_600:
-                now = decode(encode(advance(now, made(), now.economy.time + 600).save))
-        else:
-            now = advance(save, made(), start + hour * 3_600).save
-        assert StretchId("i-0") in now.story.ended
-        out.append(light(now))
+        while now.economy.time < start + hour * 3_600:
+            now = ten_minutes_on(now)
+        out.append(lit(now))
     return out
 
 
-@pytest.mark.parametrize(("hours", "watched_from"), [((1, 7, 8), None), ((19,), None), ((20,), None), ((1, 7, 8), 0), ((19, 20), 8)])
-@pytest.mark.parametrize(("ends", "story", "want"), [
+ENDS = [
     (EVENING, Light.DAY, {1: Light.DAY, 7: Light.DAY, 8: Light.DAY, 19: Light.DAY, 20: Light.NIGHT}),
     (MORNING, Light.DAY, {1: Light.DAY, 7: Light.DAY, 8: Light.NIGHT, 19: Light.NIGHT, 20: Light.DAY}),
     (MORNING, Light.NIGHT, {1: Light.NIGHT, 7: Light.NIGHT, 8: Light.NIGHT, 19: Light.NIGHT, 20: Light.DAY}),
-    (EVENING, Light.NIGHT, {1: Light.NIGHT, 7: Light.NIGHT, 8: Light.DAY, 19: Light.DAY, 20: Light.NIGHT})])
-def test_the_light_holds_until_the_clocks_next_dawn_or_nightfall(ends: int, story: Light, want: dict[int, Light], hours: tuple[int, ...],
-                                                                       watched_from: int | None) -> None:
+    (EVENING, Light.NIGHT, {1: Light.NIGHT, 7: Light.NIGHT, 8: Light.DAY, 19: Light.DAY, 20: Light.NIGHT})]
+
+
+@pytest.fixture(scope="module", params=ENDS, ids=["evening-day", "morning-day", "morning-night", "evening-night"])
+def ended(request: pytest.FixtureRequest) -> tuple[Save, dict[int, Light]]:
+    ends, story, want = request.param
     save = about_to_end(ends, story)
     assert StretchId("i-0") not in save.story.ended
-    assert lights(save, hours, watched_from) == [want[hour] for hour in hours]
+    return save, want
+
+
+@pytest.fixture(scope="module")
+def first_look(ended: tuple[Save, dict[int, Light]]) -> Save:
+    return ten_minutes_on(ended[0])
+
+
+@pytest.fixture(scope="module")
+def back_at_eight_hours(ended: tuple[Save, dict[int, Light]]) -> Save:
+    return played_back(ended[0], 8)
+
+
+@pytest.mark.parametrize("hour", [1, 7, 8, 19, 20])
+def test_the_light_holds_until_the_clocks_next_dawn_or_nightfall(ended: tuple[Save, dict[int, Light]], hour: int) -> None:
+    save, want = ended
+    assert lit(played_back(save, hour)) == want[hour]
+
+
+def test_it_holds_as_well_for_one_who_looks_every_ten_minutes(ended: tuple[Save, dict[int, Light]], first_look: Save) -> None:
+    save, want = ended
+    assert watched(save, first_look, (1, 7, 8)) == [want[hour] for hour in (1, 7, 8)]
+
+
+def test_it_holds_as_well_for_one_who_comes_back_and_looks_on(ended: tuple[Save, dict[int, Light]], back_at_eight_hours: Save) -> None:
+    save, want = ended
+    assert watched(save, back_at_eight_hours, (19, 20)) == [want[hour] for hour in (19, 20)]

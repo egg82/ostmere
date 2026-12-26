@@ -4,6 +4,9 @@ play of the opening ends with, handed over. No standing card's stage is written 
 Last, five days of a town in which nobody fetches food (EN56, ruling 575), stepped by hand: the loop sets `no_meal` and ends it by
 itself. What is planted is what is in the stores."""
 from dataclasses import replace
+from itertools import pairwise
+
+import pytest
 
 from ashfall_app.design.conditions import Atom, Condition, Fact
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, StateId
@@ -208,15 +211,28 @@ def built(save: Save) -> Segment:
     return work
 
 
-def test_two_days_with_nobody_on_food_hour_by_hour() -> None:
-    start = with_nobody_on_food()
+@pytest.fixture(scope="module")
+def nobody_on_food() -> Save:
+    return with_nobody_on_food()
+
+
+@pytest.fixture(scope="module")
+def two_days(nobody_on_food: Save) -> list[Save]:
+    """As it was, and after each step of just under an hour."""
+    saves = [nobody_on_food]
+    end = nobody_on_food.economy.time + 2 * DAY
+    while saves[-1].economy.time < end:
+        saves.append(advance(saves[-1], made(), min(end, saves[-1].economy.time + HOUR - 29)).save)
+    return saves
+
+
+def test_two_days_with_nobody_on_food_hour_by_hour(two_days: list[Save]) -> None:
+    start = two_days[0]
     mine = {"player": {"cut_wood"}, "lucy": {"larder_floor", "cut_wood"}}
     assert hands(start) == mine and not dry(start)
-    end = start.economy.time + 2 * DAY
-    save, spells, waiting = start, 0, list[Segment]()
-    while save.economy.time < end:
-        was = dry(save)
-        save = advance(save, made(), min(end, save.economy.time + HOUR - 29)).save
+    spells, waiting = 0, list[Segment]()
+    for before, save in pairwise(two_days):
+        was = dry(before)
         if dry(save):
             spells += not was
             assert hands(save) == {"player": {"cut_wood"}, "lucy": FETCH}
@@ -229,10 +245,13 @@ def test_two_days_with_nobody_on_food_hour_by_hour() -> None:
     assert spells > 1, "the pot empties again and again"
     assert waiting and waiting[0].rate == 0 < waiting[0].start_value
     assert {w.start_value for w in waiting} == {waiting[0].start_value}, "the build waits and loses nothing"
-    assert advance(start, made(), end).save == save
 
 
-def test_after_five_days_with_nobody_on_food_the_build_is_done() -> None:
-    save = with_nobody_on_food()
-    save = advance(save, made(), save.economy.time + 5 * DAY).save
+def test_two_days_in_one_settle_are_as_hour_by_hour(two_days: list[Save]) -> None:
+    start = two_days[0]
+    assert advance(start, made(), start.economy.time + 2 * DAY).save == two_days[-1]
+
+
+def test_after_five_days_with_nobody_on_food_the_build_is_done(nobody_on_food: Save) -> None:
+    save = advance(nobody_on_food, made(), nobody_on_food.economy.time + 5 * DAY).save
     assert hands(save)["lucy"] == (FETCH if dry(save) else {"cut_wood"})

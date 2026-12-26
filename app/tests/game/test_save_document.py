@@ -6,7 +6,7 @@ from fractions import Fraction
 from typing import Any
 
 import pytest
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, find, given, settings
 from hypothesis import strategies as st
 
 from ashfall_app.design.ids import PersonId, StateId
@@ -42,6 +42,13 @@ def test_a_late_save_comes_back_as_it_was():
     assert 100_000 < len(LATE_TEXT.encode()) < MOST_BYTES
 
 
+@pytest.fixture(scope="module")
+def alphabet() -> None:
+    """Timed apart: in a fresh checkout the first text drawn builds Hypothesis's table of characters."""
+    find(st.text(min_size=1), bool, settings=settings(database=None, derandomize=True))
+
+
+@pytest.mark.usefixtures("alphabet")
 @pytest.mark.parametrize("part", [Calendar, Economy, Story, Page])
 @settings(max_examples=10, deadline=None, derandomize=True, suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
 @given(st.data())

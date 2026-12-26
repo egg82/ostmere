@@ -17,7 +17,14 @@ from ashfall_app.game.town import picture
 from ashfall_app.design.ids import PlaceId
 from tests.design.design_sheets import compiled
 from tests.game.opening.drawn.test_still_drawn import put_so
-from tests.game.opening.test_handover import FIRST, before, over
+from tests.game.opening.test_handover import FIRST, before, made, over
+
+
+@pytest.fixture(scope="module", autouse=True)
+def sheets() -> None:
+    """Timed apart from the checks: the first to ask compiles them."""
+    compiled()
+    made()
 
 
 def holding(save: Save, **stores: int) -> Save:
