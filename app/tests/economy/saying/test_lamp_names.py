@@ -7,6 +7,7 @@ from tests.story import small as story
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Value
 from ashfall_app.design.ids import StretchId
+from ashfall_app.design.saying.sums import NoNumber
 from ashfall_app.game.api import new_save
 from ashfall_app.game.save import Save
 
@@ -32,3 +33,14 @@ def test_a_full_road_takes_no_stones(made: Catalogue) -> None:
 @pytest.mark.parametrize(("lamps", "percent"), [((2, 2, 2), 24), ((4, 4, 1), 51), ((0, 0, 0), 0)])
 def test_the_beacons_share_is_four_a_lamp_and_fifteen_past_eight(made: Catalogue, lamps: tuple[int, int, int], percent: int) -> None:
     assert asked(road(made, lamps, o_cold="beacon"), made, "beacon_share_total") == percent
+
+
+@pytest.mark.parametrize(("lamps", "last"), [((4, 4, 4), "tenth"), ((2, 2, 2), "fourth"), ((1, 1, 1), "first")])
+def test_the_last_lamp_filled_is_two_short_of_those_that_stand(made: Catalogue, lamps: tuple[int, int, int], last: str) -> None:
+    assert f"stop at the {last}." in said(road(made, lamps), made, "where_house.9")
+
+
+def test_no_lamp_is_the_last_filled_where_only_the_far_pair_stands(made: Catalogue) -> None:
+    with pytest.raises(NoNumber):
+        asked(road(made, (2, 0, 0)), made, "last_lamp_filled")
+    assert "stop at the [?]." in said(road(made, (2, 0, 0)), made, "where_house.9")

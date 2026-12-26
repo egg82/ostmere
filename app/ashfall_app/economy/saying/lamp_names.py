@@ -5,12 +5,13 @@ from fractions import Fraction
 from ...design.cards import SetTo
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId, StateId
-from ...design.saying.sums import Answer
+from ...design.saying.sums import Answer, NoNumber
+from ...design.saying.words import SAID
 from ...engine.core.ids import CardId
 from ..hands.claims import number_for
 from ..nights.bound import price
 from ..nights.counted import BOUND, STRETCHES
-from ..settling.counts import BEACON_SHARE, FILL_IN, standing
+from ..settling.counts import BEACON_SHARE, FAR_PAIR, FILL_IN, standing
 from ..stores import acts
 from .asked import TownAsked, amount
 
@@ -42,6 +43,15 @@ def _beacon_share_total(town: TownAsked) -> Fraction:
     return amount(each) * number_for(now, each) + (amount(second) if acts(now, second) else 0)
 
 
+def _last_lamp_filled(town: TownAsked) -> str:
+    """Numbered from the gate, and the furthest two are the ones that go without (EN129)."""
+    last = standing(_facts(town)) - FAR_PAIR
+    if last <= 0:
+        raise NoNumber("no lamp is filled")
+    return SAID["ordinal"](Fraction(last))
+
+
 LAMPS: Mapping[str, Callable[[TownAsked], Answer]] = {
     "lodge_stones_total": _lodge_stones_total, "beacon_share_total": _beacon_share_total,
+    "last_lamp_filled": _last_lamp_filled,
 }
