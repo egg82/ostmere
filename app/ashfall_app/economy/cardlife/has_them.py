@@ -41,7 +41,7 @@ def jobs_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId
     cards = town.plan.catalogue.cards
     out = busy_with(town.economy, town.plan.catalogue, who)
     on = tuple((card, n) for card, n in bar.lines.items() if n)
-    crew, work = _crews_work(town, who, {card for card, _ in on}) 
+    crew, work = _crews_work(town, who, {card for card, _ in on})
     if any(card in mix and card not in work for card, _ in on):
         crew = None
     claims = tuple(c for c in bar.claims if c.gets)
