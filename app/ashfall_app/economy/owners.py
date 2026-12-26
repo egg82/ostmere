@@ -16,7 +16,7 @@ from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
 from .nights.counted import SILVER, STONE
-from .limits.kinds import HER_SHARE, NO_STORE, fires, is_gift, none_comes_back, spoils, starts
+from .limits.kinds import HER_SHARE, NIGHTS_OF_WOOD, NO_STORE, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS
 
@@ -81,7 +81,7 @@ def kind(effect: Effect) -> str | None:
         return "every"
     if effect.after is not None:
         return "after"
-    if effect.unit is not None and not spoils(effect):
+    if effect.unit not in (None, NIGHTS_OF_WOOD) and not spoils(effect):
         return effect.unit
     if effect.held_in is Holder.CELLAR:
         return None

@@ -24,6 +24,7 @@ from .settling.signs import signed
 from .shares import WHOLE
 from .state import CardState, Economy, Trip
 from .limits.floors import spare
+from .limits.wood import in_dry_wood
 from .stores import Town, acts, scaled
 from .went import acts_on, as_it_went, walkers
 
@@ -104,6 +105,7 @@ def taken_along(town: Town, card: Card, trip: Trip) -> Economy:
 
 
 def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
+    effect = in_dry_wood(town, effect)
     for store in town_stores(effect):
         there = held(town, store)
         if starts(effect) and store in town.economy.stores:

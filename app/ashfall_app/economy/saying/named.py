@@ -5,7 +5,6 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.conditions import Atom, Fact, Name, Value
-from ...design.effects import On, Per
 from ...design.evaluate import first
 from ...design.facts import KeptFacts
 from ...design.ids import PLAYER, EffectId, StateId
@@ -18,11 +17,11 @@ from ..hands.bar import bar_of
 from ..hands.people import Folk, in_town
 from ..limits.inside import inside
 from ..limits.pools import left_standing
+from ..limits.wood import fire_burn_night
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
-from ..plan import HOURS
 from ..settling.counts import LAMPS_BEFORE
 from ..state import CardState
-from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
+from ..stores import EATS, LAMP_OIL, MEALS, STRIPS, amount_in, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
 from .food_names import FOOD as FOOD_NAMES
 from .lamp_names import LAMPS as LAMP_NAMES
@@ -30,11 +29,7 @@ from .road_names import ROAD as ROAD_NAMES
 from .working_names import WORKING as WORKING_NAMES
 
 def _fire_burn_night(town: TownAsked) -> Answer:
-    """What the needs for dry wood that hold now come to over a day and its night."""
-    at = town.at.town
-    return sum((-n * (1 if e.per is Per.NIGHT else Fraction(DAY, HOURS[e.per]))
-                for e in (*at.plan.even, *at.plan.nightly) if e.on is On.NEED and acts(at, e)
-                for store, n in amounts(at, e) if store == DRY_WOOD), Fraction(0))
+    return fire_burn_night(town.at.town)
 
 
 def _bank_stones(town: TownAsked) -> Answer:

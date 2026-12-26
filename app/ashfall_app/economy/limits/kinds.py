@@ -20,6 +20,10 @@ _GIFTS: Same[tuple[Effect, ...]] = Same()
 _LOADED: Same[frozenset[EffectId]] = Same()
 
 
+NIGHTS_OF_WOOD = StoreId("nights_of_wood")
+"""A count of nights, not a store: limits/wood.py takes it out of the dry wood."""
+
+
 def fires(effect: Effect) -> bool:
     """It is `once`, or `each` time a card finishes, or for each thing a standing card uses or makes. Any other waits for something
     that no card does, such as a raid or a state's count going up."""
