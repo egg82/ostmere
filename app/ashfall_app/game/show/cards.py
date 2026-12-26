@@ -44,6 +44,7 @@ from ..sharing import asks_share, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
 from .tasks.everyday import everyday
+from .tasks.fill import fill
 from .kept import found_at, run_waits, waited_on
 from .next.opens import may_queue, opens_at
 from .head import change
@@ -63,7 +64,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
                  for card in d.cards)
     block = everyday(d)
     return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others
-                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False) if card.card in block else _asking(d, card) for card in made), block)
+                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False, fill=fill(d, card.card)) if card.card in block else _asking(d, card) for card in made), block)
 
 
 def _in_order(made: tuple[CardView, ...], block: tuple[CardId, ...]) -> tuple[CardView, ...]:

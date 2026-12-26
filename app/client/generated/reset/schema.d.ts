@@ -671,6 +671,8 @@ export interface components {
              *     are empty while the line is closed.
              */
             hour: components["schemas"]["Hour"] | null;
+            /** @description An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does. */
+            fill: components["schemas"]["Motion"] | null;
             /**
              * @description What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for "Add job". Null: the job
              *     ends, has no round (`hour` says it) or is a party's.
