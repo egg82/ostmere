@@ -39,3 +39,17 @@ def test_old_oil_takes_the_causeway_and_the_walks_off_the_store(made: Catalogue,
 
 def test_the_nights_are_a_number(made: Catalogue) -> None:
     assert isinstance(said(made, "store_nights", {}, lamp_nights=75), Fraction)
+
+
+@pytest.mark.parametrize(("reserve", "says"), [(105, 105), (0, 0)])
+def test_the_reserve_is_what_its_own_store_holds(made: Catalogue, reserve: int, says: int) -> None:
+    assert said(made, "reserve_lamp_nights", {}, lamp_nights=75, reserve_oil=reserve) == says
+
+
+@pytest.mark.parametrize(("face", "eyes", "burns"), [("open", "stay", Fraction(5)), ("shut", "stay", Fraction(5, 2)),
+                                                     ("open", "dark", Fraction(0))])
+def test_the_mine_burns_its_faces_lamps_and_ralphs_own(made: Catalogue, face: str, eyes: str, burns: Fraction) -> None:
+    """iv-7's r_ralph_lamp, 1, beside iv-5's 4 or 1.5. In the dark neither burns."""
+    told: dict[Name, Value] = {(Fact.OPENED, "iv-7"): True, (Fact.SEEN, "ralph_offer"): True, (Fact.STATE, "night_face"): face,
+                               (Fact.STATE, "ralph_eyes"): eyes}
+    assert said(made, "mine_lamp_oil", told, lamp_nights=75) == burns

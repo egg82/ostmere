@@ -17,7 +17,7 @@ from ..limits.pools import left_standing
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, nights_of_oil
 from ..plan import HOURS
 from ..state import CardState
-from ..stores import DRY_WOOD, EATS, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths
+from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
 
 def _fire_burn_night(town: TownAsked) -> Answer:
@@ -158,6 +158,12 @@ def _store_nights(state: str, value: str) -> Callable[[TownAsked], Answer]:
     return nights
 
 
+def _mine_lamp_oil(town: TownAsked) -> Fraction:
+    """What the mine's lamps and Ralph's own take of tonight's oil. A face that doesn't burn adds nothing."""
+    wants = tonight(town.at.town, LAMP_OIL)
+    return sum((wants.get(EffectId(name), Fraction(0)) for name in MINE_LAMPS), Fraction(0))
+
+
 def _fits(town: TownAsked, store: StoreId) -> Fraction:
     """What a gift to the cellar brings: what the store and its cellar have room for now, and no more than the cellar alone holds."""
     now = town.at.town
@@ -166,6 +172,8 @@ def _fits(town: TownAsked, store: StoreId) -> Fraction:
 
 ROOTS = StoreId("roots")
 OLD_OIL, BURN, KEEP = "old_oil", "burn", "keep"
+RESERVE_OIL = StoreId("reserve_oil")
+MINE_LAMPS = "iv-5/r_oil_mine", "iv-5/r_oil_mine_shut", "iv-7/r_ralph_lamp"
 ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
@@ -184,6 +192,8 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "cellar_room_roots": _roots_fit, "cellar_room_strips": lambda town: _fits(town, STRIPS),
     "store_nights": _store_nights(NIGHT_FACE, OPEN), "store_nights_one_face": _store_nights(NIGHT_FACE, SHUT),
     "store_nights_old_oil": _store_nights(OLD_OIL, BURN), "store_nights_no_old_oil": _store_nights(OLD_OIL, KEEP),
+    "reserve_lamp_nights": lambda town: Fraction(amount_in(town.at.town.economy, RESERVE_OIL), QUANTITY_SCALE),
+    "mine_lamp_oil": _mine_lamp_oil,
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""
