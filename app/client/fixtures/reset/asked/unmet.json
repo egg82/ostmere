@@ -1934,6 +1934,18 @@
     "text": "Save as new"
    },
    {
+    "word": "save_mine",
+    "text": "Only for you"
+   },
+   {
+    "word": "save_theirs",
+    "text": "Only for {who}"
+   },
+   {
+    "word": "save_all",
+    "text": "For all of you"
+   },
+   {
     "word": "add",
     "text": "Add"
    },
