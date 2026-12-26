@@ -17,6 +17,7 @@ from ..desk import TOWN, Desk
 from ..kept import kept_words
 from ..names import card_name
 from ..places import opened_pages
+from ..names import claim_word
 from ..said import called
 
 
@@ -29,7 +30,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
     template = d.words.own.get("state:doing", "")
     fed, food = getting_food(d.at.town), d.words.own.get("state:getting_food", "")
     crews, sole = crews_by(d.at.town), one_named(d.at.town)
-    claiming = {who for worker in hands_now(d.at.town) if worker.claims for who, _ in worker.people}
+    claiming = _claiming(d)
     out = list[PersonView]()
     where = _where(d)
     for who, place in where.items():
@@ -40,13 +41,23 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
         kept, out_on = _kept(d, who), busy_with(d.at.town.economy, d.catalogue, who)
         if not job and kept is None:
             busy = hands.get(who) or who in claiming or out_on
-            job = d.words.own.get("state:at_work" if busy else "state:idle", "")
+            job = claiming.get(who) or d.words.own.get("state:at_work" if busy else "state:idle", "")
         doing = template.replace("{person}", called(d, who, d.facts)).replace("{job}", job) if job else ""
         crew = crews.get(who)
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
                               at or (out_on if out_on in shown else None)))
     return tuple(out)
+
+
+def _claiming(d: Desk) -> Mapping[PersonId, str]:
+    """Who is on a claim, with the word of the first of theirs that has one (702), or nothing."""
+    out = dict[PersonId, str]()
+    for worker in hands_now(d.at.town):
+        if worker.claims:
+            said = next((w for part in worker.claims if (w := claim_word(d, part.source))), "")
+            out |= {who: said for who, _ in worker.people}
+    return out
 
 
 def _where(d: Desk) -> Mapping[PersonId, PlaceId]:

@@ -98,14 +98,22 @@ def _said(d: Desk, cause: str) -> str:
 
 
 def _claim(d: Desk, claim: ClaimView) -> str:
-    """The rate's own word, or the answer's button (455), or else the card on screen that it is worked on."""
+    """The claim's own word, or else the card on screen that it is worked on."""
+    if said := claim_word(d, claim.source):
+        return said
     effect = d.catalogue.effects.get(EffectId(claim.source))
     if effect and effect.claim_as:
-        return d.words.own.get(f"claim:{effect.claim_as}", "")
-    if button := next((c.words for c in d.save.economy.claims if c.source == claim.source and c.words), ""):
-        return button
+        return ""
     shown = {c.id for c in d.cards}
     return next((card_name(d, t.card) for t in (effect.within if effect else ()) if isinstance(t, CardTarget) and t.card in shown), "")
+
+
+def claim_word(d: Desk, source: str) -> str:
+    """The rate's own word, or else the answer's button (455). Empty: the claim has none."""
+    effect = d.catalogue.effects.get(EffectId(source))
+    if effect and effect.claim_as:
+        return d.words.own.get(f"claim:{effect.claim_as}", "")
+    return next((c.words for c in d.save.economy.claims if c.source == source and c.words), "")
 
 
 def _made(d: Desk, mix: Mix) -> str:
