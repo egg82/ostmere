@@ -10,7 +10,7 @@ import type { Editing } from "../editing";
 import { idleIn, idlePercent, nameOf, noMixOn } from "../facts";
 import { byRule } from "../list/list";
 import type { Row } from "./rows";
-import { HALF, keyOf, refOf, shareOf, wholes, WHOLE, type Ref } from "../shares";
+import { counted, HALF, keyOf, refOf, shareOf, wholes, WHOLE, type Ref } from "../shares";
 
 type Preview = Wire["Preview"] | null;
 
@@ -53,7 +53,7 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
   const sides: Sides = { view, owner: day.owner, was, after: edited(draft) || now.unsaved ? after : running ? null : saved, pending };
   const skills: Sides = !edited(draft) && running ? { ...sides, was: after, after } : sides;
   const bar = day.owner !== view.days[0]?.owner ? null : after?.bar ?? (running ? view.bar : null);
-  const idle = idleIn(view, bar, draft.now);
+  const counts = counted(draft.now, now.aside), idle = idleIn(view, bar, counts);
   const refs = draft.now.map(refOf);
   const open = refs.map(keyOf).find((k) => k === tuned) ?? (refs[0] ? keyOf(refs[0]) : null);
   const over = new Set(now.finished.map(keyOf));
@@ -65,7 +65,7 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
     return [...stores.map((s) => storeLine(ctx, sides, s, ref.id, false)), ...never, ...takes(ctx, sides, ref.id).map((s) => storeLine(ctx, sides, s, ref.id, false)), ...skillsOf(ctx, skills, ref.id)];
   };
   const waits = waitLines(ctx, day);
-  const said = wholes(draft.now).parts, asSaved = wholes(mix.parts).parts;
+  const said = wholes(counts).parts.map((n, i) => (counts[i]!.share === draft.now[i]!.share ? n : Math.round(draft.now[i]!.share / 100))), asSaved = wholes(mix.parts).parts;
   const rows = refs.map((ref, order): Row => {
     const share = shareOf(draft.now, ref), isOpen = keyOf(ref) === open;
     const held = now.unsaved ? -1 : mix.parts.findIndex((p) => keyOf(refOf(p)) === keyOf(ref));
