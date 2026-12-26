@@ -47,10 +47,10 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
   button.dataset["owner"] = crew?.owner ?? day.owner;
   const on = held || noMixOn(day) ? undefined : mixOf(view, day), [first, ...rest] = on?.parts ?? [];
   const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
-  fill(button, [says, mix?.name, split, whose, by], () => {
+  fill(button, [says, mix?.name, split, mix?.retired?.id, whose, by], () => {
     const nodes = [...lead()];
     if (mix) {
-      const at = el("span", "person-mix"), bar = el("span", "mix-split");
+      const at = el("span", mix.retired ? "person-mix stopped" : "person-mix"), bar = el("span", "mix-split");
       bar.setAttribute("aria-hidden", "true");
       bar.append(...split.map((share, i) => {
         const part = el("span", hueOf(i));

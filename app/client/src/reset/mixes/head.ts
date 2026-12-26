@@ -50,7 +50,8 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       named(ctx, mix, name, shown.name);
       setText(state, shown.state);
       const day = shown.view.days.find((d) => d.owner === shown.owner);
-      const part = day?.running === shown.mix && day.job === null ? day.mix_has : null;   // "after {job}" is no 0%
+      const stopped = shown.view.mixes.some((m) => m.mix === shown.mix && m.retired !== null);
+      const part = day?.running === shown.mix && day.job === null && !stopped ? day.mix_has : null;   // "after {job}" is no 0%
       has.hidden = part === null;
       setText(has, part === null ? "" : `${shared(part)}%`);
       const by = shown.view.days.find((d) => d.owner === day?.crew_has);

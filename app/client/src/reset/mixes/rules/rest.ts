@@ -14,10 +14,10 @@ export function restLine(ctx: ScreenContext, hooks: Hooks, now: () => RuleShown)
     const { rule } = now();
     if (rule.kind === "mix") hooks.openMix(rule.mix);
   });
-  const card = el("span"), why = el("small", "rule-why");
+  const card = el("span"), why = el("small", "rule-why"), stopped = el("small", "rule-stopped");
   tap.setAttribute("aria-expanded", "false");
   tap.append(waits, small, also, alsoMarks);
-  run.append(mix, card, why);
+  run.append(mix, card, why, stopped);
   node.append(number, tap, arrow(), run, el("span", "rule-chev"));
 
   const marks = (into: HTMLElement, shown: RuleShown, thing: Thing | null): void => {
@@ -37,6 +37,8 @@ export function restLine(ctx: ScreenContext, hooks: Hooks, now: () => RuleShown)
     card.hidden = isMix;
     setText(isMix ? mix : card, shown.runs);
     setText(why, shown.why);
+    setText(stopped, shown.stopped);
+    stopped.hidden = shown.stopped === "";
   }
 
   return { node, tap, draw };
