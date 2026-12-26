@@ -56,6 +56,16 @@ def test_clays_worth_on_the_next_run_and_the_sacks_of_this_one(made: Catalogue) 
     assert "eight sacks" in said[1], said[1]
 
 
+def test_clays_worth_is_said_in_whole_roots(made: Catalogue) -> None:
+    save = start(made, clay=60)
+    worths = {StoreId("clay"): put(int(Fraction("9.8") * WORTH_SCALE), save.economy.time)}
+    seen = story.with_states(replace(save, economy=replace(save.economy, worths=worths)), trade_pay="two", message_went="lucy", price_way="stand")
+    seen = replace(seen, story=replace(seen.story, opened=seen.story.opened | {"iii-8"}, seen={**seen.story.seen, BeatId("B35"): Since(0, 0)}))
+    lines = {str(line.id): line for found in made.lines.values() for line in found}
+
+    assert "worth 10 and 7 roots today" in spoken(seen, made, lines["card_trade_run_pay.v3"], Seam())   # 9.8, and 6.86
+
+
 def test_the_beds_line_says_what_the_bed_grows(made: Catalogue) -> None:
     lines = {str(line.id): line for found in made.lines.values() for line in found}
     for name, fed, roots in (("card_trade_run_bed", "whole", "twelve"), ("card_trade_run_bed.v2", "lesser", "six")):

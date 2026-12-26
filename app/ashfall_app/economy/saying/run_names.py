@@ -8,6 +8,7 @@ from ...design.conditions import Fact, Name, Value
 from ...design.effects import CardTarget, On
 from ...design.facts import KeptFacts
 from ...design.saying.sums import Answer, NoNumber
+from ...design.saying.words import nearest
 from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.runs import CLAY, DAY, loads_in, price_of, worth
@@ -36,7 +37,7 @@ def _worth(town: TownAsked, loads: int = 0, seconds: int = 0, before: int = 0) -
     return found
 
 
-def _ahead(town: TownAsked) -> Answer:
+def _ahead(town: TownAsked) -> Fraction:
     """What a first load is worth as the run after this one goes. With one under way its loads are off, and it wins back until the
     next goes. With none, the next goes at a tap: this run's loads off, and then the days between won back."""
     apart = next(e for e in town.catalogue.effects.values() if e.on is On.TIME and e.unit == "days" and CardTarget(RUN) in e.reaches)
@@ -49,6 +50,11 @@ def _ahead(town: TownAsked) -> Answer:
     return _worth(town, loads_in(town.at.town, RUN, CLAY, int(taken * QUANTITY_SCALE)), between)
 
 
+def _roots(worth_of: Callable[[TownAsked], Fraction]) -> Callable[[TownAsked], Answer]:
+    """Said in whole roots, to the nearest. What a run takes is counted from the worth itself (limits/runs.py)."""
+    return lambda town: Fraction(nearest(worth_of(town)))
+
+
 def _sacks(town: TownAsked) -> Answer:
     taken = price(town.catalogue.cards[RUN], town.facts).get(CLAY, Fraction(0))
     return Fraction(SACKS_A_LOAD * loads_in(town.at.town, RUN, CLAY, int(taken * QUANTITY_SCALE)))
@@ -59,8 +65,8 @@ RUNS: Mapping[str, Callable[[TownAsked], Answer]] = {
     "run_price": lambda town: Fraction(ceil(_price(town, {})[1])),
     "run_price_after": lambda town: Fraction(ceil(_price(town, {(Fact.STATE, "price_way"): "ask"})[1])),
     "run_price_base": lambda town: _price(town, {})[0],
-    "clay_worth_first": _worth,
-    "clay_worth_second": lambda town: _worth(town, 1),
-    "clay_worth_next": _ahead,
+    "clay_worth_first": _roots(_worth),
+    "clay_worth_second": _roots(lambda town: _worth(town, 1)),
+    "clay_worth_next": _roots(_ahead),
     "trade_clay_sacks": _sacks,
 }
