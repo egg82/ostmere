@@ -141,6 +141,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .card-ask > .mt-keys > button:not(.key-out) { padding: .3rem .1rem; font-size: 1rem; }
 .card-ask > .mt-keys > button > span:not([hidden]) { display: block; min-height: 1lh; white-space: normal; line-height: 1.2; color: var(--ink-dim); font-size: var(--t-body); font-variant-numeric: tabular-nums; }
 @media (max-width: 47.99rem) { .card-ask > .mt-keys > button > span:not([hidden]) { min-height: 2lh; } }   /* "about 2 days" takes two lines there */
+.card-through { display: grid; gap: .4rem; }
+.card-through > p { margin: 0; }
 .refused:not(:empty) { margin-top: .6rem; padding: .5rem .7rem; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }
 .work-empty { margin: 0; padding: 1rem; color: var(--ink-dim); }
 .standing { margin-top: 1.25rem; }

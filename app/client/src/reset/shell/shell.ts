@@ -132,13 +132,13 @@ export class Shell {
   }
 
   /** A card is on the work page, a store on its own, a skill and the town's page on the Town tab and a person's page in the Book: whatever else is up is left, and Back comes to it
-   * again, as far down (SC2). A skill's row is further down its page, so Back is offered from that page too. */
+   * again, as far down (SC2). A skill's row is further down its page, so Back is offered from that page too. A day has a Back of its own. */
   private leave(to: Where): void {
     const { up, asking, visits } = this;
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
     const own = to.page === "card" ? "work" : to.page === "store" ? "stores" : to.page === "place" ? "town" : null;
-    if (!up || (own !== null && (tab ?? "work") === own && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
+    if (!up || ((to.page === "day" || own !== null && (tab ?? "work") === own) && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
     const at = scrolled(), hand = keyboard(this.root), book = keptOf(this.ctx.actions).keep();
     // The home screen's own, under what is over it.
     const home = up.row.id !== "home" ? this.places.get("home") ?? 0 : this.mounted === up.screen ? at : this.scrolls.get(up.screen) ?? 0;
