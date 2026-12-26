@@ -7,10 +7,10 @@ import { fakeDocument, FakeEvent } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";
 
 type Card = Wire["Card"];
-const groups = (p: Page): string[][] => p.root.querySelectorAll(".work-group")
+const groups = (p: Page): string[][] => p.root.querySelectorAll(".work-group").filter((g) => !g.classList.contains("every_day"))
   .map((g) => (g.hidden ? [] : g.querySelectorAll(".card-more").map((h) => h.dataset["card"]!)));
 const card = (p: Page, id: string) => p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === id)!.closest(".work-card")!;
-const counts = (p: Page): string[] => p.root.querySelectorAll(".work-group").filter((g) => !g.hidden).map((g) => g.querySelector(".group-n")!.textContent);
+const counts = (p: Page): string[] => p.root.querySelectorAll(".work-group").filter((g) => !g.hidden && !g.classList.contains("every_day")).map((g) => g.querySelector(".group-n")!.textContent);
 const tab = (p: Page, id: string) => p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === id)!;
 
 const base = payload<Wire["Shown"]>("thirty_cards").view;
