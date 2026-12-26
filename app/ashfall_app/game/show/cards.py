@@ -72,11 +72,14 @@ def _in_order(made: tuple[CardView, ...], block: tuple[CardId, ...]) -> tuple[Ca
 
 
 def _asking(d: Desk, card: CardView) -> CardView:
-    """One that is begun with no share is a job to be started, and not one under way (765)."""
+    """One that is begun with no share is a job to be started, and not one under way (765). While a store is short
+    there is nothing to start: a share is asked once the stores can pay (784)."""
     job = d.catalogue.cards[card.card]
     waiting = tapped_short(state_of(d.save.economy, card.card))
-    if not ((card.nobody_on or card.one_tap is CardTap.START or waiting) and asks_share(d.at.town, job)) or short_of(d.at.town, job):
+    if not ((card.nobody_on or card.one_tap is CardTap.START or waiting) and asks_share(d.at.town, job)):
         return card
+    if short_of(d.at.town, job):
+        return replace(card, one_tap=None)
     return replace(card, share_ask=True, group=CardGroup.COULD_START if card.group is CardGroup.UNDER_WAY else card.group)
 
 

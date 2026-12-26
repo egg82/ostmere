@@ -1,8 +1,8 @@
 // A job with no share in the player's mix: its card asks how much of the day it gets, and a key does it all at once (765).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { changed, page, payload, wait } from "../page";
-import { at, row, send, sheet, tap } from "./tiles";
+import type { Wire } from "../../../../src/api/reset";
+import { changed, page, payload, wait } from "../../page";
+import { at, row, send, sheet, tap } from "../tiles";
 
 const base = payload<Wire["Shown"]>("thirty_cards").view;
 const CARD = (card: string, share: number): Wire["Part"] => ({ kind: "card", card, share, name: null, finished: false });
