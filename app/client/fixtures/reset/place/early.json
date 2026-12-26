@@ -95,6 +95,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "laid_for": null,
     "share_ask": false,
     "one_tap": null,
     "blocked": null,
@@ -1155,7 +1156,7 @@
    },
    {
     "word": "hands_busy",
-    "text": "Your hands are busy with {card} until its bar is full."
+    "text": "Your hands are busy until this bar is full: {card}"
    },
    {
     "word": "no_answer",
@@ -1388,6 +1389,10 @@
    {
     "word": "full",
     "text": "full"
+   },
+   {
+    "word": "laid_by",
+    "text": "Goes into: {card}"
    },
    {
     "word": "retired",

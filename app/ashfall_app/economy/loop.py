@@ -9,7 +9,7 @@ from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name
 from ..design.ids import StateId
-from ..engine.core.ids import StoreId
+from ..engine.core.ids import CardId, StoreId
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
@@ -46,6 +46,7 @@ from .nights.guards import pins_down
 from .limits.pelts import combed
 from .limits.pools import nothing_over
 from .skills.learning import lifted
+from .cardlife.aside import started as started_build
 from .cardlife.piles import wanting
 from .stores import (Backing, Town, cap, open_backings)
 
@@ -70,6 +71,7 @@ class Asks:
     order: Callable[[Town], tuple[Card, ...]] = order_now
     billed: Callable[[Town], Mapping[StoreId, Fraction]] = at_once
     cant_start: Callable[[Town, Queued], bool] = cant_start
+    started: Callable[[Town, CardId], bool] = started_build
 
 
 NOW = Asks()
@@ -173,7 +175,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes)
+                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes, self.asks.started)
         workers = town.workers(town)
         running, wants = running_now(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}

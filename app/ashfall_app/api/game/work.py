@@ -237,10 +237,10 @@ class Card(Wire):
     unfilled: Unfilled | None
     """Why the rule that is to fill it sends nobody, as the page's own words name it."""
     nobody_on: bool
-    """It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place
-    of its end time."""
+    """It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time."""
     no_room: bool
     """What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store."""
+    laid_for: Thing | None   # the started build that takes what it makes while its stores are full: `laid_by` stands in place of `full`
     share_ask: bool
     """The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.
     With `nobody_on` it is begun already, and the closed row says that nobody is on it."""
