@@ -1,5 +1,6 @@
 """EN73 on the real catalogue: every name a sum has is worked out or owed by a later item, and where no run can change a number the
 game and the sheets' own reader (tools/reset_sheets/sums/values.py) give the same one."""
+import re
 from dataclasses import replace
 from fractions import Fraction
 from itertools import product
@@ -12,24 +13,28 @@ from tests.story import small as story
 
 from ashfall_app.design.cards import SetTo
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact
+from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.facts import KeptFacts
+from ashfall_app.design.ids import BeatId, OutcomeId, PersonId
 from ashfall_app.design.saying.sums import READ, Answer, NoNumber, comes_to
 from ashfall_app.design.saying.words import words
 from ashfall_app.design.sum_language import Num, Ref, nodes
 from ashfall_app.economy.saying.named import NAMED
 from ashfall_app.economy.saying.numbers import HEADS, KINDS
-from ashfall_app.economy.state import CardState
+from ashfall_app.economy.cardlife.odds import percents
+from ashfall_app.economy.state import CardState, Trip
+from ashfall_app.economy.steps import odds
 from ashfall_app.engine.core.ids import CardId, OfferId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
-from ashfall_app.game.blanks import GAME, OWED, WHO, numbers, owed
+from ashfall_app.game.blanks import GAME, OWED, WHO, numbers, owed, spoken
 from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
-from ashfall_app.story.lines import worth
+from ashfall_app.story.lines import UNKNOWN, worth
 from ashfall_app.story.reading import Working
+from ashfall_app.story.state import Since
 
 STORY = {"away", "gives", "takes", *READ}
 
@@ -42,6 +47,11 @@ def sourced(ref: Ref) -> bool:
     if ref.kind in ("game", "people"):
         return ref.parts[0] in ({*GAME, *NAMED, *WHO} if ref.kind == "game" else HEADS)
     return ref.kind in STORY or ref.kind in KINDS
+
+
+def goes_by_the_party(book: Catalogue, ref: Ref) -> bool:
+    """A chance on a card whose outcomes a run changes, by who goes or how it is set. The sheets' reader overlooks that."""
+    return ref.kind == "odds" and any(o.when != ALWAYS for o in book.cards[CardId(ref.parts[0])].outcomes)
 
 
 def test_every_name_has_one_source_or_one_item_that_owes_it(made: Catalogue) -> None:
@@ -64,7 +74,7 @@ def test_a_number_no_run_changes_is_the_one_the_sheets_reader_gives(made: Catalo
     assert isinstance(facts, KeptFacts)
     ask = numbers(save, made, Seam())
     for text, ref in refs(made).items():
-        if ref.kind in STORY or owed(ref) is not None or (want := value(ref, sheets)) is None:
+        if ref.kind in STORY or owed(ref) is not None or goes_by_the_party(made, ref) or (want := value(ref, sheets)) is None:
             continue
         seen += 1
         try:
@@ -149,3 +159,40 @@ def test_r456_the_days_that_go_by_what_is_in_the_store_reckon_nothing_coming_in(
     assert isinstance(eating, Fraction) and eating > 0
     said = worth(Working(save.story, made, facts, since(save.calendar), ask), line, line.blanks["a"], {}, (), "last us ")
     assert said == words(Fraction(600 // (6 * eating)))
+
+
+@pytest.mark.parametrize("card,line_id,fought", [("ounce_hunt", "text_ounce_hunt", ()), ("fight_boar", "card_fight_boar.2", ("you",))])
+def test_the_odds_a_line_says_are_the_ones_the_card_shows(made: Catalogue, card: str, line_id: str, fought: tuple[str, ...]) -> None:
+    """`odds:` with and without a party supposed, over the lines that say them."""
+    line = next(x for each in made.lines.values() for x in each if x.id == line_id)
+    save = past_opening(new_save(made, 7, 20 * 3600), made)
+    cards = {**save.economy.cards, CardId(card): CardState(next_party=tuple(PersonId(p) for p in fought))}
+    save = replace(save, economy=replace(save.economy, cards=cards))
+    said = spoken(save, made, line, Seam())
+    assert UNKNOWN not in said
+    if not fought:
+        whole, hurt = (o.odds for o in made.cards[CardId(card)].outcomes if o.id in (
+            "the den is empty and everybody comes home whole", "Sybil comes home hurt"))
+        assert [int(n) for n in re.findall(r"(\d+)%", said)] == [round(c[size].value * 100) for size in (0, 1) for c in (whole, hurt)]
+    if fought:
+        out = Trip((PersonId("you"),), (), save.economy.time, save.economy.time, {})
+        locked = {**cards, CardId(card): CardState(trip=out, chances=((OutcomeId("scattered"), 1), (OutcomeId("other"), 3)))}
+        assert "25%" in spoken(replace(save, economy=replace(save.economy, cards=locked)), made, line, Seam())
+        shown = odds(save.economy, made, facts_of(save, made, Seam()), CardId(card), tuple(PersonId(p) for p in fought))
+        figures = dict(zip((o for o, _ in shown.chances), percents(tuple(c for _, c in shown.chances)), strict=True))
+        assert f"{figures[OutcomeId('scattered')]}%" in said, said
+
+
+def test_what_act_iiis_lines_count_from_the_story(made: Catalogue) -> None:
+    """The days a run takes and since somebody came, and a gift to the nearest ten."""
+    lines = {str(x.id): x for each in made.lines.values() for x in each}
+    save = new_save(made, 7, 20 * 3600)
+    assert UNKNOWN in spoken(save, made, lines["two_notches.2"], Seam())
+    came = Since(since(save.calendar).dawn - 80, 0)
+    save = replace(save, story=replace(save.story, seen={**save.story.seen, BeatId("walk_in"): came}))
+    assert spoken(save, made, lines["two_notches.2"], Seam()) == "Seventy-seven. Seventy-eight. Seventy-nine. Eighty-one."
+    assert "nine days" in spoken(save, made, lines["william_west.5"], Seam())
+    gift = made.questions[OfferId("o_far_table")].answers
+    first = next(a for a in gift if a.id == "broken").gives[0].amount
+    said = [spoken(save, made, lines[x], Seam()) for x in ("card_far_table_broken", "card_far_table_broken.v2")]
+    assert first == 1632 and all("1630" in each for each in said), said
