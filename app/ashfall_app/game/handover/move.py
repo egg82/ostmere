@@ -16,7 +16,7 @@ from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
 from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, NeedIs, OnStore, Part, Rule, TapRule
 from ...economy.steps import begin
-from ...economy.stores import Town, amount_in, cap, put
+from ...economy.stores import Town, amount_in, put
 from ...engine.core.ids import CardId, MixId, OfferId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ...story.state import HANDED, Since, Story
@@ -60,9 +60,8 @@ def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town])
     save = replace(save, calendar=calendar, economy=replace(economy, tallies={**economy.tallies, **left}), story=_story(replace(save.story, states=states), start))
     for stores in back.values():
         for store, n in stores.items():
-            there = amount_in(save.economy, store)
-            now = there + max(0, min(n, cap(town_of(save), store) - there))
-            save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, store: put(now, save.economy.time)}))
+            now = put(amount_in(save.economy, store) + n, save.economy.time)   # once, so whole and past the room (856)
+            save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, store: now}))
     return save
 
 

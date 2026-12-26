@@ -142,7 +142,7 @@ def moved(*names: tuple[str, str]) -> Callable[[str], None]:
         for old, new in names:
             back = there(now, new) - there(was, old)
             wants = REFUND[play].get(new, 0)
-            assert back == min(wants, max(0, 36 - there(was, old))), new
+            assert back == wants, new
             assert cap_of(now, new) >= 36, new
     return check
 
@@ -424,11 +424,13 @@ def test_the_day_of_a_crew_of_one_goes_to_its_person_before_their_own() -> None:
         assert now.days[LUCY] == pair("base")[1].economy.days[LUCY] and now.days[LUCY].rules and now.days[LUCY].active is None
 
 
-def test_a_pile_goes_back_as_far_as_there_is_room() -> None:
+def test_what_is_handed_back_goes_in_whole_past_the_room() -> None:
     was = before("base")
-    cards = {**was.economy.cards, CardId("screen_fire"): CardState(pile={StoreId("stones"): 90 * QUANTITY_SCALE})}
-    now = over(replace(was, economy=replace(was.economy, cards=cards)))
-    assert there(now, "stones") == cap_of(now, "stones") == 36
+    stores = {**was.economy.stores, StoreId("stones"): put(36 * QUANTITY_SCALE, was.economy.time)}
+    screen = was.economy.cards.get(CardId("screen_fire"), CardState())
+    cards = {**was.economy.cards, CardId("screen_fire"): replace(screen, pile={StoreId("stones"): 90 * QUANTITY_SCALE})}
+    now = over(replace(was, economy=replace(was.economy, stores=stores, cards=cards)))
+    assert cap_of(now, "stones") == 36 and there(now, "stones") == 36 + 90 + REFUND["base"]["stones"]
 
 
 def test_a_save_that_begins_at_the_next_stretch() -> None:

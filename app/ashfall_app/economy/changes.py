@@ -82,16 +82,13 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
 
 
 def unlaid(town: Town, card: CardId, only: StoreId | None = None) -> Economy:
-    """With what its pile held back in the stores, of `only` one store if it names one. What a store has no room for stays laid by,
-    for the next time (833)."""
-    economy = town.economy
-    for store, n in ((s, n) for s, n in economy.cards[card].pile.items() if only in (None, s)):
-        if (back := min(n, cap(town, store) - amount_in(economy, store))) > 0:
-            state = economy.cards[card]
-            pile = {**state.pile, store: n - back}
-            economy = replace(shift(replace(town, economy=economy), store, back),
-                              cards={**economy.cards, card: replace(state, pile={s: left for s, left in pile.items() if left})})
-    return economy
+    """With what its pile held back in the stores, of `only` one store if it names one. It comes once, so it goes in whole, past
+    the room if need be (856), and into no other card's pile (833)."""
+    economy, state = town.economy, town.economy.cards[card]
+    back = {store: n for store, n in state.pile.items() if only in (None, store)}
+    stores = {**economy.stores, **{store: put(amount_in(economy, store) + n, economy.time) for store, n in back.items()}}
+    cards = {**economy.cards, card: replace(state, pile={s: n for s, n in state.pile.items() if s not in back})}
+    return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards)
 
 
 def move(town: Town, change: Move) -> tuple[Economy, Moved]:
