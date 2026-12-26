@@ -61,7 +61,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:nights_to_sixth""".split()),
     "E9": tuple("""
         game:days_count_today_nest game:days_count_today_came game:pot_portions
-        game:candle_ends game:people_ridge game:pins_box game:pins_today
+        game:candle_ends game:pins_box game:pins_today
         game:meat_sides_before game:stones_martin_today
         game:days_to_drift game:lesser_fed game:stones_laid_section
         game:run_price_after game:run_price game:short_on_list

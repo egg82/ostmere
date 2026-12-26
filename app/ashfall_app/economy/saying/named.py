@@ -6,13 +6,15 @@ from fractions import Fraction
 
 from ...design.conditions import Atom, Fact, Name, Value
 from ...design.effects import On, Per
+from ...design.evaluate import first
 from ...design.facts import KeptFacts
-from ...design.ids import EffectId, StateId
+from ...design.ids import PLAYER, EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import words
 from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..hands.people import Folk, in_town
 from ..limits.inside import inside
 from ..limits.pools import left_standing
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
@@ -80,6 +82,13 @@ def _day_left(town: TownAsked, both: bool) -> Fraction:
     reach = rates[EffectId("iii-5/r_reach_claim")]
     claimed = amount(rates[EffectId("iii-4/r_claim")]) + (amount(reach) if town.facts.holds(reach.when) else 0)
     return 100 - claimed - (amount(rates[EffectId("iii-8/r_claim_2")]) if both else 0)
+
+
+def _people_ridge(town: TownAsked) -> Fraction:
+    """Those in town at this moment (737). `in_town` always has the player, so where they are is asked of the roster too."""
+    now = town.at.town
+    away, mine = Folk(now).away, town.catalogue.people.get(PLAYER, ())
+    return Fraction(sum(who not in away and (who != PLAYER or bool(first(mine, town.facts.holds))) for who in in_town(now)))
 
 
 def _off_work(person: str) -> Callable[[TownAsked], Answer]:
@@ -255,6 +264,6 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "section_left": lambda town: _sections(town, {}),
     "section_left_before_last": lambda town: _sections(town, {(Fact.STATE, "last_three"): False}),
     "day_left_first_pct": lambda town: _day_left(town, both=False), "day_left_pct": lambda town: _day_left(town, both=True),
-    "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
+    "people_ridge": _people_ridge, "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""
