@@ -12,11 +12,13 @@ from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
+from ashfall_app.game.work import Named
 from ashfall_app.game.show import cards, kept
 from ashfall_app.game.show.desk import Desk, desk
 from ashfall_app.game.views.choices import CardView
 from tests.game.past_opening import past_opening
 from tests.game.shown.hands.test_crew_waits import LINES, short_on, town
+from tests.game.shown.leaks import leaks, may
 from tests.game.shown.random_saves import random_save
 from tests.story import small
 from tests.story.conftest import made
@@ -87,6 +89,17 @@ def test_every_store_a_card_names_has_its_word(made: Catalogue, seed: int) -> No
     assert stores - {s.store for s in got.stores}, "the save shows nothing that was never had"
     assert stores <= {i for kind, i in dict(got.names) if kind.value == "store"}
     assert wire_view(got).cards
+
+
+def test_a_store_that_was_never_had_and_that_no_card_on_screen_names_is_still_a_leak(made: Catalogue) -> None:
+    save = bare(random_save(made, 2, False))
+    got, ok = view(save, made), may(save, made)
+    named_only = ok.named - ok.stores
+    stray = min(made.named_stores - ok.stores - ok.named)
+    assert named_only, "the save shows nothing that was never had"
+    assert leaks(got, save, made) == []
+    planted = replace(got, names={**got.names, (Named.STORE, stray): "planted", (Named.STORE, min(named_only)): "planted"})
+    assert [out for out in leaks(planted, save, made) if out.startswith("name store")] == [f"name store {stray}"]
 
 
 @pytest.mark.parametrize("card", list(LINES))
