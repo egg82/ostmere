@@ -94,6 +94,9 @@ const head = readFileSync("src/reset/css/head.css", "utf8");
 assert.ok(/^\.store-top \{[^}]*grid-template-columns: minmax\(0, 1fr\)/m.test(head)
   && /^\.store-top > \.store-name \{[^}]*overflow-wrap: anywhere;/m.test(head), "a store's row is no wider than its column");
 assert.ok(/^ {2}\.strip > \.lines \{[^}]*overflow: hidden auto;/m.test(css), "a line taller than the strip can be read to its end");
+// a line beside its face has one indent for all its rows: the face stands in it, and takes no room of the rows' own
+assert.ok(/^ {2}\.strip \.person \{ --in: calc\(2\.25rem \/ var\(--ts, 1\) \+ \.5rem\); padding-left: var\(--in\); \}$/m.test(css), "a third row runs back under the face");
+assert.ok(/^ {2}\.strip \.person > \.who > \.face \{ margin-left: calc\(-1 \* var\(--in\)\); \}$/m.test(css), "the face stands in the indent");
 const book = readFileSync("src/reset/css/book.css", "utf8");
 assert.ok(/^ {2}\.bf \{ display: grid;[^}]*height: calc\(100dvh - [^}]*\}$/m.test(book), "the Book ends where the panel does");
 assert.equal(p.root.querySelector('.head-tile[data-card="stores"]')!.hidden, true, "the stores are named once");
