@@ -60,10 +60,13 @@ def length(town: Town, entry: QueuedRun) -> int:
 
 
 def quicker(town: Town, card: Card) -> Fraction:
-    """How many times the player's hands count on the round that a tap has them on, or would have, so that it lasts as long as it is to."""
-    if (seconds := lasts(town.economy.tallies, card)) is None:
+    """How many times the player's hands count on the round that a tap has them on, or would have, so that it lasts as long as it is to.
+    A run that began by the opening's record goes on at its own pace."""
+    run = rest_of(town.economy, card.id)
+    begun = card.standing is not None and not run.of and (run.done > 0 or has_hands(town.economy, card.id))
+    if (seconds := lasts(town.economy.tallies, card)) is None or begun:
         return WHOLE
-    return max(WHOLE, length(town, rest_of(town.economy, card.id)) / (seconds * RATE_SCALE * _pace(town, card)))
+    return max(WHOLE, length(town, run) / (seconds * RATE_SCALE * _pace(town, card)))
 
 
 def seconds(town: Town, card: Card, work: int) -> int:
