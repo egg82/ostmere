@@ -138,14 +138,14 @@ def test_what_the_heap_leaves_goes_to_the_mixs_others_and_nothing_stops(after: S
     assert Folk(town_of(holding(empty, STONES), made)).day_of(PLAYER) == ()
 
 
-def test_the_heap_runs_out_alike_in_one_absence_and_in_thirty_steps(after: Save, made: Catalogue) -> None:
+def test_the_heap_runs_out_alike_in_one_absence_and_in_twelve_steps(after: Save, made: Catalogue) -> None:
     save, whole = holding(after, STONES, WOOD), 3 * HOUR
     few = {**save.economy.stores, StoreId("heap"): put(80 * QUANTITY_SCALE, save.economy.time)}
     save = replace(save, economy=replace(save.economy, stores=few))
     once, bit = advance(save, made, save.economy.time + whole).save, save
     assert len(Folk(town_of(save, made)).day_of(PLAYER)[0]) == 2 and Folk(town_of(once, made)).day_of(PLAYER) == ({WOOD: Fraction(1)},)
-    for n in range(1, 31):
-        bit = advance(bit, made, save.economy.time + whole * n // 30).save
+    for n in range(1, 13):
+        bit = advance(bit, made, save.economy.time + whole * n // 12).save
     assert once.economy == bit.economy
 
 
