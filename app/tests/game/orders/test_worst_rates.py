@@ -10,7 +10,7 @@ from ashfall_app.design.ids import PLAYER, BeatId, EffectId, PersonId, StateId, 
 from ashfall_app.economy.hands.people import in_town
 from ashfall_app.economy.steps import day_bar, town
 from ashfall_app.engine.core.ids import CardId, OfferId
-from ashfall_app.game.api import advance, new_save, view
+from ashfall_app.game.api import Advanced, advance, new_save, view
 from ashfall_app.game.calendar import since
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -64,15 +64,25 @@ def test_left_and_teach_leave_the_way_as_it_was(made: Catalogue) -> None:
     assert {str(a) for a, put in sets.items() if WAY not in put} == {"teach"}
 
 
-def test_the_lesson_sets_it_as_it_is_done_with_nobody_there_and_the_days_go_from_then(made: Catalogue) -> None:
+@pytest.fixture(scope="module")
+def taught(made: Catalogue) -> tuple[Save, Advanced]:
+    """The lesson picked, and two days on with nobody there."""
     save = after_it(made, o_worst="teach")
-    whole = advance(save, made, 2 * DAY)
+    return save, advance(save, made, 2 * DAY)
+
+
+def test_the_lesson_sets_it_as_it_is_done_with_nobody_there_and_the_days_go_from_then(made: Catalogue, taught: tuple[Save, Advanced]) -> None:
+    save, whole = taught
     done = next(f.at for f in whole.finished if f.card == LESSON)
     assert HOUR < done < 2 * DAY - HOUR and whole.save.calendar.visits == save.calendar.visits
-    before, at = (advance(save, made, t).save for t in (done - 1, done))
+    before = advance(save, made, done - 1).save
+    at = advance(before, made, done).save
     assert before.story.states.get(WAY) != "never" and taken(before, made) == ({}, False)
     assert at.story.states[WAY] == "never" and taken(at, made) == ({NAMED: 2}, False)
-    many = save
+
+
+def test_the_two_days_of_the_lesson_are_the_same_in_many_looks(made: Catalogue, taught: tuple[Save, Advanced]) -> None:
+    many, whole = taught
     for to in range(HOUR * 5 // 2, 2 * DAY + 1, HOUR * 5 // 2):
         many = advance(many, made, to).save
     assert encode(advance(many, made, 2 * DAY).save) == encode(whole.save)
