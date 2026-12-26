@@ -10,17 +10,22 @@ from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..cardlife.run_in import lasts
 from ..cards import state_of
 from ..settling.spans import moved, reaches
-from ..shares import NONE, Line
+from ..shares import NONE, Line, Worker
 from ..stages import runs_by_tap
 from ..state import Economy
 from ..stores import Town
-from .line_runs import Each, bar_now, by_sheet, has_hands, left, length, put_in, rate_of, rest_of, running, seconds, whole
+from .line_runs import Each, bar_now, by_sheet, has_hands, hurried, left, length, put_in, rate_of, rest_of, running, seconds, whole
+from .people import hands_now
 
 WORKED = "worked:"
 """A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill. For a line of a later
 stretch, whose rounds may differ in length, what is in the round it is on, with two more tallies beside it."""
 OF, TIMES = ":of", ":times"
 """How long the round is that `WORKED` counts, as it was when that began, and how many were done before it."""
+
+
+def at_work(town: Town) -> tuple[Worker, ...]:
+    return hurried(town, hands_now(town))
 
 
 def worked_at(town: Town, each: Each, to: int) -> dict[str, int]:
