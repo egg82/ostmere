@@ -7,7 +7,7 @@ import { queueWay } from "../queue/way";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
-import { type Card, going } from "./facts";
+import { type Card, going, unworked } from "./facts";
 import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
@@ -85,7 +85,7 @@ export class CardRow {
   draw(card: Card, view: View, placed = false): void {
     this.shown = { card, view, placed };
     const { ctx } = this;
-    const goal = card.group === "goal";   // only there to be read: it waits, and nothing on it takes a tap
+    const goal = card.group === "goal";   // only there to be read: it waits, and a tap only opens it
     // somebody else's job takes no press; a setting on it is still the player's (SC30)
     const fixed = goal || card.theirs !== null && card.settings.length === 0;
     const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = mixHue(view, card);
@@ -102,6 +102,10 @@ export class CardRow {
     }
     // on the row what it gives says what it is good for
     this.upside.hidden ||= madeBy(view, card).length > 0;
+    if (unworked(card)) {
+      setText(this.upside, ctx.word("nobody_row"));
+      this.upside.hidden = false;
+    }
     const tally = card.times ? ctx.word("times_done", { n: String(card.times) }) : "";
     setText(this.tally, tally);   // a row has no line for it
     this.tally.hidden = tally === "";
@@ -118,7 +122,8 @@ export class CardRow {
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
-    this.top.disabled = this.more.hidden = fixed;
+    this.more.hidden = fixed;
+    this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
     const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);

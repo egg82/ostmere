@@ -25,9 +25,9 @@ from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, MixId
 from ..story import steps
-from . import answers
+from . import answers, sharing
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SizeCarts, SplitStore, Why)
+                      SetQueue, SetRules, SizeCarts, SplitStore, StartShare, Why)
 from .answers import Given
 from .calendar import since
 from .going import kept
@@ -56,6 +56,8 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
             return _shown(save, catalogue, action, seam)
         case ChangeSetting():
             return _setting(save, catalogue, action, seam)
+        case StartShare():
+            return sharing.started(save, catalogue, action, seam, do)
         case _:
             town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
             asked = change(save, catalogue, town, action, seam)

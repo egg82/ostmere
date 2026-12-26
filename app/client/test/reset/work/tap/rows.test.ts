@@ -1,5 +1,5 @@
-// A card is a row (SC23): one button wherever a press would change something now, raised or filled by the mix; the row a tap is
-// running and a flat row are none. Under its name stand what it needs, what it gives and its upside.
+// A card is a row (SC23) and a button: raised where a tap starts it, filled by the mix; a tap on the row a tap is running, or on a
+// flat one, opens it. Under its name stand what it needs, what it gives and its upside.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../../src/api/reset";
 import { payload, wait, type Page } from "../../page";
@@ -11,35 +11,36 @@ const store = (name: string, have: number): View["stores"][number] => ({
   sources: [], made_by: [], split: [], rated: true, went_out: [], wants: [], untimed: false, wolves: null, carted: 0,
 });
 const press = (p: Page, id: string) => row(p, id).querySelector(".card-tap")!;
-const role = (p: Page, id: string): [string | null, string | null] => [press(p, id).getAttribute("role"), press(p, id).getAttribute("tabindex")];
+const raised = (p: Page, id: string): boolean => row(p, id).classList.contains("ready");
 const open = (p: Page, id: string): string | null => row(p, id).querySelector(".card-more")!.getAttribute("aria-expanded");
 
-// raised, filled by a tap, flat: only the raised one is a button, and the dots of all three are
+// raised, filled by a tap, flat: a tap on either of the other two opens it, as its dots do
 const busy = { group: "under_way", ready_at: 9e9, one_tap: null } as const;
 const view = at([{}, busy, { price: [price("roots", 3, 0)], one_tap: null }]);
 let p = await up(view);
-assert.deepEqual([role(p, "x0"), role(p, "x1"), role(p, "x2")], [[null, "0"], ["group", "-1"], ["group", "-1"]]);
+assert.deepEqual(["x0", "x1", "x2"].map((id) => raised(p, id)), [true, false, false]);
 const asked = p.server.asked.length;
 for (const id of ["x1", "x2"]) {
   await tap(p, id);
-  assert.equal(open(p, id), "false", `${id}: not a button, a press does nothing`);
+  assert.equal(open(p, id), "true", `${id}: a press opens it`);
+  sheet(p, id).close();
 }
 assert.equal(p.server.asked.length, asked);
 assert.equal(row(p, "x1").querySelector(".card-more")!.hidden, false);
 await tap(p, "x1", ".card-more");
 assert.equal(open(p, "x1"), "true", "a filled row's dots are a button");
-// the same node all along, as it starts to be one and stops
+// the same node all along, as a tap on it starts to start it and stops
 const node = press(p, "x0");
 send(p, at([busy, {}, {}]));
 assert.equal(press(p, "x0"), node);
-assert.deepEqual([role(p, "x0"), role(p, "x1")], [["group", "-1"], [null, "0"]]);
+assert.deepEqual([raised(p, "x0"), raised(p, "x1")], [false, true]);
 
-// a job the mix has the hands on is filled and a button: a press takes the player's own hands to it. Not the one a tap runs, nor
+// a job the mix has the hands on is filled: a press takes the player's own hands to it. Not the one a tap runs, nor
 // one that a tap can't take.
 const mixed = { queue_as: "run", one_tap: null, group: "under_way", ready_at: 9e9 } as const;
 const tapped: View["queued"] = [{ kind: "run", card: "x1", name: "card 1", work: 5, done_work: 0, lacks: [] }];
 p = await up(at([mixed, { ...mixed, one_tap: "start" }, { ...mixed, blocked: { reason: null, unmet: ["Stairs 2"], halves: [], short: [], waits_for: [], unfelt: null } }], { queued: tapped, queued_on: 0 }));
-assert.deepEqual([0, 1, 2].map((i) => [row(p, `x${i}`).classList.contains("running"), role(p, `x${i}`)[1]]), [[true, "0"], [true, "-1"], [true, "-1"]]);
+assert.deepEqual([0, 1, 2].map((i) => [row(p, `x${i}`).classList.contains("running"), raised(p, `x${i}`)]), [[true, true], [true, false], [true, false]]);
 assert.equal(press(p, "x0").getAttribute("aria-label"), null, "named as any other card");
 await tap(p, "x0");
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "x0" }, { kind: "run", card: "x1" }], tapped: true });
@@ -52,7 +53,7 @@ const runs = { mixes: [{ mix: "m", name: "Main", retired: null, parts: [{ kind: 
 const waiting: Partial<Card> = { price: [price("roots", 3, 0)], one_tap: null, queue_as: "tap", may_queue: true, opens_at: 60, group: "could_start" };
 const states = (): string[] => ["ready", "unready", "busy", "running"].filter((s) => row(p, "x0").classList.contains(s));
 p = await up(at([waiting], runs));
-assert.deepEqual([states(), role(p, "x0")[1], row(p, "x0").querySelector(".card-queue")!.hidden], [["unready"], "-1", false]);
+assert.deepEqual([states(), row(p, "x0").querySelector(".card-queue")!.hidden], [["unready"], false]);
 row(p, "x0").querySelector(".card-queue")!.click();
 await wait(5);
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", card: "x0", until_stages: at([waiting]).cards[0]!.stage }], tapped: false });
@@ -106,7 +107,7 @@ await wait(5);
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "x9" }], tapped: false });
 // one that waits in Next is flat, even with nothing short: its row would add no second, so "Next 1" is all there is to press
 p = await up(at([{}], { queued: [mine] }));
-assert.deepEqual([role(p, "x0")[1], row(p, "x0").classList.contains("ready"), way().textContent], ["-1", false, "Next 1"]);
+assert.deepEqual([raised(p, "x0"), way().textContent], [false, "Next 1"]);
 // what the hands are on is not counted, and stays
 p = await up(at([flat], { queued: [...queue, mine], queued_on: 0 }));
 assert.equal(way().textContent, "Next 1");

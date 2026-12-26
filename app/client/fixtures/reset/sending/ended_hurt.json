@@ -865,6 +865,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -922,6 +923,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -979,6 +981,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1037,6 +1040,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1096,6 +1100,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1154,6 +1159,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -1209,6 +1215,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "share_ask": false,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -3737,6 +3744,14 @@
    {
     "word": "share_out",
     "text": "Out"
+   },
+   {
+    "word": "share_ask",
+    "text": "How much of your day goes into it?"
+   },
+   {
+    "word": "nobody_row",
+    "text": "Nobody is working on this"
    },
    {
     "word": "add_job",
