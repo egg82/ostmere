@@ -3,8 +3,9 @@
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import type { BarShows } from "./bar";
-import type { BookPage, Chapter, Kept } from "./kept";
-import { leaf, leafKey, type Leaf } from "./leaf";
+import type { Kept } from "./kept";
+import { leaf, leafKey, reveal, type Leaf } from "./leaf";
+import { sheets, spread, type Turns } from "./sheets";
 
 export interface Over {
   readonly node: HTMLElement;
@@ -16,40 +17,38 @@ export interface Over {
   turn(by: -1 | 1): boolean;
 }
 
-/** The pages on screen with `page` open, and the ones Back and Next turn the journal to. Its pages pair from the first, so
- * none changes sides when another is written. */
-function spread(pages: readonly BookPage[], page: BookPage, two: boolean): { shown: BookPage[]; back: string | null; next: string | null } {
-  const size = two ? 2 : 1, at = pages.indexOf(page), start = at - (at % size);
-  return { shown: pages.slice(start, start + size), back: pages[start - size]?.page ?? null, next: pages[start + size]?.page ?? null };
-}
-
 export function over(ctx: ScreenContext, kept: Kept, back: () => void, turned: (by: -1 | 1) => void, resized: () => void, led: () => boolean): Over {
   const node = el("div", "book-open");
   const holder = el("div");
   /** The journal's Back and Next, while it is what is up. */
-  let turns: { back: string | null; next: string | null } | null = null;
+  let turns: Turns | null = null;
   let way: BarShows = null;
   // as wide as the narrowest column that holds two pages
   const measure = el("div", "spread-measure"), ruler = el("div");
   measure.append(ruler);
   node.append(measure, holder);
   const two = (): boolean => node.clientWidth > 0 && node.clientWidth >= ruler.clientWidth;
+  const cuts = sheets(ctx, kept, () => {
+    if (!turns || node.clientWidth === 0) return;
+    if (two() !== paired || (paired && cuts.moved())) resized();
+    // gone from a spread to one page: the words that were open stay in sight
+    const cutAt = kept.cutAt, found = kept.page === null ? null : kept.find(kept.page);
+    if (!paired && found && cutAt && cutAt !== "end") reveal(node, found.page, cutAt);
+  });
+  node.append(cuts.node);
   let drawn = "", paired = false, up: Leaf[] = [];
   swipes(node, (by) => { if (turns) turned(by); });
   /** Whether each page on screen was new as it was opened, which it goes on saying while it is up. */
   const fresh = new Map<string, boolean>();
-  if (typeof ResizeObserver !== "undefined") {
-    const watch = new ResizeObserver(() => { if (turns && node.clientWidth > 0 && two() !== paired) resized(); });
-    watch.observe(node);
-    watch.observe(ruler);
-  }
+  cuts.watch(node, ruler);
   return {
     node,
     way: () => way,
     turn: (by) => {
       const to = by < 0 ? turns?.back : turns?.next;
       if (!to) return false;
-      kept.page = to;
+      kept.page = to.page;
+      kept.cutAt = to.cutAt;
       return true;
     },
     draw: (view) => {
@@ -65,23 +64,23 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turned: (
       const { chapter, page } = found, journal = chapter.part === "journal";
       node.hidden = false;   // its width is what says how many pages there are
       paired = journal && two();
-      const at = journal ? spread(chapter.pages, page, paired) : null, shown = at?.shown ?? [page];
-      turns = at;
-      for (const id of fresh.keys()) if (!shown.some((p) => p.page === id)) fresh.delete(id);
-      for (const p of shown) {
-        if (!fresh.has(p.page)) fresh.set(p.page, kept.unread(view).includes(p.page));
-        kept.read(view, p.page);
+      const at = journal ? spread(cuts.of(view, chapter.pages, paired), page, paired) : null;
+      const shown = at?.shown ?? [{ page, spans: null, first: true, last: true }];
+      if (at && kept.cutAt === "end") {   // from here on it is the words that are open
+        kept.page = shown[0]!.page.page;
+        kept.cutAt = shown[0]!.spans?.[0] ?? null;
       }
-      const key = JSON.stringify([paired, shown.map((p) => leafKey(view, p))]);
+      turns = at;
+      reading(kept, fresh, view, shown);
+      const key = JSON.stringify([paired, shown.map((s) => [leafKey(view, s.page), s.first, s.spans])]);
       if (key !== drawn) {
         drawn = key;
-        up = shown.map((p) => leaf(ctx, view, chapter.part, p, fresh.get(p.page)!, kept));
+        up = shown.map((s) => leaf(ctx, view, chapter.part, s.page, fresh.get(s.page.page)!, kept, s.spans && { spans: s.spans, first: s.first }));
         holder.replaceChildren(shown.length === 1 && !paired ? up[0]!.node : open(up.map((l) => l.node)));
       }
       for (const l of up) l.draw?.(view);
       if (at) {
-        const last = chapter.pages.indexOf(shown.at(-1)!) + 1;
-        way = { kind: "turns", at: ctx.word("bar_need", { n: String(last), all: String(chapter.pages.length) }), back: at.back === null ? null : () => turned(-1), on: at.next === null ? null : () => turned(1) };
+        way = { kind: "turns", at: ctx.word("bar_need", { n: String(at.upto), all: String(at.all) }), back: at.back === null ? null : () => turned(-1), on: at.next === null ? null : () => turned(1) };
       } else {
         // the notes have no list they were opened from, and a page a link led to has the Back under the home screen's page
         way = { kind: "page", to: chapter.title, back: chapter.part === "notes" || led() ? null : back };
@@ -89,18 +88,27 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turned: (
       return true;
     },
   };
+}
 
-  /** Two leaves side by side: after the newest page, the second is bare. */
-  function open(leaves: readonly HTMLElement[]): HTMLElement {
-    const pair = el("div", "book-spread");
-    pair.append(...leaves);
-    if (leaves.length === 1) {
-      const bare = el("div", "book-leaf hand");
-      bare.setAttribute("aria-hidden", "true");
-      pair.append(bare);
-    }
-    return pair;
+/** A day says it is new while it is up, and is read once its last page is shown. */
+function reading(kept: Kept, fresh: Map<string, boolean>, view: View, shown: Turns["shown"]): void {
+  for (const id of fresh.keys()) if (!shown.some((s) => s.page.page === id)) fresh.delete(id);
+  for (const { page, last } of shown) {
+    if (!fresh.has(page.page)) fresh.set(page.page, kept.unread(view).includes(page.page));
+    if (last) kept.read(view, page.page);
   }
+}
+
+/** Two leaves side by side: after the newest page, the second is bare. */
+function open(leaves: readonly HTMLElement[]): HTMLElement {
+  const pair = el("div", "book-spread");
+  pair.append(...leaves);
+  if (leaves.length === 1) {
+    const bare = el("div", "book-leaf hand");
+    bare.setAttribute("aria-hidden", "true");
+    pair.append(bare);
+  }
+  return pair;
 }
 
 /** A finger drawn across: rightward is back, as a leaf is turned. */
