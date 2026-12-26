@@ -22,7 +22,7 @@ from .limits.runs import of_beds, of_runs
 from .nights.counted import SILVER, STONE
 from .limits.kinds import COMB, HER_SHARE, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, brought_home, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
-from .settling.counts import COUNTS
+from .settling.counts import COUNTS, HAULERS
 
 RUNS = {*HOURS, Per.HAND_HOUR}
 BY_WORKS = (EffectId("i-5/r_field"), EffectId("i-5/r_road"))
@@ -40,7 +40,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 48, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
-    "E5": {On.CAP: {"people": 20, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 7},
+    "E5": {On.CAP: {"people": 20, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 21, "people": 37}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 8, "steps": 1, "percent": 2}},
@@ -99,7 +99,7 @@ def kind(effect: Effect) -> str | None:
         return "elsewhere"
     if effect.out_of is not None and effect.per is not Per.ONCE:
         return "from"
-    if any(isinstance(t, Measured) and t not in COUNTS or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
+    if any(isinstance(t, Measured) and t not in (*COUNTS, HAULERS) or isinstance(t, CrewTarget) and effect.on is On.CAP for t in effect.each):
         return "counted"
     if effect.op in (Do.TIMES, Do.DIVIDE) and effect.on in (On.STORE, On.YIELD) or effect.op is Do.SET and effect.on is On.STORE:
         return "level" if effect.on is On.STORE else "times"
