@@ -5,6 +5,6 @@
 {"id": "reminders_mention", "when": "days:K1>=1", "lines": ["screen_reminders"], "beside": {"part": "settings"}, "why": "The one early mention of the setting, once the player has been away for the first time (SC79)"}
 {"id": "snd_howls", "when": "seen:SL1 & !seen:K3", "sound": "one wolf far off and one nearer, then nothing", "piece": "wolf_howl", "asset": "wolf_howl", "why": "With K3", "plays": "once"}
 {"id": "snd_glow", "when": "seen:B5", "sound": "a very low hum, under every night in camp from now on; the fire's crackle drops out once, as it starts", "piece": "low_hum", "asset": "low_hum", "why": "With B5", "plays": "bed", "at": "town", "caption": "The fire stops crackling. There's a very low hum."}
-{"id": "music", "when": "always", "sound": "the Still's first mood, the one that has played since day two", "piece": ["still_first_mood", "still_first_mood_b", "music_spaces_between"], "asset": ["still_first_mood", "still_first_mood_b", "music_spaces_between"], "why": "The Still has one mood until B7", "plays": "music"}
+{"id": "music", "when": "always", "sound": "faint, slow music for the Still, easy to forget", "piece": ["quiet_roe", "quiet_fruits"], "asset": ["quiet_roe", "quiet_fruits"], "why": "The Still has one mood until B7", "plays": "music"}
 {"id": "ground_picked", "when": "always", "lines": ["screen_ground"], "why": "At B4 the sheets' gathering rates take over (sizes-notes item 9)"}
 {"id": "needs_over", "when": "always", "lines": ["screen_needs"], "why": "At B4 the three needs and the night clocks end (sizes-notes item 13)"}

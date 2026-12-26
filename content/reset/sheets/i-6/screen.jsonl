@@ -4,3 +4,5 @@
 {"id": "ash_store", "when": "seen:SL27", "lines": ["card_ash_store.1", "card_ash_store.2"], "why": "Pale ash is a store that piles up without loss"}
 {"id": "snd_axe", "when": "seen:T9", "sound": "one axe, a long way off, unhurried", "piece": "far_axe", "asset": "far_axe", "why": "Robert at the road's head by day", "plays": "bed", "at": "town"}
 {"id": "snd_gap", "when": "seen:song", "sound": "i-5's snd_song, with a small boy shouting in the empty line", "piece": ["women_singing", "boy_shouting"], "asset": ["women_singing", "boy_shouting"], "why": "With song", "plays": "once"}
+{"id": "music_beds", "when": "always", "sound": "the slow, strange tune", "piece": "hand_tune", "asset": "hand_tune", "on_line": "SL27.1", "why": "The tune of the ground and of what the player's hands know: whole", "plays": "music"}
+{"id": "music_knot", "when": "always", "sound": "the first phrase of that tune, alone", "piece": "hand_phrase", "asset": "hand_phrase", "on_line": ["B16.4", "B16.4.2"], "why": "The tune of the ground and of what the player's hands know: the phrase alone", "plays": "music"}
