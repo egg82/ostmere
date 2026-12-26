@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact
+from ashfall_app.design.conditions import Fact, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.records import Blank, StateKind
 from ashfall_app.design.saying.sums import READ, NoNumber
@@ -35,7 +35,7 @@ PARTS = 2
 
 def rolled(made: Catalogue, seed: int) -> Save:
     rng, save = random.Random(seed), new_save(made, seed, 20 * 3600)
-    states = {s.id: rng.choice(s.values) if s.values else rng.random() < 0.5 for s in made.states.values()
+    states: dict[StateId, Value] = {s.id: rng.choice(s.values) if s.values else rng.random() < 0.5 for s in made.states.values()
               if not s.measured and s.rule is None and (s.values or s.kind is StateKind.FLAG)}
     pages = [(q.id, a.id, name) for q in made.questions.values() for a in q.answers for name in a.sets if name in PAGES]
     paid = random.Random(seed).choice(pages)   # always one, so that what is said of it is said here
