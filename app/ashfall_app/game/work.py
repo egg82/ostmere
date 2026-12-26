@@ -135,7 +135,7 @@ class DayView:
     """The positions in `rules` of those that wait for the second of their two things alone."""
     may_add: tuple[CardId, ...] = ()
     """The crews' jobs that are theirs to take into a mix: for a crew, its own; for anybody else, those of the player's crew, on top
-    of every job that no crew has (CardView.crews_job)."""
+    of every job that no crew has (CardView.crews_job). With either, the jobs that name the row's person and nobody else."""
     person: PersonId | None = None
     """On a crew of one named person: whose day it is."""
 

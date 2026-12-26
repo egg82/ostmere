@@ -2,7 +2,7 @@
 from collections.abc import Iterable, Mapping, Sequence
 
 from ...design.effects import CardTarget
-from ...design.ids import EffectId
+from ...design.ids import EffectId, PersonId
 from ...economy.hands.days import waits_of
 from ...economy.saying.mix_names import names_of
 from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
@@ -41,6 +41,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
         s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.person or d_.who for d_ in days if d_.person or not d_.crew} | set(drawn) | {p.person for p in folk}
+    doers = [one for c in cards for one in c.theirs or ()]
+    people |= {PersonId(who) for kind, who in doers if kind is Named.PERSON}
     places = {c.place for c in cards} | {q.place for q in questions} | set(pages)
     out: dict[tuple[Named, str], str] = {}
     for c in cards:
@@ -65,6 +67,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.MIX, mix): word for mix, word in named.items()}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
     out |= {(Named.CREW, p.crew): own.get(f"crew:{p.crew}", "") for p in folk if p.crew}
+    out |= {(kind, who): own.get(f"crew:{who}", "") for kind, who in doers if kind is Named.CREW}
     out |= {(Named.SKILL, e.until.skill): own.get(f"skill:{e.until.skill}", "")
             for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and isinstance(e.until, SkillAt)}
     out |= {(Named.SKILL, s.skill): own.get(f"skill:{s.skill}", "") for s in skills}
@@ -99,14 +102,22 @@ def _said(d: Desk, cause: str) -> str:
 
 
 def _claim(d: Desk, claim: ClaimView) -> str:
-    """The rate's own word, or the answer's button (455), or else the card on screen that it is worked on."""
+    """The claim's own word, or else the card on screen that it is worked on."""
+    if said := claim_word(d, claim.source):
+        return said
     effect = d.catalogue.effects.get(EffectId(claim.source))
     if effect and effect.claim_as:
-        return d.words.own.get(f"claim:{effect.claim_as}", "")
-    if button := next((c.words for c in d.save.economy.claims if c.source == claim.source and c.words), ""):
-        return button
+        return ""
     shown = {c.id for c in d.cards}
     return next((card_name(d, t.card) for t in (effect.within if effect else ()) if isinstance(t, CardTarget) and t.card in shown), "")
+
+
+def claim_word(d: Desk, source: str) -> str:
+    """The rate's own word, or else the answer's button (455). Empty: the claim has none."""
+    effect = d.catalogue.effects.get(EffectId(source))
+    if effect and effect.claim_as:
+        return d.words.own.get(f"claim:{effect.claim_as}", "")
+    return next((c.words for c in d.save.economy.claims if c.source == source and c.words), "")
 
 
 def card_name(d: Desk, card: CardId) -> str:

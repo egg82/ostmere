@@ -5,8 +5,9 @@ from ....design.catalogue import Catalogue
 from ....design.ids import PLAYER, PersonId, PlaceId, StateId
 from ....design.sides import TOWN as TOWN_PICTURES, words
 from ....economy.cardlife.hurts import in_bed
+from ....economy.cardlife.own_jobs import firsts
 from ....economy.cardlife.parties import busy_with
-from ....economy.hands.people import crews_by, getting_food, hands_now, in_town, one_named
+from ....economy.hands.people import Folk, crews_by, getting_food, hands_now, in_town, one_named
 from ...actions import Refusal, Why
 from ...drawn import Light, PersonView
 from ...town import town_light
@@ -17,36 +18,48 @@ from ..desk import TOWN, Desk
 from ..kept import kept_words
 from ..names import card_name
 from ..places import opened_pages
+from ..names import claim_word
 from ..said import called
 
 
 def townsfolk(d: Desk) -> tuple[PersonView, ...]:
-    """`doing` is the whole sentence. It names a card only where that card is on screen, the newest of those they have hands on, and `card`
-    is that one, or else the job they are out on. `crew` is one with a word of its own and more than one named person, so that the
+    """`doing` is the whole sentence. It names a card only where that card is on screen: of those they have hands on, the job that names them
+    alone, else the newest, and `card` is that one, or else the job they are out on. `crew` is one with a word of its own and more than one named person, so that the
     list has a row to put them under."""
     hands = now_of(d.catalogue, d.save.story, d.at).running
     shown = [card.id for card in reversed(d.cards)]
     template = d.words.own.get("state:doing", "")
     fed, food = getting_food(d.at.town), d.words.own.get("state:getting_food", "")
     crews, sole = crews_by(d.at.town), one_named(d.at.town)
-    claiming = {who for worker in hands_now(d.at.town) if worker.claims for who, _ in worker.people}
+    claiming, folk = _claiming(d), Folk(d.at.town)
     out = list[PersonView]()
     where = _where(d)
     for who, place in where.items():
         if who == PLAYER or who not in d.met:
             continue
-        at = next((c for c in shown if c in hands.get(who, ())), None)
+        on = [c for c in shown if c in hands.get(who, ())]
+        at = next(iter((*firsts(d.at.town, who, tuple(c for c in folk.own(who) if c in on)), *on)), None)
         job = food if who in fed else card_name(d, at) if at else ""
         kept, out_on = _kept(d, who), busy_with(d.at.town.economy, d.catalogue, who)
         if not job and kept is None:
             busy = hands.get(who) or who in claiming or out_on
-            job = d.words.own.get("state:at_work" if busy else "state:idle", "")
+            job = claiming.get(who) or d.words.own.get("state:at_work" if busy else "state:idle", "")
         doing = template.replace("{person}", called(d, who, d.facts)).replace("{job}", job) if job else ""
         crew = crews.get(who)
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
                               at or (out_on if out_on in shown else None)))
     return tuple(out)
+
+
+def _claiming(d: Desk) -> Mapping[PersonId, str]:
+    """Who is on a claim, with the word of the first of theirs that has one (702), or nothing."""
+    out = dict[PersonId, str]()
+    for worker in hands_now(d.at.town):
+        if worker.claims:
+            said = next((w for part in worker.claims if (w := claim_word(d, part.source))), "")
+            out |= {who: said for who, _ in worker.people}
+    return out
 
 
 def _where(d: Desk) -> Mapping[PersonId, PlaceId]:

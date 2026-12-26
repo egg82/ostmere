@@ -12,6 +12,7 @@ from ...design.ids import PLAYER, PersonId, StateId
 from ...design.saying.sums import NoNumber
 from ...design.parts.worked_out import left_at
 from ...economy.cardlife import one_round
+from ...economy.cardlife.theirs import Named as Doers, theirs
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, paces, state_of, waits
@@ -20,7 +21,7 @@ from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.line_runs import bar_now, full_at
 from ...economy.hands.mixes import runs, shares_of
-from ...economy.hands.people import anothers, could_work, jobs_of_crews
+from ...economy.hands.people import anothers, could_work, jobs_of_crews, one_named
 from ...economy.hands.times import round_now, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
@@ -37,7 +38,7 @@ from ..views.choices import CardView, Hour
 from .party import if_empty
 from .picked import lacks, not_built
 from .seen import could_start
-from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, queues_as
+from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
 from .kept import found_at, waited_on
 from .next.opens import may_queue, opens_at
@@ -48,14 +49,28 @@ HOUR = 3600
 
 def cards(d: Desk) -> tuple[CardView, ...]:
     ready = _ready(d)
-    mine, theirs = could_work(d.at.town, PLAYER), anothers(d.at.town)
+    mine, barred, others = could_work(d.at.town, PLAYER), anothers(d.at.town), theirs(d.at.town)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
-    glows, a_day = glowing(d.at.town, d.cards), _work_a_day(d)
+    glows, a_day = glowing(d.at.town, [c for c in d.cards if c.id not in others]), _work_a_day(d)
     crews = frozenset[CardId]().union(*jobs_of_crews(d.at.town)[0].values())
-    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
+    made = tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id),
-                         queue_as=None if card.id in theirs else queues_as(card, d.facts))
+                         queue_as=None if card.id in barred else queues_as(card, d.facts))
                  for card in d.cards)
+    return tuple(_theirs(d, card, others[card.card]) if card.card in others else card for card in made)
+
+
+def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
+    """Who does it, a crew by its own word where it has a row and else those of it who are met. It asks for nothing and counts nowhere."""
+    sole = one_named(d.at.town)
+    names = list[tuple[Named, str]]()
+    for crew, people in who:
+        if crew and crew not in sole and f"crew:{crew}" in d.words.own:
+            names.append((Named.CREW, crew))
+        else:
+            names += [(Named.PERSON, p) for p in people if p in d.met]
+    return replace(card, theirs=tuple(dict.fromkeys(names)), group=None, changes=(), may_queue=False, opens_at=None, queue_as=None,
+                   one_tap=None, glows=False)
 
 
 def _work_a_day(d: Desk) -> Mapping[CardId, int]:
