@@ -113,6 +113,9 @@
 .mt .change > .was { color: var(--ink-dim); }
 .mix-page[aria-busy="true"] .change > b { opacity: .6; }
 .mt.plain > .mt-tap { cursor: default; }
+.mt > .mt-waits { grid-column: 1 / -1; }
+.mt-waits:empty { display: none; }
+.mt-waits > .why-not { margin: 0; }
 /* what stays on the foot of the screen */
 .mt-under { position: sticky; bottom: 0; z-index: 2; background: var(--bg); }
 .mt-under > .refused:not(:empty) { margin: 0; padding: 0 .5rem; }

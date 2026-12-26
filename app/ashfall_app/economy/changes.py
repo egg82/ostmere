@@ -57,11 +57,14 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
 
 
 def unlaid(town: Town, card: CardId) -> Economy:
-    """With what its pile held back in the stores."""
-    state = town.economy.cards[card]
-    economy = replace(town.economy, cards={**town.economy.cards, card: replace(state, pile={})})
-    for store, n in state.pile.items():
-        economy = shift(replace(town, economy=economy), store, n)
+    """With what its pile held back in the stores. What a store has no room for stays laid by, for the next time (833)."""
+    economy = town.economy
+    for store, n in economy.cards[card].pile.items():
+        if (back := min(n, cap(town, store) - amount_in(economy, store))) > 0:
+            state = economy.cards[card]
+            pile = {**state.pile, store: n - back}
+            economy = replace(shift(replace(town, economy=economy), store, back),
+                              cards={**economy.cards, card: replace(state, pile={s: left for s, left in pile.items() if left})})
     return economy
 
 

@@ -1,6 +1,7 @@
 // What the editor draws of a mix, worked out from the view, the draft and the two forecasts: its rows, what stands past them, and
 // what the head says of which mix is on.
 import type { Wire } from "../../../api/reset";
+import { waitLines } from "../../shell/refusal";
 import type { ScreenContext, View } from "../../shell/screen";
 import { restLines } from "./after";
 import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was } from "./does";
@@ -61,6 +62,7 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
     if (!isOpen) return stores.slice(0, 1).map((s) => storeLine(ctx, sides, s, ref.id, true));
     return [...[...stores, ...takes(ctx, sides, ref.id)].map((s) => storeLine(ctx, sides, s, ref.id, false)), ...skillsOf(ctx, skills, ref.id)];
   };
+  const waits = waitLines(ctx, day);
   const said = wholes(draft.now).parts, asSaved = wholes(mix.parts).parts;
   const rows = refs.map((ref, order): Row => {
     const share = shareOf(draft.now, ref), isOpen = keyOf(ref) === open;
@@ -68,7 +70,7 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
     const before = now.unsaved || shareOf(mix.parts, ref) === share ? said[order]! : asSaved[held] ?? 0;
     return {
       ref, order, share, said: said[order]!, was: before === said[order] ? null : before, open: isOpen, name: nameOf(view, mix, ref),
-      gone: mix.retired?.id === ref.id, finished: over.has(keyOf(ref)), empty: idle.empty[order]!, lines: lines(ref, isOpen),
+      gone: mix.retired?.id === ref.id, finished: over.has(keyOf(ref)), empty: idle.empty[order]!, lines: lines(ref, isOpen), waits: ref.kind === "card" ? waits(ref.id) : [],
     };
   });
   const cards = refs.flatMap((r) => (r.kind === "card" ? [r.id] : []));

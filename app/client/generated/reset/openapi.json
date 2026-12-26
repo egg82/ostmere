@@ -2490,6 +2490,14 @@
             "title": "Job Parts",
             "type": "array"
           },
+          "line_waits": {
+            "description": "On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day.",
+            "items": {
+              "$ref": "#/components/schemas/LineWait"
+            },
+            "title": "Line Waits",
+            "type": "array"
+          },
           "claims": {
             "description": "On somebody else's day, the claims beside `job` or `job_parts`.",
             "items": {
@@ -2612,6 +2620,7 @@
           "running",
           "job",
           "job_parts",
+          "line_waits",
           "claims",
           "crew_has",
           "mix_has",
@@ -3679,6 +3688,24 @@
           "leads"
         ],
         "title": "Line",
+        "type": "object"
+      },
+      "LineWait": {
+        "additionalProperties": false,
+        "description": "A line that a store holds, with what it is short of.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "blocked": {
+            "$ref": "#/components/schemas/Block"
+          }
+        },
+        "required": [
+          "card",
+          "blocked"
+        ],
+        "title": "LineWait",
         "type": "object"
       },
       "Link": {

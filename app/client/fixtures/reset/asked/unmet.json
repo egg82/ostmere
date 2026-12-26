@@ -1007,6 +1007,7 @@
     "running": "m1",
     "job": null,
     "job_parts": [],
+    "line_waits": [],
     "claims": [],
     "crew_has": null,
     "mix_has": null,
