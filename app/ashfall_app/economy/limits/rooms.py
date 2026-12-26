@@ -22,6 +22,11 @@ FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
 """The cards that each open one of what a crew's `per` counts. No field in the sheets says so."""
 
 
+RULED = "ruled:"
+"""A tally for the line of a later stretch that a rule has the hands on. It has begun, so it goes on while there is any room and anything of
+what it takes, where another waits for a whole thing of each."""
+
+
 def has_room(town: Town, card: Card) -> bool:
     """For the line that has the hands any room will do, and another begins once there is room for a whole thing. What an open build
     wants always has room, and so has a line that takes nothing. An everyday job of a later stretch has room by the stores alone, whatever
@@ -39,14 +44,13 @@ def laid_for(town: Town, card: Card) -> CardId | None:
 
 
 def _any_room(town: Town, card: Card, made: frozenset[StoreId]) -> bool:
-    begun = _has_hands(town) == card.id
-    return any(amount_in(town.economy, store) < (cap(town, store) if begun else _mark(town, store)) and not packed(town, store) for store in made)
+    on_it = has_begun(town, card.id)
+    return any(amount_in(town.economy, store) < (cap(town, store) if on_it else _mark(town, store)) and not packed(town, store) for store in made)
 
 
-def _has_hands(town: Town) -> CardId | None:
-    """What a tap or a rule has all of the player's hands on."""
-    day = town.economy.days.get(PLAYER, Day(None))
-    return day.tap or day.ruled
+def has_begun(town: Town, card: CardId) -> bool:
+    """A tap or a rule has all of the player's hands on the line."""
+    return town.economy.days.get(PLAYER, Day(None)).tap == card or RULED + card in town.economy.tallies
 
 
 def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
@@ -56,7 +60,8 @@ def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
 
 def running_now(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     """`uses`, in which the line that has all of the hands isn't slowed: it goes on while there is room, and then lets them go."""
-    tap = _has_hands(town)
+    ruled = next((CardId(name.removeprefix(RULED)) for name in town.economy.tallies if name.startswith(RULED)), None)
+    tap = town.economy.days.get(PLAYER, Day(None)).tap or ruled
     card = None if tap is None else town.plan.catalogue.cards[tap]
     running = uses(town, workers)
     if card is None or not card.standing or not has_room(town, card):

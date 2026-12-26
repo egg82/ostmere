@@ -5,7 +5,7 @@ from collections.abc import Mapping
 import pytest
 
 from ashfall_app.design.effects import Effect, On
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.limits.rooms import RULED
 from ashfall_app.economy.state import AmountMark, OnStore, TapRule
 from tests.economy.hands.ruled.test_ruled_line_full import FILL, WATTLE, WEAVE, lost, room, ruled
 from tests.economy.hands.test_hands import DIG
@@ -24,12 +24,12 @@ def later(*effects: Effect, takes: Mapping[str, int], rule: TapRule = FILL, watt
 
 def turned(loop: Played, store: str) -> tuple[list[int], int]:
     """What the store held as the rule's line came on or let go, in thousandths, and how often the loop stopped."""
-    was, out, stops = loop.economy.days[PLAYER].ruled, list[int](), 0
+    was, out, stops = False, list[int](), 0
 
     def look(at: object) -> None:
         nonlocal was, stops
         stops += 1
-        if (now := loop.economy.days[PLAYER].ruled) != was:
+        if (now := RULED + WEAVE in loop.economy.tallies) != was:
             was = now
             out.append(round(there(loop.economy, store) * 1000))
 
@@ -41,13 +41,13 @@ def turned(loop: Played, store: str) -> tuple[list[int], int]:
 @pytest.mark.parametrize("rule", [FILL, FEW], ids=["another_store", "its_own"])
 def test_it_fills_the_store_and_begins_again_a_thing_under(takes: Mapping[str, int], rule: TapRule) -> None:
     turns, stops = turned(later(lost("wattle", 1), takes=takes, rule=rule), "wattle")
-    assert turns[:4] == [10_000, 9000, 10_000, 9000] and stops < 10 * HOURS
+    assert turns[:4] == [8000, 10_000, 9000, 10_000] and stops < 10 * HOURS
 
 
 def test_it_takes_the_last_of_a_store_and_begins_again_with_a_whole_round_of_it() -> None:
     came = rate("came", On.STORE, "wood", 1)
     turns, stops = turned(later(lost("wattle", 6), came, takes={"wood": 1}, wattle=0, wood=2), "wood")
-    assert turns[0] == 0 and turns[1] >= 1000 and turns[2] == 0 and stops < 20 * HOURS
+    assert turns[:2] == [2000, 0] and turns[2] >= 1000 and turns[3] == 0 and stops < 20 * HOURS
 
 
 @pytest.mark.parametrize("cut", [1, 1799, HOUR + 1])
