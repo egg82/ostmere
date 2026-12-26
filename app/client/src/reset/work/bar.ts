@@ -21,7 +21,7 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
   let until: number | null = null;
   let turning = "";
 
-  /** Where the server says the job stands in its fill, going on at its pace. Nothing where nothing is being made. */
+  /** Where the server says the job stands in its fill, going on at its pace, or still at none. Nothing where it sends none. */
   function turn(fill: Card["fill"]): void {
     if (!fill) { turning = ""; node.replaceChildren(); return; }
     const takes = UNITS_PER_ITEM / fill.rate, done = heldAt(fill, ctx.now()) % UNITS_PER_ITEM / UNITS_PER_ITEM;
@@ -29,6 +29,7 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
     const same = JSON.stringify(fill);
     if (turning === same) return;
     turning = same;
+    if (!fill.rate) { node.replaceChildren(el("span", "card-fill still")); return; }
     if (takes < SHORTEST) { node.replaceChildren(el("span", "card-fill whole")); return; }
     const bar = el("span", "card-fill turns");
     bar.style.setProperty("--from", "0");

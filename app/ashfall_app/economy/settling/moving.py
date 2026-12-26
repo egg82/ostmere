@@ -7,7 +7,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..cards import paces
 from ..hands.called import counted, marks, moving_turns
 from ..hands.claims import left_of, worked
-from ..hands.times import worked_at
+from ..hands.times import theirs_at, worked_at
 from ..limits import cellar
 from ..limits.floors import floor
 from ..limits.pools import counted_by, pool_left, tallied
@@ -64,6 +64,7 @@ def after(at: Instant, to: int) -> Economy:
     amounts = {s: there + moved(at.table.rates.get(s, NONE), economy.time, to) for s, there in was.items()}
     cellar.held_to(at.town, was, amounts, at.caps)
     tallies = tallied(at.town.plan, economy, at.town.facts, at.table.lines, to) | worked_at(at.town, at.table.each, to)
+    tallies |= theirs_at(at.town, at.table.each, at.table.lines, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())

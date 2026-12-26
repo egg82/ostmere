@@ -126,7 +126,7 @@ export function madeBy(view: View, card: Card): Made[] {
     ...card.gives.filter((g) => !view.stores.some((s) => s.store === g.id)).map((g) => ({ store: g.id, name: g.name, row: undefined }))];
 }
 
-/** The stores it makes, now and after where it is sure how much comes; each that is full says so, as does one whose overflow wastes its work. */
+/** The stores it makes, now and after where it is sure how much comes; each that is full says so, or which build takes it (863), as does one whose overflow wastes its work. */
 export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement[] {
   const wasting = new Set(fullOf(view, card.card).map((f) => f.store)), made = madeBy(view, card);
   const waits = card.no_room && !worked(view, card);
@@ -136,7 +136,8 @@ export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement
     const rate = units && !underWritten(units) ? [el("b", "", ctx.word("per_hour", { n: `+${itemsRate(units)}` }))] : null;
     const name = el("span", "card-give", full || moved || rate || i > 0 ? s.name : `\u2192 ${s.name}`);
     if (moved ?? rate) name.append(" ", ...(moved ?? rate)!);
-    return full ? [name, el("span", waits ? "card-full no-room" : "card-full", ctx.word("full"))] : [name];
+    const said = full && card.laid_for ? ctx.word("laid_by", { card: card.laid_for.name }) : ctx.word("full");
+    return full ? [name, el("span", waits ? "card-full no-room" : "card-full", said)] : [name];
   });
 }
 
