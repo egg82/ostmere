@@ -17,7 +17,7 @@ Name = tuple[str, str]
 Key = Name | str
 """What an answer is kept under: a rule's or a waiting scene's name, or a condition's own text."""
 CLOCK: Name = ("clock", "")
-PARTS = {"begun": ("stage", "sent"), "done": ("stage",), "party": ("sent",), "days": ("at",), "visited": ("at",), "sign": ("at",)}
+PARTS = {"begun": ("stage", "sent", "effort"), "done": ("stage",), "party": ("sent",), "days": ("at",), "visited": ("at",), "sign": ("at",)}
 """The parts of the run a kind of condition reads, where they aren't called the same."""
 NEW = object()
 

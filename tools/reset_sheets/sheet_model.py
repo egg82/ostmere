@@ -27,7 +27,7 @@ TALK = ("chatter", "nag", "journal", "screen")
 """The slots of the daily talk that a later stretch can close."""
 LAST = {"the-close": (5, 100), "after-the-ending": (6, 0)}
 """The folders not named for an act and a number."""
-READ_AS = {"states": "state", "kept": "state", "stages": "stage", "full": "stage", "sent": "sent", "asked": "open", "at": "at"}
+READ_AS = {"states": "state", "kept": "state", "stages": "stage", "full": "stage", "sent": "sent", "effort": "effort", "asked": "open", "at": "at"}
 """The fields of a run that conditions read by name, and the part of the run each is."""
 
 
@@ -218,7 +218,7 @@ class Run:
             sent = self.sent.get(name, [])
             return sent if kind == "sent" else len(sent)
         stage = self.stages.get(name, 0)
-        return {"begun": stage > 0 or bool(self.sent.get(name)), "stage": stage, "done": 0 < self.full.get(name, 0) <= stage}[kind]
+        return {"begun": stage > 0 or bool(self.sent.get(name) or self.effort.get(name)), "stage": stage, "done": 0 < self.full.get(name, 0) <= stage}[kind]
 
     def since_sign(self, scene: str) -> int | None:
         """Days since a season's sign, no further than the day after the last one the player looked in on before today (EN63)."""
