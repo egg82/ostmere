@@ -12,7 +12,7 @@ every push to `main` or `reset` (the branch the new game is built on) and a manu
 run: a pull request that changes only `docs/`, `android/`, top-level Markdown or `LICENSE` runs `docs` (the citation
 tests and the household-names guard), and anything else runs the code set: `tests` (eight shards, on a `postgres:18.6`
 container, production's version), `shards-cover`, `mutant-plants`, `playthrough-smoke` (the opening's representative
-routes), `engine-bench`, strict `pyright` and `client`, while `app-image` builds `app/Containerfile` beside them,
+routes), `engine-bench`, strict `pyright` and `client` (two halves), while `app-image` builds `app/Containerfile` beside them,
 with two more build contexts, `reset` (`content/reset`) and `pieces` (`tools/scene/pieces`), so a sheet that doesn't
 compile fails that job.
 `app/tests/tools/test_workflow_paths.py` fails when a workflow calls a module, path or action that is not tracked.

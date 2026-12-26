@@ -254,12 +254,16 @@ jobs:
 
   # The client (app/client/): its generated API types in step with the checked-in openapi.json (the spec's own match with
   # the app is tests/api/wire/test_openapi_spec.py, in `tests`), strict tsc over src/, fixtures/ and test/, the tests, and the
-  # bundle.
+  # bundle. Two machines take half of the test files each.
   client:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        half: [0, 1]
     defaults:
       run:
         working-directory: app/client
@@ -276,9 +280,11 @@ jobs:
           npx openapi-typescript generated/openapi.json -o "$RUNNER_TEMP/schema.d.ts"
           diff generated/schema.d.ts "$RUNNER_TEMP/schema.d.ts"
       - run: npm run typecheck
-      - name: The tests, in three parts side by side
+      - name: Half of the tests, in three parts side by side
+        env:
+          HALF: ${{ matrix.half }}
         run: |
-          for k in 0 1 2; do PART=$k/3 npm test > "$RUNNER_TEMP/part$k.log" 2>&1 & pids[$k]=$!; done
+          for k in 0 1 2; do PART=$((2 * k + HALF))/6 npm test > "$RUNNER_TEMP/part$k.log" 2>&1 & pids[$k]=$!; done
           rc=0
           for k in 0 1 2; do wait "${pids[$k]}" || rc=1; cat "$RUNNER_TEMP/part$k.log"; done
           exit $rc
