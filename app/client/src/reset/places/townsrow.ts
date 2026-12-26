@@ -37,9 +37,11 @@ function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
   return view.mixes.find((m) => m.mix === (day.running ?? day.active));
 }
 
-/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. */
-export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[]): void {
-  const mix = mixOf(view, day), split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
+/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. `beside` is the job the row already
+ *  says: a mix that is that job alone is not said again. */
+export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside: string | null = null): void {
+  const on = mixOf(view, day), [first, ...rest] = on?.parts ?? [];
+  const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
   fill(button, [says, mix?.name, split, whose], () => {
     const nodes = [...lead()];
     if (mix) {
@@ -106,8 +108,8 @@ export class TownsRow {
       said.append(this.work);
       return [face(ctx.art, this.id, p.face, p.name), said];
     };
-    const shown = [p.name, p.face, p.kept, at, says];
-    if (day) fillDay(ctx, view, this.main, day, shown, lead);
+    const shown = [p.name, p.face, p.kept, at, says, p.card];
+    if (day) fillDay(ctx, view, this.main, day, shown, lead, p.card);
     else fill(this.main, shown, lead);
     this.brings(view, p.card);
     this.pin.textContent = says.pinned ? "★" : "☆";
