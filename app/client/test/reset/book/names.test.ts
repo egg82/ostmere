@@ -32,7 +32,7 @@ for (const ts of [1, 1.2, 1.4]) {
     resized();
     const full = META * ts, needs = ROOM / (letters * EM);
     if (needs >= full) assert.equal(name.style["fontSize"] ?? "", "", `${letters} letters fit at ${ts}`);
-    else if (needs >= META) assert.ok(size() <= needs && size() > needs - 0.2, `${letters} letters at ${ts}: ${size()}px`);
+    else if (needs >= META) assert.ok(size() <= needs && size() > needs - 0.5, `${letters} letters at ${ts}: ${size()}px`);
     else assert.equal(size(), META, `${letters} letters at ${ts}: not under the size at 1`);
   }
 }

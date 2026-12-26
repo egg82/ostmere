@@ -11,7 +11,7 @@
 
 /* the people: a face and a name, four to a phone's row and three beside an open page, fewer under large text */
 .bf-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
-.book-row { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 5rem; padding: .45rem .15rem .35rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-meta); line-height: 1.2; text-align: center; color: var(--ink); background: none; overflow-wrap: anywhere; }
+.book-row { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 5rem; padding: .45rem 0 .35rem; box-sizing: border-box; cursor: pointer; border: 0; border-radius: 2px; font: inherit; font-size: var(--t-meta); line-height: 1.2; text-align: center; color: var(--ink); background: none; overflow-wrap: anywhere; }
 .book-row.new { color: var(--ink-hi); background: var(--raise); }
 .book-row[aria-pressed="true"] { color: var(--ink-hi); background: var(--press); box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .book-row > .face { width: calc(2.5rem / var(--ts, 1)); height: calc(2.5rem / var(--ts, 1)); margin-bottom: .3rem; }

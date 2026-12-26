@@ -27,7 +27,7 @@ function fit(name: HTMLElement): void {
   const room = name.clientWidth, wide = name.scrollWidth;
   if (room === 0 || wide <= room) return;
   const full = parseFloat(getComputedStyle(name).fontSize), ts = Number(document.documentElement.style.getPropertyValue("--ts")) || 1;
-  name.style.fontSize = `${Math.max(full / ts, Math.floor((10 * full * room) / wide) / 10)}px`;
+  name.style.fontSize = `${Math.max(full / ts, Math.floor((10 * full * room) / (wide + 1)) / 10)}px`;
 }
 
 export function faces(ctx: ScreenContext, kept: Kept, open: (page: string) => void): Faces {
