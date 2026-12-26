@@ -164,6 +164,17 @@ def _mine_lamp_oil(town: TownAsked) -> Fraction:
     return sum((wants.get(EffectId(name), Fraction(0)) for name in MINE_LAMPS), Fraction(0))
 
 
+def _jars_burned_nights(town: TownAsked) -> Fraction:
+    """How long the causeway and the walks would have burned what went up with the row, in whole nights. The row's marks have
+    counted the jars that came home by then."""
+    if town.facts.value((Fact.STATE, "row_is")) != "broken":
+        raise NoNumber("the row hasn't burned")
+    rate = town.catalogue.effects
+    lost = amount(rate[EffectId("iv-5/r_row_jars")]) - Fraction(str(town.facts.value((Fact.STATE, "jars"))))
+    burns = "r_old_oil_burn" if town.facts.value((Fact.STATE, "season")) == "still" else "r_old_oil_burn_clear"
+    return Fraction(math.floor(lost * amount(rate[EffectId("iv-5/r_jar")]) / amount(rate[EffectId(f"iv-5/{burns}")])))
+
+
 def _fits(town: TownAsked, store: StoreId) -> Fraction:
     """What a gift to the cellar brings: what the store and its cellar have room for now, and no more than the cellar alone holds."""
     now = town.at.town
@@ -193,7 +204,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "store_nights": _store_nights(NIGHT_FACE, OPEN), "store_nights_one_face": _store_nights(NIGHT_FACE, SHUT),
     "store_nights_old_oil": _store_nights(OLD_OIL, BURN), "store_nights_no_old_oil": _store_nights(OLD_OIL, KEEP),
     "reserve_lamp_nights": lambda town: Fraction(amount_in(town.at.town.economy, RESERVE_OIL), QUANTITY_SCALE),
-    "mine_lamp_oil": _mine_lamp_oil,
+    "mine_lamp_oil": _mine_lamp_oil, "jars_burned_nights": _jars_burned_nights,
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

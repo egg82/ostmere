@@ -6,6 +6,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.saying.sums import NoNumber
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.saying.numbers import TownNumbers
 from tests.economy.towns import facts_of, holding
@@ -53,3 +54,16 @@ def test_the_mine_burns_its_faces_lamps_and_ralphs_own(made: Catalogue, face: st
     told: dict[Name, Value] = {(Fact.OPENED, "iv-7"): True, (Fact.SEEN, "ralph_offer"): True, (Fact.STATE, "night_face"): face,
                                (Fact.STATE, "ralph_eyes"): eyes}
     assert said(made, "mine_lamp_oil", told, lamp_nights=75) == burns
+
+
+@pytest.mark.parametrize(("home", "season", "nights"), [(8, "still", 26), (8, "clear", 40), (21, "drift", 7), (24, "clear", 0)])
+def test_the_jars_that_burned_with_the_row_are_counted_in_nights(made: Catalogue, home: int, season: str, nights: int) -> None:
+    """Of the row's 24, at 10 lamp-nights a jar, at 6 a night in a Still and 4 out of one."""
+    told: dict[Name, Value] = {(Fact.STATE, "row_is"): "broken", (Fact.STATE, "jars"): home, (Fact.STATE, "season"): season}
+    assert said(made, "jars_burned_nights", told) == nights
+
+
+@pytest.mark.parametrize("row", ["shut", "lifted"])
+def test_no_jar_is_burned_while_the_row_has_not(made: Catalogue, row: str) -> None:
+    with pytest.raises(NoNumber):
+        said(made, "jars_burned_nights", {(Fact.STATE, "row_is"): row})
