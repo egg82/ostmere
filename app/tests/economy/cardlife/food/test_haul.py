@@ -159,3 +159,11 @@ def test_the_haulers_are_known_by_their_cards_and_by_nothing_else(made: Catalogu
     unmarked = replace(loop.plan.catalogue, cards={road: replace(loop.plan.catalogue.cards[road], home_between=False)})
     out = went(Played(loop.economy, unmarked, loop.given), 24)
     assert there(out.economy, "smoked_strips") == 200
+
+
+def test_at_stewpot_the_haulers_eat_from_the_pot_as_at_home(made: Catalogue) -> None:
+    loops = [hauling(made, "road", walkers, ("ii-2/r_haul_eats",), (), smoked_strips=200) for walkers in (3, 0)]
+    for loop in loops:
+        loop.given = {**loop.given, (Fact.STATE, "o_kitchen"): "stewpot"}
+    out, at_home = (went(Played(loop.economy, loop.plan.catalogue, loop.given), 24) for loop in loops)
+    assert there(out.economy, "smoked_strips") == 200 and there(out.economy, "meals") == there(at_home.economy, "meals")
