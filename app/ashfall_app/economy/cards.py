@@ -22,6 +22,7 @@ from .food import fed
 from .hands.by_share import by_share
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
+from .limits.runs import spent_on
 from .stages import between, by_level, finished, goes, needs_met, own_days, price, takes_hands, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
@@ -169,7 +170,7 @@ def _start(town: Town, card: Card) -> Economy:
     for store, n in took.items():
         if (left := n - state.pile.get(store, 0)) > 0:
             stores[store] = put(amount_in(economy, store) - left, economy.time)
-    return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
+    return spent_on(town, card.id, took, replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started}))
 
 
 def passes_in(card: Card, facts: Facts) -> int:

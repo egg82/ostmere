@@ -266,6 +266,8 @@ class Economy:
     or until they stop moving away from it (answer 359)."""
     last_work: SkillId | None = None
     """The skill of the last card the player's own hands worked on (EN155)."""
+    worths: Mapping[StoreId, Segment] = field(default_factory=dict[StoreId, Segment])
+    """What a load of a store was worth as it was last paid (limits/runs.py). One with none is worth its whole."""
 
 
 @dataclass(frozen=True)
