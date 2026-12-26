@@ -3,6 +3,7 @@
 // itself without Feedback, and Feedback and Sound. Rows open in place, one at a time, all shut when the settings open. One for the
 // page: the sheet is outside the screens, so a redraw, or a screen made again, leaves what is open and what was typed as they were.
 import { browserSoundSwitch } from "../../../audio/mute";
+import { noteSetting } from "../../../telemetry";
 import { Layer } from "../../../ui/back";
 import { el, setText } from "../../../ui/dom";
 import { RAIL } from "../../../ui/layout";
@@ -140,6 +141,7 @@ export class More {
 
   /** The press is what sound/sound.ts hears the change by. */
   private sound(on: boolean): void {
+    if (on !== this.mute.get()) noteSetting("sound", on ? "on" : "off");
     this.mute.set(on);
     this.drawSound();
   }

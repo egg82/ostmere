@@ -1,6 +1,7 @@
 // What Sound's row of the settings opens to (SC65, SC62, SC79): a level for Music and one for Other sounds, and how often
 // music comes. Each is kept on this device (prefs/) and works as it moves; sound/sound.ts hears a level by its input.
 import { choose, chosen, type Chosen } from "../../../prefs/choices";
+import { noteSetting } from "../../../telemetry";
 import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
@@ -53,7 +54,13 @@ export class SoundLevels {
       input.setAttribute("aria-label", this.word(name));
       input.setAttribute("aria-valuetext", says);
     };
-    input.addEventListener("input", () => { choose(kind, Number(input.value)); draw(); });
+    // where a drag began: it is reported once, as it is let go
+    let from: number | undefined;
+    input.addEventListener("input", () => { from ??= levelOf(kind); choose(kind, Number(input.value)); draw(); });
+    input.addEventListener("change", () => {
+      if (from !== undefined && levelOf(kind) !== from) noteSetting(kind, levelOf(kind));
+      from = undefined;
+    });
     return draw;
   }
 
@@ -68,7 +75,11 @@ export class SoundLevels {
         buttons[i]!.setAttribute("aria-pressed", String(value === picked));
       });
     };
-    const buttons = PLAYS.map(([value]) => button("sm-unit", () => { choose("plays", value); draw(); }));
+    const buttons = PLAYS.map(([value]) => button("sm-unit", () => {
+      if (value !== (chosen().plays ?? "sometimes")) noteSetting("plays", value);
+      choose("plays", value);
+      draw();
+    }));
     strip.setAttribute("role", "group");
     strip.append(...buttons);
     line.append(label, strip);

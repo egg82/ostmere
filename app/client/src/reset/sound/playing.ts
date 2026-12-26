@@ -3,6 +3,7 @@
 import type { SoundSwitch } from "../../audio/mute";
 import type { PageLike } from "../../audio/page";
 import { RESUME_MS } from "../../audio/piece";
+import { notePiece } from "../../telemetry";
 import type { Chosen } from "../../prefs/choices";
 import type { Turn } from "./caption";
 import { begin, FADE_MS, hearing, inOrder, turn, unhearing, type Music, type Reason } from "./music";
@@ -168,6 +169,7 @@ export class Playing {
       song.live = this.deps.speaker.music(recording, () => this.ended(song));
       if (!song.live) break;
       song.recording = recording;
+      notePiece(recording);
       this.music.kept = hearing(this.music.kept, recording);
       this.stored = writeKept(this.deps, this.music.kept);
       this.deps.log(`event=music.start reason=${reason} piece=${recording}`);
@@ -179,6 +181,7 @@ export class Playing {
   private ended(song: Song): void {
     if (this.song !== song) return;
     this.song = null;
+    notePiece(null);
     this.unheard(song);
     const cut = this.quietSince !== null && this.deps.now() - this.quietSince > RESUME_MS;
     this.deps.log(`event=music.end reason=${cut ? "cut" : "done"} piece=${song.recording}`);
@@ -195,6 +198,7 @@ export class Playing {
     const song = this.song!;
     this.song = null;
     if (!song.live) return;
+    notePiece(null);
     this.unheard(song);
     song.live.stop(FADE_MS);
     this.deps.log(`event=music.end reason=${reason} piece=${song.recording}`);
