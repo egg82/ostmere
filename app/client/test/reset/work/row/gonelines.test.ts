@@ -120,3 +120,45 @@ tab(p, "town");
 tab(p, "work");
 assert.ok(rowOf(p, "a"), "left and opened again, the row");
 assert.equal(lines(p), 0);
+
+// one that ends while watched has its line where its row stood: same group, same place, and no other card moves
+const stack = (p: Page): string[] => p.root.querySelectorAll(".work-page .work-card")
+  .map((c) => c.querySelector(".card-more")?.dataset["card"] ?? `line ${c.querySelector(".gone-name")!.textContent}`);
+const three: Partial<Card>[] = [{ card: "p", group: "could_start" }, { card: "a", name: "the a", group: "could_start" }, { card: "q", group: "could_start" }];
+const ran = [end("a", OPENED + 100)];
+const without = at([three[0]!, three[2]!], { ended: ran });
+
+p = await up(at(three));
+send(p, without);
+assert.deepEqual(stack(p), ["p", "line the a", "q"], "where its row stood");
+pass(8000);
+assert.deepEqual(stack(p), ["p", "q"], "and then it goes");
+
+// one that has waited out both of SC22's bounds goes at once: its old row doesn't come back for a last wait
+p = await up(at(three));
+send(p, without);
+for (let n = 0; n < 16; n++) { pass(1000); tap(p); }
+assert.deepEqual(stack(p), ["p", "q"], "gone, and no row in its stead");
+
+// the same job's new row comes where the line stood
+p = await up(at(three));
+send(p, at(three, { ended: ran }));
+p = await up(at(three));
+send(p, without);
+send(p, at(three, { ended: ran }));
+assert.deepEqual(stack(p), ["p", "line the a", "q"]);
+pass(8000);
+assert.deepEqual(stack(p), ["p", "a", "q"]);
+
+// one that ended while Tasks wasn't open has no place to keep: it stands first of what is new
+p = await up(at(three.filter((c) => c.card !== "a"), { ended: [end("a", 5)] }));
+assert.deepEqual(stack(p), ["line the a", "p", "q"]);
+
+// and it is as tall as the row was, so that nothing under it moves up
+p = await up(at(three));
+p.root.querySelectorAll(".work-page .work-card")[1]!.rect.height = 59;
+send(p, without);
+const tall = (): string | undefined => p.root.querySelector(".work-page .gone-card")!.style["minHeight"];
+assert.equal(tall(), "59px");
+send(p, { ...without });
+assert.equal(tall(), "59px", "drawn again, though its row is off the page");

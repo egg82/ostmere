@@ -28,8 +28,11 @@ export function resultOf(ctx: ScreenContext, ends: readonly Ended[]): HTMLElemen
  *  after it. */
 const WATCHED_MS = 8000;
 
-/** The lines of the jobs that ended and took their card with them (801). One that ended before the page was opened stands until it
- *  is left. */
+/** The cards that have a place on the open page. */
+interface Places { has(card: string): boolean; drop(card: string): void }
+
+/** The lines of the jobs that ended and took their card with them (801). Each stands where its row stood. One that ended before the
+ *  page was opened has no place to keep, and stands until it is left. */
 export class GoneLines {
   /** Since when each has stood where it could be seen. */
   private readonly since = new Map<string, number>();
@@ -65,17 +68,21 @@ export class GoneLines {
     return line !== undefined && this.stands(line);
   }
 
-  /** `view.ended`: of jobs with no row on the page. */
-  draw(ctx: ScreenContext, view: View): HTMLElement[] {
-    const gone = told(view).filter((e) => e.card !== null && !e.left_undone && (this.drawn.has(e.card) || !view.cards.some((c) => c.card === e.card && c.group !== null)));
+  /** The lines that stand, by card. A card whose line has gone, and which the server has no more, gives up its place. */
+  draw(ctx: ScreenContext, view: View, places: Places): Map<string, HTMLElement> {
+    const gone = told(view).filter((e) => e.card !== null && !e.left_undone
+      && (this.drawn.has(e.card) || !view.cards.some((c) => c.card === e.card && (c.group !== null || places.has(c.card)))));
+    const was = Array.from(this.drawn.keys());
     this.drawn.clear();
-    return Array.from(new Set(gone.map((e) => e.card!))).flatMap((card) => {
+    const lines = new Map(Array.from(new Set(gone.map((e) => e.card!))).flatMap((card) => {
       const ends = gone.filter((e) => e.card === card), at = ends.at(-1)!.at;
       const stood = { key: `${card} ${at}`, at };
       if (!this.stands(stood)) return [];
       this.drawn.set(card, stood);
-      return [line(ctx, ends)];
-    });
+      return [[card, line(ctx, ends)] as const];
+    }));
+    for (const card of was) if (!lines.has(card) && !view.cards.some((c) => c.card === card)) places.drop(card);
+    return lines;
   }
 
   private stands({ key, at }: { key: string; at: number }): boolean {
