@@ -103,6 +103,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -115,7 +116,8 @@
      "s00"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c01",
@@ -277,6 +279,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -289,7 +292,8 @@
      "s01"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c02",
@@ -354,6 +358,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -366,7 +371,8 @@
      "s02"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c03",
@@ -431,6 +437,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -443,7 +450,8 @@
      "s03"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c04",
@@ -494,6 +502,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -506,7 +515,8 @@
      "s04"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c05",
@@ -557,6 +567,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -569,7 +580,8 @@
      "s05"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c06",
@@ -634,6 +646,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -646,7 +659,8 @@
      "s06"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c07",
@@ -711,6 +725,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -723,7 +738,8 @@
      "s07"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c08",
@@ -788,6 +804,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -798,7 +815,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c09",
@@ -868,6 +886,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -878,7 +897,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c10",
@@ -943,6 +963,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -953,7 +974,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c11",
@@ -1018,6 +1040,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1028,7 +1051,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c12",
@@ -1093,6 +1117,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1103,7 +1128,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c13",
@@ -1168,6 +1194,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1178,7 +1205,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c14",
@@ -1251,6 +1279,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1261,7 +1290,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c15",
@@ -1317,6 +1347,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1327,7 +1358,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c16",
@@ -1392,6 +1424,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1402,7 +1435,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c17",
@@ -1467,6 +1501,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1477,7 +1512,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c18",
@@ -1542,6 +1578,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1552,7 +1589,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c19",
@@ -1617,6 +1655,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1627,7 +1666,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c20",
@@ -1922,6 +1962,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -1932,7 +1973,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c21",
@@ -1997,6 +2039,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2007,7 +2050,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c22",
@@ -2072,6 +2116,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2082,7 +2127,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c23",
@@ -2147,6 +2193,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2157,7 +2204,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c24",
@@ -2222,6 +2270,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2232,7 +2281,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c25",
@@ -2297,6 +2347,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2307,7 +2358,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c26",
@@ -2372,6 +2424,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2382,7 +2435,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c27",
@@ -2447,6 +2501,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2457,7 +2512,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c28",
@@ -2499,6 +2555,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2509,7 +2566,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c29",
@@ -2596,6 +2654,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -2606,7 +2665,8 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    }
   ],
   "stores": [
@@ -2631,6 +2691,7 @@
       "rate": 1250
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c00"
@@ -2667,6 +2728,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c01"
@@ -2703,6 +2765,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c02"
@@ -2734,6 +2797,7 @@
       "rate": 1550
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c03"
@@ -2770,6 +2834,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c04"
@@ -2806,6 +2871,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c05"
@@ -2840,6 +2906,7 @@
       "rate": 1850
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c06"
@@ -2890,6 +2957,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c07"
@@ -2930,6 +2998,7 @@
     "owner": "player",
     "name": "You",
     "is_crew": false,
+    "person": null,
     "active": "m1",
     "running": "m1",
     "job": null,
@@ -2947,6 +3016,7 @@
       "wasted": 1600
      }
     ],
+    "may_add": [],
     "doing": null
    }
   ],
@@ -3129,7 +3199,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p01",
@@ -3144,7 +3215,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
-    "kept": "In bed until Thursday, with a paint tin's dent in one foot."
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "card": null
    },
    {
     "person": "p02",
@@ -3159,7 +3231,8 @@
      "name": "The quay"
     },
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
-    "kept": "Out at the quay until tomorrow."
+    "kept": "Out at the quay until tomorrow.",
+    "card": null
    },
    {
     "person": "p03",
@@ -3174,7 +3247,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    }
   ],
   "places": [
@@ -3709,6 +3783,10 @@
    {
     "word": "goal_beyond",
     "text": "over {d}"
+   },
+   {
+    "word": "goal_about",
+    "text": "about {d}"
    },
    {
     "word": "work_empty",
@@ -4613,6 +4691,10 @@
    {
     "word": "add_job",
     "text": "Add job"
+   },
+   {
+    "word": "jobs_hour",
+    "text": "for an hour of work"
    },
    {
     "word": "mix_more",

@@ -1,6 +1,7 @@
 // What the mix page reads of stores and the day, from the payloads alone.
 import type { Wire } from "../../api/reset";
 import { heldAt } from "../shell/amounts";
+import { days, hoursOf, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { idleOf, keyOf, refOf, WHOLE, type Part, type Ref } from "./shares";
 
@@ -12,29 +13,49 @@ export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Mat
 /** A share as the drawing has it, in whole percents: a part too small for one still says that it is there. */
 export const shared = (bp: number): string => (bp > 0 && bp < 50 ? percent(bp) : String(Math.round(bp / 100)));
 
-/** When the store is full or out, as a word and the time in its gap. What is so now is said first, while the rate doesn't take it away:
- * a full one that isn't falling, an empty one that nothing is coming to. A forecast looks only as far as `seen`: past that, the day is
- * counted at the rate it starts with, as the view counts it for now. Nothing is said where that count lands inside what was looked at,
- * which found no such day. A store can be full for a moment and still run out: the one that goes with its rate is said, but of a store
- * that rises and is only forecast to run out, that. */
-export interface Until { word: "" | "full" | "store_empty" | "steady" | "fills" | "empties"; d?: number }
+const HOUR = 3600, DAY = 24 * HOUR;
+/** An answer is a few seconds old when it is read, and its day isn't written as 23 hours for that. */
+const SLACK = 60;
 
-export function until(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number): Until {
+/** A time from now as it is written. `about`: it goes by the pace of the day that a forecast looked at, and is in whole days (SC40). */
+export const saying = (ctx: ScreenContext, d: number, about: boolean): string => (about ? ctx.word("goal_about", { d: days(Math.max(1, Math.round(d / DAY))) }) : span(d));
+
+/** "over" and how far a forecast looked: whole days, or whole hours under one. Null: not an hour. */
+export function beyond(ctx: ScreenContext, seen: number): string | null {
+  const reached = seen - ctx.now() + SLACK;
+  if (reached < HOUR) return null;
+  return ctx.word("goal_beyond", { d: reached < DAY ? hoursOf(Math.floor(reached / HOUR)) : days(Math.floor(reached / DAY)) });
+}
+
+/** When the store is full or out, as a word and the time in its gap. What is so now is said first, while the rate doesn't take it away:
+ * a full one that isn't falling, an empty one that nothing is coming to. `seen`: how far a forecast looked, null for the view's own
+ * count. A forecast gives the time itself, past its look by that day's pace, and one it gives past the look is said even where the
+ * starting rate goes the other way. With no time from it nothing of the store moved that way: `over` says how far it looked. The view
+ * counts at its rate. A store can be full for a moment and still run out: the one that goes with its rate is said, but of a store that
+ * rises and is only forecast to run out, that. */
+export interface Until { word: "" | "full" | "store_empty" | "steady" | "fills" | "empties"; d?: number; about?: boolean; over?: string }
+
+export function until(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number | null): Until {
   const have = heldAt(store.now!, ctx.now());
   if (store.cap !== null && have >= store.cap && s.rate >= 0) return { word: "full" };
   if (have <= 0 && (s.rate < 0 || s.rate === 0 && s.fills_at === null)) return { word: "store_empty" };
   if (s.untimed) return { word: "" };
-  const full = s.rate > 0 && (s.fills_at !== null || s.empties_at === null) || s.rate === 0 && (s.empties_at === null || s.fills_at !== null);
+  const full = s.rate > 0 && (s.fills_at !== null || s.empties_at === null) || s.rate === 0 && (s.empties_at === null || s.fills_at !== null)
+    || seen !== null && s.fills_at !== null && s.fills_at > seen;
   let at = full ? s.fills_at : s.empties_at;
   if (at === null) {
     if (s.rate === 0) return { word: "steady" };
     const end = full ? store.cap : 0;
     if (end === null) return { word: "" };
+    if (seen !== null) {
+      const over = beyond(ctx, seen);
+      return over === null ? { word: "" } : { word: "", over };
+    }
     at = ctx.now() + (end - have) / s.rate;
-    if (at > ctx.now() && at <= seen) return { word: "" };
+    if (at <= ctx.now()) return { word: "" };
   }
   if (at <= ctx.now()) return { word: full ? "full" : "store_empty" };
-  return { word: full ? "fills" : "empties", d: at - ctx.now() };
+  return { word: full ? "fills" : "empties", d: at - ctx.now(), about: seen !== null && at > seen };
 }
 
 export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: { text: string; over: boolean }[]; over: boolean }

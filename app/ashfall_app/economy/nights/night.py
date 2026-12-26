@@ -1,4 +1,4 @@
-"""The two ends of a night. At dusk the lamps' oil is read. At the dawn, with the night's use over (it runs in the loop), some of what
+"""The end of a night. At the dawn, with the night's use over (it runs in the loop), some of what
 is left spoils and then what the night brought comes in."""
 import math
 from collections.abc import Callable, Mapping
@@ -17,7 +17,7 @@ from ..changes import held, shift
 from ..working.feeding import relit
 from ..hands.claims import owe
 from ..live import LiveFacts
-from ..measures import DAYS, DUG, OIL_LOW, OIL_OUT, PEN_UNFED, PENNED, UNLIT
+from ..measures import DAYS, DUG, PEN_UNFED, PENNED
 from ..plan import NIGHTFALL, POST_MEALS, town_stores
 from .raids import raided
 from .places import worn
@@ -27,40 +27,13 @@ from ..settling.day import brought
 from ..shares import NONE
 from ..state import Economy
 from ..limits.floors import spare
-from ..limits.held import FED_LAST
-from ..stores import LAMP_OIL, MEALS, Town, acts, amount_in, amounts, tonight
+from ..stores import MEALS, Town, acts, amount_in, amounts
 
-LIT = frozenset({OIL_OUT, OIL_LOW})
-"""The states whose lamps are out, which a dusk reads as if none were."""
 STONES = StoreId("stones")
 """`nightly` counts in stones (design/records.py)."""
-ROAD_NIGHTS = 3
-"""Of the whole road, for its furthest lamps to be lit again (EN129)."""
 A_DAY = 86_400
 SPOILED = "spoiled:"
 """A tally by season and rate: when a rate that acts once a season did."""
-
-
-def went_dark(economy: Economy) -> bool:
-    """This dusk's lamps have been read and found short. A setting that falls for it doesn't light them again."""
-    return any(economy.tallies.get(UNLIT + state) == economy.dusk for state in LIT)
-
-
-def darkened(town: Town) -> Economy:
-    """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Item S3 brings how
-    many lamps the road has, the far pair's own tank (EN130), and what `oil_low` means after `where_house`. A setting that
-    falls with the dark has this read again at the same dusk, and what went dark then stays so."""
-    wants, there = tonight(town, LAMP_OIL), Fraction(amount_in(town.economy, LAMP_OIL), QUANTITY_SCALE)
-    road = sum((n for source, n in wants.items() if source in FED_LAST[LAMP_OIL]), NONE)
-    whole, tallies = sum(wants.values(), NONE), dict(town.economy.tallies)
-    was_low = UNLIT + OIL_LOW in tallies
-    unlit = {OIL_OUT: there < whole - road, OIL_LOW: road > 0 and (there < whole or was_low and there < ROAD_NIGHTS * road)}
-    for state, is_so in unlit.items():
-        if is_so:
-            tallies[UNLIT + state] = town.economy.time
-        elif tallies.get(UNLIT + state) != town.economy.time:
-            tallies.pop(UNLIT + state, None)
-    return replace(town.economy, tallies=tallies)
 
 
 @dataclass(frozen=True)
@@ -208,8 +181,6 @@ def _spoiled(town: Town) -> Town:
     town = replace(town, economy=replace(town.economy, tallies=tallies))
     for store, part in sorted(parts.items()):
         spoiled = int(amount_in(town.economy, store) * part)
-        if store == POST_MEALS:  # EN161: the carts make it up out of the town's meals, as far as there are any.
-            made = min(spoiled, spare(town, MEALS))
-            town, spoiled = _by(town, MEALS, -made), spoiled - made
-        town = _by(town, store, -spoiled)
+        # EN161: the post's own store stays as it is. The carts make it up out of the town's meals, as far as there are any.
+        town = _by(town, MEALS if store == POST_MEALS else store, -spoiled)
     return town

@@ -573,6 +573,11 @@ export interface components {
              * @description save_mix takes it as a new part. False: it goes on by itself, or is over; a mix that has it keeps it.
              */
             mixable: boolean;
+            /**
+             * Crews Job
+             * @description A crew has it: "Add job" offers it only on a row whose `may_add` names it.
+             */
+            crews_job: boolean;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**
@@ -623,6 +628,11 @@ export interface components {
              *     are empty while the line is closed.
              */
             hour: components["schemas"]["Hour"] | null;
+            /**
+             * @description What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for "Add job". Null: the job
+             *     ends, has no round (`hour` says it) or is a party's.
+             */
+            round_hour: components["schemas"]["Hour"] | null;
         };
         /**
          * CardChange
@@ -798,6 +808,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Is Crew */
             is_crew: boolean;
+            /** @description On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day. */
+            person: components["schemas"]["Id"] | null;
             /** @description The mix the player chose. */
             active: components["schemas"]["Id"] | null;
             /** @description The mix that runs now, which a rule may have put over it. */
@@ -828,6 +840,12 @@ export interface components {
             and_waits: number[];
             /** Full */
             full: components["schemas"]["Waste"][];
+            /**
+             * May Add
+             * @description The crews' jobs that "Add job" may offer on this row: on a crew's, its own; on anybody else's, those of the player's crew, on
+             *     top of every job whose card has `crews_job` false.
+             */
+            may_add: components["schemas"]["Id"][];
             /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
             doing: components["schemas"]["Words"] | null;
         };
@@ -1701,6 +1719,8 @@ export interface components {
             doing: components["schemas"]["Words"] | null;
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
+            /** @description The card that they are on. Null: on none that may be named. */
+            card: components["schemas"]["Id"] | null;
         };
         /**
          * Pick
@@ -2430,9 +2450,11 @@ export interface components {
             empties_at: components["schemas"]["At"] | null;
             /**
              * Sources
-             * @description Everything that changes the rate, adding up to it.
+             * @description Everything that changes the rate, adding up to it: `now.rate` and `carted`.
              */
             sources: components["schemas"]["Source"][];
+            /** @description What of the rate carts take a load at a time: the page writes it with the rate, and `now` leaves it out. Not above 0. */
+            carted: components["schemas"]["Rate"];
             /**
              * Wants
              * @description Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.

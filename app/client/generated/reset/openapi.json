@@ -1731,6 +1731,11 @@
             "title": "Mixable",
             "type": "boolean"
           },
+          "crews_job": {
+            "description": "A crew has it: \"Add job\" offers it only on a row whose `may_add` names it.",
+            "title": "Crews Job",
+            "type": "boolean"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1828,6 +1833,17 @@
               }
             ],
             "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists\nare empty while the line is closed."
+          },
+          "round_hour": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Hour"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for \"Add job\". Null: the job\nends, has no round (`hour` says it) or is a party's."
           }
         },
         "required": [
@@ -1865,6 +1881,7 @@
           "unmet_link",
           "unmet_halves",
           "mixable",
+          "crews_job",
           "queue_as",
           "glows",
           "in_sight",
@@ -1875,7 +1892,8 @@
           "work_a_day",
           "gives",
           "makes",
-          "hour"
+          "hour",
+          "round_hour"
         ],
         "title": "Card",
         "type": "object"
@@ -2293,6 +2311,17 @@
             "title": "Is Crew",
             "type": "boolean"
           },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day."
+          },
           "active": {
             "anyOf": [
               {
@@ -2376,6 +2405,14 @@
             "title": "Full",
             "type": "array"
           },
+          "may_add": {
+            "description": "The crews' jobs that \"Add job\" may offer on this row: on a crew's, its own; on anybody else's, those of the player's crew, on\ntop of every job whose card has `crews_job` false.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "May Add",
+            "type": "array"
+          },
           "doing": {
             "anyOf": [
               {
@@ -2392,6 +2429,7 @@
           "owner",
           "name",
           "is_crew",
+          "person",
           "active",
           "running",
           "job",
@@ -2401,6 +2439,7 @@
           "holding",
           "and_waits",
           "full",
+          "may_add",
           "doing"
         ],
         "title": "Day",
@@ -4780,6 +4819,17 @@
               }
             ],
             "description": "Why they can't be sent. Null: they can."
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The card that they are on. Null: on none that may be named."
           }
         },
         "required": [
@@ -4789,7 +4839,8 @@
           "in_crew",
           "at_place",
           "doing",
-          "kept"
+          "kept",
+          "card"
         ],
         "title": "Person",
         "type": "object"
@@ -6747,12 +6798,16 @@
             ]
           },
           "sources": {
-            "description": "Everything that changes the rate, adding up to it.",
+            "description": "Everything that changes the rate, adding up to it: `now.rate` and `carted`.",
             "items": {
               "$ref": "#/components/schemas/Source"
             },
             "title": "Sources",
             "type": "array"
+          },
+          "carted": {
+            "$ref": "#/components/schemas/Rate",
+            "description": "What of the rate carts take a load at a time: the page writes it with the rate, and `now` leaves it out. Not above 0."
           },
           "wants": {
             "description": "Empty, and somebody goes short of it: each that takes from it, with what it would take. Else nothing.",
@@ -6817,6 +6872,7 @@
           "fills_at",
           "empties_at",
           "sources",
+          "carted",
           "wants",
           "made_by",
           "split",

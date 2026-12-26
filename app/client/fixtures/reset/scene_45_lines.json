@@ -756,6 +756,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -768,7 +769,8 @@
      "s00"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c01",
@@ -833,6 +835,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -845,7 +848,8 @@
      "s01"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c02",
@@ -910,6 +914,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -922,7 +927,8 @@
      "s02"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    }
   ],
   "stores": [
@@ -947,6 +953,7 @@
       "rate": 1250
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c00"
@@ -983,6 +990,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c01"
@@ -1019,6 +1027,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c02"
@@ -1050,6 +1059,7 @@
       "rate": 1550
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c03"
@@ -1086,6 +1096,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c04"
@@ -1122,6 +1133,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c05"
@@ -1156,6 +1168,7 @@
       "rate": 1850
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c06"
@@ -1206,6 +1219,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c07"
@@ -1246,6 +1260,7 @@
     "owner": "player",
     "name": "You",
     "is_crew": false,
+    "person": null,
     "active": "m1",
     "running": "m1",
     "job": null,
@@ -1255,6 +1270,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
+    "may_add": [],
     "doing": null
    }
   ],
@@ -1437,7 +1453,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p01",
@@ -1452,7 +1469,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
-    "kept": "In bed until Thursday, with a paint tin's dent in one foot."
+    "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
+    "card": null
    },
    {
     "person": "p02",
@@ -1467,7 +1485,8 @@
      "name": "The quay"
     },
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
-    "kept": "Out at the quay until tomorrow."
+    "kept": "Out at the quay until tomorrow.",
+    "card": null
    },
    {
     "person": "p03",
@@ -1482,7 +1501,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    }
   ],
   "places": [
@@ -2017,6 +2037,10 @@
    {
     "word": "goal_beyond",
     "text": "over {d}"
+   },
+   {
+    "word": "goal_about",
+    "text": "about {d}"
    },
    {
     "word": "work_empty",
@@ -2921,6 +2945,10 @@
    {
     "word": "add_job",
     "text": "Add job"
+   },
+   {
+    "word": "jobs_hour",
+    "text": "for an hour of work"
    },
    {
     "word": "mix_more",

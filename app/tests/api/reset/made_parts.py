@@ -58,7 +58,7 @@ def store(thing: Thing, have: float, cap: int | None, sources: list[a.Source], *
     """The rate is what the sources come to, and the times follow from it, so neither can be written wrong."""
     rate, units, most = sum(x.rate for x in sources), int(have * Q), None if cap is None else cap * Q
     base = {
-        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "wants": [], "rated": True, "went_out": [], "untimed": False, "wolves": None,
+        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "wants": [], "rated": True, "went_out": [], "untimed": False, "wolves": None, "carted": 0,
         "now": Motion(since=NOW, value=units, rate=rate, limit=0 if rate < 0 else most),
         "fills_at": NOW + (most - units) // rate if most is not None and rate > 0 and units < most else None,
         "empties_at": NOW + units // -rate if rate < 0 and units > 0 else None,
@@ -85,7 +85,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         paragraphs=["Two coats, and a day to dry between them."], upside=None, at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
         ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[], done_work=None, work_a_day=None,
-        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, no_room=False, mixable=True, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t.id for n, t in enumerate(STORES) if n == i], makes=[], hour=None,
+        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, no_room=False, mixable=True, crews_job=False, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t.id for n, t in enumerate(STORES) if n == i], makes=[], hour=None, round_hour=None,
     )
     return k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})
 
@@ -98,5 +98,5 @@ def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:
     owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
-    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "active": "m1", "running": "m1", "job": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "doing": None,
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "is_crew": crew, "person": None, "active": "m1", "running": "m1", "job": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "may_add": [], "doing": None,
                                  "full": [], **over})

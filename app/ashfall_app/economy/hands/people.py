@@ -1,7 +1,7 @@
 """Whose hands there are, and what each pair does with its time (EN52, EN81, EN97). An hour of somebody's day goes first to a job
 they are out on, then to their crew's work, then to their own mix, and then to the town's cards. What one of those can't use falls
 to the next, but what a mix leaves idle stays idle, and the player's hours never go to the town's cards unasked."""
-from collections.abc import Iterable, Mapping, Set
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property
@@ -20,7 +20,7 @@ from ..limits.pot import NO_MEAL, gets
 from .claims import after_claims, parts_of
 from .mixes import Shares, retired, runs, shares_now, shares_of
 from .pace import fit
-from ..shares import NONE, WHOLE, Part, Worker
+from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..skills.pupils import pupil
 from ..stages import finished, under_way
 from ..stores import Town, acts
@@ -63,15 +63,20 @@ class _Folk:
         return tuple(card.id for card in self.open if gets(card)) if NO_MEAL in self.town.economy.tallies else None
 
     @cached_property
+    def records(self) -> Mapping[CrewId, Crew]:
+        """Each crew's first record that holds, in the order of the catalogue."""
+        held = [record for record in self.town.plan.catalogue.crews if self.town.facts.holds(record.when)]
+        first_of = {record.crew: record for record in reversed(held)}
+        return {record.crew: first_of[record.crew] for record in held}
+
+    def members(self, record: Crew, there: Iterable[PersonId]) -> tuple[PersonId, ...]:
+        return tuple(who for who in there if any(self._is(m.who, who) and self.town.facts.holds(m.when) for m in record.members))
+
+    @cached_property
     def named(self) -> Mapping[CrewId, tuple[PersonId, ...]]:
         """Those a crew's record names who are here, by crew in the order of the catalogue. Item E5 fills the places its `size` leaves over."""
-        records: dict[CrewId, Crew] = {}
-        for record in self.town.plan.catalogue.crews:
-            if record.crew not in records and self.town.facts.holds(record.when):
-                records[record.crew] = record
         there = [who for who in self.here if who not in self.away]
-        return {crew: tuple(who for who in there if any(self._is(m.who, who) and self.town.facts.holds(m.when) for m in record.members))
-                for crew, record in records.items()}
+        return {crew: self.members(record, there) for crew, record in self.records.items()}
 
     def _is(self, named: Who | None, who: PersonId) -> bool:
         return isinstance(named, PersonTarget) and named.person == who or named is not None and who == self._state(named)
@@ -134,6 +139,15 @@ class _Folk:
                 out[crew] = (*out.get(crew, ()), card)
         return out
 
+    @cached_property
+    def of_crews(self) -> Mapping[CrewId, frozenset[CardId]]:
+        """Every card of a crew that somebody is in, whether it could run now or not."""
+        out: dict[CrewId, set[CardId]] = {}
+        for card in self.town.plan.catalogue.cards.values():
+            if (crew := self._crew_named(card)) and self.named[crew]:
+                out.setdefault(crew, set()).add(card.id)
+        return {crew: frozenset(cards) for crew, cards in out.items()}
+
     def own(self, who: PersonId) -> tuple[CardId, ...]:
         """The cards that name nobody else."""
         return tuple(card.id for card in self.open if card.at_share and who == PLAYER
@@ -147,7 +161,7 @@ class _Folk:
             return ({away: WHOLE},)
         if (mix := runs(self.town, crew).mix) is not None:
             return self._that_can(shares_of(self.town, mix), {card.id for card in cards} | {*self.for_all})
-        return _alike(card.id for card in cards)
+        return alike(card.id for card in cards)
 
     def _that_can(self, shares: Shares, cards: set[CardId]) -> tuple[Shares, ...]:
         """The share of a card that can't run now goes to the others. One that is gone for good leaves its share idle."""
@@ -163,12 +177,11 @@ class _Folk:
         if who == PLAYER and all_day(self.town):
             return ()
         if who != PLAYER and self.food is not None:
-            return _alike(self.food)
+            return alike(self.food)
         crew, open_ = self.crew_of.get(who), (*self.for_all, *self.own(who))
         theirs = {card.id for card in self.for_crew.get(crew, ())} if crew else set[CardId]()
         own = self._that_can(shares_now(self.town, who), {*open_, *theirs})
-        return (*(self.work_of(crew) if crew else ()), *own, *(() if who == PLAYER else _alike(open_)))
-
+        return (*(self.work_of(crew) if crew else ()), *own, *(() if who == PLAYER else alike(open_)))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
@@ -198,25 +211,17 @@ class _Folk:
         return now.mix is not None or now.card is not None
 
 
-def _alike(cards: Iterable[CardId]) -> tuple[Shares, ...]:
-    which = tuple(cards)
-    return ({card: Fraction(1, len(which)) for card in which},) if which else ()
-
-
-def _without(plans: tuple[Shares, ...], off: Set[CardId]) -> tuple[Shares, ...]:
-    """What a hurt keeps them from has its share go to the rest of the same mix."""
-    out: list[Shares] = []
-    for plan in plans:
-        kept = {card: share for card, share in plan.items() if card not in off}
-        if kept and (left := sum(kept.values(), NONE)):
-            out.append(plan if len(kept) == len(plan) else {card: share * sum(plan.values(), NONE) / left for card, share in kept.items()})
-    return tuple(out)
-
-
 def anothers(town: Town) -> frozenset[CardId]:
     """The jobs of the crews that the player isn't in."""
     folk = _Folk(town)
-    return frozenset(card.id for crew, cards in folk.for_crew.items() if crew != folk.crew_of.get(PLAYER) for card in cards)
+    return frozenset[CardId]().union(*(cards for crew, cards in folk.of_crews.items() if crew != folk.crew_of.get(PLAYER)))
+
+
+def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], frozenset[CardId]]:
+    """The jobs of each crew, and those of the crew that the player is in."""
+    folk = _Folk(town)
+    by = folk.of_crews
+    return by, by.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
 def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
@@ -234,7 +239,7 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
     out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...], bool], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         claims = folk.claims_of(who)
-        day = _without(folk.day_of(who), off_work(town, who))
+        day = without(folk.day_of(who), off_work(town, who))
         plans = after_claims(day, claims, folk.in_order(who)) if claims else day
         if (able := fit(town, who) * folk.quick(who)) and (plans or claims):
             alone = who == PLAYER and folk.food is not None
@@ -268,13 +273,20 @@ def getting_food(town: Town) -> frozenset[str]:
     if folk.food is None:
         return frozenset()
     who = [p for p in folk.here if p != PLAYER and p not in folk.away and fit(town, p)
-           and sum((c.of_day for c in folk.claims_of(p)), NONE) < WHOLE and _without(folk.day_of(p), off_work(town, p))]
+           and sum((c.of_day for c in folk.claims_of(p)), NONE) < WHOLE and without(folk.day_of(p), off_work(town, p))]
     return frozenset((*who, *(folk.crew_of[p] for p in who if p in folk.crew_of)))
 
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:
     """The one crew each of those here is listed under."""
     return _Folk(town).crew_of
+
+
+def one_named(town: Town) -> Mapping[CrewId, PersonId]:
+    """The crews that are one person's row and day (SC72): the record has one place, and somebody other than the player is in it."""
+    folk = _Folk(town)
+    sole = {crew: folk.members(record, folk.here) for crew, record in folk.records.items() if record.size == 1}
+    return {crew: there[0] for crew, there in sole.items() if len(there) == 1 and there[0] != PLAYER}
 
 
 def crews_now(town: Town) -> Mapping[CrewId, tuple[PersonId, ...]]:

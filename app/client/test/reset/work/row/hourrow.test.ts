@@ -8,7 +8,7 @@ import { at, price, row, up, type Card, type View } from "../tiles";
 const M = 3_600_000;
 const store = (name: string, have: number, cap: number): View["stores"][number] => ({
   store: name, name, at_place: null, new: false, now: { since: 0, value: have * M, rate: 0, limit: null }, cap: cap * M, fills_at: null, empties_at: null,
-  sources: [], wants: [], made_by: [], split: [], rated: true, went_out: [], untimed: false, wolves: null,
+  sources: [], wants: [], made_by: [], split: [], rated: true, went_out: [], untimed: false, wolves: null, carted: 0,
 });
 const hour = (takes: Card["price"], makes: [string, number][]): Card["hour"] =>
   ({ price: takes, makes: makes.map(([name, n]) => ({ store: name, name, one: null, units: n * M })) });

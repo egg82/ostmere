@@ -20,7 +20,7 @@ from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.line_runs import bar_now, full_at
 from ...economy.hands.mixes import runs, shares_of
-from ...economy.hands.people import anothers, could_work
+from ...economy.hands.people import anothers, could_work, jobs_of_crews
 from ...economy.hands.times import round_now, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
@@ -51,7 +51,8 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     mine, theirs = could_work(d.at.town, PLAYER), anothers(d.at.town)
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
     glows, a_day = glowing(d.at.town, d.cards), _work_a_day(d)
-    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), may_queue=may_queue(d.at.town, card, card.id in idle),
+    crews = frozenset[CardId]().union(*jobs_of_crews(d.at.town)[0].values())
+    return tuple(replace(_card(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id),
                          queue_as=None if card.id in theirs else queues_as(card, d.facts))
                  for card in d.cards)
@@ -111,12 +112,10 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
         gives=tuple(store for store in d.stores if gives(card, store, d.facts.holds)),
         makes=tuple((store, n) for store, n in one_round.makes(town, card).items() if store in d.stores),
-        hour=_hour(d, card, state))
+        hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)))
 
 
-
-def _hour(d: Desk, card: Card, state: CardState) -> Hour | None:
-    said = one_round.an_hour(d.at.town, card)
+def _hour(d: Desk, state: CardState, said: tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None) -> Hour | None:
     if said is None:
         return None
     takes, makes = said

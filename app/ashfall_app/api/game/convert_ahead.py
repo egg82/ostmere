@@ -2,11 +2,13 @@
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
+from fractions import Fraction
 
+from ...economy.settling.spans import reaches
 from ...economy.steps import Forecast
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
-from ...game.screen import View
+from ...game.screen import StoreView, View
 from ...game.views.choices import Asked, Party
 from ...economy.state import SkillAt
 from ...game.work import GoalView, Named, SkillAheadView
@@ -33,13 +35,22 @@ def _goal(g: GoalView) -> rows.MixGoal:
     return rows.MixGoal(until=reached(Names(_Worded({of: g.name}, {}, {})), g.until), lands_at=g.lands_at)
 
 
+def _after(s: StoreView, f: Forecast) -> answers.StoreAfter:
+    rate, fills, empties = math.floor(f.rates.get(s.store, 0) * RATE_SCALE), f.fills.get(s.store), f.empties.get(s.store)
+    if s.carted and s.now is not None:  # The forecast leaves the carts' share out, so the times are counted here, as the view's are.
+        rate += s.carted
+        by = Fraction(rate, RATE_SCALE)
+        fills = None if s.cap is None else reaches(by, s.now.start, s.cap - s.now.start_value)
+        empties = reaches(by, s.now.start, -s.now.start_value)
+    return answers.StoreAfter(store=s.store, rate=rate, fills_at=fills, empties_at=empties)
+
+
 def preview(v: View, f: Forecast, whole: bool, goals: tuple[GoalView, ...], skills: tuple[SkillAheadView, ...]) -> answers.Preview:
     """`v` is of the copy that the actions were tried on."""
     n = Names(v)
     return answers.Preview(
         kind="preview", until_at=f.until, whole=whole,
-        stores_after=[answers.StoreAfter(store=s.store, rate=math.floor(f.rates.get(s.store, 0) * RATE_SCALE), fills_at=f.fills.get(s.store),
-                                         empties_at=f.empties.get(s.store)) for s in v.stores],
+        stores_after=[_after(s, f) for s in v.stores],
         landings=landings(n, f.landings),
         bar=bar(n, v.day), rows_full=[answers.RowFull(owner=d.who, full=day(n, d).full) for d in v.days if d.full],
         goals=[_goal(g) for g in goals],

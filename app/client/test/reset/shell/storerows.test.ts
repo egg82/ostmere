@@ -1,5 +1,6 @@
 // What a store's row shows and leads to (SC46): the wasting words stand where the rate stands, jobs stand before the other sources and lead to
-// their row in the mix, and a still store that starts to move is a button of its own kind.
+// their row in the mix, and a still store that starts to move is a button of its own kind. What carts take of a store a load at a time is
+// in the rate that the row writes (667).
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
@@ -10,7 +11,9 @@ let moving = false;
 
 const change = (view: Wire["View"]): Wire["View"] => {
   const got = structuredClone(view);
-  const [wasting, fed, still] = ["s04", "s01", "s03"].map((id) => got.stores.find((s) => s.store === id)!);
+  const [wasting, fed, still, carted] = ["s04", "s01", "s03", "s02"].map((id) => got.stores.find((s) => s.store === id)!);
+  Object.assign(carted!.now!, { rate: 2000, limit: carted!.cap });
+  Object.assign(carted!, { carted: -4000, fills_at: null, empties_at: got.at + 3600 });
   Object.assign(wasting!, { cap: wasting!.now!.value });
   Object.assign(wasting!.now!, { rate: 0, limit: wasting!.cap });
   fed!.sources = [{ source: null, name: "Eating", rate: -50 }, ...fed!.sources.filter((s) => s.source === "c01")];
@@ -30,6 +33,9 @@ const wasting = row("s04");
 assert.ok(/an hour wasted$/.test(wasting.querySelector(".store-rate")!.textContent), "the words stand where the rate stands");
 assert.ok(wasting.querySelector(".store-rate")!.classList.contains("full"), "with their mark");
 assert.equal(wasting.querySelector(".store-lasts")!.textContent, "");
+
+assert.ok(/^\u2212/.test(row("s02").querySelector(".store-rate")!.textContent), "the amount rises between carts, and the rate written is less than none");
+assert.ok(row("s02").querySelector(".store-lasts")!.classList.contains("falling"));
 
 assert.ok(!row("s03").querySelector("button"), "a still store is no button");
 moving = true;

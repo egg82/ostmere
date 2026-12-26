@@ -6,6 +6,8 @@ import { WHOLE } from "../mixes/shares";
 import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
+import { timeBar } from "../work/bar";
+import { givesOf } from "../work/tile";
 
 export type Person = View["people"][number];
 export type Day = View["days"][number];
@@ -35,9 +37,11 @@ function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
   return view.mixes.find((m) => m.mix === (day.running ?? day.active));
 }
 
-/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. */
-export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[]): void {
-  const mix = mixOf(view, day), split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
+/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. `beside` is the job the row already
+ *  says: a mix that is that job alone is not said again. */
+export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside: string | null = null): void {
+  const on = mixOf(view, day), [first, ...rest] = on?.parts ?? [];
+  const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
   fill(button, [says, mix?.name, split, whose], () => {
     const nodes = [...lead()];
     if (mix) {
@@ -63,11 +67,26 @@ export class TownsRow {
   private decided = new Map<string, Decided>();
   private readonly answers = el("div", "person-answers");
   private readonly pin = el("button", "pin");
+  private readonly work = el("span", "person-work");
+  private readonly gives = el("span", "person-gives");
+  private readonly bar: ReturnType<typeof timeBar>;
 
   constructor(private readonly ctx: ScreenContext, private readonly id: string, turn: () => void) {
     this.pin.type = "button";
     this.pin.dataset["pin"] = id;
     this.pin.addEventListener("click", turn);
+    this.bar = timeBar(ctx);
+    this.work.append(this.bar.node, this.gives);
+  }
+
+  /** The bar of the job they are on, and what it brings. */
+  private brings(view: View, id: string | null): void {
+    const card = view.cards.find((c) => c.card === id);
+    this.work.hidden = !card;
+    if (!card) return;
+    this.bar.draw(card, view);
+    const rows = givesOf(this.ctx, view, card);
+    fill(this.gives, rows.map((n) => [n.className, n.textContent]), () => rows);
   }
 
   /** `day`: theirs, where the player can set it. `food`: what their day says of itself. `pinned` is null where a pin is no use, and its star
@@ -86,11 +105,13 @@ export class TownsRow {
       if (says.food) said.append(" ", el("span", "person-does", says.food));
       if (at !== null) said.append(" ", el("span", "person-at", at));
       if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
+      said.append(this.work);
       return [face(ctx.art, this.id, p.face, p.name), said];
     };
-    const shown = [p.name, p.face, p.kept, at, says];
-    if (day) fillDay(ctx, view, this.main, day, shown, lead);
+    const shown = [p.name, p.face, p.kept, at, says, p.card];
+    if (day) fillDay(ctx, view, this.main, day, shown, lead, p.card);
     else fill(this.main, shown, lead);
+    this.brings(view, p.card);
     this.pin.textContent = says.pinned ? "★" : "☆";
     this.pin.setAttribute("aria-label", p.name);
     this.pin.setAttribute("aria-pressed", String(says.pinned === true));

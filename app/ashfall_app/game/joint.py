@@ -1,19 +1,22 @@
 """How a change in one half of a save reaches the other: the facts both read, what the story asks of the economy, and what either
 settles in the story."""
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from ..design.catalogue import Catalogue
-from ..design.conditions import Facts
-from ..economy import arcana
+from ..design.conditions import Facts, Value
+from ..design.facts import KeptFacts
+from ..design.ids import StateId
+from ..design.until_change.same import Same
+from ..economy import arcana, crews_mixes
 from ..economy.state import Economy
 from ..economy.steps import Change, Reopen
 from ..economy.stores import stocked
 from ..story import steps
 from ..story.reading import READ, Working
 from ..story.scenes import Ask
-from ..story.state import Story
+from ..story.state import CREWS_JOBS, Since, Story
 from ..story.steps import Told
 from .calendar import Calendar, since
 from .handover import move as handover
@@ -37,7 +40,8 @@ def facts_of(save: Save, catalogue: Catalogue, seam: Seam) -> Facts:
 
 
 def working(save: Save, catalogue: Catalogue, seam: Seam) -> Working:
-    return Working(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar))
+    rest = _rest(save, catalogue, seam)
+    return Working(save.story, catalogue, rest, since(save.calendar), facts=_facts(save.story, catalogue, rest, save.calendar))
 
 
 @dataclass(frozen=True, eq=False)
@@ -70,9 +74,41 @@ def _rest(save: Save, catalogue: Catalogue, seam: Seam) -> Rest:
 def _rest_of(made: _Measured) -> Rest:
     """What is counted is worked out from facts without any counts: the rules that read one are the economy's to answer meanwhile.
     Measuring reads the whole town, and a step ends on the save that the next begins with."""
-    known, now = made.known(made.economy, made.catalogue), since(made.calendar)
-    bare = Working(made.story, made.catalogue, Rest(made.calendar, known), now).facts
+    known = made.known(made.economy, made.catalogue)
+    bare = _facts(made.story, made.catalogue, Rest(made.calendar, known), made.calendar)
     return Rest(made.calendar, known, known.measured(bare))
+
+
+@dataclass(frozen=True)
+class _Read:
+    """All that a fact is answered from, but for the amounts, which are in `rest` by the side of a mark each is on."""
+
+    catalogue: Catalogue
+    story: tuple[object, ...]
+    kinds: tuple[Mapping[StateId, type], ...]
+    """A condition tells 0 from False, and == doesn't."""
+    now: Since
+    rest: object
+
+
+def _kinds(values: Mapping[StateId, Value]) -> Mapping[StateId, type]:
+    return {name: type(value) for name, value in values.items()}
+
+
+def _answer_alike(a: object, b: object) -> bool:
+    return isinstance(a, _Read) and isinstance(b, _Read) and a.catalogue is b.catalogue and (a.story, a.kinds, a.now, a.rest) == (b.story, b.kinds, b.now, b.rest)
+
+
+_FACTS = Same[KeptFacts](8, _answer_alike)
+"""A request has some four towns (economy/settling/alike.py), each with and without its counts. By what is read and not by which objects
+hold it: the next request reads the same save from the database again."""
+
+
+def _facts(story: Story, catalogue: Catalogue, rest: Rest, calendar: Calendar) -> KeptFacts:
+    """Nobody may change these: a `Working` that is lent them takes its own before it does."""
+    now = since(calendar)
+    read = _Read(catalogue, tuple(getattr(story, part) for part in READ), (_kinds(story.states), _kinds(story.fixed)), now, rest.read())
+    return _FACTS.of(read, lambda: Working(story, catalogue, rest, now).facts)
 
 
 def _change(ask: Ask) -> Change:
@@ -85,7 +121,8 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     if (economy := stocked(save.economy, catalogue)) is not save.economy:
         save = replace(save, economy=economy)
     while True:
-        story = steps.settle(save.story, catalogue, _rest(save, catalogue, seam), since(save.calendar)).story
+        now = working(save, catalogue, seam)
+        story = steps.settle(save.story, catalogue, now.rest, now.now, now.facts).story
         if story is save.story:
             break
         save = replace(save, story=story)
@@ -93,5 +130,11 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
         moved = handover.hand_over(save, catalogue, lambda now: seam.town(now.economy, catalogue, facts_of(now, catalogue, seam)))
         return settled(moved, catalogue, seam)
     save = handover.chosen_late(save, catalogue)
+    if CREWS_JOBS not in save.story.since:
+        economy = save.economy
+        if crews_mixes.doubtful(catalogue, economy):
+            economy = crews_mixes.mended(seam.town(economy, catalogue, facts_of(save, catalogue, seam)))
+        story = replace(save.story, since={**save.story.since, CREWS_JOBS: since(save.calendar)})
+        save = replace(save, economy=economy, story=story)
     level = seam.known(save.economy, catalogue).arcana()
     return replace(save, economy=arcana.keep_level(save.economy, arcana.COUNTS_FROM in story.opened, level))

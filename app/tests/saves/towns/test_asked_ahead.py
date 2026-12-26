@@ -1,7 +1,7 @@
 """The two routes that only ask: they store nothing and count nothing."""
 from typing import Any
 
-from tests.economy.small import HOUR
+from tests.economy.small import DAY, HOUR
 from tests.saves.towns.conftest import SHOWN, Town
 
 TRY: dict[str, Any] = {"trying": [{"kind": "set_rules", "owner": "player", "rules": []}]}
@@ -21,6 +21,7 @@ def test_a_preview_stores_and_counts_nothing_and_says_how_far_it_looked(town: To
     assert r.status_code == 200, r.text
     got = r.json()
     assert got["kind"] == "preview" and got["until_at"] > town.save().economy.time + HOUR
+    assert got["whole"] and got["until_at"] <= town.save().economy.time + HOUR + DAY, "a preview looks a day (SC40)"
     assert town.row() == kept
     assert town.open(False)["view"]["actions"] == 1
 

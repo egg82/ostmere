@@ -22,7 +22,7 @@ def picture(n: Names, p: drawn.Picture) -> wire.Picture:
 def people(n: Names, rows: Iterable[drawn.PersonView]) -> list[wire.Person]:
     return [wire.Person(
         person=p.person, name=n(Named.PERSON, p.person), face=p.face, in_crew=None if p.crew is None else n.thing(Named.CREW, p.crew),
-        at_place=None if p.place is None else n.thing(Named.PLACE, p.place), doing=p.doing, kept=p.kept,
+        at_place=None if p.place is None else n.thing(Named.PLACE, p.place), doing=p.doing, kept=p.kept, card=p.card,
     ) for p in rows]
 
 

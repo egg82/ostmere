@@ -162,6 +162,8 @@ class CardView:
     glows: bool = False
     in_sight: bool = False
     """Its `lines` stand under its name, with nothing to open (`on_tasks`)."""
+    crews_job: bool = False
+    """A crew has it."""
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
     done_work: int | None = None
@@ -176,3 +178,5 @@ class CardView:
     """What the round puts in those, in engine units, where that is sure as things are now, before there is room for it or not."""
     hour: Hour | None = None
     """What an hour of work takes and makes, for a line with no round. None: it has a round."""
+    round_hour: Hour | None = None
+    """What a round takes and makes by the hour, for a job that has one and never ends. None: any other, or a party's."""

@@ -33,4 +33,4 @@ def fed(town: Town, card: Card, trip: Trip, price: Mapping[StoreId, int]) -> Map
                         out[store] = more
                     else:
                         added[store] = added.get(store, 0) + more
-    return {store: max(0, out.get(store, 0) + added.get(store, 0)) for store in out.keys() | added.keys()}
+    return {store: max(0, out.get(store, 0) + added.get(store, 0)) for store in {**out, **added}}

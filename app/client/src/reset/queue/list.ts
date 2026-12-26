@@ -1,17 +1,17 @@
 // "Next": what the player lined up for their hands, in order. A tap on a row shows the places, and a tap on a number moves it
 // there; "Next mix" is at the foot. On a wide page it is one line over the cards, which its rows push down.
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
-import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
+import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
 import { priceOf } from "../work/tile";
-import { goalWords, placed, rowName, without, type Row } from "./entries";
+import { goalWords, keysOf, placedKey, rowName, withoutKey, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 const HOUR = 3600;
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, open: boolean): void }
-interface Press { open(at: number): void; ask(action: Action): void; place(at: number, to: number): void; store(id: string): void }
+interface Press { open(at: number): void; out(at: number): void; place(at: number, to: number): void; store(id: string): void }
 
 /** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. `note` is said on
  * that line in Next's row of the rules. */
@@ -28,6 +28,9 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const list = el("ol", "tq-rows"), foot = el("div", "tq-foot"), plan = queuePlan(ctx);
   const title = el("b"), first = el("span", "tq-first"), rest = el("span", "tq-n"), chev = el("span", "tq-chev");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
+  /** The rows whose take-out hasn't been answered: a second tap on one asks no more. */
+  const going = new Set<string>();
+  const wish = wishes(ctx.actions, doing, () => { going.clear(); });
   let lines = new Map<string, Line>(), keys: string[] = [];
   let unfolded = false, picked: string | null = null, shown: { view: View; inline: boolean; note: string } | null = null;
   head.type = "button";
@@ -48,9 +51,12 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
       picked = picked === keys[at] ? null : keys[at]!;
       redraw();
     },
-    ask: (action) => {
+    out: (at) => {
       tapFeedback();
-      void doing.ask(action);
+      const key = keys[at]!;
+      if (going.has(key)) return;
+      going.add(key);
+      wish(({ queued }) => withoutKey(queued, key));
     },
     store: (id) => {
       tapFeedback();
@@ -62,7 +68,8 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
       picked = null;
       lines.get(keys[at]!)!.node.querySelector<HTMLElement>(".tq-pick")!.focus({ preventScroll: true });
       redraw();
-      if (to !== at) press.ask(placed(shown.view.queued, at, to));
+      const key = keys[at]!;
+      wish(({ queued }) => placedKey(queued, key, to));
     },
   };
 
@@ -95,17 +102,6 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry is never passed over for that. */
 const waits = (view: View, row: Row): boolean => row.kind === "run" && view.cards.some((c) => c.card === row.card && c.no_room);
 
-/** What each entry is, with a count where the same one is in the queue twice. */
-function keysOf(rows: readonly Row[]): string[] {
-  const seen = new Map<string, number>();
-  return rows.map((r) => {
-    const what = r.kind === "tap" ? `tap ${r.card} ${r.until_stages}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
-    const n = (seen.get(what) ?? 0) + 1;
-    seen.set(what, n);
-    return `${what} ${n}`;
-  });
-}
-
 /** What the row says under its name: that it is under way, then what ends it or how far it is. */
 function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
   const said = on ? [el("span", "tq-on", ctx.word("heading/under_way"))] : [];
@@ -127,7 +123,7 @@ function line(ctx: ScreenContext, press: Press): Line {
   pick.append(number, words);
   node.append(pick, out, lacks, places);
   pick.addEventListener("click", () => { press.open(at); });
-  out.addEventListener("click", () => { press.ask(without(rows, at)); });
+  out.addEventListener("click", () => { press.out(at); });
 
   const key = (to: number): { node: HTMLElement } => {
     const b = el("button", "tq-place", String(to + 1));

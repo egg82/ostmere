@@ -66,7 +66,7 @@ press(button(p, "Save"));
 await wait(300);
 assert.equal(ofSaved(), 2);
 
-// "never" is said only of a preview that looked all the way; past a cut one's reach the line says how far it looked
+// SC40: what a preview's day didn't reach is said with "about" in whole days, or "over" what it reached, and never "never"
 const said = async (was: Side, now: Side): Promise<string | null> => {
   saved = was;
   edit = now;
@@ -76,22 +76,22 @@ const said = async (was: Side, now: Side): Promise<string | null> => {
   return goal(p);
 };
 const DAY = 24 * HOUR;
-const cut = (looked: number, lands: number | null = null): Side => ({ in: lands, whole: false, looked });
-const all3: Side = { in: 3 * HOUR, whole: true };
-assert.ok(/never/.test((await said(all3, { in: null, whole: true }))!));
-assert.ok(/after over 6 days$/.test((await said(all3, cut(6 * DAY + 5 * HOUR)))!));
-assert.ok(/after over 1 day$/.test((await said(all3, cut(47 * HOUR)))!));
-assert.ok(/after over 23 hours$/.test((await said(all3, cut(23.5 * HOUR)))!));
-assert.ok(/after over 1 hour$/.test((await said(all3, cut(1.5 * HOUR)))!));
-assert.equal(await said(all3, cut(0)), null, "it reached nothing");
-assert.equal(await said(all3, cut(HOUR / 2)), null, "not an hour to say");
-assert.ok(/never/.test((await said({ in: null, whole: true }, { in: 2 * HOUR, whole: true }))!));
-const sooner = (await said(cut(50 * HOUR), cut(50 * HOUR, 2 * HOUR)))!;
-assert.ok(/over 2 days .+ after in 2 hours$/.test(sooner));
-assert.ok(!/never/.test(sooner));
-assert.ok(/over 6 days .+ after in 12 days$/.test((await said(cut(6 * DAY + HOUR), { in: 12 * DAY, whole: true }))!));
+const looked = (lands: number | null, day = DAY - 5): Side => ({ in: lands, whole: true, looked: day });
+const cut = (to: number, lands: number | null = null): Side => ({ in: lands, whole: false, looked: to });
+const near: Side = looked(3 * HOUR);
+assert.ok(/in now 3 hours .+ after about 3 days$/.test((await said(near, looked(3 * DAY + HOUR)))!));
+assert.ok(/about 2 .+ after about 4 days$/.test((await said(looked(2 * DAY), looked(4 * DAY)))!));
+assert.ok(/in now about 3 days .+ after 2 hours$/.test((await said(looked(3 * DAY), looked(2 * HOUR)))!));
+assert.equal(await said(looked(3 * DAY), looked(3 * DAY + HOUR)), null, "the same number of days is no move");
+assert.ok(/after over 1 day$/.test((await said(near, looked(null)))!));
+assert.equal(await said(looked(null), looked(null)), null, "nothing moved on either side");
+assert.ok(!/never/.test((await said(looked(null), looked(2 * HOUR)))!));
+assert.ok(/after over 1 hour$/.test((await said(near, cut(1.5 * HOUR)))!));
+assert.ok(/after about 2 days$/.test((await said(near, cut(1.5 * HOUR, 2 * DAY)))!), "a look cut short goes by what it reached");
+assert.equal(await said(near, cut(0)), null, "it reached nothing");
+assert.equal(await said(near, cut(HOUR / 2)), null, "not an hour to say");
 for (const reach of [4, 6]) {
-  const past = (await said(cut(6 * DAY + HOUR), cut(reach * DAY + HOUR)))!;
-  assert.ok(past.endsWith(`over ${reach} days`) && !/after/.test(past), `past both: it stays, and says no move (${past})`);
+  const past = (await said(cut(6 * HOUR), cut(reach * HOUR)))!;
+  assert.ok(past.endsWith(`over ${reach} hours`) && !/after/.test(past), `past both: it stays, and says no move (${past})`);
 }
-assert.equal(await said(cut(0), cut(50 * HOUR, 2 * HOUR)), null, "the saved one reached nothing");
+assert.equal(await said(cut(0), looked(2 * HOUR)), null, "the saved one reached nothing");

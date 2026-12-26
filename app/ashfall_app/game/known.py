@@ -38,6 +38,10 @@ class Known(Protocol):
         """As `Facts.busy`."""
         ...
 
+    def read(self) -> object:
+        """All that `value` and `busy` are answered from. Two that have the same answer alike."""
+        ...
+
     def measured(self, facts: Facts) -> Mapping[StateId, Value]:
         """Every state that the game counts for itself and that something works out yet. `facts` needn't have them."""
         ...
@@ -66,6 +70,9 @@ class Known(Protocol):
 
 class NothingKnown:
     """The neutral answer: no card touched, nobody out, every store empty and with no cap."""
+
+    def read(self) -> object:
+        return object()
 
     def value(self, name: Name) -> Value | frozenset[str]:
         return {Fact.STAGE: 0, Fact.DONE: False, Fact.PARTY: 0, Fact.SENT: frozenset[str]()}.get(name[0])
@@ -119,6 +126,9 @@ class FromEconomy(NothingKnown):
     def busy(self, person: PersonId) -> CardId | None:
         return busy_with(self.economy, self.catalogue, person)
 
+    def read(self) -> object:
+        return self.economy.unpaid, tuple((card, s.stage, s.trip, s.last_trip) for card, s in self.economy.cards.items())
+
     def measured(self, facts: Facts) -> Mapping[StateId, Value]:
         return economy_steps.measure(self.economy, self.catalogue, facts)
 
@@ -161,3 +171,6 @@ class Rest:
 
     def busy(self, person: PersonId) -> CardId | None:
         return self._known.busy(person)
+
+    def read(self) -> object:
+        return self._words, {name: type(value) for name, value in self._words.items()}, self._known.read()

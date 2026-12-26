@@ -1,0 +1,92 @@
+"""Another crew's job in a mix: a job of a crew that the day's owner isn't in. No day but that crew's own names a mix that holds it,
+straight or through another mix. Which jobs are a crew's is what hands/people.py says of them now."""
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import replace
+
+from ..design.cards import ByParty
+from ..design.catalogue import Catalogue
+from ..design.ids import PLAYER, CrewId, PersonId
+from ..engine.core.ids import CardId, MixId
+from .hands.people import anothers, crews_now, jobs_of_crews
+from .orders import MixRun, MixSaved, QueueSet, RulesSet, ordered
+from .shares import shared_over
+from .state import CardShare, Day, Economy, Mix, MixRule, MixShare, QueuedMix
+from .steps import Change
+from .stores import Town
+
+type Who = PersonId | CrewId
+
+
+def doubtful(catalogue: Catalogue, economy: Economy) -> bool:
+    """Some mix holds a job that names a crew. Without one there is nothing to ask the town, whose answer costs."""
+    return any(isinstance(part, CardShare) and _names_a_crew(catalogue, part.card) for mix in economy.mixes for part in mix.parts)
+
+
+def lends(town: Town, change: Change) -> bool:
+    """The change would name such a mix on a day that doesn't name it now."""
+    if not isinstance(change, MixSaved | MixRun | RulesSet | QueueSet):
+        return False
+    after = ordered(town, change)
+    if not doubtful(town.plan.catalogue, after):
+        return False
+    barred = _barred(town)
+
+    def breaches(economy: Economy) -> set[tuple[Who, CardId]]:
+        mixes = {m.id: m for m in economy.mixes}
+        queued = [(PLAYER, entry.mix) for entry in economy.orders.queue if isinstance(entry, QueuedMix)]
+        named = [(who, mix) for who, day in economy.days.items() for mix in _named(day)] + queued
+        return {(who, part.card) for who, name in named for held in _inside(mixes, name) for part in mixes[held].parts
+                if isinstance(part, CardShare) and part.card in barred(who)}
+
+    return bool(breaches(after) - breaches(town.economy))
+
+
+def mended(town: Town) -> Economy:
+    """Each mix that no crew's own day names, without the jobs of the crews that the player isn't in."""
+    economy, theirs = town.economy, anothers(town)
+    mixes = {m.id: m for m in economy.mixes}
+    crews = {crew.crew for crew in town.plan.catalogue.crews}
+    held = {inner for who, day in economy.days.items() if who in crews for name in _named(day) for inner in _inside(mixes, name)}
+    return replace(economy, mixes=tuple(m if m.id in held else _without(m, theirs) for m in economy.mixes))
+
+
+def _names_a_crew(catalogue: Catalogue, name: CardId) -> bool:
+    card = catalogue.cards.get(name)
+    return card is not None and not isinstance(card.doer, ByParty) and card.doer.crew is not None
+
+
+def _barred(town: Town) -> Callable[[Who], frozenset[CardId]]:
+    by, players = jobs_of_crews(town)
+    jobs = frozenset[CardId]().union(*by.values())
+
+    def barred(who: Who) -> frozenset[CardId]:
+        if who == PLAYER:
+            return jobs - players
+        own = [who] if who in by else [crew for crew, people in crews_now(town).items() if who in people]
+        return jobs - frozenset[CardId]().union(*(by.get(CrewId(crew), frozenset()) for crew in own))
+
+    return barred
+
+
+def _named(day: Day) -> Iterable[MixId]:
+    rules = [rule.mix for rule in day.rules if isinstance(rule, MixRule)]
+    return rules if day.active is None else [day.active, *rules]
+
+
+def _inside(mixes: Mapping[MixId, Mix], name: MixId) -> set[MixId]:
+    """The mix and all those inside it."""
+    found, left = set[MixId](), [name]
+    while left:
+        at = left.pop()
+        if at in mixes and at not in found:
+            found.add(at)
+            left += [part.mix for part in mixes[at].parts if isinstance(part, MixShare)]
+    return found
+
+
+def _without(mix: Mix, jobs: frozenset[CardId]) -> Mix:
+    rest = [part for part in mix.parts if not (isinstance(part, CardShare) and part.card in jobs)]
+    if len(rest) == len(mix.parts):
+        return mix
+    given = shared_over([part.share_bp for part in rest], sum(part.share_bp for part in mix.parts))
+    return replace(mix, parts=tuple(replace(part, share_bp=share) for part, share in zip(rest, given, strict=True)))

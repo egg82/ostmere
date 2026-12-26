@@ -139,19 +139,38 @@ def _night(town: Town) -> int:
     return int(max(NONE, fire - _sum(town, {rate.id: _eaten(town, rate) for rate in town.plan.at_post})) * QUANTITY_SCALE)
 
 
+def leaving(town: Town) -> tuple[tuple[EffectId, StoreId, int], ...]:
+    """What the carts that leave day by day take of the town's stores (667): the rate that says so, its store, and a day's share in engine
+    units. For the stores page alone: a load leaves at once with its cart."""
+    if not (_news(town) and _held(town)):
+        return ()
+    out = list[tuple[EffectId, StoreId, int]]()
+    for rate in _sends(town):
+        if rate.out_of:
+            out.append((rate.id, rate.out_of, int(_sum(town, {rate.id: True}) * QUANTITY_SCALE)))
+        if rate.load:
+            taken = town.plan.catalogue.effects[rate.load.rate]
+            out.extend((taken.id, store, int(-n * QUANTITY_SCALE)) for store, n in (amounts(town, taken) if acts(town, taken) else ()))
+    return tuple(out)
+
+
+def _sends(town: Town) -> tuple[Effect, ...]:
+    """The rates that fill a cart each day, as the order stands."""
+    return tuple(rate for rate in town.plan.at_post if rate.per is Per.DAY and not _eaten(town, rate) and acts(town, rate))
+
+
 def _loaded(town: Town) -> tuple[Economy, int]:
     """The day's cart as the order stands: the town's economy once it is filled, and what it brings the post, in engine units (655). It
     carries what is there of what it is filled with, if that is less than its load."""
     economy, load = town.economy, 0
-    for rate in town.plan.at_post:
-        if rate.per is Per.DAY and not _eaten(town, rate) and acts(town, rate):
-            size = int(_sum(town, {rate.id: True}) * QUANTITY_SCALE)
-            if rate.out_of:
-                size = min(size, spare(replace(town, economy=economy), rate.out_of))
-                economy = shift(replace(town, economy=economy), rate.out_of, -size)
-            if rate.load:
-                economy, size = _filled(replace(town, economy=economy), rate.load, size)
-            load += size
+    for rate in _sends(town):
+        size = int(_sum(town, {rate.id: True}) * QUANTITY_SCALE)
+        if rate.out_of:
+            size = min(size, spare(replace(town, economy=economy), rate.out_of))
+            economy = shift(replace(town, economy=economy), rate.out_of, -size)
+        if rate.load:
+            economy, size = _filled(replace(town, economy=economy), rate.load, size)
+        load += size
     return economy, load
 
 

@@ -105,3 +105,15 @@ export function holds(mixes: readonly Wire["Mix"][], mix: string, inside: string
   if (seen.includes(mix)) return false;
   return (mixes.find((m) => m.mix === mix)?.parts ?? []).some((p) => p.kind === "mix" && holds(mixes, p.mix, inside, [...seen, mix]));
 }
+
+/** Whether the row can take the mix: no job in it, straight or through another, is a crew's that isn't the row's to take
+ * (economy/crews_mixes.py). */
+export function mayRun(view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: string, seen: readonly string[] = []): boolean {
+  if (seen.includes(mix)) return true;
+  return (view.mixes.find((m) => m.mix === mix)?.parts ?? []).every((p) => p.kind === "mix"
+    ? mayRun(view, day, p.mix, [...seen, mix])
+    : !anothers(view, day, p.card));
+}
+
+export const anothers = (view: Pick<Wire["View"], "cards">, day: Wire["Day"], card: string): boolean =>
+  view.cards.some((c) => c.card === card && c.crews_job) && !day.may_add.includes(card);

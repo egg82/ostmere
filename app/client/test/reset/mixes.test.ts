@@ -54,12 +54,14 @@ const set = (p: Page, selector: string, to: string, ...events: string[]): void =
   for (const e of events) one(p, selector).dispatchEvent(new FakeEvent(e));
 };
 const refused = (p: Page): FakeEl => one(p, ".mt-under > .refused");
-/** The server's preview of the mix as saved lands the goal when `mixes/small` does, so that an edit's preview moves it. */
+/** The server's preview of the mix as saved lands the goal when `mixes/small` does, so that an edit's preview moves it, and wastes what
+ * that view does. */
 const asSaved: Parameters<typeof page>[1] = (server) => {
   const preview = server.preview.bind(server);
   server.preview = async (request) => {
     const got = await preview(request) as Wire["Preview"];
-    return request.as_saved ? { ...got, landings: [{ ...got.landings[0]!, lands_at: got.landings[0]!.lands_at! + 86_400 }] } : got;
+    const rows_full = payload<Wire["Shown"]>("mixes/small").view.days.map((d) => ({ owner: d.owner, full: d.full }));
+    return request.as_saved ? { ...got, rows_full, landings: [{ ...got.landings[0]!, lands_at: got.landings[0]!.lands_at! + 86_400 }] } : got;
   };
 };
 
@@ -184,12 +186,12 @@ assert.deepEqual(foreseen.at(-1)!.map((a) => a.kind), ["save_mix", "run_mix"]);
 assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the server refuses a new mix with no name");
 assert.equal(hidden(p), false);
 
-// a store that fills or runs out past what the forecast looked at still says when, and one the forecast says won't, says nothing
+// SC40: the forecast says when a store fills or runs out, past its day by that day's pace; with no time from it, nothing of it moved: "over" the day
 const inSeconds = (at: number, s: { fills?: number; empties?: number }): object => ({ ...(s.fills ? { fills_at: at + s.fills } : {}), ...(s.empties ? { empties_at: at + s.empties } : {}) });
 const beyond = async (rate: number, now: Partial<Wire["Motion"]>, looked: { fills?: number; empties?: number } = {}): Promise<string> => {
   const shown = structuredClone(none);
   shown.view.stores = [{ ...shown.view.stores[0]!, cap: 3_600_000_000, fills_at: null, empties_at: null, now: { since: shown.view.at, value: 0, rate: 40, limit: 3_600_000_000, ...now } }];
-  const got = { ...quicker, until_at: shown.view.at + 14 * 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
+  const got = { ...quicker, until_at: shown.view.at + 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
   const q = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
   addCard(q, maker);
   await wait(200);
@@ -197,15 +199,17 @@ const beyond = async (rate: number, now: Partial<Wire["Motion"]>, looked: { fill
   const line = one(q, ".mt-does > li > span").textContent;
   return line.replace(shown.view.stores[0]!.name, "").replace(/^,? /, "").trim();
 };
-assert.equal(await beyond(1000, {}), "full in 42 days");
-assert.equal(await beyond(-1000, { value: 2_592_000_000 }), "empty in 30 days");
-assert.equal(await beyond(10_000, {}), "", "the forecast looked there and it didn't fill");
+assert.equal(await beyond(1000, {}, { fills: 42 * 86_400 }), "full in about 42 days");
+assert.equal(await beyond(-1000, { value: 2_592_000_000 }, { empties: 30 * 86_400 }), "empty in about 30 days");
+assert.equal(await beyond(1000, {}), "over 1 day");
+assert.equal(await beyond(-1000, { value: 2_592_000_000 }), "over 1 day");
+assert.equal(await beyond(-1000, { value: 2_592_000_000 }, { fills: 3 * 86_400 }), "full in about 3 days", "it fell at the start and filled over the day");
 assert.equal(await beyond(10_000, {}, { empties: 7200 }), "empty in 2 hours", "it rises now and runs out later");
 // a batch comes in and fills it for a moment, while the rest of the day uses it up: what is said goes with the rate beside it
 assert.equal(await beyond(-1000, { value: 2_592_000_000 }, { fills: 2, empties: 7200 }), "empty in 2 hours");
 assert.equal(await beyond(1000, {}, { fills: 7200, empties: 2 }), "full in 2 hours");
 assert.equal(await beyond(0, {}, { fills: 2 }), "full in 2s", "with no rate, what comes in is all there is to say");
-assert.equal(await beyond(-1000, { value: 3_600_000_000 }, { fills: 2 }), "empty in 42 days", "a store that is falling is never said to fill");
+assert.equal(await beyond(-1000, { value: 3_600_000_000 }, { fills: 2 }), "over 1 day", "a store that is falling is never said to fill for what it did at the start");
 
 // adding: the first share is an equal slice, out of the idle time and then from the others in proportion
 const card = (id: string): { kind: "card"; id: string } => ({ kind: "card", id });

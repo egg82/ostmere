@@ -1,12 +1,12 @@
 // What a job of the mix does, as the lines of its row: its stores, then the skill it raises, each as it was and as it will be.
 import type { Wire } from "../../../api/reset";
-import { writeRate } from "../../head/rates";
+import { rateOf, writeRate } from "../../head/rates";
 import { itemsRate, underWritten } from "../../shell/amounts";
 import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { el } from "../../../ui/dom";
-import { until, type Until } from "../facts";
+import { saying, until, type Until } from "../facts";
 
 type Preview = Wire["Preview"];
 type Store = View["stores"][number];
@@ -41,29 +41,30 @@ export function around(ctx: ScreenContext, word: Word, gaps: Record<string, stri
   return [head, inside, tail];
 }
 
-/** Two times, with the unit said once where they share it. */
-export function times(ctx: ScreenContext, word: Word, was: number | null, now: number): (Node | string)[] {
-  const to = span(now), from = was === null ? null : span(was);
-  const unit = to.slice(to.indexOf(" "));
+/** Two times as written, with the unit said once where they share it. */
+export function times(ctx: ScreenContext, word: Word, from: string | null, to: string): (Node | string)[] {
+  const unit = to.slice(to.lastIndexOf(" "));
   return around(ctx, word, { d: GAP }, change(ctx, from !== null && from !== to && from.endsWith(unit) ? from.slice(0, -unit.length) : from, to));
 }
 
 /** When something lands, in seconds from now, as it was and as it will be. `null` is never, and no `was` is nothing to set it against. */
 export function reach(ctx: ScreenContext, was: number | null | undefined, now: number | null): (Node | string)[] {
-  if (now !== null && was !== null) return times(ctx, "goal_in", was ?? null, now);
+  if (now !== null && was !== null) return times(ctx, "goal_in", was === undefined ? null : span(was), span(now));
   const said = (d: number | null): string => (d === null ? ctx.word("goal_never") : ctx.word("goal_in", { d: span(d) }));
   return [change(ctx, was === undefined ? null : said(was), said(now))];
 }
 
 /** "in 30 minutes → …": when something lands, while what it will be isn't known. */
-export function soon(ctx: ScreenContext, was: number | null): (Node | string)[] {
+export function soon(ctx: ScreenContext, was: string | null): (Node | string)[] {
   if (was === null) return [change(ctx, null, NOT_YET)];
-  return around(ctx, "goal_in", { d: GAP }, change(ctx, span(was), NOT_YET));
+  return around(ctx, "goal_in", { d: GAP }, change(ctx, was, NOT_YET));
 }
 
 function untilNodes(ctx: ScreenContext, was: Until | null, now: Until): (Node | string)[] {
+  if (now.over !== undefined) return [el("b", "", now.over)];
   if (now.d === undefined) return now.word === "" ? [] : [el("b", "", ctx.word(now.word))];
-  return times(ctx, now.word as Word, was && was.word === now.word ? was.d ?? null : null, now.d);
+  const from = was && was.word === now.word && was.d !== undefined ? saying(ctx, was.d, was.about === true) : null;
+  return times(ctx, now.word as Word, from, saying(ctx, now.d, now.about === true));
 }
 
 const foretold = (p: Preview | null | "view", store: string): Wire["StoreAfter"] | undefined => (p === "view" || p === null ? undefined : p.stores_after.find((s) => s.store === store));
@@ -71,8 +72,8 @@ const foretold = (p: Preview | null | "view", store: string): Wire["StoreAfter"]
 /** The store on one side of the edit. */
 export function side(ctx: ScreenContext, store: Store, p: Was): { rate: number; until: Until } {
   const then = foretold(p, store.store);
-  const as = then ?? { rate: store.now!.rate, fills_at: store.fills_at, empties_at: store.empties_at, untimed: store.untimed };
-  return { rate: as.rate, until: until(ctx, store, as, then ? (p as Preview).until_at : ctx.now()) };
+  const as = then ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at, untimed: store.untimed };
+  return { rate: as.rate, until: until(ctx, store, as, then ? (p as Preview).until_at : null) };
 }
 
 export function wasteIn({ view, owner }: Sides, p: Was, card: string): Wire["Waste"] | null {
@@ -93,7 +94,8 @@ function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | n
   }
   const until = was?.until;
   const said = !until ? [change(ctx, null, NOT_YET)]
-    : until.d !== undefined ? around(ctx, until.word as Word, { d: GAP }, change(ctx, span(until.d), NOT_YET))
+    : until.d !== undefined ? around(ctx, until.word as Word, { d: GAP }, change(ctx, saying(ctx, until.d, until.about === true), NOT_YET))
+    : until.over !== undefined ? [change(ctx, until.over, NOT_YET)]
     : until.word === "" ? [] : [change(ctx, ctx.word(until.word), NOT_YET)];
   return {
     left: [said.length > 0 ? `${store.name}, ` : store.name, ...said],
@@ -150,7 +152,8 @@ export function skillsOf(ctx: ScreenContext, sides: Sides, card: string): Line[]
   if (!to) return [];
   return view.skills.filter((k) => k.raised_by.includes(card)).flatMap((k) => to.skill_levels.filter((s) => s.skill === k.skill)).map((s) => {
     const before = was === "view" ? s.now_at : was?.skill_levels.find((w) => w.skill === s.skill)?.then_at;
-    const right = sides.pending ? soon(ctx, before === undefined ? null : hence(ctx, before)) : reach(ctx, before === undefined ? undefined : hence(ctx, before), hence(ctx, s.then_at));
+    const ahead = before === undefined ? null : hence(ctx, before);
+    const right = sides.pending ? soon(ctx, ahead === null ? null : span(ahead)) : reach(ctx, before === undefined ? undefined : hence(ctx, before), hence(ctx, s.then_at));
     return { left: [`${s.name} ${ctx.word("level", { n: String(s.level) })}`], right };
   });
 }

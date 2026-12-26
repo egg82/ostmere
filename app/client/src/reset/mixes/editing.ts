@@ -4,7 +4,7 @@ import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
 import { Drafts, edited, type Draft } from "./drafts";
 import { nameOf } from "./facts";
-import { kept, keyOf, refOf, shareOf, type Ref } from "./shares";
+import { kept, keyOf, mayRun, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -27,7 +27,7 @@ export class Editing {
   get mix(): Mix {
     const id = this.picked.get(this.owner) ?? this.day.active;
     if (id === "") return NONE;
-    return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes[0] ?? NONE;
+    return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes.find((m) => mayRun(this.view, this.day, m.mix)) ?? NONE;
   }
 
   /** A new mix, not saved. */

@@ -8,8 +8,10 @@ from functools import cached_property
 from itertools import pairwise
 
 from ...design.cards import Again
-from ...design.conditions import Value
+from ...design.conditions import Facts, Value
+from ...design.facts import KeptFacts
 from ...design.ids import StateId
+from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cardlife.repeats import lines_of
@@ -20,6 +22,7 @@ from ..limits import cellar
 from ..limits.floors import floor
 from ..limits.levels import practice
 from ..limits.rooms import room_turns
+from ..live import LiveFacts
 from ..measures import FULL, WEEK, Seen, turns
 from ..plan import POST_FUEL, Plan
 from ..skills.tops import reach
@@ -41,6 +44,8 @@ class Known:
     counts: Mapping[StateId, Value]
     ways: tuple[tuple[Economy, Instant], ...]
     """Each economy on the way, and the instant worked out from it. The last is noted as it is."""
+    told: bool = False
+    """A count came out otherwise than the facts had it, so the story has yet to look at the town as it stands."""
     still: bool = False
     """Nothing was due, or could begin, once it had."""
 
@@ -184,6 +189,45 @@ def _same_tallies(was: Economy, now: Economy) -> bool:
     if a.keys() != b.keys():
         return False
     return all(n == b[name] or name.startswith(WORKED) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
+
+
+@dataclass(eq=False)
+class Rested:
+    """How the first instant of the last few loops came to rest, for the next loop over the same facts. The next request's town is the same but for a few
+    seconds. `live` is changed by nobody any more: whoever has more to change takes a copy."""
+
+    at: tuple[tuple[LiveFacts, Known], ...] = ()
+
+    def like(self, economy: Economy) -> tuple[LiveFacts, Known] | None:
+        return next((one for one in self.at if one[1].like(economy)), None)
+
+    def keep(self, live: LiveFacts, known: Known) -> tuple[LiveFacts, Known]:
+        """Four, for the towns a view only supposes: with nobody at work, or the pot filled."""
+        self.at = ((live, known), *self.at)[:4]
+        return live, known
+
+
+@dataclass(frozen=True)
+class _Loops:
+    """What two loops must have in common for one to begin from the other's rest."""
+
+    stands: object
+    plan: Plan
+    asks: object
+    unread: frozenset[StateId]
+
+
+def _one_town(a: object, b: object) -> bool:
+    return isinstance(a, _Loops) and isinstance(b, _Loops) and a.stands is b.stands and a.plan is b.plan and a.asks == b.asks and a.unread == b.unread
+
+
+_RESTED = Same[Rested](12, _one_town)
+"""A request asks after some four towns (as it was, as it came, as looked in on, as shown), each with and without what the story watches."""
+
+
+def rested(facts: Facts, plan: Plan, asks: object, unread: frozenset[StateId]) -> Rested:
+    """Facts that don't say when they change are nobody's to keep."""
+    return _RESTED.of(_Loops(facts.stands, plan, asks, unread), Rested) if isinstance(facts, KeptFacts) else Rested()
 
 
 @dataclass

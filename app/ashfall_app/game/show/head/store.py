@@ -8,6 +8,7 @@ from ....design.effects import CardTarget, Cause, PersonTarget
 from ....design.ids import EffectId
 from ....design.saying.words import digits
 from ....economy.limits.held import gone_out
+from ....economy.nights.post import leaving
 from ....economy.nights.raids import coming
 from ....economy.settling.spans import reaches
 from ....economy.stores import NO_CAP, STRIPS, cap
@@ -62,29 +63,44 @@ def _wants(d: Desk, store: StoreId, shown: set[CardId]) -> tuple[tuple[str | Non
     return tuple((row, math.floor(by * RATE_SCALE)) for row, by in of.items())
 
 
+def _carted(d: Desk, store: StoreId, there: int, rate: Fraction) -> list[tuple[str, Fraction]]:
+    """The loads that carts take of it, as a day's share an hour (667, EN117). Of an empty store no more than comes."""
+    left, out = max(rate, Fraction(0)), list[tuple[str, Fraction]]()
+    for source, of, n in leaving(d.at.town):
+        if of == store:
+            by = Fraction(n, 24 * QUANTITY_SCALE)
+            by = by if there else min(by, left)
+            left -= by
+            out.append((str(source), -by))
+    return out
+
+
 def store_view(d: Desk, store: StoreId) -> StoreView:
     economy, shown = d.save.economy, {c.id for c in d.cards}
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
-    of = _by_row(d, shown, ((line.source, line.gets) for line in lines))
+    seg, new, rated = economy.stores.get(store), store not in d.real.page.looked.stores, store not in d.words.claims
+    rate = d.at.table.rates.get(store, Fraction(0))
+    carts = _carted(d, store, seg.start_value if seg else 0, rate)
+    total = rate + sum(by for _, by in carts)
+    of = _by_row(d, shown, (*((line.source, line.gets) for line in lines), *((source, by) for source, by in carts if by)))
     rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
     named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
-    seg, new, rated = economy.stores.get(store), store not in d.real.page.looked.stores, store not in d.words.claims
     if seg is None and not d.first_day:   # past the opening nobody has counted it (SC47)
         return StoreView(store, None, None, _limit(d, store), (), makes, (), None, None, new, rated=rated)
     seg = seg or Segment(economy.time, 0, 0, None)
     if not rated:
         return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), _limit(d, store), (), makes, (), None, None, new,
                          rated=rated)
-    rate, top = d.at.table.rates.get(store, Fraction(0)), _limit(d, store)
-    whole, there = math.floor(rate * RATE_SCALE), seg.start_value
-    named = _added_up(named, whole)
-    fills = None if top is None or top <= there or rate <= 0 else reaches(rate, economy.time, top - there)
-    empties = None if rate >= 0 or there == 0 else reaches(rate, economy.time, -there)
+    top, there = _limit(d, store), seg.start_value
+    whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
+    named = _added_up(named, summed)
+    fills = None if top is None or top <= there or total <= 0 else reaches(total, economy.time, top - there)
+    empties = None if total >= 0 or there == 0 else reaches(total, economy.time, -there)
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else 0 if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
-                     untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else ())
+                     untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else (), carted=summed - whole)
 
 
 def _limit(d: Desk, store: StoreId) -> int | None:

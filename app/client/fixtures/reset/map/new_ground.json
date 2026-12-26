@@ -101,6 +101,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -113,7 +114,8 @@
      "s00"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c01",
@@ -178,6 +180,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -190,7 +193,8 @@
      "s01"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    },
    {
     "card": "c02",
@@ -255,6 +259,7 @@
     "unmet_link": null,
     "unmet_halves": null,
     "mixable": true,
+    "crews_job": false,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
@@ -267,7 +272,8 @@
      "s02"
     ],
     "makes": [],
-    "hour": null
+    "hour": null,
+    "round_hour": null
    }
   ],
   "stores": [
@@ -292,6 +298,7 @@
       "rate": 1250
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c00"
@@ -328,6 +335,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c01"
@@ -364,6 +372,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c02"
@@ -395,6 +404,7 @@
       "rate": 1550
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c03"
@@ -431,6 +441,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c04"
@@ -467,6 +478,7 @@
       "rate": -1500
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c05"
@@ -501,6 +513,7 @@
       "rate": 1850
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c06"
@@ -551,6 +564,7 @@
       "rate": -750
      }
     ],
+    "carted": 0,
     "wants": [],
     "made_by": [
      "c07"
@@ -591,6 +605,7 @@
     "owner": "player",
     "name": "You",
     "is_crew": false,
+    "person": null,
     "active": "m1",
     "running": "m1",
     "job": null,
@@ -600,6 +615,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
+    "may_add": [],
     "doing": null
    }
   ],
@@ -779,7 +795,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p01",
@@ -791,7 +808,8 @@
      "name": "The mill at Farthing Bottom"
     },
     "doing": "Bertrand Attercliffe: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p02",
@@ -803,7 +821,8 @@
      "name": "The mill at Farthing Bottom"
     },
     "doing": "Sunniva Attercliffe: mixing red paint",
-    "kept": "In bed until Thursday."
+    "kept": "In bed until Thursday.",
+    "card": null
    },
    {
     "person": "p03",
@@ -815,7 +834,8 @@
      "name": "The mill at Farthing Bottom"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p04",
@@ -827,7 +847,8 @@
      "name": "The quay"
     },
     "doing": "Ghislaine Attercliffe: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p05",
@@ -839,7 +860,8 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Attercliffe: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p06",
@@ -851,7 +873,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p07",
@@ -863,7 +886,8 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Attercliffe: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p08",
@@ -875,7 +899,8 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Attercliffe: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p09",
@@ -887,7 +912,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p10",
@@ -899,7 +925,8 @@
      "name": "Lower Example"
     },
     "doing": "Orla Featherstonehaugh: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p11",
@@ -911,7 +938,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Featherstonehaugh: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p12",
@@ -923,7 +951,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p13",
@@ -935,7 +964,8 @@
      "name": "Lower Example"
     },
     "doing": "Pim Featherstonehaugh: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p14",
@@ -947,7 +977,8 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Featherstonehaugh: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p15",
@@ -959,7 +990,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p16",
@@ -971,7 +1003,8 @@
      "name": "Lower Example"
     },
     "doing": "Wen Featherstonehaugh: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p17",
@@ -983,7 +1016,8 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Featherstonehaugh: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p18",
@@ -995,7 +1029,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p19",
@@ -1007,7 +1042,8 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Featherstonehaugh: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p20",
@@ -1019,7 +1055,8 @@
      "name": "Lower Example"
     },
     "doing": "Orla Moss: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p21",
@@ -1031,7 +1068,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p22",
@@ -1043,7 +1081,8 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Moss: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p23",
@@ -1055,7 +1094,8 @@
      "name": "Lower Example"
     },
     "doing": "Pim Moss: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p24",
@@ -1067,7 +1107,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p25",
@@ -1079,7 +1120,8 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Moss: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p26",
@@ -1091,7 +1133,8 @@
      "name": "Lower Example"
     },
     "doing": "Wen Moss: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p27",
@@ -1103,7 +1146,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p28",
@@ -1115,7 +1159,8 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Moss: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p29",
@@ -1127,7 +1172,8 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Moss: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p30",
@@ -1139,7 +1185,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p31",
@@ -1151,7 +1198,8 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Vandersteen: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p32",
@@ -1163,7 +1211,8 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Vandersteen: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p33",
@@ -1175,7 +1224,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p34",
@@ -1187,7 +1237,8 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Vandersteen: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p35",
@@ -1199,7 +1250,8 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Vandersteen: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p36",
@@ -1211,7 +1263,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p37",
@@ -1223,7 +1276,8 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Vandersteen: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p38",
@@ -1235,7 +1289,8 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Vandersteen: mixing red paint",
-    "kept": null
+    "kept": null,
+    "card": null
    },
    {
     "person": "p39",
@@ -1247,7 +1302,8 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "kept": null
+    "kept": null,
+    "card": null
    }
   ],
   "places": [
@@ -2445,6 +2501,10 @@
     "text": "over {d}"
    },
    {
+    "word": "goal_about",
+    "text": "about {d}"
+   },
+   {
     "word": "work_empty",
     "text": "Nothing to do here right now."
    },
@@ -3347,6 +3407,10 @@
    {
     "word": "add_job",
     "text": "Add job"
+   },
+   {
+    "word": "jobs_hour",
+    "text": "for an hour of work"
    },
    {
     "word": "mix_more",
