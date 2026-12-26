@@ -19,7 +19,7 @@ from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
 from .claims import after_claims, parts_of
-from .mixes import Shares, retired, runs, shares_now, shares_of
+from .mixes import Shares, idle_by_choice, retired, runs, shares_now, shares_of
 from .pace import fit
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..skills.pupils import pupil
@@ -192,11 +192,11 @@ class Folk:
             return alike(self.food)
         crew, open_ = self.crew_of.get(who), (*self.for_all, *self.own(who))
         theirs = {card.id for card in self.for_crew.get(crew, ())} if crew else set[CardId]()
-        mine = shares_now(self.town, who)
+        mine, idle = shares_now(self.town, who), idle_by_choice(self.town, who, crew)
         own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
-        if work and crew and not mine and (also := rounds(self.town, who, self.own(who))):
+        if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also)
-        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if who == PLAYER else alike(open_)))
+        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if who == PLAYER or idle else alike(open_)))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""

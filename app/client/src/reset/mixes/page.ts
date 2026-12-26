@@ -256,7 +256,7 @@ export class MixPage extends MixSends implements Screen {
     const unanswered = this.retry !== null;
     this.foot.draw({
       rules: rulesOpen(view), more: kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || this.adding, adding: this.adding,
-      undo: draft.steps.length > 0, save: unanswered || now.saving().length > 0 && kept(draft.now).length > 0 && !elsewhere, saving: this.saving,
+      undo: draft.steps.length > 0, save: unanswered || now.saving().length > 0 && !elsewhere, saving: this.saving,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     this.sheet.draw(this.sheetShown(now), unanswered, this.asking ? this.said.textContent : "");
