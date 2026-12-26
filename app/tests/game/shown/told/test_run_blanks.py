@@ -54,3 +54,11 @@ def test_clays_worth_on_the_next_run_and_the_sacks_of_this_one(made: Catalogue) 
 
     assert "will be worth eleven roots." in said[0], said[0]   # the next goes in a day, and this one's loads are off
     assert "eight sacks" in said[1], said[1]
+
+
+def test_the_beds_line_says_what_the_bed_grows(made: Catalogue) -> None:
+    lines = {str(line.id): line for found in made.lines.values() for line in found}
+    for name, fed, roots in (("card_trade_run_bed", "whole", "twelve"), ("card_trade_run_bed.v2", "lesser", "six")):
+        seen = story.with_states(start(made), fifth_is="bed", fed_trade=fed)
+        seen = replace(seen, story=replace(seen.story, opened=seen.story.opened | {"iii-8"}))
+        assert f"grows {roots} of the roots" in spoken(seen, made, lines[name], Seam()), name

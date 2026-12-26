@@ -20,7 +20,7 @@ from tests.game.stops.checked import check_every_reuse
 from tests.game.stops.cooking import CHOP, ROOTS, SPAN, Made, at_dusk, crossing_a_mark, learning, mix, over_a_line, pot, running_out
 from tests.game.stops.made_up import made_up
 
-REAL = {2: (120, 12), 3: (120, 12), 14: (120, 12), 19: (120, 12), 26: (120, 12), 31: (240, 12)}
+REAL = {2: (120, 12), 3: (120, 12), 14: (120, 12), 19: (120, 12), 108: (120, 12), 31: (240, 12)}
 """Seeds of towns, with how many seconds each goes on and the fewest reuses in them: three of act i, two of ii and iii, and the opening."""
 
 SEEDS = (1, 7, 17, 48, 63, 108, 172)

@@ -48,7 +48,6 @@
 {"id": "chewed_paper", "kind": "item", "text": "chewed paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/nest_again_cut", "comes_by": "job"}
 {"id": "records", "kind": "item", "text": "records", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-5/card_hearth.stand", "comes_by": "job"}
 {"id": "cauk", "kind": "item", "text": "cauk", "unit": "points", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_scarp_walk", "comes_by": "job"}
-{"id": "oil", "kind": "item", "text": "oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "eel_oil", "kind": "item", "text": "eel oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_trade_run_text.v2", "comes_by": "job"}
 {"id": "jars", "kind": "item", "text": "jar of old oil", "plural": "jars of old oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-5/card_old_oil_jars_nights", "comes_by": "job", "rounds": "up"}
 {"id": "bundles", "kind": "item", "text": "bundle of brush", "plural": "bundles of brush", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_section_text.v3"}
