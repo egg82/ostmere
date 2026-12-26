@@ -16,7 +16,7 @@ from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
 from .nights.counted import SILVER, STONE
-from .limits.kinds import NO_STORE, fires, is_gift, spoils, starts
+from .limits.kinds import NO_STORE, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS
 
@@ -132,7 +132,7 @@ def lacking(effect: Effect, passed_on: Set[EffectId]) -> str | None:
         return None if effect.id in passed_on and cost_in_hours(effect) else of_a_day(effect)
     if effect.on is On.STORE and effect.op is Do.SET and any(isinstance(t, StoreTarget) and t.store in POOLS for t in effect.reaches):
         return None
-    if effect.id not in passed_on and town_stores(effect) and starts(effect):
+    if effect.id not in passed_on and town_stores(effect) and starts(effect) or none_comes_back(effect):
         return None
     if what := kind(effect):
         return what

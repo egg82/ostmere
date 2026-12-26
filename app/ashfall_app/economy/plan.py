@@ -17,7 +17,7 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import a_night, by_store, fires, is_gift, loaded, shares_in, spoils
+from .limits.kinds import a_night, by_store, fires, is_gift, loaded, none_comes_back, shares_in, spoils
 from .limits.later import LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -85,7 +85,7 @@ class Plan:
     def _flows(self) -> tuple[Effect, ...]:
         """`times` changes others, and is in `scaling`."""
         return tuple(e for e in self._brought if e.on in AMOUNTS and e.op in (Do.ADD, Do.TAKE, Do.SET)
-                     and town_stores(e) and not isinstance(e.amount, Measured) and not is_gift(e))
+                     and town_stores(e) and not isinstance(e.amount, Measured) and not is_gift(e) and not none_comes_back(e))
 
     @cached_property
     def _firing(self) -> tuple[Effect, ...]:
