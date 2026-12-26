@@ -10,8 +10,8 @@ from typing import Any
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.api.game.convert_work import percents
 from ashfall_app.api.game.spec import document
+from ashfall_app.economy.cardlife.odds import percents
 from tests.api.reset.view_made import SECRETS, made_view
 
 LINES = {

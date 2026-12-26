@@ -6,7 +6,7 @@ from hashlib import sha256
 from math import lcm
 
 from ...design.cards import Card
-from ...design.conditions import Atom, Fact, Name, Op, Value
+from ...design.conditions import Atom, Fact, Facts, Name, Op, Value
 from ...design.effects import CardTarget, Do, Effect, Event, Measured, On
 from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, OutcomeId, PersonId, StateId
@@ -52,13 +52,28 @@ def odds_now(town: Town, card: Card, party: tuple[PersonId, ...], settings: Mapp
     put: dict[Name, Value | frozenset[str]] = {(Fact.STATE, state): value for state, value in settings.items()}
     if party:
         put |= {(Fact.SENT, card.id): frozenset(str(p) for p in party), (Fact.PARTY, card.id): len(party)}
-    facts = over(town, put)
+    return odds_of(town, card, party, over(town, put))
+
+
+def odds_of(town: Town, card: Card, party: tuple[PersonId, ...], facts: Facts) -> Odds:
+    """The same by facts that already say who goes."""
     chances = {o.id: first(o.odds, facts.holds) or Fraction(0) for o in card.outcomes if facts.holds(o.when)}
     whole = sum(chances.values(), Fraction(0))
     if not whole:
         return Odds(town.facts.holds(card.odds_known), ())
     chances = _moved(town, card, party, {name: n / whole for name, n in chances.items()})
     return Odds(town.facts.holds(card.odds_known), tuple(chances.items()))
+
+
+def percents(chances: tuple[Fraction, ...]) -> tuple[int, ...]:
+    """Whole percents adding up to 100, for chances that add up to 1. One above nothing gets at least 1 and one short of certain at
+    most 99 (SC29); the rest goes by largest remainder. The sheets give a card far fewer than 100 outcomes."""
+    shown = [max(1, int(c * 100)) if c else 0 for c in chances]
+    while (left := 100 - sum(shown)) and any(chances):
+        step = 1 if left > 0 else -1
+        can = [i for i, c in enumerate(chances) if c and (step > 0 or shown[i] > 1)]
+        shown[max(can, key=lambda i: step * (chances[i] * 100 - shown[i]))] += step
+    return tuple(shown)
 
 
 def parts(odds: Odds) -> tuple[tuple[OutcomeId, int], ...]:

@@ -3,6 +3,7 @@ from collections.abc import Iterable, Mapping
 from fractions import Fraction
 from types import MappingProxyType
 
+from ...economy.cardlife.odds import percents
 from ...engine.core.ids import StoreId
 from ...game.actions import Refusal, Why
 from ...economy.steps import Odds
@@ -11,17 +12,6 @@ from ...game.work import WORK, Named, SettingView
 from . import work
 from .convert_words import hurts, link
 from .names import Names
-
-def percents(chances: tuple[Fraction, ...]) -> tuple[int, ...]:
-    """Whole percents adding up to 100, for chances that add up to 1. One above nothing gets at least 1 and one short of certain at
-    most 99 (SC29); the rest goes by largest remainder. The sheets give a card far fewer than 100 outcomes."""
-    shown = [max(1, int(c * 100)) if c else 0 for c in chances]
-    while (left := 100 - sum(shown)) and any(chances):
-        step = 1 if left > 0 else -1
-        can = [i for i, c in enumerate(chances) if c and (step > 0 or shown[i] > 1)]
-        shown[max(can, key=lambda i: step * (chances[i] * 100 - shown[i]))] += step
-    return tuple(shown)
-
 
 def block(n: Names, r: Refusal | None) -> work.Block | None:
     """GREYED and SHORT say why in themselves. Any other `why` is one of the page's own words, sent under its name."""

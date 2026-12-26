@@ -65,8 +65,7 @@ WHO: Mapping[str, Callable[[Catalogue, KeptFacts], Answer]] = {
 """The `game:` names that are people, called as the sheets call them by the facts the line is said by."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E6": tuple("""
-        odds: game:odds_door""".split()),
+    "E6": ("game:odds_door",),
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
