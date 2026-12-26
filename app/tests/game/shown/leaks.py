@@ -306,7 +306,7 @@ def leaks(got: View, save: Save, catalogue: Catalogue) -> list[str]:
     out = [f"name {k.value} {i}" for k, i in got.names if i not in kinds.get(k, {i})]
     out += [f"person {p.person}" for p in got.people if p.person not in ok.doing]
     out += [f"doing of {p.person}" for p in got.people if p.doing is not None
-            and not any(_blanked(t).fullmatch(p.doing) for t in ok.doing.get(p.person, ()))]
+            and not any(t == p.doing or "{" in t and p.doing.startswith(t[:t.index("{")]) and _blanked(t).fullmatch(p.doing) for t in ok.doing.get(p.person, ()))]
     out += [f"card {c.card}" for c in got.cards if c.card not in ok.cards]
     out += [f"question {q.question}" for q in got.questions if q.question not in ok.questions]
     out += [f"asker of {q.question}: {p}" for q in got.questions for p in q.asks if p not in ok.people]
