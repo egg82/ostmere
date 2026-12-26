@@ -8,7 +8,6 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Facts
 from ashfall_app.design.ids import StateId
 from ashfall_app.economy import steps
-from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Economy, Finished
 from ashfall_app.economy.steps import Dawn, Step
 from ashfall_app.engine.core.ids import CardId
@@ -18,7 +17,7 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import decode, encode
 from ashfall_app.story.state import Finish
 from tests.economy.small import DAY, HAND_HOUR, HOUR, there
-from tests.game.joined import FIRST, PATH, WALL, book, stands, start
+from tests.game.joined import FIRST, WALL, book, stands, start
 from tests.story.small import TWO_ID
 
 END = FIRST + 2 * DAY + 3 * HOUR
@@ -33,8 +32,7 @@ def test_a_new_save_is_at_its_first_instant_with_nothing_done() -> None:
 
 
 def test_marks_are_set_before_anything_else_moves() -> None:
-    save = start(book())
-    came = advance(replace(save, economy=send(save.economy, PATH.id, ())), book(), 9 * HOUR)
+    came = advance(start(book()), book(), 9 * HOUR)
     assert came.caught_up and [(f.card, f.stage, f.at, f.last) for f in came.finished] == [
         ("wall", 1, 5 * HOUR, False), ("wall", 2, 8 * HOUR, True)]
     path = came.save.economy.cards[CardId("path")]

@@ -47,10 +47,10 @@ def book(*cards: Card, **more: Any) -> Catalogue:
 
 
 def start(made: Catalogue, **stores: int) -> Save:
-    """The player has met everybody, and has started the wall where there is one (SC81)."""
+    """The player has met everybody, and has started the wall and the path where they are (SC81)."""
     save = new_save(made, 7, FIRST)
     held = {StoreId(s): put(units(n), 0) for s, n in sorted({"dry_wood": 3, **stores}.items())}
-    return knows(story.with_states(replace(save, economy=replace(save.economy, stores=held, cards={WALL.id: CardState(tapped=True)} if WALL.id in made.cards else {})), lit=True), made.people)
+    return knows(story.with_states(replace(save, economy=replace(save.economy, stores=held, cards={c.id: CardState(tapped=True) for c in (WALL, PATH) if c.id in made.cards})), lit=True), made.people)
 
 
 def with_mix(save: Save, name: str, **shares: int) -> Save:
