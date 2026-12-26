@@ -2,7 +2,7 @@
 from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
-from ...game.screen import BillView, DayBar
+from ...game.screen import BillView, ClaimView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
 from . import around
 from .convert_work import priced
@@ -13,10 +13,14 @@ from .names import Names
 
 def bar(n: Names, d: DayBar) -> days.DayBar:
     return days.DayBar(
-        claims=[days.Claim(source=c.source, name=n.maybe(Named.SOURCE, c.source), share=c.share_bp, fails=c.fails) for c in d.claims],
+        claims=[_claim(n, c) for c in d.claims],
         hands=None if d.hands is None else days.Hands(free=d.hands[0], jobs=d.hands[1]),
         idle=d.idle, empty=list(d.empty),
     )
+
+
+def _claim(n: Names, c: ClaimView) -> days.Claim:
+    return days.Claim(source=c.source, name=n.maybe(Named.SOURCE, c.source), share=c.share_bp, fails=c.fails)
 
 
 def mix(n: Names, m: Mix, retired: CardId | None, finished: frozenset[CardId]) -> days.Mix:
@@ -82,7 +86,7 @@ def reached(n: Names, u: Until) -> rows.StoreReached | rows.ShareReached | rows.
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.PERSON, d.person) if d.person else n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, person=d.person, active=d.active, running=d.running, job=d.job,
-        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), doing=d.doing, may_add=list(d.may_add),
+        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), doing=d.doing, may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )
 

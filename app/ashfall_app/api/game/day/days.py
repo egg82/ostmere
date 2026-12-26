@@ -132,6 +132,21 @@ class Waste(Counted):
     wasted: Rate
 
 
+class Claim(Wire):
+    source: Id
+    name: Words | None
+    """Null: the sheets have no word for it."""
+    share: Share
+    fails: bool
+
+
+class JobPart(Wire):
+    """A job that has a part of somebody's day."""
+
+    card: Id
+    share: Share
+
+
 class Day(Wire):
     """One person's or crew's row."""
 
@@ -145,7 +160,17 @@ class Day(Wire):
     running: Id | None
     """The mix that runs now, which a rule may have put over it."""
     job: Id | None
-    """The card that their own hands are on, whoever put them there. `rule_on` says which rule, if one did."""
+    """The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did."""
+    job_parts: list[JobPart]
+    """On somebody else's day, the lines of it that aren't their mix's: jobs, and the work of a crew of several."""
+    claims: list[Claim]
+    """On somebody else's day, the claims beside `job` or `job_parts`."""
+    crew_has: Id | None
+    """The crew of several that has them while their own mix gets no hours. It may have no row of its own."""
+    mix_has: int | None
+    """On somebody else's day, what the mix that runs has of it, in basis points: at 0 it is not on. Null: all of it, or no mix."""
+    job_has: int | None
+    """What `job` has of the day beside claims, in basis points. Null: no job, or no claims."""
     rules: list[Rule]
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
@@ -161,14 +186,6 @@ class Day(Wire):
     top of every job whose card has `crews_job` false."""
     doing: Words | None
     """Not null while the pot is dry and they are getting food: said in place of what they usually do."""
-
-
-class Claim(Wire):
-    source: Id
-    name: Words | None
-    """Null: the sheets have no word for it."""
-    share: Share
-    fails: bool
 
 
 class Hands(Wire):

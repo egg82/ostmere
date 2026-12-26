@@ -7,6 +7,7 @@ import { queuePlan } from "../queue/plan";
 import { addTiles } from "./editor/add";
 import { goalLine } from "./editor/after";
 import { askSheet, type Asking } from "./editor/ask";
+import { CrewBack } from "./editor/crewback";
 import { dayBar } from "./bar";
 import { edited, stepped, undone, type Draft, type Drafts } from "./drafts";
 import { Editing } from "./editing";
@@ -15,11 +16,12 @@ import { idleIn, nameOf } from "./facts";
 import { mixFoot } from "./editor/foot";
 import { Forecast, Way } from "./forecast";
 import { mixHead } from "./head";
+import { afterJob } from "./list/list";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
-import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, takenOut, withShare, alike, type Part, type Ref } from "./shares";
-import { shown, stateOf } from "./editor/shown";
+import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
+import { dayIdle, shown, stateOf } from "./editor/shown";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
@@ -53,6 +55,7 @@ export class MixPage extends MixSends implements Screen {
   private allStores = false;
   private readonly sheet;
   private readonly still: Still;
+  readonly via = new CrewBack((left) => { this.resume(left); if (this.now) this.draw(this.now.view); });
 
   constructor(ctx: ScreenContext, drafts: Drafts, close: () => void) {
     super(ctx, drafts, close);
@@ -61,8 +64,9 @@ export class MixPage extends MixSends implements Screen {
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); }, false, way);
     this.saved = new Forecast(ctx.actions, () => { this.redraw(); }, true, way);
     this.head = mixHead(ctx, drafts, {
-      back: close, person: (id) => { this.owner = id; if (this.now) { this.now.owner = id; this.restart(); } },
-      mix: (owner, id) => { this.owner = owner; if (this.now) this.now.owner = owner; this.pick(id); },
+      back: () => { if (!this.via.back()) close(); }, person: (id) => { this.via.drop(); this.turn(id); },
+      crew: (id) => { this.via.keep(ctx.visited.day); this.turn(id); },
+      mix: (owner, id) => { this.via.drop(); this.owner = owner; if (this.now) this.now.owner = owner; this.pick(id); },
     });
     this.bar = dayBar(ctx, (i, to, going) => {
       const part = this.now?.draft.now[i];
@@ -127,6 +131,11 @@ export class MixPage extends MixSends implements Screen {
     this.resumed = true;
   }
 
+  private turn(owner: string): void {
+    this.owner = owner;
+    if (this.now) { this.now.owner = owner; this.restart(); }
+  }
+
   /** From the head's list. */
   private pick(mix: string): void {
     if (!this.now) return;
@@ -176,7 +185,7 @@ export class MixPage extends MixSends implements Screen {
     const { now } = this;
     if (!now) return;
     this.recall(now);
-    this.forecast.try(edited(now.draft) || now.unsaved ? now.trying(false) : null);
+    this.forecast.try(edited(now.draft) || now.unsaved && !now.untouched ? now.trying(false) : null);
   }
 
   /** Asks about the mix as saved once for each mix that is opened and again only when the town has been acted on. */
@@ -237,14 +246,6 @@ export class MixPage extends MixSends implements Screen {
     this.redraw();
   }
 
-  private sheetShown(now: Editing): Asking | null {
-    if (this.asking === null) return null;
-    const { people, mixes, ruled } = now.users;
-    if (this.asking === "delete") return { kind: "delete", mix: now.mix.name, ruled, users: [...people, ...mixes] };
-    const parts = now.draft.now;
-    return { kind: "more", name: now.nameIn(this.forecast.after), users: people, evenly: !alike(parts, evenly(parts, now.finished)), saveNew: !now.stopped && kept(parts).length > 0, drop: !now.unsaved };
-  }
-
   protected redraw(): void {
     const { now, ctx } = this;
     if (!now) return;
@@ -253,9 +254,9 @@ export class MixPage extends MixSends implements Screen {
     const saved = now.unsaved ? null : this.saved.after;
     const after = (edited(draft) || now.unsaved ? this.forecast.after : null) ?? saved;
     const open = this.drafts.tuned(mix.mix);
-    const elsewhere = this.drafts.elsewhere(mix.mix, mix.parts);
+    const elsewhere = !now.unsaved && this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
-    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.nameIn(this.forecast.after) || ctx.word("new_mix"), state: stateOf(ctx, now), users: now.users.people });
+    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mix: mix.mix, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.nameIn(this.forecast.after) || ctx.word("new_mix"), state: day.job === null ? stateOf(ctx, now) : day.running === mix.mix ? afterJob(ctx, view, day) : "", users: now.users.people });
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);
@@ -268,7 +269,8 @@ export class MixPage extends MixSends implements Screen {
     this.node.classList.toggle("cannot-run", now.stopped);
     this.node.setAttribute("aria-busy", String(this.forecast.waiting));
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
-    this.rows.draw(s.rows, s.idle.idle, this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
+    this.rows.parts.draw(view, day.owner, now.seeded ? mix.parts : []);
+    this.rows.draw(s.rows, dayIdle(view, day, now.seeded ? draft : null) ?? s.idle.idle, this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
     this.more.hidden = s.other.length === 0;
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });
@@ -288,7 +290,7 @@ export class MixPage extends MixSends implements Screen {
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     if (this.node.isConnected) ctx.visited.day = { owner: this.owner, mix: mix.mix, from: this.from, made: this.made };
-    this.sheet.draw(this.sheetShown(now), unanswered, this.asking ? this.said.textContent : "");
+    this.sheet.draw(this.asking && now.asked(this.asking, this.forecast.after), unanswered, this.asking ? this.said.textContent : "");
     if (unanswered && !this.asking) noAnswer(ctx, this.said, this.foot.save);
     this.said.hidden = this.asking !== null || this.said.textContent === "";
   }

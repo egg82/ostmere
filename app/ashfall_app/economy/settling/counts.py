@@ -97,4 +97,5 @@ def _out(facts: KeptFacts) -> int:
 
 
 def _whole(value: object) -> int:
-    return value if isinstance(value, int) else 0
+    """A count, or a choice whose value is a number, as `late_beds` has it. Anything else comes to none."""
+    return value if isinstance(value, int) else int(value) if isinstance(value, str) and value.isdecimal() else 0

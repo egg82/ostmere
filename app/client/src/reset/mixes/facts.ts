@@ -87,6 +87,9 @@ export function dayLines(ctx: ScreenContext, bar: Wire["DayBar"]): DayLines {
   };
 }
 
+/** Whether no mix of theirs is on, whatever runs: a crew has them (811), or the mix that runs gets none of the day (814). */
+export const noMixOn = (day: View["days"][number]): boolean => day.crew_has !== null || day.mix_has === 0;
+
 /** A part's name: a card's as the mix that has it says it, on screen or not, or another mix's. */
 export function nameOf(view: View, mix: Wire["Mix"], r: Ref): string {
   if (r.kind === "mix") return view.mixes.find((m) => m.mix === r.id)?.name ?? "";
