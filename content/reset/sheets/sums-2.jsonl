@@ -464,7 +464,6 @@
 {"stretch": "v-1", "from": "days since Grace was born", "source": "game:days_grace_born"}
 {"stretch": "v-1", "from": "lamps on the road before fill_in", "source": "game:lamps_before_fill_in"}
 {"stretch": "v-1", "from": "lamps on the road before the setters filled it in", "source": "game:lamps_before_fill_in"}
-{"stretch": "v-1", "from": "lenses brought in off the road", "source": "game:lenses_brought"}
 {"stretch": "v-1", "from": "nights past the last cairn that this walker's coat is good for: night_pelts, night_oil or night_stones, the pelts handed out first", "source": "game:coat_nights"}
 {"stretch": "v-1", "from": "oilcloth_walk's pays", "source": "pays:oilcloth_walk.oilcloth"}
 {"stretch": "v-1", "from": "pelts in a pair of boots, on the card cold_gear", "source": "1"}

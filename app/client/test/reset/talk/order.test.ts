@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { RAIL, UPRIGHT } from "../../../src/ui/layout";
+import { skipClock } from "../../skip-clock";
 import { page, payload, wait, type Page } from "../page";
 
 type View = Wire["View"];
@@ -58,6 +59,7 @@ async function reads(shape: string | null, news: readonly (Ended | Scene)[], ope
 }
 
 const LONG = ["s1", "s2", "s3"];
+const stop = skipClock();
 for (const [name, shape] of [["a phone", UPRIGHT], ["a wide page", RAIL], ["one column", null]] as const) {
   const order = async (news: readonly (Ended | Scene)[], what: string, opened: View["opened"] = null): Promise<Read> => {
     const got = await reads(shape, news, opened), all = news.flatMap((n) => n.lines.map((l) => l.line));
@@ -78,3 +80,4 @@ for (const [name, shape] of [["a phone", UPRIGHT], ["a wide page", RAIL], ["one 
   await order([scene("s", 5, LONG), end("y", 7, ["b"]), scene("t", 9, ["t1"])], "a long scene, then one of one line");
   await order([end("x", 5, ["a"]), scene("s", 5, LONG), end("y", 7, ["b"]), scene("t", 9, ["t1"])], "the same in the opening", { ...(payload<Wire["Shown"]>("first_day").view.opened!) });
 }
+stop();
