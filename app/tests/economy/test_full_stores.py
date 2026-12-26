@@ -22,7 +22,7 @@ FOUND: dict[Name, Value] = {**FACTS, (Fact.SEEN, "K1"): True, (Fact.SEEN, "K2"):
 
 
 def pile(economy: Economy, name: str, store: str = "stone") -> Fraction:
-    return Fraction(economy.cards[CardId(name)].pile.get(StoreId(store), 0), units(1))
+    return Fraction(economy.cards.get(CardId(name), CardState()).pile.get(StoreId(store), 0), units(1))
 
 
 def waiting(name: str, stone: int) -> Card:
@@ -34,6 +34,16 @@ def test_the_piles_of_open_builds_come_to_more_than_the_cap_and_the_store_keeps_
     made = small(rate("fall", On.STORE, "stone", 2), cards=(waiting("wall", 60), waiting("gate", 40)))
     loop = went(begun(holding(stone=60), made), 100)
     assert (pile(loop.economy, "wall"), pile(loop.economy, "gate"), there(loop.economy, "stone")) == (60, 40, 60)
+
+
+@pytest.mark.parametrize(("laid", "gets"), [(None, (0, 1, 0)), (Fraction(239, 4), (0, Fraction(1, 4), Fraction(3, 4)))], ids=["all", "rest"])
+def test_a_piece_goes_to_the_first_started_build_and_the_next_gets_what_it_leaves(laid: Fraction | None, gets: tuple[Fraction, ...]) -> None:
+    """863: one hand-hour digs one stone, and `laid` is what already lies in the first started pile. The first build isn't started."""
+    made = small(cards=(line("dig", {"stone": 1}), waiting("gate", 40), waiting("wall", 60), waiting("well", 50)))
+    pile_ = {} if laid is None else {StoreId("stone"): int(laid * units(1))}
+    cards = {CardId("wall"): CardState(tapped=True, pile=pile_), CardId("well"): CardState(tapped=True)}
+    loop = went(begun(replace(holding(stone=60), cards=cards), made, hands={"dig": 1}), 1)
+    assert tuple(pile(loop.economy, b) for b in ("gate", "wall", "well")) == (gets[0], (laid or 0) + gets[1], gets[2])
 
 
 def test_the_largest_cost_asked_is_read_again_once_a_count_opens_a_build_and_a_question() -> None:
@@ -70,8 +80,8 @@ def test_on_the_real_sheets_open_builds_share_what_a_full_store_cant_hold(made: 
     """100 stones come in. The largest cost asked is the cap, and the smallest pile fills first. No stage
     starts, so that every pile stays beside its build."""
     later = {name: replace(c, needs={n: Atom(Fact.SEEN, "later") for n in range(1, (c.stages or 1) + 1)}) for name, c in made.cards.items()}
-    loop = went(begun(holding(stones=36, heap=0), replace(made, cards=later), FOUND, {"stream_bed": 2}), 5)
-    assert there(loop.economy, "stones") == 48
+    loop = went(begun(holding(stones=60, heap=0), replace(made, cards=later), FOUND, {"stream_bed": 2}), 5)
+    assert there(loop.economy, "stones") == 72
     assert [pile(loop.economy, name, "stones") for name in ("rack_roof", "clay_hearth", "larder_floor")] == [24, 30, 34]
 
 

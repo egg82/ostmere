@@ -109,7 +109,7 @@ class Held:
     over: bool = False
     """It holds more than it has room for, as its cap was lowered. Nothing comes in until that is used."""
     wanted_by: tuple[CardId, ...] = ()
-    """Open builds that still want some, which a full store's spare goes to (EN35)."""
+    """Open builds that a full store's spare goes to, in equal parts (EN35): all that still want some, or the first started one of them."""
     backing: tuple[Source, StoreId] | None = None
     """What makes up all that a short store can't give, and the store it comes out of (EN124)."""
     parts: Mapping[ConsumerId, int] = field(default_factory=dict[ConsumerId, int])
