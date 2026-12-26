@@ -281,7 +281,7 @@
 {"id": "btn_message_ivo", "in": "card:btn_message_ivo", "seq": 1, "who": "telling", "when": "always", "text": "Ivo's, about the frog.", "from": "new"}
 {"id": "btn_message_lucy", "in": "card:btn_message_lucy", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's question.", "from": "new"}
 {"id": "card_message_ivo", "in": "card:card_message_ivo", "seq": 1, "who": "telling", "when": "always", "text": "He tells the elder about the frog in the water barrel. Nobody asks her what the Warm folk are short of.", "from": "new"}
-{"id": "card_message_lucy", "in": "card:card_message_lucy", "seq": 1, "who": "telling", "when": "always", "text": "He asks the elder what the Warm folk are short of. She doesn't hear about the frog, and Ivo will mind.", "from": "new"}
+{"id": "card_message_lucy", "in": "card:card_message_lucy", "seq": 1, "who": "telling", "when": "always", "text": "He asks the elder what the Warm folk are short of. She doesn't hear about the frog.", "from": "new"}
 {"id": "card_message_told", "in": "card:o_message", "seq": 1, "who": "telling", "when": "always", "text": "What should Owen take back to the elder? He can only hold one message. She'll hear it as soon as he's home, and she's bound to have something to say to it.", "from": "new"}
 {"id": "row_o_message", "in": "row:o_message", "seq": 1, "who": "telling", "when": "always", "text": "What does Owen take back to the elder?", "from": "new"}
 {"id": "o_message.ivo", "in": "o_message=ivo", "seq": 1, "who": "ivo", "when": "always", "text": "Don't leave Edward out!", "from": "new"}
@@ -289,6 +289,7 @@
 {"id": "o_message.lucy", "in": "o_message=lucy", "seq": 1, "who": "lucy", "when": "always", "text": "Somebody has to ask what they're short of, so we stop guessing.", "from": "path"}
 {"id": "o_message.lucy.2", "in": "o_message=lucy", "seq": 2, "who": "owen", "when": "always", "text": "Somebody has to ask what they are short of, so we stop guessing.", "from": "new"}
 {"id": "o_message.lucy.3", "in": "o_message=lucy", "seq": 3, "who": "lucy", "when": "always", "text": "Start from \"what\".", "from": "new"}
+{"id": "o_message.lucy.4", "in": "o_message=lucy", "seq": 4, "who": "telling", "when": "always", "text": "Ivo has gone out to the water barrel. He's telling the frog that it isn't going.", "from": "new"}
 {"id": "o_message.left", "in": "o_message=left", "seq": 1, "who": "telling", "when": "always", "text": "Owen goes home in the morning with the one about the frog. He learned it first. You can hear him saying it all the way down the lift.", "from": "new"}
 {"id": "btn_lay_stone", "in": "card:btn_lay_stone", "seq": 1, "who": "telling", "when": "always", "text": "Stone.", "from": "new"}
 {"id": "btn_lay_fascines", "in": "card:btn_lay_fascines", "seq": 1, "who": "telling", "when": "always", "text": "Bundles of brush.", "from": "new"}
