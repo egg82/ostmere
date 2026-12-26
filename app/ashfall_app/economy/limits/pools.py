@@ -1,10 +1,12 @@
-"""What is counted as it moves: a rate that can move only so much in all, and what a standing card makes of something that it counts
-down (format.md, "Rates" and `thins`)."""
+"""What is counted as it moves: a rate that can move only so much in all, what has been taken from a pool that cards draw down
+(EN112), and what a standing card makes of something that it counts down (format.md, "Rates" and `thins`)."""
 from collections.abc import Mapping
 from fractions import Fraction
 
-from ...design.effects import Do
+from ...design.catalogue import Catalogue
+from ...design.effects import CardTarget, Do, Effect, On, Per
 from ...design.ids import EffectId, StateId
+from ...design.parts.kept import Holder
 from ...design.sum_index import item_key
 from ...engine.core.ids import CardId
 from ...engine.core.units import QUANTITY_SCALE
@@ -13,7 +15,7 @@ from ..settling.spans import moved
 from ..shares import Line, Source
 
 POOLED = "pool:"
-"""A tally by rate: what it has moved of its `pool`."""
+"""A tally by rate: what it has moved of its `pool`, or what the cards of a pool have taken out of it."""
 MADE = "made:"
 """A tally by standing card with `thins`: what it has made of the first thing it makes."""
 
@@ -26,6 +28,31 @@ def pool_left(plan: Plan, tallies: Mapping[str, int], source: Source) -> int | N
     most = plan.catalogue.effects[effect.pool].amount
     assert isinstance(most, Fraction)
     return max(0, int(most * QUANTITY_SCALE) - tallies.get(POOLED + source, 0))
+
+
+def pools(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """What stands somewhere at so many at most, and the cards it is `within` draw it down."""
+    return tuple(e for e in catalogue.effects.values() if e.on is On.CAP and e.held_in is Holder.POOL)
+
+
+def of_pools(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The pools, and what gives each back as a season turns."""
+    held = pools(catalogue)
+    back = (e for e in catalogue.effects.values() if e.on is On.STORE and e.op is Do.TIMES and e.per is Per.SEASON
+            and any((e.of, e.within) == (pool.of, pool.within) for pool in held))
+    return (*held, *back)
+
+
+def drawn_from(catalogue: Catalogue, pay: EffectId) -> Effect | None:
+    """The pool that a card's pay comes out of."""
+    return next((pool for pool in pools(catalogue) for card in pool.within if isinstance(card, CardTarget)
+                 for effect, _ in catalogue.cards[card.card].pays if effect.id == pay and effect.of == pool.of), None)
+
+
+def stands(pool: Effect, tallies: Mapping[str, int]) -> int:
+    """What is left in a pool, in engine units. One that nothing has been taken from is full."""
+    assert isinstance(pool.amount, Fraction)
+    return max(0, int(pool.amount * QUANTITY_SCALE) - tallies.get(POOLED + pool.id, 0))
 
 
 def tallied(plan: Plan, tallies: Mapping[str, int], lines: tuple[Line, ...], since: int, to: int) -> dict[str, int]:
