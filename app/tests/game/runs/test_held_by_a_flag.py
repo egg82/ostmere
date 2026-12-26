@@ -12,7 +12,7 @@ from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.actions import Action, Refusal, SetQueue, SetRules
+from ashfall_app.game.actions import Action, SetQueue, SetRules
 from ashfall_app.game.doing import Given, do
 from ashfall_app.game.going import go
 from ashfall_app.game.joint import facts_of
