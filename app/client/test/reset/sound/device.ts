@@ -30,7 +30,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
     let song: { left: number; done: () => void } | null = null;
     let shown: () => void = () => undefined;
     const speaker: Speaker = {
-      unlock: () => undefined, breathe: () => undefined, once: () => () => undefined,
+      unlock: () => undefined, levels: () => undefined, breathe: () => undefined, once: () => () => undefined,
       // today's speaker ends a piece that was cut off for over 30 s as sound comes back
       refresh: () => { if (!state.hidden && !state.muted && cutAt !== null) { if (clock.at - cutAt > 30 * SEC) end(); cutAt = null; } else if (state.hidden || state.muted) cutAt ??= clock.at; },
       load: async (_, r) => !missing.includes(r),

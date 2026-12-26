@@ -1,0 +1,93 @@
+// The two levels (SC65): Music's and Other sounds', between the recordings' players and the one way out.
+import assert from "node:assert/strict";
+import { choose, chosen } from "../../../src/prefs/choices";
+import { gainOf } from "../../../src/reset/sound/levels";
+import { webSpeaker, type SpeakerContext } from "../../../src/reset/sound/speaker";
+import { wait } from "../page";
+
+const held = new Map<string, string>();
+Object.assign(globalThis, { localStorage: { getItem: (k: string) => held.get(k) ?? null, setItem: (k: string, v: string) => { held.set(k, v); }, removeItem: (k: string) => { held.delete(k); } } });
+
+// by ear: an even curve, 100 as it is, 0 silence
+assert.equal(gainOf(100), 1);
+assert.equal(gainOf(0), 0);
+const dB = (level: number): number => 20 * Math.log10(gainOf(level));
+for (let level = 10; level <= 100; level += 5) assert.ok(Math.abs(dB(level) - dB(level - 5) - 1.75) < 1e-9, `uneven at ${level}`);
+
+interface Node { gain?: { value: number }; to: Node | null; buffer?: unknown }
+
+/** A context that keeps what is joined to what, so that what a source is heard at can be followed to the way out. */
+function graph() {
+  const destination: Node = { to: null };
+  const sources: Node[] = [];
+  const gainNode = () => {
+    const node = {
+      to: null as Node | null, connect(to: unknown) { node.to = to as Node; },
+      gain: { value: 1, cancelScheduledValues: () => undefined, setValueAtTime: (v: number) => { node.gain.value = v; }, linearRampToValueAtTime: (v: number) => { node.gain.value = v; } },
+    };
+    return node;
+  };
+  const context: SpeakerContext = {
+    state: "running", currentTime: 0, destination, createGain: gainNode,
+    createBufferSource: () => {
+      const source = { to: null as Node | null, buffer: null as unknown, loop: false, playbackRate: { value: 1 }, onended: null, start: () => { sources.push(source); }, stop: () => undefined,
+        connect(to: unknown) { source.to = to as Node; } };
+      return source;
+    },
+    decodeAudioData: async () => ({ duration: 2 }), resume: async () => undefined, suspend: async () => undefined,
+  };
+  const heard = (source: Node): number => {
+    let gain = 1, node = source.to;
+    for (; node && node !== destination; node = node.to) gain *= node.gain!.value;
+    assert.equal(node, destination, "a source that never comes out");
+    return gain;
+  };
+  /** What each of a one shot, a bed and a piece is heard at. */
+  return { context, mix: () => sources.map((s) => +heard(s).toFixed(6)) };
+}
+
+async function playing() {
+  const g = graph();
+  const speaker = webSpeaker({ makeContext: () => g.context, fetchBytes: async () => new ArrayBuffer(8),
+    page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => true, set: () => undefined } });
+  speaker.unlock();
+  for (const [kind, recording] of [["once", "crow"], ["bed", "wind"], ["music", "one"]] as const) await speaker.load(kind, recording);
+  speaker.once("crow");
+  speaker.bed("wind", true);
+  speaker.music("one", () => undefined);
+  await wait();
+  return { speaker, mix: g.mix };
+}
+
+const fixed = (n: number) => +n.toFixed(6);
+/** The mix as it was before there were levels: the tap's slot, the bed's and the evening piece's. */
+const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20))];
+
+{
+  const d = await playing();
+  assert.deepEqual(d.mix(), TODAY);
+  assert.deepEqual(chosen(), {}, "a level nobody set is kept");
+}
+{
+  choose("music", 100);
+  choose("others", 100);
+  assert.deepEqual((await playing()).mix(), TODAY);
+}
+
+// a level moves what is sounding, and only its own kind
+{
+  held.clear();
+  const d = await playing();
+  choose("music", 60);
+  d.speaker.levels();
+  assert.deepEqual(d.mix(), [TODAY[0], TODAY[1], fixed(TODAY[2]! * gainOf(60))]);
+  choose("others", 0);
+  d.speaker.levels();
+  assert.deepEqual(d.mix(), [0, 0, fixed(TODAY[2]! * gainOf(60))]);
+  // and it holds for the next page
+  assert.deepEqual((await playing()).mix(), [0, 0, fixed(TODAY[2]! * gainOf(60))]);
+}
+
+// only a step of five is a level
+held.set("ashfall.prefs", JSON.stringify({ music: 62, others: -5 }));
+assert.deepEqual(chosen(), {});
