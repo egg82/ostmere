@@ -100,3 +100,14 @@ await tap(p, "x0");
 assert.ok(open("x0"));
 assert.equal(sheet(p, "x0").querySelector(".card-start")!.textContent, "full");
 assert.equal(sent.length, taken);
+sheet(p, "x0").close();
+
+// full, and a started build takes what it makes: it says where that goes, where "full" stands, on the tile and on the opened card (863)
+const stocked = view.stores.map((s) => (s.store === "grit" ? { ...s, amount: { since: base.at, value: 3_600_000, rate: 0, limit: null }, cap: 3_600_000 } : s));
+const built: Wire["View"] = { ...view, stores: [...stocked.filter((s) => s.store !== "grit"), { ...base.stores[0]!, store: "grit", name: "grit", amount: { since: base.at, value: 3_600_000, rate: 0, limit: null }, cap: 3_600_000 }],
+  cards: view.cards.map((c) => (c.card === "x0" ? { ...c, laid_for: { id: "x2", name: "card 2" } } : c)) };
+send(p, built);
+assert.equal(row(p, "x0").querySelector(".card-gives")!.querySelector(".card-full")!.textContent, "Goes into: card 2");
+row(p, "x0").querySelector(".card-more")!.click();
+await wait(20);
+assert.deepEqual([...sheet(p, "x0").querySelectorAll(".price-row")].map((n) => n.textContent), ["gritGoes into: card 2", "5 minutes"]);
