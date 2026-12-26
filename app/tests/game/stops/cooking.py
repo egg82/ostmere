@@ -99,6 +99,7 @@ def learning() -> Made:
 def a_mix_that_stops() -> Made:
     """A short card is done at 400 s, and another job takes the digging's place: the rule's mix stops, and the day's own cooks on."""
     hang, better = replace(card("hang"), stretch=OPENING), line("dig_deep", {"roots": 720})
+    assert ROOTS.standing
     dug = replace(ROOTS, standing=replace(ROOTS.standing, retired_by=Atom(Fact.DONE, "hang"), share_to=(Case(ALWAYS, better.id),)))
     made = cooking(dug=dug)
     made = replace(made, cards={**made.cards, hang.id: hang, better.id: better})

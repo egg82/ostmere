@@ -33,6 +33,7 @@ from ashfall_app.game.town.now import now_of
 from ashfall_app.game.visits import facts_of
 from ashfall_app.game.work import Named
 from ashfall_app.story.state import Result, Said, Scene
+from tests.game.shown.head.joined_names import joined_names
 
 BLANK = re.compile(r"\\\{\w+\\\}")
 """A blank in an escaped line. What stands there in a view is a number of the game's own, so only the words around it are compared."""
@@ -208,6 +209,9 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     yield from (x.tap.name for each in catalogue.lines.values() for x in each if x.id in spoken and x.tap and x.tap.name)
     yield from (f"Day {s.dawn + 2}" for s in told)   # the title of its page in the Book
     yield from (m.name for m in save.economy.mixes)
+    town = Seam().town(save.economy, catalogue, facts)
+    yield from joined_names(save.economy.mixes, lambda c: {x for job in {c, share_to(town, c) if retired(town, c) else None} if job in cards
+                                                           for x in _held(catalogue, facts, f"card:{job}", held)}, "idle")
     for s in catalogue.screens:
         if s.kind == "ui-words":
             yield from (str(s.fields[k]) for k in ("text", "plural", "link_words", "link") if k in s.fields)
