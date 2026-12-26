@@ -42,6 +42,11 @@ def test_a_planted_narrow_band_fails_the_loader():
         edited(data=lambda part: part.replace(ROOTS_RULE, 'id = "roots", value = 3, release = 4 }'))
 
 
-def test_the_plant_changes_the_card_it_names():
+@pytest.fixture(scope="module")
+def unedited() -> Opening:
+    return edited()
+
+
+def test_the_plant_changes_the_card_it_names(unedited: Opening):
     wide = edited(data=lambda part: part.replace(ROOTS_RULE, 'id = "roots", value = 3, release = 7 }'))
-    assert edited().order_cards != wide.order_cards
+    assert unedited.order_cards != wide.order_cards
