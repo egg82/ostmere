@@ -25,7 +25,7 @@
 {"id": "card_let_told", "in": "card:o_let", "seq": 1, "who": "telling", "when": "always", "text": "Francisca will do whatever you say. If you hear it, you'll have to decide what to do about it.", "from": "new"}
 {"id": "row_o_let", "in": "row:o_let", "seq": 1, "who": "telling", "when": "always", "text": "Do you let Francisca tell you?", "from": "new"}
 {"id": "btn_let_hear", "in": "card:btn_let_hear", "seq": 1, "who": "telling", "when": "always", "text": "Let her tell you", "from": "new"}
-{"id": "card_let_hear", "in": "card:card_let_hear", "seq": 1, "who": "telling", "when": "always", "text": "You'll know what Constance says about her sacks when she's asleep. It costs nothing today. You won't be able to say afterwards that you didn't know.", "from": "new"}
+{"id": "card_let_hear", "in": "card:card_let_hear", "seq": 1, "who": "telling", "when": "always", "text": "You'll know what Constance says about her sacks when she's asleep. It costs nothing today.", "from": "new"}
 {"id": "btn_let_no", "in": "card:btn_let_no", "seq": 1, "who": "telling", "when": "always", "text": "Ask her not to", "from": "new"}
 {"id": "card_let_no", "in": "card:card_let_no", "seq": 1, "who": "telling", "when": "always", "text": "Francisca keeps it to herself, and nobody else hears it from her. It costs nothing today. You'll only know what Constance says about her sacks when she's awake.", "from": "new"}
 {"id": "o_let_hear.1", "in": "o_let=hear", "seq": 1, "who": "francisca", "when": "always", "text": "She said, \"There are forty sacks in the cellar. Tell them there are thirty-four.\" She said it four times.", "from": "new"}
@@ -39,9 +39,9 @@
 {"id": "btn_heard_her", "in": "card:btn_heard_her", "seq": 1, "who": "telling", "when": "always", "text": "Tell Constance what she said", "from": "new"}
 {"id": "card_heard_her", "in": "card:card_heard_her", "seq": 1, "who": "telling", "when": "always", "text": "She hears it from you, and you don't tell the others. She'll decide what happens to the other six sacks. If she gives them up for the pot, there'll be no spare food left in the cellar later on.", "from": "new"}
 {"id": "btn_heard_martin", "in": "card:btn_heard_martin", "seq": 1, "who": "telling", "when": "always", "text": "Tell Martin", "from": "new"}
-{"id": "card_heard_martin", "in": "card:card_heard_martin", "seq": 1, "who": "telling", "when": "always", "text": "Martin will count the sacks himself and tell everybody at supper, so the whole town will know what there is. Constance will know who heard her.", "from": "new"}
+{"id": "card_heard_martin", "in": "card:card_heard_martin", "seq": 1, "who": "telling", "when": "always", "text": "Martin will count the sacks himself and tell everybody at supper, so the whole town will know what there is.", "from": "new"}
 {"id": "btn_heard_keep", "in": "card:btn_heard_keep", "seq": 1, "who": "telling", "when": "always", "text": "Say nothing", "from": "new"}
-{"id": "card_heard_keep", "in": "card:card_heard_keep", "seq": 1, "who": "telling", "when": "always", "text": "Nothing changes in the cellar or in the pot. Everybody goes on believing there are thirty-four. If the real number comes out one day, it may come out that you knew it.", "from": "new"}
+{"id": "card_heard_keep", "in": "card:card_heard_keep", "seq": 1, "who": "telling", "when": "always", "text": "Nothing changes in the cellar or in the pot. Everybody goes on believing there are thirty-four.", "from": "new"}
 {"id": "o_heard_her.1", "in": "o_heard=her", "seq": 1, "who": "telling", "when": "always", "text": "Constance is sitting up with a blanket round her. The people on either side of her are asleep. You sit down on the end of her bed, and you keep your voice low.", "from": "new"}
 {"id": "o_heard_her.2", "in": "o_heard=her", "seq": 2, "who": "constance", "when": "always", "text": "Then you know about the other six sacks. They're what there is if my count turns out wrong. I haven't told anybody they're there, and I'd thank you not to.", "from": "path"}
 {"id": "o_heard_her.3", "in": "o_heard=her", "seq": 3, "who": "telling", "when": "always", "text": "She holds out her cup, and you fill it for her.", "from": "new"}
