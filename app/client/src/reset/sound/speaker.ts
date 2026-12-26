@@ -24,6 +24,8 @@ export interface Speaker {
   music(recording: string, ended: () => void): { stop(ms?: number): void } | null;
   /** Everything playing drops out for a breath and comes back. Muted, or with nothing playing: nothing. */
   breathe(): void;
+  /** A bed or a one shot is sounding. */
+  sounding(): boolean;
 }
 
 export interface SpeakerContext extends ContextLike { readonly state: string }
@@ -54,6 +56,7 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
     },
     refresh() { recordings.refresh(); wake(); },
     levels: mix.move,
+    sounding: () => context !== null && held.others(context.currentTime),
     load: recordings.load,
     once(recording) {
       const made = recordings.player("once", recording);

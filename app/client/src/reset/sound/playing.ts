@@ -8,6 +8,8 @@ import type { Turn } from "./caption";
 import { begin, FADE_MS, hearing, inOrder, turn, type Music, type Reason } from "./music";
 import { read, readKept, write, writeKept } from "./kept";
 import { pick, type Picked, type Sound } from "./pick";
+import type { LevelKind } from "./levels";
+import { sampler } from "./sample";
 import { HELD_BREATH } from "./breath";
 import type { Speaker } from "./speaker";
 
@@ -55,7 +57,10 @@ export class Playing {
   /** The first list of this opening of the page has been taken. */
   private opened = false;
 
+  private readonly samples: ReturnType<typeof sampler>;
+
   constructor(private readonly deps: PlayingDeps) {
+    this.samples = sampler(deps.speaker, deps.now, () => this.audible());
     this.started = read(deps);
     this.music = begin(readKept(deps), deps.now(), deps.draw);
     deps.page.addEventListener("visibilitychange", () => this.changed());
@@ -69,6 +74,7 @@ export class Playing {
 
   /** Each second: the gap between pieces is time that passes. */
   tick(): void {
+    this.samples.tick();
     this.step();
   }
 
@@ -77,9 +83,20 @@ export class Playing {
     // a piece cut off too long ends in this, while it is still known since when
     this.deps.speaker.refresh();
     if (this.audible()) this.quietSince = null;
-    else { this.quietSince ??= this.deps.now(); this.cut(() => true); }
+    else { this.quietSince ??= this.deps.now(); this.cut(() => true); this.samples.stop(); }
     this.put();
     this.step(tap);
+  }
+
+  /** A level was let go: something of its kind to hear it by, where nothing is playing. */
+  sample(kind: LevelKind): void {
+    if (!this.sounds || !this.audible() || this.deps.choices()[kind] === 0) return;
+    if (kind === "others") {
+      if (!this.deps.speaker.sounding()) void this.samples.knock();
+      return;
+    }
+    const { music } = pick(this.sounds, this.deps.place());
+    if (!this.song && music && !this.deps.scene()) void this.samples.piece(inOrder(music.recordings, this.music.kept.heard));
   }
 
   private audible(): boolean {
@@ -145,6 +162,7 @@ export class Playing {
     for (const recording of inOrder(recordings, this.music.kept.heard)) {
       if (!await this.deps.speaker.load("music", recording)) continue;
       if (this.song !== song || !this.audible() || this.deps.choices().music === 0 || this.deps.scene()) break;
+      this.samples.stop();
       song.live = this.deps.speaker.music(recording, () => this.ended(song));
       if (!song.live) break;
       song.recording = recording;
