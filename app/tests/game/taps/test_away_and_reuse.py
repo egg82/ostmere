@@ -31,11 +31,14 @@ def test_a_town_that_is_reused_comes_to_the_same(town: Save, made: Catalogue, mo
             used.append(got)
         return got
 
+    def never(*_: object) -> None:
+        return None
+
     def played() -> Save:
         return later(tap(town, made, "dig_roots"), made, 720, 12)
     monkeypatch.setattr(alike.Settled, "like", counted)
     reused = played()
     assert used, "nothing was reused, so this shows nothing"
-    monkeypatch.setattr(alike.Settled, "like", lambda *_: None)
-    monkeypatch.setattr(alike.Rested, "like", lambda *_: None)
+    monkeypatch.setattr(alike.Settled, "like", never)
+    monkeypatch.setattr(alike.Rested, "like", never)
     assert played().economy == reused.economy
