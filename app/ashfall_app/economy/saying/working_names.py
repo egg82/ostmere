@@ -1,10 +1,12 @@
 """The `game:` names of the first working and its list."""
 from collections.abc import Callable, Mapping
+from fractions import Fraction
 
-from ...design.conditions import Value
+from ...design.conditions import Fact, Value
 from ...design.ids import StateId
 from ...design.saying.sums import Answer, NoNumber
-from ..working.feeding import by_the_order, gets
+from ..working.chain import Chain
+from ..working.feeding import by_the_order, gets, working
 from .asked import TownAsked
 
 FOURTH_AT, FED_SICK, WENT_COLD = StateId("fourth_at"), StateId("fed_sick"), StateId("went_cold")
@@ -26,4 +28,18 @@ def _short_if_sick_first(town: TownAsked) -> Answer:
     return _word(town, WENT_COLD, by_the_order(town.at.town, WENT_COLD, {FOURTH_AT: "first"}))
 
 
-WORKING: Mapping[str, Callable[[TownAsked], Answer]] = {"lesser_fed": _lesser_fed, "short_if_sick_first": _short_if_sick_first}
+def _chain(town: TownAsked) -> Chain:
+    if (chain := working(town.at.town)) is None:
+        raise NoNumber("no working stands")
+    return chain
+
+
+def _takes(town: TownAsked) -> Answer:
+    at = town.facts.value((Fact.STATE, "anchor_at"))
+    return sum((fed.takes for fed in _chain(town).fed if fed.thing == at), Fraction(0))
+
+
+WORKING: Mapping[str, Callable[[TownAsked], Answer]] = {
+    "lesser_fed": _lesser_fed, "short_if_sick_first": _short_if_sick_first,
+    "working_moves": lambda town: _chain(town).moves, "working_takes": _takes,
+}

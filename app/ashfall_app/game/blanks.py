@@ -92,10 +92,10 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E10": tuple("""
         game:wards_paid game:season_card_count""".split()),
     "S1": tuple("""
-        game:carts_robbed game:fuel_carts_road game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
+        game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
         game:loads_arrived_week game:bar_last_read game:short_bar_place""".split()),
     "S3": tuple("""
-        game:working_moves game:working_takes game:forge_coal_more""".split()),
+        game:forge_coal_more""".split()),
 }
 """The names nothing works out yet, by the item that brings each, a kind of name whole as `kind:`. It may only shrink. A line that
 says one shows story/lines.py's UNKNOWN."""

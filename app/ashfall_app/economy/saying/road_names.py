@@ -1,10 +1,15 @@
 """The `game:` names of the carts and of the cold post."""
+import math
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.conditions import Fact
+from ...design.ids import EffectId, PlaceId
 from ...design.saying.sums import Answer, NoNumber
-from .asked import TownAsked
+from ...engine.core.units import QUANTITY_SCALE
+from ..nights.counted import CARTS_ROBBED
+from ..plan import POST_FUEL
+from .asked import TownAsked, amount
 
 SIXTH = 5
 """Nights from the morning of the news, which follows the first after the hold, to the sixth: iii-5's `sold` waits `days:news>=5`."""
@@ -17,4 +22,16 @@ def _nights_to_sixth(town: TownAsked) -> Answer:
     return Fraction(max(0, SIXTH - days))
 
 
-ROAD: Mapping[str, Callable[[TownAsked], Answer]] = {"nights_to_sixth": _nights_to_sixth}
+def _fuel_carts(town: TownAsked) -> Fraction:
+    """Those that have left and not arrived. The loads of a day are kept as one, so they are counted by what one cart carries."""
+    economy = town.at.town.economy
+    sent = sum(load.amount for load in economy.loads
+               if load.place == POST and load.store == POST_FUEL and load.lands_at > economy.time)
+    return Fraction(math.ceil(Fraction(sent, QUANTITY_SCALE) / amount(town.catalogue.effects[ONE_CART])))
+
+
+POST, ONE_CART = PlaceId("post"), EffectId("iii-5/r_cart_one")
+ROAD: Mapping[str, Callable[[TownAsked], Answer]] = {
+    "nights_to_sixth": _nights_to_sixth, "fuel_carts_road": _fuel_carts,
+    "carts_robbed": lambda town: Fraction(town.at.town.economy.tallies.get(CARTS_ROBBED, 0)),
+}
