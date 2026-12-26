@@ -1876,6 +1876,10 @@
     "text": "That can't be done now."
    },
    {
+    "word": "hands_busy",
+    "text": "Your hands are busy with {card} until its bar is full."
+   },
+   {
     "word": "no_answer",
     "text": "The game didn't answer. What you did may not have been saved."
    },

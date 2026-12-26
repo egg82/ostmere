@@ -3,11 +3,20 @@
 import { el, setText } from "../../ui/dom";
 import { blockedLines, reasons } from "../shell/refusal";
 import type { Action } from "../shell/actions";
-import type { ScreenContext } from "../shell/screen";
+import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { everyDay } from "./every/day";
+import { type Card, held, inHand } from "./facts";
 import { runOnce } from "./run";
 import type { Part } from "./parts";
+
+/** Why a tap starts nothing: a full store by the tile's own word, the job that has the hands by its name, else what the server says. */
+function keptFrom(ctx: ScreenContext, view: View, card: Card): string[] | null {
+  if (!card.blocked) return null;
+  const busy = held(view, card) ? inHand(view) : undefined;
+  const reason = card.no_room ? ctx.word("full") : busy ? ctx.word("hands_busy", { card: busy.name }) : card.blocked.reason;
+  return blockedLines(ctx, { ...card.blocked, reason });
+}
 
 export function tapPart(ctx: ScreenContext): Part {
   const node = el("section", "card-start");
@@ -42,7 +51,8 @@ export function tapPart(ctx: ScreenContext): Part {
       run = drawn.card.share_ask ? null : runOnce(drawn.view, drawn.card);
       tap = drawn.card.share_ask ? null : run ? "start" : drawn.card.one_tap;
       const away = everyDay(drawn.card) ? drawn.card.cannot_go : [];
-      why = drawn.card.blocked && [...blockedLines(ctx, drawn.card.blocked), ...reasons(ctx, { blocked: null, cannot_go: away })];
+      const kept = keptFrom(ctx, drawn.view, drawn.card);
+      why = kept && [...kept, ...reasons(ctx, { blocked: null, cannot_go: away })];
       doing.draw(drawn.view);
       show();
     },

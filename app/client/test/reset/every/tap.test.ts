@@ -75,7 +75,7 @@ assert.ok(row(p, "x1").classList.contains("busy"));
 assert.ok(!needs("x1").includes("Not now"));
 await tap(p, "x1");
 assert.ok(open("x1"));
-assert.ok(sheet(p, "x1").querySelector(".card-start")!.textContent.includes("Not now"));
+assert.equal(sheet(p, "x1").querySelector(".card-start")!.textContent, "Your hands are busy with card 0 until its bar is full.");
 assert.equal(sent.length, taken);
 sheet(p, "x1").close();
 
@@ -92,10 +92,11 @@ assert.ok(open("x0"));
 assert.ok(sheet(p, "x0").querySelector(".card-start")!.textContent.includes("You: far trip"));
 assert.equal(sent.length, taken);
 
-// full: the tile says so by its own marks, whether or not the mix has the line, and nothing is said of the hands
+// full: the tile says so by its own marks, whether or not the mix has the line, and nothing is said of the hands; the opened card says no more
 send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, no_room: true, blocked: BUSY, ready_at: view.at + 100 } : c)) });
 assert.ok(row(p, "x0").classList.contains("unready"));
 assert.ok(!needs("x0").includes("Not now"), needs("x0"));
 await tap(p, "x0");
 assert.ok(open("x0"));
+assert.equal(sheet(p, "x0").querySelector(".card-start")!.textContent, "full");
 assert.equal(sent.length, taken);
