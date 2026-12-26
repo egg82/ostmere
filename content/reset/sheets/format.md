@@ -188,7 +188,8 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `cost` is paid once, when the answer is given. Where it depends on something it is a list of `{"when", "cost"}`, read as a card's `inputs` are. What an answer costs every day or night is a rate that reads how things stand now, so it
   holds for a changed answer and for `left` as well.
 - A cost in hand-hours is a line in the mix that is worked off first, by the people it names or else by the town. It takes all that the standing claims leave of their day until it is done. `own_days` claims the player's share for that long. Neither greys an answer, and what the answer does starts at once.
-  Both come after the standing claims on the day and before the shares the player sets, and so does a cost in `hours_of_your_work`, or in `percent_of_your_day` in the acts that still have it. What doesn't fit runs on into the next day.
+  Both come after the standing claims on the day and before the shares the player sets, and so does a cost in `percent_of_your_day`, in the acts that still have it. What doesn't fit runs on into the next day.
+- A cost in `hours_of_your_work` is work of the player's own and never one block of a day. As the answer is given it goes to the top of Next under the answer's name, as an answer's job does (SC81), in as many steps as a stage of that many hours has (SC23), and a tap elsewhere or a rule has its turn between them. What the answer does starts at once, as with any cost.
 - `claimed_by` on an answer names the rate of the same sheet that takes its cost. The answer shows the cost and charges nothing.
 - Where an answer opens a card that takes the same things, the card is the price and the answer has none.
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
