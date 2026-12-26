@@ -56,11 +56,11 @@ const sheet = (sound = soundControl(text, browserSoundSwitch(() => storage))) =>
   resetSound();
 }
 
-{  // storage that throws: the control still draws, on, and a tap cannot keep an off
+{  // storage that throws: the control still draws, on, and a tap's off holds until the page closes (SC79)
   registerSound({ play: () => () => undefined, loop: () => ({ setLevel: () => undefined }), piece: () => ({ setLevel: () => undefined, stop: () => undefined, onEnd: () => undefined }) });
   const broken = browserSoundSwitch(() => { throw new Error("blocked"); });
   const control = soundControl(text, broken)!;
   control.button.click();
-  expect("falls back to on", [broken.get(), control.button.getAttribute("aria-label")], [true, text.get(UI.soundOn)]);
+  expect("the off holds", [broken.get(), control.button.getAttribute("aria-label")], [false, text.get(UI.soundOff)]);
   resetSound();
 }
