@@ -47,7 +47,7 @@ def rolled(made: Catalogue, seed: int) -> Save:
     economy = replace(save.economy, stores=stores, cards=cards, hurts=hurts)
     season = replace(save.story.season, phase=Season.COUNTING, ends_dawn=save.calendar.days + rng.randrange(2, 10))
     now = since(save.calendar)
-    save = replace(save, story=replace(save.story, season=season, seen={**save.story.seen, BeatId("wolves_1"): now},
+    save = replace(save, story=replace(save.story, season=season, seen={**save.story.seen, BeatId("wolves_1"): now, BeatId("fog_turn"): now},
                                        since={**save.story.since, **{f"post_{site}": now for site in ("road", "elk", "patch")}}))
     return replace(save, story=replace(save.story, states={**save.story.states, **states}, opened=frozenset(s.id for s in made.stretches)), economy=economy)
 
