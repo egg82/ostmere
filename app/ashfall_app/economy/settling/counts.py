@@ -14,7 +14,7 @@ COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): 
 ROAD_LAMPS, BRIGHT_LAMPS = Measured("game:road_lamps"), Measured("game:road_lamps_bright")
 HAND_LAMPS = Measured("game:road_lamps_by_hand")
 """Until the cold has a way of its own, each lamp on the road is a plain one warmed by hand."""
-SAME_AS = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
+SAME_AS: Mapping[Target, Target] = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
 """The words that are one kept state under another name."""
 COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, *SAME_AS})
 PLAIN_LAMPS = StateTarget(StateId("lamps_plain"))
