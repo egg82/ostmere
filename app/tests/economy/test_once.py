@@ -60,3 +60,8 @@ def test_a_start_acts_once() -> None:
     made = small(rate("start", On.STORE, "fat", 9, Per.ONCE, Do.SET), rate("used", On.NEED, "fat", 1))
     loop = went(begun(holding(), made), 1)
     assert there(loop.economy, "fat") == 8 and there(went(loop, 1).economy, "fat") == 7
+
+
+@pytest.mark.parametrize(("name", "store"), [("ii-5/r_hair_ward", "wolf_hair"), ("iii-1/r_chitin_pane", "chitin")])
+def test_a_rate_that_is_only_shown_takes_nothing(made: Catalogue, name: str, store: str) -> None:
+    assert there(fallen_due(made, name, **{store: 20}), store) == 20
