@@ -3,7 +3,7 @@
 // In one column that has no strip they are plain lines at the end of Tasks, and all look alike.
 import { el } from "../../ui/dom";
 import { phone, wide } from "../frame/scroll";
-import type { Strip } from "../frame/strip";
+import { stopStep, type Strip } from "../frame/strip";
 import { lineNode } from "../scene/saying";
 import type { ScreenContext, View } from "../shell/screen";
 import { covered, newestOn, shownWhole } from "./room";
@@ -22,6 +22,8 @@ export function saidOf(view: View): Line[] {
 export class Talk {
   /** The plain lines. */
   readonly node = el("div", "talk-end");
+  /** The first step for a stopped mix, over them. */
+  private readonly step = el("p", "stop-lesson");
   private drawn = "";
   private view: View | null = null;
   private telling = false;
@@ -52,8 +54,9 @@ export class Talk {
     }
     for (const id of this.late) if (!view.talk.some((l) => l.line === id && l.unheard)) this.late.delete(id);
     const plain = !wide() && !phone() && view.opened === null;
-    this.node.hidden = !plain || view.talk.length === 0;
-    if (plain) this.under(view);
+    const step = plain ? stopStep(this.ctx, view) : "";
+    this.node.hidden = !plain || (view.talk.length === 0 && step === "");
+    if (plain) this.under(view, step);
     else {
       this.reply(view);
       this.report(view);
@@ -81,13 +84,15 @@ export class Talk {
     this.late.delete(line.line);
   }
 
-  private under(view: View): void {
-    const lines = saidOf(view), now = JSON.stringify(lines.map((l) => ({ ...l, unheard: null })));
+  private under(view: View, step: string): void {
+    const lines = saidOf(view), now = JSON.stringify([step, ...lines.map((l) => ({ ...l, unheard: null }))]);
     if (now !== this.drawn) {   // what the player is reading stays as it is
       this.drawn = now;
-      this.node.replaceChildren(...lines.map((l) => lineNode(this.ctx, l, false)));
+      this.step.textContent = step;
+      this.node.replaceChildren(...(step ? [this.step] : []), ...lines.map((l) => lineNode(this.ctx, l, false)));
     }
-    this.ctx.sight.watch("talk", this.ctx.actions, new Map(lines.map((l, i) => [this.node.children[i]!, [l]])));
+    const first = step ? 1 : 0;
+    this.ctx.sight.watch("talk", this.ctx.actions, new Map(lines.map((l, i) => [this.node.children[first + i]!, [l]])));
   }
 
   private next(): void {

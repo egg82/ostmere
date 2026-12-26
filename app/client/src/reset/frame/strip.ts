@@ -15,6 +15,12 @@ const KEPT = 40;
 /** How long a line stands before talk may push it out (ruling 612). */
 const READ_MS = 4000;
 
+/** The first step for a stopped mix (SC43), or "" once it has been dealt with. */
+export function stopStep(ctx: ScreenContext, view: View): string {
+  const stopped = view.stop_lesson ? view.mixes.find((m) => m.retired)?.retired : null;
+  return stopped ? ctx.word("stopped_edit", { card: stopped.name }) : "";
+}
+
 export class Strip {
   readonly node = el("div", "strip");
   private readonly lines = el("div", "lines");
@@ -106,9 +112,8 @@ export class Strip {
     this.loaded = true;
     this.sayEnds(view, owed);
     if (view.top_line) this.say(view.top_line.line, view.top_line, true);
-    const stopped = view.stop_lesson && !this.page.querySelector(".mix-page") ? view.mixes.find((m) => m.retired)?.retired : null;
-    this.step.textContent = stopped ? this.ctx.word("stopped_edit", { card: stopped.name }) : "";
-    this.step.hidden = !stopped;
+    this.step.textContent = this.page.querySelector(".mix-page") ? "" : stopStep(this.ctx, view);
+    this.step.hidden = this.step.textContent === "";
     this.trim();
     this.stamp();
     const short = view.opened === null ? owed : view.ended.filter((e) => e.unheard && e.lines.length === 1 && this.ctx.fits(view, [e]));
