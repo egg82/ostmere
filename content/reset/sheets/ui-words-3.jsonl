@@ -290,5 +290,4 @@
 {"id": "stopped_edit", "kind": "state", "text": "{card} is over, so your mix has stopped. Open Edit.", "where": "the strip, the first time a mix of the player's stops: the first step", "serves": "SC43", "from": "new"}
 {"id": "stopped_add", "kind": "state", "text": "Add {new}, and take {card} out.", "where": "the editor, the first time a mix stops: the second step", "serves": "SC43", "from": "new"}
 {"id": "stopped_save", "kind": "state", "text": "Save, and the mix runs again.", "where": "the editor, the first time a mix stops: the last step", "serves": "SC43", "from": "new"}
-{"id": "better_now", "kind": "state", "text": "{new} does this better now.", "where": "a mix's row for a job that another has taken over from, while it still works there", "serves": "SC43", "from": "new"}
 {"id": "ran_out", "kind": "state", "text": "There's nothing left for {card}. The rest of your mix has its time.", "where": "the strip, once, when a job in the player's mix has used up what it lived on", "serves": "SC43", "from": "new"}
