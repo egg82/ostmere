@@ -122,7 +122,7 @@ class Folk:
             return False
         return not isinstance(card.doer, ByParty) or card.at_share
 
-    def _crew_named(self, card: Card) -> CrewId | None:
+    def crew_named(self, card: Card) -> CrewId | None:
         """The crew whose card it is, by name or because a state names it."""
         if isinstance(card.doer, ByParty) or card.doer.crew is None:
             return None
@@ -134,7 +134,7 @@ class Folk:
         """Anybody's, or that of a crew nobody is in."""
         if isinstance(card.doer, ByParty):
             return False
-        crew = self._crew_named(card)
+        crew = self.crew_named(card)
         return card.doer.crew is None or (not self.named[crew] if crew else isinstance(card.doer.crew, CrewTarget))
 
     @cached_property
@@ -145,7 +145,7 @@ class Folk:
     def for_crew(self) -> Mapping[CrewId, tuple[Card, ...]]:
         out: dict[CrewId, tuple[Card, ...]] = {}
         for card in self.open:
-            if (crew := self._crew_named(card)) and self.named[crew]:
+            if (crew := self.crew_named(card)) and self.named[crew]:
                 out[crew] = (*out.get(crew, ()), card)
         return out
 
@@ -154,7 +154,7 @@ class Folk:
         """Every card of a crew that somebody is in, whether it could run now or not."""
         out: dict[CrewId, set[CardId]] = {}
         for card in self.town.plan.catalogue.cards.values():
-            if (crew := self._crew_named(card)) and self.named[crew]:
+            if (crew := self.crew_named(card)) and self.named[crew]:
                 out.setdefault(crew, set()).add(card.id)
         return {crew: frozenset(cards) for crew, cards in out.items()}
 

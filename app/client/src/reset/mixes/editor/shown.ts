@@ -1,21 +1,35 @@
 // What the editor draws of a mix, worked out from the view, the draft and the two forecasts: its rows, what stands past them, and
 // what the head says of which mix is on.
 import type { Wire } from "../../../api/reset";
-import type { ScreenContext } from "../../shell/screen";
+import type { ScreenContext, View } from "../../shell/screen";
 import { restLines } from "./after";
 import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was } from "./does";
-import { edited } from "../drafts";
+import { edited, type Draft } from "../drafts";
 import type { Editing } from "../editing";
-import { idleIn, nameOf } from "../facts";
+import { idleIn, nameOf, noMixOn } from "../facts";
 import { byRule } from "../list/list";
 import type { Row } from "./rows";
-import { keyOf, refOf, shareOf, type Ref } from "../shares";
+import { keyOf, refOf, shareOf, WHOLE, type Ref } from "../shares";
 
 type Preview = Wire["Preview"] | null;
 
-/** "on now" of the mix being edited, or which other one is. */
+/** What of somebody else's day is idle where their mix isn't what says it: none of it under a job that has them, and under a crew's lines
+ *  what those and the claims leave (810, 811). Null where the mix says. */
+export function dayIdle(view: View, day: View["days"][number], seeded: Draft | null): number | null {
+  if (day.owner === view.days[0]?.owner) return null;
+  if (day.job !== null) return 0;
+  const left = (lines: readonly { share: number }[]): number => Math.max(0, WHOLE - [...lines, ...day.claims].reduce((sum, line) => sum + line.share, 0));
+  // the day's lines as the mix's rows (818): once they are edited, the mix says
+  if (seeded) return edited(seeded) ? null : left([...seeded.now, ...day.job_parts.filter((l) => !seeded.from.some((p) => p.kind === "card" && p.card === l.card))]);
+  // a day with no mix is its lines and jobs
+  const bare = day.active === null && day.running === null && day.job_parts.length > 0;
+  return day.crew_has !== null || bare ? left(day.job_parts) : null;
+}
+
+/** "on now" of the mix being edited, or which other one is. Nothing while none of theirs is on. */
 export function stateOf(ctx: ScreenContext, now: Editing): string {
   const { view, day, mix } = now;
+  if (noMixOn(day)) return "";
   if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
   const other = view.mixes.find((m) => m.mix === (day.running ?? day.active));
   if (other === mix) return ctx.word("rule_on");

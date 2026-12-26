@@ -2,7 +2,8 @@
 import type { Wire } from "../../../api/reset";
 import { heldAt, itemsHeld, itemsStored } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
-import { emptied, percent } from "../facts";
+import { emptied, noMixOn, percent } from "../facts";
+import { afterJob } from "../list/list";
 import { capOf, ruleMarks, untouched } from "./level";
 import type { RuleShown, Thing } from "./row";
 import { andGroups, useGroups, useId, waitGroups, waitId } from "./rulechoices";
@@ -18,16 +19,18 @@ export interface Entry { rule: Draft; id: number; n: number; number: string }
 /** A rule takes over from a run at once, so nothing comes "after" one. */
 const onRun = ({ queued, queued_on }: View): boolean => queued_on !== null && queued[queued_on]?.kind === "run";
 
-/** While a job that the player tapped has the hands, what runs once it is done: a rule's place, Next, or otherwise. */
+/** While a job has the day's hands, what runs once it is done: a rule's place, Next, or otherwise. */
 function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
-  if (day.job === null || day.rule_on !== null || onRun(view)) return null;
+  // Next, and a run of it, are the player's alone
+  const own = day.owner === view.days[0]?.owner;
+  if (day.job === null || day.rule_on !== null || (own && onRun(view))) return null;
   const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
+  if (!own) return rule ?? "otherwise";
   const others = view.queued_on === null || view.queued.length > 1;
   return rule ?? (view.queued_can && others ? "next" : "otherwise");
 }
 
-const after = (ctx: ScreenContext, { view, day }: Shown): string =>
-  ctx.word("rule_after", { job: view.cards.find((c) => c.card === day.job)?.name ?? "\u2014" });
+const after = (ctx: ScreenContext, { view, day }: Shown): string => afterJob(ctx, view, day);
 
 /** What Next's row says: that it is the one that runs once the tapped job is done, or nothing. */
 export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen) === "next" ? after(ctx, seen) : "");
@@ -35,7 +38,7 @@ export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen)
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
-  if (day.rule_on === n) return ctx.word("rule_on");
+  if (day.rule_on === n) return noMixOn(day) ? "" : ctx.word("rule_on");
   if (day.passed.includes(n)) return ctx.word("rule_passed");
   if (then === n || (then === "otherwise" && rule.when?.kind === "otherwise")) return after(ctx, seen);
   if (day.holding.includes(n)) {
@@ -87,8 +90,8 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const { view, day } = seen, { when, and_when } = rule;
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
-  const rest = day.rule_on === null && day.job === null && day.running === day.active;
-  const on = id === FALLBACK ? rest : n >= 0 && day.rule_on === n;
+  const rest = day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
+  const on = id === FALLBACK ? rest : n >= 0 && day.rule_on === n && !noMixOn(day);
   return {
     rule, number, marks: (on: StoreRule) => ruleMarks(ctx, on),
     thing: when ? thingOf(ctx, view, when) : { name: "", store: null },

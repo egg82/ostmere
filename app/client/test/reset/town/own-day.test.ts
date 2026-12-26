@@ -57,3 +57,20 @@ const [bare] = rows(p) as [FakeEl];
 assert.equal(bare.querySelector(".person-name")!.textContent, `${them.name}: at work`);
 assert.equal(bare.querySelector(".person-work")!.hidden, true);
 assert.equal(bare.querySelector(".card-give"), null);
+
+// while a crew of several has them (811), "with {crew}" stands where the mix would, and the press opens that crew's day
+const crew = hard.days.find((d) => d.is_crew)!;
+day.crew_has = crew.owner;
+p = await town(job.card);
+const had = p.root.querySelectorAll(".townsfolk .to-person").filter((b) => b.parent!.querySelector(".person-name")?.textContent.startsWith(them.name));
+assert.equal(had.length, 1);
+assert.equal(had[0]!.querySelector(".person-mix")!.textContent, `with ${crew.name}`);
+assert.equal(had[0]!.querySelector(".mix-split"), null);
+assert.equal(had[0]!.dataset["owner"], crew.owner);
+
+// with no crew to name, a mix that gets none of the day isn't said either (814)
+day.crew_has = null;
+day.mix_has = 0;
+p = await town(job.card);
+const none = [...p.root.querySelectorAll(".townsfolk .to-person")].filter((b) => b.parent!.querySelector(".person-name")?.textContent.startsWith(them.name));
+assert.equal(none[0]!.querySelector(".person-mix"), null);
