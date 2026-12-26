@@ -306,3 +306,4 @@
 {"id": "high_fires", "kind": "upside", "text": "better odds against the wolves", "where": "cards", "serves": "SC23", "from": "new"}
 {"id": "queue_times", "kind": "state", "text": "{card} ×{n}", "where": "the list under Next: a job that is in it more than once in a row", "serves": "SC23", "from": "new"}
 {"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next, in a mix and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}
+{"id": "waits_fog", "kind": "state", "text": "Nobody goes out until everybody is back.", "where": "the dimmed tile of a walk or a post's work, while in_fog holds", "serves": "SC24 SC86", "from": "new"}
