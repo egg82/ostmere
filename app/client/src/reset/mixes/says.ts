@@ -2,8 +2,8 @@
 // row opens `owner`'s day. What a card's own tile shows is not said again.
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
-import { dayLines, emptied, idleIn, nameOf } from "./facts";
-import { PERCENT, refOf } from "./shares";
+import { dayLines, emptied, idleIn, idlePercent, nameOf } from "./facts";
+import { refOf } from "./shares";
 
 export interface DaySays {
   owner: string;
@@ -40,7 +40,7 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
     then: active && (waits || running !== active) ? ctx.word("mix_after", { mix: active.name }) : "",
     draft: drafts.has(id) ? ctx.word("draft") : "",
     over: dayLines(ctx, view.bar).words.find((w) => w.over)?.text ?? "",
-    idle: idle.some || nothing ? `${ctx.word("idle")} ${Math.round(idle.idle / PERCENT)}%` : "",
+    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : "",
     stopped: running?.retired ? ctx.word("retired_mix", { card: running.retired.name }) : "",
   };
 }

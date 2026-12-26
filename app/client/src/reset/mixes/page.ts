@@ -21,7 +21,7 @@ import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
 import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
-import { dayIdle, shown, stateOf } from "./editor/shown";
+import { dayIdle, idleSaid, shown, stateOf } from "./editor/shown";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
@@ -270,7 +270,7 @@ export class MixPage extends MixSends implements Screen {
     this.node.setAttribute("aria-busy", String(this.forecast.waiting));
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
     this.rows.parts.draw(view, day.owner, now.seeded ? mix.parts : []);
-    this.rows.draw(s.rows, dayIdle(view, day, now.seeded ? draft : null) ?? s.idle.idle, this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
+    this.rows.draw(s.rows, idleSaid(dayIdle(view, day, now.seeded ? draft : null), draft.now, s.idle), this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
     this.more.hidden = s.other.length === 0;
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });

@@ -1,7 +1,7 @@
 // The shares of one mix as the player sets them. Nothing here touches the page or knows what a share is worth.
 import type { View } from "../shell/screen";
 import type { Wire } from "../../api/reset";
-import { apportion } from "../../game/mixes/mix";
+import { apportion, percents } from "../../game/mixes/mix";
 
 export type Part = Wire["SaveMix"]["parts"][number];
 export type Ref = { kind: Part["kind"]; id: string };
@@ -11,6 +11,8 @@ export const WHOLE = 10_000;
 /** One press of plus or minus. */
 export const STEP = 500;
 export const PERCENT = 100;
+/** Less idle time than this is none: what three thirds leave over. */
+export const HALF = 50;
 
 export const refOf = (p: Part): Ref => (p.kind === "card" ? { kind: "card", id: p.card } : { kind: "mix", id: p.mix });
 export const keyOf = (r: Ref): string => `${r.kind}:${r.id}`;
@@ -19,6 +21,13 @@ const same = (p: Part, r: Ref): boolean => keyOf(refOf(p)) === keyOf(r);
 
 export const shareOf = (parts: readonly Part[], r: Ref): number => parts.find((p) => same(p, r))?.share ?? 0;
 export const idleOf = (parts: readonly Part[]): number => WHOLE - parts.reduce((sum, p) => sum + p.share, 0);
+
+/** What a mix's parts and its idle time are said to be, in whole percents that come to 100 (827). What is saved stays as it is. */
+export function wholes(parts: readonly { share: number }[]): { parts: number[]; idle: number } {
+  const left = WHOLE - parts.reduce((sum, p) => sum + p.share, 0);
+  const out = percents([...parts.map((p) => p.share), ...(left < HALF ? [] : [left])]);
+  return { parts: out.slice(0, parts.length), idle: out[parts.length] ?? 0 };
+}
 
 /** A card's share of a mix, inside other mixes too. */
 export function shareIn(mixes: readonly Wire["Mix"][], mix: string | null, card: string, seen: readonly string[] = []): number {

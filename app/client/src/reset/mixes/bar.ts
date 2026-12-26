@@ -2,7 +2,7 @@
 // borders in the mix can be dragged as well; a phone has none (css/mixes.css). A tap on a job's part opens its row. The rows do all of it without.
 import { el, keyed } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
-import { dayLines, percent, spans, type idleIn } from "./facts";
+import { dayLines, idlePercent, spans, type idleIn } from "./facts";
 import { PERCENT, WHOLE, type Part } from "./shares";
 
 export const HUES = 6;
@@ -70,7 +70,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
     end.style.left = wide(WHOLE);
     end.hidden = !day?.over;
     words.replaceChildren(...(day?.words ?? []).map((w) => el("p", w.over ? "day-over" : "", w.text)),
-      el("p", "heard-only", `${ctx.word("idle")} ${percent(idle.idle)}%`));
+      el("p", "heard-only", `${ctx.word("idle")} ${idlePercent(parts, idle)}%`));
     words.hidden = false;
   }
   return { node, draw };

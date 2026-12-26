@@ -1,6 +1,6 @@
 // What a store's row opens to (SC46): everything that changes it, each with its own rate, the rules that name it, what is written of it and "New rule".
 import { el, keyed } from "../../ui/dom";
-import { percent } from "../mixes/facts";
+import { percent, rowSaid } from "../mixes/facts";
 import { ruleMarks } from "../mixes/rules/level";
 import { canMake } from "../mixes/rules/rulechoices";
 import { onStore, rulesOpen } from "../mixes/rules/ruleset";
@@ -12,17 +12,17 @@ import { rateOf, writeRate, type Store } from "./rates";
 import { emptyAt, wasteAt } from "./storeorder";
 
 /** Whose job it is, the player's own day first. Null: nobody does it. */
-function doneBy(view: View, card: string): { share: number; to: Where } | null {
+function doneBy(view: View, card: string): { share: number; said: string; to: Where } | null {
   // an old mix can keep a share for a job that takes no hands now, one that goes on by itself among them
   for (const day of view.cards.some((c) => c.card === card && c.mixable) ? view.days : []) {
     const share = shareIn(view.mixes, day.running, card);
     // the job's own row, or the row of the mix inside that holds it
     const held = view.mixes.find((m) => m.mix === day.running)?.parts.map(refOf) ?? [];
     const row = held.find((r) => (r.kind === "card" ? r.id === card : shareIn(view.mixes, r.id, card, [day.running!]) > 0));
-    if (share > 0) return { share, to: { page: "day", id: day.owner, mix: day.running!, part: row && keyOf(row) } };
+    if (share > 0) return { share, said: rowSaid(view.mixes, day.running, card) ?? percent(share), to: { page: "day", id: day.owner, mix: day.running!, part: row && keyOf(row) } };
   }
   const day = view.days.find((d) => d.job === card);
-  return day ? { share: 0, to: { page: "day", id: day.owner } } : null;
+  return day ? { share: 0, said: "", to: { page: "day", id: day.owner } } : null;
 }
 
 interface Line { key: string; cls: string; says: (Node | string)[]; to: Where | null }
@@ -40,7 +40,7 @@ function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
   const lines = rows.map((r) => {
     const job = r.source !== null && view.cards.some((c) => c.card === r.source) ? doneBy(view, r.source) : null;
     const name = text("span", r.name);
-    if (job && job.share > 0) name.append(" ", text("i", `${percent(job.share)}%`));
+    if (job && job.share > 0) name.append(" ", text("i", `${job.said}%`));
     return { key: `source ${r.source ?? ""}`, cls: "rate-source", says: [name, " ", text("b", r.rate, "source-rate")], to: job?.to ?? null };
   });
   return lines.sort((a, b) => Number(b.to !== null) - Number(a.to !== null));

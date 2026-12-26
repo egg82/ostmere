@@ -6,10 +6,10 @@ import { restLines } from "./after";
 import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was } from "./does";
 import { edited, type Draft } from "../drafts";
 import type { Editing } from "../editing";
-import { idleIn, nameOf, noMixOn } from "../facts";
+import { idleIn, idlePercent, nameOf, noMixOn } from "../facts";
 import { byRule } from "../list/list";
 import type { Row } from "./rows";
-import { keyOf, refOf, shareOf, WHOLE, type Ref } from "../shares";
+import { HALF, keyOf, refOf, shareOf, wholes, WHOLE, type Ref } from "../shares";
 
 type Preview = Wire["Preview"] | null;
 
@@ -24,6 +24,12 @@ export function dayIdle(view: View, day: View["days"][number], seeded: Draft | n
   // a day with no mix is its lines and jobs
   const bare = day.active === null && day.running === null && day.job_parts.length > 0;
   return day.crew_has !== null || bare ? left(day.job_parts) : null;
+}
+
+/** What the idle row says, in whole percents: of a day that isn't all the mix's (`dayIdle`), what is left of it, else of the mix. */
+export function idleSaid(day: number | null, parts: Editing["draft"]["now"], mix: ReturnType<typeof idleIn>): number {
+  if (day === null) return idlePercent(parts, mix);
+  return day < HALF ? 0 : Math.round(day / 100);
 }
 
 /** "on now" of the mix being edited, or which other one is. Nothing while none of theirs is on. */
@@ -55,10 +61,13 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
     if (!isOpen) return stores.slice(0, 1).map((s) => storeLine(ctx, sides, s, ref.id, true));
     return [...[...stores, ...takes(ctx, sides, ref.id)].map((s) => storeLine(ctx, sides, s, ref.id, false)), ...skillsOf(ctx, skills, ref.id)];
   };
+  const said = wholes(draft.now).parts, asSaved = wholes(mix.parts).parts;
   const rows = refs.map((ref, order): Row => {
-    const share = shareOf(draft.now, ref), before = now.unsaved ? share : shareOf(mix.parts, ref), isOpen = keyOf(ref) === open;
+    const share = shareOf(draft.now, ref), isOpen = keyOf(ref) === open;
+    const held = now.unsaved ? -1 : mix.parts.findIndex((p) => keyOf(refOf(p)) === keyOf(ref));
+    const before = now.unsaved || shareOf(mix.parts, ref) === share ? said[order]! : asSaved[held] ?? 0;
     return {
-      ref, order, share, was: before === share ? null : before, open: isOpen, name: nameOf(view, mix, ref),
+      ref, order, share, said: said[order]!, was: before === said[order] ? null : before, open: isOpen, name: nameOf(view, mix, ref),
       gone: mix.retired?.id === ref.id, finished: over.has(keyOf(ref)), empty: idle.empty[order]!, lines: lines(ref, isOpen),
     };
   });

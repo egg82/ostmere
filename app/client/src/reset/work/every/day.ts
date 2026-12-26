@@ -1,7 +1,7 @@
 // What the block of the everyday jobs says of one of them (SC24): its share of the day, what it brings for an hour of work, and
 // whether it waits.
 import { OUT, THIRD } from "../../mixes/keys";
-import { shared } from "../../mixes/facts";
+import { rowSaid, shared } from "../../mixes/facts";
 import { PERCENT, shareIn } from "../../mixes/shares";
 import type { ScreenContext, View } from "../../shell/screen";
 import { atHour, type Card, shortBy, worked } from "../facts";
@@ -15,9 +15,10 @@ const alone = (card: Card): boolean => everyDay(card) && !card.mixable;
 
 /** Its share of the mix that runs on the player's day, through every mix inside. */
 export function shareNow(view: View, card: string): number {
-  const [mine] = view.days;
-  return shareIn(view.mixes, mine?.running ?? mine?.active ?? null, card);
+  return shareIn(view.mixes, running(view), card);
 }
+
+const running = ({ days: [mine] }: View): string | null => mine?.running ?? mine?.active ?? null;
 
 /** The share that a key of a share stands for. */
 export const keyShare = (key: number): number => (key === 33 ? THIRD : key === OUT ? 0 : key * PERCENT);
@@ -26,7 +27,7 @@ export const keyShare = (key: number): number => (key === 33 ? THIRD : key === O
 export function shareSaid(ctx: ScreenContext, view: View, card: Card): string {
   if (alone(card)) return ctx.word("share_itself");
   const share = shareNow(view, card.card);
-  return share > 0 ? ctx.word("share_day", { n: shared(share) }) : ctx.word("share_none");
+  return share > 0 ? ctx.word("share_day", { n: rowSaid(view.mixes, running(view), card.card) ?? shared(share) }) : ctx.word("share_none");
 }
 
 /** The card as its tile reads it: a job that is done round after round asks and brings by the hour too, as a line does (SC46). */

@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { heldAt } from "../shell/amounts";
 import { days, hoursOf, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
-import { idleOf, keyOf, refOf, WHOLE, type Part, type Ref } from "./shares";
+import { idleOf, keyOf, refOf, shareIn, wholes, WHOLE, type Part, type Ref } from "./shares";
 
 type Moving = { rate: number; fills_at: number | null; empties_at: number | null; untimed?: boolean };
 
@@ -108,6 +108,18 @@ export function idleIn(view: View, bar: Wire["DayBar"] | null, parts: readonly P
   };
   const some = bar !== null && none.length > 0;
   return { empty: parts.map((p) => inside(p, [])), idle: some ? bar.idle : idleOf(parts), some };
+}
+
+/** The idle time of `idleIn` in the percents of the rows: where it is the mix's own and that of its empty jobs, what those say. */
+export function idlePercent(parts: readonly Part[], { empty, idle }: { empty: readonly boolean[]; idle: number }): number {
+  const said = wholes(parts), of = (nums: readonly number[]): number => nums.filter((_, i) => empty[i]).reduce((a, b) => a + b, 0);
+  return idle === idleOf(parts) + of(parts.map((p) => p.share)) ? said.idle + of(said.parts) : Math.round(idle / 100);
+}
+
+/** A card's share of a mix as its row says it. Null: it has no row there, or part of it comes through a mix inside. */
+export function rowSaid(mixes: readonly Wire["Mix"][], mix: string | null, card: string): string | null {
+  const parts = mixes.find((m) => m.mix === mix)?.parts ?? [], at = parts.findIndex((p) => p.kind === "card" && p.card === card);
+  return at < 0 || parts[at]!.share !== shareIn(mixes, mix, card) ? null : String(wholes(parts).parts[at]);
 }
 
 /** No job in it, nor in a mix that it holds: the day it is on is idle (789, 802). */
