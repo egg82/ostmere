@@ -7,7 +7,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.limits.asked import rule_fits
 from ashfall_app.economy.state import AmountMark, MixRule, OnStore
 from ashfall_app.economy.stores import put
-from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.engine.core.ids import MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
@@ -17,7 +17,7 @@ BEAMS, STONES = StoreId("beams"), StoreId("stones")
 
 
 def under(store: StoreId) -> MixRule:
-    return MixRule(OnStore(store, False, AmountMark(units(10)), AmountMark(units(20))), "town:1")
+    return MixRule(OnStore(store, False, AmountMark(units(10)), AmountMark(units(20))), MixId("town:1"))
 
 
 def test_the_sheets_say_which_stores_are_found(made: Catalogue) -> None:
