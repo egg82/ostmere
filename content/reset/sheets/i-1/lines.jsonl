@@ -2,6 +2,7 @@
 {"id": "K1.2", "in": "K1", "seq": 2, "who": "telling", "when": "always", "text": "On the way back you notice the ash. It lies thinner round the warm stone by the fire than anywhere else you've walked today.", "from": "old:l_edge_2"}
 {"id": "K1.3", "in": "K1", "seq": 3, "who": "lucy", "when": "always", "text": "This is the Still. There's no wind in it and there's fog coming, so the wood won't dry unless we dry it.", "from": "path"}
 {"id": "K1.4", "in": "K1", "seq": 4, "who": "lucy", "when": "always", "text": "There's one heap of stones near enough to carry from, and it won't build everything. Somebody has to say what comes first.", "from": "new"}
+{"id": "K1.5", "in": "K1", "seq": 5, "who": "lucy", "when": "always", "text": "You kept that fire by yourself long enough. We'll take turns at it now, and at the cooking, so you can eat and sleep.", "from": "new"}
 {"id": "SL1.1", "in": "SL1", "seq": 1, "who": "telling", "when": "always", "text": "Lucy is setting stones in a ring at the gap, where the track comes in.", "from": "old:l_watch_1"}
 {"id": "SL1.2", "in": "SL1", "seq": 2, "who": "lucy", "when": "always", "text": "If there's a fire here at night, we'll see what's on that track before it gets to the larder.", "from": "new"}
 {"id": "K5.1", "in": "K5", "seq": 1, "who": "telling", "when": "always", "text": "A man has stopped at the edge of the firelight. He's carrying a spear shaft with no head on it, and he's looking at the pot.", "from": "old:l_stay_1"}

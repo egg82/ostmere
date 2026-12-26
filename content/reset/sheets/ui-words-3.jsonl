@@ -297,3 +297,5 @@
 {"id": "picked_gone", "kind": "state", "text": "Off the list, because it can't be done any more: {card}", "where": "the strip, once, when a picked job leaves Next without having started", "serves": "SC81", "from": "new"}
 {"id": "kept_for", "kind": "state", "text": "{store} kept for: {card}", "where": "a row under Next that could start, but for a store that an entry above it needs", "serves": "SC23", "from": "new"}
 {"id": "laid_by", "kind": "state", "text": "Goes into: {card}", "where": "an everyday job's tile whose store is full, while what it brings is laid by for a job that has started", "serves": "SC24", "from": "new"}
+{"id": "rule_need_over", "kind": "state", "text": "You don't have to watch for this any more.", "where": "a greyed rule whose need has ended, under what it runs", "serves": "SC75", "from": "new"}
+{"id": "rule_job_over", "kind": "state", "text": "This job is over.", "where": "a greyed rule whose job has ended, under what it runs", "serves": "SC75", "from": "new"}
