@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { untilNext } from "../../../src/reset/keep";
-import { span } from "../../../src/reset/shell/clock";
+import { lasting } from "../../../src/reset/shell/clock";
 import { changed, page, payload, wait } from "../page";
 import { at, price, row, send, sheet, tap, type Card } from "../work/tiles";
 
@@ -65,7 +65,7 @@ const running = (ready: number): Wire["View"] => ({
 send(p, running(200));
 const foot = (): string => row(p, "x0").querySelector(".card-foot")!.textContent;
 const bar = () => row(p, "x0").querySelector(".card-fill")!;
-assert.equal(foot(), span(200));
+assert.equal(foot(), lasting(200));
 assert.ok(!bar().classList.contains("turns"), "it runs to its end once");
 assert.ok(Math.abs(parseFloat(bar().style["--left"]!) - 200) < 1, bar().style["--left"]);
 assert.ok(Math.abs(parseFloat(bar().style["--from"]!) - 0.1) < 0.01, "from what is done");

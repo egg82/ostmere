@@ -6,7 +6,7 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { everyDay } from "./every/day";
-import { type Card, held, inHand } from "./facts";
+import { type Card, held, inHand, onlyShares } from "./facts";
 import { runOnce } from "./run";
 import type { Part } from "./parts";
 
@@ -48,8 +48,8 @@ export function tapPart(ctx: ScreenContext): Part {
     said: doing.said,
     draw: (drawn) => {
       card = drawn.card.card;
-      run = drawn.card.share_ask ? null : runOnce(drawn.view, drawn.card);
-      tap = drawn.card.share_ask ? null : run ? "start" : drawn.card.one_tap;
+      run = onlyShares(drawn.card) ? null : runOnce(drawn.view, drawn.card);
+      tap = onlyShares(drawn.card) ? null : run ? "start" : drawn.card.one_tap;
       const away = everyDay(drawn.card) ? drawn.card.cannot_go : [];
       const kept = keptFrom(ctx, drawn.view, drawn.card);
       why = kept && [...kept, ...reasons(ctx, { blocked: null, cannot_go: away })];

@@ -9,7 +9,7 @@ const said = (n: number, unit: "second" | "minute" | "hour" | "day", unitDisplay
 export const days = (n: number): string => said(n, "day");
 export const hoursOf = (n: number): string => said(n, "hour");
 
-/** One unit: seconds under a minute, as "3s", minutes under an hour, hours under two days, then days. Never nought, because what is over isn't counted down. */
+/** A guess, in one unit: seconds under a minute, as "3s", minutes under an hour, hours under two days, then days. Never nought, because what is over isn't counted down. */
 export function span(seconds: number): string {
   if (seconds < 60) return said(Math.max(1, Math.round(seconds)), "second", "narrow");
   const minutes = Math.round(seconds / 60), hours = Math.round(seconds / 3600);
@@ -26,3 +26,15 @@ export function ticking(seconds: number): string {
   const long = s >= 172_800, whole = long ? Math.ceil(s / 3600) : Math.floor(s / 3600), rest = long ? whole % 24 : Math.floor((s % 3600) / 60);
   return [long ? short(whole / 24, "day") : short(whole, "hour"), ...(rest > 0 ? [short(rest, long ? "hour" : "minute")] : [])].join(" ");
 }
+
+/** How long a job lasts before it is begun: one unit where that is true, as "40 minutes" or "2 hours", else its two largest, as `ticking` writes them (869). */
+export function lasting(seconds: number): string {
+  const s = Math.ceil(seconds);
+  if (seconds < 60) return span(seconds);
+  if (s < 3600) return s % 60 === 0 ? span(s) : ticking(s);
+  if (s < 172_800) return s % 3600 < 60 ? span(s - s % 3600) : ticking(s);
+  return Math.ceil(s / 3600) % 24 === 0 ? span(s) : ticking(s);
+}
+
+/** What a job has left while it runs, always as it ticks: a full minute in words is wider, and the tile would jump at each. */
+export const counted = (seconds: number): string => ticking(Math.max(1, seconds));

@@ -97,6 +97,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
@@ -186,6 +187,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": null,
     "blocked": {
      "reason": null,
@@ -289,6 +291,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": null,
     "blocked": {
      "reason": null,
@@ -399,6 +402,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
@@ -2292,7 +2296,7 @@
    },
    {
     "word": "nobody_on",
-    "text": "Nobody is working on this. Give it a share of your mix."
+    "text": "Nobody is working on this."
    },
    {
     "word": "edit",
@@ -2793,14 +2797,6 @@
    {
     "word": "heading/every_day",
     "text": "Every day"
-   },
-   {
-    "word": "share_day",
-    "text": "{n}% of your day"
-   },
-   {
-    "word": "share_none",
-    "text": "not in your mix"
    },
    {
     "word": "share_itself",

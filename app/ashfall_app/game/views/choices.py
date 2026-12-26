@@ -194,4 +194,6 @@ class CardView:
     round_hour: Hour | None = None
     """What a round takes and makes by the hour, for a job that has one and never ends. None: any other, or a party's."""
     share_ask: bool = False
-    """The player's mix has no share of this job, so a tap asks how much of the day it gets (765)."""
+    """The player's mix has no share of this job, so its card asks how much of the day it gets (765)."""
+    tap_takes: int | None = None
+    """The seconds that a tap would have the player's hands on it, after the opening. None: it has them, or no tap of it takes them."""

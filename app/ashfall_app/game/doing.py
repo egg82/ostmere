@@ -16,7 +16,7 @@ from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, spare
 from ..economy.hands.people import crews_now, day_key, in_town
-from ..economy.stages import between, finished, taps
+from ..economy.stages import between, finished, takes_hands, taps
 from ..economy.state import PartyRule, QueuedMix
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
@@ -196,7 +196,7 @@ def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) 
 
 def _can_tap(town: Town, card: Card) -> bool:
     state = state_of(town.economy, card.id)
-    return taps(card, town.facts) and between(state, card) and not state.tapped or lent(state, card, town.facts)
+    return taps(card, town.facts) and between(state, card) and (not state.tapped or takes_hands(card, town.facts)) or lent(town, card)
 
 
 def _split(save: Save, catalogue: Catalogue, action: SplitStore, seam: Seam) -> Change | Refusal:

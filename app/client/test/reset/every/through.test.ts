@@ -6,7 +6,7 @@ import { changed, openSheetOf, page, payload, wait } from "../page";
 import { at, row, send, sheet, tap, type Card } from "../work/tiles";
 
 const base = payload<Wire["Shown"]>("thirty_cards").view;
-const JOB: Partial<Card> = { group: "every_day", one_tap: null, work: 0, mixable: true, hour: { price: [], makes: [] } };
+const JOB: Partial<Card> = { group: "every_day", one_tap: null, work: 0, mixable: true, tap_takes: 45, hour: { price: [], makes: [] } };
 const part = (card: string, share: number): Wire["Part"] => ({ kind: "card", card, share, name: null, finished: false });
 const inner = (mix: string, share: number): Wire["Part"] => ({ kind: "mix", mix, share });
 const mix = (id: string, name: string, parts: Wire["Part"][]): Wire["Mix"] => ({ ...base.mixes[0]!, mix: id, name, retired: null, parts });
@@ -33,7 +33,7 @@ assert.deepEqual(shows("x0"), [true, true]);
 assert.deepEqual(lines("x0"), ["20% comes through In", "15% comes through Two"]);
 assert.deepEqual(buttons("x0").map((b) => b.textContent), ["Change In", "Change Two", "Change Main"]);
 // the number at the head is the whole share
-assert.equal(row(p, "x0").querySelector(".card-foot")!.textContent, "45% of your day");
+assert.equal(row(p, "x0").querySelector(".card-foot")!.textContent, "45s");
 sheet(p, "x0").close();
 
 // the mix that has the job is named, however far in it is; with no part of its own the running one has no button

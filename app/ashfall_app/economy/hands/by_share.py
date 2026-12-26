@@ -2,10 +2,9 @@
 After it, one of anybody's day, for a job whose start is the player's (SC81) and for an everyday one that takes something as it begins
 (857 b). Every other card waits for its tap."""
 from ...design.cards import Again, ByCrew, Card
-from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER
-from ..stages import players_start, runs_by_tap, takes_hands, takes_to_begin, under_way
-from ..state import CardState
+from ..stages import players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, under_way
+from ..state import CardState, Day
 from ..stores import Town
 from .mixes import has_share
 
@@ -21,7 +20,12 @@ def by_share(town: Town, card: Card) -> bool:
     return can_share(card) and has_share(town, PLAYER, card.id)
 
 
-def lent(state: CardState, card: Card, facts: Facts) -> bool:
-    """A share began its bar, or a cure cut in on it, or it is an everyday job that any hands begin (854): a tap can still give the bar all
-    of the hands."""
-    return takes_hands(card, facts) and (under_way(state) or runs_by_tap(card)) and not state.tapped
+def lent(town: Town, card: Card) -> bool:
+    """A share began its bar, or a cure cut in on it, or it is an everyday job that any hands begin (854), or a stage that the
+    player's hands aren't on: a tap can still give the bar all of the hands."""
+    state = town.economy.cards.get(card.id, CardState())
+    if started_once(card):
+        free = town.economy.days.get(PLAYER, Day(None)).tap != card.id
+    else:
+        free = not state.tapped
+    return free and takes_hands(card, town.facts) and (under_way(state) or runs_by_tap(card))

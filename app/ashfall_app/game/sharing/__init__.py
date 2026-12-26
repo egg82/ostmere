@@ -13,7 +13,7 @@ from ...economy.hands.first_shares import others_mixes
 from ...economy.hands.mixes import has_share, runs
 from ...economy.hands.people import anothers, day_key, jobs_of_crews
 from ...economy.limits.floors import spare
-from ...economy.stages import between, mixable, own_days, taps, under_way
+from ...economy.stages import between, mixable, own_days, started_once, takes_hands, taps, under_way
 from ...economy.state import CardShare, CardState, Day, Economy, Mix, QueuedMix, TapRule
 from ...economy.stores import Town
 from ...engine.core.ids import MixId, StoreId
@@ -36,11 +36,17 @@ def asks_share(town: Town, card: Card) -> bool:
     if card.stretch == OPENING or picked or card.standing is not None or own_days(card, town.facts) or not first(card.work_hh, town.facts.holds):
         return False
     state = state_of(town.economy, card.id)
-    if not mixable(state, card) or has_share(town, PLAYER, card.id):
+    if not mixable(state, card) or has_share(_untapped(town, card), PLAYER, card.id):
         return False
     if card.id in anothers(town) or any(card.id in jobs for jobs in jobs_of_crews(town)[0].values()):
         return False
     return under_way(state) or taps(card, town.facts) and between(state, card) and is_open(town, card)
+
+
+def _untapped(town: Town, card: Card) -> Town:
+    """As if no tap had the hands on it: a share of the mix is what goes on once the stage is done."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    return town if day.tap != card.id else replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=None)}))
 
 
 def tapped_short(state: CardState) -> bool:
@@ -48,10 +54,16 @@ def tapped_short(state: CardState) -> bool:
     return state.tapped and not under_way(state)
 
 
+def later_stage(card: Card, state: CardState) -> bool:
+    """A job with stages that one tap started, past its first: it waits for the stores as at its first (869)."""
+    return started_once(card) and state.stage > 0
+
+
 def short_of(town: Town, card: Card) -> tuple[tuple[StoreId, int], ...]:
-    """What a job that isn't begun still asks of each store that can't give it now. None for one that is tapped."""
+    """What a job that isn't begun still asks of each store that can't give it now. None for one that a tap has asked for, but at a later
+    stage."""
     state = state_of(town.economy, card.id)
-    if under_way(state) or state.tapped:
+    if under_way(state) or state.tapped and not later_stage(card, state):
         return ()
     rest = ((store, n - state.pile.get(store, 0)) for store, n in asks(town, card, None).items())
     return tuple((store, n) for store, n in rest if n > spare(town, store))
@@ -99,7 +111,7 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     if rules != day.rules:
         steps.append(SetRules(PLAYER, rules))
     state = state_of(save.economy, card.id)
-    if not every and not under_way(state) and not state.tapped:
+    if not every and not under_way(state) and not state.tapped and not takes_hands(card, town.facts):   # its share starts that one, and leaves the hands
         steps.append(Send(card.id, ()))
     given = Given(_queued(_copied(save, running, action.mix), running, action.mix), ())
     for step in steps:

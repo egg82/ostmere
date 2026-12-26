@@ -30,7 +30,7 @@ const fact = (id: string): string => `${card(p, id).querySelector(".card-needs")
 assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), [
   "red paint 2 / 6Changed rope now 45 →  after 43 Four painters, and there are three. A dry day. Can go on now |6 hours",
   "red paint now 41 →  after 35 |6 hours",
-  "red paint now 41 →  after 35 |Back in 24 hours",
+  "red paint now 41 →  after 35 |Back in 24h",
   "sheets of hand-pressed blotting paper 0 / 12 red paint now 41 →  after 35 |6 hours",
   "|6 hours",
   "red paint now 41 →  after 35 |6 hours",
@@ -38,7 +38,7 @@ assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), [
 assert.equal(card(p, "c01").querySelector(".card-count")!.textContent, "2 / 5New stage");
 
 // one under way with nobody on it says so in its details and not on its row (rulings 461, 628)
-const nobody = "Nobody is working on this. Give it a share of your mix.";
+const nobody = "Nobody is working on this.";
 const foot = (id: string): string => card(p, id).querySelector(".card-foot")!.textContent;
 assert.equal(foot("c08"), "");
 assert.ok(!card(p, "c08").querySelector(".card-tap")!.textContent.includes(nobody));

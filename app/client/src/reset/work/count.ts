@@ -1,4 +1,4 @@
-// While something on a card has under a minute to go, its seconds are counted.
+// While a card's time is written in seconds, it is counted: a job's under an hour (869), when it goes by itself under a minute.
 import type { ScreenContext, View } from "../shell/screen";
 import { endsOf } from "./facts";
 
@@ -9,7 +9,7 @@ export function counter(ctx: ScreenContext, again: () => void): (view: View) => 
   let timer: number | undefined;
   return (view) => {
     window.clearTimeout(timer);
-    const left = view.cards.flatMap((c) => [endsOf(view, c), c.goes_at]).filter((t) => t !== null).map((t) => t - ctx.now());
-    if (left.some((s) => s > 0 && s < 60)) timer = window.setTimeout(again, COUNT_MS);
+    const due = (times: (number | null)[], under: number): boolean => times.some((t) => t !== null && t > ctx.now() && t - ctx.now() < under);
+    if (due(view.cards.flatMap((c) => [endsOf(view, c), c.back_at]), 3600) || due(view.cards.map((c) => c.goes_at), 60)) timer = window.setTimeout(again, COUNT_MS);
   };
 }

@@ -85,9 +85,9 @@ def out_on(town: Town, who: PersonId) -> CardId | None:
 
 
 def lacks(town: Town, card: Card) -> Refusal | None:
-    """Why a tap of a card that has the hands for a round starts nothing. None too for any other of a later stretch, which keeps the tap."""
+    """Why a tap of a card that has the hands starts nothing. None too for any other of a later stretch, which keeps the tap."""
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
-    later = runs_by_tap(card)
+    later = card.stretch != OPENING and (runs_by_tap(card) or takes_hands(card, town.facts))
     if card.stretch != OPENING and not later:
         return None
     if later and (trip := out_on(town, PLAYER)):
