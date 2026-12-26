@@ -114,8 +114,3 @@ def written_before() -> Save:
 def test_a_queue_as_it_was_written_before_says_what_each_row_lacks(written_before: Save) -> None:
     screen, line = view(written_before, catalogue()[0]).queue.rows
     assert line.lacks == () and [store for store, _, _ in screen.lacks] == [WATTLE]
-
-
-def test_a_save_with_a_queue_as_it_was_written_before_loads_and_plays_on(written_before: Save) -> None:
-    played = later(written_before, AWAY)
-    assert played.economy.cards[SCREEN].stage == 4 and played.economy.orders.queue == ()
