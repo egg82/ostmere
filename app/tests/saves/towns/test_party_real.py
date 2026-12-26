@@ -1,5 +1,5 @@
 """The party board of every card with a party on the compiled sheets, asked over HTTP (SC27)."""
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import Any
 
 import pytest
@@ -37,27 +37,41 @@ class Still:
         return Now(self.save)
 
 
-def test_every_card_with_a_party_answers_for_its_usual_party_and_for_nobody(town: Town, made: Catalogue, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Every such card is on screen with its odds known and everybody in town, so that the board has the most to name."""
+@dataclass(frozen=True)
+class Full:
+    """Every card with a party on screen with its odds known and everybody in town, so that the board has the most to name."""
+    game: Catalogue
+    save: Save
+    once: Desk
+    shown: View
+
+
+@pytest.fixture(scope="module")
+def full(made: Catalogue) -> Full:
     cards = {c.id: replace(c, when=ALWAYS, odds_known=ALWAYS) for c in made.cards.values() if isinstance(c.doer, ByParty)}
     game = replace(made, cards={**made.cards, **cards}, people={p: (Case[bool](ALWAYS, True),) for p in made.people})
     save = new_save(game, 7, 20 * HOUR)
+    return Full(game, save, desk(save, game, Seam()), view(save, game))
+
+
+def test_every_card_with_a_party_answers_for_its_usual_party_and_for_nobody(town: Town, full: Full, monkeypatch: pytest.MonkeyPatch) -> None:
+    game, save, once, shown = full.game, full.save, full.once, full.shown
+    cards = [c for c in game.cards.values() if isinstance(c.doer, ByParty)]
     assert town.post("", EVENING).status_code == 200
     town.game.app.state.services = replace(town.game.app.state.services, towns=Still(save, game))
-    once = desk(save, game, Seam())
+
     def the_desk(*_: object) -> Desk:
         return once
 
     monkeypatch.setattr(party, "desk", the_desk)   # one town for all the asking, so it is worked out once
-    shown = view(save, game)
 
     def the_view(*_: object) -> View:
         return shown
 
     monkeypatch.setattr(routes, "_view", the_view)   # and one view for every refusal, which carries it
     usual = {c.card: c.usual for c in wire_view(shown).cards}
-    answered, odds = {c.id for c in cards.values() if goes(c) and not c.at_share}, 0   # the rest take nobody who is picked
-    for card in cards.values():
+    answered, odds = {c.id for c in cards if goes(c) and not c.at_share}, 0   # the rest take nobody who is picked
+    for card in cards:
         for people in {tuple(usual.get(card.id, ())), ()}:
             got: Any = town.post("/party", {"after": save.actions, "card": card.id, "person_ids": people})
             assert got.status_code == 200, (card.id, people, got.text)
