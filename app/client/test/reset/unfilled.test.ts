@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { FakeEl } from "../fake-dom";
+import { skipClock } from "../skip-clock";
 import { filesIn, page, wait } from "./page";
 
 const SHEETS = "../../content/reset/sheets";
@@ -67,11 +68,13 @@ assert.deepEqual(faults("You have 6 left"), []);
 const names = filesIn("fixtures/reset", ".json").map((f) => f.slice(0, -5));
 assert.ok(names.length > 25);
 let pressed = 0;
+const stop = skipClock();
 for (const name of names) {
   const { text, presses } = await said(name);
   assert.ok(presses < MOST_PRESSES, `${name} never ends`);
   assert.deepEqual(faults(text), [], name);
   pressed += presses;
 }
+stop();
 assert.ok(pressed > names.length * 5, `only ${pressed} buttons were pressed`);
 console.log(`unfilled: ${names.length} payloads, ${pressed} presses`);
