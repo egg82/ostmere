@@ -1,6 +1,6 @@
-// What the page tells the server and Umami about itself, and nothing else: pageviews, five kinds of event, client
-// errors, and where the player left. Ids, counts and durations only; never the state string or any text the player
-// sees. Every call is a silent no-op when the config is missing, the tracker is blocked, or a report fails to send.
+// What the page tells the server and Umami about itself, and nothing else: pageviews, events (a screen, a beginning,
+// orders and rules, a game, a step, an end, a changed setting), client errors, and where the player left. Ids, counts and
+// durations only; never the state string or any text the player sees. Every call is a silent no-op when the config is missing, the tracker is blocked, or a report fails to send.
 // Server side: ashfall_app/page_config.py (the config) and client_errors.py (the reports).
 
 import type { Decision } from "./api/types";
