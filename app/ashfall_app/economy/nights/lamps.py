@@ -60,6 +60,11 @@ def face_shuts(town: Town) -> bool:
     return shut < whole
 
 
+def road_night(town: Town, *, pair_lit: bool = False) -> Fraction:
+    """Lamp-nights the road's lamps burn in a night, from whichever store. With `pair_lit`, were the far pair not dark."""
+    return _wanted(_untanked(town, pair_lit))[1]
+
+
 def face_fell(economy: Economy) -> bool:
     """A face shut by itself for the oil, and the player hasn't set it since (EN126)."""
     return any(NIGHT_FACE in state.fell for state in economy.cards.values())
@@ -76,6 +81,13 @@ def _all_lit(town: Town) -> Town:
 
 def _pair_dark(town: Town) -> Town:
     return replace(town, facts=town.facts.supposing({(Fact.STATE, FAR_LAMPS): "dark"}))
+
+
+def _untanked(town: Town, pair_lit: bool) -> Town:
+    """As if the far pair burned none of its own tank tonight."""
+    economy = replace(town.economy, tallies={n: v for n, v in town.economy.tallies.items() if n != TANKED})
+    bare = replace(town, economy=economy)
+    return _all_lit(bare) if pair_lit else bare
 
 
 def _way_in_use(town: Town) -> bool:
@@ -96,7 +108,7 @@ def darkened(town: Town) -> Economy:
     pair would go dark and their tank holds a night of theirs, they burn it instead, and `oil_low` waits (EN130)."""
     if face_shuts(town):
         return town.economy
-    lit = _all_lit(replace(town, economy=replace(town.economy, tallies={n: v for n, v in town.economy.tallies.items() if n != TANKED})))
+    lit = _untanked(town, True)
     (whole, road), there = _wanted(lit), _there(town)
     tallies = dict(town.economy.tallies)
     was_low = UNLIT + OIL_LOW in tallies

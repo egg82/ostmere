@@ -14,8 +14,9 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.inside import inside
 from ..limits.pools import left_standing
-from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, nights_of_oil
+from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, nights_of_oil, road_night
 from ..plan import HOURS
+from ..settling.counts import FAR_LAMPS, ROAD_LAMPS, count_of
 from ..state import CardState
 from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
@@ -175,6 +176,18 @@ def _jars_burned_nights(town: TownAsked) -> Fraction:
     return Fraction(math.floor(lost * amount(rate[EffectId("iv-5/r_jar")]) / amount(rate[EffectId(f"iv-5/{burns}")])))
 
 
+def _lamps_before_fill_in(town: TownAsked) -> Fraction:
+    """The road's lamps at the spacing that is set, lit or not, by the one count the rates use."""
+    now = town.at.town
+    all_burn: dict[Name, Value] = {(Fact.STATE, FAR_LAMPS): "lit", (Fact.STATE, "lamps_lit"): "every"}
+    return Fraction(count_of(ROAD_LAMPS, now.economy, now.facts.supposing(all_burn), now.plan.catalogue.crews))
+
+
+def _gate_watch_lit(town: TownAsked) -> Fraction:
+    dark = town.facts.value((Fact.STATE, "causeway_dark"))
+    return Fraction(GATE_WATCH_LAMPS - (dark if isinstance(dark, int) else 0))
+
+
 def _fits(town: TownAsked, store: StoreId) -> Fraction:
     """What a gift to the cellar brings: what the store and its cellar have room for now, and no more than the cellar alone holds."""
     now = town.at.town
@@ -185,6 +198,8 @@ ROOTS = StoreId("roots")
 OLD_OIL, BURN, KEEP = "old_oil", "burn", "keep"
 RESERVE_OIL = StoreId("reserve_oil")
 MINE_LAMPS = "iv-5/r_oil_mine", "iv-5/r_oil_mine_shut", "iv-7/r_ralph_lamp"
+GATE_WATCH_LAMPS = 41
+"""On the causeway from the gate to the watch: ruled (718), a fixed number that no oil works out."""
 ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
@@ -205,6 +220,8 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "store_nights_old_oil": _store_nights(OLD_OIL, BURN), "store_nights_no_old_oil": _store_nights(OLD_OIL, KEEP),
     "reserve_lamp_nights": lambda town: Fraction(amount_in(town.at.town.economy, RESERVE_OIL), QUANTITY_SCALE),
     "mine_lamp_oil": _mine_lamp_oil, "jars_burned_nights": _jars_burned_nights,
+    "road_burn_night": lambda town: road_night(town.at.town, pair_lit=True), "road_burn_as_stands": lambda town: road_night(town.at.town),
+    "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit,
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

@@ -50,19 +50,19 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:days_denis_gate game:days_last_still game:lamps_town game:boots_by_fire game:beside_name game:bowls_tonight
         game:days_light_work_left game:days_lying_in_left game:taken_name
         game:clerk_names_left game:chandlery_walkers game:lens_walkers game:party_water_burning game:watson_time
-        game:frost_down game:road_burn_night game:days_lamps_out game:hours_till_wake
-        game:stretch_loads game:party_loads_less_food game:lamp_stones_real game:road_burn_as_stands game:days_grace_born
+        game:frost_down game:days_lamps_out game:hours_till_wake
+        game:stretch_loads game:party_loads_less_food game:lamp_stones_real game:days_grace_born
         game:watch_sacks_night game:woodshed_nights game:lenses_brought game:coat_nights game:beacon_share_total
         game:lodge_share_new game:lodge_stones_total game:deaths_risen game:william_away game:days_william_next
         game:store_food_nights game:last_lamp_filled game:herd_tahr game:others_on_job game:cauk_dig game:cauk_dig_last
         game:william_walk_days game:crack_walker game:days_william_eve_left game:camp_people game:short_bowls
         game:names_written game:stayer_name game:trade_least game:trade_most game:furthest_behind game:names_short
-        game:cheapest_warm game:lamps_gate_watch game:last_lamp_reach game:far_cold_name game:near_cold_name
+        game:cheapest_warm game:last_lamp_reach game:far_cold_name game:near_cold_name
         game:dark_lamps_names game:lamps_going_dark game:answers_no game:answers_yes game:clerks_home_count
         game:lucy_marks game:lucy_marks_named game:roll_names game:questions_passed
         game:questions_put game:last_lamp_lit game:shed_nights game:hand_share game:days_season_turned game:stores_list
         game:spoons_silver game:far_place_name game:places_outside game:player_name game:page_first_name game:page_second_name
-        game:onion_days_sooner game:short_if_sick_first game:run_price_base game:clay_worth_next game:lamps_before_fill_in
+        game:onion_days_sooner game:short_if_sick_first game:run_price_base game:clay_worth_next
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk
         game:lamps_back_beds game:lamps_back_stones game:lamps_back_working game:old_oil""".split()),
