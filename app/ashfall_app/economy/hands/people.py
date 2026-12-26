@@ -14,6 +14,7 @@ from ...design.ids import PLAYER, CrewId, PersonId, PlaceId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cardlife.hurts import off_work
+from ..cardlife.own_jobs import firsts, rounds
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
@@ -153,15 +154,15 @@ class Folk:
         return tuple(card.id for card in self.open if card.at_share and who == PLAYER
                      or not isinstance(card.doer, ByParty) and card.doer.crew is not None and self._is(card.doer.crew, who))
 
-    def work_of(self, crew: CrewId) -> tuple[Shares, ...]:
+    def work_of(self, crew: CrewId, also: tuple[CardId, ...] = ()) -> tuple[Shares, ...]:
         """A job that takes the crew away from the town has all of them, one at a time. Else it is their mix, and with none equal parts of
-        their own cards."""
+        their own cards. `also` shares it with them."""
         cards = self.for_crew.get(crew, ())
         if away := next((card.id for card in cards if card.hours_out is not None), None):
             return ({away: WHOLE},)
         if (mix := runs(self.town, crew).mix) is not None:
-            return self._that_can(shares_of(self.town, mix), {card.id for card in cards} | {*self.for_all})
-        return alike(card.id for card in cards)
+            return self._that_can(shares_of(self.town, mix), {card.id for card in cards} | {*self.for_all, *also})
+        return alike((*(card.id for card in cards), *also))
 
     def _that_can(self, shares: Shares, cards: set[CardId]) -> tuple[Shares, ...]:
         """The share of a card that can't run now goes to the others. One that is gone for good leaves its share idle."""
@@ -180,8 +181,11 @@ class Folk:
             return alike(self.food)
         crew, open_ = self.crew_of.get(who), (*self.for_all, *self.own(who))
         theirs = {card.id for card in self.for_crew.get(crew, ())} if crew else set[CardId]()
-        own = self._that_can(shares_now(self.town, who), {*open_, *theirs})
-        return (*(self.work_of(crew) if crew else ()), *own, *(() if who == PLAYER else alike(open_)))
+        mine = shares_now(self.town, who)
+        own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
+        if work and crew and not mine and (also := rounds(self.town, who, self.own(who))):
+            work = self.work_of(crew, also)
+        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if who == PLAYER else alike(open_)))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
