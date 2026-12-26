@@ -392,7 +392,7 @@
 {"stretch": "iii-1", "from": "r_sack_town", "source": "abs(rate:iii-1/r_sack_town)"}
 {"stretch": "iii-1", "from": "stages of flats_drain, a day each", "source": "stages:flats_drain"}
 {"stretch": "iii-1", "from": "the days Sybil and Ralph walked", "source": "16", "as": "words"}
-{"stretch": "iii-1", "from": "the wards this season's bill paid for", "source": "game:wards_paid"}
+{"stretch": "iii-1", "from": "the wards this season's bill paid for, each by its laid_ word", "source": "game:wards_paid"}
 {"stretch": "iii-2", "from": "carts robbed since carried_up, in words", "source": "game:carts_robbed"}
 {"stretch": "iii-2", "from": "charcoal in store, less what this takes", "source": "max(0, store:charcoal + input:iron_axes.iron * rate:iii-2/r_iron_charcoal)"}
 {"stretch": "iii-2", "from": "clay a hand-hour: math/act-3.md, Units", "source": "rate:iii-2/r_clay_dig"}
