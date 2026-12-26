@@ -62,8 +62,10 @@ export class Deck {
   }
   /** Whether it is on the page, or will be as the page is next opened. */
   shows(card: string): boolean { return !this.slots.open || this.slots.has(card); }
-  /** The next draw is an opening of the page. */
-  forget(): void { this.slots.forget(); this.ends = []; this.lines.forget(); }
+  /** The next draw is an opening of the page, come back to: the lines that stand stay. */
+  forget(): void { this.slots.forget(); this.ends = this.ends.filter((e) => e.card !== null && this.lines.holds(e.card)); this.lines.forget(); }
+  /** The page is left. */
+  leave(): void { this.lines.leave(); this.forget(); }
 
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening all stand together, as on today's page. */
@@ -81,8 +83,9 @@ export class Deck {
     if (!opening) this.ends = [...this.ends.filter((o) => !sent.ended.some((e) => e.card === o.card && e.at === o.at)), ...sent.ended];
     const view = opening ? sent : { ...sent, ended: this.ends };
     const there = new Map(view.cards.map((c) => [c.card, c]));
+    this.lines.look(ctx);
     // one that has gone to its place stands here until the page is opened again
-    const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
+    const cards = view.cards.filter((c) => (opening || c.group !== null || slots.has(c.card)) && !this.lines.holds(c.card));
     // a begun job that nobody is on stands first of what could be started
     const first = [...cards].sort((a, b) => Number(unworked(b)) - Number(unworked(a)));
     const wanted = new Map(first.map((c) => [c.card, this.groupOf(c, view)]));

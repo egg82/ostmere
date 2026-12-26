@@ -129,6 +129,150 @@
         }
       }
     },
+    "/api/town/preview": {
+      "post": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Preview Town",
+        "description": "What the actions would do, on a copy. Nothing is stored or counted.",
+        "operationId": "preview_town",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewReply"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/town/times": {
+      "post": {
+        "tags": [
+          "town"
+        ],
+        "summary": "Ask Times",
+        "description": "When the card would be done after each action by itself. Nothing is stored or counted.",
+        "operationId": "ask_times",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimesReply"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "no_account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found: the account has no game yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "invalid_decision: the request does not fit the models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "save_unavailable (Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/town": {
       "post": {
         "tags": [
@@ -569,78 +713,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PartyReply"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "no_account",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "not_found: the account has no game yet",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "invalid_decision: the request does not fit the models",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "save_unavailable (Retry-After)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/town/preview": {
-      "post": {
-        "tags": [
-          "town"
-        ],
-        "summary": "Preview Town",
-        "description": "What the actions would do, on a copy. Nothing is stored or counted.",
-        "operationId": "preview_town",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PreviewRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PreviewReply"
                 }
               }
             }
@@ -4078,7 +4150,7 @@
             "type": "string"
           },
           "when": {
-            "$ref": "#/components/schemas/When"
+            "$ref": "#/components/schemas/ashfall_app__api__game__day__waits__When"
           },
           "and_when": {
             "anyOf": [
@@ -7343,7 +7415,7 @@
             "type": "string"
           },
           "when": {
-            "$ref": "#/components/schemas/When",
+            "$ref": "#/components/schemas/ashfall_app__api__game__day__waits__When",
             "description": "A store's two marks, a need, or beside one of those a season. No other kind is taken."
           },
           "and_when": {
@@ -7398,6 +7470,87 @@
           "name"
         ],
         "title": "Thing",
+        "type": "object"
+      },
+      "Times": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "times",
+            "title": "Kind",
+            "type": "string"
+          },
+          "whens": {
+            "description": "One for each action of the request, in its order. None: its time can't be told.",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ashfall_app__api__game__answers__When"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Whens",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "whens"
+        ],
+        "title": "Times",
+        "type": "object"
+      },
+      "TimesReply": {
+        "discriminator": {
+          "mapping": {
+            "catching_up": "#/components/schemas/CatchingUp",
+            "refused": "#/components/schemas/Refused",
+            "times": "#/components/schemas/Times"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Times"
+          },
+          {
+            "$ref": "#/components/schemas/Refused"
+          },
+          {
+            "$ref": "#/components/schemas/CatchingUp"
+          }
+        ]
+      },
+      "TimesRequest": {
+        "additionalProperties": false,
+        "description": "When the card would be done after each of these, tried by itself on a copy. For the keys of a share on a card.",
+        "properties": {
+          "after": {
+            "title": "After",
+            "type": "integer"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "trying": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Trying",
+            "type": "array"
+          }
+        },
+        "required": [
+          "after",
+          "card",
+          "trying"
+        ],
+        "title": "TimesRequest",
         "type": "object"
       },
       "Tone": {
@@ -7882,31 +8035,6 @@
         "title": "Waste",
         "type": "object"
       },
-      "When": {
-        "discriminator": {
-          "mapping": {
-            "need": "#/components/schemas/NeedIs",
-            "otherwise": "#/components/schemas/Otherwise",
-            "season": "#/components/schemas/SeasonIs",
-            "store": "#/components/schemas/OnStore"
-          },
-          "propertyName": "kind"
-        },
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/OnStore"
-          },
-          {
-            "$ref": "#/components/schemas/SeasonIs"
-          },
-          {
-            "$ref": "#/components/schemas/NeedIs"
-          },
-          {
-            "$ref": "#/components/schemas/Otherwise"
-          }
-        ]
-      },
       "Why": {
         "enum": [
           "stale",
@@ -7950,6 +8078,57 @@
         "description": "Text for the player, numbers already filled.",
         "minLength": 1,
         "type": "string"
+      },
+      "ashfall_app__api__game__answers__When": {
+        "additionalProperties": false,
+        "properties": {
+          "lands_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the card is done. None: not as far as it looked, or ever."
+          },
+          "until_at": {
+            "$ref": "#/components/schemas/At",
+            "description": "How far ahead it looked."
+          }
+        },
+        "required": [
+          "lands_at",
+          "until_at"
+        ],
+        "title": "When",
+        "type": "object"
+      },
+      "ashfall_app__api__game__day__waits__When": {
+        "discriminator": {
+          "mapping": {
+            "need": "#/components/schemas/NeedIs",
+            "otherwise": "#/components/schemas/Otherwise",
+            "season": "#/components/schemas/SeasonIs",
+            "store": "#/components/schemas/OnStore"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/OnStore"
+          },
+          {
+            "$ref": "#/components/schemas/SeasonIs"
+          },
+          {
+            "$ref": "#/components/schemas/NeedIs"
+          },
+          {
+            "$ref": "#/components/schemas/Otherwise"
+          }
+        ]
       }
     }
   }

@@ -1,31 +1,42 @@
-// The line of a job that has just ended has the card's tile, dimmed, with nothing to press, and goes as a card that is over does
-// (SC22): no finger down and 1.5 seconds after the last press, or 8 at most. It stands that long at the least.
+// The line of a job that has just ended has the card's tile, dimmed, with nothing to press. One that ended while Tasks wasn't open
+// stands until the page is left. One that ends while the player watches stands 8 seconds at the least, whatever is pressed, and
+// then goes with no finger down and 1.5 seconds after the last press (801), or, after 8 seconds more of that wait, at the next
+// moment no finger is down (SC22). The same job's new row waits until the line has gone.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../../src/api/reset";
-import { FakeEvent } from "../../../fake-dom";
+import { FakeEvent, fakeDocument } from "../../../fake-dom";
 import { page, payload, changed, type Page } from "../../page";
-import { at, send } from "../tiles";
+import { at, send, type Card, type View } from "../tiles";
 
 const end = (card: string, when: number): Wire["Ended"] =>
   ({ card, name: `the ${card}`, result: null, lines: [], hurts: [{ person: "p", name: "Nan", bed_until: 9e9, work_until: 9e9 }], left_undone: false, replaced: false, at: when, unheard: false });
-const view = at([{ group: "could_start" }], { ended: [end("a", 5), end("b", 6), end("c", 7)] });
+const OPENED = payload<Wire["Shown"]>("thirty_cards").view.at;
+const other: Partial<Card> = { group: "could_start" };
+const quiet = at([other]);
+const before = at([other], { ended: [end("a", 5), end("b", 6), end("c", 7)] });
+const during = at([other], { ended: [end("a", OPENED + 100), end("b", OPENED + 101), end("c", OPENED + 102)] });
 
 let ms = 0;
-const timers: { f: () => void; ms: number }[] = [];
-const up = async (): Promise<Page> => {
+const timers: { f: () => void; due: number }[] = [];
+const up = async (first: View): Promise<Page> => {
   timers.length = 0;
-  const p = await page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => view); }, () => ms);
-  Object.assign(window, { setTimeout: (f: () => void, after: number) => timers.push({ f, ms: after }), clearTimeout: () => undefined });
-  send(p, view);   // drawn again with this window's timers
+  const p = await page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => first); }, () => ms);
+  Object.assign(window, { setTimeout: (f: () => void, after: number) => timers.push({ f, due: ms + after }), clearTimeout: () => undefined });
+  send(p, first);   // drawn again with this window's timers
   return p;
 };
-const pass = (by: number): void => { ms += by; for (const t of timers.splice(0)) if (t.ms <= 1500) t.f(); else timers.push(t); };
+const pass = (by: number): void => { ms += by; for (const t of timers.splice(0)) if (t.due <= ms) t.f(); else timers.push(t); };
+const watched = async (): Promise<Page> => { const p = await up(quiet); send(p, during); return p; };
 const lines = (p: Page): number => p.root.querySelectorAll(".work-page .gone-card").length;
-const tap = (p: Page): void => { for (const type of ["pointerdown", "pointerup"]) p.root.querySelector(".tab")!.dispatchEvent(new FakeEvent(type)); };
+const finger = (p: Page, type: string): void => { p.root.querySelector(".tab")!.dispatchEvent(new FakeEvent(type)); };
+const tap = (p: Page): void => { finger(p, "pointerdown"); finger(p, "pointerup"); };
+const tab = (p: Page, name: string): void => { p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === name)!.click(); };
+const seen = (state: string): void => { Object.assign(document, { visibilityState: state }); fakeDocument.fire(new FakeEvent("visibilitychange"), false); };
+const rowOf = (p: Page, card: string): boolean => p.root.querySelectorAll(".work-page .card-more").some((m) => m.dataset["card"] === card);
 
 // the tile, and nothing on it to press
-let p = await up();
+let p = await up(before);
 assert.equal(lines(p), 3);
 for (const row of p.root.querySelectorAll(".gone-card")) {
   assert.ok(row.classList.contains("unready"), "dimmed");
@@ -36,41 +47,76 @@ const css = readFileSync("src/reset/css/party.css", "utf8");
 assert.ok(/^\.gone-card \.hurt-until::before \{ background: currentcolor; \}$/m.test(css), "nothing in red");
 assert.ok(/^\.work-card\.gone-card > div\.card-tap \{[^}]*cursor: default;/m.test(css), "nothing says it can be pressed");
 
-// untouched, they stand a second and a half
+// ended before the page was opened: they stand however long it is looked at, and pressing changes nothing
+pass(60_000);
+tap(p);
+pass(60_000);
+send(p, { ...before });
+assert.equal(lines(p), 3, "until the page is left");
+// put away and come back to is not leaving it
+seen("hidden");
+seen("visible");
+assert.equal(lines(p), 3, "still there on coming back");
+// left, they have gone for good
+tab(p, "town");
+tab(p, "work");
+assert.equal(lines(p), 0, "gone once the page is left");
+
+// ended while watched: 8 seconds at the least
+p = await watched();
+assert.equal(lines(p), 3);
+pass(7999);
+assert.equal(lines(p), 3);
+pass(1);
+assert.equal(lines(p), 0, "untouched, they go at 8 seconds");
+send(p, { ...during });
+assert.equal(lines(p), 0, "and don't come back with the next view");
+
+// however the page is pressed, and then 1.5 seconds after the last press
+p = await watched();
+for (let n = 0; n < 30; n++) { pass(400); tap(p); }
+assert.equal(lines(p), 3, "pressed every 0.4 s past 8 seconds");
 pass(1499);
 assert.equal(lines(p), 3);
 pass(1);
-assert.equal(lines(p), 0, "they go");
-send(p, { ...view });
-assert.equal(lines(p), 0, "and don't come back with the next view");
-
-// nor when the page is come back to
-p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === "town")!.click();
-p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === "work")!.click();
-assert.equal(lines(p), 0, "one that has gone stays gone");
-
-// 1.5 seconds after the last press
-p = await up();
-pass(1000);
-tap(p);
-pass(50);
-pass(1400);
-assert.equal(lines(p), 3, "a press holds them");
-pass(100);
 assert.equal(lines(p), 0);
 
-// 8 seconds at most, however the page is tapped
-p = await up();
-for (let n = 0; n < 19; n++) { pass(400); tap(p); }
-assert.equal(lines(p), 3, "tapped every 0.4 s, they wait");
-pass(400);
-assert.equal(lines(p), 0, "8 seconds is the longest");
+// and one that has waited out SC22's own 8 seconds on top goes with no finger down, though the presses go on
+p = await watched();
+for (let n = 0; n < 15; n++) { pass(1000); tap(p); }
+pass(999);
+assert.equal(lines(p), 3, "pressed every second, still there just short of 16 seconds");
+pass(1);
+assert.equal(lines(p), 0, "and gone at 16");
 
-// but never from under a finger
-p = await up();
-p.root.querySelector(".tab")!.dispatchEvent(new FakeEvent("pointerdown"));
+// and never from under a finger
+p = await watched();
+finger(p, "pointerdown");
 pass(9000);
 assert.equal(lines(p), 3);
-p.root.querySelector(".tab")!.dispatchEvent(new FakeEvent("pointerup"));
+finger(p, "pointerup");
 pass(50);
+pass(1500);
+assert.equal(lines(p), 0);
+
+// the same job can be started again: its new row waits for the line to have gone
+p = await watched();
+send(p, at([other, { card: "a", name: "the a", group: "could_start" }], { ended: during.ended }));
+assert.equal(lines(p), 3);
+assert.ok(!rowOf(p, "a"), "no row while the line stands");
+pass(8000);
+assert.equal(lines(p), 0);
+assert.ok(rowOf(p, "a"), "then its row");
+
+// so too with one that stands until the page is left, over coming back as well
+p = await up(before);
+send(p, at([other, { card: "a", name: "the a", group: "could_start" }], { ended: before.ended }));
+assert.ok(!rowOf(p, "a"));
+seen("hidden");
+seen("visible");
+assert.equal(lines(p), 3);
+assert.ok(!rowOf(p, "a"), "nor on coming back");
+tab(p, "town");
+tab(p, "work");
+assert.ok(rowOf(p, "a"), "left and opened again, the row");
 assert.equal(lines(p), 0);

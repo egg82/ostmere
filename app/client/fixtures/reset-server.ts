@@ -76,6 +76,11 @@ export function fixtureServer(payloads: Payload[], quiet: Wire["Shown"]): Fixtur
       return Promise.resolve({ kind: "party", party: partyOf(now.view, card, person_ids) });
     },
     preview: () => (forecast ? Promise.resolve(forecast) : Promise.reject(new Error("open preview.json, or name it in `then`, to be answered one"))),
+    times: ({ card, trying }) => {
+      if (forecast?.kind !== "preview") return Promise.reject(new Error("open preview.json, or name it in `then`, to be answered one"));
+      const lands = forecast.landings.find((l) => l.card === card);
+      return Promise.resolve({ kind: "times" as const, whens: trying.map(() => (lands ? { lands_at: lands.lands_at, until_at: forecast.until_at } : null)) });
+    },
     book: () => {
       const revision = now.kind === "view" ? now.view.book.revision : "";
       books.push(revision);

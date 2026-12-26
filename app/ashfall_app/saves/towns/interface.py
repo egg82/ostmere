@@ -54,6 +54,13 @@ class Refused:
 
 
 @dataclass(frozen=True)
+class Timed:
+    """For each try in turn, when the card lands (None: not ever) and how far that look went. None: it can't be told."""
+
+    each: tuple[tuple[int | None, int] | None, ...]
+
+
+@dataclass(frozen=True)
 class Tried:
     """A copy with the actions in it, and what comes of it. None of it was stored."""
 
@@ -107,6 +114,10 @@ class Towns(Protocol):
         """As `read`, with the actions done on a copy and looked ahead from."""
         ...
 
+    def times(self, account_id: int, card: CardId, trying: tuple[Action, ...], after: int) -> Timed | Behind | Refused:
+        """As `read`, with each action done by itself on a copy and looked ahead from until the card lands."""
+        ...
+
 
 class NullTowns:
     def catalogue(self) -> Catalogue:
@@ -134,4 +145,7 @@ class NullTowns:
         raise TownUnavailable("the new game isn't here")
 
     def attempt(self, account_id: int, trying: tuple[Action, ...], after: int, as_saved: bool) -> Tried | Behind | Refused:
+        raise TownUnavailable("the new game isn't here")
+
+    def times(self, account_id: int, card: CardId, trying: tuple[Action, ...], after: int) -> Timed | Behind | Refused:
         raise TownUnavailable("the new game isn't here")

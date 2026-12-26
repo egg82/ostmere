@@ -51,6 +51,10 @@ export class Served implements Server {
     return ask("/preview", sent);
   }
 
+  times(sent: Wire["TimesRequest"]): ReturnType<Server["times"]> {
+    return ask("/times", sent);
+  }
+
   book(): ReturnType<Server["book"]> {
     return ask("/book", undefined);
   }
