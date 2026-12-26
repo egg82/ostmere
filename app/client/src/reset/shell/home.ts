@@ -196,7 +196,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     frame.draw(next, true);
     ctx.more.draw();
     back.draw();
-    if (last.day !== null) { toDay(last.day); again(); }   // Back to a day that a link led away from
+    if (last.day !== null) { toDay(last.day.owner); again(); }   // Back to a day that a link led away from
   }
   function recount(): void {
     if (!view) return;

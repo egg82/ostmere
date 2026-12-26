@@ -4,7 +4,7 @@ import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
 import { nameOf } from "./facts";
-import { holds, kept, keyOf, refOf, shareOf, type Ref } from "./shares";
+import { holds, kept, keyOf, offers, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -28,6 +28,12 @@ export class Editing {
     const id = this.picked.get(this.owner), held = this.day.active ?? this.day.running;
     if (id === "") return NONE;
     return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes.find((m) => m.mix === held) ?? NONE;
+  }
+
+  /** A new one, or one that the day's list still offers (list/list.ts). */
+  has(id: string): boolean {
+    const { view, day } = this;
+    return id === "" || view.mixes.some((m) => m.mix === id && (m.mix === (day.running ?? day.active) || m.mix === day.active || offers(view, day, m)));
   }
 
   /** A new mix, not saved. */

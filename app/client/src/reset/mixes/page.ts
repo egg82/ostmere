@@ -1,6 +1,6 @@
 // The mix editor (SC37 to SC43): one person's day, the jobs of one mix with one of them open, and what an edit does.
 import { el } from "../../ui/dom";
-import type { Screen, ScreenContext, View } from "../shell/screen";
+import type { DayLeft, Screen, ScreenContext, View } from "../shell/screen";
 import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { queuePlan } from "../queue/plan";
@@ -45,6 +45,8 @@ export class MixPage extends MixSends implements Screen {
   private readonly twice;
   /** The mix to open on, until a view is there to open it. */
   private wanted: string | null = null;
+  /** `wanted` is what a link out of this page left. */
+  private resumed = false;
   private adding = false;
   /** The store whose makers the tiles show, in place of all that could be added. */
   private short: string | null = null;
@@ -111,10 +113,18 @@ export class MixPage extends MixSends implements Screen {
     this.wanted = mix ?? null;
     this.made = made ?? null;
     this.from = null;
+    this.resumed = false;
     this.recalled = "";
     this.adding = mix === "";
     this.now?.picked.delete(owner);
     if (this.now) { this.now.owner = owner; this.restart(); }
+  }
+
+  /** As a link out of it left the page: a new mix keeps what is in it. */
+  resume({ owner, mix, from, made }: DayLeft): void {
+    this.show(owner, mix, made ?? undefined);
+    this.from = from ?? null;
+    this.resumed = true;
   }
 
   /** From the head's list. */
@@ -138,10 +148,12 @@ export class MixPage extends MixSends implements Screen {
     this.now.view = view;
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
-    const wanted = this.wanted;
+    let wanted = this.wanted;
     this.wanted = null;
+    // what was left may be gone, or no longer this row's: then it is the one that runs
+    if (this.resumed && wanted !== null && !this.now.has(wanted)) { wanted = null; this.from = this.made = null; }
     if (wanted !== null) this.now.picked.set(this.owner, wanted);
-    if (wanted === "") this.empty();
+    if (wanted === "" && !this.resumed) this.empty();
     if (news || wanted !== null) this.foresee();
     this.redraw();
   }
@@ -261,6 +273,7 @@ export class MixPage extends MixSends implements Screen {
       undo: draft.steps.length > 0, save, saving: this.saving, says: two ? mine : ctx.word("save"), all: two && !unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
+    if (this.node.isConnected) ctx.visited.day = { owner: this.owner, mix: mix.mix, from: this.from, made: this.made };
     this.sheet.draw(this.sheetShown(now), unanswered, this.asking ? this.said.textContent : "");
     if (unanswered && !this.asking) noAnswer(ctx, this.said, this.foot.save);
     this.said.hidden = this.asking !== null || this.said.textContent === "";
