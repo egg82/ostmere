@@ -106,11 +106,11 @@ def test_a_line_in_the_mix_has_its_setting_fall_too() -> None:
 def test_a_card_that_comes_back_reads_its_price_again() -> None:
     price = (Case(READY, {StoreId("wood"): Fraction(7)}), Case(ALWAYS, {StoreId("wood"): Fraction(4)}))
     made = small(cards=(replace(job(work=6, again=EachSeason("drift")), inputs=price),))
-    loop = begun(holding(wood=20), made, told(), {"job": 1})
+    loop = begun(send(holding(wood=20), JOB, ()), made, told(), {"job": 1})
     assert ends(loop, 7).last and there(loop.economy, "wood") == 16
     rested = begun(loop.economy, made, told(), {"job": 1})
     assert rested.run(DAY) is None
-    back = begun(at_dawn(rested.economy, made, told(True, season="drift"), Dawn.TURN), made, told(True, season="drift"), {"job": 1})
+    back = begun(send(at_dawn(rested.economy, made, told(True, season="drift"), Dawn.TURN), JOB, ()), made, told(True, season="drift"), {"job": 1})
     assert ends(back, 7).last and there(back.economy, "wood") == 9
 
 

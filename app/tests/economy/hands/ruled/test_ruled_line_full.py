@@ -10,6 +10,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import Do, Effect, On, Per
 from ashfall_app.design.ids import PLAYER, StateId
 from ashfall_app.design.parts.levels import Level, Measures
+from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import AmountMark, Day, NeedIs, OnStore, Queued, QueuedRun, Rule, TapRule
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -109,6 +110,7 @@ def test_a_line_whose_full_store_a_build_still_wants_goes_on() -> None:
     wall = replace(card("wall", {"wattle": 60}), when=made.cards[WEAVE].when)
     made = replace(made, cards={**made.cards, wall.id: wall})
     loop = ruled(made, FILL, wattle=units(60) - units(1) // 2)
+    loop.economy = send(loop.economy, wall.id, ())
     assert loop.now().wants and on(through(loop, 1)) == {PLAYER: {"weave": 1}}, "half a thing short of what the wall starts with"
     assert not through(loop, HOUR).now().wants, "it got the rest and started"
 

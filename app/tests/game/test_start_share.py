@@ -107,9 +107,9 @@ def test_it_is_refused_whole(offered: Save, made: Catalogue) -> None:
         assert isinstance(got, Refusal) and got.why is why, (action, got)
 
 
-def test_a_job_with_a_share_is_tapped_as_before(offered: Save, made: Catalogue) -> None:
+def test_a_share_saved_in_the_running_mix_starts_the_job(offered: Save, made: Catalogue) -> None:
     mixed = did(offered, made, SaveMix(MAIN, parts(offered), None))
-    assert not card(view(mixed, made)).share_ask
+    assert not card(view(mixed, made)).share_ask and state_of(mixed.economy, JOB).work is not None
     got = act(mixed, made, mixed.economy.time, StartShare(JOB, MAIN, parts(offered)), mixed.actions)
     assert isinstance(got, Refusal) and got.why is Why.GONE
 
@@ -139,7 +139,7 @@ def test_a_job_short_of_a_store_with_no_share_has_no_start(offered: Save, made: 
     assert short.one_tap is None and not short.share_ask
     mixed = did(offered, made, SaveMix(MAIN, parts(offered), None))
     kept = replace(mixed, economy=replace(mixed.economy, cards=bare, stores={**mixed.economy.stores, WOOD: empty[WOOD]}))
-    assert card(view(kept, made)).one_tap is card(view(mixed, made)).one_tap is not None
+    assert card(view(kept, made)).one_tap is None, "its share is the start (SC81): it waits for the store alone"
     assert card(view(replace(offered, economy=replace(economy, cards=bare)), made)).share_ask
 
 

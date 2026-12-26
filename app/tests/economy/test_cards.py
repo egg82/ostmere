@@ -40,7 +40,7 @@ def why(loop: Loop, made: Card) -> tuple[Wait, ...]:
 
 def test_a_stage_waits_for_what_it_needs_and_the_card_says_so() -> None:
     made = job({"wood": 4}, 6, stages=2, needs={2: ANSWERED})
-    loop = begun(holding(wood=3), small(rate("wood", On.STORE, "wood", 1), cards=(made,)), hands={"job": 3})
+    loop = begun(send(holding(wood=3), made.id, ()), small(rate("wood", On.STORE, "wood", 1), cards=(made,)), hands={"job": 3})
     assert loop.run(1) is None and why(loop, made) == (Wait.PILE,)
     assert ends(loop, 24).stage == 1
     loop.run(loop.economy.time + 10 * DAY)
