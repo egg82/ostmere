@@ -2900,7 +2900,11 @@
    },
    {
     "word": "ran_out",
-    "text": "There's nothing left for {card}. The rest of your mix has its time."
+    "text": "Nothing left for: {card}. The rest of your mix has its time."
+   },
+   {
+    "word": "ran_out_all",
+    "text": "Nothing left for: {card}. Your mix has nothing to do now."
    },
    {
     "word": "stopped_edit",
