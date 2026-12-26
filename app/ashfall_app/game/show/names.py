@@ -94,10 +94,15 @@ def _raid_names(d: Desk, raids: Sequence[RaidView]) -> Names:
 
 
 def _said(d: Desk, cause: str) -> str:
-    text = d.cause(cause)
-    for person in d.words.people:
-        if f"{{{person}}}" in text:
-            text = text.replace(f"{{{person}}}", called(d, person, d.facts))
+    return filled(d, d.cause(cause))
+
+
+def filled(d: Desk, text: str) -> str:
+    """A cause's word with its blanks said: a person by their name, a crew by its lead's."""
+    who = {c.crew: c.lead for c in d.catalogue.crews if c.lead and d.facts.holds(c.when)}
+    for blank, person in [*((person, person) for person in d.words.people), *who.items()]:
+        if f"{{{blank}}}" in text:
+            text = text.replace(f"{{{blank}}}", called(d, person, d.facts))
     return text
 
 

@@ -63,10 +63,6 @@ class Known(Protocol):
         """The player's Arcana level (EN84)."""
         ...
 
-    def on_screen(self, facts: Facts) -> tuple[CardId, ...]:
-        """The cards the page shows now (EN51)."""
-        ...
-
 
 class NothingKnown:
     """The neutral answer: no card touched, nobody out, every store empty and with no cap."""
@@ -95,13 +91,10 @@ class NothingKnown:
     def arcana(self) -> int:
         return 0
 
-    def on_screen(self, facts: Facts) -> tuple[CardId, ...]:
-        return ()
-
 
 @dataclass(frozen=True)
 class FromEconomy(NothingKnown):
-    """What is on screen (item E4) and the player's levels (item E3) are still the neutral answer."""
+    """The player's levels (item E3) are still the neutral answer."""
 
     economy: Economy
     catalogue: Catalogue

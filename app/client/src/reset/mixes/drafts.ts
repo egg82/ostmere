@@ -93,8 +93,7 @@ export class Drafts {
   }
 
   sending(mix: string, sent: Saved): void {
-    const d = this.by.get(mix);
-    if (d) this.keep(mix, { ...d, sent });
+    this.keep(mix, { ...(this.by.get(mix) ?? fresh(sent.parts)), sent });
   }
 
   /** A draft whose save is in the saved mixes is done, answered or not. What was edited since stays, made from what was saved. */
@@ -123,8 +122,9 @@ export class Drafts {
     }
   }
 
+  /** What was sent from it stays noted, whatever it is edited to, until it lands or the draft is dropped. */
   keep(mix: string, d: Draft): void {
-    this.by.set(mix, d);
+    this.by.set(mix, { sent: this.by.get(mix)?.sent, ...d });
     this.write();
   }
 

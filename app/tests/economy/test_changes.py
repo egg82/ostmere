@@ -5,8 +5,9 @@ from fractions import Fraction
 from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.effects import Do, On, Per
 from ashfall_app.design.records import Move
+from ashfall_app.economy.changes import show
 from ashfall_app.economy.state import CardState
-from ashfall_app.economy.steps import CardsShown, Change, RaidsTold, Reopen, Step, apply, begin
+from ashfall_app.economy.steps import Change, RaidsTold, Reopen, Step, apply, begin
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import DAY, OPEN, card, rate, small, there
@@ -56,8 +57,9 @@ def test_the_page_and_a_card_done_again_are_kept() -> None:
     begun = begin(made, DAY)
     raided = replace(begun, time=9, raids=replace(begun.raids, untold=((made.cards[CardId("wall")].place, None, 1),)),
                      cards={CardId("wall"): CardState(stage=1, turns=1)})
-    step = apply(raided, made, facts_of(made, OPEN), (Reopen(CardId("wall")), CardsShown((CardId("wall"),)), RaidsTold(len(raided.raids.untold))))
-    assert step.economy.cards == {CardId("wall"): CardState(turns=2, first_shown=9)} and not step.economy.raids.untold
+    step = apply(raided, made, facts_of(made, OPEN), (Reopen(CardId("wall")), RaidsTold(len(raided.raids.untold))))
+    assert step.economy.cards == {CardId("wall"): CardState(turns=2)} and not step.economy.raids.untold
     assert (Fact.STAGE, "wall") in step.changed
-    again = apply(replace(step.economy, time=20), made, facts_of(made, OPEN), (CardsShown((CardId("wall"),)),))
-    assert again.economy.cards == step.economy.cards
+    shown = show(step.economy, (CardId("wall"),))
+    assert shown.cards == {CardId("wall"): CardState(turns=2, first_shown=9)}
+    assert show(replace(shown, time=20), (CardId("wall"),)).cards == shown.cards
