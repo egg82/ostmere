@@ -10,6 +10,7 @@ from ..design.parts.kept import Holder
 from ..design.ids import EffectId
 from .cardlife.odds import built
 from .working.chain import rates_of
+from .nights.lamps import MEND
 from .nights.lenses import CRACK
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
@@ -26,7 +27,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 4},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 49, "visit": 9}},
+           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 48, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
     "E5": {On.CAP: {"people": 23, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 7},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 23, "people": 37}},
@@ -101,7 +102,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling,
-                       *plan.raiding, *(e for e in (catalogue.effects.get(CRACK),) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)}
+                       *plan.raiding, *(e for e in map(catalogue.effects.get, (CRACK, MEND)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

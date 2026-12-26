@@ -15,6 +15,7 @@ from ..design.parts.worked_out import counted as is_counted
 from ..engine.core.ids import SkillId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .working.feeding import GIVEN
+from .nights.lenses import LENSES
 from .hands.bar import is_full
 from .limits import levels
 from .nights.counted import COUNTED
@@ -238,8 +239,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "no_meal": Row(lambda seen: dry(seen.town), lambda seen: turns_of_pot(seen.town)), **{str(state): _out(store) for store, state in EMPTY.items()},
     "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
-    "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480),
-    "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
+    "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480), "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
     "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
     "oil_nights": Row(lambda seen: nights_of_oil(seen.town), lambda seen: nights_of_oil_turns(seen.town)),
     "stores_long": Row(_lasts_long, lambda seen: ((MEALS, _long(seen)),)),
@@ -250,7 +250,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     BAR_FULL: Row(lambda seen: BAR_FULL in seen.town.economy.tallies or is_full(seen.workers)),
     **{name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in (PEN_UNFED, TOOK_PELTS)},
     **{name: Row(lambda seen, of=of: of(seen.town.economy)) for name, of in COUNTED.items()},
-    **{name: Row(lambda seen, of=of: of(seen.town)) for name, of in GIVEN.items()}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW), "face_fell": Row(lambda seen: face_fell(seen.town.economy)),
+    **{name: Row(lambda seen, of=of: of(seen.town)) for name, of in (GIVEN | LENSES).items()}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW), "face_fell": Row(lambda seen: face_fell(seen.town.economy)),
     "relight_due": Row(lambda seen: walk_owed(seen.town.economy)), "oil_holds": Row(lambda seen: days_of_oil(seen.town, seen.day(LAMP_OIL).comes) is None),
     "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
     "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),

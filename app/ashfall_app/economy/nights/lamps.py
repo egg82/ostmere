@@ -35,13 +35,26 @@ RELIGHT = EffectId("iv-7/r_dark_relight")
 """The walk out to light the far pair again. The pair is dark until it is done (`relight_due`)."""
 
 
+MEND = EffectId("v-1/r_dark_mend")
+"""The walk that carries new lenses out, and puts those brought in back (EN87). The pair is out until it is done."""
+LENS = StoreId("lens")
+CRACKED = "cracked:"
+"""A tally by dark lamp: when its lens cracked, until a new one is carried out."""
+
+
+def lens_cracked(economy: Economy) -> int:
+    return sum(name.startswith(CRACKED) for name in economy.tallies)
+
+
 def walk_owed(economy: Economy) -> bool:
     return any(claim.source == RELIGHT and claim.done_at is None for claim in economy.claims)
 
 
 def waits_for_oil(economy: Economy, claim: Claim) -> bool:
-    """Nobody walks out while there is no oil for the pair."""
-    return claim.source == RELIGHT and UNLIT + OIL_LOW in economy.tallies
+    """Nobody walks out while there is no oil for the pair, or with new lenses until the store holds them."""
+    if claim.source == MEND and amount_in(economy, LENS) < lens_cracked(economy) * QUANTITY_SCALE:
+        return True
+    return claim.source in (RELIGHT, MEND) and UNLIT + OIL_LOW in economy.tallies
 
 
 def went_dark(economy: Economy) -> bool:
@@ -92,7 +105,8 @@ def _all_lit(town: Town) -> Town:
     return replace(town, facts=town.facts.supposing({(Fact.STATE, FAR_LAMPS): "lit"}))
 
 
-def _pair_dark(town: Town) -> Town:
+def pair_dark(town: Town) -> Town:
+    """As if the far lamps were out."""
     return replace(town, facts=town.facts.supposing({(Fact.STATE, FAR_LAMPS): "dark"}))
 
 
@@ -131,7 +145,7 @@ def darkened(town: Town) -> Economy:
     after = _after_house(town)
     short = there == 0 if after else road > 0 and there < whole
     low = not (after and _way_in_use(town)) and (short or was_low and there < ROAD_NIGHTS * road)
-    pair = int((whole - _wanted(_pair_dark(lit))[0]) * QUANTITY_SCALE)
+    pair = int((whole - _wanted(pair_dark(lit))[0]) * QUANTITY_SCALE)
     stores = town.economy.stores
     if low and 0 < pair <= amount_in(town.economy, FAR_OIL):
         low = False

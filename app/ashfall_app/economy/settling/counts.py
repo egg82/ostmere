@@ -13,7 +13,8 @@ COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): 
 """What the town counts for itself, by the word a rate counts it with."""
 ROAD_LAMPS, BRIGHT_LAMPS = Measured("game:road_lamps"), Measured("game:road_lamps_bright")
 HAND_LAMPS = Measured("game:road_lamps_by_hand")
-"""Until the cold has a way of its own, each lamp on the road is a plain one warmed by hand."""
+"""Until the cold has a way of its own, each lamp on the road is a plain one warmed by hand. The far pair isn't, once `road_oil` is
+set."""
 SAME_AS: Mapping[Target, Target] = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
 """The words that are one kept state under another name."""
 COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, *SAME_AS})
@@ -38,7 +39,7 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence
         return COUNTS[target](economy)
     target = SAME_AS.get(target, target)
     if target in (ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS):
-        return _road_lamps(facts, target == BRIGHT_LAMPS)
+        return _road_lamps(facts, target == BRIGHT_LAMPS, target == HAND_LAMPS)
     if isinstance(target, StateTarget):
         n = _whole(facts.value((Fact.STATE, target.state)))
         return max(0, n - _out(facts)) if target == PLAIN_LAMPS else n
@@ -65,13 +66,14 @@ def counted_for(effect: Effect, facts: KeptFacts) -> KeptFacts:
     return facts.supposing({(Fact.STATE, "lamps_dark"): _whole(facts.value((Fact.STATE, "lamps_gone")))})
 
 
-def _road_lamps(facts: KeptFacts, bright: bool) -> int:
+def _road_lamps(facts: KeptFacts, bright: bool, warmed: bool = False) -> int:
     """The lamps that stand, less what is out (EN129). The dimmed ones are the furthest, as the dark ones are."""
     lamps = _standing(facts)
     if facts.value((Fact.STATE, "lamps_lit")) == "second":
         lamps //= 2
     dimmed = DIMMED.get(str(facts.value((Fact.STATE, "dimmed"))), 0) if bright else 0
-    return max(0, lamps - max(_out(facts), dimmed))
+    pair = FAR_PAIR if warmed and facts.value((Fact.STATE, "road_oil")) else 0
+    return max(0, lamps - max(_out(facts), dimmed, pair))
 
 
 def lamps_to_keep(economy: Economy, facts: KeptFacts) -> Mapping[str, int]:
@@ -87,8 +89,9 @@ def _standing(facts: KeptFacts) -> int:
 
 
 def _out(facts: KeptFacts) -> int:
-    """The far pair may be among the lamps that are out, and none comes off twice."""
-    pair = FAR_PAIR if facts.value((Fact.STATE, FAR_LAMPS)) == "dark" else 0
+    """The far pair may be among the lamps that are out, and none comes off twice. A lamp without its lens is out (EN87)."""
+    lensless = facts.value((Fact.STATE, "lens_in")) or facts.value((Fact.STATE, "lens_cracked"))
+    pair = FAR_PAIR if lensless or facts.value((Fact.STATE, FAR_LAMPS)) == "dark" else 0
     return max(pair, _whole(facts.value((Fact.STATE, "lamps_dark"))))
 
 

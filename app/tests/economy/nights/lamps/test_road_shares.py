@@ -64,3 +64,12 @@ def test_the_twelve_lamps_and_their_second_working_are_what_the_card_says(made: 
 def test_a_town_already_on_the_road_plays_on_with_the_share_held(made: Catalogue) -> None:
     """With no oil in store the far pair go dark at the first dusk, so four of its six are left."""
     assert taken(made, "iv-7/r_beacon_share", BEACON | lamps(6), days=2) == (16, 0)
+
+
+@pytest.mark.parametrize("road_oil", ["spirit", "hand", "dark"])
+def test_once_the_roads_oil_is_set_the_far_pair_is_not_warmed_by_hand_and_comes_off_once(made: Catalogue, road_oil: str) -> None:
+    facts = ROAD | lamps(12) | {(Fact.STATE, "road_oil"): road_oil}
+    assert taken(made, "iv-7/r_road_plain_share", facts) == (20, 0)
+    assert taken(made, "iv-7/r_road_plain_share", facts, dark=True) == (20, 0)
+    lensless = facts | {(Fact.OPENED, "v-1"): True, (Fact.STATE, "lens_cracked"): 1}
+    assert taken(made, "iv-7/r_road_plain_share", lensless, dark=True) == (20, 0)
