@@ -7,7 +7,7 @@ from functools import lru_cache
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Value
 from ..design.facts import KeptFacts
-from ..design.ids import StateId
+from ..design.ids import BeatId, StateId
 from ..design.until_change.same import Same
 from ..economy import arcana, crews_mixes
 from ..economy.nights.jars import JARS, brought
@@ -122,6 +122,8 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     called after every such change, and once as a save is loaded, before time moves."""
     if (economy := stocked(save.economy, catalogue)) is not save.economy:
         save = replace(save, economy=economy)
+    if BeatId("still_turn") in save.story.seen and (grown := StateId("beds_grown")) not in save.story.states:   # it played before it set this (829)
+        save = replace(save, story=replace(save.story, states={**save.story.states, grown: True}))
     while True:
         if (economy := brought(save.economy, save.story.states.get(StateId(JARS)))) is not save.economy:
             save = replace(save, economy=economy)
