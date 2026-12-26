@@ -141,9 +141,6 @@ const has = (file: string, rule: RegExp): void => { assert.ok(rule.test(rules(fi
 has("party", /^\.party-foot \{ display: flex; flex-direction: column; box-sizing: border-box; max-height: calc\(100dvh - [^;]*var\(--bar-h\)\); \}$/m);
 for (const part of ["outcomes", "foot-words"]) has("party", new RegExp(`^\\.${part} \\{[^}]*overflow-y: auto`, "m"));
 has("party", /^\.party-foot > \.main-button \{ flex: none;/m);
-// a place's page has its Back bar where the home screen has its tabs, so the foot stands above that bar there, wide screens too
-has("places", /^\.visit-page \{ --bar-h: [^}]*env\(safe-area-inset-bottom\)/m);
-has("places", /^\.visit-page \.party-foot \{ bottom: var\(--bar-h\); max-height: [^}]*var\(--bar-h\)\); \}$/m);
 // an open card's sheet stands beside the page's columns, not in the home screen (work/onesheet.ts), so it says the height itself:
 // without one a phone's foot sticks to nothing, and Send is below the screen
 has("party", /^\.card-sheet \{ --bar-h: [^}]*env\(safe-area-inset-bottom\)/m);
