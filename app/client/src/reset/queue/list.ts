@@ -117,11 +117,11 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
 /** `read`: nothing on the row can be pressed, and where "Out" stands the room is left empty. */
 function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean): Line {
   const node = el("li", "tq-row"), pick = el("div", "tq-pick"), out = el(read ? "span" : "button", "tq-side"), lacks = el("span", "tq-lacks"), grip = moves.grip(node);
-  const number = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
+  const words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
   let at = 0, drawn = "";
   let short = new Map<string, { node: HTMLElement }>();
   words.append(name, " ", full, small);
-  pick.append(number, words);
+  pick.append(words);
   node.append(grip.cell, pick, out, lacks, grip.menu);
   if (!read) {
     out.setAttribute("type", "button");
@@ -141,7 +141,6 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean): Li
       grip.draw(read ? null : key);
       const on = view.queued_on === place, said = rowName(ctx, row);
       node.classList.toggle("on", on);
-      setText(number, String(place + 1));
       setText(name, row.name);
       full.hidden = !waits(view, row);
       setText(full, full.hidden ? "" : ctx.word("full"));
