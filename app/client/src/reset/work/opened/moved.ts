@@ -6,7 +6,7 @@ import { fill } from "../../places/townsrow";
 import type { ScreenContext, View } from "../../shell/screen";
 import { ledTo, named } from "../../talk/leads";
 import { shortBy, type Card } from "../facts";
-import { fullHere, madeBy } from "../tile";
+import { fullFor, madeBy } from "../tile";
 
 /** `says`: now and after. `goes`: the store whose rate and end stand under it. `there`: the part of what it asks that there is, where that is short. */
 interface Move { key: string; id: string; name: string; says: (Node | string)[]; goes: View["stores"][number] | undefined; there: number | null }
@@ -16,7 +16,7 @@ export function movesOf(ctx: ScreenContext, view: View, card: Card): Move[] {
   const takes = card.price.map((p, at): Move => ({
     key: `${at}/${p.store}`, id: p.store, name: p.name, says: [taken(ctx, view, p)], goes: storeOf(view, p.store), there: shortBy(p) > 0 ? 1 - shortBy(p) / p.need_units : null }));
   const gives = madeBy(view, card).map((s): Move => ({
-    key: `to/${s.store}`, id: s.store, name: s.name, says: fullHere(ctx, s) ? [] : given(ctx, view, card, s) ?? [], goes: takes.some((t) => t.id === s.store) ? undefined : s.row, there: null }));
+    key: `to/${s.store}`, id: s.store, name: s.name, says: fullFor(ctx, card, s) ? [] : given(ctx, view, card, s) ?? [], goes: takes.some((t) => t.id === s.store) ? undefined : s.row, there: null }));
   return [...takes, ...gives];
 }
 

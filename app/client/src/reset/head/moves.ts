@@ -39,7 +39,8 @@ export function given(ctx: ScreenContext, view: View, card: Card, made: { store:
   const there = heldAt(store.now, ctx.now());
   // of a round that the hands are on the view has what was left as it was sent
   const from = handsOn(view, card) ? heldAt(store.now, view.at) : there;
-  const then = Math.max(there, store.cap === null ? from + units : Math.min(store.cap, from + units));
+  const whole = card.makes_whole.includes(made.store);   // past the room if need be (847)
+  const then = whole || store.cap === null ? from + units : Math.max(there, Math.min(store.cap, from + units));
   const moved = change(ctx, itemsStored(store, there), itemsStored(store, then));
   return store.cap === null ? [moved] : around(ctx, "amount", { n: GAP, cap: itemsHeld(store.cap) }, moved);
 }
