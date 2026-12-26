@@ -291,3 +291,8 @@
 {"id": "stopped_add", "kind": "state", "text": "Add {new}, and take {card} out.", "where": "the editor, the first time a mix stops: the second step", "serves": "SC43", "from": "new"}
 {"id": "stopped_save", "kind": "state", "text": "Save, and the mix runs again.", "where": "the editor, the first time a mix stops: the last step", "serves": "SC43", "from": "new"}
 {"id": "ran_out", "kind": "state", "text": "There's nothing left for {card}. The rest of your mix has its time.", "where": "the strip, once, when a job in the player's mix has used up what it lived on", "serves": "SC43", "from": "new"}
+{"id": "hands_busy", "kind": "state", "text": "Your hands are busy with {card} until its bar is full.", "where": "an everyday job's card, opened by a tap while the player's own hands are on another job and Next can't take the tap", "serves": "SC23", "from": "new"}
+{"id": "picked_now", "kind": "state", "text": "Work starts right away.", "where": "an answer that picks a job, while the stores can pay for it", "serves": "SC81", "from": "new"}
+{"id": "picked_wait", "kind": "state", "text": "You're short for now. It goes to the top of Next, and starts when you have enough.", "where": "an answer that picks a job, while the stores can't pay for it", "serves": "SC81", "from": "new"}
+{"id": "picked_row", "kind": "state", "text": "You said you'd do this, so it stays here until it starts.", "where": "under Next, in the opened row of a job that an answer picked", "serves": "SC81", "from": "new"}
+{"id": "picked_gone", "kind": "state", "text": "{card} can't be done any more, so it's off the list.", "where": "the strip, once, when a picked job leaves Next without having started", "serves": "SC81", "from": "new"}
