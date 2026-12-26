@@ -2,9 +2,9 @@
 import type { Wire } from "../../api/reset";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
-import { Drafts, edited, type Draft } from "./drafts";
+import { Drafts, edited, fresh, type Draft } from "./drafts";
 import { nameOf } from "./facts";
-import { kept, keyOf, mayRun, refOf, shareOf, type Ref } from "./shares";
+import { kept, keyOf, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -23,10 +23,11 @@ export class Editing {
     return this.view.days.find((d) => d.owner === this.owner) ?? this.view.days[0]!;
   }
 
+  /** The one picked, or else the day's own. A day with none opens on a new mix, never on another day's. */
   get mix(): Mix {
-    const id = this.picked.get(this.owner) ?? this.day.active ?? this.day.running;
+    const id = this.picked.get(this.owner), held = this.day.active ?? this.day.running;
     if (id === "") return NONE;
-    return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes.find((m) => mayRun(this.view, this.day, m.mix)) ?? NONE;
+    return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes.find((m) => m.mix === held) ?? NONE;
   }
 
   /** A new mix, not saved. */
@@ -40,7 +41,9 @@ export class Editing {
   }
 
   get draft(): Draft {
-    return this.drafts.of(this.mix.mix, this.mix.parts);
+    const { mix, day } = this, kept = this.drafts.of(mix.mix, mix.parts);
+    // a new mix begun on one day is not another's; the first one of all is anybody's
+    return mix === NONE && this.view.mixes.length > 0 && kept.owner !== undefined && kept.owner !== day.owner ? fresh(NONE.parts) : kept;
   }
 
   /** The jobs in it that are finished, or gone for good. */

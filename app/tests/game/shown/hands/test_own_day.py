@@ -10,10 +10,15 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.cards import Crew, Member
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.effects import PersonTarget
-from ashfall_app.design.ids import CrewId, PersonId, StretchId
+from ashfall_app.design.ids import PLAYER, CrewId, PersonId, StretchId
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.state import Day
+from ashfall_app.economy.hands.people import Folk
+from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, Otherwise
+from ashfall_app.engine.core.ids import MixId
+from ashfall_app.game.actions import RunMix, SetRules
 from ashfall_app.game.api import view
+from ashfall_app.game.joint import facts_of
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from tests.game.shown.test_people_listed import ANN, BOB, CUT, HEARTH, N1, begun, done, game, late, listed, met, working
 from tests.story.conftest import made
@@ -86,3 +91,33 @@ def test_one_who_is_not_met_is_named_by_no_day():
     one = crew(1)
     got, _ = listed(begun(one), one)
     assert [d.person for d in got.days if d.person] == []
+
+
+def test_with_no_day_of_its_own_their_row_is_the_persons_day_and_is_edited_there():
+    one = worded(crew(1))
+    save = working(working(met(begun(one), ANN), PLAYER, CUT), ANN, CUT)
+    mine = next(m for m in save.economy.mixes if m.id == PLAYER)
+    [day] = [d for d in view(save, one).days if d.who == HEARTH]
+    assert (day.person, day.active, day.running) == (ANN, ANN, ANN)
+    for sent in (RunMix(HEARTH, MixId(PLAYER)), SetRules(HEARTH, (MixRule(Otherwise(), MixId(ANN)),))):
+        save = done(save, one, sent)
+    theirs = save.economy.days[ANN]
+    assert (HEARTH in save.economy.days, theirs.active, len(theirs.rules), mine in save.economy.mixes) == (False, PLAYER, 1, True)
+
+
+def test_a_crew_day_of_its_own_is_kept():
+    one = worded(crew(1))
+    save = working(saved_for(met(begun(one), ANN), HEARTH), PLAYER, CUT)
+    economy = save.economy
+    save = replace(save, economy=replace(economy, days={**economy.days, HEARTH: Day(economy.mixes[-1].id)}))
+    save = done(save, one, RunMix(HEARTH, economy.mixes[0].id))
+    assert save.economy.days[HEARTH].active == economy.mixes[0].id
+
+
+def test_what_their_row_shows_is_what_their_hands_do(made: Catalogue):
+    save, who = late(made, 2), sole(made)
+    days = {k: v for k, v in save.economy.days.items() if k != N1}
+    mix = Mix(MixId("hers"), "hers", (CardShare(CUT, 10_000),))
+    economy = replace(save.economy, mixes=(*save.economy.mixes, mix), days={**days, who: Day(mix.id)})
+    town = Seam().town(economy, made, facts_of(replace(save, economy=economy), made, Seam()))
+    assert set(Folk(town).day_of(who)[0]) == {CUT}

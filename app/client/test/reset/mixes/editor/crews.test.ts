@@ -29,8 +29,8 @@ assert.deepEqual(view.mixes.map((m) => mayRun(view, hers, m.mix)), [true, true, 
 const empty = mix("empty");
 assert.deepEqual(offered(view, empty, [], player).filter((r) => r.kind === "mix").map((r) => r.id), ["mine"]);
 
-// a row with no mix of its own opens on one that it can take, and not on hers
-assert.equal(new Editing(view, new Drafts(null)).mix.mix, "mine");
+// a row with no mix of its own opens on none, not on hers nor on one that it could take
+assert.equal(new Editing(view, new Drafts(null)).mix.mix, "");
 
 // with none chosen for it, a day that a rule has on opens on that mix, not on the first it could take
 const ruled = new Editing({ ...view, days: [player, { ...hers, active: null, running: "round" }] }, new Drafts(null));
@@ -50,3 +50,17 @@ assert.deepEqual(fitted("", "n1"), stale);
 assert.deepEqual(fitted("mine"), [job("any", 10_000)], "a mix that no crew's day names is the player's");
 assert.deepEqual(fitted("round"), [job("any", 6667), inner("hers", 3333)], "what the saved mix has stays");
 assert.deepEqual(fitted("hers"), stale, "a mix that her day names is hers");
+
+// a day with no mix shows none, never the player's first one: what is built there is saved as a new mix and put on for that day
+const main = mix("main", job("any", 10_000));
+const bare = { ...hers, active: null, running: null, may_add: [] };
+const theirDay = new Editing({ ...view, mixes: [main], days: [{ ...player, active: "main", running: "main" }, bare] }, new Drafts(null));
+theirDay.owner = "n1";
+assert.equal(theirDay.mix.mix, "");
+const before = JSON.stringify(main);
+theirDay.drafts.keep("", { from: [], steps: [[]], now: [job("any", 10_000)], owner: "n1" });
+assert.deepEqual(theirDay.saving().map((a) => [a.kind, "mix" in a && a.mix, "owner" in a && a.owner]), [["save_mix", "mix_2", false], ["run_mix", "mix_2", "n1"]]);
+assert.equal(JSON.stringify(main), before);
+// a new mix begun on one day is not another's
+theirDay.drafts.keep("", { from: [], steps: [[]], now: [job("any", 10_000)], owner: player.owner });
+assert.deepEqual(theirDay.draft.now, []);
