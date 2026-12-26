@@ -167,10 +167,11 @@ class Sound(Wire):
 
 class Credit(Wire):
     name: Words
-    licence: Words
+    licence: Words | None
+    """Null where none asks to be named."""
 
 
 class Credits(Wire):
-    """Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound."""
+    """Whose sounds and music are heard and get a credit: each once, A to Z. It says nothing of any sound."""
 
     credits: list[Credit]

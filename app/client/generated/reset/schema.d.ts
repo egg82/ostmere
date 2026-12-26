@@ -794,11 +794,12 @@ export interface components {
         /** Credit */
         Credit: {
             name: components["schemas"]["Words"];
-            licence: components["schemas"]["Words"];
+            /** @description Null where none asks to be named. */
+            licence: components["schemas"]["Words"] | null;
         };
         /**
          * Credits
-         * @description Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.
+         * @description Whose sounds and music are heard and get a credit: each once, A to Z. It says nothing of any sound.
          */
         Credits: {
             /** Credits */
