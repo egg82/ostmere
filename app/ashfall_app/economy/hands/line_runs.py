@@ -214,8 +214,11 @@ def price_of(town: Town, card: CardId) -> Mapping[StoreId, int]:
 
 
 def can_begin(town: Town, card: CardId) -> bool:
-    """The stores hold all that the rest of the bar takes, as they must for a card's price, and one that it makes has room."""
-    return _open(town, rest_of(town.economy, card)) and all(spare(town, store) >= n for store, n in price_of(town, card).items())
+    """The stores hold all that the rest of the bar takes, as they must for a card's price, and one that it makes has room.
+    The line that a rule has the hands on has begun."""
+    if not _open(town, rest_of(town.economy, card)):
+        return False
+    return town.economy.days.get(PLAYER, Day(None)).ruled == card or all(spare(town, store) >= n for store, n in price_of(town, card).items())
 
 
 def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
@@ -225,7 +228,7 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
     ruled = [rule.card for n, rule in enumerate(day.rules) if isinstance(rule, TapRule) and stores_on(day, n)]
     lines = [card for card in ruled if town.plan.catalogue.cards[card].standing]
     lines += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedRun)]
-    waiting = [card for card in dict.fromkeys(lines) if card != day.tap]
+    waiting = [card for card in dict.fromkeys(lines) if card not in (day.tap, day.ruled)]
     return [*((store, n + amount_in(town.economy, store) - spare(town, store)) for card in waiting
               for store, n in price_of(town, card).items()),
             *(turn for card in waiting for turn in room_turns(town, town.plan.catalogue.cards[card]))]

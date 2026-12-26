@@ -39,8 +39,14 @@ def laid_for(town: Town, card: Card) -> CardId | None:
 
 
 def _any_room(town: Town, card: Card, made: frozenset[StoreId]) -> bool:
-    begun = town.economy.days.get(PLAYER, Day(None)).tap == card.id
+    begun = _has_hands(town) == card.id
     return any(amount_in(town.economy, store) < (cap(town, store) if begun else _mark(town, store)) and not packed(town, store) for store in made)
+
+
+def _has_hands(town: Town) -> CardId | None:
+    """What a tap or a rule has all of the player's hands on."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    return day.tap or day.ruled
 
 
 def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
@@ -50,7 +56,7 @@ def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
 
 def running_now(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     """`uses`, in which the line that has all of the hands isn't slowed: it goes on while there is room, and then lets them go."""
-    tap = town.economy.days.get(PLAYER, Day(None)).tap
+    tap = _has_hands(town)
     card = None if tap is None else town.plan.catalogue.cards[tap]
     running = uses(town, workers)
     if card is None or not card.standing or not has_room(town, card):
