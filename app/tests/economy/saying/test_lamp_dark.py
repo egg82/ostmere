@@ -49,9 +49,27 @@ def test_no_dark_lamp_is_named_where_none_is_dark(made: Catalogue) -> None:
 
 
 @pytest.mark.parametrize("name", ["dark_lamps_names", "lamps_going_dark"])
-def test_a_lamp_that_goes_by_a_name_waits_for_the_sheets_to_have_it(made: Catalogue, name: str) -> None:
-    with pytest.raises(NoNumber):
-        asked(night(made, lamps_gone=2, lamps_called="maud"), made, name)
+@pytest.mark.parametrize(("states", "lamps"), [
+    ({}, "Mary's, the Frog's and the twelfth"), ({"lamps_gone": 2}, "the Frog's and the twelfth"),
+    ({"lamps_gone": 1, "lamps_called": "numbers"}, "the fourth, the eleventh and the twelfth")])
+def test_a_named_lamp_is_said_by_its_name_alone_in_a_list(
+        made: Catalogue, name: str, states: dict[str, Value], lamps: str) -> None:
+    assert asked(night(made, **{"lamps_called": "maud", **states}), made, name) == lamps
+
+
+def test_a_name_that_starts_a_line_has_its_capital(made: Catalogue) -> None:
+    save = night(made, lamps_gone=2, lamps_called="maud")
+    assert said(save, made, "threads.2.nowork").startswith("The Frog's and the twelfth.")
+
+
+@pytest.mark.parametrize(("states", "line", "words"), [
+    ({}, "card_cold_road_stop", "stays at the Thin One's,"),
+    ({"lamps_gone": 12, **NEAR_HELD}, "card_cold_road_carry", "as far as the Goat's."),
+    ({"lamps_gone": 12, **NEAR_HELD}, "card_cold_road_stop", "stays at the gate,"),
+    (FED, "card_cold_road_feed", "as far as the eighth lamp,")])
+def test_a_cards_words_give_a_named_lamp_by_its_name_alone(
+        made: Catalogue, states: dict[str, Value], line: str, words: str) -> None:
+    assert words in said(night(made, lamps_called="maud", **states), made, line)
 
 
 @pytest.mark.parametrize(("states", "line", "lamp"), [
@@ -89,3 +107,8 @@ def test_no_lamp_is_the_last_lit_where_the_light_did_not_stop_at_one(made: Catal
     with pytest.raises(NoNumber):
         asked(stopped(made, "end"), made, "last_lamp_lit")
     assert "start at [?] on" in said(stopped(made, "end"), made, "fin_rim.2.lamp")
+
+
+def test_the_last_lamp_lit_goes_by_its_name(made: Catalogue) -> None:
+    save = stopped(made, "far", o_cold_road="stop", lamps_gone=2, lamps_called="maud")
+    assert "start at Toby's on" in said(save, made, "fin_rim.2.lamp")
