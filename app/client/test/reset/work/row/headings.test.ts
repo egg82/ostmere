@@ -1,5 +1,5 @@
 // The groups have headings only with four cards or more, an everyday job and a place's row not counted, in two groups or more;
-// it is judged as the page is opened (SC22).
+// the everyday block has its own whenever anything stands above it. All judged as the page is opened (SC22).
 import assert from "node:assert/strict";
 import { at, send, up, type Card, type View } from "../tiles";
 import type { Page } from "../../page";
@@ -14,7 +14,9 @@ const shown = async (view: View): Promise<string[]> => headed(await up(view));
 assert.deepEqual(await shown(at([GOING, NEXT, NEXT])), [], "three cards");
 assert.deepEqual(await shown(at([NEXT, NEXT, NEXT, NEXT])), [], "one group");
 assert.deepEqual(await shown(at([GOING, NEXT, NEXT, NEXT])), ["Under way 1", "Could be started 3"]);
-assert.deepEqual(await shown(at([GOING, NEXT, NEXT, DAY, DAY, DAY])), [], "everyday jobs aren't counted");
+assert.deepEqual(await shown(at([GOING, NEXT, NEXT, DAY, DAY, DAY])), ["Every day"], "everyday jobs aren't counted, and their block has its heading under any card");
+assert.deepEqual(await shown(at([{ group: "goal" }, DAY])), ["Every day"], "the goal's own card stands above it too");
+assert.deepEqual(await shown(at([DAY, DAY])), [], "alone on the page it has none");
 assert.deepEqual(await shown(at([GOING, NEXT, NEXT, STANDING])), [], "a place's row isn't counted");
 assert.deepEqual(await shown(at([NEXT, NEXT, NEXT, NEXT, DAY])), ["Could be started 4", "Every day"], "the everyday jobs are a group");
 

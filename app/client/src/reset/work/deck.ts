@@ -41,6 +41,8 @@ export class Deck {
   private folded = new Set<string>();
   /** Whether the groups have headings, as judged when the page was opened (SC22). */
   private headed = false;
+  /** The everyday block has its own whenever any other card stands above it, however few. */
+  private blockHeaded = false;
   private readonly more = el("li", "jobs-more-row");
   private readonly moreKey = el("button", "quiet-button jobs-more");
 
@@ -112,8 +114,9 @@ export class Deck {
     if (!opened) {
       const cards = order.filter((id) => wanted.get(id) !== "every_day").length, filled = this.groups.filter((g) => g.word && !g.box.hidden).length;
       this.headed = !opening && cards >= HEADED_FROM && filled >= 2;
+      this.blockHeaded = !opening && this.groups.some((g) => g.group !== "every_day" && !g.box.hidden);
     }
-    for (const g of this.groups) g.title.hidden = !this.headed || g.word === null;
+    for (const g of this.groups) g.title.hidden = g.word === null || !(g.group === "every_day" ? this.blockHeaded : this.headed);
     const placed = new Set(Array.from(next.keys()).flatMap((id) => there.get(id)?.at_place?.id ?? [])).size > 1;
     for (const [id, row] of next) {
       const c = there.get(id);
