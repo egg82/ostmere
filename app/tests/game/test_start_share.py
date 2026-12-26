@@ -130,6 +130,19 @@ def test_a_job_tapped_short_of_a_store_asks_too_and_is_not_tapped_again(offered:
     assert not seen.share_ask and not seen.nobody_on
 
 
+def test_a_job_short_of_a_store_with_no_share_has_no_start(offered: Save, made: Catalogue) -> None:
+    """784: the card says what is short, and asks for the share by itself once the store can pay."""
+    economy = offered.economy
+    bare = {**economy.cards, JOB: replace(economy.cards[JOB], pile={})}
+    empty = {**economy.stores, WOOD: replace(economy.stores[WOOD], start_value=0)}
+    short = card(view(replace(offered, economy=replace(economy, cards=bare, stores=empty)), made))
+    assert short.one_tap is None and not short.share_ask
+    mixed = did(offered, made, SaveMix(MAIN, parts(offered), None))
+    kept = replace(mixed, economy=replace(mixed.economy, cards=bare, stores={**mixed.economy.stores, WOOD: empty[WOOD]}))
+    assert card(view(kept, made)).one_tap is card(view(mixed, made)).one_tap is not None
+    assert card(view(replace(offered, economy=replace(economy, cards=bare)), made)).share_ask
+
+
 THEIR, COPY = CrewId("n1"), MixId("mix_2")
 
 
