@@ -21,7 +21,8 @@ none of them met. Before that, a few players who always look in after the same g
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene`, `mark` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
-| `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `works`, `source` |
+| `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `open`, `works`, `source` |
+| `abilities.jsonl` | one person's bent for some kinds of work, for the whole game and beside the stretches' folders | `person`, `cant`, `slow`, `good`, `when` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `page`, `leads`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture`, `reached`, `became` |
@@ -347,10 +348,12 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `crews.jsonl` is read as `people.jsonl` is: the latest stretch's records first, and the first whose `when` holds. A stretch writes a crew only when it changes.
 - `members` are person ids, or `{"person", "when"}`. One counts only while in town or at the post, on their feet and on no job. Places `size` has left over are filled, for a crew that has work, from people in no crew that has any, in
   `people.jsonl` order, and never by the player. A state's name as `size` means that many; `null` means as many as go. `party`, `carriers` and `water_office_clerks` are never filled.
-- The player can move anybody except those in `hold`. A person in two crews is where the player last put them, else in the first of them that has work, the latest stretch's before an older one's and then in file order.
+- The player can move the people of a crew with `open`, except those in `hold`, and nobody of any other. `stays:<crew>` in `ui-words.jsonl` says why, for every crew without it. A person in two crews is where the player last put them, else in the first of them that has work, the latest stretch's before an older one's and then in file order.
 - A person's day is 24 hand-hours. A crew's standing card is a line in the mix, and a build that names the crew takes its hours until its own are spent. When claims pass the
   hands there are, the last in the mix goes short first. An empty crew's standing card stops, and a build that waits on it is worked by anybody free.
 - A crew whose mix the player hasn't set gives equal parts to its standing cards and open builds that can run. Somebody with no mix and no crew at work does the same with the town's cards. Only the player's own spare time stays idle.
+- `abilities.jsonl` says by a card's `skill` what a person can't do (`cant`), does slower (`slow`: three quarters of the usual pace) and does faster (`good`: a quarter over it). Where they can't do a line of their mix, their share of it goes to its other lines, for them alone. A second row for a person has a `when`, and stands in place of the first while it holds. A rate that already names the person on that job wins, and the pace isn't added to it.
+- `by_tap` on a card of somebody else's: it waits for the player's tap though it has no price.
 - `works` is for a crew that no card names: the ids of the cards for anyone that are its own while the player hasn't set its mix. They count as its standing cards and builds in the rules here, and its people work no others while one of them can run. A crew without a card or `works` has no work of its own.
 - A job that ends and whose `crew` is one person other than the player, by name or by a state, comes first in that person's day until it is done, whatever their mix or their crew's says. While it can't run, as for want of a store, they go on with their own day. One that goes round without end is never first. Before it come a job they are out on already, what claims their day, and food while `no_meal` holds.
 - A crew has work while a standing card or a build of its own can run. `scribes` have it while there is anything to read, and `causeway` always. A crew with none takes no hours, and its people work the cards for anyone, by their own shares.

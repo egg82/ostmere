@@ -335,9 +335,6 @@
 {"id": "card_wood_burning", "in": "card:wood_stack", "seq": 1, "who": "telling", "when": "always", "text": "That was a night of the stack.", "from": "path"}
 {"id": "card_tally_board.1", "in": "card:tally_board", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's tally board", "from": "new"}
 {"id": "card_tally_board.2", "in": "card:tally_board", "seq": 2, "who": "telling", "when": "always", "text": "One mark for each person who has died here. There is one mark on it.", "from": "new"}
-{"id": "card_row_thomasina.1", "in": "card:row_thomasina", "seq": 1, "who": "telling", "when": "always", "text": "Thomasina's day", "from": "new"}
-{"id": "card_row_richard.1", "in": "card:row_richard", "seq": 1, "who": "telling", "when": "always", "text": "Richard's day", "from": "new"}
-{"id": "card_row_john.1", "in": "card:row_john", "seq": 1, "who": "telling", "when": "always", "text": "John's day", "from": "new"}
 {"id": "journal.310", "in": "journal", "seq": 310, "who": "journal", "when": "seen:Z1 & days:at_gate>=3", "text": "I forgot to put this in when the family came. The first thing Richard said to any of us was to ask who'd hung the gate to open outwards.", "from": "new", "silent": true}
 {"id": "raid.301.0", "in": "raid", "seq": 301, "who": "john", "when": "gate_raided & guard_now=john & john_is=town", "text": "They came in under the gate, and I shouted late. They had {n} off the rack. Martin would have been quicker.", "from": "new", "silent": true, "fills": {"n": {"from": "strips the wolves have taken at the gate since the player last looked in", "example": "six strips"}}}
 {"id": "raid.301", "in": "raid", "seq": 301, "who": "telling", "when": "gate_raided", "text": "Wolves dug their way in under the gate in the night. They got away with {n} from the smoking rack.", "from": "new", "fills": {"n": {"from": "strips the wolves have taken at the gate since the player last looked in", "example": "six strips"}}, "silent": true}
