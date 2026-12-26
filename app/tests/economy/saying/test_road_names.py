@@ -6,8 +6,12 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.design.saying.sums import NoNumber
 from ashfall_app.design.sum_language import Ref
+from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.saying.numbers import TownNumbers
+from ashfall_app.economy.state import CardState, Economy
 from tests.economy.saying.test_oil_names import FOG
 from tests.economy.towns import facts_of, holding, past
 
@@ -35,11 +39,35 @@ def test_the_road_burns_its_tables_amount_and_what_stands_lit(made: Catalogue, s
     assert said(made, "road_burn_as_stands", **states) == stands
 
 
-@pytest.mark.parametrize(("states", "lamps"), [
-    (SECOND, 6), ({"spacing": "third", "lamps_1": 2, "lamps_2": 1, "lamps_3": 1}, 4), ({"low": True, "lamps_lit": "second", **SECOND}, 6),
-    (EVERY, 12)])
-def test_the_lamps_before_fill_in_are_those_of_the_spacing_lit_or_not(made: Catalogue, states: dict[str, Any], lamps: int) -> None:
-    assert said(made, "lamps_before_fill_in", **states) == lamps
+def stood(lamps: int, **states: Value) -> dict[Name, Value]:
+    told: dict[Name, Value] = {**ROAD, **{(Fact.STATE, f"lamps_{n}"): lamps for n in (1, 2, 3)}}
+    return told | {(Fact.STATE, state): value for state, value in states.items()}
+
+
+def kept_after(made: Catalogue, economy: Economy, told: dict[Name, Value]) -> Economy:
+    return Loop(economy, made, facts_of(made, told)).now().town.economy
+
+
+@pytest.mark.parametrize("starts", ["fill_in", "road_filled"])
+def test_the_lamps_before_fill_in_are_kept_from_before_it_starts_or_the_road_is_filled(made: Catalogue, starts: str) -> None:
+    """724: whichever is first."""
+    economy = kept_after(made, holding(), stood(2))
+    if starts == "fill_in":
+        economy = replace(economy, cards={**economy.cards, CardId("fill_in"): CardState(stage=1)})
+    after = stood(4, crew_filled=starts == "road_filled")
+    ask = TownNumbers(kept_after(made, economy, after), made, facts_of(made, after))
+    assert ask(Ref("game", ("lamps_before_fill_in",), "game:lamps_before_fill_in")) == 6
+
+
+@pytest.mark.parametrize("past_it", ["fill_in", "road_filled"])
+def test_a_save_already_past_it_has_no_number_of_lamps_before(made: Catalogue, past_it: str) -> None:
+    economy = holding()
+    if past_it == "fill_in":
+        economy = replace(economy, cards={CardId("fill_in"): CardState(stage=1)})
+    told = stood(4, crew_filled=past_it == "road_filled")
+    ask = TownNumbers(kept_after(made, economy, told), made, facts_of(made, told))
+    with pytest.raises(NoNumber):
+        ask(Ref("game", ("lamps_before_fill_in",), "game:lamps_before_fill_in"))
 
 
 @pytest.mark.parametrize(("dark", "lit"), [(0, 41), (3, 38)])

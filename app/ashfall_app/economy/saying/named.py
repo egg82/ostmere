@@ -16,7 +16,7 @@ from ..limits.inside import inside
 from ..limits.pools import left_standing
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, nights_of_oil, road_night
 from ..plan import HOURS
-from ..settling.counts import FAR_LAMPS, ROAD_LAMPS, count_of
+from ..settling.counts import LAMPS_BEFORE
 from ..state import CardState
 from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
@@ -177,10 +177,10 @@ def _jars_burned_nights(town: TownAsked) -> Fraction:
 
 
 def _lamps_before_fill_in(town: TownAsked) -> Fraction:
-    """The road's lamps at the spacing that is set, lit or not, by the one count the rates use."""
-    now = town.at.town
-    all_burn: dict[Name, Value] = {(Fact.STATE, FAR_LAMPS): "lit", (Fact.STATE, "lamps_lit"): "every"}
-    return Fraction(count_of(ROAD_LAMPS, now.economy, now.facts.supposing(all_burn), now.plan.catalogue.crews))
+    lamps = town.at.town.economy.tallies.get(LAMPS_BEFORE)
+    if lamps is None:
+        raise NoNumber("nothing kept how many lamps stood")
+    return Fraction(lamps)
 
 
 def _gate_watch_lit(town: TownAsked) -> Fraction:

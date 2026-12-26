@@ -5,7 +5,7 @@ from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Effect, Measured, On, StateTarget, StoreTarget, Target
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId, StateId
-from ...engine.core.ids import StoreId
+from ...engine.core.ids import CardId, StoreId
 from ...design.cards import Crew
 from ..state import Economy
 
@@ -18,6 +18,9 @@ STANDING = tuple(StateId(f"lamps_{n}") for n in (1, 2, 3))
 DIMMED = {"none": 0, "one": 1, "two": 2}
 FAR_PAIR = 2
 BEACON_SHARE = EffectId("iv-7/r_beacon_share")
+FILL_IN, FILLED = CardId("fill_in"), StateId("crew_filled")
+LAMPS_BEFORE = "lamps_before_fill_in"
+"""A tally: the lamps that stood before the road was filled in (724). Absent on a save that was past that before it was kept."""
 FAR_LAMPS, TANKED = StateId("far_lamps"), "tanked"
 """The far pair, and a tally: the dusk at which their own tank was last drawn on for a night of theirs (EN130)."""
 LAMP_OIL_TARGET = StoreTarget(StoreId("lamp_nights"))
@@ -58,11 +61,23 @@ def counted_for(effect: Effect, facts: KeptFacts) -> KeptFacts:
 
 def _road_lamps(facts: KeptFacts, bright: bool) -> int:
     """The lamps that stand, less what is out (EN129). The dimmed ones are the furthest, as the dark ones are."""
-    lamps = sum(_whole(facts.value((Fact.STATE, stretch))) for stretch in STANDING)
+    lamps = _standing(facts)
     if facts.value((Fact.STATE, "lamps_lit")) == "second":
         lamps //= 2
     dimmed = DIMMED.get(str(facts.value((Fact.STATE, "dimmed"))), 0) if bright else 0
     return max(0, lamps - max(_out(facts), dimmed))
+
+
+def lamps_to_keep(economy: Economy, facts: KeptFacts) -> Mapping[str, int]:
+    """The lamps that stand, until `fill_in` starts or a crew fills the road in, whichever is first."""
+    card = economy.cards.get(FILL_IN)
+    started = card is not None and bool(card.stage or card.work)
+    lamps = _standing(facts)
+    return {} if started or not lamps or facts.value((Fact.STATE, FILLED)) else {LAMPS_BEFORE: lamps}
+
+
+def _standing(facts: KeptFacts) -> int:
+    return sum(_whole(facts.value((Fact.STATE, stretch))) for stretch in STANDING)
 
 
 def _out(facts: KeptFacts) -> int:
