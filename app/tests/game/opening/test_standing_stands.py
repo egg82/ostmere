@@ -27,16 +27,17 @@ from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.work import CardChange
 from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
+from tests.economy.towns import HUNG_CARD
 from tests.game.opening.test_handover import LUCY, PLAYS, made, pair
 
 POT = CardId("cook_pot")
 
 
 def with_the_hearth(save: Save) -> Save:
-    """As the finish of the hearth's first layer and the tap that hangs the pot leave it, with something for the pot."""
+    """As the hearth's first layer and the tap that hangs the pot leave it, with something for the pot."""
     economy = save.economy
     stores = dict(economy.stores) | {StoreId(s): put(20 * QUANTITY_SCALE, economy.time) for s in ("roots", "meat", "meals")}
-    cards = {**economy.cards, CardId("clay_hearth"): CardState(stage=1), CardId("hang_pot"): CardState(stage=1)}
+    cards = {**economy.cards, CardId("clay_hearth"): CardState(stage=1), **HUNG_CARD}
     return replace(save, economy=replace(economy, stores=dict(sorted(stores.items())), cards=cards))
 
 
@@ -106,12 +107,18 @@ def test_a_card_that_works_by_itself_never_stands() -> None:
 
 
 def test_a_retired_card_keeps_that_it_stood() -> None:
-    save, stones = pair(PLAYS[0])[1], CardId("scavenge")
-    stood = advance(on(save, stones), made(), save.economy.time + HOUR).save
-    assert stage(stood, stones) == 1
-    gone = with_the_stream(stood)
-    assert retired(Seam().town(gone.economy, made(), facts_of(gone, made(), Seam())), stones)
-    assert stage(advance(gone, made(), gone.economy.time + HOUR).save, stones) == 1
+    card = CardId("scavenge")   # retired once the heap is carried out
+
+    def heap(save: Save, amount: int) -> Save:
+        stores = {**save.economy.stores, StoreId("heap"): put(amount * QUANTITY_SCALE, save.economy.time)}
+        return replace(save, economy=replace(save.economy, stores=dict(sorted(stores.items()))))
+
+    save = heap(pair(PLAYS[0])[1], 30)
+    stood = advance(on(save, card), made(), save.economy.time + HOUR // 4).save
+    assert stage(stood, card) == 1
+    gone = heap(stood, 0)
+    assert retired(Seam().town(gone.economy, made(), facts_of(gone, made(), Seam())), card)
+    assert stage(advance(gone, made(), gone.economy.time + HOUR).save, card) == 1
 
 
 def test_a_share_on_the_pot_stands_it_and_people_eat() -> None:

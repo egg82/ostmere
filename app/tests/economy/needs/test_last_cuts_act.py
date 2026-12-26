@@ -20,12 +20,12 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.town.now import burnt_out
 from tests.economy.needs.test_cuts_act import HOUR, town
 from tests.economy.small import Played, rate, there, through
-from tests.economy.towns import facts_of, holding, past
+from tests.economy.towns import HUNG, facts_of, holding, past
 
 type Facts = dict[Name, Value]
 NIGHT, MIDNIGHT, DAWN = 18 * HOUR, 24 * HOUR, 30 * HOUR
 HEARTH: Facts = {(Fact.OPENED, "i-1"): True, (Fact.OPENED, "iii-9"): True, (Fact.STAGE, "clay_hearth"): 1,
-                 (Fact.STATE, "sixth_is"): "hearth"}
+                 (Fact.STATE, "sixth_is"): "hearth", **HUNG}
 PLACES = ("post", "camp", "watch")
 RIM: Facts = {(Fact.OPENED, "after-the-ending"): True, (Fact.STATE, "o_go_on"): True, (Fact.STATE, "season_now"): "drift",
               (Fact.STATE, "dune_order"): "none", (Fact.STATE, "dune_now"): "none"}

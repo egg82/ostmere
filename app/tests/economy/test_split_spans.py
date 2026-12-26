@@ -16,12 +16,12 @@ from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, SkillId, StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import Played, pinned, through
-from tests.economy.towns import facts_of, holding, past
+from tests.economy.towns import HUNG, facts_of, holding, past
 
 HOUR = 3600
 FACTS: dict[Name, Value] = {
     (Fact.OPENED, "i-1"): True, (Fact.OPENED, "i-2"): True, (Fact.STAGE, "clay_hearth"): 1, (Fact.STAGE, "cook_pot"): 1,
-    (Fact.SEEN, "SL11"): True, (Fact.STATE, "season"): "still", (Fact.STATE, "bank_way"): "hers"}
+    (Fact.SEEN, "SL11"): True, (Fact.STATE, "season"): "still", (Fact.STATE, "bank_way"): "hers", **HUNG}
 HANDS = {"cut_wood": Fraction(1, 3), "dig_roots": Fraction(2, 7), "walk_snares": Fraction(1, 5), "cook_pot": Fraction(3, 7),
          "twist_cord": Fraction(5)}
 MINE = Worker(((PLAYER, Fraction(1)),), ({CardId("cut_wood"): Fraction(5, 9)},))

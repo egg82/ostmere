@@ -32,7 +32,8 @@ BY_WORKS = (EffectId("i-5/r_field"), EffectId("i-5/r_road"))
 SAID = (EffectId("iii-5/r_melt_next"), EffectId("iii-5/r_melt_after"))
 """These act by being read: a line's sum works out by one how many the next Clear brings, and nothing else goes by that number."""
 BY_PARTY = tuple(EffectId(f"ii-2/r_haul_{site}") for site in ("road", "elk", "patch"))
-"""A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not)."""
+"""A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not), and at home
+between its loads is still off the cards these reach (went.kept_home)."""
 ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"))
 """Another row does these. The hunt's own odds take the 15 by the flag boar_many, which never holds where the sounder was scattered.
 Davy leaves the post by the answer that gives him the spear, which sets davy_is=town."""
@@ -40,12 +41,12 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 """What the carts and the roads do."""
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
-    "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
+    "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 4},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 48, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
-    "E5": {On.CAP: {"people": 17, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
+    "E5": {On.CAP: {"people": 15, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 21, "people": 37}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 6, "steps": 1, "percent": 2}},

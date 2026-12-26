@@ -17,10 +17,10 @@ from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix
 from ashfall_app.engine.core.ids import CardId, MixId
 from tests.economy.small import Played, begun, there, went
-from tests.economy.towns import facts_of, holding
+from tests.economy.towns import HUNG, facts_of, holding
 
 FACTS: dict[Name, Value] = {(Fact.OPENED, "i-1"): True, (Fact.STAGE, "clay_hearth"): 1, (Fact.STAGE, "cook_pot"): 1,
-                            (Fact.STATE, "season"): "still"}
+                            (Fact.STATE, "season"): "still", **HUNG}
 ORE = CardId("dig_ore")
 
 

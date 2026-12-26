@@ -100,13 +100,13 @@ def test_a_card_says_what_is_left_when_its_own_field_says_and_in_its_word(made: 
 
 
 @pytest.fixture(scope="module")
-def of_six_saves(made: Catalogue) -> list[WireStore]:
-    """The stores on the wire of six saves."""
-    return [s for seed in range(6) for s in wire_view(view(random_save(made, seed, False), made)).stores]
+def of_saves(made: Catalogue) -> list[WireStore]:
+    """The stores on the wire of eight saves: of seed 6 is the first of them that shows hand_hours."""
+    return [s for seed in range(8) for s in wire_view(view(random_save(made, seed, False), made)).stores]
 
 
-def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue, of_six_saves: list[WireStore]) -> None:
-    stores = of_six_saves
+def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue, of_saves: list[WireStore]) -> None:
+    stores = of_saves
     claims = {s.id.removeprefix("item:") for s in made.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "claim"}
     assert {s.store for s in stores if not s.rated} == claims & {s.store for s in stores} >= {"hand_hours", "cart_days"}
     assert any(s.rated for s in stores)
