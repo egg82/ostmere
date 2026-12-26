@@ -79,7 +79,7 @@ class Plan:
     def _brought(self) -> tuple[Effect, ...]:
         waited = {EffectId(name) for names in NOT_THE_TOWNS.values() for name in names}
         return tuple(e for e in (in_jars(on_heap(a_night(her_share_off(frost_off(brought_home(e, self.catalogue), self.catalogue))), self.catalogue.heaps), self.catalogue.effects) for said in self.catalogue.effects.values() for e in reached(said))
-                     if e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped)
+                     if not e.instead_of and (e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped))
 
     @cached_property
     def _flows(self) -> tuple[Effect, ...]:
