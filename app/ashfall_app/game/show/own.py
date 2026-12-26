@@ -36,7 +36,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
              "level", "skill_from", "pin", "people_find",
              "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",
-             "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_lead",
+             "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_art", "credits_stains", "credits_lead",
              "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_this", "devices_list_seen", "devices_list_remove",
              "heading/reminders_heading", "reminders_away", "reminders_h12", "reminders_h24", "reminders_h72", "reminders_h168", "heading/reminders_window", "reminders_from", "reminders_until", "reminders_any_time", "reminders_install", "reminders_denied", "reminders_failed",
              "settings", "heading/reading", "text_size", "size_normal", "size_large", "size_larger", "by_hand", "by_type", "motion", "share_out", "share_ask", "nobody_row", "add_job", "jobs_hour", "mix_more", "share_was",

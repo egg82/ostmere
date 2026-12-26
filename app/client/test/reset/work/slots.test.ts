@@ -45,7 +45,7 @@ assert.deepEqual(groups(p), want(), "another tab and back opens the page afresh"
 p = await page(["thirty_cards"]);
 send(p, met);
 assert.deepEqual(groups(p), first);
-p.root.querySelectorAll(".card-place .link, .card-place button")[0]!.click();   // a place opened from a card's row, over the page
+p.root.querySelectorAll(".card-place .link, .card-place button").find((b) => b.textContent !== base.town)!.click();   // a place opened from a card's row, over the page
 assert.ok(p.root.querySelector(".visit-page"), "a page is over the work page");
 p.root.querySelector(".visit-page .foot-bar .quiet-button")!.click();
 await wait(20);

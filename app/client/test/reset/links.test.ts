@@ -117,8 +117,10 @@ one(p, ".question-row").click();
 await wait(10);
 one(p, ".question-screen [data-answer]").click();
 named(p, ".asks", person(q1.asks[0]!.id)).click();
-assert.equal(title(p), placeName("town"));
-await button(p);
+assert.equal(all(p, ".place-page > .screen-title")[0]!.textContent.replace(/ New$/, ""), placeName("town"), "the town's is the Town tab");
+one(p, ".trail-bar > button").click();
+await wait(10);
+one(p, ".question-screen [data-answer]").click();   // made again, as after any link to a tab
 named(p, ".question-text", l1.words).click();
 assert.equal(title(p), placeName("l1"));
 one(p, ".visit-page .changeable .quiet-button").click();

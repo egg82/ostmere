@@ -2295,7 +2295,15 @@
             "$ref": "#/components/schemas/Words"
           },
           "licence": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null where none asks to be named."
           }
         },
         "required": [
@@ -2307,7 +2315,7 @@
       },
       "Credits": {
         "additionalProperties": false,
-        "description": "Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.",
+        "description": "Whose sounds and music are heard and get a credit: each once, A to Z. It says nothing of any sound.",
         "properties": {
           "credits": {
             "items": {
