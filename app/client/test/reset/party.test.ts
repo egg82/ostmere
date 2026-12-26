@@ -147,6 +147,9 @@ has("places", /^\.visit-page \.party-foot \{ bottom: var\(--bar-h\); max-height:
 // an open card's sheet stands beside the page's columns, not in the home screen (work/onesheet.ts), so it says the height itself:
 // without one a phone's foot sticks to nothing, and Send is below the screen
 has("party", /^\.card-sheet \{ --bar-h: [^}]*env\(safe-area-inset-bottom\)/m);
+// the sheet's Close bar is that height at every text size, and no rule stands the foot lower: else a wide page's foot lies over Close
+has("party", /^\.card-sheet > \.sheet-actions \{ box-sizing: border-box; height: var\(--bar-h\); \}$/m);
+assert.deepEqual([...rules("party").matchAll(/\.party-foot \{[^}]*?[ {;]bottom: ([^;}]+)/g)].map((m) => m[1]!.trim()), ["var(--bar-h)"]);
 has("questions", /^\.moved \{ max-height: \d+dvh; overflow-y: auto; \}$/m);
 has("shell", /^\.more \{[^}]*mask-image: linear-gradient/m);
 
