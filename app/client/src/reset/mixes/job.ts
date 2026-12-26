@@ -5,6 +5,8 @@ import { waitLines } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { whenText } from "../work/facts";
+import { fill } from "../places/townsrow";
+import { makes, storeLine, type Line as Said } from "./editor/does";
 import { shared } from "./facts";
 
 const TICK_MS = 1000;
@@ -51,16 +53,22 @@ export function wholeJob(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
 }
 
 interface Line { node: HTMLElement; draw(of: Item, view: View): void }
-type Item = { key: string; share: number; card: Card | null; name: string | null; waits: HTMLElement[] };
+type Item = { key: string; share: number; card: Card | null; name: string | null; store: Said | null; waits: HTMLElement[] };
 
-/** A job's line, or a claim's, which is its name alone, or where the sheets have none, what it takes. */
+/** A job's line, or a claim's, which is its name alone, or where the sheets have none, what it takes. A job of a crew's day says its
+ *  first store as an open row of a mix does (831). */
 function line(ctx: ScreenContext, job: boolean): Line {
-  const li = el("li", `mt plain mt-part${job ? "" : " mt-claim"}`), part = el("span", "mt-r"), name = el("span", "mt-job-name"), waits = el("div", "mt-waits");
+  const li = el("li", `mt plain mt-part${job ? "" : " mt-claim"}`), right = el("span", "mt-r"), part = el("span"), name = el("span", "mt-job-name"), waits = el("div", "mt-waits");
+  const under = el("small", "mt-store"), rate = el("small");
   const show = job ? timed(ctx, li) : null;
   if (!show) li.append(name);
-  li.append(part, waits);
-  return { node: li, draw: ({ card, share, name: said, waits: short }, view) => {
+  right.append(part, rate);
+  li.append(right, under, waits);
+  const say = (node: HTMLElement, nodes: (Node | string)[]): void => { fill(node, nodes.map((n) => (typeof n === "string" ? n : n.textContent)), () => nodes); };
+  return { node: li, draw: ({ card, share, name: said, store, waits: short }, view) => {
     waits.replaceChildren(...short);
+    say(under, store?.left ?? []);
+    say(rate, store?.right ?? []);
     if (card) show!(card, view);
     else setText(name, said ?? ctx.word("claims", { n: shared(share) }));
     part.hidden = !card && said === null;
@@ -75,9 +83,13 @@ export function partJobs(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
   const draw = ticking(node, ({ view, owner, held }: { view: View; owner: string; held: View["mixes"][number]["parts"] }) => {
     const day = view.days.find((d) => d.owner === owner), rowed = new Set(held.flatMap((p) => (p.kind === "card" ? [p.card] : [])));
     const waits = waitLines(ctx, day);
+    const storeOf = (card: string): Said | null => {
+      const [first] = day?.is_crew ? makes(view, card) : [];
+      return first ? storeLine(ctx, { view, owner, was: "view", after: null }, first, card, false) : null;
+    };
     const rows: Item[] = [
-      ...(day?.job_parts ?? []).filter((line) => !rowed.has(line.card)).flatMap(({ card: id, share }) => view.cards.filter((c) => c.card === id).map((card) => ({ key: id, share, card, name: null, waits: waits(id) }))),
-      ...(day?.claims ?? []).map((c, i) => ({ key: `claim ${i} ${c.source}`, share: c.share, card: null, name: c.name, waits: [] })),
+      ...(day?.job_parts ?? []).filter((line) => !rowed.has(line.card)).flatMap(({ card: id, share }) => view.cards.filter((c) => c.card === id).map((card) => ({ key: id, share, card, name: null, store: storeOf(id), waits: waits(id) }))),
+      ...(day?.claims ?? []).map((c, i) => ({ key: `claim ${i} ${c.source}`, share: c.share, card: null, name: c.name, store: null, waits: [] })),
     ];
     made = keyed(node, rows, (r) => r.key, made, (r) => line(ctx, r.card !== null));
     for (const r of rows) made.get(r.key)!.draw(r, view);
