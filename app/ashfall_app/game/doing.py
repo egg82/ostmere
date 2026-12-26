@@ -14,7 +14,7 @@ from ..economy.cardlife.standing import can_rule, one_place
 from ..economy.cards import is_open, state_of
 from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
-from ..economy.hands.mixes import retired_in
+from ..economy.hands.mixes import retired_in, spare
 from ..economy.hands.people import crews_now, day_key, in_town
 from ..economy.stages import between, finished, taps
 from ..economy.state import PartyRule, QueuedMix
@@ -22,7 +22,7 @@ from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..story import steps
 from . import answers, sharing
-from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
+from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
                       SetQueue, SetRules, SizeCarts, SplitStore, StartShare, SaveOwn, Why)
 from .answers import Given
 from .calendar import since
@@ -68,7 +68,7 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
     return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | SetOrder | PayBill | SizeCarts
+type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | SetOrder | PayBill | SizeCarts
 
 
 def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -82,6 +82,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
             if any(isinstance(entry, QueuedMix) and entry.mix == mix for entry in town.economy.orders.queue):
                 return Refusal(Why.QUEUED)
             return orders.MixDeleted(mix) if has(town, mix) else Refusal(Why.GONE)
+        case DropMix(mix):
+            return orders.MixDeleted(mix) if spare(town.economy, mix) else Refusal(Why.GONE)
         case RunMix(who, mix):
             if not has(town, mix) or not here(town, who):
                 return Refusal(Why.GONE)

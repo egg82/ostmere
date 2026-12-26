@@ -52,6 +52,8 @@ class View(Wire):
     days: list[Day]
     """The player's first."""
     mixes: list[Mix]
+    spare_mixes: list[Id]
+    """Nothing in them and nothing names them: the page drops each once it is neither open nor in draft (803)."""
     queued: list[QueueRow]
     """The player's queue in its order. An entry that names what isn't on screen is left out."""
     queued_on: int | None

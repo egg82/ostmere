@@ -715,6 +715,7 @@
     "retired": null
    }
   ],
+  "spare_mixes": [],
   "queued": [],
   "queued_on": null,
   "queued_can": false,
@@ -2041,7 +2042,8 @@
     ],
     "place": null,
     "keeps": [],
-    "caption": null
+    "caption": null,
+    "placed": null
    },
    {
     "sound": "y2",
@@ -2051,7 +2053,8 @@
     ],
     "place": "l1",
     "keeps": [],
-    "caption": null
+    "caption": null,
+    "placed": null
    },
    {
     "sound": "y3",
@@ -2062,7 +2065,8 @@
     ],
     "place": null,
     "keeps": [],
-    "caption": null
+    "caption": null,
+    "placed": null
    },
    {
     "sound": "y4",
@@ -2072,7 +2076,8 @@
     ],
     "place": null,
     "keeps": [],
-    "caption": "A bell, three times."
+    "caption": "A bell, three times.",
+    "placed": null
    },
    {
     "sound": "y5",
@@ -2082,7 +2087,8 @@
     "keeps": [
      "y1"
     ],
-    "caption": null
+    "caption": null,
+    "placed": null
    }
   ],
   "screens": [
@@ -3524,6 +3530,14 @@
    {
     "word": "share_itself",
     "text": "by itself"
+   },
+   {
+    "word": "share_through",
+    "text": "{n}% comes through {mix}"
+   },
+   {
+    "word": "mix_change",
+    "text": "Change {mix}"
    },
    {
     "word": "jobs_more",

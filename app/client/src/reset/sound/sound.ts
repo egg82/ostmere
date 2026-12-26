@@ -4,6 +4,7 @@ import { chosen } from "../../prefs/choices";
 import type { Held } from "../shell/held";
 import { placeOnScreen } from "../shell/place";
 import { captions } from "./caption";
+import { hearCues } from "./cues";
 import type { LevelKind } from "./levels";
 import { Playing } from "./playing";
 import { webSpeaker, type SpeakerContext } from "./speaker";
@@ -26,6 +27,7 @@ export function pageSound(held: Held): void {
     speaker, mute, choices: () => chosen(), page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn,
     now: Date.now, after: (fn, ms) => { setTimeout(fn, ms); }, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
   });
+  hearCues(playing);
   const tick = () => { playing.tick(); setTimeout(tick, TICK_MS); };
   setTimeout(tick, TICK_MS);
   document.body.append(said.node);

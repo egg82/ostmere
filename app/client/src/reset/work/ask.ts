@@ -12,6 +12,7 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { everyDay, keyShare, shareNow } from "./every/day";
+import { throughLines } from "./every/through";
 import type { Part } from "./parts";
 
 /** Somebody besides the player runs it, by choice or by a rule, or a mix that it is inside (773). */
@@ -59,8 +60,9 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
     return { key, b, when };
   });
   const timed = made.filter(({ key }) => key !== OUT);
+  const through = throughLines(ctx);
   row.setAttribute("role", "group");
-  node.append(question, row, doing.said);
+  node.append(question, row, through.node, doing.said);
   return {
     node,
     said: doing.said,
@@ -74,6 +76,7 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
         sheet?.addEventListener("close", () => { asked = null; });
       }
       setText(question, ctx.word("share_ask"));
+      question.hidden = row.hidden = through.draw(view, everyDay(card) ? card.card : null);
       // an everyday job never ends, so no key says when; it is taken out only where it is in
       const every = everyDay(card), has = every ? shareNow(view, card.card) : 0;
       const trying = every ? [] : timed.map(({ key }) => startShare(view, card.card, keyShare(key)));

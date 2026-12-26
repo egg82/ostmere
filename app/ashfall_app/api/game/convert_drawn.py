@@ -45,4 +45,6 @@ def sheet(n: Names, s: drawn.SheetView) -> wire.MapSheet:
 
 
 def sound(s: drawn.SoundView) -> wire.Sound:
-    return wire.Sound(sound=s.sound, plays=s.plays, recordings=list(s.pieces), place=s.place, keeps=list(s.keeps), caption=s.caption)
+    return wire.Sound(sound=s.sound, plays=s.plays, recordings=list(s.pieces), place=s.place, keeps=list(s.keeps), caption=s.caption,
+                      placed=None if s.placed is None else wire.Placed(on_line=list(s.placed.on_line), far_line=list(s.placed.far_line),
+                                                                       off_line=s.placed.off_line, cut=s.placed.cut))

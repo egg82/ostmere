@@ -199,6 +199,17 @@ class Plays(Enum):
 
 
 @dataclass(frozen=True)
+class PlacedOn:
+    """The lines a placed sound hangs on (SC62): only those that are in the view."""
+
+    on_line: tuple[str, ...]
+    far_line: tuple[str, ...]
+    off_line: str | None
+    cut: bool
+    """At off_line it is cut, and fades otherwise."""
+
+
+@dataclass(frozen=True)
 class SoundView:
     """A sound whose condition holds. A stop has already taken out the beds it ends, and `same_as` is already followed (SC62)."""
 
@@ -212,3 +223,4 @@ class SoundView:
     """The sounds a SILENCE leaves playing."""
     caption: str | None
     """What it tells, when nothing else on screen does (SC64)."""
+    placed: PlacedOn | None = None

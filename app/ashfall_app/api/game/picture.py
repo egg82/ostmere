@@ -149,6 +149,19 @@ class MapSheet(Wire):
     """Low dunes run round the outside of the Rim's line."""
 
 
+class Placed(Wire):
+    """The lines a sound is placed on: only those that are in the view."""
+
+    on_line: list[Id]
+    """It starts with the first of these that is shown, and no second one starts it again."""
+    far_line: list[Id]
+    """From this earlier line it is there already, far off."""
+    off_line: Id | None
+    """It ends at this line. Null: it plays out."""
+    cut: bool
+    """At `off_line` it is cut, and fades otherwise."""
+
+
 class Sound(Wire):
     """A sound that should play while it is in the view, in the order given. The page takes the first three beds and the first
     music that belong where it is. One seen in the view before isn't started again."""
@@ -163,6 +176,8 @@ class Sound(Wire):
     """The sounds a `silence` leaves playing."""
     caption: Words | None
     """Shown with it, when nothing else on screen tells the player this."""
+    placed: Placed | None
+    """Null: it plays by its condition. Else only with its lines."""
 
 
 class Credit(Wire):

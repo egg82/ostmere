@@ -33,6 +33,8 @@ export interface Where {
   /** Of a day's rules: the one that opens, by its place, or the store that a new one waits on. */
   readonly rule?: number;
   readonly store?: string;
+  /** Of a day: run once its Back has closed it. */
+  back?(): void;
 }
 
 export interface Screen {

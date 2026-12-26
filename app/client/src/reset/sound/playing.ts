@@ -6,11 +6,12 @@ import { RESUME_MS } from "../../audio/piece";
 import { notePiece } from "../../telemetry";
 import type { Chosen } from "../../prefs/choices";
 import type { Turn } from "./caption";
-import { begin, FADE_MS, hearing, inOrder, turn, unhearing, type Music, type Reason } from "./music";
+import { begin, claim, FADE_MS, hearing, inOrder, turn, unhearing, type Music, type Reason } from "./music";
 import { read, readKept, write, writeKept } from "./kept";
 import { pick, type Picked, type Sound } from "./pick";
 import type { LevelKind } from "./levels";
 import { sampler, type After } from "./sample";
+import { Placed } from "./placed";
 import { HELD_BREATH } from "./breath";
 import type { Speaker } from "./speaker";
 
@@ -63,22 +64,50 @@ export class Playing {
   private opened = false;
 
   private readonly samples: ReturnType<typeof sampler>;
+  private readonly placed: Placed;
 
   constructor(private readonly deps: PlayingDeps) {
     this.samples = sampler(deps.speaker, deps.after, () => this.audible() && !this.deps.scene());
     this.started = read(deps);
     this.music = begin(readKept(deps), deps.now(), deps.draw);
+    this.placed = new Placed({
+      speaker: deps.speaker, after: deps.after, log: deps.log, caption: deps.caption,
+      cut: () => this.cutOff(),
+      may: (plays) => this.audible() && !(plays === "music" && deps.choices().music === 0),
+      order: (recordings) => inOrder(recordings, this.music.kept.heard),
+      piece: (recording, on) => {
+        notePiece(on ? recording : null);
+        if (!on) return;
+        this.music.kept = hearing(this.music.kept, recording);
+        this.stored = writeKept(this.deps, this.music.kept);
+      },
+      beds: () => this.put(),
+    });
     deps.page.addEventListener("visibilitychange", () => this.changed());
   }
 
   draw(sounds: readonly Sound[]): void {
     this.sounds = sounds;
+    this.placed.listed(sounds);
     this.put();
     this.step();
   }
 
+  /** Lines are about to be shown (cues.ts), with the view's sounds. */
+  open(sounds: readonly Sound[], lines: readonly string[]): void {
+    if (!this.placed.open(sounds, lines)) return;
+    this.samples.stopPiece();
+    this.music = claim(this.music, this.deps.choices().plays ?? "sometimes", this.deps.draw);
+    this.step();
+  }
+
+  show(lines: readonly string[]): void {
+    this.placed.show(lines);
+  }
+
   /** Each second: the gap between pieces is time that passes. */
   tick(): void {
+    this.lapse();
     this.step();
   }
 
@@ -89,16 +118,22 @@ export class Playing {
     if (this.audible()) this.quietSince = null;
     else { this.quietSince ??= this.deps.now(); this.cut(() => true); this.samples.stop(); }
     this.put();
+    this.lapse();
     this.step(tap);
   }
 
   /** A level was let go: something of its kind to hear it by, where nothing is playing. */
   sample(kind: LevelKind): void {
-    if (!this.sounds || !this.audible() || this.deps.scene() || this.deps.choices()[kind] === 0) return;
+    if (!this.sounds || !this.audible() || this.deps.scene() || this.deps.choices()[kind] === 0 || (kind === "music" && this.placed.claims())) return;
     const { looping, music } = pick(this.sounds, this.deps.place());
     if (looping.some((s) => s.plays === "silence")) return;
     if (kind === "others") void this.samples.fire();
     else if (!this.song && music) void this.samples.piece(inOrder(music.recordings, this.music.kept.heard));
+  }
+
+  /** Not in step(): lines said on no scene's screen are opened and shown in one go, with no scene on the page. */
+  private lapse(): void {
+    if (!this.deps.scene()) this.placed.lapse();
   }
 
   private audible(): boolean {
@@ -108,7 +143,7 @@ export class Playing {
   /** Nothing is started while the page is hidden: what is listed then starts when it is shown. */
   private put(): void {
     if (!this.sounds || this.deps.page.hidden) return;
-    this.picked = pick(this.sounds, this.deps.place());
+    this.picked = pick(this.sounds, this.deps.place(), this.placed.beds());
     const heard = new Set(this.picked.starting.map((s) => s.sound));
     const placed = new Set(this.sounds.filter((s) => s.place !== null).map((s) => s.sound));
     const hushed = this.picked.looping.some((s) => s.plays === "silence");
@@ -152,12 +187,12 @@ export class Playing {
     // another look at the game on this device may have heard one since
     if (this.stored) this.music.kept = readKept(this.deps) ?? this.music.kept;
     const next = turn(this.music, {
-      at: this.deps.now(), inSight: !this.deps.page.hidden, muted: !this.deps.mute.get() || this.deps.choices().music === 0, every: this.deps.choices().plays ?? "sometimes", hushed, scene: this.deps.scene(), tap,
+      at: this.deps.now(), inSight: !this.deps.page.hidden, muted: !this.deps.mute.get() || this.deps.choices().music === 0, every: this.deps.choices().plays ?? "sometimes", hushed, claimed: this.placed.claims(), scene: this.deps.scene(), tap,
       record: record?.recordings.join(" ") ?? null, playing: this.song?.record ?? null,
     }, this.deps.draw);
     this.music = next.music;
     this.stored = writeKept(this.deps, this.music.kept);
-    if (next.stop) this.fade(hushed ? "silence" : "record");
+    if (next.stop) this.fade(this.placed.claims() ? "placed" : hushed ? "silence" : "record");
     if (next.start) void this.play(record!.recordings, next.start);
   }
 
@@ -185,8 +220,12 @@ export class Playing {
     this.song = null;
     notePiece(null);
     this.unheard(song);
-    const cut = this.quietSince !== null && this.deps.now() - this.quietSince > RESUME_MS;
-    this.deps.log(`event=music.end reason=${cut ? "cut" : "done"} piece=${song.recording}`);
+    this.deps.log(`event=music.end reason=${this.cutOff() ? "cut" : "done"} piece=${song.recording}`);
+  }
+
+  /** Cut off for too long, a piece is ended as sound comes back. */
+  private cutOff(): boolean {
+    return this.quietSince !== null && this.deps.now() - this.quietSince > RESUME_MS;
   }
 
   /** A piece that ends with the music's level at 0 has not been heard, and may come again. */
@@ -196,7 +235,7 @@ export class Playing {
     this.stored = writeKept(this.deps, this.music.kept);
   }
 
-  private fade(reason: "record" | "silence"): void {
+  private fade(reason: "placed" | "record" | "silence"): void {
     const song = this.song!;
     this.song = null;
     if (!song.live) return;

@@ -43,12 +43,14 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return _mixes(sent)
 
 
-def _mixes(sent: r.SaveMix | r.DeleteMix | r.RunMix | r.SetRules | r.SetQueue) -> a.Action:
+def _mixes(sent: r.SaveMix | r.DeleteMix | r.DropMix | r.RunMix | r.SetRules | r.SetQueue) -> a.Action:
     match sent:
         case r.SaveMix():
             return a.SaveMix(MixId(sent.mix), tuple(_part(p) for p in sent.parts), sent.name)
         case r.DeleteMix():
             return a.DeleteMix(MixId(sent.mix))
+        case r.DropMix():
+            return a.DropMix(MixId(sent.mix))
         case r.RunMix():
             return a.RunMix(PersonId(sent.owner), MixId(sent.mix))
         case r.SetRules():

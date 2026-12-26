@@ -102,6 +102,29 @@ function fromTop(home: HTMLElement, page: HTMLElement, turn: () => void): void {
   if (byHand && !home.contains(document.activeElement)) toTitle(page);
 }
 
+/** The day over a tab, opened by a link or not: what the link asked to have run after its Back is kept till then. */
+function linkedDay(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw: () => void) {
+  let returns: Where["back"];
+  /** The last one a day was left with: a link's Back brings the day again, and its own Back still goes there. */
+  let kept: Where["back"];
+  const day = dayOver(ctx, node, drafts, () => {
+    redraw();
+    const back = returns;
+    returns = undefined;
+    back?.();
+  });
+  return {
+    day,
+    forget: (): void => { if (day.up) kept = returns; returns = undefined; },
+    again: (): void => { returns = kept; },
+    follow: (to: Where, open: (owner: string, mix?: string, made?: (mix: string) => void, part?: string) => void): void => {
+      if (to.mix && to.part) drafts.tune(to.mix, to.part);
+      open(to.id, to.mix, undefined, to.part);
+      returns = to.back;
+    },
+  };
+}
+
 /** Opens on the first tab there is, which is the work page. */
 export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const node = el("div", "home-screen");
@@ -115,14 +138,14 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   let on: TabRow["id"] | null = null;
   /** The `wide()` that Town last had something on it in: its tab stays while the page is so. */
   let town: boolean | null = null;
-  const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
+  const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { forget(); day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button), ctx.more.tab);
   node.append(newest.node, notes, page, back.node);
   frame.control(node, page, nav, ctx.more.foot);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
-  const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
+  const { day, forget, again, follow } = linkedDay(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string, mix?: string, made?: (mix: string) => void, part?: string): void {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
@@ -130,9 +153,9 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   /** Only what a tab has: a card, a skill, the town's page, a wide page's store, a day's rules or a page of the Book. Another place opens over the page, and one column's stores above it. */
   function goTo(to: Where): void {
-    day.close();
+    forget(); day.close();   // another link leaves the day: that is no Back
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
-    if (to.page === "day") { toDay(to.id, to.mix, undefined, to.part); return; }
+    if (to.page === "day") { follow(to, toDay); return; }
     if (to.page === "store") { go("stores"); open()?.tab?.showStore?.(to.id, to.at); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
@@ -158,7 +181,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   function draw(next: View): void {
     view = next;
-    tabCtx.drafts.fit(next);
+    day.tidy(next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     if (townOpen(next)) town = wide();
     const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town === wide()));
@@ -173,7 +196,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     frame.draw(next, true);
     ctx.more.draw();
     back.draw();
-    if (last.day !== null) toDay(last.day);   // Back to a day that a link led away from
+    if (last.day !== null) { toDay(last.day); again(); }   // Back to a day that a link led away from
   }
   function recount(): void {
     if (!view) return;
