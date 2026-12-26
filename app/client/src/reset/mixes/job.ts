@@ -55,8 +55,8 @@ export function wholeJob(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
 interface Line { node: HTMLElement; draw(of: Item, view: View): void }
 type Item = { key: string; share: number; card: Card | null; name: string | null; store: Said | null; waits: HTMLElement[] };
 
-/** A job's line, or a claim's, which is its name alone, or where the sheets have none, what it takes. A job of a crew's day says its
- *  first store as an open row of a mix does (831). */
+/** A job's line, or a claim's, which is its name alone, or where the sheets have none, what it takes. A job's line says its first store
+ *  as an open row of a mix does (831, 838). */
 function line(ctx: ScreenContext, job: boolean): Line {
   const li = el("li", `mt plain mt-part${job ? "" : " mt-claim"}`), right = el("span", "mt-r"), part = el("span"), name = el("span", "mt-job-name"), waits = el("div", "mt-waits");
   const under = el("small", "mt-store"), rate = el("small");
@@ -84,7 +84,7 @@ export function partJobs(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
     const day = view.days.find((d) => d.owner === owner), rowed = new Set(held.flatMap((p) => (p.kind === "card" ? [p.card] : [])));
     const waits = waitLines(ctx, day);
     const storeOf = (card: string): Said | null => {
-      const [first] = day?.is_crew ? makes(view, card) : [];
+      const [first] = makes(view, card);
       return first ? storeLine(ctx, { view, owner, was: "view", after: null }, first, card, false) : null;
     };
     const rows: Item[] = [
