@@ -66,10 +66,15 @@ def _after_house(town: Town) -> bool:
     return bool(town.facts.value((Fact.SEEN, HOUSE)))
 
 
+def _all_lit(town: Town) -> Town:
+    """As if the far lamps burned: the need of the whole road."""
+    return replace(town, facts=town.facts.supposing({(Fact.STATE, FAR_LAMPS): "lit"}))
+
+
 def _way_in_use(town: Town) -> bool:
     """One of what makes `oil_falls` 0. It is read with the far lamps lit: their being dark makes it 0 too, and `oil_low` itself
     brings that about."""
-    return town.facts.supposing({(Fact.STATE, FAR_LAMPS): "lit"}).value((Fact.STATE, OIL_FALLS)) == 0
+    return _all_lit(town).facts.value((Fact.STATE, OIL_FALLS)) == 0
 
 
 def way_taken(town: Town) -> Economy:
@@ -84,7 +89,7 @@ def darkened(town: Town) -> Economy:
     many lamps the road has, and the far pair's own tank (EN130)."""
     if face_shuts(town):
         return town.economy
-    (whole, road), there = _wanted(town), _there(town)
+    (whole, road), there = _wanted(_all_lit(town)), _there(town)
     tallies = dict(town.economy.tallies)
     was_low = UNLIT + OIL_LOW in tallies
     after = _after_house(town)
