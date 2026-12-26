@@ -136,14 +136,14 @@ def stage(name: str) -> Callable[[str], None]:
     return check
 
 
-def moved(*names: tuple[str, str]) -> Callable[[str], None]:
+def moved(*names: tuple[str, str], room: int = 72) -> Callable[[str], None]:
     def check(play: str) -> None:
         was, now = pair(play)
         for old, new in names:
             back = there(now, new) - there(was, old)
             wants = REFUND[play].get(new, 0)
-            assert back == min(wants, max(0, 36 - there(was, old))), new
-            assert cap_of(now, new) >= 36, new
+            assert back == min(wants, max(0, room - there(was, old))), new
+            assert cap_of(now, new) >= room, new
     return check
 
 
@@ -360,7 +360,7 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "larder": stage("build_larder"), "smoking rack": stage("build_smoke_rack"), "drying wall": always_on,
     "the player's stool": stage("give_stool"), "warm stone": drawn, "snares": stage("set_snare"),
     "damp_wood, dry_wood, stones, roots": moved(*((s, s) for s in ("damp_wood", "dry_wood", "stones", "roots"))),
-    "smoked_strips": moved(("smoked", "smoked_strips")), "meat": moved(("catch", "meat")),
+    "smoked_strips": moved(("smoked", "smoked_strips"), room=36), "meat": moved(("catch", "meat"), room=36),
     "clay, pelts, poles, stakes, pale_ash, fat": never_touched("clay", "pelts", "poles", "stakes", "pale_ash", "fat"),
     "scavenging, woodcutting, foraging, cooking": levels,
     "crafting, building, combat, arcana": never_touched("crafting", "building", "combat", "arcana"),
@@ -424,11 +424,19 @@ def test_the_day_of_a_crew_of_one_goes_to_its_person_before_their_own() -> None:
         assert now.days[LUCY] == pair("base")[1].economy.days[LUCY] and now.days[LUCY].rules and now.days[LUCY].active is None
 
 
+@pytest.mark.parametrize("play", PLAYS)
+def test_there_is_room_for_72_from_the_hand_over_on(play: str) -> None:
+    """863: the opening's caps stay to the piece."""
+    was, now = pair(play)
+    for store in ("damp_wood", "dry_wood", "stones", "roots"):
+        assert cap_of(was, store) < 72 == cap_of(now, store), store
+
+
 def test_a_pile_goes_back_as_far_as_there_is_room() -> None:
     was = before("base")
     cards = {**was.economy.cards, CardId("screen_fire"): CardState(pile={StoreId("stones"): 90 * QUANTITY_SCALE})}
     now = over(replace(was, economy=replace(was.economy, cards=cards)))
-    assert there(now, "stones") == cap_of(now, "stones") == 36
+    assert there(now, "stones") == cap_of(now, "stones") == 72
 
 
 def test_a_save_that_begins_at_the_next_stretch() -> None:
