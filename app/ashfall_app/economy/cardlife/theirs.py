@@ -1,11 +1,12 @@
 """What is another's job (SC24, ruling 704): everybody its `crew` names now is somebody other than the player, and it asks nothing
 of the player. One rule for every card. Such a job is on its place's page and its doer's row, and nowhere that asks."""
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 
 from ...design.cards import ByParty, Card
 from ...design.effects import CrewTarget, PersonTarget, Who
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
+from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cards import state_of
 from ..hands.people import Folk
@@ -14,29 +15,44 @@ from ..stores import Town
 
 type Named = tuple[CrewId | None, tuple[PersonId, ...]]
 """Those that one entry of a card's `crew` names, under the crew where it names one."""
+_NAMING = Same[tuple[Card, ...]](keeps=2)
 
 
 def theirs(town: Town) -> Mapping[CardId, tuple[Named, ...]]:
     """Each job that is somebody else's, with who does it."""
+    return _of(town, _naming(town))
+
+
+def _of(town: Town, cards: Iterable[Card]) -> Mapping[CardId, tuple[Named, ...]]:
     folk = Folk(town)
-    return {card.id: who for card in town.plan.catalogue.cards.values() if (who := _doers(folk, card))}
+    return {card.id: who for card in cards if (who := _doers(folk, card))}
+
+
+def _naming(town: Town) -> tuple[Card, ...]:
+    return _NAMING.of(town.plan.catalogue, lambda: tuple(card for card in town.plan.catalogue.cards.values() if _names(card)))
+
+
+def _names(card: Card) -> bool:
+    """The part that no town changes: a job that could be somebody else's."""
+    return not (isinstance(card.doer, ByParty) or card.doer.crew in (None, PersonTarget(PLAYER)) or card.passes or card.on_tasks)
 
 
 def named_alone(town: Town) -> Mapping[CardId, frozenset[PersonId]]:
     """Of those, the jobs that name people and no crew, with whom they name. No other day takes one into a mix (SC30)."""
+    cards = (card for card in _naming(town) if not isinstance(card.doer, ByParty) and not isinstance(card.doer.crew, CrewTarget))
     return {card: frozenset(p for _, people in who for p in people)
-            for card, who in theirs(town).items() if all(crew is None for crew, _ in who)}
+            for card, who in _of(town, cards).items() if all(crew is None for crew, _ in who)}
 
 
 def _doers(folk: Folk, card: Card) -> tuple[Named, ...]:
     """Nothing: the job is the player's business."""
     doer = card.doer
-    if isinstance(doer, ByParty) or doer.crew is None or card.passes or card.on_tasks or _asks(folk.town, card):
+    if isinstance(doer, ByParty) or doer.crew is None:
         return ()
     lead = _named(folk, doer.crew)
     along = [_named(folk, m.who) for m in doer.along if m.who is not None and folk.town.facts.holds(m.when)]
     who = tuple(named for named in (lead, *along) if named[1])
-    return who if lead[1] and not any(PLAYER in people for _, people in who) else ()
+    return who if lead[1] and not any(PLAYER in people for _, people in who) and not _asks(folk.town, card) else ()
 
 
 def _named(folk: Folk, who: Who) -> Named:
