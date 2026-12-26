@@ -356,6 +356,7 @@
 {"id": "card_shovel_roofs.1", "in": "card:shovel_roofs", "seq": 1, "who": "telling", "when": "always", "text": "Shovel the roofs", "from": "new"}
 {"id": "card_shovel_roofs.2", "in": "card:shovel_roofs", "seq": 2, "who": "telling", "when": "always", "text": "It takes {n} hours of somebody's time every day of the Drift, until the last roof is steep.", "from": "new", "fills": {"n": {"from": "rate r_roof_shovel", "example": "4"}}}
 {"id": "card_pick_bloom.1", "in": "card:pick_bloom", "seq": 1, "who": "telling", "when": "always", "text": "Pick the mushrooms", "from": "new"}
+{"id": "card_pick_bloom.2.2", "in": "card:pick_bloom", "seq": 2, "who": "telling", "when": "caps_way=dry", "text": "Each load is {n} mushrooms to dry, and none of them go in the pot.", "from": "new", "fills": {"n": {"from": "r_caps_strung", "example": "30"}}}
 {"id": "card_pick_bloom.2", "in": "card:pick_bloom", "seq": 2, "who": "telling", "when": "always", "text": "Each load is about {n} meals.", "from": "new", "fills": {"n": {"from": "meals a load", "example": "30"}}}
 {"id": "card_wall_gap.1", "in": "card:wall_gap", "seq": 1, "who": "telling", "when": "always", "text": "Build the gap side", "from": "new"}
 {"id": "card_wall_gap.2", "in": "card:wall_gap", "seq": 2, "who": "telling", "when": "always", "text": "It's a wall of stakes, with room left for a gate.", "from": "new"}

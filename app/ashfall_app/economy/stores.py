@@ -12,7 +12,7 @@ from ..design.conditions import Atom, Condition, Fact, Op
 from ..design.effects import Do, Effect, On, Per, StoreTarget, Target
 from ..design.evaluate import first
 from ..design.facts import KeptFacts
-from ..design.ids import PLAYER, ConsumerId, EffectId
+from ..design.ids import PLAYER, ConsumerId, EffectId, PersonId
 from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
@@ -23,10 +23,11 @@ from .hands.gives import an_hour, shared
 from .limits.pools import from_ash, out_of_reach, pool_left, taken_in
 from .needs.felt import by_hand, filling, with_work
 from .limits.kinds import CART_DAYS, less_given, multiplies, stays_dark
+from .limits.later import town_stores
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .nights.counted import rest_of_deep
-from .settling.counts import count_of, less_tank_fed, unwaited
+from .settling.counts import HAULERS, count_of, hauling, less_tank_fed, unwaited
 from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
@@ -104,7 +105,9 @@ def shut(town: Town, card: Card) -> bool:
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
     """How many there are now of what a rate counts."""
-    return sum((Fraction(count_of(t, town.economy, town.facts, town.plan.catalogue.crews)) for t in each), NONE) if each else WHOLE
+    catalogue = town.plan.catalogue
+    counts = (len(hauling(town.economy, catalogue)) if t == HAULERS else count_of(t, town.economy, town.facts, catalogue.crews) for t in each)
+    return sum(map(Fraction, counts), NONE) if each else WHOLE
 
 
 def mouths(town: Town) -> int:
@@ -113,8 +116,16 @@ def mouths(town: Town) -> int:
     if not town.facts.holds(POT_STANDS):
         return 0
     fed = {who for card, state in town.economy.cards.items() if state.trip and card in town.plan.feeding for who in (*state.trip.people, *state.trip.along)}
+    fed |= _fed_on_the_haul(town)
     return sum(person not in fed and (person == PLAYER or bool(first(cases, town.facts.holds)))
                for person, cases in town.plan.catalogue.people.items())
+
+
+def _fed_on_the_haul(town: Town) -> frozenset[PersonId]:
+    """The haulers, while a rate gives them their own to eat and there is some of it."""
+    out = hauling(town.economy, town.plan.catalogue)
+    eats = out and any(HAULERS in e.each and acts(town, e) and not any(is_out(town, s) for s in town_stores(e)) for e in town.plan.even)
+    return out if eats else frozenset()
 
 
 def acts(town: Town, effect: Effect) -> bool:
