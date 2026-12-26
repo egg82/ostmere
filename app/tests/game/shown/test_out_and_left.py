@@ -5,6 +5,7 @@ from fractions import Fraction
 
 import pytest
 
+from ashfall_app.api.game.around import Store as WireStore
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import SaysLeft
 from ashfall_app.design.catalogue import Catalogue
@@ -98,8 +99,14 @@ def test_a_card_says_what_is_left_when_its_own_field_says_and_in_its_word(made: 
     assert told((when, word)) == [*told(), *([said] if when == ALWAYS else [])]
 
 
-def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue) -> None:
-    stores = [s for seed in range(6) for s in wire_view(view(random_save(made, seed, False), made)).stores]
+@pytest.fixture(scope="module")
+def of_six_saves(made: Catalogue) -> list[WireStore]:
+    """The stores on the wire of six saves."""
+    return [s for seed in range(6) for s in wire_view(view(random_save(made, seed, False), made)).stores]
+
+
+def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue, of_six_saves: list[WireStore]) -> None:
+    stores = of_six_saves
     claims = {s.id.removeprefix("item:") for s in made.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "claim"}
     assert {s.store for s in stores if not s.rated} == claims & {s.store for s in stores} >= {"hand_hours", "cart_days"}
     assert any(s.rated for s in stores)
