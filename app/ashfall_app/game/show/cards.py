@@ -15,7 +15,7 @@ from ...economy.cardlife import one_round
 from ...economy.cardlife.theirs import Named as Doers, theirs
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.standing import by_every_job, one_place
-from ...economy.cards import Wait, asks, paces, state_of, waits
+from ...economy.cards import DAY, Wait, asks, paces, state_of, waits
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
@@ -27,7 +27,7 @@ from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room
 from ...economy.needs.cures import gives
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, mixable, only_read, reached, under_way
+from ...economy.stages import by_level, goes, mixable, only_read, own_days, reached, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -112,7 +112,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
-    return CardView(
+    made = CardView(
         card=card.id, lines=(*d.texts(f"card:{card.id}")[1:], *_left(d, card)), upside=_upside(d, card), stage=min(reached(state, card) + 1, card.stages or reached(state, card) + 1), stages=card.stages,
         inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
@@ -128,6 +128,15 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         gives=tuple(store for store in d.stores if gives(card, store, d.facts.holds)),
         makes=tuple((store, n) for store, n in one_round.makes(town, card).items() if store in d.stores),
         hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)))
+    return _by_days(d, card, state, made)
+
+
+def _by_days(d: Desk, card: Card, state: CardState, made: CardView) -> CardView:
+    """A stage that has the whole day has no hand-hours: its bar is the time of it."""
+    if not state.whole_day or state.ends is None:
+        return made
+    lasts = int(own_days(card, d.facts) * DAY)
+    return replace(made, work=lasts, done_work=lasts - (state.ends - d.save.economy.time))
 
 
 def _hour(d: Desk, state: CardState, said: tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None) -> Hour | None:

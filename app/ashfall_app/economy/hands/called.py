@@ -5,7 +5,7 @@ from dataclasses import replace
 from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
-from ..cards import Wait, started, state_of, waits
+from ..cards import Wait, all_day, started, state_of, waits
 from ..limits import rule_lines
 from ..shares import Table
 from ..stages import finished, takes_hands, under_way
@@ -30,12 +30,23 @@ def begins(town: Town) -> Economy:
 
 
 def _handed(town: Town) -> Economy:
-    """A bar that a share began, or that was cut in on, has all of the hands once its card is tapped."""
+    """A card that has the player's whole day has the hands. Else a bar that a share began, or that was cut in on, has all of them once its
+    card is tapped."""
     economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
+    if (taken := all_day(town)) and day.tap != taken[0]:
+        return _given_up(economy, day, taken[0])
     for card, state in economy.cards.items():
         if day.tap is None and state.tapped and takes_hands(town.plan.catalogue.cards[card], town.facts) and under_way(state):
             return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card)})
     return economy
+
+
+def _given_up(economy: Economy, day: Day, to: CardId) -> Economy:
+    """A run in front that the hands leave with nothing done of it is dropped."""
+    head, *rest = economy.orders.queue or (None,)
+    if isinstance(head, QueuedRun) and head.card == day.tap and not head.done:
+        economy = replace(economy, orders=replace(economy.orders, queue=tuple(rest)))
+    return replace(economy, days={**economy.days, PLAYER: replace(day, tap=to)})
 
 
 def _tappable(town: Town, card: Card) -> bool:

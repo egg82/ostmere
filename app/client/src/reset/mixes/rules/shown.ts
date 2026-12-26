@@ -15,11 +15,15 @@ export const FALLBACK = -2;
 export interface Shown { view: View; day: Wire["Day"] }
 export interface Entry { rule: Draft; id: number; n: number; number: string }
 
+/** A rule takes over from a run at once, so nothing comes "after" one. */
+const onRun = ({ queued, queued_on }: View): boolean => queued_on !== null && queued[queued_on]?.kind === "run";
+
 /** While a job that the player tapped has the hands, what runs once it is done: a rule's place, Next, or otherwise. */
 function turn({ view, day }: Shown): number | "next" | "otherwise" | null {
-  if (day.job === null || day.rule_on !== null || view.queued_on !== null) return null;
+  if (day.job === null || day.rule_on !== null || onRun(view)) return null;
   const rule = day.holding.find((n) => !day.passed.includes(n) && day.rules[n]!.when.kind !== "otherwise");
-  return rule ?? (view.queued_can ? "next" : "otherwise");
+  const others = view.queued_on === null || view.queued.length > 1;
+  return rule ?? (view.queued_can && others ? "next" : "otherwise");
 }
 
 const after = (ctx: ScreenContext, { view, day }: Shown): string =>

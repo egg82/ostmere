@@ -5,20 +5,19 @@ from ...design.cards import Card
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ..cardlife.parties import comes_off
-from ..cards import Wait, send, state_of, waits
+from ..cards import Wait, all_day, send, state_of, waits
 from ..needs.cures import cures_shown
 from ..stages import takes_hands
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
 from .line_runs import can_begin, sent_again, tapped
-from .mixes import rule_holds
+from .mixes import in_hand, rule_holds
 
 
 def busy_with(town: Town) -> CardId | None:
     """The card that has the hands: one that was tapped, or a line that a rule or an entry runs. A mix has them for nobody."""
-    tap = town.economy.days.get(PLAYER, Day(None)).tap
-    return tap if tap is not None and town.facts.holds(town.plan.catalogue.cards[tap].when) else None
+    return in_hand(town, town.economy.days.get(PLAYER, Day(None)))
 
 
 def line_held(town: Town, card: Card) -> CardId | None:
@@ -30,7 +29,7 @@ def line_held(town: Town, card: Card) -> CardId | None:
 def cuts_in(town: Town, card: Card) -> bool:
     """A tap of it takes the hands from the card that has them: a cure does, and a card that glows, from what goes on by itself afterwards."""
     busy = busy_with(town)
-    if busy is None or busy == card.id or not ready(town, card):
+    if busy is None or busy == card.id or busy in all_day(town) or not ready(town, card):
         return False
     return (fresh_glow(town, card) and ordered(town.economy, busy)
             or cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy]))

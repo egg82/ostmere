@@ -38,8 +38,18 @@ assert.equal(on(p), 0);
 p = await up({ holding: [1, 3], rule_on: 1 });
 assert.equal(whys(p)[1], "on now");
 assert.equal(on(p), 1);
-p = await up({ holding: [1, 3] }, { queued_on: 0 });
+const run = { kind: "run" as const, card: "cut", name: "Cut", work: 40, done_work: 10, lacks: [], laid: [] };
+p = await up({ holding: [1, 3] }, { queued_on: 0, queued: [run] });
 assert.equal(whys(p)[1], "");
+
+// a tapped job that an entry of Next holds is finished first too, one that has the whole day among them
+const climb = { kind: "tap" as const, card: "climb", name: "Climb", until_stages: 1, lacks: [] };
+p = await up({ holding: [1, 3] }, { queued_on: 0, queued: [climb], queued_can: true });
+assert.equal(whys(p)[1], `after ${p.held.view!.cards[1]!.name}`);
+
+// with no other entry in Next, its turn is not after its own job: otherwise is
+p = await up({ holding: [3] }, { queued_on: 0, queued: [climb], queued_can: true });
+assert.equal(whys(p)[3], `after ${p.held.view!.cards[1]!.name}`);
 
 // the mix for otherwise that no rule says is one too
 p = await rulesPage((v) => ({ ...withRules([rule(1)], { job: v.cards[1]!.card, active: "m1" })(v), queued_on: null, queued_can: false }));
