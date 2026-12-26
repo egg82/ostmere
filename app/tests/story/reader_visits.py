@@ -182,7 +182,7 @@ def _save(book: Catalogue, table: Watched) -> Save:
     calendar = Calendar(DAY, today, today, visited_days=(*range(looked - 1), today - away), away=table.away_before,
                         last_seen=_now(run) - (away * DAY or DAY // 2))
     since = {name: Since(today - int(run.day - day), visited) for name, (day, visited) in run.at.items()}
-    states = {StateId(k): v for k, v in run.states.items() if k not in CALENDAR}
+    states = {StateId(k): v for k, v in run.states.items() if k not in CALENDAR and k not in run.rules}   # the reader reads a rule, never these
     story = replace(
         save.story, states=_plain(states), fixed=_plain({StateId(k): v for k, v in run.kept.items()}),
         seen={BeatId(b): since[b] for b in run.seen}, since=since, owed=(*_untold(book, run, table.finished), *table.finished),

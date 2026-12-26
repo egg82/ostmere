@@ -134,6 +134,11 @@ class Catalogue:
         return {CardId(r.id): (r.until, CardId(r.to)) for r in self.carried if r.keeps is Keeps.OUTLIVES and r.to and r.until}
 
     @cached_property
+    def can_give_way(self) -> tuple[CardId, ...]:
+        """The cards whose place another can take."""
+        return (*self.heirs, *(c.id for c in self.cards.values() if c.standing and c.standing.share_to))
+
+    @cached_property
     def told_over(self) -> frozenset[CardId]:
         """The jobs whose place another takes as the story goes on, by a scene and by nothing that the player did: their share goes over
         by itself (SC43)."""
