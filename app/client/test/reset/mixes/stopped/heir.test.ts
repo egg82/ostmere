@@ -1,6 +1,7 @@
 // In a mix that has stopped, "Add job" puts in the job that takes the old one's place with the share the old one had, and from then
 // on the old one's share is no part of the 100% (903). Taken out before or after, the mix that is saved is the same one.
 import assert from "node:assert/strict";
+import { dragged, past } from "../../../../src/reset/mixes/shares";
 import type { Wire } from "../../../../src/api/reset";
 import { page, payload, wait, type Page } from "../../page";
 import { button, idle, names, nudge, open, press, shares } from "../editor/helpers";
@@ -70,3 +71,7 @@ assert.deepEqual(read(p), [["Old", second.name, "Better"], ["50%", "30%", "50%"]
 p = await up();
 add(p, first.card);
 assert.deepEqual(shares(p), ["37%", "30%", "33%"]);
+
+// on a wide page the job aside has its grip at the bar's start where it stands first, and a drag of it moves nothing
+const parts = main.parts.concat(job("z", "Better", 5500));
+assert.deepEqual(past(parts, { kind: "card", id: "a" }, (rest) => dragged(rest, -1, 3000)), parts);

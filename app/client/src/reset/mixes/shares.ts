@@ -87,6 +87,7 @@ export function evenly(parts: readonly Part[], out: readonly Ref[]): Part[] {
 
 /** The border after the i-th dragged to this place on the bar: what it moves goes between the two at it, or for the last to and from idle time. */
 export function dragged(parts: readonly Part[], i: number, to: number): Part[] {
+  if (i < 0) return [...parts];   // no job that counts stands before this border
   const from = parts.slice(0, i).reduce((sum, p) => sum + p.share, 0);
   const next = parts[i + 1];
   const both = parts[i]!.share + (next ? next.share : idleOf(parts));
