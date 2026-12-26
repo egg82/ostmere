@@ -1,6 +1,6 @@
 """What a rate on a card's first share of the player's day does to the saved mixes (rulings 394 and 395; format.md, "Rates")."""
 import math
-from collections.abc import Container, Iterator
+from collections.abc import Container, Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from fractions import Fraction
 from itertools import count
@@ -62,16 +62,8 @@ class _Own:
 
     def __post_init__(self) -> None:
         self.mixes = {m.id: m for m in self.economy.mixes}
-        days = self.economy.days
-        self.runs = frozenset(_named(days.get(PLAYER, Day(None))))
-        self.theirs = {inner for who, day in days.items() if who != PLAYER for mix in _named(day) for inner in self._inside(mix, ())}
-
-    def _inside(self, mix: MixId, outer: tuple[MixId, ...]) -> Iterator[MixId]:
-        if mix in self.mixes and mix not in outer:
-            yield mix
-            for part in self.mixes[mix].parts:
-                if isinstance(part, MixShare):
-                    yield from self._inside(part.mix, (*outer, mix))
+        self.runs = frozenset(_named(self.economy.days.get(PLAYER, Day(None))))
+        self.theirs = others_mixes(self.economy)
 
     def new(self, name: str, words: str, parts: tuple[Part, ...]) -> MixId:
         ident = fresh(self.mixes, name)
@@ -120,6 +112,20 @@ class _Own:
         else:
             out[at] = replace(out[at], share_bp=out[at].share_bp + more)
         return tuple(p for p in out if p.share_bp)
+
+
+def others_mixes(economy: Economy) -> frozenset[MixId]:
+    """The mixes that somebody besides the player runs, by choice or by a rule, and those inside them."""
+    mixes = {m.id: m for m in economy.mixes}
+    return frozenset(inner for who, day in economy.days.items() if who != PLAYER for mix in _named(day) for inner in _inside(mixes, mix, ()))
+
+
+def _inside(mixes: Mapping[MixId, Mix], mix: MixId, outer: tuple[MixId, ...]) -> Iterator[MixId]:
+    if mix in mixes and mix not in outer:
+        yield mix
+        for part in mixes[mix].parts:
+            if isinstance(part, MixShare):
+                yield from _inside(mixes, part.mix, (*outer, mix))
 
 
 def fresh(mixes: Container[str], name: str) -> MixId:
