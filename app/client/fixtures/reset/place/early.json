@@ -2266,6 +2266,10 @@
    {
     "word": "jobs_more",
     "text": "{n} more job"
+   },
+   {
+    "word": "many/jobs_more",
+    "text": "{n} more jobs"
    }
   ]
  }

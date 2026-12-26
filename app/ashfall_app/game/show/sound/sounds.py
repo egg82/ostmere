@@ -15,10 +15,11 @@ STOP = "stop"
 
 def sounds(d: Desk) -> tuple[SoundView, ...]:
     """Beds, silences and music come the latest stretch's first, then the once sounds in story order: the page takes the first
-    two beds and the first music, and of the once sounds it missed plays the last."""
+    two beds and the first music, and of the once sounds it missed plays the last. One that is placed on a line (`on_line`) is not
+    among them: it plays with its line alone."""
     records = {s.id: s for s in d.catalogue.screens if s.kind == "screen" and "plays" in s.fields}
     order = {s.id: s.order for s in d.catalogue.stretches}
-    told = sorted((s for s in records.values() if d.facts.holds(s.when)), key=lambda s: order[s.stretch])
+    told = sorted((s for s in records.values() if "on_line" not in s.fields and d.facts.holds(s.when)), key=lambda s: order[s.stretch])
     ended = {name for s in told if s.fields["plays"] == STOP for name in listed(s.fields["ends"])}
     there = [s for s in told if s.fields["plays"] != STOP and s.id not in ended and not _cold(d, s)]
     once = [s for s in there if s.fields["plays"] == Plays.ONCE.value]

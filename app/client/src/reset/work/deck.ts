@@ -107,7 +107,7 @@ export class Deck {
       g.title.replaceChildren(...(g.word ? [ctx.word(g.word), ...(g.group === "every_day" ? [] : [" ", el("span", "group-n", String(n))])] : []));
       g.box.hidden = n === 0;
       const folds = g.group === "every_day" ? mine.filter((id) => this.folded.has(id)).length : 0;
-      if (folds > 0) setText(this.moreKey, ctx.word("jobs_more", { n: String(folds) }));
+      if (folds > 0) setText(this.moreKey, ctx.word(folds === 1 ? "jobs_more" : "many/jobs_more", { n: String(folds) }));
       place(g.list, [...mine.map((id) => next.get(id)!.node), ...(folds > 0 ? [this.more] : [])]);
       if (g.group === "every_day" && folds === 0) this.more.remove();
     }
