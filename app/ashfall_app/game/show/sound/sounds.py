@@ -2,7 +2,8 @@
 from collections.abc import Collection, Mapping
 
 from ....design.evaluate import first
-from ....design.ids import PlaceId
+from ....design.ids import BeatId, PlaceId
+from ....engine.core.ids import LineKey
 from ....design.records import Screen
 from ....design.sides import listed, parts, words
 from ...drawn import PlacedOn, Plays, SoundView
@@ -16,7 +17,8 @@ STOP = "stop"
 def sounds(d: Desk, lines: Collection[str] = ()) -> tuple[SoundView, ...]:
     """Beds, silences and music come the latest stretch's first, then the once sounds in story order: the page takes the first
     three beds and the first music, and of the once sounds it missed plays the last. One that is placed on a line (`on_line`) comes
-    last, and only while one of those lines is among `lines`, the view's own: nothing tells of it before."""
+    last, and only while one of those lines is among `lines`, the view's own: nothing tells of it before. A bed with no off_line is
+    listed past them too, once its scene is read, with none of them."""
     records = {s.id: s for s in d.catalogue.screens if s.kind == "screen" and "plays" in s.fields}
     order = {s.id: s.order for s in d.catalogue.stretches}
     told = sorted((s for s in records.values() if "on_line" not in s.fields and d.facts.holds(s.when)), key=lambda s: order[s.stretch])
@@ -25,7 +27,8 @@ def sounds(d: Desk, lines: Collection[str] = ()) -> tuple[SoundView, ...]:
     once = [s for s in there if s.fields["plays"] == Plays.ONCE.value]
     going = sorted((s for s in there if s.fields["plays"] != Plays.ONCE.value), key=lambda s: -order[s.stretch])
     hung = tuple(_sound(d, s, records, placed) for s in records.values()
-                 if "on_line" in s.fields and d.facts.holds(s.when) and (placed := _placed(s, lines)) is not None)
+                 if "on_line" in s.fields and d.facts.holds(s.when) and s.id not in ended and not _cold(d, s)
+                 and (placed := _placed(s, lines) or _past(d, s)) is not None)
     return (*(_sound(d, s, records) for s in (*going, *once)), *hung)
 
 
@@ -39,10 +42,25 @@ def _placed(record: Screen, lines: Collection[str]) -> PlacedOn | None:
     return PlacedOn(on, _there(record.fields.get("far_line"), lines), end[0] if end else None, off.get("how") == "cut")
 
 
+def _past(d: Desk, record: Screen) -> PlacedOn | None:
+    """A bed with no off_line is there while its record holds, as any bed, once the scene that started it is read."""
+    if record.fields["plays"] != Plays.BED.value or "off_line" in record.fields:
+        return None
+    unread = {s.beat for s in d.real.story.unshown}
+    beats = {BeatId(str(d.words.lines[LineKey(n)].where)) for n in _named(record.fields["on_line"])}
+    if not any(b in d.real.story.seen and b not in unread for b in beats):
+        return None
+    return PlacedOn((), (), None, False)
+
+
+def _named(named: object) -> tuple[str, ...]:
+    """One name, or a list of them."""
+    return (named,) if isinstance(named, str) else tuple(str(n) for n in listed(named))
+
+
 def _there(named: object, lines: Collection[str]) -> tuple[str, ...]:
     """Of one name, or a list of them, those among `lines`."""
-    names = (named,) if isinstance(named, str) else tuple(str(n) for n in listed(named))
-    return tuple(n for n in names if n in lines)
+    return tuple(n for n in _named(named) if n in lines)
 
 
 def _cold(d: Desk, record: Screen) -> bool:
