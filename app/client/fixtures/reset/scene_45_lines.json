@@ -750,6 +750,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "laid_for": null,
     "share_ask": false,
     "one_tap": null,
     "blocked": null,
@@ -838,6 +839,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "laid_for": null,
     "share_ask": false,
     "one_tap": null,
     "blocked": null,
@@ -926,6 +928,7 @@
     "unfilled": null,
     "nobody_on": false,
     "no_room": false,
+    "laid_for": null,
     "share_ask": false,
     "one_tap": null,
     "blocked": null,
@@ -2129,6 +2132,10 @@
     "text": "That can't be done now."
    },
    {
+    "word": "hands_busy",
+    "text": "Your hands are busy until this bar is full: {card}"
+   },
+   {
     "word": "no_answer",
     "text": "The game didn't answer. What you did may not have been saved."
    },
@@ -2359,6 +2366,10 @@
    {
     "word": "full",
     "text": "full"
+   },
+   {
+    "word": "laid_by",
+    "text": "Goes into: {card}"
    },
    {
     "word": "retired",

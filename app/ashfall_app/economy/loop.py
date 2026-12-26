@@ -9,7 +9,7 @@ from ..design.cards import Card, Sets
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts, Name
 from ..design.ids import StateId
-from ..engine.core.ids import StoreId
+from ..engine.core.ids import CardId, StoreId
 from .again import left, returned, taken_over
 from .cardlife.away import let_go
 from .cardlife.hurts import hurt_now
@@ -28,6 +28,7 @@ from .hands.called import begins, full_at
 from .hands.claims import on_owed
 from .hands.heads import cant_start, fed_lacks
 from .hands.mixes import order_now
+from .hands.line_runs import hurried
 from .hands.people import hands_now
 from .plan import plan_of
 from .settling.alike import Known, Settled, rested
@@ -46,6 +47,7 @@ from .nights.guards import pins_down
 from .limits.pelts import combed
 from .limits.pools import nothing_over
 from .skills.learning import lifted
+from .cardlife.aside import goes_to
 from .cardlife.piles import wanting
 from .stores import (Backing, Town, cap, open_backings)
 
@@ -58,11 +60,15 @@ def lesser_heat_now(town: Town) -> bool:
     return False
 
 
+def at_work(town: Town) -> tuple[Worker, ...]:
+    return hurried(town, hands_now(town))
+
+
 @dataclass(frozen=True)
 class Asks:
     """The seams, so that a test can put somebody to work before the item that does so is there."""
 
-    workers: Callable[[Town], tuple[Worker, ...]] = hands_now
+    workers: Callable[[Town], tuple[Worker, ...]] = at_work
     backings: Callable[[Town], tuple[Backing, ...]] = backings_now
     leaves: Callable[[Town, Card], Trip | None] = leaves_now
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
@@ -70,6 +76,7 @@ class Asks:
     order: Callable[[Town], tuple[Card, ...]] = order_now
     billed: Callable[[Town], Mapping[StoreId, Fraction]] = at_once
     cant_start: Callable[[Town, Queued], bool] = cant_start
+    goes_to: Callable[[Town, Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None] = goes_to
 
 
 NOW = Asks()
@@ -173,7 +180,7 @@ class Loop:
 
     def _at(self) -> Instant:
         town = Town(self.economy, self.plan, self.live, self.asks.workers, self.asks.backings, self.asks.leaves, self.asks.lasts,
-                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes)
+                    self.asks.lesser_heat, self.asks.order, self.asks.billed, self.asks.cant_start, takes, self.asks.goes_to)
         workers = town.workers(town)
         running, wants = running_now(town, workers), wanting(town)
         behind = {b.reserve for b in open_backings(town)}

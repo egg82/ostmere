@@ -21,8 +21,8 @@ const MOST_ASKED = 4;
  *  where only the hands keep it. `can`: a tap starts it, takes it up again, or opens what it asks first. */
 export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
   if (everyDay(card)) {
-    const unready = waits(view, card);
-    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready, busy: false, unready };
+    const unready = waits(view, card), busy = !unready && held(view, card);
+    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !busy, busy, unready };
   }
   const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, busy = flat && held(view, card);
   return { running, ready: can, busy, unready: flat && !busy };
@@ -126,7 +126,7 @@ export function madeBy(view: View, card: Card): Made[] {
     ...card.gives.filter((g) => !view.stores.some((s) => s.store === g.id)).map((g) => ({ store: g.id, name: g.name, row: undefined }))];
 }
 
-/** The stores it makes, now and after where it is sure how much comes; each that is full says so, as does one whose overflow wastes its work. */
+/** The stores it makes, now and after where it is sure how much comes; each that is full says so, or which build takes it (863), as does one whose overflow wastes its work. */
 export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement[] {
   const wasting = new Set(fullOf(view, card.card).map((f) => f.store)), made = madeBy(view, card);
   const waits = card.no_room && !worked(view, card);
@@ -136,7 +136,8 @@ export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement
     const rate = units && !underWritten(units) ? [el("b", "", ctx.word("per_hour", { n: `+${itemsRate(units)}` }))] : null;
     const name = el("span", "card-give", full || moved || rate || i > 0 ? s.name : `\u2192 ${s.name}`);
     if (moved ?? rate) name.append(" ", ...(moved ?? rate)!);
-    return full ? [name, el("span", waits ? "card-full no-room" : "card-full", ctx.word("full"))] : [name];
+    const said = full && card.laid_for ? ctx.word("laid_by", { card: card.laid_for.name }) : ctx.word("full");
+    return full ? [name, el("span", waits ? "card-full no-room" : "card-full", said)] : [name];
   });
 }
 
@@ -145,7 +146,7 @@ export const fullHere = (ctx: ScreenContext, made: Made): boolean => made.row !=
 
 /** What is left while it is under way, else how long it takes: the time alone. A line with no bar has none. */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
-  if (everyDay(card)) return shareSaid(ctx, view, card);
+  if (everyDay(card) && !handsOn(view, card)) return shareSaid(ctx, view, card);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
   const ends = endsOf(view, card);

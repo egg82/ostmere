@@ -18,7 +18,7 @@ from ..cardlife.comes_round import coming
 from ..cardlife.repeats import lines_of
 from ..hands.called import marks
 from ..hands.line_runs import needs_of, rest_of
-from ..hands.times import WORKED
+from ..hands.times import THEIRS, WORKED
 from ..limits import cellar
 from ..limits.floors import floor
 from ..limits.levels import practice
@@ -185,11 +185,11 @@ def _same_learned(plan: Plan, a: Learned, b: Learned, marks: list[int]) -> bool:
 
 
 def _same_tallies(was: Economy, now: Economy) -> bool:
-    """What hands have put in is read by nobody but the screen. When a store became full is read a week on, which is a time to stop at."""
+    """What hands have put in, or others have made since, is read by nobody but the screen. When a store became full is read a week on, which is a time to stop at."""
     a, b = was.tallies, now.tallies
     if a.keys() != b.keys():
         return False
-    return all(n == b[name] or name.startswith(WORKED) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
+    return all(n == b[name] or name.startswith((WORKED, THEIRS)) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
 
 
 @dataclass(eq=False)

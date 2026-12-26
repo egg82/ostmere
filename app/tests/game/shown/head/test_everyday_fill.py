@@ -33,8 +33,9 @@ def row(shown: View, store: str) -> StoreView:
 
 @pytest.fixture(scope="module")
 def cutting(offered: Save, made: Catalogue) -> Save:
-    """There is room for what the jobs bring and for what the wall dries."""
-    return later(holding(holding(holding(offered, "damp_wood", 12.25), "dry_wood", 1.5), "meat", 7.25), made, 1)
+    """There is room for what the jobs bring and for what the wall dries, and the short first rounds (863) are behind."""
+    past = replace(offered, economy=replace(offered.economy, tallies={**offered.economy.tallies, f"by_hand:{CUT}": 4}))
+    return later(holding(holding(holding(past, "damp_wood", 12.25), "dry_wood", 1.5), "meat", 7.25), made, 1)
 
 
 @pytest.fixture(scope="module")
@@ -55,11 +56,34 @@ def test_a_job_of_the_mix_fills_at_its_own_pace_from_where_the_store_stands(show
     assert bar.rate == dict(store.sources)[str(SNARES)] > 0
 
 
-def test_a_job_whose_store_something_else_takes_from_goes_on_from_one_view_to_the_next(cutting: Save, shown: View, made: Catalogue) -> None:
-    one, store = filled(shown, CUT), row(shown, "damp_wood")
-    assert store.now is not None and one.rate == dict(store.sources)[str(CUT)] > store.now.rate   # the wall takes from it
+def test_the_players_round_goes_on_from_one_view_to_the_next(cutting: Save, shown: View, made: Catalogue) -> None:
+    """854: their own hands' round, which the wall that draws on the store does not move."""
+    one = filled(shown, CUT)
+    assert one.rate > 0
     two = filled(view(later(cutting, made, 10), made), CUT)
     assert (two.start_value - one.start_value - 10 * one.rate) % QUANTITY_SCALE == 0
+
+
+def test_a_job_whose_store_something_else_takes_from_goes_by_the_clock(cutting: Save, made: Catalogue) -> None:
+    """The wall fills by itself while another line draws on what it dries."""
+    wall, poles = made.cards[WALL], made.cards[POLES]
+    assert wall.standing is not None and poles.standing is not None
+    takes = tuple((store, wall.standing.makes[0][1]) for store, _ in wall.standing.makes[:1])
+    taker = replace(poles, when=wall.when, needs={}, standing=replace(poles.standing, takes=takes, by_itself=wall.standing.by_itself))
+    made = replace(made, cards={**made.cards, POLES: taker})
+    drawn = later(cutting, made, 1)
+    one, store = filled(view(drawn, made), WALL), row(view(drawn, made), "dry_wood")
+    assert store.now is not None and one.rate == dict(store.sources)[str(WALL)] > store.now.rate
+    two = filled(view(later(drawn, made, 10), made), WALL)
+    assert (two.start_value - one.start_value - 10 * one.rate) % QUANTITY_SCALE == 0
+
+
+def test_a_job_of_the_mix_fills_with_the_round_that_the_players_hands_are_on(shown: View) -> None:
+    """854: a tap's bar and the mix's are one, so it is the round and no more where the store stands."""
+    bar, job = filled(shown, CUT), card(shown, CUT)
+    assert job.done_work is not None and job.ready_at is not None and bar.start == shown.at and bar.rate > 0
+    assert abs(bar.start_value - job.done_work * QUANTITY_SCALE // job.work) <= QUANTITY_SCALE // job.work
+    assert abs(bar.start_value + bar.rate * (job.ready_at - shown.at) - QUANTITY_SCALE) <= bar.rate
 
 
 def test_the_store_has_gone_up_by_one_as_the_bar_is_full(cutting: Save, shown: View, made: Catalogue) -> None:

@@ -8,7 +8,7 @@ import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
 import { type Card, going, unworked } from "./facts";
-import { byHour, everyDay } from "./every/day";
+import { everyDay } from "./every/day";
 import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
@@ -97,7 +97,7 @@ export class CardRow {
     // a mark with no count of its own stands in the name, so that it wraps with the last word
     if (count[0] === "") this.name.append(...count.slice(1));
     this.count.replaceChildren(...(count[0] === "" ? [] : count));
-    const every = everyDay(card), tile = byHour(card);
+    const every = everyDay(card);
     this.node.classList.toggle("every-day", every);
     for (const line of [this.upside, this.good]) {
       setText(line, card.upside ?? "");
@@ -118,17 +118,17 @@ export class CardRow {
     const same = typeof where === "string" ? where : where.textContent;
     if (this.place.textContent !== same) this.place.replaceChildren(where);
     this.whose.replaceChildren(...(card.theirs ?? []).flatMap((t, i) => [i === 0 ? "" : ", ", named(ctx, view, "person", t.id, t.name, this.here)]));
-    this.needs.replaceChildren(...needsOf(ctx, view, tile, changes).flatMap((n) => [n, " "]));
+    this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
     this.result.replaceChildren(...(view.opened === null && !going(view, card) ? resultOf(ctx, told(view).filter((e) => e.card === card.card)) : []));
     this.result.hidden = this.result.childElementCount === 0;
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
-    this.gives.replaceChildren(...givesOf(ctx, view, tile).flatMap((n) => [n, " "]));
+    this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
     this.more.hidden = fixed;
     this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
-    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, tile, can);
+    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);

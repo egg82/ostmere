@@ -49,6 +49,9 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
         doc = {**doc, "economy": {**economy, "raids": unknown | raids}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(orders := economy.get("orders"), dict):
         unset: dict[str, Json] = {"placed": None, "feeds_asked": 0, "feeds_paid": 0}
+        if isinstance(queue := orders.get("queue"), list):   # a run from before a round had a length of its own (854)
+            unset["queue"] = [{"of": 0, **entry} if isinstance(entry, dict) and "done" in entry else entry for entry in queue]
+            orders = {name: value for name, value in orders.items() if name != "queue"}
         doc = {**doc, "economy": {**economy, "orders": unset | orders}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(mixes := economy.get("mixes"), list):
         doc = {**doc, "economy": {**economy, "mixes": [_hands_only(mix) for mix in mixes]}}

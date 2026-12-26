@@ -82,10 +82,17 @@ class Worker:
     a plan leaves of the whole is idle."""
     claims: tuple[Part, ...] = ()
     """What goes before all of `plans`, which come to no more than these leave."""
+    quick: tuple[CardId, Fraction] | None = None
+    """The one card that an hour of theirs counts so many times on (863). `people` has them as good as they are on it, and `plans` as much
+    less of every other card."""
 
     @cached_property
     def whole(self) -> Fraction:
         return sum((n for _, n in self.people), NONE)
+
+    def times(self, card: CardId | None) -> Fraction:
+        """How many times less than `people` say an hour of theirs is worth on the card."""
+        return WHOLE if self.quick is None or self.quick[0] == card else self.quick[1]
 
 
 @dataclass(frozen=True)
@@ -102,7 +109,7 @@ class Held:
     over: bool = False
     """It holds more than it has room for, as its cap was lowered. Nothing comes in until that is used."""
     wanted_by: tuple[CardId, ...] = ()
-    """Open builds that still want some, which a full store's spare goes to (EN35)."""
+    """Open builds that a full store's spare goes to, in equal parts (EN35): all that still want some, or the first started one of them."""
     backing: tuple[Source, StoreId] | None = None
     """What makes up all that a short store can't give, and the store it comes out of (EN124)."""
     parts: Mapping[ConsumerId, int] = field(default_factory=dict[ConsumerId, int])

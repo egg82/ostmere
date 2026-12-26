@@ -16,12 +16,16 @@ import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
 import { covered, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
+import { inHand } from "../work/facts";
 
 type Note = Wire["Note"];
 
 type Due = Found & { readonly n: Note };
 
 const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
+/** The tiles that a tap would start now, and the one that the player's own tap runs, which is left out of them. A mix at work on one
+ *  doesn't take it out. */
+const READY = ".work-card.ready > .card-tap";
 /** The strip, the tabs, and the bars over the tabs. */
 const NEVER = ".strip, .tabs, .trail-bar, .th-foot";
 /** The widths the box is tried at, the widest first. */
@@ -77,7 +81,7 @@ export class Notes {
   private follow(): void {
     if (!this.up || !this.latest || this.box.hidden) return;
     const now = thingOf(this.latest.view, this.up.n);
-    if (now?.thing !== this.up.thing || now.at !== this.up.at || !this.place(this.up)) this.draw();
+    if (now?.thing !== this.up.thing || now.at !== this.up.at || !this.place(this.up, true)) this.draw();
   }
 
   private toThing(): void {
@@ -168,8 +172,8 @@ export class Notes {
   private round(): Round {
     const all = (selector: string): HTMLElement[] => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((n) => !this.box.contains(n));
     const boxes = (nodes: HTMLElement[]): Box[] => nodes.map(rectOf).filter((r) => r.width > 0 && r.height > 0);
-    const { left, top, width, height } = seenScreen();
-    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
+    const { left, top, width, height } = seenScreen(), held = this.latest && inHand(this.latest.view)?.card;
+    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), ready: boxes(all(READY).filter((n) => n.dataset["card"] !== held)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
   }
 
   private put(spot: Spot, by: Box, points: boolean): void {
@@ -200,8 +204,8 @@ export class Notes {
     return true;
   }
 
-  /** It stays on the side it is on for as long as it may, and is else placed afresh. */
-  private place(due: Due): boolean {
+  /** It stays on the side it is on for as long as it may, and is else placed afresh. At rest it also leaves a tile that has become ready under it. */
+  private place(due: Due, scrolling = false): boolean {
     const { thing, at } = due, round = this.round(), rect = rectOf(thing), points = !thing.matches(".home-notes");
     this.box.classList.remove("at-foot");
     if (!points && wide() && this.atFoot(round)) return true;
@@ -209,7 +213,8 @@ export class Notes {
     const was = this.stood;
     if (was && was.due.n.line === due.n.line && was.due.at === at) {
       const spot = { ...was.spot, left: was.spot.left + by.left - was.from.left, top: was.spot.top + by.top - was.from.top };
-      if (may({ ...spot, ...this.size() }, by, round)) { this.put(spot, by, points); return true; }
+      const box = { ...spot, ...this.size() };
+      if (may(box, by, round) && (scrolling || !round.ready?.some((r) => !over(r, by) && over(box, r)))) { this.put(spot, by, points); return true; }
     }
     let best: { spot: Spot; cost: number; width: number } | null = null;
     for (const width of WIDTHS) {

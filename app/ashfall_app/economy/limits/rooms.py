@@ -11,7 +11,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..plan import town_stores
 from ..shares import Use, Worker
-from ..stages import finished
+from ..stages import finished, runs_by_tap
 from ..state import CardState, Day
 from ..cardlife.piles import wanting
 from ..stores import Town, amount_in, cap, line_use, uses
@@ -22,15 +22,36 @@ FACES = {PlaceId("game:face"): (CardId("first_face"), CardId("sump"))}
 """The cards that each open one of what a crew's `per` counts. No field in the sheets says so."""
 
 
+RULED = "ruled:"
+"""A tally for the line of a later stretch that a rule has the hands on. It has begun, so it goes on while there is any room and anything of
+what it takes, where another waits for a whole thing of each."""
+
+
 def has_room(town: Town, card: Card) -> bool:
     """For the line that has the hands any room will do, and another begins once there is room for a whole thing. What an open build
-    wants always has room, and so has a line that takes nothing."""
-    if (made := _made(town, card)) is None:
+    wants always has room, and so has a line that takes nothing. An everyday job of a later stretch has room by the stores alone, whatever
+    it takes, or by a build that has started (`laid_for`): the tile, the opened card, the refusal and the hands' letting go all ask here."""
+    if (made := _made(town, card)) is None or _any_room(town, card, made):
         return True
-    begun = town.economy.days.get(PLAYER, Day(None)).tap == card.id
-    wanted = {store for _, store in wanting(town)}
-    return any(store in wanted or amount_in(town.economy, store) < (cap(town, store) if begun else _mark(town, store)) and not packed(town, store)
-               for store in made)
+    return laid_for(town, card) is not None if runs_by_tap(card) else any(store in made for _, store in wanting(town))
+
+
+def laid_for(town: Town, card: Card) -> CardId | None:
+    """The started build (SC81) whose pile gets what an everyday job of a later stretch makes, while its stores are full (863)."""
+    if not runs_by_tap(card) or (made := _made(town, card)) is None or _any_room(town, card, made):
+        return None
+    wants = wanting(town)
+    return next((build for store in dict.fromkeys(s for _, s in wants if s in made) if (build := town.goes_to(town, wants, store))), None)
+
+
+def _any_room(town: Town, card: Card, made: frozenset[StoreId]) -> bool:
+    on_it = has_begun(town, card.id)
+    return any(amount_in(town.economy, store) < (cap(town, store) if on_it else _mark(town, store)) and not packed(town, store) for store in made)
+
+
+def has_begun(town: Town, card: CardId) -> bool:
+    """A tap or a rule has all of the player's hands on the line."""
+    return town.economy.days.get(PLAYER, Day(None)).tap == card or RULED + card in town.economy.tallies
 
 
 def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
@@ -40,7 +61,8 @@ def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
 
 def running_now(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     """`uses`, in which the line that has all of the hands isn't slowed: it goes on while there is room, and then lets them go."""
-    tap = town.economy.days.get(PLAYER, Day(None)).tap
+    ruled = next((CardId(name.removeprefix(RULED)) for name in town.economy.tallies if name.startswith(RULED)), None)
+    tap = town.economy.days.get(PLAYER, Day(None)).tap or ruled
     card = None if tap is None else town.plan.catalogue.cards[tap]
     running = uses(town, workers)
     if card is None or not card.standing or not has_room(town, card):
@@ -55,7 +77,11 @@ def _mark(town: Town, store: StoreId) -> int:
 
 
 def _made(town: Town, card: Card) -> frozenset[StoreId] | None:
-    """What it is worked for, the needs that it meets among them. None for a line that takes nothing, or is closed."""
+    """What it is worked for, the needs that it meets among them. None for a line that takes nothing, or is closed.
+    Of an everyday job of a later stretch, what it makes alone."""
+    if runs_by_tap(card):
+        use = line_use(town, card, True) if card.standing else None
+        return None if use is None else frozenset(store for store, _ in use.makes)
     use = line_use(town, card, True)
     if use is None or not use.takes:
         return None

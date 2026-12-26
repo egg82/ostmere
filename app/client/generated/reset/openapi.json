@@ -1746,7 +1746,7 @@
             "description": "Why the rule that is to fill it sends nobody, as the page's own words name it."
           },
           "nobody_on": {
-            "description": "It is under way, the player can work on it, nobody has hands on it and it waits for nothing else. The page says so in place\nof its end time.",
+            "description": "It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time.",
             "title": "Nobody On",
             "type": "boolean"
           },
@@ -1754,6 +1754,16 @@
             "description": "What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store.",
             "title": "No Room",
             "type": "boolean"
+          },
+          "laid_for": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "share_ask": {
             "description": "The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.\nWith `nobody_on` it is begun already, and the closed row says that nobody is on it.",
@@ -2017,6 +2027,7 @@
           "unfilled",
           "nobody_on",
           "no_room",
+          "laid_for",
           "share_ask",
           "one_tap",
           "blocked",

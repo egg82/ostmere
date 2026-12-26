@@ -1,13 +1,14 @@
 """What a job that the player has started still wants of a store is set aside in its pile, before a line that works by itself
 takes it (852). The job started first has it first, and the player's own lines are not held back."""
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import replace
 
 from ...design.cards import Card
+from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
-from ..hands.mixes import has_share
+from ..hands.mixes import shares_now
 from ..limits.floors import spare
-from ..state import CardState, Economy
+from ..state import CardState, Day, Economy, QueuedRun
 from ..stores import Town, amount_in, put
 from .piles import wanting
 
@@ -25,9 +26,18 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
     return out
 
 
-def _started(town: Town, card: CardId) -> bool:
-    """Tapped, or with a share in a mix that is on."""
-    return town.economy.cards.get(card, CardState()).tapped or any(has_share(town, who, card) for who in town.economy.days)
+def _started(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
+    """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. Asked
+    of all the cards at once: everybody's shares are worked out for it."""
+    economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
+    tapped = frozenset(card for card in cards if economy.cards.get(card, CardState()).tapped)
+    if len(tapped) == len(set(cards)):
+        return tapped
+    queue = tuple(entry for entry in economy.orders.queue if not isinstance(entry, QueuedRun))
+    days = {**economy.days, PLAYER: replace(day, tap=None)} if PLAYER in economy.days else economy.days
+    after = replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue)))
+    shared = {card for who in days for card, share in shares_now(after, who).items() if share > 0}
+    return tapped | shared.intersection(cards)
 
 
 def _first(town: Town, card: Card) -> int:
@@ -38,7 +48,8 @@ def _wanted(town: Town, wants: Mapping[tuple[CardId, StoreId], int], lines: Mapp
     """Of the piles of started jobs, those of a store that a line takes by itself, in the order they have it."""
     open_ = [(card, store) for card in sorted(town.builds, key=lambda c: _first(town, c)) for store in lines
              if (card.id, store) in wants]
-    return [(card.id, store) for card, store in open_ if _started(town, card.id)]
+    started = _started(town, {card.id for card, _ in open_})
+    return [(card.id, store) for card, store in open_ if card.id in started]
 
 
 def kept(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapping[StoreId, tuple[CardId, tuple[CardId, ...]]]:
@@ -50,12 +61,32 @@ def kept(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapping[Sto
     return out
 
 
+def goes_to(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: StoreId) -> CardId | None:
+    """The one started job that a full store's spare goes whole to (863): the job started first where a line that works by itself takes the
+    store too (852), and else the first of the plan. None where no job that wants it has started."""
+    if (first := kept(town, wants).get(store)) is not None:
+        return first[0]
+    return first_started(town, wants, (store,)).get(store)
+
+
+def first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], stores: Collection[StoreId]) -> Mapping[StoreId, CardId]:
+    """By store, the first of the plan that wants it and has started."""
+    open_ = [(card, store) for card, store in wants if store in stores]
+    started, out = _started(town, {card for card, _ in open_}), dict[StoreId, CardId]()
+    for card, store in open_:
+        if card in started:
+            out.setdefault(store, card)
+    return out
+
+
 def set_aside(town: Town) -> Economy:
     """What already lies in such a store goes into the piles, and each job is written down as started while it is."""
     economy, lines = town.economy, _alone(town)
     wants = wanting(town)
     found = _wanted(town, wants, lines) if lines and wants else []
-    gone = [name for name in economy.tallies if name.startswith(SINCE) and not _started(town, CardId(name.removeprefix(SINCE)))]
+    was = {name: CardId(name.removeprefix(SINCE)) for name in economy.tallies if name.startswith(SINCE)}
+    still = _started(town, set(was.values()))
+    gone = [name for name, card in was.items() if card not in still]
     since = {SINCE + card: economy.tallies.get(SINCE + card, economy.time) for card, _ in found}
     if gone or any(name not in economy.tallies for name in since):
         economy = replace(economy, tallies={n: t for n, t in {**economy.tallies, **since}.items() if n not in gone})

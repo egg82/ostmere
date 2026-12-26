@@ -10,10 +10,11 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.state import Pause
 from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
-from ..hands.mixes import latched
+from ..hands.mixes import latched, ruled
 from ..limits import cellar
 from ..limits.levels import kept
 from ..limits.pot import NO_MEAL
+from ..limits.rooms import RULED
 from ..measures import FULL
 from ..shares import NONE, Table, Worker
 from ..state import Economy
@@ -52,10 +53,11 @@ def noted(at: Instant) -> Economy:
              if hands and at.town.plan.catalogue.cards[card].standing and not state_of(economy, card).stage}
     short = [pause for store in at.caps if is_out(at.town, store) for pause in _paused(at, store)]
     parted = {store for store in at.caps if _parted(at, store, any(p.store == store for p in short))}
-    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n != NO_MEAL and n not in at.town.plan.catalogue.levels}
+    tallies = {n: t for n, t in economy.tallies.items() if not n.startswith((FULL, RULED)) and n != NO_MEAL and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= kept(at.town, at.table)
     tallies |= lamps_to_keep(economy, at.town.facts)
+    tallies |= ruled(at.town)
     return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
 
 
