@@ -124,27 +124,29 @@ export class Playing {
     }
   }
 
-  private wanted(recording: string): boolean {
-    return this.picked.looping.some((s) => s.recordings.includes(recording));
-  }
-
+  /** What goes waits for what comes to be ready, so that the two cross. */
   private putBeds(): void {
-    for (const recording of this.beds) {
-      if (this.wanted(recording)) continue;
-      this.beds.delete(recording);
-      this.deps.speaker.bed(recording, false);
-    }
-    for (const recording of this.picked.looping.flatMap((s) => s.recordings)) {
-      void this.deps.speaker.load("bed", recording).then((ready) => {
-        if (!ready || this.beds.has(recording) || !this.wanted(recording)) return;
+    const picked = this.picked;
+    const recordings = picked.looping.flatMap((s) => s.recordings);
+    void Promise.all(recordings.map((r) => this.deps.speaker.load("bed", r))).then((ready) => {
+      // a later list has its own turn
+      if (this.picked !== picked) return;
+      for (const recording of this.beds) {
+        if (recordings.includes(recording)) continue;
+        this.beds.delete(recording);
+        this.deps.speaker.bed(recording, false);
+      }
+      recordings.forEach((recording, i) => {
+        if (!ready[i] || this.beds.has(recording)) return;
         this.beds.add(recording);
         this.deps.speaker.bed(recording, true);
       });
-    }
+    });
   }
 
   private step(tap = false): void {
     if (!this.sounds) return;
+    this.deps.speaker.under(this.deps.scene());
     const { record, music } = pick(this.sounds, this.deps.place());
     const hushed = record !== null && music !== record;
     // another look at the game on this device may have heard one since

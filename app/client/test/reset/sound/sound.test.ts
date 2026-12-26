@@ -46,7 +46,7 @@ function run(files: readonly string[]): Run {
         once: (r) => { there(r); made.log.push(`once ${r}`); return () => made.log.push(`cut ${r}`); },
         bed: (r, on) => { there(r); made.log.push(`bed ${r} ${on ? "on" : "off"}`); },
         music: (r) => { there(r); made.log.push(`music ${r}`); return { stop: () => made.log.push(`stop ${r}`) }; },
-        levels: () => undefined, sounding: () => false, taste: () => null, breathe: () => made.log.push("breath"),
+        levels: () => undefined, under: () => undefined, sounding: () => false, taste: () => null, breathe: () => made.log.push("breath"),
       };
       return new Playing({ choices: () => ({}),
         speaker, mute: { get: () => !made.muted, set: (on) => { made.muted = !on; } },
@@ -79,7 +79,7 @@ async function series(files: readonly string[]): Promise<string[][]> {
   const does = async (act: () => void) => { out.push(await step(r, act)); };
 
   await views([old]);                                            // 0: a device's first list is old news
-  await views([old, birds, wind, rain, hum, tunes]);             // 1: once, the first two beds, the first music
+  await views([old, birds, wind, rain, hum, tunes]);             // 1: once, the first three beds, the first music
   await views([old, birds, wind, rain, hum, tunes]);             // 2: nothing again
   await views([old, birds, wind, rain, same]);                   // 3: the same recordings under another name
   await views([clamp, axe, old, birds, wind, rain, same]);       // 4: a place that isn't up
@@ -100,12 +100,12 @@ async function series(files: readonly string[]): Promise<string[][]> {
 
 const expected = [
   [],
-  ["bed rain on", "bed wind on", "caption Rain.", "caption Ten calls.", "once crow", "once wing"],
+  ["bed hum on", "bed rain on", "bed wind on", "caption Rain.", "caption Ten calls.", "once crow", "once wing"],
   [],
+  ["bed hum off"],
   [],
-  [],
-  ["bed clamp on", "bed rain off", "once axe"],
-  ["bed clamp off", "bed rain on", "cut axe"],
+  ["bed clamp on", "once axe"],
+  ["bed clamp off", "cut axe"],
   ["bed drip on", "bed wind off", "cut crow", "cut wing"],
   ["bed drip off", "bed wind on"],
   ["bed rain on", "bed wind on"],
@@ -123,10 +123,10 @@ assert.deepEqual(await series(ALL), expected);
 assert.deepEqual(await series([]), expected.map((s) => s.filter((l) => l.startsWith("caption"))));
 // a missing recording is passed over and the others play
 const without = await series(ALL.filter((f) => f !== "two" && f !== "wind" && f !== "crow"));
-assert.deepEqual(without[1], ["bed rain on", "caption Rain.", "caption Ten calls.", "once wing"]);
+assert.deepEqual(without[1], ["bed hum on", "bed rain on", "caption Rain.", "caption Ten calls.", "once wing"]);
 
-// a bed with no pick still takes one of the two places, and a recording two records want plays once
-assert.deepEqual(pick([sound("a", "bed", []), wind, rain], "town").looping.map((s) => s.sound), ["a", "wind"]);
+// a bed with no pick still takes one of the three places, and a recording two records want plays once
+assert.deepEqual(pick([sound("a", "bed", []), wind, rain, hum], "town").looping.map((s) => s.sound), ["a", "wind", "rain"]);
 {
   const r = run(ALL), playing = r.open();
   await step(r, () => playing.draw([]));
@@ -144,7 +144,7 @@ assert.deepEqual(pick([sound("a", "bed", []), wind, rain], "town").looping.map((
   r.log.length = 0;
   playing.draw([old, birds, rain, sound("bell", "once", ["axe"]), fire]);
   await wait();
-  assert.deepEqual(r.log, ["caption Rain.", "caption Old.", "caption Ten calls.", "bed rain on", "once big_fire"]);
+  assert.deepEqual(r.log, ["caption Rain.", "caption Old.", "caption Ten calls.", "once big_fire", "bed rain on"]);
   assert.deepEqual(await step(r, () => playing.draw([rain, gull, crow])), ["caption Gull.", "once axe", "once gull"]);
 }
 // before the first tap: what arrives muted stays unplayed, and what has left the list by the tap isn't played

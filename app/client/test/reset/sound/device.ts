@@ -27,6 +27,8 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
   /** What the player has in the settings. */
   const picked: Chosen = {};
   const beds: string[] = [], fades: number[] = [];
+  /** What the speaker was told of scenes, at each change, and the loads that are still on their way. */
+  const unders: boolean[] = [], slow = new Map<string, Promise<void>>();
 
   /** What the speaker was asked for, and whether a one shot is sounding. */
   const music: string[] = [], shots: string[] = [];
@@ -55,7 +57,8 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
       unlock: () => undefined, levels: () => undefined, breathe: () => undefined, once: (r) => { shots.push(r); return () => undefined; }, sounding: () => out.sounding || beds.at(-1)?.endsWith(" on") === true,
       // today's speaker ends a piece that was cut off for over 30 s as sound comes back
       refresh: () => { if (!state.hidden && !state.muted && cutAt !== null) { if (clock.at - cutAt > 30 * SEC) end(); cutAt = null; } else if (state.hidden || state.muted) cutAt ??= clock.at; },
-      load: async (_, r) => !missing.includes(r),
+      load: async (_, r) => { await slow.get(r); return !missing.includes(r); },
+      under: (scene) => { if (scene !== (unders.at(-1) ?? false)) unders.push(scene); },
       taste: (r, inMs, outMs) => { ramp(`${r} in ${inMs}`); return { stop: () => ramp(`${r} out ${outMs}`) }; },
       bed: (r, on) => { beds.push(`${r} ${on ? "on" : "off"}`); },
       music: (r, done, inMs) => {
@@ -101,7 +104,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
 
   const starts = () => lines.filter((l) => l.what.startsWith("event=music.start"));
   return {
-    clock, lines, beds, fades, stored, picked, music, shots, ramps, open, starts,
+    clock, lines, beds, unders, slow, fades, stored, picked, music, shots, ramps, open, starts,
     set sounding(on: boolean) { out.sounding = on; },
     /** A page opened, its first view taken, and tapped. */
     async visit(sounds?: Sound[]) { const page = open(sounds); await page.draw(); await page.tap(); return page; },

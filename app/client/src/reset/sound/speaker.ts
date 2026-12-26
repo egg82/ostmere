@@ -1,8 +1,8 @@
 // The recordings, over today's player (audio/player.ts). That decodes the slots it is made with, so each recording has a
 // player of its own on the page's one context, in the slot whose way of playing it wants. Hidden and muted are its too.
-import { FIRE_CATCH_MS, WIND_FADE_MS } from "../../audio/bed";
 import type { ContextLike, Player } from "../../audio/player";
 import { GRADE_S } from "../../scene/manifest";
+import { BED_FADE_MS, underScene } from "./beds";
 import { breath } from "./breath";
 import { levels } from "./levels";
 import { loading, type Kind, type LoadingDeps } from "./loading";
@@ -19,7 +19,10 @@ export interface Speaker {
   /** True once the recording is ready to play, false where it is missing. Settles after the first tap. */
   load(kind: Kind, recording: string): Promise<boolean>;
   once(recording: string): () => void;
+  /** Comes in or goes over the beds' time, from the level it has. */
   bed(recording: string, on: boolean): void;
+  /** A scene has the page, or has left it: the beds ease under it and come back. */
+  under(scene: boolean): void;
   /** Plays to its end, then `ended`; `stop` fades it over `ms`, and it comes in over `inMs`, each else the grade's own
    * time. Null: it could not begin. */
   music(recording: string, ended: () => void, inMs?: number): { stop(ms?: number): void } | null;
@@ -42,7 +45,8 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
   const loops = new Map<string, ReturnType<Player["loop"]>>();
   const held = breath();
   const mix = levels();
-  const recordings = loading(deps, opened, held, mix);
+  const under = underScene();
+  const recordings = loading(deps, opened, held, mix, under);
 
   const allowed = () => deps.mute.get() && !deps.page.hidden;
   const wake = () => { if (context && context.state !== "running" && allowed()) void context.resume().catch(() => undefined); };
@@ -75,9 +79,10 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
         if (!made) return;
         loops.set(recording, loop = made);
       }
-      loop.setLevel(on ? 1 : 0, on ? WIND_FADE_MS : FIRE_CATCH_MS);
+      loop.setLevel(on ? 1 : 0, BED_FADE_MS);
       held.bed(recording, on);
     },
+    under: under.set,
     music(recording, ended, inMs = GRADE_S * 1000) {
       const piece = recordings.player("music", recording)?.piece("evening");
       if (!piece) return null;
