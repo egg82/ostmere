@@ -36,8 +36,8 @@ class Runs:
 def runs(town: Town, who: PersonId | CrewId) -> Runs:
     day = town.economy.days.get(who, Day(None))
     passed = list[int]()
-    if day.tap is not None and town.facts.holds(town.plan.catalogue.cards[day.tap].when):
-        return Runs(None, (), day.tap)
+    if (tap := in_hand(town, day)) is not None:
+        return Runs(None, (), tap)
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
             if rule_holds(town, day, n) and town.plan.catalogue.cards[rule.card].standing:
@@ -52,6 +52,13 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
             passed.append(n)
     head = queued_mix(town) if who == PLAYER else None
     return Runs(head.mix if head else day.active, tuple(passed))
+
+
+def in_hand(town: Town, day: Day) -> CardId | None:
+    """The tapped card, while it can be worked. One that has the whole day stays in hand, though it couldn't begin now."""
+    tap = day.tap
+    held = tap is not None and (state := town.economy.cards.get(tap)) is not None and state.whole_day
+    return tap if tap is not None and (held or town.facts.holds(town.plan.catalogue.cards[tap].when)) else None
 
 
 def before_next(town: Town, day: Day) -> Day:

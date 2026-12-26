@@ -1,4 +1,7 @@
 """Where goals and what is waiting lead (format.md, `leads`), over the real sheets."""
+from typing import Any
+
+import pytest
 from design_sheets import compiled
 from test_catalogue_fidelity import raw
 
@@ -10,9 +13,14 @@ def _lines() -> dict[str, Line]:
     return {line.id: line for group in compiled().lines.values() for line in group}
 
 
-def test_what_a_line_writes_wins_and_null_is_nowhere() -> None:
-    got = _lines()
-    written = [r for _, r in raw()["lines"] if "leads" in r]
+@pytest.fixture(scope="module")
+def sheets() -> tuple[dict[str, Line], list[dict[str, Any]]]:
+    """The compiled lines, and the rows as written that say where they lead."""
+    return _lines(), [r for _, r in raw()["lines"] if "leads" in r]
+
+
+def test_what_a_line_writes_wins_and_null_is_nowhere(sheets: tuple[dict[str, Line], list[dict[str, Any]]]) -> None:
+    got, written = sheets
     assert written and any(r["leads"] is None for r in written)
     for r in written:
         want = None if r["leads"] is None else Lead(*[(LeadTo(k), v) for k, v in r["leads"].items()][0])

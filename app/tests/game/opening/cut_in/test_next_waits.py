@@ -1,7 +1,6 @@
 """The screen is put into Next with no wattle and nobody weaving, and is built once something weaves it: a rule with a condition
 goes before Next, and Next before an Otherwise rule (672, 679)."""
 import json
-from collections.abc import Callable
 from dataclasses import replace
 
 import pytest
@@ -90,18 +89,33 @@ def ruled() -> Save:
     return done(later(queued(), 1), SetRules(PLAYER, (LOW,)))
 
 
-@pytest.mark.parametrize("save", [otherwise, ruled])
-def test_one_long_settle_is_many_short_ones(save: Callable[[], Save]) -> None:
-    whole, parts = later(save(), AWAY), later(save(), 1, 60, 179, 180, 181, 367, 900, 901, 2000, AWAY)
-    assert whole.economy == parts.economy
+@pytest.fixture
+def settled(request: pytest.FixtureRequest) -> tuple[Save, Save]:
+    """A save and it settled once over the whole absence, before the test is timed."""
+    save: Save = request.param()
+    return save, later(save, AWAY)
 
 
-def test_a_save_with_a_queue_as_it_was_written_before_loads_and_plays_on() -> None:
+@pytest.mark.parametrize("settled", [otherwise, ruled], indirect=True)
+def test_one_long_settle_is_many_short_ones(settled: tuple[Save, Save]) -> None:
+    save, whole = settled
+    assert whole.economy == later(save, 1, 60, 179, 180, 181, 367, 900, 901, 2000, AWAY).economy
+
+
+@pytest.fixture(scope="module")
+def written_before() -> Save:
+    """A save with a queue as it was written before, loaded."""
     document = json.loads(encode(bare()))
     document["economy"]["orders"]["queue"] = [{"is": "queued_tap", "card": "screen_fire", "until": 4},
                                               {"is": "queued_run", "card": "forage", "done": 0}]
-    save = decode(json.dumps(document))
-    screen, line = view(save, catalogue()[0]).queue.rows
+    return decode(json.dumps(document))
+
+
+def test_a_queue_as_it_was_written_before_says_what_each_row_lacks(written_before: Save) -> None:
+    screen, line = view(written_before, catalogue()[0]).queue.rows
     assert line.lacks == () and [store for store, _, _ in screen.lacks] == [WATTLE]
-    played = later(save, AWAY)
+
+
+def test_a_save_with_a_queue_as_it_was_written_before_loads_and_plays_on(written_before: Save) -> None:
+    played = later(written_before, AWAY)
     assert played.economy.cards[SCREEN].stage == 4 and played.economy.orders.queue == ()

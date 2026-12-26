@@ -1,9 +1,9 @@
-"""The seven shards of CI's `tests` job (docs/engineering.md, "Fast from the start").
+"""The eight shards of CI's `tests` job (docs/engineering.md, "Fast from the start").
 
-Run from app/: python -m tools.shards a|b|c|d|e|f|g [pytest args] runs one shard (what CI does);
+Run from app/: python -m tools.shards a|b|c|d|e|f|g|h [pytest args] runs one shard (what CI does);
                python -m tools.shards --check             exits 1 unless the shards together collect what one
                                                           unsharded run does (CI's `shards-cover` job).
-Shards A, C and D are named paths, dealt by measured time so each runs about the same, and E, F and G are the suites of the new game
+Shards A, C and D are named paths, dealt by measured time so each runs about the same, and E to H are the suites of the new game
 (issue 949), which grow with every item of its build; shard B is everything else, as an
 --ignore of those same paths, so a new test directory lands in B and nothing falls between the shards.
 """
@@ -13,19 +13,18 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 
-SHARDS = "abcdefg"
+SHARDS = "abcdefgh"
 A_PATHS = ("tests/saves", "tests/web")
 A_LEAVES = ("tests/saves/catching_up",)   # under A_PATHS but shard D's
 C_LEAVES = ("tests/game/bill", "tests/game/stops")   # under F_PATHS but shard C's
-C_SHOWN = ("tests/game/shown/hands", "tests/game/shown/head")   # under E_PATHS but shard C's
 D_LEAVES = ("tests/game/ahead", "tests/game/pictured")   # under F_PATHS but shard D's
-E_LEAVES = ("tests/game/shown",)   # under F_PATHS but shard E's
-G_LEAVES = ("tests/game/opening/cut_in",)   # under F_PATHS but shard G's
-G_SHOWN = ("tests/game/shown/told", "tests/game/shown/places")   # under E_PATHS but shard G's
-C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire", *C_LEAVES, *C_SHOWN)
+H_LEAVES = ("tests/game/shown",)   # under F_PATHS but shard H's
+E_LEAVES = ("tests/game/opening/cut_in",)   # under F_PATHS but shard E's
+C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire", *C_LEAVES)
 D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts", *D_LEAVES)
 E_PATHS = ("tests/design", "tests/api/reset", *E_LEAVES)
-G_PATHS = ("tests/economy", "tests/story", *G_LEAVES, *G_SHOWN)
+G_PATHS = ("tests/economy", "tests/story")
+H_PATHS = H_LEAVES
 F_PATHS = ("tests/game",)
 # What `tests` runs: the playthrough-marked tests have their own jobs.
 SELECT = ("-m", "not playthrough")
@@ -35,18 +34,20 @@ def shard_args(shard: str) -> list[str]:
     if shard == "a":
         return [*A_PATHS, *(f"--ignore={path}" for path in A_LEAVES)]
     if shard == "b":
-        return [f"--ignore={path}" for path in A_PATHS + C_PATHS + D_PATHS + E_PATHS + F_PATHS + G_PATHS]
+        return [f"--ignore={path}" for path in A_PATHS + C_PATHS + D_PATHS + E_PATHS + F_PATHS + G_PATHS + H_PATHS]
     if shard == "c":
         return list(C_PATHS)
     if shard == "d":
         return list(D_PATHS)
     if shard == "e":
-        return [*E_PATHS, *(f"--ignore={path}" for path in (*C_SHOWN, *G_SHOWN))]
+        return list(E_PATHS)
     if shard == "f":
-        return [*F_PATHS, *(f"--ignore={path}" for path in (*C_LEAVES, *D_LEAVES, *E_LEAVES, *G_LEAVES))]
+        return [*F_PATHS, *(f"--ignore={path}" for path in (*C_LEAVES, *D_LEAVES, *E_LEAVES, *H_LEAVES))]
     if shard == "g":
         return list(G_PATHS)
-    raise SystemExit(f"unknown shard {shard!r}: a, b, c, d, e, f or g")
+    if shard == "h":
+        return list(H_PATHS)
+    raise SystemExit(f"unknown shard {shard!r}: a, b, c, d, e, f, g or h")
 
 
 def collected(extra: list[str], select: tuple[str, ...] = SELECT, env: dict[str, str] | None = None) -> set[str]:
@@ -75,5 +76,5 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--check"]:
         sys.exit(check())
     if len(sys.argv) < 2:
-        sys.exit("usage: python -m tools.shards a|b|c|d|e|f|g|--check [pytest args]")
+        sys.exit("usage: python -m tools.shards a|b|c|d|e|f|g|h|--check [pytest args]")
     os.execvp(sys.executable, [sys.executable, "-m", "pytest", *SELECT, *shard_args(sys.argv[1]), *sys.argv[2:]])

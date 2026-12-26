@@ -37,8 +37,8 @@ def cooks(made: Catalogue) -> Save:
     return replace(save, economy=replace(save.economy, mixes=(mix,), days={**save.economy.days, PLAYER: Day(mix.id, ())}))
 
 
-@pytest.fixture
-def runs(monkeypatch: pytest.MonkeyPatch) -> list[int]:
+def counting(monkeypatch: pytest.MonkeyPatch) -> list[int]:
+    """One entry for each time the town is settled from here on."""
     out, settle = list[int](), paying.settle
 
     def counted(town: Town) -> paying.Billed:
@@ -48,6 +48,11 @@ def runs(monkeypatch: pytest.MonkeyPatch) -> list[int]:
     return out
 
 
+@pytest.fixture
+def runs(monkeypatch: pytest.MonkeyPatch) -> list[int]:
+    return counting(monkeypatch)
+
+
 def anew(monkeypatch: pytest.MonkeyPatch) -> None:
     def never(*_: object) -> None:
         return None
@@ -55,13 +60,19 @@ def anew(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(loop, "unnoticed", never)
 
 
-def test_the_same_save_for_fewer_looks(made: Catalogue, cooks: Save, runs: list[int], monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.fixture(scope="module")
+def slow(made: Catalogue, cooks: Save) -> tuple[api.Advanced, int]:
+    """With every stop settled anew, and how often that settled."""
+    with pytest.MonkeyPatch.context() as patch:
+        counted = counting(patch)
+        anew(patch)
+        return api.advance(cooks, made, SPAN), len(counted)
+
+
+def test_the_same_save_for_fewer_looks(made: Catalogue, cooks: Save, slow: tuple[api.Advanced, int], runs: list[int]) -> None:
     quick = api.advance(cooks, made, SPAN)
-    looks, pots = len(runs), state_of(quick.save.economy, COOK).stage
-    runs.clear()
-    anew(monkeypatch)
-    slow = api.advance(cooks, made, SPAN)
-    print("looks", looks, "anew", len(runs), "pots", pots)
-    assert pots > 10 and len(runs) >= pots
-    assert (encode(quick.save), quick.finished) == (encode(slow.save), slow.finished)
-    assert looks <= len(runs) - pots // 2, "14 for 23 as this was written"
+    looks, pots, (anewed, times) = len(runs), state_of(quick.save.economy, COOK).stage, slow
+    print("looks", looks, "anew", times, "pots", pots)
+    assert pots > 10 and times >= pots
+    assert (encode(quick.save), quick.finished) == (encode(anewed.save), anewed.finished)
+    assert looks <= times - pots // 2, "14 for 23 as this was written"

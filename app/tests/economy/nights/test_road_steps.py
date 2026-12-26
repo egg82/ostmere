@@ -51,9 +51,16 @@ def whole(begun: Save, made: Catalogue) -> Save:
     return played(begun, made, [END])[-1]
 
 
-def test_one_step_is_many_over_two_paid_periods(begun: Save, whole: Save, made: Catalogue) -> None:
-    cut = played(begun, made, [*random.Random(5).sample(range(1, END), 5), *range(FIRST + HOUR, END, 2 * DAY), END])
+@pytest.fixture(scope="module")
+def cut(begun: Save, made: Catalogue) -> list[Save]:
+    return played(begun, made, [*random.Random(5).sample(range(1, END), 5), *range(FIRST + HOUR, END, 2 * DAY), END])
+
+
+def test_one_step_is_many_over_two_paid_periods(cut: list[Save], whole: Save) -> None:
     assert encode(cut[-1]) == encode(whole)
+
+
+def test_two_raids_and_then_more_come_over_the_two_periods(cut: list[Save], whole: Save) -> None:
     raids = [(now.economy.tallies.get(COME, 0), AT_BEND in now.economy.tallies) for now in cut]
     assert [n for n, _ in raids if not n] and Counter(raids)[(1, True)] and max(raids)[0] > 2
     assert [str(place) for place, _, _ in whole.economy.raids.untold] == ["food", "food", "wood", "wood"], "two raids and then four, less the camp's"

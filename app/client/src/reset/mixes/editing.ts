@@ -24,7 +24,7 @@ export class Editing {
   }
 
   get mix(): Mix {
-    const id = this.picked.get(this.owner) ?? this.day.active;
+    const id = this.picked.get(this.owner) ?? this.day.active ?? this.day.running;
     if (id === "") return NONE;
     return this.view.mixes.find((m) => m.mix === id) ?? this.view.mixes.find((m) => mayRun(this.view, this.day, m.mix)) ?? NONE;
   }

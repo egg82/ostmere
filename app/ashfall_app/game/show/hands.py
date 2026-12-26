@@ -8,7 +8,7 @@ from ...economy.bill.prices import on_list
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cardlife.theirs import named_alone
-from ...economy.cards import state_of
+from ...economy.cards import all_day, state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, running
@@ -134,9 +134,12 @@ def _has(d: Desk, entry: Queued) -> bool:
 
 
 def _on(d: Desk) -> int | None:
-    """A run that has the hands, or else the entry that controls: a mix that no tap or rule is over, or a card that hands are on."""
+    """A run that has the hands, or the entry of the card that has the whole day, or else the entry that controls: a mix that no tap or
+    rule is over, or a card that hands are on."""
     if (now := running(d.at.town.economy)) is not None:
         return now[0]
+    if taken := all_day(d.at.town):
+        return next((n for n, entry in enumerate(d.at.town.economy.orders.queue) if isinstance(entry, QueuedTap) and entry.card in taken), None)
     head = controlling(d.at.town)
     if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and d.at.table.hands.get(head.card):
         return d.at.town.economy.orders.queue.index(head)

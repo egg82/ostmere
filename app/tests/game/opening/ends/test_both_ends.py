@@ -46,6 +46,13 @@ def dawned(play: str) -> Save:
     return visit(advance(save, handed.made(), DAY).save, handed.made(), DAY, True).save
 
 
+@pytest.fixture(scope="module", autouse=True)
+def both_played() -> None:
+    """Timed apart from the checks: each answer is played once for all of them."""
+    for play in ANSWERS:
+        played(play)
+
+
 @pytest.mark.parametrize("play", ANSWERS)
 def test_the_opening_ends_at_the_end_of_the_walk_and_not_before(play: str) -> None:
     was, now = played(play)

@@ -37,9 +37,16 @@ def compiled_with(out_of: str) -> tuple[str, ...]:
     return compile_found(files() | {path: "\n".join(map(json.dumps, rows))})[1]
 
 
-@pytest.mark.parametrize("name", ["no_such", "season"])
-def test_the_compile_refuses_a_name_that_is_no_count(name: str) -> None:
-    assert any(p.startswith("i-1/scavenge") and f"out of {name}" in p for p in compiled_with(name))
+@pytest.fixture
+def refused(request: pytest.FixtureRequest) -> tuple[str, tuple[str, ...]]:
+    """A name and what the compile says of it, compiled before the test is timed."""
+    return request.param, compiled_with(request.param)
+
+
+@pytest.mark.parametrize("refused", ["no_such", "season"], indirect=True)
+def test_the_compile_refuses_a_name_that_is_no_count(refused: tuple[str, tuple[str, ...]]) -> None:
+    name, problems = refused
+    assert any(p.startswith("i-1/scavenge") and f"out of {name}" in p for p in problems)
 
 
 def test_the_sheets_say_what_scavenge_carries_out_of(made: Catalogue) -> None:

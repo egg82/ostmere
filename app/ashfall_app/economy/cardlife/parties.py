@@ -85,7 +85,8 @@ def busy_with(economy: Economy, catalogue: Catalogue, person: PersonId) -> CardI
 
 def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
     """None for somebody who can go."""
-    if job := busy_with(town.economy, town.plan.catalogue, person):
+    whole = next((c for c, s in town.economy.cards.items() if s.whole_day), None) if person == PLAYER else None
+    if job := busy_with(town.economy, town.plan.catalogue, person) or whole:
         return Cant(person, Why.BUSY, job)
     if person in leaves_out(town, card):
         return Cant(person, Why.LEFT_OUT)
