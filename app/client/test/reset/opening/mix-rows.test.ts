@@ -8,7 +8,7 @@ const base = payload<Wire["Shown"]>("first_day");
 const card = (id: string, on: Partial<Wire["Card"]>): Wire["Card"] => ({ ...base.view.cards[0]!, card: id, name: id, changes: [], group: "could_start", ready_at: null, done_work: null, matters: "nothing", work: 6, queue_as: "run", one_tap: null, blocked: null, settings: [], most: 0, ...on });
 const p: Page = await page(["first_day"], (server) => {
   const cards = [card("mixed", { matters: "time_left", done_work: 3, ready_at: base.view.at + 9 }), card("idle", {}), card("next", {})];
-  server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", until_stages: 1, lacks: [] }], queued_on: null, cards } });
+  server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", until_stages: 1, lacks: [], all_day: false }], queued_on: null, cards } });
 });
 const row = (n: number): FakeEl => p.root.querySelectorAll(".work-card")[n]!;
 const ready = (n: number): boolean => row(n).querySelector(".card-tap")!.getAttribute("aria-disabled") === "false";

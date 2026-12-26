@@ -62,7 +62,7 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
     lacks = priced(n, ((s, need, have) for s, have, need in r.lacks), r.laid)
     match r.entry:
         case QueuedTap(card, until):
-            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until, lacks=lacks)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until, lacks=lacks, all_day=r.all_day)
         case QueuedRun(card, done):
             return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, lacks=lacks)
         case QueuedMix(mix, until):
