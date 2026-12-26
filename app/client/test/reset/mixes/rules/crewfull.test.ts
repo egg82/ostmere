@@ -11,14 +11,16 @@ const small = payload<{ kind: "view"; view: View }>("mixes/small").view;
 const waste = small.days[0]!.full[0]!;   // c04, into s04
 const full = (s: View["stores"][number]): View["stores"][number] => (s.store === waste.store ? { ...s, cap: s.now!.value, now: { ...s.now!, rate: 0, limit: s.now!.value } } : s);
 
-const open = async (mixed: boolean) => {
+// `seeded`: a line that a mix can hold, so a day with no mix shows it as the row of a new one
+const open = async (mixed: boolean, seeded = false) => {
   const p = await page(["mixes/small"], (server) => {
     const sent = server.open.bind(server);
     server.open = async () => changed(await sent(), (v): View => {
       const mix = mixed ? v.mixes[0]!.mix : null;
       const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", is_crew: true, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null,
         job_parts: mixed ? [] : [{ card: waste.card, share: 6000 }], line_waits: [], full: [{ ...waste, wasted: 500 }] };
-      return { ...v, stores: v.stores.map(full), days: [v.days[0]!, crew] };
+      const cards = v.cards.map((c) => (seeded && c.card === waste.card ? { ...c, mixable: true, stages: [], crews_job: false, theirs: null } : c));
+      return { ...v, cards, stores: v.stores.map(full), days: [v.days[0]!, crew] };
     });
   });
   press(all(p, ".th-edit")[0]!);
@@ -33,6 +35,10 @@ let p = await open(false);
 const line = text(p, ".mix-rows .mt-part");
 assert.ok(line.includes(`${waste.name} full`), line);
 assert.ok(line.includes(`0.5 an hour wasted`), line);
+
+p = await open(false, true);
+const own = text(p, ".mix-rows .mt[data-part].open");
+assert.ok(own.includes(`0.5 an hour wasted`), own);
 
 p = await open(true);
 openRow(p, 2);
