@@ -167,8 +167,9 @@
 {"id": "less", "kind": "button", "text": "Show less", "where": "cards", "serves": "SC27 SC30", "from": "new"}
 {"id": "work", "kind": "heading", "text": "Work", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "new", "kind": "heading", "text": "New or changed", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "under_way", "kind": "heading", "text": "Under way", "where": "work page", "serves": "SC22", "from": "new"}
-{"id": "could_start", "kind": "heading", "text": "Could be started", "where": "work page", "serves": "SC22", "from": "new"}
+{"id": "under_way", "kind": "heading", "text": "Under way", "where": "the row in Next that is being done", "serves": "SC22", "from": "new"}
+{"id": "projects", "kind": "heading", "text": "Projects", "where": "Tasks, over every job that isn't an everyday one", "serves": "SC22", "from": "new"}
+{"id": "enough_in", "kind": "state", "text": "enough in {d}", "where": "an opened card, on the line of a store that is short and filling", "serves": "SC23", "from": "new"}
 {"id": "who_can_go", "kind": "heading", "text": "Who can go", "where": "work page", "serves": "SC22", "from": "new"}
 {"id": "queue", "kind": "heading", "text": "Next", "where": "work page, over the list of what the player's hands do next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.heading"}
 {"id": "queue_until", "kind": "state", "text": "{mix} until {goal}", "where": "the work page's list of what the player's hands do next; {goal} is queue_store, queue_share or queue_skill", "serves": "SC22", "from": "new"}
