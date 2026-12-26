@@ -57,7 +57,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
     glows, a_day = glowing(d.at.town, [c for c in d.cards if c.id not in others]), _work_a_day(d)
     crews = frozenset[CardId]().union(*jobs_of_crews(d.at.town)[0].values())
-    made = tuple(replace(card_row(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
+    made = tuple(replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id),
                          queue_as=None if card.id in barred else queues_as(card, d.facts))
                  for card in d.cards)
@@ -125,7 +125,7 @@ def _ready(d: Desk) -> Mapping[CardId, int]:
     return out
 
 
-def card_row(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
+def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
     state, town = state_of(d.save.economy, card.id), d.at.town
     why, takes = waits(town, card), asks(town, card, None)
     turn = _turn(d, card, state, ready)
