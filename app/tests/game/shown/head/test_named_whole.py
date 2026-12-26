@@ -57,6 +57,17 @@ def test_a_cards_row_is_the_same_whatever_the_stores_page_has(made: Catalogue, p
     assert off == {}
 
 
+def test_a_count_that_is_no_store_is_never_named(made: Catalogue) -> None:
+    """A store with room for one that nothing spends only says that something has happened, such as that a crew has worked."""
+    later = past_opening(small.new(made), made)
+    every = frozenset(s.id for s in made.stretches)
+    now = desk(replace(later, story=replace(later.story, opened=every)), made, Seam())
+    counts = made.shown_stores - made.named_stores
+    of = [c for c in made.cards.values() if c.standing and counts & {s for s, _ in c.standing.makes}]
+    assert of, "no card's record puts anything in a count"
+    assert {s for card in of for s in named(cards._card(now, card, None, False)) & counts} == set()
+
+
 @pytest.mark.parametrize("seed", [2, 4, 9])
 def test_every_store_a_card_names_has_its_word(made: Catalogue, seed: int) -> None:
     got: View = view(bare(random_save(made, seed, False)), made)

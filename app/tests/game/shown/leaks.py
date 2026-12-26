@@ -109,7 +109,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
                frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *_store_needs(save, catalogue, cards | mixed | ended, stores | moved), *(x.text for x in known)}),
                frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing,
-               frozenset(s for c in cards for s in _card_stores(catalogue, CardId(c))))
+               frozenset(s for c in cards for s in _card_stores(catalogue, CardId(c))) & catalogue.named_stores)
 
 
 def _known(save: Save, catalogue: Catalogue, met: Set[str]) -> list[Line]:
