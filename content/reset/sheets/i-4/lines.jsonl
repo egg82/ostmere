@@ -20,9 +20,9 @@
 {"id": "sick_man.4", "in": "sick_man", "seq": 4, "who": "thomasina", "when": "always", "text": "He isn't family, but he came in with us, and we'd be glad to see him looked after.", "from": "new"}
 {"id": "sick_man.5", "in": "sick_man", "seq": 5, "who": "lucy", "when": "always", "text": "I asked him what he's called. He said it wasn't worth my learning it.", "from": "new"}
 {"id": "SL19.1", "in": "SL19", "seq": 1, "who": "telling", "when": "always", "text": "Richard walks round the palisade with one hand out, touching every stake. He goes back to one of them and leans on it.", "from": "new"}
-{"id": "SL19.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=gap", "text": "Is the gap side this steady because it was the first one you built?", "from": "new"}
-{"id": "SL19.2.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=stream", "text": "Are the stones by the stream this steady because you started with them?", "from": "new"}
-{"id": "SL19.2.3", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=ridge", "text": "Is the cord slack on the ridge side because it was the first one you tied?", "from": "new"}
+{"id": "SL19.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=gap & side_now=gap", "text": "Is the gap side this steady because it was the first one you built?", "from": "new"}
+{"id": "SL19.2.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=stream & side_now=stream", "text": "Are the stones by the stream this steady because you started with them?", "from": "new"}
+{"id": "SL19.2.3", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=ridge & side_now=ridge", "text": "Is the cord slack on the ridge side because it was the first one you tied?", "from": "new"}
 {"id": "SL19.2.4", "in": "SL19", "seq": 2, "who": "richard", "when": "always", "text": "Who tied the ridge side so well up to here, and no higher? Was he sitting down?", "from": "new"}
 {"id": "SL19.3", "in": "SL19", "seq": 3, "who": "richard", "when": "always", "text": "Who'll be standing behind this gate on the night one of these stakes goes?", "from": "new"}
 {"id": "SL19.4", "in": "SL19", "seq": 4, "who": "lucy", "when": "always", "text": "That's what I want settled. Somebody has to stand here with the spear every night, so the rest of us can sleep. There's only the one spear.", "from": "new"}

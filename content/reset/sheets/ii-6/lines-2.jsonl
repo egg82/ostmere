@@ -259,7 +259,7 @@
 {"id": "first_iron.7.5", "in": "first_iron", "seq": 7, "who": "lucy", "when": "larder_kind=ward", "text": "The larder's to have a ward, so it won't want latches. I'd like a proper hook over the fire.", "from": "new"}
 {"id": "first_iron.7.6", "in": "first_iron", "seq": 7, "who": "lucy", "when": "larder_kind=nailed", "text": "The larder's nailed shut, so it won't want latches. I'd like a proper hook over the fire.", "from": "new", "silent": true}
 {"id": "first_iron.8", "in": "first_iron", "seq": 8, "who": "nest", "when": "done:cut_bend", "text": "We came in by the new stretch. I was still looking out for the bend when I saw the gate.", "from": "new"}
-{"id": "first_iron.8.2", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=cut", "text": "They've got the road up at the bend, so we had to pull it round through the ash.", "from": "new"}
+{"id": "first_iron.8.2", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=cut & begun:cut_bend", "text": "They've got the road up at the bend, so we had to pull it round through the ash.", "from": "new"}
 {"id": "first_iron.8.3", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=lamp", "text": "Anne's lamp was lit at the bend. We'd have gone straight on into the ash without it.", "from": "new"}
 {"id": "first_iron.8.4", "in": "first_iron", "seq": 8, "who": "nest", "when": "bend_way=cloth", "text": "That cloth at the bend has frozen stiff. I thought it was a bird.", "from": "new", "silent": true}
 {"id": "first_iron.9", "in": "first_iron", "seq": 9, "who": "lucy", "when": "always", "text": "Get it under cover tonight. It's rusty enough.", "from": "new"}
