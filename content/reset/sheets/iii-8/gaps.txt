@@ -127,8 +127,7 @@ refusing costs more than asking from run 5, day 12
    Proposed: r_ulric_stakes. Only the second of the two settled lines is used.
    Ruled (design session 25): yes.
 36. The furthest any walk has got (below_far) is a count the real game keeps, and its row's line is card_below_far, on card:below_far, which isn't a card.
-   Proposed: the build puts it on the Book's row for the road below.
-   Ruled (design session 25): yes.
+   Ruled (design session 90): cut. No record gives a walk a distance. iii-6's row for the road below goes on.
 37. A second refused run, a name given on a later run, and o_price changed to ask after runs were refused are only in the rates: trade_run is done once in the reader.
    Proposed: keep. no_notch and two_notches read name_given, so they follow whenever he gives it.
    Ruled (design session 25): yes.
