@@ -188,6 +188,8 @@ class Day(Wire):
     job_has: int | None
     """What `job` has of the day beside claims, in basis points. Null: no job, or no claims."""
     rules: list[Rule]
+    jobs_over: list[int] = []
+    """The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`."""
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     rule_on: int | None

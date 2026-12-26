@@ -53,14 +53,15 @@ def _parts(d: Desk, mix: Mix) -> tuple[CardShare | MixShare, ...]:
     return tuple(out.values())
 
 
+def _is_over(d: Desk, card: Card) -> bool:
+    town = d.at.town
+    return ran_out(town, card.id) or card.stretch in d.save.story.ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
+
+
 def over(d: Desk, mixes: tuple[Mix, ...]) -> frozenset[CardId]:
     """The cards in them whose job is done, whose store ran out, or that ended with their stretch: the share of each goes to the others."""
-    town, ended = d.at.town, d.save.story.ended
-
-    def is_over(card: Card) -> bool:
-        return ran_out(town, card.id) or card.stretch in ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
     cards = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare)}
-    return frozenset(c for c in cards if is_over(d.catalogue.cards[c]))
+    return frozenset(c for c in cards if _is_over(d, d.catalogue.cards[c]))
 
 
 def spare_mixes(d: Desk) -> frozenset[MixId]:
@@ -119,7 +120,8 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job,
-                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}) if crew and not person else ())
+                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}) if crew and not person else (),
+                   jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])))
 
 
 def _waiting_lines(d: Desk, cards: Set[CardId]) -> tuple[tuple[CardId, Refusal], ...]:

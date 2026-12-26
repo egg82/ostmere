@@ -1610,7 +1610,6 @@
             "type": "integer"
           },
           "stages": {
-            "description": "Empty for a card that goes on for as long as it has a share.",
             "items": {
               "$ref": "#/components/schemas/Stage"
             },
@@ -1661,7 +1660,6 @@
             ]
           },
           "out": {
-            "description": "The people out on it.",
             "items": {
               "$ref": "#/components/schemas/Thing"
             },
@@ -1780,6 +1778,28 @@
               }
             ],
             "title": "Tap Takes"
+          },
+          "rest_takes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest Takes"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
           },
           "one_tap": {
             "anyOf": [
@@ -2049,6 +2069,8 @@
           "laid_for",
           "share_ask",
           "tap_takes",
+          "rest_takes",
+          "steps",
           "one_tap",
           "blocked",
           "unmet_need",
@@ -2608,6 +2630,15 @@
               "$ref": "#/components/schemas/Rule"
             },
             "title": "Rules",
+            "type": "array"
+          },
+          "jobs_over": {
+            "default": [],
+            "description": "The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Jobs Over",
             "type": "array"
           },
           "passed": {

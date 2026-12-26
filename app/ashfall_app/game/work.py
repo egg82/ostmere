@@ -163,6 +163,8 @@ class DayView:
     """Of anybody but the player: what `job` has of the day beside claims, in basis points (814). None: no job, or no claims."""
     line_waits: tuple[tuple[CardId, Refusal], ...] = ()
     """Of a crew of several: its lines that a store holds, each with what it is short of (823)."""
+    jobs_over: tuple[int, ...] = ()
+    """The positions in `rules` of those whose job is over for good."""
 
 
 @dataclass(frozen=True)
