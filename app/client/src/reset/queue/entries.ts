@@ -39,19 +39,13 @@ function moved(entries: readonly Entry[], fixed: number, from: number, to: numbe
 
 export const placed = (rows: readonly Row[], from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), rows.findIndex(stays), from, to));
 
-/** A card's entry as `queue_as` says; a tap ends one stage past those done, under way or queued before it. */
+/** A card's entry as `queue_as` says; a tap ends one stage past those done or queued before it, and past the one under way if `underWay`. */
 export function withCard(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
   if (card.queue_as === null) return null;
   const rows = view.queued.map(entryOf);
   if (card.queue_as === "run") return setQueue([...rows, { kind: "run", card: card.card }]);
   const before = rows.flatMap((r) => (r.kind === "tap" && r.card === card.card ? [r.until_stages] : []));
   return setQueue([...rows, { kind: "tap", card: card.card, until_stages: Math.max(card.stage - 1 + (underWay ? 1 : 0), ...before) + 1 }]);
-}
-
-/** The same entry before all others that can be moved: a start that came too late for the hands goes next. */
-export function cardFirst(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
-  const { queue = [] } = withCard(view, card, underWay) ?? {}, fixed = view.queued.findIndex(stays);
-  return queue.length > 0 ? setQueue(moved(queue, fixed, queue.length - 1, fixed === 0 ? 1 : 0)) : null;
 }
 
 export function goalWords(ctx: ScreenContext, goal: Goal): string {
@@ -80,10 +74,17 @@ export function withoutKey(rows: readonly Row[], key: string): SetQueue | null {
   return at < 0 ? null : without(rows, at);
 }
 
-/** The entry of this key put at `to`, or null when it is gone or stands there. */
-export function placedKey(rows: readonly Row[], key: string, to: number): SetQueue | null {
-  const from = whereNow(rows, key);
-  return from < 0 || from === to || [from, to].includes(rows.findIndex(stays)) ? null : placed(rows, from, to);
+/** The entry of this key put where the entry of the key `to` is, or null when either is gone or they are one. */
+export function movedKey(rows: readonly Row[], key: string, to: string): SetQueue | null {
+  const from = whereNow(rows, key), at = whereNow(rows, to);
+  return from < 0 || at < 0 || from === at || [from, at].includes(rows.findIndex(stays)) ? null : placed(rows, from, at);
+}
+
+/** The entry of this key one place up or down, past the one that stays, or null at an end. */
+export function steppedKey(rows: readonly Row[], key: string, way: -1 | 1): SetQueue | null {
+  const from = whereNow(rows, key), fixed = rows.findIndex(stays), beside = from + way;
+  const to = beside === fixed ? beside + way : beside;
+  return from < 0 || from === fixed || to < 0 || to >= rows.length ? null : placed(rows, from, to);
 }
 
 /** Where the entry of this key is now, or -1. Copies of one entry are the same thing, so the last one left stands in for another. */

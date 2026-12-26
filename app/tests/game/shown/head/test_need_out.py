@@ -26,6 +26,7 @@ from tests.game.opening.rules.test_rule_on_need import CHOP, DOZE, begun, made a
 from tests.game.opening.test_handover import before, made
 from tests.story import small
 
+WALL = CardId("wall")
 LAY = CardId("lay_to_dry")
 OUT = "the fire's out: it takes {} dry wood to light"
 
@@ -128,8 +129,9 @@ def test_a_tap_of_a_job_that_gives_what_burns_takes_the_hands_from_one_that_cure
     assert isinstance(got, Done) == chilly
 
 
-@pytest.mark.parametrize(("makes", "met"), [("dry_wood", (CHOP,)), ("damp_wood", ())], ids=["what burns", "a step further back"])
+@pytest.mark.parametrize(("makes", "met"), [("dry_wood", (WALL, CHOP)), ("damp_wood", (WALL,))], ids=["what burns", "a step further back"])
 def test_it_is_by_what_the_filling_rate_burns_and_goes_one_step(makes: str, met: tuple[CardId, ...]) -> None:
+    """A build of a later stretch that brings what burns is one of them."""
     book = ruled_book()
     standing = book.cards[CHOP].standing
     assert standing

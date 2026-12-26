@@ -1,25 +1,27 @@
-"""A rule or the head of the queue that taps a card, in the opening alone (rulings 462 and 463)."""
+"""A rule or the head of the queue that taps a card (rulings 462 and 463)."""
 from collections.abc import Iterable
 from dataclasses import replace
 
 from ...design.cards import Card
-from ...design.ids import PLAYER
+from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
 from ..cardlife.run_in import one_more
-from ..cards import Wait, all_day, started, state_of, waits
+from ..cards import Wait, all_day, is_open, started, state_of, waits
 from ..limits import rule_lines
 from ..shares import Table
 from ..stages import finished, runs_by_tap, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
+from .cut_in import hands_on
 from .days import only
 from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
 from .mixes import Runs, before_next, controlling, queued_mix, retired, rule_holds, runs, shares_now, shares_of
 from .pace import paced
+from .people import in_town
 from .until import done_turns, is_there, queued_share
 
 
@@ -53,7 +55,12 @@ def _given_up(economy: Economy, day: Day, to: CardId) -> Economy:
 
 
 def _tappable(town: Town, card: Card) -> bool:
-    return waits(town, card) == (Wait.TAP,) or lent(town, card)
+    return waits(town, card) == (Wait.TAP,) or lent(town, card) and (card.stretch == OPENING or is_open(town, card))
+
+
+def _away(town: Town, card: Card) -> bool:
+    """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is out: a tap isn't taken then either."""
+    return card.stretch != OPENING and not card.passes and PLAYER not in in_town(town)
 
 
 def _left(town: Town) -> Economy:
@@ -110,15 +117,15 @@ def _done(town: Town, entry: Queued) -> bool:
 
 
 def _next(town: Town) -> Economy:
-    """The entry that controls is tapped if only a tap holds it back. It waits while a rule's mix runs, unless its bar was
-    begun and left, and for hands if it needs them."""
+    """The entry that controls is tapped if only a tap holds it back. It waits while a rule's mix runs, unless it is the opening's
+    and its bar was begun and left, and for hands if it needs them."""
     head = controlling(town)
     if head is None or isinstance(head, QueuedMix):
         return town.economy
     card, day = town.plan.catalogue.cards[head.card], town.economy.days.get(PLAYER, Day(None))
     now = _without_own(town, before_next(town, day))
-    left_off = lent(town, card) if isinstance(head, QueuedTap) else rest_of(town.economy, card.id).done > 0
-    if now.mix is not None and not left_off or now.card is not None and not card.passes:
+    left_off = card.stretch == OPENING and (lent(town, card) if isinstance(head, QueuedTap) else rest_of(town.economy, card.id).done > 0)
+    if now.mix is not None and not left_off or now.card is not None and not card.passes or _away(town, card):
         return town.economy
     if isinstance(head, QueuedRun):
         return tapped(town, card.id) if can_begin(town, card.id) else town.economy
@@ -142,6 +149,8 @@ def called(town: Town) -> Economy:
         if not isinstance(rule, TapRule) or not rule_holds(town, day, n):
             continue
         card = town.plan.catalogue.cards[rule.card]
+        if _away(town, card):
+            continue
         if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
             return tapped(town, card.id)
         if _tappable(town, card) and (card.passes or _free(town, day, n)):
@@ -162,4 +171,5 @@ def _without_own(town: Town, day: Day) -> Runs:
 
 
 def _tapped(town: Town, card: CardId) -> Economy:
-    return replace(town.economy, cards={**town.economy.cards, card: replace(state_of(town.economy, card), tapped=True)})
+    there = replace(town.economy, cards={**town.economy.cards, card: replace(state_of(town.economy, card), tapped=True)})
+    return hands_on(replace(town, economy=there), town.plan.catalogue.cards[card])

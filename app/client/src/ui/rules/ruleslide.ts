@@ -4,6 +4,7 @@
 // nothing is set up at all.
 import type { Decision, View } from "../../api/types";
 import { reducedMotion } from "../dom";
+import { glide } from "../handle/glide";
 
 /** Where each rule that changes place lands: new index -> old index, for rule `index` moved to where rule `to` stands
  * in `group` (the rules drawn together, in order), the ones between shifting one place (game/rules/orders.ts reorderRule). */
@@ -40,15 +41,7 @@ export function slide(root: HTMLElement, tops: ReadonlyMap<number, number>, shif
     for (let n = row.nextElementSibling as HTMLElement | null; n && !n.classList.contains("rules-row"); n = n.nextElementSibling as HTMLElement | null) nodes.push(n);
     moving.push({ nodes, dy });
   }
-  for (const { nodes, dy } of moving) for (const n of nodes) n.style.transform = `translateY(${dy}px)`;
-  void root.offsetHeight;
-  for (const { nodes } of moving) {
-    for (const n of nodes) {
-      n.classList.add("slide");
-      n.style.transform = "";
-      n.addEventListener("transitionend", () => n.classList.remove("slide"), { once: true });
-    }
-  }
+  glide(moving, root);
 }
 
 /** A reorder sent and not yet drawn: the rows' tops before it, where each moved rule lands, and the set_orders the redraw

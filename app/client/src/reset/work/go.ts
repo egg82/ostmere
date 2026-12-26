@@ -1,17 +1,13 @@
-// A tap on a card's row (SC23): it starts the card, or opens what the card asks first.
+// A tap on a card's row (SC23): it starts the card, puts it in Next while other work has the hands, or opens what the card asks first.
 import { tapFeedback } from "../../ui/dom";
-import { cardFirst } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { type Card, going, handsOn, onlyShares, shortBy, underWay } from "./facts";
-import { runOnce } from "./run";
+import { inNext, runOnce, tapInNext, waits } from "./run";
 
 /** Who goes, or a setting, comes before the start. */
 const asksFirst = (card: Card): boolean => card.settings.length > 0 || card.most > 0;
-
-/** It waits its turn in Next, where a tap would add no second. */
-const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
 
 function startOf(view: View, card: Card): Action | null {
   // taking up what was left asks nothing again: its settings were read as the stage started
@@ -29,8 +25,11 @@ const stuck = (view: View, card: Card): boolean =>
 export const canTap = (view: View, card: Card): boolean =>
   !handsOn(view, card) && !waits(view, card) && (card.share_ask || startOf(view, card) !== null || !stuck(view, card));
 
-/** `open` shows the card; `started` is told of a tap that starts it. If other work took the hands since the row was drawn, the start goes in Next,
- *  where the row says so. */
+/** Its place in Next, for a card that asks nothing first. */
+const nextOf = (view: View, card: Card): Action | null => (onlyShares(card) || asksFirst(card) && !card.nobody_on ? null : tapInNext(view, card));
+
+/** `open` shows the card; `started` is told of a tap that starts it. If other work has the hands, or took them since the row was drawn, the tap
+ *  puts it in Next, where the row says so. */
 export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement, does: { open(): void; started(card: string): void }): { said: HTMLElement; draw(card: Card, view: View): void } {
   let shown: { card: Card; view: View } | null = null;
   let down = false;
@@ -39,17 +38,16 @@ export function tileTap(ctx: ScreenContext, node: HTMLElement, tap: HTMLElement,
   const ask = async (start: Action): Promise<void> => {
     const got = await doing.ask(start);
     if (got === null || got === "done" || got.why !== "busy" || !shown) return;
-    const { card, view } = shown, next = cardFirst(view, card, !card.nobody_on && underWay(view, card));
+    const { card, view } = shown, next = inNext(view, card);
     if (next) await doing.ask(next);
   };
   tap.addEventListener("click", () => {
     if (!shown) return;
     const { card, view } = shown;
-    const start = canTap(view, card) ? startOf(view, card) : null;
-    if (!start) { does.open(); return; }
+    const start = canTap(view, card) ? startOf(view, card) : null, next = start ? null : nextOf(view, card);
+    if (!start && !next) { does.open(); return; }
     tapFeedback();
-    does.started(card.card);
-    void ask(start);
+    if (start) { does.started(card.card); void ask(start); } else if (next) void doing.ask(next);
   });
   tap.addEventListener("pointerdown", () => { down = true; press(); });
   for (const type of ["pointerup", "pointercancel", "pointerleave"]) tap.addEventListener(type, () => { down = false; press(); });

@@ -170,8 +170,6 @@ class Why(Enum):
     BAD_SHAPE = "bad_shape"
     """A mix over the whole, a nesting circle, an order that isn't a reordering. The page can't make one."""
     UNKNOWN_CARD = "unknown_card"
-    NOT_OPENING = "not_opening"
-    """The queue and the rules that tap take the opening's cards alone."""
     QUEUE_FULL = "queue_full"
     QUEUED = "queued"
     """An entry of the queue names the mix, so it can't be deleted."""

@@ -1,8 +1,9 @@
 // The queue on the work page: what is in it and what ends each, taking one out, moving one, and a card's own way in.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import type { FakeEl } from "../../fake-dom";
+import { pointer, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait, type Page } from "../page";
+import { drag, handleOf, step } from "../press/handle";
 
 type Shown = Wire["Shown"];
 const big = payload<Shown>("largest_mix").view;
@@ -32,25 +33,28 @@ assert.equal(one(p, ".tq-until").textContent, "until Painting 5");
 
 // a change sends the whole list, as the server takes it
 const press = async (row: number, sel: string): Promise<void> => { next(p)[row]!.querySelector(sel)!.click(); await wait(5); };
-const move = async (row: number, to: number): Promise<void> => {
-  await press(row, ".tq-pick");
-  next(p)[row]!.querySelectorAll(".tq-place")[to]!.click();
-  await wait(5);
-};
 p = await page(["largest_mix"]);
 await press(0, ".tq-side");
 assert.deepEqual(sent(p), { kind: "set_queue", queue: [RUN, MIX], tapped: false });
 p = await page(["largest_mix"]);
-await move(2, 1);
+step(next(p)[2]!, -1);
+await wait(5);
 assert.deepEqual(sent(p), { kind: "set_queue", queue: [TAP, MIX, RUN], tapped: false });
 p = await page(["largest_mix"]);
-await move(0, 2);
+drag(next(p), 0, 2);
+await wait(5);
 assert.deepEqual(sent(p), { kind: "set_queue", queue: [RUN, MIX, TAP], tapped: false }, "moved there, not swapped");
 p = await page(["largest_mix"]);
 const asked = p.server.asked.length;
-await move(1, 1);
+drag(next(p), 1, 1);
+await wait(5);
 assert.equal(p.server.asked.length, asked, "its own place moves nothing");
-assert.ok(next(p)[1]!.querySelector(".tq-places")!.hidden, "and shuts the numbers");
+handleOf(next(p)[1]!)!.dispatchEvent(pointer("pointerdown", 10, 10));   // a touch sends no click after its drag: the next tap is heard
+handleOf(next(p)[1]!)!.dispatchEvent(pointer("pointerup", 10, 10));
+await press(1, ".rule-handle");
+assert.equal(next(p)[1]!.querySelector(".row-menu")!.hidden, false);
+await press(1, ".rule-handle");
+assert.ok(next(p)[1]!.querySelector(".row-menu")!.hidden, "and a second tap shuts its menu");
 const { cannot_go } = payload<Wire["Refused"]>("refused/left_out");
 p = await page(["largest_mix", "refused/left_out"]);
 await press(0, ".tq-side");
@@ -72,7 +76,7 @@ assert.equal(way("c03")!.textContent, "When ready");
 await as((v) => ({ ...v, queued: [], queued_on: null, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, group: "under_way" as const, may_queue: true, opens_at: v.at + 60 } : c)) }))(p);
 way("c01")!.click();
 await wait(5);
-assert.deepEqual(sent(p), { kind: "set_queue", queue: [TAP], tapped: false }, "one past the stage under way");
+assert.deepEqual(sent(p), { kind: "set_queue", queue: [{ ...TAP, until_stages: 1 }], tapped: false }, "the stage that others have under way");
 p = await page(["largest_mix"]);
 await as((v) => ({ ...v, queued: [], queued_on: null, days: [], mixes: [], cards: v.cards.map((c) => (c.card === "c01" ? { ...c, group: "could_start" as const, ready_at: null, may_queue: true, opens_at: v.at + 60 } : c)) }))(p);
 way("c01")!.click();

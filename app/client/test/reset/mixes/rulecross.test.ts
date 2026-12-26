@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { type Page } from "../page";
 import { all, atRest, nudge, onStore, open, press, reads, rows, rulesPage, sent, share, type, units, withCaps, withRules, mark, type Rule } from "./rules";
+import { step } from "../press/handle";
 
 const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const rule = (over: boolean, at: object, until: object): Rule => ({ kind: "mix", and_when: null, when: onStore("s00", over, at, until, "buttons"), mix: "m2" });
@@ -35,5 +36,5 @@ const mixed = await opened([rule(false, units(3), share(80)), rule(true, units(2
 assert.equal(atRest(rows(mixed)[0]!)[2], "under 3 until 80%");
 open(rows(mixed)[0]!);
 assert.deepEqual([reads(rows(mixed)[0]!, "at"), reads(rows(mixed)[0]!, "until")], [["3", "30%", "units"], ["8", "80%", "share"]]);
-assert.deepEqual(await sent(mixed, () => { press(rows(mixed)[0]!.querySelector(".queue-down")!); }),
+assert.deepEqual(await sent(mixed, () => { step(rows(mixed)[0]!, 1); }),
   all([rule(true, units(2), units(1)), rule(false, units(3), share(80)), OTHER].map((r) => (r.when.kind === "store" ? { ...r, when: { ...r.when, name: null } } : r))));

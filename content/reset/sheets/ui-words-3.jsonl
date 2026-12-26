@@ -307,3 +307,4 @@
 {"id": "held_for", "kind": "state", "text": "{n} kept for: {card}", "where": "an opened store: an entry of Next that holds some of it", "serves": "SC46", "from": "new"}
 {"id": "waits_wolves", "kind": "state", "text": "Nobody goes out while the wolves are there.", "where": "the dimmed tile of a job outside the wall, while shut_in holds", "serves": "SC24 SC86", "from": "new"}
 {"id": "high_fires", "kind": "upside", "text": "better odds against the wolves", "where": "cards", "serves": "SC23", "from": "new"}
+{"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}

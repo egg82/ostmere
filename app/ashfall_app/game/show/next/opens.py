@@ -3,7 +3,7 @@ from collections.abc import Mapping
 from fractions import Fraction
 
 from ....design.cards import Card
-from ....design.ids import PLAYER
+from ....design.ids import OPENING, PLAYER
 from ....economy.cards import Wait, asks, is_open, state_of, waits
 from ....economy.hands.by_share import lent
 from ....economy.hands.cut_in import busy_with, line_held
@@ -18,20 +18,23 @@ from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
 from ....economy.stores import Town
 from ....engine.core.ids import CardId, StoreId
-from ...work import Queueing, in_next, queues_as
+from ...work import Queueing, queues_as
 from ..desk import Desk
 from ..picked import lacks
 
 
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     """It can't be tapped now, and waits for nothing but stores or the hands. A full store is a store too. A card left under way waits for
-    the hands, unless a tap would give it them now. Never another crew's job."""
+    the hands, unless a tap would give it them now, and after the opening so does one that others are on. Never another crew's job, and nothing
+    while the player is out."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
-    if kind is None or not in_next(card) or card.id in anothers(town):
+    if kind is None or card.id in anothers(town) or lacking and lacking.people:
         return False
     if kind is Queueing.RUN:
         return lacking is not None and needs_of(town, rest_of(town.economy, card.id)) is not None
     state = state_of(town.economy, card.id)
+    if under_way(state) and card.stretch != OPENING:
+        return is_open(town, card) and lacking is not None and busy_with(town) != card.id
     if under_way(state):
         return nobody_on and not (lent(town, card) and lacking is None)
     return is_open(town, card) and lacking is not None and set(waits(town, card)) <= {Wait.TAP, Wait.PILE}

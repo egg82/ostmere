@@ -8355,7 +8355,6 @@
           "not_offered",
           "bad_shape",
           "unknown_card",
-          "not_opening",
           "queue_full",
           "queued",
           "not_built"

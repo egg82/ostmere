@@ -1,0 +1,25 @@
+/* The lists that the player orders (SC23): the ≡ has a cell at each row's left, 44px to the finger, empty where a row can't move. */
+.row-grip { flex: none; display: flex; width: 2.75rem; min-height: 44px; }
+.row-grip > .rule-handle { width: 2.75rem; }
+.row-grip > [hidden], .row-menu[hidden] { display: none; }
+.row-menu > .rule-menu { padding: .3rem .4rem .5rem 2.75rem; }
+.row-menu .quiet-button { min-height: 44px; font-size: var(--t-body); }
+.row-menu .quiet-button:disabled { opacity: .4; }
+:is(.tq-queue-list, .mix-rules, .mix-rows).dragging, :is(.tq-queue-list, .mix-rules, .mix-rows).dragging * { user-select: none; cursor: grabbing; }
+[data-move].drop-before.drop-before { box-shadow: 0 -2px 0 var(--ink-hi); }
+[data-move].drop-after.drop-after { box-shadow: 0 2px 0 var(--ink-hi); }
+[data-move].lifted { opacity: .35; }
+[data-move].slide { transition: transform var(--settle-ms) var(--settle-ease); }
+.drag-ghost[data-move] { list-style: none; background-color: var(--raise); }
+
+.tq-row > .row-menu { flex: 1 0 100%; }
+.rule-row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; }
+.rule-row > .row-grip { grid-column: 1; grid-row: 1; align-self: center; }
+.rule-row > .rule-line { grid-column: 2; grid-row: 1; padding-left: .25rem; }
+.rule-row > :is(.rule-body, .row-menu) { grid-column: 1 / -1; }
+.rule-next { padding-left: 2.75rem; }
+:is(.mix-rows, .drag-ghost).mt, .mix-rows .mt { padding-left: calc(5px + 2.75rem); }
+.mt > .row-grip { position: absolute; z-index: 1; left: 5px; top: .25rem; }
+.mt .mt-tap::after { left: calc(5px + 2.75rem); }
+.mt > .row-menu { grid-column: 1 / -1; position: relative; z-index: 1; }   /* over the row's tap (.mt-tap::after) */
+.mt > .row-menu > .rule-menu { padding-left: 0; }

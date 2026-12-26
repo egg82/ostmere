@@ -1,18 +1,18 @@
-// "Next": what the player lined up for their hands, in order. A tap on a row shows the places, and a tap on a number moves it
-// there; "Next mix" is at the foot. On a wide page it is one line over the cards, which its rows push down.
+// "Next": what the player lined up for their hands, in order. A row is moved by its ≡ (ui/handle); "Next mix" is at the foot. On a wide page it is one line over the cards, which its rows push down.
 import { el, keyed, setText, tapFeedback } from "../../ui/dom";
+import { moveRows, type Moves } from "../../ui/handle/rows";
 import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
 import { priceOf } from "../work/tile";
 import { whenText } from "../work/facts";
-import { goalWords, keysOf, placedKey, rowName, stays, withoutKey, type Row } from "./entries";
+import { goalWords, keysOf, movedKey, rowName, stays, steppedKey, withoutKey, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 const HOUR = 3600;
 
-interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, open: boolean): void }
-interface Press { open(at: number): void; out(at: number): void; place(at: number, to: number): void; store(id: string): void }
+interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
+interface Press { out(at: number): void; store(id: string): void }
 
 /** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. `note` is said on
  * that line in Next's row of the rules. */
@@ -34,7 +34,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const wish = wishes(ctx.actions, doing, () => { going.clear(); });
   /** `keys` name the entries; `ids` their lines, since a row that is only read is built without buttons. */
   let lines = new Map<string, Line>(), keys: string[] = [], ids: string[] = [];
-  let unfolded = false, picked: string | null = null, shown: { view: View; inline: boolean; note: string } | null = null;
+  let unfolded = false, shown: { view: View; inline: boolean; note: string } | null = null;
   head.type = "button";
   head.append(title, " ", first, " ", rest, chev);
   foot.append(plan.node);
@@ -47,12 +47,15 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     redraw();
   });
 
+  const moves = moveRows({
+    root: node,
+    labels: () => ({ handle: ctx.word("row_handle"), up: ctx.word("rule_up"), down: ctx.word("rule_down") }),
+    move: (key, to) => { wish(({ queued }) => movedKey(queued, key, to)); },
+    step: (key, way) => { wish(({ queued }) => steppedKey(queued, key, way)); },
+    later: (run) => { ctx.press.whenOver(run); },
+  });
+
   const press: Press = {
-    open: (at) => {
-      tapFeedback();
-      picked = picked === keys[at] ? null : keys[at]!;
-      redraw();
-    },
     out: (at) => {
       tapFeedback();
       const key = keys[at]!;
@@ -65,18 +68,11 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
       made.leaving?.();
       ctx.goTo({ page: "store", id });
     },
-    place: (at, to) => {
-      if (!shown) return;
-      picked = null;
-      lines.get(ids[at]!)!.node.querySelector<HTMLElement>(".tq-pick")!.focus({ preventScroll: true });
-      redraw();
-      const key = keys[at]!;
-      wish(({ queued }) => placedKey(queued, key, to));
-    },
   };
 
   function draw(view: View, inline: boolean, note = ""): void {
     shown = { view, inline, note };
+    if (moves.holds(redraw)) return;
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
@@ -92,10 +88,11 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
     ids = queued.map((row, at) => (stays(row) ? `${keys[at]} day` : keys[at]!));
-    lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => ids[at]!, lines, ({ row }) => line(ctx, press, stays(row)));
-    queued.forEach((row, at) => { lines.get(ids[at]!)!.draw(row, at, view, keys[at] === picked); });
+    lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => ids[at]!, lines, ({ row }) => line(ctx, press, moves, stays(row)));
+    queued.forEach((row, at) => { lines.get(ids[at]!)!.draw(row, at, view, keys[at]!); });
+    moves.drawn();
     if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
-    else if (held && !held.isConnected) list.querySelector<HTMLElement>("button.tq-pick")?.focus({ preventScroll: true });
+    else if (held && !held.isConnected) list.querySelector<HTMLElement>("button.tq-side")?.focus({ preventScroll: true });
   }
 
   const made: QueueList = { node, draw };
@@ -119,27 +116,19 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
 }
 
 /** `read`: nothing on the row can be pressed, and where "Out" stands the room is left empty. */
-function line(ctx: ScreenContext, press: Press, read: boolean): Line {
-  const node = el("li", "tq-row"), pick = el(read ? "div" : "button", "tq-pick"), out = el(read ? "span" : "button", "tq-side"), places = el("span", "tq-places"), lacks = el("span", "tq-lacks");
-  const number = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
-  let rows: readonly Row[] = [], at = 0, drawn = "";
-  let keys = new Map<string, { node: HTMLElement }>(), short = new Map<string, { node: HTMLElement }>();
-  for (const b of [pick, out]) if (!read) b.setAttribute("type", "button");
-  places.setAttribute("role", "group");
+function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean): Line {
+  const node = el("li", "tq-row"), pick = el("div", "tq-pick"), out = el(read ? "span" : "button", "tq-side"), lacks = el("span", "tq-lacks"), grip = moves.grip(node);
+  const words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
+  let at = 0, drawn = "";
+  let short = new Map<string, { node: HTMLElement }>();
   words.append(name, " ", full, small);
-  pick.append(number, words);
-  node.append(pick, out, lacks, places);
+  pick.append(words);
+  node.append(grip.cell, pick, out, lacks, grip.menu);
   if (!read) {
-    pick.addEventListener("click", () => { press.open(at); });
+    out.setAttribute("type", "button");
     out.addEventListener("click", () => { press.out(at); });
   }
 
-  const key = (to: number): { node: HTMLElement } => {
-    const b = el("button", "tq-place", String(to + 1));
-    b.type = "button";
-    b.addEventListener("click", () => { press.place(at, to); });
-    return { node: b };
-  };
   const lack = (store: string): { node: HTMLElement } => {
     const b = el("button", "tq-lack");
     b.type = "button";
@@ -148,14 +137,11 @@ function line(ctx: ScreenContext, press: Press, read: boolean): Line {
   };
   return {
     node,
-    draw: (row, place, view, open) => {
-      rows = view.queued;
+    draw: (row, place, view, key) => {
       at = place;
+      grip.draw(read ? null : key);
       const on = view.queued_on === place, said = rowName(ctx, row);
       node.classList.toggle("on", on);
-      node.classList.toggle("open", open && !read);
-      if (!read) pick.setAttribute("aria-expanded", String(open));
-      setText(number, String(place + 1));
       setText(name, row.name);
       full.hidden = !waits(view, row);
       setText(full, full.hidden ? "" : ctx.word("full"));
@@ -171,11 +157,6 @@ function line(ctx: ScreenContext, press: Press, read: boolean): Line {
         setText(out, ctx.word("queue_out"));
         out.setAttribute("aria-label", `${ctx.word("queue_out")}: ${said}`);
       }
-      places.setAttribute("aria-label", said);
-      places.hidden = !open || read;
-      const taken = rows.findIndex(stays);
-      keys = keyed(places, read ? [] : rows.map((_, i) => i).filter((i) => i !== taken), String, keys, (i) => key(i));
-      for (const [i, k] of keys) k.node.setAttribute("aria-pressed", String(i === String(place)));
     },
   };
 }

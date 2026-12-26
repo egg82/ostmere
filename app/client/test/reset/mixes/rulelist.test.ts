@@ -18,7 +18,7 @@ assert.deepEqual(rows(p).map(atRest), [
   ["4", RED, "under 25% until 75%", "Repaint the north shed (2)", "can't run"],
 ]);
 assert.ok(rows(p)[3]!.classList.contains("passed") && !rows(p)[0]!.classList.contains("passed"));
-assert.ok(rows(p).every((r) => r.children[1]!.hidden && r.children[2]!.hidden), "nothing to set at rest");
+assert.ok(rows(p).every((r) => r.children.slice(2).every((n) => n.hidden)), "nothing to set at rest");
 
 // an old rule's amount may be more than there is room for: it reads as itself, and as full in percent
 const past = await rulesPage(withRules([{ ...OLD, when: onStore("s01", false, units(2), units(1_000_000), RED) }]));

@@ -10,6 +10,7 @@ type View = Wire["View"];
 const big = payload<Wire["Shown"]>("largest_mix").view;
 const [TAP, RUN, MIX] = big.queued.map(entryOf) as [Entry, Entry, Entry];
 /** The opening, with two mixes to pick between: "Next mix" is there. */
+import { key } from "./handle";
 const opening = (v: View): View => ({ ...v, opened: payload<Wire["Shown"]>("first_day").view.opened, mixes: v.mixes.map((m) => ({ ...m, retired: null })) });
 const goal: Wire["Preview"]["goals"][number] = { until: { kind: "skill", skill: "k1", name: "Painting", level: 5 }, lands_at: big.at + 3600 };
 
@@ -51,10 +52,7 @@ async function slow(change: (v: View) => View = (v) => v) {
 const rows = (p: Page): FakeEl[] => p.root.querySelector(".tq-queue-list")!.querySelectorAll(".tq-row");
 const press = async (node: FakeEl): Promise<void> => { node.dispatchEvent(new FakeEvent("click", { detail: 1 })); await wait(5); };
 const out = (p: Page, at: number): Promise<void> => press(rows(p)[at]!.querySelector(".tq-side")!);
-const move = async (p: Page, at: number, to: number): Promise<void> => {
-  await press(rows(p)[at]!.querySelector(".tq-pick")!);
-  await press(rows(p)[at]!.querySelectorAll(".tq-place")[to]!);
-};
+const arrow = async (p: Page, at: number, k: string): Promise<void> => { key(rows(p)[at]!, k); await wait(5); };
 const plan = async (p: Page): Promise<void> => {
   await wait(200);   // what it foretells is asked at most this often (mixes/forecast.ts, EVERY_MS)
   for (const sel of [".plan-open", ".plan-mix", ".plan-goal"]) await press(p.root.querySelector(`.tq-queue-list ${sel}`)!);
@@ -84,19 +82,19 @@ await out(s.p, 1);
 await s.all();
 assert.deepEqual(s.left(), [TAP]);
 
-// one entry moved twice: both count, the second from where the first put it
+// one entry moved twice before the answer: both count, the second from where the first put it
 s = await slow();
-await move(s.p, 0, 2);
-await move(s.p, 0, 1);
+await arrow(s.p, 0, "ArrowDown");
+await arrow(s.p, 0, "ArrowDown");
 await s.all();
-assert.deepEqual([s.queues(), s.left()], [[[RUN, MIX, TAP], [RUN, TAP, MIX]], [RUN, TAP, MIX]]);
+assert.deepEqual([s.queues(), s.left()], [[[RUN, TAP, MIX], [RUN, MIX, TAP]], [RUN, MIX, TAP]]);
 
-// moved and put back before the answer: the number it was tapped on still counts
+// moved and put back before the answer, while its row still stands first
 s = await slow();
-await move(s.p, 0, 2);
-await move(s.p, 0, 0);
+await arrow(s.p, 0, "ArrowDown");
+await arrow(s.p, 0, "ArrowUp");
 await s.all();
-assert.deepEqual(s.left(), [TAP, RUN, MIX]);
+assert.deepEqual([s.asked.length, s.left()], [2, [TAP, RUN, MIX]]);
 
 // refused: what was waiting is dropped, and the next tap is made and sent
 s = await slow();

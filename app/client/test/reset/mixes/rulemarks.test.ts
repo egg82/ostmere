@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import type { FakeEl } from "../../fake-dom";
 import { changed, wait, type Page } from "../page";
 import { all, atRest, mark, nudge, onStore, open, pick, press, reads, rows, rulesPage, sent, share, unit, units, withCaps, withRules, type Rule } from "./rules";
+import { step } from "../press/handle";
 
 const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const rule = (over: boolean, at: object, until: object): Rule => ({ kind: "mix", and_when: null, when: onStore("s00", over, at, until, "buttons"), mix: "m2" });
@@ -39,6 +40,6 @@ const before = grows.server.open.bind(grows.server);
 grows.server.act = () => before().then((got) => changed(got, (v) => withCaps({ s00: 20 })(v)));
 const untils = async (): Promise<string[][]> => rows(grows).slice(0, 2).map((r) => { open(r); return reads(r, "until"); });
 assert.deepEqual(await untils(), [["5", "50%", "units"], ["5", "50%", "share"]]);
-press(rows(grows)[1]!.querySelector(".queue-up")!);
+step(rows(grows)[1]!, -1);
 await wait(20);
 assert.deepEqual(await untils(), [["5", "25%", "units"], ["10", "50%", "share"]]);

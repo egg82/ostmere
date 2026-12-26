@@ -4,8 +4,8 @@ import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
-import { underWay } from "../work/facts";
-import { entryOf, setQueue, withCard } from "./entries";
+import { inNext } from "../work/run";
+import { entryOf, setQueue } from "./entries";
 
 /** `button` stands beside the card's head and `said` under it. */
 export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLElement; draw(card: Wire["Card"], view: View): void } {
@@ -23,7 +23,7 @@ export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLE
     const { view, card } = shown;
     const action = button.getAttribute("aria-pressed") === "true"
       ? setQueue(view.queued.filter((_, n) => !mine(view, card, n)).map(entryOf))
-      : withCard(view, card, !card.nobody_on && underWay(view, card));   // one left alone is taken up where it stands
+      : inNext(view, card);
     if (action === null) return;
     tapFeedback();
     void doing.ask(action);
