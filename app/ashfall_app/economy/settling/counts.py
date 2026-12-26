@@ -1,14 +1,16 @@
 """How many there are now of one thing that a rate counts."""
 from collections.abc import Callable, Mapping, Sequence
 
+from ...design.catalogue import Catalogue
 from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Effect, Measured, On, StateTarget, StoreTarget, Target
 from ...design.facts import KeptFacts
-from ...design.ids import EffectId, StateId
+from ...design.ids import EffectId, PersonId, StateId
 from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
 from ...design.cards import Crew
 from ..nights.counted import STRETCHES
+from ..cardlife.on_it import on_it
 from ..state import Economy
 
 COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): lambda economy: int(economy.time >= economy.dusk)}
@@ -30,6 +32,16 @@ LAMPS_BEFORE = "lamps_before_fill_in"
 FAR_LAMPS, TANKED = StateId("far_lamps"), "tanked"
 """The far pair, and a tally: the dusk at which their own tank was last drawn on for a night of theirs (EN130)."""
 LAMP_OIL_TARGET = StoreTarget(StoreId("lamp_nights"))
+
+
+HAULERS = Measured("game:haulers")
+
+
+def hauling(economy: Economy, catalogue: Catalogue) -> frozenset[PersonId]:
+    """Everybody out for the post. The sheets name the card of each site where they count the days since its first stage."""
+    since = catalogue.counted_from.get("game:days_since_post_stage")
+    states = (economy.cards.get(card) for card in (since.cards.values() if since else ()))
+    return frozenset(person for state in states if state for person in on_it(catalogue, state))
 
 
 def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence[Crew]) -> int:
