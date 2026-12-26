@@ -29,7 +29,7 @@ export function beyond(ctx: ScreenContext, seen: number): string | null {
 
 /** When a goal or a skill's level lands on one side of an edit, as written. Past what its forecast looked at it is "about"; with none,
  * nothing of it moved, and it says how far the forecast looked (SC40). */
-export function landsIn(ctx: ScreenContext, at: number | null, p: Wire["Preview"]): string | null {
+export function landsIn(ctx: ScreenContext, at: number | null, p: Pick<Wire["Preview"], "until_at">): string | null {
   return at === null ? beyond(ctx, p.until_at) : saying(ctx, at - ctx.now(), at > p.until_at);
 }
 

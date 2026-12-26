@@ -207,6 +207,14 @@ class PreviewRequest(Wire):
     """The mix editor's look at the mix as saved. It and the look at the mix as edited don't cut each other short."""
 
 
+class TimesRequest(Wire):
+    """When the card would be done after each of these, tried by itself on a copy. For the keys of a share on a card."""
+
+    after: int
+    card: Id
+    trying: Annotated[list[Action], Field(min_length=1, max_length=5)]
+
+
 class DayRequest(Wire):
     page_id: Id
     """A page of the Book's `happened` part."""

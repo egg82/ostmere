@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { BRIEF_MS } from "../../../src/reset/shell/asitwas";
 import type { Wire } from "../../../src/api/reset";
+import { Slots } from "../../../src/reset/work/slots";
 import { fakeDocument, FakeEvent } from "../../fake-dom";
 import { page, payload, wait, type Page } from "../page";
 
@@ -200,3 +201,9 @@ const holds = ids[ids.indexOf(first_in_view) + 1]!;
 const stood = at(holds);
 send(p, [...base.cards.filter((c) => c.card !== under[0] && c.card !== first_in_view), news("n1"), news("n2")]);
 assert.equal(at(holds), stood);
+
+// a block in the server's order: one that the server has no more, and still stands, keeps the place it had
+const block = new Slots(["every_day"], ["every_day"]);
+const wanted = (...ids: string[]) => new Map(ids.map((id) => [id, "every_day"] as const));
+block.take(wanted("a", "b", "c"), true);
+assert.deepEqual(block.take(wanted("a", "c", "d", "b"), true, new Set(["b"])).get("every_day"), ["a", "b", "c", "d"]);

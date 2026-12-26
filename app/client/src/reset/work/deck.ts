@@ -1,7 +1,7 @@
 // The cards of the work page, group by group. Each stands where it stood as the page was opened (slots.ts), comes or goes only
 // with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
 import { scrollPageBy, scrolled } from "../frame/scroll";
-import { el, place, rekey, setText } from "../../ui/dom";
+import { el, only, rekey, setText } from "../../ui/dom";
 import { GoneLines } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
 import { CardRow } from "./card";
@@ -22,9 +22,8 @@ function section({ group, word }: (typeof GROUPS)[number]) {
   const box = el("section", word ? `work-group ${group}` : "work-goal");
   const title = el("h2", "group-title");
   const list = el("ul", "card-list");
-  const gone = el("ul", "card-list gone");
-  box.append(title, gone, list);
-  return { group, word, box, title, gone, list };
+  box.append(title, list);
+  return { group, word, box, title, list };
 }
 
 export class Deck {
@@ -35,6 +34,8 @@ export class Deck {
   private readonly lines: GoneLines;
   /** The jobs that ended since the page was opened: each keeps its place and its line, though the server may tell of it no more. */
   private ends: View["ended"] = [];
+  /** How tall each row with a line in its place was. */
+  private readonly heights = new Map<string, number>();
   /** Since when a card has been waiting to come or go. */
   private since: number | null = null;
 
@@ -62,8 +63,10 @@ export class Deck {
   }
   /** Whether it is on the page, or will be as the page is next opened. */
   shows(card: string): boolean { return !this.slots.open || this.slots.has(card); }
-  /** The next draw is an opening of the page. */
-  forget(): void { this.slots.forget(); this.ends = []; this.lines.forget(); }
+  /** The next draw is an opening of the page, come back to: the lines that stand stay. */
+  forget(): void { this.slots.forget(); this.ends = this.ends.filter((e) => e.card !== null && this.lines.holds(e.card)); this.lines.forget(); }
+  /** The page is left. */
+  leave(): void { this.lines.leave(); this.forget(); }
 
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening all stand together, as on today's page. */
@@ -81,17 +84,23 @@ export class Deck {
     if (!opening) this.ends = [...this.ends.filter((o) => !sent.ended.some((e) => e.card === o.card && e.at === o.at)), ...sent.ended];
     const view = opening ? sent : { ...sent, ended: this.ends };
     const there = new Map(view.cards.map((c) => [c.card, c]));
+    this.lines.look(ctx);
+    const lines = this.lines.draw(ctx, { ...view, ended: opening ? [] : view.ended }, slots);
     // one that has gone to its place stands here until the page is opened again
-    const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
+    const cards = view.cards.filter((c) => (opening || c.group !== null || slots.has(c.card)) && !lines.has(c.card));
     // a begun job that nobody is on stands first of what could be started
     const first = [...cards].sort((a, b) => Number(unworked(b)) - Number(unworked(a)));
     const wanted = new Map(first.map((c) => [c.card, this.groupOf(c, view)]));
     if (!slots.open) this.folded = folding(view, cards);
+    // a line stands where its row stood
+    const placed = new Set(Array.from(lines.keys()).filter((id) => slots.has(id)));
+    for (const id of placed) wanted.set(id, slots.at(id)!);
+    keepTall(this.heights, this.rows, lines, placed);
     const now = ctx.press.now(), since = this.since ?? now, wait = ctx.press.wait(since), opened = slots.open;
-    const stand = slots.take(wanted, wait === 0);
+    const stand = slots.take(wanted, wait === 0, placed);
     window.clearTimeout(this.late);
     this.since = slots.waits(wanted) ? since : null;
-    const steady = keepStill(this.page, this.rows, (id) => opened && slots.has(id));   // none as the page is opened
+    const steady = keepStill(this.page, this.rows, (id) => opened && slots.has(id) && !lines.has(id));   // none as the page is opened
     const order = Array.from(stand.values()).flat();
     // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
     for (const [id, row] of this.rows) if (!order.includes(id)) row.shut();
@@ -99,17 +108,18 @@ export class Deck {
     for (const [id, row] of this.rows) if (!next.has(id)) looked.drop(row.top);
     for (const [id, row] of next) if (!this.rows.has(id)) looked.follow(row.top);
     this.rows = next;
+    for (const id of placed) next.get(id)!.shut();
+    // one with no place to keep stands first of what is new
+    const loose = Array.from(lines).filter(([id]) => !placed.has(id)).map(([, node]) => node);
     for (const g of this.groups) {
-      const mine = stand.get(g.group)!;
-      if (g.group === "changed") g.gone.replaceChildren(...this.lines.draw(ctx, { ...view, ended: opening ? [] : view.ended.filter((e) => e.card !== null && !next.has(e.card)) }));
-      const n = mine.length + g.gone.childElementCount;
+      const mine = stand.get(g.group)!, ahead = g.group === "changed" ? loose : [];
+      const n = mine.length + ahead.length;
       // the block is in no count
       g.title.replaceChildren(...(g.word ? [ctx.word(g.word), ...(g.group === "every_day" ? [] : [" ", el("span", "group-n", String(n))])] : []));
       g.box.hidden = n === 0;
       const folds = g.group === "every_day" ? mine.filter((id) => this.folded.has(id)).length : 0;
       if (folds > 0) setText(this.moreKey, ctx.word(folds === 1 ? "jobs_more" : "many/jobs_more", { n: String(folds) }));
-      place(g.list, [...mine.map((id) => next.get(id)!.node), ...(folds > 0 ? [this.more] : [])]);
-      if (g.group === "every_day" && folds === 0) this.more.remove();
+      only(g.list, [...ahead, ...mine.map((id) => lines.get(id) ?? next.get(id)!.node), ...(folds > 0 ? [this.more] : [])]);
     }
     const due = Math.min(this.since === null ? Infinity : wait, this.lines.due);
     if (due < Infinity) this.late = window.setTimeout(this.again, due);
@@ -120,15 +130,25 @@ export class Deck {
       this.blockHeaded = !opening && this.groups.some((g) => g.group !== "every_day" && !g.box.hidden);
     }
     for (const g of this.groups) g.title.hidden = g.word === null || !(g.group === "every_day" ? this.blockHeaded : this.headed);
-    const placed = new Set(Array.from(next.keys()).flatMap((id) => there.get(id)?.at_place?.id ?? [])).size > 1;
+    const manyPlaces = new Set(Array.from(next.keys()).flatMap((id) => there.get(id)?.at_place?.id ?? [])).size > 1;
     for (const [id, row] of next) {
-      const c = there.get(id);
+      const c = lines.has(id) ? undefined : there.get(id);
       // one that is over stands as it was until it may go, and can't be tapped
       row.node.classList.toggle("over", !c);
       row.node.hidden = this.folded.has(id);
-      if (c) { row.node.removeAttribute("inert"); row.draw(c, view, placed); } else { row.shut(); row.node.setAttribute("inert", ""); }
+      if (c) { row.node.removeAttribute("inert"); row.draw(c, view, manyPlaces); } else { row.shut(); row.node.setAttribute("inert", ""); }
     }
     return steady;
+  }
+}
+
+/** A line is as tall as the row it stands for, so that nothing under it moves. Comes while that row is still on the page. */
+function keepTall(heights: Map<string, number>, rows: Map<string, CardRow>, lines: Map<string, HTMLElement>, placed: Set<string>): void {
+  for (const id of placed) {
+    const height = rows.get(id)?.node.getBoundingClientRect().height || heights.get(id);
+    if (!height) continue;
+    heights.set(id, height);
+    lines.get(id)!.style.minHeight = `${height}px`;
   }
 }
 
