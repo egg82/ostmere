@@ -15,6 +15,7 @@ export interface Row {
   /** What that was as saved, where its share has changed and that differs. */ was: number | null;
   open: boolean; gone: boolean; finished: boolean; /** Nothing can take its share now. */ empty: boolean;
   /** All of them when open, the first when closed. */ lines: Line[];
+  /** What it is short of, where it waits. */ waits: HTMLElement[];
 }
 
 export interface Hooks {
@@ -99,7 +100,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   const node = el("li", "mt");
   const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
   const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
-  const does = el("ul", "mt-does"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
+  const does = el("ul", "mt-does"), waits = el("div", "mt-waits"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
   let at = 0, told = 0, open = false;
   const less = nudge("\u2212", "row-less", (going) => { on.nudge(ref, -1, going); return at > 0; });
   const more = nudge("+", "row-more", (going) => { on.nudge(ref, 1, going); return at < WHOLE; });
@@ -135,7 +136,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   field.append(number, el("span", "", "%"));
   set.append(less, field, more);
   top.append(title, set, over);
-  node.append(tap, " ", right, chev, top, does, keys);
+  node.append(tap, " ", right, chev, top, does, waits, keys);
   node.dataset["part"] = keyOf(ref);
   return {
     node,
@@ -146,6 +147,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
       node.className = `mt ${hueOf(r.order)}${r.open ? " open" : ""}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${at === 0 ? " none" : ""}`;
       tap.hidden = right.hidden = chev.hidden = r.open;
       top.hidden = does.hidden = keys.hidden = !r.open;
+      waits.replaceChildren(...r.waits);
       const marks = r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word(r.empty ? "mix_finished_idle" : "mix_finished"))] : [];
       const before = r.was === null ? null : String(r.was);
       if (r.open) {

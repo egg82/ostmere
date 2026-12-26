@@ -1,6 +1,7 @@
 // The jobs on somebody else's day: the one that has every hour of it, which stands at the head (SC78), and those with a part of it,
 // each a line under the mix's rows. The player's own stands on their strip.
 import { el, keyed, setText } from "../../ui/dom";
+import { waitLines } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { whenText } from "../work/facts";
@@ -50,15 +51,16 @@ export function wholeJob(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
 }
 
 interface Line { node: HTMLElement; draw(of: Item, view: View): void }
-type Item = { key: string; share: number; card: Card | null; name: string | null };
+type Item = { key: string; share: number; card: Card | null; name: string | null; waits: HTMLElement[] };
 
 /** A job's line, or a claim's, which is its name alone, or where the sheets have none, what it takes. */
 function line(ctx: ScreenContext, job: boolean): Line {
-  const li = el("li", `mt plain mt-part${job ? "" : " mt-claim"}`), part = el("span", "mt-r"), name = el("span", "mt-job-name");
+  const li = el("li", `mt plain mt-part${job ? "" : " mt-claim"}`), part = el("span", "mt-r"), name = el("span", "mt-job-name"), waits = el("div", "mt-waits");
   const show = job ? timed(ctx, li) : null;
   if (!show) li.append(name);
-  li.append(part);
-  return { node: li, draw: ({ card, share, name: said }, view) => {
+  li.append(part, waits);
+  return { node: li, draw: ({ card, share, name: said, waits: short }, view) => {
+    waits.replaceChildren(...short);
     if (card) show!(card, view);
     else setText(name, said ?? ctx.word("claims", { n: shared(share) }));
     part.hidden = !card && said === null;
@@ -72,9 +74,10 @@ export function partJobs(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
   let made = new Map<string, Line>();
   const draw = ticking(node, ({ view, owner, held }: { view: View; owner: string; held: View["mixes"][number]["parts"] }) => {
     const day = view.days.find((d) => d.owner === owner), rowed = new Set(held.flatMap((p) => (p.kind === "card" ? [p.card] : [])));
+    const waits = waitLines(ctx, day);
     const rows: Item[] = [
-      ...(day?.job_parts ?? []).filter((line) => !rowed.has(line.card)).flatMap(({ card: id, share }) => view.cards.filter((c) => c.card === id).map((card) => ({ key: id, share, card, name: null }))),
-      ...(day?.claims ?? []).map((c, i) => ({ key: `claim ${i} ${c.source}`, share: c.share, card: null, name: c.name })),
+      ...(day?.job_parts ?? []).filter((line) => !rowed.has(line.card)).flatMap(({ card: id, share }) => view.cards.filter((c) => c.card === id).map((card) => ({ key: id, share, card, name: null, waits: waits(id) }))),
+      ...(day?.claims ?? []).map((c, i) => ({ key: `claim ${i} ${c.source}`, share: c.share, card: null, name: c.name, waits: [] })),
     ];
     made = keyed(node, rows, (r) => r.key, made, (r) => line(ctx, r.card !== null));
     for (const r of rows) made.get(r.key)!.draw(r, view);
