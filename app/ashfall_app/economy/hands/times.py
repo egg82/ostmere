@@ -1,7 +1,6 @@
 """How often a card that repeats was done, and the round that the player's hands are on. One with a bar of its own counts its stages. A
 line of the mix has none, so what the player's hands put in is kept, and a round is each whole bar of it, however the work was asked for."""
 from collections.abc import Sequence
-from fractions import Fraction
 
 from ...design.cards import Again, Card
 from ...design.conditions import Facts
