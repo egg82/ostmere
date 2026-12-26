@@ -14,7 +14,7 @@ from ...economy.hands.mixes import has_share, runs
 from ...economy.hands.people import anothers, day_key, jobs_of_crews
 from ...economy.limits.floors import spare
 from ...economy.stages import between, mixable, own_days, taps, under_way
-from ...economy.state import CardShare, CardState, Day, Economy, Mix, TapRule
+from ...economy.state import CardShare, CardState, Day, Economy, Mix, QueuedMix, TapRule
 from ...economy.stores import Town
 from ...engine.core.ids import MixId, StoreId
 from ..actions import Action, Refusal, RunMix, SaveMix, SaveOwn, Send, SetRules, StartShare, Why
@@ -73,6 +73,13 @@ def _copied(save: Save, running: MixId | None, mix: MixId) -> Save:
     return replace(save, economy=replace(save.economy, mixes=(*save.economy.mixes, Mix(mix, "", had.parts))))
 
 
+def _queued(save: Save, was: MixId | None, mix: MixId) -> Save:
+    """What is Next for the shared mix is Next for the player's copy of it (773)."""
+    orders = save.economy.orders
+    queue = tuple(replace(e, mix=mix) if isinstance(e, QueuedMix) and e.mix == was else e for e in orders.queue)
+    return replace(save, economy=replace(save.economy, orders=replace(orders, queue=queue)))
+
+
 def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do: Do) -> Given | Refusal:
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
     card = catalogue.cards.get(action.card)
@@ -94,7 +101,7 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     state = state_of(save.economy, card.id)
     if not every and not under_way(state) and not state.tapped:
         steps.append(Send(card.id, ()))
-    given = Given(_copied(save, running, action.mix), ())
+    given = Given(_queued(_copied(save, running, action.mix), running, action.mix), ())
     for step in steps:
         got = do(given.save, catalogue, step, seam)
         if isinstance(got, Refusal):
@@ -114,7 +121,9 @@ def saved_own(save: Save, catalogue: Catalogue, action: SaveOwn, seam: Seam, do:
         if isinstance(got, Refusal):
             return got
         given = replace(got, lines=(*given.lines, *got.lines))
-    return replace(given, save=_ruled(given.save, day_key(town, action.who), action.shared, action.mix))
+    who = day_key(town, action.who)
+    ruled = _ruled(given.save, who, action.shared, action.mix)
+    return replace(given, save=_queued(ruled, action.shared, action.mix) if who == PLAYER else ruled)
 
 
 def _ruled(save: Save, who: PersonId | CrewId, was: MixId, mix: MixId) -> Save:
