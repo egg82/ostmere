@@ -25,5 +25,6 @@ export function pick(sounds: readonly Sound[], place: string, placed: readonly S
   const music = here.find((s) => s.plays === "music") ?? null;
   const once = here.filter((s) => s.plays === "once");
   const looping = hush ? [hush, ...beds] : beds;
-  return { looping, music, record, once, starting: [...looping, ...(music ? [music] : []), ...once] };
+  // a placed bed's start is told by its line, not by the list
+  return { looping, music, record, once, starting: [...looping.filter((s) => !s.placed), ...(music ? [music] : []), ...once] };
 }

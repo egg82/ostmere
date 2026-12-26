@@ -64,7 +64,7 @@ for (const [cut, ms] of [[true, 0], [false, 4000]] as const) {
   await page.pass(SEC);
   assert.deepEqual(d.fades, [4000]);
 }
-// a bed so placed rises with its line and stays on after the view drops it; a once plays through
+// a bed so placed rises with its line and stays on while the view lists it past its line; a once plays through
 {
   const d = device();
   const page = await d.visit([]);
@@ -73,7 +73,7 @@ for (const [cut, ms] of [[true, 0], [false, 4000]] as const) {
   page.show(["l2"]);
   await flush();
   assert.deepEqual([d.beds, d.music], [["h on"], ["b"]]);
-  await page.draw([tunes]);
+  await page.draw([tunes, sound("hum", "bed", ["h"], on({ on_line: [] }))]);
   assert.deepEqual(d.beds, ["h on"]);
 }
 // the settings hold: with the sound off, or the music at 0, it doesn't start, and isn't made up

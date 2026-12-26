@@ -62,6 +62,8 @@ export interface Now {
   every: Every;
   /** A silence that doesn't keep the record. */
   hushed: boolean;
+  /** A placed piece has the scene. */
+  claimed: boolean;
   scene: boolean;
   tap: boolean;
   /** The picked record, by its recordings. */
@@ -87,9 +89,9 @@ export function begin(kept: Kept | null, at: number, draw: () => number): Music 
 export function turn(music: Music, now: Now, draw: () => number): { music: Music; start: Reason | null; stop: boolean } {
   const busy = now.playing !== null;
   const counted = music.inSight && !music.busy ? Math.min(now.at - music.at, STEP_MS) : 0;
-  const stop = busy && (now.playing !== now.record || now.hushed);
+  const stop = busy && (now.claimed || now.playing !== now.record || now.hushed);
   const clear = stop ? now.at + FADE_MS + AFTER_FADE_MS : music.clear;
-  const silent = !now.inSight || now.muted || now.hushed;
+  const silent = !now.inSight || now.muted || now.hushed || now.claimed;
   const tapped = music.tapped || now.tap;
   let { owed } = music;
   if (now.inSight && now.at - music.kept.seen >= AWAY_MS) owed = { reason: "return", from: null };
@@ -118,8 +120,12 @@ export function turn(music: Music, now: Now, draw: () => number): { music: Music
   }
   if (start) { owed = null; quiet = gap(draw, now.every); }
   const seen = now.inSight || music.inSight ? now.at : music.kept.seen;
-  return { music: { kept: { ...music.kept, seen, quiet, every: now.every }, record, owed, clear, at: now.at, inSight: now.inSight, busy: busy || start !== null, tapped }, start, stop };
+  return { music: { kept: { ...music.kept, seen, quiet, every: now.every }, record, owed, clear, at: now.at, inSight: now.inSight, busy: busy || now.claimed || start !== null, tapped }, start, stop };
 }
+
+/** A placed piece takes its scene: what was owed lapses, and the gap, drawn anew, runs from the piece's end. */
+export const claim = (music: Music, every: Every, draw: () => number): Music =>
+  ({ ...music, owed: null, busy: true, kept: { ...music.kept, quiet: gap(draw, every) } });
 
 /** A record's recordings in the order to try them: the one heard longest ago first, so never the same twice running. */
 export const inOrder = (recordings: readonly string[], heard: readonly string[]): string[] =>
