@@ -7,7 +7,7 @@ from fractions import Fraction
 from ..design.cards import Card
 from ..design.compile.heaps import on_heap
 from ..design.conditions import ALWAYS, Fact
-from ..design.effects import Effect, On, Per, StateTarget
+from ..design.effects import CardTarget, Effect, On, Per, StateTarget
 from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..engine.core.ids import CardId, StoreId
@@ -91,11 +91,17 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
         effect = replace(effect, each=counted)
     by = Fraction(1)
     for other in town.plan.on_pay.get(effect.id, ()):
-        by *= other.amount if acts(town, other) and isinstance(other.amount, Fraction) else 1
+        by *= other.amount if acts(_as_paid(town, other), other) and isinstance(other.amount, Fraction) else 1
     found = tuple((store, n * by) for store, n in amounts(town, effect))
     if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what it may still take.
         return tuple((store, min(n, Fraction(open_to(pool, effect, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
     return found
+
+
+def _as_paid(town: Town, rate: Effect) -> Town:
+    """A rate on a card itself is read as the card is when it pays, which is done: its row says beforehand what will come."""
+    done = {(Fact.DONE, str(t.card)): True for t in rate.reaches if isinstance(t, CardTarget)}
+    return replace(town, facts=town.facts.supposing(done)) if done else town
 
 
 def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
