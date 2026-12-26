@@ -31,7 +31,7 @@ from .show.party import party as party_shown
 from .show.people import said_page
 from .show.desk import desk
 from .show.tasks.everyday import jobs_shown
-from .town import ran_out
+from .town import lesson, ran_out
 from .show.seen import people_read
 from .show.whole import shown
 from .town.met import in_order, remembered
@@ -116,7 +116,7 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     given = do(seen.save, catalogue, action, Seam())
     if isinstance(given, Refusal):
         return given
-    kept = replace(given.save, page=replied(given.save.page, given.lines))
+    kept = lesson.learned(seen.save, replace(given.save, page=replied(given.save.page, given.lines)), catalogue, Seam())
     done = here(kept, catalogue, Seam())
     brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.to_tell else visits.LookedIn(done, False)
     save, told_now = record.heard(record.dated(counted(brought.save, action), read), catalogue, Seam())

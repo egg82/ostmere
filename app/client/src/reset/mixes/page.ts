@@ -28,7 +28,6 @@ import { rulesOpen } from "./rules/ruleset";
 export class MixPage extends MixSends implements Screen {
   readonly node = el("main", "mix-page");
   private readonly title = el("h1", "heard-only");
-  private readonly notice = el("p", "mix-notice");
   private readonly body = el("div", "mix-body");
   private readonly under = el("div", "mt-under");
   private readonly more = el("button", "quiet-button mt-stores");
@@ -107,7 +106,7 @@ export class MixPage extends MixSends implements Screen {
     this.said.setAttribute("role", "status");
     this.more.type = "button";
     this.more.addEventListener("click", () => { this.allStores = !this.allStores; this.redraw(); });
-    this.body.append(this.notice, this.twice.node, this.rows.node, this.more, this.plan.node);
+    this.body.append(this.step, this.notice, this.twice.node, this.rows.node, this.more, this.plan.node);
     this.under.append(this.said, this.tiles.node, this.foot.node);
     this.node.append(this.title, this.head.node, this.bar.node, this.goal.node, this.body, this.under, this.sheet.node);
   }
@@ -265,9 +264,7 @@ export class MixPage extends MixSends implements Screen {
     this.bar.draw({ view, bar: s.bar, parts: draft.now, chosen: s.open, idle: s.idle });
     this.goal.draw(s.sides, saved, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
-    this.notice.textContent = now.stopped && mix.retired ? ctx.word("retired_heir", { card: mix.retired.name, new: mix.retired.heir.name }) : food;
-    this.notice.hidden = this.notice.textContent === "";
-    this.notice.classList.toggle("getting-food", !now.stopped);
+    this.tell(now, food);
     this.node.classList.toggle("cannot-run", now.stopped);
     this.node.setAttribute("aria-busy", String(this.forecast.waiting));
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);

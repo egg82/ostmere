@@ -1365,6 +1365,7 @@
     "k1"
    ]
   },
+  "stop_lesson": false,
   "own_words": [
    {
     "word": "next",
@@ -1881,6 +1882,22 @@
    {
     "word": "retired_heir",
     "text": "{card} is over, so this mix has stopped. {new} takes its place."
+   },
+   {
+    "word": "ran_out",
+    "text": "There's nothing left for {card}. The rest of your mix has its time."
+   },
+   {
+    "word": "stopped_edit",
+    "text": "{card} is over, so your mix has stopped. Open Edit."
+   },
+   {
+    "word": "stopped_add",
+    "text": "Add {new}, and take {card} out."
+   },
+   {
+    "word": "stopped_save",
+    "text": "Save, and the mix runs again."
    },
    {
     "word": "heading/stores",

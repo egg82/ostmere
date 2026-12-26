@@ -88,4 +88,6 @@ class View(Wire):
     screens: list[Screen]
     opened: Opened | None
     """Null: the opening is over, and all of it is open."""
+    stop_lesson: bool
+    """Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43)."""
     own_words: list[Word]

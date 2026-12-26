@@ -8177,6 +8177,11 @@
             ],
             "description": "Null: the opening is over, and all of it is open."
           },
+          "stop_lesson": {
+            "description": "Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).",
+            "title": "Stop Lesson",
+            "type": "boolean"
+          },
           "own_words": {
             "items": {
               "$ref": "#/components/schemas/Word"
@@ -8230,6 +8235,7 @@
           "sounds",
           "screens",
           "opened",
+          "stop_lesson",
           "own_words"
         ],
         "title": "View",

@@ -219,6 +219,11 @@ def once(story: Story, catalogue: Catalogue, facts: Facts, key: LineKey, words: 
     return work.story, line
 
 
+def kept_said(story: Story, key: LineKey) -> Story:
+    """With `key` among what has been said, which is never said again."""
+    return replace(story, said=story.said | {key})
+
+
 def raid_heard(story: Story, lines: Set[LineKey]) -> tuple[Story, int]:
     """The raid line has had its turn if it is among `lines`, and how many raids it told."""
     return talk.raid_heard(story, lines)

@@ -2993,6 +2993,11 @@ export interface components {
             screens: components["schemas"]["Screen"][];
             /** @description Null: the opening is over, and all of it is open. */
             opened: components["schemas"]["Opened"] | null;
+            /**
+             * Stop Lesson
+             * @description Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).
+             */
+            stop_lesson: boolean;
             /** Own Words */
             own_words: components["schemas"]["Word"][];
         };
