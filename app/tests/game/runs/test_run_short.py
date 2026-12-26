@@ -1,6 +1,8 @@
 """Who a waiting run's card names, and whose place it leaves empty (EN89): iii-8's card over the real sheets."""
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PersonId
 from ashfall_app.game.actions import Send
@@ -64,3 +66,27 @@ def test_with_both_carriers_lost_nobody_goes_and_two_are_needed(made: Catalogue)
 
 def test_a_run_between_two_with_everybody_well_says_nothing_of_the_party(made: Catalogue) -> None:
     assert line(on(sent_once(made), made, 2 * DAY), made) == ""
+
+
+def with_her_as_carrier(made: Catalogue) -> Save:
+    """Between two runs, with the camp's one of the pair picked while she lives in town."""
+    save = story.with_states(on(sent_once(made), made, 2 * DAY), pair_at="town")
+    cards = {**save.economy.cards, RUN: replace(save.economy.cards[RUN], next_party=(WILLIAM, ISABELLA))}
+    return replace(save, economy=replace(save.economy, cards=cards))
+
+
+@pytest.mark.parametrize("for_good", ["pair_changed", "pair_settled"])
+def test_a_carrier_who_has_moved_to_the_camp_for_good_leaves_the_place_empty(made: Catalogue, for_good: str) -> None:
+    save = story.with_states(with_her_as_carrier(made), pair_at="camp", **{for_good: True})
+
+    waiting = due(save, made)
+
+    assert trip(waiting) is None and line(waiting, made) == "1 more needed"
+
+
+def test_a_carrier_who_is_at_the_camp_and_may_come_down_is_named(made: Catalogue) -> None:
+    save = story.with_states(with_her_as_carrier(made), pair_at="camp")
+
+    said = line(due(save, made), made)
+
+    assert "Isabella" in said and "more needed" not in said
