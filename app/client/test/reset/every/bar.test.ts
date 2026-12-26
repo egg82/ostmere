@@ -41,5 +41,9 @@ assert.equal(bar("x0"), first);
 send(p, view = shown(filling(ITEM / 2, 72_000)));
 assert.ok(bar("x0") !== first);
 assert.equal(bar("x0")!.style["--left"], "50s");
+// what is done of a round with no hands on it stands where it is (855)
+send(p, view = shown(filling(ITEM / 4, 0)));
+assert.ok(bar("x0")!.classList.contains("still"));
+assert.ok(near(track("x0").style["--done"], 0.25));
 send(p, view = shown(null));
 assert.equal(bar("x0"), null);
