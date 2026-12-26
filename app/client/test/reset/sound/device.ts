@@ -31,6 +31,21 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
   /** What the speaker was asked for, and whether a one shot is sounding. */
   const music: string[] = [], shots: string[] = [];
   const out = { sounding: false };
+  /** What a sample or a piece was asked to do, and when, in seconds since the device's first moment. */
+  const ramps: string[] = [], timers: { due: number; fn: () => void }[] = [];
+  const first = clock.at;
+  const ramp = (what: string) => { ramps.push(`${what} @${(clock.at - first) / SEC}`); };
+  /** The clock goes to `to`, with each timer that falls due run at its own moment. */
+  function run(to: number) {
+    for (;;) {
+      timers.sort((a, b) => a.due - b.due);
+      if (!timers.length || timers[0]!.due > to) break;
+      const { due, fn } = timers.shift()!;
+      clock.at = due;
+      fn();
+    }
+    clock.at = to;
+  }
 
   function open(sounds: Sound[] = [bed, tunes], missing: string[] = []) {
     const state = { hidden: false, muted: false, scene: false, sounds };
@@ -41,6 +56,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
       // today's speaker ends a piece that was cut off for over 30 s as sound comes back
       refresh: () => { if (!state.hidden && !state.muted && cutAt !== null) { if (clock.at - cutAt > 30 * SEC) end(); cutAt = null; } else if (state.hidden || state.muted) cutAt ??= clock.at; },
       load: async (_, r) => !missing.includes(r),
+      taste: (r, inMs, outMs) => { ramp(`${r} in ${inMs}`); return { stop: () => ramp(`${r} out ${outMs}`) }; },
       bed: (r, on) => { beds.push(`${r} ${on ? "on" : "off"}`); },
       music: (r, done) => {
         music.push(r);
@@ -54,7 +70,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
       speaker, mute: { get: () => !state.muted, set: (on) => { state.muted = !on; } },
       page: { get hidden() { return state.hidden; }, addEventListener: (_, fn) => { shown = fn; } },
       choices: () => picked, place: () => "town", scene: () => state.scene,
-      now: () => clock.at, draw: () => draws.shift() ?? 0.5,
+      now: () => clock.at, after: (fn, ms) => { timers.push({ due: clock.at + ms, fn }); }, draw: () => draws.shift() ?? 0.5,
       log: (line) => lines.push({ at: clock.at, what: line }),
       storage: () => {
         if (options.broken) throw new Error("no storage");
@@ -72,7 +88,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
       /** A second at a time, as the page's own timer goes. */
       async pass(ms: number) {
         for (let t = 0; t < ms; t += SEC) {
-          clock.at += SEC;
+          run(clock.at + SEC);
           if (song && !state.hidden && !state.muted && (song.left -= SEC) <= 0) end();
           playing.tick();
           await flush();
@@ -84,7 +100,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
 
   const starts = () => lines.filter((l) => l.what.startsWith("event=music.start"));
   return {
-    clock, lines, beds, fades, stored, picked, music, shots, open, starts,
+    clock, lines, beds, fades, stored, picked, music, shots, ramps, open, starts,
     set sounding(on: boolean) { out.sounding = on; },
     /** A page opened, its first view taken, and tapped. */
     async visit(sounds?: Sound[]) { const page = open(sounds); await page.draw(); await page.tap(); return page; },

@@ -9,7 +9,7 @@ import { begin, FADE_MS, hearing, inOrder, turn, type Music, type Reason } from 
 import { read, readKept, write, writeKept } from "./kept";
 import { pick, type Picked, type Sound } from "./pick";
 import type { LevelKind } from "./levels";
-import { sampler } from "./sample";
+import { sampler, type After } from "./sample";
 import { HELD_BREATH } from "./breath";
 import type { Speaker } from "./speaker";
 
@@ -24,6 +24,8 @@ export interface PlayingDeps {
   storage: () => Pick<Storage, "getItem" | "setItem">;
   /** Wall-clock milliseconds. */
   now: () => number;
+  /** A timer of the page's, for a sample's end. */
+  after: After;
   /** From 0 to 1, for the gap between pieces. */
   draw: () => number;
   /** A scene has the page. */
@@ -60,7 +62,7 @@ export class Playing {
   private readonly samples: ReturnType<typeof sampler>;
 
   constructor(private readonly deps: PlayingDeps) {
-    this.samples = sampler(deps.speaker, deps.now, () => this.audible());
+    this.samples = sampler(deps.speaker, deps.now, deps.after, () => this.audible());
     this.started = read(deps);
     this.music = begin(readKept(deps), deps.now(), deps.draw);
     deps.page.addEventListener("visibilitychange", () => this.changed());
@@ -92,7 +94,7 @@ export class Playing {
   sample(kind: LevelKind): void {
     if (!this.sounds || !this.audible() || this.deps.choices()[kind] === 0) return;
     if (kind === "others") {
-      if (!this.deps.speaker.sounding()) void this.samples.knock();
+      void this.samples.fire();
       return;
     }
     const { music } = pick(this.sounds, this.deps.place());
@@ -162,7 +164,7 @@ export class Playing {
     for (const recording of inOrder(recordings, this.music.kept.heard)) {
       if (!await this.deps.speaker.load("music", recording)) continue;
       if (this.song !== song || !this.audible() || this.deps.choices().music === 0 || this.deps.scene()) break;
-      this.samples.stop();
+      this.samples.stopPiece();
       song.live = this.deps.speaker.music(recording, () => this.ended(song));
       if (!song.live) break;
       song.recording = recording;

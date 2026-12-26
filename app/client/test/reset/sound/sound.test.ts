@@ -46,14 +46,14 @@ function run(files: readonly string[]): Run {
         once: (r) => { there(r); made.log.push(`once ${r}`); return () => made.log.push(`cut ${r}`); },
         bed: (r, on) => { there(r); made.log.push(`bed ${r} ${on ? "on" : "off"}`); },
         music: (r) => { there(r); made.log.push(`music ${r}`); return { stop: () => made.log.push(`stop ${r}`) }; },
-        levels: () => undefined, sounding: () => false, breathe: () => made.log.push("breath"),
+        levels: () => undefined, sounding: () => false, taste: () => null, breathe: () => made.log.push("breath"),
       };
       return new Playing({ choices: () => ({}),
         speaker, mute: { get: () => !made.muted, set: (on) => { made.muted = !on; } },
         page: { get hidden() { return made.hidden; }, addEventListener: () => undefined },
         place: () => made.place,
         // when a piece of music starts is music.test.ts's: here no time passes, and nothing is tapped
-        now: () => 0, draw: () => 0, scene: () => false, log: () => undefined,
+        now: () => 0, after: () => undefined, draw: () => 0, scene: () => false, log: () => undefined,
         storage: () => ({ getItem: (k) => made.stored.get(k) ?? null, setItem: (k, v) => { made.stored.set(k, v); } }),
         caption: (words) => made.log.push(`caption ${words}`),
         captionsInTurn: (turns) => made.log.push(...turns.map((t) => `caption ${t.words}`)),

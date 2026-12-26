@@ -24,7 +24,7 @@ export function pageSound(held: Held): void {
   const said = captions();
   const playing = new Playing({
     speaker, mute, choices: () => chosen(), page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn,
-    now: Date.now, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
+    now: Date.now, after: (fn, ms) => { setTimeout(fn, ms); }, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
   });
   const tick = () => { playing.tick(); setTimeout(tick, TICK_MS); };
   setTimeout(tick, TICK_MS);

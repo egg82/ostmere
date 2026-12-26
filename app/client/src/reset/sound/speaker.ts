@@ -26,6 +26,8 @@ export interface Speaker {
   breathe(): void;
   /** A bed or a one shot is sounding. */
   sounding(): boolean;
+  /** A bed's recording that is no bed: in over `inMs`, and `stop` fades it over `outMs`. Null: it could not begin. */
+  taste(recording: string, inMs: number, outMs: number): { stop(): void } | null;
 }
 
 export interface SpeakerContext extends ContextLike { readonly state: string }
@@ -85,6 +87,18 @@ export function webSpeaker(deps: SpeakerDeps): Speaker {
       begun = true;
       piece.setLevel(1, GRADE_S * 1000);
       return { stop: (ms = GRADE_S * 1000) => { done(); piece.stop(ms); } };
+    },
+    taste(recording, inMs, outMs) {
+      const key = `taste:${recording}`;
+      let loop = loops.get(key);
+      if (!loop) {
+        const made = recordings.player("taste", recording)?.loop("wind");
+        if (!made) return null;
+        loops.set(key, loop = made);
+      }
+      if (!allowed()) return null;
+      loop.setLevel(1, inMs);
+      return { stop: () => loop.setLevel(0, outMs) };
     },
     breathe() {
       if (context && allowed()) held.take(context.currentTime);

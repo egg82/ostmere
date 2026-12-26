@@ -34,21 +34,39 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   assert.equal(d.music.length, played, "a sample over the piece");
 }
 
-// Other sounds: the knock of a tap, unless a bed or a one shot is sounding
+// Other sounds: two seconds of a small fire, in over 0.2 s and out over 0.5 s, and no bed: it takes no place and ends none
 {
   const d = device();
   const page = await d.visit([tunes]);
   await page.sample("others");
-  assert.deepEqual(d.shots, ["tap"]);
+  assert.deepEqual(d.ramps, ["small_fire in 200 @0"]);
+  await page.pass(3 * SEC);
+  assert.deepEqual(d.ramps, ["small_fire in 200 @0", "small_fire out 500 @1.5"]);
+  assert.deepEqual([d.beds, d.shots, d.lines], [[], [], []]);
+}
+// let go again: the one going is ended, and its own end does not cut the next short
+{
+  const d = device();
+  const page = await d.visit([tunes]);
+  await page.sample("others");
+  await page.pass(SEC);
+  await page.sample("others");
+  await page.pass(3 * SEC);
+  assert.deepEqual(d.ramps, ["small_fire in 200 @0", "small_fire out 500 @1", "small_fire in 200 @1", "small_fire out 500 @2.5"]);
+}
+// none where a bed or a one shot can be heard
+{
+  const d = device();
+  const page = await d.visit([tunes]);
   d.sounding = true;
   await page.sample("others");
-  assert.deepEqual(d.shots, ["tap"]);
+  assert.deepEqual(d.ramps, []);
 }
 {
   const d = device();
   const page = await d.visit([bed]);
   await page.sample("others");
-  assert.deepEqual(d.shots, []);
+  assert.deepEqual(d.ramps, []);
 }
 
 // nothing while muted, at 0, or where no record holds
@@ -61,7 +79,7 @@ import { bed, device, MIN, SEC, sound, tunes } from "./device";
   await page.mute(false);
   d.picked.music = 0;
   await page.sample("music");
-  assert.deepEqual([d.music, d.shots], [[], []]);
+  assert.deepEqual([d.music, d.ramps], [[], []]);
   const bare = await d.visit([sound("gull", "once", ["gull"])]);
   d.picked.music = 50;
   await bare.sample("music");

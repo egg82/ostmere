@@ -6,7 +6,8 @@ import { BEDS, PIECES, SLOTS } from "../../audio/slots";
 import type { Breath } from "./breath";
 import type { levels } from "./levels";
 
-export type Kind = "once" | "bed" | "music";
+/** A taste is a bed's recording for a sample: a player of its own, so that the bed of that recording is left be. */
+export type Kind = "once" | "bed" | "music" | "taste";
 
 export interface LoadingDeps {
   fetchBytes: (recording: string) => Promise<ArrayBuffer>;
@@ -18,7 +19,7 @@ export interface LoadingDeps {
 function slotsFor(kind: Kind, asset: string) {
   return {
     slots: kind === "once" ? { ...SLOTS, tap: { ...SLOTS.tap, asset } } : SLOTS,
-    beds: kind === "bed" ? { ...BEDS, wind: { ...BEDS.wind, asset } } : BEDS,
+    beds: kind === "bed" || kind === "taste" ? { ...BEDS, wind: { ...BEDS.wind, asset } } : BEDS,
     pieces: kind === "music" ? { evening: { ...PIECES.evening, asset } } : PIECES,
   };
 }

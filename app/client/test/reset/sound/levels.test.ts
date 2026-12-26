@@ -88,6 +88,23 @@ const TODAY = [1, fixed(10 ** (-12 / 20)), fixed(10 ** (-8 / 20))];
   assert.deepEqual((await playing()).mix(), [0, 0, fixed(TODAY[2]! * gainOf(60))]);
 }
 
+// Other sounds' sample is heard at the bed's loudness, is no bed that sounds, and leaves the real one of its recording be
+{
+  held.clear();
+  const g = graph();
+  const speaker = webSpeaker({ makeContext: () => g.context, fetchBytes: async () => new ArrayBuffer(8),
+    page: { hidden: false, addEventListener: () => undefined }, mute: { get: () => true, set: () => undefined } });
+  speaker.unlock();
+  for (const kind of ["taste", "bed"] as const) await speaker.load(kind, "small_fire");
+  const sample = speaker.taste("small_fire", 200, 500)!;
+  await wait();
+  assert.deepEqual(g.mix(), [TODAY[1]]);
+  assert.equal(speaker.sounding(), false, "a sample counted as a bed");
+  speaker.bed("small_fire", true);
+  sample.stop();
+  assert.deepEqual(g.mix(), [0, TODAY[1]]);
+}
+
 // only a step of five is a level
 held.set("ashfall.prefs", JSON.stringify({ music: 62, others: -5 }));
 assert.deepEqual(chosen(), {});
