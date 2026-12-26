@@ -12,7 +12,7 @@ from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.saying.numbers import TownNumbers
 from ashfall_app.story.lines import versions
-from ashfall_app.economy.cards import is_open
+from ashfall_app.economy.cards import is_open, send
 from ashfall_app.economy.loop import Loop
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import DAY, begun, there, units
@@ -38,7 +38,10 @@ def out_on(made: Catalogue, economy: Economy, card: str, stage: int = 0) -> Loop
     """A stage of the card, about to be worked."""
     facts: dict[Name, Value] = {**OPEN, (Fact.STATE, "fish_way"): WAY[card]}
     cards = {**economy.cards, CardId(card): replace(economy.cards.get(CardId(card), CardState()), stage=stage)}
-    loop = begun(replace(economy, cards=cards), made, facts, hands={card: 1}, out=1)
+    economy = replace(economy, cards=cards)
+    if card == "fish_all":
+        economy = send(economy, CardId(card), ())
+    loop = begun(economy, made, facts, hands={card: 1}, out=1)
     if card == "fish_some":  # A party of one, who is sent.
         loop.economy = apply(loop.economy, made, facts_of(made, facts), (Sent(CardId(card), (PersonId("edward"),)),)).economy
         loop = begun(loop.economy, made, facts, out=1)

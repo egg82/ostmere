@@ -92,7 +92,7 @@ def test_a_condition_brings_a_card_back_each_time_it_comes_to_hold() -> None:
     made = small(cards=(piles := job(work=6, when=FIT, again=FIT),))
     economy = rest(begun(holding(), made, NO), HOUR)
     for tries in range(3):
-        loop = begun(economy, made, YES, {"job": 1})
+        loop = begun(send(rest(begun(economy, made, YES), economy.time), JOB, ()), made, YES, {"job": 1})
         assert loop.run(economy.time) is None
         done = ends(loop, 7)
         assert done.last and rest(loop, done.at + DAY) and state_of(loop.economy, JOB).stage == 1, "it has held all along"

@@ -1,5 +1,5 @@
-"""SC81: a job with stages that takes something from the stores starts only when the player starts it, by its tile or by a share of it in
-a mix, and one start is for all its stages. Over the real catalogue, with full stores."""
+"""SC81: a job with stages that anyone may do, or that takes something from the stores, starts only when the player starts it, by its tile or
+by a share of it in a mix, and one start is for all its stages. Over the real catalogue, with full stores."""
 from dataclasses import replace
 from functools import reduce
 
@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
-from ashfall_app.design.ids import OPENING, PLAYER, BeatId, CrewId, PersonId
+from ashfall_app.design.ids import OPENING, PLAYER, BeatId, CrewId, PersonId, StateId, StretchId
 from ashfall_app.economy.cards import Wait, send, state_of, waits
 from ashfall_app.economy.hands.people import Folk
 from ashfall_app.economy.state import CardShare, CardState
@@ -29,12 +29,14 @@ __all__ = ["made"]
 FOUR = tuple(CardId(c) for c in ("clay_hearth", "larder_floor", "rack_roof", "watch_fire"))
 LARGEST = 10_000 * QUANTITY_SCALE
 MIX = MixId("mine")
+BLOOM = CardId("pick_bloom")
+"""Four loads that anyone may do and that take nothing."""
 
 
 def jobs(made: Catalogue) -> tuple[CardId, ...]:
     """The rule in the sheets' own terms, apart from the code that keeps it."""
     return tuple(c.id for c in made.cards.values() if c.stages and isinstance(c.doer, ByCrew) and not c.passes and not c.at_dawn
-                 and c.stretch != OPENING and any(n and s != "own_days" for case in c.inputs for s, n in case.value.items()))
+                 and c.stretch != OPENING and (c.doer.crew is None or any(n and s != "own_days" for case in c.inputs for s, n in case.value.items())))
 
 
 def town_of(save: Save, made: Catalogue):
@@ -69,6 +71,19 @@ def town(made: Catalogue) -> Save:
     save = past_opening(new_save(made, 1, 6 * HOUR), made)
     then = Since(0, 0)
     return replace(save, story=replace(save.story, seen={**save.story.seen, **{BeatId(b): then for b in ("K1", "K2", "SL1")}}))
+
+
+@pytest.fixture(scope="module")
+def bloom(town: Save) -> Save:
+    """Its stretch is open and the scene that shows it has played."""
+    story = town.story
+    return replace(town, story=replace(story, opened=story.opened | {StretchId("i-3")}, states={**story.states, StateId("o_bloom"): True}))
+
+
+@pytest.fixture(scope="module")
+def idle(bloom: Save, made: Catalogue) -> Save:
+    """A day on, and nobody has started it."""
+    return later(bloom, made, DAY)
 
 
 def stood(save: Save, name: CardId) -> bool:
@@ -127,10 +142,10 @@ def test_a_stage_under_way_from_an_older_save_is_finished_and_no_more_is(town: S
     assert state_of(did(save, made, Send(job, ())).economy, job).work is not None
 
 
-def test_no_job_that_costs_something_starts_by_itself_and_each_starts_by_its_tap(town: Save, made: Catalogue) -> None:
+def test_none_of_them_starts_by_itself_and_each_starts_by_its_tap(town: Save, made: Catalogue) -> None:
     """All of them at once, as open as can be, with nothing to wait for but the player."""
     names = jobs(made)
-    assert {"wall_gap", "steep_roofs", "hall", "road_start"} <= {*names} and len(names) > 100
+    assert {"wall_gap", "steep_roofs", "hall", "road_start", "pick_bloom", "fish_all"} <= {*names} and len(names) > 100
     opened = {n: replace(made.cards[n], when=ALWAYS, needs={}, settings=(), full_heat=False, takes_over=()) for n in names}
     bare = replace(made, cards={**made.cards, **opened})
     save = later(filled(town, bare, *names), bare, 12 * HOUR)
@@ -143,3 +158,25 @@ def test_no_job_that_costs_something_starts_by_itself_and_each_starts_by_its_tap
     late = town_of(after, bare)
     left = {n: waits(late, bare.cards[n]) for n in names if state_of(after.economy, n).work is None and not state_of(after.economy, n).stage}
     assert set(left.values()) <= {(Wait.DAY,)}, "only another that has the whole day keeps one back"
+
+
+def test_a_job_that_takes_nothing_stands_until_one_tap_runs_all_its_loads(idle: Save, made: Catalogue) -> None:
+    assert stood(idle, BLOOM) and waits(town_of(idle, made), made.cards[BLOOM]) == (Wait.TAP,)
+    save = later(did(idle, made, Send(BLOOM, ())), made, 2 * DAY)
+    assert state_of(save.economy, BLOOM).stage == made.cards[BLOOM].stages == 4
+
+
+def test_a_share_of_a_job_that_takes_nothing_runs_all_its_loads(idle: Save, made: Catalogue) -> None:
+    save = did(idle, made, SaveMix(MIX, (CardShare(BLOOM, 10_000),), "Mine"))
+    assert stood(save, BLOOM), "nobody has the mix on"
+    save = did(save, made, RunMix(PLAYER, MIX))
+    assert state_of(save.economy, BLOOM).tapped
+    assert state_of(later(save, made, DAY).economy, BLOOM).stage == 4
+
+
+def test_a_load_under_way_from_an_older_save_is_finished_and_the_next_waits(bloom: Save, made: Catalogue) -> None:
+    began = CardState(work=Segment(bloom.economy.time, 0, 0))
+    save = later(replace(bloom, economy=replace(bloom.economy, cards={**bloom.economy.cards, BLOOM: began})), made, 2 * DAY)
+    state = state_of(save.economy, BLOOM)
+    assert (state.stage, state.work, state.tapped) == (1, None, False)
+    assert waits(town_of(save, made), made.cards[BLOOM]) == (Wait.TAP,)

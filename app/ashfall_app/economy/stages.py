@@ -62,11 +62,12 @@ def own_days(card: Card, facts: Facts) -> Fraction:
     return (first(card.inputs, facts.holds) or {}).get(OWN_DAYS, Fraction(0))
 
 
-def costs(card: Card) -> bool:
-    """A job with stages, any of which takes something from the stores. Only the player starts one, whoever does it (SC81)."""
+def players_start(card: Card) -> bool:
+    """A job with stages that anyone may do, or any of whose stages takes something from the stores. Only the player starts one, whoever
+    does it, and once for all its stages (SC81)."""
     if card.stages is None or not isinstance(card.doer, ByCrew) or card.passes or card.at_dawn or card.stretch == OPENING:
         return False
-    return any(n for case in card.inputs for store, n in case.value.items() if store != OWN_DAYS)
+    return card.doer.crew is None or any(n for case in card.inputs for store, n in case.value.items() if store != OWN_DAYS)
 
 
 def of_every_day(card: Card) -> bool:
@@ -85,13 +86,13 @@ def runs_by_tap(card: Card) -> bool:
 
 
 def taps(card: Card, facts: Facts) -> bool:
-    """A job that costs something (SC81), a card with stages that the player does, and one whose outcome a crew brings, wait to be sent
+    """A job whose start is the player's (SC81), a card with stages that the player does, and one whose outcome a crew brings, wait to be sent
     (ruling 339). A party's own is whoever picks it."""
     if card.passes or card.again is Again.TAP:
         return card.again is Again.TAP
     mine = card.stages is not None and isinstance(card.doer, ByCrew) and card.doer.crew == PersonTarget(PLAYER)
     rolls = bool(card.outcomes) and isinstance(card.doer, ByCrew) and not card.at_once
-    return not card.at_dawn and (costs(card) or mine or rolls or bool(own_days(card, facts)))
+    return not card.at_dawn and (players_start(card) or mine or rolls or bool(own_days(card, facts)))
 
 
 def takes_hands(card: Card, facts: Facts) -> bool:

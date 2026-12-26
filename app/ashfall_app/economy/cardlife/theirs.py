@@ -10,7 +10,7 @@ from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cards import state_of
 from ..hands.people import Folk
-from ..stages import costs, taps, under_way
+from ..stages import players_start, taps, under_way
 from ..stores import Town
 
 type Named = tuple[CrewId | None, tuple[PersonId, ...]]
@@ -66,8 +66,8 @@ def _named(folk: Folk, who: Who) -> Named:
 
 def _asks(town: Town, card: Card) -> bool:
     """It waits to be sent or its outcome waits for a tap, it has stages and a setting to change, or somebody is out on it. A round that
-    a crew takes up again by itself waits for no tap, and a job that costs something waits for none once it is started (SC81)."""
+    a crew takes up again by itself waits for no tap, and a job whose start is the player's waits for none once it is started (SC81)."""
     state = state_of(town.economy, card.id)
-    begun = costs(card) and not card.outcomes and (state.tapped or under_way(state))
+    begun = players_start(card) and not card.outcomes and (state.tapped or under_way(state))
     settable = card.stages is not None and any(first(s.values, town.facts.holds) for s in card.settings)
     return card.standing is None and taps(card, town.facts) and not begun or settable or state.trip is not None
