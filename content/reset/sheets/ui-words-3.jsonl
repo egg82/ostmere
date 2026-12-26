@@ -274,3 +274,15 @@
 {"id": "stays:keepers", "kind": "state", "text": "They only do the work they came for.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
 {"id": "stays:setters", "kind": "state", "text": "They're out on the cold road.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
 {"id": "stays:dune", "kind": "state", "text": "They're out at the dune, and stay as long as the work does.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "town_mix", "kind": "state", "text": "The town", "where": "Town and the mix editor: the name of the first town mix, until the player gives it another", "serves": "SC41 SC72", "from": "new"}
+{"id": "town_mix_n", "kind": "state", "text": "Town mix {n}", "where": "the name a new town mix starts with", "serves": "SC41 SC72", "from": "new"}
+{"id": "town_open", "kind": "state", "text": "Whatever is open, in equal parts", "where": "under a town mix's name while nothing is set in it, and in the editor for the part of the day that isn't set", "serves": "SC41 SC72", "from": "new"}
+{"id": "own_mixes", "kind": "heading", "text": "On their own mix", "where": "Town, over the people who have a mix of their own; not a button", "serves": "SC41 SC72", "from": "new"}
+{"id": "spoken_for", "kind": "heading", "text": "Spoken for", "where": "Town and the mix editor, over the crews whose people can't be moved", "serves": "SC41 SC72", "from": "new"}
+{"id": "own_mix", "kind": "button", "text": "A mix of their own", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
+{"id": "new_town_mix", "kind": "button", "text": "A new town mix", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
+{"id": "who_is_on", "kind": "heading", "text": "Who's on it", "where": "a town mix's page, over the tiles of everybody the player can move", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_slower", "kind": "state", "text": "{job} {n}% slower", "where": "the sheet of a person, under a mix with a job they do slower", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_faster", "kind": "state", "text": "{job} {n}% faster", "where": "the sheet of a person, under a mix with a job they do faster", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_not", "kind": "state", "text": "can't {job}", "where": "the sheet of a person, under a mix with a job they can't do", "serves": "SC41 SC72", "from": "new"}
+{"id": "who_more", "kind": "state", "text": "+{n}", "where": "the last tile of a group with more people than its row holds", "serves": "SC41 SC72", "from": "new"}
