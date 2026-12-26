@@ -11,7 +11,7 @@ from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Action, RunMix, SaveMix
-from ashfall_app.game.api import Done, act, advance, new_save
+from ashfall_app.game.api import Done, act, advance, new_save, view
 from ashfall_app.game.joint import settled
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -79,3 +79,9 @@ def test_each_load_is_strung_as_it_comes_and_the_towns_meals_are_left(made: Cata
 def test_a_load_for_the_pot_still_goes_in_it(made: Catalogue) -> None:
     save = to_load(picking(made, "eat", 0), made, 1)
     assert has(save, MEALS) == units(30) and not has(save, CAPS)
+
+
+def test_the_card_says_what_a_load_will_move(made: Catalogue) -> None:
+    for way, said in (("dry", {CAPS: units(30)}), ("eat", {MEALS: units(30)})):
+        shown = next(c for c in view(holding(picking(made, way, 40), CAPS, 1), made).cards if c.card == PICK)
+        assert dict(shown.makes) == said, way
