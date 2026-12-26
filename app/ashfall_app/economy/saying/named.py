@@ -74,6 +74,14 @@ def _sections(town: TownAsked, supposed: Mapping[Name, Value]) -> Fraction:
     return Fraction(more)
 
 
+def _day_left(town: TownAsked, both: bool) -> Fraction:
+    """In percent. A claim's own amount is read before it is paid, and the stretch to the post counts only while it holds."""
+    rates = town.catalogue.effects
+    reach = rates[EffectId("iii-5/r_reach_claim")]
+    claimed = amount(rates[EffectId("iii-4/r_claim")]) + (amount(reach) if town.facts.holds(reach.when) else 0)
+    return 100 - claimed - (amount(rates[EffectId("iii-8/r_claim_2")]) if both else 0)
+
+
 def _off_work(person: str) -> Callable[[TownAsked], Answer]:
     """Dawns until a hurt no longer keeps them off any work. Its days end at a dawn."""
     def days(town: TownAsked) -> Answer:
@@ -246,6 +254,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
     "section_left": lambda town: _sections(town, {}),
     "section_left_before_last": lambda town: _sections(town, {(Fact.STATE, "last_three"): False}),
+    "day_left_first_pct": lambda town: _day_left(town, both=False), "day_left_pct": lambda town: _day_left(town, both=True),
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""
