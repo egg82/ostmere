@@ -21,7 +21,7 @@ from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import pool_left
 from .needs.felt import by_hand, filling, with_work
-from .limits.kinds import less_given, shares_in
+from .limits.kinds import less_given, shares_in, stays_dark
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .settling.counts import count_of, less_tank_fed
@@ -153,6 +153,8 @@ def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
 
 def by_night(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     """What of a NIGHT's amounts runs evenly through the dark: all but what comes in."""
+    if stays_dark(effect, town.facts, town.economy.tallies, town.economy.dusk):
+        return ()
     return tuple((s, n) for s, n in amounts(town, effect) if n < 0 or effect.id in spared(town.plan.nightly))
 
 

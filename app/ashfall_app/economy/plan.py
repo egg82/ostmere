@@ -17,7 +17,7 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import by_store, fires, is_gift, loaded, shares_in, spoils
+from .limits.kinds import a_night, by_store, fires, is_gift, loaded, shares_in, spoils
 from .limits.later import LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -78,7 +78,7 @@ class Plan:
     @cached_property
     def _brought(self) -> tuple[Effect, ...]:
         waited = {EffectId(name) for names in NOT_THE_TOWNS.values() for name in names}
-        return tuple(e for e in (on_heap(e, self.catalogue.heaps) for e in self.catalogue.effects.values())
+        return tuple(e for e in (on_heap(a_night(e), self.catalogue.heaps) for e in self.catalogue.effects.values())
                      if e.id not in LATER or e.id in waited and town_stores(e) and set(town_stores(e)) <= self.uncapped)
 
     @cached_property

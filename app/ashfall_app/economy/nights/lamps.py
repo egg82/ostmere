@@ -10,7 +10,9 @@ from ...design.conditions import Fact
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..cardlife.on_it import on_it
 from ..limits.held import FED_LAST
+from ..limits.kinds import SOMEBODY_OUT, STEP_LAMP
 from ..plan import FAR_OIL
 from ..shares import NONE
 from ..state import Claim, Economy
@@ -123,6 +125,8 @@ def darkened(town: Town) -> Economy:
     lit = _untanked(town, True)
     (whole, road), there = _wanted(lit), _there(town)
     tallies = dict(town.economy.tallies)
+    if STEP_LAMP in town.plan.catalogue.effects and any(on_it(town.plan.catalogue, s) for s in town.economy.cards.values()):
+        tallies[SOMEBODY_OUT] = town.economy.time
     was_low = UNLIT + OIL_LOW in tallies
     after = _after_house(town)
     short = there == 0 if after else road > 0 and there < whole

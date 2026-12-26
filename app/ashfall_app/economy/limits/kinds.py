@@ -1,9 +1,12 @@
 """Which kind of rate an effect is, by its own words alone. plan.py sorts a catalogue's by these."""
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
+from ...design.conditions import Atom, Fact, Op
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
+from ...design.facts import KeptFacts
 from ...design.ids import EffectId
 from ...design.until_change.same import Same
 from ...engine.core.ids import StoreId
@@ -74,3 +77,23 @@ def less_given(catalogue: Catalogue, need: Effect, moves: Iterable[tuple[StoreId
     given = [(g, g.amount) for g in gifts if isinstance(g.amount, Fraction) and g.within == need.within and acting(g)]
     return tuple((store, min(Fraction(0), n + sum((a for g, a in given if StoreTarget(store) in g.reaches), Fraction(0))) if n < 0 else n)
                  for store, n in moves)
+
+
+STEP_LAMP, STEP_HOURS = EffectId("iii-9/r_green_lamp"), 3
+"""The lamp over the step, and what it burns of an evening (EN123)."""
+SOMEBODY_OUT = "somebody_out"
+"""A tally: the last dusk that found somebody out on a job or on the road."""
+WEDDING_EVENING = Atom(Fact.DAYS, "wedding", Op.UNDER, 1)
+
+
+def a_night(effect: Effect) -> Effect:
+    """The step lamp's rate is by the hour in the sheets, and a night takes its three hours as it takes any other lamp's."""
+    if effect.id != STEP_LAMP:
+        return effect
+    assert isinstance(effect.amount, Fraction)
+    return replace(effect, per=Per.NIGHT, amount=effect.amount * STEP_HOURS)
+
+
+def stays_dark(effect: Effect, facts: KeptFacts, tallies: Mapping[str, int], dusk: int) -> bool:
+    """Tonight isn't one of the step lamp's."""
+    return effect.id == STEP_LAMP and tallies.get(SOMEBODY_OUT) != dusk and not facts.holds(WEDDING_EVENING)

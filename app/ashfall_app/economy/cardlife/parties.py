@@ -14,9 +14,10 @@ from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ..cards import base, leaves_out, set_now, state_of
 from ..stages import only_read, price
-from ..state import CardState, Economy, Trip
+from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
+from .on_it import on_it as on_it
 from .standing import Unfilled, fills, rule_for
 
 HOUR = 3600
@@ -69,14 +70,6 @@ class Party:
     @property
     def goes(self) -> bool:
         return not self.unsent and not self.missing and self.unfilled is None and self.least <= len(self.people) <= self.places
-
-
-def on_it(catalogue: Catalogue, state: CardState) -> tuple[PersonId, ...]:
-    """Everybody a card's trip keeps: those picked, those along, and whoever one of its settings names."""
-    if state.trip is None:
-        return ()
-    named = (PersonId(str(v)) for v in state.trip.settings.values() if isinstance(v, str) and v in catalogue.people)
-    return tuple(dict.fromkeys((*state.trip.people, *state.trip.along, *named)))
 
 
 def busy_with(economy: Economy, catalogue: Catalogue, person: PersonId) -> CardId | None:
