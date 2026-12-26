@@ -13,11 +13,12 @@ from ashfall_app.design.sides import words
 from ashfall_app.design.cards import Again, Sets, SetTo
 from ashfall_app.design.conditions import Atom, Condition, Fact, Facts, Join
 from ashfall_app.design.parts.levels import Measures
-from ashfall_app.design.effects import On, StoreTarget
+from ashfall_app.design.effects import CardTarget, On, StoreTarget
 from ashfall_app.design.evaluate import reads
 from ashfall_app.design.ids import OPENING, ROW_OF, EffectId, PersonId, PlaceId, StateId, person_slot
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.design.sets import applied
+from ashfall_app.economy.food import IN_THE_POT, MEALS
 from ashfall_app.economy.limits.pot import NO_MEAL
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
@@ -72,6 +73,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
                       and (q.id in save.story.answered or save.story.states.get(StateId(q.id)) is not None)}
     stores = {*save.economy.stores, *(s for c in cards for case in catalogue.cards[CardId(c)].inputs for s in case.value)}
     stores |= {StoreId("roots") for c in cards if c in catalogue.priced_in_points}   # EN88: its price is made up in roots
+    stores |= {MEALS for c in cards if (e := catalogue.effects.get(IN_THE_POT)) and CardTarget(c) in e.each and facts.holds(e.when)}   # 839: strips as meals
     bill = [b for b in catalogue.bill if facts.holds(b.joins) and not (b.leaves and facts.holds(b.leaves))]
     costs = [e for q in questions for a in (*catalogue.questions[OfferId(q)].answers, *catalogue.questions[OfferId(q)].changes)
              for case in a.cost for e in case.value]
