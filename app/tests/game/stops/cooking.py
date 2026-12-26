@@ -17,7 +17,7 @@ from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy import loop
 from ashfall_app.economy.bill import paying
 from ashfall_app.economy.settling.alike import Settled
-from ashfall_app.economy.state import AmountMark, CardShare, Day, Mix, MixRule, OnStore, Rule
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Mix, MixRule, OnStore, Rule
 from ashfall_app.economy.stores import Town, put
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.engine.core.units import units
@@ -27,6 +27,7 @@ from tests.economy.small import DAY, HOUR, card, line, rate, small
 
 POT, DIG = CardId("pot"), CardId("dig")
 SPAN = HOUR // 4
+STOPS = 400
 COLD = StateId("cold")
 FORAGING = SkillId("foraging")
 type Made = tuple[Catalogue, Save]
@@ -93,6 +94,19 @@ def learning() -> Made:
     lift = Effect(EffectId("top"), On.TOP, "foraging", Do.ADD, Fraction(3), Per.ONCE, None, (SkillTarget(FORAGING),), (), ALWAYS, sized_hh=Fraction(1, 2))
     made = cooking(lift, dug=replace(ROOTS, skill=(Case(ALWAYS, FORAGING),)))
     return made, begun(made)
+
+
+def a_mix_that_stops() -> Made:
+    """A short card is done at 400 s, and another job takes the digging's place: the rule's mix stops, and the day's own cooks on."""
+    hang, better = replace(card("hang"), stretch=OPENING), line("dig_deep", {"roots": 720})
+    dug = replace(ROOTS, standing=replace(ROOTS.standing, retired_by=Atom(Fact.DONE, "hang"), share_to=(Case(ALWAYS, better.id),)))
+    made = cooking(dug=dug)
+    made = replace(made, cards={**made.cards, hang.id: hang, better.id: better})
+    save = begun(made, MixRule(OnStore(StoreId("wood"), False, AmountMark(units(100)), AmountMark(units(100))), MixId("both")))
+    town = save.economy
+    rest = Mix(MixId("rest"), "rest", (CardShare(POT, 5000), CardShare(better.id, 5000)))
+    return made, replace(save, economy=replace(town, mixes=(*town.mixes, rest), cards={**town.cards, hang.id: CardState(ends=town.time + STOPS)},
+                                               days={**town.days, PLAYER: replace(town.days[PLAYER], active=rest.id)}))
 
 
 @dataclass(frozen=True)
