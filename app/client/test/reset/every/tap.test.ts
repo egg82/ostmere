@@ -59,7 +59,7 @@ sheet(p, "x3").close();
 const BUSY = { reason: "Not now", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 const filling: Card["fill"] = { since: base.at, value: 0, rate: 36_000, limit: null };
 const running = (ready: number): Wire["View"] => ({
-  ...view, days: [{ ...view.days[0]!, job: "x0" }], queued: [{ kind: "run", card: "x0", name: "card 0", work: 300, done_work: 30, lacks: [] }], queued_on: 0,
+  ...view, days: [{ ...view.days[0]!, job: "x0" }], queued: [{ kind: "run", card: "x0", name: "card 0", work: 300, done_work: 30, held: null, lacks: [] }], queued_on: 0,
   cards: view.cards.map((c) => (c.card === "x0" ? { ...c, ready_at: view.at + ready, done_work: 30, fill: filling } : c.card === "x1" ? { ...c, blocked: BUSY } : c)),
 });
 send(p, running(200));

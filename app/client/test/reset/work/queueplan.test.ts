@@ -25,7 +25,7 @@ const goals: Wire["Preview"]["goals"] = [
   { until: { kind: "share", ...rope, share: 2500 }, lands_at: first.at + 8 * HOUR },
   { until: { kind: "skill", skill: "k1", name: "Painting", level: 5 }, lands_at: first.at + 9 * HOUR },
 ];
-const TAP = { kind: "tap" as const, card: "c01", name: "Mend", until_stages: 2, lacks: [], all_day: false };
+const TAP = { kind: "tap" as const, held: null, card: "c01", name: "Mend", until_stages: 2, lacks: [], all_day: false };
 const parts: Wire["Part"][] = [{ kind: "card", card: "c01", share: 5000, name: null, finished: false }];
 const mixes: Wire["Mix"][] = [
   { mix: "m1", name: "Weekdays", retired: null, parts }, { mix: "m2", name: "Gone", retired: { id: "c01", name: "Mend", heir: { id: "c02", name: "Patch" } }, parts },
@@ -73,7 +73,7 @@ assert.deepEqual(all(p, ".plan-share").map((b) => b.getAttribute("aria-label")),
 
 // the pick goes to the queue's end with the whole list, without names, and the picker closes
 const sent = (q: Page): unknown => q.server.asked.at(-1)?.action;
-const kept = { kind: "tap", card: "c01", until_stages: 2 };
+const kept = { kind: "tap", held: null, card: "c01", until_stages: 2 };
 const picks: [string, number, object][] = [
   [".plan-goal", 0, { kind: "store", store: "s01", level_units: 144_000_000 }],
   [".plan-share", 2, { kind: "share", store: "s02", share: 2500 }],

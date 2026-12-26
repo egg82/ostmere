@@ -60,7 +60,7 @@ assert.equal(said(), "");
 
 const busy: Card["blocked"] = { reason: "not now", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 const line: Partial<Card> = { changes: [], group: null, queue_as: "run", one_tap: null, work: 6 };
-const under: Partial<View> = { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 0, work: 5, lacks: [] }], queued_on: 0 };
+const under: Partial<View> = { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 0, work: 5, held: null, lacks: [] }], queued_on: 0 };
 const start = (id: string): FakeEl => row(p, id).querySelector(".card-tap")!;
 const raised = (id: string): boolean => row(p, id).classList.contains("ready");
 const fact = (id: string): string | undefined => row(p, id).querySelector(".card-foot")?.textContent;

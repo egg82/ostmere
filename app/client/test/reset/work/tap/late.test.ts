@@ -9,8 +9,8 @@ import { at, row, send, tap, up, type Card, type View } from "../tiles";
 const refused = (why: "busy" | "short"): Reply => ({ kind: "refused", why, blocked: null, cannot_go: [], view: null });
 const held: Partial<Card> = { one_tap: null, may_queue: true, opens_at: 60, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null } };
 const line = { queue_as: "run", one_tap: null } as const;
-const run = (card: string): View["queued"][number] => ({ kind: "run", card, name: card, work: 5, done_work: 0, lacks: [] });
-const entry: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1, lacks: [], all_day: false };
+const run = (card: string): View["queued"][number] => ({ kind: "run", card, name: card, work: 5, done_work: 0, held: null, lacks: [] });
+const entry: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1, held: null, lacks: [], all_day: false };
 const down = (p: Page): void => { row(p, "x0").querySelector(".card-tap")!.dispatchEvent(new FakeEvent("pointerdown")); };
 const sent = (p: Page): unknown[] => p.server.asked.map((a) => a.action);
 
@@ -28,7 +28,7 @@ async function late(card: Partial<Card>, why: "busy" | "short", then: View): Pro
 }
 
 for (const [card, start, waits] of [
-  [{}, { kind: "send", card: "x0", person_ids: [] }, { kind: "tap", card: "x0", until_stages: 1 }],
+  [{}, { kind: "send", card: "x0", person_ids: [] }, { kind: "tap", held: null, card: "x0", until_stages: 1 }],
   [line, { kind: "set_queue", queue: [{ kind: "run", card: "x0" }, { kind: "run", card: "x1" }], tapped: true }, { kind: "run", card: "x0" }],
 ] as const) {
   const mine = "queue_as" in card ? run("x0") : entry;
