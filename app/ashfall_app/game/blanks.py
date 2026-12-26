@@ -3,14 +3,15 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ..design.catalogue import Catalogue
+from ..design.conditions import Fact
 from ..design.facts import KeptFacts
-from ..design.ids import StateId
+from ..design.ids import PersonId, StateId
 from ..design.records import Line
 from ..design.saying.sums import Answer, NoNumber, Numbers
 from ..design.sum_language import Ref
 from ..economy.stores import STRIPS
 from ..engine.core.units import QUANTITY_SCALE
-from ..story.lines import fill
+from ..story.lines import called, fill
 from ..story.reading import Working
 from ..story.state import Season
 from .calendar import Calendar, since
@@ -29,6 +30,29 @@ GAME: Mapping[str, Callable[[Save], Answer]] = {
 """One row for each `game:` name that is built from the calendar, the story or the raids still to be heard.
 economy/saying/named.py's NAMED has the town's."""
 
+def _named(catalogue: Catalogue, facts: KeptFacts, person: str) -> str:
+    return called(catalogue.named.get(person, ()), PersonId(person), facts)
+
+
+def _deep_down(catalogue: Catalogue, facts: KeptFacts) -> Answer:
+    person = facts.value((Fact.STATE, "deep_down"))
+    if not isinstance(person, str):
+        raise NoNumber("nobody is down below")
+    return _named(catalogue, facts, person)
+
+
+def _post_dwellers(catalogue: Catalogue, facts: KeptFacts) -> Answer:
+    found = [_named(catalogue, facts, who) for who in WALKERS if facts.value((Fact.STATE, f"{who}_is")) == "post"]
+    if not found:
+        raise NoNumber("no walker lives at the post")
+    return f"{', '.join(found[:-1])} and {found[-1]}" if len(found) > 1 else found[0]
+
+
+WALKERS = "davy", "lettice", "baldwin", "nest"
+"""In the order the sheet lists them."""
+WHO: Mapping[str, Callable[[Catalogue, KeptFacts], Answer]] = {"deep_down_name": _deep_down, "post_dwellers": _post_dwellers}
+"""The `game:` names that are people, called as the sheets call them by the facts the line is said by."""
+
 OWED: Mapping[str, tuple[str, ...]] = {
     "E6": tuple("""
         odds: game:odds_door""".split()),
@@ -37,11 +61,11 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:nights_to_sixth""".split()),
     "E9": tuple("""
         game:days_count_today_nest game:days_count_today_came game:pot_portions
-        game:deep_down_name game:candle_ends game:people_ridge game:people_from_post game:pins_box game:pins_today
+        game:candle_ends game:people_ridge game:people_from_post game:pins_box game:pins_today
         game:meat_sides_before game:stones_martin_today game:wake_hour game:answer_hour game:sit_hour game:shift_hours
-        game:post_dwellers game:days_to_drift game:lesser_fed game:ill_recovered_away game:stones_laid_section
-        game:section_left_before_last game:section_left game:run_price_after game:run_price game:short_on_list
-        game:day_pole_note game:day_left_pct game:day_left_first_pct game:clay_worth_first game:clay_worth_second
+        game:days_to_drift game:lesser_fed game:ill_recovered_away game:stones_laid_section
+        game:run_price_after game:run_price game:short_on_list
+        game:day_pole_note game:clay_worth_first game:clay_worth_second
         game:days_run_west game:days_baldwin_came game:furthest_paces game:times_counted_food
         game:far_table_give game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
         game:daily_jobs game:people_free game:scribes_free game:hoard_drawn game:pot_meals_day game:trade_clay_sacks
@@ -115,6 +139,8 @@ def numbers(save: Save, catalogue: Catalogue, seam: Seam) -> Numbers:
         def ask(ref: Ref) -> Answer:
             if (item := owed(ref)) is not None:
                 raise NoNumber(f"{ref.text} is owed by {item}")
+            if ref.kind == "game" and (who := WHO.get(ref.parts[0])) is not None:
+                return who(catalogue, facts)
             return GAME[ref.parts[0]](save) if ref.kind == "game" and ref.parts[0] in GAME else asked(ref)
         return ask
     return read
