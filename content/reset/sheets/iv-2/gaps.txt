@@ -96,7 +96,7 @@ IV-2, the scenes of the gatehouse and the case (gate_house to filed_too).
 
 Older lines and rates this stretch makes untrue once first_case=cold:
 iv-1's o_clerk can still be changed to home while clerk_is=desk, when she is dead (clerk_fell). Proposed: clerk_is gains `fallen` in iv-1 and o_clerk's `until` becomes clerk_is=desk.
-iv-1's r_clerk_bread and r_clerk_emptier (r_cold_bread stands in their place), r_mark_room and r_mark_mouth in this one street (r_cold_safe).
+iv-1's r_clerk_bread and r_clerk_emptier, which end when clerk_is is `fallen`.
    Ruled (design session 31): yes to `fallen`, set by street_cold where she was still there. It goes into iv-1 when its scene writer is in. The rates stay as gap 14 has it.
 iv-1's wasp_cure opens on walks whose people are on the road. clerks_first and clerks_home are done in one go and set nobody to road, so a nest left after the gatehouse waits for IV-3's walks.
 
@@ -126,7 +126,7 @@ IV-2, the scenes of the book (B39 to book_back).
 
 IV-2, the structure editor (design session 34). Ruled there unless it says otherwise.
 42. How fast does his trade come back where nobody teaches it? One part in a hundred a day, up to half by Act V, and it stands when retrain_way changes: proposed by the design session, worked out by nobody. Half by Act V needs fifty days of it, and the act's length isn't settled (math/act-4.md).
-   Touches r_retrain_slow, r_taught_half. Still open: what he has from one shift (half the lesson) and from the slow way together. Proposed by the structure editor: whichever is more.
+   Ruled (design session 98): left to the others, half comes back in one step after twenty days (r_retrain_slow). Taught, all of it comes back when teach_him is done.
    Ruled (design session 35): yes, whichever is more.
 43. Teaching him late costs the same two shifts, whatever has come back by then, on purpose.
    Touches teach_him, r_retrain_slow.

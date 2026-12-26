@@ -7,7 +7,7 @@
 3. Thompson has no settled words for a list of two or more where nothing goes cold but one thing falls to its lesser need (went_cold=low).
    Proposed: A2 writes a fourth version: which thing is short, and that nothing went out.
    Ruled (design session 24): yes: a fourth version, plain, in his way of speaking.
-4. Proposed numbers nobody gave: r_edith_meat 12, r_mary_early 6, r_martin_ladle 6, r_edith_gate 12, r_dawn_prudence 0.75, r_letters_sort 1.25, the sick's three cards and what each gives.
+4. Proposed numbers nobody gave: r_edith_meat 12, r_martin_ladle 6, r_edith_gate 12, r_dawn_prudence 0.75, r_letters_sort 1.25, the sick's three cards and what each gives.
    Proposed: as marked in each source, worked out by nobody.
    Ruled (design session 24): yes, as marked.
 5. The lessons: the math gives no count of dawns. Twelve, six with the book; with Prudence sixteen and eight.
@@ -72,7 +72,7 @@
 24. Settled, Constance: 'Two nights ago the far end ate second.' The table forms two or three nights after the children's first pot, more after an absence.
    Proposed: A2 makes the number a blank filled with the real count.
    Ruled (design session 24): yes.
-25. Numbers nobody gave: the six days of Ralph's course, r_ralph_night 1, r_pale_page 0.1, r_toby_rope -9, r_constance_bed -12, the 206.
+25. Numbers nobody gave: the six days of Ralph's course, r_ralph_night 1, r_pale_page 0.1, r_toby_rope -9, the 206.
    Proposed: as marked in each source, worked out by nobody.
    Ruled (design session 24): yes, as marked.
 26. Ralph's course ends about five days after o_oil, so usually in III-8. Then the oil goes to the children, as left does.
@@ -151,7 +151,7 @@
    Ruled (design session 27): yes, if it can't be reached here.
 
 OLDER RECORDS UNTRUE FROM HERE
-in a thin Still: iii-5 fed_* and r_fed_* (r_thin_older); ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
+in a thin Still: iii-5 fed_* and r_fed_*; ii-2 r_fish_back, 60 in the pool (r_pool_full, 45). After caps_shown: ii-5 ashcap_known, r_caps_walks and r_caps_dried (read ashcap_known | caps_shown). While Mary is in bed: any daily line that has her at the pot. From table_forms: any daily line with Constance, Ulric or Elizabeth at the hearth end or on the bench with everybody, and after johns_bowl John; any line with the cellar door open or the cellar as everybody's. For a day after o_toby=ursula or left: iii-6 r_traps_oil and r_nets_fish (r_toby_oil, r_toby_fish). With oil_now=lamps: the fat that lamps burn (r_lamps_fat). After ralph_sees: any line where Ralph can't see at night. After heard_forty: nothing on screen is untrue, because Constance goes on saying thirty-four.
 
 THE SICK'S THING IN A THIN STILL (chain4.py; its answers for III-6's lists match III-6's table in 39 of 39 rows)
 the list in order, * set to its lesser need | feeds 0-3, W whole, l lesser, c cold | went_cold at feeds 0-3

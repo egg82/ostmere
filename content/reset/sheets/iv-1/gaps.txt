@@ -50,9 +50,9 @@ IV-1, second half (from Hugh's stone to o_mark). Each: the question, the propose
    Ruled (design session 30): yes: whoever is second is hurt, whatever the size of the party.
 21. Where is the pile? The path has it at the camp, and at the town's end of the road where the camp went to the Warm folk. No camp finished: the town's end too (pile_at).
    Ruled (design session 30): yes.
-22. How much does the raid take? math/act-4.md has 1,440 for three days with four sections sinking, so 360 a section. But r_sink_cap says the pile at the road's end holds 12 hours' draw. Proposed: the raid takes it from all the town's stone.
+22. How much does the raid take? math/act-4.md has 1,440 for three days with four sections sinking, so 360 a section. Proposed: the raid takes it from all the town's stone.
    All piles or bundles: 8 iron and 10 timber. Worked out by nobody.
-   Ruled (design session 30): yes, from the town's stone. Hugh's pile is that stone, where pile_at says it stands; the 12 hours in r_sink_cap are only what is laid out ready at the road's end. Starting sizes for shoes and timber.
+   Ruled (design session 30): yes, from the town's stone. Hugh's pile is that stone, where pile_at says it stands. Starting sizes for shoes and timber.
 23. Can the raid land while the party is out, or on the night they come home? Proposed no: it waits (street_out). So for a player who goes at once it lands on the day of the breakfast line.
    Ruled (design session 30): yes, and later still: once the party has gone, the raid waits until the bedesman's words are said. The breakfast line has its visit to itself, and so does B38.
 24. How much food for the second walk? Eighteen meals each: two days, and the one day at the mouth that the card promises. The path's number covers two days only.
@@ -72,7 +72,7 @@ IV-1, second half (from Hugh's stone to o_mark). Each: the question, the propose
 31. The two archive doors: the nest hangs over one by the road office, and the ward-stone is in another at the end of the warm street. Proposed: the first is called the records-room door in the new lines, if the settled ones allow it.
    Ruled (design session 30): yes: the records room is the one with the nest, and the archive door is the one at the end of the warm street.
 32. Older rates that stop being true once he is taken. They need `& <his>_is!=hollowed`, in Act III's tidy pass, or the build must read these in their place.
-   iii-3 r_lewis_anvil, r_lewis_mine, r_lewis_half; iii-5 r_lewis_from, r_lewis_half, r_martin_slow (deep Lewis: r_deep_lewis_forge). iii-3 r_smith_lewis (r_lost_smith). iii-3 r_giles_carts (deep Giles: r_deep_giles). iii-8 r_mine_hugh (r_lost_mining).
+   iii-3 r_lewis_anvil, r_lewis_mine, r_lewis_half; iii-5 r_lewis_half, r_martin_slow (deep Lewis: r_deep_lewis_forge). iii-3 r_smith_lewis (r_lost_smith). iii-3 r_giles_carts (deep Giles: r_deep_giles). iii-8 r_mine_hugh (r_lost_mining).
    Ruled (design session 30): Act III's tidy pass puts the conditions on, so that no record is true by a note. hugh_is moves to iii-8, where he is first met, so that r_mine_hugh can read it.
 
 IV-1, the first walk's scenes (A2a). Each: the question, the proposed answer, what it touches.
