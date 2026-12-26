@@ -144,6 +144,9 @@ has("party", /^\.party-foot > \.main-button \{ flex: none;/m);
 // a place's page has its Back bar where the home screen has its tabs, so the foot stands above that bar there, wide screens too
 has("places", /^\.visit-page \{ --bar-h: [^}]*env\(safe-area-inset-bottom\)/m);
 has("places", /^\.visit-page \.party-foot \{ bottom: var\(--bar-h\); max-height: [^}]*var\(--bar-h\)\); \}$/m);
+// an open card's sheet stands beside the page's columns, not in the home screen (work/onesheet.ts), so it says the height itself:
+// without one a phone's foot sticks to nothing, and Send is below the screen
+has("party", /^\.card-sheet \{ --bar-h: [^}]*env\(safe-area-inset-bottom\)/m);
 has("questions", /^\.moved \{ max-height: \d+dvh; overflow-y: auto; \}$/m);
 has("shell", /^\.more \{[^}]*mask-image: linear-gradient/m);
 
