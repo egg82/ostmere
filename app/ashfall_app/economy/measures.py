@@ -24,7 +24,7 @@ from .nights.post import nights_left, post_dry
 from .plan import FOOD, POST_FUEL, Plan
 from .settling.day import Day
 from .shares import NONE, Table, Worker
-from .limits.held import EMPTY, gone_out
+from .limits.held import EMPTY, SPENT, gone_out, spent, spent_turns
 from .limits.inside import inside
 from .limits.pot import dry, turns as turns_of_pot
 from .stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, Town, amount_in, is_out, mouths, tonight
@@ -237,7 +237,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     "heap": _left(StoreId("heap"), 12), "near_roots": _left(StoreId("near_roots"), 200, 1),
     "post_fuel": _left(POST_FUEL), "nights_left": Row(lambda seen: nights_left(seen.town)), "post_dry": Row(lambda seen: post_dry(seen.town, seen.table.rates)),
     "no_meal": Row(lambda seen: dry(seen.town), lambda seen: turns_of_pot(seen.town)), **{str(state): _out(store) for store, state in EMPTY.items()},
-    "no_pelts": _under("pelts", 1), "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
+    **{str(state): Row(lambda seen, state=state: spent(seen.town, state), lambda seen, state=state: spent_turns(seen.town.economy, state)) for state in SPENT}, "ash_short": _under("pale_ash", 10), "ash_some": _at_least("pale_ash", 1),
     "ash_forty": _at_least("pale_ash", 40), "ash_ready": _at_least("pale_ash", 300), "ash_ready_2": _at_least("pale_ash", 450),
     "hair_six": _at_least("wolf_hair", 6), "poles_enough": _at_least("long_poles", 24), "cord_enough": _at_least("cord", 480), "dust_full": _from("dust", 120 * QUANTITY_SCALE + 1),
     "wood_lean": Row(_lean, lambda seen: ((DRY_WOOD, _two_days(seen)),)),
