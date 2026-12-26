@@ -160,3 +160,9 @@ def nights_of_oil_turns(town: Town) -> tuple[tuple[StoreId, int], ...]:
     """The amounts from which up it is as many as now, and one more."""
     night, nights = _a_night(town), nights_of_oil(town)
     return () if nights is None else tuple((LAMP_OIL, math.ceil(n * night)) for n in (nights, nights + 1))
+
+
+def days_of_oil(town: Town, comes: Fraction) -> int | None:
+    """Days until the store is empty at tonight's rate less what comes in over a day (723). Unset where it doesn't fall."""
+    falls = _a_night(town) - comes * QUANTITY_SCALE
+    return int(amount_in(town.economy, LAMP_OIL) // falls) if falls > 0 else None

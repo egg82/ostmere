@@ -14,7 +14,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.inside import inside
 from ..limits.pools import left_standing
-from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, nights_of_oil, road_night
+from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
 from ..plan import HOURS
 from ..settling.counts import LAMPS_BEFORE
 from ..state import CardState
@@ -183,6 +183,13 @@ def _lamps_before_fill_in(town: TownAsked) -> Fraction:
     return Fraction(lamps)
 
 
+def _days_lamps_out(town: TownAsked) -> Fraction:
+    days = days_of_oil(town.at.town, town.at.day(LAMP_OIL).comes)
+    if days is None:
+        raise NoNumber("the oil store doesn't fall")
+    return Fraction(days)
+
+
 def _gate_watch_lit(town: TownAsked) -> Fraction:
     dark = town.facts.value((Fact.STATE, "causeway_dark"))
     return Fraction(GATE_WATCH_LAMPS - (dark if isinstance(dark, int) else 0))
@@ -221,7 +228,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "reserve_lamp_nights": lambda town: Fraction(amount_in(town.at.town.economy, RESERVE_OIL), QUANTITY_SCALE),
     "mine_lamp_oil": _mine_lamp_oil, "jars_burned_nights": _jars_burned_nights,
     "road_burn_night": lambda town: road_night(town.at.town, pair_lit=True), "road_burn_as_stands": lambda town: road_night(town.at.town),
-    "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit,
+    "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""
