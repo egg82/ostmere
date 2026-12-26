@@ -65,8 +65,6 @@ def choices(values: list[Value]) -> tuple[Value, ...]:
 class Cards:
     def __init__(self, src: Source, effects: Mapping[EffectId, Effect]) -> None:
         self.src, self.effects = src, effects
-        rows = src.targets.rows.get(("for", "hauler"), ())
-        self.hauled = frozenset(card.rpartition("/")[2] for row in rows for card in row.get("cards", ()))
 
     def card(self, at: str, r: Json) -> Card:
         src, name, again = self.src, r["id"], r.get("again")
@@ -97,7 +95,7 @@ class Cards:
             r.get("crosses", False), r.get("street"), r.get("heat") == "full", r.get("at_once", False),
             r.get("at_share", False), src.cases(r["spot"], "spot", src.spot) if "spot" in r else (), r.get("lesson", False),
             self.left(r), told(r["pays"]), r.get("passes", False), r.get("glows", False),
-            self.practice(r), r.get("on_tasks", False), home_between=name in self.hauled,
+            self.practice(r), r.get("on_tasks", False), home_between=r.get("home_between", False),
             more_hh=more_hours(CardId(name), self.effects.values()) if r["stages"] else ())
         ends_in_time(made)
         return made
