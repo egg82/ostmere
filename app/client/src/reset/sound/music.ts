@@ -124,3 +124,10 @@ export const inOrder = (recordings: readonly string[], heard: readonly string[])
 
 export const hearing = (kept: Kept, recording: string): Kept =>
   ({ ...kept, heard: [...kept.heard.filter((r) => r !== recording), recording] });
+
+/** One that ended unheard is where it was among the heard before it started, if it was there at all. */
+export function unhearing(kept: Kept, recording: string, before: readonly string[]): Kept {
+  const heard = kept.heard.filter((r) => r !== recording), was = before.indexOf(recording);
+  if (was >= 0) heard.splice(was, 0, recording);
+  return { ...kept, heard };
+}
