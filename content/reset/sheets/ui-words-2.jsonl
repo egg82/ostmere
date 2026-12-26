@@ -1,5 +1,6 @@
 {"id": "deep_load", "kind": "setting", "text": "What they bring home", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "feeds", "kind": "setting", "text": "Fed each day", "where": "the card that holds it", "serves": "SC30", "from": "new"}
+{"id": "hers_carts", "kind": "setting", "text": "Carts each week", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "trade_pay", "kind": "setting", "text": "What you pay", "where": "the card that holds it", "serves": "SC30", "from": "new"}
 {"id": "trade_take", "kind": "setting", "text": "What the runs bring home", "where": "the card that holds it", "serves": "SC30", "from": "sheet:iii-8/card_trade_goods"}
 {"id": "lay_way", "kind": "setting", "text": "What it's laid in", "where": "the card that holds it", "serves": "SC30", "from": "new"}
