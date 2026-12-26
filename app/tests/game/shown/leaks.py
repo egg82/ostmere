@@ -78,7 +78,8 @@ def may(save: Save, catalogue: Catalogue) -> May:
     looked = save.page.looked
     told, town = _told(save, held), Seam().town(save.economy, catalogue, facts)
     mixed = {p.card for m in save.economy.mixes for p in m.parts if isinstance(p, CardShare)}
-    mixed |= {new for c in mixed if (new := share_to(town, c)) and retired(town, c)}   # the job that took the place of one of them (SC43)
+    mixed |= {new for c in mixed   # the job that took the place of one of them (SC43), if it is open to the player now
+              if (new := share_to(town, c)) and retired(town, c) and _card_on(save, catalogue, facts, new)}
     ended = {e.result.finish.card for e in save.page.last.ended if isinstance(e.result, Result)}
     cards = {c.id for c in catalogue.cards.values() if (_card_on(save, catalogue, facts, c.id) or held and c.id in looked.cards)
              and not (held and c.id not in looked.cards)}
