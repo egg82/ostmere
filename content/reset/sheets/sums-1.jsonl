@@ -248,7 +248,7 @@
 {"stretch": "ii-4", "from": "r_under_room", "source": "rate:ii-4/r_under_room"}
 {"stretch": "ii-4", "from": "r_wood_lucy", "source": "rate:ii-4/r_wood_lucy"}
 {"stretch": "ii-4", "from": "r_wood_marian", "source": "rate:ii-4/r_wood_marian"}
-{"stretch": "ii-4", "from": "the meals Marian asks for a cart, as in r_hers_cart", "source": "24"}
+{"stretch": "ii-4", "from": "r_hers_meals", "source": "rate:ii-4/r_hers_meals"}
 {"stretch": "ii-4", "from": "the meals stored in the hall, 100 or all of it if there is less", "source": "min(100, store:meals)"}
 {"stretch": "ii-4", "from": "what shore_hall pays, in long poles", "source": "pays:shore_hall.long_poles"}
 {"stretch": "ii-5", "from": "days left on the season card", "source": "game:season_days_left"}

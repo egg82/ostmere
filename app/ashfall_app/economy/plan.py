@@ -6,7 +6,7 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
-from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
+from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, StateTarget
 from ..design.compile.heaps import FAR_OIL as FAR_OIL, POST_FUEL as POST_FUEL, POST_MEALS as POST_MEALS, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
@@ -50,7 +50,17 @@ class Plan:
     @cached_property
     def even(self) -> tuple[Effect, ...]:
         """Amounts that run by the hour, day or week."""
-        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1 and e not in self.at_post and e.id not in loaded(self.catalogue))
+        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1 and e not in self.at_post and e.id not in loaded(self.catalogue) and not any(e in lot for lot in self.weekly.values()))
+
+    @cached_property
+    def weekly(self) -> Mapping[StateId, tuple[Effect, ...]]:
+        """What comes in whole lots once in seven dawns (nights/weekly.py): the rates by the week `for` a state, by that state."""
+        out: dict[StateId, tuple[Effect, ...]] = {}
+        for effect in self._flows:
+            for target in effect.each if effect.per is Per.WEEK and effect.on is On.STORE else ():
+                if isinstance(target, StateTarget):
+                    out[target.state] = (*out.get(target.state, ()), effect)
+        return out
 
     @cached_property
     def nightly(self) -> tuple[Effect, ...]:
