@@ -1,9 +1,10 @@
 """The `game:` names of format.md's sums that the town works out, each by the rule that moves the thing itself."""
 import math
 from collections.abc import Callable, Mapping, Sized
+from dataclasses import replace
 from fractions import Fraction
 
-from ...design.conditions import Atom, Fact
+from ...design.conditions import Atom, Fact, Name, Value
 from ...design.effects import On, Per
 from ...design.ids import EffectId, StateId
 from ...design.saying.sums import Answer, NoNumber
@@ -13,6 +14,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.inside import inside
 from ..limits.pools import left_standing
+from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, nights_of_oil
 from ..plan import HOURS
 from ..state import CardState
 from ..stores import DRY_WOOD, EATS, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths
@@ -145,6 +147,17 @@ def _roots_fit(town: TownAsked) -> Answer:
     return Fraction(_fits(town, ROOTS) // ROOTS_A_MEAL)
 
 
+def _store_nights(state: str, value: str) -> Callable[[TownAsked], Answer]:
+    """As `oil_nights` counts them, were this state so."""
+    def nights(town: TownAsked) -> Answer:
+        now = town.at.town
+        supposed: dict[Name, Value] = {(Fact.STATE, state): value}
+        if (found := nights_of_oil(replace(now, facts=now.facts.supposing(supposed)))) is None:
+            raise NoNumber("no lamp burns")
+        return Fraction(found)
+    return nights
+
+
 def _fits(town: TownAsked, store: StoreId) -> Fraction:
     """What a gift to the cellar brings: what the store and its cellar have room for now, and no more than the cellar alone holds."""
     now = town.at.town
@@ -152,6 +165,7 @@ def _fits(town: TownAsked, store: StoreId) -> Fraction:
 
 
 ROOTS = StoreId("roots")
+OLD_OIL, BURN, KEEP = "old_oil", "burn", "keep"
 ROOTS_A_MEAL = 2
 """As cook_pot takes them (format.md, "Rates": the cellar's roots are two to a meal)."""
 NEAR_TREES = StateId("near_trees")
@@ -168,6 +182,8 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "pack_size": _pack, "map_sheets": _map_sheets,
     "herd_deer": lambda town: (_deer_back if town.facts.holds(Atom(Fact.SEEN, "X1")) else _deer_left)(town), "deer_now": _deer_back, "beds_dead_pool": _pool,
     "cellar_room_roots": _roots_fit, "cellar_room_strips": lambda town: _fits(town, STRIPS),
+    "store_nights": _store_nights(NIGHT_FACE, OPEN), "store_nights_one_face": _store_nights(NIGHT_FACE, SHUT),
+    "store_nights_old_oil": _store_nights(OLD_OIL, BURN), "store_nights_no_old_oil": _store_nights(OLD_OIL, KEEP),
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

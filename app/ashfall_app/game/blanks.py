@@ -48,7 +48,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:job_days_left game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share
         game:card_days_kate game:sheets_finished game:answer_arrives game:share_days_left
         game:days_denis_gate game:days_last_still game:lamps_town game:boots_by_fire game:beside_name game:bowls_tonight
-        game:days_light_work_left game:days_lying_in_left game:jars_burned_nights game:store_nights game:taken_name
+        game:days_light_work_left game:days_lying_in_left game:jars_burned_nights game:taken_name
         game:clerk_names_left game:chandlery_walkers game:lens_walkers game:party_water_burning game:watson_time
         game:frost_down game:reserve_lamp_nights game:road_burn_night game:days_lamps_out game:hours_till_wake
         game:stretch_loads game:party_loads_less_food game:lamp_stones_real game:road_burn_as_stands game:days_grace_born
@@ -63,7 +63,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:questions_put game:last_lamp_lit game:shed_nights game:hand_share game:days_season_turned game:stores_list
         game:spoons_silver game:far_place_name game:places_outside game:player_name game:page_first_name game:page_second_name
         game:onion_days_sooner game:short_if_sick_first game:run_price_base game:clay_worth_next game:lamps_before_fill_in
-        game:store_nights_one_face game:store_nights_old_oil game:store_nights_no_old_oil game:hearth_points_stone
+        game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk
         game:lamps_back_beds game:lamps_back_stones game:lamps_back_working game:mine_lamp_oil game:old_oil""".split()),
     "E10": tuple("""
