@@ -102,6 +102,26 @@ function fromTop(home: HTMLElement, page: HTMLElement, turn: () => void): void {
   if (byHand && !home.contains(document.activeElement)) toTitle(page);
 }
 
+/** The day over a tab, opened by a link or not: what the link asked to have run after its Back is kept till then. */
+function linkedDay(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw: () => void) {
+  let returns: Where["back"];
+  const day = dayOver(ctx, node, drafts, () => {
+    redraw();
+    const back = returns;
+    returns = undefined;
+    back?.();
+  });
+  return {
+    day,
+    forget: (): void => { returns = undefined; },
+    follow: (to: Where, open: (owner: string, mix?: string, made?: (mix: string) => void, part?: string) => void): void => {
+      if (to.mix && to.part) drafts.tune(to.mix, to.part);
+      open(to.id, to.mix, undefined, to.part);
+      returns = to.back;
+    },
+  };
+}
+
 /** Opens on the first tab there is, which is the work page. */
 export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const node = el("div", "home-screen");
@@ -115,21 +135,14 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   let on: TabRow["id"] | null = null;
   /** The `wide()` that Town last had something on it in: its tab stays while the page is so. */
   let town: boolean | null = null;
-  const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { returns = undefined; day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
+  const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { forget(); day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button), ctx.more.tab);
   node.append(newest.node, notes, page, back.node);
   frame.control(node, page, nav, ctx.more.foot);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
-  /** What the link to the day that is up asked to have run after its Back. */
-  let returns: Where["back"];
-  const day = dayOver(ctx, node, tabCtx.drafts, () => {
-    if (view) draw(view);
-    const back = returns;
-    returns = undefined;
-    back?.();
-  });
+  const { day, forget, follow } = linkedDay(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string, mix?: string, made?: (mix: string) => void, part?: string): void {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
@@ -137,15 +150,9 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   /** Only what a tab has: a card, a skill, the town's page, a wide page's store, a day's rules or a page of the Book. Another place opens over the page, and one column's stores above it. */
   function goTo(to: Where): void {
-    returns = undefined;   // another link leaves the day: that is no Back
-    day.close();
+    forget(); day.close();   // another link leaves the day: that is no Back
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
-    if (to.page === "day") {
-      if (to.mix && to.part) tabCtx.drafts.tune(to.mix, to.part);
-      toDay(to.id, to.mix, undefined, to.part);
-      returns = to.back;
-      return;
-    }
+    if (to.page === "day") { follow(to, toDay); return; }
     if (to.page === "store") { go("stores"); open()?.tab?.showStore?.(to.id, to.at); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
