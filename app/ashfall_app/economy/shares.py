@@ -111,6 +111,8 @@ class Held:
     """Sources that go without in that order. What an equal part each comes to between them feeds the last named first (EN56, ruling 529)."""
     fed_last: tuple[str, ...] = ()
     """Sources that go without before any other, together."""
+    left_by: tuple[Source, ...] = ()
+    """Lines that work by themselves and leave it all to a started job (852)."""
 
 
 @dataclass(frozen=True)

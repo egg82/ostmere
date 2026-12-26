@@ -8,7 +8,7 @@ import { changed, page, payload, wait, type Page } from "../page";
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const set = new Set(hard.days.map((d) => d.owner));
 const them = hard.people.find((x) => x.at_place?.id === "town" && !set.has(x.person))!;
-const job = hard.cards.find((c) => c.gives.some((s) => hard.stores.some((x) => x.store === s)))!;
+const job = hard.cards.find((c) => c.gives.some((s) => hard.stores.some((x) => x.store === s.id)))!;
 const theirs = hard.days.slice(1).find((d) => !d.is_crew)!;
 const mix = hard.mixes.find((m) => m.mix === (theirs.running ?? theirs.active))!;
 const day: Wire["Day"] = { ...theirs, owner: "one", name: them.name, is_crew: true, person: them.person };
@@ -34,7 +34,7 @@ assert.ok(row.parent!.className.includes("place-person"), "it is the person's ro
 assert.ok(row.querySelector(".face"));
 assert.equal(row.querySelector(".person-name")!.textContent, `${them.name}: ${job.name}`);
 assert.ok(row.querySelector(".person-work .card-fill"), "the job's bar");
-assert.ok(row.querySelector(".person-gives")!.textContent.includes(hard.stores.find((s) => job.gives.includes(s.store))!.name), "what it brings");
+assert.ok(row.querySelector(".person-gives")!.textContent.includes(hard.stores.find((s) => job.gives.some((g) => g.id === s.store))!.name), "what it brings");
 assert.ok(row.querySelector(".person-mix")!.textContent.includes(mix.name));
 assert.equal(row.querySelectorAll(".mix-split > span").length, mix.parts.length);
 assert.ok(!row.querySelector(".heard-only")!.textContent.includes("crew"), "the day is named after the person");

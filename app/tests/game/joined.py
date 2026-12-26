@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Condition, Value
 from ashfall_app.design.effects import On, Per
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
-from ashfall_app.economy.state import CardShare, Day, Mix
+from ashfall_app.economy.state import CardShare, CardState, Day, Mix
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
@@ -47,10 +47,10 @@ def book(*cards: Card, **more: Any) -> Catalogue:
 
 
 def start(made: Catalogue, **stores: int) -> Save:
-    """The player has met everybody."""
+    """The player has met everybody, and has started the wall and the path where they are (SC81)."""
     save = new_save(made, 7, FIRST)
     held = {StoreId(s): put(units(n), 0) for s, n in sorted({"dry_wood": 3, **stores}.items())}
-    return knows(story.with_states(replace(save, economy=replace(save.economy, stores=held)), lit=True), made.people)
+    return knows(story.with_states(replace(save, economy=replace(save.economy, stores=held, cards={c.id: CardState(tapped=True) for c in (WALL, PATH) if c.id in made.cards})), lit=True), made.people)
 
 
 def with_mix(save: Save, name: str, **shares: int) -> Save:

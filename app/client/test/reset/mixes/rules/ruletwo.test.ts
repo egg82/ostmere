@@ -13,7 +13,7 @@ const NEEDS: View["rule_needs"] = [
 /** c01 and c03 make the first store, and c03 the second as well. */
 const world = (rules: Rule[] = [OTHER], caps = { s00: 100, s01: 100 }) => (v: View): View => withCaps(caps)({
   ...withRules(rules)(v), rule_needs: NEEDS,
-  cards: v.cards.map((c) => ({ ...c, queue_as: c.queue_as ?? "tap" as const, gives: c.card === "c01" ? ["s00"] : c.card === "c03" ? ["s00", "s01"] : [] })),
+  cards: v.cards.map((c) => ({ ...c, queue_as: c.queue_as ?? "tap" as const, gives: (c.card === "c01" ? ["s00"] : c.card === "c03" ? ["s00", "s01"] : []).map((id) => ({ id, name: id })) })),
 });
 const make = (p: Page): FakeEl => {
   press(p.root.querySelector(".rule-make")!);

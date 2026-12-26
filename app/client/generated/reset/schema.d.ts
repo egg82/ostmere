@@ -657,9 +657,9 @@ export interface components {
             work_a_day: components["schemas"]["HandSeconds"] | null;
             /**
              * Gives
-             * @description The stores on screen that it makes.
+             * @description The stores that it makes, had or not. One the town has never had isn't among the view's `stores`.
              */
-            gives: components["schemas"]["Id"][];
+            gives: components["schemas"]["Thing"][];
             /**
              * Makes
              * @description What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
@@ -671,6 +671,8 @@ export interface components {
              *     are empty while the line is closed.
              */
             hour: components["schemas"]["Hour"] | null;
+            /** @description An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does. */
+            fill: components["schemas"]["Motion"] | null;
             /**
              * @description What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for "Add job". Null: the job
              *     ends, has no round (`hour` says it) or is a party's.

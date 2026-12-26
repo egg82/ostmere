@@ -25,7 +25,7 @@ def alone(made: Catalogue, *names: str) -> tuple[Catalogue, list[Card]]:
 
 def test_a_stage_that_needs_something_waits(made: Catalogue) -> None:
     only, (lift, plan) = alone(made, "lift", "forge_plan")
-    told = {(card.id, stage): waits(begun(replace(holding(ore=500), cards={card.id: CardState(stage=stage - 1)}), only).now().town, card)
+    told = {(card.id, stage): waits(begun(replace(holding(ore=500), cards={card.id: CardState(stage=stage - 1, tapped=True)}), only).now().town, card)
             for card in (lift, plan) for stage in card.needs}
     assert told[plan.id, 1] == (Wait.NEEDS,) and any(Wait.NEEDS in why for (name, _), why in told.items() if name == "lift")
     loop = begun(holding(ore=500), replace(only, cards={plan.id: plan}))

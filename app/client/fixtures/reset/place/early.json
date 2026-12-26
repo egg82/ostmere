@@ -116,10 +116,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s00"
+     {
+      "id": "s00",
+      "name": "buttons"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    }
   ],

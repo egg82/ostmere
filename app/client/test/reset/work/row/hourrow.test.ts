@@ -12,13 +12,14 @@ const store = (name: string, have: number, cap: number): View["stores"][number] 
 });
 const hour = (takes: Card["price"], makes: [string, number][]): Card["hour"] =>
   ({ price: takes, makes: makes.map(([name, n]) => ({ store: name, name, one: null, units: n * M })) });
-const line: Partial<Card> = { work: 0, queue_as: "run", upside: "Warmer.", gives: ["roots"], price: [], makes: [] };
+const of = (id: string): Card["gives"] => [{ id, name: id }];
+const line: Partial<Card> = { work: 0, queue_as: "run", upside: "Warmer.", gives: of("roots"), price: [], makes: [] };
 const view = at([
   { ...line, hour: hour([price("damp", 6, 20)], [["roots", 6]]) },
   { ...line, hour: hour([price("damp", 6, 2)], [["roots", 2.0444]]) },
-  { ...line, gives: ["ash"], hour: hour([], [["ash", 4]]) },
-  { ...line, gives: ["roots"], hour: hour([price("damp", 0.004, 20)], [["roots", 0.004]]) },
-  { ...line, gives: ["ash"], hour: hour([], []) },
+  { ...line, gives: of("ash"), hour: hour([], [["ash", 4]]) },
+  { ...line, gives: of("roots"), hour: hour([price("damp", 0.004, 20)], [["roots", 0.004]]) },
+  { ...line, gives: of("ash"), hour: hour([], []) },
   { work: 7200, price: [{ ...price("damp", 3, 20), laid_units: 3 * M }, price("roots", 1, 9)], gives: [], upside: "Warmer.", ready_at: 1e12, hour: null },
 ], { stores: [store("damp", 20, 90), store("roots", 4, 90), store("ash", 90, 90)] });
 view.cards[0] = { ...view.cards[0]!, card: "x0" };
@@ -67,7 +68,7 @@ assert.equal(row(out, "x1").querySelector(".card-fill"), null);
 assert.deepEqual(red(out), [true]);
 
 // a mix's row is being done while there is room for one of the things it makes, and the full one still says so
-const both = { ...view.cards[0]!, gives: ["roots", "ash"], no_room: false, hour: hour([price("damp", 6, 2)], [["roots", 6], ["ash", 4]]) };
+const both = { ...view.cards[0]!, gives: [...of("roots"), ...of("ash")], no_room: false, hour: hour([price("damp", 6, 2)], [["roots", 6], ["ash", 4]]) };
 const run: View["mixes"][number] = { mix: "m1", name: "m1", retired: null, parts: [{ kind: "card", card: "x0", share: 10_000, name: "card 0", finished: false }] };
 const mixed = await up({ ...view, cards: [both], mixes: [run], days: [{ ...mine, job: null, active: "m1", running: "m1" }] });
 assert.ok(row(mixed, "x0").classList.contains("running"));

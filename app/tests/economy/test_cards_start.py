@@ -25,6 +25,7 @@ JOB = CardId("job")
 A, B = PersonId("a"), PersonId("b")
 PARTY = ByParty((Case(ALWAYS, 2),), 1, (A, B), (), ALWAYS, ())
 MINE = ByCrew(PersonTarget(PLAYER))
+THEIRS = ByCrew(PersonTarget(A))
 ROLLS = (Outcome(OutcomeId("one"), ALWAYS, (Case(ALWAYS, Fraction(1)),), {}),)
 
 
@@ -161,34 +162,34 @@ def test_a_rate_that_sets_the_food_for_one_person_leaves_the_others_price() -> N
 
 def test_a_crew_makes_no_trip_that_anybody_is_on() -> None:
     along = replace(eats("along", -2), on=On.STORE, walkers=None, person=A)
-    loop = begun(holding(strips=9), small(along, cards=(job(work_hh=(Case(ALWAYS, Fraction(6)),)),)), hands={"job": 1})
+    loop = begun(send(holding(strips=9), JOB, ()), small(along, cards=(job(work_hh=(Case(ALWAYS, Fraction(6)),)),)), hands={"job": 1})
     assert ends(loop, 7) and loop.run(DAY) is None and there(loop.economy, "strips") == 9
 
 
 def test_a_crew_that_nobody_leaves_with_takes_its_things_at_the_end() -> None:
     along = replace(eats("along", -2), on=On.STORE, walkers=None, as_they_leave=True)
-    loop = begun(holding(strips=9), small(along, cards=(job(work_hh=(Case(ALWAYS, Fraction(6)),)),)), hands={"job": 1})
+    loop = begun(send(holding(strips=9), JOB, ()), small(along, cards=(job(work_hh=(Case(ALWAYS, Fraction(6)),)),)), hands={"job": 1})
     assert loop.run(HOUR) is None and there(loop.economy, "strips") == 9
     assert ends(loop, 6) and loop.run(DAY) is None and there(loop.economy, "strips") == 7
 
 
 def test_of_two_builds_on_one_store_the_first_in_order_pays() -> None:
     first, second = (job({"wood": 6}, name, work_hh=(Case(ALWAYS, Fraction(6)),)) for name in ("a", "b"))
-    made = small(cards=(first, second))
+    made, both = small(cards=(first, second)), send(send(holding(wood=8), first.id, ()), second.id, ())
     for order, pays in (((first, second), "a"), ((second, first), "b")):
         def turned(_: Town, order: tuple[Card, ...] = order) -> tuple[Card, ...]:
             return order
-        loop = begun(holding(wood=8), made, hands={"a": 1, "b": 1}, order=turned)
+        loop = begun(both, made, hands={"a": 1, "b": 1}, order=turned)
         assert ends(loop, 7).card == pays and there(loop.economy, "wood") == 2
         assert loop.run(DAY) is None
-    story = begun(holding(wood=8), made, hands={"a": 1, "b": 1})
+    story = begun(both, made, hands={"a": 1, "b": 1})
     assert ends(story, 7).card == "a"
 
 
 def test_a_price_over_the_least_that_is_kept_is_paid_the_second_there_is_enough() -> None:
     least = rate("least", On.FLOOR, "roots", 1, Per.STANDING, Do.SET)
     made = small(least, cards=(job({"roots": 3}), line("dig", {"roots": 3600})), stores=("roots",))
-    done = ends(begun(holding(), made, hands={"dig": 1}), 1)
+    done = ends(begun(send(holding(), JOB, ()), made, hands={"dig": 1}), 1)
     assert (done.card, done.at) == (JOB, 4)
 
 
@@ -198,13 +199,13 @@ def test_what_the_player_does_waits_for_the_tap_whatever_it_costs() -> None:
         loop = begun(holding(), catalogue)
         assert loop.run(DAY) is None and why(loop, made) == (Wait.TAP,)
         assert ends(begun(send(loop.economy, JOB, ()), catalogue), 1).stage == 1
-    assert ends(begun(holding(), small(cards=(job(outcomes=ROLLS, at_once=True),))), 1).at == 0
-    assert ends(begun(holding(), small(cards=(job(),))), 1).at == 0, "what is left finishes as it opens"
+    assert ends(begun(holding(), small(cards=(job(outcomes=ROLLS, at_once=True, doer=THEIRS),))), 1).at == 0
+    assert ends(begun(holding(), small(cards=(job(doer=THEIRS),))), 1).at == 0, "what is left finishes as it opens"
 
 
 def test_the_three_that_nobody_is_sent_on_finish_as_they_open_in_order() -> None:
     names = ("near_walk", "far_walk", "door_fight")
-    loop = begun(holding(), small(cards=tuple(job(name=n, outcomes=ROLLS, at_once=True) for n in names)))
+    loop = begun(holding(), small(cards=tuple(job(name=n, outcomes=ROLLS, at_once=True, doer=THEIRS) for n in names)))
     assert {ends(loop, 1).card for _ in names} == set(names) and loop.economy.time == 0
 
 
@@ -216,7 +217,7 @@ def test_a_smithing_card_doesnt_start_a_stage_on_lesser_heat_and_ends_the_one_un
     made = job(stages=2, full_heat=True, work_hh=(Case(ALWAYS, Fraction(6)),))
     other = replace(made, id=CardId("other"), full_heat=False)
     catalogue = small(cards=(made, other))
-    loop = begun(holding(), catalogue, hands={"job": 1})
+    loop = begun(send(send(holding(), JOB, ()), other.id, ()), catalogue, hands={"job": 1})
     assert loop.run(HOUR) is None
     low = begun(loop.economy, catalogue, hands={"job": 1}, lesser_heat=lesser)
     assert ends(low, 6).stage == 1 and low.run(DAY) is None

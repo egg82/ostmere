@@ -79,9 +79,9 @@ def _parted(at: Instant, store: StoreId, dry: bool) -> bool:
 
 def _paused(at: Instant, store: StoreId) -> list[Pause]:
     """They all start again together, at an hour's worth for the pace they ask, or at a full store if that is less."""
-    lines = [line for line in at.table.lines if line.store == store and line.want < 0]
+    lines = [line for line in at.table.lines if line.store == store and line.want < 0 and (line.source, store) not in at.table.piles]
     before = any(p.store == store for p in at.town.economy.pauses)
-    again = an_hour(at, store)
+    again = min(at.caps[store], math.ceil(-sum((line.want for line in lines), NONE) * QUANTITY_SCALE))
     there = amount_in(at.town.economy, store)
     if there >= again or there and not before:
         return []
