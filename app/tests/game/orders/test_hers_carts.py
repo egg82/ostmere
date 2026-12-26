@@ -134,9 +134,20 @@ def test_a_save_from_before_the_setting_buys_none_until_it_is_set(made: Catalogu
     assert came(town, made, 9) == []
 
 
-def test_both_causes_are_on_stores_as_the_card(made: Catalogue, town: Save) -> None:
-    save = setting(town, made, 1)
+def rows(save: Save, made: Catalogue) -> tuple[int, int]:
+    """What the card says on Stores of the meals and of the charcoal."""
     looked = save.page.looked
     seen = replace(looked, cards={**looked.cards, **card_looks(save, made, (CARD,))})
-    rows = {s.store: dict(s.sources) for s in view(replace(save, page=replace(save.page, looked=seen)), made).stores}
-    assert rows[MEALS][CARD] < 0 < rows[CHARCOAL][CARD]
+    got = {s.store: dict(s.sources) for s in view(replace(save, page=replace(save.page, looked=seen)), made).stores}
+    return got[MEALS].get(CARD, 0), got[CHARCOAL].get(CARD, 0)
+
+
+def test_both_causes_are_on_stores_as_the_card(made: Catalogue, town: Save) -> None:
+    meals, charcoal = rows(setting(town, made, 1), made)
+    assert meals < 0 < charcoal
+
+
+def test_stores_says_what_the_meals_there_could_pay_for(made: Catalogue, town: Save) -> None:
+    """Three set. After the first lot 500 meals pay for three again, 100 for one, and 60 for none (840)."""
+    all_, one, none = (rows(setting(save, made, 3), made) for save in (town, bought(made, 100), bought(made, 60)))
+    assert none == (0, 0) and one[0] < 0 and all(abs(a - 3 * b) <= 3 for a, b in zip(all_, one, strict=True))

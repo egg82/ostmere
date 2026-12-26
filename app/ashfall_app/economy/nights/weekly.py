@@ -31,8 +31,7 @@ def came(town: Town, state: StateId) -> Economy:
     if state not in _lots(town):
         return economy
     wanted, moves = _set(town, state)
-    paid = (spare(town, store) // int(-n * QUANTITY_SCALE / wanted) for _, store, n in moves if n < 0)
-    if not (lots := min((wanted, *paid))):
+    if not (lots := _payable(town, wanted, moves)):
         return economy
     for _, store, n in moves:
         town = replace(town, economy=shift(town, store, int(n * lots * QUANTITY_SCALE / wanted)))
@@ -46,8 +45,19 @@ def every_week(town: Town) -> Economy:
 
 
 def on_order(town: Town) -> tuple[tuple[EffectId, StoreId, Fraction], ...]:
-    """What a week's lots come to in each store as the number stands, below 0 for out of it. For the stores page alone."""
-    return tuple(move for state in _lots(town) for move in _set(town, state)[1])
+    """What a week's lots come to in each store, as many as are set and the stores could pay for now, below 0 for out of it. For the
+    stores page alone (840)."""
+    out: list[tuple[EffectId, StoreId, Fraction]] = []
+    for state in _lots(town):
+        wanted, moves = _set(town, state)
+        if lots := _payable(town, wanted, moves):
+            out += [(name, store, n * lots / wanted) for name, store, n in moves]
+    return tuple(out)
+
+
+def _payable(town: Town, wanted: int, moves: tuple[tuple[EffectId, StoreId, Fraction], ...]) -> int:
+    """The whole lots, of those set, that the stores can pay for now."""
+    return min((wanted, *(spare(town, store) // int(-n * QUANTITY_SCALE / wanted) for _, store, n in moves if n < 0)))
 
 
 def _lots(town: Town) -> Mapping[StateId, tuple[Effect, ...]]:
