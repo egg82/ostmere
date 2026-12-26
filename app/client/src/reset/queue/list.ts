@@ -6,7 +6,7 @@ import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
 import { priceOf } from "../work/tile";
 import { whenText } from "../work/facts";
-import { goalWords, keysOf, movedKey, rowName, stays, withoutKey, type Row } from "./entries";
+import { goalWords, keysOf, movedKey, rowName, stays, steppedKey, withoutKey, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 const HOUR = 3600;
@@ -51,6 +51,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     root: node,
     labels: () => ({ handle: ctx.word("row_handle"), up: ctx.word("rule_up"), down: ctx.word("rule_down") }),
     move: (key, to) => { wish(({ queued }) => movedKey(queued, key, to)); },
+    step: (key, way) => { wish(({ queued }) => steppedKey(queued, key, way)); },
     later: (run) => { ctx.press.whenOver(run); },
   });
 

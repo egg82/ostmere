@@ -4,6 +4,7 @@ import type { FakeEl } from "../../../fake-dom";
 import type { Page } from "../../page";
 import { all, atRest, nudge, offered, onScreen, onStore, open, pick, picked, press, reads, rows, rulesPage, sent, share, type, unit, withCaps, withRules,
   type Rule, type View } from "../rules";
+import { step } from "../../press/handle";
 
 const OTHER: Rule = { kind: "mix", and_when: null, when: { kind: "otherwise" }, mix: "m1" };
 const NEEDS: View["rule_needs"] = [
@@ -137,9 +138,9 @@ got = await last(() => { pick(opened(p), "when", "store s02"); });
 assert.deepEqual([got[0]!.when.kind === "store" && got[0]!.when.store, got[0]!.and_when], ["s02", two.and_when]);
 got = await last(() => { pick(opened(p), "and", "need n01"); });
 assert.deepEqual(got[0]!.and_when, { kind: "need", need: "n01", name: null });
-got = await last(() => { press(opened(p).querySelector(".queue-down")!); });
+got = await last(() => { step(opened(p), 1); });
 assert.deepEqual([got[0], got[1]!.and_when], [nameless(wet), { kind: "need", need: "n01", name: null }]);
-got = await last(() => { press(opened(p).querySelector(".queue-up")!); });
+got = await last(() => { step(opened(p), -1); });
 assert.deepEqual(got[0]!.and_when, { kind: "need", need: "n01", name: null });
 p = await rulesPage(world(got));
 row = rows(p)[0]!;
@@ -162,7 +163,7 @@ p = await rulesPage((v) => { const w = names(v); return { ...w, days: w.days.map
 p.server.act = () => new Promise(() => {});
 const wetWhy = atRest(rows(p)[1]!)[4];
 open(rows(p)[0]!);
-press(opened(p).querySelector(".queue-down")!);
+step(opened(p), 1);
 assert.equal(atRest(rows(p)[0]!)[4], wetWhy);
 press(opened(p).querySelector(".rule-close")!);
 assert.equal(atRest(rows(p)[1]!)[4], "not cold");

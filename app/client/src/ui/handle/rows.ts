@@ -12,6 +12,9 @@ export interface MoveList {
   labels(): { handle: string; up: string; down: string };
   /** The row `key` takes the place of the row `to`. */
   move(key: string, to: string): void;
+  /** The row `key` goes one place up or down from where it is by then: for a list that is drawn again only once a move is
+   * answered, so the row beside it on screen may be stale. */
+  step?(key: string, way: -1 | 1): void;
   /** Runs it now, or once the press that is on is over. */
   later(run: () => void): void;
 }
@@ -52,11 +55,17 @@ export function moveRows(list: MoveList): Moves {
   };
 
   /** The rows slide from where they stood. */
-  const move = (key: string, to: string): void => {
+  const slid = (change: () => void): void => {
     const tops = new Map(reducedMotion() ? [] : rows().map((r) => [r, r.getBoundingClientRect().top]));
-    list.move(key, to);
+    change();
     drawn();
     glide([...tops].map(([r, top]) => ({ nodes: [r], dy: top - r.getBoundingClientRect().top })).filter((m) => m.dy !== 0), list.root);
+  };
+  const move = (key: string, to: string): void => { slid(() => { list.move(key, to); }); };
+  const step = (key: string, way: -1 | 1): void => {
+    if (list.step) { slid(() => { list.step!(key, way); }); return; }
+    const to = beside(key, way);
+    if (to !== undefined) move(key, to);
   };
 
   const drag = new RowDrag<string>({
@@ -86,7 +95,7 @@ export function moveRows(list: MoveList): Moves {
       return true;
     },
     grip: (row) => gripOf(row, {
-      list, drag, grips, rowOf, beside, move, many: () => rows().length > 1,
+      list, drag, grips, rowOf, beside, step, many: () => rows().length > 1,
       toggle: (key) => { open = open === key ? null : key; drawn(); },
       isOpen: (key) => open === key,
     }),
@@ -98,23 +107,21 @@ interface Shared {
   drag: RowDrag<string>;
   grips: WeakMap<HTMLElement, () => void>;
   rowOf(key: string): HTMLElement | null;
-  beside(key: string, step: -1 | 1): string | undefined;
-  move(key: string, to: string): void;
+  beside(key: string, way: -1 | 1): string | undefined;
+  step(key: string, way: -1 | 1): void;
   many(): boolean;
   toggle(key: string): void;
   isOpen(key: string): boolean;
 }
 
-function gripOf(row: HTMLElement, { list, drag, grips, rowOf, beside, move, many, toggle, isOpen }: Shared): Grip {
+function gripOf(row: HTMLElement, { list, drag, grips, rowOf, beside, step, many, toggle, isOpen }: Shared): Grip {
   const cell = el("span", "row-grip"), menu = el("div", "row-menu");
   let key = "";
-  const step = (way: -1 | 1): void => {
-    const to = beside(key, way);
-    if (to === undefined) return;
-    move(key, to);
+  const go = (way: -1 | 1): void => {
+    step(key, way);
     rowOf(key)?.querySelector<HTMLElement>(".rule-handle")?.focus();
   };
-  const handle = moveHandle("", false, () => { toggle(key); }, step);
+  const handle = moveHandle("", false, () => { toggle(key); }, go);
   drag.attach(handle, () => key);
   menu.hidden = true;
   grips.set(row, () => {
@@ -125,7 +132,7 @@ function gripOf(row: HTMLElement, { list, drag, grips, rowOf, beside, move, many
     menu.hidden = !shown;
     if (!shown) { menu.replaceChildren(); return; }
     const had = menu.contains(document.activeElement) ? [...menu.querySelectorAll("button")].indexOf(document.activeElement as HTMLButtonElement) : -1;
-    menu.replaceChildren(moveMenu({ ...labels, cls: "quiet-button" }, { first: beside(key, -1) === undefined, last: beside(key, 1) === undefined, move: step }));
+    menu.replaceChildren(moveMenu({ ...labels, cls: "quiet-button" }, { first: beside(key, -1) === undefined, last: beside(key, 1) === undefined, move: go }));
     if (had >= 0) handle.focus();
   });
   return {

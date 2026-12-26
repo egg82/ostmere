@@ -3,23 +3,14 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { UPRIGHT } from "../../../src/ui/layout";
-import { FakeEvent, pointer, type FakeEl } from "../../fake-dom";
+import { pointer, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait } from "../page";
 import { press as tapOn, rows as ruleRows, rulesPage, withRules } from "../mixes/rules";
+import { carry, handleOf, key, lay } from "./handle";
 
-const handleOf = (row: FakeEl): FakeEl | null => row.querySelector(".rule-handle");
+const buttonsOf = (row: FakeEl): FakeEl[] => row.querySelectorAll(".rule-menu button");
+
 const shown = (row: FakeEl): boolean => { const h = handleOf(row); return h !== null && !h.hidden; };
-const menuOf = (row: FakeEl): FakeEl[] => row.querySelectorAll(".rule-menu button");
-const key = (row: FakeEl, k: string): void => { handleOf(row)!.dispatchEvent(new FakeEvent("keydown", { key: k })); };
-/** Rows 100px tall, one under another. */
-const lay = (all: FakeEl[]): void => { all.forEach((r, i) => { r.rect = { ...r.rect, top: i * 100, bottom: i * 100 + 100 }; }); };
-/** Takes the row's handle up and carries it to height `y`; the answer lets go there. */
-function carry(row: FakeEl, y: number): () => void {
-  const handle = handleOf(row)!;
-  handle.dispatchEvent(pointer("pointerdown", 10, 10));
-  handle.dispatchEvent(pointer("pointermove", 10, y));
-  return () => { handle.dispatchEvent(pointer("pointerup", 10, y)); };
-}
 
 // Next
 {
@@ -55,12 +46,12 @@ function carry(row: FakeEl, y: number): () => void {
 
   await queued(tap("a"), tap("b"), tap("c"));
   tapOn(handleOf(rows()[1]!)!);
-  assert.deepEqual(menuOf(rows()[1]!).map((b) => b.textContent), ["Move up", "Move down"]);
-  tapOn(menuOf(rows()[1]!)[0]!);
+  assert.deepEqual(buttonsOf(rows()[1]!).map((b) => b.textContent), ["Move up", "Move down"]);
+  tapOn(buttonsOf(rows()[1]!)[0]!);
   await wait(60);
   assert.equal(sent(), "b a c", "Move up");
   await queued(tap("a"), tap("b"), tap("c"));
-  tapOn(menuOf(rows()[1]!)[1]!);
+  tapOn(buttonsOf(rows()[1]!)[1]!);
   await wait(60);
   assert.equal(sent(), "a c b", "Move down");
 
@@ -116,11 +107,11 @@ function carry(row: FakeEl, y: number): () => void {
   assert.equal(sent(), "summer autumn spring otherwise", "a drag");
 
   tapOn(handleOf(rows()[1]!)!);
-  tapOn(menuOf(rows()[1]!)[0]!);
+  tapOn(buttonsOf(rows()[1]!)[0]!);
   await wait(60);
   assert.equal(sent(), "autumn summer spring otherwise", "Move up");
-  assert.ok(menuOf(rows()[0]!)[0]!.disabled, "first, it can't go up");
-  tapOn(menuOf(rows()[0]!)[1]!);
+  assert.ok(buttonsOf(rows()[0]!)[0]!.disabled, "first, it can't go up");
+  tapOn(buttonsOf(rows()[0]!)[1]!);
   await wait(60);
   assert.equal(sent(), "summer autumn spring otherwise", "Move down");
 
@@ -152,9 +143,9 @@ function carry(row: FakeEl, y: number): () => void {
   handleOf(rows()[1]!)!.dispatchEvent(pointer("pointerdown", 10, 10));   // a touch sends no click after its drag: the next tap is heard
   handleOf(rows()[1]!)!.dispatchEvent(pointer("pointerup", 10, 10));
   tapOn(handleOf(rows()[1]!)!);
-  tapOn(menuOf(rows()[1]!)[0]!);
+  tapOn(buttonsOf(rows()[1]!)[0]!);
   assert.deepEqual(order(), [a, b], "Move up");
-  tapOn(menuOf(rows()[0]!)[1]!);
+  tapOn(buttonsOf(rows()[0]!)[1]!);
   assert.deepEqual(order(), [b, a], "Move down");
   key(rows()[1]!, "ArrowUp");
   assert.deepEqual(order(), [a, b], "the keys");
