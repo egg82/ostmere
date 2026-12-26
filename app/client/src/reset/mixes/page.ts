@@ -17,7 +17,7 @@ import { Forecast, Way } from "./forecast";
 import { mixHead } from "./head";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
-import { MixSends } from "./editor/sends";
+import { inView, MixSends } from "./editor/sends";
 import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, takenOut, withShare, alike, type Part, type Ref } from "./shares";
 import { shown, stateOf } from "./editor/shown";
 import { conflict } from "./editor/twice";
@@ -142,8 +142,22 @@ export class MixPage extends MixSends implements Screen {
     this.wanted = null;
     if (wanted !== null) this.now.picked.set(this.owner, wanted);
     if (wanted === "") this.empty();
+    this.follow();
     if (news || wanted !== null) this.foresee();
     this.redraw();
+    if (news && this.retry && this.unanswered && inView(view.mixes, this.unanswered)) this.retry();
+  }
+
+  /** A save that got no answer may be in this view: its draft is done, or goes on with the mix that it made. */
+  private follow(): void {
+    const now = this.now!, { went } = this.drafts;
+    this.drafts.landed(now.view.mixes);
+    if (went.size === 0) return;
+    // what was said of it as not yet saved, that the town had moved on, is not said of it now
+    this.forecast.try(null);
+    const on = now.mix.mix, to = went.get(on);
+    if (to !== undefined && to !== on) now.picked.set(this.owner, to);
+    went.clear();
   }
 
   protected foresee(): void {
