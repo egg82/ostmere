@@ -68,12 +68,19 @@ def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     job = town.plan.catalogue.cards[card]
     stops = not people and (job.stages is None or job.between is not None) and comes_off(town, job)
     economy = send(_cut(town, card) if not people and cuts_in(town, job) else town.economy, card, people, stops)
-    if not people and started_once(job) and takes_hands(job, town.facts):
-        there = replace(town, economy=economy)
-        if not under_way(state_of(economy, card)) and not waits(there, job):
-            economy = start(there, job)
-        economy = replace(economy, days={**economy.days, PLAYER: replace(economy.days.get(PLAYER, Day(None)), tap=card)})
+    economy = economy if people else hands_on(replace(town, economy=economy), job)
     return unlaid(replace(town, economy=economy), card) if stops and called_off(state_of(economy, card), job) else economy
+
+
+def hands_on(town: Town, card: Card) -> Economy:
+    """The card is tapped. The player's hands go on it if it is a build of a later stretch, whose start alone puts nobody on it. The one way
+    there, for the player's tap, Next and a rule."""
+    economy = town.economy
+    if not started_once(card) or not takes_hands(card, town.facts):
+        return economy
+    if not under_way(state_of(economy, card.id)) and not waits(town, card):
+        economy = start(town, card)
+    return replace(economy, days={**economy.days, PLAYER: replace(economy.days.get(PLAYER, Day(None)), tap=card.id)})
 
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:

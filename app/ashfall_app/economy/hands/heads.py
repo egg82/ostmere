@@ -2,6 +2,7 @@
 from collections.abc import Mapping
 
 from ...design.cards import ByParty, Card
+from ...design.ids import OPENING
 from ...engine.core.ids import CardId, StoreId
 from ..cards import WAITS, Wait, asks, goes_now, is_open, state_of
 from ..limits.floors import floor
@@ -18,13 +19,13 @@ HANDS = frozenset((Wait.TAP, Wait.DAY))
 
 def cant_start(town: Town, entry: Queued) -> bool:
     """Something else than the hands holds it back now. A mix starts unless it has stopped (SC43), and one that is done or under way is no
-    longer held back."""
+    longer held back, but by a later stretch's card that has closed."""
     if isinstance(entry, QueuedMix):
         return bool(retired_in(town, entry.mix))
     if isinstance(entry, QueuedRun):
         return not has_hands(town.economy, entry.card) and not can_begin(town, entry.card)
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
-    if state.stage >= entry.until or under_way(state):
+    if state.stage >= entry.until or under_way(state) and (card.stretch == OPENING or is_open(town, card)):
         return False
     return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS)
 

@@ -25,7 +25,7 @@ from ...engine.core.units import RATE_SCALE
 from ..actions import Refusal
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
-from ..work import DayView, QueueRow, QueueView, in_next, queues_as
+from ..work import DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
 from .picked import line_waits
 
@@ -129,7 +129,7 @@ def _waiting_lines(d: Desk, cards: Set[CardId]) -> tuple[tuple[CardId, Refusal],
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
     return tuple(RuleNeedView(told.state, d.words.own[f"need:{told.state}"],
-                              tuple(card.id for card in d.cards if in_next(card) and queues_as(card, d.facts) and cures(d.at.town, need, card)))
+                              tuple(card.id for card in d.cards if queues_as(card, d.facts) and cures(d.at.town, need, card)))
                  for need, told in opened(d.at.town))
 
 

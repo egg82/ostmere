@@ -145,10 +145,11 @@ def test_a_run_under_way_keeps_its_length_when_a_round_of_its_line_changes(town:
     assert shown(end, half, "dig_roots").work == 2 * before.work
 
 
-def test_next_and_the_rules_stay_shut(town: Save, made: Catalogue) -> None:
-    got = act(town, made, town.economy.time, SetQueue((QueuedRun(CardId("cut_wood")),)), town.actions)
-    assert not isinstance(got, Done) and got.why is Why.NOT_OPENING
-    assert not any(c.may_queue for c in view(tap(town, made, "cut_wood"), made).cards)
+def test_a_line_goes_in_next_too_and_while_it_has_the_hands_the_others_can(town: Save, made: Catalogue) -> None:
+    listed, run = did(town, made, SetQueue((QueuedRun(CardId("cut_wood")),))), tap(town, made, "cut_wood")
+    assert view(listed, made).days[0].job == "cut_wood" and listed.economy == run.economy
+    may = {c.card for c in view(run, made).cards if c.may_queue}
+    assert {"scavenge", "dig_roots"} <= may and "cut_wood" not in may
 
 
 def test_a_tap_while_the_player_is_out_is_refused_and_the_tile_says_so(town: Save, made: Catalogue) -> None:

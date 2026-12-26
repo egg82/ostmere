@@ -227,7 +227,7 @@ def test_a_mix_under_a_rule_with_a_condition_is_not_what_the_hands_are_on(town: 
 @pytest.mark.parametrize(("why", "action"), [
     ("queue_full", _queue(*(_tap("rack", n) for n in range(1, 66)))),
     ("unknown_card", _queue(_tap("nothing", 1))),
-    ("not_opening", _queue(_tap("chore", 1))),
+    ("gone", _queue(_tap("chore", 1))),
     ("gone", _queue({"kind": "mix", "mix": "nothing", "until": {"kind": "store", "store": "ore", "level_units": 1}})),
     ("bad_shape", _queue(_tap("dig", 1))),
     ("queued", {"kind": "delete_mix", "mix": "mine"}),
@@ -305,11 +305,11 @@ def _until(level: int) -> dict[str, Any]:
     return {"kind": "mix", "mix": "mine", "until": {"kind": "store", "store": "ore", "level_units": level}}
 
 
-def test_a_queued_mix_that_took_a_later_card_since_stays_and_a_change_to_its_row_is_new(town: Town) -> None:
+def test_a_queued_mix_that_took_a_later_card_since_stays_and_its_row_can_be_changed(town: Town) -> None:
     page = Page(town)
     page.done(_mix("mine"), _queue(_until(10**12), _tap("rack", 1)))
     page.done({**_mix("mine"), "parts": [{"kind": "card", "card": "chore", "share": 1000}]})
-    _refused(page, "not_opening", _queue(_until(10**12 + 1)))
+    page.done(_queue(_until(10**12 + 1)))
     page.done(_queue(_tap("rack", 1), _until(10**12)))
 
 
@@ -323,7 +323,7 @@ def test_a_queued_run_is_the_saved_one_however_much_of_it_is_done(town: Town) ->
     page.view = town.open()["view"]
     view = page.done(_queue(_tap("rack", 1), run))
     assert [e.get("done_work") for e in view["queued"]] == [None, 3600]
-    _refused(page, "not_opening", _queue(run, run))
+    _refused(page, "gone", _queue(run, run))
 
 
 RULE: dict[str, Any] = {"kind": "tap", "when": {**LOW, "comes_on": {"kind": "units", "units": 10}, "lets_go": {"kind": "units", "units": 20}}, "card": "lamp"}

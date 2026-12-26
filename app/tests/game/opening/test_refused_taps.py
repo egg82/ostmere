@@ -112,15 +112,12 @@ def test_after_the_opening_an_everyday_job_that_is_short_is_refused_too() -> Non
 
 
 @pytest.mark.parametrize("opening", [True, False])
-def test_a_rule_can_tap_only_a_card_of_the_opening(opening: bool) -> None:
+def test_a_rule_can_tap_a_card_of_the_opening_and_a_later_one(opening: bool) -> None:
     catalogue = made(opening)
     save = there(catalogue, ore=60)
     rule = TapRule(OnStore(StoreId("ore"), False, AmountMark(5), AmountMark(9)), RACK)
     got = act(save, catalogue, HOUR, SetRules(PLAYER, (rule,)), save.actions)
-    if opening:
-        assert isinstance(got, Done) and decode(encode(got.save)).economy.days[PLAYER].rules == (rule,)
-    else:
-        assert got == Refusal(Why.NOT_OPENING)
+    assert isinstance(got, Done) and decode(encode(got.save)).economy.days[PLAYER].rules == (rule,)
 
 
 @pytest.fixture(scope="session")
