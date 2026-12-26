@@ -26,7 +26,7 @@ async function up(change: (v: Wire["View"]) => Wire["View"] = (v) => v): Promise
       const a = body.action;
       if (a.kind === "save_mix") {
         const was = view.mixes.find((m) => m.mix === a.mix);
-        const saved = { mix: a.mix, name: a.name ?? was!.name, parts: a.parts, retired: null };
+        const saved = { mix: a.mix, name: a.name ?? was?.name ?? "as the game names it", parts: a.parts, retired: null };
         view = { ...view, mixes: was ? view.mixes.map((m) => (m === was ? saved : m)) : [...view.mixes, saved] };
       }
       if (a.kind === "set_rules") view = { ...view, days: view.days.map((d) => (d.owner === a.owner ? { ...d, rules: a.rules } : d)) };
@@ -49,7 +49,7 @@ assert.equal(one(p, ".mix-head .mix-new").textContent, NEW);
 assert.equal(listed(p).length, base.mixes.length);
 press(button(p, "\u2039"));
 
-// 2 and 4: it opens empty and unnamed, the name follows the cards, saving only saves it and goes back
+// 2 and 4: it opens empty and unnamed, nothing is named for the player, saving only saves it and goes back
 press(one(p, ".mix-new"));
 assert.ok(editing(p));
 assert.deepEqual(names(p), [], "no cards");
@@ -58,10 +58,10 @@ assert.equal(headName(p), NEW);
 assert.equal(saveButton(p).hidden, true, "nothing to save yet");
 add(p);
 const [card] = names(p);
-assert.equal(headName(p), card, "the name follows its cards");
+assert.ok(card);
 await save(p);
 assert.deepEqual(sent(p), ["save_mix"], "never put to work");
-assert.equal((p.server.asked[0]!.action as { name: string }).name, card);
+assert.equal((p.server.asked[0]!.action as { name: string | null }).name, null, "the game names it");
 assert.ok(!editing(p), "back where it was asked from");
 
 // begun and left, then asked for again: it starts empty, and the old mix was never touched
@@ -90,7 +90,7 @@ press(one(p, ".th-edit"));
 fromMore(p, "Save as new");
 await wait(20);
 assert.deepEqual(sent(p), ["save_mix"]);
-assert.equal(headName(p), (p.server.asked[0]!.action as { name: string }).name);
+assert.equal(headName(p), "as the game names it", "the copy, by the server's word");
 
 // saving an old mix that isn't on only saves it, and the page stays on it: the list is what puts a mix to work
 p = await up((v) => ({ ...v, mixes: [...v.mixes, { ...v.mixes[0]!, mix: "other", name: "Other" }] }));

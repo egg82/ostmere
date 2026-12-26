@@ -115,6 +115,11 @@ class SkillAhead(Wire):
     """When it comes as edited. None: never."""
 
 
+class MixName(Wire):
+    mix: Id
+    name: Words
+
+
 class Preview(Wire):
     """How things would stand. The stores are those in the view, in the same order."""
 
@@ -132,6 +137,8 @@ class Preview(Wire):
     """What the player's own mix comes to with no rule, tap or queue over it, at the rates it begins with. One that never lands isn't here."""
     skill_levels: list[SkillAhead]
     """Each skill that the player's mix raises as things stand or as edited, but none at its top."""
+    mix_names: list[MixName]
+    """Every mix of the copy, a new one too, by the name it would go by."""
 
 
 type Reply = Annotated[Shown | Refused | CatchingUp, Field(discriminator="kind")]

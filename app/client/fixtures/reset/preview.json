@@ -227,5 +227,11 @@
    "now_at": 17798400,
    "then_at": null
   }
+ ],
+ "mix_names": [
+  {
+   "mix": "m1",
+   "name": "Weekdays"
+  }
  ]
 }

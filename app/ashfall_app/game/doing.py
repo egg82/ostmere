@@ -35,6 +35,7 @@ from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
 from .show.desk import desk
+from .show.own import own_words
 from .show.party import unnamed
 from .show.places.carts import offered
 from .show.picked import lacks, picked
@@ -210,10 +211,10 @@ def _here(town: Town, who: PersonId | CrewId) -> bool:
 def _mix(catalogue: Catalogue, town: Town, action: SaveMix) -> Change | Refusal:
     """A card that isn't open can stay in a mix that has it, but not come into one."""
     was = next((m for m in town.economy.mixes if m.id == action.mix), None)
-    name = action.name if action.name is not None else was.name if was else None
+    name = action.name if action.name is not None else was.name if was else "" if town.economy.mixes else own_words(catalogue).get("first_mix", "")
     inside = [part.card if isinstance(part, CardShare) else part.mix for part in action.parts]
     mixes = {m.id: m.parts for m in town.economy.mixes} | {action.mix: action.parts}
-    if name is None or len(set(inside)) < len(inside) or any(p.share_bp <= 0 for p in action.parts) or sum(p.share_bp for p in action.parts) > WHOLE:
+    if len(set(inside)) < len(inside) or any(p.share_bp <= 0 for p in action.parts) or sum(p.share_bp for p in action.parts) > WHOLE:
         return Refusal(Why.BAD_SHAPE)
     if any(isinstance(p, MixShare) and (p.mix not in mixes or _holds(mixes, p.mix, action.mix)) for p in action.parts):
         return Refusal(Why.BAD_SHAPE)

@@ -12,6 +12,8 @@ HANDED = "handover"
 """The stamp in Story.since of the hand-over (game/handover): it has been made."""
 CREWS_JOBS = "crews_jobs"
 """The stamp of the one time that other crews' jobs were dropped from the mixes (economy/crews_mixes.py)."""
+MIX_NAMES = "mix_names"
+"""The stamp of the one time that a mix's given name was told from a typed one (economy/hands/mix_names.py)."""
 
 
 @dataclass(frozen=True)

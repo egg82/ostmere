@@ -8,7 +8,6 @@ import { kept, keyOf, mayRun, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
-const LONGEST_NAME = 40;
 const NONE: Mix = { mix: "", name: "", parts: [], retired: null };
 
 export class Editing {
@@ -18,7 +17,7 @@ export class Editing {
   /** The mix picked for somebody and not saved yet. */
   readonly picked = new Map<string, string>();
 
-  constructor(public view: View, readonly drafts: Drafts, private readonly firstName: string) {}
+  constructor(public view: View, readonly drafts: Drafts) {}
 
   get day(): Day {
     return this.view.days.find((d) => d.owner === this.owner) ?? this.view.days[0]!;
@@ -69,7 +68,7 @@ export class Editing {
   saving(): Action[] {
     const { mix, draft } = this;
     if (this.unsaved) {
-      return kept(draft.now).length > 0 ? this.savingAsNew(this.name) : [];
+      return kept(draft.now).length > 0 ? this.savingAsNew(this.named) : [];
     }
     if (this.stopped) return [];
     return edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) }, ...this.work(mix.mix)] : [];
@@ -81,31 +80,23 @@ export class Editing {
     const { mix, draft, day } = this;
     if (this.stopped || this.unsaved && (saved || kept(draft.now).length === 0)) return null;
     const id = this.unsaved ? freeId(this.view) : mix.mix;
-    const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.name : null, parts: kept(draft.now) }];
+    const save: Action[] = saved ? [] : [{ kind: "save_mix", mix: id, name: this.unsaved ? this.named : null, parts: kept(draft.now) }];
     return [...save, ...(day.running === id ? [] : [{ kind: "run_mix", owner: day.owner, mix: id } as const])];
   }
 
-  /** The new mix's name: the one the player gave, or else the one it would be given. */
-  get name(): string {
-    return this.unsaved ? this.named ?? this.given : this.mix.name;
-  }
-
-  /** What a new mix is called until the player names it: today's name for the first, and after it its cards in order, with a number where another has that name. */
-  get given(): string {
-    const { view, mix } = this;
-    if (view.mixes.length === 0) return this.firstName;
-    const name = kept(this.draft.now).map((p) => nameOf(view, mix, refOf(p))).join(" + ").slice(0, LONGEST_NAME).trim();
-    let n = 1;
-    const said = (): string => (n === 1 ? name : `${name} ${n}`);
-    while (view.mixes.some((m) => m.name === said())) n += 1;
-    return said();
+  /** The mix's name: the server's, which for a new mix that the player hasn't named is in what it foresaw. "": it isn't in yet. */
+  nameIn(foreseen: Wire["Preview"] | null): string {
+    if (!this.unsaved) return this.mix.name;
+    const id = freeId(this.view);
+    return this.named ?? foreseen?.mix_names.find((m) => m.mix === id)?.name ?? "";
   }
 
   private work(mix: string): Action[] {
     return this.goes ? [{ kind: "run_mix", owner: this.day.owner, mix }] : [];
   }
 
-  savingAsNew(name: string): Action[] {
+  /** `name`: what the player typed. Null: the game names it. */
+  savingAsNew(name: string | null): Action[] {
     const mix = freeId(this.view);
     return [{ kind: "save_mix", mix, name, parts: kept(this.draft.now) },
       ...this.work(mix)];

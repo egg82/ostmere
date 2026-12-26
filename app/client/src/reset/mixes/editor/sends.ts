@@ -32,16 +32,17 @@ export abstract class MixSends {
 
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
   protected async rename(name: string): Promise<void> {
-    if (!this.now || name === this.now.name) return;
+    if (!this.now || name === (this.now.named ?? this.now.mix.name)) return;
     const { mix, unsaved } = this.now;
     if (unsaved) { this.now.named = name; this.redraw(); return; }
     await this.send([{ kind: "save_mix", mix: mix.mix, name, parts: mix.parts }], null, () => {}, () => this.rename(name));
   }
 
+  /** `name`: what the player typed for the copy, or "". */
   protected async saveAs(name: string): Promise<void> {
     if (!this.now) return;
     const { unsaved, mix } = this.now, from = mix.mix, { owner } = this;
-    const doing = this.now.savingAsNew(name === "" || name === mix.name ? this.now.given : name);
+    const doing = this.now.savingAsNew(name || (unsaved ? this.now.named : null));
     await this.send(doing, from, () => {
       this.asking = null;
       if (unsaved) this.back(doing);

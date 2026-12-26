@@ -1,4 +1,4 @@
-// The first mix, as today's page has it: one Save names it as today's does and runs it. Leaving it unsaved keeps it, and the way in says so.
+// The first mix, as today's page has it: one Save runs it, and the server names it as today's does. Leaving it unsaved keeps it, and the way in says so.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { page, payload, wait, type Page } from "../page";
@@ -19,17 +19,16 @@ assert.deepEqual(names(p), added, "what was left is still there");
 
 press(button(p, "Save"));
 await wait(20);
-assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", none.view.own_words.find((w) => w.word === "first_mix")!.text], ["run_mix", null]]);
+assert.deepEqual(p.server.asked.map((a) => [a.action.kind, "name" in a.action ? a.action.name : null]), [["save_mix", null], ["run_mix", null]]);
 assert.ok(all(p, ".mix-ask").every((n) => n.hidden), "nothing is asked first");
 
-// a later one is offered its cards' names, and the player's own goes over them
+// a copy that the player hasn't named is left for the game to name
 p = await page(["mixes/small", "mixes/small_after"]);
 press(all(p, ".th-edit")[0]!);
-const given = names(p).join(" + ").slice(0, 40).trim();
 fromMore(p, "Save as new");
 await wait(20);
 assert.deepEqual(p.server.asked.map((a) => a.action.kind), ["save_mix"], "only saved");
-assert.equal((p.server.asked[0]!.action as { name: string }).name, given);
+assert.equal((p.server.asked[0]!.action as { name: string | null }).name, null);
 
 // a card that goes on by itself is never offered: the server wouldn't save a mix with it
 const alone = structuredClone(none), [byItself] = alone.view.cards.filter((c) => c.most === 0);

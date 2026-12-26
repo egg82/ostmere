@@ -3,10 +3,9 @@ from collections.abc import Iterable, Mapping, Sequence
 
 from ...design.effects import CardTarget
 from ...design.ids import EffectId
-from ...economy.hands.mixes import parts_in
-from ...economy.shares import WHOLE
+from ...economy.hands.mix_names import names_of
 from ...economy.hands.days import waits_of
-from ...economy.state import CardShare, Mix, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
+from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId
 from ..drawn import PersonView
 from ..screen import BillView, ClaimView, RaidView, SkillView, StoreView
@@ -15,6 +14,7 @@ from ..told import EndedView, Spoken
 from ..work import REST, TURNED_AWAY, WORK, DayView, Named
 from ..actions import Refusal
 from .desk import Desk
+from .hands import mixes as shown_mixes
 from .kept import kept_words
 from .places import page_name
 from .said import called
@@ -61,7 +61,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     if any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
         out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
-    out |= {(Named.MIX, m.id): m.name or _made(d, m) for m in mixes}
+    named = names_of(shown_mixes(d), lambda card: card_name(d, card) if card in d.catalogue.cards else "", d.words.page.get("idle", ""))
+    out |= {(Named.MIX, mix): word for mix, word in named.items()}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
     out |= {(Named.CREW, p.crew): own.get(f"crew:{p.crew}", "") for p in folk if p.crew}
     out |= {(Named.SKILL, e.until.skill): own.get(f"skill:{e.until.skill}", "")
@@ -106,12 +107,6 @@ def _claim(d: Desk, claim: ClaimView) -> str:
         return button
     shown = {c.id for c in d.cards}
     return next((card_name(d, t.card) for t in (effect.within if effect else ()) if isinstance(t, CardTarget) and t.card in shown), "")
-
-
-def _made(d: Desk, mix: Mix) -> str:
-    """A mix the game made has the name of its first card, or of idle time when no card is left in it."""
-    inner = parts_in({m.id: m.parts for m in d.save.economy.mixes}, mix.id, WHOLE, ())
-    return next((word for card, _ in inner if card in d.catalogue.cards and (word := card_name(d, card))), d.words.page.get("idle", ""))
 
 
 def card_name(d: Desk, card: CardId) -> str:

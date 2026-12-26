@@ -3943,6 +3943,23 @@
         "title": "MixGoal",
         "type": "object"
       },
+      "MixName": {
+        "additionalProperties": false,
+        "properties": {
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          }
+        },
+        "required": [
+          "mix",
+          "name"
+        ],
+        "title": "MixName",
+        "type": "object"
+      },
       "MixPart": {
         "additionalProperties": false,
         "properties": {
@@ -5149,6 +5166,14 @@
             },
             "title": "Skill Levels",
             "type": "array"
+          },
+          "mix_names": {
+            "description": "Every mix of the copy, a new one too, by the name it would go by.",
+            "items": {
+              "$ref": "#/components/schemas/MixName"
+            },
+            "title": "Mix Names",
+            "type": "array"
           }
         },
         "required": [
@@ -5160,7 +5185,8 @@
           "bar",
           "rows_full",
           "goals",
-          "skill_levels"
+          "skill_levels",
+          "mix_names"
         ],
         "title": "Preview",
         "type": "object"

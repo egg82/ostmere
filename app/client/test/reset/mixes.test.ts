@@ -185,7 +185,7 @@ addCard(p, maker);
 await wait(200);
 assert.ok(/\+0\.04(?!\d)/.test(rowTexts(p)[0]!), "a slow rate is never written as nought, and has two places");
 assert.deepEqual(foreseen.at(-1)!.map((a) => a.kind), ["save_mix", "run_mix"]);
-assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name), "the server refuses a new mix with no name");
+assert.ok(foreseen.at(-1)!.every((a) => a.kind !== "save_mix" || a.name === null), "the server names a new mix that the player hasn't");
 assert.equal(hidden(p), false);
 
 // SC40: the forecast says when a store fills or runs out, past its day by that day's pace; with no time from it, nothing of it moved: "over" the day
@@ -273,7 +273,7 @@ assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "delete_mix", mix
 assert.ok(!listed(p).includes(payload<Wire["Shown"]>("mixes/small").view.mixes.find((m) => m.mix === "m2")!.name));
 const ruledView = structuredClone(payload<Wire["Shown"]>("mixes/small").view);
 ruledView.days[1]!.rules = [{ kind: "mix", and_when: null, when: { kind: "store", store: "s04", over: true, comes_on: { kind: "units", units: 1 }, lets_go: { kind: "units", units: 0 }, name: "marbles" }, mix: "m1" }];
-assert.deepEqual(new Editing(ruledView, new Drafts(null), "").users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
+assert.deepEqual(new Editing(ruledView, new Drafts(null)).users, { people: ["Bertrand Attercliffe"], mixes: [], ruled: true });
 
 // no answer: the line says so and the button asks again
 p = await opened(SMALL);
