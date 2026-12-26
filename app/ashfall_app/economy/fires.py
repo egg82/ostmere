@@ -8,6 +8,7 @@ from .hands.claims import owe
 from .hands.first_shares import start_crews, start_with
 from .hands.fresh import answered, hurt_on
 from .hands.leaving import owed_by
+from .nights.mend import mended
 from ..design.cards import Card
 from ..design.conditions import Fact
 from ..design.effects import Effect
@@ -49,6 +50,7 @@ def fired(town: Town) -> Economy:
             owed = any(claim.source == effect.id and claim.done_at is None for claim in town.economy.claims)
             economy = town.economy if owed else owe(town, effect)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
+    town = replace(town, economy=mended(town))
     for effect in town.plan.first_shares:
         if effect.id not in town.economy.spent and acts(town, effect):
             town = replace(town, economy=start_with(town, effect))
