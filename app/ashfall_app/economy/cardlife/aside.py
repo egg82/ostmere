@@ -53,12 +53,12 @@ def kept(town: Town, wants: Mapping[tuple[CardId, StoreId], int]) -> Mapping[Sto
 def set_aside(town: Town) -> Economy:
     """What already lies in such a store goes into the piles, and each job is written down as started while it is."""
     economy, lines = town.economy, _alone(town)
-    wants = wanting(town) if lines else {}
-    found = _wanted(town, wants, lines) if wants else []
+    wants = wanting(town)
+    found = _wanted(town, wants, lines) if lines and wants else []
     gone = [name for name in economy.tallies if name.startswith(SINCE) and not _started(town, CardId(name.removeprefix(SINCE)))]
     since = {SINCE + card: economy.tallies.get(SINCE + card, economy.time) for card, _ in found}
     if gone or any(name not in economy.tallies for name in since):
-        economy = replace(economy, tallies={n: t for n, t in (economy.tallies | since).items() if n not in gone})
+        economy = replace(economy, tallies={n: t for n, t in {**economy.tallies, **since}.items() if n not in gone})
     for card, store in found:
         now = replace(town, economy=economy)
         if (some := min(wants[card, store], spare(now, store))) > 0:

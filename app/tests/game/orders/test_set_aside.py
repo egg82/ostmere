@@ -7,7 +7,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.settling.alike import Known
-from ashfall_app.economy.state import CardState
+from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -82,7 +82,7 @@ def test_the_wall_leaves_what_the_job_wants_until_it_has_begun(offered: Save, wa
     assert hourly(held, made, DRY, WALL) == 0 and hourly(held, made, DAMP, JOB) < 0
     assert not amount_in(held.economy, DRY)
     card = next(c for c in view(held, made).cards if c.card == JOB)
-    assert [(s, towards // QUANTITY_SCALE, n // QUANTITY_SCALE) for s, towards, n in card.inputs] == [(DAMP, laid(held, JOB), 24)]
+    assert card.inputs == ((DAMP, state_of(held.economy, JOB).pile[DAMP], 24 * QUANTITY_SCALE),)
     hour, going = begun_after(waiting, made)
     assert hour <= 12
     again = on(going, made, HOUR)
@@ -103,6 +103,10 @@ def test_one_step_and_thirty_come_to_the_same(waiting: Save, made: Catalogue) ->
     assert one.economy.stores == many.economy.stores and one.economy.cards == many.economy.cards
 
 
+def never(*_: object) -> None:
+    return None
+
+
 def test_a_town_settled_before_is_reused_to_the_same_end(waiting: Save, made: Catalogue, monkeypatch: pytest.MonkeyPatch) -> None:
     def walked() -> Save:
         save = waiting
@@ -111,7 +115,7 @@ def test_a_town_settled_before_is_reused_to_the_same_end(waiting: Save, made: Ca
         return save
 
     reused = walked()
-    monkeypatch.setattr(Known, "settles", lambda *_: None)
+    monkeypatch.setattr(Known, "settles", never)
     fresh = walked()
     assert reused.economy.stores == fresh.economy.stores and reused.economy.cards == fresh.economy.cards
 
@@ -139,7 +143,7 @@ def with_stone(save: Save) -> Save:
 def stone_shared(save: Save, made: Catalogue) -> Save:
     had = next(m for m in save.economy.mixes if m.id == MAIN).parts
     top = max(had, key=lambda p: p.share_bp)
-    mine: Action = SaveMix(MAIN, (*(replace(p, share_bp=p.share_bp - 1_000) if p == top else p for p in had), type(top)(STONE, 1_000)), None)
+    mine: Action = SaveMix(MAIN, (*(replace(p, share_bp=p.share_bp - 1_000) if p == top else p for p in had), CardShare(STONE, 1_000)), None)
     return did(save, made, mine)
 
 
