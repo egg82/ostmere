@@ -111,3 +111,19 @@ def test_a_job_with_a_share_is_tapped_as_before(offered: Save, made: Catalogue) 
     assert not card(view(mixed, made)).share_ask
     got = act(mixed, made, mixed.economy.time, StartShare(JOB, MAIN, parts(offered)), mixed.actions)
     assert isinstance(got, Refusal) and got.why is Why.GONE
+
+
+def test_a_job_tapped_short_of_a_store_asks_too_and_is_not_tapped_again(offered: Save, made: Catalogue) -> None:
+    economy = offered.economy
+    bare = {**economy.cards, JOB: replace(economy.cards[JOB], pile={})}
+    empty = {**economy.stores, WOOD: replace(economy.stores[WOOD], start_value=0)}
+    tapped = did(replace(offered, economy=replace(economy, cards=bare, stores=empty)), made, Send(JOB, ()))
+    assert state_of(tapped.economy, JOB).tapped and state_of(tapped.economy, JOB).work is None
+    assert card(view(tapped, made)).share_ask
+    mixed = did(tapped, made, StartShare(JOB, MAIN, parts(tapped)))
+    assert state_of(mixed.economy, JOB) == state_of(tapped.economy, JOB)
+    assert amount_in(mixed.economy, WOOD) == amount_in(tapped.economy, WOOD)
+    on = advance(mixed, made, mixed.economy.time + 20 * HOUR).save
+    assert state_of(on.economy, JOB).work is not None
+    seen = card(view(on, made))
+    assert not seen.share_ask and not seen.nobody_on

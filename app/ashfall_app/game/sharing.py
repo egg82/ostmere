@@ -12,7 +12,7 @@ from ..economy.hands.mixes import has_share, runs
 from ..economy.hands.people import anothers, jobs_of_crews
 from ..economy.limits.floors import spare
 from ..economy.stages import between, mixable, own_days, taps, under_way
-from ..economy.state import CardShare, Day
+from ..economy.state import CardShare, CardState, Day
 from ..economy.stores import Town
 from ..engine.core.ids import StoreId
 from .actions import Action, Refusal, RunMix, SaveMix, Send, StartShare, Why
@@ -25,8 +25,8 @@ type Do = Callable[[Save, Catalogue, Action, Seam], Given | Refusal]
 
 
 def asks_share(town: Town, card: Card) -> bool:
-    """A job after the opening that the player's running mix would work and has no share of (765): begun already, or waiting for a
-    tap. Not one whose people are picked, a crew's, one with no work in it or a line."""
+    """A job after the opening that the player's running mix would work and has no share of (765): begun already, waiting for a
+    tap, or tapped while short of a store and not begun. Not one whose people are picked, a crew's, one with no work in it or a line."""
     picked = isinstance(card.doer, ByParty) and not card.at_share
     if card.stretch == OPENING or picked or card.standing is not None or own_days(card, town.facts) or not first(card.work_hh, town.facts.holds):
         return False
@@ -35,13 +35,18 @@ def asks_share(town: Town, card: Card) -> bool:
         return False
     if card.id in anothers(town) or any(card.id in jobs for jobs in jobs_of_crews(town)[0].values()):
         return False
-    return under_way(state) or taps(card, town.facts) and between(state, card) and not state.tapped and is_open(town, card)
+    return under_way(state) or taps(card, town.facts) and between(state, card) and is_open(town, card)
+
+
+def tapped_short(state: CardState) -> bool:
+    """Tapped and not begun: it starts by itself once the stores can pay, so a share asks nothing of them now."""
+    return state.tapped and not under_way(state)
 
 
 def short_of(town: Town, card: Card) -> tuple[tuple[StoreId, int], ...]:
-    """What a job that isn't begun still asks of each store that can't give it now."""
+    """What a job that isn't begun still asks of each store that can't give it now. None for one that is tapped."""
     state = state_of(town.economy, card.id)
-    if under_way(state):
+    if under_way(state) or state.tapped:
         return ()
     rest = ((store, n - state.pile.get(store, 0)) for store, n in asks(town, card, None).items())
     return tuple((store, n) for store, n in rest if n > spare(town, store))
@@ -60,7 +65,8 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     steps: list[Action] = [SaveMix(action.mix, action.parts)]
     if running is None:
         steps.append(RunMix(PLAYER, action.mix))
-    if not under_way(state_of(save.economy, card.id)):
+    state = state_of(save.economy, card.id)
+    if not under_way(state) and not state.tapped:
         steps.append(Send(card.id, ()))
     given = Given(save, ())
     for step in steps:
