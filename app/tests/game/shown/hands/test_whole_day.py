@@ -145,3 +145,11 @@ def test_the_other_jobs_wait_for_the_hands_and_can_be_put_in_next() -> None:
     [card] = [c for c in view(started(catalogue), catalogue).cards if c.card == SHED]
     assert card.lacks is not None and card.lacks.why is Why.BUSY
     assert (card.may_queue, card.opens_at) == (True, LASTS)
+
+
+def test_its_bar_runs_over_the_hours_it_takes() -> None:
+    """It has no hand-hours, so its bar is the time of it: the strip and its own row draw it from these."""
+    catalogue = catalogue_of()
+    save = advance(started(catalogue), catalogue, HOUR).save
+    [card] = [c for c in view(save, catalogue).cards if c.card == CLIMB]
+    assert (card.work, card.done_work, card.ready_at) == (LASTS, HOUR, LASTS)
