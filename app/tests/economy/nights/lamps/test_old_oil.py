@@ -1,6 +1,5 @@
 """The old oil left (757): jars brought home, kept as jars, ten lamp-nights in each, and burned down by the causeway and the walks
 at 6 lamp-nights a night in a Still and 4 out of one. Open, the town's other lamps take 11 a night, and those two 4."""
-from dataclasses import replace
 from fractions import Fraction
 
 import pytest
@@ -67,7 +66,8 @@ def test_with_no_jar_brought_nothing_is_counted_or_gone(made: Catalogue) -> None
 
 
 def test_one_jar_is_two_nights_and_half_of_a_third(made: Catalogue) -> None:
-    economy, facts, seen = new(made, 1), told(1), []
+    economy, facts = new(made, 1), told(1)
+    seen: list[tuple[object, bool, Fraction]] = []
     for _ in range(4):
         economy = night(made, economy, facts)
         seen.append((said(made, economy, facts), gone(made, economy, facts), oil_burned(economy)))
@@ -94,7 +94,7 @@ def test_one_step_burns_what_many_do(made: Catalogue, jars: int) -> None:
     for time in range(NIGHTFALL // 7, DAY + 1, NIGHTFALL // 7):
         cut = to(made, cut, facts, min(time, DAY))
     cut = to(made, cut, facts, DAY)
-    assert (cut.stores["jars"], cut.stores["lamp_nights"]) == (whole.stores["jars"], whole.stores["lamp_nights"])
+    assert [cut.stores[StoreId(s)] for s in ("jars", "lamp_nights")] == [whole.stores[StoreId(s)] for s in ("jars", "lamp_nights")]
 
 
 def test_a_jar_brought_after_the_last_is_burned_is_there_to_burn(made: Catalogue) -> None:
