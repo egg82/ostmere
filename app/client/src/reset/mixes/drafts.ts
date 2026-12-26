@@ -82,7 +82,7 @@ export class Drafts {
   }
 
   /** What the mix's draft has in it that isn't saved: none where it has no job. */
-  work(mix: string): readonly Part[] {
+  work(mix: string): Part[] {
     return this.has(mix) ? kept(this.by.get(mix)!.now) : [];
   }
 
