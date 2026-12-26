@@ -13,9 +13,10 @@ const theirs = hard.days.slice(1).find((d) => !d.is_crew)!;
 const mix = hard.mixes.find((m) => m.mix === (theirs.running ?? theirs.active))!;
 const day: Wire["Day"] = { ...theirs, owner: "one", name: them.name, is_crew: true, person: them.person };
 
-const town = async (card: string | null): Promise<Page> => {
+const town = async (card: string | null, parts: Wire["View"]["mixes"][number]["parts"] = mix.parts): Promise<Page> => {
   const change = (v: Wire["View"]): Wire["View"] => ({
     ...v, days: [...v.days, day],
+    mixes: v.mixes.map((m) => (m.mix === mix.mix ? { ...m, parts } : m)),
     people: v.people.map((x) => (x.person === them.person ? { ...x, card, doing: `${them.name}: ${card ? job.name : "at work"}` } : x)),
     cards: v.cards.map((c) => (c.card === job.card ? { ...c, ready_at: v.at + 60, work: 120, done_work: null } : c)),
   });
@@ -37,6 +38,18 @@ assert.ok(row.querySelector(".person-gives")!.textContent.includes(hard.stores.f
 assert.ok(row.querySelector(".person-mix")!.textContent.includes(mix.name));
 assert.equal(row.querySelectorAll(".mix-split > span").length, mix.parts.length);
 assert.ok(!row.querySelector(".heard-only")!.textContent.includes("crew"), "the day is named after the person");
+
+// a mix that is the job they are on alone says nothing the row does not (by its parts, whatever it is called): the arrow stays
+for (const [parts, shown] of [
+  [[{ kind: "card", card: job.card, share: 100, name: job.name, finished: false }], false],
+  [[{ kind: "card", card: "other", share: 100, name: job.name, finished: false }], true],
+  [[{ kind: "card", card: job.card, share: 60, name: job.name, finished: false }, { kind: "card", card: "other", share: 40, name: "x", finished: false }], true],
+] as const) {
+  p = await town(job.card, [...parts]);
+  const [on] = rows(p) as [FakeEl];
+  assert.equal(on.querySelector(".person-mix") !== null, shown, JSON.stringify(parts.map((x) => [x.card, x.share])));
+  assert.equal(on.querySelector(".mix-split") !== null, shown);
+}
 
 // on nothing that may be named: the line, and no bar or anything about what it brings
 p = await town(null);
