@@ -9,7 +9,7 @@ from ...design.ids import EffectId, PlaceId
 from ...design.parts.cart_load import CartLoad
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..changes import shift
+from ..changes import admitted, goes_in, held, shift
 from ..limits.floors import spare
 from ..plan import NIGHTFALL, POST_FUEL, town_stores
 from ..shares import NONE
@@ -58,7 +58,8 @@ def landed(town: Town) -> Economy:
     economy = town.economy
     if not (here := [load for load in economy.loads if _due(economy, load)]):
         return economy
-    there = min(amount_in(economy, POST_FUEL) + sum(load.amount for load in here), max(cap(town, POST_FUEL), amount_in(economy, POST_FUEL)))
+    had = amount_in(economy, POST_FUEL)
+    there = had + admitted(town, POST_FUEL, sum(load.amount for load in here), True)
     return replace(_with(economy, POST_FUEL, there), loads=tuple(load for load in economy.loads if load not in here))
 
 
@@ -108,7 +109,8 @@ def post_dry(town: Town, rates: Mapping[StoreId, Fraction]) -> bool:
     for _ in range(MOST - economy.tallies.get(NIGHTS, 0)):
         if there < need:
             return True
-        there = min(there - need + comes, most)
+        there -= need
+        there += goes_in(comes, max(0, most - there), most, True)
         later, comes = _after(_day_on(later, rates))
     return False
 
@@ -119,7 +121,8 @@ def _day_on(town: Town, rates: Mapping[StoreId, Fraction]) -> Town:
         stores = [rate.out_of] if rate.out_of else town_stores(town.plan.catalogue.effects[rate.load.rate]) if rate.load else ()
         for store in stores:
             by = max(int(rates.get(store, NONE) * 24 * QUANTITY_SCALE), -amount_in(town.economy, store))
-            town = replace(town, economy=shift(town, store, by))
+            room = held(town, store).room
+            town = replace(town, economy=shift(town, store, by if room is None else min(by, room)))
     return town
 
 

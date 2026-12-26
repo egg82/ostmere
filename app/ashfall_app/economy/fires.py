@@ -16,7 +16,7 @@ from ..design.effects import Effect
 from ..design.scenes.landing import falls_due, last_stage
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
-from .changes import held, shift, unlaid
+from .changes import admitted, held, shift, unlaid
 from .food import STRIPS, is_food, stewed
 from .limits.kinds import off_loads, starts
 from .nights.bound import hauled, lifted as stones_up, lit
@@ -104,7 +104,7 @@ def _with(town: Town, card: Card, state: CardState) -> Town:
     for effect in town.plan.with_card.get(card.id, ()):
         gone = trip is not None and effect.as_they_leave
         if falls_due(card, effect, None, state.stage, last) and effect.id not in folded and not gone and not is_food(card, effect) and acts_on(went, effect, trip):
-            town = _by(town, effect, walkers(effect, card.id, trip, state.before))
+            town = _by(town, effect, walkers(effect, card.id, trip, state.before), card.comes_again)
     return town
 
 
@@ -113,7 +113,7 @@ def taken_along(town: Town, card: Card, trip: Trip) -> Economy:
     leaving = replace(town, facts=as_it_went(town, card.id, trip, trip.settings))
     for effect in town.plan.with_card.get(card.id, ()):
         if effect.as_they_leave and acts_on(leaving, effect, trip):
-            town = _by(town, effect, walkers(effect, card.id, trip, {}))
+            town = _by(town, effect, walkers(effect, card.id, trip, {}), card.comes_again)
     for effect in town.plan.owed_leaving.get(card.id, ()):
         stayer = leaving.facts.value((Fact.STATE, place)) if (place := effect.in_place_of) else None
         if acts_on(leaving, effect, trip) and owed_by(effect, card, trip, stayer):
@@ -121,7 +121,7 @@ def taken_along(town: Town, card: Card, trip: Trip) -> Economy:
     return town.economy
 
 
-def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
+def _by(town: Town, effect: Effect, times: Fraction = WHOLE, again: bool = False) -> Town:
     effect = in_dry_wood(town, effect)
     for store in town_stores(effect):
         there = held(town, store)
@@ -129,7 +129,9 @@ def _by(town: Town, effect: Effect, times: Fraction = WHOLE) -> Town:
             continue
         by = int(times * signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE)
         least = -there.stock if effect.past_floor else -spare(town, store)
-        by = max(by, least) if there.room is None else max(least, min(by, there.room))
+        by = max(by, least)
+        if by > 0:
+            by = admitted(town, store, by, again)
         if effect.out_of:  # Carried over from another store (EN130's tank from the reserve): no more than is there.
             by = min(by, held(town, effect.out_of).stock)
             town = replace(town, economy=shift(town, effect.out_of, -by))

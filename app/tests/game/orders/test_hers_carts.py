@@ -74,9 +74,9 @@ def town(made: Catalogue) -> Save:
     return bought(made, 500)
 
 
-@pytest.mark.parametrize(("carts", "gone", "in_"), [(0, 0, 0), (1, 24, 96), (3, 72, 150)])
+@pytest.mark.parametrize(("carts", "gone", "in_"), [(0, 0, 0), (1, 24, 96), (3, 72, 288)])
 def test_the_first_carts_come_as_they_are_set(made: Catalogue, town: Save, carts: int, gone: int, in_: int) -> None:
-    """The store has room for 150, and what has none is lost as any income is."""
+    """The store has room for 150, and a week's load larger than it goes in whole while there is any room (847)."""
     assert paid(town, made, carts)[1] == (gone, in_)
 
 
@@ -90,7 +90,7 @@ def test_by_the_number_set_then(made: Catalogue, town: Save) -> None:
     save = on(save, made, 4 * DAY)
     before = emptied(save)
     after = on(before, made, DAY)
-    assert has(after, CHARCOAL) == 150 and has(before, MEALS) - has(after, MEALS) == 48
+    assert has(after, CHARCOAL) == 192 and has(before, MEALS) - has(after, MEALS) == 48
 
 
 def test_off_and_on_again_brings_none_sooner(made: Catalogue, town: Save) -> None:
@@ -101,7 +101,7 @@ def test_off_and_on_again_brings_none_sooner(made: Catalogue, town: Save) -> Non
 
 def test_short_of_meals_for_one_of_three(made: Catalogue) -> None:
     save, moved = paid(bought(made, 60), made, 3)
-    assert moved == (48, 150) and has(save, MEALS) == 12
+    assert moved == (48, 192) and has(save, MEALS) == 12
 
 
 def test_none_while_the_pot_is_dry_and_they_come_once_it_is_not(made: Catalogue, town: Save, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -183,6 +183,11 @@ class Card:
     between: EffectId | None = None
     """The rate that says how long after one party left the next goes by itself (EN89). Once it has had its first, it has no last."""
 
+    @property
+    def comes_again(self) -> bool:
+        """What it brings is a load that comes again, and no once-only gift (847): it has `again`, or no last stage."""
+        return self.again is not None or self.stages is None
+
 
 @dataclass(frozen=True)
 class Crew:
