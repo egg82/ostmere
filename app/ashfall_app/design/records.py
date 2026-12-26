@@ -47,6 +47,9 @@ class StateDef:
     """Whose lasting mark this flag is (EN107)."""
     ash: Mapping[str, int] = field(default_factory=dict[str, int])
     """On the season: by its values, how many times what falls in the opening is in the air."""
+    waits: tuple[CardId, ...] = ()
+    """The jobs that wait while it holds, with `waits_word`, a word of the state kind, as the reason."""
+    waits_word: str = ""
 
 
 @dataclass(frozen=True)
