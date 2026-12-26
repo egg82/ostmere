@@ -87,7 +87,6 @@
 {"name": "game:share_days_left", "means": "days left at the share that is set"}
 {"name": "game:days_denis_gate", "means": "days since Denis went over to hang the gatehouse door"}
 {"name": "game:days_last_still", "means": "days the last Still took"}
-{"name": "game:lamps_town", "means": "lamps in the town"}
 {"name": "game:boots_by_fire", "means": "pairs of boots by the fire"}
 {"name": "game:beside_name", "means": "name of whoever beside_is holds"}
 {"name": "game:bowls_tonight", "means": "bowls on the table tonight"}

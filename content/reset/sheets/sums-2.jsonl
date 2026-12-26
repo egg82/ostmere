@@ -223,7 +223,6 @@
 {"stretch": "iv-4", "from": "hours_out of lens_proving, with the live rates on it, in words with the unit", "source": "(out:lens_proving - flats:lens_proving) / 24", "as": "days"}
 {"stretch": "iv-4", "from": "hours_out of lens_store, with the live rates on it, in words with the unit", "source": "(out:lens_store - flats:lens_store) / 24", "as": "days"}
 {"stretch": "iv-4", "from": "hours_out of lens_strip, with the live rates on it, in words with the unit", "source": "(out:lens_strip - flats:lens_strip) / 24", "as": "days"}
-{"stretch": "iv-4", "from": "lamps in the town, less one", "source": "game:lamps_town - 1"}
 {"stretch": "iv-4", "from": "pairs of boots by the fire", "source": "game:boots_by_fire"}
 {"stretch": "iv-4", "from": "r_chest_hours", "source": "rate:iv-4/r_chest_hours"}
 {"stretch": "iv-4", "from": "r_down_escort", "source": "rate:iv-4/r_down_escort"}
