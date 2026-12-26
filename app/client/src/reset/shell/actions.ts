@@ -9,6 +9,8 @@ import { stands } from "./turn/unchanged";
 
 export type Action = Wire["ActRequest"]["action"];
 type Refused = Wire["Refused"];
+/** What of a mix may be asked for again as the same request: asked twice it is meant once. A second tap on a card is a second tap. */
+const ONCE: ReadonlySet<Action["kind"]> = new Set(["save_mix", "save_own", "run_mix", "delete_mix"]);
 
 export class Actions {
   private last: Promise<unknown> = Promise.resolve();
@@ -18,6 +20,8 @@ export class Actions {
   private readonly lines = new Set<string>();
   private readonly edges = new Set<string>();
   private readonly scenes = new Set<string>();
+  /** The last of ONCE that got no answer, and the count it was made against: by that the server knows it again (game/counts.py). */
+  private unheard: { asked: string; after: number } | null = null;
   /** Told of each action that the server has done. */
   done: (action: Action) => void = () => undefined;
 
@@ -40,11 +44,24 @@ export class Actions {
       if (action.kind === "scene_shown") return this.sceneShown(action.scene_id);
       const now = this.held.view;
       const after = pressed === null ? this.count() : now && stands(action, pressed, now) ? now.actions : pressed.actions;
-      return this.settle(() => this.server.act({ after, action }));
+      return this.acted(after, action);
     }).then((refused) => {
       if (!refused) this.done(action);
       return refused;
     });
+  }
+
+  private async acted(after: number, action: Action): Promise<Refused | null> {
+    const asked = JSON.stringify(action);
+    const request = { after: this.unheard?.asked === asked ? this.unheard.after : after, action };
+    try {
+      const refused = await this.settle(() => this.server.act(request));
+      this.unheard = null;
+      return refused;
+    } catch (lost) {
+      if (ONCE.has(action.kind)) this.unheard = { asked, after: request.after };
+      throw lost;
+    }
   }
 
   /** What a card would say of this party. Nothing is sent. */
