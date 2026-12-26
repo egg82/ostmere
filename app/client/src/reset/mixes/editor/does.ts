@@ -5,6 +5,7 @@ import { itemsHeld, itemsRate, underWritten } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { el } from "../../../ui/dom";
+import { span } from "../../shell/clock";
 import { inSaid, landsIn, saying, until, type Until } from "../facts";
 
 type Preview = Wire["Preview"];
@@ -161,9 +162,9 @@ export function skillsOf(ctx: ScreenContext, sides: Sides, card: string): Line[]
 function levelLands(ctx: ScreenContext, { was, pending }: Sides, to: Preview, s: Preview["skill_levels"][number]): (Node | string)[] {
   const before = was === "view" ? (s.now_at !== null && s.now_at <= to.until_at ? { at: s.now_at, by: to } : null)
     : was && { at: was.skill_levels.find((w) => w.skill === s.skill)?.then_at, by: was };
-  const from = before && before.at !== undefined ? { at: before.at, said: landsIn(ctx, before.at, before.by) } : null;
+  const from = before && before.at !== undefined ? { at: before.at, said: landsIn(ctx, before.at, before.by, span) } : null;
   if (pending) return soon(ctx, from && from.at !== null ? from.said : null);
-  const said = landsIn(ctx, s.then_at, to);
+  const said = landsIn(ctx, s.then_at, to, span);
   if (said === null) return [];
   if (from && from.at !== null && s.then_at !== null) return times(ctx, "goal_in", from.said, said);
   const old = from && from.said !== null ? inSaid(ctx, from.at, from.said) : null;
