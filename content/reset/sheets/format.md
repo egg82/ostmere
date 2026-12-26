@@ -338,6 +338,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `pool` names the rate that says how much the card can make in all. When that is spent, the card ends, unless a rate puts some back, as `r_home_regrow` does: then it makes only what has come back, and the rest of its share goes to the rest of the mix.
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
 - An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, or `claim` where it is hours, places or carts and no store at all.
+- `"rounds": "up"` on an item in `ui-words.jsonl`: wherever the page says how much of it is held, a part counts as a whole one. Prices, the bars of a need, the levels a rule waits for and percentages go by what is really there.
 
 ## Crews and the season's bill
 
