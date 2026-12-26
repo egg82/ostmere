@@ -1939,9 +1939,9 @@
             "description": "The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to\nthe hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."
           },
           "gives": {
-            "description": "The stores on screen that it makes.",
+            "description": "The stores that it makes, had or not. One the town has never had isn't among the view's `stores`.",
             "items": {
-              "$ref": "#/components/schemas/Id"
+              "$ref": "#/components/schemas/Thing"
             },
             "title": "Gives",
             "type": "array"
@@ -1964,6 +1964,17 @@
               }
             ],
             "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists\nare empty while the line is closed."
+          },
+          "fill": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Motion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does."
           },
           "round_hour": {
             "anyOf": [
@@ -2029,6 +2040,7 @@
           "gives",
           "makes",
           "hour",
+          "fill",
           "round_hour"
         ],
         "title": "Card",

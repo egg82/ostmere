@@ -2,6 +2,7 @@
 then what the kitchen gives."""
 from collections.abc import Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
@@ -12,6 +13,7 @@ from ashfall_app.design.effects import CardTarget
 from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.cardlife import one_round
 from ashfall_app.economy.cards import Wait, send, state_of, waits
+from ashfall_app.economy.changes import gain
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
@@ -116,14 +118,36 @@ def test_a_walk_that_is_out_on_an_old_save_keeps_what_it_took(made: Catalogue) -
     assert there(now.economy, "dried_caps") == 40 and there(now.economy, "walked_meat") == 90
 
 
-def test_a_walk_on_walked_meat_brings_home_its_whole_load(made: Catalogue) -> None:
+def brought(made: Catalogue, kitchen: str, had: Mapping[str, int], then: str) -> tuple[int, int, int]:
+    """A walk's load of charwood as the card says it before it leaves and while it is out, and as its pay comes to. It leaves with
+    `kitchen`, and `then` is the kitchen from then on."""
     card = walk(made)
-    loads = dict[tuple[str, str], int]()
-    for kitchen, food in (("smokehouse", "plain"), ("stewpot", "plain"), ("stewpot", "walked")):
-        town = town_of(made, [card], kitchen, food, holding()).now().town
-        loads[kitchen, food] = one_round.makes(town, town.plan.catalogue.cards[card.id])[CHARWOOD]
-    whole = loads["smokehouse", "plain"]
-    assert loads["stewpot", "walked"] == whole > loads["stewpot", "plain"]
+    loop = town_of(made, [card], kitchen, "walked", stock([card], 2, **had))
+    before = loop.now().town
+    said = one_round.makes(before, before.plan.catalogue.cards[card.id])[CHARWOOD]
+    assert loop.run(1) is None
+    later = town_of(made, [card], then, "plain", loop.economy)
+    town = later.now().town
+    out = one_round.makes(town, town.plan.catalogue.cards[card.id])[CHARWOOD]
+    assert (done := later.run(13 * 3600)) is not None and done.last
+    town = later.now().town
+    return said, out, gain(town, (town.plan.catalogue.cards[card.id].pays[0][0],))[CHARWOOD]
+
+
+@pytest.mark.parametrize(("kitchen", "had", "then", "cooked"), [
+    pytest.param("stewpot", {"meals": 99}, "stewpot", True, id="meals"),
+    pytest.param("stewpot", {"meals": 99, "walked_meat": 5}, "stewpot", True, id="meals for the rest"),
+    pytest.param("stewpot", {"walked_meat": 90}, "stewpot", False, id="walked strips"),
+    pytest.param("stewpot", {"dried_caps": 40}, "stewpot", False, id="mushrooms"),
+    pytest.param("stewpot", {"dried_caps": 40, "walked_meat": 5}, "stewpot", False, id="both"),
+    pytest.param("stewpot", {"meals": 99}, "smokehouse", True, id="the pot goes while it is out"),
+    pytest.param("smokehouse", {"smoked_strips": 99}, "stewpot", False, id="the pot comes while it is out")])
+def test_only_a_walk_that_took_meals_brings_less(made: Catalogue, kitchen: str, had: dict[str, int], then: str, cooked: bool) -> None:
+    amount = walk(made).pays[0][0].amount
+    assert isinstance(amount, Fraction)
+    whole = int(amount) * units(1)
+    load = whole * 3 // 4 if cooked else whole
+    assert brought(made, kitchen, had, then) == (load, load, load)
 
 
 def test_a_card_that_is_no_walk_keeps_asking_for_strips(made: Catalogue) -> None:
@@ -135,16 +159,3 @@ def test_a_card_that_is_no_walk_keeps_asking_for_strips(made: Catalogue) -> None
         town = town_of(made, others, "stewpot", "walked", economy).now().town
         takes.append({card.id: one_round.takes(town, town.plan.catalogue.cards[card.id]) for card in others})
     assert takes[0] == takes[1] and any(STRIPS in price for price in takes[1].values())
-
-
-def test_each_load_strung_up_is_put_by_as_it_comes_off_the_pot(made: Catalogue) -> None:
-    pick = made.cards[CardId("pick_bloom")]
-    rates = {name: e for name, e in made.effects.items() if name.startswith("i-3/")}
-    only = replace(made, cards={pick.id: replace(pick, when=ALWAYS, needs={})}, effects=rates, people={})
-    facts = {(Fact.OPENED, "i-3"): True, (Fact.OPENED, pick.stretch): True, (Fact.OPENED, "one"): True,
-             (Fact.STATE, "caps_way"): "dry", (Fact.STATE, "o_bloom"): "pick"}
-    loop = begun(holding(meals=200), only, facts, hands={"pick_bloom": 1})
-    while loop.run(20 * 3600) is not None:
-        pass
-    assert state_of(loop.economy, pick.id).stage == pick.stages
-    assert there(loop.economy, "dried_caps") == 200 - there(loop.economy, "meals") > 0

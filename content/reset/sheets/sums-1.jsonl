@@ -44,6 +44,7 @@
 {"stretch": "i-3", "from": "meals a load", "source": "pays:pick_bloom.meals"}
 {"stretch": "i-3", "from": "people at the gate", "source": "5"}
 {"stretch": "i-3", "from": "rate r_bait_meat", "source": "rate:i-3/r_bait_meat"}
+{"stretch": "i-3", "from": "r_caps_strung", "source": "rate:i-3/r_caps_strung"}
 {"stretch": "i-3", "from": "rate r_caps_string", "source": "rate:i-3/r_caps_string"}
 {"stretch": "i-3", "from": "rate r_edward_cord", "source": "rate:i-2/r_edward_cord"}
 {"stretch": "i-3", "from": "rate r_edward_cord_spike", "source": "rate:i-2/r_edward_cord_spike"}

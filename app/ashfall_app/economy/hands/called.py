@@ -5,6 +5,7 @@ from dataclasses import replace
 from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
+from ..cardlife.aside import set_aside
 from ..cards import Wait, all_day, started, state_of, waits
 from ..limits import rule_lines
 from ..shares import Table
@@ -23,7 +24,7 @@ from .until import done_turns, is_there, queued_share
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, _left, _handed_back, _bar_full, let_go, _handed, started, called, _next):
+    for step in (paced, _left, _handed_back, _bar_full, let_go, _handed, set_aside, started, called, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy

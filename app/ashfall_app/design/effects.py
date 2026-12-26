@@ -169,8 +169,7 @@ class Bound(Enum):
 
 @dataclass(frozen=True)
 class Measured:
-    """The sheets' `game`: a number, or a group of things, that the economy works out. `name` must be one economy/measures.py
-    has."""
+    """The sheets' `game`: a number, or a group of things, that the economy works out. `name` must be one economy/measures.py has."""
 
     name: str
 
@@ -248,6 +247,8 @@ class Effect:
     instead: Instead | None = None
     stages: tuple[int, ...] = ()
     """On a card's TIME: only these stages change, and `amount` is shared out evenly over them (EN138)."""
+    at_end: bool = False
+    """A rate per `each` that waits for the whole card: it isn't `for` a load of it (841)."""
     change: StateId | None = None
     """On a wait: `amount` is the wait of this state's change alone. Every other change of its kind waits as it did."""
     as_they_leave: bool = False

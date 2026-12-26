@@ -2,7 +2,7 @@
 from ...economy.cards import Wait
 from ...economy.cardlife.standing import Unfilled
 from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
-from .base import Amount, At, HandSeconds, Id, Price, Seconds, Thing, Wire, Words
+from .base import Amount, At, HandSeconds, Id, Motion, Price, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
 
 
@@ -285,14 +285,16 @@ class Card(Wire):
     work_a_day: HandSeconds | None
     """The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""
-    gives: list[Id]
-    """The stores on screen that it makes."""
+    gives: list[Thing]
+    """The stores that it makes, had or not. One the town has never had isn't among the view's `stores`."""
     makes: list[Amount]
     """What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
     that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure."""
     hour: Hour | None
     """What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
     are empty while the line is closed."""
+    fill: Motion | None
+    """An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does."""
     round_hour: Hour | None
     """What the round of a job that never ends takes and makes in an hour at it, at the pace a mix works it, for "Add job". Null: the job
     ends, has no round (`hour` says it) or is a party's."""

@@ -18,13 +18,13 @@ from .cardlife.comes_round import not_yet
 from .cardlife.hurts import mended
 from .cardlife.odds import odds_now, parts
 from .changes import ends, held, shift
-from .fires import taken_along
-from .food import fed, spared
+from .fires import between_loads, taken_along
+from .food import fed, noted, spared
 from .hands.by_share import by_share
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .limits.runs import spent_on
-from .stages import between, by_level, finished, goes, needs_met, own_days, takes_hands, taps
+from .stages import between, by_level, finished, goes, needs_met, own_days, players_start, takes_hands, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back, drilled
@@ -158,7 +158,7 @@ def _start(town: Town, card: Card) -> Economy:
     once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
     people = trip.people if trip else ()
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
-    started = replace(state, chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
+    started = replace(state, tapped=state.tapped or players_start(card), chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
                       pays=frozenset(e.id for e, _ in card.pays if facts.holds(e.when)) if card.passes else None,
                       settings=settings, whole_day=bool(days), next_party=() if once else state.next_party)
     if takes_hands(card, facts) and state.tapped:
@@ -227,10 +227,11 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last, stage = ends(replace(town, economy=economy), card, state.stage + 1)
     economy = drilled(replace(town, economy=economy), card, state.trip) if last else economy
+    economy = noted(replace(town, economy=economy), card, lambda: state.paid) if last else economy
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if last and state.trip and not card.at_share else economy
     trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
     after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
-                    last_trip=trip if last else state.last_trip, owed=last)
+                    last_trip=trip if last else state.last_trip, owed=last or between_loads(town, card, stage))
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     for store, n in brought.items():

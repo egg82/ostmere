@@ -116,10 +116,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s00"
+     {
+      "id": "s00",
+      "name": "buttons"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -200,10 +204,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s01"
+     {
+      "id": "s01",
+      "name": "red paint"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -284,10 +292,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s02"
+     {
+      "id": "s02",
+      "name": "tin kettles"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -368,10 +380,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s03"
+     {
+      "id": "s03",
+      "name": "sheets of hand-pressed blotting paper"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -452,10 +468,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s04"
+     {
+      "id": "s04",
+      "name": "marbles"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -536,10 +556,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s05"
+     {
+      "id": "s05",
+      "name": "rope"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -620,10 +644,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s06"
+     {
+      "id": "s06",
+      "name": "candles"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -704,10 +732,14 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s07"
+     {
+      "id": "s07",
+      "name": "biscuits"
+     }
     ],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -790,6 +822,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -872,6 +905,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -954,6 +988,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1036,6 +1071,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1118,6 +1154,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1200,6 +1237,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1282,6 +1320,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1364,6 +1403,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1446,6 +1486,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1528,6 +1569,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1610,6 +1652,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1692,6 +1735,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1774,6 +1818,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1856,6 +1901,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -1938,6 +1984,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    },
    {
@@ -2020,6 +2067,7 @@
     "gives": [],
     "makes": [],
     "hour": null,
+    "fill": null,
     "round_hour": null
    }
   ],

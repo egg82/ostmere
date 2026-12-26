@@ -44,7 +44,7 @@ def at_dawn(economy: Economy, made: Catalogue, facts: Mapping[Name, Value], *due
 
 def test_a_first_stage_waits_too_and_one_under_way_isnt_stopped() -> None:
     made = small(cards=(only := job(work=6, stages=2, needs={1: READY, 2: Atom(Fact.STATE, "later")}),))
-    loop = begun(holding(), made, told(), {"job": 1})
+    loop = begun(send(holding(), JOB, ()), made, told(), {"job": 1})
     assert loop.run(DAY) is None and waits(loop.now().town, only) == (Wait.NEEDS,)
     going = begun(loop.economy, made, told(True), {"job": 1})
     assert going.run(DAY + HOUR) is None
@@ -69,7 +69,7 @@ OFFERS = (Case(READY, ("low", "high", "top")), Case(ALWAYS, ("low", "high")))
 
 def test_a_setting_moved_during_a_stage_counts_from_the_next() -> None:
     made = small(cards=(job(work=6, stages=2, settings=(Setting(WAY, OFFERS),)),))
-    loop = begun(holding(), made, told(), {"job": 1})
+    loop = begun(send(holding(), JOB, ()), made, told(), {"job": 1})
     assert loop.run(HOUR) is None
     moved = apply(loop.economy, made, facts_of(made, told(way="high")), (Chosen(JOB, WAY),)).economy
     later = begun(moved, made, told(way="high"), {"job": 1})
@@ -106,11 +106,11 @@ def test_a_line_in_the_mix_has_its_setting_fall_too() -> None:
 def test_a_card_that_comes_back_reads_its_price_again() -> None:
     price = (Case(READY, {StoreId("wood"): Fraction(7)}), Case(ALWAYS, {StoreId("wood"): Fraction(4)}))
     made = small(cards=(replace(job(work=6, again=EachSeason("drift")), inputs=price),))
-    loop = begun(holding(wood=20), made, told(), {"job": 1})
+    loop = begun(send(holding(wood=20), JOB, ()), made, told(), {"job": 1})
     assert ends(loop, 7).last and there(loop.economy, "wood") == 16
     rested = begun(loop.economy, made, told(), {"job": 1})
     assert rested.run(DAY) is None
-    back = begun(at_dawn(rested.economy, made, told(True, season="drift"), Dawn.TURN), made, told(True, season="drift"), {"job": 1})
+    back = begun(send(at_dawn(rested.economy, made, told(True, season="drift"), Dawn.TURN), JOB, ()), made, told(True, season="drift"), {"job": 1})
     assert ends(back, 7).last and there(back.economy, "wood") == 9
 
 

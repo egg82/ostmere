@@ -46,7 +46,7 @@ def test_a_lines_round_moves_its_stores_as_the_row_says(kept: tuple[Save, ...]) 
     made, save = catalogue()[0], kept[0]
     [card] = [c for c in wire_view(view(save, made)).cards if c.card == "weave_wattle"]
     [takes], [makes] = card.price, card.makes
-    assert takes.need_units > 0 and makes.units > 0 and [makes.store] == card.gives
+    assert takes.need_units > 0 and makes.units > 0 and [makes.store] == [t.id for t in card.gives]
     line = CardId("weave_wattle")
     hands = act(save, made, save.economy.time, SetRules(PLAYER, ()), save.actions)
     assert isinstance(hands, Done)

@@ -7,6 +7,7 @@ from fractions import Fraction
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.effects import Do, Effect, On
+from ashfall_app.economy.cards import send
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import dawn
 from ashfall_app.economy.stores import NO_CAP
@@ -65,7 +66,7 @@ def test_a_full_store_that_something_draws_on_takes_from_the_heap_only_what_is_u
 
 
 def test_the_heap_falls_by_what_an_open_build_takes_too(made: Catalogue) -> None:
-    loop = town(made, holding(heap=200, stones=0), "larder_floor")
+    loop = town(made, send(holding(heap=200, stones=0), CardId("larder_floor"), ()), "larder_floor")
     through(loop, 5 * DAY)
     taken = Fraction(loop.economy.cards[CardId("larder_floor")].paid[StoreId("stones")], QUANTITY_SCALE)
     assert (taken, there(loop.economy, "stones"), counted(loop, "heap")) == (48, 36, 116)

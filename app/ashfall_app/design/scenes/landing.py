@@ -68,7 +68,7 @@ def _rule_reads(catalogue: Catalogue, name: Name) -> Iterator[Name]:
 
 
 def falls_due(card: Card, effect: Effect, stage: int | None, at: int, last: bool) -> bool:
-    """What is paid for each of the card's own stages comes with every one, and all else at the stage named or the last."""
+    """What is paid or moved for each load or stage of the card comes with every one, and all else at the stage named or the last."""
     if stage is not None:
         return stage == at
-    return last or effect.per is Per.EACH and CardTarget(card.id) in effect.each
+    return last or effect.per is Per.EACH and not effect.at_end and CardTarget(card.id) in effect.each

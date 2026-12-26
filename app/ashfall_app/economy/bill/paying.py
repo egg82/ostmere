@@ -150,7 +150,7 @@ def _supposing(town: Town, sets: tuple[Sets, ...]) -> Town:
 def _asked(town: Town, line: BillLine) -> Economy:
     economy = _noted(town.economy, ASKED + line.id, 1)
     for card in cards_of(town, line):
-        economy = replace(economy, cards={**economy.cards, card: comes_due(state_of(economy, card))})
+        economy = replace(economy, cards={**economy.cards, card: comes_due(state_of(economy, card), town.plan.catalogue.cards[card])})
     return economy
 
 

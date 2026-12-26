@@ -14,6 +14,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.odds import can_hurt
 from .cardlife.sick import for_one, given
+from .food import ATE, COOKED
 from .hands.claims import owe
 from .hands.hours import cost_in_hours
 from .owners import kind
@@ -22,10 +23,12 @@ from .shares import Source, parted
 from .state import CardState, Economy
 from .limits.asked import SEASON
 from .limits.floors import spare
+from .limits.kinds import off_loads
+from .settling.signs import signed
 from .limits.pools import POOLED, ash_turned, drawn_from, let_go, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
 from .cardlife.piles import wanting
-from .stores import Town, acts, amount_in, amounts, cap, put
+from .stores import Town, acts, amount_in, amounts, cap, put, scaled
 from .went import back_home
 
 type Moved = Mapping[StoreId, int]
@@ -106,11 +109,24 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
         effect = replace(effect, each=counted)
     by = Fraction(1)
     for other in town.plan.on_pay.get(effect.id, ()):
-        by *= other.amount if acts(_as_paid(town, other), other) and isinstance(other.amount, Fraction) else 1
-    found = tuple((store, n * by) for store, n in amounts(town, effect))
+        holds = ATE + effect.id in town.economy.tallies if other.id == COOKED else acts(_as_paid(town, other), other)
+        by *= other.amount if holds and isinstance(other.amount, Fraction) else 1
+    found = _left_of_load(town, effect, tuple((store, n * by) for store, n in amounts(town, effect)))
     if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what it may still take.
         return tuple((store, min(n, Fraction(open_to(pool, effect, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
     return found
+
+
+def _left_of_load(town: Town, pay: Effect, found: tuple[tuple[StoreId, Fraction], ...]) -> tuple[tuple[StoreId, Fraction], ...]:
+    """What of a load is left for each store, once the needs that take from every load have had theirs."""
+    takes = off_loads(town.plan.catalogue).get(pay.id)
+    if not takes:
+        return found
+    off = dict[StoreId, Fraction]()
+    for need in (e for e in takes if acts(town, e)):
+        for store in town_stores(need):
+            off[store] = off.get(store, Fraction(0)) + signed(need) * scaled(town, need, store)
+    return tuple((store, left) for store, n in found if (left := max(Fraction(0), n + off.get(store, Fraction(0)))))
 
 
 def _as_paid(town: Town, rate: Effect) -> Town:

@@ -135,7 +135,6 @@ export class CardRow {
     this.way.draw(card, view);
     this.go.draw(card, view);
     this.bar.draw(card, view);
-    this.bar.node.hidden = every;   // it never ends
     this.why.hidden = !card.in_sight;
     fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
     this.dot.hidden = changes.size === 0;
