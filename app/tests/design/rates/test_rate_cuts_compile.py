@@ -1,0 +1,33 @@
+"""A need's `times` may name in `cuts` the rates it multiplies, and each must be a rate."""
+import json
+from typing import Any
+
+import pytest
+
+from ashfall_app.design.effect_sheets import compile_effects
+from tests.design.test_effect_targets import parse, read
+
+LAMPS = ("iii-1/r_fat_galleries", "iii-6/r_room_lamps", "iv-5/r_oil_mine", "iv-5/r_oil_mine_shut", "iv-5/r_oil_reading")
+NEED_TIMES = {"on": "need", "of": "fat", "op": "times", "per": None, "scope": "yard"}
+
+
+@pytest.fixture(scope="module")
+def files() -> dict[str, str]:
+    return read()
+
+
+def test_the_three_rates_carry_what_they_cut(files: dict[str, str]) -> None:
+    effects = compile_effects(files, parse).effects
+    assert {str(i): e.cuts for i, e in effects.items() if e.cuts} == {
+        "iii-1/r_yard_panes": ("iii-1/r_colony_fat", "iii-2/r_cage_first"), "iii-6/r_lamp_glass": LAMPS, "iii-6/r_lamp_glass_pick": LAMPS}
+
+
+@pytest.mark.parametrize(("extra", "says"), [
+    ({"cuts": ["r_gone"]}, "names a rate that isn't there: r_gone"),
+    ({"cuts": []}, "one rate or more"),
+    ({"cuts": ["iii-1/r_colony_fat"], "acts": {"on": "store", "of": "fat", "op": "add", "per": "night"}}, "one rate or more")])
+def test_a_planted_fault_in_cuts_is_said(files: dict[str, str], extra: dict[str, Any], says: str) -> None:
+    row = {"id": "r_planted", "when": "always", "what": "x", "amount": 0.5, "source": "x", "acts": NEED_TIMES, **extra}
+    faulty = compile_effects({**files, "iii-1/rates-9.jsonl": json.dumps(row)}, parse).problems
+    assert len(faulty) == 1
+    assert says in faulty[0]
