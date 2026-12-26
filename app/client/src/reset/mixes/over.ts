@@ -48,8 +48,10 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
       opener = document.activeElement;
       under = Array.from(node.children);
       layer.set(true);
-      ctx.visited.day = owner;
-      days.show(owner, mix, made);
+      const left = ctx.visited.day;   // still there while the page isn't up: this is Back to it
+      ctx.visited.day = { owner };
+      if (left) days.resume(left);
+      else days.show(owner, mix, made);
       node.replaceChildren(days.node);
       scrollPage(0);
       days.draw(view);
