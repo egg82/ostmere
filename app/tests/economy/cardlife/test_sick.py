@@ -14,7 +14,7 @@ from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Case as Sick
 from ashfall_app.economy.state import Economy, Ill
 from ashfall_app.economy.steps import apply
-from ashfall_app.economy.stores import wanting
+from ashfall_app.economy.cardlife.piles import wanting
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import DAY, HOUR, OPEN, begun, card, rate, small, there
 from tests.economy.towns import facts_of, holding

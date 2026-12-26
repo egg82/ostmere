@@ -24,7 +24,8 @@ from .limits.asked import SEASON
 from .limits.floors import spare
 from .limits.pools import POOLED, drawn_from, let_go, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
-from .stores import Town, acts, amount_in, amounts, cap, put, wanting
+from .cardlife.piles import wanting
+from .stores import Town, acts, amount_in, amounts, cap, put
 from .went import back_home
 
 type Moved = Mapping[StoreId, int]

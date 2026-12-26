@@ -16,7 +16,8 @@ from ..hands.claims import owe
 from ..limits.floors import spare
 from ..stages import finished
 from ..state import Economy
-from ..stores import Town, wanting
+from ..cardlife.piles import wanting
+from ..stores import Town
 from . import first_day
 from .lines import unpaid
 from .prices import ENDED, Price, cards_of, in_order, joined, price, question_of

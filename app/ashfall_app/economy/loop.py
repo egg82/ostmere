@@ -46,7 +46,8 @@ from .nights.guards import pins_down
 from .limits.pelts import combed
 from .limits.pools import nothing_over
 from .skills.learning import lifted
-from .stores import (Backing, Town, cap, open_backings, wanting)
+from .cardlife.piles import wanting
+from .stores import (Backing, Town, cap, open_backings)
 
 ROUNDS = 8
 """A count can change a rate and the rate a count. Past this many turns at one instant the last answer stands."""

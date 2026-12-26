@@ -6,7 +6,8 @@ from pytest import approx
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.cardlife.comes_round import SEEN_AT
 from ashfall_app.economy.cards import Wait, asks, waits
-from ashfall_app.economy.stores import Town, amount_in, wanting
+from ashfall_app.economy.cardlife.piles import wanting
+from ashfall_app.economy.stores import Town, amount_in
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
