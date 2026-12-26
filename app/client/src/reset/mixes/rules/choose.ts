@@ -11,6 +11,13 @@ export interface Chooser { node: HTMLElement; draw(shown: Shown): void; open(the
 
 interface Part { node: HTMLElement; title: HTMLElement; tiles: HTMLElement; rows: Map<string, { node: HTMLElement }> }
 
+/** A tile's name, and under it why what it picks has stopped. */
+function tileWords(): HTMLElement {
+  const words = el("span", "tile-words");
+  words.append(el("span", "tile-name"), el("small", "tile-note"));
+  return words;
+}
+
 export function chooser(className: string, picked: (value: string) => void): Chooser {
   const node = el("span", "rule-choose");
   const button = el("button", `pick-button ${className}`);
@@ -44,9 +51,7 @@ export function chooser(className: string, picked: (value: string) => void): Cho
     const b = el("button", "mix-tile");
     b.type = "button";
     b.setAttribute("data-value", c.id);
-    const words = el("span", "tile-words");
-    words.append(el("span", "tile-name"), " ", el("small", "tile-note"));
-    b.append(words);
+    b.append(tileWords());
     b.addEventListener("click", () => {
       tapFeedback();
       const next = after;
