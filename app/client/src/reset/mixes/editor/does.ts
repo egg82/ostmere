@@ -76,7 +76,7 @@ export function side(ctx: ScreenContext, store: Store, p: Was): Side {
 export function both(ctx: ScreenContext, { was, after }: Sides, store: Store): { now: Side; was: Side | null } {
   const to = after ?? was;
   const now = side(ctx, store, to), before = was === null ? null : side(ctx, store, was);
-  const past = was === "view" && typeof to === "object" && to !== null && before!.until.d !== undefined && ctx.now() + before!.until.d > to.until_at;
+  const past = store.carted === 0 && was === "view" && typeof to === "object" && to !== null && before!.until.d !== undefined && ctx.now() + before!.until.d > to.until_at;
   return { now, was: past ? null : before };
 }
 

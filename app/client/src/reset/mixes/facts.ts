@@ -41,7 +41,8 @@ export const inSaid = (ctx: ScreenContext, at: number | null, said: string): str
  * count. A forecast gives the time itself, past its look by that day's pace, and one it gives past the look is said even where the
  * starting rate goes the other way. With no time from it nothing of the store moved that way: `over` says how far it looked. The view
  * counts at its rate. A store can be full for a moment and still run out: the one that goes with its rate is said, but of a store that
- * rises and is only forecast to run out, that. */
+ * rises and is only forecast to run out, that. A store taken in loads has its times counted for both sides (707): none is worked out from
+ * its rate, and none goes by a look's pace. */
 export interface Until { word: "" | "full" | "store_empty" | "steady" | "fills" | "empties"; d?: number; about?: boolean; over?: string }
 
 export function until(ctx: ScreenContext, store: View["stores"][number], s: Moving, seen: number | null): Until {
@@ -54,6 +55,7 @@ export function until(ctx: ScreenContext, store: View["stores"][number], s: Movi
   let at = full ? s.fills_at : s.empties_at;
   if (at === null) {
     if (s.rate === 0) return { word: "steady" };
+    if (store.carted !== 0) return { word: "" };
     const end = full ? store.cap : 0;
     if (end === null) return { word: "" };
     if (seen !== null) {
@@ -64,7 +66,7 @@ export function until(ctx: ScreenContext, store: View["stores"][number], s: Movi
     if (at <= ctx.now()) return { word: "" };
   }
   if (at <= ctx.now()) return { word: full ? "full" : "store_empty" };
-  return { word: full ? "fills" : "empties", d: at - ctx.now(), about: seen !== null && at > seen };
+  return { word: full ? "fills" : "empties", d: at - ctx.now(), about: store.carted === 0 && seen !== null && at > seen };
 }
 
 export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: { text: string; over: boolean }[]; over: boolean }
