@@ -87,6 +87,32 @@ def test_a_sound_that_does_not_say_one_way_what_plays_is_found(plant: str, monke
     assert found(monkeypatch, ROWS, {"screen": [copy_of_first, {"id": "x", "sound": "a hen"} | record]}) == [f"i-1: screen x: {says}"]
 
 
+ON: Record = {"plays": "music", "on_line": "x.2"}
+PLACED_PLANTS: dict[str, tuple[Record, list[str]]] = {
+    "a sound one": (ON | {"far_line": "x.1", "off_line": {"line": "x.3", "how": "fade"}}, []),
+    "far off and never near": ({"plays": "music", "far_line": "x.1"}, ["it has a far_line or an off_line, and no on_line"]),
+    "no such line": (ON | {"on_line": ["x.2", "x.9"]}, ["no line here called x.9"]),
+    "two scenes": (ON | {"far_line": "z.1"}, ["its lines are of more than one scene"]),
+    "near before it is far": (ON | {"far_line": "x.3"}, ["it is far off no earlier than it is near"]),
+    "over before it starts": (ON | {"off_line": {"line": "x.1", "how": "cut"}}, ["it ends no later than it starts"]),
+    "an end of no kind": (ON | {"off_line": {"line": "x.3", "how": "slowly"}}, ["it can't end as slowly"]),
+}
+
+
+@pytest.mark.parametrize("plant", PLACED_PLANTS)
+def test_a_sound_on_a_line_that_cannot_play_so_is_found(plant: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    record, says = PLACED_PLANTS[plant]
+    lines: list[Record] = [{"id": f"{scene}.{n}", "in": scene, "seq": n} for scene in ("x", "z") for n in (1, 2, 3)]
+    sound: Record = {"id": "x", "sound": "a hen", "same_as": "i-1/snd_howls"} | record
+    assert found(monkeypatch, ROWS, {"lines": lines, "screen": [sound]}) == [f"i-1: screen x: {s}" for s in says]
+
+
+def test_a_piece_held_back_for_a_line_plays_nowhere_else(monkeypatch: pytest.MonkeyPatch) -> None:
+    held = next(i for s in SHEETS for r in s["screen"] if "on_line" in r and r["plays"] == "music" for i in [r["piece"]])
+    loose: Record = {"id": "x", "sound": "a hen", "piece": held, "asset": held, "plays": "music"}
+    assert found(monkeypatch, ROWS, {"screen": [loose]}) == [f"piece {held} is held back for a line, and other music plays it"]
+
+
 HAD = first(ROWS, "owned")["id"]
 RECORD_PLANTS: dict[str, tuple[str, Record, str]] = {
     "no such piece": ("scene", {"art": "a hen", "piece": "no_such"}, "no piece called no_such"),

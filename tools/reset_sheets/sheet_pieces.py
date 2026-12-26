@@ -18,6 +18,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     rows = shared(root, "pieces")
     by_id, used = {r["id"]: r for r in rows}, set[str]()
     sounds: dict[str, Record] = {}
+    placed, loose = set[str](), set[str]()
     out = [f"piece {i} is declared {n} times" for i, n in Counter(r["id"] for r in rows).items() if n > 1]
     out += [f"piece {r['id']}: {x}" for r in rows for x in _row(r)]
     for sheet in sheets:
@@ -28,7 +29,11 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
                 out += [f"{sheet.id}: {kind} {who}: {x}" for x in _record(record, words, by_id)]
         own = {f"{sheet.id}/{s['id']}": s for s in sheet["screen"] if "sound" in s}
         sounds |= own
-        out += [f"{sheet.id}: screen {s['id']}: {x}" for key, s in own.items() for x in (*_says(s), *_names(key, s, sounds))]
+        out += [f"{sheet.id}: screen {s['id']}: {x}" for key, s in own.items() for x in (*_says(s), *_names(key, s, sounds), *_placed(s, sheet))]
+        for s in own.values():
+            if s.get("plays") == "music":
+                (placed if "on_line" in s else loose).update(_ids(s, "piece"))
+    out += [f"piece {i} is held back for a line, and other music plays it" for i in sorted(placed & loose)]
     whole = len(sheets) == len(list(root.glob("*/stretch.json")))
     return out + [f"piece {i}: no record wants it" for i in by_id if whole and i not in used]
 
@@ -94,3 +99,31 @@ def _names(key: str, sound: Record, sounds: dict[str, Record]) -> Iterator[str]:
                 yield f"its {field} {other} isn't a sound of this sheet or an earlier one"
             elif field == "same_as" and "same_as" in sounds[other]:
                 yield f"its same_as {other} is itself the same as another"
+
+
+def _placed(sound: Record, sheet: Sheet) -> Iterator[str]:
+    """A sound that starts on a line: its lines are one scene's, far off before near, and its end after."""
+    off: Record = sound.get("off_line", {})
+    named = [*_ids(sound, "far_line")[:1], *_ids(sound, "on_line"), *_ids(off, "line")]
+    if not named:
+        return
+    if "on_line" not in sound:
+        yield "it has a far_line or an off_line, and no on_line"
+        return
+    if sound.get("plays") not in ("once", "bed", "music"):
+        yield "a silence or a stop can't start on a line"
+    if off and off.get("how") not in ("cut", "fade"):
+        yield f"it can't end as {off.get('how')}"
+    lines = {line["id"]: line for line in sheet["lines"]}
+    unknown = [i for i in named if i not in lines]
+    yield from (f"no line here called {i}" for i in unknown)
+    if unknown:
+        return
+    if len({lines[i]["in"] for i in named}) > 1:
+        yield "its lines are of more than one scene"
+        return
+    on = [lines[i]["seq"] for i in _ids(sound, "on_line")]
+    if "far_line" in sound and lines[sound["far_line"]]["seq"] >= min(on):
+        yield "it is far off no earlier than it is near"
+    if off and lines[off["line"]]["seq"] <= max(on):
+        yield "it ends no later than it starts"
