@@ -1,7 +1,7 @@
 """A page is never without a bed, except where the story takes the sound away (SC62). The real sheets are walked stretch by
 stretch: as each is entered, and as one of its beats turns the season. A bed counts only where it is sure to hold: by the
 season and by what earlier stretches showed and built, with every choice as it starts and every fire lit."""
-from typing import cast
+from types import SimpleNamespace
 
 import pytest
 
@@ -12,13 +12,15 @@ from ashfall_app.design.ids import BeatId, StateId, StretchId
 from ashfall_app.design.records import Screen
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.drawn import Plays, SoundView
-from ashfall_app.game.show.sound import sounds as shown
 from ashfall_app.game.show.desk import Desk
+from ashfall_app.game.show.sound import sounds as shown
 from tests.design.design_sheets import compiled_found
 
 SEASON = StateId("season")
-OWED = frozenset({"i-0/still town"})
-"""The states with neither, as "<stretch>/<season> <page>", each a question for design. It only gets shorter."""
+MEANT = frozenset({"i-0/still town"})
+"""Before strike_fire: the first sound in the game is the fire the player makes (i-0/snd_fire)."""
+OWED = frozenset[str]()
+"""The other states with neither, as "<stretch>/<season> <page>", each a question for design. It only gets shorter."""
 
 
 class Sure:
@@ -91,6 +93,14 @@ def lit(d: Desk, record: Screen) -> bool:
     return False
 
 
+def reading(made: Catalogue, sure: Sure) -> Desk:
+    """As much of a desk as the sounds read."""
+    d = object.__new__(Desk)
+    object.__setattr__(d, "catalogue", made)
+    object.__setattr__(d, "work", SimpleNamespace(facts=sure))
+    return d
+
+
 @pytest.fixture(scope="module")
 def walk() -> Walk:
     made = compiled_found()[0]
@@ -98,8 +108,7 @@ def walk() -> Walk:
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr("ashfall_app.game.show.sound.sounds._cold", lit)
         for name, sure in walked(made):
-            desk = type("Walked", (), {"catalogue": made, "facts": sure})()
-            out.append((name, pages(made, sure), shown.sounds(cast(Desk, desk))))
+            out.append((name, pages(made, sure), shown.sounds(reading(made, sure))))
     return out
 
 
@@ -112,4 +121,4 @@ def test_the_walk_sees_every_stretch_its_turns_and_a_page(walk: Walk) -> None:
 
 
 def test_no_page_is_without_a_bed_but_by_a_silence(walk: Walk) -> None:
-    assert {f"{name} {page}" for name, open_pages, heard in walk for page in open_pages if quiet_and_unasked(heard, page)} == OWED
+    assert {f"{name} {page}" for name, open_pages, heard in walk for page in open_pages if quiet_and_unasked(heard, page)} == MEANT | OWED

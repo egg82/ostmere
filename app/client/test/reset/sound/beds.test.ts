@@ -16,6 +16,9 @@ assert.deepEqual(ids(pick([a!, b!, c!, d!], "town")), ["a", "b", "c"]);
 assert.deepEqual(ids(pick([{ ...hush, keeps: ["a", "b", "c"] }, a!, b!, c!], "town")), ["dust", "a", "b"]);
 assert.deepEqual(ids(pick([{ ...hush, recordings: [], keeps: ["a", "b", "c"] }, a!, b!, c!], "town")), ["dust", "a", "b", "c"]);
 
+// no level picked: an earlier file of the run may have left one
+Object.assign(globalThis, { localStorage: { getItem: () => null, setItem: () => undefined, removeItem: () => undefined } });
+
 // on the real speaker: what each bed is heard at, as the product of the gains it goes through
 type Event = { kind: "set" | "ramp"; v: number; t: number };
 let now = 0;
