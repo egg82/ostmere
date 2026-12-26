@@ -1,6 +1,6 @@
 // What each row of the list is shown (SC75): the rows in order, and what each says and why it is or isn't on.
 import type { Wire } from "../../../api/reset";
-import { heldAt, itemsHeld } from "../../shell/amounts";
+import { heldAt, itemsHeld, itemsStored } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { emptied, percent } from "../facts";
 import { capOf, ruleMarks, untouched } from "./level";
@@ -47,8 +47,8 @@ function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string
   if (!onStore(when)) return when && when.kind !== "otherwise" ? notThere(ctx, view, when) : "";
   const held = heldIn(ctx, view, when.store);
   if (held === null) return named;
-  const cap = capOf(view, when.store);
-  const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsHeld(held) });
+  const cap = capOf(view, when.store), store = view.stores.find((s) => s.store === when.store);
+  const now = ctx.word("rule_now", { n: when.comes_on.kind === "share" && cap !== null ? `${Math.floor((held * 100) / cap)}%` : itemsStored(store, held) });
   return named ? `${named} ${now}` : now;
 }
 
@@ -69,7 +69,8 @@ function thingOf(ctx: ScreenContext, view: View, when: Rule["when"]): Thing {
   const name = nameOf(ctx, view, when);
   if (!onStore(when)) return { name, store: null };
   const cap = capOf(view, when.store), held = heldIn(ctx, view, when.store);
-  const says = held === null ? "" : cap === null ? ctx.word("rule_now", { n: itemsHeld(held) }) : ctx.word("rule_now_of", { n: itemsHeld(held), cap: itemsHeld(cap) });
+  const store = view.stores.find((s) => s.store === when.store);
+  const says = held === null ? "" : cap === null ? ctx.word("rule_now", { n: itemsStored(store, held) }) : ctx.word("rule_now_of", { n: itemsStored(store, held), cap: itemsHeld(cap) });
   return { name, store: { on: when, cap, held: says } };
 }
 

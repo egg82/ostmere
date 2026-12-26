@@ -102,6 +102,11 @@ class Catalogue:
         return self.stores - {need.store for need in self.needs}
 
     @cached_property
+    def rounded_up(self) -> frozenset[StoreId]:
+        """Those whose count is said rounded up, so that 0 is only said when none is left (ui-words, `rounds`)."""
+        return frozenset(StoreId(s.id.removeprefix("item:")) for s in self.screens if s.kind == "ui-words" and s.fields.get("rounds") == "up")
+
+    @cached_property
     def heirs(self) -> Mapping[CardId, tuple[Condition, CardId]]:
         """Who gets the share of a card that outlives its stretch, and from when."""
         return {CardId(r.id): (r.until, CardId(r.to)) for r in self.carried if r.keeps is Keeps.OUTLIVES and r.to and r.until}

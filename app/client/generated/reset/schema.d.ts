@@ -2587,6 +2587,11 @@ export interface components {
              */
             rated: boolean;
             /**
+             * Rounded Up
+             * @description True: what there is of it is said rounded up, so that 0 is only said when none is left. A price or a bar over it isn't.
+             */
+            rounded_up: boolean;
+            /**
              * Went Out
              * @description What has gone out for want of it, in the order it went.
              */

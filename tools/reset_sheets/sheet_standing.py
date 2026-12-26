@@ -74,6 +74,8 @@ def _heirs(cards: list[Record], names: Names) -> Iterator[str]:
 def _stores(items: dict[str, Record], made: set[str]) -> Iterator[str]:
     for name, item in items.items():
         by = item.get("comes_by")
+        if item.get("rounds", "up") != "up":
+            yield f"item {name}: rounds {item['rounds']}, and up is the only way there is"
         if by is None and name not in made:
             yield f"item {name}: no standing card makes it, and it doesn't say what does"
         elif by is not None and by not in COMES_BY:

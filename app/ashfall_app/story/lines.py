@@ -4,6 +4,7 @@ from collections.abc import Callable, Mapping, Sequence
 from fractions import Fraction
 from functools import partial
 from itertools import groupby
+from math import ceil
 from typing import Protocol
 
 from ..design.catalogue import Catalogue
@@ -92,12 +93,15 @@ def worth(work: Working, line: Line, blank: Blank, moved: Mapping[StoreId, int],
                 return _moves(work, line, ref, moved)
             return work.numbers(_as_answered(work.catalogue, line, facts))(ref) if ref.text in BY_ANSWER else rest(ref)
         return ask
+    body = work.catalogue.sums[which].body
     try:
-        answer = comes_to(work.catalogue.sums[which].body, work.facts, numbers, partial(word, work.catalogue, work.facts))
+        answer = comes_to(body, work.facts, numbers, partial(word, work.catalogue, work.facts))
     except NeverOut:
         if not blank.never:
             raise
         return said(blank.never, "", plain, before)
+    if isinstance(body, Ref) and body.kind == "store" and body.parts[0] in work.catalogue.rounded_up and isinstance(answer, Fraction):
+        answer = Fraction(ceil(answer))   # Only as it is said: a sum that reckons with the store has what is there.
     return said(_counted(line, blank, answer), blank.style, plain, before, blank.zero)
 
 
