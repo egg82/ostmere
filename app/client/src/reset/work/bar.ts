@@ -1,17 +1,17 @@
 // The line that fills while a card is under way. It fills by itself between views, and is begun again only for another job. With nobody
-// on the card it stands at the share that is done. An everyday job never ends: its bar goes round, once for each fill (851).
+// on the card it stands at the share that is done. An everyday job never ends: under the mix its bar goes round, once for each fill (851).
 import { el } from "../../ui/dom";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "./every/day";
-import { atHour, type Card, endsOf, runOf, underWay, worked } from "./facts";
+import { atHour, type Card, endsOf, handsOn, underWay, worked } from "./facts";
 
 /** A fill that takes fewer seconds than this would flicker: the bar stands full instead. */
 const SHORTEST = 2;
 
 /** How much of it is filled. A round of the mix goes at its share's pace, so its seconds left aren't its work left. */
 function doneOf(card: Card, view: View, ends: number, left: number): number {
-  if (card.done_work === null || runOf(view, card)) return Math.max(0, 1 - left / card.work);
+  if (card.done_work === null) return Math.max(0, 1 - left / card.work);
   return 1 - (1 - card.done_work / card.work) * left / Math.max(1, ends - view.at);
 }
 
@@ -40,7 +40,8 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
   return {
     node,
     draw: (card, view) => {
-      if (everyDay(card)) { until = null; turn(card.fill); return; }
+      // the player's own round of one runs to its end once, as in the opening (854)
+      if (everyDay(card) && !handsOn(view, card)) { until = null; turn(card.fill); return; }
       turning = "";
       if (atHour(view, card)) {
         until = null;

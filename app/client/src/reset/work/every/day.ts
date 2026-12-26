@@ -4,7 +4,7 @@ import { OUT, THIRD } from "../../mixes/keys";
 import { rowSaid, shared } from "../../mixes/facts";
 import { PERCENT, shareIn } from "../../mixes/shares";
 import type { ScreenContext, View } from "../../shell/screen";
-import { atHour, type Card, handsOn, shortBy, worked } from "../facts";
+import { atHour, type Card, handsOn, shortBy } from "../facts";
 
 /** With more than this in the block, those with no share fold into one row. */
 export const MOST_OPEN = 8;
@@ -40,7 +40,7 @@ export function waits(view: View, card: Card): boolean {
   // a round that the hands are on has paid its price
   const short = !atHour(view, card) && (card.hour?.price.some((p) => shortBy(p) > 0) ?? false)
     || !handsOn(view, card) && (card.price.some((p) => shortBy(p) > 0) || (card.blocked?.short.length ?? 0) > 0);
-  return short || card.no_room && !worked(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
+  return short || card.no_room && !handsOn(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
 }
 
 /** Those that fold as the page is opened. */

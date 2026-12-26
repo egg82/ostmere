@@ -1,8 +1,10 @@
 // A tap on an everyday job after the opening does it, as a tap in the opening does (854): one round, and the card is not opened.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
+import { untilNext } from "../../../src/reset/keep";
+import { span } from "../../../src/reset/shell/clock";
 import { changed, page, payload, wait } from "../page";
-import { at, price, row, sheet, tap, type Card } from "../work/tiles";
+import { at, price, row, send, sheet, tap, type Card } from "../work/tiles";
 
 const base = payload<Wire["Shown"]>("thirty_cards").view;
 const LINE: Partial<Card> = { group: "every_day", one_tap: null, queue_as: "run", work: 300, mixable: true };
@@ -44,3 +46,49 @@ await tap(p, "x3");
 assert.ok(open("x3"));
 assert.equal(sent.length, taken);
 assert.ok(sheet(p, "x3").querySelector(".card-start")!.textContent.includes("salt"));
+sheet(p, "x3").close();
+
+// the round is on: a hand with skill ends it sooner than its work says, and the page goes by when it ends
+const BUSY = { reason: "Not now", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
+const filling: Card["fill"] = { since: base.at, value: 0, rate: 36_000, limit: null };
+const running = (ready: number): Wire["View"] => ({
+  ...view, days: [{ ...view.days[0]!, job: "x0" }], queued: [{ kind: "run", card: "x0", name: "card 0", work: 300, done_work: 30, lacks: [] }], queued_on: 0,
+  cards: view.cards.map((c) => (c.card === "x0" ? { ...c, ready_at: view.at + ready, done_work: 30, fill: filling } : c.card === "x1" ? { ...c, blocked: BUSY } : c)),
+});
+send(p, running(200));
+const foot = (): string => row(p, "x0").querySelector(".card-foot")!.textContent;
+const bar = () => row(p, "x0").querySelector(".card-fill")!;
+assert.equal(foot(), span(200));
+assert.ok(!bar().classList.contains("turns"), "it runs to its end once");
+assert.ok(Math.abs(parseFloat(bar().style["--left"]!) - 200) < 1, bar().style["--left"]);
+assert.ok(Math.abs(parseFloat(bar().style["--from"]!) - 0.1) < 0.01, "from what is done");
+assert.equal(untilNext(running(4)), 4000);
+// another tile is greyed by the hands as in the opening, and its tap says why
+assert.ok(row(p, "x1").classList.contains("busy"));
+assert.ok(!needs("x1").includes("Not now"));
+await tap(p, "x1");
+assert.ok(open("x1"));
+assert.ok(sheet(p, "x1").querySelector(".card-start")!.textContent.includes("Not now"));
+assert.equal(sent.length, taken);
+sheet(p, "x1").close();
+
+// the round is over: the mix's bar goes round again
+send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, fill: filling } : c)) });
+assert.ok(bar().classList.contains("turns"));
+
+// out with a party: the tile says so before the tap, and the tap says it too
+send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, blocked: BUSY, cannot_go: [{ person: "player", name: "You", because: "far trip" }] } : c)) });
+assert.ok(needs("x0").includes("You: far trip"), needs("x0"));
+assert.ok(row(p, "x0").classList.contains("unready"));
+await tap(p, "x0");
+assert.ok(open("x0"));
+assert.ok(sheet(p, "x0").querySelector(".card-start")!.textContent.includes("You: far trip"));
+assert.equal(sent.length, taken);
+
+// full: the tile says so by its own marks, whether or not the mix has the line, and nothing is said of the hands
+send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, no_room: true, blocked: BUSY, ready_at: view.at + 100 } : c)) });
+assert.ok(row(p, "x0").classList.contains("unready"));
+assert.ok(!needs("x0").includes("Not now"), needs("x0"));
+await tap(p, "x0");
+assert.ok(open("x0"));
+assert.equal(sent.length, taken);
