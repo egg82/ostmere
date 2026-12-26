@@ -18,6 +18,7 @@ from ..measures import FULL
 from ..shares import NONE, Table, Worker
 from ..state import Economy
 from ..stores import Town, amount_in, is_out
+from .counts import lamps_to_keep
 from .day import Day
 
 
@@ -54,6 +55,7 @@ def noted(at: Instant) -> Economy:
     tallies = {n: t for n, t in economy.tallies.items() if not n.startswith(FULL) and n != NO_MEAL and n not in at.town.plan.catalogue.levels}
     tallies |= {FULL + s: economy.tallies.get(FULL + s, economy.time) for s in sorted(at.full)}
     tallies |= kept(at.town, at.table)
+    tallies |= lamps_to_keep(economy, at.town.facts)
     return replace(economy, pauses=tuple(short), tallies=tallies, days=latched(at.town), parted=frozenset(parted), cards={**economy.cards, **cards})
 
 

@@ -45,7 +45,8 @@ def fired(town: Town) -> Economy:
             town = replace(town, economy=replace(town.economy, spent=spent))
     for effect in (*town.plan.owed_once, *town.plan.owed_anew):
         if effect.id not in town.economy.spent and acts(town, effect):
-            economy = owe(town, effect)
+            owed = any(claim.source == effect.id and claim.done_at is None for claim in town.economy.claims)
+            economy = town.economy if owed else owe(town, effect)
             town = replace(town, economy=replace(economy, spent={**economy.spent, effect.id: 1}))
     for effect in town.plan.first_shares:
         if effect.id not in town.economy.spent and acts(town, effect):

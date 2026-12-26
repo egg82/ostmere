@@ -14,9 +14,9 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.inside import inside
 from ..limits.pools import left_standing
-from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, nights_of_oil, road_night
+from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
 from ..plan import HOURS
-from ..settling.counts import FAR_LAMPS, ROAD_LAMPS, count_of
+from ..settling.counts import LAMPS_BEFORE
 from ..state import CardState
 from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
@@ -177,10 +177,17 @@ def _jars_burned_nights(town: TownAsked) -> Fraction:
 
 
 def _lamps_before_fill_in(town: TownAsked) -> Fraction:
-    """The road's lamps at the spacing that is set, lit or not, by the one count the rates use."""
-    now = town.at.town
-    all_burn: dict[Name, Value] = {(Fact.STATE, FAR_LAMPS): "lit", (Fact.STATE, "lamps_lit"): "every"}
-    return Fraction(count_of(ROAD_LAMPS, now.economy, now.facts.supposing(all_burn), now.plan.catalogue.crews))
+    lamps = town.at.town.economy.tallies.get(LAMPS_BEFORE)
+    if lamps is None:
+        raise NoNumber("nothing kept how many lamps stood")
+    return Fraction(lamps)
+
+
+def _days_lamps_out(town: TownAsked) -> Fraction:
+    days = days_of_oil(town.at.town, town.at.day(LAMP_OIL).comes)
+    if days is None:
+        raise NoNumber("the oil store doesn't fall")
+    return Fraction(days)
 
 
 def _gate_watch_lit(town: TownAsked) -> Fraction:
@@ -221,7 +228,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "reserve_lamp_nights": lambda town: Fraction(amount_in(town.at.town.economy, RESERVE_OIL), QUANTITY_SCALE),
     "mine_lamp_oil": _mine_lamp_oil, "jars_burned_nights": _jars_burned_nights,
     "road_burn_night": lambda town: road_night(town.at.town, pair_lit=True), "road_burn_as_stands": lambda town: road_night(town.at.town),
-    "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit,
+    "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
     "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
 }
 """One row for each `game:` name that the town works out."""

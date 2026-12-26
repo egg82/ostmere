@@ -12,7 +12,8 @@ from ashfall_app.economy.stores import acts, amounts, number_of
 from tests.economy.towns import facts_of, holding
 
 BOUND: dict[Name, Value] = {(Fact.OPENED, "iv-7"): True, (Fact.OPENED, "v-1"): True, (Fact.DONE, "first_pour"): True, (Fact.SEEN, "north_gate"): True, (Fact.STATE, "o_cold"): "beacon",
-                            (Fact.STATE, "road_oil"): "spirit", (Fact.STATE, "spacing"): "every", (Fact.STATE, "ration"): "full"}
+                            (Fact.STATE, "road_oil"): "spirit", (Fact.STATE, "ration"): "full",
+                            **{(Fact.STATE, f"lamps_{n}"): 4 for n in (1, 2, 3)}}
 
 
 def moved(made: Catalogue, rate: str, facts: dict[Name, Value], dark: bool = False) -> float:
