@@ -1,8 +1,8 @@
 // A job with no share in the player's mix: its card asks how much of the day it gets, and a key does it all at once (765).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { changed, page, payload, wait } from "../page";
-import { at, row, send, sheet, tap } from "./tiles";
+import type { Wire } from "../../../../src/api/reset";
+import { changed, page, payload, wait } from "../../page";
+import { at, row, send, sheet, tap } from "../tiles";
 
 const base = payload<Wire["Shown"]>("thirty_cards").view;
 const CARD = (card: string, share: number): Wire["Part"] => ({ kind: "card", card, share, name: null, finished: false });
@@ -44,6 +44,19 @@ assert.equal(sheet(p, "x1").querySelector(".card-start")!.hidden, true);
 assert.equal(sent.length, 0);
 assert.equal(tried.filter((a) => a.kind === "start_share").length >= 5, true);
 
+// a redraw with the same actions asks nothing; another count, or the card opened again, asks
+const asked = tried.length;
+send(p, { ...view });
+await wait(600);
+assert.equal(tried.length, asked);
+send(p, view = { ...view, actions: view.actions + 1 });
+await wait(900);
+assert.equal(tried.length, asked + 5);
+sheet(p, "x1").close();
+await tap(p, "x1");
+await wait(900);
+assert.equal(tried.length, asked + 10);
+
 keys()[1]!.click();
 await wait();
 assert.deepEqual(sent, [{ kind: "start_share", card: "x1", mix: "main", parts: [CARD("x0", 2000), CARD("x9", 5500), CARD("x1", 2500)] }]);
@@ -59,3 +72,15 @@ sheet(p, "x2").querySelectorAll(".card-ask .mt-keys > button")[0]!.click();
 await wait();
 assert.equal(sent.length, 1);
 assert.ok(sent[0]!.kind === "start_share" && sent[0]!.mix !== "main" && sent[0]!.parts.length === 3);
+
+// a rule of theirs that has the mix on makes it theirs too
+sent.length = 0;
+view = { ...shown("crew_1"), actions: view.actions + 1 };
+view.days[1] = { ...view.days[1]!, active: null, running: null, rules: [{ kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: "main" }] };
+send(p, view);
+await wait();
+await tap(p, "x1");
+await wait();
+keys()[0]!.click();
+await wait();
+assert.ok(sent[0]!.kind === "start_share" && sent[0]!.mix !== "main");

@@ -12,13 +12,21 @@ import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import type { Part } from "./parts";
 
-/** The card's share put into the player's running mix: a copy of it where somebody else runs it too (773). */
+/** Somebody besides the player runs it, by choice or by a rule, or a mix that it is inside (773). */
+function theirs(view: View, mix: string): boolean {
+  const reached = new Set(view.days.slice(1).flatMap((d) => [d.active, d.running, ...d.rules.map((r) => (r.kind === "mix" ? r.mix : null))]));
+  for (const name of reached) {
+    for (const p of view.mixes.find((m) => m.mix === name)?.parts ?? []) if (p.kind === "mix") reached.add(p.mix);
+  }
+  return reached.has(mix);
+}
+
+/** The card's share put into the player's running mix: a copy of it where that one is theirs too. */
 function startShare(view: View, card: string, share: number): Action {
-  const [mine, ...others] = view.days;
+  const [mine] = view.days;
   const mix = view.mixes.find((m) => m.mix === (mine?.running ?? mine?.active));
-  const shared = others.some((d) => d.running === mix?.mix || d.active === mix?.mix);
   const parts = kept(withShare(mix?.parts ?? [], { kind: "card", id: card }, share));
-  return { kind: "start_share", card, mix: mix && !shared ? mix.mix : freeId(view), parts };
+  return { kind: "start_share", card, mix: mix && !theirs(view, mix.mix) ? mix.mix : freeId(view), parts };
 }
 
 /** `keys`: which there are, in a hundred. `marked`: the one that stands for how things are, or null. */
@@ -27,6 +35,9 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice
   const question = el("p"), row = el("div", "mt-keys");
   const way = new Way();
   let shown: { card: Wire["Card"]; view: View } | null = null;
+  /** What the times on the keys answer: each asking costs the server, so a redraw with the same asks nothing. Null: to be asked. */
+  let asked: string | null = null;
+  let sheet: Element | null = null;
   const doing = new Doing(ctx, () => { node.setAttribute("aria-busy", String(doing.busy)); });
   const made = keys.map((key) => {
     const b = el("button"), share = el("b", "", String(key)), when = el("span");
@@ -37,11 +48,12 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice
       void doing.ask(startShare(shown.view, shown.card.card, key === 33 ? THIRD : key * PERCENT)).then((got) => { if (got === "done") node.closest("dialog")?.close(); });
     });
     row.append(b);
-    const forecast: Forecast = new Forecast(ctx.actions, () => {
+    const forecast: Forecast = new Forecast(ctx.actions, () => { paint(); }, false, way);
+    const paint = (): void => {
       const after = forecast.after, landing = after?.landings.find((l) => l.card === shown?.card.card);
       setText(when, after && landing ? landsIn(ctx, landing.lands_at, after) ?? "" : "");
-    }, false, way);
-    return { key, b, forecast };
+    };
+    return { key, b, forecast, paint };
   });
   row.setAttribute("role", "group");
   node.append(question, row, doing.said);
@@ -52,12 +64,20 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice
       shown = { card, view };
       doing.draw(view);
       node.hidden = !card.share_ask;
-      if (node.hidden) return;
-      setText(question, ctx.word("share_ask"));
-      for (const { key, b, forecast } of made) {
-        b.setAttribute("aria-pressed", String(marked(card) === key));
-        forecast.try([startShare(view, card.card, key === 33 ? THIRD : key * PERCENT)]);
+      if (node.hidden) { asked = null; return; }
+      if (!sheet) {
+        sheet = node.closest("dialog");
+        sheet?.addEventListener("close", () => { asked = null; });
       }
+      setText(question, ctx.word("share_ask"));
+      const trying = made.map(({ key }) => startShare(view, card.card, key === 33 ? THIRD : key * PERCENT));
+      const now = JSON.stringify([view.actions, trying]), ask = now !== asked;
+      asked = now;
+      made.forEach(({ key, b, forecast, paint }, i) => {
+        b.setAttribute("aria-pressed", String(marked(card) === key));
+        if (ask) forecast.try([trying[i]!]);
+        else paint();
+      });
     },
   };
 }

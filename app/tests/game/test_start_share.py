@@ -4,12 +4,13 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.ids import PLAYER, CrewId
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import CardShare
+from ashfall_app.economy.hands.days import Otherwise
+from ashfall_app.economy.state import CardShare, Day, MixRule, MixShare
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
-from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, SceneShown, Send, StartShare, Why
+from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, SceneShown, Send, SetRules, StartShare, Why
 from ashfall_app.game.api import act, advance, new_save, view, visit
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.screen import View
@@ -127,3 +128,34 @@ def test_a_job_tapped_short_of_a_store_asks_too_and_is_not_tapped_again(offered:
     assert state_of(on.economy, JOB).work is not None
     seen = card(view(on, made))
     assert not seen.share_ask and not seen.nobody_on
+
+
+THEIR, COPY = CrewId("n1"), MixId("mix_2")
+
+
+def also_theirs(save: Save) -> Save:
+    """A crew whose day runs the player's mix."""
+    economy = save.economy
+    return replace(save, economy=replace(economy, days={**economy.days, THEIR: Day(MAIN)}))
+
+
+def mix(save: Save, name: MixId) -> tuple[CardShare | MixShare, ...]:
+    return next(m for m in save.economy.mixes if m.id == name).parts
+
+
+def test_a_mix_that_somebody_else_runs_is_copied_for_the_player_alone(offered: Save, made: Catalogue) -> None:
+    both = also_theirs(offered)
+    going = did(both, made, StartShare(JOB, COPY, parts(both)))
+    assert mix(going, MAIN) == BEFORE and mix(going, COPY) == parts(both)
+    assert going.economy.days[THEIR] == both.economy.days[THEIR] and going.economy.days[PLAYER].active == COPY
+    assert going.actions == both.actions + 1 and card(view(going, made)).ready_at is not None
+    got = act(both, made, both.economy.time, StartShare(JOB, MAIN, parts(both)), both.actions)
+    assert isinstance(got, Refusal) and got.why is Why.GONE, "theirs would change"
+
+
+def test_a_rule_of_the_players_with_that_mix_on_works_the_job_too(offered: Save, made: Catalogue) -> None:
+    ruled = also_theirs(did(offered, made, SetRules(PLAYER, (MixRule(Otherwise(), MAIN),))))
+    going = did(ruled, made, StartShare(JOB, COPY, parts(ruled)))
+    assert going.economy.days[PLAYER].rules == (MixRule(Otherwise(), COPY),)
+    assert going.economy.days[THEIR] == ruled.economy.days[THEIR] and mix(going, MAIN) == BEFORE
+    assert card(view(going, made)).ready_at is not None

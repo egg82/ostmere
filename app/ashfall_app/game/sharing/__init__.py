@@ -3,23 +3,24 @@ and what starts a job, each refusing as it does alone, and nothing is kept unles
 from collections.abc import Callable
 from dataclasses import replace
 
-from ..design.cards import ByParty, Card
-from ..design.catalogue import Catalogue
-from ..design.evaluate import first
-from ..design.ids import OPENING, PLAYER
-from ..economy.cards import asks, is_open, state_of
-from ..economy.hands.mixes import has_share, runs
-from ..economy.hands.people import anothers, jobs_of_crews
-from ..economy.limits.floors import spare
-from ..economy.stages import between, mixable, own_days, taps, under_way
-from ..economy.state import CardShare, CardState, Day
-from ..economy.stores import Town
-from ..engine.core.ids import StoreId
-from .actions import Action, Refusal, RunMix, SaveMix, Send, StartShare, Why
-from .answers import Given
-from .joint import facts_of
-from .known import Seam
-from .save import Save
+from ...design.cards import ByParty, Card
+from ...design.catalogue import Catalogue
+from ...design.evaluate import first
+from ...design.ids import OPENING, PLAYER
+from ...economy.cards import asks, is_open, state_of
+from ...economy.hands.first_shares import others_mixes
+from ...economy.hands.mixes import has_share, runs
+from ...economy.hands.people import anothers, jobs_of_crews
+from ...economy.limits.floors import spare
+from ...economy.stages import between, mixable, own_days, taps, under_way
+from ...economy.state import CardShare, CardState, Day, Economy, Mix, TapRule
+from ...economy.stores import Town
+from ...engine.core.ids import MixId, StoreId
+from ..actions import Action, Refusal, RunMix, SaveMix, Send, SetRules, StartShare, Why
+from ..answers import Given
+from ..joint import facts_of
+from ..known import Seam
+from ..save import Save
 
 type Do = Callable[[Save, Catalogue, Action, Seam], Given | Refusal]
 
@@ -52,23 +53,43 @@ def short_of(town: Town, card: Card) -> tuple[tuple[StoreId, int], ...]:
     return tuple((store, n) for store, n in rest if n > spare(town, store))
 
 
+def _takes(economy: Economy, running: MixId | None, mix: MixId) -> bool:
+    """The running mix takes the share. Where somebody else runs it too a new one does, a copy, and theirs stays as it is (773)."""
+    theirs = others_mixes(economy)
+    if running in theirs:
+        return all(m.id != mix for m in economy.mixes)
+    return running in (None, mix) and mix not in theirs
+
+
+def _copied(save: Save, running: MixId | None, mix: MixId) -> Save:
+    """A copy starts as the running mix is, so that saving it may keep every card that one has."""
+    had = next((m for m in save.economy.mixes if m.id == running), None)
+    if had is None or running == mix:
+        return save
+    return replace(save, economy=replace(save.economy, mixes=(*save.economy.mixes, Mix(mix, "", had.parts))))
+
+
 def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do: Do) -> Given | Refusal:
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
     card = catalogue.cards.get(action.card)
     running = runs(town, PLAYER).mix or save.economy.days.get(PLAYER, Day(None)).active
-    if card is None or not asks_share(town, card) or running not in (None, action.mix):
+    if card is None or not asks_share(town, card) or not _takes(save.economy, running, action.mix):
         return Refusal(Why.GONE)
     if not any(isinstance(p, CardShare) and p.card == card.id for p in action.parts):
         return Refusal(Why.BAD_SHAPE)
     if short := short_of(town, card):
         return Refusal(Why.SHORT, short=short)
+    day = save.economy.days.get(PLAYER, Day(None))
     steps: list[Action] = [SaveMix(action.mix, action.parts)]
-    if running is None:
+    if running is None or running != action.mix and day.active == running:
         steps.append(RunMix(PLAYER, action.mix))
+    rules = tuple(r if isinstance(r, TapRule) or r.mix != running else replace(r, mix=action.mix) for r in day.rules)
+    if rules != day.rules:
+        steps.append(SetRules(PLAYER, rules))
     state = state_of(save.economy, card.id)
     if not under_way(state) and not state.tapped:
         steps.append(Send(card.id, ()))
-    given = Given(save, ())
+    given = Given(_copied(save, running, action.mix), ())
     for step in steps:
         got = do(given.save, catalogue, step, seam)
         if isinstance(got, Refusal):
