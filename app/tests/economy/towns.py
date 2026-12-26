@@ -8,9 +8,14 @@ from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.stores import put
-from ashfall_app.economy.state import Economy, Orders, RaidState
+from ashfall_app.economy.state import CardState, Economy, Orders, RaidState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
+
+HUNG: Mapping[Name, Value] = {(Fact.DONE, "hang_pot"): True}
+"""The player has hung the pot, which is what opens cook_pot (SC43): for a town told as facts."""
+HUNG_CARD: Mapping[CardId, CardState] = {CardId("hang_pot"): CardState(stage=1)}
+"""The same for a town that is a save."""
 
 
 class Told:
