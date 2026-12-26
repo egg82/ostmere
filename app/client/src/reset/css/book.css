@@ -139,6 +139,8 @@
   .book-open > div > .book-leaf.hand { flex: 1; }
   .bf-bar { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem 1rem; border-top: 1px solid var(--rule); }
   .bf-next { margin-left: auto; }
+  /* a tablet's spread: the window less the row of parts, the way on and the leaves' margins */
+  .book-spread { --page-h: max(20rem, calc(100dvh - var(--bar-h, 0px) - var(--under, 0px) - 10rem)); }
 }
 @media (min-width: 1024px) {
   .bf { display: grid; grid-template-columns: 10rem minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 2rem; height: calc(100dvh - 2.8rem - var(--under, 0px)); }
