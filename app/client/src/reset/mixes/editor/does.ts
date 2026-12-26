@@ -1,7 +1,7 @@
 // What a job of the mix does, as the lines of its row: its stores, then the skill it raises, each as it was and as it will be.
 import type { Wire } from "../../../api/reset";
 import { rateOf, writeRate } from "../../head/rates";
-import { itemsRate, underWritten } from "../../shell/amounts";
+import { itemsHeld, itemsRate, underWritten } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { el } from "../../../ui/dom";
@@ -135,7 +135,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
 /** The stores on screen that the card makes, as it lists them. */
 export function makes(view: View, card: string): Store[] {
   const real = realStores(view);
-  return (view.cards.find((c) => c.card === card)?.gives ?? []).flatMap((id) => real.filter((s) => s.store === id));
+  return (view.cards.find((c) => c.card === card)?.gives ?? []).flatMap((g) => real.filter((s) => s.store === g.id));
 }
 
 /** The stores it takes from, where the edit changes their rate or they are falling. */
@@ -168,4 +168,15 @@ function levelLands(ctx: ScreenContext, { was, pending }: Sides, to: Preview, s:
   if (from && from.at !== null && s.then_at !== null) return times(ctx, "goal_in", from.said, said);
   const old = from && from.said !== null ? inSaid(ctx, from.at, from.said) : null;
   return [change(ctx, old, inSaid(ctx, s.then_at, said))];
+}
+
+/** The stores it makes that the town has never had, each by its name and what an hour of the job puts there, or else a round (SC80). */
+export function unhad(ctx: ScreenContext, view: View, card: string): Line[] {
+  const job = view.cards.find((c) => c.card === card);
+  return (job?.gives ?? []).filter((g) => !view.stores.some((s) => s.store === g.id)).map((g) => {
+    const hourly = job!.hour?.makes.find((m) => m.store === g.id)?.units, round = job!.makes.find((m) => m.store === g.id)?.units;
+    const right = hourly !== undefined && !underWritten(hourly) ? [ctx.word("per_hour", { n: `+${itemsRate(hourly)}` })]
+      : round !== undefined ? [change(ctx, itemsHeld(0), itemsHeld(round))] : [];
+    return { left: [g.name], right, name: g.name, under: [] };
+  });
 }
