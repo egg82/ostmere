@@ -12,7 +12,7 @@ from ...economy.limits.floors import spare
 from ...economy.needs.cures import unfelt
 from ...economy.stages import takes_hands
 from ...economy.state import Trip
-from ...economy.stores import Town
+from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, StoreId
 from ..actions import Refusal, Why
 
@@ -99,14 +99,22 @@ def _line_lacks(town: Town, card: Card) -> Refusal | None:
 
 
 def _line_short(town: Town, card: Card) -> Refusal | None:
-    short = tuple((s, less) for s, n in price_of(town, card.id).items() if (less := n - spare(town, s)) > 0)
-    return Refusal(Why.SHORT, short=short) if short else None
+    short = {s: less for s, n in price_of(town, card.id).items() if (less := n - spare(town, s)) > 0}
+    for store, less in _dry(town, card).items():
+        short[store] = max(less, short.get(store, 0))
+    return Refusal(Why.SHORT, short=tuple(short.items())) if short else None
+
+
+def _dry(town: Town, card: Card) -> Mapping[StoreId, int]:
+    """What each store that has run out under the line lacks of the hour's worth it must hold again (stores.is_short)."""
+    takes = price_of(town, card.id)
+    return {p.store: less for p in town.economy.pauses if p.store in takes and (less := p.resume_at - amount_in(town.economy, p.store)) > 0}
 
 
 def line_waits(town: Town, card: Card) -> Refusal | None:
     """What a line that a dry store holds is short of, in a crew's hands as in the player's (823). None for one that runs."""
-    needs = price_of(town, card.id)
-    return _line_short(town, card) if any(pause.store in needs for pause in town.economy.pauses) else None
+    short = _dry(town, card)
+    return Refusal(Why.SHORT, short=tuple(short.items())) if short else None
 
 
 def _short_of(town: Town, card: Card, takes: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:
