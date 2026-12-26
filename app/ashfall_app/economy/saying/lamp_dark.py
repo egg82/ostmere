@@ -10,7 +10,7 @@ from ...design.saying.words import SAID
 from .asked import TownAsked
 
 
-def _lamp(town: TownAsked, lamp: int, noun: str = "") -> str:
+def lamp_said(town: TownAsked, lamp: int, noun: str = "") -> str:
     """By its name alone under `lamps_called=maud`, if ui-words has a `lamp_name` for it, and by its number if not."""
     name = town.catalogue.called.get(f"value:lamp_name={lamp}") if town.facts.value((Fact.STATE, "lamps_called")) == "maud" else None
     return name or f"the {SAID['ordinal'](Fraction(lamp))}{noun}"
@@ -21,7 +21,7 @@ def _listed(far_state: str) -> Callable[[TownAsked], Answer]:
         facts = town.facts
         assert isinstance(facts, KeptFacts)
         near, far = count(facts, "near_dark"), count(facts, far_state)
-        found = [_lamp(town, lamp) for lamp in (*range(NEAR + 1 - near, NEAR + 1), *range(FAR + 1 - far, FAR + 1))]
+        found = [lamp_said(town, lamp) for lamp in (*range(NEAR + 1 - near, NEAR + 1), *range(FAR + 1 - far, FAR + 1))]
         if not found:
             raise NoNumber("no lamp is dark")
         return f"{', '.join(found[:-1])} and {found[-1]}" if len(found) > 1 else found[0]
@@ -29,7 +29,7 @@ def _listed(far_state: str) -> Callable[[TownAsked], Answer]:
 
 
 def _stops(town: TownAsked, lamp: int) -> str:
-    return _lamp(town, lamp, " lamp") if lamp else "the gate"
+    return lamp_said(town, lamp, " lamp") if lamp else "the gate"
 
 
 def _last_lamp_reach(town: TownAsked) -> str:

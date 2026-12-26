@@ -15,7 +15,7 @@ from ..nights.counted import BOUND, STRETCHES
 from ..settling.counts import BEACON_SHARE, FAR_PAIR, FILL_IN, standing
 from ..stores import acts
 from .asked import TownAsked, amount
-from .lamp_dark import DARK
+from .lamp_dark import DARK, lamp_said
 
 SECOND_WORKING = EffectId("iv-7/r_beacon_second")
 LODGE_SHARE = EffectId("iv-7/r_lodge_share")
@@ -51,11 +51,13 @@ def _beacon_share_total(town: TownAsked) -> Fraction:
 
 
 def _last_lamp_filled(town: TownAsked) -> str:
-    """Numbered from the gate, and the furthest two are the ones that go without (EN129)."""
+    """Numbered from the gate, and the furthest two are the ones that go without (EN129). Where the lamps have names the
+    line leaves the article to this one."""
     last = standing(_facts(town)) - FAR_PAIR
     if last <= 0:
         raise NoNumber("no lamp is filled")
-    return SAID["ordinal"](Fraction(last))
+    named = _facts(town).value((Fact.STATE, "lamps_called")) == "maud"
+    return lamp_said(town, last) if named else SAID["ordinal"](Fraction(last))
 
 
 def _lamps_back(off: str) -> Callable[[TownAsked], Answer]:

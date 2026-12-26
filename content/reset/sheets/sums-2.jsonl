@@ -533,6 +533,7 @@
 {"stretch": "v-2", "from": "tahr wool off walk_rocks", "source": "pays:walk_rocks.tahr_wool"}
 {"stretch": "v-2", "from": "the change's cost, cart_days", "source": "cost:o_house_site.hollow.cart_days"}
 {"stretch": "v-2", "from": "the last lamp on the road that was filled", "source": "game:last_lamp_filled"}
+{"stretch": "v-2", "from": "the last lamp on the road that was filled: its lamp_name, or \"the\" and its ordinal where it has none", "source": "game:last_lamp_filled"}
 {"stretch": "v-2", "from": "the r_tend_ rate of whoever would go, by site_is", "source": [{"when": "site_is=hollow", "source": "rate:v-2/r_tend_vincent_far"}, {"when": "always", "source": "rate:v-2/r_tend_vincent"}]}
 {"stretch": "v-2", "from": "v-1's spirit in a far lamp, bowls a night", "source": "rate:v-1/r_spirit_food"}
 {"stretch": "v-2", "from": "walkers on a crossing", "source": "slots:walk_gully"}

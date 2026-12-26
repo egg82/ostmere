@@ -41,6 +41,11 @@ def test_the_last_lamp_filled_is_two_short_of_those_that_stand(made: Catalogue, 
     assert f"stop at the {last}." in said(road(made, lamps), made, "where_house.9")
 
 
+@pytest.mark.parametrize(("lamps", "last"), [((4, 4, 4), "Toby's"), ((4, 4, 2), "the eighth")])
+def test_the_last_lamp_filled_goes_by_its_name_where_the_lamps_have_names(made: Catalogue, lamps: tuple[int, int, int], last: str) -> None:
+    assert f"stop at {last}." in said(road(made, lamps, lamps_called="maud"), made, "where_house.9.maud")
+
+
 def test_no_lamp_is_the_last_filled_where_only_the_far_pair_stands(made: Catalogue) -> None:
     with pytest.raises(NoNumber):
         asked(road(made, (2, 0, 0)), made, "last_lamp_filled")
