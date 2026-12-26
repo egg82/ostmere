@@ -52,6 +52,7 @@
 {"id": "first_face", "kind": "upside", "text": "ore, with room for two to dig", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "forge_plan", "kind": "upside", "text": "counts the ore you dig toward it", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "bait_first", "kind": "upside", "text": "chitin, for lamp panes", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
+{"id": "yard_panes", "kind": "upside", "text": "less fat for the yard's lamps", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "second_lamp", "kind": "upside", "text": "light along the footprints", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "forge", "kind": "upside", "text": "iron can be worked", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "second_house", "kind": "upside", "text": "more places to sleep", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}

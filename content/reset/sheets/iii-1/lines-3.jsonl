@@ -213,6 +213,7 @@
 {"id": "built_peat_cut", "in": "built:peat_cut", "seq": 1, "who": "telling", "when": "always", "text": "Sybil has opened up the moss, and there's peat cut.", "from": "new"}
 {"id": "built_cold_store", "in": "built:cold_store", "seq": 1, "who": "telling", "when": "always", "text": "Sybil's cold store has its shelves and its door.", "from": "new"}
 {"id": "built_sump", "in": "built:sump", "seq": 1, "who": "telling", "when": "always", "text": "The bottom of the gallery is dry, and there's a second face open there.", "from": "new"}
+{"id": "built_yard_panes", "in": "built:yard_panes", "seq": 1, "who": "telling", "when": "always", "text": "The lamps in the yard have panes of shell on them.", "from": "new"}
 {"id": "built_flats_drain", "in": "built:flats_drain", "seq": 1, "who": "telling", "when": "always", "text": "Ralph's drain goes all the way across the wet ground.", "from": "new"}
 {"id": "card_fell_timber.1", "in": "card:fell_timber", "seq": 1, "who": "telling", "when": "always", "text": "Fell timber", "from": "new"}
 {"id": "card_fell_timber.2", "in": "card:fell_timber", "seq": 2, "who": "telling", "when": "always", "text": "With a stone axe, each pair of hands cuts {m_timber} timber an hour.", "from": "new", "fills": {"m_timber": {"from": "fell_timber's makes, timber", "example": "24"}}}
