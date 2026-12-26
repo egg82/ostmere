@@ -66,16 +66,20 @@ def lit(town: Town, settings: Mapping[StateId, object] = {}) -> Economy:
     return owe(replace(town, economy=economy), replace(share, amount=share.amount * bound, each=()))
 
 
+def price(town: Town, before: int) -> int:
+    """The stones of the lamp that has `before` lamps bound ahead of it."""
+    return _whole_amount(town.plan.catalogue.effects[STONE].amount) * (before + 1)
+
+
 def _bind(town: Town, lamps: int) -> tuple[int, int, int]:
     """How many of `lamps` are bound, and the stones and the silver that takes."""
-    effects = town.plan.catalogue.effects
-    step, per = (_whole_amount(effects[i].amount) for i in (STONE, SILVER))
+    per = _whole_amount(town.plan.catalogue.effects[SILVER].amount)
     stones, silver = (amount_in(town.economy, s) // QUANTITY_SCALE for s in (STONES, StoreId("silver")))
     bound = spent = paid = 0
     while bound < lamps:
-        price = step * (town.economy.tallies.get(BOUND, 0) + bound + 1)
-        stone = min(stones - spent, price)
-        owed = (price - stone) * per
+        wanted = price(town, town.economy.tallies.get(BOUND, 0) + bound)
+        stone = min(stones - spent, wanted)
+        owed = (wanted - stone) * per
         if owed > silver - paid:
             break
         bound, spent, paid = bound + 1, spent + stone, paid + owed

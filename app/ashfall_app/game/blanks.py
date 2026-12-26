@@ -75,8 +75,8 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:clerk_names_left game:chandlery_walkers game:lens_walkers game:party_water_burning game:watson_time
         game:frost_down game:hours_till_wake
         game:stretch_loads game:party_loads_less_food game:lamp_stones_real game:days_grace_born
-        game:watch_sacks_night game:woodshed_nights game:coat_nights game:beacon_share_total
-        game:lodge_share_new game:lodge_stones_total game:deaths_risen game:william_away game:days_william_next
+        game:watch_sacks_night game:woodshed_nights game:coat_nights
+        game:lodge_share_new game:deaths_risen game:william_away game:days_william_next
         game:store_food_nights game:last_lamp_filled game:herd_tahr game:others_on_job game:cauk_dig game:cauk_dig_last
         game:william_walk_days game:crack_walker game:days_william_eve_left game:camp_people game:short_bowls
         game:names_written game:stayer_name game:trade_least game:trade_most game:furthest_behind game:names_short
