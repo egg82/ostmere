@@ -8,6 +8,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import OPENING
 from ashfall_app.design.records import Screen
+from ashfall_app.economy.hands.mix_names import unnamed
 from ashfall_app.economy.state import CardShare, Mix, MixShare
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import Action, SaveMix
@@ -116,3 +117,9 @@ def test_the_mend_is_made_once() -> None:
     save = put(save, A, SAW, name=job(SAW))
     again = advance(decode(encode(save)), made(), save.economy.time).save
     assert {m.id: m.name for m in again.economy.mixes}[A] == job(SAW)
+
+
+def test_many_jobs_of_many_names_are_told_at_once() -> None:
+    jobs = [CardId(f"j{n}") for n in range(12)]
+    mixes = (Mix(A, " + ".join(f"{j} 29" for j in jobs)[:40].strip() + " 2", parts(*jobs)), Mix(B, "Night", parts(*jobs)))
+    assert [m.name for m in unnamed(mixes, lambda card: {f"{card} {n}" for n in range(30)})] == ["", "Night"]
