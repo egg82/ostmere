@@ -9,6 +9,8 @@ from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.economy.steps import SeasonTurned, Sent, apply
 from ashfall_app.design.ids import EffectId, PersonId
+from ashfall_app.story.lines import versions
+from ashfall_app.economy.cards import is_open
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import DAY, begun, there, units
 from tests.economy.towns import facts_of, holding
@@ -44,8 +46,8 @@ def fished(made: Catalogue, economy: Economy, card: str, stage: int = 0) -> tupl
 
 
 @pytest.mark.parametrize(("card", "holds", "gets"), [
-    ("fish_all", 60, 12), ("fish_all", 5, 5), ("fish_some", 60, 10), ("fish_some", 7, 7), ("fish_some", 0, 0)])
-def test_a_stage_pays_what_the_card_says_or_what_is_left(made: Catalogue, card: str, holds: int, gets: int) -> None:
+    ("fish_all", 60, 12), ("fish_all", 5, 5), ("fish_some", 60, 10), ("fish_some", 27, 7)])
+def test_a_stage_pays_what_the_card_says_or_what_it_may_still_take(made: Catalogue, card: str, holds: int, gets: int) -> None:
     after, _ = fished(made, town(holds), card)
     assert (there(after, "fish"), left(after)) == (gets, holds - gets)
 
@@ -55,6 +57,47 @@ def test_a_stage_pays_what_the_card_says_or_what_is_left(made: Catalogue, card: 
 def test_fish_all_is_done_when_the_pool_is_empty_and_not_before(made: Catalogue, stage: int, holds: int, stands: int, last: bool) -> None:
     after, done = fished(made, town(holds), "fish_all", stage)
     assert (after.cards[CardId("fish_all")].stage, done) == (stands, last)
+
+
+def said(made: Catalogue, card: str, stage: int) -> set[str]:
+    facts = facts_of(made, {**OPEN, (Fact.STAGE, card): stage})
+    return {line.id for line in versions(made, f"{card}@{stage}", facts)}
+
+
+@pytest.mark.parametrize(("stage", "holds", "stands", "last"), [
+    (0, 30, 4, True), (0, 25, 4, True), (0, 31, 1, False), (3, 60, 4, True)])
+def test_fish_some_is_done_once_nothing_over_20_is_left(made: Catalogue, stage: int, holds: int, stands: int, last: bool) -> None:
+    after, done = fished(made, town(holds), "fish_some", stage)
+    assert (after.cards[CardId("fish_some")].stage, done) == (stands, last)
+    assert ("fish_some_4" in said(made, "fish_some", stands)) == last
+
+
+def test_fish_all_says_its_last_line_when_it_is_done_sooner(made: Catalogue) -> None:
+    after, done = fished(made, town(5), "fish_all", 1)
+    assert done and "fish_all_5" in said(made, "fish_all", after.cards[CardId("fish_all")].stage)
+
+
+def offered(made: Catalogue, economy: Economy) -> bool:
+    now = begun(economy, made, {**OPEN, (Fact.STATE, "fish_way"): "some"}).now().town
+    return is_open(now, made.cards[CardId("fish_some")])
+
+
+@pytest.mark.parametrize(("holds", "stage", "is_offered"), [(21, 0, True), (20, 0, False), (0, 0, False), (20, 1, True)])
+def test_fish_some_with_no_stage_begun_is_not_offered_at_20_or_less(made: Catalogue, holds: int, stage: int, is_offered: bool) -> None:
+    economy = town(holds)
+    assert offered(made, replace(economy, cards={**economy.cards, CardId("fish_some"): CardState(stage=stage)})) == is_offered
+
+
+def test_after_four_stages_of_fish_all_the_next_still_gives_fish_some_16(made: Catalogue) -> None:
+    economy = town(60)
+    for stage in range(4):
+        economy, _ = fished(made, economy, "fish_all", stage)
+    assert (left(economy), offered(made, economy)) == (12, False)
+    economy = turned(made, economy, "still")
+    assert (left(economy), offered(made, economy)) == (36, True)
+    first, done = fished(made, economy, "fish_some")
+    second, last = fished(made, first, "fish_some", 1)
+    assert (done, last, left(second), second.cards[CardId("fish_some")].stage) == (False, True, 20, 4)
 
 
 def turned(made: Catalogue, economy: Economy, season: str, **more: Value) -> Economy:

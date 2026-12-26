@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from fractions import Fraction
 
+from ...design.cards import Card
 from ...design.catalogue import Catalogue
 from ...design.effects import CardTarget, Do, Effect, On, Per
 from ...design.ids import EffectId, StateId
@@ -13,6 +14,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..plan import Plan
 from ..settling.spans import moved
 from ..shares import Line, Source
+from ..state import CardState, Economy
 
 POOLED = "pool:"
 """A tally by rate: what it has moved of its `pool`, or what the cards of a pool have taken out of it."""
@@ -53,6 +55,20 @@ def stands(pool: Effect, tallies: Mapping[str, int]) -> int:
     """What is left in a pool, in engine units. One that nothing has been taken from is full."""
     assert isinstance(pool.amount, Fraction)
     return max(0, int(pool.amount * QUANTITY_SCALE) - tallies.get(POOLED + pool.id, 0))
+
+
+def open_to(pool: Effect, pay: Effect, tallies: Mapping[str, int]) -> int:
+    """What a card's pay may still take: what stands in the pool over what that pay `leaves`."""
+    return max(0, stands(pool, tallies) - int((pay.leaves or 0) * QUANTITY_SCALE))
+
+
+def out_of_reach(catalogue: Catalogue, card: Card, economy: Economy) -> bool:
+    """No stage of the card is begun, and its pool holds no more than its pay leaves."""
+    state = economy.cards.get(card.id, CardState())
+    if state.stage or state.work is not None or state.trip is not None:
+        return False
+    return any((pool := drawn_from(catalogue, pay.id)) is not None and not open_to(pool, pay, economy.tallies)
+               for pay, _ in card.pays if pay.leaves is not None)
 
 
 def tallied(plan: Plan, tallies: Mapping[str, int], lines: tuple[Line, ...], since: int, to: int) -> dict[str, int]:

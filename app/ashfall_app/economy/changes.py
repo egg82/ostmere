@@ -21,7 +21,7 @@ from .shares import Source, parted
 from .state import CardState, Economy
 from .limits.asked import SEASON
 from .limits.floors import spare
-from .limits.pools import POOLED, drawn_from, of_pools, pools, stands
+from .limits.pools import POOLED, drawn_from, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
 from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 
@@ -92,8 +92,8 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     for other in town.plan.on_pay.get(effect.id, ()):
         by *= other.amount if acts(town, other) and isinstance(other.amount, Fraction) else 1
     found = tuple((store, n * by) for store, n in amounts(town, effect))
-    if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what is left.
-        return tuple((store, min(n, Fraction(stands(pool, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
+    if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what it may still take.
+        return tuple((store, min(n, Fraction(open_to(pool, effect, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
     return found
 
 
@@ -116,12 +116,14 @@ def gain(town: Town, gifts: tuple[Effect, ...]) -> Moved:
 
 
 def ends(town: Town, card: Card, stage: int) -> tuple[bool, int]:
-    """Whether the stage that ends at `stage` is the card's last, and the stage it then stands at. A card that a pool's rate is
-    scoped to is done when the pool is empty, and not before (EN112)."""
-    for pool in pools(town.plan.catalogue):
-        if pool.scope == card.id and card.stages is not None:
-            empty = sum(gain(town, tuple(e for e, _ in card.pays if town.facts.holds(e.when))).values()) >= stands(pool, town.economy.tallies)
-            return empty, card.stages if empty else min(stage, card.stages - 1)
+    """Whether the stage that ends at `stage` is the card's last, and the stage it then stands at. A card that draws on a pool is
+    done once it has taken all that it may, and one that the pool's rate is scoped to is not done before (EN112)."""
+    for pay, _ in card.pays:
+        if card.stages is not None and (pool := drawn_from(town.plan.catalogue, pay.id)):
+            taken = sum(gain(town, (pay,) if town.facts.holds(pay.when) else ()).values())
+            spent = taken >= open_to(pool, pay, town.economy.tallies)
+            if spent or pool.scope == card.id:
+                return spent, card.stages if spent else min(stage, card.stages - 1)
     return card.stages is None or stage >= card.stages, stage
 
 

@@ -55,7 +55,7 @@ CARRIED = {
             "ground[].at ground[].at[].when ground[].at[].at ground[].line ground[].line[].when ground[].line[].line ground[].box "
             "lamps.when lamps.line rim_from rim_dunes rim[].id rim[].when rim[].to rim[].at rim[].at[].when rim[].at[].at "
             "rim[].line rim[].line[].when rim[].line[].line",
-    "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
+    "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change leaves",
 }
 DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
