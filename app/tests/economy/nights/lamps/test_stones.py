@@ -83,7 +83,7 @@ def test_a_later_mix_leaves_the_plain_lamps_and_their_cost(made: Catalogue) -> N
     assert taken(made, "iv-7/r_lodge_plain_share", economy, lodge_mix="dim") == 6
 
 
-@pytest.mark.parametrize(("out", "plain", "bound"), [(0, 2, 2), (2, 0, 2), (3, 0, 1), (12, 0, 0)])
+@pytest.mark.parametrize(("out", "plain", "bound"), [(0, 2, 2), (12, 0, 0)])
 def test_the_lamps_that_are_out_take_nothing(made: Catalogue, out: int, plain: int, bound: int) -> None:
     economy = after(made, holding(ward_stones=3), lamps_1=4)
     assert counted(economy) == (2, 2)

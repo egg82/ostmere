@@ -47,3 +47,8 @@ def test_nobody_carrying_has_laid_none_and_the_card_says_so(made: Catalogue) -> 
     assert asked(made, new_save(made, 7, 20 * 3600)) == 0
     line = next(x for each in made.lines.values() for x in each if x.id == "bank_stones_text")
     assert spoken(carried(made, "crew", 0), made, line, Seam()).startswith("None of 900 stones")
+
+
+def test_742_with_nobody_paid_the_card_still_says_a_whole_section(made: Catalogue) -> None:
+    line = next(x for each in made.lines.values() for x in each if x.id == "bank_stones_text")
+    assert "of 900 stones" in spoken(carried(made, "idle", 1), made, line, Seam())

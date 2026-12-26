@@ -43,7 +43,7 @@
 {"stretch": "iii-8", "from": "the furthest any walk below has got, in paces", "source": "game:furthest_paces"}
 {"stretch": "iii-8", "from": "the loads of clay in trade_pay, as sacks", "source": "game:trade_clay_sacks"}
 {"stretch": "iii-8", "from": "the people r_camp_far_watch pays for", "source": "-rate:iii-8/r_camp_far_watch / 24", "as": "words"}
-{"stretch": "iii-8", "from": "the stones in a section, bank_stones", "source": "input:bank_stones.stones"}
+{"stretch": "iii-8", "from": "the stones in a section, bank_stones", "source": "rate:iii-7/r_bank_section"}
 {"stretch": "iii-8", "from": "tie_brush's makes, bundles", "source": "makes:tie_brush.bundles"}
 {"stretch": "iii-8", "from": "trade_run's hours_out", "source": "there:trade_run", "as": "words"}
 {"stretch": "iii-8", "from": "what a run costs in roots now", "source": "game:run_price"}

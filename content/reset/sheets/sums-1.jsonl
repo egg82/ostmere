@@ -743,9 +743,9 @@
 {"stretch": "iii-7", "from": "ralph_oil's stages", "source": "stages:ralph_oil"}
 {"stretch": "iii-7", "from": "snare_runs's cord, with snare_way=cord", "source": "input:snare_runs.cord@snare_way=cord@runs_torn=0", "as": "words"}
 {"stretch": "iii-7", "from": "stones laid on this section, Sorrel's among them", "source": "game:stones_laid_section"}
-{"stretch": "iii-7", "from": "the stones in a section over r_bank_crew", "source": "input:bank_stones.stones / rate:iii-7/r_bank_crew"}
-{"stretch": "iii-7", "from": "the stones in a section over r_bank_idle", "source": "input:bank_stones.stones / rate:iii-7/r_bank_idle"}
-{"stretch": "iii-7", "from": "the stones in a section, bank_stones", "source": "input:bank_stones.stones"}
+{"stretch": "iii-7", "from": "the stones in a section over r_bank_crew", "source": "rate:iii-7/r_bank_section / rate:iii-7/r_bank_crew"}
+{"stretch": "iii-7", "from": "the stones in a section over r_bank_idle", "source": "rate:iii-7/r_bank_section / rate:iii-7/r_bank_idle"}
+{"stretch": "iii-7", "from": "the stones in a section, bank_stones", "source": "rate:iii-7/r_bank_section"}
 {"stretch": "iii-7", "from": "went_cold with the sick's thing at this end", "source": "game:short_if_sick_first"}
 {"stretch": "iii-8", "from": "anchor_2's work_hh", "source": "work:anchor_2"}
 {"stretch": "iii-8", "from": "both stages of stockade, iron", "source": "input:stockade.iron*all"}

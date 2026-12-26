@@ -9,6 +9,8 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import BeatId, EffectId, StretchId
 from ashfall_app.design.sum_language import Ref
+from ashfall_app.economy.state import CardState
+from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import new_save, view
 from ashfall_app.game.blanks import numbers
 from ashfall_app.game.joint import facts_of
@@ -30,3 +32,16 @@ def test_738_the_day_left_is_the_whole_less_what_the_bar_shows_claimed(
     ask = numbers(save, made, Seam())(facts)
     assert [ask(Ref("game", (n,), f"game:{n}")) for n in ("day_left_first_pct", "day_left_pct")] == [first, both]
     assert max(0, 100 - sum(c.share_bp for c in view(save, made).day.claims) / 100) == first
+
+
+def test_741_the_second_working_comes_off_once_when_the_bar_shows_it(made: Catalogue) -> None:
+    card = made.cards[CardId("anchor_2")]
+    save = new_save(made, 7, 20 * 3600)
+    economy = replace(save.economy, cards={**save.economy.cards, card.id: CardState(stage=card.stages or 1)})
+    save = replace(save, economy=economy, story=replace(save.story, opened=save.story.opened | {StretchId("iii-8")}))
+    shown = 100 - sum(c.share_bp for c in view(save, made).day.claims) / 100
+    assert shown <= 70
+    facts = facts_of(save, made, Seam())
+    assert isinstance(facts, KeptFacts)
+    ask = numbers(save, made, Seam())(facts)
+    assert [ask(Ref("game", (n,), f"game:{n}")) for n in ("day_left_first_pct", "day_left_pct")] == [shown, shown]

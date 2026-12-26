@@ -89,10 +89,11 @@ def _people_ridge(town: TownAsked) -> Fraction:
 
 def _day_left(town: TownAsked, second: bool) -> Fraction:
     """In percent, never under nought: the whole less each claim the day bar shows now (SC42), asked and short alike, and `second`
-    less what the second working would claim. A job in the mix is no claim (738)."""
+    less what the second working would claim and doesn't yet. A job in the mix is no claim (738)."""
     bar = bar_of(town.at.town, town.at.workers, town.at.table, PLAYER)
     claimed = 100 * sum((c.gets + c.short for c in bar.claims), Fraction(0)) if bar else Fraction(0)
-    more = amount(town.catalogue.effects[EffectId("iii-8/r_claim_2")]) if second else 0
+    claim = EffectId("iii-8/r_claim_2")
+    more = amount(town.catalogue.effects[claim]) if second and not (bar and any(c.source == claim for c in bar.claims)) else 0
     return max(Fraction(0), 100 - claimed - more)
 
 
@@ -102,8 +103,7 @@ def _stones_laid(town: TownAsked) -> Fraction:
     by, days = town.facts.value((Fact.STATE, "bank_by")), town.facts.value((Fact.DAYS, "o_carriers"))
     if not isinstance(by, str) or not isinstance(days, int):
         return Fraction(0)
-    card = town.catalogue.cards[CardId(BANK)]
-    section = next(case.value[BANKED_STONE] for case in card.inputs if case.value and BANKED_STONE in case.value)
+    card, section = town.catalogue.cards[CardId(BANK)], amount(town.catalogue.effects[EffectId("iii-7/r_bank_section")])
     done = min(_state_of(town, BANK).stage, (card.stages or 1) - 1)
     carried = days * amount(town.catalogue.effects[EffectId(f"iii-7/r_bank_{by}")]) - done * section
     return Fraction(math.floor(min(section, max(Fraction(0), carried))))
@@ -263,7 +263,7 @@ EVERY_NIGHT = 1_000
 """More days than the causeway has sections."""
 HUNT, FISHING, FORGE = "hunt_deer", ("fish_all", "fish_some"), "make_iron"
 BEDS, WORK_PAID = "beds", "value:work_paid="
-BANK, BANKED_STONE = "bank_stones", StoreId("stones")
+BANK = "bank_stones"
 PAGES, PRICES = ("lost_supper", "lost_mark", "lost_bowl"), ("supper", "mark", "bowl")
 NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "bank_stones": _bank_stones, "fire_burn_night": _fire_burn_night, "bed_beds": _bed_beds, "pages_gone": _pages_gone, "great_workings": _great_workings,
