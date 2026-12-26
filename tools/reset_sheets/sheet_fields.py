@@ -70,8 +70,8 @@ def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
 
 
 def closed(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
-    """Every crew whose people the player can't move says why, and no other does."""
-    named = [c for s in sheets for c in s["crews"] if c["crew"] not in ("party", "water_office_clerks")]
+    """Every crew whose people the player can't move says why, and no other does. The opening's crews have no row."""
+    named = [c for s in sheets if s.id != OPENING for c in s["crews"] if c["crew"] not in ("party", "water_office_clerks")]
     opened = {c["crew"] for c in named if c.get("open")}
     yield from (f"crews: {c} is open in one row and not in another" for c in sorted({c["crew"] for c in named if not c.get("open")} & opened))
     want = {f"stays:{c['crew']}" for c in named} - {f"stays:{c}" for c in opened}

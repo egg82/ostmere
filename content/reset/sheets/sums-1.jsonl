@@ -29,6 +29,7 @@
 {"stretch": "i-2", "from": "pelts for a won hunt", "source": "pays:hunt_wolf.pelts"}
 {"stretch": "i-2", "from": "rate r_edward_cord, or r_edward_cord_spike", "source": [{"when": "spear_iron=spike", "source": "rate:i-2/r_edward_cord_spike"}, {"when": "always", "source": "rate:i-2/r_edward_cord"}]}
 {"stretch": "i-2", "from": "rate r_edward_fire", "source": "rate:i-2/r_edward_fire"}
+{"stretch": "i-2", "from": "r_hand_share", "source": "rate:i-2/r_hand_share"}
 {"stretch": "i-2", "from": "rate r_mary_wall, in words", "source": "rate:i-2/r_mary_wall", "as": "fraction"}
 {"stretch": "i-2", "from": "rate r_rack_smoke", "source": "rate:i-2/r_rack_smoke"}
 {"stretch": "i-2", "from": "seed beds dug in this stage on o_mary=left, in words", "source": "game:bed_beds"}
