@@ -44,6 +44,9 @@ export function withShare(parts: readonly Part[], r: Ref, share: number): Part[]
   return all.map((p, i) => ({ ...p, share: same(p, r) ? set : p.share - gives[i]! }));
 }
 
+/** Without this one: its share is idle time. */
+export const takenOut = (parts: readonly Part[], r: Ref): Part[] => parts.filter((p) => !same(p, r));
+
 /** One press of plus or minus: to the next whole step first, then by steps. */
 export function nudged(parts: readonly Part[], r: Ref, way: 1 | -1): Part[] {
   const at = shareOf(parts, r) / STEP;

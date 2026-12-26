@@ -87,9 +87,10 @@
 .mt-shade { position: fixed; z-index: 20; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 7, 8, 0.62); }
 @media (max-width: 47.99rem) { .mt-shade { align-items: flex-end; } .mt-shade > .sheet { max-width: none; border-radius: 6px 6px 0 0; } }
 @media (min-width: 48rem) { .mix-page > .mix-body { flex: 0 1 auto; } .mt-foot { border-top: 0; } }
-.mt-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 0.4rem; background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); }
-.mt-keys > button { min-height: 44px; padding: 0; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
-.mt-keys > button:first-child { border-left: 0; font-size: var(--t-body); }
+.mt-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; margin-top: 0.4rem; }
+.mt-keys > button { min-height: 44px; padding: 0; border: 0; border-left: 1px solid var(--rule); background: var(--track); box-shadow: inset 0 0 0 1px var(--ink-dim); color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+.mt-keys > button:first-child { border-left: 0; }
+.mt-keys > .key-out { margin-left: 0.75rem; padding: 0 0.6rem; border-left: 0; font-size: var(--t-body); }
 .mt-keys > [aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .mt-foot > button { white-space: nowrap; padding-inline: 0.7rem; font-size: var(--t-body); }
 .mt-foot > .mt-undo { width: 2.75rem; margin-left: auto; padding: 0; font-size: var(--t-display); line-height: 1; }

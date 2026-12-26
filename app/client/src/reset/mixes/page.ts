@@ -18,7 +18,7 @@ import { mixHead } from "./head";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
 import { MixSends } from "./editor/sends";
-import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, withShare, alike, type Part, type Ref } from "./shares";
+import { dragged, evenly, joined, kept, keyOf, nudged, refOf, shareOf, takenOut, withShare, alike, type Part, type Ref } from "./shares";
 import { shown, stateOf } from "./editor/shown";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
@@ -75,6 +75,7 @@ export class MixPage extends MixSends implements Screen {
       open: (r) => { this.openRow(r); },
       nudge: (r, way, going) => { this.share(r, (parts) => nudged(parts, r, way), going); },
       set: (r, share) => { this.share(r, (parts) => withShare(parts, r, share), false); },
+      out: (r) => { this.edit((d) => stepped(d, takenOut(d.now, r), false)); this.rows.focus(null); },
     });
     this.tiles = addTiles(ctx, (r) => {
       // a maker that the mix has already is only opened

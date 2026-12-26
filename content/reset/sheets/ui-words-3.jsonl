@@ -129,7 +129,7 @@
 {"id": "wall_house", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "queue_place", "kind": "button", "text": "Next {n}", "where": "a card that waits in the list under Next: its place there; a press takes it out", "serves": "SC23", "from": "new"}
 {"id": "queue_out", "kind": "button", "text": "Out", "where": "the list under Next: takes the row out", "serves": "SC23", "from": "new"}
-{"id": "share_out", "kind": "button", "text": "Out", "where": "mix editor, the first of an open row's keys: takes the job out of the mix", "serves": "SC38", "from": "new"}
+{"id": "share_out", "kind": "button", "text": "Take out", "where": "mix editor, the first of an open row's keys: takes the job out of the mix", "serves": "SC38", "from": "new"}
 {"id": "add_job", "kind": "button", "text": "Add job", "where": "mix editor", "serves": "SC38", "from": "new"}
 {"id": "mix_more", "kind": "button", "text": "More", "where": "mix editor: the name, sharing evenly, saving as new and deleting", "serves": "SC38", "from": "new"}
 {"id": "share_was", "kind": "state", "text": "was {n}%", "where": "mix editor, under the name of a job whose share has changed", "serves": "SC39", "from": "new"}
