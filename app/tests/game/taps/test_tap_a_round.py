@@ -171,7 +171,7 @@ def test_a_mix_of_today_that_has_no_count_plays_on(town: Save, made: Catalogue) 
 def test_a_run_written_before_a_round_had_a_length_loads(town: Save, made: Catalogue) -> None:
     run = replace(town, economy=replace(town.economy, orders=replace(town.economy.orders, queue=(QueuedRun(CardId("forage"), 5),))))
     written = encode(run)
-    assert written.count('"of":0,') == 1 and decode(written.replace('"of":0,', "")) == run
+    assert written.count(',"of":0') == 1 and decode(written.replace(',"of":0', "")) == run
 
 
 def test_every_job_that_a_tap_runs_is_known_here(made: Catalogue) -> None:
