@@ -9,3 +9,4 @@ assert.ok(/^\.card-ask > \.mt-keys > button > span:not\(\[hidden\]\) \{[^}]*whit
 assert.ok(/^\.mt-keys > \.key-out \{ flex: none;/m.test(css), "Take out keeps the width of its word");
 assert.ok(/^\.mt-keys:has\(> \.key-out:not\(\[hidden\]\)\) > button:nth-last-child\(2\) \{ margin-right: \.75rem; \}$/m.test(css), "set apart where it stands beside them");
 assert.ok(!/\.mt-keys[^{]*\{[^}]*grid-/.test(css), "no columns that would squeeze it");
+assert.ok(/^\.mt-set \{ flex: none; display: flex;(?![^}]*wrap)[^}]*\}/m.test(css), "minus, the percent and plus go to a line of their own together");
