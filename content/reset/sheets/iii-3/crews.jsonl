@@ -1,2 +1,2 @@
-{"crew": "mine", "when": "always", "lead": null, "members": ["joan", "baldwin", {"person": "lewis", "when": "lewis_at=mine"}], "size": 5, "hold": [], "source": "people.jsonl; lewis_at"}
-{"crew": "forge", "when": "always", "lead": "martin", "members": ["martin", {"person": "lewis", "when": "lewis_at & lewis_at!=mine"}], "size": 2, "hold": ["martin"], "source": "people.jsonl; lewis_at; r_forge_hand"}
+{"crew": "mine", "when": "always", "lead": null, "members": ["joan", "baldwin", {"person": "lewis", "when": "lewis_at=mine"}], "size": 5, "hold": [], "source": "people.jsonl; lewis_at", "open": true}
+{"crew": "forge", "when": "always", "lead": "martin", "members": ["martin", {"person": "lewis", "when": "lewis_at & lewis_at!=mine"}], "size": 2, "hold": [], "source": "people.jsonl; lewis_at; r_forge_hand", "open": true}
