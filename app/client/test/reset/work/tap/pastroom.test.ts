@@ -27,6 +27,16 @@ assert.deepEqual(await said([], 60), ["meals", "full"]);
 assert.deepEqual(await said(["meals"], 60, true), ["60 → 90 / 36"]);
 assert.deepEqual(await said([], 60, true), [""]);
 
+/** What stands under the store's name in the open card: how it goes. */
+async function under(whole: string[]): Promise<string> {
+  const p = await up(at([load(whole)], { stores: [meals(60)] }));
+  await tap(p, "x0");
+  return sheet(p, "x0").querySelectorAll(".price-goes").map((n) => n.textContent).join("");
+}
+
+assert.equal(await under(["meals"]), "", "no word of room under a load that goes in anyway");
+assert.equal(await under([]), "full");
+
 const AT = (await up(at([]))).held.view!.at;
 const past = (await up(at([], { stores: [meals(60, { now: { since: AT, value: 60 * ITEM, rate: -1000, limit: 36 * ITEM } })] }))).held.view!;
 const there = AT + (60 - 36) * ITEM / 1000;
