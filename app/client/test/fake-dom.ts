@@ -3,6 +3,8 @@
 // classes, [attr] and [attr="v"], descendant and child combinators, selector lists). Layout is whatever a test sets
 // with `rect`. Installed on globalThis by `install()`.
 
+import { compile, hasClass, matches } from "./fake-dom-select";
+
 type Listener = (e: FakeEvent) => void;
 
 export class FakeEvent {
@@ -49,7 +51,7 @@ export class FakeEl {
     return {
       add: (...c: string[]) => { const s = names(); for (const x of c) s.add(x); set(s); },
       remove: (...c: string[]) => { const s = names(); for (const x of c) s.delete(x); set(s); },
-      contains: (c: string) => names().has(c),
+      contains: (c: string) => hasClass(this.className, c),
       toggle: (c: string, force?: boolean) => {
         const s = names();
         const on = force ?? !s.has(c);
@@ -197,16 +199,17 @@ export class FakeEl {
   showModal(): void { if (this.open && !this.modal) throw new Error("InvalidStateError: the dialog is open and not modal"); this.open = this.modal = true; }
   close(): void { if (!this.open) return; this.open = this.modal = false; this.dispatchEvent(new FakeEvent("close")); }
 
-  matches(selector: string): boolean { return selector.split(",").some((s) => matchComplex(this, s.trim())); }
+  matches(selector: string): boolean { return matches(this, compile(selector)); }
   closest(selector: string): FakeEl | null {
     for (let n: FakeEl | null = this; n; n = n.parent) if (n.matches(selector)) return n;
     return null;
   }
   querySelectorAll<T = FakeEl>(selector: string): T[] {
-    const out: FakeEl[] = [];
+    const out: FakeEl[] = [], chains = compile(selector);
     const walk = (n: FakeEl): void => {
-      for (const k of n.children) {
-        if (selector.split(",").some((s) => matchComplex(k, s.trim(), this))) out.push(k);
+      for (const k of n.kids) {
+        if (typeof k === "string") continue;
+        if (matches(k, chains, this)) out.push(k);
         walk(k);
       }
     };
@@ -220,38 +223,6 @@ export class FakeEl {
     if (this.hidden) return "";
     return this.kids.map((k) => (typeof k === "string" ? k : k.shown())).join("");
   }
-}
-
-/** One compound selector: tag, .classes, [attr] / [attr="v"], :scope, :checked, :not([hidden]). */
-function matchCompound(n: FakeEl, sel: string, scope?: FakeEl): boolean {
-  if (sel === ":scope") return n === scope;
-  if (sel === "*") return true;
-  if (sel.endsWith(":not([hidden])")) return !n.hidden && matchCompound(n, sel.slice(0, -":not([hidden])".length), scope);
-  const m = /^([a-z][\w-]*)?((?:\.[\w-]+|\[[^\]]+\]|:scope|:checked)*)$/i.exec(sel);
-  if (!m) throw new Error(`fake-dom: selector not understood: ${sel}`);
-  if (m[1] && n.tagName !== m[1]) return false;
-  for (const part of m[2]!.match(/\.[\w-]+|\[[^\]]+\]|:scope|:checked/g) ?? []) {
-    if (part === ":scope") { if (n !== scope) return false; continue; }
-    if (part === ":checked") { if (!n.checked) return false; continue; }
-    if (part.startsWith(".")) { if (!n.classList.contains(part.slice(1))) return false; continue; }
-    const a = /^\[([\w-]+)(?:="?([^"\]]*)"?)?\]$/.exec(part);
-    if (!a) throw new Error(`fake-dom: attribute selector not understood: ${part}`);
-    const v = n.attr(a[1]!);
-    if (v === undefined || (a[2] !== undefined && v !== a[2])) return false;
-  }
-  return true;
-}
-
-function matchComplex(n: FakeEl, sel: string, scope?: FakeEl): boolean {
-  const parts = sel.match(/>|(?:[^\s>[\]]+|\[[^\]]*\])+/g) ?? [];   // whitespace inside [attr="a b"] stays
-  const test = (node: FakeEl | null, i: number): boolean => {
-    if (!node || !matchCompound(node, parts[i]!, scope)) return false;
-    if (i === 0) return true;
-    if (parts[i - 1] === ">") return test(node.parent, i - 2);
-    for (let a = node.parent; a; a = a.parent) if (test(a, i - 1)) return true;
-    return false;
-  };
-  return test(n, parts.length - 1);
 }
 
 class FakeDocument {
