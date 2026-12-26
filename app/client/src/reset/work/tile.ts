@@ -10,7 +10,7 @@ import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
 import { atHour, type Card, endsOf, fullOf, handsOn, held, runOf, shortBy, whenText, worked } from "./facts";
-import { everyDay, shareSaid, waits } from "./every/day";
+import { alone, everyDay, waits } from "./every/day";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -146,7 +146,8 @@ export const fullHere = (ctx: ScreenContext, made: Made): boolean => made.row !=
 
 /** What is left while it is under way, else how long it takes: the time alone. A line with no bar has none. */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
-  if (everyDay(card) && !handsOn(view, card)) return shareSaid(ctx, view, card);
+  if (alone(card)) return ctx.word("share_itself");
+  if (card.tap_takes !== null && !handsOn(view, card) && (everyDay(card) || !worked(view, card))) return span(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
   const ends = endsOf(view, card);

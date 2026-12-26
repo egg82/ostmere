@@ -1,9 +1,7 @@
-// What the block of the everyday jobs says of one of them (SC24): its share of the day, and whether it waits. One with a round
-// says what the round asks and gives, as in the opening (854).
+// What the block of the everyday jobs knows of one of them (SC24): its share of the day, and whether it waits.
 import { OUT, THIRD } from "../../mixes/keys";
-import { rowSaid, shared } from "../../mixes/facts";
 import { PERCENT, shareIn } from "../../mixes/shares";
-import type { ScreenContext, View } from "../../shell/screen";
+import type { View } from "../../shell/screen";
 import { atHour, type Card, handsOn, shortBy } from "../facts";
 
 /** With more than this in the block, those with no share fold into one row. */
@@ -11,7 +9,7 @@ export const MOST_OPEN = 8;
 
 export const everyDay = (card: Card): boolean => card.group === "every_day";
 /** It works by itself: no mix takes it. */
-const alone = (card: Card): boolean => everyDay(card) && !card.mixable;
+export const alone = (card: Card): boolean => everyDay(card) && !card.mixable;
 
 /** Its share of the mix that runs on the player's day, through every mix inside. */
 export function shareNow(view: View, card: string): number {
@@ -22,13 +20,6 @@ const running = ({ days: [mine] }: View): string | null => mine?.running ?? mine
 
 /** The share that a key of a share stands for. */
 export const keyShare = (key: number): number => (key === 33 ? THIRD : key === OUT ? 0 : key * PERCENT);
-
-/** The line where another card has its time. */
-export function shareSaid(ctx: ScreenContext, view: View, card: Card): string {
-  if (alone(card)) return ctx.word("share_itself");
-  const share = shareNow(view, card.card);
-  return share > 0 ? ctx.word("share_day", { n: rowSaid(view.mixes, running(view), card.card) ?? shared(share) }) : ctx.word("share_none");
-}
 
 /** A store is short, or all it makes is full. Never for having no share. */
 export function waits(view: View, card: Card): boolean {

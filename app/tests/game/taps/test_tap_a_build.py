@@ -8,7 +8,7 @@ import pytest
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.state import CardShare, CardState, QueuedRun, Trip
 from ashfall_app.economy.stores import amount_in, put
@@ -18,6 +18,7 @@ from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, Set
 from ashfall_app.game.api import act, advance, new_save, view
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.views.choices import CardView
+from ashfall_app.game.work import Queueing
 from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
@@ -75,9 +76,9 @@ def round_of(save: Save, card: CardId) -> SetQueue:
 
 
 def test_these_are_all_of_them(made: Catalogue) -> None:
-    late = [c for c in made.cards.values() if c.stretch in ("i-1", "i-2", "i-3") and c.stages is not None and isinstance(c.doer, ByCrew)]
-    assert {*BUILDS} <= {c.id for c in late}
-    assert {c.id for c in late if c.doer.crew is None and any(case.value for case in c.work_hh)} <= {*BUILDS}
+    late = {c.id: c.doer.crew for c in made.cards.values() if c.stretch in ("i-1", "i-2", "i-3") and c.stages is not None and isinstance(c.doer, ByCrew)}
+    assert {*BUILDS} <= {*late}
+    assert {c for c, crew in late.items() if crew is None and any(case.value for case in made.cards[c].work_hh)} <= {*BUILDS}
 
 
 @pytest.mark.parametrize("card", BUILDS)
@@ -158,3 +159,44 @@ def test_a_dry_store_and_a_trip_refuse_it(town: Save, made: Catalogue) -> None:
 def test_a_crews_job_is_begun_without_the_players_hands(town: Save, made: Catalogue) -> None:
     card = made.cards[CardId(CREWS)]
     assert hands(did(town, made, Send(card.id, ()))) is None
+
+
+@pytest.fixture(scope="module")
+def tiles(town: Save, made: Catalogue) -> list[tuple[Save, CardView]]:
+    """What a tap runs, before the short first rounds, and again with a stage and a round half done."""
+    fresh = replace(town, economy=replace(town.economy, tallies={k: n for k, n in town.economy.tallies.items() if not k.startswith("by_hand:")}))
+    half = on(did(town, made, round_of(town, SNARES)), made, 1200)
+    half = on(did(half, made, Send(CardId("field_track"), ())), made, 1800)
+    half = on(did(half, made, round_of(half, WOOD)), made, 400)
+    assert hands(half) is None
+    ready = [(fresh, tile) for tile in view(fresh, made).cards if tile.tap_takes is not None and not tile.lacks]
+    return ready + [(half, seen(half, made, name)) for name in ("field_track", SNARES)]
+
+
+def test_the_tiles_that_say_a_time(tiles: list[tuple[Save, CardView]]) -> None:
+    said = {tile.card: tile.tap_takes for _, tile in reversed(tiles)}
+    assert said[WOOD] == 20 and (said[SNARES] or 0) >= 3000 and {*BUILDS} <= {*said}
+
+
+@pytest.mark.parametrize("part", range(4))
+def test_the_time_on_a_tile_is_the_time_the_tap_takes(part: int, tiles: list[tuple[Save, CardView]], made: Catalogue) -> None:
+    """869, 3: of each everyday tile that a tap runs, and of each staged job."""
+    assert len(tiles) > 12
+    for save, tile in tiles[part::4]:
+        ends = seen(did(save, made, round_of(save, tile.card) if tile.queue_as is Queueing.RUN else Send(tile.card, ())), made, tile.card).ready_at
+        assert ends is not None and tile.tap_takes is not None
+        lasts = ends - save.economy.time
+        joined = tile.stages is not None and state_of(save.economy, tile.card).work is None
+        assert lasts <= tile.tap_takes + 1 if joined else abs(lasts - tile.tap_takes) <= 1, "others may join a stage as it starts"
+
+
+def test_with_others_on_the_job_its_time_and_its_end_count_them(town: Save, made: Catalogue) -> None:
+    track, theirs = CardId("larder_floor"), MixId("theirs")
+    alone = seen(town, made, track).tap_takes
+    save = did(did(town, made, SaveMix(theirs, (CardShare(track, 10_000),), "t")), made, RunMix(PersonId("lucy"), theirs))
+    said = seen(save, made, track)
+    assert alone is not None and said.tap_takes is not None and said.tap_takes < alone and said.ready_at is not None
+    begun = did(save, made, Send(track, ()))
+    ends = seen(begun, made, track).ready_at
+    assert ends is not None and abs(ends - save.economy.time - said.tap_takes) <= 1 and ends < said.ready_at
+    assert state_of(advance(begun, made, ends).save.economy, track).stage == 1

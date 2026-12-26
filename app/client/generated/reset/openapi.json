@@ -1766,9 +1766,20 @@
             ]
           },
           "share_ask": {
-            "description": "The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.\nWith `nobody_on` it is begun already, and the closed row says that nobody is on it.",
+            "description": "The player's mix has no share of this job: its card asks for one, and `start_share` gives it. With `one_tap` a tap starts it at once.",
             "title": "Share Ask",
             "type": "boolean"
+          },
+          "tap_takes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tap Takes"
           },
           "one_tap": {
             "anyOf": [
@@ -2029,6 +2040,7 @@
           "no_room",
           "laid_for",
           "share_ask",
+          "tap_takes",
           "one_tap",
           "blocked",
           "unmet_need",

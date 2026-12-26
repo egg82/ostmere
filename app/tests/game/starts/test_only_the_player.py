@@ -119,7 +119,7 @@ def test_the_four_stand_for_a_week_with_full_stores_and_have_no_hands(week: list
 @pytest.mark.parametrize("name", FOUR)
 def test_one_tap_starts_it_and_every_stage_follows_over_a_store_that_ran_dry(name: CardId, town: Save, made: Catalogue) -> None:
     card = made.cards[name]
-    if card.doer.crew is None:
+    if isinstance(card.doer, ByCrew) and card.doer.crew is None:
         short = act(dried(town, made, name), made, town.economy.time, Send(name, ()), town.actions)
         assert isinstance(short, Refusal) and short.why is Why.SHORT, "as in the opening (869)"
     save = did(filled(town, made, name), made, Send(name, ()))

@@ -97,6 +97,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
@@ -186,6 +187,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": null,
     "blocked": {
      "reason": null,
@@ -289,6 +291,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": null,
     "blocked": {
      "reason": null,
@@ -399,6 +402,7 @@
     "no_room": false,
     "laid_for": null,
     "share_ask": false,
+    "tap_takes": null,
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
