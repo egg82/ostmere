@@ -6,4 +6,4 @@
 {"id": "snd_glow", "when": "seen:B5", "sound": "a very low hum, under every night in camp from now on; the fire's crackle drops out once, as it starts", "piece": "low_hum", "asset": "low_hum", "why": "With B5", "plays": "bed", "at": "town", "caption": "The fire stops crackling. There's a very low hum."}
 {"id": "music", "when": "always", "sound": "faint, slow music for the Still, easy to forget", "piece": ["quiet_roe", "quiet_fruits"], "asset": ["quiet_roe", "quiet_fruits"], "why": "The Still has one mood until B7", "plays": "music"}
 {"id": "ground_picked", "when": "always", "lines": ["screen_ground"], "why": "At B4 the sheets' gathering rates take over (sizes-notes item 9)"}
-{"id": "needs_over", "when": "always", "lines": ["screen_needs"], "why": "At B4 the three needs and the night clocks end (sizes-notes item 13)"}
+{"id": "needs_on", "when": "always", "lines": ["screen_needs"], "why": "At B4 the three needs become the whole town's"}
