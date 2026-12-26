@@ -258,3 +258,36 @@
 {"id": "on_list_stones", "kind": "state", "text": "the sleeping stones", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
 {"id": "on_list_road_lamps", "kind": "state", "text": "the causeway lamps", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
 {"id": "on_list_barley", "kind": "state", "text": "the barley bed", "where": "in the lines that name what stands on a working's list", "serves": "EN58", "from": "new"}
+{"id": "stays:post", "kind": "state", "text": "They live at the Ashwood post now.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:lift", "kind": "state", "text": "They work out at the lift, and stay as long as the work does.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:mine", "kind": "state", "text": "They're below for the whole of the day.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:forge", "kind": "state", "text": "It takes somebody who can work iron.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:lamp_makers", "kind": "state", "text": "It takes somebody who knows how to make a lamp.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:scribes", "kind": "state", "text": "They work with the books all day.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:carters", "kind": "state", "text": "They're on the road with the carts most of the day.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:lamplighters", "kind": "state", "text": "The lamps have to be seen to every night.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:field", "kind": "state", "text": "That's where you asked them to work.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:road", "kind": "state", "text": "They're out building the road.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:causeway", "kind": "state", "text": "They're out on the causeway, and stay as long as the work does.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:carriers", "kind": "state", "text": "They're out on a run.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:denis", "kind": "state", "text": "They're at work over in the city.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:keepers", "kind": "state", "text": "They only do the work they came for.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:setters", "kind": "state", "text": "They're out on the cold road.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:dune", "kind": "state", "text": "They're out at the dune, and stay as long as the work does.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "town_mix", "kind": "state", "text": "The town", "where": "Town and the mix editor: the name of the first town mix, until the player gives it another", "serves": "SC41 SC72", "from": "new"}
+{"id": "town_mix_n", "kind": "state", "text": "Town mix {n}", "where": "the name a new town mix starts with", "serves": "SC41 SC72", "from": "new"}
+{"id": "town_open", "kind": "state", "text": "Whatever is open, in equal parts", "where": "under a town mix's name while nothing is set in it, and in the editor for the part of the day that isn't set", "serves": "SC41 SC72", "from": "new"}
+{"id": "own_mixes", "kind": "heading", "text": "On their own mix", "where": "Town, over the people who have a mix of their own; not a button", "serves": "SC41 SC72", "from": "new"}
+{"id": "spoken_for", "kind": "heading", "text": "Spoken for", "where": "Town and the mix editor, over the crews whose people can't be moved", "serves": "SC41 SC72", "from": "new"}
+{"id": "own_mix", "kind": "button", "text": "A mix of their own", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
+{"id": "new_town_mix", "kind": "button", "text": "A new town mix", "where": "the sheet of a person, among the places they can be", "serves": "SC41 SC72", "from": "new"}
+{"id": "who_is_on", "kind": "heading", "text": "Who's on it", "where": "a town mix's page, over the tiles of everybody the player can move", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_slower", "kind": "state", "text": "{job} {n}% slower", "where": "the sheet of a person, under a mix with a job they do slower", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_faster", "kind": "state", "text": "{job} {n}% faster", "where": "the sheet of a person, under a mix with a job they do faster", "serves": "SC41 SC72", "from": "new"}
+{"id": "does_not", "kind": "state", "text": "can't {job}", "where": "the sheet of a person, under a mix with a job they can't do", "serves": "SC41 SC72", "from": "new"}
+{"id": "who_more", "kind": "state", "text": "+{n}", "where": "the last tile of a group with more people than its row holds", "serves": "SC41 SC72", "from": "new"}
+{"id": "retired_heir", "kind": "state", "text": "{card} is over, so this mix has stopped. {new} takes its place.", "where": "a mix that has stopped, in the mix bar and the editor, where another job takes the old one's place", "serves": "SC43", "from": "new"}
+{"id": "stopped_edit", "kind": "state", "text": "{card} is over, so your mix has stopped. Open Edit.", "where": "the strip, the first time a mix of the player's stops: the first step", "serves": "SC43", "from": "new"}
+{"id": "stopped_add", "kind": "state", "text": "Add {new}, and take {card} out.", "where": "the editor, the first time a mix stops: the second step", "serves": "SC43", "from": "new"}
+{"id": "stopped_save", "kind": "state", "text": "Save, and the mix runs again.", "where": "the editor, the first time a mix stops: the last step", "serves": "SC43", "from": "new"}
+{"id": "ran_out", "kind": "state", "text": "There's nothing left for {card}. The rest of your mix has its time.", "where": "the strip, once, when a job in the player's mix has used up what it lived on", "serves": "SC43", "from": "new"}

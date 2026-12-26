@@ -236,6 +236,7 @@
 {"id": "built_seed_ground.1", "in": "built:seed_ground", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's ground is dug.", "from": "new"}
 {"id": "built_seed_ground_again.1", "in": "built:seed_ground_again", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's ground is dug in the new place.", "from": "new"}
 {"id": "screen_arcana", "in": "screen", "seq": 101, "who": "telling", "when": "seen:B6", "text": "You can dry wood with your hand on the warm stone. Arcana is the skill for it, and only you have it.", "from": "new", "silent": true}
+{"id": "screen_hand_share", "in": "screen", "seq": 104, "who": "telling", "when": "fog_way=hand", "text": "Drying wood by hand is in your mix now, at {n}% of your day. You can change that in the mix.", "from": "new", "fills": {"n": {"from": "r_hand_share", "example": "17"}}, "silent": true}
 {"id": "screen_combat", "in": "screen", "seq": 102, "who": "telling", "when": "done:hunt_wolf | done:stand_wolves", "text": "Combat is a skill now. It goes up each time you or anyone else fights something.", "from": "new", "silent": true}
 {"id": "card_o_fog.1", "in": "card:o_fog", "seq": 1, "who": "telling", "when": "always", "text": "The drying wood is getting wet in the fog. What do you do about it?", "from": "new"}
 {"id": "card_fog_told", "in": "card:o_fog", "seq": 2, "who": "telling", "when": "always", "text": "Everyone here sits round the fires, so they'll notice how you kept the wood dry.", "from": "new"}
@@ -293,8 +294,6 @@
 {"id": "card_fogbound.2.4", "in": "card:fogbound", "seq": 2, "who": "telling", "when": "always", "text": "The drying wall works 50% slower. A roof over it would cure that.", "from": "new"}
 {"id": "card_goal_rack", "in": "card:two_goals", "seq": 2, "who": "telling", "when": "always", "text": "The wolves will come down when the spear is ready and the rack is full. They won't come while you're away.", "from": "new"}
 {"id": "card_ash", "in": "card:ash", "seq": 1, "who": "telling", "when": "always", "text": "Ash from your own hand. It's fine and pale, not like the black ash from the hearth.", "from": "new"}
-{"id": "card_row_mary", "in": "card:row_mary", "seq": 1, "who": "telling", "when": "always", "text": "Mary's day", "from": "new"}
-{"id": "card_row_edward", "in": "card:row_edward", "seq": 1, "who": "telling", "when": "always", "text": "Edward's day", "from": "new"}
 {"id": "card_twist_cord.1", "in": "card:twist_cord", "seq": 1, "who": "telling", "when": "always", "text": "Twist cord", "from": "new"}
 {"id": "card_twist_cord.2", "in": "card:twist_cord", "seq": 2, "who": "telling", "when": "always", "text": "Cord is twisted from bark, {m_cord} an hour for each pair of hands. If Edward was asked to make it, what he twists is on top of this.", "from": "new", "fills": {"m_cord": {"from": "twist_cord's makes, cord", "example": "6"}}}
 {"id": "screen_twist_cord", "in": "screen", "seq": 103, "who": "telling", "when": "seen:SL11", "text": "Anybody with time to spare can twist bark into cord now.", "from": "new", "silent": true}

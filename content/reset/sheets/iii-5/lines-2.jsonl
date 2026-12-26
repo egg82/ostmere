@@ -111,6 +111,7 @@
 {"id": "o_rebuild.to_deep", "in": "o_rebuild>deep", "seq": 1, "who": "lewis", "when": "always", "text": "Deeper, then. It's only a line in the mud so far.", "from": "new"}
 {"id": "o_rebuild.to_wide", "in": "o_rebuild>wide", "seq": 1, "who": "lewis", "when": "always", "text": "Wider, then. I'll move the string.", "from": "new"}
 {"id": "forge_again_label", "in": "card:forge_again", "seq": 1, "who": "telling", "when": "forge_kind=deep", "text": "Rebuild the forge, deeper", "from": "new"}
+{"id": "card_make_iron.3", "in": "card:make_iron", "seq": 3, "who": "telling", "when": "forge_is=cracked", "text": "The forge is cracked. No iron can be made here until it's rebuilt.", "from": "new", "silent": true}
 {"id": "forge_again_label.2", "in": "card:forge_again", "seq": 1, "who": "telling", "when": "forge_kind=wide", "text": "Rebuild the forge, wider", "from": "new"}
 {"id": "forge_again_label.3", "in": "card:forge_again", "seq": 1, "who": "telling", "when": "always", "text": "Put the old forge up again", "from": "new"}
 {"id": "forge_again_text", "in": "card:forge_again", "seq": 2, "who": "telling", "when": "always", "text": "Clear what fell, dig out the hearth and build it up again. No iron can be made until it's done. Lewis and Humphrey work an open fire beside it.", "from": "new"}
