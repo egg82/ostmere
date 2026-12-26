@@ -125,7 +125,8 @@ class Loop:
             if state.trip and was.trip is None:
                 self.left += self.live.gone(card, state.trip.people)
             if state.begun and not was.begun:
-                self.left += self.live.began((card,))
+                names = self.live.began((card,))
+                self.stood += names if card in self.plan.catalogue.awaited else ()
 
     def _own(self) -> None:
         """Before the facts change: they may be another loop's by now."""

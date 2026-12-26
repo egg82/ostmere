@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from ...engine.core.ids import CardId, StoreId
 from ..catalogue import Catalogue, CatalogueError, Sum
 from ..compile_effects import cards as cards_of
-from ..conditions import Cases
+from ..conditions import Cases, Fact
 from ..effect_sheets import Sheets, by_kind, effects_of, known
 from ..effects import CardTarget, Effect, Meant, SceneTarget, Target
 from ..ids import BUILT, BeatId, EffectId, SumId
@@ -17,6 +17,7 @@ from . import checks, story
 from .cards import Cards
 from .carried import carries
 from .census import census
+from .checks_names import atoms, conditions
 from .given import given
 from .heaps import heaps_of
 from .levels import levels_of
@@ -168,4 +169,5 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
     made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src))
+    made = replace(made, awaited=frozenset(CardId(a.name) for when, _ in conditions(made) for a in atoms(when) if a.fact is Fact.BEGUN))
     return made, tuple(src.problems)
