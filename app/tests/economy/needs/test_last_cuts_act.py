@@ -1,7 +1,6 @@
 """The hearth the working feeds, the places left outside and the galleries under glass, by the rates that name them."""
 from dataclasses import replace
 from fractions import Fraction
-from types import SimpleNamespace
 
 import pytest
 
@@ -12,14 +11,16 @@ from ashfall_app.design.ids import EffectId
 from ashfall_app.design.sum_language import Ref
 from ashfall_app.economy.limits.carts import cart_days
 from ashfall_app.economy.limits.wood import in_dry_wood
-from ashfall_app.economy.saying.numbers import KINDS
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.stores import uses
+from ashfall_app.game.api import new_save
+from ashfall_app.game.blanks import numbers
+from ashfall_app.game.known import Seam
 from ashfall_app.game.town.now import burnt_out
 from tests.economy.needs.test_cuts_act import HOUR, town
 from tests.economy.small import Played, rate, there, through
-from tests.economy.towns import holding, past
+from tests.economy.towns import facts_of, holding, past
 
 type Facts = dict[Name, Value]
 NIGHT, MIDNIGHT, DAWN = 18 * HOUR, 24 * HOUR, 30 * HOUR
@@ -108,10 +109,9 @@ def test_a_place_outside_or_cut_off_ties_up_the_carts_half_as_long_again(
 
 
 def test_what_is_said_of_a_load_stays_the_load(made: Catalogue) -> None:
-    at = town(made, {**RIM, (Fact.STATE, "in_camp"): False}, holding())
-    asked = SimpleNamespace(catalogue=made, at=SimpleNamespace(town=at))
-    said = KINDS["rate"](asked, Ref("rate", ("after-the-ending", "r_rim_need_camp_drift"), ""))  # type: ignore[arg-type]
-    assert said == 6
+    facts = facts_of(made, {**RIM, (Fact.STATE, "in_camp"): False})
+    said = numbers(new_save(made, 7, NIGHT), made, Seam())(facts)
+    assert said(Ref("rate", ("after-the-ending", "r_rim_need_camp_drift"), "")) == 6
 
 
 GALLERIES: Facts = {**{(Fact.OPENED, s): True for s in ("iii-1", "iii-4", "iii-5", "iii-6", "iv-5")},
