@@ -63,11 +63,12 @@ def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
 
 def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
     lacks = priced(n, ((s, need, have) for s, have, need in r.lacks), r.laid)
+    held = n.words[r.held.line] if r.held and r.held.line else None
     match r.entry:
         case QueuedTap(card, until):
-            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until, lacks=lacks, all_day=r.all_day)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), until_stages=until, lacks=lacks, held=held, all_day=r.all_day)
         case QueuedRun(card):
-            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, r.done), work=r.work, lacks=lacks)
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, r.done), work=r.work, lacks=lacks, held=held)
         case QueuedMix(mix, until):
             return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 

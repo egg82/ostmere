@@ -178,6 +178,8 @@ class QueueRow:
     """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """What of that lies in the job's pile."""
+    held: Refusal | None = None
+    """A flag keeps it back (`held_off`)."""
     all_day: bool = False
     """It is under way with the player's whole day (EN105)."""
 

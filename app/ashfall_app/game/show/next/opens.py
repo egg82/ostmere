@@ -20,7 +20,7 @@ from ....economy.stores import Town
 from ....engine.core.ids import CardId, StoreId
 from ...work import Queueing, queues_as
 from ..desk import Desk
-from ..picked import lacks
+from ..picked import held_off, lacks
 
 
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
@@ -37,13 +37,13 @@ def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
         return is_open(town, card) and lacking is not None and busy_with(town) != card.id
     if under_way(state):
         return nobody_on and not (lent(town, card) and lacking is None)
-    return is_open(town, card) and lacking is not None and set(waits(town, card)) <= {Wait.TAP, Wait.PILE}
+    return is_open(town, card) and lacking is not None and set(waits(town, card)) <= {Wait.TAP, Wait.PILE, Wait.HELD}
 
 
 def opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool) -> int | None:
     """When a card that may be queued could be tapped, as things go now. None for a line that only lacks room, and where nobody can say."""
     town = d.at.town
-    if not may_queue(town, card, nobody_on):
+    if held_off(town, card) or not may_queue(town, card, nobody_on):
         return None
     if queues_as(card, d.facts) is Queueing.RUN:
         held = line_held(town, card)

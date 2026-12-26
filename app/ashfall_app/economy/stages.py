@@ -3,11 +3,12 @@ from collections.abc import Mapping
 from fractions import Fraction
 
 from ..design.cards import Again, ByCrew, Card
-from ..design.conditions import ALWAYS, Facts
+from ..design.catalogue import Catalogue
+from ..design.conditions import ALWAYS, Fact, Facts
 from ..design.effects import Per, PersonTarget
 from ..design.evaluate import first
 from ..design.ids import OPENING, PLAYER, PlaceId
-from ..engine.core.ids import StoreId
+from ..engine.core.ids import CardId, StoreId
 from .state import CardState
 
 TOWN = PlaceId("town")
@@ -135,3 +136,8 @@ def goes(card: Card) -> bool:
 def only_read(card: Card) -> bool:
     """Neither a job nor a line of the mix. Nobody is sent on it or taken off it."""
     return card.standing is None and not goes(card)
+
+
+def held_word(catalogue: Catalogue, facts: Facts, card: CardId) -> str | None:
+    """The word of a flag that holds the card back now (`waits`). None: none does."""
+    return next((s.waits_word for s in catalogue.flags_that_hold if card in s.waits and facts.value((Fact.STATE, s.id))), None)

@@ -94,6 +94,10 @@ class Catalogue:
     """The jobs whose `begun:` something reads, so that the story looks as one of them starts."""
 
     @cached_property
+    def flags_that_hold(self) -> tuple[StateDef, ...]:
+        return tuple(s for s in self.states.values() if s.waits)
+
+    @cached_property
     def behind(self) -> Mapping[StoreId, StoreId]:
         """By store: the heap that a night's need of it comes out of, where there isn't enough at home."""
         return {heap.makes: name for name, heap in self.heaps.items() if heap.makes}

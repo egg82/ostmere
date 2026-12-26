@@ -27,7 +27,7 @@ from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
 from ..work import DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
-from .picked import line_waits
+from .picked import held_off, line_waits
 
 HOUR = 3600
 ALL = 10_000
@@ -119,12 +119,13 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job,
-                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}) if crew and not person else ())
+                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, bool(crew) and not person))
 
 
-def _waiting_lines(d: Desk, cards: Set[CardId]) -> tuple[tuple[CardId, Refusal], ...]:
+def _waiting_lines(d: Desk, cards: Set[CardId], crews: bool) -> tuple[tuple[CardId, Refusal], ...]:
+    """The jobs that a flag holds, in anybody's rows, and in a crew's the lines that a store holds too."""
     return tuple((card.id, why) for card in d.catalogue.cards.values()
-                 if card.id in cards and card.standing and (why := line_waits(d.at.town, card)))
+                 if card.id in cards and (why := held_off(d.at.town, card) or (line_waits(d.at.town, card) if crews and card.standing else None)))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
@@ -154,7 +155,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     state = state_of(town.economy, card.id)
     lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
                   if (have := one_round.towards(town, state, store)) is None or have < need)
-    return QueueRow(entry, bar, done, lacks, one_round.laid(town, card))
+    return QueueRow(entry, bar, done, lacks, one_round.laid(town, card), held_off(town, card))
 
 
 def _has(d: Desk, entry: Queued) -> bool:
