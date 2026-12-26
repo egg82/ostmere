@@ -1975,6 +1975,14 @@
             "title": "Makes",
             "type": "array"
           },
+          "makes_whole": {
+            "description": "Those of `makes` that go in whole, past the room if need be. The others stop at it.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Makes Whole",
+            "type": "array"
+          },
           "hour": {
             "anyOf": [
               {
@@ -1984,7 +1992,7 @@
                 "type": "null"
               }
             ],
-            "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists\nare empty while the line is closed."
+            "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`, nothing while it is closed. Null: it has a round."
           },
           "fill": {
             "anyOf": [
@@ -2062,6 +2070,7 @@
           "work_a_day",
           "gives",
           "makes",
+          "makes_whole",
           "hour",
           "fill",
           "round_hour"
@@ -3469,7 +3478,7 @@
       },
       "Hour": {
         "additionalProperties": false,
-        "description": "What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of\none who can work it where the player can't. For a card that works by itself, what it does in an hour.",
+        "description": "What an hour of the player's work takes and makes at any share, or of one who can work it where the player can't; a card's own hour.",
         "properties": {
           "price": {
             "items": {

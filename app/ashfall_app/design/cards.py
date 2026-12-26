@@ -193,6 +193,11 @@ class Card:
         own = first(self.work_hh, holds)
         return None if own is None else own + sum((case.value for case in self.more_hh if holds(case.when)), Fraction(0))
 
+    @property
+    def comes_again(self) -> bool:
+        """What it brings is a load that comes again, and no once-only gift (847): it has `again`, or no last stage."""
+        return self.again is not None or self.stages is None
+
 
 @dataclass(frozen=True)
 class Crew:

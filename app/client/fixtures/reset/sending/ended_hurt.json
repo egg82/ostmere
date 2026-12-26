@@ -889,6 +889,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -953,6 +954,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1017,6 +1019,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1082,6 +1085,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1148,6 +1152,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1213,6 +1218,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1275,6 +1281,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null

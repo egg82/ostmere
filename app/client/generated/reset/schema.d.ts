@@ -668,9 +668,11 @@ export interface components {
              */
             makes: components["schemas"]["Amount"][];
             /**
-             * @description What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
-             *     are empty while the line is closed.
+             * Makes Whole
+             * @description Those of `makes` that go in whole, past the room if need be. The others stop at it.
              */
+            makes_whole: components["schemas"]["Id"][];
+            /** @description What a line with no round takes and makes in an hour, in place of `price` and `makes`, nothing while it is closed. Null: it has a round. */
             hour: components["schemas"]["Hour"] | null;
             /** @description An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does. */
             fill: components["schemas"]["Motion"] | null;
@@ -1203,8 +1205,7 @@ export interface components {
         HomePart: "opener" | "finished" | "waiting" | "lost";
         /**
          * Hour
-         * @description What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
-         *     one who can work it where the player can't. For a card that works by itself, what it does in an hour.
+         * @description What an hour of the player's work takes and makes at any share, or of one who can work it where the player can't; a card's own hour.
          */
         Hour: {
             /** Price */

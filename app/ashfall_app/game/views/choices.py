@@ -189,6 +189,8 @@ class CardView:
     """How much of `inputs` lies in the pile already, and won't come out of the store."""
     makes: tuple[tuple[StoreId, int], ...] = ()
     """What the round puts in those, in engine units, where that is sure as things are now, before there is room for it or not."""
+    makes_whole: tuple[StoreId, ...] = ()
+    """Those of `makes` that go in whole, past the room if need be (847). The others stop at it."""
     hour: Hour | None = None
     """What an hour of work takes and makes, for a line with no round. None: it has a round."""
     round_hour: Hour | None = None

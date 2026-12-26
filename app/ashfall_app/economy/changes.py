@@ -1,15 +1,19 @@
 """What a visit does to the economy, one change at a time: costs, gifts, scenes' gives and takes, and what the player has now been
-shown (EN21, EN35). What comes in fills the store, then the open builds' piles, and only what neither can hold is lost."""
+shown (EN21, EN35). What comes in fills the store, then the open builds' piles, and what neither wants is over its room (EN55). How
+much of it may come is `admitted`'s to say, for every way in."""
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ..design.cards import Card
+from ..design.catalogue import Catalogue
 from ..design.compile.heaps import on_heap
 from ..design.conditions import ALWAYS, Fact
 from ..design.effects import CardTarget, Effect, On, Per, StateTarget
+from ..design.ids import EffectId
 from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
+from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .cardlife.odds import can_hurt
@@ -32,6 +36,7 @@ from .stores import Town, acts, amount_in, amounts, cap, put, scaled
 from .went import back_home
 
 type Moved = Mapping[StoreId, int]
+_AGAIN: Same[frozenset[EffectId]] = Same()
 
 
 def held(town: Town, store: StoreId) -> Held:
@@ -44,8 +49,30 @@ def in_piles(economy: Economy, store: StoreId) -> int:
     return sum(state.pile.get(store, 0) for state in economy.cards.values())
 
 
+def goes_in(n: int, room: int | None, top: int, again: bool) -> int:
+    """How much of the `n` that comes goes in (847). What comes once goes in whole. A load that comes again stops at the `room`,
+    unless it is larger than the whole room, `top`: that goes in whole while there is any room at all."""
+    return n if not again or room is None or room > 0 and n > top else min(n, room)
+
+
+def admitted(town: Town, store: StoreId, n: int, again: bool) -> int:
+    """`goes_in` for the store as it stands. What comes by the hour is not asked here: it stops at the room (settling/balance.py)."""
+    return goes_in(n, held(town, store).room, cap(town, store), again)
+
+
+def past_room(town: Town, store: StoreId, n: int, again: bool) -> bool:
+    """Whether all of the `n` of a load goes into the store itself, past its room if need be (847): what the page says beforehand."""
+    return not again or n > cap(town, store) and admitted(town, store, n, again) == n
+
+
+def pays_again(catalogue: Catalogue) -> frozenset[EffectId]:
+    """The pays of the cards that come again."""
+    return _AGAIN.of(catalogue, lambda: frozenset(pay.id for card in catalogue.cards.values() if card.comes_again for pay, _ in card.pays))
+
+
 def shift(town: Town, store: StoreId, by: int) -> Economy:
-    """Below 0 for out of the store. Never more than `held` says there is, or is room for."""
+    """Below 0 for out of the store, never more than is there. All of a gift goes in: the room first, then the open builds' piles,
+    and what is left over past the room."""
     economy, there = town.economy, amount_in(town.economy, store)
     kept = max(there, min(there + by, cap(town, store))) if by > 0 else there + by
     cards, over = dict(economy.cards), there + by - kept
@@ -55,21 +82,18 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
         state = cards.get(card, CardState())
         cards[card] = replace(state, pile={**state.pile, store: state.pile.get(store, 0) + more})
         over -= more
-    stores = {**economy.stores, store: put(kept, economy.time)}
+    stores = {**economy.stores, store: put(kept + max(0, over), economy.time)}
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards if by > 0 else economy.cards)
 
 
 def unlaid(town: Town, card: CardId, only: StoreId | None = None) -> Economy:
-    """With what its pile held back in the stores, of `only` one store if it names one. What a store has no room for stays laid by,
-    for the next time (833)."""
-    economy = town.economy
-    for store, n in ((s, n) for s, n in economy.cards[card].pile.items() if only in (None, s)):
-        if (back := min(n, cap(town, store) - amount_in(economy, store))) > 0:
-            state = economy.cards[card]
-            pile = {**state.pile, store: n - back}
-            economy = replace(shift(replace(town, economy=economy), store, back),
-                              cards={**economy.cards, card: replace(state, pile={s: left for s, left in pile.items() if left})})
-    return economy
+    """With what its pile held back in the stores, of `only` one store if it names one. It comes once, so it goes in whole, past
+    the room if need be (856), and into no other card's pile (833)."""
+    economy, state = town.economy, town.economy.cards[card]
+    back = {store: n for store, n in state.pile.items() if only in (None, store)}
+    stores = {**economy.stores, **{store: put(amount_in(economy, store) + n, economy.time) for store, n in back.items()}}
+    cards = {**economy.cards, card: replace(state, pile={s: n for s, n in state.pile.items() if s not in back})}
+    return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards)
 
 
 def move(town: Town, change: Move) -> tuple[Economy, Moved]:
@@ -93,7 +117,10 @@ def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
         economy = replace(economy, tallies={**economy.tallies, POOLED + pool.id: economy.tallies.get(POOLED + pool.id, 0) + taken})
     for store, n in found:
         now = replace(town, economy=economy)
-        size = n if n > 0 else min(-n, Fraction(spare(now, store), QUANTITY_SCALE))
+        if n > 0:
+            size = Fraction(admitted(now, store, int(n * QUANTITY_SCALE), effect.id in pays_again(town.plan.catalogue)), QUANTITY_SCALE)
+        else:
+            size = min(-n, Fraction(spare(now, store), QUANTITY_SCALE))
         economy, went = move(now, Move(ALWAYS, store, size, n < 0))
         moved |= went
     return economy, moved
@@ -145,7 +172,7 @@ def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
 
 
 def gain(town: Town, gifts: tuple[Effect, ...]) -> Moved:
-    """What `pay` would put in each store for all of these, before its room limits it."""
+    """What `pay` would put in each store for all of these, before anything limits it."""
     total = dict[StoreId, int]()
     for store, n in (one for effect in gifts for one in _firing(town, on_heap(effect, town.plan.catalogue.heaps))):
         if n > 0:

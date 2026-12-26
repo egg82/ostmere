@@ -38,12 +38,12 @@ def test_changes_go_in_order() -> None:
     assert there(applied(cost, move(1, takes=True, part=True), gift, stone=30).economy, "stone") == 4
 
 
-def test_a_gift_fills_the_store_then_the_piles_and_the_rest_is_lost() -> None:
+def test_a_gift_fills_the_store_then_the_piles_and_the_rest_goes_past_the_room() -> None:
     some, lots = applied(move(20), stone=30, wall=10), applied(move(50), stone=30, wall=10)
     wall = CardId("wall")
-    assert (there(some.economy, "stone"), some.economy.cards[wall].pile, some.moved) == (36, {STONE: units(10)}, {STONE: units(16)})
+    assert (there(some.economy, "stone"), some.economy.cards[wall].pile, some.moved) == (40, {STONE: units(10)}, {STONE: units(20)})
     assert some.piled == lots.piled == {STONE: units(10)} and applied(move(6), stone=30, wall=10).piled == {}
-    assert (there(lots.economy, "stone"), lots.economy.cards[wall].pile, lots.moved) == (36, {STONE: units(10)}, {STONE: units(16)})
+    assert (there(lots.economy, "stone"), lots.economy.cards[wall].pile, lots.moved) == (70, {STONE: units(10)}, {STONE: units(50)})
 
 
 def test_two_piles_have_equal_parts_of_a_gift() -> None:

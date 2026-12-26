@@ -30,9 +30,9 @@ def move(amount: Fraction | int, takes: bool, *, part: bool = False, leaves: int
     (move(5, True, leaves=5), 7, None, 1, -2),
     (move(5, True, upto=Bound.STOCK), 2, None, 1, -2),
     (move(5, False), 0, None, 1, 5),
-    (move(5, False), 0, 2, 1, 2),
+    (move(5, False), 0, 2, 1, 5),
     (move(5, False, upto=Bound.ROOM), 4, 2, 1, 2),
-    (move(5, False), 9, -1, 1, 0),
+    (move(5, False), 9, -1, 1, 5),
     (move(5, False, each="n"), 0, None, 3, 15),
     (move(5, True, each="n"), 11, None, 3, -11),
     (move(5, False, each="n"), 0, None, 0, 0),
@@ -57,4 +57,4 @@ def test_the_sheets_moves_never_take_more_than_is_there(made: Catalogue) -> None
     for m in moves:
         for stock in (0, 1, 7 * ONE, 1_000 * ONE):
             got = comes_to(m, Held(stock, 3 * ONE), 2)
-            assert (-stock <= got <= 0) if m.takes else (0 <= got <= 3 * ONE), m
+            assert (-stock <= got <= 0) if m.takes else 0 <= got and (m.upto is not Bound.ROOM or got <= 3 * ONE), m

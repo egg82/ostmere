@@ -54,14 +54,14 @@ def with_stone(book: Catalogue, stone: int) -> Save:
     return replace(save, economy=holding(save.economy.time, stone=stone))
 
 
-def test_en21_and_sc7_a_scenes_gift_fills_the_store_then_the_pile_and_says_how_much_went_there() -> None:
+def test_en21_and_sc7_a_scenes_gift_fills_the_store_then_the_pile_and_goes_past_the_room() -> None:
     steps = list[Step]()
     book = catalogue((beat("a", moves=(gives(10),)), beat("b", moves=(gives(10),))), cards=(town.card("wall", {"stone": 8}),))
     got = looks(book, with_stone(book, 30), watched(steps))
-    assert [(s.moved, s.piled) for s in got.scenes] == [({STONE: units(10)}, {STONE: units(4)}), ({STONE: units(4)}, {STONE: units(4)})]
+    assert [(s.moved, s.piled) for s in got.scenes] == [({STONE: units(10)}, {STONE: units(4)}), ({STONE: units(10)}, {STONE: units(4)})]
     assert got.save.story.unshown == got.scenes
     assert [(s.moved, s.piled) for s in steps] == [(s.moved, s.piled) for s in got.scenes]
-    assert town.there(got.save.economy, "stone") == 36 and got.save.economy.cards[WALL].pile == {STONE: units(8)}
+    assert town.there(got.save.economy, "stone") == 42 and got.save.economy.cards[WALL].pile == {STONE: units(8)}
 
 
 def test_en21_a_gift_that_fits_the_store_leaves_nothing_in_the_pile() -> None:

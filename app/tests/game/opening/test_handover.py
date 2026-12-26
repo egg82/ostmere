@@ -142,7 +142,7 @@ def moved(*names: tuple[str, str], room: int = 72) -> Callable[[str], None]:
         for old, new in names:
             back = there(now, new) - there(was, old)
             wants = REFUND[play].get(new, 0)
-            assert back == min(wants, max(0, room - there(was, old))), new
+            assert back == wants, new
             assert cap_of(now, new) >= room, new
     return check
 
@@ -432,11 +432,13 @@ def test_there_is_room_for_72_from_the_hand_over_on(play: str) -> None:
         assert cap_of(was, store) < 72 == cap_of(now, store), store
 
 
-def test_a_pile_goes_back_as_far_as_there_is_room() -> None:
+def test_what_is_handed_back_goes_in_whole_past_the_room() -> None:
     was = before("base")
-    cards = {**was.economy.cards, CardId("screen_fire"): CardState(pile={StoreId("stones"): 90 * QUANTITY_SCALE})}
-    now = over(replace(was, economy=replace(was.economy, cards=cards)))
-    assert there(now, "stones") == cap_of(now, "stones") == 72
+    stores = {**was.economy.stores, StoreId("stones"): put(36 * QUANTITY_SCALE, was.economy.time)}
+    screen = was.economy.cards.get(CardId("screen_fire"), CardState())
+    cards = {**was.economy.cards, CardId("screen_fire"): replace(screen, pile={StoreId("stones"): 90 * QUANTITY_SCALE})}
+    now = over(replace(was, economy=replace(was.economy, stores=stores, cards=cards)))
+    assert cap_of(now, "stones") == 72 and there(now, "stones") == 36 + 90 + REFUND["base"]["stones"]
 
 
 def test_a_save_that_begins_at_the_next_stretch() -> None:

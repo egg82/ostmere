@@ -47,7 +47,11 @@ const levelled = ({ at, camp }: View, now: number): boolean =>
 const learned = (view: View, now: number): boolean =>
   view.skills.some((s) => s.level_to !== null && heldAt(s.now, view.at) < s.level_to && heldAt(s.now, now) >= s.level_to);
 
-/** A store has filled or run out since the view was sent, the camp or a skill has come to a level, or what the countdown counts to has come, so what the view says may have changed. */
+/** A store that was past its room has come down to it since the view was sent, and what moves it may be more than what took it there. */
+const backInRoom = ({ at, stores }: View, now: number): boolean => stores.some(({ cap, now: n }) =>
+  cap !== null && n !== null && n.rate < 0 && heldAt(n, at) > cap && heldAt(n, now) <= cap);
+
+/** A store has filled, run out or come back to its room since the view was sent, the camp or a skill has come to a level, or what the countdown counts to has come, so what the view says may have changed. */
 export const turned = (view: View, now: number): boolean =>
-  view.stores.some((s) => [s.fills_at, s.empties_at].some((t) => t !== null && t > view.at && t <= now)) || levelled(view, now) || learned(view, now)
+  view.stores.some((s) => [s.fills_at, s.empties_at].some((t) => t !== null && t > view.at && t <= now)) || backInRoom(view, now) || levelled(view, now) || learned(view, now)
   || view.coming !== null && view.coming.at > view.at && view.coming.at <= now;

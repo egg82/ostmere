@@ -63,7 +63,7 @@ def mixed(dawned: Dawned) -> Economy:
         dawns = math.ceil(Fraction(town.economy.time - claim.done_at, A_DAY))
         for effect in (e for e, days in waits if days == dawns and acts(town, e)):
             for store, n in amounts(town, effect):
-                town = _by(town, store, int(n * QUANTITY_SCALE), effect.past_floor)
+                town = _by(town, store, int(n * QUANTITY_SCALE), effect.past_floor, once=True)
         if dawns >= max((days for _, days in waits), default=0):
             town = replace(town, economy=replace(town.economy, claims=tuple(c for c in town.economy.claims if c != claim)))
     return town.economy
@@ -155,10 +155,10 @@ def _brought(town: Town) -> Town:
     return town
 
 
-def _by(town: Town, store: StoreId, by: int, past_floor: bool = False) -> Town:
+def _by(town: Town, store: StoreId, by: int, past_floor: bool = False, once: bool = False) -> Town:
     room = held(town, store).room
     by = by if past_floor else max(by, -spare(town, store))
-    return replace(town, economy=shift(town, store, by if room is None else min(by, room)))
+    return replace(town, economy=shift(town, store, by if once or room is None else min(by, room)))
 
 
 def _owed(town: Town) -> Town:
