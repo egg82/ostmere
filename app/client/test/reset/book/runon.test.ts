@@ -49,6 +49,14 @@ assert.deepEqual(p.server.looked, ["j3", "j4"]);
 await turn(p, -1);
 assert.deepEqual(leaves(p), ["A", "B"]);
 
+// "Next new" goes on through a new day that is up, to its last page
+p = await book(900);
+await open(p, '.book-part[data-part="journal"]');
+await open(p, ".bf-next");
+assert.equal(titles(p), 0);
+assert.deepEqual(p.server.looked, ["j3", "j4"]);
+await turn(p, -1);
+
 // with nothing new it opens at its end, where the newest is
 await turn(p, 1);
 await open(p, '.book-part[data-part="happened"]');

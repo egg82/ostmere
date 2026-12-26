@@ -4,7 +4,7 @@ import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import type { BarShows } from "./bar";
 import type { Kept } from "./kept";
-import { leaf, leafKey, type Leaf } from "./leaf";
+import { leaf, leafKey, reveal, type Leaf } from "./leaf";
 import { sheets, spread, type Turns } from "./sheets";
 
 export interface Over {
@@ -28,7 +28,13 @@ export function over(ctx: ScreenContext, kept: Kept, back: () => void, turned: (
   measure.append(ruler);
   node.append(measure, holder);
   const two = (): boolean => node.clientWidth > 0 && node.clientWidth >= ruler.clientWidth;
-  const cuts = sheets(ctx, kept, () => { if (turns && node.clientWidth > 0 && (two() !== paired || cuts.moved())) resized(); });
+  const cuts = sheets(ctx, kept, () => {
+    if (!turns || node.clientWidth === 0) return;
+    if (two() !== paired || (paired && cuts.moved())) resized();
+    // gone from a spread to one page: the words that were open stay in sight
+    const cutAt = kept.cutAt, found = kept.page === null ? null : kept.find(kept.page);
+    if (!paired && found && cutAt && cutAt !== "end") reveal(node, found.page, cutAt);
+  });
   node.append(cuts.node);
   let drawn = "", paired = false, up: Leaf[] = [];
   swipes(node, (by) => { if (turns) turned(by); });

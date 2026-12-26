@@ -124,6 +124,23 @@ function body(ctx: ScreenContext, view: View, page: BookPage, sheet: Sheet | nul
   return sheet ? sheet.spans.map((s) => blocks[s.block]!()) : blocks.map((b) => b());
 }
 
+/** Brings the sentence `from` of the day's line `block` to the top of what scrolls `node`. */
+export function reveal(node: HTMLElement, page: BookPage, { block, from }: { readonly block: number; readonly from: number }): void {
+  const line = node.querySelectorAll(".book-line")[block], box = node.parentElement;
+  if (!line || !box) return;
+  const text = page.lines[block]!.text;
+  // the speaker stands before the line's own words
+  let at = line.textContent!.length - text.length + sentences(text).slice(0, from).join("").length;
+  const walk = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+  let words = walk.nextNode() as Text | null;
+  while (words && at >= words.length) { at -= words.length; words = walk.nextNode() as Text | null; }
+  if (!words) return;
+  const range = document.createRange();
+  range.setStart(words, at);
+  range.setEnd(words, at + 1);
+  box.scrollTop += range.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+}
+
 /** A journal page's words on a paper of their own. */
 function papered(node: HTMLElement): HTMLElement {
   const paper = el("div", "leaf-paper");
