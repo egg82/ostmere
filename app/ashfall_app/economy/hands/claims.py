@@ -12,6 +12,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import RATE_SCALE
 from ..nights.lamps import waits_for_oil
+from ..settling.counts import counted_for
 from ..shares import NONE, WHOLE, Part, Worker
 from ..stages import goes_on
 from ..state import Claim, Economy
@@ -52,7 +53,7 @@ def _daily(town: Town) -> list[tuple[Effect, Fraction]]:
     for effect in town.plan.daily:
         if not acts(town, effect):
             continue
-        n = hours_a_day(effect) * number_of(town, effect.each)
+        n = hours_a_day(effect) * number_for(town, effect)
         if effect.on is not On.NEED:
             out.append((effect, n))
             continue
@@ -99,6 +100,12 @@ def after_claims(plans: tuple[Mapping[CardId, Fraction], ...], parts: tuple[Part
     return (first, *plans[1:]) if plans or first else ()
 
 
+def number_for(town: Town, effect: Effect) -> Fraction:
+    """`number_of` what one rate counts, by the facts as that rate has them."""
+    facts = counted_for(effect, town.facts)
+    return number_of(town if facts is town.facts else replace(town, facts=facts), effect.each)
+
+
 def owe(town: Town, effect: Effect) -> Economy:
     """The last to be owed is the last to be worked off."""
     target = effect.reaches[0]
@@ -109,7 +116,7 @@ def owe(town: Town, effect: Effect) -> Economy:
 
 def owed_for(town: Town, effect: Effect) -> int:
     """Hand-seconds."""
-    return int(hours(effect) * number_of(town, effect.each) * HOUR)
+    return int(hours(effect) * number_for(town, effect) * HOUR)
 
 
 def on_owed(workers: tuple[Worker, ...]) -> Mapping[int, Fraction]:
