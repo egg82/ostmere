@@ -138,6 +138,7 @@
 {"id": "mix_more", "kind": "button", "text": "More", "where": "mix editor: the name, sharing evenly, saving as new and deleting", "serves": "SC38", "from": "new"}
 {"id": "share_was", "kind": "state", "text": "was {n}%", "where": "mix editor, under the name of a job whose share has changed", "serves": "SC39", "from": "new"}
 {"id": "mix_on_now", "kind": "state", "text": "{mix} on now", "where": "mix editor's head, while another mix than the one being edited is on", "serves": "SC39", "from": "new"}
+{"id": "with_crew", "kind": "state", "text": "with {crew}", "where": "a person's page, in the place of their mix's name, while a crew of several has them and their own mix gets no hours: opens that crew's day", "serves": "SC41", "from": "new"}
 {"id": "mix_draft", "kind": "state", "text": "draft", "where": "the list of mixes: this one has changes that aren't saved", "serves": "SC37", "from": "new"}
 {"id": "mix_by_rule", "kind": "state", "text": "rule {n}", "where": "the list of mixes and the editor's head: the rule that runs this mix", "serves": "SC37", "from": "new"}
 {"id": "other_stores", "kind": "button", "text": "Stores ({n})", "where": "mix editor, after the jobs: the other stores an edit changes", "serves": "SC39", "from": "new"}
