@@ -10,10 +10,11 @@ from ashfall_app.economy.hands.gives import handed
 from ashfall_app.economy.hands.hours import is_less
 from ashfall_app.economy.measures import OWED
 from ashfall_app.economy.plan import plan_of
+from ashfall_app.economy.nights.bound import SHARE
 from ashfall_app.economy.settling.counts import COUNTED
 
 UNCHARGED: Mapping[str, tuple[str, ...]] = {
-    "left without words on purpose (476)": ("ii-4/r_run_share", "iv-7/r_lodge_share", "iv-7/r_seat_stone", "iv-7/r_bind_cairn"),
+    "left without words on purpose (476)": ("ii-4/r_run_share", "iv-7/r_seat_stone", "iv-7/r_bind_cairn"),
     "nothing in the economy says when it happens yet": ("ii-7/r_room_share",),
 }
 
@@ -25,7 +26,7 @@ def counted(effect: Effect) -> bool:
 def test_what_takes_part_of_the_players_day_is_charged_or_listed(made: Catalogue) -> None:
     plan = plan_of(made)
     costs = {e.id for q in made.questions.values() for a in (*q.answers, *q.changes) for case in a.cost for e in case.value}
-    charged = {e.id for e in (*plan.daily, *plan.owed_once, *plan.first_shares, *plan.owed_season,
+    charged = {SHARE} | {e.id for e in (*plan.daily, *plan.owed_once, *plan.first_shares, *plan.owed_season,
                               *(e for by in (plan.owed_leaving, owed_by_hurt(made)) for rates in by.values() for e in rates)) if counted(e)}
     takes = {e.id for e in made.effects.values() if e.on in (On.SHARE, On.HOURS) and PersonTarget(PLAYER) in e.reaches and is_less(e)}
     assert {"iv-4/r_keeper_stone", "iii-8/r_run_share", "i-6/r_working"} <= charged

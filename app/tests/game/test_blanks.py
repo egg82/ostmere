@@ -10,7 +10,7 @@ from ashfall_app.design.effects import On, Per
 from ashfall_app.design.ids import SumId
 from ashfall_app.design.records import Blank, Slot
 from ashfall_app.design.sum_language import Node, Num, Ref, Calc
-from ashfall_app.game.blanks import spoken
+from ashfall_app.game.blanks import OWED, spoken
 from ashfall_app.game.known import Seam
 from ashfall_app.story.lines import UNKNOWN
 from tests.economy.small import rate
@@ -20,6 +20,7 @@ from tests.story.questions.asking import question, reply
 from tests.story.small import flag
 
 COST = "price/a/cost/0"
+STILL_OWED = next(name for names in OWED.values() for name in names if name.startswith("game:"))
 
 
 def ref(text: str) -> Ref:
@@ -40,7 +41,7 @@ def test_en73_a_blank_is_the_runs_own_number() -> None:
 
 
 def test_en73_a_name_that_nothing_works_out_yet_is_a_mark_and_no_number() -> None:
-    assert says(ref("game:pot_portions"), book()) == f"It is {UNKNOWN}."
+    assert says(ref(STILL_OWED), book()) == f"It is {UNKNOWN}."
     assert says(Calc("/", Num("4"), ref("store:ore")), book()) == f"It is {UNKNOWN}."
 
 
@@ -53,7 +54,7 @@ def test_r456_a_store_that_is_not_going_down_is_said_in_the_fills_own_words() ->
 
 
 def test_r456_never_is_not_for_a_number_that_nothing_works_out() -> None:
-    assert says(ref("game:pot_portions"), book(), never="not soon") == f"It is {UNKNOWN}."
+    assert says(ref(STILL_OWED), book(), never="not soon") == f"It is {UNKNOWN}."
 
 
 def test_en74_a_changed_cost_changes_the_line_even_before_its_when_holds() -> None:

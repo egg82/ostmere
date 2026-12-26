@@ -43,7 +43,7 @@
 {"stretch": "iii-8", "from": "the furthest any walk below has got, in paces", "source": "game:furthest_paces"}
 {"stretch": "iii-8", "from": "the loads of clay in trade_pay, as sacks", "source": "game:trade_clay_sacks"}
 {"stretch": "iii-8", "from": "the people r_camp_far_watch pays for", "source": "-rate:iii-8/r_camp_far_watch / 24", "as": "words"}
-{"stretch": "iii-8", "from": "the stones in a section, bank_stones", "source": "input:bank_stones.stones"}
+{"stretch": "iii-8", "from": "the stones in a section, bank_stones", "source": "rate:iii-7/r_bank_section"}
 {"stretch": "iii-8", "from": "tie_brush's makes, bundles", "source": "makes:tie_brush.bundles"}
 {"stretch": "iii-8", "from": "trade_run's hours_out", "source": "there:trade_run", "as": "words"}
 {"stretch": "iii-8", "from": "what a run costs in roots now", "source": "game:run_price"}
@@ -419,10 +419,10 @@
 {"stretch": "iv-6", "from": "work and crossing of water_strip_last as one sum", "source": "out:water_strip_last / 24"}
 {"stretch": "iv-6", "from": "work of oldest_hall", "source": "work:oldest_hall / 24"}
 {"stretch": "iv-7", "from": "Watson's time, path IV-7, new-4-lamp-names", "source": "game:watson_time"}
-{"stretch": "iv-7", "from": "beacon: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "4.8 + 0.25 * min(4, ward_stones + min(deep_loads, 6)) + max(0, 4 - ward_stones - min(deep_loads, 6))"}, {"when": "spacing=every", "source": "18.9 + 0.25 * min(12, ward_stones + min(deep_loads, 6)) + max(0, 12 - ward_stones - min(deep_loads, 6))"}, {"when": "always", "source": "7.2 + 0.25 * min(6, ward_stones + min(deep_loads, 6)) + max(0, 6 - ward_stones - min(deep_loads, 6))"}], "as": "days"}
+{"stretch": "iv-7", "from": "beacon: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "4.8 + 0.25 * min(4, ward_stones) + max(0, 4 - ward_stones)"}, {"when": "spacing=every", "source": "18.9 + 0.25 * min(12, ward_stones) + max(0, 12 - ward_stones)"}, {"when": "always", "source": "7.2 + 0.25 * min(6, ward_stones) + max(0, 6 - ward_stones)"}], "as": "days"}
 {"stretch": "iv-7", "from": "beacon: lamp-nights of oil a night at the spacing set", "source": [{"when": "spacing=third", "source": "2.7"}, {"when": "spacing=every", "source": "8"}, {"when": "always", "source": "4"}], "as": "roughly"}
 {"stretch": "iv-7", "from": "beacon: the night the furthest lamps go out from the oil in store", "source": [{"when": "spacing=third", "source": "down(store:lamp_nights / (2.7 + 1))"}, {"when": "spacing=every", "source": "down(store:lamp_nights / (8 + 1))"}, {"when": "always", "source": "down(store:lamp_nights / (4 + 1))"}], "as": "ordinal"}
-{"stretch": "iv-7", "from": "carry: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "5 + 0.25 * min(4, ward_stones + min(deep_loads, 6)) + max(0, 4 - ward_stones - min(deep_loads, 6))"}, {"when": "spacing=every", "source": "5 + 0.25 * min(12, ward_stones + min(deep_loads, 6)) + max(0, 12 - ward_stones - min(deep_loads, 6))"}, {"when": "always", "source": "5 + 0.25 * min(6, ward_stones + min(deep_loads, 6)) + max(0, 6 - ward_stones - min(deep_loads, 6))"}], "as": "days"}
+{"stretch": "iv-7", "from": "carry: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "5 + 0.25 * min(4, ward_stones) + max(0, 4 - ward_stones)"}, {"when": "spacing=every", "source": "5 + 0.25 * min(12, ward_stones) + max(0, 12 - ward_stones)"}, {"when": "always", "source": "5 + 0.25 * min(6, ward_stones) + max(0, 6 - ward_stones)"}], "as": "days"}
 {"stretch": "iv-7", "from": "carry: lamp-nights of oil a night at the spacing set", "source": [{"when": "spacing=third", "source": "4"}, {"when": "spacing=every", "source": "12"}, {"when": "always", "source": "6"}]}
 {"stretch": "iv-7", "from": "carry: the night the furthest lamps go out from the oil in store", "source": [{"when": "spacing=third", "source": "down(store:lamp_nights / (4 + 1))"}, {"when": "spacing=every", "source": "down(store:lamp_nights / (12 + 1))"}, {"when": "always", "source": "down(store:lamp_nights / (6 + 1))"}], "as": "ordinal"}
 {"stretch": "iv-7", "from": "frost_down", "source": "game:frost_down"}
@@ -433,7 +433,7 @@
 {"stretch": "iv-7", "from": "lodge: stones at the spacing set", "source": [{"when": "spacing=third", "source": "10"}, {"when": "spacing=every", "source": "78"}, {"when": "always", "source": "21"}]}
 {"stretch": "iv-7", "from": "nights the two furthest lamps burn on 15 lamp-nights, by o_cold", "source": [{"when": "o_cold=carry", "source": "7"}, {"when": "o_cold=beacon", "source": "11"}, {"when": "always", "source": "4"}]}
 {"stretch": "iv-7", "from": "nights the two furthest lamps burn on 30 lamp-nights, by o_cold", "source": [{"when": "o_cold=carry", "source": "15"}, {"when": "o_cold=beacon", "source": "22"}, {"when": "always", "source": "7"}]}
-{"stretch": "iv-7", "from": "plain: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "2.4 + 0.25 * min(4, ward_stones + min(deep_loads, 6)) + max(0, 4 - ward_stones - min(deep_loads, 6))"}, {"when": "spacing=every", "source": "7.2 + 0.25 * min(12, ward_stones + min(deep_loads, 6)) + max(0, 12 - ward_stones - min(deep_loads, 6))"}, {"when": "always", "source": "3.6 + 0.25 * min(6, ward_stones + min(deep_loads, 6)) + max(0, 6 - ward_stones - min(deep_loads, 6))"}], "as": "days"}
+{"stretch": "iv-7", "from": "plain: days of the share over thirty days, with anchors", "source": [{"when": "spacing=third", "source": "2.4 + 0.25 * min(4, ward_stones) + max(0, 4 - ward_stones)"}, {"when": "spacing=every", "source": "7.2 + 0.25 * min(12, ward_stones) + max(0, 12 - ward_stones)"}, {"when": "always", "source": "3.6 + 0.25 * min(6, ward_stones) + max(0, 6 - ward_stones)"}], "as": "days"}
 {"stretch": "iv-7", "from": "plain: lamp-nights of oil a night at the spacing set", "source": [{"when": "spacing=third", "source": "8"}, {"when": "spacing=every", "source": "24"}, {"when": "always", "source": "12"}]}
 {"stretch": "iv-7", "from": "plain: the night the furthest lamps go out from the oil in store", "source": [{"when": "spacing=third", "source": "down(store:lamp_nights / (8 + 1))"}, {"when": "spacing=every", "source": "down(store:lamp_nights / (24 + 1))"}, {"when": "always", "source": "down(store:lamp_nights / (12 + 1))"}], "as": "ordinal"}
 {"stretch": "iv-7", "from": "r_beacon_paid", "source": "rate:iv-7/r_beacon_paid"}
@@ -450,7 +450,6 @@
 {"stretch": "iv-7", "from": "strip_lead's makes, lead", "source": "makes:strip_lead.lead"}
 {"stretch": "iv-7", "from": "the days until the furthest lamps go out, from what is in the oil store", "source": "game:days_lamps_out"}
 {"stretch": "iv-7", "from": "the floor of Constance's reserve of oil, after she has raised it a step", "source": "rate:iv-7/r_oil_floor + rate:iv-7/r_oil_floor_raised"}
-{"stretch": "iv-7", "from": "the hour a whole day after the tap", "source": "game:answer_hour"}
 {"stretch": "iv-7", "from": "the hours until the player wakes, from the party's walk home", "source": "game:hours_till_wake"}
 {"stretch": "iv-7", "from": "the lamps at the spacing that is set", "source": [{"when": "spacing=third", "source": "4"}, {"when": "spacing=every", "source": "12"}, {"when": "always", "source": "6"}]}
 {"stretch": "iv-7", "from": "the lamps, the every-cairn card", "source": "12"}

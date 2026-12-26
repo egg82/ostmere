@@ -57,18 +57,17 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E6": tuple("""
         odds: game:odds_door""".split()),
     "E8": tuple("""
-        game:days_till_short_four game:days_courses_up
-        game:nights_to_sixth""".split()),
+        game:days_till_short_four game:days_courses_up""".split()),
     "E9": tuple("""
-        game:days_count_today_nest game:days_count_today_came game:pot_portions
-        game:candle_ends game:people_ridge game:people_from_post game:pins_box game:pins_today
-        game:meat_sides_before game:stones_martin_today game:wake_hour game:answer_hour game:sit_hour game:shift_hours
-        game:days_to_drift game:lesser_fed game:ill_recovered_away game:stones_laid_section
+        game:days_count_today_nest game:days_count_today_came
+        game:candle_ends game:pins_box game:pins_today
+        game:stones_martin_today
+        game:days_to_drift
         game:run_price_after game:run_price game:short_on_list
         game:day_pole_note game:clay_worth_first game:clay_worth_second
         game:days_run_west game:days_baldwin_came game:furthest_paces game:times_counted_food
         game:far_table_give game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
-        game:daily_jobs game:people_free game:scribes_free game:hoard_drawn game:pot_meals_day game:trade_clay_sacks
+        game:daily_jobs game:people_free game:scribes_free game:pot_meals_day game:trade_clay_sacks
         game:job_days_left game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share
         game:card_days_kate game:sheets_finished game:answer_arrives game:share_days_left
         game:days_denis_gate game:days_last_still game:boots_by_fire game:beside_name game:bowls_tonight
@@ -86,17 +85,17 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:lucy_marks game:lucy_marks_named game:roll_names game:questions_passed
         game:questions_put game:last_lamp_lit game:shed_nights game:hand_share game:days_season_turned game:stores_list
         game:spoons_silver game:far_place_name game:places_outside game:player_name game:page_first_name game:page_second_name
-        game:onion_days_sooner game:short_if_sick_first game:run_price_base game:clay_worth_next
+        game:onion_days_sooner game:run_price_base game:clay_worth_next
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk
         game:lamps_back_beds game:lamps_back_stones game:lamps_back_working game:old_oil""".split()),
     "E10": tuple("""
         game:wards_paid game:season_card_count""".split()),
     "S1": tuple("""
-        game:carts_robbed game:fuel_carts_road game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
+        game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
         game:loads_arrived_week game:bar_last_read game:short_bar_place""".split()),
     "S3": tuple("""
-        game:working_moves game:working_takes game:forge_coal_more""".split()),
+        game:forge_coal_more""".split()),
 }
 """The names nothing works out yet, by the item that brings each, a kind of name whole as `kind:`. It may only shrink. A line that
 says one shows story/lines.py's UNKNOWN."""

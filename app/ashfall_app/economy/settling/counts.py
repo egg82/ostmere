@@ -19,7 +19,7 @@ set."""
 SAME_AS: Mapping[Target, Target] = {Measured("game:walkers_with_stones"): StateTarget(StateId("coats_stones"))}
 """The words that are one kept state under another name."""
 COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, *SAME_AS})
-PLAIN_LAMPS = StateTarget(StateId("lamps_plain"))
+PLAIN_LAMPS, BOUND_LAMPS = StateTarget(StateId("lamps_plain")), StateTarget(StateId("lamps_bound"))
 DIMMED = {"none": 0, "one": 1, "two": 2}
 FAR_PAIR = 2
 BEACON_SHARE = EffectId("iv-7/r_beacon_share")
@@ -41,6 +41,8 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence
         return _road_lamps(facts, target == BRIGHT_LAMPS, target == HAND_LAMPS)
     if isinstance(target, StateTarget):
         n = _whole(facts.value((Fact.STATE, target.state)))
+        if target == BOUND_LAMPS:
+            return max(0, n - _whole(facts.value((Fact.STATE, "lamps_dark"))))
         return max(0, n - _out(facts)) if target == PLAIN_LAMPS else n
     if isinstance(target, CardTarget):
         return _whole(facts.value((Fact.STAGE, target.card)))

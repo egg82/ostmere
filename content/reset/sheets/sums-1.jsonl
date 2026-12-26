@@ -560,7 +560,6 @@
 {"stretch": "iii-5", "from": "nights_left", "source": "nights_left"}
 {"stretch": "iii-5", "from": "nights_left with one cart fewer", "source": "max(0, nights_left - 1)", "as": "words"}
 {"stretch": "iii-5", "from": "people on the ridge", "source": "game:people_ridge"}
-{"stretch": "iii-5", "from": "people who came home from the post", "source": "game:people_from_post"}
 {"stretch": "iii-5", "from": "pins left in the box", "source": "game:pins_box"}
 {"stretch": "iii-5", "from": "pins made today", "source": "game:pins_today"}
 {"stretch": "iii-5", "from": "r_ash_next", "source": "rate:iii-5/r_ash_next"}
@@ -636,10 +635,6 @@
 {"stretch": "iii-5", "from": "the deer the next Clear would bring", "source": "round(game:herd_deer * rate:iii-5/r_melt_after)", "as": "words"}
 {"stretch": "iii-5", "from": "the deer the next Clear would bring if nobody hunts, by r_melt_next", "source": "round(game:herd_deer * rate:iii-5/r_melt_next)", "as": "words"}
 {"stretch": "iii-5", "from": "the fuel carts on the road", "source": "game:fuel_carts_road", "as": "noun:cart"}
-{"stretch": "iii-5", "from": "the hour a whole day after the tap", "source": "game:answer_hour"}
-{"stretch": "iii-5", "from": "the hour sit_last's card gave", "source": "game:sit_hour"}
-{"stretch": "iii-5", "from": "the hour the player wakes after a death", "source": "game:wake_hour"}
-{"stretch": "iii-5", "from": "the hours of the two shifts", "source": "game:shift_hours"}
 {"stretch": "iii-5", "from": "the pale ash in the store", "source": "store:pale_ash"}
 {"stretch": "iii-5", "from": "the sacks that came home", "source": [{"when": "sacks_out=sixteen", "source": "16"}, {"when": "always", "source": "8"}], "as": "words"}
 {"stretch": "iii-5", "from": "the second less the first", "source": [{"when": "post_joined & season=clear", "source": "-rate:iii-5/r_post_burn_clear * rate:iii-5/r_post_half - rate:iii-5/r_post_clamp_cold"}, {"when": "season=clear", "source": "-rate:iii-5/r_post_burn_clear - rate:iii-5/r_post_clamp_cold"}, {"when": "post_joined", "source": "-rate:iii-5/r_post_burn * rate:iii-5/r_post_half - rate:iii-5/r_post_clamp_cold"}, {"when": "always", "source": "-rate:iii-5/r_post_burn - rate:iii-5/r_post_clamp_cold"}]}
@@ -707,7 +702,6 @@
 {"stretch": "iii-7", "from": "eel_sign to III-8's Drift, at most", "source": "game:days_to_drift"}
 {"stretch": "iii-7", "from": "fed_sick with the sick's thing at this end", "source": "game:lesser_fed"}
 {"stretch": "iii-7", "from": "fresh_liver's pays", "source": "1", "as": "days"}
-{"stretch": "iii-7", "from": "people ill when the player left who are up now", "source": "game:ill_recovered_away"}
 {"stretch": "iii-7", "from": "pool_fish's pays", "source": "pays:pool_fish.meals"}
 {"stretch": "iii-7", "from": "r_bowls_sick", "source": "rate:iii-7/r_bowls_sick", "as": "days"}
 {"stretch": "iii-7", "from": "r_children_burnt, as a percent", "source": "rate:iii-7/r_children_burnt * 100"}
@@ -749,9 +743,9 @@
 {"stretch": "iii-7", "from": "ralph_oil's stages", "source": "stages:ralph_oil"}
 {"stretch": "iii-7", "from": "snare_runs's cord, with snare_way=cord", "source": "input:snare_runs.cord@snare_way=cord@runs_torn=0", "as": "words"}
 {"stretch": "iii-7", "from": "stones laid on this section, Sorrel's among them", "source": "game:stones_laid_section"}
-{"stretch": "iii-7", "from": "the stones in a section over r_bank_crew", "source": "input:bank_stones.stones / rate:iii-7/r_bank_crew"}
-{"stretch": "iii-7", "from": "the stones in a section over r_bank_idle", "source": "input:bank_stones.stones / rate:iii-7/r_bank_idle"}
-{"stretch": "iii-7", "from": "the stones in a section, bank_stones", "source": "input:bank_stones.stones"}
+{"stretch": "iii-7", "from": "the stones in a section over r_bank_crew", "source": "rate:iii-7/r_bank_section / rate:iii-7/r_bank_crew"}
+{"stretch": "iii-7", "from": "the stones in a section over r_bank_idle", "source": "rate:iii-7/r_bank_section / rate:iii-7/r_bank_idle"}
+{"stretch": "iii-7", "from": "the stones in a section, bank_stones", "source": "rate:iii-7/r_bank_section"}
 {"stretch": "iii-7", "from": "went_cold with the sick's thing at this end", "source": "game:short_if_sick_first"}
 {"stretch": "iii-8", "from": "anchor_2's work_hh", "source": "work:anchor_2"}
 {"stretch": "iii-8", "from": "both stages of stockade, iron", "source": "input:stockade.iron*all"}
@@ -789,8 +783,8 @@
 {"stretch": "iii-8", "from": "r_price_split, as a percent more", "source": "rate:iii-8/r_price_split * 100"}
 {"stretch": "iii-8", "from": "r_run_pelts divided by r_run_wraps, in digits", "source": "rate:iii-8/r_run_pelts / rate:iii-8/r_run_wraps"}
 {"stretch": "iii-8", "from": "r_run_share, as a percent", "source": "-rate:iii-8/r_run_share * 100"}
-{"stretch": "iii-8", "from": "what is left of the player's day after both claims, as a percent", "source": "game:day_left_pct"}
-{"stretch": "iii-8", "from": "what is left of the player's day after the first claim, as a percent", "source": "game:day_left_first_pct"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), less r_claim_2, as a percent", "source": "game:day_left_pct"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), as a percent", "source": "game:day_left_first_pct"}
 {"stretch": "iii-9", "from": "iii-8 r_bundles_rot, as a percent", "source": "rate:iii-8/r_bundles_rot * 100"}
 {"stretch": "iii-9", "from": "r_feast_slow, as a percent", "source": "abs(rate:iii-9/r_feast_slow)"}
 {"stretch": "iii-9", "from": "r_fed_hearth_low, as a percent", "source": "rate:iii-9/r_fed_hearth_low * 100"}
