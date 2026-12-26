@@ -1,6 +1,5 @@
 {"id": "fogbound_chip", "when": "seen:FO1 & season=still", "lines": ["card_fogbound.1", "card_fogbound.2"], "why": "A chip that names its cure"}
 {"id": "arcana_opens", "when": "seen:B6", "lines": ["screen_arcana"], "beside": {"skill": "arcana"}, "why": "Arcana's tab and its first card open with B6"}
-{"id": "hand_share_in", "when": "fog_way=hand", "lines": ["screen_hand_share"], "why": "The answer puts a job in the player's mix, so it says that it did and that the share is theirs to change"}
 {"id": "ash_store", "when": "stage:hand_on_stone>=1", "lines": ["card_ash"], "why": "A new store, shown from the first ash that goes in it (Q7)"}
 {"id": "two_goals", "when": "seen:CO2 & !seen:wolves_near", "lines": ["card_goal_rack"], "why": "What the wolves wait for (GA4, S2). The goal line and the two cards show how far along each is"}
 {"id": "combat_opens", "when": "done:hunt_wolf | done:stand_wolves", "lines": ["screen_combat"], "beside": {"skill": "combat"}, "why": "The first fight opens Combat's page"}
