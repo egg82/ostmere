@@ -13,7 +13,7 @@ from ashfall_app.economy.steps import measure, town
 from ashfall_app.story.talk import of_a_raid
 from tests.economy.towns import facts_of, holding
 
-LARDER, YARD = (next(leg for leg in LEGS if leg.place == place) for place in ("larder", GAP))
+LARDER, YARD, WOOD = (next(leg for leg in LEGS if leg.place == place) for place in ("larder", GAP, "wood"))
 ROAD: Mapping[Name, Value] = {(Fact.SEEN, "raid_2"): True}
 Y8: Mapping[Name, Value] = {(Fact.SEEN, "Y8"): True}
 HALF: Mapping[Name, Value] = {**Y8, (Fact.DONE, "carry_half"): True}
@@ -39,6 +39,16 @@ def untold(made: Catalogue, leg: Leg, facts: Mapping[Name, Value]) -> Economy | 
     if not worth(now, leg) or leg == LARDER and not set_to(now, is_most, leg):
         return None
     return replace(economy, raids=replace(economy.raids, untold=((leg.place, *next(iter(full(now, leg).items()))),)))
+
+
+def test_the_house_first_lets_a_raid_on_the_line_take_twelve_loads_more_and_one_on_the_larder_none(made: Catalogue) -> None:
+    opened: Mapping[Name, Value] = {**{(Fact.OPENED, s.id): True for s in made.stretches}, **ROAD}
+    taken = {}
+    for first in ("", "house"):
+        facts = facts_of(made, {**opened, **({(Fact.STATE, "loads_first"): first} if first else {})})
+        now = town(holding(meals=900, charwood=900), made, facts)
+        taken[first] = [sum(full(now, leg).values()) for leg in (WOOD, LARDER)]
+    assert [b - a for a, b in zip(taken[""], taken["house"], strict=True)] == [12, 0]
 
 
 @pytest.mark.parametrize("season", ["still", "drift", "clear"])

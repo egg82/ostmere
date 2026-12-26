@@ -7,7 +7,7 @@ from ...design.effects import Effect, PlaceTarget, StoreTarget
 from ...design.ids import PlaceId, StateId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..limits.raiders import LARDER, LINE, YARD, is_cart_room, is_cart_share, is_fuel_cart, is_most, is_worn, is_worth
+from ..limits.raiders import LARDER, LINE, YARD, is_cart_room, is_cart_share, is_fuel_cart, is_more, is_most, is_worn, is_worth
 from ..shares import NONE
 from ..state import GAP, Economy
 from ..stores import Town, acts
@@ -41,13 +41,19 @@ def set_to(town: Town, of: Callable[[Effect], bool], leg: Leg | None) -> Fractio
                 and acts(town, r)], default=NONE)
 
 
+def most(town: Town, leg: Leg) -> Fraction:
+    """The loads a raid there takes at most: the road's, and what rates add on that stretch of it."""
+    more = (r.amount for r in town.plan.raiding if is_more(r) and isinstance(r.amount, Fraction) and r.within == (leg.within,) and acts(town, r))
+    return set_to(town, is_most, None) + sum(more, NONE)
+
+
 def worth(town: Town, leg: Leg) -> Fraction:
     """To raiders: the place's own, times the loads of a full raid that are there (EN140). The seasons never bring it below
     nothing. A cart of fuel is weighed as a full raid's worth, whatever meals are in store (EN160), and as nothing where none is out."""
     by_season = sum((r.amount * town.economy.tallies.get(WORN + r.id, 0) for r in town.plan.raiding
                      if is_worn(r) and isinstance(r.amount, Fraction) and r.within == (leg.within,) and acts(town, r)), NONE)
     if leg == FOOD and (cart := fuel(town)):
-        there = set_to(town, is_most, None) if any(cart.values()) else NONE
+        there = most(town, leg) if any(cart.values()) else NONE
     else:
         there = sum(full(town, leg).values())
     return max(NONE, set_to(town, is_worth, leg) + by_season) * there
@@ -66,7 +72,7 @@ def fuel(town: Town) -> Mapping[StoreId, int]:
 
 def full(town: Town, leg: Leg) -> Mapping[StoreId, int]:
     """The loads that one raid gets away with there if nothing stops it."""
-    left, out = int(set_to(town, is_most, None)), dict[StoreId, int]()
+    left, out = int(most(town, leg)), dict[StoreId, int]()
     for store in leg.stores:
         if n := min(left, _there(town, leg, store)):
             out[store], left = n, left - n
