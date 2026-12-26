@@ -3,6 +3,7 @@
 import { scrollPageBy } from "../frame/scroll";
 import type { Wire } from "../../api/reset";
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
+import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
 import type { Card } from "../work/facts";
@@ -85,6 +86,7 @@ class Board implements Part {
     const rules = this.view!.party_order;
     const rule = rules.find((r) => r.only_card?.id === card.card) ?? (card.every_job ? rules.find((r) => r.only_card === null) : undefined);
     const empty = card.unfilled ? ctx.word(card.unfilled) : card.if_empty ? ctx.word("if_nobody", { people: whoGoes(ctx, card.if_empty) })
+      : card.goes_at !== null ? ctx.word("goes_in", { t: span(card.goes_at - ctx.now()) })   // it goes by itself, and only the days are sure
       : rule && rule.who !== "hand" ? "" : ctx.word("waits_sent");   // a rule that picks sends without being asked
     this.empty.hidden = empty === "";
     setText(this.empty, empty);

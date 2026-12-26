@@ -35,3 +35,11 @@ sending.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c
 await wait();
 const note = openSheetOf(sending).querySelector(".party-note")!.textContent;
 assert.ok(note.startsWith("Goes again in "), note);
+
+// with nobody who could go by themselves, the board says when all the same, not that nobody goes unless they are sent
+Object.assign(between.view.cards.find((x) => x.card === "c21")!, { if_empty: null, unfilled: null });
+const short = await page(["sending/board"], (s) => { s.open = () => Promise.resolve(between); });
+short.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c21")!.click();
+await wait();
+const board2 = openSheetOf(short).textContent;
+assert.ok(board2.includes("Goes again in ") && !board2.includes("Nobody goes unless you send them"), board2);
