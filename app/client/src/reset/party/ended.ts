@@ -24,7 +24,8 @@ export function resultOf(ctx: ScreenContext, ends: readonly Ended[]): HTMLElemen
   })].flatMap((n) => [n, " "] as HTMLElement[]);
 }
 
-/** A line that came as the player watched stands this long at the least, whatever is pressed. */
+/** A line that came as the player watched stands this long at the least, whatever is pressed. SC22's own bound holds for the wait
+ *  after it. */
 const WATCHED_MS = 8000;
 
 /** The lines of the jobs that ended and took their card with them (801). One that ended before the page was opened stands until it
@@ -83,7 +84,7 @@ export class GoneLines {
     const now = this.press.now(), since = this.since.get(key) ?? now;
     this.since.set(key, since);
     if (at <= this.opened!) return true;
-    const wait = Math.max(since + WATCHED_MS - now, this.press.wait(now));
+    const wait = Math.max(since + WATCHED_MS - now, this.press.wait(since + WATCHED_MS));
     if (wait <= 0) this.cleared.add(key);
     else this.due = Math.min(this.due, wait);
     return wait > 0;

@@ -1,6 +1,7 @@
 // The line of a job that has just ended has the card's tile, dimmed, with nothing to press. One that ended while Tasks wasn't open
 // stands until the page is left. One that ends while the player watches stands 8 seconds at the least, whatever is pressed, and
-// then goes with no finger down and 1.5 seconds after the last press (801). The same job's new row waits until the line has gone.
+// then goes with no finger down and 1.5 seconds after the last press (801), or, after 8 seconds more of that wait, at the next
+// moment no finger is down (SC22). The same job's new row waits until the line has gone.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../../src/api/reset";
@@ -79,6 +80,14 @@ pass(1499);
 assert.equal(lines(p), 3);
 pass(1);
 assert.equal(lines(p), 0);
+
+// and one that has waited out SC22's own 8 seconds on top goes with no finger down, though the presses go on
+p = await watched();
+for (let n = 0; n < 15; n++) { pass(1000); tap(p); }
+pass(999);
+assert.equal(lines(p), 3, "pressed every second, still there just short of 16 seconds");
+pass(1);
+assert.equal(lines(p), 0, "and gone at 16");
 
 // and never from under a finger
 p = await watched();
