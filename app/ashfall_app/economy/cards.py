@@ -227,7 +227,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last, stage = ends(replace(town, economy=economy), card, state.stage + 1)
     economy = drilled(replace(town, economy=economy), card, state.trip) if last else economy
-    economy = noted(replace(town, economy=economy), card, state.paid) if last else economy
+    economy = noted(replace(town, economy=economy), card, lambda: state.paid) if last else economy
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if last and state.trip and not card.at_share else economy
     trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
     after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,

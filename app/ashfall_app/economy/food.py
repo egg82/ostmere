@@ -1,5 +1,5 @@
 """What a party takes with it as it leaves, beside the card's price (ruling 338), and out of which stores (EN111)."""
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 from fractions import Fraction
 
@@ -27,13 +27,13 @@ ATE = "ate_meals:"
 """A tally by pay, for a pay that COOKED is on: there while the walk it pays took meals."""
 
 
-def noted(town: Town, card: Card, paid: Mapping[StoreId, int]) -> Economy:
+def noted(town: Town, card: Card, paid: Callable[[], Mapping[StoreId, int]]) -> Economy:
     """With it noted for the pays of `card`, which come once `paid` is gone from it."""
     keys = [ATE + pay.id for pay, _ in card.pays if any(rate.id == COOKED for rate in town.plan.on_pay.get(pay.id, ()))]
     if not keys:
         return town.economy
     tallies = {name: n for name, n in town.economy.tallies.items() if name not in keys}
-    return replace(town.economy, tallies={**tallies, **dict.fromkeys(keys, 1)} if paid.get(MEALS) else tallies)
+    return replace(town.economy, tallies={**tallies, **dict.fromkeys(keys, 1)} if paid().get(MEALS) else tallies)
 
 
 def stewed[N: (int, Fraction)](town: Town, card: CardId, price: Mapping[StoreId, N]) -> Mapping[StoreId, N]:

@@ -49,7 +49,7 @@ def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
     if card.standing:
         return {store: n for store, n in makes_of(town, rest_of(town.economy, card.id)).items() if n}
     state = state_of(town.economy, card.id)
-    town = replace(town, economy=noted(town, card, state.paid if state.trip else takes(town, card)))
+    town = replace(town, economy=noted(town, card, lambda: state.paid if state.trip else takes(town, card)))
     at = state.stage + 1
     last = last_stage(card, at)
     out = dict(gain(town, tuple(e for e, stage in card.pays if falls_due(card, e, stage, at, last) and town.facts.holds(e.when))))
