@@ -1,7 +1,7 @@
-// A card that goes by itself says when, under what it waits for (EN89).
+// A card that goes by itself says when, under what it waits for, and at the foot of its party in place of a bare refusal (EN89).
 import assert from "node:assert/strict";
 import type { Wire } from "../../../../src/api/reset";
-import { page, payload } from "../../page";
+import { openSheetOf, page, payload, wait } from "../../page";
 
 const shown = payload<Wire["Shown"]>("thirty_cards");
 
@@ -18,3 +18,20 @@ const still = await lines({}), alone = await lines({ goes_at: later });
 assert.equal(alone.length, still.length + 1);
 assert.ok(alone.at(-1)!.startsWith("Goes again in "));
 assert.deepEqual((await lines({ goes_at: later, unmet_need: "1 more needed" })).map((l) => l.split(" in ")[0]).filter((l) => !still.includes(l!)), ["1 more needed", "Goes again"]);
+
+const board = payload<Wire["Shown"]>("sending/board");
+const between = structuredClone(board);
+Object.assign(between.view.cards.find((x) => x.card === "c21")!, { goes_at: board.view.at + 2 * 86_400 });
+const sending = await page(["sending/board"], (s) => {
+  const { party } = s;
+  s.open = () => Promise.resolve(between);
+  s.party = async (r) => {
+    const got = await party(r);
+    assert.ok(got.kind === "party");
+    return { ...got, party: { ...got.party, cannot_go: [], blocked: { reason: "That can't be done now.", unmet: [], halves: [], short: [], waits_for: ["days"], unfelt: null } } };
+  };
+});
+sending.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c21")!.click();
+await wait();
+const note = openSheetOf(sending).querySelector(".party-note")!.textContent;
+assert.ok(note.startsWith("Goes again in "), note);
