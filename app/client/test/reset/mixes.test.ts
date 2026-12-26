@@ -113,7 +113,7 @@ assert.deepEqual([shares(p)[0], hidden(p)], ["45%", true]);
 press(all(p, ".twice-one")[0]!);
 assert.deepEqual([shares(p)[0], one(p, ".mix-twice").hidden], ["40%", true]);
 
-// late answers: an earlier question answered last is never shown. The mix isn't on, so what it was is asked as saved, and is answered
+// late answers: one question is out at a time, and the answer to an older edit is never shown. The mix isn't on, so what it was is asked as saved, and is answered
 const after = payload<Wire["Preview"]>("preview");
 const landing = (days: number): Wire["Preview"] => ({ ...after, landings: [{ ...after.landings[0]!, lands_at: 17_280_000 + days * 86_400 }] });
 const answers: ((got: Wire["Preview"]) => void)[] = [];
@@ -122,12 +122,14 @@ p = await theirs(["largest_mix"], (server) => {
 });
 nudge(p, 0, "less");
 await wait(170);
-nudge(p, 0, "less");
+nudge(p, 0, "more"); // a second less is no edit: the first left it at none
 await wait(170);
-assert.equal(answers.length, 2, "one for each edit");
-answers[1]!(landing(9));
-await wait();
+assert.equal(answers.length, 1, "the newest waits for the one that is out");
 answers[0]!(landing(5));
+await wait();
+assert.ok(!one(p, ".mt-goal").textContent.includes("5 days"), one(p, ".mt-goal").textContent);
+assert.equal(answers.length, 2, "and goes when that one is back");
+answers[1]!(landing(9));
 await wait();
 assert.ok(one(p, ".mt-goal").textContent.includes("9 days") && !one(p, ".mt-goal").textContent.includes("5 days"));
 

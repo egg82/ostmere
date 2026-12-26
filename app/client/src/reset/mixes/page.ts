@@ -13,7 +13,7 @@ import { Editing } from "./editing";
 import { dayName } from "./entry";
 import { idleIn, nameOf } from "./facts";
 import { mixFoot } from "./editor/foot";
-import { Forecast } from "./forecast";
+import { Forecast, Way } from "./forecast";
 import { mixHead } from "./head";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
@@ -55,8 +55,9 @@ export class MixPage extends MixSends implements Screen {
   constructor(ctx: ScreenContext, drafts: Drafts, close: () => void) {
     super(ctx, drafts, close);
     this.still = new Still(ctx.press, () => { this.redraw(); });
-    this.forecast = new Forecast(ctx.actions, () => { this.redraw(); });
-    this.saved = new Forecast(ctx.actions, () => { this.redraw(); }, true);
+    const way = new Way(); // the two previews are out one at a time, in the order they were asked
+    this.forecast = new Forecast(ctx.actions, () => { this.redraw(); }, false, way);
+    this.saved = new Forecast(ctx.actions, () => { this.redraw(); }, true, way);
     this.head = mixHead(ctx, drafts, {
       back: close, person: (id) => { this.owner = id; if (this.now) { this.now.owner = id; this.restart(); } },
       mix: (owner, id) => { this.owner = owner; if (this.now) this.now.owner = owner; this.pick(id); },

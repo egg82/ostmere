@@ -11,13 +11,13 @@ const shown = payload<Wire["Shown"]>("mixes/small"), given = payload<Wire["Previ
 const at = shown.view.at;
 
 /** The first job's store, falling by one an hour now, as its open row writes it. */
-async function row(asSaved: Then | "out", edited: Then): Promise<string> {
+async function row(asSaved: Then | "lost", edited: Then): Promise<string> {
   const store = shown.view.stores.find((s) => s.store === "s00")!;
   const got = (then: Then): Wire["Preview"] => ({ ...given, until_at: at + DAY, rows_full: [], landings: [], skill_levels: [], stores_after: given.stores_after.map((s) => (s.store === "s00" ? { ...s, ...then } : s)) });
   const falling = changed(shown, (v) => ({ ...v, stores: v.stores.map((s) => (s === store ? { ...s, cap: 3_600_000_000, carted: 0, fills_at: null, empties_at: at + 500 * 3600, now: { since: at, value: 1_800_000_000, rate: -1000, limit: 0 } } : s)) }));
   const p = await page(["mixes/small", "mixes/small_after"], (server) => {
     server.open = () => Promise.resolve(falling);
-    server.preview = (request) => (request.trying.some((a) => a.kind === "save_mix") ? Promise.resolve(got(edited)) : asSaved === "out" ? new Promise(() => {}) : Promise.resolve(got(asSaved)));
+    server.preview = (request) => (request.trying.some((a) => a.kind === "save_mix") ? Promise.resolve(got(edited)) : asSaved === "lost" ? Promise.reject(new Error("lost")) : Promise.resolve(got(asSaved)));
   });
   press(one(p, ".th-edit"));
   await wait(400);
@@ -37,5 +37,5 @@ const near = await row(then(-1000, null, null, 7200), then(-2000, null, null, 36
 assert.ok(near.includes("\u22121 ") && near.includes("\u22122 an") && !near.includes("about"), near);
 
 // with the mix as saved not yet foretold (and this mix on or not), no rate or time counted otherwise stands beside the average
-const alone = await row("out", then(-1000, 1000, 20 * DAY, null));
+const alone = await row("lost", then(-1000, 1000, 20 * DAY, null));
 assert.ok(alone.includes("+1 an") && !alone.includes("\u22121") && !alone.includes("\u2192"), alone);
