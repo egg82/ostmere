@@ -151,6 +151,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       setText(name, mix.name);
       setText(side, ctx.word("edit"));
       side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
+      side.classList.toggle("glow", mix.retired !== null);
       const notes = [
         ...(held ? [afterJob(ctx, view, day), ...byRule(ctx, day)] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
         ...(chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),

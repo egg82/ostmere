@@ -94,6 +94,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       edit.setAttribute("aria-label", `${ctx.word("edit")}: ${runs?.name ?? ""}`);
       node.classList.toggle("waits", says.waits);
       node.classList.toggle("greyed", says.stopped !== "");
+      edit.classList.toggle("glow", says.stopped !== "");
       drawParts(says.mix === null
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, empty: false }))
         : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, empty: says.mix!.parts[i]?.empty ?? false })));
