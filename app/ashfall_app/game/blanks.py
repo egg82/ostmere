@@ -88,7 +88,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:onion_days_sooner game:run_price_base game:clay_worth_next
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk
-        game:lamps_back_beds game:lamps_back_stones game:lamps_back_working game:old_oil""".split()),
+        game:lamps_back_beds game:lamps_back_stones game:lamps_back_working""".split()),
     "E10": tuple("""
         game:wards_paid game:season_card_count""".split()),
     "S1": tuple("""

@@ -266,7 +266,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E10": ("shelves_full", "oil_short", "oil_full", "relay_short", "runs_down"),
     "S1": ("poles_gone",),
     "S2": ("watch_full", "spare_kept", "order_short", "road_slack", "road_stretched", "causeway_dark"),
-    "S3": ("old_oil_gone",),
     "S4": ("walked_out", "below_far", "pelts_short", "game:furthest_paces"), "S5": ("hand_past",),
     "S6": ("post_raided", "camp_raided", "watch_raided", "house_raided"), "S7": ("trouble_now", "trouble_who", "night_sleeper", "road_cleared"),
 }
