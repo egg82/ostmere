@@ -14,6 +14,7 @@ from .nights.lenses import CRACK
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
+from .nights.counted import SILVER, STONE
 from .limits.kinds import NO_STORE, fires, is_gift, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS
@@ -101,7 +102,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling,
-                       *plan.raiding, *(e for e in (catalogue.effects.get(CRACK),) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)}
+                       *plan.raiding, *(e for e in map(catalogue.effects.get, (CRACK, STONE, SILVER)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

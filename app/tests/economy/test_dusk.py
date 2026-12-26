@@ -3,6 +3,7 @@ a mine face shut before any lamp goes dark, the town's lamps before the road's, 
 what goes dark stays dark that night. With the nights the store lasts (EN128)."""
 import math
 from collections.abc import Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 import pytest
@@ -93,15 +94,19 @@ def test_a_lamp_bedded_in_cauk_burns_a_third_at_dusk(oil: int, says: set[str]) -
 
 FOG: dict[Name, Value] = {(Fact.OPENED, "iv-5"): True, (Fact.SEEN, "fog_turn"): True, (Fact.STATE, "night_face"): "open",
                           (Fact.STATE, "o_kitchen"): "stewpot", (Fact.STATE, "season"): "clear"}
-NORTH: dict[Name, Value] = {**FOG, (Fact.OPENED, "iv-7"): True, (Fact.STATE, "o_cold"): "lodge", (Fact.STATE, "lodge_mix"): "plain",
-                            (Fact.STATE, "lamps_plain"): 2}
+NORTH: dict[Name, Value] = {**FOG, (Fact.OPENED, "iv-7"): True, (Fact.STATE, "o_cold"): "lodge", (Fact.STATE, "lodge_mix"): "plain"}
+
+
+def two_plain(oil: int) -> Economy:
+    """With two plain lamps counted on the road, which the town reads only once the lodge is its cold."""
+    return replace(holding(lamp_nights=oil), tallies={"lodge:plain": 2})
 
 
 @pytest.mark.parametrize(("facts", "oil", "says"), [
     (FOG, 15, set[str]()), (FOG, 12, {"oil_out"}),
     (NORTH, 19, set[str]()), (NORTH, 18, {"oil_low"}), (NORTH, 15, {"oil_low"}), (NORTH, 12, {*STATES})])
 def test_the_real_lamps_are_read_at_dusk(made: Catalogue, facts: Mapping[Name, Value], oil: int, says: set[str]) -> None:
-    loop = went(begun(past(holding(lamp_nights=oil), "iv-5/r_oil_start"), made, facts), 12)
+    loop = went(begun(past(two_plain(oil), "iv-5/r_oil_start"), made, facts), 12)
     assert dark(loop) == says
     lamps_out = {"iv-5/r_oil_walks", "iv-5/r_oil_watch"}
     assert lamps_out & lit(loop).keys() == (set() if "oil_out" in says else lamps_out)
@@ -125,7 +130,7 @@ def needs(made: Catalogue) -> tuple[Fraction, Fraction, Fraction]:
 
 def fogged(made: Catalogue, oil: Fraction | int, facts: Mapping[Name, Value] = FOG) -> Played:
     """With as many whole lamp-nights in the store."""
-    return begun(past(holding(lamp_nights=int(oil)), "iv-5/r_oil_start"), made, facts)
+    return begun(past(two_plain(int(oil)), "iv-5/r_oil_start"), made, facts)
 
 
 def next_dawn(loop: Played) -> Played:

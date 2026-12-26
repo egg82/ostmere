@@ -16,7 +16,7 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
            "ii-7/r_edward_beds", "iii-4/r_hold_ash", "iii-5/r_wall_fog",
            "iii-5/r_wall_kept", "iii-5/r_forge_down", "iii-8/r_salt_light"),
     "S3": ("ii-2/r_site_patch_share", "iii-4/r_at_post", "iii-5/r_home_regrow", 
-           "iv-6/r_pupil_metal", "iv-7/r_crack_lens", "iv-7/r_lodge_stones", "iii-1/r_chitin_pane", "ii-3/r_robert_wood", "iv-4/r_ambrose_wood",
+           "iv-6/r_pupil_metal", "iv-7/r_crack_lens", "iii-1/r_chitin_pane", "ii-3/r_robert_wood", "iv-4/r_ambrose_wood",
            "ii-2/r_patch_used", "iii-6/carry_post/pays/0", "iii-1/r_peat_iron", "iv-5/r_jar"),
     "S4": ("iii-4/r_deep_paper", "iii-5/r_sacks_saved", "iii-8/r_first_goods", "iii-8/r_run_oil", "iii-8/r_run_ruddle", "iii-8/r_haul_melt",
            "iii-8/r_haul_dig", "iii-8/r_fed_bed", "iii-8/r_fed_bed_low", "iii-8/r_fed_pans_low", "iv-1/r_sheet_load", "iv-1/r_clerk_load",
@@ -28,7 +28,7 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "S5": ("iv-2/r_cold_paper", "iv-3/r_water_cold_paper", "ii-1/r_fish_back", "iv-4/r_lens_crates", "iv-4/r_lens_crate",
            "iv-6/r_cold_burn_wood"),
     "S6": ("iii-8/r_bundles_rot", "v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep",
-           "v-5/r_crock_gone", "iii-5/r_ash_next", "iv-7/r_lodge_silver", "v-3/r_piece_cauk", "v-3/r_new_claim", "v-4/r_ward_cauk",
+           "v-5/r_crock_gone", "iii-5/r_ash_next", "v-3/r_piece_cauk", "v-3/r_new_claim", "v-4/r_ward_cauk",
            "v-5/r_partner"),
     "S7": ("after-the-ending/r_lead_roof", "after-the-ending/r_rim_half"),
 }

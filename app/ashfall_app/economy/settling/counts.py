@@ -7,6 +7,7 @@ from ...design.facts import KeptFacts
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
 from ...design.cards import Crew
+from ..nights.counted import STRETCHES
 from ..state import Economy
 
 COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): lambda economy: int(economy.time >= economy.dusk)}
@@ -18,8 +19,6 @@ SAME_AS: Mapping[Target, Target] = {Measured("game:walkers_with_stones"): StateT
 """The words that are one kept state under another name."""
 COUNTED: frozenset[Target] = frozenset({*COUNTS, ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS, *SAME_AS})
 PLAIN_LAMPS = StateTarget(StateId("lamps_plain"))
-STANDING = tuple(StateId(f"lamps_{n}") for n in (1, 2, 3))
-"""The lamps that stand on the road, by stretch. `spacing` is only how the next is lit."""
 DIMMED = {"none": 0, "one": 1, "two": 2}
 FAR_PAIR = 2
 BEACON_SHARE = EffectId("iv-7/r_beacon_share")
@@ -83,7 +82,7 @@ def lamps_to_keep(economy: Economy, facts: KeptFacts) -> Mapping[str, int]:
 
 
 def _standing(facts: KeptFacts) -> int:
-    return sum(_whole(facts.value((Fact.STATE, stretch))) for stretch in STANDING)
+    return sum(_whole(facts.value((Fact.STATE, stretch))) for stretch in STRETCHES)
 
 
 def _out(facts: KeptFacts) -> int:
