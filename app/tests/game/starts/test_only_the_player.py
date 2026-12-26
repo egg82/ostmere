@@ -96,7 +96,7 @@ def test_the_four_stand_for_a_week_with_full_stores_and_have_no_hands(week: list
             assert stood(save, name) and waits(there, made.cards[name]) == (Wait.TAP,), name
         day = {card for plan in Folk(there).day_of(PersonId("lucy")) for card in plan}
         assert day and not day & {*FOUR}, "she has other work meanwhile"
-    seen = {c.card: c for c in view(save, made).cards if c.card in FOUR}
+    seen = {c.card: c for c in view(week[-1], made).cards if c.card in FOUR}
     assert all(c.one_tap or c.share_ask for c in seen.values()) and len(seen) == 4
     assert all(not c.theirs for c in seen.values()), "a crew's too is on Tasks until it is started"
 
