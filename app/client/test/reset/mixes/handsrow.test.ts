@@ -74,4 +74,4 @@ const added = [0, 1].map(() => {
 });
 press(all(p, "button").find((b) => b.textContent === "\u2039")!);
 assert.deepEqual(shown(), added, "its parts by name, with no percent");
-assert.deepEqual([texts(p, ".th-head .hands-draft"), texts(p, ".th-head .offer-both")], [["Not saved yet"], ["New mix"]]);
+assert.deepEqual([texts(p, ".th-head .hands-draft"), texts(p, ".th-head .offer-both")], [["Unsaved changes"], ["New mix"]]);
