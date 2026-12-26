@@ -1,4 +1,5 @@
-"""The rates that fire: `once` as its `when` first holds, or each time that it comes to hold, and `each` as its card finishes, after its marks. A card's own
+"""The rates that fire: `once` as its `when` first holds, or each time that it comes to hold, and `each` as its card finishes, or with every
+load of it (landing.falls_due), after its marks. A card's own
 pays come from the story, which reads their `when` after the marks, and go through changes.pay."""
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
@@ -12,11 +13,12 @@ from .nights.mend import mended
 from ..design.cards import Card
 from ..design.conditions import Fact
 from ..design.effects import Effect
+from ..design.scenes.landing import falls_due, last_stage
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift, unlaid
 from .food import STRIPS, is_food, stewed
-from .limits.kinds import starts
+from .limits.kinds import off_loads, starts
 from .nights.bound import hauled, lifted as stones_up, lit
 from .nights.post import sent_fuel
 from .plan import town_stores
@@ -60,6 +62,9 @@ def fired(town: Town) -> Economy:
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:
             town = _with(town, town.plan.catalogue.cards[ident], state)
+            if not last_stage(town.plan.catalogue.cards[ident], state.stage):  # a load: the rest waits for the card's end
+                town = replace(town, economy=replace(town.economy, cards={**town.economy.cards, ident: replace(town.economy.cards[ident], owed=False)}))
+                continue
             went = replace(town, facts=as_it_went(town, ident, state.last_trip, state.settings))
             town = replace(town, economy=stones_up(went, town.plan.catalogue.cards[ident]))
             town = replace(town, economy=hauled(town))
@@ -76,11 +81,11 @@ def fired(town: Town) -> Economy:
     return answered(town)
 
 
-def comes_with(town: Town, card: Card) -> Mapping[StoreId, int]:
-    """What the rates that fire as the card finishes would put in each store, before its room limits it, whoever goes."""
+def comes_with(town: Town, card: Card, at: int, last: bool) -> Mapping[StoreId, int]:
+    """What the rates that fire as that stage finishes would put in each store, before its room limits it, whoever goes."""
     out = dict[StoreId, int]()
     for effect in town.plan.with_card.get(card.id, ()):
-        if effect.as_they_leave or effect.walkers or effect.person or starts(effect) or is_food(card, effect) or not acts(town, effect) or signed(effect) < 0:
+        if not falls_due(card, effect, None, at, last) or effect.as_they_leave or effect.walkers or effect.person or starts(effect) or is_food(card, effect) or not acts(town, effect) or signed(effect) < 0:
             continue
         for store in town_stores(effect):
             out[store] = out.get(store, 0) + int(signed(effect) * scaled(town, effect, store) * QUANTITY_SCALE)
@@ -88,11 +93,13 @@ def comes_with(town: Town, card: Card) -> Mapping[StoreId, int]:
 
 
 def _with(town: Town, card: Card, state: CardState) -> Town:
-    went = replace(town, facts=as_it_went(town, card.id, state.last_trip, state.settings))
+    trip, last = state.trip or state.last_trip, last_stage(card, state.stage)
+    went = replace(town, facts=as_it_went(town, card.id, trip, state.settings))
+    folded = {e.id for pay, _ in card.pays for e in off_loads(town.plan.catalogue).get(pay.id, ())}
     for effect in town.plan.with_card.get(card.id, ()):
-        gone = state.last_trip is not None and effect.as_they_leave
-        if not gone and not is_food(card, effect) and acts_on(went, effect, state.last_trip):
-            town = _by(town, effect, walkers(effect, card.id, state.last_trip, state.before))
+        gone = trip is not None and effect.as_they_leave
+        if falls_due(card, effect, None, state.stage, last) and effect.id not in folded and not gone and not is_food(card, effect) and acts_on(went, effect, trip):
+            town = _by(town, effect, walkers(effect, card.id, trip, state.before))
     return town
 
 

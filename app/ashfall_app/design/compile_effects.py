@@ -34,7 +34,7 @@ class EffectCompiler:
         if "instead_of" in record and not (record["instead_of"] and made.on is On.NEED):
             raise ValueError("`instead_of` is a list of one store or more, on a need")
         pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
-        return replace(made, when=self._waited(made.when, record), takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
+        return replace(made, at_end=made.per is Per.EACH and record["acts"].get("for") != "load", when=self._waited(made.when, record), takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        cuts=tuple(self.rate_id(stretch, i) for i in names(record, "cuts")),
                        out_of=self._out_of(record), instead_of=tuple(StoreId(i) for i in names(record, "instead_of")), pool=pool, goes_out_with=beside, shown_as=_shown_as(record.get("shown_as")),
                        draws=_draws(record.get("draws")), no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
