@@ -176,6 +176,8 @@ class QueueRow:
     entry: Queued
     work: int = 0
     """The whole of a run, in hand-seconds."""
+    done: int = 0
+    """What is done of that."""
     lacks: tuple[tuple[StoreId, int | None, int], ...] = ()
     """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])

@@ -17,6 +17,7 @@ from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .cardlife.comes_round import not_yet
 from .cardlife.hurts import mended
 from .cardlife.odds import odds_now, parts
+from .cardlife.run_in import one_more
 from .changes import ends, held, shift
 from .fires import between_loads, taken_along
 from .food import fed, noted, spared
@@ -237,7 +238,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     for store, n in brought.items():
         room = held(town, store).room
         town = replace(town, economy=shift(town, store, n if room is None else min(n, room)))
-    return town.economy, Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
+    return one_more(town.economy, card), Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
 
 
 def withdrawn(town: Town) -> tuple[Economy, tuple[Sets, ...]]:

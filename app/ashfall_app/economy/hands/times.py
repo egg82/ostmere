@@ -5,12 +5,13 @@ from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from ..cardlife.run_in import lasts
 from ..cards import state_of
 from ..settling.spans import reaches
 from ..stages import runs_by_tap
 from ..state import Economy
 from ..stores import Town
-from .line_runs import Each, bar_now, by_sheet, left, put_in, rate_of, running, whole
+from .line_runs import Each, bar_now, by_sheet, has_hands, left, length, put_in, rate_of, rest_of, running, seconds, whole
 
 WORKED = "worked:"
 """A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill. For a line of a later
@@ -60,13 +61,22 @@ def fill_of(town: Town, each: Each, card: Card) -> Segment | None:
 
 def round_now(town: Town, each: Each, card: Card) -> tuple[int, int] | None:
     """The hand-seconds done of the round that the player's mix is on, and when it ends; of a later stretch's line, of a tap's too. None
-    where they have no hands on the line."""
+    where they have no hands on the line, and for a mix's while the line's round by hand is a short one: the two have no one length."""
+    if lasts(town.economy.tallies, card) is not None and not has_hands(town.economy, card.id):
+        return None
     if card.stretch == OPENING and (times_done(town.economy, card, town.facts) is None or running(town.economy) or bar_now(town.economy)):
         return None
     if (now := round_on(town, each, card)) is None:
         return None
     ends = reaches(rate_of(town, each, card.id), town.economy.time, now[1] - now[0])
-    return None if ends is None else (now[0] // RATE_SCALE, ends)
+    return None if ends is None else (seconds(town, card, now[0]), ends)
+
+
+def bar_shown(town: Town, each: Each, card: Card) -> int:
+    """The seconds of the round that hands are on, or else of the one that a tap would begin, which is what it says while that is a short one."""
+    if lasts(town.economy.tallies, card) is None and (on := round_on(town, each, card)):
+        return on[1] // RATE_SCALE
+    return seconds(town, card, length(town, rest_of(town.economy, card.id)))
 
 
 def times_done(economy: Economy, card: Card, facts: Facts) -> int | None:

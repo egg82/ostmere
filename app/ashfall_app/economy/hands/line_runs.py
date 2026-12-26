@@ -11,10 +11,11 @@ from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
+from ..cardlife.run_in import lasts
 from ..limits.floors import spare
 from ..limits.rooms import has_room, room_turns
 from ..settling.spans import moved, reaches
-from ..shares import NONE
+from ..shares import NONE, WHOLE, Worker
 from ..skills.tops import faster
 from ..stages import runs_by_tap
 from ..state import Day, Economy, Queued, QueuedRun, TapRule
@@ -37,18 +38,61 @@ def whole(town: Town, card: Card) -> int:
     later stretch makes a whole one of its first thing in it, and more if that takes under `SHORTEST`. Nothing for a line that has none."""
     if card.standing is None or card.stretch == OPENING:
         return by_sheet(card, town.facts)
-    use = line_use(town, card, True) if runs_by_tap(card) else None
-    an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use else NONE
+    return _bar(town, card, SHORTEST)
+
+
+def _bar(town: Town, card: Card, shortest: int) -> int:
+    """As many whole ones of the line's first thing as take so many seconds, and one at least."""
+    use = line_use(town, card, True) if card.standing and runs_by_tap(card) else None
+    an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use and card.standing else NONE
     if an_hour <= 0:
         return 0
-    return math.ceil(math.ceil(an_hour * SHORTEST / HOUR) / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
+    return math.ceil(max(1, math.ceil(an_hour * shortest / HOUR)) / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
 
 
 def length(town: Town, entry: QueuedRun) -> int:
     """The bar of this run. One with work done and no length kept began in the opening, so it is its record's, whatever stretch the card is
-    of now."""
+    of now. One of the short first rounds has one whole thing in it."""
     card = town.plan.catalogue.cards[entry.card]
-    return entry.of or entry.done and by_sheet(card, town.facts) or whole(town, card)
+    if entry.of or entry.done and by_sheet(card, town.facts):
+        return entry.of or by_sheet(card, town.facts)
+    return _bar(town, card, 0) if card.standing and lasts(town.economy.tallies, card) else whole(town, card)
+
+
+def quicker(town: Town, card: Card) -> Fraction:
+    """How many times the player's hands count on the round that a tap has them on, or would have, so that it lasts as long as it is to."""
+    if (seconds := lasts(town.economy.tallies, card)) is None:
+        return WHOLE
+    return max(WHOLE, length(town, rest_of(town.economy, card.id)) / (seconds * RATE_SCALE * _pace(town, card)))
+
+
+def seconds(town: Town, card: Card, work: int) -> int:
+    """So much of a round by hand as the screen says it: hand-seconds, and of a short first round the seconds it takes (863)."""
+    times = quicker(town, card)
+    return int(work / (WHOLE if times == WHOLE else times * _pace(town, card)) / RATE_SCALE)
+
+
+def hurried(town: Town, workers: tuple[Worker, ...]) -> tuple[Worker, ...]:
+    """With the player's hands counting as `quicker` has them on what a tap has them on, and on nothing else."""
+    tap = town.economy.days.get(PLAYER, Day(None)).tap
+    if tap is None or (times := quicker(town, town.plan.catalogue.cards[tap])) == WHOLE:
+        return workers
+    return quickened(workers, tap, times)
+
+
+def quickened(workers: tuple[Worker, ...], tap: CardId, times: Fraction) -> tuple[Worker, ...]:
+    """The player's own hour, apart from those who spend theirs alike, worth so many times more on the one card."""
+    out = list[Worker]()
+    for worker in workers:
+        able, others = dict(worker.people).get(PLAYER), tuple(one for one in worker.people if one[0] != PLAYER)
+        if able is None or not any(tap in plan for plan in worker.plans):
+            out.append(worker)
+            continue
+        plans = tuple({card: n if card == tap else n / times for card, n in plan.items()} for plan in worker.plans)
+        out.append(replace(worker, people=((PLAYER, able * times),), plans=plans, quick=(tap, times)))
+        if others:
+            out.append(replace(worker, people=others))
+    return tuple(out)
 
 
 def left(town: Town, entry: QueuedRun) -> int:

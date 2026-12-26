@@ -6,6 +6,7 @@ from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
+from ..cardlife.run_in import one_more
 from ..cards import Wait, all_day, started, state_of, waits
 from ..limits import rule_lines
 from ..shares import Table
@@ -61,6 +62,8 @@ def _left(town: Town) -> Economy:
     economy, now = town.economy, running(town.economy)
     if not economy.orders.queue:
         return economy
+    if now and not left(town, now[1]):
+        economy = one_more(economy, town.plan.catalogue.cards[now[1].card])
     queue = tuple(entry for entry in economy.orders.queue if not _gone(town, entry))
     while (head := controlling(_queued(town, queue))) and _done(town, head):
         n = queue.index(head)

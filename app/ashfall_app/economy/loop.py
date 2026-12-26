@@ -28,6 +28,7 @@ from .hands.called import begins, full_at
 from .hands.claims import on_owed
 from .hands.heads import cant_start, fed_lacks
 from .hands.mixes import order_now
+from .hands.line_runs import hurried
 from .hands.people import hands_now
 from .plan import plan_of
 from .settling.alike import Known, Settled, rested
@@ -59,11 +60,15 @@ def lesser_heat_now(town: Town) -> bool:
     return False
 
 
+def at_work(town: Town) -> tuple[Worker, ...]:
+    return hurried(town, hands_now(town))
+
+
 @dataclass(frozen=True)
 class Asks:
     """The seams, so that a test can put somebody to work before the item that does so is there."""
 
-    workers: Callable[[Town], tuple[Worker, ...]] = hands_now
+    workers: Callable[[Town], tuple[Worker, ...]] = at_work
     backings: Callable[[Town], tuple[Backing, ...]] = backings_now
     leaves: Callable[[Town, Card], Trip | None] = leaves_now
     lasts: Callable[[Town, Card, Trip], int | None] = lasts_now
