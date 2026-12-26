@@ -36,7 +36,8 @@ def test_they_are_carried_and_the_real_sheets_pass() -> None:
 
 @pytest.mark.parametrize(("fields", "fault"), [
     ({"on_line": "B13.9"}, "no line B13.9"),
-    ({"on_line": ("B13.2", "B13.1")}, "not versions of one line"),
+    ({"on_line": ("B13.2", "ridge.2")}, "in more than one scene"),
+    ({"on_line": ("B13.2", "B13.1")}, "far_line B13.1 is no earlier line of the scene"),
     ({"far_line": "ridge.2"}, "far_line ridge.2 is no earlier line of the scene"),
     ({"far_line": "B13.2"}, "far_line B13.2 is no earlier line of the scene"),
     ({"off_line": {"line": "B13.1", "how": "cut"}}, "off_line B13.1 is no later line of the scene"),
@@ -48,6 +49,10 @@ def test_they_are_carried_and_the_real_sheets_pass() -> None:
 def test_a_placed_sound_with_a_fault_is_said(fields: dict[str, Any], fault: str) -> None:
     found = list(placed(changed("music_sun", fields)))
     assert len(found) == 1 and fault in found[0], found
+
+
+def test_it_may_start_on_one_of_several_lines_of_its_scene() -> None:
+    assert list(placed(changed("music_sun", {"on_line": ("B13.2", "B13.1"), "far_line": None}))) == []
 
 
 def test_a_placed_piece_is_played_by_no_record_that_isnt_placed() -> None:

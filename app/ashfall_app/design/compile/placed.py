@@ -39,14 +39,14 @@ def _faults(sound: Screen, lines: Mapping[str, Line]) -> Iterator[str]:
         yield f"no line {', '.join(missing)}"
     elif not on:
         yield "far_line and off_line go with an on_line"
-    elif len({(lines[name].where, lines[name].seq) for name in on}) != 1:
-        yield "on_line's lines are not versions of one line"
+    elif len(scenes := {lines[name].where for name in on}) != 1:
+        yield "on_line's lines are in more than one scene"
     else:
-        start = lines[on[0]]
+        starts = [lines[name].seq for name in on]   # it starts on the first of them that is shown
         yield from (f"far_line {name} is no earlier line of the scene" for name in far
-                    if lines[name].where != start.where or lines[name].seq >= start.seq)
+                    if lines[name].where not in scenes or lines[name].seq >= min(starts))
         yield from (f"off_line {name} is no later line of the scene" for name in end
-                    if lines[name].where != start.where or lines[name].seq <= start.seq)
+                    if lines[name].where not in scenes or lines[name].seq <= max(starts))
 
 
 def _shared(sounds: Mapping[str, Screen]) -> Iterator[str]:
