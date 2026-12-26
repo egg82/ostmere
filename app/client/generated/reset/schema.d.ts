@@ -652,10 +652,10 @@ export interface components {
         CardChange: "first_shown" | "new_stage" | "need_met" | "price";
         /**
          * CardGroup
-         * @description The work page's three (SC22).
+         * @description The work page's three (SC22), and what stands beside them.
          * @enum {string}
          */
-        CardGroup: "changed" | "under_way" | "could_start" | "goal";
+        CardGroup: "changed" | "under_way" | "could_start" | "every_day" | "goal";
         /** CardPart */
         CardPart: {
             /**

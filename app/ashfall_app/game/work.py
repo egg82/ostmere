@@ -19,11 +19,13 @@ from ..engine.core.ids import CardId, MixId, SkillId, StoreId
 
 
 class CardGroup(Enum):
-    """The work page's three (SC22)."""
+    """The work page's three (SC22), and what stands beside them."""
 
     CHANGED = "changed"
     UNDER_WAY = "under_way"
     COULD_START = "could_start"
+    EVERY_DAY = "every_day"
+    """In the block of the everyday jobs, after the others (`show/everyday.py`)."""
     GOAL = "goal"
     """By the goal's own work, ahead of the others (`on_tasks`)."""
 

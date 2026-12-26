@@ -41,6 +41,7 @@ from .seen import could_start
 from ..sharing import asks_share, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
+from .everyday import everyday
 from .kept import found_at, waited_on
 from .next.opens import may_queue, opens_at
 from .head import change
@@ -58,7 +59,9 @@ def cards(d: Desk) -> tuple[CardView, ...]:
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id),
                          queue_as=None if card.id in barred else queues_as(card, d.facts))
                  for card in d.cards)
-    return tuple(_theirs(d, card, others[card.card]) if card.card in others else _asking(d, card) for card in made)
+    block = everyday(d)
+    return tuple(_theirs(d, card, others[card.card]) if card.card in others
+                 else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False) if card.card in block else _asking(d, card) for card in made)
 
 
 def _asking(d: Desk, card: CardView) -> CardView:
