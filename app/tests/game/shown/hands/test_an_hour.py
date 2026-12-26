@@ -52,15 +52,22 @@ def test_every_line_says_a_round_or_an_hour(made: Catalogue, late: Save, kept: t
     assert len(by_hour) > 5, by_hour
 
 
-def test_the_hour_does_not_move_with_the_jobs_share_of_the_mix(made: Catalogue, late: Save) -> None:
-    lines = [c.card for c in lines_in(late, made) if c.hour]
+@pytest.fixture(scope="module")
+def by_the_hour(made: Catalogue, late: Save) -> list[str]:
+    """The late save's lines that say an hour."""
+    return [c.card for c in lines_in(late, made) if c.hour]
+
+
+def test_the_hour_does_not_move_with_the_jobs_share_of_the_mix(made: Catalogue, late: Save, by_the_hour: list[str]) -> None:
+    lines = by_the_hour
 
     def hours(share: int) -> list[object]:
         mixes = tuple(replace(m, parts=tuple(CardShare(CardId(c), share) for c in lines)) for m in late.economy.mixes)
         assert mixes and PLAYER in late.economy.days
         return [c.hour for c in lines_in(replace(late, economy=replace(late.economy, mixes=mixes)), made) if c.card in lines]
 
-    assert hours(100) == hours(9_000) and len(hours(100)) == len(lines) > 5
+    little = hours(100)
+    assert little == hours(9_000) and len(little) == len(lines) > 5
 
 
 @pytest.mark.parametrize("share", [10_000, 5_000], ids=["all_of_the_day", "half"])
@@ -109,13 +116,20 @@ def test_a_job_that_comes_round_again_and_again_says_an_hour_of_its_round(made: 
     assert said and ends
 
 
-def test_the_round_by_the_hour_is_the_round_over_the_time_a_mix_takes_for_it(made: Catalogue, kept: tuple[Save, ...]) -> None:
+@pytest.fixture(scope="module")
+def offered(kept: tuple[Save, ...]) -> list[tuple[Save, list[Card]]]:
+    """Each kept save with the rows that say an hour of a round that takes or makes."""
+    made = catalogue()[0]
+    return [(save, [c for c in wire_view(view(save, made)).cards if c.round_hour and (c.price or c.makes)]) for save in kept]
+
+
+def test_the_round_by_the_hour_is_the_round_over_the_time_a_mix_takes_for_it(offered: list[tuple[Save, list[Card]]]) -> None:
     """A mix of the one job, begun from nothing: the row's figures for as long as the round lasts come to what the round takes and makes."""
     checked, mix, made = dict[str, int](), MixId("one"), catalogue()[0]
-    for save in kept:
+    for save, cards in offered:
         day = replace(save.economy.days[PLAYER], tap=None, active=mix, rules=(), bars={})
         orders = replace(save.economy.orders, queue=())
-        for card in [c for c in wire_view(view(save, made)).cards if c.round_hour and (c.price or c.makes)]:
+        for card in cards:
             ident = CardId(card.card)
             begun = {} if made.cards[ident].standing else {ident: CardState(work=Segment(save.economy.time, 0, 0))}
             economy = replace(save.economy, days={**save.economy.days, PLAYER: day}, orders=orders,
