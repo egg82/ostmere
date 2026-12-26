@@ -7,10 +7,11 @@ carry   | 5 days, 4 oil; out 15, 6                | 5 days, 6 oil; out 10, 4    
 beacon  | 4.8 days, 2.7 oil; out 20, 8            | 7.2 days, 4 oil; out 15, 6             | 18.9 days with the second working, 8 oil; out 8, 3 | tending the road's lamps by hand
 lodge   | 1.3 days, 0.5 a Drift; 10 stones; no oil | 2 days, 0.7 a Drift; 21 stones; no oil | 4 days, 1.4 a Drift; 78 stones; no oil         | stirring the mine's air
 none    | 2.4 days, 8 oil; out 8, 3               | 3.6 days, 12 oil; out 5, 2             | 7.2 days, 24 oil; out 3, 1                     | nothing
+Design 97 counts the lamps in hours (1 a beacon lamp, 4 for the second working, half an hour a plain one): beacon is then 5, 7.5 and 20 days, and none is 2.5, 3.75 and 7.5.
 With every pick but lodge, an anchor as well: a quarter of a day for each ward-stone, a whole day for each cairn stone bound. Lodge never runs the road out, but the town's own one lamp-night short goes on. Old oil (old_oil=burn) saves 4 a night while there are jars.
 
 WHAT HAPPENS WHEN SOMETHING RUNS SHORT (the road never stops for any of it)
-Stones, lodge: ward_stones and the first six deep_loads, then silver at three for one (deep_loads past twelve), then lodge_mix: plain (2 oil, 2 in a hundred) or dim (nothing). The card names the mix before the tap.
+Stones, lodge: ward_stones and the first six deep_loads, then silver at three for one (deep_loads past twelve), then lodge_mix: plain (2 oil, 2 in a hundred (half an hour, design 97)) or dim (nothing). The card names the mix before the tap.
 Stones, any other: the cairn's own stone, a day each. Silver: only lodge wants it. Nothing waits.
 Oil: the furthest lamps go dark, two at a time, on the night the card named. The nearest stay lit, and the setters go on.
 Lenses: whole ones (lenses, then the second six deep_loads), then Vincent's glass. Vincent down: the housings wait for the glass he has ground. Lead and iron: they wait for the scrap, as any build does, and the card shows what's missing.
@@ -46,7 +47,7 @@ THE ORDER, at two visits a day: 1 salt_page or real_age; 2 cairn_supper (o_cold)
    Ruled (design session 38): yes.
 7. The keepers at the sixth cairn better the odds at one gap, and only a stretch has odds. Proposed: the second stretch's are a step better, and the card says why.
    Ruled (design session 38): yes. It's the reason to leave them there, so the card says it before the tap.
-8. What the page saves: 3 of pale ash (beacon) or 3 silver (lodge). Nobody's numbers; proposed by the design session, worked out by nobody. A page costs a day of the player's, as at the seam.
+8. What the page saves: 3 of pale ash (beacon) or 3 silver (lodge). Nobody's numbers; proposed by the design session, worked out by nobody. A page costs a day of the player's (24 hours, design 97), as at the seam.
    Ruled (design session 38): yes, as starting sizes.
 9. The risk to a dimmed lamp's lens has no number (r_beacon_crack is null), and the rulings print no odds but the setters'. Proposed: say that it can crack, without a number, until somebody works one out.
    Ruled (design session 38): give it a number, as every other risk has one: 1 in 20 for each dimmed lamp, each Drift. Proposed by the design session, worked out by nobody. The setting's card prints it.
