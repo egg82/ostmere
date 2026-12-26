@@ -31,6 +31,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
         out += [f"{sheet.id}: {x}" for x in (*_sounds(sheet), *_acts(sheet, words, rates), *_named(sheet))]
     out += _before(sheets)
     out += [f"{sheet.id}: sound {s['id']} is of the fire of {r}, which is no rate" for sheet in sheets for s in sheet["screen"] for r in s.get("fire_of", []) if r not in rates]
+    out += [f"{sheet.id}: rate {r['id']} cuts {x}, which {'is no rate' if x not in rates else 'only a times can'}" for sheet in sheets for r in sheet["rates"] for x in r.get("cuts", []) if x not in rates or r["acts"]["op"] != "times"]
     ui = shared(root, "ui-words")
     out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui), *upsides(sheets, ui)]
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
