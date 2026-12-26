@@ -6,7 +6,7 @@ import { page, payload, type Page } from "../page";
 const base = payload<Wire["Shown"]>("first_day");
 const card = (id: string, on: Partial<Wire["Card"]>): Wire["Card"] => ({ ...base.view.cards[0]!, card: id, name: id, changes: [], group: "could_start", ready_at: null, ...on });
 const up = (opened: boolean, busy: string | null): Promise<Page> => page(["first_day"], (server) => {
-  const cards = ["a", "b", "c"].map((id) => card(id, id === busy ? { group: "under_way", ready_at: base.view.at + 6 } : {}));
+  const cards = ["a", "b", "c", "d"].map((id) => card(id, id === busy ? { group: "under_way", ready_at: base.view.at + 6 } : {}));
   server.open = () => Promise.resolve({ ...base, view: { ...base.view, opened: opened ? base.view.opened : null, queued: [], queued_on: null, cards } });
 });
 const names = (p: Page): string[] => p.root.querySelectorAll(".work-card").map((c) => c.querySelector(".card-title")!.textContent);
@@ -14,7 +14,7 @@ const heads = (p: Page): string[] => p.root.querySelectorAll(".work-group").filt
 
 for (const busy of [null, "b", "c"]) {
   const p = await up(true, busy);
-  assert.deepEqual([names(p), heads(p)], [["a", "b", "c"], []]);
+  assert.deepEqual([names(p), heads(p)], [["a", "b", "c", "d"], []]);
 }
 const after = await up(false, "b");
-assert.deepEqual([names(after), heads(after).length], [["b", "a", "c"], 2], "after the opening they stand in their groups");
+assert.deepEqual([names(after), heads(after).length], [["b", "a", "c", "d"], 2], "after the opening they stand in their groups");

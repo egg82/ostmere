@@ -16,6 +16,8 @@ const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way"
   { group: "goal", word: null }, { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
   { group: "every_day", word: "heading/every_day" },
 ];
+/** Fewer cards than this have no headings (SC22). */
+const HEADED_FROM = 4;
 function section({ group, word }: (typeof GROUPS)[number]) {
   const box = el("section", word ? `work-group ${group}` : "work-goal");
   const title = el("h2", "group-title");
@@ -37,6 +39,8 @@ export class Deck {
 
   /** The jobs of the block that stand folded into its last row. */
   private folded = new Set<string>();
+  /** Whether the groups have headings, as judged when the page was opened (SC22). */
+  private headed = false;
   private readonly more = el("li", "jobs-more-row");
   private readonly moreKey = el("button", "quiet-button jobs-more");
 
@@ -98,13 +102,18 @@ export class Deck {
       const n = mine.length + g.gone.childElementCount;
       // the block is in no count
       g.title.replaceChildren(...(g.word ? [ctx.word(g.word), ...(g.group === "every_day" ? [] : [" ", el("span", "group-n", String(n))])] : []));
-      g.title.hidden = opening || g.word === null;
       g.box.hidden = n === 0;
       const folds = g.group === "every_day" ? mine.filter((id) => this.folded.has(id)).length : 0;
       if (folds > 0) setText(this.moreKey, ctx.word("jobs_more", { n: String(folds) }));
       place(g.list, [...mine.map((id) => next.get(id)!.node), ...(folds > 0 ? [this.more] : [])]);
       if (g.group === "every_day" && folds === 0) this.more.remove();
     }
+    // everyday jobs aren't counted among the four cards, but their block is a group
+    if (!opened) {
+      const cards = order.filter((id) => wanted.get(id) !== "every_day").length, filled = this.groups.filter((g) => g.word && !g.box.hidden).length;
+      this.headed = !opening && cards >= HEADED_FROM && filled >= 2;
+    }
+    for (const g of this.groups) g.title.hidden = !this.headed || g.word === null;
     const placed = new Set(Array.from(next.keys()).flatMap((id) => there.get(id)?.at_place?.id ?? [])).size > 1;
     for (const [id, row] of next) {
       const c = there.get(id);
