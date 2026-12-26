@@ -72,9 +72,9 @@ def _run_now(economy: Economy) -> QueuedRun | None:
 
 
 def _begun(town: Town, entry: QueuedRun) -> QueuedRun:
-    """With the length that its round has from its beginning to its end."""
+    """With the length that its round has from its beginning to its end, whatever changes under it."""
     card = town.plan.catalogue.cards[entry.card]
-    return entry if entry.done and entry.of or card.stretch == OPENING else replace(entry, of=whole(town, card))
+    return entry if entry.done and entry.of else replace(entry, of=whole(town, card))
 
 
 def tapped(town: Town, card: CardId) -> Economy:

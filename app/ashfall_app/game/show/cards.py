@@ -24,7 +24,7 @@ from ...economy.hands.hours import A_DAY
 from ...economy.hands.line_runs import bar_now, full_at, whole
 from ...economy.hands.mixes import runs, shares_of
 from ...economy.hands.people import anothers, could_work, jobs_of_crews, one_named
-from ...economy.hands.times import round_now, times_done
+from ...economy.hands.times import round_now, round_on, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import all_full, has_room
 from ...economy.needs.cures import gives
@@ -147,7 +147,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else more, cannot_go=(lacking,) if lacking and lacking.people else cannot_go, hurts=hurts, unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
-        work=whole(town, card) // RATE_SCALE, one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
+        work=(on[1] if (on := round_on(town, d.at.table.each, card)) else whole(town, card)) // RATE_SCALE, one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         one_place=one_place(town, card), every_job=by_every_job(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and (not has_room(town, card) or runs_by_tap(card) and all_full(town, card)),
         mixable=mixable(state, card) and not card.on_tasks,

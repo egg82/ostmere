@@ -143,13 +143,13 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     if isinstance(entry, QueuedMix):
         return QueueRow(entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
-    whole = _work(d, card.id) if isinstance(entry, QueuedRun) else 0
+    bar = (entry.of or whole(town, card)) // RATE_SCALE if isinstance(entry, QueuedRun) else 0
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id):
-        return QueueRow(entry, whole)
+        return QueueRow(entry, bar)
     state = state_of(town.economy, card.id)
     lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
                   if (have := one_round.towards(town, state, store)) is None or have < need)
-    return QueueRow(entry, whole, lacks, one_round.laid(town, card))
+    return QueueRow(entry, bar, lacks, one_round.laid(town, card))
 
 
 def _has(d: Desk, entry: Queued) -> bool:
@@ -180,10 +180,6 @@ def _ruled(d: Desk) -> bool:
     bare = replace(economy, orders=replace(economy.orders, queue=()), days={**economy.days, PLAYER: replace(before_next(d.at.town, day), active=None)})
     now = runs(replace(d.at.town, economy=bare), PLAYER)
     return now.mix is not None or now.card is not None
-
-
-def _work(d: Desk, card: CardId) -> int:
-    return whole(d.at.town, d.catalogue.cards[card]) // RATE_SCALE
 
 
 def bar(d: Desk) -> DayBar:
