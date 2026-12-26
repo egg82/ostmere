@@ -236,6 +236,7 @@
 {"id": "built_seed_ground.1", "in": "built:seed_ground", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's ground is dug.", "from": "new"}
 {"id": "built_seed_ground_again.1", "in": "built:seed_ground_again", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's ground is dug in the new place.", "from": "new"}
 {"id": "screen_arcana", "in": "screen", "seq": 101, "who": "telling", "when": "seen:B6", "text": "You can dry wood with your hand on the warm stone. Arcana is the skill for it, and only you have it.", "from": "new", "silent": true}
+{"id": "screen_hand_share", "in": "screen", "seq": 104, "who": "telling", "when": "fog_way=hand", "text": "Drying wood by hand is in your mix now, at {n}% of your day. You can change that in the mix.", "from": "new", "fills": {"n": {"from": "r_hand_share", "example": "17"}}, "silent": true}
 {"id": "screen_combat", "in": "screen", "seq": 102, "who": "telling", "when": "done:hunt_wolf | done:stand_wolves", "text": "Combat is a skill now. It goes up each time you or anyone else fights something.", "from": "new", "silent": true}
 {"id": "card_o_fog.1", "in": "card:o_fog", "seq": 1, "who": "telling", "when": "always", "text": "The drying wood is getting wet in the fog. What do you do about it?", "from": "new"}
 {"id": "card_fog_told", "in": "card:o_fog", "seq": 2, "who": "telling", "when": "always", "text": "Everyone here sits round the fires, so they'll notice how you kept the wood dry.", "from": "new"}
