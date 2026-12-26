@@ -147,6 +147,18 @@ def share_to(town: Town, card: CardId) -> CardId | None:
     return first(work.share_to, town.facts.holds) if work else None
 
 
+def places_taken(town: Town) -> Mapping[CardId, tuple[CardId, ...]]:
+    """Of each card that took another's place: all whose place it has, through others too (SC24)."""
+    to = {old: new for old in town.plan.catalogue.can_give_way if retired(town, old) and (new := share_to(town, old))}
+    out = dict[CardId, tuple[CardId, ...]]()
+    for old in to:
+        at, passed = old, {old}
+        while (at := to.get(at, at)) not in passed:
+            passed.add(at)
+            out[at] = (*out.get(at, ()), old)
+    return out
+
+
 def shares_of(town: Town, mix: MixId | None) -> Shares:
     """Each card's in a mix that can run, and nothing in one that has stopped."""
     return {} if mix is not None and retired_in(town, mix) else saved_shares(town, mix)
