@@ -29,6 +29,15 @@ assert.deepEqual(view.mixes.map((m) => mayRun(view, hers, m.mix)), [true, true, 
 const empty = mix("empty");
 assert.deepEqual(offered(view, empty, [], player).filter((r) => r.kind === "mix").map((r) => r.id), ["mine"]);
 
+// a crew of one named person is that person's day (790): it takes every job that is nobody else's, and a crew of more only its own
+const jobs = (day: Wire["Day"]): string[] => offered(view, empty, [], day).filter((r) => r.kind === "card").map((r) => r.id);
+assert.deepEqual(jobs({ ...hers, person: "p1" }), ["any", "theirs"]);
+assert.deepEqual(jobs(hers), ["theirs"]);
+
+// a mix with nothing in it is on no list to choose from (790)
+const none = { ...view, mixes: [...view.mixes, mix("bare"), mix("still", job("any", 0))] };
+assert.deepEqual(offered(none, empty, [], player).filter((r) => r.kind === "mix").map((r) => r.id), ["mine"]);
+
 // a row with no mix of its own opens on none, not on hers nor on one that it could take
 assert.equal(new Editing(view, new Drafts(null)).mix.mix, "");
 
