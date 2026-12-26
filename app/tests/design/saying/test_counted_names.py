@@ -74,8 +74,9 @@ def test_r480_the_days_since_the_posts_first_stage_go_on_from_it_when_the_later_
     assert asked(made, one_stage(made, last, card, 2), "days_since_post_stage") == 5
 
 
-def test_r480_only_the_stages_that_a_name_counts_from_have_a_day_in_the_save(made: Catalogue) -> None:
-    assert made.dated == {CardId(card): frozenset({1}) for card in ("post_road", "post_elk", "post_patch")}
+def test_r480_only_the_stages_that_a_name_or_a_wait_counts_from_have_a_day_in_the_save(made: Catalogue) -> None:
+    posts = {CardId(card): frozenset({1}) for card in ("post_road", "post_elk", "post_patch")}
+    assert made.dated == posts | {CardId("warm_ground"): frozenset({1, 2})}
 
 
 def test_the_pack_is_as_many_as_its_state_says_and_none_before_it_comes(made: Catalogue) -> None:

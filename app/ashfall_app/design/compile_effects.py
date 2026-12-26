@@ -50,8 +50,8 @@ class EffectCompiler:
     def _after(self, stretch: str, after: Record) -> After:
         days = int(exact(after["days"]))
         if "card" in after:
-            return After(days, card=CardId(str(after["card"])))
-        return After(days, rate=self.rate_id(stretch, str(after["rate"])))
+            return After(None, days, CardId(str(after["card"])))
+        return After(self.rate_id(stretch, str(after["rate"])), days)
 
     def _waited(self, when: Condition, record: Record) -> Condition:
         """The rate's `when`, and that its card's wait is over. A save with no day for the card finished it before one was kept, and has

@@ -10,6 +10,6 @@ class After:
     """It does nothing until this many dawns after the hours of `rate` are worked off, or after `card` was finished. With a card that
     the rate counts the stages of, each stage's part waits from its own."""
 
+    rate: EffectId | None
     days: int
-    rate: EffectId | None = None
     card: CardId | None = None

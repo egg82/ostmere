@@ -72,7 +72,6 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E9": tuple("""
         game:run_price_after game:run_price
         game:clay_worth_first game:clay_worth_second
-        game:furthest_paces
         game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
         game:daily_jobs game:people_free game:scribes_free game:trade_clay_sacks
         game:job_days_left game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share

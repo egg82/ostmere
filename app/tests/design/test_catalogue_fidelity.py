@@ -245,7 +245,7 @@ def rates() -> Iterable[Pair]:
             want["takes_over"] = [whole_rate(i) for i in want["takes_over"]]
         want |= {k: whole_rate(want[k]) for k in ("pool", "goes_out_with") if k in want}
         if "after" in want:
-            want["after"] = want["after"] | {"rate": f"{at}/{want['after']['rate']}"}
+            back.waited(want, r["acts"], at)
         if "load" in want:
             want["load"] = {k: whole_rate(v) for k, v in want["load"].items()}
         if (source := want.pop("from", None)) is not None and " " not in source:
