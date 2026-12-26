@@ -73,12 +73,12 @@ def test_a_rate_shown_as_a_card_has_its_row_once_the_card_is_on_screen_or_done(m
     assert unseen not in dict(named(made, CardTarget(unseen))[1])
 
 
-def test_hours_and_carts_are_no_store_and_have_no_rate(made: Catalogue) -> None:
+@pytest.mark.parametrize("seed", range(6))
+def test_hours_and_carts_are_no_store_and_have_no_rate(made: Catalogue, seed: int) -> None:
     """525: what `comes_by` a claim says how much is left, with no rate and no rows."""
-    for seed in range(6):
-        for s in view(random_save(made, seed, False), made).stores:
-            if s.store in ("hand_hours", "cart_days") and s.now is not None:
-                assert (s.now.rate, s.now.limit, s.sources, s.fills_at, s.empties_at) == (0, None, (), None, None)
+    for s in view(random_save(made, seed, False), made).stores:
+        if s.store in ("hand_hours", "cart_days") and s.now is not None:
+            assert (s.now.rate, s.now.limit, s.sources, s.fills_at, s.empties_at) == (0, None, (), None, None)
 
 
 def test_a_word_still_names_a_rate_that_goes_on_past_its_stretch(made: Catalogue) -> None:
