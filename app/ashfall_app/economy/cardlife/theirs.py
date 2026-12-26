@@ -22,6 +22,12 @@ def theirs(town: Town) -> Mapping[CardId, tuple[Named, ...]]:
     return {card.id: who for card in town.plan.catalogue.cards.values() if (who := _doers(folk, card))}
 
 
+def named_alone(town: Town) -> Mapping[CardId, frozenset[PersonId]]:
+    """Of those, the jobs that name people and no crew, with whom they name. No other day takes one into a mix (SC30)."""
+    return {card: frozenset(p for _, people in who for p in people)
+            for card, who in theirs(town).items() if all(crew is None for crew, _ in who)}
+
+
 def _doers(folk: Folk, card: Card) -> tuple[Named, ...]:
     """Nothing: the job is the player's business."""
     doer = card.doer

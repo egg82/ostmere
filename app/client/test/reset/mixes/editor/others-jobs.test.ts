@@ -15,6 +15,7 @@ const view = (v: View): View => ({
   cards: [
     card("mine", "Forage"), card("theirs", "Forage", { crews_job: true, theirs: [] }), card("ours", "Cut", { crews_job: true }),
     card("away", "Dig", { crews_job: true, theirs: [], group: null, changes: [], at_place: { id: "far", name: "Far" } }),
+    card("named", "Learn", { theirs: [], group: null, changes: [] }),
   ],
 });
 
@@ -31,7 +32,7 @@ assert.equal(p.root.querySelector(".standing")!.hidden, true, "no line to a plac
 const offeredJobs = (): string[] => all(p, ".mix-tile").map((t) => t.dataset["part"]!).filter((id) => id.startsWith("card:")).sort();
 press(one(p, ".th-edit"));
 press(one(p, ".mt-add"));
-assert.deepEqual(offeredJobs(), ["card:mine", "card:ours"], "nor in Add job");
+assert.deepEqual(offeredJobs(), ["card:mine", "card:ours"], "nor in Add job, nor a job that names another person");
 
 // a new mix offers no more than an old one
 const fresh = await page(["mixes/small"], (server) => {

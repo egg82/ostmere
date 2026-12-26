@@ -7,6 +7,7 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
+from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
@@ -70,7 +71,10 @@ def days(d: Desk) -> tuple[DayView, ...]:
     fed, word = getting_food(d.at.town), d.words.own.get("state:getting_food")
     jobs, players = jobs_of_crews(d.at.town)
     theirs, crews = [w for w in rows if w in crews and w not in here and w not in sole], crews | {*sole}
-    return tuple(_day(d, who, who in crews, word if who in fed else None, jobs.get(CrewId(who), frozenset()) if who in crews else players,
+    named = named_alone(d.at.town)
+    return tuple(_day(d, who, who in crews, word if who in fed else None,
+                      (jobs.get(CrewId(who), frozenset()) if who in crews else players)
+                      | {card for card, names in named.items() if sole.get(CrewId(who), who) in names},
                       sole.get(CrewId(who))) for who in (*people, *theirs, *sole))
 
 
