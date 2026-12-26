@@ -15,10 +15,11 @@ from .again import afresh, turned
 from .bill import paying
 from .bill.first_day import held as held_back
 from .cardlife.away import looked_in, night_away
+from .cardlife.comes_round import stamped
 from .cardlife.hurts import up_again
 from .cardlife.odds import Odds, odds_now
-from .cards import chosen, let_on, light, set_now, state_of
-from .changes import RaidsTold, held as held_in, in_piles, move, pay, price as price_of, tell_raids
+from .cards import chosen, light, set_now, state_of
+from .changes import RaidsTold, held as held_in, in_piles, let_on, move, pay, price as price_of, tell_raids
 from .fires import Firing, fired
 from .hands.bar import DayBar, bar_of
 from .hands.cut_in import sent
@@ -33,6 +34,7 @@ from .plan import NIGHTFALL
 from .state import Economy, Finished, Orders, RaidState
 from .stores import Town, stocked
 from .limits import pelts
+from .limits.runs import first_goods, first_load
 
 
 @dataclass(frozen=True)
@@ -173,6 +175,8 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
         match change:
             case Move():
                 after, went = move(town, change)
+                if change is first_load(town.plan.catalogue):
+                    after, went = first_goods(replace(town, economy=after), CardId("trade_run"), went, move)
             case Effect():
                 after, went = pay(town, change)
                 after = paying.answered(replace(town, economy=after), change)
@@ -196,7 +200,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case VisitBegan():
                 billed = paying.looked_in(town)
                 waited = held_back(town.economy) and not held_back(billed.economy)
-                after, sets = rested(billed.economy) if waited else billed.economy, [*sets, *billed.sets]
+                after, sets = stamped(rested(billed.economy) if waited else billed.economy), [*sets, *billed.sets]
             case paying.Paid(name):
                 billed = paying.pay(town, name)
                 after, sets = billed.economy, [*sets, *billed.sets]

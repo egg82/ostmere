@@ -16,7 +16,7 @@ from . import checks_names
 from .placed import placed
 from .released import Row, kept, newcomers
 
-RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
+RULED = {"iv-1 gap 49": "game:mark"}
 """EN14: what each gap ruled the game's to keep, and the state that keeps it."""
 BESIDE = ("card", "store", "skill", "part")
 PARTS = ("mix", "rules", "coming", "settings", "rule_mark")

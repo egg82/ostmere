@@ -56,7 +56,7 @@ def ready(town: Town, card: Card) -> bool:
 def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     """`send`, after the card that is cut in on has given up the hands."""
     job = town.plan.catalogue.cards[card]
-    stops = not people and job.stages is None and comes_off(town, job)
+    stops = not people and (job.stages is None or job.between is not None) and comes_off(town, job)
     return send(_cut(town, card) if not people and cuts_in(town, job) else town.economy, card, people, stops)
 
 

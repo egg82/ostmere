@@ -8,7 +8,7 @@ from ..catalogue import Catalogue, CatalogueError, Sum
 from ..compile_effects import cards as cards_of
 from ..conditions import Cases
 from ..effect_sheets import Sheets, by_kind, effects_of, known
-from ..effects import CardTarget, Effect, SceneTarget, Target
+from ..effects import CardTarget, Effect, Meant, SceneTarget, Target
 from ..ids import BUILT, BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
@@ -157,7 +157,8 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     states = {s.id: s for _, s in src.each("states", lambda at, r: story.state(src, at, r, levels))}
     beats = {b.id: b for _, b in src.each("beats", lambda at, r: story.beat(src, at, r))}
     questions = {q.id: q for _, q in src.each("offers", asked.question)}
-    kept = {c.id: c for _, c in src.each("play", cards.card)}
+    apart = {t.card: e.id for e in effects.values() if e.meant is Meant.BETWEEN for t in e.reaches if isinstance(t, CardTarget)}
+    kept = {c.id: replace(c, between=apart.get(c.id)) for _, c in src.each("play", cards.card)}
     made = Catalogue(
         digest(files), tuple(order.values()), states | given(), beats, questions,
         kept,

@@ -2,12 +2,15 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 
+from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join, Op
 from ...design.ids import StateId
 from ...design.parts.levels import Level, Measures
+from ...economy.cardlife.parties import party_now
 from ...economy.cards import state_of
 from ...economy.needs.cures import gives
 from ...economy.skills.tops import NEW, reach
+from ...economy.stages import goes_again
 from ...economy.stores import amount_in
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
@@ -16,6 +19,7 @@ from ..told import Link, LinkTo
 from ..views.choices import Asked
 from ..work import Named
 from .desk import Desk
+from .picked import WHY, keeps
 from .said import called
 
 CANT = "cant_now"
@@ -40,6 +44,21 @@ def kept_words(d: Desk, refusals: Iterable[Refusal], short_of: int | None = None
                 out[Named.KEEPS, by] = next(iter(d.texts(f"card:{by}")), "") or _word(d, _why(by), None)
         out |= _hurt_open(d, r)
     return out
+
+
+def run_waits(d: Desk, card: Card) -> str | None:
+    """What a run that goes by itself says of its party while it can't leave (EN89): who can't go, by name, and how many places
+    stand empty, for somebody lost for good is not named."""
+    state = state_of(d.save.economy, card.id)
+    if not goes_again(state, card) or state.trip or state.next_party is None:
+        return None
+    party = party_now(d.at.town, card)
+    refusals = [Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in party.missing if c.person in d.met]
+    words = kept_words(d, refusals)
+    said = [f"{words[Named.PERSON, who]}: {words[Named.KEEPS, by]}" for r in refusals for who, by in r.people]
+    if (short := party.least - len(party.people)) > 0:
+        said.append(d.words.page["need_more_people"].replace("{n}", str(short)))
+    return ". ".join(said) or None
 
 
 def halves(d: Desk, refusals: Iterable[Refusal]) -> Mapping[CardId, tuple[Asked, ...]]:
