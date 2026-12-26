@@ -59,7 +59,6 @@
 {"name": "game:people_free", "means": "people free to work"}
 {"name": "game:scribes_free", "means": "whole scribes with nobody sitting beside them"}
 {"name": "game:hoard_drawn", "means": "meals r_hoard_draw has moved so far"}
-{"name": "game:pot_meals_day", "means": "meals the pot makes in a day"}
 {"name": "game:trade_clay_sacks", "means": "sacks of clay in the trade_pay load"}
 {"name": "game:job_days_left", "means": "days left on the job at the share that is set, with the crossing"}
 {"name": "game:days_clear_began", "means": "days since the Clear began"}

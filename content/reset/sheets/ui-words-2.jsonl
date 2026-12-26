@@ -236,7 +236,7 @@
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_passed", "kind": "state", "text": "can't run", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
 {"id": "rule_behind", "kind": "state", "text": "rule {n} first", "where": "rules, opened from the mix bar: it holds, but the earlier rule {n} is the one that runs", "serves": "SC75", "from": "new"}
-{"id": "rule_after", "kind": "state", "text": "after {job}", "where": "rules, opened from the mix bar: it is the one that runs once {job}, which the player has tapped, is done", "serves": "SC75", "from": "new"}
+{"id": "rule_after", "kind": "state", "text": "after {job}", "where": "rules, opened from the mix bar: it is the one that runs once {job}, which the player has tapped, is done. A person's page: their mix, while {job}, a crew's, has them", "serves": "SC75", "from": "new"}
 {"id": "rule_not", "kind": "state", "text": "not {what}", "where": "rules, opened from the mix bar: why a rule on a need or a season isn't on; {what} is its name, a season's with a small first letter. Also on the row of a card that meets a need which isn't there", "serves": "SC23 SC75", "from": "new"}
 {"id": "rule_now", "kind": "state", "text": "now {n}", "where": "rules, opened from the mix bar: why a rule on a store isn't on; {n} is in the kind that its first mark is kept in", "serves": "SC75", "from": "new"}
 {"id": "rule_now_of", "kind": "state", "text": "now {n} of {cap}", "where": "rules, opened from the mix bar, in an open rule", "serves": "SC75", "from": "new"}
@@ -342,7 +342,7 @@
 {"id": "sound_off", "kind": "state", "text": "Sound off", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.off"}
 {"id": "sound_device", "kind": "state", "text": "This device", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.device"}
 {"id": "credits", "kind": "heading", "text": "Credits", "where": "the settings, above Sound", "serves": "SC79", "from": "new"}
-{"id": "credits_art", "kind": "state", "text": "The art is Time Fantasy, by Jason Perry.", "where": "the settings, first under Credits. The name is a link to finalbossblues.com", "serves": "SC79", "from": "new"}
+{"id": "credits_art", "kind": "state", "text": "The art is Time Fantasy, by Jason Perry.", "where": "the settings, first under Credits", "serves": "SC79", "from": "new", "link_words": "Jason Perry", "link": "https://finalbossblues.com"}
 {"id": "credits_stains", "kind": "state", "text": "The stains in the journal are by Starshine Scribbles (CC BY 4.0).", "where": "the settings, under Credits, after the art", "serves": "SC79", "from": "new"}
 {"id": "credits_lead", "kind": "state", "text": "Some of the sounds and music are by these people.", "where": "the settings, under Credits, over the names", "serves": "SC79", "from": "new"}
 {"id": "text_size", "kind": "state", "text": "Text size", "where": "settings", "serves": "SC70", "from": "new"}

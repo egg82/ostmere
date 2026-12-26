@@ -76,7 +76,6 @@
 {"stretch": "iii-9", "from": "r_great_people", "source": "rate:iii-9/r_great_people"}
 {"stretch": "iii-9", "from": "r_great_raid and r_two_raid", "source": "rate:iii-9/r_great_raid"}
 {"stretch": "iii-9", "from": "r_grown_guard", "source": "rate:iii-9/r_grown_guard"}
-{"stretch": "iii-9", "from": "r_grown_pay, as a part of the pot's day", "source": "round(game:pot_meals_day / -rate:iii-9/r_grown_pay)", "as": "ordinal"}
 {"stretch": "iii-9", "from": "r_margin_back", "source": "rate:iii-9/r_margin_back"}
 {"stretch": "iii-9", "from": "r_need_barley_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_barley_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-9/r_need_barley_drift_lesser"}, {"when": "always", "source": "rate:iii-9/r_need_barley_still_lesser"}]}
 {"stretch": "iii-9", "from": "r_need_barley_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_barley_clear_whole"}, {"when": "season=drift", "source": "rate:iii-9/r_need_barley_drift_whole"}, {"when": "always", "source": "rate:iii-9/r_need_barley_still_whole"}]}

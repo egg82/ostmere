@@ -13,6 +13,7 @@ from ..ids import KNOWN_OF, OPENING, PLAYER, ROW_OF, StateId
 from ..records import Slot, StateKind
 from ..sides import listed, parts
 from . import checks_names
+from .placed import placed
 from .released import Row, kept, newcomers
 
 RULED = {"iv-1 gap 49": "game:mark", "iii-6 gap 24": "game:furthest_paces"}
@@ -24,7 +25,17 @@ PARTS = ("mix", "rules", "coming", "settings", "rule_mark")
 def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
-            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made))
+            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made),
+            *linked(made), *placed(made))
+
+
+def linked(made: Catalogue) -> Iterator[str]:
+    """`link_words` are words of the row's own text, and go with the address they open (SC79)."""
+    for row in made.screens:
+        if row.kind == "ui-words" and {"link_words", "link"} & row.fields.keys():
+            words, link = row.fields.get("link_words"), row.fields.get("link")
+            if not (words and link and str(words) in str(row.fields["text"])):
+                yield f"{row.id}: link_words and link go together, and link_words are words of its text"
 
 
 def after_scenes(made: Catalogue) -> Iterator[str]:
