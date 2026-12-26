@@ -505,7 +505,7 @@
 {"stretch": "v-2", "from": "days until William's next run, in V-4", "source": "game:days_william_next"}
 {"stretch": "v-2", "from": "home crews, the stages of crews_off", "source": "stages:crews_off"}
 {"stretch": "v-2", "from": "input:carry_home.walk_days", "source": "input:carry_home.walk_days"}
-{"stretch": "v-2", "from": "lamp-nights in the reserve, from iv-7's table", "source": "game:reserve_lamp_nights"}
+{"stretch": "v-2", "from": "lamp-nights in the reserve, from iv-7's table", "source": "game:reserve_lamp_nights + rate:iv-7/r_floor_count"}
 {"stretch": "v-2", "from": "lamp-nights in the share, from iv-7's table", "source": "rate:iv-7/r_floor_count"}
 {"stretch": "v-2", "from": "meals off tahr_hunt", "source": "pays:tahr_hunt.meals"}
 {"stretch": "v-2", "from": "nights of food in the full store", "source": "game:store_food_nights"}
