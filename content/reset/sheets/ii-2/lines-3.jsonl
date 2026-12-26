@@ -13,7 +13,6 @@
 {"id": "SL33.6", "in": "SL33", "seq": 6, "who": "ivo", "when": "always", "text": "Can I see the footprints? Are they big?", "from": "new"}
 {"id": "SL33.7", "in": "SL33", "seq": 7, "who": "lucy", "when": "always", "text": "You can go after them now, with whoever's awake, or we can wait and do it properly. Which is it?", "from": "new"}
 {"id": "card_boar", "in": "card:o_boar", "seq": 1, "who": "telling", "when": "always", "text": "Do you go after the boar now, or wait?", "from": "new"}
-{"id": "card_boar_told", "in": "card:o_boar", "seq": 2, "who": "telling", "when": "always", "text": "What you do this morning changes how many of them you meet later.", "from": "new"}
 {"id": "btn_boar_now", "in": "card:o_boar=now", "seq": 1, "who": "telling", "when": "always", "text": "Go now", "from": "new"}
 {"id": "card_boar_now", "in": "card:o_boar=now", "seq": 2, "who": "telling", "when": "always", "text": "You take whoever is awake and whatever is to hand. The chance of driving them off is {n}%. At worst, one of you is hurt and laid up for {d} days.", "from": "new", "fills": {"n": {"from": "fight_boar's odds of scattering them, out of 100", "example": "50"}, "d": {"from": "days laid up by the boar", "example": "2"}}}
 {"id": "card_boar_now_grey", "in": "card:o_boar=now", "seq": 3, "who": "telling", "when": "always", "text": "You're laid up. You can't go after anything until you're on your feet.", "from": "new"}

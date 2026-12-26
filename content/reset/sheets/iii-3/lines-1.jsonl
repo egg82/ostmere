@@ -133,7 +133,7 @@
 {"id": "o_air.to_close", "in": "o_air>close", "seq": 1, "who": "ralph", "when": "always", "text": "I'll put the board across. Tell them it's the top face and nowhere else.", "from": "new"}
 {"id": "o_air.to_hand", "in": "o_air>hand", "seq": 1, "who": "joan", "when": "always", "text": "You're doing it? I'll tell them to wait for you at the top in the mornings.", "from": "new"}
 {"id": "card_again_told", "in": "card:o_hall_again", "seq": 0, "who": "telling", "when": "always", "text": "What should the hall's plain roof be made into?", "from": "new"}
-{"id": "card_again_told.v2", "in": "card:o_hall_again", "seq": 1, "who": "telling", "when": "always", "text": "Everyone will live under it for a good while. You can change your mind until the first stage is up.", "from": "new"}
+{"id": "card_again_told.v2", "in": "card:o_hall_again", "seq": 1, "who": "telling", "when": "always", "text": "You can change your mind until the first stage is up.", "from": "new"}
 {"id": "row_o_hall_again", "in": "row:o_hall_again", "seq": 1, "who": "telling", "when": "always", "text": "What does the hall's roof become?", "from": "new"}
 {"id": "btn_again_steep", "in": "card:btn_again_steep", "seq": 1, "who": "telling", "when": "always", "text": "A steep roof", "from": "new"}
 {"id": "card_again_steep", "in": "card:card_again_steep", "seq": 1, "who": "telling", "when": "always", "text": "{p} long poles and {co} cord. It sheds its own ash, so {r} people come off the roofs every Drift. The ash piles up against the door instead, and has to be dug away once each Drift.", "from": "new", "fills": {"p": {"from": "input:hall_steep_2.long_poles over all its stages", "example": "24"}, "co": {"from": "input:hall_steep_2.cord over all its stages", "example": "12"}, "r": {"from": "r_roofs_hall", "example": "two"}}}
@@ -149,7 +149,7 @@
 {"id": "o_hall_again.to_under", "in": "o_hall_again>under", "seq": 1, "who": "richard", "when": "always", "text": "So it's a store you want? Can I have everybody who owns a spade?", "from": "new"}
 {"id": "o_hall_again.to_loft", "in": "o_hall_again>loft", "seq": 1, "who": "richard", "when": "always", "text": "Beds, then? I'll go and count the planks.", "from": "new"}
 {"id": "card_count_told", "in": "card:o_count", "seq": 0, "who": "constance", "when": "always", "text": "I kept the count in the next valley for years. Let me keep the count here.", "from": "new"}
-{"id": "card_count_told.v2", "in": "card:o_count", "seq": 1, "who": "telling", "when": "always", "text": "She'll count the stores whatever you say. What changes is who hears the number, and how soon, and that will matter later.", "from": "new"}
+{"id": "card_count_told.v2", "in": "card:o_count", "seq": 1, "who": "telling", "when": "always", "text": "She'll count the stores whatever you say. What changes is who hears the number, and how soon.", "from": "new"}
 {"id": "row_o_count", "in": "row:o_count", "seq": 1, "who": "telling", "when": "always", "text": "Does Constance keep the count?", "from": "new"}
 {"id": "btn_count_yes", "in": "card:btn_count_yes", "seq": 1, "who": "telling", "when": "always", "text": "Let her keep the count", "from": "new"}
 {"id": "card_count_yes", "in": "card:card_count_yes", "seq": 1, "who": "telling", "when": "always", "text": "She chalks the stores up on a wall every night, where the whole town can read them. Once people have read them, you can't change your mind.", "from": "new"}
@@ -186,7 +186,7 @@
 {"id": "o_gate_spear.to_giles.v2", "in": "o_gate_spear>giles", "seq": 1, "who": "edith", "when": "spear_with=edith & edith_is=town", "text": "He'll have to come and fetch it. I'm not walking down to the carts with it.", "from": "new"}
 {"id": "o_gate_spear.to_giles.v3", "in": "o_gate_spear>giles", "seq": 1, "who": "giles", "when": "always", "text": "The cart's back. I'll come up to the gate.", "from": "new"}
 {"id": "card_lewis_told", "in": "card:o_lewis", "seq": 0, "who": "lewis", "when": "always", "text": "Give me an anvil or give me a pick, I don't mind. But you've got iron up here that wants two people on it, and you've got one.", "from": "new"}
-{"id": "card_lewis_told.v2", "in": "card:o_lewis", "seq": 1, "who": "telling", "when": "always", "text": "You can move him later, whenever you like, but an anvil stays where it's built. Where he's working will matter later.", "from": "new"}
+{"id": "card_lewis_told.v2", "in": "card:o_lewis", "seq": 1, "who": "telling", "when": "always", "text": "You can move him later, whenever you like, but an anvil stays where it's built.", "from": "new"}
 {"id": "row_o_lewis", "in": "row:o_lewis", "seq": 1, "who": "telling", "when": "always", "text": "Where does Lewis work?", "from": "new"}
 {"id": "btn_lewis_anvil", "in": "card:btn_lewis_anvil", "seq": 1, "who": "telling", "when": "done:second_anvil", "text": "Have him work at his own anvil", "from": "new"}
 {"id": "btn_lewis_anvil.v2", "in": "card:btn_lewis_anvil", "seq": 1, "who": "telling", "when": "always", "text": "Give him an anvil", "from": "new"}

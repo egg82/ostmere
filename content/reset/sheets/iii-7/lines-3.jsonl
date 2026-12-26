@@ -96,7 +96,7 @@
 {"id": "mary_serves.12", "in": "mary_serves", "seq": 12, "who": "martin", "when": "martin_is=town", "text": "The sick get more.", "from": "new"}
 {"id": "mary_serves.12.v2", "in": "mary_serves", "seq": 12, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}
 {"id": "mary_serves.13", "in": "mary_serves", "seq": 13, "who": "constance", "when": "always", "text": "Then somebody should say so out loud, so that everybody knows what they're getting.", "from": "new"}
-{"id": "card_bowls_told", "in": "card:o_bowls", "seq": 1, "who": "telling", "when": "always", "text": "This is how the pot's shared out at every supper from now on. You can change it at any supper, but people will remember which you said first.", "from": "new"}
+{"id": "card_bowls_told", "in": "card:o_bowls", "seq": 1, "who": "telling", "when": "always", "text": "This is how the pot's shared out at every supper from now on. You can change it at any supper.", "from": "new"}
 {"id": "row_o_bowls", "in": "row:o_bowls", "seq": 1, "who": "telling", "when": "always", "text": "How is the pot shared out?", "from": "new"}
 {"id": "btn_bowls_equal", "in": "card:btn_bowls_equal", "seq": 1, "who": "telling", "when": "always", "text": "One bowl each, all the same", "from": "new"}
 {"id": "card_bowls_equal", "in": "card:card_bowls_equal", "seq": 1, "who": "telling", "when": "always", "text": "Nobody gets more than anybody else, and nobody can say it isn't fair. The sick get no extra, so they're in bed for as long as they would have been anyway.", "from": "new"}

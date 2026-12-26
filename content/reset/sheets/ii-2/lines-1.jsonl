@@ -7,7 +7,6 @@
 {"id": "site_ask.6", "in": "site_ask", "seq": 6, "who": "ivo", "when": "always", "text": "Is that pebble us?", "from": "new"}
 {"id": "site_ask.7", "in": "site_ask", "seq": 7, "who": "lucy", "when": "always", "text": "It's going to be. You can move it when we know where.", "from": "new"}
 {"id": "card_site", "in": "card:o_site", "seq": 1, "who": "telling", "when": "always", "text": "Where should the Ashwood post go?", "from": "new"}
-{"id": "card_site_told", "in": "card:o_site", "seq": 2, "who": "telling", "when": "always", "text": "The people who live out there will have to live with the ground you pick.", "from": "path"}
 {"id": "card_site_holds", "in": "card:o_site", "seq": 3, "who": "telling", "when": "always", "text": "This can wait as long as you like. Nothing goes out of the gate for the post until you pick. If you change your mind after that, whatever you've built stays where it is.", "from": "new"}
 {"id": "btn_site_road", "in": "card:o_site=road", "seq": 1, "who": "telling", "when": "always", "text": "By the old road", "from": "path"}
 {"id": "card_site_road", "in": "card:o_site=road", "seq": 2, "who": "telling", "when": "always", "text": "A day out, on the road Thomasina's family came in by. It takes {d} days of hauling, and after that carts can reach it. The charwood there is middling. Something out here cries at night and steals from carts.", "from": "new", "fills": {"d": {"from": "the days r_haul_road hauls for", "example": "three"}}}
@@ -123,7 +122,6 @@
 {"id": "stone_ask.7.2", "in": "stone_ask", "seq": 7, "who": "lucy", "when": "always", "text": "The first crew should have been out of the gate by now.", "from": "new"}
 {"id": "stone_ask.8", "in": "stone_ask", "seq": 8, "who": "telling", "when": "always", "text": "Mary wipes the ladle on her apron and starts to serve. Ivo is looking at you, to see what you'll say.", "from": "new"}
 {"id": "card_stone", "in": "card:o_stone", "seq": 1, "who": "telling", "when": "always", "text": "What do you tell Ivo about the flat stone?", "from": "new"}
-{"id": "card_stone_told", "in": "card:o_stone", "seq": 2, "who": "telling", "when": "always", "text": "Ivo will remember what you said, and so will everybody who was waiting for breakfast.", "from": "new"}
 {"id": "btn_stone_true", "in": "card:o_stone=true", "seq": 1, "who": "telling", "when": "always", "text": "Let it be true", "from": "path"}
 {"id": "card_stone_true", "in": "card:o_stone=true", "seq": 2, "who": "telling", "when": "always", "text": "Something will be missing every morning until people learn to look there first. The first crew out will start {h} late for about {m} mornings.", "from": "new", "fills": {"h": {"from": "r_stone_late, as a time", "example": "an hour"}, "m": {"from": "the mornings r_stone_late lasts", "example": "four"}}}
 {"id": "btn_stone_stone", "in": "card:o_stone=stone", "seq": 1, "who": "telling", "when": "always", "text": "Tell him it's only a stone", "from": "path"}
@@ -207,7 +205,7 @@
 {"id": "first_load.2", "in": "first_load", "seq": 2, "who": "alice", "when": "always", "text": "I sent them off with a hot breakfast. They'll be sleeping on the ground out there, and not one of them took a second blanket.", "from": "new"}
 {"id": "first_load.3", "in": "first_load", "seq": 3, "who": "lucy", "when": "always", "text": "Once there's a roof up out there, somebody has to take it the first cart of food, and nobody knows yet how safe that road is. They'll all want to know who's going. Can I tell them it's you?", "from": "path"}
 {"id": "card_first_cart", "in": "card:o_first_cart", "seq": 1, "who": "telling", "when": "always", "text": "Will you take the first cart of food to the Ashwood post?", "from": "new"}
-{"id": "card_first_cart_told", "in": "card:o_first_cart", "seq": 2, "who": "telling", "when": "always", "text": "Lucy will tell people what you say, and they'll hold you to it when there's a cart.", "from": "new"}
+{"id": "card_first_cart_told", "in": "card:o_first_cart", "seq": 2, "who": "telling", "when": "always", "text": "Lucy will tell people what you say.", "from": "new"}
 {"id": "btn_first_cart_yes", "in": "card:o_first_cart=yes", "seq": 1, "who": "telling", "when": "always", "text": "Yes, tell them it's me", "from": "new"}
 {"id": "card_first_cart_yes", "in": "card:o_first_cart=yes", "seq": 2, "who": "telling", "when": "always", "text": "It costs nothing now.", "from": "new"}
 {"id": "btn_first_cart_no", "in": "card:o_first_cart=no", "seq": 1, "who": "telling", "when": "always", "text": "Don't promise them that", "from": "new"}

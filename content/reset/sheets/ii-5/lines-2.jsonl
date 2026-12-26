@@ -56,8 +56,8 @@
 {"id": "count_3.2", "in": "count_3", "seq": 2, "who": "john", "when": "always", "text": "{n}. I've been up to the ridge, and there isn't a fresh track anywhere. That's every wolf on this side of it.", "from": "new", "fills": {"n": {"from": "pack_size", "example": "Eleven", "zero": "none"}}}
 {"id": "count_3.3", "in": "count_3", "seq": 3, "who": "telling", "when": "always", "text": "There are no more to come in, so there's no use in putting out more meat.", "from": "new"}
 {"id": "card_jump_ask", "in": "card:o_jump", "seq": 1, "who": "john", "when": "always", "text": "When one of them puts its ears back, they all do. If you got heat into one, the way you did with the hair, would the others feel it?", "from": "new"}
-{"id": "card_jump_told", "in": "card:o_jump", "seq": 2, "who": "telling", "when": "pack_size=11", "text": "There are {n} wolves in the yard, and no more to come. What you do about them will be felt on the road for a long time.", "from": "new", "fills": {"n": {"from": "pack_size", "example": "eleven"}}}
-{"id": "card_jump_told.2", "in": "card:o_jump", "seq": 2, "who": "telling", "when": "always", "text": "There are {n} wolves in the yard. How many are here when you do it will matter on the road afterwards.", "from": "new", "fills": {"n": "pack_size"}}
+{"id": "card_jump_told", "in": "card:o_jump", "seq": 2, "who": "telling", "when": "pack_size=11", "text": "There are {n} wolves in the yard, and no more to come.", "from": "new", "fills": {"n": {"from": "pack_size", "example": "eleven"}}}
+{"id": "card_jump_told.2", "in": "card:o_jump", "seq": 2, "who": "telling", "when": "always", "text": "There are {n} wolves in the yard.", "from": "new", "fills": {"n": "pack_size"}}
 {"id": "card_jump_holds", "in": "card:o_jump", "seq": 3, "who": "telling", "when": "always", "text": "The wolves will sit there until you put a hand on one of them. The season won't change while they do.", "from": "new"}
 {"id": "btn_jump_tomorrow", "in": "card:btn_jump_tomorrow", "seq": 1, "who": "telling", "when": "always", "text": "Do it tomorrow", "from": "new"}
 {"id": "card_jump_tomorrow", "in": "card:card_jump_tomorrow", "seq": 1, "who": "telling", "when": "!seen:game_night", "text": "Edith wants one evening for her voices first. The morning after that, you put your hand on one wolf, and the heat goes through all of them and kills them.", "from": "new"}
@@ -191,7 +191,7 @@
 {"id": "game_night.16", "in": "game_night", "seq": 16, "who": "telling", "when": "pack_sits", "text": "Edward scrapes his bowl. When people go home, the wolves are sitting where they were.", "from": "new"}
 {"id": "game_night.16.2", "in": "game_night", "seq": 16, "who": "telling", "when": "always", "text": "Edward scrapes his bowl. When people go home, the yard is empty.", "from": "new"}
 {"id": "card_half_ask", "in": "card:o_half", "seq": 1, "who": "lucy", "when": "always", "text": "If anything gets in here, it gets at all the food at once.", "from": "path"}
-{"id": "card_half_told", "in": "card:o_half", "seq": 2, "who": "telling", "when": "always", "text": "Half of it could be carried out and put under covers. Where the food is will matter if that door is opened again.", "from": "new"}
+{"id": "card_half_told", "in": "card:o_half", "seq": 2, "who": "telling", "when": "always", "text": "Half of it could be carried out and put under covers.", "from": "new"}
 {"id": "row_o_half", "in": "row:o_half", "seq": 1, "who": "telling", "when": "always", "text": "Where is the larder's food kept?", "from": "new"}
 {"id": "btn_half_yes", "in": "card:btn_half_yes", "seq": 1, "who": "telling", "when": "always", "text": "Carry half of it out", "from": "new"}
 {"id": "card_half_yes", "in": "card:card_half_yes", "seq": 1, "who": "telling", "when": "always", "text": "It takes one crew's evening. About {n}% of what's outside will spoil each day.", "from": "new", "fills": {"n": {"from": "r_half_film, as a percent", "example": "25"}}}

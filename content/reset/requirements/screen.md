@@ -329,7 +329,7 @@ Serves: `reminders_mention`. Carried by: `app/ashfall_app/reminders/`, the setti
    Ruled: `place` on every card, scene and question, from one short list of places with pages. A card for a job anywhere in town says `town` and stays on the Tasks tab. The free-text `where` stays, because the reader prints it.
 2. **How does each sound play?** `sound` is prose, so once, bed, music and silence can't be told apart except by reading it.
    Ruled: `plays` (`once`, `bed`, `music`, `silence`), `at` for one that belongs to a place, and `asset` once the owner has picked it by ear.
-3. **Is the player warned that a question will be settled without them?** `told` says something follows, not that going past it counts as an answer.
+3. **Is the player warned that a question will be settled without them?** `told` has the question's terms, not that going past it counts as an answer.
    Ruled: yes, on every question that can be left, in one general line that doesn't say what happens. A clock the player can't see is unfair, and most of all for the `soon` ones. The line is in the file of UI words.
 4. **Who writes the UI's own words?** Builders write none (issue 949, step 21), and the sheets don't have them all. Eleven screen records have no line, among them `store_ore`, `store_clay`, `store_iron`, `skill_smithing` and `skill_scribing`. Items and outcomes have ids (`charwood`, `percent_of_your_day`) and no written name.
    Ruled: one file of UI words from the design session: every store, item, skill, outcome, setting value, button and state. Today's words stay where they're still true.

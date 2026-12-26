@@ -119,7 +119,7 @@
 {"id": "turn_clear.11", "in": "turn_clear", "seq": 11, "who": "telling", "when": "pair_at=town | pair_at=gate", "text": "The others start down, a few at a time. Hugh's still there, and his hand is at his side.", "from": "new"}
 {"id": "turn_clear.11.v2", "in": "turn_clear", "seq": 11, "who": "telling", "when": "pair_at=camp", "text": "The others start down, a few at a time. From here you can see the camp. One small figure's standing in front of it, facing the sun.", "from": "new"}
 {"id": "turn_clear.11.v3", "in": "turn_clear", "seq": 11, "who": "telling", "when": "always", "text": "The others start down, a few at a time, with their hoods pulled forward.", "from": "new"}
-{"id": "card_dig_told", "in": "card:o_dig", "seq": 1, "who": "telling", "when": "always", "text": "What should be done with the dig? You can change it on any day. Bridget will hear which you choose, and so will the stone crew.", "from": "new"}
+{"id": "card_dig_told", "in": "card:o_dig", "seq": 1, "who": "telling", "when": "always", "text": "What should be done with the dig? You can change it on any day.", "from": "new"}
 {"id": "row_o_dig", "in": "row:o_dig", "seq": 1, "who": "telling", "when": "always", "text": "What's done with the dig?", "from": "new"}
 {"id": "btn_dig_close", "in": "card:btn_dig_close", "seq": 1, "who": "telling", "when": "always", "text": "Close it.", "from": "new"}
 {"id": "card_dig_close", "in": "card:card_dig_close", "seq": 1, "who": "telling", "when": "words_said", "text": "No more stone or tools come out of it. The bedesman has already said the words over it, so the ladder comes up and nobody digs there. Anything that's been brought up already is yours to keep.", "from": "new"}

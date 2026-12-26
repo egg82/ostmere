@@ -9,7 +9,6 @@
 {"id": "nest_asks.8", "in": "nest_asks", "seq": 8, "who": "lucy", "when": "always", "text": "Where does everybody go, if they're not in here?", "from": "new"}
 {"id": "nest_asks.9", "in": "nest_asks", "seq": 9, "who": "nest", "when": "always", "text": "The huts, until there's a new roof on here.", "from": "new"}
 {"id": "card_nest", "in": "card:o_nest", "seq": 1, "who": "telling", "when": "always", "text": "What should be done about the hall's roof?", "from": "new"}
-{"id": "card_nest_told", "in": "card:o_nest", "seq": 2, "who": "telling", "when": "always", "text": "The people who sleep in this hall will remember what you do about Nest's warning.", "from": "path"}
 {"id": "btn_nest_empty", "in": "card:o_nest=empty", "seq": 1, "who": "telling", "when": "always", "text": "Empty it", "from": "new"}
 {"id": "card_nest_empty", "in": "card:o_nest=empty", "seq": 2, "who": "telling", "when": "always", "text": "It takes two people a day to carry the stores and the bedding out to the yard. Everybody sleeps in the huts, and nobody is under the roof when it falls. 25% of what's outside spoils every day until there's a hall again. None of the old roof can be used in the new one.", "from": "new"}
 {"id": "btn_nest_shore", "in": "card:o_nest=shore", "seq": 1, "who": "telling", "when": "always", "text": "Shore it and hope", "from": "new"}
@@ -251,7 +250,6 @@
 {"id": "hall_back.5", "in": "hall_back", "seq": 5, "who": "telling", "when": "hall_kind=loft", "text": "At supper the first fire sit down at the hearth end. The people who came later sit by the ladder.", "from": "new"}
 {"id": "hall_back.5.2", "in": "hall_back", "seq": 5, "who": "telling", "when": "always", "text": "At supper the first fire sit down at the hearth end. The people who came later sit by the door.", "from": "new"}
 {"id": "card_hall", "in": "card:o_hall", "seq": 1, "who": "telling", "when": "always", "text": "What should the hall be rebuilt as?", "from": "new"}
-{"id": "card_hall_told", "in": "card:o_hall", "seq": 2, "who": "telling", "when": "always", "text": "Everyone will live under this one for a good while.", "from": "path"}
 {"id": "card_hall_holds", "in": "card:o_hall", "seq": 3, "who": "telling", "when": "always", "text": "Supper is in the open, and nobody can sleep in the hall, until one of them is built. You can change your mind until work on it starts.", "from": "new"}
 {"id": "btn_hall_steep", "in": "card:o_hall=steep", "seq": 1, "who": "telling", "when": "always", "text": "A steep roof", "from": "new"}
 {"id": "card_hall_steep", "in": "card:o_hall=steep", "seq": 2, "who": "telling", "when": "always", "text": "{p} long poles. It sheds its own ash, so two people come off the roofs, this Drift and every Drift after. The ash piles up against the door instead, and has to be dug away once each Drift.", "from": "new", "fills": {"p": {"from": "input:hall_steep.long_poles over all its stages", "example": "24"}}}

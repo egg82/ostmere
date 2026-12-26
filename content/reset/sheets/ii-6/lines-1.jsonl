@@ -43,7 +43,7 @@
 {"id": "card_ward_post.1.2", "in": "card:card_ward_post", "seq": 1, "who": "telling", "when": "always", "text": "Any lone wolf that follows the carts keeps off the post. There are so few now that it won't save much this season.", "from": "new"}
 {"id": "o_ward_left.1", "in": "o_ward=left", "seq": 1, "who": "lucy", "when": "always", "text": "Somebody had to put that wolf-ward up before the moths ate the hair, so it's on the gate.", "from": "path"}
 {"id": "card_o_bend", "in": "card:o_bend", "seq": 1, "who": "anne", "when": "always", "text": "Do we straighten that bend, or leave it as it is?", "from": "new"}
-{"id": "card_bend_told", "in": "card:o_bend", "seq": 2, "who": "telling", "when": "always", "text": "Every cart and every walk leaves town by that stretch of road. People will be going whichever way you choose for years.", "from": "new"}
+{"id": "card_bend_told", "in": "card:o_bend", "seq": 2, "who": "telling", "when": "always", "text": "Every cart and every walk leaves town by that stretch of road.", "from": "new"}
 {"id": "o_bend_cut.1", "in": "o_bend=cut", "seq": 1, "who": "anne", "when": "road_way=robert", "text": "Two of us can do it in two days. We'll go past his stump, and leave it where it is.", "from": "new"}
 {"id": "o_bend_cut.1.2", "in": "o_bend=cut", "seq": 1, "who": "anne", "when": "always", "text": "Two of us can do it in two days. We'll leave your stake where it is.", "from": "new"}
 {"id": "btn_bend_cut", "in": "card:btn_bend_cut", "seq": 1, "who": "telling", "when": "always", "text": "Cut it straight", "from": "new"}
