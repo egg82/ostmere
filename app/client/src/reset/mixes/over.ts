@@ -4,12 +4,15 @@ import { Layer } from "../../ui/back";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
 import { MixPage } from "./page";
+import { spareDrop } from "./spare";
 
 export interface DayOver {
   readonly up: boolean;
   open(owner: string, view: View, mix?: string, made?: (mix: string) => void, part?: string): void;
   close(): void;
   draw(view: View): void;
+  /** For each view, open or not: the drafts are fitted to it, and with no day open a spare mix is dropped. */
+  tidy(view: View): void;
   /** The home screen is going. */
   left(): void;
 }
@@ -20,6 +23,7 @@ const within = (node: Element): Element[] => (node.parentElement ? [node, ...wit
 export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw: () => void): DayOver {
   const days = new MixPage(ctx, drafts, () => { close(); });
   const layer = new Layer(() => { close(); });
+  const dropSpare = spareDrop(ctx, drafts);
   let under: Node[] = [];
   let cameFrom = 0;
   let opener: Element | null = null;
@@ -55,6 +59,10 @@ export function dayOver(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, r
     },
     close,
     draw: (view) => { days.draw(view); },
+    tidy: (view) => {
+      drafts.fit(view);
+      if (!days.node.isConnected && ctx.visited.day === null) dropSpare(view);
+    },
     left: () => { layer.set(false); ctx.visited.day = null; },
   };
 }

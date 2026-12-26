@@ -787,6 +787,7 @@
             "answer": "#/components/schemas/AnswerQuestion",
             "change_setting": "#/components/schemas/ChangeSetting",
             "delete_mix": "#/components/schemas/DeleteMix",
+            "drop_mix": "#/components/schemas/DropMix",
             "pay_bill": "#/components/schemas/PayBill",
             "place_person": "#/components/schemas/PlacePerson",
             "run_mix": "#/components/schemas/RunMix",
@@ -818,6 +819,9 @@
           },
           {
             "$ref": "#/components/schemas/DeleteMix"
+          },
+          {
+            "$ref": "#/components/schemas/DropMix"
           },
           {
             "$ref": "#/components/schemas/RunMix"
@@ -2806,6 +2810,26 @@
           "mix"
         ],
         "title": "DeleteMix",
+        "type": "object"
+      },
+      "DropMix": {
+        "additionalProperties": false,
+        "description": "A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.",
+        "properties": {
+          "kind": {
+            "const": "drop_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "mix"
+        ],
+        "title": "DropMix",
         "type": "object"
       },
       "End": {
@@ -7796,6 +7820,14 @@
             "title": "Mixes",
             "type": "array"
           },
+          "spare_mixes": {
+            "description": "Nothing in them and nothing names them: the page drops each once it is neither open nor in draft (803).",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Spare Mixes",
+            "type": "array"
+          },
           "queued": {
             "description": "The player's queue in its order. An entry that names what isn't on screen is left out.",
             "items": {
@@ -8004,6 +8036,7 @@
           "bar",
           "days",
           "mixes",
+          "spare_mixes",
           "queued",
           "queued_on",
           "queued_can",

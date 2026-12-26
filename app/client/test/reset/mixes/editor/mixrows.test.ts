@@ -63,6 +63,10 @@ p = await openedWith({ idle: 0, empty: [] }, [a, 6000, true], [b, 4000]);
 assert.equal(marks(p).length, 1);
 assert.ok(!marks(p)[0]!.includes("idle"), marks(p)[0]);
 
+// minus, the percent and plus are one thing on the open row, so none of them goes to a line alone
+p = await opened([a, 5000], [b, 5000]);
+assert.deepEqual(open(p, 0).querySelector(".mt-set")?.children.map((c) => c.className.split(" ").at(-1)), ["row-less", "row-field", "row-more"]);
+
 // held: it goes on by itself, the click at its end adds nothing, one undo takes all of it back, and it stops at the end of its range
 p = await opened([a, 8000], [b, 2000]);
 const more = open(p, 0).querySelector(".row-more")!;

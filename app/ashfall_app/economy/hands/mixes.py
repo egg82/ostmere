@@ -109,8 +109,10 @@ def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
 
 
 def _can_run(town: Town, mix: MixId) -> bool:
-    """A rule's mix runs: none of its cards is retired, and one of them has something to do."""
-    return not retired_in(town, mix) and any(_to_do(town, card) for card in shares_of(town, mix))
+    """A rule's mix runs: none of its cards is retired, and one of them has something to do. One that has been emptied runs too, and the
+    day is idle under it (802)."""
+    shares = shares_of(town, mix)
+    return not retired_in(town, mix) and (not shares or any(_to_do(town, card) for card in shares))
 
 
 def _to_do(town: Town, card: CardId) -> bool:
@@ -197,6 +199,15 @@ def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:
         return False
     there, line = amount_in(town.economy, when.store), lines(town, rule, when)[was]
     return there > line if when.over else there < line
+
+
+def spare(economy: Economy, mix: MixId) -> bool:
+    """It has nothing in it, and no day, rule, entry of Next or other mix names it: the game may delete it (803). One with a job never is."""
+    named = {day.active for day in economy.days.values()}
+    named |= {rule.mix for day in economy.days.values() for rule in day.rules if isinstance(rule, MixRule)}
+    named |= {entry.mix for entry in economy.orders.queue if isinstance(entry, QueuedMix)}
+    named |= {part.mix for m in economy.mixes for part in m.parts if isinstance(part, MixShare)}
+    return mix not in named and any(m.id == mix and not m.parts for m in economy.mixes)
 
 
 def delete_mix(economy: Economy, mix: MixId) -> Economy:

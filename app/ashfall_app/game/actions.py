@@ -73,6 +73,13 @@ class DeleteMix:
 
 
 @dataclass(frozen=True)
+class DropMix:
+    """The page's own, for a mix that the player has closed: it goes only if it has nothing in it and nothing names it (803)."""
+
+    mix: MixId
+
+
+@dataclass(frozen=True)
 class RunMix:
     who: PersonId | CrewId
     mix: MixId
@@ -142,7 +149,7 @@ class SceneShown:
     beat: BeatId
 
 
-type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
+type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
                | SplitStore | PayBill | SizeCarts | SceneShown | StartShare
                | SaveOwn)
 

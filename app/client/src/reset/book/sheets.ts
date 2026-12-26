@@ -64,14 +64,21 @@ export function sheets(ctx: ScreenContext, kept: Kept, changed: () => void) {
   const layout = (): string => JSON.stringify([trial.offsetHeight, trial.offsetWidth, fonts,
     document.documentElement.dataset?.["journal"], getComputedStyle(document.documentElement).fontSize]);
 
+  /** The lines of writing that the entry's part stands on, of the leaf tried. */
+  const lines = (tried: HTMLElement): number => {
+    const words = tried.querySelector<HTMLElement>(".book-line");
+    return words ? Math.round(words.offsetHeight / parseFloat(getComputedStyle(words).lineHeight)) : 0;
+  };
+
   const cutDay = (view: View, page: BookPage, room: number): Span[][] => {
     const key = `${laid}|${leafKey(view, page)}`, had = cuts.get(page.page);
     if (had?.key === key) return had.spans;
-    const spans = cut(sentencesOf(view, page), (on, first) => {
+    const tryOut = (on: readonly Span[], first: boolean): HTMLElement => {
       const tried = leaf(ctx, view, "journal", page, first && kept.unread(view).includes(page.page), kept, { spans: on, first }, true).node;
       trial.replaceChildren(tried, bare());
-      return tried.offsetHeight;
-    }, room);
+      return tried;
+    };
+    const spans = cut(sentencesOf(view, page), (on, first) => tryOut(on, first).offsetHeight, room, (span) => lines(tryOut([span], false)));
     cuts.set(page.page, { key, spans });
     return spans;
   };

@@ -107,6 +107,10 @@ export function idleIn(view: View, bar: Wire["DayBar"] | null, parts: readonly P
   return { empty: parts.map((p) => inside(p, [])), idle: some ? bar.idle : idleOf(parts), some };
 }
 
+/** No job in it, nor in a mix that it holds: the day it is on is idle (789, 802). */
+export const emptied = (view: View, parts: readonly Part[]): boolean =>
+  parts.every((p) => p.kind === "mix" && emptied(view, view.mixes.find((m) => m.mix === p.mix)?.parts ?? []));
+
 export interface Span { key: string; from: number; share: number; order: number }
 
 /** Where each part lies on the bar. */

@@ -50,7 +50,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
-        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "days": [day(0)], "mixes": [mix(3)], "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
+        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -223,7 +223,7 @@ def largest_mix() -> r.Shown:
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),
               ("e4", "Carrying the ladder home", 2500, True)]
     return view(
-        cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), may_queue=i in (3, 4), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], queued=queued, queued_on=1, queued_can=True,
+        cards=[card(i, queue_as={1: "tap", 2: "run", 3: "tap", 4: "tap"}.get(i), may_queue=i in (3, 4), opens_at=NOW + 5400 if i == 3 else None) for i in range(24)], mixes=[big, nested], spare_mixes=[], queued=queued, queued_on=1, queued_can=True,
         bar=d.DayBar(claims=[d.Claim(source=s, name=n, share=x, fails=f) for s, n, x, f in claims], hands=d.Hands(free=3, jobs=5), idle=0, empty=[]),
         days=[day(0, rules=rules, rule_on=0, running="m2", full=[waste]), day(1), day(2), day(9, crew=True)])
 
@@ -235,7 +235,7 @@ def small_mix(share: int = 5000) -> r.Shown:
     old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
                 parts=[part("c02", 5000), part("c31", 2500, True)])
     return view(
-        cards=[card(i) for i in range(6)], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
+        cards=[card(i) for i in range(6)], spare_mixes=[], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],
         days=[day(0, full=[d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)]), day(1, active="m2", running=None)])
 
 
