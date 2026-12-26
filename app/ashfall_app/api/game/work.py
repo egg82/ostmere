@@ -241,6 +241,9 @@ class Card(Wire):
     of its end time."""
     no_room: bool
     """What it makes is all full, so it waits for room, and Next passes over it. False for one that is worked on into a full store."""
+    share_ask: bool
+    """The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.
+    With `nobody_on` it is begun already, and the closed row says that nobody is on it."""
     one_tap: CardTap | None
     """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
     blocked: Block | None

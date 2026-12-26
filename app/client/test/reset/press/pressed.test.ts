@@ -65,6 +65,7 @@ const kinds: Record<Action["kind"], Case[]> = {
     differs: [(v) => { v.questions[0].answers[0].stands = true; }, (v) => { v.questions[0].answers[1].button = "Blue"; },
       (v) => { v.questions[0].answers[0].cost = [{ store: "s01", name: "paint", one: null, need_units: 1, have_units: 2 }]; }, (v) => { v.questions.splice(0, 1); }],
   }],
+  start_share: [refused({ kind: "start_share", card: a.card, mix: "m1", parts: [] })],
   save_mix: [{
     action: { kind: "save_mix", mix: "m1", name: null, parts: [] },
     same: [other, (v) => { v.days[0].running = null; }],
