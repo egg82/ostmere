@@ -52,6 +52,7 @@ order, so versions that have to be looked at before all the others go at the top
 | `seen:K1` | that beat has played |
 | `waits:K1` | that beat hasn't played and its own `when` holds, so it would play on the next visit it has room on. Never a scene that lands on a card: its `when` can hold for ever |
 | `stage:clay_hearth>=2`, `done:clay_hearth` | that many stages are built; all of them are |
+| `begun:clay_hearth` | its first stage is paid for and has begun, or somebody has left for it. It still holds between two stages, with nobody on it, and when it is done |
 | `open:o_bank` | the question is on screen and unanswered |
 | `days:B5>=3` | three days have passed since that beat, card or question. A beat or a question counts from its first time, a card from the last time it was finished |
 | `visited:K2>=7` | the player has looked in on seven days since. Use this wherever a week nobody visited doesn't count (GA1). `visited:start` counts from the beginning |
@@ -175,6 +176,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 
 ## Offers
 
+- An answer that picks a job is not the job: it can wait in Next for days. A record that speaks of the work, draws it or takes its gain or its cost reads `begun:`, `stage:` or `done:` of the job, and never the pick alone.
 - An answer has `id`, `card` (its button's line id, then its text's; each names the first version, and every line with the same `in` and `seq` is one more), `cost` and `sets`, and somebody reacts to it. It may have a
   `when`, with `grey` naming the line shown while it can't be picked, or a list of `{"when", "line"}`: the first that holds is
   shown, and with none the answer isn't on screen at all. The game greys an answer the player can't pay for by itself.
@@ -265,7 +267,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `pays` is a list of `{"what", "amount"}`. An amount nobody has worked out is `null`, with a gap, never a guess.
   An entry may have a `when`, read as `gives` are (every one that holds is paid), and a `stage`, the one stage that pays it.
 - `lands: "light"` on a card: nobody works on it. It is done, once, as the first visit after a night has passed opens, after what was left is settled and before that visit's scenes are picked, and reads everything as it stands then.
-- `again` on a card is what starts it afresh: `night`, `season:<name>` (each turn into that season), or a condition (each time it comes to hold). Its stages go back to nothing and so do `done:` and `sent:`, but `days:` still counts from the last time it was finished. `night` is one try a night: once the card is done and a dawn has come since somebody was sent, it starts afresh if its `when` holds. If it doesn't, the card stays done and is looked at again at every dawn after, so a hunt that waits for an arm to heal comes back.
+- `again` on a card is what starts it afresh: `night`, `season:<name>` (each turn into that season), or a condition (each time it comes to hold). Its stages go back to nothing and so do `begun:`, `done:` and `sent:`, but `days:` still counts from the last time it was finished. `night` is one try a night: once the card is done and a dawn has come since somebody was sent, it starts afresh if its `when` holds. If it doesn't, the card stays done and is looked at again at every dawn after, so a hunt that waits for an arm to heal comes back.
   What its marks and outcomes set stays. (`play` does such a card once.)
   A card that is unfinished when its season comes round starts afresh too. What its open stage had been given, goods and hours, counts toward the first stage, and anybody out on it finishes that trip first.
 - `takes_over` on a card is a list of `{"when", "card"}`: while the `when` holds, this card closes the older one where it stands, and the same people go on with it at once, with nobody picked.

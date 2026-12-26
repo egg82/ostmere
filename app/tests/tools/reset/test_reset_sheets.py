@@ -209,9 +209,10 @@ def test_a_walked_act_is_kept_until_something_it_depends_on_changes(tmp_path: Pa
     ("c!=x", False), ("missing", False), ("!missing & (c=y | n>2)", True), ("days:K1>=2", True), ("days:K1>=3", False),
     ("sign:K1>=1", True), ("sign:K1>=2", False), ("sign:K2>=0", False), ("days:K2>=0", False), ("sent:walk=davy", True), ("sent:walk=nest", False), ("sent:walk!=nest", True),
     ("party:walk>=1", True), ("party:walk>=2", False), ("party:hunt>=1", False),
+    ("begun:walk", True), ("done:walk", False), ("begun:half", True), ("done:half", False), ("begun:hunt", False),
 ])
 def test_conditions(text: str, want: bool) -> None:
-    run = Run(states={"a": True, "n": 3, "c": "x"}, at={"K1": (1.0, 1)}, day=3.5, sent={"walk": ["davy"]})
+    run = Run(states={"a": True, "n": 3, "c": "x"}, at={"K1": (1.0, 1)}, day=3.5, sent={"walk": ["davy"]}, stages={"half": 1}, full={"half": 2})
     assert conditions.parse(text).holds(run) is want
 
 
