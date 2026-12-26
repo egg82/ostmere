@@ -58,3 +58,26 @@ assert.ok(part.textContent.includes(card.name) && part.textContent.includes("33%
 assert.ok(one(p, ".mt-part .mt-job-when").textContent.length > 0);
 assert.ok(one(p, ".mt-part .card-fill"));
 assert.ok(!all(p, ".mt-on, .mt-mixlist .tq-note").some((n) => n.textContent.includes("after ")));
+
+// with no mix of theirs on, the job's line stands and nothing says that all of the day is idle
+p = await page(["mixes/small"], (server) => {
+  const open = server.open.bind(server);
+  server.open = async () => changed(await open(), (v) => hers(v, { job: null, active: null, running: null, job_parts: [{ card: v.cards[1]!.card, share: 8200 }] }));
+});
+press(all(p, ".th-edit")[0]!);
+await wait(200);
+choose(p, ".mix-head .head-pick", "ann");
+await wait(200);
+assert.equal(all(p, ".mix-rows .mt-part").length, 1);
+assert.equal(all(p, ".mix-rows .idle").length, 0);
+
+// nor while a job has all of it
+p = await page(["mixes/small"], (server) => {
+  const open = server.open.bind(server);
+  server.open = async () => changed(await open(), (v) => hers(v, { active: null, running: null }));
+});
+press(all(p, ".th-edit")[0]!);
+await wait(200);
+choose(p, ".mix-head .head-pick", "ann");
+await wait(200);
+assert.equal(all(p, ".mix-rows .idle").length, 0);

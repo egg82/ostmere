@@ -70,7 +70,9 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
       for (const r of rows) made.get(keyOf(r.ref))!.draw(r);
       setText(idleName, ctx.word("idle"));
       setText(idleShare, `${shared(left)}%`);
-      after.replaceChildren(...(left >= HALF ? [idle] : []), ...rest.map(plain));
+      // with no mix, a job's line says what part of the day is spoken for, and the rest is the day's own
+      const free = left >= HALF && (rows.length > 0 || parts.node.childElementCount === 0);
+      after.replaceChildren(...(free ? [idle] : []), ...rest.map(plain));
     },
     focus: (r) => { ((r && made.get(keyOf(r))) ?? [...made.values()][0])?.focus(); },
   };
