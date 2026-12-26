@@ -53,7 +53,7 @@ function card(view: View, id: string): unknown {
   if (!c) return null;
   const queued = view.queued.flatMap((row, at) => (row.kind !== "mix" && row.card === id ? [[entryOf(row), at === view.queued_on]] : []));
   return [c.name, c.paragraphs, c.in_sight, c.upside, c.at_place?.id, c.stage, c.stages, price(c.price), c.price_if_tapped, c.ready_at === null, c.back_at === null,
-    ids(c.out), c.least, c.most, party(c.if_empty), c.usual, c.settings, c.one_tap, c.nobody_on, block(c.blocked), c.unmet_need, c.goes_at === null, c.queue_as,
+    ids(c.out), c.least, c.most, party(c.if_empty), c.usual, c.settings, c.one_tap, c.nobody_on, block(c.blocked), c.unmet_need, c.cannot_go.map((k) => [k.person, k.because]), c.hurts.map((h) => h.person), c.goes_at === null, c.queue_as,
     c.may_queue, c.times, c.gives, c.theirs, queued];
 }
 

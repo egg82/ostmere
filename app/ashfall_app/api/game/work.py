@@ -255,6 +255,10 @@ class Card(Wire):
     """To the skill's row, where `unmet_need` asks for a level of one."""
     unmet_halves: Need | None
     """`unmet_need`, apart."""
+    cannot_go: list[Kept]
+    """Who a card that goes by itself waits for."""
+    hurts: list[Hurt]
+    """Those of `cannot_go` whom a hurt keeps. These times say why better than `because` does."""
     goes_at: At | None
     """When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it."""
     mixable: bool

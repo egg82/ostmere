@@ -146,3 +146,21 @@ has("places", /^\.visit-page \{ --bar-h: [^}]*env\(safe-area-inset-bottom\)/m);
 has("places", /^\.visit-page \.party-foot \{ bottom: var\(--bar-h\); max-height: [^}]*var\(--bar-h\)\); \}$/m);
 has("questions", /^\.moved \{ max-height: \d+dvh; overflow-y: auto; \}$/m);
 has("shell", /^\.more \{[^}]*mask-image: linear-gradient/m);
+
+// a card that waits for somebody hurt says it closed as it says it opened, and the time counts down
+const waiting = payload<Wire["Shown"]>("sending/board");
+const kept = { person: "p02", name: "Sunniva Attercliffe", because: "That can't be done now." };
+const days = { person: "p02", name: "Sunniva Attercliffe", bed_until: waiting.view.at + 2 * 86_400, work_until: waiting.view.at + 5 * 86_400 };
+Object.assign(waiting.view.cards.find((x) => x.card === "c21")!, { cannot_go: [kept], hurts: [days] });
+p = await page(["sending/board"], (s) => {
+  const party = s.party;
+  s.open = () => Promise.resolve(waiting);
+  s.party = async (r) => {
+    const got = await party(r);
+    return r.card === "c21" && got.kind === "party" ? { ...got, party: { ...got.party, hurts: [days], cannot_go: [kept] } } : got;
+  };
+});
+const why = "Hurt, up in 2 days. Can work a full day in 5 days.";
+assert.deepEqual(card(p, "c21").querySelectorAll(".card-need").map((n) => n.textContent), [`Sunniva Attercliffe: ${why}`]);
+c = await open(p, "c21");
+assert.equal(person(c, "p02").querySelector(".why-kept")!.textContent, why);

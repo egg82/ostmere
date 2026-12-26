@@ -594,6 +594,16 @@ export interface components {
             unmet_link: components["schemas"]["Link"] | null;
             /** @description `unmet_need`, apart. */
             unmet_halves: components["schemas"]["Need"] | null;
+            /**
+             * Cannot Go
+             * @description Who a card that goes by itself waits for.
+             */
+            cannot_go: components["schemas"]["Kept"][];
+            /**
+             * Hurts
+             * @description Those of `cannot_go` whom a hurt keeps. These times say why better than `because` does.
+             */
+            hurts: components["schemas"]["Hurt"][];
             /** @description When a card that goes by itself after days next does. Null: it doesn't, its days are over, or the player has stopped it. */
             goes_at: components["schemas"]["At"] | null;
             /**

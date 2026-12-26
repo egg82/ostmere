@@ -37,7 +37,7 @@ export const byHour = (card: Card): Card => (everyDay(card) && card.round_hour ?
 export function waits(view: View, card: Card): boolean {
   if (alone(card)) return false;
   const short = !atHour(view, card) && (card.hour?.price.some((p) => shortBy(p) > 0) ?? false);
-  return short || card.no_room && !worked(view, card) || card.unmet_need !== null;
+  return short || card.no_room && !worked(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
 }
 
 /** Those that fold as the page is opened. */

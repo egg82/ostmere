@@ -3,12 +3,14 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PersonId
-from ashfall_app.game.actions import Send
+from ashfall_app.game.actions import Send, Why
 from ashfall_app.game.doing import Given, do
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.game.told import HurtView
 from ashfall_app.game.show.whole import shown
 from ashfall_app.game.views.choices import CardView
 from tests.economy.small import DAY, HOUR
@@ -28,7 +30,10 @@ def view_of(save: Save, made: Catalogue) -> CardView:
 
 
 def line(save: Save, made: Catalogue) -> str:
-    return view_of(save, made).unmet_need or ""
+    """The card's line, then who it says can't go."""
+    card = view_of(save, made)
+    named = (str(who).capitalize() for why in card.cannot_go for who, _ in why.people)
+    return ". ".join((*named, *filter(None, (card.unmet_need,))))
 
 
 def due(save: Save, made: Catalogue) -> Save:
@@ -90,3 +95,29 @@ def test_a_carrier_who_is_at_the_camp_and_may_come_down_is_named(made: Catalogue
     said = line(due(save, made), made)
 
     assert "Isabella" in said and "more needed" not in said
+
+
+def waiting_on_a_hurt_carrier(made: Catalogue, **states: str) -> tuple[Save, int]:
+    save = on(sent_once(made), made, 2 * DAY)
+    until = save.economy.time + 2 * DAY
+    return story.with_states(on(hurt(save, RALPH, until), made, DAY + HOUR), **states), until
+
+
+def test_a_hurt_carrier_is_said_on_the_closed_card_with_the_times_the_open_one_counts(made: Catalogue) -> None:
+    save, until = waiting_on_a_hurt_carrier(made)
+
+    card = view_of(save, made)
+
+    assert [(why.why, why.people) for why in card.cannot_go] == [(Why.HURT, ((RALPH, "hurt"),))]
+    assert card.hurts == (HurtView(RALPH, until, until),) and card.unmet_need is None
+
+
+def test_a_carrier_who_is_hurt_and_out_of_town_is_said_to_be_out_of_town(made: Catalogue) -> None:
+    save, _ = waiting_on_a_hurt_carrier(made, ralph_is="post")
+    run = made.cards[RUN]
+    assert isinstance(run.doer, ByParty)
+    anyone = replace(made, cards={**made.cards, RUN: replace(run, doer=replace(run.doer, leaves_out=()))})   # the run leaves out whoever is away
+
+    card = view_of(save, anyone)
+
+    assert [why.people for why in card.cannot_go] == [((RALPH, "gone"),)] and card.hurts == ()
