@@ -25,6 +25,14 @@ NIGHTS_OF_WOOD = StoreId("nights_of_wood")
 """A count of nights, not a store: limits/wood.py takes it out of the dry wood."""
 
 
+TURNS: Mapping[EffectId, int | None] = {EffectId("ii-5/r_jump_5"): 2, EffectId("ii-5/r_jump_7"): 3, EffectId("ii-5/r_jump_9"): 1,
+                                        EffectId("ii-5/r_far_packs"): None}
+"""The rates that come at a season's turn (pelts.py), and at how many turns, None for every one. Their sheet says the
+number in words alone."""
+COMB = EffectId("ii-5/r_hair_pelt")
+"""The rate that combs each pelt (pelts.py)."""
+
+
 def fires(effect: Effect) -> bool:
     """It is `once`, or `each` time a card finishes, or for each thing a standing card uses or makes. Any other waits for something
     that no card does, such as a raid or a state's count going up."""

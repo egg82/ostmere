@@ -20,7 +20,7 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
     "S4": ("iii-4/r_deep_paper", "iii-5/r_sacks_saved", "iii-8/r_first_goods", "iii-8/r_run_oil", "iii-8/r_run_ruddle", "iii-8/r_haul_melt",
            "iii-8/r_haul_dig", "iii-8/r_fed_bed", "iii-8/r_fed_bed_low", "iii-8/r_fed_pans_low", "iv-1/r_sheet_load", "iv-1/r_clerk_load",
            "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again",
-           "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_water_shut", "iv-6/r_cold_shut", "ii-5/r_hair_pelt",
+           "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_water_shut", "iv-6/r_cold_shut",
            "iv-1/price_run/pays/0", "iii-1/r_sack_price", "iii-8/r_price_full", "iii-8/r_price_notch",
            "iii-8/r_price_floor", "iii-8/r_price_elder", "iii-8/r_price_split", "iii-8/r_price_ask", "iii-8/r_price_refused",
            "iii-8/r_clay_first", "iii-8/r_clay_next", "iii-8/r_clay_back", "iii-9/r_price_split_clear", "iv-5/r_marian_price"),

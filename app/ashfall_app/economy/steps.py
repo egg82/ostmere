@@ -32,6 +32,7 @@ from .orders import Order, ordered
 from .plan import NIGHTFALL
 from .state import Economy, Finished, Orders, RaidState
 from .stores import Town, stocked
+from .limits import pelts
 
 
 @dataclass(frozen=True)
@@ -159,6 +160,8 @@ def dawn(economy: Economy, catalogue: Catalogue, facts: Facts, due: frozenset[Da
     loop = Loop(economy, catalogue, facts)
     town, before = loop.now().town, dict(loop.live.counts)
     town = replace(town, economy=night_away(town, Dawn.VISITED in due))
+    if Dawn.TURN in due:
+        town = replace(town, economy=pelts.turned(town, None))
     pays = next((pays for what, pays in PAYS.items() if what in due), None)
     billed = passed(Dawned(town, Dawn.TURN in due, pays, Dawn.VISITED in due, seed, Dawn.SEEN_WEEK in due, Dawn.FIRST_DAYS in due))
     loop.economy, back = turned(replace(town, economy=billed.economy), Dawn.TURN in due)
@@ -196,7 +199,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
             case SeasonTurned(by):
-                billed = paying.season_turned(replace(town, economy=worn(town)), by, lambda at: turned(at, True, night=False)[0])
+                billed = paying.season_turned(replace(town, economy=pelts.turned(replace(town, economy=worn(town)), by)), by, lambda at: turned(at, True, night=False)[0])
                 after, sets = billed.economy if held_back(billed.economy) else rested(billed.economy), [*sets, *billed.sets]
                 names += turned(town, True, night=False)[1]
             case VisitBegan():

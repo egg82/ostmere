@@ -24,6 +24,7 @@ from .settling.signs import signed
 from .shares import WHOLE
 from .state import CardState, Economy, Trip
 from .limits.floors import spare
+from .limits.pelts import combed
 from .limits.wood import in_dry_wood
 from .stores import Town, acts, scaled
 from .went import acts_on, as_it_went, walkers
@@ -68,6 +69,7 @@ def fired(town: Town) -> Economy:
             town = replace(town, economy=replace(economy, cards=cards))
     town = replace(town, economy=hauled(town))
     town = replace(town, economy=lit(town))
+    town = replace(town, economy=combed(town))
     return answered(town)
 
 
