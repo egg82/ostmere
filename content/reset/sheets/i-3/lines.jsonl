@@ -291,13 +291,13 @@
 {"id": "built_pick_bloom.1", "in": "built:pick_bloom", "seq": 1, "who": "lucy", "when": "always", "text": "The mushrooms are all picked.", "from": "new"}
 {"id": "built_make_lye.1", "in": "built:make_lye", "seq": 1, "who": "lucy", "when": "always", "text": "Mary's made her lye.", "from": "new"}
 {"id": "screen_woodcutting", "in": "screen", "seq": 201, "who": "telling", "when": "seen:WA1", "text": "The palisade needs a lot of stakes, so Woodcutting can now go higher than before.", "from": "new", "silent": true}
-{"id": "card_drift", "in": "card:season_drift", "seq": 1, "who": "telling", "when": "season=drift", "text": "The Drift: the season when ash falls.", "from": "new"}
+{"id": "card_drift", "in": "card:season_drift", "seq": 1, "who": "telling", "when": "season=drift", "text": "The season when ash falls.", "from": "new"}
 {"id": "card_drift.2", "in": "card:season_drift", "seq": 1, "who": "telling", "when": "always", "text": "The Drift is coming: the season when ash falls. Days left: {n}.", "from": "new", "fills": {"n": {"from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "example": "2"}}}
 {"id": "card_drift_does", "in": "card:season_drift", "seq": 2, "who": "telling", "when": "always", "text": "Hunting and digging bring in 50% less, and the roofs need the ash shovelled off them.", "from": "new"}
-{"id": "card_season_still", "in": "card:season_still", "who": "telling", "from": "new", "seq": 1, "when": "season=still", "text": "The Still: the season with no wind."}
+{"id": "card_season_still", "in": "card:season_still", "who": "telling", "from": "new", "seq": 1, "when": "season=still", "text": "The season with no wind."}
 {"id": "card_season_still.2", "in": "card:season_still", "who": "telling", "from": "new", "seq": 1, "when": "always", "text": "The Still is coming: the season with no wind. Days left: {n}.", "fills": {"n": {"from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "example": "2"}}}
 {"id": "card_season_still_does", "in": "card:season_still", "who": "telling", "from": "new", "seq": 2, "when": "always", "text": "Fog comes in and stays, and wood dries 50% slower in it."}
-{"id": "card_season_clear", "in": "card:season_clear", "who": "telling", "from": "new", "seq": 1, "when": "season=clear", "text": "The Clear: the season of frost."}
+{"id": "card_season_clear", "in": "card:season_clear", "who": "telling", "from": "new", "seq": 1, "when": "season=clear", "text": "The season of frost."}
 {"id": "card_season_clear.2", "in": "card:season_clear", "who": "telling", "from": "new", "seq": 1, "when": "always", "text": "The Clear is coming: the season of frost. Days left: {n}.", "fills": {"n": {"from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "example": "2"}}}
 {"id": "card_season_clear_does", "in": "card:season_clear", "who": "telling", "from": "new", "seq": 2, "when": "always", "text": "No ash falls. There's frost every night, so the beds have to be kept warm."}
 {"id": "card_ash.2", "in": "card:ash", "seq": 2, "who": "telling", "when": "seen:SL15", "text": "It's the only ash that's any use for beds, mortar or lye.", "from": "new", "silent": true}
