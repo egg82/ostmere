@@ -27,8 +27,10 @@ def burned(made: Catalogue, lamps: str, season: str, lit: bool, fed: bool) -> in
     return 100 - amount_in(loop.economy, FAT) // units(1)
 
 
-@pytest.mark.parametrize(("lamps", "season", "costs"), [("camp_lamps", "clear", 12), ("camp_lamps", "still", 24), ("gate_lamps", "clear", 6)])
-def test_a_fed_lamp_burns_none_of_the_towns_oil(made: Catalogue, lamps: str, season: str, costs: int) -> None:
+@pytest.mark.parametrize(("lamps", "season", "costs", "less"),
+                         [("camp_lamps", "clear", 12, 0), ("camp_lamps", "still", 24, 12), ("gate_lamps", "clear", 6, 0)])
+def test_a_fed_lamp_burns_none_of_the_towns_oil(made: Catalogue, lamps: str, season: str, costs: int, less: int) -> None:
+    """`less` is what the galleries' lamps no longer save once these, ahead of them, leave them only their lesser need (779)."""
     dark = burned(made, lamps, season, False, False)
     assert burned(made, lamps, season, True, False) - dark == costs
-    assert burned(made, lamps, season, True, True) == dark
+    assert burned(made, lamps, season, True, True) == dark + less
