@@ -1,4 +1,5 @@
 // One device for the music's tests: its clock, what it keeps, and a speaker that only notes what it is asked.
+import type { Chosen } from "../../../src/prefs/choices";
 import { Playing } from "../../../src/reset/sound/playing";
 import type { Sound } from "../../../src/reset/sound/pick";
 import type { Speaker } from "../../../src/reset/sound/speaker";
@@ -23,6 +24,8 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
   const stored = new Map<string, string>();
   const clock = { at: 1_000 * HOUR };
   const lines: Line[] = [];
+  /** What the player has in the settings. */
+  const picked: Chosen = {};
   const beds: string[] = [], fades: number[] = [];
 
   function open(sounds: Sound[] = [bed, tunes], missing: string[] = []) {
@@ -45,7 +48,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
     const playing = new Playing({
       speaker, mute: { get: () => !state.muted, set: (on) => { state.muted = !on; } },
       page: { get hidden() { return state.hidden; }, addEventListener: (_, fn) => { shown = fn; } },
-      place: () => "town", scene: () => state.scene,
+      choices: () => picked, place: () => "town", scene: () => state.scene,
       now: () => clock.at, draw: () => draws.shift() ?? 0.5,
       log: (line) => lines.push({ at: clock.at, what: line }),
       storage: () => {
@@ -75,7 +78,7 @@ export function device(options: { draws?: number[]; lasts?: number; broken?: boo
 
   const starts = () => lines.filter((l) => l.what.startsWith("event=music.start"));
   return {
-    clock, lines, beds, fades, stored, open, starts,
+    clock, lines, beds, fades, stored, picked, open, starts,
     /** A page opened, its first view taken, and tapped. */
     async visit(sounds?: Sound[]) { const page = open(sounds); await page.draw(); await page.tap(); return page; },
     heard: () => starts().map((l) => l.what.replace(/.*piece=/, "")),

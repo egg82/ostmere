@@ -3,6 +3,7 @@
 import type { SoundSwitch } from "../../audio/mute";
 import type { PageLike } from "../../audio/page";
 import { RESUME_MS } from "../../audio/piece";
+import type { Chosen } from "../../prefs/choices";
 import type { Turn } from "./caption";
 import { begin, FADE_MS, hearing, inOrder, turn, type Music, type Reason } from "./music";
 import { read, readKept, write, writeKept } from "./kept";
@@ -13,6 +14,8 @@ import type { Speaker } from "./speaker";
 export interface PlayingDeps {
   speaker: Speaker;
   mute: SoundSwitch;
+  /** What the player has picked in the settings. */
+  choices: () => Chosen;
   page: PageLike;
   place: () => string;
   /** Asked for on each use: even naming localStorage can throw. */
@@ -127,7 +130,7 @@ export class Playing {
     // another look at the game on this device may have heard one since
     if (this.stored) this.music.kept = readKept(this.deps) ?? this.music.kept;
     const next = turn(this.music, {
-      at: this.deps.now(), inSight: !this.deps.page.hidden, muted: !this.deps.mute.get(), hushed, scene: this.deps.scene(), tap,
+      at: this.deps.now(), inSight: !this.deps.page.hidden, muted: !this.deps.mute.get() || this.deps.choices().music === 0, every: this.deps.choices().plays ?? "sometimes", hushed, scene: this.deps.scene(), tap,
       record: record?.recordings.join(" ") ?? null, playing: this.song?.record ?? null,
     }, this.deps.draw);
     this.music = next.music;
@@ -141,7 +144,7 @@ export class Playing {
     const song: Song = this.song = { record: recordings.join(" "), recording: null, live: null };
     for (const recording of inOrder(recordings, this.music.kept.heard)) {
       if (!await this.deps.speaker.load("music", recording)) continue;
-      if (this.song !== song || !this.audible() || this.deps.scene()) break;
+      if (this.song !== song || !this.audible() || this.deps.choices().music === 0 || this.deps.scene()) break;
       song.live = this.deps.speaker.music(recording, () => this.ended(song));
       if (!song.live) break;
       song.recording = recording;

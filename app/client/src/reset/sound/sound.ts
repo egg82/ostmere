@@ -1,5 +1,6 @@
 // The page's sound: the captions, and what the view lists, played.
 import { browserSoundSwitch } from "../../audio/mute";
+import { chosen } from "../../prefs/choices";
 import type { Held } from "../shell/held";
 import { placeOnScreen } from "../shell/place";
 import { captions } from "./caption";
@@ -21,7 +22,7 @@ export function pageSound(held: Held): void {
   const speaker = webSpeaker({ makeContext: () => new AudioContext({ latencyHint: "interactive" }) as SpeakerContext, fetchBytes: fetchRecording, page: document, mute });
   const said = captions();
   const playing = new Playing({
-    speaker, mute, page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn,
+    speaker, mute, choices: () => chosen(), page: document, place: placeOnScreen, storage: () => localStorage, caption: said.show, captionsInTurn: said.inTurn,
     now: Date.now, draw: Math.random, log: (line) => console.info(line), scene: () => document.querySelector(SCENES) !== null,
   });
   const tick = () => { playing.tick(); setTimeout(tick, TICK_MS); };

@@ -48,7 +48,7 @@ function run(files: readonly string[]): Run {
         music: (r) => { there(r); made.log.push(`music ${r}`); return { stop: () => made.log.push(`stop ${r}`) }; },
         levels: () => undefined, breathe: () => made.log.push("breath"),
       };
-      return new Playing({
+      return new Playing({ choices: () => ({}),
         speaker, mute: { get: () => !made.muted, set: (on) => { made.muted = !on; } },
         page: { get hidden() { return made.hidden; }, addEventListener: () => undefined },
         place: () => made.place,

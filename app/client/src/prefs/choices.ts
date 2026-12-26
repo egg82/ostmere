@@ -12,6 +12,7 @@ export const CHOICES = {
   motion: ["on", "off"],
   music: LEVELS,
   others: LEVELS,
+  plays: ["seldom", "sometimes", "often"],
 } as const;
 
 export type Setting = keyof typeof CHOICES;
