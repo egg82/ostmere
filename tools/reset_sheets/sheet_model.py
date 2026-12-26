@@ -218,7 +218,7 @@ class Run:
             sent = self.sent.get(name, [])
             return sent if kind == "sent" else len(sent)
         stage = self.stages.get(name, 0)
-        return {"stage": stage, "done": 0 < self.full.get(name, 0) <= stage}[kind]
+        return {"begun": stage > 0 or bool(self.sent.get(name)), "stage": stage, "done": 0 < self.full.get(name, 0) <= stage}[kind]
 
     def since_sign(self, scene: str) -> int | None:
         """Days since a season's sign, no further than the day after the last one the player looked in on before today (EN63)."""

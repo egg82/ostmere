@@ -27,7 +27,7 @@ CARRIED = {
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* outcomes[].worst outcomes[].harms odds_known setting.* setting[].* "
-            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* says_left.when says_left.word retired_by out_of pool until again lands crosses "
+            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* says_left.when says_left.word retired_by out_of pool until again lands crosses home_between "
             "street heat at_once lesson crew.left passes glows practice_hh on_tasks takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
@@ -49,7 +49,7 @@ CARRIED = {
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
     "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by rounds unit when fills.* link_words link", "poses": "person pose state fit",
     "scenes": "record piece foot layer over burns[].state burns[].flames day day[].when day[].state night night[].when night[].state unlit.* fit", "files": "piece state file frames ms",
-    "targets": "field phrase kind ids rates on as unit upto cards", "acts-vocabulary": "field value",
+    "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "maps": "id title when shows[].when shows[].shows marks[].place marks[].when marks[].until marks[].at marks[].at[].when marks[].at[].at "
             "names[].text names[].when names[].until names[].at names[].at[].when names[].at[].at ground[].id ground[].when ground[].until "
             "ground[].at ground[].at[].when ground[].at[].at ground[].line ground[].line[].when ground[].line[].line ground[].box "

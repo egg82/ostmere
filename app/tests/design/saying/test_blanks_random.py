@@ -46,6 +46,7 @@ def rolled(made: Catalogue, seed: int) -> Save:
     cards |= {CardId(name): CardState(stage=made.cards[CardId(name)].stages or 1) for name in ("sick_stones", "sick_lamps", "sick_bed")}
     states[StateId("anchor_at")] = {"ember": "forge", "lamp": "gallery", "quick": "beds"}[str(states[StateId("o_hand")])]   # the sick's thing can join its list
     states[StateId("thin_still")] = True
+    cards[CardId("smoke_walked")] = CardState(stage=1)   # once begun, somebody's meals go short, so the stock has a number of days
     cards[CardId("crack_1")] = CardState(stage=1, last_trip=Trip((PersonId("sybil"),), (), 0, 1, {}))   # crack_3's lines name who went
     states[StateId("lamps_gone")] = 2   # the cold road's card is only ever asked with a lamp dark
     end = save.economy.time + 9 * 86_400

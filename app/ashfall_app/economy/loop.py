@@ -121,8 +121,11 @@ class Loop:
     def _left(self, begun: Economy) -> None:
         self._own()
         for card, state in begun.cards.items():
-            if state.trip and state_of(self.economy, card).trip is None:
+            was = state_of(self.economy, card)
+            if state.trip and was.trip is None:
                 self.left += self.live.gone(card, state.trip.people)
+            if state.begun and not was.begun:
+                self.left += self.live.began((card,))
 
     def _own(self) -> None:
         """Before the facts change: they may be another loop's by now."""

@@ -67,7 +67,7 @@ def _pool(key: Key, against: set[str], built: Design) -> Pool:
         return near or counts, counts
     if kind == "sent":
         return [*sorted(against)], []
-    assert kind in ("seen", "waits", "done", "open"), kind
+    assert kind in ("seen", "waits", "begun", "done", "open"), kind
     return [False, True], [False, True]
 
 

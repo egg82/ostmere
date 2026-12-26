@@ -306,7 +306,6 @@
 {"id": "empties", "kind": "state", "text": "empty in {d}", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.empties"}
 {"id": "fills", "kind": "state", "text": "full in {d}", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.fills"}
 {"id": "steady", "kind": "state", "text": "steady", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.store.steady"}
-{"id": "laid_by", "kind": "state", "text": "Goes into: {card}", "where": "an everyday job's tile, in place of full, while its stores are full and a started build takes what it makes", "serves": "SC46", "from": "new"}
 {"id": "store_empty", "kind": "state", "text": "empty", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.store.empty"}
 {"id": "full", "kind": "state", "text": "full", "where": "head and stores", "serves": "SC46", "from": "today:app/ashfall_app/rules/opening.toml#ui.ledger.full"}
 {"id": "per_hour", "kind": "state", "text": "{n} an hour", "where": "head and stores", "serves": "SC46", "from": "new"}
@@ -331,7 +330,6 @@
 {"id": "moved_on", "kind": "state", "text": "Something changed before that went through, so nothing was done. Here's how things stand now.", "where": "when an answer or a job is refused because the save had moved on", "serves": "SC17", "from": "new"}
 {"id": "ask_gone", "kind": "state", "text": "That question isn't open any more.", "where": "when the question on screen has closed", "serves": "SC17", "from": "new"}
 {"id": "cant_now", "kind": "state", "text": "That can't be done now.", "where": "a refusal that has no written reason", "serves": "SC18", "from": "new"}
-{"id": "hands_busy", "kind": "state", "text": "Your hands are busy until this bar is full: {card}", "where": "an opened job that can't start, in place of cant_now, while the player's own hands hold a round of another", "serves": "SC23", "from": "new"}
 {"id": "try_again", "kind": "button", "text": "Try again", "where": "beside no_answer", "serves": "SC55", "from": "new"}
 {"id": "lost_line", "kind": "state", "text": "{n} {item}: {why}", "where": "coming home", "serves": "SC55 SC56", "from": "new"}
 {"id": "struck", "kind": "state", "text": "crossed out: {text}", "where": "screen reader", "serves": "SC9", "from": "new"}

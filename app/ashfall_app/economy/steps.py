@@ -183,7 +183,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = paying.answered(replace(town, economy=after), change)
             case Reopen(card):
                 after = replace(town.economy, cards={**town.economy.cards, card: afresh(state_of(town.economy, card))})
-                names += [(Fact.STAGE, card), (Fact.SENT, card)]
+                names += [(Fact.BEGUN, card), (Fact.STAGE, card), (Fact.SENT, card)]
             case LightCame():
                 after = up_again(looked_in(replace(town, economy=light(town))))
             case Watched():

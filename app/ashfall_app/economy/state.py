@@ -83,6 +83,11 @@ class CardState:
     """Who goes on the next trip of a card that goes again by itself, until the player changes them (EN89). None: the player has
     stopped an unlimited card, and nobody goes until it is started or somebody is picked (EN38)."""
 
+    @property
+    def begun(self) -> bool:
+        """A stage is built, one is under way and so paid for, or somebody is out on it."""
+        return self.stage > 0 or self.work is not None or self.trip is not None
+
 
 @dataclass(frozen=True)
 class Hurt:

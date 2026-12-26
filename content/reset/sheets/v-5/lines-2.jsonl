@@ -15,11 +15,12 @@
 {"id": "B50.9.held", "in": "B50", "seq": 9, "who": "telling", "when": "years_are=held", "silent": true, "text": "", "from": "new", "sets": {"held_to_pages": true}}
 {"id": "B50.9.n", "in": "B50", "seq": 9, "who": "telling", "when": "always", "silent": true, "text": "", "from": "new"}
 {"id": "B50.10", "in": "B50", "seq": 10, "who": "kate", "when": "piece_home", "text": "And the piece of the broken shell? It's in my box, and I can't get the lid down.", "from": "new"}
-{"id": "B50.10.v2", "in": "B50", "seq": 10, "who": "kate", "when": "piece_way=take", "text": "And the piece of the broken shell? The carters are bringing that down.", "from": "new"}
+{"id": "B50.10.v2", "in": "B50", "seq": 10, "who": "kate", "when": "piece_way=take & begun:fetch_piece", "text": "And the piece of the broken shell? The carters are bringing that down.", "from": "new"}
 {"id": "B50.10.v3", "in": "B50", "seq": 10, "who": "kate", "when": "always", "text": "And that loose piece of the broken shell? It's still lying up there by the lamp-house.", "from": "new"}
 {"id": "B50.11", "in": "B50", "seq": 11, "who": "thompson", "when": "piece_home | piece_way=take", "text": "That goes in near the top. It is cauk all through, and the lamp-house has that much less to send.", "from": "new"}
 {"id": "B50.11.v2", "in": "B50", "seq": 11, "who": "thompson", "when": "always", "text": "It could go in near the top. It is cauk all through, and the lamp-house would have that much less to send.", "from": "new"}
-{"id": "B50.12", "in": "B50", "seq": 12, "who": "kate", "when": "wax_way=read", "text": "I've started on the names off that sheet. I say each one out loud as I write it down. Nobody's looked up at any of them yet.", "from": "new"}
+{"id": "B50.12", "in": "B50", "seq": 12, "who": "kate", "when": "wax_way=read & begun:names_copy", "text": "I've started on the names off that sheet. I say each one out loud as I write it down. Nobody's looked up at any of them yet.", "from": "new"}
+{"id": "B50.12.v4", "in": "B50", "seq": 12, "who": "kate", "when": "wax_way=read", "text": "I've got the sheet of names open. I'm going to say each one out loud as I write it down.", "from": "new"}
 {"id": "B50.12.v2", "in": "B50", "seq": 12, "who": "kate", "when": "wax_way=seal", "text": "I keep thinking about the sheet with the wax on. If it is names, there's nobody left who knew what any of them looked like.", "from": "new"}
 {"id": "B50.12.v3", "in": "B50", "seq": 12, "who": "kate", "when": "always", "text": "I keep thinking about that sheet with the wax on. If it is names, there's nobody left who knew what any of them looked like.", "from": "new"}
 {"id": "B50.13", "in": "B50", "seq": 13, "who": "telling", "when": "martin_is=town", "text": "Martin ties off the string and asks who's got the other spade.", "from": "new"}

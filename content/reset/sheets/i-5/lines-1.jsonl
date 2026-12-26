@@ -48,7 +48,7 @@
 {"id": "SL22.3", "in": "SL22", "seq": 3, "who": "mary", "when": "o_mary=left", "text": "You never told me where I could dig, so I went and picked the stream myself.", "from": "new"}
 {"id": "SL22.3.2", "in": "SL22", "seq": 3, "who": "mary", "when": "o_mary=stone", "text": "You gave up a piece of the drying wall so that I could dig by the warm stone. I haven't forgotten it.", "from": "new"}
 {"id": "SL22.3.3", "in": "SL22", "seq": 3, "who": "mary", "when": "always", "text": "When I first came here I asked you where I could dig, and you said by the stream.", "from": "new"}
-{"id": "SL22.4", "in": "SL22", "seq": 4, "who": "mary", "when": "mary_moved", "text": "This is the second lot of ground I've dug for it, and it's staying here now.", "from": "new"}
+{"id": "SL22.4", "in": "SL22", "seq": 4, "who": "mary", "when": "mary_moved & begun:seed_ground", "text": "This is the second lot of ground I've dug for it, and it's staying here now.", "from": "new"}
 {"id": "SL22.4.2", "in": "SL22", "seq": 4, "who": "mary", "when": "mary_digs=stone", "text": "It'll be the first thing in the camp to come up.", "from": "new"}
 {"id": "SL22.4.3", "in": "SL22", "seq": 4, "who": "mary", "when": "always", "text": "It's colder here than it is by the stone, and the end rows will feel that first.", "from": "new"}
 {"id": "first_verse.1", "in": "first_verse", "seq": 1, "who": "telling", "when": "stage:hall>=4", "text": "The singers have slept inside the new walls, with no roof over them. There's a hard lump in Elizabeth's blanket, and she sees you looking at it.", "from": "new"}
@@ -169,7 +169,8 @@
 {"id": "hall_4.2", "in": "hall@4", "seq": 1, "who": "telling", "when": "always", "text": "The two ends of the hall are filled in, and the wind doesn't come through any more. The three singers have carried their blankets inside.", "from": "old:l_stage_hall_4"}
 {"id": "hall_5", "in": "hall@5", "seq": 1, "who": "telling", "when": "always", "text": "The first roof beam drops into its notches.", "from": "old:l_stage_hall_5"}
 {"id": "hall_6", "in": "hall@6", "seq": 1, "who": "telling", "when": "always", "text": "The long beam is up along the top of the hall. There's a gap in the front for a door, and it wants hides.", "from": "old:l_stage_hall_6"}
-{"id": "hall_7", "in": "hall@7", "seq": 1, "who": "lucy", "when": "roof_way=steep", "text": "We've made it steep, like the others, so nobody has to go up there with a shovel.", "from": "new"}
+{"id": "hall_7", "in": "hall@7", "seq": 1, "who": "lucy", "when": "roof_way=steep & done:steep_roofs", "text": "We've made it steep, like the others, so nobody has to go up there with a shovel.", "from": "new"}
+{"id": "hall_7.3", "in": "hall@7", "seq": 1, "who": "lucy", "when": "roof_way=steep", "text": "We've made it steep, so nobody has to go up there with a shovel.", "from": "new"}
 {"id": "hall_7.2", "in": "hall@7", "seq": 1, "who": "lucy", "when": "always", "text": "It's a low roof, so somebody will have to shovel this one as well when the ash comes back.", "from": "new"}
 {"id": "hall_8", "in": "hall@8", "seq": 1, "who": "telling", "when": "done:hall_door", "text": "The roof is tied down and the hall is finished.", "from": "old:l_stage_hall_7"}
 {"id": "hall_8.2", "in": "hall@8", "seq": 1, "who": "telling", "when": "always", "text": "The roof is tied down. The hall only needs its door.", "from": "old:l_stage_hall_7"}

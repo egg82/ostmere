@@ -98,13 +98,20 @@ def raw(fact: Fact) -> str:
     return PARTS.get(fact, fact.value)
 
 
+def _keys(fact: Fact, name: str) -> list[Key]:
+    """What a name is drawn from: `begun:` from both the stages built and who has left."""
+    if fact in (Fact.DAYS, Fact.VISITED, Fact.SIGN):
+        return [("days", name), ("visited", name)]
+    return [("stage", name), ("sent", name)] if fact is Fact.BEGUN else [(raw(fact), name)]
+
+
 def make_run(domain: Domain, rng: random.Random, names: Iterable[Name], limits: dict[Key, list[Value]] | None = None) -> Run:
     """A run with each raw name among `names` drawn from its domain, or from its `limits` where it has them."""
     limits, built = limits or {}, domain.design
     drawn: dict[Key, Value] = {}
     for fact, name in sorted(names, key=lambda n: (n[0].value, n[1])):
         if fact is not Fact.WAITS and not (fact is Fact.STATE and name in built.rules):
-            for key in [("days", name), ("visited", name)] if fact in (Fact.DAYS, Fact.VISITED, Fact.SIGN) else [(raw(fact), name)]:
+            for key in _keys(fact, name):
                 if key not in drawn:
                     drawn[key] = rng.choice(limits.get(key) or domain.values(key))
     parts: defaultdict[str, dict[str, Value]] = defaultdict(dict)

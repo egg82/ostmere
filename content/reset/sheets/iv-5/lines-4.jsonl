@@ -331,7 +331,7 @@
 {"id": "goal_iv5_last.v5", "in": "goal", "seq": 1, "who": "telling", "when": "always", "text": "Keep the lamps lit.", "from": "new"}
 {"id": "return_iv5_night", "in": "return", "seq": 3, "who": "telling", "when": "full_days & !night_over", "text": "Catherine's word is that Thomasina's baby is nearly here.", "from": "new"}
 {"id": "return_iv5_night.v2", "in": "return", "seq": 3, "who": "telling", "when": "full_days", "text": "", "from": "new", "silent": true}
-{"id": "return_iv5_row", "in": "return", "seq": 3, "who": "telling", "when": "row_way=unpick & row_is=shut & at_watch", "text": "The anchor in the chandlery is just as you left it. The wax that came loose hasn't gone back.", "from": "new"}
+{"id": "return_iv5_row", "in": "return", "seq": 3, "who": "telling", "when": "row_way=unpick & begun:row_lift & row_is=shut & at_watch", "text": "The anchor in the chandlery is just as you left it. The wax that came loose hasn't gone back.", "from": "new"}
 {"id": "return_iv5_home", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:grace_cradle", "text": "Thomasina and Grace are at home, across the flats. You haven't been to see them since the naming.", "from": "new"}
 {"id": "return_iv5_home.v2", "in": "return", "seq": 3, "who": "telling", "when": "at_watch & seen:naming & !seen:B43", "text": "There's nothing waiting for you here. At home, there's a fire going in the yard most evenings.", "from": "new"}
 {"id": "return_iv5_ask", "in": "return", "seq": 3, "who": "telling", "when": "open:o_tell", "text": "You know what the page says about Sorrel, and you haven't settled whether they should.", "from": "new"}

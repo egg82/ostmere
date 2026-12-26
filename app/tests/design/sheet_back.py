@@ -168,7 +168,7 @@ def card(c: Card) -> Said:
         "kind": "standing" if s else None, "makes": flow(s.makes if s else ()), "takes": flow(s.takes if s else ()),
         "by_itself": s and s.by_itself, "thins": s and dict(s.thins), "says_left": s and s.says_left and {"when": when(s.says_left.when), "word": s.says_left.word}, "retired_by": s and s.retired_by and when(s.retired_by),
         "out_of": s and s.out_of, "pool": s and s.pool, "share_to": cases(s.share_to, "card") if s else None,
-        "at_once": c.at_once, "at_share": c.at_share, "until": c.until and when(c.until),
+        "at_once": c.at_once, "at_share": c.at_share, "home_between": c.home_between, "until": c.until and when(c.until),
         "again": again if isinstance(again, str | None) else when(again),
         "takes_over": [{"when": when(w), "card": i} for w, i in c.takes_over], "lands": "light" if c.at_dawn else None,
         "crosses": c.crosses, "street": c.street, "heat": "full" if c.full_heat else None, "at_once": c.at_once,

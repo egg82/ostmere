@@ -96,7 +96,7 @@ def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, 
     dated, stages = finish.stage in catalogue.dated.get(card.id, ()), story.stages
     if dated:
         stages = {**stages, stage_name(card.id, finish.stage): now}
-    names = [(fact, str(card.id)) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)]
+    names = [(fact, str(card.id)) for fact in (Fact.BEGUN, Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)]
     work.change(replace(story, owed=(*owed, finish), since=since, stages=stages),
                 (*names, *((Fact.DAYS, name) for name in stages if dated)))
     pays = done(work, card, finish, went)
