@@ -18,6 +18,7 @@ from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE
 from .bill.lines import stopped
+from .cardlife.comes_round import not_yet
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .limits.pools import out_of_reach, pool_left
@@ -258,7 +259,7 @@ def _asked(town: Town) -> Mapping[StoreId, Fraction]:
 def wanting(town: Town) -> Mapping[tuple[CardId, StoreId], int]:
     """What each open build's pile still wants of its next stage, in engine units."""
     out: dict[tuple[CardId, StoreId], int] = {}
-    for card in town.builds:
+    for card in (c for c in town.builds if not not_yet(town.economy, town.plan.catalogue, c)):
         pile = town.economy.cards.get(card.id, CardState()).pile
         for store, n in town.takes(town, card).items():
             if (left := int(n * QUANTITY_SCALE) - pile.get(store, 0)) > 0:

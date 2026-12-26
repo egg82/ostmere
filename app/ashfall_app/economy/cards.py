@@ -112,7 +112,7 @@ WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
     (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts)),
-    (Wait.DAYS, not_yet),
+    (Wait.DAYS, lambda town, card: not_yet(town.economy, town.plan.catalogue, card)),
     (Wait.PILE, _short),
     (Wait.TAP, _untapped),
     (Wait.PARTY, _nobody_goes),

@@ -287,4 +287,4 @@ class Loop:
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     ends = full_at(at.town, at.table.each)
-    return [*crossings(at), *coming(at.town), *(() if ends is None else (ends,))]
+    return [*crossings(at), *coming(at.town.economy, at.town.plan.catalogue), *(() if ends is None else (ends,))]
