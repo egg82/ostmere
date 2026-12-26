@@ -26,12 +26,18 @@ export const setQueue = (rows: readonly Entry[], tapped = false): SetQueue => ({
 
 export const without = (rows: readonly Row[], at: number): SetQueue => setQueue(rows.filter((_, i) => i !== at).map(entryOf));
 
-/** The entry at `from` taken out and put back at `to`. */
-export function placed(rows: readonly Row[], from: number, to: number): SetQueue {
-  const next = rows.map(entryOf);
-  next.splice(to, 0, ...next.splice(from, 1));
-  return setQueue(next);
+/** Under way with the whole day: it stays where it stands. */
+export const stays = (row: Row): boolean => row.kind === "tap" && row.all_day;
+
+/** The entry at `from` taken out and put back at `to`; the one at `fixed` (-1: none) stays, and the others move among themselves. */
+function moved(entries: readonly Entry[], fixed: number, from: number, to: number): Entry[] {
+  const next = entries.filter((_, i) => i !== fixed), among = (at: number): number => at - (fixed >= 0 && at > fixed ? 1 : 0);
+  next.splice(among(to), 0, ...next.splice(among(from), 1));
+  if (fixed >= 0) next.splice(fixed, 0, entries[fixed]!);
+  return next;
 }
+
+export const placed = (rows: readonly Row[], from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), rows.findIndex(stays), from, to));
 
 /** A card's entry as `queue_as` says; a tap ends one stage past those done, under way or queued before it. */
 export function withCard(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
@@ -42,10 +48,10 @@ export function withCard(view: View, card: Wire["Card"], underWay: boolean): Set
   return setQueue([...rows, { kind: "tap", card: card.card, until_stages: Math.max(card.stage - 1 + (underWay ? 1 : 0), ...before) + 1 }]);
 }
 
-/** The same entry before all others: a start that came too late for the hands goes next. */
+/** The same entry before all others that can be moved: a start that came too late for the hands goes next. */
 export function cardFirst(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
-  const { queue = [] } = withCard(view, card, underWay) ?? {};
-  return queue.length > 0 ? setQueue([...queue.slice(-1), ...queue.slice(0, -1)]) : null;
+  const { queue = [] } = withCard(view, card, underWay) ?? {}, fixed = view.queued.findIndex(stays);
+  return queue.length > 0 ? setQueue(moved(queue, fixed, queue.length - 1, fixed === 0 ? 1 : 0)) : null;
 }
 
 export function goalWords(ctx: ScreenContext, goal: Goal): string {
@@ -77,7 +83,7 @@ export function withoutKey(rows: readonly Row[], key: string): SetQueue | null {
 /** The entry of this key put at `to`, or null when it is gone or stands there. */
 export function placedKey(rows: readonly Row[], key: string, to: number): SetQueue | null {
   const from = whereNow(rows, key);
-  return from < 0 || from === to ? null : placed(rows, from, to);
+  return from < 0 || from === to || [from, to].includes(rows.findIndex(stays)) ? null : placed(rows, from, to);
 }
 
 /** Where the entry of this key is now, or -1. Copies of one entry are the same thing, so the last one left stands in for another. */

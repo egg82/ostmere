@@ -8,7 +8,7 @@ import { changed, page, payload, wait } from "../page";
 const first = payload<Wire["Shown"]>("thirty_cards").view;
 const store = first.stores[0]!;
 const lack = { store: store.store, name: store.name, need_units: 24 * 3_600_000, have_units: 3 * 3_600_000, laid_units: 0, one: null };
-const row = { kind: "tap" as const, card: "c01", name: "Mend", until_stages: 2, lacks: [lack] };
+const row = { kind: "tap" as const, card: "c01", name: "Mend", until_stages: 2, lacks: [lack], all_day: false };
 
 const p = await page(["thirty_cards"], () => {
   Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined });

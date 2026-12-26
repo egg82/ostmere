@@ -2613,6 +2613,11 @@ export interface components {
              * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
              */
             lacks: components["schemas"]["Price"][];
+            /**
+             * All Day
+             * @description It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.
+             */
+            all_day: boolean;
         };
         /**
          * TapRule

@@ -96,7 +96,7 @@ const flat = { price: [price("roots", 3, 0)], one_tap: null, may_queue: true, op
 p = await up(at([flat], { queued: queue }));
 const way = () => row(p, "x0").querySelector(".card-queue")!;
 assert.deepEqual([way().textContent, way().getAttribute("aria-pressed")], ["When ready", "false"]);
-const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1, lacks: [] };
+const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1, lacks: [], all_day: false };
 const button = way();
 send(p, at([flat], { queued: [...queue, mine] }));
 assert.equal(way(), button);

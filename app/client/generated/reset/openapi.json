@@ -7210,6 +7210,11 @@
             },
             "title": "Lacks",
             "type": "array"
+          },
+          "all_day": {
+            "description": "It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.",
+            "title": "All Day",
+            "type": "boolean"
           }
         },
         "required": [
@@ -7217,7 +7222,8 @@
           "card",
           "name",
           "until_stages",
-          "lacks"
+          "lacks",
+          "all_day"
         ],
         "title": "TapRow",
         "type": "object"

@@ -107,8 +107,9 @@ def queue(d: Desk) -> QueueView:
     replaces the whole one."""
     entries = d.save.economy.orders.queue
     kept = [n for n, entry in enumerate(entries) if _has(d, entry)]
-    on = _on(d)
-    return QueueView(tuple(_row(d, entries[n]) for n in kept), kept.index(on) if on in kept else None, controlling(d.at.town) is not None)
+    on, taken = _on(d), all_day(d.at.town)
+    rows = tuple(QueueRow(e, all_day=True) if n == on and isinstance(e, QueuedTap) and e.card in taken else _row(d, e) for n, e in ((n, entries[n]) for n in kept))
+    return QueueView(rows, kept.index(on) if on in kept else None, controlling(d.at.town) is not None)
 
 
 def _row(d: Desk, entry: Queued) -> QueueRow:

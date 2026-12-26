@@ -35,6 +35,8 @@ class TapRow(Wire):
     """Stages of the card done in all."""
     lacks: list[Price]
     """The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none."""
+    all_day: bool
+    """It is under way with the player's whole day: it is only read, and stays where it is while the others are moved."""
 
 
 class RunRow(Wire):

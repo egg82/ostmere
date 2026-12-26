@@ -25,6 +25,8 @@
 .tq-bar > i { background: var(--hue); }
 .tq-on::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--ember); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .tq-side { flex: 0 0 auto; min-width: 56px; min-height: 50px; padding: 0 .5rem; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: var(--t-meta); cursor: pointer; }
+div.tq-pick { cursor: default; }
+span.tq-side { box-sizing: border-box; border-color: transparent; }
 .tq-places { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: .2rem 1rem .6rem 2.6rem; }
 .tq-places[hidden] { display: none; }
 .tq-lacks { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; padding: 0 1rem 0 2.6rem; }
@@ -55,9 +57,9 @@
 .panel .work-page > .tq-queue-list { margin: 0 -1.2rem .6rem; }
 .panel .tq-queue-list .tq-pick { padding-left: 1.2rem; }
 .tq button:focus-visible, .tq-line:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-:is(.tq-pick, .tq-side, .tq-place, .tq-line):active { background: var(--rule); }
+button:is(.tq-pick, .tq-side, .tq-place, .tq-line):active { background: var(--rule); }
 @media (hover: hover) {
-  :is(.tq-pick, .tq-side, .tq-place, .tq-line):hover { background: var(--rule); }
+  button:is(.tq-pick, .tq-side, .tq-place, .tq-line):hover { background: var(--rule); }
 }
 
 .card-said > .refused:empty { display: none; }
