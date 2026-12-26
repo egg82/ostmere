@@ -6,6 +6,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.economy.state import (AmountMark, CardShare, CardState, Case, Claim, Day, Economy, Hurt, Ill, Learned,
                                        Load, Mix, MixRule, MixShare, OnStore, Orders, Otherwise, PartyRule, Pick, RaidState, SeasonIs, Trip)
+from ashfall_app.economy.skills.tops import lift_of
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.state import Pause
@@ -48,6 +49,8 @@ class Ids:
     stretches: tuple[str, ...] = tuple(f"iv-{n}" for n in range(40))
     wood: tuple[str] = ("wood",)
     """The one store that the piles, rules and loads are of."""
+    skills: tuple[tuple[str, tuple[str, ...]], ...] = tuple((f"skill_{n}", tuple(f"i-1/lift_{n}_{m}" for m in range(6))) for n in range(12))
+    """Each skill with the lifts of its top that it has had."""
 
     @classmethod
     def of(cls, made: Catalogue) -> "Ids":
@@ -56,11 +59,15 @@ class Ids:
         most = cls()
         cards = tuple(made.cards.values())[:len(most.cards)]
         first, again = tuple(made.questions)[-2:]
+        lifts = dict[str, list[str]]()
+        for effect in made.effects.values():
+            if (skill := lift_of(effect)) is not None:
+                lifts.setdefault(skill, []).append(effect.id)
         return cls(tuple(made.people)[:len(most.people)], tuple(c.id for c in cards), tuple(c.stages or 0 for c in cards),
                    tuple(sorted(made.stores))[:len(most.stores)], (first, again),
                    tuple(made.questions)[:len(most.answered)], tuple(made.beats)[:len(most.seen)],
                    tuple(s.id for s in made.stretches)[:len(most.stretches)],
-                   (sorted(made.stores)[0],))
+                   (sorted(made.stores)[0],), tuple((skill, tuple(had[:6])) for skill, had in lifts.items())[:len(most.skills)])
 
 
 def segment(n: int) -> Segment:
@@ -83,7 +90,7 @@ def economy(ids: Ids) -> Economy:
     return Economy(
         time=NOW,
         stores={StoreId(store): segment(n) for n, store in enumerate(ids.stores)},
-        skills={SkillId(f"skill_{n}"): Learned(segment(n), tuple(EffectId(f"i-1/lift_{n}_{m}") for m in range(6)), n, n, n) for n in range(12)},
+        skills={SkillId(skill): Learned(segment(n), tuple(EffectId(lift) for lift in had), n, n, n) for n, (skill, had) in enumerate(ids.skills)},
         cards=cards,
         mixes=tuple(Mix(MixId(f"mix {n}"), f"Mix {n}",
                         (*(CardShare(card, 900) for card in names[:8]), MixShare(MixId("mix 0"), 7)))
