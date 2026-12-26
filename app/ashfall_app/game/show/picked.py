@@ -95,8 +95,18 @@ def _line_lacks(town: Town, card: Card) -> Refusal | None:
         return Refusal(Why.BUSY, card=held)
     if busy_with(town) == card.id or can_begin(town, card.id):
         return None
+    return _line_short(town, card) or Refusal(Why.GREYED, card=card.id, unfelt=unfelt(town, card))
+
+
+def _line_short(town: Town, card: Card) -> Refusal | None:
     short = tuple((s, less) for s, n in price_of(town, card.id).items() if (less := n - spare(town, s)) > 0)
-    return Refusal(Why.SHORT, short=short) if short else Refusal(Why.GREYED, card=card.id, unfelt=unfelt(town, card))
+    return Refusal(Why.SHORT, short=short) if short else None
+
+
+def line_waits(town: Town, card: Card) -> Refusal | None:
+    """What a line that a dry store holds is short of, in a crew's hands as in the player's (823). None for one that runs."""
+    needs = price_of(town, card.id)
+    return _line_short(town, card) if any(pause.store in needs for pause in town.economy.pauses) else None
 
 
 def _short_of(town: Town, card: Card, takes: Mapping[StoreId, int]) -> tuple[tuple[StoreId, int], ...]:

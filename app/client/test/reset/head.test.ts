@@ -120,7 +120,7 @@ const under = async (fed: boolean): Promise<string | undefined> => {
   const shown = payload<Wire["Shown"]>("head/ends");
   const full = shown.view.stores[1]!;
   shown.view.stores = [{ ...full, now: { ...full.now!, rate: 0 } }];
-  shown.view.days = [{ owner: "o", name: "O", is_crew: false, person: null, active: null, running: null, job: null, job_parts: [], claims: [], crew_has: null, mix_has: null, job_has: null, rules: [], passed: [], rule_on: null, holding: [], and_waits: [], may_add: [], doing: null, full: fed ? [{ card: "c", store: full.store, name: "C", one: null, wasted: 1 }] : [] }];
+  shown.view.days = [{ owner: "o", name: "O", is_crew: false, person: null, active: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], crew_has: null, mix_has: null, job_has: null, rules: [], passed: [], rule_on: null, holding: [], and_waits: [], may_add: [], doing: null, full: fed ? [{ card: "c", store: full.store, name: "C", one: null, wasted: 1 }] : [] }];
   const q = await page(["head/ends"], (s) => { s.open = () => Promise.resolve(shown); });
   return tile(q, "stores").querySelector(".tile-under")?.textContent;
 };

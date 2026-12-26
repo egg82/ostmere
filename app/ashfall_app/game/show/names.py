@@ -36,7 +36,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
-        s for day in days for _, s, _ in day.full} | {
+        s for day in days for _, s, _ in day.full} | {s for day in days for _, why in day.line_waits for s, _ in why.short} | {
         when.store for when in waited if isinstance(when, OnStore)} | {s for row in rows for s, _ in row.price} | {
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {

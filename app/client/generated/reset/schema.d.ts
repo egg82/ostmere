@@ -854,6 +854,11 @@ export interface components {
              */
             job_parts: components["schemas"]["JobPart"][];
             /**
+             * Line Waits
+             * @description On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day.
+             */
+            line_waits: components["schemas"]["LineWait"][];
+            /**
              * Claims
              * @description On somebody else's day, the claims beside `job` or `job_parts`.
              */
@@ -1276,6 +1281,14 @@ export interface components {
              *     of every other line.
              */
             leads: components["schemas"]["Beside"] | null;
+        };
+        /**
+         * LineWait
+         * @description A line that a store holds, with what it is short of.
+         */
+        LineWait: {
+            card: components["schemas"]["Id"];
+            blocked: components["schemas"]["Block"];
         };
         /**
          * Link
