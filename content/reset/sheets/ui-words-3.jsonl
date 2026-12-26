@@ -301,3 +301,13 @@
 {"id": "rule_job_over", "kind": "state", "text": "This job is over.", "where": "a greyed rule whose job has ended, under what it runs", "serves": "SC75", "from": "new"}
 {"id": "ran_out_all", "kind": "state", "text": "Nothing left for: {card}. Your mix has nothing to do now.", "where": "the strip, once, as ran_out, when nothing else in the mix can take the time", "serves": "SC43", "from": "new"}
 {"id": "rule_store_over", "kind": "state", "text": "This store is gone.", "where": "a greyed rule that waited on a store that has ended, under what it runs", "serves": "SC75", "from": "new"}
+{"id": "need_why", "kind": "heading", "text": "Why", "where": "an opened need, over what brought it on", "serves": "SC83", "from": "new"}
+{"id": "need_helps", "kind": "heading", "text": "What helps", "where": "an opened need, over the jobs that end it", "serves": "SC83", "from": "new"}
+{"id": "need_rule", "kind": "heading", "text": "Rule", "where": "an opened need, over the rules that wait on it or on the pile behind it", "serves": "SC83", "from": "new"}
+{"id": "drain_fed", "kind": "state", "text": "fed", "where": "stores: a line that takes from a store all the time, while it gets all it takes", "serves": "SC82", "from": "new"}
+{"id": "drain_low", "kind": "state", "text": "low", "where": "stores: the same line, while its store lasts less than six hours more", "serves": "SC82", "from": "new"}
+{"id": "drain_out", "kind": "state", "text": "out", "where": "stores: the same line, while it gets nothing", "serves": "SC82", "from": "new"}
+{"id": "drain_relit", "kind": "state", "text": "lit again", "where": "an opened line of that kind, before how long that takes", "serves": "SC82", "from": "new"}
+{"id": "drain_eating", "kind": "state", "text": "eating", "where": "stores, under meals: what everybody eats", "serves": "SC82", "from": "new"}
+{"id": "day_now", "kind": "heading", "text": "Now", "where": "anybody's day, over what they are doing", "serves": "SC84", "from": "new"}
+{"id": "away_home", "kind": "state", "text": "{where}, home in {t}", "where": "the top of Tasks while the player is out; {where} is the name of the job they are out on", "serves": "SC86", "from": "new"}
