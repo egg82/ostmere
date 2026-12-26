@@ -6,3 +6,4 @@
 {"rates": ["v-1/r_push_cold_store", "v-1/r_push2_cold_store", "iv-7/r_lost_store"], "instead": {"when": "ralph_is!=town", "person": "mary"}, "why": "273: ralph where ralph_is=town, else mary, never both"}
 {"rates": ["v-5/r_clay_footing"], "stages": [1, 2, 3], "why": "273, EN138"}
 {"rates": ["iii-5/r_leg_guard"], "change": "guard_wood", "why": "276"}
+{"rates": ["ii-1/fish_some/pays/0"], "leaves": 20, "why": "815: what fish_some always leaves in the pool. The field is proposed; design has still to confirm it"}

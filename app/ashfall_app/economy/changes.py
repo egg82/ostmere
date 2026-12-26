@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
+from ..design.cards import Card
 from ..design.compile.heaps import on_heap
 from ..design.conditions import ALWAYS, Fact
 from ..design.effects import Effect, On, Per, StateTarget
@@ -18,7 +19,9 @@ from .owners import kind
 from .plan import AMOUNTS, POST_MEALS, town_stores
 from .shares import Source, parted
 from .state import CardState, Economy
+from .limits.asked import SEASON
 from .limits.floors import spare
+from .limits.pools import POOLED, drawn_from, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
 from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 
@@ -65,7 +68,11 @@ def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
     if effect.on not in AMOUNTS or not town_stores(effect):
         return claimed(town, effect), {}
     economy, moved = town.economy, dict[StoreId, int]()
-    for store, n in _firing(town, effect):
+    found = _firing(town, effect)
+    if pool := drawn_from(town.plan.catalogue, effect.id):
+        taken = sum(int(n * QUANTITY_SCALE) for _, n in found)
+        economy = replace(economy, tallies={**economy.tallies, POOLED + pool.id: economy.tallies.get(POOLED + pool.id, 0) + taken})
+    for store, n in found:
         now = replace(town, economy=economy)
         size = n if n > 0 else min(-n, Fraction(spare(now, store), QUANTITY_SCALE))
         economy, went = move(now, Move(ALWAYS, store, size, n < 0))
@@ -84,7 +91,10 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     by = Fraction(1)
     for other in town.plan.on_pay.get(effect.id, ()):
         by *= other.amount if acts(town, other) and isinstance(other.amount, Fraction) else 1
-    return tuple((store, n * by) for store, n in amounts(town, effect))
+    found = tuple((store, n * by) for store, n in amounts(town, effect))
+    if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what it may still take.
+        return tuple((store, min(n, Fraction(open_to(pool, effect, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
+    return found
 
 
 def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
@@ -103,6 +113,35 @@ def gain(town: Town, gifts: tuple[Effect, ...]) -> Moved:
         if n > 0:
             total[store] = total.get(store, 0) + int(n * QUANTITY_SCALE)
     return total
+
+
+def ends(town: Town, card: Card, stage: int) -> tuple[bool, int]:
+    """Whether the stage that ends at `stage` is the card's last, and the stage it then stands at. A card that draws on a pool is
+    done once it has taken all that it may, and one that the pool's rate is scoped to is not done before (EN112)."""
+    for pay, _ in card.pays:
+        if card.stages is not None and (pool := drawn_from(town.plan.catalogue, pay.id)):
+            taken = sum(gain(town, (pay,) if town.facts.holds(pay.when) else ()).values())
+            spent = taken >= open_to(pool, pay, town.economy.tallies)
+            if spent or pool.scope == card.id:
+                return spent, card.stages if spent else min(stage, card.stages - 1)
+    return card.stages is None or stage >= card.stages, stage
+
+
+def refilled(town: Town) -> Economy:
+    """At a turn into the Still each pool comes back to so many times what was left, as much as it holds at most. An emptied one
+    stays empty."""
+    if town.facts.value((Fact.STATE, SEASON)) != "still":
+        return town.economy
+    economy = town.economy
+    held, rates = pools(town.plan.catalogue), of_pools(town.plan.catalogue)
+    for rate in rates:
+        for pool in held:
+            if rate.on is On.STORE and (rate.of, rate.within) == (pool.of, pool.within) and acts(town, rate):
+                assert isinstance(rate.amount, Fraction) and isinstance(pool.amount, Fraction)
+                most = int(pool.amount * QUANTITY_SCALE)
+                back = min(most, int(stands(pool, economy.tallies) * rate.amount))
+                economy = replace(economy, tallies={**economy.tallies, POOLED + pool.id: most - back})
+    return economy
 
 
 def claimed(town: Town, effect: Effect) -> Economy:

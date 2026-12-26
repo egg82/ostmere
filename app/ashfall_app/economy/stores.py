@@ -20,7 +20,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .bill.lines import stopped
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
-from .limits.pools import pool_left
+from .limits.pools import out_of_reach, pool_left
 from .needs.felt import by_hand, filling, with_work
 from .limits.kinds import CART_DAYS, less_given, multiplies, stays_dark
 from .limits.spared import spared
@@ -97,8 +97,8 @@ class Town:
 
 
 def shut(town: Town, card: Card) -> bool:
-    """Another card has taken it over, or it is for the sick and they have all had it."""
-    return nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
+    """Another card has taken it over, it is for the sick and they have all had it, or its pool has nothing for it (EN112)."""
+    return out_of_reach(town.plan.catalogue, card, town.economy) or nobody_left(town.economy, card) or any(town.facts.holds(when) for when in town.plan.catalogue.taken_by.get(card.id, ()))
 
 
 def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:

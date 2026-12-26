@@ -24,7 +24,7 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
            "iv-1/price_run/pays/0", "iii-1/r_sack_price", "iii-8/r_price_full", "iii-8/r_price_notch",
            "iii-8/r_price_floor", "iii-8/r_price_elder", "iii-8/r_price_split", "iii-8/r_price_ask", "iii-8/r_price_refused",
            "iii-8/r_clay_first", "iii-8/r_clay_next", "iii-8/r_clay_back", "iii-9/r_price_split_clear", "iv-5/r_marian_price"),
-    "S5": ("iv-2/r_cold_paper", "iv-3/r_water_cold_paper", "ii-1/r_fish_back", "iv-4/r_lens_crates", "iv-4/r_lens_crate",
+    "S5": ("iv-2/r_cold_paper", "iv-3/r_water_cold_paper", "iv-4/r_lens_crates", "iv-4/r_lens_crate",
            "iv-6/r_cold_burn_wood"),
     "S6": ("iii-8/r_bundles_rot", "v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep",
            "v-5/r_crock_gone", "iii-5/r_ash_next", "v-3/r_piece_cauk", "v-3/r_new_claim", "v-4/r_ward_cauk",
