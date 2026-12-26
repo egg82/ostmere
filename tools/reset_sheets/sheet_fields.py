@@ -20,7 +20,7 @@ TILE = 40
 
 def problems(sheets: list[Sheet], root: Path) -> list[str]:
     words = defaultdict[str, set[str | None]](set)
-    for word in shared(root, "acts-vocabulary"):
+    for word in shared(root / "vocabulary", "acts-vocabulary"):
         words[word["field"]].add(word["value"])
     out, rates, drawn = list[str](), set[str](), set[str]()
     for sheet in sheets:

@@ -31,13 +31,13 @@ none of them met. Before that, a few players who always look in after the same g
 | `maps.jsonl` | one sheet of the drawn map | `id`, `title`, `when`, `drawn`, `shows`, `marks`, `names`, `ground`, `lamps`, `rim`, `rim_from`, `why` |
 | `ui-words.jsonl` | one word or line of the page's own | `id`, `kind`, `text`, `plural`, `unit`, `where`, `serves` |
 | `pieces.jsonl` | one piece of art or sound | `id`, `kind`, `shows`, `from`, `pack`, `file`, `box` or `cut`, `parts`, `how`, `credit`, `by` |
-| `acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
+| `vocabulary/acts-vocabulary.jsonl` | one value a rate's `acts` may have | `field`, `value`, `what` |
 | `bill.jsonl` | one thing paid for each season, beside the stretches' folders | `id`, `price`, `joins`, `leaves`, `seasons`, `pays`, `order`, `unpaid`, `back`, `sets`, `after` |
 | `gaps.txt` | what the path leaves open | the question, the proposed answer, and what it touches |
 
 `visits` is how many visits one of `check`'s random players has for the stretch, 30 where it is left out. Give it where that isn't enough to reach `ends`.
 
-The seven from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all, split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
+The seven from `pages.jsonl` to `acts-vocabulary.jsonl` stand beside the stretches' folders and serve them all; those that only the checks and the compiler read are in `vocabulary/`. They are split as the lines files are when they grow long. `i-1/handover.jsonl` lists what the first two days leave behind.
 
 A long file splits into `lines-1.jsonl`, `lines-2.jsonl` and so on; keep each under 100 KB. They are read in that
 order, so versions that have to be looked at before all the others go at the top of the first.
