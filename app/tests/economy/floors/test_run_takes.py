@@ -55,19 +55,21 @@ def said(made: Catalogue, **states: Value) -> tuple[object, ...]:
     town = town_of(made, 0, states)
     line, pile = one_round.takes(town, made.cards[RUN]).get(ROOTS, 0), wanting(town).get((RUN, ROOTS), 0)
     words = RUNS["run_price"](TownAsked(town.economy, made, town.facts))
-    return takes(made, **states)[0].get("roots", 0), line / QUANTITY_SCALE, pile / QUANTITY_SCALE, words
+    taken = asks(town, made.cards[RUN], None).get(ROOTS, 0)
+    return taken / QUANTITY_SCALE, line / QUANTITY_SCALE, pile / QUANTITY_SCALE, words
 
 
 def test_the_beds_roots_come_off_the_price_of_every_run(made: Catalogue) -> None:
     table: list[tuple[dict[str, Value], int]] = [
         ({}, 60), (BED, 48), (BED | {"fed_trade": "lesser"}, 54),
         (BED | {"fed_trade": "cold"}, 60), (BED | {"fifth_is": "pans"}, 60),
-        (BED | {"refused_runs": 1}, 56), (BED | {"refused_runs": 2}, 64),       # 60 x 1.13 - 12, and 60 x 1.26 - 12
+        ({"refused_runs": 1}, 68), (BED | {"refused_runs": 1}, 56), (BED | {"fed_trade": "lesser", "refused_runs": 1}, 62),   # 60 x 1.13
+        ({"refused_runs": 2}, 76), (BED | {"refused_runs": 2}, 64), (BED | {"fed_trade": "lesser", "refused_runs": 2}, 70),   # 60 x 1.26
     ]
     assert [said(made, trade_pay="roots", **states) for states, _ in table] == [(n, n, n, n) for _, n in table]
 
 
 def test_the_bed_comes_off_before_the_one_rounding_and_never_below_none(made: Catalogue) -> None:
-    split = takes(made, trade_pay="two", pair_at="town", season="drift", **BED)[0]   # 60 x 1.13 - 20 - 14 - 12 = 21.8
+    split = takes(made, trade_pay="two", pair_at="town", season="drift", fifth_is="bed", fed_trade="whole")[0]   # 60 x 1.13 - 20 - 14 - 12 = 21.8
     assert split == {"clay": 48, "roots": 22}
-    assert takes(made, trade_pay="two", notches=20, sticks_why="second", **BED)[0] == {"clay": 48}   # 36 - 20 - 14 - 12
+    assert takes(made, trade_pay="two", notches=20, sticks_why="second", fifth_is="bed", fed_trade="whole")[0] == {"clay": 48}   # 36 - 20 - 14 - 12
