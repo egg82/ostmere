@@ -75,15 +75,14 @@
 /* "Plain" (the settings): the page's own letters, on the same paper */
 [data-journal="plain"] :is(.hand .book-line, .book-empty.hand) { font: 400 var(--t-story)/1.45 "Alegreya Sans", system-ui, sans-serif; }
 
-/* the journal open: two leaves of today's shape (600 by 780) at the height the window leaves, a longer one scrolling in
-   itself. The measure is the width today's page takes its spread from (css/desktop-frame.css). */
+/* the journal open: two leaves of today's shape (600 by 780) at the height the window leaves, or as much taller as the
+   longer one needs, which .bf-page scrolls. The measure is the width today's page takes its spread from (css/desktop-frame.css). */
 .spread-measure { height: 0; overflow: hidden; }
 .spread-measure > div { width: 40rem; }
-.book-spread { display: flex; width: min(100% - 2rem, var(--page-h) * 1200 / 780); height: var(--page-h); margin: .75rem auto 1rem; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4)); }
-.book-spread > .book-leaf { flex: 1 1 0; min-width: 0; margin: 0; overflow-y: auto; box-shadow: none; }
+.book-spread { display: flex; width: min(100% - 2rem, var(--page-h) * 1200 / 780); min-height: var(--page-h); margin: .75rem auto 1rem; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .4)); }
+.book-spread > .book-leaf { flex: 1 1 0; min-width: 0; margin: 0; box-shadow: none; }
 .book-spread > .book-leaf:first-child { background: linear-gradient(to left, rgba(43, 36, 28, .12), transparent 3rem), var(--parchment); }
 .book-spread > .book-leaf:last-child { background: linear-gradient(to right, rgba(43, 36, 28, .12), transparent 3rem), var(--parchment); }
-.book-spread > .book-leaf:focus-visible { outline: 2px solid var(--hand-pencil); outline-offset: -2px; }
 
 .book-lost { padding: 0 1rem; }
 /* a link led here: the frame leaves the Back under it its room (.trail-bar of work.css) */
