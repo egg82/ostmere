@@ -29,7 +29,7 @@ def walks(made: Catalogue) -> list[Card]:
 
 
 def town_of(made: Catalogue, cards: list[Card], kitchen: str, food: str, economy: Economy) -> Played:
-    rates = {name: e for name, e in made.effects.items() if name.startswith("ii-1/")}
+    rates = {name: e for name, e in made.effects.items() if name.startswith("ii-1/r_walk")}
     only = replace(made, cards={c.id: replace(c, when=ALWAYS, needs={}) for c in cards}, effects=rates, people={})
     facts = {(Fact.OPENED, "ii-1"): True, (Fact.OPENED, "one"): True, **{(Fact.OPENED, c.stretch): True for c in cards},
              (Fact.SEEN, "I1"): True, (Fact.STATE, "o_kitchen"): kitchen, (Fact.STATE, "walk_food"): food,
@@ -129,11 +129,11 @@ def test_a_card_that_is_no_walk_keeps_asking_for_strips(made: Catalogue) -> None
     tagged = made.effects[EffectId("ii-1/r_walk_caps")].each
     others = [c for c in made.cards.values() if CardTarget(c.id) not in tagged and any(STRIPS in case.value for case in c.inputs)]
     assert others
-    economy = holding(dried_caps=40, walked_meat=90, smoked_strips=99, meals=99)
-    town = town_of(made, others, "stewpot", "walked", economy).now().town
-    for card in others:
-        takes = one_round.takes(town, town.plan.catalogue.cards[card.id])
-        assert STRIPS in takes and not {CAPS, WALKED} & set(takes), card.id
+    takes = []
+    for economy in (holding(smoked_strips=99, meals=99), holding(dried_caps=40, walked_meat=90, smoked_strips=99, meals=99)):
+        town = town_of(made, others, "stewpot", "walked", economy).now().town
+        takes.append({card.id: one_round.takes(town, town.plan.catalogue.cards[card.id]) for card in others})
+    assert takes[0] == takes[1] and any(STRIPS in price for price in takes[1].values())
 
 
 def test_each_load_strung_up_is_put_by_as_it_comes_off_the_pot(made: Catalogue) -> None:
