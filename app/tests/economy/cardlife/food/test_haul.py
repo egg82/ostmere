@@ -151,3 +151,11 @@ def test_somebody_hurt_keeps_the_next_load_waiting_and_the_card_says_who(made: C
     town = again.now().town
     party = party_now(town, town.plan.catalogue.cards[CardId("post_road")])
     assert state_of(again.economy, CardId("post_road")).trip is None and who[0] in {c.person for c in party.missing}
+
+
+def test_the_haulers_are_known_by_their_cards_and_by_nothing_else(made: Catalogue) -> None:
+    loop = hauling(made, "road", 3, ("ii-2/r_haul_eats",), (), smoked_strips=200)
+    road = CardId("post_road")
+    unmarked = replace(loop.plan.catalogue, cards={road: replace(loop.plan.catalogue.cards[road], home_between=False)})
+    out = went(Played(loop.economy, unmarked, loop.given), 24)
+    assert there(out.economy, "smoked_strips") == 200
