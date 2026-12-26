@@ -2,6 +2,8 @@
 from collections.abc import Mapping
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact, Name, Op, Value
 from ashfall_app.design.effects import Do, Effect, On, Per
@@ -64,15 +66,27 @@ def test_the_real_foods_spoil_each_at_its_own_rate(made: Catalogue) -> None:
     assert left == {**left, "meals": 15, "meat": 17, "smoked_strips": 15}
 
 
-def test_the_posts_spoiling_comes_out_of_the_towns_meals_once_a_season_and_goes_with_the_film(made: Catalogue) -> None:
+SITE: dict[Name, Value] = {
+    (Fact.OPENED, "ii-2"): True, (Fact.OPENED, "iii-1"): True, (Fact.STATE, "site"): "elk", (Fact.DONE, "post_elk"): True,
+    (Fact.STATE, "season"): "still"}
+"""The post on the site whose stores spoil, in the Still."""
+FILM_AT_POST: dict[Name, Value] = {**SITE, (Fact.SEEN, "first_shift"): True, (Fact.SEEN, "post_stands"): True}
+"""And the ash on its store too."""
+DRIFT: dict[Name, Value] = {**SITE, (Fact.STATE, "season"): "drift"}
+
+
+@pytest.mark.parametrize(("meals", "post", "days", "left"), [
+    pytest.param(32, 32, (SITE, SITE, DRIFT, SITE), [24, 24, 24, 16], id="once a turn into the Still"),
+    pytest.param(20, 32, (SITE,), [12], id="a quarter of the post's store, not of the town's"),
+    pytest.param(5, 32, (SITE,), [0], id="as far as there are any"),
+    pytest.param(32, 0, (SITE, SITE), [32, 32], id="no store yet"),
+    pytest.param(64, 32, (FILM_AT_POST, SITE), [48, 48], id="both, side by side"),
+    pytest.param(64, 32, (SITE, FILM_AT_POST, FILM_AT_POST), [56, 48, 40], id="the ash each day after")])
+def test_the_posts_spoiling_comes_out_of_the_towns_meals(
+        made: Catalogue, meals: int, post: int, days: tuple[dict[Name, Value], ...], left: list[int]) -> None:
     """EN161: the post's own store stays as it is."""
-    site: dict[Name, Value] = {
-        (Fact.OPENED, "ii-2"): True, (Fact.OPENED, "iii-1"): True, (Fact.STATE, "site"): "elk", (Fact.DONE, "post_elk"): True,
-        (Fact.STATE, "season"): "still"}
-    film: dict[Name, Value] = {**site, (Fact.SEEN, "first_shift"): True, (Fact.SEEN, "post_stands"): True}
-    for days, meals in (((film, site, site), [24, 24, 24]), ((site, film, site), [24, 16, 16])):
-        economy, left = holding(meals=32, post_meals=32), list[tuple[int, int]]()
-        for n, facts in enumerate(days, 1):
-            economy = dawn(replace(economy, time=n * DAY), made, facts_of(made, facts), frozenset(), 1).economy
-            left.append((int(there(economy, "meals")), int(there(economy, "post_meals"))))
-        assert left == [(there_now, 32) for there_now in meals]
+    economy, seen = holding(meals=meals, post_meals=post), list[tuple[int, int]]()
+    for n, facts in enumerate(days, 1):
+        economy = dawn(replace(economy, time=n * DAY), made, facts_of(made, facts), frozenset(), 1).economy
+        seen.append((int(there(economy, "meals")), int(there(economy, "post_meals"))))
+    assert seen == [(there_now, post) for there_now in left]
