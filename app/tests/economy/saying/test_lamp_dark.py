@@ -10,7 +10,9 @@ from ashfall_app.design.conditions import Value
 from ashfall_app.design.ids import StateId
 from ashfall_app.design.saying.sums import NoNumber
 from ashfall_app.game.api import new_save
-from ashfall_app.game.save import Save
+from ashfall_app.game.joint import settled
+from ashfall_app.game.known import Seam
+from ashfall_app.game.save import Save, decode, encode
 
 from tests.economy.saying.asking import asked, said
 
@@ -112,3 +114,30 @@ def test_no_lamp_is_the_last_lit_where_the_light_did_not_stop_at_one(made: Catal
 def test_the_last_lamp_lit_goes_by_its_name(made: Catalogue) -> None:
     save = stopped(made, "far", o_cold_road="stop", lamps_gone=2, lamps_called="maud")
     assert "start at Toby's on" in said(save, made, "fin_rim.2.lamp")
+
+
+def held(made: Catalogue, light: str, **states: Value) -> Save:
+    """The stone held with the light that far, which the game settles as it does after any change."""
+    save = night(made, **states)
+    save = replace(save, story=replace(save.story, fixed={**save.story.fixed, StateId("light_cairn"): light}))
+    return settled(story.with_states(save, stone_held=True), made, Seam())
+
+
+@pytest.mark.parametrize(("light", "states", "later", "lamp"), [
+    ("far", {"lamps_gone": 2}, {"lamps_gone": 12}, "the tenth lamp"),
+    ("near", {}, {"lamps_gone": 12, "o_cold_road": "carry", **NEAR_HELD}, "the third lamp"),
+    ("near", {"lamps_gone": 12, **NEAR_HELD}, {"lamps_gone": 0}, "the gate"),
+    ("far", {"lamps_gone": 2, "lamps_called": "maud"}, {"lamps_gone": 12}, "Toby's")])
+def test_the_lamp_where_the_light_stopped_is_kept_from_the_night(
+        made: Catalogue, light: str, states: dict[str, Value], later: dict[str, Value], lamp: str) -> None:
+    save = held(made, light, o_cold_road="stop", **states)
+    assert asked(save, made, "last_lamp_lit") == lamp
+    moved = decode(encode(story.with_states(save, **later)))
+    assert asked(moved, made, "last_lamp_lit") == lamp
+
+
+def test_an_old_save_with_no_lamp_kept_says_what_the_road_comes_to_now(made: Catalogue) -> None:
+    save = stopped(made, "far", o_cold_road="stop", lamps_gone=2)
+    assert asked(settled(save, made, Seam()), made, "last_lamp_lit") == "the tenth lamp"
+    later = settled(story.with_states(save, lamps_gone=12, stone_held=True), made, Seam())
+    assert asked(later, made, "last_lamp_lit") != "the tenth lamp"

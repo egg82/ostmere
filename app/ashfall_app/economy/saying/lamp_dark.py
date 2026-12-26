@@ -4,17 +4,10 @@ from fractions import Fraction
 
 from ...design.conditions import Fact
 from ...design.facts import KeptFacts
+from ...design.saying.lamps import FAR, NEAR, STOPPED, count, stops_at
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import SAID
 from .asked import TownAsked
-
-NEAR, FAR = 4, 12
-"""The last lamp of each road."""
-
-
-def _count(facts: KeptFacts, state: str) -> int:
-    n = facts.value((Fact.STATE, state))
-    return n if isinstance(n, int) else 0
 
 
 def _lamp(town: TownAsked, lamp: int, noun: str = "") -> str:
@@ -27,7 +20,7 @@ def _listed(far_state: str) -> Callable[[TownAsked], Answer]:
     def listed(town: TownAsked) -> str:
         facts = town.facts
         assert isinstance(facts, KeptFacts)
-        near, far = _count(facts, "near_dark"), _count(facts, far_state)
+        near, far = count(facts, "near_dark"), count(facts, far_state)
         found = [_lamp(town, lamp) for lamp in (*range(NEAR + 1 - near, NEAR + 1), *range(FAR + 1 - far, FAR + 1))]
         if not found:
             raise NoNumber("no lamp is dark")
@@ -35,18 +28,7 @@ def _listed(far_state: str) -> Callable[[TownAsked], Answer]:
     return listed
 
 
-def _stops(town: TownAsked, near_road: bool) -> str:
-    """Where the light stops on that road for the answer given, or carried if none is. Nobody is carried past a lamp where it
-    is left or fed."""
-    facts = town.facts
-    assert isinstance(facts, KeptFacts)
-    road = facts.value((Fact.STATE, "o_cold_road"))
-    if near_road:
-        last, dark, passed = NEAR, _count(facts, "near_dark"), _count(facts, "near_pass")
-    else:
-        last, passed = FAR, _count(facts, "far_pass")
-        dark = _count(facts, "feed_left" if road == "feed" else "far_tonight")
-    lamp = min(last, last - dark + (0 if road in ("stop", "feed") else passed))
+def _stops(town: TownAsked, lamp: int) -> str:
     return _lamp(town, lamp, " lamp") if lamp else "the gate"
 
 
@@ -55,7 +37,7 @@ def _last_lamp_reach(town: TownAsked) -> str:
     facts = town.facts
     assert isinstance(facts, KeptFacts)
     left = facts.value((Fact.STATE, "o_cold_road")) == "stop"
-    return _stops(town, _count(facts, "near_dark") > 0 and (left or not facts.value((Fact.STATE, "near_held"))))
+    return _stops(town, stops_at(facts, count(facts, "near_dark") > 0 and (left or not facts.value((Fact.STATE, "near_held")))))
 
 
 def _last_lamp_lit(town: TownAsked) -> str:
@@ -64,7 +46,8 @@ def _last_lamp_lit(town: TownAsked) -> str:
     road = facts.value((Fact.STATE, "light_far"))
     if road not in ("near", "far"):
         raise NoNumber("the light stopped at no lamp of either road")
-    return _stops(town, road == "near")
+    kept = facts.value((Fact.STATE, STOPPED))
+    return _stops(town, kept if isinstance(kept, int) else stops_at(facts, road == "near"))
 
 
 DARK: Mapping[str, Callable[[TownAsked], Answer]] = {

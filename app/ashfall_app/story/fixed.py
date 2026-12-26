@@ -5,6 +5,7 @@ from dataclasses import replace
 from ..design.conditions import Fact, Facts, Name, Value
 from ..design.ids import StateId
 from ..design.records import StateDef
+from ..design.saying.lamps import STOPPED, stops_at
 from .state import Story
 
 
@@ -18,6 +19,8 @@ def fix(story: Story, states: Mapping[StateId, StateDef], facts: Facts) -> tuple
             value = facts.value((Fact.STATE, ident))
             assert not isinstance(value, frozenset)
             new[ident] = value
+    if (light := new.get(StateId("light_far"))) in ("near", "far"):
+        new[STOPPED] = stops_at(facts, light == "near")
     if not new:
         return story, frozenset()
     return replace(story, fixed={**story.fixed, **new}), frozenset((Fact.STATE, ident) for ident in new)
