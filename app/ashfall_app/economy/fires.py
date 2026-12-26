@@ -14,8 +14,8 @@ from ..design.conditions import Fact
 from ..design.effects import Effect
 from ..engine.core.ids import StoreId
 from ..engine.core.units import QUANTITY_SCALE
-from .changes import held, shift
-from .food import is_food
+from .changes import held, shift, unlaid
+from .food import STRIPS, is_food, stewed
 from .limits.kinds import starts
 from .nights.bound import hauled, lifted as stones_up, lit
 from .nights.post import sent_fuel
@@ -70,6 +70,9 @@ def fired(town: Town) -> Economy:
     town = replace(town, economy=hauled(town))
     town = replace(town, economy=lit(town))
     town = replace(town, economy=combed(town))
+    for ident, state in tuple(town.economy.cards.items()):
+        if (n := state.pile.get(STRIPS)) and STRIPS not in stewed(town, ident, {STRIPS: n}):
+            town = replace(town, economy=unlaid(town, ident, STRIPS))
     return answered(town)
 
 

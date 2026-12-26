@@ -10,6 +10,7 @@ from ashfall_app.design.effects import CardTarget
 from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.cardlife import one_round
 from ashfall_app.economy.cards import Wait, send, state_of, waits
+from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import Played, begun, there
@@ -59,3 +60,24 @@ def test_a_walk_with_the_pot_waits_for_meals_and_piles_them(made: Catalogue) -> 
     there_now = town.plan.catalogue.cards[card.id]
     assert waits(town, there_now)[0] is Wait.PILE and set(one_round.takes(town, there_now)) == {MEALS}
     assert there(loop.economy, "smoked_strips") == 99 and state_of(loop.economy, card.id).work is None
+
+
+def test_strips_laid_by_before_the_pot_go_back(made: Catalogue) -> None:
+    card = walks(made)[0]
+    saved = replace(holding(smoked_strips=3), cards={card.id: CardState(pile={STRIPS: units(5)})})
+    loop = town_of(made, card, "stewpot", saved)
+    assert loop.run(1) is None
+    assert there(loop.economy, "smoked_strips") == 8 and STRIPS not in state_of(loop.economy, card.id).pile
+    kept = town_of(made, card, "smokehouse", saved)
+    assert kept.run(1) is None and state_of(kept.economy, card.id).pile == {STRIPS: units(5)}
+
+
+def test_a_walk_that_is_out_keeps_the_strips_it_took(made: Catalogue) -> None:
+    card = walks(made)[0]
+    assert isinstance(card.doer, ByParty)
+    out = town_of(made, card, "smokehouse", send(holding(meals=3, smoked_strips=40), card.id, card.doer.come[:2]))
+    assert out.run(1) is None
+    took = state_of(out.economy, card.id).paid
+    now = town_of(made, card, "stewpot", out.economy)
+    assert set(took) == {STRIPS} and now.run(2) is None and state_of(now.economy, card.id).paid == took
+    assert there(now.economy, "smoked_strips") == there(out.economy, "smoked_strips")
