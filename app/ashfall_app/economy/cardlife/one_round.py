@@ -49,7 +49,7 @@ def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
     at = state_of(town.economy, card.id).stage + 1
     last = last_stage(card, at)
     out = dict(gain(town, tuple(e for e, stage in card.pays if falls_due(card, e, stage, at, last) and town.facts.holds(e.when))))
-    for more in ({s: int(n * QUANTITY_SCALE) for s, n in card.brings.items()} if last else {}, comes_with(town, card)):
+    for more in ({s: int(n * QUANTITY_SCALE) for s, n in card.brings.items()} if last else {}, comes_with(town, card, at, last)):
         for store, n in more.items():
             out[store] = out.get(store, 0) + n
     return {store: n for store, n in out.items() if n > 0}

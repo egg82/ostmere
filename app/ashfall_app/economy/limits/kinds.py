@@ -20,6 +20,7 @@ NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), CART_DAYS}
 """What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
 
 _GIFTS: Same[tuple[Effect, ...]] = Same()
+_OFF: Same[Mapping[EffectId, tuple[Effect, ...]]] = Same()
 _LOADED: Same[frozenset[EffectId]] = Same()
 
 
@@ -150,6 +151,17 @@ def is_gift(e: Effect) -> bool:
 def loaded(catalogue: Catalogue) -> frozenset[EffectId]:
     """The rates that are a cart's load: each acts only through its cart (657 B)."""
     return _LOADED.of(catalogue, lambda: frozenset(e.load.rate for e in catalogue.effects.values() if e.load))
+
+
+def off_loads(catalogue: Catalogue) -> Mapping[EffectId, tuple[Effect, ...]]:
+    """By each of a card's pays, the needs that take from every load of it what that pay brings (841). They act inside the pay, so
+    that they never take what the town had."""
+    def made() -> Mapping[EffectId, tuple[Effect, ...]]:
+        needs = [e for e in catalogue.effects.values() if e.on is On.NEED and e.per is Per.EACH and not e.at_end]
+        found = {pay.id: tuple(e for e in needs if CardTarget(card.id) in e.each and set(town_stores(e)) & set(town_stores(pay)))
+                 for card in catalogue.cards.values() for pay, _ in card.pays}
+        return {pay: takes for pay, takes in found.items() if takes}
+    return _OFF.of(catalogue, made)
 
 
 def less_given(catalogue: Catalogue, need: Effect, moves: Iterable[tuple[StoreId, Fraction]],

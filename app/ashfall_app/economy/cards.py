@@ -18,7 +18,7 @@ from .cardlife.comes_round import not_yet
 from .cardlife.hurts import mended
 from .cardlife.odds import odds_now, parts
 from .changes import ends, held, shift
-from .fires import taken_along
+from .fires import between_loads, taken_along
 from .food import fed, spared
 from .hands.by_share import by_share
 from .hands.mixes import has_share
@@ -230,7 +230,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if last and state.trip and not card.at_share else economy
     trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
     after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
-                    last_trip=trip if last else state.last_trip, owed=last)
+                    last_trip=trip if last else state.last_trip, owed=last or between_loads(town, card, stage))
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     for store, n in brought.items():

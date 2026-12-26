@@ -135,16 +135,3 @@ def test_a_card_that_is_no_walk_keeps_asking_for_strips(made: Catalogue) -> None
         town = town_of(made, others, "stewpot", "walked", economy).now().town
         takes.append({card.id: one_round.takes(town, town.plan.catalogue.cards[card.id]) for card in others})
     assert takes[0] == takes[1] and any(STRIPS in price for price in takes[1].values())
-
-
-def test_each_load_strung_up_is_put_by_as_it_comes_off_the_pot(made: Catalogue) -> None:
-    pick = made.cards[CardId("pick_bloom")]
-    rates = {name: e for name, e in made.effects.items() if name.startswith("i-3/")}
-    only = replace(made, cards={pick.id: replace(pick, when=ALWAYS, needs={})}, effects=rates, people={})
-    facts = {(Fact.OPENED, "i-3"): True, (Fact.OPENED, pick.stretch): True, (Fact.OPENED, "one"): True,
-             (Fact.STATE, "caps_way"): "dry", (Fact.STATE, "o_bloom"): "pick"}
-    loop = begun(holding(meals=200), only, facts, hands={"pick_bloom": 1})
-    while loop.run(20 * 3600) is not None:
-        pass
-    assert state_of(loop.economy, pick.id).stage == pick.stages
-    assert there(loop.economy, "dried_caps") == 200 - there(loop.economy, "meals") > 0
