@@ -72,6 +72,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     setText(countName, queued > 0 ? `${ctx.word("heading/queue")} ${queued}` : ctx.word("heading/queue"));
     mixes.draw(view, owner);
     if (mix.hidden) mixes.shut();
+    mix.classList.toggle("glow", Boolean(says?.stopped));
     if (next.node.parentNode !== queue.panel) queue.panel.append(next.node);
     queue.panel.setAttribute("aria-label", ctx.word("heading/queue"));
     if (count.hidden) queue.popup.shut();
