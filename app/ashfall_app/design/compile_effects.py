@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ..engine.core.ids import CardId, OfferId, StoreId
-from .conditions import ALWAYS, Condition, Join
+from .conditions import ALWAYS, Atom, Condition, Fact, Join, Not, Op
 from .effects import (Bound, CardTarget, Cause, Do, Effect, Meant, Measured, On, Per, PersonTarget, ShownAs, SkillTarget,
                       StoreTarget)
 from .parts.kept import Holder, Laid
@@ -32,7 +32,7 @@ class EffectCompiler:
         if "cuts" in record and not (record["cuts"] and made.on is On.NEED and made.op is Do.TIMES):
             raise ValueError("`cuts` is a list of one rate or more, on a need's `times`")
         pool, beside = (None if record.get(key) is None else self.rate_id(stretch, str(record[key])) for key in ("pool", "goes_out_with"))
-        return replace(made, takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
+        return replace(made, when=self._waited(made.when, record), takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        cuts=tuple(self.rate_id(stretch, i) for i in names(record, "cuts")),
                        out_of=self._out_of(record), pool=pool, goes_out_with=beside, shown_as=_shown_as(record.get("shown_as")),
                        no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
@@ -44,8 +44,23 @@ class EffectCompiler:
                        but=tuple(PersonId(i) for i in names(record, "but")), cards=tuple(CardId(i) for i in names(record, "cards")),
                        claim_as=None if record.get("claim_as") is None else str(record["claim_as"]),
                        head_start=_whole(record.get("head_start")),
-                       after=None if after is None else After(self.rate_id(stretch, str(after["rate"])), int(exact(after["days"]))),
+                       after=None if after is None else self._after(stretch, after),
                        load=None if load is None else CartLoad(*(self.rate_id(stretch, str(load[key])) for key in ("rate", "worth"))))
+
+    def _after(self, stretch: str, after: Record) -> After:
+        days = int(exact(after["days"]))
+        if "card" in after:
+            return After(days, card=CardId(str(after["card"])))
+        return After(days, rate=self.rate_id(stretch, str(after["rate"])))
+
+    def _waited(self, when: Condition, record: Record) -> Condition:
+        """The rate's `when`, and that its card's wait is over. A save with no day for the card finished it before one was kept, and has
+        waited. A rate that counts the card's stages waits by each instead (economy/settling/counts.py)."""
+        after: Record | None = record.get("after")
+        if after is None or "card" not in after or record["acts"].get("for") == "stage":
+            return when
+        over = Not(Atom(Fact.DAYS, str(after["card"]), Op.UNDER, int(exact(after["days"]))))
+        return over if when == ALWAYS else Join(True, (when, over))
 
     def _out_of(self, record: Record) -> StoreId | None:
         """A `from` that names no store says what supplies an amount the game works out, in words for people."""

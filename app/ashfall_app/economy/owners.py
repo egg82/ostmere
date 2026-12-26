@@ -83,7 +83,7 @@ def kind(effect: Effect) -> str | None:
         return effect.held_in.value
     if effect.every != 1:
         return "every"
-    if effect.after is not None:
+    if effect.after is not None and effect.after.rate is not None:
         return "after"
     if effect.unit not in (None, NIGHTS_OF_WOOD) and not spoils(effect):
         return effect.unit

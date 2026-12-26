@@ -26,7 +26,7 @@ from .limits.kinds import CART_DAYS, less_given, multiplies, stays_dark
 from .limits.spared import spared
 from .plan import HOURS, Plan
 from .nights.counted import rest_of_deep
-from .settling.counts import count_of, less_tank_fed
+from .settling.counts import count_of, less_tank_fed, unwaited
 from .settling.signs import signed
 from .skills.tops import faster
 from .shares import NONE, WHOLE, Source, Use, Worker
@@ -146,7 +146,7 @@ def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
 def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     """What goes into each store for one `per` of the effect, below 0 for out of it."""
     fed = less_tank_fed(effect, town.economy, town.facts)
-    each = number_of(town if fed is town.facts else replace(town, facts=fed), effect.each) * signed(effect)
+    each = (number_of(town if fed is town.facts else replace(town, facts=fed), effect.each) - unwaited(effect, fed)) * signed(effect)
     return rest_of_deep(town.economy, effect.scope, less_given(town.plan.catalogue, effect, ((t.store, each * scaled(town, effect, t.store)) for t in effect.reaches if isinstance(t, StoreTarget)), lambda g: acts(town, g)))
 
 
