@@ -40,7 +40,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         when.store for when in waited if isinstance(when, OnStore)} | {s for row in rows for s, _ in row.price} | {
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
-        s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.who for d_ in days if not d_.crew} | set(drawn) | {p.person for p in folk}
+        s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.person or d_.who for d_ in days if d_.person or not d_.crew} | set(drawn) | {p.person for p in folk}
     places = {c.place for c in cards} | {q.place for q in questions} | set(pages)
     out: dict[tuple[Named, str], str] = {}
     for c in cards:

@@ -2311,6 +2311,17 @@
             "title": "Is Crew",
             "type": "boolean"
           },
+          "person": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day."
+          },
           "active": {
             "anyOf": [
               {
@@ -2418,6 +2429,7 @@
           "owner",
           "name",
           "is_crew",
+          "person",
           "active",
           "running",
           "job",
@@ -4807,6 +4819,17 @@
               }
             ],
             "description": "Why they can't be sent. Null: they can."
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The card that they are on. Null: on none that may be named."
           }
         },
         "required": [
@@ -4816,7 +4839,8 @@
           "in_crew",
           "at_place",
           "doing",
-          "kept"
+          "kept",
+          "card"
         ],
         "title": "Person",
         "type": "object"

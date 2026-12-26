@@ -138,6 +138,8 @@ class Day(Wire):
     owner: Id
     name: Words
     is_crew: bool
+    person: Id | None
+    """On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day."""
     active: Id | None
     """The mix the player chose."""
     running: Id | None

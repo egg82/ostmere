@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from ..design.ids import CrewId, PersonId, PlaceId
+from ..engine.core.ids import CardId
 
 
 class Light(Enum):
@@ -118,6 +119,8 @@ class PersonView:
     """The whole sentence, their name in it. None: on no card that is on screen."""
     kept: str | None
     """Why they can't be sent, in words. None: they can."""
+    card: CardId | None = None
+    """The card on screen that they are on. None: on none that may be named."""
 
 
 @dataclass(frozen=True)
