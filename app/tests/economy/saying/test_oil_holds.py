@@ -41,7 +41,7 @@ def test_the_days_the_store_has_at_tonights_burn_less_what_comes_in(made: Catalo
 
 
 def test_no_save_hears_a_number_of_days_while_the_oil_holds(made: Catalogue) -> None:
-    seen = set()
+    seen: set[str] = set()
     for watch, cold, far, on_road in product((None, "denis"), (None, "carry", "beacon", "lodge"), ("lit", "dark"), (True, False)):
         states: dict[Name, Value] = {(Fact.STATE, "o_cold"): cold, (Fact.STATE, "far_lamps"): far, (Fact.STATE, "oil_holds"): True,
                                      (Fact.STATE, "on_road"): on_road}

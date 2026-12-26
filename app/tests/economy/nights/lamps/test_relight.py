@@ -10,8 +10,8 @@ from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.state import Claim, Economy
 from ashfall_app.economy.steps import dawn
-from tests.economy.nights.test_far_pair import ROAD, whole
-from tests.economy.nights.test_lamps_after import far, stocked
+from tests.economy.nights.lamps.test_far_pair import ROAD, whole
+from tests.economy.nights.lamps.test_lamps_after import far, stocked
 from tests.economy.small import Played, went
 from tests.economy.test_dusk import dark
 from tests.economy.towns import facts_of, holding, past

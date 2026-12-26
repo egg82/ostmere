@@ -16,7 +16,7 @@ from ashfall_app.economy.hands.claims import number_for
 from ashfall_app.economy.stores import number_of, put, stocked
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
-from tests.economy.nights.test_lamps_after import far
+from tests.economy.nights.lamps.test_lamps_after import far
 from tests.economy.small import Played, begun, there, went
 from tests.economy.test_dusk import FOG, dark, lit, needs, next_dawn
 from tests.economy.towns import holding, past
@@ -115,7 +115,7 @@ def test_a_town_saved_with_no_tank_has_an_empty_one(made: Catalogue) -> None:
 
 def test_the_nights_the_share_is_said_to_have_lasted_are_the_nights_it_lasts() -> None:
     """720: 15 lamp-nights, whole nights of the far two."""
-    rows = [json.loads(line) for line in (Path(__file__).parents[4] / "content/reset/sheets/sums-2.jsonl").read_text().splitlines()]
+    rows = [json.loads(line) for line in (Path(__file__).parents[5] / "content/reset/sheets/sums-2.jsonl").read_text().splitlines()]
     row = next(r for r in rows if r["from"] == "nights the share lasted, from iv-7's table")
     said = {case["when"]: int(case["source"]) for case in row["source"]}
     assert said == {"o_cold=carry": 15 // (PAIR // 2), "o_cold=beacon": 15 * 3 // PAIR, "always": 15 // PAIR}
