@@ -6,6 +6,8 @@ import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
 import { itemsRate, underWritten } from "../shell/amounts";
 import { span } from "../shell/clock";
+import { reasons } from "../shell/refusal";
+import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
 import { atHour, type Card, endsOf, fullOf, handsOn, held, runOf, shortBy, whenText, worked } from "./facts";
 import { everyDay, shareSaid, waits } from "./every/day";
@@ -64,7 +66,7 @@ export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: Rea
   // what the job's pile holds all of is said by the opened card alone
   const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => priceOf(ctx, view, p));
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
-  const waits = new Set([...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.unfelt ? [ctx.word("rule_not", { what: card.blocked.unfelt })] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
+  const waits = new Set([...(card.unfilled ? [ctx.word(card.unfilled)] : []), ...(card.blocked?.unfelt ? [ctx.word("rule_not", { what: card.blocked.unfelt })] : []), ...(card.blocked?.reason && !held(view, card) ? [card.blocked.reason] : []), ...(card.blocked?.unmet ?? []), ...reasons(ctx, { blocked: null, cannot_go: keptNow(ctx, card) }), ...(card.unmet_need ? [card.unmet_need] : []), ...(next?.waits ?? [])]);
   const asked = [...hour, ...price, ...Array.from(waits, (w) => stepOf(ctx, card, w))];
   const short = (row: HTMLElement): boolean => row.classList.contains("short");
   const shown = asked.length <= MOST_ASKED ? asked : [...asked.filter(short), ...asked.filter((r) => !short(r))].slice(0, MOST_ASKED);

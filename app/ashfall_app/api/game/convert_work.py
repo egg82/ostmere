@@ -74,10 +74,13 @@ def party(n: Names, card_id: str, p: Party) -> work.Party:
         others=[work.Candidate(person=who, name=n(Named.PERSON, who), kept=_kept(n, x) if isinstance(x, Refusal) else None,
                                odds=None if isinstance(x, Refusal) else _odds(n, x)) for who, x in p.others],
         blocked=block(n, p.refusal),
-        cannot_go=[work.Kept(person=who, name=n(Named.PERSON, who), because=n.maybe(Named.KEEPS, by))
-                   for who, by in (p.refusal.people if p.refusal else ())],
+        cannot_go=_cannot_go(n, (p.refusal,) if p.refusal else ()),
         trip=p.out or 0, cold=list(p.cold), coats=list(p.coats), food_units=p.food, fuel=n.amounts(p.fuel), hurts=hurts(n, p.hurts),
     )
+
+
+def _cannot_go(n: Names, refusals: Iterable[Refusal]) -> list[work.Kept]:
+    return [work.Kept(person=who, name=n(Named.PERSON, who), because=n.maybe(Named.KEEPS, by)) for r in refusals for who, by in r.people]
 
 
 def setting(n: Names, s: SettingView) -> work.Setting:
@@ -102,7 +105,7 @@ def card(n: Names, c: CardView) -> work.Card:
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),
         settings=[setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
-        work=c.work, one_place=c.one_place, every_job=c.every_job, unfilled=c.unfilled, nobody_on=c.nobody_on, no_room=c.no_room, share_ask=c.share_ask, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), goes_at=c.goes_at, mixable=c.mixable, crews_job=c.crews_job, theirs=None if c.theirs is None else [n.thing(kind, who) for kind, who in c.theirs], queue_as=c.queue_as, may_queue=c.may_queue, opens_at=c.opens_at, glows=c.glows, in_sight=c.in_sight,
+        work=c.work, one_place=c.one_place, every_job=c.every_job, unfilled=c.unfilled, nobody_on=c.nobody_on, no_room=c.no_room, share_ask=c.share_ask, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), goes_at=c.goes_at, cannot_go=_cannot_go(n, c.cannot_go), hurts=hurts(n, c.hurts), mixable=c.mixable, crews_job=c.crews_job, theirs=None if c.theirs is None else [n.thing(kind, who) for kind, who in c.theirs], queue_as=c.queue_as, may_queue=c.may_queue, opens_at=c.opens_at, glows=c.glows, in_sight=c.in_sight,
         times=c.times, done_work=c.done_work, work_a_day=c.work_a_day, gives=list(c.gives), makes=n.amounts(c.makes),
         hour=_hour(n, c.hour), round_hour=_hour(n, c.round_hour),
     )

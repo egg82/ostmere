@@ -85,9 +85,9 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
         return Cant(person, Why.BUSY, job)
     if person in leaves_out(town, card):
         return Cant(person, Why.LEFT_OUT)
-    if person in in_bed(town) or card.id in off_work(town, person):
-        return Cant(person, Why.HURT)
-    return Cant(person, Why.GONE) if away(town, person) else None
+    if away(town, person):
+        return Cant(person, Why.GONE)
+    return Cant(person, Why.HURT) if person in in_bed(town) or card.id in off_work(town, person) else None
 
 
 def away(town: Town, person: PersonId) -> bool:

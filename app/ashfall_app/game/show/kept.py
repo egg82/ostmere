@@ -6,16 +6,17 @@ from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join, Op
 from ...design.ids import StateId
 from ...design.parts.levels import Level, Measures
-from ...economy.cardlife.parties import party_now
+from ...economy.cardlife.parties import Cant, party_now
+from ...economy.cardlife.parties import Why as PartyWhy
 from ...economy.cards import state_of
 from ...economy.needs.cures import gives
 from ...economy.skills.tops import NEW, reach
 from ...economy.stages import goes_again
-from ...economy.stores import amount_in
+from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..actions import Refusal, Why
-from ..told import Link, LinkTo
+from ..told import HurtView, Link, LinkTo
 from ..views.choices import Asked
 from ..work import Named
 from .desk import Desk
@@ -46,19 +47,23 @@ def kept_words(d: Desk, refusals: Iterable[Refusal], short_of: int | None = None
     return out
 
 
-def run_waits(d: Desk, card: Card) -> str | None:
-    """What a run that goes by itself says of its party while it can't leave (EN89): who can't go, by name, and how many places
-    stand empty, for somebody lost for good is not named."""
+def run_waits(d: Desk, card: Card) -> tuple[str | None, tuple[Refusal, ...], tuple[HurtView, ...]]:
+    """What a run that goes by itself says of its party while it can't leave (EN89): how many places stand empty, for somebody
+    lost for good is not named; who can't go; and the days of those of them who are hurt."""
     state = state_of(d.save.economy, card.id)
     if not goes_again(state, card) or state.trip or state.next_party is None:
-        return None
+        return None, (), ()
     party = party_now(d.at.town, card)
-    refusals = [Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in party.missing if c.person in d.met]
-    words = kept_words(d, refusals)
-    said = [f"{words[Named.PERSON, who]}: {words[Named.KEEPS, by]}" for r in refusals for who, by in r.people]
-    if (short := party.least - len(party.people)) > 0:
-        said.append(d.words.page["need_more_people"].replace("{n}", str(short)))
-    return ". ".join(said) or None
+    cant = tuple(c for c in party.missing if c.person in d.met)
+    short = party.least - len(party.people)
+    more = d.words.page["need_more_people"].replace("{n}", str(short)) if short > 0 else None
+    return more, tuple(Refusal(WHY[c.why], people=((c.person, keeps(c)),)) for c in cant), hurts_of(d.at.town, cant)
+
+
+def hurts_of(town: Town, cant: Iterable[Cant]) -> tuple[HurtView, ...]:
+    """Somebody the story put to bed has no days of their own, so nobody can say for how long."""
+    kept = {c.person for c in cant if c.why is PartyWhy.HURT}
+    return tuple(HurtView(h.person, h.bed_until, h.work_until) for h in town.economy.hurts if h.person in kept)
 
 
 def halves(d: Desk, refusals: Iterable[Refusal]) -> Mapping[CardId, tuple[Asked, ...]]:
