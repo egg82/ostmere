@@ -190,6 +190,15 @@ def test_the_time_on_a_tile_is_the_time_the_tap_takes(part: int, tiles: list[tup
         assert lasts <= tile.tap_takes + 1 if joined else abs(lasts - tile.tap_takes) <= 1, "others may join a stage as it starts"
 
 
+@pytest.mark.xfail(strict=True, reason="869: a stage not begun says its time with the player's hands alone, and the exact one is an instant for each such job")
+def test_a_stage_not_begun_says_the_length_its_bar_will_have(tiles: list[tuple[Save, CardView]], made: Catalogue) -> None:
+    for save, tile in tiles:
+        if tile.stages is None or state_of(save.economy, tile.card).work is not None:
+            continue
+        ends = seen(did(save, made, Send(tile.card, ())), made, tile.card).ready_at
+        assert ends is not None and tile.tap_takes is not None and abs(ends - save.economy.time - tile.tap_takes) <= 1, tile.card
+
+
 def test_with_others_on_the_job_its_time_and_its_end_count_them(town: Save, made: Catalogue) -> None:
     track, theirs = CardId("larder_floor"), MixId("theirs")
     alone = seen(town, made, track).tap_takes
