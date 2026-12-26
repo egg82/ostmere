@@ -115,6 +115,7 @@
 .mt-shade > .sheet { box-sizing: border-box; width: 100%; max-width: 30rem; max-height: calc(100dvh - 2.75rem); overflow-y: auto; padding: 1rem 1.1rem 0; background: var(--raise); }
 .mt-stores { margin: .5rem; font-size: var(--t-body); }
 .mt-on:empty { display: none; }
+.mt-users { flex: 1 0 100%; margin: 0; padding: 0 .65rem .25rem; color: var(--ink-dim); font-size: var(--t-meta); overflow-wrap: anywhere; }
 .mix-head > .th-slot { display: flex; min-width: 0; }
 .mix-head .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
 .mix-head > .refused:empty { display: none; }
