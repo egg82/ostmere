@@ -19,13 +19,13 @@ function laidBy(ctx: ScreenContext, p: Wire["Price"]): HTMLElement {
   return node;
 }
 
-/** "11 → 8". What there is of what is asked, "5 / 12", where that is short, or where the store itself doesn't change as it is read. */
+/** "11 → 8", or "4" where a part of a piece leaves the whole count as it was. What there is of what is asked, "5 / 12", where that is short. */
 export function taken(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLElement {
   if (p.have_units === null) return el("b", "need-have", itemsNeeded(p.need_units));
   if (p.need_units > 0 && p.laid_units >= p.need_units) return laidBy(ctx, p);
   const store = storeOf(view, p.store), there = store?.now ? heldAt(store.now, ctx.now()) : p.have_units - p.laid_units;
   const was = itemsStored(store, there), then = itemsStored(store, Math.max(0, there - (p.need_units - p.laid_units)));
-  if (shortBy(p) > 0 || was === then) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(Math.min(p.have_units, p.need_units)), cap: itemsNeeded(p.need_units) }));
+  if (shortBy(p) > 0) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(Math.min(p.have_units, p.need_units)), cap: itemsNeeded(p.need_units) }));
   return change(ctx, was, then);
 }
 
