@@ -1,5 +1,6 @@
 """What the lines say of the road's lamps as they are bound and paid for (EN73, EN162), worked from the sheets by hand."""
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 from tests.story import small as story
@@ -55,3 +56,12 @@ def test_each_thing_taken_off_an_order_gives_its_lamps_back(made: Catalogue, nam
 def test_the_orders_card_says_what_each_gives_back(made: Catalogue) -> None:
     text = said(road(made, (4, 4, 4)), made, "card_orders_set.lamps")
     assert "beds give back 1 lamp, the stones 2, and what a working feeds first 3." in text
+
+
+@pytest.mark.parametrize(("lamps", "days"), [((2, 2, 2), 2), ((4, 4, 3), Fraction(1, 3)), ((4, 4, 4), 0)])
+def test_the_share_for_the_new_lamps_is_a_third_of_a_day_a_cairn(made: Catalogue, lamps: tuple[int, int, int], days: Fraction) -> None:
+    assert asked(road(made, lamps, o_cold="lodge"), made, "lodge_share_new") == days
+
+
+def test_the_fill_in_card_gives_the_new_lamps_days(made: Catalogue) -> None:
+    assert "and 2 days of your share." in said(road(made, (2, 2, 2), o_cold="lodge"), made, "card_fill_in.3.v2")

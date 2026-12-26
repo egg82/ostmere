@@ -17,6 +17,7 @@ from ..stores import acts
 from .asked import TownAsked, amount
 
 SECOND_WORKING = EffectId("iv-7/r_beacon_second")
+LODGE_SHARE = EffectId("iv-7/r_lodge_share")
 
 
 def _facts(town: TownAsked) -> KeptFacts:
@@ -35,6 +36,10 @@ def _new_lamps(town: TownAsked) -> int:
 def _lodge_stones_total(town: TownAsked) -> Fraction:
     bound = town.at.town.economy.tallies.get(BOUND, 0)
     return Fraction(sum(price(town.at.town, bound + lamp) for lamp in range(_new_lamps(town))))
+
+
+def _lodge_share_new(town: TownAsked) -> Fraction:
+    return amount(town.at.town.plan.catalogue.effects[LODGE_SHARE]) * _new_lamps(town)
 
 
 def _beacon_share_total(town: TownAsked) -> Fraction:
@@ -63,7 +68,8 @@ def _lamps_back(off: str) -> Callable[[TownAsked], Answer]:
 
 
 LAMPS: Mapping[str, Callable[[TownAsked], Answer]] = {
-    "lodge_stones_total": _lodge_stones_total, "beacon_share_total": _beacon_share_total,
+    "lodge_stones_total": _lodge_stones_total, "lodge_share_new": _lodge_share_new,
+    "beacon_share_total": _beacon_share_total,
     "last_lamp_filled": _last_lamp_filled,
     "lamps_back_beds": _lamps_back("beds"), "lamps_back_stones": _lamps_back("stones"), "lamps_back_working": _lamps_back("first"),
 }
