@@ -1,4 +1,4 @@
-// A job that waits is flat, also when the player's mix has the hands on its line, and "When ready" is all there is to press (SC23):
+// A job that waits is flat, also when the player's mix has the hands on its line, and "When ready" is all there is to ask with (SC23):
 // filled means that work is being done on it now.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -17,8 +17,9 @@ async function row(change: Partial<Card>): Promise<FakeEl> {
 
 const STATES = ["running", "ready", "busy", "unready"];
 const has = (node: FakeEl): string[] => STATES.filter((s) => node.classList.contains(s));
+/** What a press asks for something with: a flat row and the dots only open the card. */
 const pressable = (node: FakeEl): string[] => node.querySelectorAll("button")
-  .filter((b) => !b.hidden && !b.closest(".card-sheet, dialog") && !b.classList.contains("card-more") && b.getAttribute("aria-disabled") !== "true")
+  .filter((b) => !b.hidden && !b.closest(".card-sheet, dialog") && !b.classList.contains("card-more") && !b.classList.contains("card-tap"))
   .map((b) => b.textContent!);
 
 const none = { reason: null, unmet: ["Stairs 2 · have 0"], halves: [], short: [], waits_for: [], unfelt: null };
@@ -26,8 +27,7 @@ const waits = { blocked: none, at_place: null, unmet_need: null, settings: [], m
 for (const [how, change] of [["a tap's", { queue_as: "tap" as const }], ["the mix's", { queue_as: "run" as const, done_work: 5 }]] as const) {
   const node = await row({ ...waits, ...change });
   assert.deepEqual(has(node), ["unready"], `${how} job that waits is flat`);
-  assert.equal(node.querySelector(".card-tap")!.getAttribute("aria-disabled"), "true", how);
   assert.deepEqual(pressable(node), ["When ready"], `${how}: one button`);
 }
-// control: the same row that can be started is raised
-assert.deepEqual(has(await row({ blocked: null, unmet_need: null, one_tap: "start", queue_as: "tap", opens_at: null })), ["ready"]);
+// control: the same row that can be started is raised. The made card is short of a store, which a start would not be (775).
+assert.deepEqual(has(await row({ blocked: null, unmet_need: null, one_tap: "start", queue_as: "tap", opens_at: null, price: [] })), ["ready"]);

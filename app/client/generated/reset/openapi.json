@@ -725,7 +725,8 @@
             "set_queue": "#/components/schemas/SetQueue",
             "set_rules": "#/components/schemas/SetRules",
             "size_carts": "#/components/schemas/SizeCarts",
-            "split_store": "#/components/schemas/SplitStore"
+            "split_store": "#/components/schemas/SplitStore",
+            "start_share": "#/components/schemas/StartShare"
           },
           "propertyName": "kind"
         },
@@ -771,6 +772,9 @@
           },
           {
             "$ref": "#/components/schemas/SceneShown"
+          },
+          {
+            "$ref": "#/components/schemas/StartShare"
           }
         ]
       },
@@ -1671,6 +1675,11 @@
             "title": "No Room",
             "type": "boolean"
           },
+          "share_ask": {
+            "description": "The player's mix has no share of this job: a tap asks how much of the day it gets, and `start_share` gives it and starts it.\nWith `nobody_on` it is begun already, and the closed row says that nobody is on it.",
+            "title": "Share Ask",
+            "type": "boolean"
+          },
           "one_tap": {
             "anyOf": [
               {
@@ -1890,6 +1899,7 @@
           "unfilled",
           "nobody_on",
           "no_room",
+          "share_ask",
           "one_tap",
           "blocked",
           "unmet_need",
@@ -2285,7 +2295,15 @@
             "$ref": "#/components/schemas/Words"
           },
           "licence": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null where none asks to be named."
           }
         },
         "required": [
@@ -2297,7 +2315,7 @@
       },
       "Credits": {
         "additionalProperties": false,
-        "description": "Whose sounds and music are heard, where the licence asks for a credit: each once, A to Z. It says nothing of any sound.",
+        "description": "Whose sounds and music are heard and get a credit: each once, A to Z. It says nothing of any sound.",
         "properties": {
           "credits": {
             "items": {
@@ -6771,6 +6789,39 @@
           "waits"
         ],
         "title": "Stage",
+        "type": "object"
+      },
+      "StartShare": {
+        "additionalProperties": false,
+        "description": "A job takes a share of the player's running mix and starts, all of it or nothing. `parts` is the mix `mix` with the share in\nit, as `save_mix` would send it; with no mix yet, `mix` is the page's own id for a new one.",
+        "properties": {
+          "kind": {
+            "const": "start_share",
+            "title": "Kind",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "maxItems": 200,
+            "title": "Parts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "card",
+          "mix",
+          "parts"
+        ],
+        "title": "StartShare",
         "type": "object"
       },
       "Store": {

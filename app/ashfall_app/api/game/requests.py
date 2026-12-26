@@ -49,6 +49,16 @@ class SaveMix(Wire):
     parts: Annotated[list[Part], Field(max_length=MOST_ROWS)]
 
 
+class StartShare(Wire):
+    """A job takes a share of the player's running mix and starts, all of it or nothing. `parts` is the mix `mix` with the share in
+    it, as `save_mix` would send it; with no mix yet, `mix` is the page's own id for a new one."""
+
+    kind: Literal["start_share"]
+    card: Id
+    mix: Id
+    parts: Annotated[list[Part], Field(max_length=MOST_ROWS)]
+
+
 class DeleteMix(Wire):
     """The server removes every rule that runs the mix, and takes it out of every mix that holds it, in the same action."""
 
@@ -137,7 +147,7 @@ class SceneShown(Wire):
 
 type Action = Annotated[
     AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
-    | SizeCarts | SceneShown,
+    | SizeCarts | SceneShown | StartShare,
     Field(discriminator="kind"),
 ]
 

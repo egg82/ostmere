@@ -13,7 +13,7 @@ from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, running
 from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, waiting
-from ...economy.hands.people import getting_food, in_town, jobs_of_crews, one_named
+from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
 from ...economy.stages import finished
@@ -79,13 +79,14 @@ def days(d: Desk) -> tuple[DayView, ...]:
 
 
 def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add: frozenset[CardId], person: PersonId | None) -> DayView:
-    day, now, known = d.save.economy.days.get(who, Day(None)), runs(d.at.town, who), {m.id for m in d.save.economy.mixes}
+    key = day_key(d.at.town, who) if person else who
+    day, now, known = d.save.economy.days.get(key, Day(None)), runs(d.at.town, key), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
             and all(not isinstance(when, OnStore) or when.store in d.catalogue.stores for when in waits_of(rule))}
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
-    passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, who: replace(day, tap=None)})), who).passed
+    passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
     by = now.by if now.by is not None else next((n for n, rule in kept.items()
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),

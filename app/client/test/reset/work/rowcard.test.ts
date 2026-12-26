@@ -1,4 +1,4 @@
-// A card's upside stands under its name, the number a need has of it stands out, and a row that can't start takes no press (SC23).
+// A card's upside stands under its name, the number a need has of it stands out, and a row that can't start only opens (SC23).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
@@ -40,15 +40,16 @@ assert.equal(stands(send, then, now), true, "control");
 now.cards.find((x) => x.card === "c01")!.upside = "Warmer nights by 2.";
 assert.equal(stands(send, then, now), false);
 
-// short of something, busy or waiting on a need: the row is no button at either size, and a press does nothing
+// short of something, busy or waiting on a need: at either size a press opens the card, and asks for nothing
 const none = { reason: null, unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 for (const change of [{ unmet_need: "Ladder level 3 · have 1", blocked: null }, { blocked: none }, { blocked: { ...none, unmet: ["Stairs 2 · have 0"] } }]) {
   for (const phone of [false, true]) {
     c = await row({ ...change, settings: [], most: 0, one_tap: null, queue_as: null }, phone);
     const tap = c.node().querySelector(".card-tap")!;
-    assert.equal(tap.getAttribute("aria-disabled"), "true", JSON.stringify(change));
+    assert.equal(tap.getAttribute("aria-disabled"), null, JSON.stringify(change));
     tap.click();
-    assert.equal(c.node().querySelector(".card-more")!.getAttribute("aria-expanded"), "false");
+    assert.equal(c.node().querySelector(".card-more")!.getAttribute("aria-expanded"), "true");
+    assert.deepEqual(c.p.server.asked, []);
     assert.equal(c.node().classList.contains("tap-failed"), false);
   }
 }

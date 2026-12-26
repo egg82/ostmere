@@ -5,7 +5,7 @@ import { el, place, rekey } from "../../ui/dom";
 import { goneNodes } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
 import { CardRow } from "./card";
-import { going, type Card } from "./facts";
+import { going, unworked, type Card } from "./facts";
 import type { Looked } from "./looked";
 import { Slots } from "./slots";
 
@@ -61,7 +61,9 @@ export class Deck {
     const there = new Map(view.cards.map((c) => [c.card, c]));
     // one that has gone to its place stands here until the page is opened again
     const cards = view.cards.filter((c) => opening || c.group !== null || slots.has(c.card));
-    const wanted = new Map(cards.map((c) => [c.card, this.groupOf(c, view)]));
+    // a begun job that nobody is on stands first of what could be started
+    const first = [...cards].sort((a, b) => Number(unworked(b)) - Number(unworked(a)));
+    const wanted = new Map(first.map((c) => [c.card, this.groupOf(c, view)]));
     const now = ctx.press.now(), since = this.since ?? now, wait = ctx.press.wait(since), opened = slots.open;
     const stand = slots.take(wanted, wait === 0);
     window.clearTimeout(this.late);

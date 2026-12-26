@@ -25,3 +25,6 @@ assert.deepEqual(onDots.filter((r) => r.selector !== ".card-more" && /(^|;)\s*(c
 assert.ok(onDots.some((r) => r.selector.includes(":hover") && r.body.includes("background")), "a hover look");
 assert.ok(onDots.some((r) => r.selector.includes(":active") && r.body.includes("background")), "a pressed look");
 assert.deepEqual(rules.filter((r) => /\.work-card[^\s>,]*:(hover|active|has\([^)]*:(hover|active))/.test(r.selector)).map((r) => r.selector), []);
+
+// "When ready" has a cell of its own as they do (SC23): the same gap after the row, so that no button lies on another (766)
+assert.equal(of(".work-card > .card-queue", "margin"), "0 0 0 4px");

@@ -17,7 +17,7 @@ from ..economy.cards import is_open, state_of
 from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
 from ..economy.hands.mixes import retired_in, shares_of
-from ..economy.hands.people import crews_now, in_town
+from ..economy.hands.people import crews_now, day_key, in_town
 from ..economy.limits.asked import rule_fits, until_fits
 from ..economy.stages import between, finished, mixable, taps
 from ..economy.state import CardShare, Mix, MixShare, PartyRule, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -25,9 +25,9 @@ from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..engine.core.ids import CardId, MixId
 from ..story import steps
-from . import answers
+from . import answers, sharing
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SizeCarts, SplitStore, Why)
+                      SetQueue, SetRules, SizeCarts, SplitStore, StartShare, Why)
 from .answers import Given
 from .calendar import since
 from .going import kept
@@ -56,6 +56,8 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
             return _shown(save, catalogue, action, seam)
         case ChangeSetting():
             return _setting(save, catalogue, action, seam)
+        case StartShare():
+            return sharing.started(save, catalogue, action, seam, do)
         case _:
             town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
             asked = change(save, catalogue, town, action, seam)
@@ -88,7 +90,7 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
         case RunMix(who, mix):
             if not _has(town, mix) or not _here(town, who):
                 return Refusal(Why.GONE)
-            return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(who, mix)
+            return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(day_key(town, who), mix)
         case SetRules():
             return _rules(town, action)
         case SetQueue():
@@ -244,7 +246,8 @@ def _uncounted(entry: Queued) -> Queued:
 
 
 def _rules(town: Town, action: SetRules) -> Change | Refusal:
-    was = town.economy.days.get(action.who)
+    who = day_key(town, action.who)
+    was = town.economy.days.get(who)
     added = _added(action.rules, was.rules if was else ())
     if not _here(town, action.who) or not all(isinstance(rule, TapRule) or _has(town, rule.mix) for rule in added):
         return Refusal(Why.GONE)
@@ -252,7 +255,7 @@ def _rules(town: Town, action: SetRules) -> Change | Refusal:
         return Refusal(why)
     if not all(rule_fits(town, rule) for rule in added):
         return Refusal(Why.BAD_SHAPE)
-    return orders.RulesSet(action.who, action.rules)
+    return orders.RulesSet(who, action.rules)
 
 
 def _queue(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:

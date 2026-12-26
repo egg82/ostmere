@@ -1,4 +1,4 @@
-// A row that is short is flat: it is no button, and a press on it does nothing (SC23).
+// A row that is short is flat: a press on it opens it, and asks for nothing (SC23).
 import assert from "node:assert/strict";
 import { at, price, row, sheet, tap, up, type Card } from "../tiles";
 
@@ -6,8 +6,8 @@ const short: Partial<Card> = { one_tap: null, price: [price("wood", 2, 5), price
 for (const card of [short, { ...short, queue_as: "run", done_work: 0, blocked: { reason: null, unmet: [], halves: [], short: [{ store: "stone", name: "stone", one: null, units: 1 }], waits_for: [], unfelt: null } } satisfies Partial<Card>]) {
   const p = await up(at([card, {}]));
   const press = row(p, "x0").querySelector(".card-tap")!;
-  assert.deepEqual([press.getAttribute("role"), row(p, "x0").querySelectorAll(".card-need").map((n) => n.classList.contains("short"))], ["group", [false, true]]);
+  assert.deepEqual([press.getAttribute("role"), row(p, "x0").classList.contains("ready"), row(p, "x0").querySelectorAll(".card-need").map((n) => n.classList.contains("short"))], [null, false, [false, true]]);
   await tap(p, "x0");
-  assert.ok(!sheet(p, "x0").open);
+  assert.ok(sheet(p, "x0").open);
   assert.deepEqual(p.server.asked, []);
 }

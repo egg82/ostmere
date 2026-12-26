@@ -62,24 +62,25 @@ const busy: Card["blocked"] = { reason: "not now", unmet: [], halves: [], short:
 const line: Partial<Card> = { changes: [], group: null, queue_as: "run", one_tap: null, work: 6 };
 const under: Partial<View> = { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 0, work: 5, lacks: [] }], queued_on: 0 };
 const start = (id: string): FakeEl => row(p, id).querySelector(".card-tap")!;
+const raised = (id: string): boolean => row(p, id).classList.contains("ready");
 const fact = (id: string): string | undefined => row(p, id).querySelector(".card-foot")?.textContent;
 p = await up(at([{ ...line, work: 5 }, { ...line, blocked: busy }], under));
 const running = (id: string): boolean => row(p, id).classList.contains("running");
 assert.equal(running("x0"), true, "it is under way");
-assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "true", "6s"], "its tile is grey, and it says how long it takes");
+assert.deepEqual([running("x1"), raised("x1"), fact("x1")], [false, false, "6s"], "its tile is grey, and it says how long it takes");
 assert.equal(row(p, "x1").querySelector(".card-need"), null, "and no more: nothing is short");
 start("x1").click();
 await wait();
-assert.equal(p.server.asked.length, 0, "a grey button asks for nothing");
+assert.equal(p.server.asked.length, 0, "a tap on a grey one only opens it");
 send(p, at([line, line]));
-assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled"), fact("x1")], [false, "false", "6s"]);
+assert.deepEqual([running("x1"), raised("x1"), fact("x1")], [false, true, "6s"]);
 start("x1").click();
 await wait();
 assert.equal(p.server.asked.length, 1);
 send(p, at([line, { ...line, blocked: { ...busy, short: [{ store: "s", name: "s", one: null, units: 1 }] } }], under));
-assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled")], [false, "true"], "one that is short of something can't be started");
+assert.deepEqual([running("x1"), raised("x1")], [false, false], "one that is short of something can't be started");
 p = await up(at([line, { ...line, group: "could_start", blocked: busy }], { ...under, opened: null }));
-assert.deepEqual([running("x1"), start("x1").getAttribute("aria-disabled")], [false, "true"], "after the opening it is the same tile");
+assert.deepEqual([running("x1"), raised("x1")], [false, false], "after the opening it is the same tile");
 
 const day = { ...base.days[0]!, active: null };
 const above = (): boolean => {

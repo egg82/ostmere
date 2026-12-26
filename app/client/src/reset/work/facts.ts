@@ -110,3 +110,6 @@ export const going = (view: View, card: Card): boolean => underWay(view, card) |
 /** Something else has the hands, for a card of the opening that is short of nothing: it can't be started yet, though it could be soon. */
 export const held = (view: View, card: Card): boolean =>
   view.opened !== null && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && !worked(view, card);
+
+/** Begun, with no share in the player's mix (765). */
+export const unworked = (card: Card): boolean => card.share_ask && card.nobody_on;

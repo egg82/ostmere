@@ -38,8 +38,8 @@ export function tapPart(ctx: ScreenContext): Part {
     said: doing.said,
     draw: (drawn) => {
       card = drawn.card.card;
-      run = runOnce(drawn.view, drawn.card);
-      tap = run ? "start" : drawn.card.one_tap;
+      run = drawn.card.share_ask ? null : runOnce(drawn.view, drawn.card);
+      tap = drawn.card.share_ask ? null : run ? "start" : drawn.card.one_tap;
       why = drawn.card.blocked && blockedLines(ctx, drawn.card.blocked);
       doing.draw(drawn.view);
       show();
