@@ -89,7 +89,7 @@ def test_the_first_two_days_have_a_fire_from_when_it_is_lit_music_that_goes_on_p
         return [(s.plays, s.pieces, s.place) for s in view(save, made).sounds]
 
     fire = (Plays.BED, ("small_fire",), "town")
-    music = (Plays.MUSIC, ("still_first_mood", "still_first_mood_b", "music_spaces_between"), None)
+    music = (Plays.MUSIC, ("quiet_roe", "quiet_fruits"), None)
     assert said(new) == []
     assert said(lit) == [fire]
     assert said(evening) == [fire, music, (Plays.ONCE, ("wolf_howl",), None)]
@@ -99,11 +99,13 @@ def test_the_first_two_days_have_a_fire_from_when_it_is_lit_music_that_goes_on_p
 def test_every_sound_of_the_first_two_stretches_with_a_recording_is_sent_with_it() -> None:
     made = compiled_found()[0]
     mine = {s.id: s for s in made.screens if s.kind == "screen" and "asset" in s.fields and s.stretch in ("i-0", "i-1")}
-    assert mine
+    placed = {i for i, s in mine.items() if "on_line" in s.fields}
+    assert len(mine) > len(placed) > 0
     new = begun(made)
     first = replace(struck(new), story=replace(new.story, seen={**new.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_evening", "t_h1")}}))
     save = past_opening(begun(made), made)
     since = next(iter(save.story.since.values()))
     seen = {**save.story.seen, **{BeatId(b): since for b in ("SL1", "B5")}}
     got = {s.sound: s.pieces for each in (first, replace(save, story=replace(save.story, seen=seen))) for s in view(each, made).sounds}
-    assert [i for i in mine if not got.get(i)] == []
+    assert [i for i in mine if i not in placed and not got.get(i)] == []
+    assert placed.isdisjoint(got)   # each plays with its line alone (SC62)

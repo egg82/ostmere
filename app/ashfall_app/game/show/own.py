@@ -43,7 +43,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "mix_on_now", "mix_draft", "other_stores", "turn_on", "turn_off", "level_music", "level_others", "level_now", "music_plays", "music_seldom", "music_sometimes", "music_often", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "heading/order_all", "order_own", "order_none", "order_none_waits", "order_who", "order_who=hand", "order_who=rested", "order_who=best", "order_twice", "order_twice=off", "order_twice=on",
              "order_me", "order_me=never", "order_me=dark", "order_me=any", "order_nobody", "order_last", "order_you",
              "words_once", "ask_keep", "devices_signs_out", "devices_signs_out_this",
-             "heading/every_day", "share_day", "share_none", "share_itself", "jobs_more",
+             "heading/every_day", "share_day", "share_none", "share_itself", "jobs_more", "many/jobs_more",
              )
 """A heading is `heading/<id>` and a wait's word `wait/<id>`, since other words share their ids, and the plural of an item is `many/<id>`.
 What of a row's text is a link is `link_words/<id>`, and the address it opens `link/<id>`."""
