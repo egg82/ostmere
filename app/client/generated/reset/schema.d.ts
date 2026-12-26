@@ -2983,7 +2983,7 @@ export interface components {
          * @description Why a card's next stage hasn't started.
          * @enum {string}
          */
-        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "nothing";
+        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing";
         /**
          * Waste
          * @description A card in the running mix whose store is full.

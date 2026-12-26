@@ -42,7 +42,7 @@ from ..sharing import asks_share, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
 from .tasks.everyday import everyday
-from .kept import found_at, waited_on
+from .kept import found_at, run_waits, waited_on
 from .next.opens import may_queue, opens_at
 from .head import change
 
@@ -140,7 +140,7 @@ def _card(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardView:
         inputs=tuple((store, one_round.towards(town, state, store), n) for store, n in wants.items()), laid=laid, least=party.least if party else 0,
         most=(first(party.slots, d.facts.holds) or 0) if party else 0, if_empty=if_empty(d, card), usual=_usual(d, card, party, state), settings=settings,
         back_at=trip.back_at if trip and trip.back_at > d.save.economy.time else None, place=card.place, in_sight=card.on_tasks, group=_group(card, running, why, changes), changes=changes,
-        matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else None, unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
+        matters=_matters(running or turn is not None, Wait.PILE in why or bool(short), wants, need is not None), unmet_need=need.words if need else run_waits(d, card), unmet_link=need.link() if need else None, unmet_halves=need.asked if need else None, ready_at=ready if running else turn[1] if turn else None, out=tuple(p for p in trip.people if p in d.met) if trip else (),
         stage_rows=tuple(StageView(n, n <= state.stage, tuple(takes.items()), ()) for n in range(1, (card.stages or 0) + 1)),
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=int((first(card.work_hh, d.facts.holds) or 0) * HOUR), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,

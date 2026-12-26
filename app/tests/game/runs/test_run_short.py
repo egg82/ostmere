@@ -1,0 +1,62 @@
+"""Who a waiting run's card names, and whose place it leaves empty (EN89): iii-8's card over the real sheets."""
+from dataclasses import replace
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.ids import PersonId
+from ashfall_app.game.actions import Send
+from ashfall_app.game.doing import Given, do
+from ashfall_app.game.known import Seam
+from ashfall_app.game.save import Save
+from ashfall_app.game.show.whole import shown
+from tests.economy.small import DAY, HOUR
+from tests.game.runs.test_run_again import RUN, TWO, hurt, looked_in, on, sent_once, trip
+from tests.story import small as story
+from tests.story.conftest import made
+
+__all__ = ["made"]
+
+WILLIAM, RALPH = TWO
+ISABELLA = PersonId("isabella")
+
+
+def line(save: Save, made: Catalogue) -> str:
+    read = replace(save, story=replace(save.story, unshown=()))
+    view = shown(read, made, Seam())
+    return next(c for c in view.cards if c.card == RUN).unmet_need or ""
+
+
+def due(save: Save, made: Catalogue) -> Save:
+    return on(looked_in(on(save, made, 3 * DAY), made), made, HOUR)
+
+
+def test_a_carrier_who_can_come_back_is_named_as_the_one_who_cant_go(made: Catalogue) -> None:
+    save = on(sent_once(made), made, 2 * DAY)
+    save = on(hurt(save, RALPH, save.economy.time + 2 * DAY), made, DAY + HOUR)
+
+    said = line(save, made)
+
+    assert trip(save) is None and "Ralph" in said and "more needed" not in said
+
+
+def test_a_lost_carriers_place_stays_empty_until_the_player_picks_somebody(made: Catalogue) -> None:
+    save = story.with_states(on(sent_once(made), made, 2 * DAY), ralph_is="dead", pair_at="town")
+
+    waiting = due(save, made)
+
+    assert trip(waiting) is None and line(waiting, made) == "1 more needed"
+    given = do(waiting, made, Send(RUN, (WILLIAM, ISABELLA)), Seam())
+    assert isinstance(given, Given)
+    went = trip(on(given.save, made, HOUR))
+    assert went is not None and went.people == (WILLIAM, ISABELLA)
+
+
+def test_with_both_carriers_lost_nobody_goes_and_two_are_needed(made: Catalogue) -> None:
+    save = story.with_states(on(sent_once(made), made, 2 * DAY), ralph_is="dead", william_is="hollowed")
+
+    waiting = due(save, made)
+
+    assert trip(waiting) is None and line(waiting, made) == "2 more needed"
+
+
+def test_a_run_between_two_with_everybody_well_says_nothing_of_the_party(made: Catalogue) -> None:
+    assert line(on(sent_once(made), made, 2 * DAY), made) == ""

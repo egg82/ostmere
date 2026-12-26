@@ -23,7 +23,7 @@ from ...economy.changes import price as due
 from ...economy.hands.mixes import retired
 from ...economy.limits.pot import NO_MEAL, stocked
 from ...economy.loop import Instant, Loop
-from ...economy.stages import finished, goes, price, unlisted
+from ...economy.stages import finished, goes, unlisted
 from ...economy.stores import Town, shut
 from ...engine.core.ids import CardId, LineKey, StoreId
 from ...story.lines import TELLING, fill, versions
@@ -220,7 +220,7 @@ class Desk:
         if self.first_day:
             return tuple(s for s, when in self.catalogue.opens.stores.items() if self.facts.holds(when))
         there, looked = self.save.economy.stores, self.real.page.looked.stores
-        asked = {store for card in self.cards for store in price(card, self.facts)}
+        asked = {store for card in self.cards for store in self.at.town.takes(self.at.town, card)}
         had = {s for s, seg in there.items() if not self.held or s in looked or seg.start_value}
         return tuple(sorted((had | asked) & self.catalogue.shown_stores))
 

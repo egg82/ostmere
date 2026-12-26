@@ -222,6 +222,11 @@ class Catalogue:
         return {s.id: s.level for s in self.states.values() if s.level is not None}
 
     @cached_property
+    def priced_in_points(self) -> frozenset[CardId]:
+        return frozenset(t.card for e in self.effects.values() if e.on is On.WORTH and e.unit == "points"
+                         for t in e.reaches if isinstance(t, CardTarget))
+
+    @cached_property
     def from_inside(self) -> Mapping[StoreId, Move]:
         """The take of a scene from inside a part of each store that has one, with the rates that say how large the part is."""
         return {m.store: m for beat in self.beats.values() for m in beat.moves if m.inside and m.takes and self.effects.keys() >= {*m.inside}}

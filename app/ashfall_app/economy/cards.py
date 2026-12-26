@@ -14,15 +14,17 @@ from ..design.parts.worked_out import left_at
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from .cardlife.comes_round import not_yet
 from .cardlife.hurts import mended
-from .cardlife.odds import can_hurt, odds_now, parts
+from .cardlife.odds import odds_now, parts
 from .changes import ends, held, shift
 from .fires import taken_along
 from .food import fed
 from .hands.by_share import by_share
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
-from .stages import between, by_level, finished, goes, needs_met, own_days, price, takes_hands, taps
+from .limits.runs import spent_on
+from .stages import between, by_level, finished, goes, needs_met, own_days, takes_hands, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back, drilled
@@ -47,6 +49,8 @@ class Wait(Enum):
     """Nobody has been sent, too few can go, or somebody picked can't (cardlife/parties.py, `party_now`)."""
     DAY = "day"
     """The player's day is on another card."""
+    DAYS = "days"
+    """It goes by itself, and not yet (EN89, EN90)."""
     NOTHING = "nothing"
     """As the card is set, nothing can come of it for whoever would go."""
 
@@ -57,7 +61,7 @@ def state_of(economy: Economy, card: CardId) -> CardState:
 
 def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     """What starting takes, from the pile and then the store: the stage's price, and food for those who leave with it."""
-    out = {store: int(n * QUANTITY_SCALE) for store, n in price(card, town.facts).items() if n}
+    out = {store: int(n * QUANTITY_SCALE) for store, n in town.takes(town, card).items() if n}
     if trip and state_of(town.economy, card.id).trip is None:
         out = walked_now(town, card, fed(town, card, trip, out))
     return {store: n for store, n in out.items() if n}
@@ -108,6 +112,7 @@ WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
     (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts)),
+    (Wait.DAYS, lambda town, card: not_yet(town.economy, town.plan.catalogue, card)),
     (Wait.PILE, _short),
     (Wait.TAP, _untapped),
     (Wait.PARTY, _nobody_goes),
@@ -169,7 +174,7 @@ def _start(town: Town, card: Card) -> Economy:
     for store, n in took.items():
         if (left := n - state.pile.get(store, 0)) > 0:
             stores[store] = put(amount_in(economy, store) - left, economy.time)
-    return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started})
+    return spent_on(town, card.id, took, replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards={**economy.cards, card.id: started}))
 
 
 def passes_in(card: Card, facts: Facts) -> int:
@@ -221,22 +226,6 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
             quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
             out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole * RATE_SCALE - state.work.start_value)
     return out
-
-
-def stops_short(town: Town, card: Card) -> bool:
-    """Its last stage is done, somebody could be hurt by what comes, and no visit has let it go on (EN51)."""
-    state = state_of(town.economy, card.id)
-    last = card.stages is None or state.stage + 1 >= card.stages
-    return last and not state.held and can_hurt(card, state.chances)
-
-
-def held_up(economy: Economy, card: CardId) -> Economy:
-    return replace(economy, cards={**economy.cards, card: replace(state_of(economy, card), held=True, lit=False)})
-
-
-def let_on(economy: Economy) -> Economy:
-    """Somebody is looking: whatever stopped one step short can finish."""
-    return replace(economy, cards={c: replace(s, lit=True) if s.held else s for c, s in economy.cards.items()})
 
 
 def finish(town: Town, card: Card) -> tuple[Economy, Finished]:

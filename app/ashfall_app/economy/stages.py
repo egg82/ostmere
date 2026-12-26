@@ -19,7 +19,12 @@ def under_way(state: CardState) -> bool:
 
 
 def finished(state: CardState, card: Card) -> bool:
-    return card.stages is not None and state.stage >= card.stages
+    return card.stages is not None and card.between is None and state.stage >= card.stages
+
+
+def goes_again(state: CardState, card: Card) -> bool:
+    """It has had its first, and goes by itself from then on (EN89)."""
+    return card.between is not None and state.stage >= (card.stages or 0)
 
 
 def mixable(state: CardState, card: Card) -> bool:

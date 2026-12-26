@@ -41,7 +41,7 @@ def picked(town: Town, card: Card, people: tuple[PersonId, ...]) -> Picked | Ref
         return Refusal(Why.BAD_SHAPE)
     if not set(people) <= set(could_go(card.doer)):
         return Refusal(Why.NOT_OFFERED)
-    stops = not people and card.stages is None and parties.comes_off(town, card)
+    stops = not people and (card.stages is None or card.between is not None) and parties.comes_off(town, card)
     was, economy = state_of(town.economy, card.id), send(town.economy, card.id, people, stops)
     named = replace(state_of(economy, card.id), trip=None)
     there = replace(town, economy=replace(economy, cards={**economy.cards, card.id: named}))

@@ -13,7 +13,8 @@ from ..plan import town_stores
 from ..shares import Use, Worker
 from ..stages import finished
 from ..state import CardState, Day
-from ..stores import Town, amount_in, cap, line_use, uses, wanting
+from ..cardlife.piles import wanting
+from ..stores import Town, amount_in, cap, line_use, uses
 from .cellar import packed
 
 
