@@ -10,6 +10,7 @@ from ..design.parts.kept import Holder
 from ..design.ids import EffectId
 from .cardlife.odds import built
 from .working.chain import rates_of
+from .nights.lenses import CRACK
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
@@ -42,7 +43,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.YIELD: {"fires each load": 1, "times": 1}},
     # What the beds bear (EN115).
     "S2": {On.YIELD: {"times": 7, "fraction": 4}},
-    "S3": {On.CAP: {"lamps": 2, "elsewhere": 6, "lamp_can": 1}, On.ODDS: {"fraction": 3},
+    "S3": {On.CAP: {"lamps": 2, "elsewhere": 6, "lamp_can": 1}, On.ODDS: {"fraction": 2},
            On.NEED: {"measures": 3, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 14},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
     "S4": {On.CAP: {"nights": 6, "half_nights": 4, "steps": 3, "runs": 2, "loads_a_stay": 1, "walk_bag": 2, "cache": 1},
@@ -100,7 +101,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling,
-                       *plan.raiding, *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)}
+                       *plan.raiding, *(e for e in (catalogue.effects.get(CRACK),) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 
