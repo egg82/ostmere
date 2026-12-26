@@ -2,7 +2,7 @@
 // with no finger near (shell/press.ts), and the screen holds still as one does (SC22).
 import { scrollPageBy, scrolled } from "../frame/scroll";
 import { el, place, rekey, setText } from "../../ui/dom";
-import { goneNodes } from "../party/ended";
+import { GoneLines } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
 import { CardRow } from "./card";
 import { folding } from "./every/day";
@@ -32,6 +32,7 @@ export class Deck {
   private readonly slots = new Slots(GROUPS.map((g) => g.group), ["every_day"]);
   private rows = new Map<string, CardRow>();
   private late: number | undefined;
+  private readonly lines: GoneLines;
   /** The jobs that ended since the page was opened: each keeps its place and its line, though the server may tell of it no more. */
   private ends: View["ended"] = [];
   /** Since when a card has been waiting to come or go. */
@@ -51,6 +52,7 @@ export class Deck {
     this.moreKey.type = "button";
     this.moreKey.addEventListener("click", () => { this.folded.clear(); this.again(); });
     this.more.append(this.moreKey);
+    this.lines = new GoneLines(ctx.press, ctx.last.cleared);
   }
 
   get boxes(): HTMLElement[] { return this.groups.map((g) => g.box); }
@@ -61,7 +63,7 @@ export class Deck {
   /** Whether it is on the page, or will be as the page is next opened. */
   shows(card: string): boolean { return !this.slots.open || this.slots.has(card); }
   /** The next draw is an opening of the page. */
-  forget(): void { this.slots.forget(); this.ends = []; }
+  forget(): void { this.slots.forget(); this.ends = []; this.lines.forget(); }
 
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening all stand together, as on today's page. */
@@ -89,7 +91,6 @@ export class Deck {
     const stand = slots.take(wanted, wait === 0);
     window.clearTimeout(this.late);
     this.since = slots.waits(wanted) ? since : null;
-    if (this.since !== null) this.late = window.setTimeout(this.again, wait);
     const steady = keepStill(this.page, this.rows, (id) => opened && slots.has(id));   // none as the page is opened
     const order = Array.from(stand.values()).flat();
     // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
@@ -100,7 +101,7 @@ export class Deck {
     this.rows = next;
     for (const g of this.groups) {
       const mine = stand.get(g.group)!;
-      g.gone.replaceChildren(...(g.group === "changed" && !opening ? goneNodes(ctx, { ...view, ended: view.ended.filter((e) => e.card !== null && !next.has(e.card)) }) : []));
+      if (g.group === "changed") g.gone.replaceChildren(...this.lines.draw(ctx, { ...view, ended: opening ? [] : view.ended.filter((e) => e.card !== null && !next.has(e.card)) }));
       const n = mine.length + g.gone.childElementCount;
       // the block is in no count
       g.title.replaceChildren(...(g.word ? [ctx.word(g.word), ...(g.group === "every_day" ? [] : [" ", el("span", "group-n", String(n))])] : []));
@@ -110,6 +111,8 @@ export class Deck {
       place(g.list, [...mine.map((id) => next.get(id)!.node), ...(folds > 0 ? [this.more] : [])]);
       if (g.group === "every_day" && folds === 0) this.more.remove();
     }
+    const due = Math.min(this.since === null ? Infinity : wait, this.lines.due);
+    if (due < Infinity) this.late = window.setTimeout(this.again, due);
     // everyday jobs aren't counted among the four cards, but their block is a group
     if (!opened) {
       const cards = order.filter((id) => wanted.get(id) !== "every_day").length, filled = this.groups.filter((g) => g.word && !g.box.hidden).length;
