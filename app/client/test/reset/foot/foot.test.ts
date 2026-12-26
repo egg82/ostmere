@@ -21,7 +21,7 @@ function type(text: string): void {
 const send = (): FakeEl => part(".sm-feedback .main-button");
 const line = (): string => part(".sm-feedback .sm-note").textContent;
 const rowSays = (): string => part(".sm-feedback-row > .sm-head > .sm-state").textContent;
-/** The rail's five: another device, feedback, notifications, credits, sound. */
+/** The rail's three: the settings, feedback, sound. */
 const cell = (p: Page, n: number): FakeEl => p.root.querySelectorAll(".foot > .sm-cell")[n]!;
 const openRows = (): string[] => sheet()!.querySelectorAll(":scope > .sm-row").filter((r) => r.querySelector(":scope > .sm-head")!.getAttribute("aria-expanded") === "true").map((r) => r.className);
 const bodies = (): number => sheet()!.querySelectorAll(":scope > .sm-row > .sm-body").filter((b) => !b.hidden).length;
@@ -54,7 +54,7 @@ await wait(5);
 assert.equal(sheet(), null, "back leaves the sheet up");
 assert.equal(p.server.sent.length, 0);
 
-// on every tab "More" is the last of the tabs, and nothing else under the tab leads where its rows do
+// on every tab the settings are the last of the tabs, and nothing else under the tab leads where its rows do
 p = await page(["map/all"]);
 const tabs = p.root.querySelectorAll(".tab").filter((t) => !t.hidden && !t.classList.contains("sm-more"));
 assert.ok(tabs.length > 1, "a payload with one tab shows nothing of the others");
@@ -63,7 +63,7 @@ for (const tab of tabs) {
   tab.click();
   await wait(5);
   assert.equal(p.root.querySelector(".tabs")!.children.at(-1)!.classList.contains("sm-more"), true);
-  assert.equal(p.root.querySelector(".sm-more")!.textContent, word("more_tab"));
+  assert.equal(p.root.querySelector(".sm-more")!.textContent, word("settings"));
   const links = [...p.root.querySelectorAll("button"), ...p.root.querySelectorAll("a")]
     .filter((b) => !b.closest(".foot") && !b.closest(".sm-more") && moved.includes(b.textContent));
   assert.deepEqual(links.map((b) => b.textContent), [], `a link under the ${tab.dataset["tab"]} tab`);
@@ -77,7 +77,7 @@ p.root.querySelector(".question-row")!.click();
 assert.ok(p.root.querySelector(".question-screen"), "no question is up");
 assert.equal(p.root.querySelector(".sm-more"), null, "More is up over a question");
 
-// the sheet names all five, and one row is open at a time
+// the sheet names all its rows, and one is open at a time
 p = await page(["quiet"]);
 openMore(p.root);
 assert.deepEqual(sheet()!.querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent),
@@ -133,20 +133,31 @@ assert.equal(part("textarea").value, "Kept.");
 assert.equal(send().disabled, false);
 assert.equal(rowSays(), word("unsent"));
 
-// a wide page: the rail's cells each open their own beside themselves, one at a time
+// a wide page: the rail holds Settings, Feedback and Sound, and Settings opens the rows beside itself, without Feedback
 p = await page(["quiet"], () => { Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => undefined }) }); });
 const up = (): string[] => sheet()?.children.map((k) => k.className) ?? [];
+assert.deepEqual(p.root.querySelectorAll(".foot > .sm-cell").map((c) => c.textContent), [word("settings"), word("feedback_open"), word("sound")]);
+assert.equal(cell(p, 0).dataset["part"], "settings", "a note can't point at the Settings button");
 cell(p, 1).click();
 assert.deepEqual(up(), ["sm-title", "sm-body"]);
 assert.equal(part("h2").textContent, word("feedback_open"));
 type("Beside");
 cell(p, 0).click();
 assert.equal(fakeDocument.body.querySelectorAll(".sm-sheet").length, 1);
-assert.equal(part("h2").textContent, word("devices_open"));
+assert.equal(part("h2").textContent, word("settings"));
+assert.deepEqual(sheet()!.querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent),
+  [word("heading/reminders_heading"), word("devices_open"), word("heading/credits")]);
+assert.equal(up().at(-1), "sm-soundrow");
 assert.equal(sheet()!.querySelector("textarea"), null);
+assert.equal(bodies(), 0);
 assert.deepEqual([0, 1].map((n) => cell(p, n).getAttribute("aria-expanded")), ["true", "false"]);
+part(".sm-device-row > .sm-head").click();
+assert.deepEqual(openRows(), ["sm-row sm-device-row open"]);
+assert.equal(part("h2").textContent, word("settings"));
 cell(p, 0).click();
-assert.equal(sheet(), null, "a cell pressed again leaves its own up");
+assert.equal(sheet(), null, "a button pressed again leaves its own up");
+cell(p, 0).click();
+assert.equal(bodies(), 0, "a row is still open in settings opened again");
 cell(p, 1).click();
 assert.equal(part("textarea").value, "Beside");
 part(".sm-x").click();

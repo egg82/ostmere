@@ -1,7 +1,7 @@
-// "More" (SC79): Feedback, Notifications, Another device, Credits and Sound in one place. Where the page has no rail it is the last button of
-// the tabs, which opens a sheet over them and closes it again, its rows opening in place, one at a time. On a wide page the five are
-// buttons at the foot of the rail, each opening beside itself. One for the page: the sheet is outside the screens, so a redraw, or a
-// screen that is made again, leaves what is open and what was typed as they were.
+// The settings (SC79): every choice about the page in one place. Where the page has no rail it is the last button of the tabs, which
+// opens a sheet of rows over them and closes it again. On a wide page the rail's foot has Settings, which opens the same rows beside
+// itself without Feedback, and Feedback and Sound. Rows open in place, one at a time, all shut when the settings open. One for the
+// page: the sheet is outside the screens, so a redraw, or a screen made again, leaves what is open and what was typed as they were.
 import { browserSoundSwitch } from "../../../audio/mute";
 import { Layer } from "../../../ui/back";
 import { el, setText } from "../../../ui/dom";
@@ -23,7 +23,7 @@ const IDS = Object.keys(NAMES) as Id[];
 const KEYBOARD_PX = 150;
 
 export class More {
-  /** The last of the tabs, and the five at the rail's foot. */
+  /** The last of the tabs, and the three at the rail's foot. */
   readonly tab = button("tab sm-more", () => this.toggle());
   readonly foot = el("div", "foot");
   private readonly tabWord = el("span", "tab-word");
@@ -37,7 +37,8 @@ export class More {
   private readonly on = button("sm-unit", () => this.sound(true));
   private readonly off = button("sm-unit", () => this.sound(false));
   private readonly soundCell = button("sm-cell sm-sound", () => this.sound(!this.mute.get()));
-  private readonly cells: Record<Id, HTMLButtonElement>;
+  private readonly settingsCell = button("sm-cell", () => this.beside(true));
+  private readonly feedbackCell = button("sm-cell", () => this.beside(false));
   private readonly rows: Record<Id, Row>;
   private readonly feedback: FeedbackPart;
   private readonly notify: NotifyPart;
@@ -45,8 +46,9 @@ export class More {
   private readonly credits: CreditsPart;
   private readonly layer = new Layer(() => this.close());
   private readonly mute = browserSoundSwitch();
-  /** The sheet or a popup is up, and the one row that is open in it. */
+  /** The sheet or a popup is up, whether it holds the settings' rows, and the one row that is open. */
   private up = false;
+  private menu = false;
   private at: Id | null = null;
   /** Drawn once, so there are words to draw with. */
   private drawn = false;
@@ -57,11 +59,10 @@ export class More {
     this.device = devicePart(account, word);
     this.credits = new CreditsPart(() => server.credits(), word, () => this.draw());
     this.rows = Object.fromEntries(IDS.map((id) => [id, row(`sm-${id}-row`, () => this.turn(this.at === id ? null : id))])) as Record<Id, Row>;
-    this.cells = Object.fromEntries(IDS.map((id) => [id, button("sm-cell", () => this.beside(id))])) as Record<Id, HTMLButtonElement>;
     for (const id of IDS) this.rows[id].body.append(this[id].node);
-    this.tab.dataset["part"] = this.cells.notify.dataset["part"] = "settings";   // what a note names it by (talk/things.ts)
+    this.tab.dataset["part"] = this.settingsCell.dataset["part"] = "settings";   // what a note names it by (talk/things.ts)
     this.tab.append(this.tabWord);
-    this.foot.append(this.cells.device, this.cells.feedback, this.cells.notify, this.cells.credits, this.soundCell);
+    this.foot.append(this.settingsCell, this.feedbackCell, this.soundCell);
     const both = el("div", "sm-two"), mark = el("span", "sm-mark");
     mark.setAttribute("aria-hidden", "true");
     both.setAttribute("role", "group");
@@ -83,25 +84,26 @@ export class More {
 
   draw(): void {
     this.drawn = true;
-    setText(this.tabWord, this.word(this.up && !this.wide() ? "close" : "more_tab"));
-    this.tab.setAttribute("aria-expanded", String(this.up && !this.wide()));
+    const sheetUp = this.up && !this.wide();
+    setText(this.tabWord, this.word(sheetUp ? "close" : "settings"));
+    this.tab.setAttribute("aria-expanded", String(sheetUp));
     const draft = this.feedback.draft ? this.word("unsent") : "";
     for (const id of IDS) {
-      const state = id === "feedback" ? draft : id === "notify" ? this.notify.summary : "";
-      const still = id === "notify" && this.notify.still;
-      this.rows[id].draw(this.word(NAMES[id]), state);
+      this.rows[id].draw(this.word(NAMES[id]), id === "feedback" ? draft : id === "notify" ? this.notify.summary : "");
       this.rows[id].set(this.at === id);
-      this.rows[id].head.disabled = this.cells[id].disabled = still;
-      this.drawCell(this.cells[id], this.word(NAMES[id]), state, this.up && this.at === id);
+      this.rows[id].head.disabled = id === "notify" && this.notify.still;
     }
+    this.drawCell(this.settingsCell, this.word("settings"), "", this.up && this.menu);
+    this.drawCell(this.feedbackCell, this.word(NAMES.feedback), draft, this.up && !this.menu);
     this.drawSound();
     if (!this.up) return;
     if (this.at === "feedback") this.feedback.draw();
     if (this.at === "notify") this.notify.draw();
     if (this.at === "credits") this.credits.draw();
-    setText(this.heading, this.at ? this.word(NAMES[this.at]) : "");
+    const title = this.word(this.menu ? "settings" : NAMES.feedback);
+    setText(this.heading, title);
     this.shut.setAttribute("aria-label", this.word("close"));
-    this.panel.setAttribute("aria-label", this.word(this.wide() && this.at ? NAMES[this.at] : "more_tab"));
+    this.panel.setAttribute("aria-label", title);
   }
 
   private drawCell(cell: HTMLButtonElement, name: string, state: string, open: boolean): void {
@@ -140,23 +142,24 @@ export class More {
 
   private toggle(): void {
     if (this.up) return this.close();
+    this.menu = true;
     this.panel.className = "sm-sheet";
     this.panel.replaceChildren(...IDS.map((id) => this.rows[id].node), this.soundRow);
     this.show();
     this.panel.focus();
   }
 
-  /** A cell of the rail's foot: its own popup, or closed if that is the one up. */
-  private beside(id: Id): void {
-    const was = this.at;
+  /** A button of the rail's foot: its popup, or closed if that is the one up. */
+  private beside(menu: boolean): void {
+    const same = this.up && this.menu === menu;
     if (this.up) this.close();
-    if (was === id) return;
+    if (same) return;
+    this.menu = menu;
     this.panel.className = "sm-sheet sm-pop";
-    const body = this.rows[id].body;
-    this.panel.replaceChildren(this.title, body);
+    this.panel.replaceChildren(this.title, ...(menu ? [...IDS.filter((id) => id !== "feedback").map((id) => this.rows[id].node), this.soundRow] : [this.rows.feedback.body]));
     this.show();
-    this.turn(id);
-    if (id !== "feedback") this.panel.focus();
+    if (menu) this.panel.focus();
+    else this.turn("feedback");
   }
 
   private show(): void {
@@ -184,10 +187,10 @@ export class More {
 
   close(): void {
     if (!this.up) return;
-    const from = this.wide() && this.at ? this.cells[this.at] : this.tab;
+    const from = !this.wide() ? this.tab : this.menu ? this.settingsCell : this.feedbackCell;
     const inside = this.panel.contains(document.activeElement);
     if (this.at === "device") this.device.close();
-    if (this.panel.classList.contains("sm-pop") && this.at) this.rows[this.at].node.append(this.rows[this.at].body);
+    if (!this.menu) this.rows.feedback.node.append(this.rows.feedback.body);
     this.up = false;
     this.at = null;
     this.panel.remove();

@@ -46,11 +46,11 @@ openMore(p.root);
 still();
 assert.equal(one(".sm-notify-row > .sm-head > .sm-state").textContent, word("not_here"));
 
-// and on a wide page the foot's button is still before it is ever pressed
+// and on a wide page the row is still when the settings are first opened
 p = await page(["quiet"], () => { Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => undefined }) }); });
 await wait(5);
-const cell = p.root.querySelectorAll(".foot > .sm-cell")[2]!;
-assert.equal(cell.disabled, true);
-assert.equal(cell.querySelector("small")!.textContent, word("not_here"));
+p.root.querySelector(".foot > .sm-cell")!.click();
+assert.equal(one(".sm-notify-row > .sm-head").disabled, true);
+assert.equal(one(".sm-notify-row > .sm-head > .sm-state").textContent, word("not_here"));
 
 assert.deepEqual(asked.filter((url) => url !== "/page-config.json"), [], "the server is asked about a setting that can't be had");

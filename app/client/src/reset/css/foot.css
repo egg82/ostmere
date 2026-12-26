@@ -1,5 +1,5 @@
-/* "More" (foot/more/): the sheet over the tabs, or the rail's four buttons and what opens beside each. The dialog's classes under
-   it are every other sheet's. */
+/* The settings (foot/more/): the sheet over the tabs, or the rail's three buttons and what opens beside two of them. The dialog's
+   classes under it are every other sheet's. */
 .sm-shade { position: fixed; z-index: 11; inset: 0 0 var(--bar-h); background: rgba(8, 7, 8, .62); }
 .sm-sheet { position: fixed; z-index: 12; left: 0; right: 0; bottom: var(--bar-h); max-width: 46rem; margin-inline: auto; max-height: calc(100dvh - var(--bar-h) - 2.5rem); overflow-y: auto; font: 400 var(--t-body)/1.4 "Alegreya Sans", system-ui, sans-serif; background: var(--raise); color: var(--ink); border-radius: 6px 6px 0 0; }
 .sm-sheet :is([hidden]), .foot [hidden] { display: none !important; }
