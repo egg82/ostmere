@@ -4,20 +4,34 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
-from ...design.conditions import Atom, Fact, Op
+from ...design.conditions import Atom, Fact, Join, Op
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId
 from ...design.until_change.same import Same
 from ...engine.core.ids import StoreId
 from ..hands.hours import HAND_HOURS
+from ..nights.jars import in_jars as in_jars
 from .later import town_stores
 
-NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}
+CART_DAYS = StoreId("cart_days")
+NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), CART_DAYS}
 """What a rate names like a store and is hours owed, or room on a cart. Claims (hands/claims.py) and item S1 bring those."""
 
 _GIFTS: Same[tuple[Effect, ...]] = Same()
 _LOADED: Same[frozenset[EffectId]] = Same()
+
+
+NIGHTS_OF_WOOD = StoreId("nights_of_wood")
+"""A count of nights, not a store: limits/wood.py takes it out of the dry wood."""
+
+
+TURNS: Mapping[EffectId, int | None] = {EffectId("ii-5/r_jump_5"): 2, EffectId("ii-5/r_jump_7"): 3, EffectId("ii-5/r_jump_9"): 1,
+                                        EffectId("ii-5/r_far_packs"): None}
+"""The rates that come at a season's turn (pelts.py), and at how many turns, None for every one. Their sheet says the
+number in words alone."""
+COMB = EffectId("ii-5/r_hair_pelt")
+"""The rate that combs each pelt (pelts.py)."""
 
 
 def fires(effect: Effect) -> bool:
@@ -51,8 +65,47 @@ def none_comes_back(effect: Effect) -> bool:
 
 def shares_in(share: Effect, rate: Effect) -> bool:
     """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
-    return (rate.on is On.STORE and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
+    return ((rate.on is On.STORE or share.id == HER_SHARE and rate.on is On.YIELD) and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
             and bool(set(town_stores(share)) & set(town_stores(rate))))
+
+
+HER_SHARE = EffectId("ii-2/r_site_patch_share")
+
+
+def multiplies(by: Effect, effect: Effect, store: StoreId) -> bool:
+    """One without `cuts`: a need is multiplied by every rate that reaches the store, but for one with a scope the need isn't in,
+    and one that leaves it alone (EN127). What a rate brings in is multiplied by the yields that share its scope (iii-2/r_cage_unfed)."""
+    if by.cuts or StoreTarget(store) not in by.reaches or effect.id in by.skips:
+        return False
+    if by.on is On.NEED:
+        return effect.on is On.NEED and (not by.within or bool(set(by.within) & set(effect.within)))
+    return shares_in(by, effect)
+
+
+def her_share_off(effect: Effect) -> Effect:
+    """The sheets give the part of what is burned at the post that is Marian's. What the town has of it is the rest."""
+    if effect.id != HER_SHARE:
+        return effect
+    assert isinstance(effect.amount, Fraction)
+    return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount)
+
+
+POST_SAVED = EffectId("iii-4/r_at_post")
+SAVED_BY = {EffectId("iii-4/r_at_forge"): "fed_forge", EffectId("iii-4/r_at_gallery"): "fed_gallery", POST_SAVED: "fed_post"}
+"""What the working saves where it stands, by the state that says what it reaches there."""
+
+
+def reached(effect: Effect) -> tuple[Effect, ...]:
+    """A saving before the lists, as far as the working reaches the place (761, 779): all of it while it gets the whole need, half
+    while it gets the lesser. The post's is a share of its fire's need, so there it multiplies what is left of that."""
+    state = SAVED_BY.get(effect.id)
+    if state is None:
+        return (effect,)
+    assert isinstance(effect.amount, Fraction)
+    share = effect.on is On.NEED
+    return tuple(replace(effect, id=EffectId(f"{effect.id}@{gets}"), when=Join(True, (effect.when, Atom(Fact.STATE, state, Op.IS, gets))),
+                         **({"op": Do.TIMES, "unit": None, "amount": 1 - effect.amount * part} if share else {"amount": effect.amount * part}))
+                 for gets, part in (("whole", 1), ("lesser", Fraction(1, 2))))
 
 
 def spoils(effect: Effect) -> bool:

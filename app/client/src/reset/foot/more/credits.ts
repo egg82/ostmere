@@ -1,16 +1,14 @@
-// Credits (SC79): whose art it is, with the artist's name a link to their site, and the stains. Then the line and each name, with its
+// Credits (SC79): whose art it is, with the words of that line that the sheets make a link, and the stains. Then the line and each name, with its
 // licence if it has one, as the server sends them: asked for as the row is opened.
 import type { Wire } from "../../../api/reset";
 import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import type { Server } from "../../shell/server";
 
-/** The name as `credits_art` writes it: the sheets mark no words of a line as a link. */
-const ARTIST = { name: "Jason Perry", url: "https://finalbossblues.com" };
-
 export class CreditsPart {
   readonly node = el("div", "sm-credits");
   private readonly before = el("span");
+  private readonly artist = el("a");
   private readonly after = el("span");
   private readonly stains = el("p", "sm-note");
   private readonly said = el("p", "sm-note");
@@ -18,9 +16,9 @@ export class CreditsPart {
   private failed = false;
 
   constructor(private readonly ask: () => ReturnType<Server["credits"]>, private readonly word: ScreenContext["word"], private readonly changed: () => void) {
-    const art = el("p", "sm-note"), artist = el("a");
-    Object.assign(artist, { href: ARTIST.url, target: "_blank", rel: "noopener", textContent: ARTIST.name });
-    art.append(this.before, artist, this.after);
+    const art = el("p", "sm-note");
+    Object.assign(this.artist, { target: "_blank", rel: "noopener" });
+    art.append(this.before, this.artist, this.after);
     this.said.setAttribute("role", "status");
     this.node.append(art, this.stains, this.said, this.list);
   }
@@ -38,7 +36,9 @@ export class CreditsPart {
 
   /** The line stands over names alone. */
   draw(): void {
-    const [before = "", after = ""] = this.word("credits_art").split(ARTIST.name);
+    const name = this.word("link_words/credits_art"), [before = "", after = ""] = this.word("credits_art").split(name);
+    this.artist.href = this.word("link/credits_art");
+    setText(this.artist, name);
     setText(this.before, before);
     setText(this.after, after);
     setText(this.stains, this.word("credits_stains"));

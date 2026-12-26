@@ -244,7 +244,6 @@
 {"id": "i-3/snd_howls", "kind": "caption", "text": "Howls come from three places.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-3/snd_knock", "kind": "caption", "text": "Somebody is knocking on the stakes.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-4/snd_crows", "kind": "caption", "text": "Crows call one at a time: {n}", "where": "under the picture", "serves": "SC64", "from": "new"}
-{"id": "i-5/snd_wind", "kind": "caption", "text": "The wind stops.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-5/snd_song", "kind": "caption", "text": "Three women are singing, with one line left out.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-6/snd_axe", "kind": "caption", "text": "There's an axe at work, a long way off.", "where": "under the picture", "serves": "SC64", "from": "new"}
 {"id": "i-6/snd_gap", "kind": "caption", "text": "A small boy shouts where the song's missing line should be.", "where": "under the picture", "serves": "SC64", "from": "new"}

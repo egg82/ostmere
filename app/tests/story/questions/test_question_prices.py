@@ -53,7 +53,8 @@ def test_every_cost_of_a_real_answer_is_priced_as_it_is_taken(made: Catalogue) -
     costs = {(q.id, a.id, n): case.value for q in made.questions.values()
              for a in (*q.answers, *q.changes) for n, case in enumerate(a.cost) if case.value}
     stores = sorted({t.store for cost in costs.values() for e in cost for t in e.reaches if isinstance(t, StoreTarget)})
-    full, facts, found = holding(**{s: 10_000 for s in stores}), facts_of(made, {}), Counter[str]()
+    full, found = holding(**{s: 10_000 for s in stores}), Counter[str]()
+    facts = facts_of(made, {(Fact.OPENED, "i-1"): True})   # the camp's fire burns: a night of wood is what the fires take (760)
     town = Loop(full, made, facts).now().town
     for name, cost in costs.items():
         shown, after = changes.price(town, cost), full

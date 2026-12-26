@@ -54,6 +54,18 @@ class StartShare:
 
 
 @dataclass(frozen=True)
+class SaveOwn:
+    """A mix that somebody else has too, saved for one day alone (773): `mix`, a copy of `shared` with these parts, goes on for `who`, and
+    `shared` stays as it is."""
+
+    who: PersonId | CrewId
+    shared: MixId
+    mix: MixId
+    parts: tuple[Part, ...]
+    name: str | None = None
+
+
+@dataclass(frozen=True)
 class DeleteMix:
     """Every rule that runs the mix goes with it, in the same action, and it leaves every mix that holds it (economy/hands/mixes.py)."""
 
@@ -131,7 +143,8 @@ class SceneShown:
 
 
 type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
-               | SplitStore | PayBill | SizeCarts | SceneShown | StartShare)
+               | SplitStore | PayBill | SizeCarts | SceneShown | StartShare
+               | SaveOwn)
 
 
 class Why(Enum):

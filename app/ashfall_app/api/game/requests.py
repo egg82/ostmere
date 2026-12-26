@@ -59,6 +59,19 @@ class StartShare(Wire):
     parts: Annotated[list[Part], Field(max_length=MOST_ROWS)]
 
 
+class SaveOwn(Wire):
+    """A mix that somebody else has too, saved for one day alone: `mix`, the page's own id for a copy of `shared` with these parts, goes
+    on for `owner`, whose rules that ran `shared` run it, and `shared` stays as it is."""
+
+    kind: Literal["save_own"]
+    owner: Id
+    shared: Id
+    mix: Id
+    name: Words | None
+    """What the player called the copy. Null: the game names it."""
+    parts: Annotated[list[Part], Field(max_length=MOST_ROWS)]
+
+
 class DeleteMix(Wire):
     """The server removes every rule that runs the mix, and takes it out of every mix that holds it, in the same action."""
 
@@ -147,7 +160,7 @@ class SceneShown(Wire):
 
 type Action = Annotated[
     AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
-    | SizeCarts | SceneShown | StartShare,
+    | SizeCarts | SceneShown | StartShare | SaveOwn,
     Field(discriminator="kind"),
 ]
 
@@ -185,6 +198,14 @@ class PreviewRequest(Wire):
     trying: Annotated[list[Action], Field(max_length=20)]
     as_saved: bool = False
     """The mix editor's look at the mix as saved. It and the look at the mix as edited don't cut each other short."""
+
+
+class TimesRequest(Wire):
+    """When the card would be done after each of these, tried by itself on a copy. For the keys of a share on a card."""
+
+    after: int
+    card: Id
+    trying: Annotated[list[Action], Field(min_length=1, max_length=5)]
 
 
 class DayRequest(Wire):

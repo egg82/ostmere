@@ -49,6 +49,20 @@ def test_a_sound_may_be_of_a_later_fire_and_of_none_that_is_no_rate() -> None:
     assert fields.problems(sheets, ROOT) == [f"{sheets[0].id}: sound {bed['id']} is of the fire of i-1/barn, which is no rate"]
 
 
+def test_a_rate_cuts_a_later_rate_but_none_that_is_missing_and_only_by_times() -> None:
+    sheets = copy.deepcopy(SHEETS)
+    sheet, rate = next((s, r) for s in sheets for r in s["rates"] if "cuts" in r)
+    later = sheets[-1]["rates"][0]["id"]
+    rate["cuts"] = [f"{sheets[-1].id}/{later}"]
+    assert fields.problems(sheets, ROOT) == []
+    rate["cuts"] = ["i-1/barn"]
+    assert fields.problems(sheets, ROOT) == [f"{sheet.id}: rate {rate['id']} cuts i-1/barn, which is no rate"]
+    other: Record = next(r for r in sheet["rates"] if r["acts"]["op"] == "add")
+    del rate["cuts"]
+    other["cuts"] = [f"{sheet.id}/{rate['id']}"]
+    assert fields.problems(sheets, ROOT) == [f"{sheet.id}: rate {other['id']} cuts {sheet.id}/{rate['id']}, which only a times can"]
+
+
 def test_a_scene_record_that_takes_over_none_is_found() -> None:
     sheets = copy.deepcopy(SHEETS)
     sheets[AT]["scene"][0]["takes_over"] = ["barn"]

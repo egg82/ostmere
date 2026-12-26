@@ -36,6 +36,7 @@ def own_words() -> list[Word]:
     rows = [json.loads(row) for f in [SHEETS / "i-0/ui-words.jsonl", *sorted(SHEETS.glob("ui-words-*.jsonl")), COMING] for row in f.read_text(encoding="utf-8").splitlines()]
     said = {_key(row): row["text"] for row in rows}
     said |= {f"many/{row['id']}": row["plural"] for row in rows if row.get("plural")}
+    said |= {f"{part}/{row['id']}": row[part] for row in rows if row.get("link_words") for part in ("link_words", "link")}
     coming = [_key(json.loads(row)) for row in COMING.read_text(encoding="utf-8").splitlines()]
     return [Word(word=i, text=said[i]) for i in dict.fromkeys([*OWN_WORDS, *coming])]
 

@@ -40,6 +40,7 @@ from .limits.floors import backings_now
 from .limits.held import how_held
 from .limits.rooms import room_now, running_now
 from .nights.guards import pins_down
+from .limits.pelts import combed
 from .skills.learning import lifted
 from .stores import (Backing, Town, cap, open_backings, wanting)
 
@@ -140,7 +141,7 @@ class Loop:
         for _ in range(ROUNDS):
             ways.append((self.economy, at))
             told = self.live.count(counts(Seen(at.town, at.table, at.full, at.workers, at.day, at.unread)))
-            new = noted(at)
+            new = combed(replace(at.town, economy=noted(at)))
             self.stood += self.live.stood(tuple(c for c, s in new.cards.items() if s.stage and not state_of(self.economy, c).stage))
             if not told and new == self.economy:
                 self._last = self.live.stands, at

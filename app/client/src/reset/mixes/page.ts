@@ -85,7 +85,7 @@ export class MixPage extends MixSends implements Screen {
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
       add: () => { this.adding = !this.adding; this.short = null; this.redraw(); },
-      undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); },
+      undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); }, saveAll: () => { void this.save(true); },
     });
     this.sheet = askSheet(ctx, {
       rename: (name) => { void this.rename(name); }, saveNew: (name) => { void this.saveAs(name).then(() => { if (!this.asking) this.foot.more.focus(); }); }, drop: () => { this.ask("delete"); },
@@ -254,9 +254,11 @@ export class MixPage extends MixSends implements Screen {
     this.tiles.draw(view, shows);
     this.plan.draw(view);
     const unanswered = this.retry !== null;
+    const save = unanswered || now.saving().length > 0 && !elsewhere, two = save && now.shared;
+    const mine = day.owner === view.days[0]?.owner ? ctx.word("save_mine") : ctx.word("save_theirs", { who: day.name });
     this.foot.draw({
       rules: rulesOpen(view), more: kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || this.adding, adding: this.adding,
-      undo: draft.steps.length > 0, save: unanswered || now.saving().length > 0 && kept(draft.now).length > 0 && !elsewhere, saving: this.saving,
+      undo: draft.steps.length > 0, save, saving: this.saving, says: two ? mine : ctx.word("save"), all: two && !unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     this.sheet.draw(this.sheetShown(now), unanswered, this.asking ? this.said.textContent : "");

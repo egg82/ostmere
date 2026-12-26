@@ -76,7 +76,6 @@
 {"stretch": "iii-9", "from": "r_great_people", "source": "rate:iii-9/r_great_people"}
 {"stretch": "iii-9", "from": "r_great_raid and r_two_raid", "source": "rate:iii-9/r_great_raid"}
 {"stretch": "iii-9", "from": "r_grown_guard", "source": "rate:iii-9/r_grown_guard"}
-{"stretch": "iii-9", "from": "r_grown_pay, as a part of the pot's day", "source": "round(game:pot_meals_day / -rate:iii-9/r_grown_pay)", "as": "ordinal"}
 {"stretch": "iii-9", "from": "r_margin_back", "source": "rate:iii-9/r_margin_back"}
 {"stretch": "iii-9", "from": "r_need_barley_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_barley_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-9/r_need_barley_drift_lesser"}, {"when": "always", "source": "rate:iii-9/r_need_barley_still_lesser"}]}
 {"stretch": "iii-9", "from": "r_need_barley_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-9/r_need_barley_clear_whole"}, {"when": "season=drift", "source": "rate:iii-9/r_need_barley_drift_whole"}, {"when": "always", "source": "rate:iii-9/r_need_barley_still_whole"}]}
@@ -398,8 +397,6 @@
 {"stretch": "iv-6", "from": "r_worst_day", "source": "rate:iv-6/r_worst_day", "as": "article"}
 {"stretch": "iv-6", "from": "shelves of the ledger", "source": "4"}
 {"stretch": "iv-6", "from": "sunk_n, as a word that opens a sentence", "source": "sunk_n", "as": "capital"}
-{"stretch": "iv-6", "from": "the chandlery's clerks who still walk", "source": "game:chandlery_walkers"}
-{"stretch": "iv-6", "from": "the lens office's clerks who still walk", "source": "game:lens_walkers"}
 {"stretch": "iv-6", "from": "the loads in the deep stacks when nobody had been", "source": "24"}
 {"stretch": "iv-6", "from": "the party that would go on water_burning, with the word person or people", "source": "game:party_water_burning", "as": "noun:person"}
 {"stretch": "iv-6", "from": "the season card's count", "source": "game:season_card_count"}
@@ -457,7 +454,6 @@
 {"stretch": "iv-7", "from": "the lamps, the third-cairn card", "source": "4"}
 {"stretch": "iv-7", "from": "the loads on this stretch, by iv-7's gaps.txt, gap 60", "source": "game:stretch_loads"}
 {"stretch": "iv-7", "from": "the loads the party that is set can carry, less its food, by iv-7's gaps.txt, gap 60", "source": "game:party_loads_less_food"}
-{"stretch": "iv-7", "from": "the real number of stones the lamp's place in the row takes", "source": "game:lamp_stones_real"}
 {"stretch": "iv-7", "from": "what the road's lamps burn in a night, as they stand", "source": "game:road_burn_as_stands"}
 {"stretch": "v-1", "from": "days away", "source": "away"}
 {"stretch": "v-1", "from": "days since Grace was born", "source": "game:days_grace_born"}
@@ -478,7 +474,7 @@
 {"stretch": "v-1", "from": "r_fell_hours", "source": "rate:v-1/r_fell_hours"}
 {"stretch": "v-1", "from": "r_frost_3_days", "source": "rate:v-1/r_frost_3_days"}
 {"stretch": "v-1", "from": "r_grace_sooner", "source": "rate:v-1/r_grace_sooner"}
-{"stretch": "v-1", "from": "r_lodge_share for each new lamp, counted on from lamps_bound, and lamps_plain at iv-7's price for each", "source": "game:lodge_share_new"}
+{"stretch": "v-1", "from": "r_lodge_share for each cairn that has no lamp yet", "source": "game:lodge_share_new"}
 {"stretch": "v-1", "from": "r_lodge_silver", "source": "rate:iv-7/r_lodge_silver"}
 {"stretch": "v-1", "from": "r_lodge_stones, counted on from lamps_bound", "source": "game:lodge_stones_total"}
 {"stretch": "v-1", "from": "r_piers_place", "source": "rate:v-1/r_piers_place"}
@@ -537,6 +533,7 @@
 {"stretch": "v-2", "from": "tahr wool off walk_rocks", "source": "pays:walk_rocks.tahr_wool"}
 {"stretch": "v-2", "from": "the change's cost, cart_days", "source": "cost:o_house_site.hollow.cart_days"}
 {"stretch": "v-2", "from": "the last lamp on the road that was filled", "source": "game:last_lamp_filled"}
+{"stretch": "v-2", "from": "the last lamp on the road that was filled: its lamp_name, or \"the\" and its ordinal where it has none", "source": "game:last_lamp_filled"}
 {"stretch": "v-2", "from": "the r_tend_ rate of whoever would go, by site_is", "source": [{"when": "site_is=hollow", "source": "rate:v-2/r_tend_vincent_far"}, {"when": "always", "source": "rate:v-2/r_tend_vincent"}]}
 {"stretch": "v-2", "from": "v-1's spirit in a far lamp, bowls a night", "source": "rate:v-1/r_spirit_food"}
 {"stretch": "v-2", "from": "walkers on a crossing", "source": "slots:walk_gully"}

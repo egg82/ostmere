@@ -10,7 +10,15 @@ export class Slots<G extends string> {
   get open(): boolean { return this.held !== null; }
 
   /** Whether it stands on the page as it was last opened. */
-  has(card: string): boolean { return Array.from(this.held?.values() ?? []).some((ids) => ids.includes(card)); }
+  has(card: string): boolean { return this.at(card) !== undefined; }
+
+  /** The group it stands in. */
+  at(card: string): G | undefined { return Array.from(this.held ?? []).find(([, ids]) => ids.includes(card))?.[0]; }
+
+  /** It stands no more, whoever would wait. */
+  drop(card: string): void {
+    for (const [g, ids] of this.held ?? []) this.held!.set(g, ids.filter((id) => id !== card));
+  }
 
   /** Whether any of these is still to come in, or one that stands is not among them. */
   waits(wanted: ReadonlyMap<string, G>): boolean {
@@ -22,15 +30,22 @@ export class Slots<G extends string> {
   forget(): void { this.held = null; }
 
   /** `wanted`: the cards there are now, in the server's order, each with the group it would open in. Answers who stands where.
-   *  Unless `free`, none comes or goes: those that would wait, and come in together. */
-  take(wanted: ReadonlyMap<string, G>, free: boolean): ReadonlyMap<G, readonly string[]> {
+   *  Unless `free`, none comes or goes: those that would wait, and come in together. Those in `kept` are not in the server's
+   *  order any more, and stay at the place they had. */
+  take(wanted: ReadonlyMap<string, G>, free: boolean, kept: ReadonlySet<string> = new Set()): ReadonlyMap<G, readonly string[]> {
     if (this.held && !free) return this.held;
     const standing = new Set(Array.from(this.held?.values() ?? []).flat());
     const come = Array.from(wanted.keys()).filter((id) => !standing.has(id));
-    this.held = new Map(this.groups.map((g) => [g, this.asSent.includes(g) ? Array.from(wanted.keys()).filter((id) => wanted.get(id) === g) : [
+    this.held = new Map(this.groups.map((g) => [g, this.asSent.includes(g) ? this.sent(g, wanted, kept) : [
       ...come.filter((id) => wanted.get(id) === g),   // one that comes in comes at the top
       ...(this.held?.get(g) ?? []).filter((id) => wanted.has(id)),
     ]]));
     return this.held;
+  }
+
+  private sent(g: G, wanted: ReadonlyMap<string, G>, kept: ReadonlySet<string>): string[] {
+    const ids = Array.from(wanted.keys()).filter((id) => wanted.get(id) === g && !kept.has(id));
+    this.held?.get(g)?.forEach((id, i) => { if (kept.has(id)) ids.splice(i, 0, id); });
+    return ids;
   }
 }

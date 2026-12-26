@@ -2651,6 +2651,18 @@
     "text": "Save as new"
    },
    {
+    "word": "save_mine",
+    "text": "Only for you"
+   },
+   {
+    "word": "save_theirs",
+    "text": "Only for {who}"
+   },
+   {
+    "word": "save_all",
+    "text": "For all of you"
+   },
+   {
     "word": "add",
     "text": "Add"
    },
@@ -3299,6 +3311,14 @@
     "text": "The art is Time Fantasy, by Jason Perry."
    },
    {
+    "word": "link_words/credits_art",
+    "text": "Jason Perry"
+   },
+   {
+    "word": "link/credits_art",
+    "text": "https://finalbossblues.com"
+   },
+   {
     "word": "credits_stains",
     "text": "The stains in the journal are by Starshine Scribbles (CC BY 4.0)."
    },
@@ -3660,6 +3680,10 @@
    },
    {
     "word": "jobs_more",
+    "text": "{n} more job"
+   },
+   {
+    "word": "many/jobs_more",
     "text": "{n} more jobs"
    }
   ]

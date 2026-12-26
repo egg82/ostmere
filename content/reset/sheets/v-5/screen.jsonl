@@ -14,3 +14,4 @@
 {"id": "snd_board", "when": "seen:who_stands", "sound": "a board taken down, and chalk", "piece": "board_and_chalk", "asset": "board_and_chalk", "why": "who_stands", "plays": "once"}
 {"id": "snd_gate_early", "when": "seen:walk_out", "sound": "a wooden gate opening, and feet on ash; only the gate where nobody was placed", "piece": ["gate_open_feet", "feet_on_ash"], "asset": ["gate_open_feet", "feet_on_ash"], "why": "walk_out", "plays": "once"}
 {"id": "snd_broom", "when": "seen:light_eve", "sound": "a broom on a yard", "piece": "broom", "asset": "broom", "why": "light_eve", "plays": "once"}
+{"id": "music_full_table", "when": "always", "sound": "the plain, warm tune", "piece": "company_tune", "asset": "company_tune", "on_line": ["full_table.4", "full_table.4.v2"], "why": "The tune of people coming in, at the fullest table there is.", "plays": "music"}

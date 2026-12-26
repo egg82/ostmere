@@ -29,3 +29,9 @@ assert.deepEqual(stand(), ["card 3", "card 5", "card 10"]);
 more().click();
 assert.deepEqual(stand(), Array.from({ length: 11 }, (_, i) => `card ${i}`));
 assert.equal(block().querySelector(".jobs-more"), null);
+
+// one alone is one more job, not one more jobs (797)
+const ten = jobs(10), held = Array.from({ length: 10 }, (_, i) => `x${i}`).filter((id) => id !== "x5" && id !== "x7");
+view = { ...ten, mixes: [{ ...ten.mixes[0]!, parts: held.map((card) => ({ kind: "card", card, share: 1000, name: null, finished: false })) }] };
+const q = await page(["thirty_cards"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), () => view); });
+assert.equal(q.root.querySelector(".jobs-more")!.textContent, "1 more job");

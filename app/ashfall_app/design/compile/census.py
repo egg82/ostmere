@@ -34,20 +34,20 @@ CARRIED = {
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card "
             "spot spot[].when spot[].spot",
     "lines": "id late in seq who when text sets.* silent tap tap.name tap.spot struck after_scene fills.* leads leads.* mark",
-    "rates": "id when but cards amount takes_over cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor hurt clears head_start in_place_of first_waits_for acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
+    "rates": "id when but cards amount takes_over cuts cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor hurt clears head_start in_place_of first_waits_for acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every acts.person from pool after.rate after.days load.rate load.worth goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",
     "crews": "crew when lead members members[].person members[].when size hold",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
               "night.spot[].spot day.before.spot day.before.pose "
               "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle guest",
     "scene": "id when until day night piece spot spot[].when spot[].spot takes_over fire_of with.* idle",
-    "screen": "id when fire_of leads leads.* lines tells.* page beside.card beside.store beside.skill beside.part plays at piece asset same_as ends keeps caption caption[].when caption[].caption",
+    "screen": "id when fire_of leads leads.* lines tells.* page beside.card beside.store beside.skill beside.part plays at piece asset same_as ends keeps caption caption[].when caption[].caption on_line far_line off_line.line off_line.how",
     "bill": "id price joins leaves seasons pays order unpaid unpaid.sets.* unpaid.off unpaid.on unpaid.holds back sets.* after",
     "handover": "name kind at_b4", "pages": "place name name[].when name[].name opens picture picture[].when picture[].picture "
              "reached[].when reached[].text became became[].when became[].text", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
     "pieces": "id kind from pack file box cut credit by[].name by[].licence parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
-    "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when fills.*", "poses": "person pose state fit",
+    "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when fills.* link_words link", "poses": "person pose state fit",
     "scenes": "record piece foot layer over burns[].state burns[].flames day day[].when day[].state night night[].when night[].state unlit.* fit", "files": "piece state file frames ms",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "maps": "id title when shows[].when shows[].shows marks[].place marks[].when marks[].until marks[].at marks[].at[].when marks[].at[].at "

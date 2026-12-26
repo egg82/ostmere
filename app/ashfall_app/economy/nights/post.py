@@ -129,11 +129,16 @@ def _first(town: Town) -> Economy:
     return replace(economy, tallies={**economy.tallies, FIRST_NIGHT: 1, A_NIGHT: need})
 
 
+def on_the_fire(rate: Effect) -> bool:
+    """A share of the post's night, which is in no flow to be named: what multiplies the fire by night (iii-5/r_post_half)."""
+    return rate.on is On.NEED and rate.op is Do.TIMES and not rate.cuts and POST_FUEL in town_stores(rate)
+
+
 def _night(town: Town) -> int:
     """What one night takes of the store: the fire's, less what the clamp made that day."""
     fire = -_sum(town, {rate.id: rate.per is Per.NIGHT for rate in town.plan.at_post})
     for rate in town.plan.scaling:
-        if rate.on is On.NEED and rate.op is Do.TIMES and POST_FUEL in town_stores(rate) and acts(town, rate):
+        if on_the_fire(rate) and acts(town, rate):
             assert isinstance(rate.amount, Fraction)
             fire *= rate.amount
     return int(max(NONE, fire - _sum(town, {rate.id: _eaten(town, rate) for rate in town.plan.at_post})) * QUANTITY_SCALE)

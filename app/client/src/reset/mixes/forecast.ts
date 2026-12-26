@@ -31,8 +31,9 @@ export class Way {
   }
 }
 
-export class Forecast {
-  after: Wire["Preview"] | null = null;
+/** One question about things as they are tried, asked again as they change. */
+export class Asking<T extends { kind: string }> {
+  after: T | null = null;
   refused: Wire["Refused"] | null = null;
   /** What is shown isn't yet the answer to the last thing asked. */
   waiting = false;
@@ -44,8 +45,9 @@ export class Forecast {
   private wanted: string | null = null;
   private got: string | null = null;
 
-  /** `asSaved`: this one asks about the mix as saved, which the server keeps apart from the one about the mix as edited. */
-  constructor(private readonly actions: Actions, private readonly changed: () => void, private readonly asSaved = false, private readonly way = new Way()) {}
+  /** `open`: asked of a server that is still catching up, which answers once it has. */
+  constructor(private readonly question: (trying: Action[]) => Promise<T | Wire["Refused"] | null>, private readonly open: () => Promise<Wire["Refused"] | null>,
+    private readonly changed: () => void, private readonly way = new Way()) {}
 
   /** `after` isn't the answer to the last thing to try: it has no number to show for it. */
   get pending(): boolean {
@@ -91,29 +93,37 @@ export class Forecast {
   }
 
   /** A server still catching up is asked again once it has caught up. */
-  private async foretold(trying: Action[]): Promise<Wire["Preview"] | Wire["Refused"]> {
+  private async foretold(trying: Action[]): Promise<T | Wire["Refused"]> {
     for (;;) {
-      const got = await this.actions.preview(trying, this.asSaved) ?? await this.actions.open();
+      const got = await this.question(trying) ?? await this.open();
       if (got) return got;
     }
   }
 
-  private heard(mine: number, trying: Action[], got: Wire["Preview"] | Wire["Refused"] | null): void {
+  private heard(mine: number, trying: Action[], got: T | Wire["Refused"] | null): void {
     if (mine < this.answered) return;
     this.answered = mine;
     const asked = JSON.stringify(trying);
     if (asked !== this.wanted) return; // the newest is waiting for the way
     this.next = null; // it is this one, if it was asked again
-    this.got = got?.kind === "preview" ? asked : null;
+    const refused = got?.kind === "refused" ? got as Wire["Refused"] : null;
+    this.got = got && !refused ? asked : null;
     if (got === null) this.again(mine, trying);
-    if (got?.kind === "refused") this.take(null, got);
-    else this.take(got, null);
+    if (refused) this.take(null, refused);
+    else this.take(got as T | null, null);
   }
 
-  private take(after: Wire["Preview"] | null, refused: Wire["Refused"] | null): void {
+  private take(after: T | null, refused: Wire["Refused"] | null): void {
     this.after = after;
     this.refused = refused;
     this.waiting = this.next !== null || this.answered < this.asked;
     this.changed();
+  }
+}
+
+export class Forecast extends Asking<Wire["Preview"]> {
+  /** `asSaved`: this one asks about the mix as saved, which the server keeps apart from the one about the mix as edited. */
+  constructor(actions: Actions, changed: () => void, asSaved = false, way = new Way()) {
+    super((trying) => actions.preview(trying, asSaved), () => actions.open(), changed, way);
   }
 }

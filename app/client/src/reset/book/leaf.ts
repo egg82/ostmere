@@ -9,6 +9,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { leads, linked, named, pageOf, way, whereIs } from "../talk/leads";
 import { theirDays } from "./theirdays";
 import type { BookPage, Kept, Part } from "./kept";
+import type { Span } from "./pages";
 
 type Line = Wire["Line"];
 
@@ -75,39 +76,109 @@ export interface Leaf {
   draw?(view: View): void;
 }
 
-/** A journal page's words on a paper of their own, with its marks over it (design 84). A mark's place is seeded by the
- * page's day, which a page that gets another line keeps, unlike the end of its id. */
-function marked(node: HTMLElement, page: BookPage): void {
+/** One page of a spread: which of the day's words are on it, and whether it is the day's first, which has the title, the
+ * sketch and the marks. */
+export interface Sheet {
+  readonly spans: readonly Span[];
+  readonly first: boolean;
+}
+
+/** A line's sentences, each with the space after it. */
+function sentences(text: string): string[] {
+  return Array.from(new Intl.Segmenter("en", { granularity: "sentence" }).segment(text), (s) => s.segment);
+}
+
+/** Sentences `from` to `to` of a line: its speaker at their start, each way out where its words are. */
+function piece(line: Line, { from, to }: Span): Line {
+  const all = sentences(line.text);
+  if (from === 0 && to >= all.length) return line;
+  const text = all.slice(from, to).join(""), at = all.slice(0, from).join("").length;
+  const links = line.links.filter((l) => {
+    const found = line.text.indexOf(l.words);
+    return found < 0 ? to >= all.length : found >= at && found < at + text.length;
+  });
+  return { ...line, text: text.trimEnd(), links, name: from === 0 ? line.name : null, person: from === 0 ? line.person : null };
+}
+
+/** How many sentences each block of a journal page has: its lines, then what stands under them, which is never cut. */
+export function sentencesOf(view: View, page: BookPage): number[] {
+  return [...page.lines.map((l) => sentences(l.text).length),
+    ...(page.gone.length > 0 ? [1] : []), ...(givenOn(view, page).length > 0 ? [1] : [])];
+}
+
+/** The words of a page, or of the part of it that is on a sheet. */
+function body(ctx: ScreenContext, view: View, page: BookPage, sheet: Sheet | null): HTMLElement[] {
+  const blocks: (() => HTMLElement)[] = page.lines.map((l, n) => () => {
+    const span = sheet?.spans.find((s) => s.block === n);
+    return written(ctx, view, span ? piece(l, span) : l);
+  });
+  if (page.gone.length > 0) {
+    blocks.push(() => {
+      const gone = el("div", "book-gone");
+      gone.append(...page.gone.map((s) => el("p", "", s)));
+      return gone;
+    });
+  }
+  const asked = givenOn(view, page);
+  if (asked.length > 0) blocks.push(() => under(ctx, "asked", "leaf-decided", asked.map((d) => decidedRow(ctx, d))));
+  return sheet ? sheet.spans.map((s) => blocks[s.block]!()) : blocks.map((b) => b());
+}
+
+/** Brings the sentence `from` of the day's line `block` to the top of what scrolls `node`. */
+export function reveal(node: HTMLElement, page: BookPage, { block, from }: { readonly block: number; readonly from: number }): void {
+  const line = node.querySelectorAll(".book-line")[block], box = node.parentElement;
+  if (!line || !box) return;
+  const text = page.lines[block]!.text;
+  // the speaker stands before the line's own words
+  let at = line.textContent!.length - text.length + sentences(text).slice(0, from).join("").length;
+  const walk = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+  let words = walk.nextNode() as Text | null;
+  while (words && at >= words.length) { at -= words.length; words = walk.nextNode() as Text | null; }
+  if (!words) return;
+  const range = document.createRange();
+  range.setStart(words, at);
+  range.setEnd(words, at + 1);
+  box.scrollTop += range.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+}
+
+/** A journal page's words on a paper of their own. */
+function papered(node: HTMLElement): HTMLElement {
   const paper = el("div", "leaf-paper");
   paper.append(...node.childNodes);
+  node.append(paper);
+  return paper;
+}
+
+/** The paper's marks over it (design 84). A mark's place is seeded by the page's day, which a page that gets another line
+ * keeps, unlike the end of its id. */
+function marked(node: HTMLElement, paper: HTMLElement, page: BookPage): void {
   const marks = new PageMarks(paper, { words: ".leaf-title, .book-new, .book-line", blocks: ".book-sketch, .book-gone",
     fold: () => !node.parentElement?.classList.contains("book-spread") ? null : node.nextElementSibling ? "right" : "left" });
   paper.append(marks.layer);
-  node.append(paper);
   const day = page.page.slice(0, page.page.lastIndexOf("_"));
   marks.show(page.stains.map((kind) => ({ kind, key: `marks|${day}|${kind}` })));
 }
 
-/** The title takes the focus, so a reader starts at the top of the page. */
-export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage, fresh: boolean, kept: Kept): Leaf {
+/** The title takes the focus, so a reader starts at the top of the page. A later page of a day has it to be heard only.
+ * `bare`: without marks, to be measured. */
+export function leaf(ctx: ScreenContext, view: View, part: Part, page: BookPage, fresh: boolean, kept: Kept, sheet: Sheet | null = null, bare = false): Leaf {
   const node = el("article", part === "journal" ? "book-leaf hand" : "book-leaf");
-  const head = el("header", "leaf-head");
-  const title = el("h2", part === "notes" ? "leaf-title heard-only" : "leaf-title", page.title);   // the row of parts says it
+  const first = sheet?.first !== false;
+  const title = el("h2", part === "notes" || !first ? "leaf-title heard-only" : "leaf-title", page.title);   // the row of parts says it
   title.tabIndex = -1;
-  if (page.person !== null) head.append(faceOf(ctx, view, page.person, page.title));
-  head.append(title);
-  if (fresh) head.append(el("span", "book-new", ctx.word("new_entry")));
-  node.append(head);
-  if (page.sketch !== null) node.append(sketched(ctx, page.sketch));
-  node.append(...page.lines.map((l) => written(ctx, view, l)));
-  if (page.gone.length > 0) {
-    const gone = el("div", "book-gone");
-    gone.append(...page.gone.map((s) => el("p", "", s)));
-    node.append(gone);
+  if (first) {
+    const head = el("header", "leaf-head");
+    if (page.person !== null) head.append(faceOf(ctx, view, page.person, page.title));
+    head.append(title);
+    if (fresh) head.append(el("span", "book-new", ctx.word("new_entry")));
+    node.append(head);
+    if (page.sketch !== null) node.append(sketched(ctx, page.sketch));
+  } else node.append(title);
+  node.append(...body(ctx, view, page, sheet));
+  if (part === "journal") {
+    const paper = papered(node);
+    if (first && !bare) marked(node, paper, page);
   }
-  const asked = givenOn(view, page);
-  if (asked.length > 0) node.append(under(ctx, "asked", "leaf-decided", asked.map((d) => decidedRow(ctx, d))));
-  if (part === "journal") marked(node, page);
   if (page.person === null || page.day_ids.length === 0) return { node };
   const days = theirDays(ctx, kept, { page: page.page, person: page.person, day_ids: page.day_ids });
   node.append(under(ctx, "talked", "leaf-days", [days.node]));

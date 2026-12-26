@@ -1,8 +1,10 @@
 {"id": "singers_rows", "when": "o_choir", "lines": ["card_row_singers.1"], "why": "Their row in the mix, under the crew they were sent to"}
 {"id": "herd_card", "when": "seen:T2", "lines": ["card_herd.1", "card_herd.2", "card_herd.3"], "why": "The herd is a count the player can see"}
 {"id": "table_demand", "when": "seen:B14", "lines": ["card_table.1", "card_table.2"], "why": "The table is a standing demand from here"}
-{"id": "snd_wind", "when": "seen:B13", "sound": "the ash wind stopping, and a moment with nothing", "piece": "wind_stops", "asset": "wind_stops", "why": "With B13", "plays": "once"}
+{"id": "snd_clear", "when": "season=clear", "sound": "a light wind with nothing in it", "piece": "clear_wind", "asset": "clear_wind", "why": "The Clear's own air, so that no page is without a sound once the ash wind is gone", "plays": "bed"}
 {"id": "snd_song", "when": "seen:T7", "sound": "three women singing, no instrument, the same empty line in each verse", "piece": "women_singing", "asset": "women_singing", "why": "With T7 and B14", "plays": "once", "caption": "Every verse has a gap in it, as long as a line."}
 {"id": "building_top", "when": "seen:hall_paced", "lines": ["screen.401"], "beside": {"skill": "building"}, "why": "Building's top lifts with the hall"}
 {"id": "cooking_top", "when": "seen:B14", "lines": ["screen.402"], "beside": {"skill": "cooking"}, "why": "Cooking's top lifts when the hall has a cook (N2)"}
-{"id": "music_clear", "when": "season=clear", "sound": "the Clear's own mood", "piece": ["clear_mood", "clear_mood_b", "music_moonlit_village"], "asset": ["clear_mood", "clear_mood_b", "music_moonlit_village"], "why": "The second season turn", "plays": "music"}
+{"id": "music_clear", "when": "season=clear", "sound": "faint, slow music for the Clear", "piece": ["quiet_fruits", "quiet_bluebell"], "asset": ["quiet_fruits", "quiet_bluebell"], "why": "The second season turn", "plays": "music"}
+{"id": "music_sun", "when": "always", "sound": "the open tune, for the first sun: far off while the morning is told, and near when the first of them speaks", "piece": "open_tune", "asset": "open_tune", "on_line": "B13.2", "far_line": "B13.1", "why": "The owner's choice, heard on this scene", "plays": "music"}
+{"id": "music_table", "when": "always", "sound": "the plain, warm tune", "piece": "company_tune", "asset": "company_tune", "on_line": "B14.1", "off_line": {"line": "B14.5", "how": "fade"}, "why": "Everybody at one table", "plays": "music"}

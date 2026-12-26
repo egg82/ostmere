@@ -4,7 +4,7 @@ import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
 import { nameOf } from "./facts";
-import { kept, keyOf, refOf, shareOf, type Ref } from "./shares";
+import { holds, kept, keyOf, refOf, shareOf, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -58,23 +58,34 @@ export class Editing {
     return retired !== null && (shareOf(now, { kind: "card", id: retired.id }) > 0 || now.some((p) => p.kind === "mix" && p.share > 0));
   }
 
-  /** Who else has the mix the player runs, or has a rule for it, and the mixes that hold it. */
+  /** Who else has the mix, by their day, a rule of it or inside a mix of theirs, and the mixes that hold it. What is queued is the player's. */
   get users(): { people: string[]; mixes: string[]; ruled: boolean } {
     const { view, mix, day } = this;
+    const has = (id: string | null): boolean => id !== null && holds(view.mixes, id, mix.mix);
     const ruled = (d: Day): boolean => d.rules.some((r) => r.kind === "mix" && r.mix === mix.mix);
-    const people = view.days.filter((d) => d.owner !== day.owner && (d.active === mix.mix || d.running === mix.mix || ruled(d))).map((d) => d.name);
+    const named = (d: Day): (string | null)[] => [d.active, d.running, ...d.rules.map((r) => (r.kind === "mix" ? r.mix : null))];
+    const queued = view.queued.map((row) => (row.kind === "mix" ? row.mix : null));
+    const people = view.days.filter((d, i) => d.owner !== day.owner && [...named(d), ...(i === 0 ? queued : [])].some(has)).map((d) => d.name);
     const mixes = view.mixes.filter((m) => m.parts.some((p) => p.kind === "mix" && p.mix === mix.mix)).map((m) => m.name);
     return { people, mixes, ruled: view.days.some(ruled) };
   }
 
-  /** What saving sends. It puts no mix to work, but for the first of a day. */
-  saving(): Action[] {
+  /** Somebody else has the mix too, so saving says whom it is for (773). */
+  get shared(): boolean {
+    return !this.unsaved && this.users.people.length > 0;
+  }
+
+  /** What saving sends. It puts no mix to work, but for the first of a day, and for a copy of a shared mix, which is for this day alone:
+   * `forAll` changes the shared one instead. */
+  saving(forAll = false): Action[] {
     const { mix, draft } = this;
     if (this.unsaved) {
       return kept(draft.now).length > 0 ? this.savingAsNew(this.named) : [];
     }
-    if (this.stopped) return [];
-    return edited(draft) ? [{ kind: "save_mix", mix: mix.mix, name: null, parts: kept(draft.now) }, ...this.work(mix.mix)] : [];
+    if (this.stopped || !edited(draft)) return [];
+    const parts = kept(draft.now);
+    if (this.shared && !forAll) return [{ kind: "save_own", owner: this.day.owner, shared: mix.mix, mix: freeId(this.view), name: null, parts }];
+    return [{ kind: "save_mix", mix: mix.mix, name: null, parts }, ...this.work(mix.mix)];
   }
 
   /** What the forecast is asked: the mix, as edited or as saved, as if it were on. Nothing to try is the mix that is on, as saved.

@@ -55,7 +55,7 @@ def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
     shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
     assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
     assert shown[EffectId("i-2/r_rack_smoke")] == CardTarget(CardId("fill_rack"))
-    assert Counter(type(s) for s in shown.values()) == {Cause: 172, PersonTarget: 30, CardTarget: 5}
+    assert Counter(type(s) for s in shown.values()) == {Cause: 173, PersonTarget: 30, CardTarget: 5}
 
 
 def test_every_holder_is_a_caps(made: Catalogue) -> None:

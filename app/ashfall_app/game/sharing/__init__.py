@@ -7,23 +7,24 @@ from dataclasses import replace
 from ...design.cards import ByParty, Card
 from ...design.catalogue import Catalogue
 from ...design.evaluate import first
-from ...design.ids import OPENING, PLAYER
+from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...economy.cards import asks, is_open, state_of
 from ...economy.hands.first_shares import others_mixes
 from ...economy.hands.mixes import has_share, runs
-from ...economy.hands.people import anothers, jobs_of_crews
+from ...economy.hands.people import anothers, day_key, jobs_of_crews
 from ...economy.limits.floors import spare
 from ...economy.stages import between, mixable, own_days, taps, under_way
-from ...economy.state import CardShare, CardState, Day, Economy, Mix, TapRule
+from ...economy.state import CardShare, CardState, Day, Economy, Mix, QueuedMix, TapRule
 from ...economy.stores import Town
 from ...engine.core.ids import MixId, StoreId
-from ..actions import Action, Refusal, RunMix, SaveMix, Send, SetRules, StartShare, Why
+from ..actions import Action, Refusal, RunMix, SaveMix, SaveOwn, Send, SetRules, StartShare, Why
 from ..answers import Given
 from ..joint import facts_of
 from ..known import Seam
 from ..save import Save
 from ..show.desk import desk
 from ..show.tasks.everyday import everyday
+from .asked import has, here
 
 type Do = Callable[[Save, Catalogue, Action, Seam], Given | Refusal]
 
@@ -72,6 +73,13 @@ def _copied(save: Save, running: MixId | None, mix: MixId) -> Save:
     return replace(save, economy=replace(save.economy, mixes=(*save.economy.mixes, Mix(mix, "", had.parts))))
 
 
+def _queued(save: Save, was: MixId | None, mix: MixId) -> Save:
+    """What is Next for the shared mix is Next for the player's copy of it (773)."""
+    orders = save.economy.orders
+    queue = tuple(replace(e, mix=mix) if isinstance(e, QueuedMix) and e.mix == was else e for e in orders.queue)
+    return replace(save, economy=replace(save.economy, orders=replace(orders, queue=queue)))
+
+
 def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do: Do) -> Given | Refusal:
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
     card = catalogue.cards.get(action.card)
@@ -93,10 +101,33 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     state = state_of(save.economy, card.id)
     if not every and not under_way(state) and not state.tapped:
         steps.append(Send(card.id, ()))
-    given = Given(_copied(save, running, action.mix), ())
+    given = Given(_queued(_copied(save, running, action.mix), running, action.mix), ())
     for step in steps:
         got = do(given.save, catalogue, step, seam)
         if isinstance(got, Refusal):
             return got
         given = replace(got, lines=(*given.lines, *got.lines))
     return given
+
+
+def saved_own(save: Save, catalogue: Catalogue, action: SaveOwn, seam: Seam, do: Do) -> Given | Refusal:
+    """"Only for you" (773): the mix as sent is a copy that this day has and has on. Nobody else's mix or day is touched."""
+    town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
+    if not has(town, action.shared) or has(town, action.mix) or not here(town, action.who):
+        return Refusal(Why.GONE)
+    given = Given(_copied(save, action.shared, action.mix), ())
+    for step in (SaveMix(action.mix, action.parts, action.name), RunMix(action.who, action.mix)):
+        got = do(given.save, catalogue, step, seam)
+        if isinstance(got, Refusal):
+            return got
+        given = replace(got, lines=(*given.lines, *got.lines))
+    who = day_key(town, action.who)
+    ruled = _ruled(given.save, who, action.shared, action.mix)
+    return replace(given, save=_queued(ruled, action.shared, action.mix) if who == PLAYER else ruled)
+
+
+def _ruled(save: Save, who: PersonId | CrewId, was: MixId, mix: MixId) -> Save:
+    """The day's rules that ran the shared mix run the copy. They are moved where they stand, so that what a store had set off stays on."""
+    day = save.economy.days[who]
+    rules = tuple(r if isinstance(r, TapRule) or r.mix != was else replace(r, mix=mix) for r in day.rules)
+    return replace(save, economy=replace(save.economy, days={**save.economy.days, who: replace(day, rules=rules)}))

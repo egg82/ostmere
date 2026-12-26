@@ -23,7 +23,7 @@ from ..economy.stores import Town
 from ..story import steps
 from . import answers, sharing
 from .actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SizeCarts, SplitStore, StartShare, Why)
+                      SetQueue, SetRules, SizeCarts, SplitStore, StartShare, SaveOwn, Why)
 from .answers import Given
 from .calendar import since
 from .going import kept
@@ -51,6 +51,8 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
             return _setting(save, catalogue, action, seam)
         case StartShare():
             return sharing.started(save, catalogue, action, seam, do)
+        case SaveOwn():
+            return sharing.saved_own(save, catalogue, action, seam, do)
         case _:
             town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
             asked = change(save, catalogue, town, action, seam)

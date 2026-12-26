@@ -190,7 +190,7 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     yield from (m.name for m in save.economy.mixes)
     for s in catalogue.screens:
         if s.kind == "ui-words":
-            yield from (str(s.fields[k]) for k in ("text", "plural") if k in s.fields)
+            yield from (str(s.fields[k]) for k in ("text", "plural", "link_words", "link") if k in s.fields)
         elif s.kind in ("people", "pages") and "name" in s.fields and (held or facts.holds(s.when)):
             cases = words(s.fields["name"])   # one name, or a list read first match first
             now = chosen(cases, facts.holds)

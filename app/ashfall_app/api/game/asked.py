@@ -25,6 +25,8 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return a.ChangeSetting(CardId(sent.card), StateId(sent.setting), _option(sent, catalogue))
         case r.StartShare():
             return a.StartShare(CardId(sent.card), MixId(sent.mix), tuple(_part(p) for p in sent.parts))
+        case r.SaveOwn():
+            return a.SaveOwn(PersonId(sent.owner), MixId(sent.shared), MixId(sent.mix), tuple(_part(p) for p in sent.parts), sent.name)
         case r.SceneShown():
             return a.SceneShown(BeatId(sent.scene_id))
         case r.PlacePerson():

@@ -8,6 +8,8 @@ export class Last {
   private from = 0;
   private upto = 0;
   private seen = false;
+  /** The lines of ended jobs that have stood their time (party/ended.ts). */
+  readonly cleared = new Set<string>();
 
   /** The view with only those. `onScreen`: the page they stand on is what the player has before them. */
   of(view: View, onScreen: boolean): View {

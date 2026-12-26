@@ -42,5 +42,7 @@ export function pageSound(held: Held): void {
     if (sent.kind !== "view") return;
     playing.draw(sent.view.sounds);
     said.place();
+    // a scene the view brings is on the page once the view's own work is done: the beds ease as it opens
+    setTimeout(() => moved());
   });
 }

@@ -164,6 +164,16 @@ def has_share(town: Town, who: PersonId | CrewId, card: CardId) -> bool:
     return shares_now(town, who).get(card, NONE) > 0
 
 
+def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None) -> bool:
+    """The mix that is on their day has nothing in it (789), or they have no share of their own and their crew's has: idle time,
+    which no other job takes."""
+    def emptied(whose: PersonId | CrewId) -> bool:
+        mix = runs(town, whose).mix
+        return mix is not None and not shares_of(town, mix)
+
+    return emptied(who) or crew is not None and not shares_now(town, who) and emptied(crew)
+
+
 def order_now(town: Town) -> tuple[Card, ...]:
     """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
     come after, in the order of the story."""

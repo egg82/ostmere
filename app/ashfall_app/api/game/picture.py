@@ -150,7 +150,7 @@ class MapSheet(Wire):
 
 
 class Sound(Wire):
-    """A sound that should play while it is in the view, in the order given. The page takes the first two beds and the first
+    """A sound that should play while it is in the view, in the order given. The page takes the first three beds and the first
     music that belong where it is. One seen in the view before isn't started again."""
 
     sound: Id

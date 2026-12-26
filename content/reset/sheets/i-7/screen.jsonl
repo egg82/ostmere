@@ -5,3 +5,5 @@
 {"id": "scavenging_top", "when": "seen:map_sheet", "lines": ["card_scavenging_top.1"], "beside": {"skill": "scavenging"}, "why": "Packs and loads for the first walk"}
 {"id": "snd_quern", "when": "bag_way=grind & !seen:B17", "sound": "a hand quern turning, slow", "piece": "stone_grind", "asset": "stone_grind", "why": "The last bag", "plays": "bed", "at": "town"}
 {"id": "snd_axe_stops", "when": "seen:B17", "sound": "i-6's snd_axe stops, and nothing takes its place by day", "why": "Robert", "at": "town", "plays": "stop", "ends": ["i-6/snd_axe"]}
+{"id": "music_ridge", "when": "always", "sound": "the open tune again, whole this time", "piece": "open_tune_whole", "asset": "open_tune_whole", "on_line": ["ridge.2", "ridge.2.2"], "why": "The tune of the first sun comes back, and is let run to its end", "plays": "music"}
+{"id": "music_light", "when": "always", "sound": "one player alone, very slow", "piece": "lone_tune", "asset": "lone_tune", "on_line": ["T12.3.2", "T12.3.3", "T12.8", "T12.8.2"], "why": "The first hearing of this tune. Where the player sat there it starts at the last line, and otherwise at the third", "plays": "music"}

@@ -236,7 +236,7 @@
 {"id": "rule_on", "kind": "state", "text": "on now", "where": "rules, opened from the mix bar", "serves": "SC75", "from": "new"}
 {"id": "rule_passed", "kind": "state", "text": "can't run", "where": "rules, opened from the mix bar", "serves": "SC43 SC75", "from": "new"}
 {"id": "rule_behind", "kind": "state", "text": "rule {n} first", "where": "rules, opened from the mix bar: it holds, but the earlier rule {n} is the one that runs", "serves": "SC75", "from": "new"}
-{"id": "rule_after", "kind": "state", "text": "after {job}", "where": "rules, opened from the mix bar: it is the one that runs once {job}, which the player has tapped, is done", "serves": "SC75", "from": "new"}
+{"id": "rule_after", "kind": "state", "text": "after {job}", "where": "rules, opened from the mix bar: it is the one that runs once {job}, which the player has tapped, is done. A person's page: their mix, while {job}, a crew's, has them", "serves": "SC75", "from": "new"}
 {"id": "rule_not", "kind": "state", "text": "not {what}", "where": "rules, opened from the mix bar: why a rule on a need or a season isn't on; {what} is its name, a season's with a small first letter. Also on the row of a card that meets a need which isn't there", "serves": "SC23 SC75", "from": "new"}
 {"id": "rule_now", "kind": "state", "text": "now {n}", "where": "rules, opened from the mix bar: why a rule on a store isn't on; {n} is in the kind that its first mark is kept in", "serves": "SC75", "from": "new"}
 {"id": "rule_now_of", "kind": "state", "text": "now {n} of {cap}", "where": "rules, opened from the mix bar, in an open rule", "serves": "SC75", "from": "new"}
@@ -342,7 +342,7 @@
 {"id": "sound_off", "kind": "state", "text": "Sound off", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.sound.off"}
 {"id": "sound_device", "kind": "state", "text": "This device", "where": "sound, settings", "serves": "SC65", "from": "today:app/ashfall_app/rules/opening.toml#ui.settings.device"}
 {"id": "credits", "kind": "heading", "text": "Credits", "where": "the settings, above Sound", "serves": "SC79", "from": "new"}
-{"id": "credits_art", "kind": "state", "text": "The art is Time Fantasy, by Jason Perry.", "where": "the settings, first under Credits. The name is a link to finalbossblues.com", "serves": "SC79", "from": "new"}
+{"id": "credits_art", "kind": "state", "text": "The art is Time Fantasy, by Jason Perry.", "where": "the settings, first under Credits", "serves": "SC79", "from": "new", "link_words": "Jason Perry", "link": "https://finalbossblues.com"}
 {"id": "credits_stains", "kind": "state", "text": "The stains in the journal are by Starshine Scribbles (CC BY 4.0).", "where": "the settings, under Credits, after the art", "serves": "SC79", "from": "new"}
 {"id": "credits_lead", "kind": "state", "text": "Some of the sounds and music are by these people.", "where": "the settings, under Credits, over the names", "serves": "SC79", "from": "new"}
 {"id": "text_size", "kind": "state", "text": "Text size", "where": "settings", "serves": "SC70", "from": "new"}
@@ -383,8 +383,10 @@
 {"id": "every_day", "kind": "heading", "text": "Every day", "where": "Tasks, over the everyday jobs", "serves": "SC24", "from": "new"}
 {"id": "share_day", "kind": "state", "text": "{n}% of your day", "where": "an everyday job's tile, where another card has its time", "serves": "SC24", "from": "new"}
 {"id": "share_none", "kind": "state", "text": "not in your mix", "where": "an everyday job's tile, while the mix that is running has no share for it", "serves": "SC24", "from": "new"}
-{"id": "share_itself", "kind": "state", "text": "by itself", "where": "an everyday job's tile, where its share would stand, for one that works by itself", "serves": "SC24", "from": "new"}
-{"id": "jobs_more", "kind": "button", "text": "{n} more jobs", "where": "the last row of the everyday jobs, when there are more than eight", "serves": "SC24", "from": "new"}
+{"id": "share_itself", "kind": "state", "text": "by itself", "where": "the tile of an everyday job that nobody's hands do, where another has its share", "serves": "SC24", "from": "new"}
+{"id": "share_through", "kind": "state", "text": "{n}% comes through {mix}", "where": "an everyday job's card, in place of the keys, for each mix inside the running one that has the job", "serves": "SC24", "from": "new"}
+{"id": "mix_change", "kind": "button", "text": "Change {mix}", "where": "the same card, under share_through: opens that mix in the editor", "serves": "SC24 SC38", "from": "new"}
+{"id": "jobs_more", "kind": "button", "text": "{n} more job", "plural": "{n} more jobs", "where": "the last row of the everyday jobs, when there are more than eight", "serves": "SC24", "from": "new"}
 {"id": "heat_low", "kind": "state", "text": "The forge has only a low fire, and this needs a full heat. Feed the working, or move the forge up its list.", "where": "a card with `heat`, while fed_forge=lesser and its next stage is waiting to start; not when the forge gets nothing", "serves": "SC25", "from": "new"}
 {"id": "feeds_short", "kind": "state", "text": "Your working was fed {n} of {m} times today. There wasn't enough red ore for the rest.", "where": "iii-4 anchor's card, on a day when the store paid for fewer feeds than `feeds` is set to; {n} is the feeds paid for, {m} the feeds set", "serves": "SC47", "from": "new"}
 {"id": "party_cold", "kind": "state", "text": "These people haven't enough to keep the cold off, so the walk takes a day longer.", "where": "a walk past the last cairn in v-2 to v-4, once the party is picked and before it's sent, while its coldest walker's half nights add up to less than nothing and !road_dark", "serves": "SC28", "from": "new"}

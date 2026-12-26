@@ -3,3 +3,4 @@
 {"id": "snd_wax", "when": "wax_way=read", "sound": "a wax seal cracking", "piece": "snap", "asset": "snap", "why": "o_pages", "plays": "once"}
 {"id": "snd_tub", "when": "waits:tub_full", "sound": "water running out of a wooden tub", "piece": "drain", "asset": "drain", "why": "the tub", "plays": "once"}
 {"id": "snd_cairn", "when": "cairn_is=broken", "sound": "a hammer on stone, once, a long way off", "piece": "pick_once", "asset": "pick_once", "why": "cairn_words", "plays": "once"}
+{"id": "music_same_knot_kept", "when": "always", "sound": "the first phrase of the slow, strange tune, alone", "piece": "hand_phrase", "asset": "hand_phrase", "on_line": "B49.14", "why": "The unfinished phrase, once more where the player's own past is the question.", "plays": "music"}

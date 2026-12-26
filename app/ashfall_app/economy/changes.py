@@ -19,6 +19,7 @@ from .plan import AMOUNTS, POST_MEALS, town_stores
 from .shares import Source, parted
 from .state import CardState, Economy
 from .limits.floors import spare
+from .limits.wood import in_dry_wood
 from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 
 type Moved = Mapping[StoreId, int]
@@ -74,6 +75,7 @@ def pay(town: Town, effect: Effect) -> tuple[Economy, Moved]:
 
 def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
     """What one firing comes to in each store, below 0 for out of it, before what is there or its room limits it."""
+    effect = in_dry_wood(town, effect)
     if effect.on not in AMOUNTS or not town_stores(effect) or kind(effect):
         return ()
     if effect.per in (Per.EACH, Per.USED):
