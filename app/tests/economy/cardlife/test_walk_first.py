@@ -1,5 +1,6 @@
 """841, EN111: what a walk eats first. Walked strips while they last, where they are what the walkers carry, then dried mushrooms,
 then what the kitchen gives."""
+from collections.abc import Mapping
 from dataclasses import replace
 
 import pytest
@@ -82,7 +83,7 @@ def test_what_leaves_the_stores_is_the_price(made: Catalogue, kitchen: str, caps
     assert loop.run(1) is None
     took = split(int(card.inputs[0].value[STRIPS]) + 6, kitchen, "walked", caps, walked)
     assert state_of(loop.economy, card.id).paid == took
-    assert {s: units(there(loop.economy, s)) for s in had} == {s: units(n) - took.get(StoreId(s), 0) for s, n in had.items()}
+    assert {s: there(loop.economy, s) * units(1) for s in had} == {s: units(n) - took.get(StoreId(s), 0) for s, n in had.items()}
 
 
 def test_a_walk_is_short_only_of_what_the_first_two_dont_cover(made: Catalogue) -> None:
@@ -117,7 +118,7 @@ def test_a_walk_that_is_out_on_an_old_save_keeps_what_it_took(made: Catalogue) -
 
 def test_a_walk_on_walked_meat_brings_home_its_whole_load(made: Catalogue) -> None:
     card = walk(made)
-    loads = {}
+    loads = dict[tuple[str, str], int]()
     for kitchen, food in (("smokehouse", "plain"), ("stewpot", "plain"), ("stewpot", "walked")):
         town = town_of(made, [card], kitchen, food, holding()).now().town
         loads[kitchen, food] = one_round.makes(town, town.plan.catalogue.cards[card.id])[CHARWOOD]
@@ -129,7 +130,7 @@ def test_a_card_that_is_no_walk_keeps_asking_for_strips(made: Catalogue) -> None
     tagged = made.effects[EffectId("ii-1/r_walk_caps")].each
     others = [c for c in made.cards.values() if CardTarget(c.id) not in tagged and any(STRIPS in case.value for case in c.inputs)]
     assert others
-    takes = []
+    takes = list[dict[CardId, Mapping[StoreId, int]]]()
     for economy in (holding(smoked_strips=99, meals=99), holding(dried_caps=40, walked_meat=90, smoked_strips=99, meals=99)):
         town = town_of(made, others, "stewpot", "walked", economy).now().town
         takes.append({card.id: one_round.takes(town, town.plan.catalogue.cards[card.id]) for card in others})
