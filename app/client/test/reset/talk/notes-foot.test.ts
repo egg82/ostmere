@@ -5,7 +5,9 @@ import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
 import { RAIL, UPRIGHT } from "../../../src/ui/layout";
 import { captions } from "../../../src/reset/sound/caption";
-import { noteBox, page, payload, pressed, set, upNote, type Page } from "../page";
+import { FakeEvent, fakeDocument } from "../../fake-dom";
+import { over } from "../../../src/reset/talk/place";
+import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 
 type Shown = Wire["Shown"];
 const quiet = payload<Shown>("quiet");
@@ -44,7 +46,16 @@ assert.equal(at()[1], 110, "no room under the last line: where it stood before")
 await laid(UPRIGHT, 600);
 assert.equal(at()[1], 110, "one column is as it was");
 
-// a caption goes above it
+// nor over the step for a stopped mix (SC43), at the strip's foot or wherever else it stands: the note takes another place
+for (const [shape, step] of [[RAIL, [228, 720, 444, 60]], [UPRIGHT, [800, 110, 400, 60]]] as const) {
+  const p = await laid(shape, 600);
+  set(p, ".stop-lesson", step[0], step[1], step[2], step[3]);
+  fakeDocument.body.dispatchEvent(new FakeEvent("click"));
+  await wait(20);
+  const [left, top] = at(), box = { left: left!, top: top!, width: noteBox().offsetWidth, height: noteBox().offsetHeight };
+  assert.ok(noteBox().hidden || !over(box, { left: step[0], top: step[1], width: step[2], height: step[3] }), `the note lies on the stop step at ${shape}: ${JSON.stringify(box)}`);
+}
+
 await laid(RAIL, 600);
 noteBox().rect = { left: 228, top: 600, width: 320, height: 60, right: 548, bottom: 660 };   // with room under it for the caption
 Object.assign(document.documentElement, { clientHeight: 790 });
