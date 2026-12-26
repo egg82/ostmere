@@ -1,22 +1,26 @@
-"""What a party takes with it as it leaves, beside the card's price (ruling 338)."""
+"""What a party takes with it as it leaves, beside the card's price (ruling 338), and out of which stores (EN111)."""
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
 from ..design.cards import ByParty, Card
-from ..design.effects import CardTarget, Do, Effect, On
+from ..design.catalogue import Catalogue
+from ..design.effects import CardTarget, Do, Effect, Measured, On
 from ..design.ids import EffectId
+from ..design.until_change.same import Same
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .limits.floors import spare
 from .plan import town_stores
 from .settling.signs import signed
-from .state import Trip
+from .state import CardState, Trip
 from .stores import Town, acts, scaled
 from .went import acts_on, as_it_went, walkers
 
 IN_THE_POT = EffectId("ii-1/r_walk_stew_raw")
 """The raw food that a walk takes in place of its strips, as much of it."""
 STRIPS, MEALS = StoreId("smoked_strips"), StoreId("meals")
+_SPARING: Same[tuple[Effect, ...]] = Same()
 
 
 def stewed[N: (int, Fraction)](town: Town, card: CardId, price: Mapping[StoreId, N]) -> Mapping[StoreId, N]:
@@ -27,6 +31,32 @@ def stewed[N: (int, Fraction)](town: Town, card: CardId, price: Mapping[StoreId,
     out = dict(price)
     strips = out.pop(STRIPS)
     out[MEALS] = out[MEALS] + strips if MEALS in out else strips
+    return out
+
+
+def _sparing(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The rates that have an `instead_of`. One that takes the whole price goes before one that takes a set number."""
+    return tuple(sorted((e for e in catalogue.effects.values() if e.instead_of), key=lambda e: not isinstance(e.amount, Measured)))
+
+
+def spared(town: Town, card: CardId, price: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
+    """The price, in engine units by store, with what each `instead_of` rate's own store has, in the pile or to spare, standing in one
+    for one for the stores that it spares."""
+    out = dict(price)
+    pile = town.economy.cards.get(card, CardState()).pile
+    for rate in _SPARING.of(town.plan.catalogue, lambda: _sparing(town.plan.catalogue)):
+        if CardTarget(card) in rate.each and acts(town, rate):
+            own = town_stores(rate)[0]
+            most = sum(out.get(s, 0) for s in rate.instead_of)
+            if not isinstance(rate.amount, Measured):
+                most = min(most, int(rate.amount * QUANTITY_SCALE))
+            take = left = min(most, pile.get(own, 0) + spare(town, own))
+            for store in rate.instead_of:
+                if cut := min(left, out.get(store, 0)):
+                    out[store] -= cut
+                    left -= cut
+            if take:
+                out[own] = out.get(own, 0) + take
     return out
 
 

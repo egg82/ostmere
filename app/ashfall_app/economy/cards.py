@@ -19,7 +19,7 @@ from .cardlife.hurts import mended
 from .cardlife.odds import odds_now, parts
 from .changes import ends, held, shift
 from .fires import taken_along
-from .food import fed
+from .food import fed, spared
 from .hands.by_share import by_share
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
@@ -62,16 +62,9 @@ def state_of(economy: Economy, card: CardId) -> CardState:
 def asks(town: Town, card: Card, trip: Trip | None) -> Mapping[StoreId, int]:
     """What starting takes, from the pile and then the store: the stage's price, and food for those who leave with it."""
     out = {store: int(n * QUANTITY_SCALE) for store, n in town.takes(town, card).items() if n}
-    if trip and state_of(town.economy, card.id).trip is None:
-        out = walked_now(town, card, fed(town, card, trip, out))
+    if state_of(town.economy, card.id).trip is None:
+        out = spared(town, card.id, fed(town, card, trip, out) if trip else out)
     return {store: n for store, n in out.items() if n}
-
-
-def walked_now(town: Town, card: Card, food: Mapping[StoreId, int]) -> Mapping[StoreId, int]:
-    """What a party takes as it leaves, in engine units by store, once walked strips stand in for plain ones (EN111): as many as it
-    would have taken of plain ones, and where fewer are left, those and plain strips for the rest. It still counts as a walk on
-    walked meat. As it is for now: item S4 brings the walked strips."""
-    return food
 
 
 def goes_now(town: Town, card: Card) -> Trip | None:

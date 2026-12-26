@@ -220,9 +220,8 @@ class Effect:
     reaches: tuple[Target, ...]
     """What `of` comes to, any of them, never empty but for SHOWN."""
     within: tuple[Target, ...] = ()
-    """What `scope` comes to: only what is `reaches` and also one of these. Empty is the whole town, or a scope that was a
-    condition and is joined to `when`. An Event here is the next one only. With RAIDS in `each`, a place here means only a
-    raid that lands on it."""
+    """What `scope` comes to: only what is `reaches` and also one of these. Empty is the whole town, or a scope that was a condition and
+    is joined to `when`. An Event here is the next one only. With RAIDS in `each`, a place here means only a raid that lands on it."""
     when: Condition = ALWAYS
     takes_over: tuple[EffectId, ...] = ()
     """These don't act while this one's `when` holds (EN5)."""
@@ -241,8 +240,7 @@ class Effect:
     cart_days: Fraction | None = None
     """The fleet's cart-days that this need ties up."""
     unit: str | None = None
-    """What `amount` counts where that isn't one of the thing: percent, fraction, hand_hours, days. On a need whose `reaches` isn't
-    a store, a store's name here is what it takes."""
+    """What `amount` counts where that isn't one of the thing: percent, fraction, hand_hours, days. On a need whose `reaches` isn't a store, a store's name here is what it takes."""
     skips: tuple[EffectId, ...] = ()
     """Effects this one leaves alone though `reaches` has them (EN127)."""
     walkers: Walkers | None = None
@@ -253,8 +251,7 @@ class Effect:
     change: StateId | None = None
     """On a wait: `amount` is the wait of this state's change alone. Every other change of its kind waits as it did."""
     as_they_leave: bool = False
-    """What a party takes along comes out of the store as it leaves, as far as there is any, and keeps nobody at home. Without
-    this it is counted as the card ends."""
+    """What a party takes along comes out of the store as it leaves, as far as there is any, and keeps nobody at home. Without this it is counted as the card ends."""
     held_in: Holder | None = None
     """The sheets' `in`, on a CAP."""
     meant: Meant | None = None
@@ -268,6 +265,8 @@ class Effect:
     """With DAY: it acts at every so many dawns, all of `amount` at once."""
     out_of: StoreId | None = None
     """The sheets' `from`: the store that `amount` comes out of."""
+    instead_of: tuple[StoreId, ...] = ()
+    """On a need: the stores it spares. Its own store is taken first, up to `amount` and one for one (EN111)."""
     pool: EffectId | None = None
     """The rate that says how much this one can move in all."""
     no_cap: bool = False
