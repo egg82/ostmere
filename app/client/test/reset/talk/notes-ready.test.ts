@@ -13,10 +13,11 @@ const p = await page(["quiet"], (s) => { s.open = () => Promise.resolve({ ...qui
 
 const set = (node: { rect: unknown }, b: Box): void => { node.rect = { ...b, right: b.left + b.width, bottom: b.top + b.height }; };
 const tiles = p.root.querySelectorAll(".work-card").slice(0, 3), taps = tiles.map((t) => t.querySelector(":scope > .card-tap")!);
-tiles.forEach((tile, i) => {
+const mark = (...third: string[]): void => tiles.forEach((tile, i) => {
   for (const name of ["ready", "unready", "running"]) tile.classList.remove(name);
-  tile.classList.add(i === 2 ? "ready" : "unready");
+  tile.classList.add(...(i === 2 ? third : ["unready"]));
 });
+mark("ready");
 taps.forEach((tap, i) => set(tap, { left: 8, top: 397 + i * 57, width: 296, height: 49 }));
 set(p.root.querySelector(".th")!, { left: 0, top: 630, width: 238, height: 52 });
 await pressed();
@@ -30,3 +31,22 @@ const at = (side: string): number => parseFloat(noteBox().style[side as "left"]!
 const box: Box = { left: at("left"), top: at("top"), width: 240, height: 93 };
 assert.ok(!over(box, { left: 8, top: 511, width: 296, height: 49 }), `the note lies on the tile that can be tapped: ${JSON.stringify(box)}`);
 assert.ok(box.top + box.height <= 630, "and over its thing");
+
+// a tile whose tap starts a round can be tapped while the mix works it too, which fills it: the note of the mix, and the rule's by
+// its tab. One that the player's own tap runs can't, and the note may lie on it.
+const under = (top: number): Box => ({ left: 8, top, width: 296, height: 49 });
+set(p.root.querySelector('.tab[data-tab="rules"]')!, { left: 119, top: 682, width: 72, height: 56 });
+const beside = async (line: string, part: string, job: string | null): Promise<Box> => {
+  p.held.take({ kind: "view", view: { ...view, actions: (view.actions += 1), notes: [{ ...view.notes[0]!, line, beside: { to: "part", id: part } }],
+    days: view.days.map((d, i) => (i === 0 ? { ...d, job } : d)) } });
+  mark("ready", "running");   // the view has drawn the tiles afresh
+  fakeDocument.body.dispatchEvent(new FakeEvent("click"));
+  await wait(20);
+  assert.equal(upNote(), line);
+  return { left: at("left"), top: at("top"), width: 240, height: 93 };
+};
+for (const [line, part] of [["b", "mix"], ["r", "rules"]] as const) {
+  const stood = await beside(line, part, null);
+  assert.ok(!over(stood, under(511)), `the note of ${part} lies on a tile that the mix works: ${JSON.stringify(stood)}`);
+}
+assert.ok(over(await beside("c", "mix", tiles[2]!.querySelector(":scope > .card-tap")!.dataset["card"]!), under(511)), "a tile in the player's hands holds it off");

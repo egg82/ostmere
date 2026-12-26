@@ -72,3 +72,13 @@ def test_the_hands_let_go_as_the_store_fills_and_keep_what_is_done(town: Save, m
     filled = later(replace(run, economy=replace(run.economy, stores={**run.economy.stores, STONES: put(FULL, run.economy.time)})), there, 1)
     entry = filled.economy.orders.queue[0]
     assert filled.economy.days[PLAYER].tap is None and isinstance(entry, QueuedRun) and entry.done > 0
+
+
+@pytest.mark.parametrize("opens", [False, True], ids=["none", "open"])
+def test_the_mixs_bar_on_a_full_store_fills_only_while_a_pile_gets_the_pieces(town: Save, made: Catalogue, build: CardId, opens: bool) -> None:
+    """A build that is open and not started gets them too, though the tile says full and a tap is refused."""
+    save, there = full(town, made, build, opens)
+    on = later(save, there, 180)
+    tile, pile = shown(on, there, JOB), on.economy.cards.get(build, CardState()).pile.get(STONES, 0)
+    assert tile.no_room and tile.laid_for is None
+    assert (pile > 0, tile.fill is not None) == (opens, opens)
