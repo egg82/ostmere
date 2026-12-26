@@ -305,3 +305,5 @@
 {"id": "away_home", "kind": "state", "text": "{where}, home in {t}", "where": "the top of Tasks while the player is out; {where} is the name of the job they are out on", "serves": "SC86", "from": "new"}
 {"id": "only_they", "kind": "state", "text": "Nobody else can do this.", "where": "a note at the empty place on a job's tile, once in a game: the first time a job is left with nobody who can do it", "serves": "SC41 SC53", "from": "new"}
 {"id": "held_for", "kind": "state", "text": "{n} kept for: {card}", "where": "an opened store: an entry of Next that holds some of it", "serves": "SC46", "from": "new"}
+{"id": "waits_wolves", "kind": "state", "text": "Nobody goes out while the wolves are there.", "where": "the dimmed tile of a job outside the wall, while shut_in holds", "serves": "SC24 SC86", "from": "new"}
+{"id": "high_fires", "kind": "upside", "text": "better odds against the wolves", "where": "cards", "serves": "SC23", "from": "new"}
