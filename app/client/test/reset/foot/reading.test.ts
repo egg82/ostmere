@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { wordIn, type WordId } from "../../../src/reset/shell/words";
 import { chosen } from "../../../src/prefs/choices";
+import { follow } from "../../../src/prefs/page";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { openMore, page, payload, pressMore } from "../page";
 
@@ -13,8 +14,16 @@ const sheet = (): FakeEl => fakeDocument.body.querySelector(".sm-sheet")!;
 const root = fakeDocument.documentElement;
 const scroller = (): FakeEl & { scrollTop: number } => sheet() as FakeEl & { scrollTop: number };
 
-const held = new Map<string, string>();
-const p = await page(["quiet"]);
+const held = new Map<string, string>(), device = { still: false }, hears: (() => void)[] = [];
+// the device's own setting, which a test can turn while the page is open
+const p = await page(["quiet"], () => {
+  const media = window.matchMedia;
+  window.matchMedia = ((query: string) => (query.includes("reduced-motion")
+    ? { get matches() { return device.still; }, addEventListener: (_: string, fn: () => void) => { hears.push(fn); } }
+    : media(query))) as typeof window.matchMedia;
+  follow();   // as the page's entry does, before anything is made
+});
+const turns = (still: boolean): void => { device.still = still; for (const fn of hears) fn(); };
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => held.get(k) ?? null, setItem: (k: string, v: string) => { held.set(k, v); }, removeItem: (k: string) => { held.delete(k); } } });
 openMore(p.root);
 assert.deepEqual(sheet().querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent).slice(0, 3),
@@ -29,6 +38,10 @@ assert.deepEqual(units(1).map((b) => b.textContent), [word("by_hand"), word("by_
 assert.deepEqual(units(2).map((b) => b.textContent), [word("turn_on"), word("turn_off")]);
 assert.deepEqual([0, 1, 2].map(pressed), [[word("size_normal")], [word("by_hand")], [word("turn_on")]]);
 assert.deepEqual(chosen(), {}, "a look at the row chose something");
+turns(true);
+assert.deepEqual(pressed(2), [word("turn_off")], "the device asked for less while the row was open, and it doesn't say so");
+turns(false);
+assert.deepEqual(pressed(2), [word("turn_on")]);
 
 // the text grows under the button: the sheet moves so that it doesn't
 const larger = units(0)[2]!;

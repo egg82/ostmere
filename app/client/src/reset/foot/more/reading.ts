@@ -1,8 +1,8 @@
 // The Reading row of the settings: the text's size (SC70), the journal's letters and motion (SC68), each kept on this device
 // (prefs/) and working as it is pressed.
 import { choose, chosen, type Chosen, type Setting } from "../../../prefs/choices";
-import { apply } from "../../../prefs/page";
-import { el, reducedMotion, setText } from "../../../ui/dom";
+import { apply, deviceStill, onDevice } from "../../../prefs/page";
+import { el, setText } from "../../../ui/dom";
 import type { ScreenContext } from "../../shell/screen";
 import type { WordId } from "../../shell/words";
 import { button } from "./row";
@@ -18,7 +18,7 @@ interface Line<K extends Setting> {
 const LINES: readonly [Line<"size">, Line<"journal">, Line<"motion">] = [
   { setting: "size", name: "text_size", units: [[1, "size_normal"], [1.2, "size_large"], [1.4, "size_larger"]], now: () => 1 },
   { setting: "journal", name: "journal", units: [["hand", "by_hand"], ["plain", "by_type"]], now: () => "hand" },
-  { setting: "motion", name: "motion", units: [["on", "turn_on"], ["off", "turn_off"]], now: () => (reducedMotion() ? "off" : "on") },
+  { setting: "motion", name: "motion", units: [["on", "turn_on"], ["off", "turn_off"]], now: () => (deviceStill() ? "off" : "on") },
 ];
 
 export class ReadingPart {
@@ -28,6 +28,7 @@ export class ReadingPart {
   /** `hold` makes a change with `under` staying where it is on screen. */
   constructor(private readonly word: ScreenContext["word"], private readonly hold: (under: HTMLElement, change: () => void) => void) {
     this.draws = LINES.map((line) => this.line(line as Line<Setting>));
+    onDevice(() => this.draw());   // Motion, unpicked, is the device's: an open row says so too
   }
 
   draw(): void {

@@ -15,7 +15,12 @@ export function apply(): void {
   root.dataset["journal"] = picked.journal ?? "hand";
 }
 
+/** The device's own setting has changed. */
+export function onDevice(then: () => void): void {
+  window.matchMedia(STILL).addEventListener("change", then);
+}
+
 export function follow(): void {
   apply();
-  window.matchMedia(STILL).addEventListener("change", apply);
+  onDevice(apply);
 }
