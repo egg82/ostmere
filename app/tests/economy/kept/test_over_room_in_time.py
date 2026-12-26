@@ -30,7 +30,7 @@ def over_room(made: Catalogue, stops: list[int], hands: dict[str, int] = MAKERS)
     """Every food and wood past its room, and stone that nothing here draws on, through each dawn up to the last stop."""
     economy = past(holding(BEGINS, dry_wood=39, damp_wood=39, roots=39, meat=39, meals=38, stones=90, lamp_nights=20), "iv-5/r_oil_start")
     given = FACTS
-    for stop in sorted({*stops, *([DAWN] if DAWN <= stops[-1] else [])}):
+    for stop in sorted({*stops, *(d for d in (DAWN,) if d <= stops[-1])}):
         loop = through(Played(economy, made, given, Asks(lambda _: pinned(hands))), stop)
         given = loop.given
         economy = dawn(loop.economy, made, facts_of(made, given), frozenset(), 1).economy if stop == DAWN else loop.economy
