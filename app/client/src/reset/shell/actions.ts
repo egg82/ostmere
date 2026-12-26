@@ -61,6 +61,13 @@ export class Actions {
     return got.kind === "preview" ? got : got.kind === "refused" ? this.late(got, after) : null;
   }
 
+  /** When the card would be done after each of these by itself. Nothing is saved. */
+  async times(card: string, trying: Action[]): Promise<Wire["Times"] | Refused | null> {
+    const after = this.count();
+    const got = await this.server.times({ after, card, trying });
+    return got.kind === "times" ? got : got.kind === "refused" ? this.late(got, after) : null;
+  }
+
   /** The Book's words. It changes nothing, so it doesn't wait its turn. */
   async book(): Promise<Wire["BookShown"]> {
     for (;;) {

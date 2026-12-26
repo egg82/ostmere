@@ -11,7 +11,7 @@ from ashfall_app.economy.state import CardShare, Day, MixRule, MixShare
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, SceneShown, Send, SetRules, StartShare, Why
-from ashfall_app.game.api import act, advance, new_save, view, visit
+from ashfall_app.game.api import act, advance, forecast, new_save, view, visit
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.screen import View
 from ashfall_app.game.work import CardGroup
@@ -172,3 +172,13 @@ def test_a_rule_of_the_players_with_that_mix_on_works_the_job_too(offered: Save,
     assert going.economy.days[PLAYER].rules == (MixRule(Otherwise(), COPY),)
     assert going.economy.days[THEIR] == ruled.economy.days[THEIR] and mix(going, MAIN) == BEFORE
     assert card(view(going, made)).ready_at is not None
+
+
+def test_a_look_for_one_jobs_time_ends_as_the_job_lands_and_says_what_the_whole_look_says(paid: Save, made: Catalogue) -> None:
+    """The five keys of a share are answered by one request, and each look stops as soon as it has its answer (801)."""
+    trying, to = (StartShare(JOB, MAIN, parts(paid)),), paid.economy.time + 7 * DAY
+    whole, one = (forecast(paid, made, to, trying, paced=True, of=of) for of in (None, JOB))
+    assert not isinstance(whole, Refusal) and not isinstance(one, Refusal)
+    landed = next(x.at for x in whole.landings if x.card == JOB)
+    assert landed is not None and next(x.at for x in one.landings if x.card == JOB) == landed
+    assert one.until == landed < whole.until

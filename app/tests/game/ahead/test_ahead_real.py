@@ -33,6 +33,12 @@ def test_what_it_says_of_a_new_game_is_what_then_happens(made: Catalogue) -> Non
         assert before < there and later <= there
 
 
+def test_the_late_save_of_a_catalogue_can_be_looked_ahead_from(made: Catalogue) -> None:
+    save = late_save(Ids.of(made))
+    got = forecast(save, made, save.economy.time + 1)
+    assert isinstance(got, Forecast)
+
+
 def test_every_party_card_on_the_late_saves_screen_can_be_asked_about(made: Catalogue) -> None:
     jobs = [c for c in made.cards.values() if isinstance(c.doer, ByParty) and goes(c) and c.stages is None]
     made = replace(made, cards={**made.cards, **{c.id: replace(c, when=ALWAYS) for c in jobs}})

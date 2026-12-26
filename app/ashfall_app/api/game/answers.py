@@ -141,7 +141,21 @@ class Preview(Wire):
     """Every mix of the copy, a new one too, by the name it would go by."""
 
 
+class When(Wire):
+    lands_at: At | None
+    """When the card is done. None: not as far as it looked, or ever."""
+    until_at: At
+    """How far ahead it looked."""
+
+
+class Times(Wire):
+    kind: Literal["times"]
+    whens: list[When | None]
+    """One for each action of the request, in its order. None: its time can't be told."""
+
+
 type Reply = Annotated[Shown | Refused | CatchingUp, Field(discriminator="kind")]
 type PartyReply = Annotated[PartyShown | Refused | CatchingUp, Field(discriminator="kind")]
 type BookReply = Annotated[BookShown | CatchingUp, Field(discriminator="kind")]
 type PreviewReply = Annotated[Preview | Refused | CatchingUp, Field(discriminator="kind")]
+type TimesReply = Annotated[Times | Refused | CatchingUp, Field(discriminator="kind")]
