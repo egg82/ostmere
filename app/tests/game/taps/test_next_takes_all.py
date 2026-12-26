@@ -136,8 +136,10 @@ def test_a_job_can_go_in_next_while_a_round_has_the_hands(town: Save, made: Cata
     assert not seen(busy, made, WOOD).may_queue
 
 
-def test_a_later_job_in_next_is_the_same_town_in_one_absence_and_in_thirty(town: Save, made: Catalogue) -> None:
-    """Rules on a job, a line and a mix whose store runs out and comes back, over entries of each kind, two of which wait for a store."""
+@pytest.fixture(scope="module")
+def absences(town: Save, made: Catalogue) -> tuple[Save, Save, Save]:
+    """A town, and it after one absence of four hours and after one of eight.
+    Rules on a job, a line and a mix whose store runs out and comes back, over entries of each kind, two of which wait for a store."""
     dig, wood = CardId("dig_roots"), StoreId("damp_wood")
     there = amount_in(town.economy, wood)
     save = ruled(with_stones(town, 0), made, TapRule(OnStore(wood, False, AmountMark(there + 2 * ONE), AmountMark(there + 4 * ONE)), WOOD),
@@ -146,13 +148,22 @@ def test_a_later_job_in_next_is_the_same_town_in_one_absence_and_in_thirty(town:
                  QueuedTap(CardId("field_track"), 1), QueuedMix(OTHER, StoreAt(StoreId("roots"), 40 * ONE)))
     save = did(save, made, SaveMix(MIX, (CardShare(CardId("scavenge"), 5_000), CardShare(WOOD, 5_000)), "m"))
     save = decode(encode(save))
-    once, often = on(save, made, 8 * HOUR), save
-    for _ in range(30):
-        often = on(often, made, 8 * HOUR // 30)
-    assert once.economy == often.economy
-    assert [entry.card for entry in once.economy.orders.queue if isinstance(entry, QueuedTap)] == [FLOOR], "it alone still waits"
-    assert state_of(once.economy, CardId("wall_gap")).stage > 0, "the rule's build got its store on the way"
+    return save, on(save, made, 4 * HOUR), on(save, made, 8 * HOUR)
 
+
+@pytest.mark.parametrize("half", (0, 1))
+def test_later_jobs_in_next_and_in_rules_are_the_same_town_in_one_absence_and_in_thirty(absences: tuple[Save, Save, Save], made: Catalogue, half: int) -> None:
+    """Fifteen short ones to each half; the second half ends as the one absence of eight hours does."""
+    often = absences[half]
+    for _ in range(15):
+        often = on(often, made, 4 * HOUR // 15)
+    assert often.economy == absences[half + 1].economy
+
+
+def test_that_town_saw_an_entry_and_a_rule_get_their_builds(absences: tuple[Save, Save, Save]) -> None:
+    end = absences[2].economy
+    assert [entry.card for entry in end.orders.queue if isinstance(entry, QueuedTap)] == [FLOOR], "it alone still waits"
+    assert state_of(end, CardId("wall_gap")).stage > 0, "the rule's build got its store on the way"
 
 def test_a_begun_job_that_has_closed_keeps_nothing_from_what_stands_behind_it(town: Save, made: Catalogue) -> None:
     n = state_of(town.economy, ROOFS).stage

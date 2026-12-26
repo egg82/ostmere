@@ -2,7 +2,6 @@
 // stands while the others are moved.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
-import { cardFirst } from "../../../src/reset/queue/entries";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait } from "../page";
 
@@ -43,12 +42,3 @@ await wait();
 const sent = p.server.asked.at(-1)!.action;
 assert.ok(sent.kind === "set_queue");
 assert.deepEqual(sent.queue.map((e) => (e.kind === "tap" ? e.card : e.kind)), ["c03", "c01", "c02"]);
-
-// one that goes before all others goes before all that can be moved
-const late = first.cards.find((c) => c.card === "c04")!;
-for (const [fixedAt, order] of [[0, ["c01", "c04", "c02"]], [1, ["c04", "c01", "c02"]]] as const) {
-  const queued = fixedAt === 0 ? [queue[1]!, queue[0]!] : [queue[0]!, queue[1]!];
-  const made = cardFirst({ ...first, queued }, { ...late, queue_as: "tap" }, false);
-  assert.ok(made?.kind === "set_queue");
-  assert.deepEqual(made.queue.map((e) => (e.kind === "tap" ? e.card : e.kind)), order);
-}

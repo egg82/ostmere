@@ -72,7 +72,7 @@ assert.equal(way("c03")!.textContent, "When ready");
 await as((v) => ({ ...v, queued: [], queued_on: null, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, group: "under_way" as const, may_queue: true, opens_at: v.at + 60 } : c)) }))(p);
 way("c01")!.click();
 await wait(5);
-assert.deepEqual(sent(p), { kind: "set_queue", queue: [TAP], tapped: false }, "one past the stage under way");
+assert.deepEqual(sent(p), { kind: "set_queue", queue: [{ ...TAP, until_stages: 1 }], tapped: false }, "the stage that others have under way");
 p = await page(["largest_mix"]);
 await as((v) => ({ ...v, queued: [], queued_on: null, days: [], mixes: [], cards: v.cards.map((c) => (c.card === "c01" ? { ...c, group: "could_start" as const, ready_at: null, may_queue: true, opens_at: v.at + 60 } : c)) }))(p);
 way("c01")!.click();

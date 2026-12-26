@@ -39,19 +39,13 @@ function moved(entries: readonly Entry[], fixed: number, from: number, to: numbe
 
 export const placed = (rows: readonly Row[], from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), rows.findIndex(stays), from, to));
 
-/** A card's entry as `queue_as` says; a tap ends one stage past those done, under way or queued before it. */
+/** A card's entry as `queue_as` says; a tap ends one stage past those done or queued before it, and past the one under way if `underWay`. */
 export function withCard(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
   if (card.queue_as === null) return null;
   const rows = view.queued.map(entryOf);
   if (card.queue_as === "run") return setQueue([...rows, { kind: "run", card: card.card }]);
   const before = rows.flatMap((r) => (r.kind === "tap" && r.card === card.card ? [r.until_stages] : []));
   return setQueue([...rows, { kind: "tap", card: card.card, until_stages: Math.max(card.stage - 1 + (underWay ? 1 : 0), ...before) + 1 }]);
-}
-
-/** The same entry before all others that can be moved: a start that came too late for the hands goes next. */
-export function cardFirst(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
-  const { queue = [] } = withCard(view, card, underWay) ?? {}, fixed = view.queued.findIndex(stays);
-  return queue.length > 0 ? setQueue(moved(queue, fixed, queue.length - 1, fixed === 0 ? 1 : 0)) : null;
 }
 
 export function goalWords(ctx: ScreenContext, goal: Goal): string {
