@@ -217,6 +217,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -305,6 +306,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -393,6 +395,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null

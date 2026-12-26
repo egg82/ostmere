@@ -185,8 +185,7 @@ class Party(Wire):
 
 
 class Hour(Wire):
-    """What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
-    one who can work it where the player can't. For a card that works by itself, what it does in an hour."""
+    """What an hour of the player's work takes and makes at any share, or of one who can work it where the player can't; a card's own hour."""
 
     price: list[Price]
     makes: list[Amount]
@@ -290,9 +289,10 @@ class Card(Wire):
     makes: list[Amount]
     """What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
     that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure."""
+    makes_whole: list[Id]
+    """Those of `makes` that go in whole, past the room if need be. The others stop at it."""
     hour: Hour | None
-    """What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
-    are empty while the line is closed."""
+    """What a line with no round takes and makes in an hour, in place of `price` and `makes`, nothing while it is closed. Null: it has a round."""
     fill: Motion | None
     """An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does."""
     round_hour: Hour | None

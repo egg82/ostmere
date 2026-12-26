@@ -60,6 +60,11 @@ def admitted(town: Town, store: StoreId, n: int, again: bool) -> int:
     return goes_in(n, held(town, store).room, cap(town, store), again)
 
 
+def past_room(town: Town, store: StoreId, n: int, again: bool) -> bool:
+    """Whether all of the `n` of a load goes into the store itself, past its room if need be (847): what the page says beforehand."""
+    return not again or n > cap(town, store) and admitted(town, store, n, again) == n
+
+
 def pays_again(catalogue: Catalogue) -> frozenset[EffectId]:
     """The pays of the cards that come again."""
     return _AGAIN.of(catalogue, lambda: frozenset(pay.id for card in catalogue.cards.values() if card.comes_again for pay, _ in card.pays))
