@@ -6,9 +6,11 @@ import { httpApi } from "./api/api";
 import { takeJoinLink } from "./app/joinlink";
 import { browserStraight } from "./app/straight";
 import { wireDoor } from "./door/door";
+import { follow } from "./prefs/page";
 import { initTelemetry } from "./telemetry";
 import { walkOffStale } from "./ui/back";
 
+follow();
 walkOffStale();
 const join = takeJoinLink();   // off the address bar before the analytics load
 initTelemetry();

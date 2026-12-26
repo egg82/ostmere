@@ -55,6 +55,9 @@
   .strip > .lines { flex: 1; align-self: stretch; height: 100%; overflow: hidden auto; display: flex; flex-direction: column; justify-content: flex-start; }   /* auto: at twice the text size the newest alone can be taller */
     .strip > .lines > .said:not(:last-child) .words { color: var(--ink-dim); }
   .strip.probe > .said { display: flow-root; }   /* as tall as its face, as a line of the column is */
+  /* a line beside its face: every row starts past the face, which stands in that indent */
+  .strip .person { --in: calc(2.25rem / var(--ts, 1) + .5rem); padding-left: var(--in); }
+  .strip .person > .who > .face { margin-left: calc(-1 * var(--in)); }
 
   /* a store that runs out: the strip gives its line the height */
   .left > .low-line { flex: none; max-width: none; padding: 0 1.75rem; border-top: 1px solid var(--rule); border-bottom: 0; }

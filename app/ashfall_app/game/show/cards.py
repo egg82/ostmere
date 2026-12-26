@@ -70,7 +70,7 @@ def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
         else:
             names += [(Named.PERSON, p) for p in people if p in d.met]
     return replace(card, theirs=tuple(dict.fromkeys(names)), group=None, changes=(), may_queue=False, opens_at=None, queue_as=None,
-                   one_tap=None, glows=False)
+                   one_tap=None, lacks=None, glows=False)
 
 
 def _work_a_day(d: Desk) -> Mapping[CardId, int]:

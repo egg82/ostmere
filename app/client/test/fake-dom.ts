@@ -256,7 +256,7 @@ function matchComplex(n: FakeEl, sel: string, scope?: FakeEl): boolean {
 
 class FakeDocument {
   body = new FakeEl("body");
-  documentElement = { clientWidth: 360 };
+  documentElement = ((root: FakeEl) => ({ clientWidth: 360, dataset: root.dataset, style: root.style }))(new FakeEl("html"));
   activeElement: FakeEl | null = null;
   /** What elementFromPoint answers: a test points it at the node under the pointer. */
   under: FakeEl | null = null;

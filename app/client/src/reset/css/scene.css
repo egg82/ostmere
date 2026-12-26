@@ -22,7 +22,7 @@
 .ash { position: absolute; overflow: hidden; }
 .ash-falling { position: absolute; inset: -288px 0 0; image-rendering: pixelated; animation: ash-falls 48s linear infinite; }   /* 288: the drawing's height */
 @keyframes ash-falls { to { transform: translateY(288px); } }
-.picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 15px; font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
+.picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: calc(26px * var(--ts, 1)); height: calc(26px * var(--ts, 1)); border-radius: 50%; font-size: calc(15px * var(--ts, 1)); font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
 .wash { position: absolute; inset: 0; pointer-events: none; }
 /* one light goes over to the next in today's seconds (scene/manifest.ts, GRADE_S; a slow one is grades.py's ease_s), while
    it is the same picture */
@@ -56,7 +56,7 @@
 .old .words, .old .who { color: var(--ink-dim); }
 /* a person: their face, their name, and the line set in under them */
 .person > .words { padding-left: 2.75rem; }
-.face { position: relative; flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; overflow: hidden; border-radius: 2px; font-weight: 500; color: var(--bg); background: var(--hue); }
+.face { position: relative; flex: none; display: grid; place-items: center; width: calc(2.25rem / var(--ts, 1)); height: calc(2.25rem / var(--ts, 1)); overflow: hidden; border-radius: 2px; font-weight: 500; color: var(--bg); background: var(--hue); }
 .face > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; background: var(--hue); }   /* the drawing has no ground of its own, and hides the letter */
 /* the telling: no face and no name, in the slant that today's strip has */
 .telling > .words { font-style: italic; }
@@ -64,6 +64,7 @@
 .journal { padding: .6rem .9rem .7rem; background: var(--parchment); }
 .journal > .who { font-size: var(--t-meta); font-weight: 400; color: var(--hand-pencil); background: var(--parchment); }
 .journal > .words { font: 400 1.35rem/1.2 "Reenie Beanie", "Segoe Print", cursive; color: var(--hand-ink); background: var(--parchment); }
+[data-journal="plain"] .journal > .words { font: 400 var(--t-story)/1.45 "Alegreya Sans", system-ui, sans-serif; }
 .said.journal + .said.journal.same { margin-top: 0; padding-top: 0; }
 .words > s { text-decoration-thickness: 2px; }
 
@@ -93,9 +94,7 @@
   .scene-screen > .picture { grid-row: 1 / 3; }
   .scene-screen > .picture[hidden] ~ * { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .said, .tap-mark::before, .ash-falling { animation: none; }
-  .picture.eases > .picture-drawn, .picture.eases > .wash { transition: none; }
-  .here { animation: here-still .6s linear; }
-}
+:where([data-motion="off"]) .said, :where([data-motion="off"]) .tap-mark::before, :where([data-motion="off"]) .ash-falling { animation: none; }
+:where([data-motion="off"]) .picture.eases > .picture-drawn, :where([data-motion="off"]) .picture.eases > .wash { transition: none; }
+:where([data-motion="off"]) .here { animation: here-still .6s linear; }
 @keyframes here-still { 0%, 90% { outline: 3px solid var(--ink-hi); outline-offset: 3px; } }

@@ -13,6 +13,7 @@ const card = (id: string, at: string, more: Partial<Wire["Card"]> = {}): Wire["C
 const view = (v: View): View => ({
   ...v, opened: null, ended: [],
   cards: [card("mine", "town"), card("round", "town", { ...theirs, ready_at: v.at + 3600 }), card("here", "l1"), card("there", "l1", theirs),
+    card("held", "town", { group: null, changes: [], queue_as: null, one_tap: null, settings: [{ setting: "s", name: "S", at_place: null, option: "a", options: [], counts_from: null }] }),
     card("setting", "l1", { ...theirs, settings: [{ setting: "s", name: "S", at_place: null, option: "a", options: [], counts_from: null }] })],
 });
 
@@ -27,7 +28,8 @@ const tap = (id: string) => row(id).querySelector(".card-tap")!;
 const shut = (id: string): boolean[] => [tap(id).disabled, row(id).querySelector(".card-more")!.hidden];
 
 p.root.querySelectorAll(".tab[data-tab]").find((t) => t.dataset["tab"] === "town")!.click();
-assert.deepEqual(ids(), ["round"], "the town's page has the other's job, and leaves the rest to Tasks");
+assert.deepEqual(ids(), ["round", "held"], "the town's page has the other's job and the card that only holds a setting, and leaves the rest to Tasks");
+assert.deepEqual(shut("held"), [false, false], "its setting is changed there (SC30)");
 assert.deepEqual(shut("round"), [true, true]);
 assert.equal(row("round").querySelector(".card-whose")!.textContent, "Nine");
 assert.equal(row("round").querySelector(".card-foot")!.textContent, "1 hour", "its time");
@@ -35,7 +37,7 @@ assert.equal(row("round").querySelector(".card-foot")!.textContent, "1 hour", "i
 p.root.querySelectorAll(".tab[data-tab]").find((t) => t.dataset["tab"] === "map")!.click();
 p.root.querySelectorAll(".place-row").find((r) => r.dataset["place"] === "l1")!.click();
 await wait(10);
-assert.deepEqual(ids().filter((id) => id !== "round"), ["here", "there", "setting"]);
+assert.deepEqual(ids().filter((id) => id !== "round" && id !== "held"), ["here", "there", "setting"]);
 assert.deepEqual(shut("here"), [false, false]);
 assert.equal(row("here").querySelector(".card-whose")!.textContent, "");
 assert.deepEqual(shut("there"), [true, true]);

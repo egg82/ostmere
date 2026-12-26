@@ -3380,8 +3380,40 @@
     "text": "That didn't go through. Try again."
    },
    {
-    "word": "more_tab",
-    "text": "More"
+    "word": "settings",
+    "text": "Settings"
+   },
+   {
+    "word": "heading/reading",
+    "text": "Reading"
+   },
+   {
+    "word": "text_size",
+    "text": "Text size"
+   },
+   {
+    "word": "size_normal",
+    "text": "Normal"
+   },
+   {
+    "word": "size_large",
+    "text": "Large"
+   },
+   {
+    "word": "size_larger",
+    "text": "Larger"
+   },
+   {
+    "word": "by_hand",
+    "text": "By hand"
+   },
+   {
+    "word": "by_type",
+    "text": "Plain"
+   },
+   {
+    "word": "motion",
+    "text": "Motion"
    },
    {
     "word": "share_out",
@@ -3422,6 +3454,34 @@
    {
     "word": "turn_off",
     "text": "Off"
+   },
+   {
+    "word": "level_music",
+    "text": "Music"
+   },
+   {
+    "word": "level_others",
+    "text": "Other sounds"
+   },
+   {
+    "word": "level_now",
+    "text": "{n}%"
+   },
+   {
+    "word": "music_plays",
+    "text": "Music plays"
+   },
+   {
+    "word": "music_seldom",
+    "text": "Seldom"
+   },
+   {
+    "word": "music_sometimes",
+    "text": "Sometimes"
+   },
+   {
+    "word": "music_often",
+    "text": "Often"
    },
    {
     "word": "sound",

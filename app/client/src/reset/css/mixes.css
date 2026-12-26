@@ -148,8 +148,8 @@
 .mix-twice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-bottom: 4px; }
 .twice-title { grid-column: 1 / -1; color: var(--ink-hi); font-weight: 700; }
 .twice-one { font-size: var(--t-body); text-align: left; padding: .4rem .6rem; }
-.twice-strip { display: flex; height: 16px; margin-top: 4px; background: var(--track); overflow: hidden; }
-.twice-seg { box-sizing: border-box; border-right: 1px solid var(--bg); background: var(--hue); color: var(--on-ember); font-size: 12px; line-height: 16px; text-align: center; }
+.twice-strip { display: flex; height: calc(16px * var(--ts, 1)); margin-top: 4px; background: var(--track); overflow: hidden; }
+.twice-seg { box-sizing: border-box; border-right: 1px solid var(--bg); background: var(--hue); color: var(--on-ember); font-size: calc(12px * var(--ts, 1)); line-height: calc(16px * var(--ts, 1)); text-align: center; }
 
 
 .mix-body > .plan { padding: 4px 0; }

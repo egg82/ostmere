@@ -61,6 +61,6 @@ export function shownWhole(strip: HTMLElement): boolean {
   return !strip.parentElement?.closest("[hidden], [inert]") && !strip.hidden && r.height > 0 && r.top >= seen.top && r.top + r.height <= seen.top + seen.height;
 }
 
-/** A scene or an open sheet has the page: no note is up. */
-export const covered = (): boolean => document.querySelector(".scene-screen, .end-screen") !== null
+/** A scene or an open sheet has the page, the settings' too: no note is up. */
+export const covered = (): boolean => document.querySelector(".scene-screen, .end-screen, .sm-sheet") !== null
   || Array.from(document.querySelectorAll<HTMLDialogElement>("dialog")).some((d) => d.open);

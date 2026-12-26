@@ -18,6 +18,7 @@ from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode
+from ashfall_app.game.show.cards import cards
 from ashfall_app.game.show.desk import desk
 from tests.game.opening.late.stretches import FILE
 from tests.game.opening.player import catalogue
@@ -88,3 +89,9 @@ def test_another_job_is_sent_as_theirs_and_asks_for_nothing(made: Catalogue) -> 
             assert (card.group, card.changes, card.may_queue, card.queue_as, card.opens_at, card.one_tap, card.glows) == (
                 None, [], False, None, None, None, False), card.card
     assert seen
+
+
+def test_somebody_elses_job_says_nothing_of_why_the_player_couldnt_start_it() -> None:
+    made = catalogue(True)[0]
+    shown = [card for save in kept() for card in cards(desk(save, made, Seam())) if card.theirs is not None]
+    assert shown and [card.card for card in shown if card.lacks is not None] == []

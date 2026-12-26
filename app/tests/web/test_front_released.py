@@ -29,7 +29,7 @@ def test_until_the_release_the_front_page_is_the_old_games_and_the_new_one_is_at
 @pytest.mark.parametrize("client", [True], indirect=True)
 def test_after_it_the_same_page_leads_into_the_new_game_and_loads_nothing_of_the_old_one(client: TestClient):
     front = client.get("/").text
-    for name in ["front.js", "front.css"]:
+    for name in ["front.js", "front.css", "first.js"]:
         assert f'"/build/main-abc-1/{name}"' in front
         assert client.get(f"/build/main-abc-1/{name}").status_code == 200
     assert "/game.js" not in front and "/game.css" not in front and "{{" not in front

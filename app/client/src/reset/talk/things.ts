@@ -35,7 +35,7 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
  *  something the player opens, and then its note waits. */
 const TAB: Readonly<Partial<Record<Beside, (id: string) => TabId | null>>> = {
   card: () => "work",
-  skill: () => "town",
+  skill: () => (wide() ? null : "town"),
   store: () => (wide() ? "stores" : phone() ? "town" : null),
   part: (id) => (id === "mix" ? "work" : null),
 };

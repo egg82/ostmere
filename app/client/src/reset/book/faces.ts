@@ -21,10 +21,22 @@ function person(ctx: ScreenContext, view: View, page: BookPage, open: (page: str
   return { node, button, name, isNew };
 }
 
+/** A name that doesn't fit its column gets smaller letters, down to their size at 1. */
+function fit(name: HTMLElement): void {
+  name.style.fontSize = "";
+  const room = name.clientWidth, wide = name.scrollWidth;
+  if (room === 0 || wide <= room) return;
+  const full = parseFloat(getComputedStyle(name).fontSize), ts = Number(document.documentElement.style.getPropertyValue("--ts")) || 1;
+  name.style.fontSize = `${Math.max(full / ts, Math.floor((10 * full * room) / (wide + 1)) / 10)}px`;
+}
+
 export function faces(ctx: ScreenContext, kept: Kept, open: (page: string) => void): Faces {
   const node = el("div", "bf-index bf-faces"), list = el("ul", "bf-people");
   node.append(list);
   let rows = new Map<string, ReturnType<typeof person>>();
+  const fitAll = (): void => { for (const row of rows.values()) fit(row.name); };
+  // shown, or wider or narrower with the window or the text's size
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(fitAll).observe(list);
   return {
     node,
     draw: (view) => {
@@ -38,6 +50,7 @@ export function faces(ctx: ScreenContext, kept: Kept, open: (page: string) => vo
         button.classList.toggle("new", unread.has(p.page));
         button.setAttribute("aria-pressed", String(p.page === kept.page));
       }
+      fitAll();
     },
   };
 }

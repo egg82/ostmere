@@ -45,7 +45,7 @@
 }
 /* The root grows with the viewport (16px on a phone, ~20px at 1920, ~29px at 3840), so a 4K screen gets a larger page,
    not a wider one with tiny type. */
-html { font-size: clamp(16px, calc(0.5vw + 10px), 30px); }
+html { font-size: calc(clamp(16px, calc(0.5vw + 10px), 30px) * var(--ts, 1)); }   /* --ts: the settings' text size (prefs/page.ts) */
 
 /* the mix hues (merge.html's palette): none is ember, so ember keeps its two jobs */
 .hue-0 { --hue: #b8865a; } .hue-1 { --hue: #8f9a6a; } .hue-2 { --hue: #6f8aa3; }
