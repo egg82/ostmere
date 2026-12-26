@@ -1,5 +1,6 @@
 """A job that the player's running mix has no share of takes one and starts (765). It is made of what saves a mix, what runs one
-and what starts a job, each refusing as it does alone, and nothing is kept unless all of it is done."""
+and what starts a job, each refusing as it does alone, and nothing is kept unless all of it is done. A key on an everyday job (769) is the
+same with nothing to start: its share may be any, none included."""
 from collections.abc import Callable
 from dataclasses import replace
 
@@ -21,6 +22,8 @@ from .answers import Given
 from .joint import facts_of
 from .known import Seam
 from .save import Save
+from .show.desk import desk
+from .show.tasks.everyday import everyday
 
 type Do = Callable[[Save, Catalogue, Action, Seam], Given | Refusal]
 
@@ -73,11 +76,12 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
     card = catalogue.cards.get(action.card)
     running = runs(town, PLAYER).mix or save.economy.days.get(PLAYER, Day(None)).active
-    if card is None or not asks_share(town, card) or not _takes(save.economy, running, action.mix):
+    every = action.card in everyday(desk(save, catalogue, seam))
+    if card is None or not (every or asks_share(town, card)) or not _takes(save.economy, running, action.mix):
         return Refusal(Why.GONE)
-    if not any(isinstance(p, CardShare) and p.card == card.id for p in action.parts):
+    if not every and not any(isinstance(p, CardShare) and p.card == card.id for p in action.parts):
         return Refusal(Why.BAD_SHAPE)
-    if short := short_of(town, card):
+    if not every and (short := short_of(town, card)):
         return Refusal(Why.SHORT, short=short)
     day = save.economy.days.get(PLAYER, Day(None))
     steps: list[Action] = [SaveMix(action.mix, action.parts)]
@@ -87,7 +91,7 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     if rules != day.rules:
         steps.append(SetRules(PLAYER, rules))
     state = state_of(save.economy, card.id)
-    if not under_way(state) and not state.tapped:
+    if not every and not under_way(state) and not state.tapped:
         steps.append(Send(card.id, ()))
     given = Given(_copied(save, running, action.mix), ())
     for step in steps:

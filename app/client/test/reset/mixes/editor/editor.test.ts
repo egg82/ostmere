@@ -64,13 +64,13 @@ assert.equal(one(p, ".mt-short").getAttribute("aria-expanded"), "true");
 press(one(p, ".mt-short"));
 assert.equal(one(p, ".mt-short").getAttribute("aria-expanded"), "false");
 
-// Out leaves its share idle, and more comes from idle time first
+// Take out leaves its share idle, and more comes from idle time first
 const before = shares(p);
-press(open(p, 0).querySelectorAll(".mt-keys button")[0]!);
-assert.deepEqual(shares(p).slice(1), before.slice(1), "no other job takes it");
+press(open(p, 0).querySelector(".mt-keys .key-out")!);
+assert.deepEqual(shares(p), before.slice(1), "no other job takes it");
 assert.ok(idle(p) !== null);
-nudge(p, 1, "more");
-assert.deepEqual(shares(p).filter((_, i) => i !== 1), ["0%", ...before.slice(2)]);
+nudge(p, 0, "more");
+assert.deepEqual(shares(p).slice(1), before.slice(2));
 
 // left unsaved it is kept, and undo still steps back
 const left = shares(p);

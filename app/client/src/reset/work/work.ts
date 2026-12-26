@@ -8,6 +8,8 @@ import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
 import { counter } from "./count";
 import { Deck } from "./deck";
+import { everyDay } from "./every/day";
+import { TOWN } from "../places/town";
 import { tasksOf, type Card } from "./facts";
 import { Looked, newsOf, toldAlready } from "./looked";
 import { queueList } from "../queue/list";
@@ -15,7 +17,7 @@ import { queueList } from "../queue/list";
 const TICK_MS = 30_000;
 
 /** The cards the player hasn't looked at since they changed. */
-export const newCards = (view: View): number => tasksOf(view).cards.filter((c) => newsOf(c, view.opened !== null).length > 0 && !toldAlready(c)).length;
+export const newCards = (view: View): number => tasksOf(view).cards.filter((c) => !everyDay(c) && newsOf(c, view.opened !== null).length > 0 && !toldAlready(c)).length;
 
 export function workPage(ctx: TabContext): Tab {
   const node = el("div", "work-page");
@@ -85,7 +87,7 @@ export function workPage(ctx: TabContext): Tab {
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {
   const at = new Map<string, { id: string; name: string; n: number }>();
-  for (const c of view.cards.filter((x) => x.group === null && view.opened === null)) {
+  for (const c of view.cards.filter((x) => x.group === null && x.at_place?.id !== TOWN && view.opened === null)) {
     if (c.at_place) at.set(c.at_place.id, { ...c.at_place, n: (at.get(c.at_place.id)?.n ?? 0) + 1 });
   }
   const rows = keyed(nav, Array.from(at.values()), (p) => p.id, made, (p) => {

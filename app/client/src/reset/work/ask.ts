@@ -5,11 +5,12 @@ import { el, setText } from "../../ui/dom";
 import { freeId } from "../mixes/editing";
 import { landsIn } from "../mixes/facts";
 import { Forecast, Way } from "../mixes/forecast";
-import { KEYS, THIRD } from "../mixes/keys";
-import { kept, PERCENT, withShare } from "../mixes/shares";
+import { KEYS, keyFace, OUT } from "../mixes/keys";
+import { kept, withShare } from "../mixes/shares";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
+import { everyDay, keyShare, shareNow } from "./every/day";
 import type { Part } from "./parts";
 
 /** Somebody besides the player runs it, by choice or by a rule, or a mix that it is inside (773). */
@@ -30,7 +31,7 @@ function startShare(view: View, card: string, share: number): Action {
 }
 
 /** `keys`: which there are, in a hundred. `marked`: the one that stands for how things are, or null. */
-export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice(1), marked: (card: Wire["Card"]) => number | null = () => null): Part {
+export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, marked: (card: Wire["Card"]) => number | null = () => null): Part {
   const node = el("section", "card-ask");
   const question = el("p"), row = el("div", "mt-keys");
   const way = new Way();
@@ -45,7 +46,7 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice
     b.append(share, " ", when);
     b.addEventListener("click", () => {
       if (!shown) return;
-      void doing.ask(startShare(shown.view, shown.card.card, key === 33 ? THIRD : key * PERCENT)).then((got) => { if (got === "done") node.closest("dialog")?.close(); });
+      void doing.ask(startShare(shown.view, shown.card.card, keyShare(key))).then((got) => { if (got === "done") node.closest("dialog")?.close(); });
     });
     row.append(b);
     const forecast: Forecast = new Forecast(ctx.actions, () => { paint(); }, false, way);
@@ -63,18 +64,23 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS.slice
     draw: ({ card, view }) => {
       shown = { card, view };
       doing.draw(view);
-      node.hidden = !card.share_ask;
+      node.hidden = !(card.share_ask || everyDay(card) && card.mixable);
       if (node.hidden) { asked = null; return; }
       if (!sheet) {
         sheet = node.closest("dialog");
         sheet?.addEventListener("close", () => { asked = null; });
       }
       setText(question, ctx.word("share_ask"));
-      const trying = made.map(({ key }) => startShare(view, card.card, key === 33 ? THIRD : key * PERCENT));
+      // an everyday job never ends, so no key says when; it is taken out only where it is in
+      const every = everyDay(card), has = every ? shareNow(view, card.card) : 0;
+      const trying = every ? [] : made.map(({ key }) => startShare(view, card.card, keyShare(key)));
       const now = JSON.stringify([view.actions, trying]), ask = now !== asked;
       asked = now;
       made.forEach(({ key, b, forecast, paint }, i) => {
-        b.setAttribute("aria-pressed", String(marked(card) === key));
+        keyFace(ctx, key, b, b.querySelector("b")!);
+        b.hidden = key === OUT && has === 0;
+        b.setAttribute("aria-pressed", String((every ? (has > 0 && keyShare(key) === has) : marked(card) === key)));
+        if (every) return;
         if (ask) forecast.try([trying[i]!]);
         else paint();
       });

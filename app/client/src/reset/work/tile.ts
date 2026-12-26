@@ -8,6 +8,7 @@ import { itemsRate, underWritten } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { atHour, type Card, endsOf, fullOf, handsOn, held, runOf, shortBy, whenText, worked } from "./facts";
+import { everyDay, shareSaid, waits } from "./every/day";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -17,6 +18,10 @@ const MOST_ASKED = 4;
 /** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; a row that is neither is flat, and "busy"
  *  where only the hands keep it. `can`: a tap starts it, takes it up again, or opens what it asks first. */
 export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
+  if (everyDay(card)) {
+    const unready = waits(view, card);
+    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready, busy: false, unready };
+  }
   const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, busy = flat && held(view, card);
   return { running, ready: can, busy, unready: flat && !busy };
 }
@@ -128,6 +133,7 @@ export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement
 
 /** What is left while it is under way, else how long it takes: the time alone. A line with no bar has none. */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
+  if (everyDay(card)) return shareSaid(ctx, view, card);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
   const ends = endsOf(view, card);

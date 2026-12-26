@@ -7,9 +7,10 @@ import pytest
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import CrewTarget
-from ashfall_app.design.ids import BeatId, CrewId, PlaceId
-from ashfall_app.economy.state import CardState
+from ashfall_app.design.ids import PLAYER, BeatId, CrewId, PlaceId
+from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.engine.core.ids import CardId
+from ashfall_app.game.actions import StartShare
 from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.save import Save
 from ashfall_app.game.show.tasks.everyday import of_every_day
@@ -17,7 +18,7 @@ from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
 from tests.game.opening.test_handover import made as opening_made, pair
 from tests.game.past_opening import past_opening
-from tests.game.test_start_share import later, offered
+from tests.game.test_start_share import BEFORE, COPY, MAIN, THEIR, also_theirs, did, later, mix, offered
 from tests.story.conftest import made
 
 __all__ = ["made", "offered"]
@@ -101,3 +102,20 @@ def test_the_openings_roast_is_one_of_them_and_comes_first() -> None:
     lit = replace(save.economy, cards={**save.economy.cards, CardId("strike_fire"): CardState(stage=1)})
     there = block(replace(save, economy=lit, story=story), opening_made())
     assert there == ["cook_roots", "cut_wood", "drying_wall", "scavenge", "dig_roots", "walk_snares"]
+
+
+WALK = CardId("walk_snares")
+WITH = (*BEFORE[:1], replace(BEFORE[1], share_bp=5_000), BEFORE[2], CardShare(WALK, 1_000))
+
+
+def test_a_key_on_an_everyday_job_changes_the_running_mix_and_sends_nobody(offered: Save, made: Catalogue) -> None:
+    keyed = did(offered, made, StartShare(WALK, MAIN, WITH))
+    assert mix(keyed, MAIN) == WITH and keyed.economy.cards[WALK] == offered.economy.cards[WALK]
+    assert mix(did(keyed, made, StartShare(WALK, MAIN, BEFORE)), MAIN) == BEFORE   # "Take out"
+
+
+def test_a_key_copies_a_mix_that_somebody_else_runs(offered: Save, made: Catalogue) -> None:
+    both = also_theirs(offered)
+    keyed = did(both, made, StartShare(WALK, COPY, WITH))
+    assert mix(keyed, MAIN) == BEFORE and mix(keyed, COPY) == WITH
+    assert keyed.economy.days[THEIR] == both.economy.days[THEIR] and keyed.economy.days[PLAYER].active == COPY
