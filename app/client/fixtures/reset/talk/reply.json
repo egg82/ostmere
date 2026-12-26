@@ -2479,6 +2479,10 @@
     "text": "Move down"
    },
    {
+    "word": "row_handle",
+    "text": "Move"
+   },
+   {
     "word": "when_ready",
     "text": "When ready"
    },

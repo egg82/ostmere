@@ -301,3 +301,4 @@
 {"id": "rule_job_over", "kind": "state", "text": "This job is over.", "where": "a greyed rule whose job has ended, under what it runs", "serves": "SC75", "from": "new"}
 {"id": "ran_out_all", "kind": "state", "text": "Nothing left for: {card}. Your mix has nothing to do now.", "where": "the strip, once, as ran_out, when nothing else in the mix can take the time", "serves": "SC43", "from": "new"}
 {"id": "rule_store_over", "kind": "state", "text": "This store is gone.", "where": "a greyed rule that waited on a store that has ended, under what it runs", "serves": "SC75", "from": "new"}
+{"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}

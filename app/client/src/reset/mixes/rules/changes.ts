@@ -76,6 +76,14 @@ function add(list: List): void {
   rowOf(list, made)?.focus();
 }
 
+/** The rule of this id takes the place of the rule of the id `to`. */
+export function moveRule(list: List, id: number, to: number): void {
+  const at = found(list, id), there = found(list, to);
+  if (!at || !there || at.n === there.n) return;
+  list.moved = id;
+  send(list, moved(list.now!.day.rules, at.n, there.n));
+}
+
 /** What one row can ask for. */
 export function rowHooks(list: List, id: number): Hooks {
   const rule = (): Draft => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: list.now!.day.active! } : found(list, id)!.rule);
@@ -109,13 +117,6 @@ export function rowHooks(list: List, id: number): Hooks {
       const follows = !!at.and_when && !isSet(list, id)(slot) && untouched(when, cap);
       if (which === "lets_go") list.own.add(`${id} ${slot}`);
       change(list, id, { ...at, [slot]: marked(when, which, to, cap, follows) ?? { ...when, [which]: to } });
-    },
-    move: (by) => {
-      const at = found(list, id);
-      const next = at && moved(list.now!.day.rules, at.n, by);
-      if (!next) return;
-      list.moved = id;
-      send(list, next);
     },
     remove: () => {
       const at = found(list, id);
