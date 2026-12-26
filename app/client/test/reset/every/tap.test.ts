@@ -75,7 +75,7 @@ assert.ok(row(p, "x1").classList.contains("busy"));
 assert.ok(!needs("x1").includes("Not now"));
 await tap(p, "x1");
 assert.ok(open("x1"));
-assert.equal(sheet(p, "x1").querySelector(".card-start")!.textContent, "Your hands are busy with card 0 until its bar is full.");
+assert.equal(sheet(p, "x1").querySelector(".card-start")!.textContent, "Your hands are busy until this bar is full: card 0");
 assert.equal(sent.length, taken);
 sheet(p, "x1").close();
 

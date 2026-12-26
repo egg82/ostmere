@@ -26,7 +26,7 @@ from ...economy.hands.mixes import runs, shares_of
 from ...economy.hands.people import anothers, could_work, jobs_of_crews, one_named
 from ...economy.hands.times import round_now, round_on, times_done
 from ...economy.limits.pools import left_standing
-from ...economy.limits.rooms import all_full, has_room
+from ...economy.limits.rooms import has_room, laid_for
 from ...economy.needs.cures import gives
 from ...economy.settling.spans import reaches
 from ...economy.stages import by_level, goes, runs_by_tap, mixable, only_read, own_days, reached, under_way
@@ -149,7 +149,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         if_tapped=None, setting_rows=_settings(d, card, settings), count=None, links=(),
         work=(on[1] if (on := round_on(town, d.at.table.each, card)) else whole(town, card)) // RATE_SCALE, one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         one_place=one_place(town, card), every_job=by_every_job(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
-        no_room=card.standing is not None and (not has_room(town, card) or runs_by_tap(card) and all_full(town, card)),
+        no_room=card.standing is not None and not has_room(town, card), laid_for=laid_for(town, card),
         mixable=mixable(state, card) and not card.on_tasks,
         times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(state, ready),
         gives=tuple(sorted(store for store in d.catalogue.named_stores if gives(card, store, d.facts.holds))),

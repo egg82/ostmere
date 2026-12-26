@@ -9,7 +9,7 @@ from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of,
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
 from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.cardlife.on_it import on_it
-from ...economy.limits.rooms import all_full
+from ...economy.limits.rooms import has_room
 from ...economy.limits.floors import spare
 from ...economy.needs.cures import unfelt
 from ...economy.stages import runs_by_tap, takes_hands
@@ -106,7 +106,7 @@ def _line_lacks(town: Town, card: Card) -> Refusal | None:
         return Refusal(Why.BUSY, card=held)
     if busy_with(town) == card.id:
         return None
-    if runs_by_tap(card) and all_full(town, card):
+    if runs_by_tap(card) and not has_room(town, card):
         return Refusal(Why.GREYED, card=card.id)
     if can_begin(town, card.id):
         return None
