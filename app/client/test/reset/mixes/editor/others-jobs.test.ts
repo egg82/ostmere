@@ -8,13 +8,13 @@ import { all, newMix, one, press } from "./helpers";
 
 type View = Wire["View"];
 const base = payload<Wire["Shown"]>("thirty_cards").view;
-const plain: Wire["Card"] = { ...base.cards[0]!, group: "could_start", changes: ["first_shown"], crews_job: false, mixable: true, most: 0, at_place: null };
+const plain: Wire["Card"] = { ...base.cards[0]!, group: "could_start", changes: ["first_shown"], crews_job: false, theirs: null, mixable: true, most: 0, at_place: null };
 const card = (id: string, name: string, more: Partial<Wire["Card"]> = {}): Wire["Card"] => ({ ...plain, card: id, name, ...more });
 const view = (v: View): View => ({
   ...v, opened: null, queued: [], queued_on: null, ended: [], notes: [], days: v.days.map((d, i) => (i === 0 ? { ...d, may_add: ["ours"] } : d)),
   cards: [
-    card("mine", "Forage"), card("theirs", "Forage", { crews_job: true }), card("ours", "Cut", { crews_job: true }),
-    card("away", "Dig", { crews_job: true, group: null, changes: [], at_place: { id: "far", name: "Far" } }),
+    card("mine", "Forage"), card("theirs", "Forage", { crews_job: true, theirs: [] }), card("ours", "Cut", { crews_job: true }),
+    card("away", "Dig", { crews_job: true, theirs: [], group: null, changes: [], at_place: { id: "far", name: "Far" } }),
   ],
 });
 

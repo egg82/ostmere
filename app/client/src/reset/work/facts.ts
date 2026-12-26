@@ -1,6 +1,5 @@
 // What a card says of itself, from the view alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
-import { mayTake } from "../mixes/editor/offered";
 import { itemsNeeded, itemsRate, nameFor } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
@@ -10,10 +9,10 @@ type Full = Wire["Waste"];
 const HOUR = 3600;
 
 const listed = new WeakMap<Card[], Card[]>();
-/** The view as Tasks has it: nothing of a job that the player's own day may not take. The same cards sent give the same list. */
+/** The view as Tasks has it: nothing of a job that is somebody else's. The same cards sent give the same list. */
 export function tasksOf(view: View): View {
   let cards = listed.get(view.cards);
-  if (!cards) listed.set(view.cards, cards = view.cards.filter((c) => !c.crews_job || mayTake(view.days[0]!, c)));
+  if (!cards) listed.set(view.cards, cards = view.cards.filter((c) => c.theirs === null));
   const not = new Set(view.cards.filter((c) => !cards.includes(c)).map((c) => c.card));
   return { ...view, cards, ended: view.ended.filter((e) => e.card === null || !not.has(e.card)) };
 }

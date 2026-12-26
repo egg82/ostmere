@@ -1736,6 +1736,21 @@
             "title": "Crews Job",
             "type": "boolean"
           },
+          "theirs": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Thing"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.",
+            "title": "Theirs"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1882,6 +1897,7 @@
           "unmet_halves",
           "mixable",
           "crews_job",
+          "theirs",
           "queue_as",
           "glows",
           "in_sight",

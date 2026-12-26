@@ -1,0 +1,49 @@
+"""What is another's job (SC24, ruling 704): everybody its `crew` names now is somebody other than the player, and it asks nothing
+of the player. One rule for every card. Such a job is on its place's page and its doer's row, and nowhere that asks."""
+from collections.abc import Mapping
+
+from ...design.cards import ByParty, Card
+from ...design.effects import CrewTarget, PersonTarget, Who
+from ...design.evaluate import first
+from ...design.ids import PLAYER, CrewId, PersonId
+from ...engine.core.ids import CardId
+from ..cards import state_of
+from ..hands.people import Folk
+from ..stages import taps
+from ..stores import Town
+
+type Named = tuple[CrewId | None, tuple[PersonId, ...]]
+"""Those that one entry of a card's `crew` names, under the crew where it names one."""
+
+
+def theirs(town: Town) -> Mapping[CardId, tuple[Named, ...]]:
+    """Each job that is somebody else's, with who does it."""
+    folk = Folk(town)
+    return {card.id: who for card in town.plan.catalogue.cards.values() if (who := _doers(folk, card))}
+
+
+def _doers(folk: Folk, card: Card) -> tuple[Named, ...]:
+    """Nothing: the job is the player's business."""
+    doer = card.doer
+    if isinstance(doer, ByParty) or doer.crew is None or card.passes or card.on_tasks or _asks(folk.town, card):
+        return ()
+    lead = _named(folk, doer.crew)
+    along = [_named(folk, m.who) for m in doer.along if m.who is not None and folk.town.facts.holds(m.when)]
+    who = tuple(named for named in (lead, *along) if named[1])
+    return who if lead[1] and not any(PLAYER in people for _, people in who) else ()
+
+
+def _named(folk: Folk, who: Who) -> Named:
+    """Those that one entry of a card's `crew` names now, the player too while they are out. A crew with nobody else here is
+    anybody's, so it names none but the player."""
+    name = who.person if isinstance(who, PersonTarget) else who.crew if isinstance(who, CrewTarget) else folk.state_names(who)
+    if record := folk.records.get(CrewId(str(name))):
+        return record.crew, tuple(dict.fromkeys((*folk.named[record.crew], *folk.members(record, (PLAYER,)))))
+    return None, (PersonId(str(name)),) if name == PLAYER or name in folk.town.plan.catalogue.people else ()
+
+
+def _asks(town: Town, card: Card) -> bool:
+    """It waits to be sent or its outcome waits for a tap, it has stages and a setting to change, or somebody is out on it. A round that
+    a crew takes up again by itself waits for no tap."""
+    settable = card.stages is not None and any(first(s.values, town.facts.holds) for s in card.settings)
+    return card.standing is None and taps(card, town.facts) or settable or state_of(town.economy, card.id).trip is not None

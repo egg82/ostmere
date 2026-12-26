@@ -578,6 +578,11 @@ export interface components {
              * @description A crew has it: "Add job" offers it only on a row whose `may_add` names it.
              */
             crews_job: boolean;
+            /**
+             * Theirs
+             * @description Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.
+             */
+            theirs: components["schemas"]["Thing"][] | null;
             /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
             queue_as: components["schemas"]["Queueing"] | null;
             /**

@@ -2,7 +2,7 @@
 from collections.abc import Iterable, Mapping, Sequence
 
 from ...design.effects import CardTarget
-from ...design.ids import EffectId
+from ...design.ids import EffectId, PersonId
 from ...economy.hands.mixes import parts_in
 from ...economy.shares import WHOLE
 from ...economy.hands.days import waits_of
@@ -41,6 +41,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
         s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.person or d_.who for d_ in days if d_.person or not d_.crew} | set(drawn) | {p.person for p in folk}
+    doers = [one for c in cards for one in c.theirs or ()]
+    people |= {PersonId(who) for kind, who in doers if kind is Named.PERSON}
     places = {c.place for c in cards} | {q.place for q in questions} | set(pages)
     out: dict[tuple[Named, str], str] = {}
     for c in cards:
@@ -64,6 +66,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.MIX, m.id): m.name or _made(d, m) for m in mixes}
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
     out |= {(Named.CREW, p.crew): own.get(f"crew:{p.crew}", "") for p in folk if p.crew}
+    out |= {(kind, who): own.get(f"crew:{who}", "") for kind, who in doers if kind is Named.CREW}
     out |= {(Named.SKILL, e.until.skill): own.get(f"skill:{e.until.skill}", "")
             for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and isinstance(e.until, SkillAt)}
     out |= {(Named.SKILL, s.skill): own.get(f"skill:{s.skill}", "") for s in skills}

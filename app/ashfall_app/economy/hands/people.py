@@ -41,7 +41,7 @@ def in_town(town: Town) -> tuple[PersonId, ...]:
 
 
 @dataclass(frozen=True)
-class _Folk:
+class Folk:
     """Who is in which crew, and what each can do, at one instant."""
 
     town: Town
@@ -79,9 +79,9 @@ class _Folk:
         return {crew: self.members(record, there) for crew, record in self.records.items()}
 
     def _is(self, named: Who | None, who: PersonId) -> bool:
-        return isinstance(named, PersonTarget) and named.person == who or named is not None and who == self._state(named)
+        return isinstance(named, PersonTarget) and named.person == who or named is not None and who == self.state_names(named)
 
-    def _state(self, named: Who) -> object:
+    def state_names(self, named: Who) -> object:
         return None if isinstance(named, PersonTarget | CrewTarget) else pupil(self.town.plan.catalogue, named.state, self.town.facts.value((Fact.STATE, named.state)))
 
     @cached_property
@@ -117,7 +117,7 @@ class _Folk:
         if isinstance(card.doer, ByParty) or card.doer.crew is None:
             return None
         who = card.doer.crew
-        crew = who.crew if isinstance(who, CrewTarget) else self._state(who)
+        crew = who.crew if isinstance(who, CrewTarget) else self.state_names(who)
         return next((c for c in self.named if c == crew), None)
 
     def _for_all(self, card: Card) -> bool:
@@ -213,20 +213,20 @@ class _Folk:
 
 def anothers(town: Town) -> frozenset[CardId]:
     """The jobs of the crews that the player isn't in."""
-    folk = _Folk(town)
+    folk = Folk(town)
     return frozenset[CardId]().union(*(cards for crew, cards in folk.of_crews.items() if crew != folk.crew_of.get(PLAYER)))
 
 
 def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], frozenset[CardId]]:
     """The jobs of each crew, and those of the crew that the player is in."""
-    folk = _Folk(town)
+    folk = Folk(town)
     by = folk.of_crews
     return by, by.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
 def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
     """The cards that `who` could have hands on now, waiting for nothing else: they are here and fit, and nothing has their whole day."""
-    folk = _Folk(town)
+    folk = Folk(town)
     taken = who in folk.away or who == PLAYER and all_day(town) or sum((p.of_day for p in folk.claims_of(who)), NONE) >= WHOLE
     if taken or not fit(town, who):
         return frozenset()
@@ -235,7 +235,7 @@ def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
 
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together."""
-    folk = _Folk(town)
+    folk = Folk(town)
     out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...], bool], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         claims = folk.claims_of(who)
@@ -250,7 +250,7 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
 
 def hour_on(town: Town, card: CardId) -> Fraction:
     """The hand-hours in an hour of the player's with nothing else to do, or of the first who could where the player can't work the card."""
-    folk = _Folk(town)
+    folk = Folk(town)
     could = (who for who in folk.here if card in {*folk.for_all, *folk.own(who), *(c.id for c in folk.for_crew.get(folk.crew_of.get(who, CrewId("")), ()))} - off_work(town, who))
     return next((n for who in could if (n := fit(town, who) * folk.quick(who))), WHOLE)
 
@@ -269,7 +269,7 @@ def room_now(town: Town, workers: tuple[Worker, ...]) -> Mapping[CardId, Fractio
 
 def getting_food(town: Town) -> frozenset[str]:
     """Who has left what they usually do for food (EN56), and the crews they are in: what their rows say."""
-    folk = _Folk(town)
+    folk = Folk(town)
     if folk.food is None:
         return frozenset()
     who = [p for p in folk.here if p != PLAYER and p not in folk.away and fit(town, p)
@@ -279,16 +279,16 @@ def getting_food(town: Town) -> frozenset[str]:
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:
     """The one crew each of those here is listed under."""
-    return _Folk(town).crew_of
+    return Folk(town).crew_of
 
 
 def one_named(town: Town) -> Mapping[CrewId, PersonId]:
     """The crews that are one person's row and day (SC72): the record has one place, and somebody other than the player is in it."""
-    folk = _Folk(town)
+    folk = Folk(town)
     sole = {crew: folk.members(record, folk.here) for crew, record in folk.records.items() if record.size == 1}
     return {crew: there[0] for crew, there in sole.items() if len(there) == 1 and there[0] != PLAYER}
 
 
 def crews_now(town: Town) -> Mapping[CrewId, tuple[PersonId, ...]]:
     """Every crew there is now, with those here that its record names."""
-    return _Folk(town).named
+    return Folk(town).named

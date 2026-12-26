@@ -163,6 +163,8 @@ class CardView:
     in_sight: bool = False
     """Its `lines` stand under its name, with nothing to open (`on_tasks`)."""
     crews_job: bool = False
+    theirs: tuple[tuple[Named, str], ...] | None = None
+    """Somebody else's job (SC24), and who does it, of those the player can name. None: it is the player's business."""
     """A crew has it."""
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
