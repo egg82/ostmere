@@ -57,3 +57,7 @@ assert.equal(one(p, ".mt-job .mt-r").textContent, "82%");
 const css = readFileSync("src/reset/css/mixes.css", "utf8");
 const rule = (selector: string): string => css.split("\n").filter((line) => line.startsWith(`${selector} {`)).join("\n");
 assert.match(rule(".mt-has"), /align-self: center;/);
+// and the job's percent ends the job's first line, as a line's share does, not a line of its own under the bar
+assert.match(rule(".mt-job .card-track"), /order: 1;/);
+assert.match(rule(".mt-job .mt-job-name"), /margin-right: auto;/);
+assert.match(rule(".mt-job .mt-r"), /margin-left: \.75rem;/);

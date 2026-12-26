@@ -125,6 +125,9 @@
 .mt-claim .mt-r { grid-area: 1 / 2; }
 .mt-job { box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; flex: 1 0 100%; padding: .25rem .65rem; color: var(--ink-hi); font-size: var(--t-meta); }
 .mt-job[hidden] { display: none; }
+.mt-job .mt-job-name { margin-right: auto; }
+.mt-job .mt-r { margin-left: .75rem; }
+.mt-job .card-track { order: 1; }
 .mt-part { align-content: center; column-gap: .65rem; }
 .mt-part .mt-job-name { grid-area: 1 / 1; color: var(--ink-hi); font-size: var(--t-body); line-height: 1.25; }
 .mt-part .mt-job-when { grid-area: 2 / 1; font-size: var(--t-meta); line-height: 1.3; }
