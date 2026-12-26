@@ -58,18 +58,20 @@ export abstract class MixSends {
 
   private back(saved: readonly Action[]): void {
     this.now?.picked.delete(this.owner);
-    const { made, from } = this;
+    const { made, from } = this, mix = savedAs(saved);
     this.from = null;
-    if (from !== null) this.now?.picked.set(this.owner, from);
-    if (made) { this.close(); made(savedAs(saved)); }
-    else if (from === null) this.close();
+    // what was changed while it was on its way is left to save: the editor stays on it, unless it was asked for elsewhere
+    const stays = !made && this.drafts.has(mix), on = stays ? mix : from;
+    if (on !== null) this.now?.picked.set(this.owner, on);
+    if (made) { this.close(); made(mix); }
+    else if (on === null) this.close();
   }
 
   protected async drop(mix: string): Promise<void> {
     await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; });
   }
 
-  /** One request after another, and `done` once all are in; `from` is the mix whose draft that settles. */
+  /** One request after another, and `done` once all are in; `from` is the mix whose draft is sent. */
   protected async send(doing: Action[], from: string | null, done: () => void): Promise<void> {
     if (this.saving) return;
     this.saving = true;
@@ -87,7 +89,8 @@ export abstract class MixSends {
           this.said.textContent = whyNot(this.ctx, got);
           return;
         }
-        if (from !== null && (action.kind === "save_mix" || action.kind === "save_own" || action.kind === "delete_mix")) this.drafts.drop(from);
+        if (from !== null && action.kind === "delete_mix") this.drafts.drop(from);
+        else this.drafts.landed(this.ctx.actions.view!.mixes);
       }
       done();
     } catch {
