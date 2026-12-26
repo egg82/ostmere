@@ -136,7 +136,7 @@ export const offers = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["D
 /** The lines of a day with no mix of its own, which a mix begun on it starts with: saving one added job takes nobody off them (818). */
 export function linesOf(view: Pick<View, "cards" | "days">, day: View["days"][number]): Part[] {
   if (day.owner === view.days[0]?.owner || day.active !== null || day.running !== null) return [];
-  // a job that ends has stages, and stays a line beside the mix
-  return day.job_parts.filter((line) => view.cards.some((c) => c.card === line.card && c.mixable && c.stages.length === 0))
+  // a job that ends has stages, and stays a line beside the mix, as a line does that is their crew's and not theirs
+  return day.job_parts.filter((line) => !anothers(view, day, line.card) && view.cards.some((c) => c.card === line.card && c.mixable && c.stages.length === 0))
     .map((line) => part({ kind: "card", id: line.card }, line.share));
 }

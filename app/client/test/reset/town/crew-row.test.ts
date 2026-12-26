@@ -10,7 +10,7 @@ const hers = (over: Partial<Wire["Day"]>) => (v: NonNullable<Awaited<ReturnType<
   const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, person: null, active: null, running: null, job: null, job_has: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew", mix_has: null, claims: [],
     may_add: v.cards.map((c) => c.card), job_parts: [{ card: v.cards[0]!.card, share: 6000 }, { card: v.cards[1]!.card, share: 3000 }], ...over };
   const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", is_crew: true, active: null, running: null, rules: [], job_parts: [], claims: [] };
-  return { ...v, cards: v.cards.map((c) => ({ ...c, mixable: true, stages: [], most: 0, crews_job: false, theirs: null })), days: [v.days[0]!, day, crew] };
+  return { ...v, cards: v.cards.map((c) => ({ ...c, mixable: true, stages: [], most: 0, crews_job: !day.may_add.includes(c.card), theirs: null })), days: [v.days[0]!, day, crew] };
 };
 const open = async (over: Partial<Wire["Day"]> = {}) => {
   const p = await page(["mixes/small"], (server) => {
@@ -46,6 +46,12 @@ history.back();
 await wait(200);
 assert.equal(all(p, ".mix-page").length, 0);
 
+// a line that is the crew's is none of a mix of hers: it stays a line of the day, once
+p = await open({ may_add: [p.held.view!.cards[0]!.card] });
+assert.equal(all(p, ".mix-rows [data-part]").length, 1);
+assert.equal(all(p, ".mix-rows .mt-part").length, 1);
+assert.ok(idle(p).includes("10%"), idle(p));
+
 // a job that has the day: "after", no number beside the name, no "with", and the job has its percent beside claims
 p = await open();
 const job = p.held.view!.cards[2]!.card;
@@ -56,8 +62,8 @@ assert.equal(one(p, ".mt-job .mt-r").textContent, "82%");
 // Layout, which fake-dom cannot draw (src/reset/css/mixes.css): the number beside the mix's name stands level with the name
 const css = readFileSync("src/reset/css/mixes.css", "utf8");
 const rule = (selector: string): string => css.split("\n").filter((line) => line.startsWith(`${selector} {`)).join("\n");
-assert.match(rule(".mt-has"), /align-self: center;/);
+assert.ok(rule(".mt-has").includes("align-self: center;"));
 // and the job's percent ends the job's first line, as a line's share does, not a line of its own under the bar
-assert.match(rule(".mt-job .card-track"), /order: 1;/);
-assert.match(rule(".mt-job .mt-job-name"), /margin-right: auto;/);
-assert.match(rule(".mt-job .mt-r"), /margin-left: \.75rem;/);
+assert.ok(rule(".mt-job .card-track").includes("order: 1;"));
+assert.ok(rule(".mt-job .mt-job-name").includes("margin-right: auto;"));
+assert.ok(rule(".mt-job .mt-r").includes("margin-left: .75rem;"));
