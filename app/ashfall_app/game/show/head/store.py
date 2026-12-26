@@ -66,23 +66,23 @@ def _wants(d: Desk, store: StoreId, shown: set[CardId]) -> tuple[tuple[str | Non
     return tuple((row, math.floor(by * RATE_SCALE)) for row, by in of.items())
 
 
-def _carted(d: Desk, store: StoreId, there: int, rate: Fraction) -> list[tuple[str, Fraction]]:
+def _carted(taken: list[tuple[str, int]], there: int, rate: Fraction) -> list[tuple[str, Fraction]]:
     """The loads that carts take of it, as a day's share an hour (667, EN117). Of an empty store no more than comes."""
     left, out = max(rate, Fraction(0)), list[tuple[str, Fraction]]()
-    for source, of, n in leaving(d.at.town):
-        if of == store:
-            by = Fraction(n, 24 * QUANTITY_SCALE)
-            by = by if there else min(by, left)
-            left -= by
-            out.append((str(source), -by))
+    for source, n in taken:
+        by = Fraction(n, 24 * QUANTITY_SCALE)
+        by = by if there else min(by, left)
+        left -= by
+        out.append((source, -by))
     return out
 
 
-def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction) -> tuple[int | None, int | None]:
+def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction,
+           load: int) -> tuple[int | None, int | None]:
     """When it is full and when it is at nothing. `total` has the day's share of the loads in it, and is the way the store goes. One that
     is taken of in loads goes by them (707): a cart leaves as each dawn ends."""
     now = d.save.economy.time
-    if load := sum(n for _, of, n in leaving(d.at.town) if of == store):
+    if load:
         if top is not None and there >= top:   # it is made again as soon as a load has made room
             rate = sum((line.want for line in d.at.table.lines if line.store == store), Fraction(0))
         fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL)
@@ -98,7 +98,8 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
     seg, new, rated = economy.stores.get(store), store not in d.real.page.looked.stores, store not in d.words.claims
     rate = d.at.table.rates.get(store, Fraction(0))
-    carts = _carted(d, store, seg.start_value if seg else 0, rate)
+    taken = [(str(source), n) for source, of, n in leaving(d.at.town) if of == store]
+    carts = _carted(taken, seg.start_value if seg else 0, rate)
     total = rate + sum(by for _, by in carts)
     of = _by_row(d, shown, (*((line.source, line.gets) for line in lines), *((source, by) for source, by in carts if by)))
     rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
@@ -113,7 +114,7 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     top, there = _limit(d, store), seg.start_value
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
-    fills, empties = _times(d, store, there, top, rate, total)
+    fills, empties = _times(d, store, there, top, rate, total, sum(n for _, n in taken))
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else 0 if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),

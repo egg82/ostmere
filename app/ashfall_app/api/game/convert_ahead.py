@@ -2,7 +2,6 @@
 import math
 from collections.abc import Mapping
 from dataclasses import dataclass
-from fractions import Fraction
 
 from ...economy.steps import Forecast
 from ...engine.core.ids import CardId

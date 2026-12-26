@@ -34,6 +34,9 @@ await show([falls(a, HOUR - 60), falls(b, HOUR - 600)]);
 assert.deepEqual([line().hidden, line().dataset["store"]], [false, b.store], "the soonest");
 await show([falls(b, 60), empty(a, true)]);
 assert.equal(line().dataset["store"], a.store, "one that is out already comes before");
+// 707: in the hour before a cart that takes all there is, though the amount rises meanwhile
+await show([base(a, 1e9, 1000, { carted: -4000, empties_at: got.at + 1800 })]);
+assert.deepEqual([line().hidden, line().dataset["store"]], [false, a.store], "a cart will take it all");
 
 const left = p.root.querySelector(".left")!.children;
 assert.equal(left[left.indexOf(p.root.querySelector(".strip")!) + 1], line(), "it stands under the strip");
