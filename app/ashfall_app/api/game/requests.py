@@ -79,6 +79,13 @@ class DeleteMix(Wire):
     mix: Id
 
 
+class DropMix(Wire):
+    """A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more."""
+
+    kind: Literal["drop_mix"]
+    mix: Id
+
+
 class RunMix(Wire):
     kind: Literal["run_mix"]
     owner: Id
@@ -159,7 +166,7 @@ class SceneShown(Wire):
 
 
 type Action = Annotated[
-    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
+    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
     | SizeCarts | SceneShown | StartShare | SaveOwn,
     Field(discriminator="kind"),
 ]

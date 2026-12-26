@@ -27,7 +27,7 @@ def wire_view(v: View) -> view.View:
         end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], top_line=line(v.top_line) if v.top_line else None, stood=[line(s) for s in v.stood], talk=[talk_line(s) for s in v.talk],
         notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),
         cards=[card(n, c) for c in v.cards], stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
-        queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, queued_can=v.queue.can, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes],
+        queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, queued_can=v.queue.can, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes], spare_mixes=sorted(v.spare_mixes),
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
         roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone,
                           need_out=None if f.need_out is None else around.FeltOut(text=f.need_out.text, leads=beside(f.need_out.leads))) for f in v.felt],

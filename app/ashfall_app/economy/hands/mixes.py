@@ -201,6 +201,15 @@ def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:
     return there > line if when.over else there < line
 
 
+def spare(economy: Economy, mix: MixId) -> bool:
+    """It has nothing in it, and no day, rule, entry of Next or other mix names it: the game may delete it (803). One with a job never is."""
+    named = {day.active for day in economy.days.values()}
+    named |= {rule.mix for day in economy.days.values() for rule in day.rules if isinstance(rule, MixRule)}
+    named |= {entry.mix for entry in economy.orders.queue if isinstance(entry, QueuedMix)}
+    named |= {part.mix for m in economy.mixes for part in m.parts if isinstance(part, MixShare)}
+    return mix not in named and any(m.id == mix and not m.parts for m in economy.mixes)
+
+
 def delete_mix(economy: Economy, mix: MixId) -> Economy:
     """The rules that run it and its entries in the queue go with it, and it leaves every mix that holds it, whose share of it is then idle."""
     mixes = tuple(replace(m, parts=tuple(p for p in m.parts if not (isinstance(p, MixShare) and p.mix == mix)))

@@ -7,6 +7,7 @@ import { bookTab } from "../book/book";
 import { keptOf } from "../book/kept";
 import { browserStore, Drafts } from "../mixes/drafts";
 import { dayOver } from "../mixes/over";
+import { spareDrop } from "../mixes/spare";
 import { Newest } from "../questions/newest";
 import { rulesTab } from "../mixes/rules/page";
 import { placesTab } from "../places/list";
@@ -122,6 +123,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   frame.control(node, page, nav, ctx.more.foot);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
 
+  const dropSpare = spareDrop(ctx, tabCtx.drafts);
   const day = dayOver(ctx, node, tabCtx.drafts, () => { if (view) draw(view); });
 
   function toDay(owner: string, mix?: string, made?: (mix: string) => void, part?: string): void {
@@ -159,6 +161,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   function draw(next: View): void {
     view = next;
     tabCtx.drafts.fit(next);
+    if (!day.up && last.day === null) dropSpare(next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     if (townOpen(next)) town = wide();
     const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town === wide()));

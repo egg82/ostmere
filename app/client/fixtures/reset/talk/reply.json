@@ -943,7 +943,8 @@
       "finished": false
      }
     ],
-    "retired": null
+    "retired": null,
+    "spare": false
    }
   ],
   "queued": [],
