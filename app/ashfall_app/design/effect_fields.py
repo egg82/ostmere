@@ -10,7 +10,7 @@ from .parts.walkers import Floor, Most, Walkers
 from .ids import EffectId, StateId
 from .targets import Record, Targets, exact, names
 
-FIELDS = frozenset({"walkers_less", "walkers_at_most", "floor_of", "floor_before", "instead", "stages", "change", "leaves"})
+FIELDS = frozenset({"walkers_less", "walkers_at_most", "floor_of", "floor_before", "instead", "stages", "change"})
 
 type Sheets = Mapping[str, list[tuple[str, Record]]]
 
@@ -57,8 +57,6 @@ def _added(effect: Effect, row: Record, effects: Mapping[EffectId, Effect], targ
     if "change" in row:
         targets.target("state", str(row["change"]))
         effect = replace(effect, change=StateId(str(row["change"])))
-    if "leaves" in row:
-        effect = replace(effect, leaves=exact(row["leaves"]))
     return effect
 
 

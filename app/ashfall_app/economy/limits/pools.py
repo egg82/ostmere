@@ -63,9 +63,8 @@ def open_to(pool: Effect, pay: Effect, tallies: Mapping[str, int]) -> int:
 
 
 def out_of_reach(catalogue: Catalogue, card: Card, economy: Economy) -> bool:
-    """No stage of the card is begun, and its pool holds no more than its pay leaves."""
-    state = economy.cards.get(card.id, CardState())
-    if state.stage or state.work is not None or state.trip is not None:
+    """Its pool holds no more than its pay leaves, however many stages are done. A party that is out on it comes home first."""
+    if economy.cards.get(card.id, CardState()).trip is not None:
         return False
     return any((pool := drawn_from(catalogue, pay.id)) is not None and not open_to(pool, pay, economy.tallies)
                for pay, _ in card.pays if pay.leaves is not None)

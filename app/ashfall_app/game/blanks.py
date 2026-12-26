@@ -8,6 +8,7 @@ from ..design.facts import KeptFacts
 from ..design.ids import PersonId, StateId
 from ..design.records import Line
 from ..design.saying.sums import Answer, NoNumber, Numbers
+from ..design.saying.words import listed
 from ..design.sum_language import Ref
 from ..economy.stores import STRIPS
 from ..engine.core.units import QUANTITY_SCALE
@@ -45,7 +46,7 @@ def _post_dwellers(catalogue: Catalogue, facts: KeptFacts) -> Answer:
     found = [_named(catalogue, facts, who) for who in WALKERS if facts.value((Fact.STATE, f"{who}_is")) == "post"]
     if not found:
         raise NoNumber("no walker lives at the post")
-    return f"{', '.join(found[:-1])} and {found[-1]}" if len(found) > 1 else found[0]
+    return listed(found)
 
 
 def _crack_walker(catalogue: Catalogue, facts: KeptFacts) -> Answer:
@@ -69,9 +70,9 @@ OWED: Mapping[str, tuple[str, ...]] = {
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
-        game:run_price_after game:run_price game:short_on_list
-        game:day_pole_note game:clay_worth_first game:clay_worth_second
-        game:furthest_paces game:times_counted_food
+        game:run_price_after game:run_price
+        game:clay_worth_first game:clay_worth_second
+        game:furthest_paces
         game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
         game:daily_jobs game:people_free game:scribes_free game:trade_clay_sacks
         game:job_days_left game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share
@@ -95,7 +96,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk""".split()),
     "E10": tuple("""
-        game:wards_paid game:season_card_count""".split()),
+        game:season_card_count""".split()),
     "S1": tuple("""
         game:carts_watch_week game:carts_town game:half_loads game:loads_on_road
         game:loads_arrived_week game:bar_last_read game:short_bar_place""".split()),

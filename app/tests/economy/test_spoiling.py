@@ -64,13 +64,15 @@ def test_the_real_foods_spoil_each_at_its_own_rate(made: Catalogue) -> None:
     assert left == {**left, "meals": 15, "meat": 17, "smoked_strips": 15}
 
 
-def test_the_real_once_a_season_goes_with_the_film(made: Catalogue) -> None:
-    """Both are of the post's own meals, which item S3 gives a store. Until then they are tried here on the town's."""
-    names = [EffectId("ii-2/r_site_elk_spoils"), EffectId("iii-1/r_post_film")]
-    ours = small(*(replace(made.effects[name], id=EffectId(f"{name} here"), within=()) for name in names))
+def test_the_posts_spoiling_comes_out_of_the_towns_meals_once_a_season_and_goes_with_the_film(made: Catalogue) -> None:
+    """EN161: the post's own store stays as it is."""
     site: dict[Name, Value] = {
-        (Fact.OPENED, "ii-2"): True, (Fact.OPENED, "iii-1"): True, (Fact.STATE, "site"): "elk", (Fact.STATE, "post_up"): True,
+        (Fact.OPENED, "ii-2"): True, (Fact.OPENED, "iii-1"): True, (Fact.STATE, "site"): "elk", (Fact.DONE, "post_elk"): True,
         (Fact.STATE, "season"): "still"}
     film: dict[Name, Value] = {**site, (Fact.SEEN, "first_shift"): True, (Fact.SEEN, "post_stands"): True}
-    assert dawns(ours, "meals", film, site, site) == [24, 24, 24]
-    assert dawns(ours, "meals", site, film, site) == [24, 18, 18]
+    for days, meals in (((film, site, site), [24, 24, 24]), ((site, film, site), [24, 16, 16])):
+        economy, left = holding(meals=32, post_meals=32), list[tuple[int, int]]()
+        for n, facts in enumerate(days, 1):
+            economy = dawn(replace(economy, time=n * DAY), made, facts_of(made, facts), frozenset(), 1).economy
+            left.append((int(there(economy, "meals")), int(there(economy, "post_meals"))))
+        assert left == [(there_now, 32) for there_now in meals]

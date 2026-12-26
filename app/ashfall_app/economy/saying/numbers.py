@@ -69,6 +69,10 @@ def _pays(town: TownNumbers, ref: Ref) -> Answer:
     return amount(held[0])
 
 
+def _leaves(town: TownNumbers, ref: Ref) -> Answer:
+    return there(next((e.leaves for e, _ in town.card(ref).pays if of(e, ref.parts[1])), None), ref)
+
+
 def _standing(town: TownNumbers, ref: Ref) -> Standing:
     return there(town.card(ref).standing, ref)
 
@@ -147,7 +151,7 @@ def _stock_lasts(town: TownNumbers, ref: Ref) -> Answer:
 
 
 KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
-    "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "now": _now, "out": _out, "flats": _flats, "lasts": _lasts,
+    "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "leaves": _leaves, "now": _now, "out": _out, "flats": _flats, "lasts": _lasts,
     "stock_lasts": _stock_lasts, "odds": _odds,
     "work": lambda town, ref: there(first(town.card(ref).work_hh, town.facts.holds), ref),
     "stages": lambda town, ref: Fraction(there(town.card(ref).stages, ref)),

@@ -51,7 +51,6 @@
 {"stretch": "iii-8", "from": "what a run costs in roots now: r_price_full, less r_price_notch for each notch, never under r_price_floor, and r_price_elder", "source": "game:run_price_base", "as": "words"}
 {"stretch": "iii-8", "from": "what a run would cost in roots without r_price_elder", "source": "game:run_price_base - rate:iii-8/r_price_elder", "as": "words"}
 {"stretch": "iii-8", "from": "what gets less than its whole need on the list today, by name", "source": "game:short_on_list"}
-{"stretch": "iii-8", "from": "what his day-pole has for that day", "source": "game:day_pole_note"}
 {"stretch": "iii-8", "from": "what the first load of clay is worth today, in roots", "source": "game:clay_worth_first"}
 {"stretch": "iii-8", "from": "what the second load is worth today, in roots", "source": "game:clay_worth_second"}
 {"stretch": "iii-9", "from": "an ordinary cart's load, r_two_carts", "source": "96", "as": "words"}
@@ -61,7 +60,6 @@
 {"stretch": "iii-9", "from": "faithful_n", "source": "faithful_n"}
 {"stretch": "iii-9", "from": "fallen_n", "source": "fallen_n"}
 {"stretch": "iii-9", "from": "gate_wider's work_hh, and r_two_carts: two people", "source": "work:gate_wider / 24"}
-{"stretch": "iii-9", "from": "how often the player has counted Elizabeth's food in front of people, two at least", "source": "game:times_counted_food"}
 {"stretch": "iii-9", "from": "iii-8 r_pile_shoes", "source": "rate:iii-8/r_pile_shoes"}
 {"stretch": "iii-9", "from": "measures your working moves today", "source": "game:working_moves", "as": "words"}
 {"stretch": "iii-9", "from": "o_far_table.broken, the first of its gives, to the nearest ten", "source": "game:far_table_give"}
@@ -90,7 +88,7 @@
 {"stretch": "iii-9", "from": "r_shoes_slip", "source": "rate:iii-9/r_shoes_slip"}
 {"stretch": "iii-9", "from": "r_strings_run", "source": "abs(rate:iii-9/r_strings_run)"}
 {"stretch": "iii-9", "from": "r_two_carts", "source": "rate:iii-9/r_two_carts"}
-{"stretch": "iii-9", "from": "sixth_takes, by its name on the list", "source": "game:short_on_list"}
+{"stretch": "iii-9", "from": "sixth_takes, by its name on the list (on_list)", "source": "game:sixth_takes_name"}
 {"stretch": "iii-9", "from": "the share of a stone section that is laid twice", "source": "rate:iii-8/r_lay_again", "as": "fraction"}
 {"stretch": "iii-9", "from": "three, less deep_n", "source": "3 - deep_n"}
 {"stretch": "iii-9", "from": "turn_clear's days:anne_frost, at most", "source": "max(1, 3 - days:anne_frost)", "as": "words"}

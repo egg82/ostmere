@@ -39,7 +39,7 @@
 {"name": "game:run_price_after", "means": "what a run would cost in roots afterwards"}
 {"name": "game:run_price", "means": "what a run costs in roots now"}
 {"name": "game:short_on_list", "means": "what gets less than its whole need on the list today (names)"}
-{"name": "game:day_pole_note", "means": "what his day-pole has for that day (words)"}
+{"name": "game:sixth_takes_name", "means": "what would get less if the last thing stood first, by its name on the list (words)"}
 {"name": "game:day_left_pct", "means": "percent of the player's day left after the claims"}
 {"name": "game:day_left_first_pct", "means": "percent of the player's day left after the first claim"}
 {"name": "game:clay_worth_first", "means": "what the first load of clay is worth today, in roots"}
@@ -48,7 +48,6 @@
 {"name": "game:days_baldwin_came", "means": "days since Baldwin came, today's included"}
 {"name": "game:furthest_paces", "means": "furthest any walk below has got, in paces"}
 {"name": "game:near_runs", "means": "how many near runs"}
-{"name": "game:times_counted_food", "means": "how often the player has counted Elizabeth's food in front of people"}
 {"name": "game:far_table_give", "means": "the first of o_far_table.broken's gives, to the nearest ten"}
 {"name": "game:city_walkers_gone", "means": "how many went to the city"}
 {"name": "game:risky_jobs", "means": "how many times the player has been sent on a risky job"}
