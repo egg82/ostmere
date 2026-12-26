@@ -367,6 +367,11 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
   A row of the kind `upside` has a card's `id` and says what the card is good for, in at most 40 characters, with no capital and no full stop. It stands on the card's tile (SC23). Every card has one that takes `inputs` and is started from its tile: not a standing card, nor one that asks who goes or has a `setting`, since that opens and says it in full. It tells nothing that the card's own text doesn't. The opening's are in its own files.
   A crew's name is `crew:<id>`, of the kind `crew`. The two with none, `party` and `water_office_clerks`, have no row in the list of days.
 
+## Names on a working's list
+
+- `on_list_<id>` in `ui-words.jsonl` is what a line calls a thing on a working's list, where `<id>` is the `of` of its `r_need_` or `r_join_` rate. What goes short is every thing on the list that gets less than its whole need today, in the list's order, joined with commas and "and". `sixth_takes` is said with the same names: its `pans` and `watch` are whatever `fifth_is` is.
+- `laid_<ward>` is a ward's name where a line lists the wards that a bill paid for, in the bill's order.
+
 ## Rules for writers
 
 - Copy settled words exactly. New words follow the rules for words on screen, the speaker's entry in `cast/voices.md`
