@@ -54,7 +54,10 @@ def test_a_bed_with_no_off_line_is_listed_past_its_scene_while_it_holds() -> Non
     assert got.placed == PlacedOn((), (), None, False)
 
 
-@pytest.mark.parametrize("more", [{"read": False}, {"read": True, "unread": True}, {"read": True, "plays": "music"},
-                                  {"read": True, "off_line": {"line": "l2", "how": "cut"}}])
-def test_no_other_placed_sound_is_listed_without_its_line(more: Mapping[str, object]) -> None:
-    assert after(**more) == ()  # type: ignore[arg-type]
+@pytest.mark.parametrize(("read", "unread", "plays"), [(False, False, "bed"), (True, True, "bed"), (True, False, "music")])
+def test_no_other_placed_sound_is_listed_without_its_line(read: bool, unread: bool, plays: str) -> None:
+    assert after(read=read, unread=unread, plays=plays) == ()
+
+
+def test_a_bed_with_an_off_line_is_not_listed_without_its_lines() -> None:
+    assert after(read=True, off_line={"line": "l2", "how": "cut"}) == ()
