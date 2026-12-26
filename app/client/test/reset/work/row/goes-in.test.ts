@@ -1,7 +1,7 @@
 // A card that goes by itself says when, under what it waits for (EN89).
 import assert from "node:assert/strict";
-import type { Wire } from "../../../src/api/reset";
-import { page, payload } from "../page";
+import type { Wire } from "../../../../src/api/reset";
+import { page, payload } from "../../page";
 
 const shown = payload<Wire["Shown"]>("thirty_cards");
 

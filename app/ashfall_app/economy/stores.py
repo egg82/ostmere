@@ -109,8 +109,7 @@ def number_of(town: Town, each: tuple[Target, ...]) -> Fraction:
 
 
 def mouths(town: Town) -> int:
-    """Everybody in town, less those out on a job that feeds them. A crew's places that nobody is named for add no one: the sheets
-    fill them from the roster."""
+    """Everybody in town, less those out on a job that feeds them. A crew's places that nobody is named for add no one: the sheets fill them from the roster."""
     if not town.facts.holds(POT_STANDS):
         return 0
     fed = {who for card, state in town.economy.cards.items() if state.trip and card in town.plan.feeding for who in (*state.trip.people, *state.trip.along)}
