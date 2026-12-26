@@ -29,7 +29,7 @@ from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room, laid_for
 from ...economy.needs.cures import gives
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, runs_by_tap, mixable, only_read, own_days, reached, under_way
+from ...economy.stages import by_level, goes, runs_by_tap, mixable, only_read, own_days, reached, takes_hands, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -76,14 +76,16 @@ def _in_order(made: tuple[CardView, ...], block: tuple[CardId, ...]) -> tuple[Ca
 
 def _asking(d: Desk, card: CardView) -> CardView:
     """One that is begun with no share is a job to be started, and not one under way (765). While a store is short
-    there is nothing to start: a share is asked once the stores can pay (784)."""
+    there is nothing to start: a share is asked once the stores can pay (784). Where a tap has the hands, the share is only offered."""
     job = d.catalogue.cards[card.card]
-    waiting = tapped_short(state_of(d.save.economy, card.card))
+    state, hands = state_of(d.save.economy, card.card), takes_hands(job, d.facts)
+    waiting = tapped_short(state) or hands and under_way(state)
     if not ((card.nobody_on or card.one_tap is CardTap.START or waiting) and asks_share(d.at.town, job)):
         return card
     if short_of(d.at.town, job):
         return replace(card, one_tap=None)
-    return replace(card, share_ask=True, group=CardGroup.COULD_START if card.group is CardGroup.UNDER_WAY else card.group)
+    return replace(card, share_ask=True, one_tap=card.one_tap if hands else None,
+                   group=CardGroup.COULD_START if card.group is CardGroup.UNDER_WAY and card.nobody_on else card.group)
 
 
 def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
@@ -134,7 +136,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     wants, laid = one_round.takes(town, card), one_round.laid(town, card)
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) else None
-    lacking = lacks(town, card) if Wait.TAP in why or card.standing or lent(state, card, town.facts) else None
+    lacking = lacks(town, card) if Wait.TAP in why or card.standing or lent(town, card) else None
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}
@@ -225,7 +227,7 @@ def _done_times(d: Desk, card: CardId) -> tuple[Fraction, ...]:
 
 def _one_tap(town: Town, card: Card, why: tuple[Wait, ...]) -> CardTap | None:
     if not isinstance(card.doer, ByParty) or card.at_share:
-        return CardTap.START if Wait.TAP in why or lent(state_of(town.economy, card.id), card, town.facts) else None
+        return CardTap.START if Wait.TAP in why or lent(town, card) else None
     if comes_off(town, card):
         return CardTap.STOP
     if restarts(town, card):

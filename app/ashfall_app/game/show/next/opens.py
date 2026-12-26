@@ -33,7 +33,7 @@ def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
         return lacking is not None and needs_of(town, rest_of(town.economy, card.id)) is not None
     state = state_of(town.economy, card.id)
     if under_way(state):
-        return nobody_on and not (lent(state, card, town.facts) and lacking is None)
+        return nobody_on and not (lent(town, card) and lacking is None)
     return is_open(town, card) and lacking is not None and set(waits(town, card)) <= {Wait.TAP, Wait.PILE}
 
 

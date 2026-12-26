@@ -102,10 +102,17 @@ def taps(card: Card, facts: Facts) -> bool:
 
 
 def takes_hands(card: Card, facts: Facts) -> bool:
-    """A tap of it has all of the player's hands until its bar is full."""
+    """A tap of it has all of the player's hands until its bar is full: a job that is the player's by name, or anybody's with work in it."""
     if runs_by_tap(card):
         return card.standing is None
-    return taps(card, facts) and card.stretch == OPENING and isinstance(card.doer, ByCrew) and not card.passes and not own_days(card, facts)
+    if not taps(card, facts) or not isinstance(card.doer, ByCrew) or card.passes or own_days(card, facts):
+        return False
+    return card.doer.crew == PersonTarget(PLAYER) or card.doer.crew is None and bool(first(card.work_hh, facts.holds))
+
+
+def started_once(card: Card) -> bool:
+    """One start is for all its stages (SC81), so `tapped` says that it is started, and `Day.tap` alone that it has the hands."""
+    return card.stretch != OPENING and card.stages is not None and card.again is not Again.TAP
 
 
 def unlisted(card: Card) -> bool:

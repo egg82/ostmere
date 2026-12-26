@@ -4,7 +4,7 @@ import { cardFirst } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
-import { type Card, going, handsOn, shortBy, underWay } from "./facts";
+import { type Card, going, handsOn, onlyShares, shortBy, underWay } from "./facts";
 import { runOnce } from "./run";
 
 /** Who goes, or a setting, comes before the start. */
@@ -15,7 +15,7 @@ const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.
 
 function startOf(view: View, card: Card): Action | null {
   // taking up what was left asks nothing again: its settings were read as the stage started
-  if (card.share_ask || card.blocked !== null || asksFirst(card) && !card.nobody_on) return null;
+  if (onlyShares(card) || card.blocked !== null || asksFirst(card) && !card.nobody_on) return null;
   // short of a store before anything is begun, it opens with what is short (775)
   if (!underWay(view, card) && card.price.some((p) => shortBy(p) > 0)) return null;
   return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);

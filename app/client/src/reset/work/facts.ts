@@ -110,11 +110,14 @@ export const underWay = (view: View, card: Card): boolean => card.nobody_on || c
 /** It is under way, or is in a mix that runs. */
 export const going = (view: View, card: Card): boolean => underWay(view, card) || workersOf(view, card.card).length > 0;
 
-/** Something else has the hands, for a card of the opening or an everyday job that is short of nothing: it can't be started yet, though it could be soon. */
+/** Something else has the hands, for a card that is short of nothing: it can't be started yet, though it could be soon. */
 export const held = (view: View, card: Card): boolean =>
-  (view.opened !== null || card.group === "every_day") && card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0)
-  // the mix's round of an everyday job is none that a tap goes on with
-  && !(card.group === "every_day" ? handsOn(view, card) : worked(view, card));
+  card.blocked !== null && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0)
+  // after the opening the mix's round and what others do is none that a tap goes on with
+  && !(view.opened === null ? handsOn(view, card) : worked(view, card));
+
+/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands it is started, and the keys stay in the opened card (869). */
+export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start";
 
 /** Begun, with no share in the player's mix (765). */
 export const unworked = (card: Card): boolean => card.share_ask && card.nobody_on;

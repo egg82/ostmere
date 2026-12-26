@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from dataclasses import replace
 
 from ...design.cards import Card
+from ...design.conditions import Facts
+from ...design.evaluate import first
 from ...design.ids import PLAYER
 from ..stages import runs_by_tap
 from ..state import Day, Economy
@@ -21,6 +23,13 @@ def lasts(tallies: Mapping[str, int], card: Card) -> int | None:
     done = tallies.get(BY_HAND + card.id, 0)
     short = card.standing is not None and runs_by_tap(card) and card.standing.makes[0][1] > 1
     return LASTS[done] if short and done < len(LASTS) else None
+
+
+def long(card: Card, facts: Facts) -> bool:
+    """An everyday round of an hour or more (867): of a line, an hour of hands makes no more than one thing."""
+    if not runs_by_tap(card):
+        return False
+    return card.standing.makes[0][1] <= 1 if card.standing else (first(card.work_hh, facts.holds) or 0) >= 1
 
 
 def one_more(economy: Economy, card: Card) -> Economy:
