@@ -1,7 +1,6 @@
 """The screen is put into Next with no wattle and nobody weaving, and is built once something weaves it: a rule with a condition
 goes before Next, and Next before an Otherwise rule (672, 679)."""
 import json
-from collections.abc import Callable
 from dataclasses import replace
 
 import pytest

@@ -61,7 +61,7 @@ def anew(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture(scope="module")
-def slow(made: Catalogue, cooks: Save) -> tuple[api.Done, int]:
+def slow(made: Catalogue, cooks: Save) -> tuple[api.Advanced, int]:
     """With every stop settled anew, and how often that settled."""
     with pytest.MonkeyPatch.context() as patch:
         counted = counting(patch)
@@ -69,7 +69,7 @@ def slow(made: Catalogue, cooks: Save) -> tuple[api.Done, int]:
         return api.advance(cooks, made, SPAN), len(counted)
 
 
-def test_the_same_save_for_fewer_looks(made: Catalogue, cooks: Save, slow: tuple[api.Done, int], runs: list[int]) -> None:
+def test_the_same_save_for_fewer_looks(made: Catalogue, cooks: Save, slow: tuple[api.Advanced, int], runs: list[int]) -> None:
     quick = api.advance(cooks, made, SPAN)
     looks, pots, (anewed, times) = len(runs), state_of(quick.save.economy, COOK).stage, slow
     print("looks", looks, "anew", times, "pots", pots)
