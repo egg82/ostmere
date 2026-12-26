@@ -41,7 +41,6 @@ body > .note[data-side="left"]::after { top: calc(var(--point) - 7px); right: -8
 .tab.noted, .th-foot .noted { z-index: auto; }
 /* the shadow each has of its own stays */
 .rule-two.noted { --own: inset 0 0 0 1px var(--ink-dim); }
-.work-card.ready > .card-tap.noted { --own: var(--drop), inset 0 0 0 1px var(--edge); }
 @keyframes noted { from { box-shadow: 0 0 10px 2px color-mix(in srgb, var(--ember-hot) 45%, transparent), var(--own, 0 0 transparent); } to { box-shadow: 0 0 18px 5px color-mix(in srgb, var(--ember-hot) 75%, transparent), var(--own, 0 0 transparent); } }
 :where([data-motion="off"]) .noted { animation: none; box-shadow: 0 0 14px 4px color-mix(in srgb, var(--ember-hot) 60%, transparent), var(--own, 0 0 transparent); }
 /* the next tap's card has the same light, while no note's thing has it */
