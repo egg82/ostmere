@@ -6,7 +6,6 @@ from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ..cardlife.comes_round import called_off
 from ..cardlife.parties import comes_off
-from ..cardlife.run_in import long
 from ..cards import Wait, all_day, send, start, state_of, waits
 from ..changes import unlaid
 from ..needs.cures import cures_shown
@@ -26,23 +25,17 @@ def busy_with(town: Town) -> CardId | None:
 def line_held(town: Town, card: Card) -> CardId | None:
     """The card, a line's run too, that keeps the hands from a tap of this line."""
     busy = busy_with(town)
-    return busy if busy and card.standing and busy != card.id and not yields(town, busy) and not cuts_in(town, card) else None
+    return busy if busy and card.standing and busy != card.id and not cuts_in(town, card) else None
 
 
 def cuts_in(town: Town, card: Card) -> bool:
-    """A tap of it takes the hands from the card that has them: a cure does, and a card that glows, from what goes on by itself afterwards. Any
-    does from one that `yields`."""
+    """A tap of it takes the hands from the card that has them: a cure does, and a card that glows, from what goes on by itself afterwards.
+    Any other waits for the end of the step or the round."""
     busy = busy_with(town)
     if busy is None or busy == card.id or busy in all_day(town) or not ready(town, card):
         return False
-    return (yields(town, busy) or fresh_glow(town, card) and ordered(town.economy, busy)
+    return (fresh_glow(town, card) and ordered(town.economy, busy)
             or cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy]))
-
-
-def yields(town: Town, busy: CardId) -> bool:
-    """A build after the opening and a round of an hour or more give the hands up to any tap, and keep what is done."""
-    card = town.plan.catalogue.cards[busy]
-    return started_once(card) or long(card, town.facts)
 
 
 def fresh_glow(town: Town, card: Card) -> bool:
@@ -98,12 +91,11 @@ def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
 
 def _cut(town: Town, by: CardId) -> Economy:
     """The job that had the hands keeps what is done of it, and goes to the front of the queue unless a rule that is on or an entry has it.
-    A line's run has its count in its entry or in `Day.bars`, and gets no entry. One that `yields` waits for another tap."""
+    A line's run has its count in its entry or in `Day.bars`, and gets no entry. A build stays started."""
     economy, day, busy = town.economy, town.economy.days[PLAYER], busy_with(town)
     assert busy is not None
-    if yields(town, busy):
-        return _given_up(economy, day, busy, by, started_once(town.plan.catalogue.cards[busy]))
-    if town.plan.catalogue.cards[busy].standing:
+    job = town.plan.catalogue.cards[busy]
+    if job.standing:
         return replace(economy, days={**economy.days, PLAYER: replace(day, tap=by)})
     state = state_of(economy, busy)
     ruled = any(isinstance(rule, TapRule) and rule.card == busy and rule_holds(town, day, n) for n, rule in enumerate(day.rules))
@@ -111,14 +103,4 @@ def _cut(town: Town, by: CardId) -> Economy:
     if not ruled and not any(isinstance(entry, QueuedTap) and entry.card == busy for entry in queue):
         queue = (QueuedTap(busy, state.stage + 1), *queue)
     return replace(economy, orders=replace(economy.orders, queue=queue), days={**economy.days, PLAYER: replace(day, tap=by)},
-                   cards={**economy.cards, busy: replace(state, tapped=False)})
-
-
-def _given_up(economy: Economy, day: Day, busy: CardId, by: CardId, started: bool) -> Economy:
-    """With what is done of a line's run kept in `Day.bars`, and of a job's in the job."""
-    runs = [entry for entry in economy.orders.queue if isinstance(entry, QueuedRun) and entry.card == busy]
-    done = day.bars.get(busy, 0) + sum(entry.done for entry in runs)
-    queue = tuple(entry for entry in economy.orders.queue if entry not in runs)
-    cards = economy.cards if started or busy not in economy.cards else {**economy.cards, busy: replace(economy.cards[busy], tapped=False)}
-    return replace(economy, orders=replace(economy.orders, queue=queue), cards=cards,
-                   days={**economy.days, PLAYER: replace(day, tap=by, bars={**day.bars, busy: done} if done else day.bars)})
+                   cards={**economy.cards, busy: replace(state, tapped=started_once(job))})

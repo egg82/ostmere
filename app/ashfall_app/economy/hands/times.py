@@ -2,25 +2,25 @@
 line of the mix has none, so what the player's hands put in is kept, and a round is each whole bar of it, however the work was asked for."""
 import math
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ...design.cards import Again, Card
 from ...design.conditions import Facts
-from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..cardlife.run_in import lasts
-from ..cards import state_of
+from ..cards import state_of, work_of
+from ..settling.notch import next_notch
 from ..settling.spans import moved, reaches
 from ..skills.tops import faster
 from ..shares import NONE, WHOLE, Line, Worker
 from ..stages import runs_by_tap, takes_hands
 from ..state import Day, Economy
 from ..stores import Town
-from .line_runs import HOUR, Each, bar_now, by_sheet, has_hands, hurried, left, length, put_in, quicker, rate_of, rest_of, running, seconds, whole
+from .line_runs import Each, bar_now, by_sheet, has_hands, hurried, left, length, put_in, quicker, rate_of, rest_of, running, seconds, whole
 from .pace import fit
 from .people import Folk, hands_now
 
@@ -112,28 +112,39 @@ def bar_shown(town: Town, each: Each, card: Card) -> int:
     return seconds(town, card, length(town, rest_of(town.economy, card.id)))
 
 
-def tap_takes(town: Town, each: Each, cards: Iterable[Card]) -> Mapping[CardId, int]:
-    """The seconds until the bar is full that a tap of each would give the player's hands now, with what is done of it kept and whoever
-    else is on the job staying there. Not of the one that they are on, nor of any while the player can't work."""
+@dataclass(frozen=True)
+class Takes:
+    """The seconds that a job takes the player alone."""
+
+    tap: int | None
+    """Of the next tap: to the end of its round, or to a build's next notch. None: the hands are on it."""
+    rest: int | None
+    """Of all that is left of a build's stage. None for a job whose round is one tap."""
+
+
+def tap_takes(town: Town, cards: Iterable[Card]) -> Mapping[CardId, Takes]:
+    """What a tap of each would take now, with what is done of it kept. Of none while the player can't work."""
     day = town.economy.days.get(PLAYER, Day(None))
-    free = replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=None, slowed=None)}))
-    folk, out = Folk(free), dict[CardId, int]()
+    free = replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=None, slowed=None, step=None)}))
+    folk, out = Folk(free), dict[CardId, Takes]()
     able, claims = fit(free, PLAYER) * folk.quick(PLAYER), folk.claims_of(PLAYER)
     if PLAYER in folk.away:
         return out
     for card in cards:
-        if card.stretch == OPENING or day.tap == card.id or not (runs_by_tap(card) or takes_hands(card, town.facts)):
+        if card.stretch == OPENING or not (runs_by_tap(card) or takes_hands(card, town.facts)):
             continue
         hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE))
+        state, notch, done = state_of(town.economy, card.id), None, 0
         if card.standing:
             work, hands = left(town, rest_of(town.economy, card.id)), hands * quicker(town, card)
         else:
-            state = state_of(town.economy, card.id)
-            work = int((first(card.work_hh, town.facts.holds) or NONE) * HOUR) * RATE_SCALE - (state.work.start_value if state.work else state.given)
-            hands += sum((n.get(card.id, NONE) for who, n in each.items() if who != PLAYER), NONE)
+            done = state.work.start_value if state.work else state.given
+            work, notch = work_of(town, card) - done, next_notch(town, card)
         pace = hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
         if work > 0 and pace > 0:
-            out[card.id] = math.ceil(Fraction(work, RATE_SCALE) / pace)
+            def lasts(some: int, pace: Fraction = pace) -> int:
+                return math.ceil(Fraction(some, RATE_SCALE) / pace)
+            out[card.id] = Takes(None if day.tap == card.id else lasts(work if notch is None else notch - done), None if notch is None else lasts(work))
     return out
 
 

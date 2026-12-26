@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ....design.cards import Card
 from ....design.ids import OPENING, PLAYER
-from ....economy.cards import Wait, asks, is_open, state_of, waits
+from ....economy.cards import Wait, asks, is_open, paces, state_of, waits
 from ....economy.hands.by_share import lent
 from ....economy.hands.cut_in import busy_with, line_held
 from ....economy.hands.days import waits_of
@@ -13,6 +13,7 @@ from ....economy.hands.mixes import rule_holds
 from ....economy.hands.people import anothers
 from ....economy.limits.floors import floor, spare
 from ....economy.limits.rule_lines import lines
+from ....economy.settling.notch import ends_at
 from ....economy.settling.spans import reaches
 from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
@@ -65,10 +66,11 @@ def _paid_at(d: Desk, takes: Mapping[StoreId, int]) -> int | None:
 
 
 def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int | None:
-    """When the card that has the hands lets them go: a line's run as its bar is full."""
+    """When the card that has the hands lets them go: a line's run as its bar is full, a build at the end of its step."""
     if card is None:
         return None
-    end = full_at(d.at.town, d.at.table.each)
+    town = d.at.town
+    end = full_at(town, d.at.table.each) or ends_at(town, paces(town, d.at.table.hands))
     return ready.get(card) if end is None else end
 
 

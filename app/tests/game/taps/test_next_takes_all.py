@@ -90,8 +90,7 @@ def test_one_that_is_short_waits_for_its_store_and_then_has_the_hands(town: Save
 
 
 def test_a_build_that_was_left_waits_for_a_rules_mix(town: Save, made: Catalogue) -> None:
-    left = did(did(town, made, Send(FLOOR, ())), made, round_of(town, WOOD))
-    after = on(left, made, HOUR)
+    after = on(did(town, made, Send(FLOOR, ())), made, 660)
     assert hands(after) is None and state_of(after.economy, FLOOR).work is not None
     ruling = ruled(after, made, MixRule(HOLDS, OTHER))
     listed = queue(ruling, made, QueuedTap(FLOOR, 1))

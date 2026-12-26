@@ -198,4 +198,8 @@ class CardView:
     share_ask: bool = False
     """The player's mix has no share of this job, so its card asks how much of the day it gets (765)."""
     tap_takes: int | None = None
-    """The seconds that a tap would have the player's hands on it, after the opening. None: it has them, or no tap of it takes them."""
+    """The seconds that the next tap takes the player alone, after the opening: one step of a build. None: it has the hands, or no tap of it takes them."""
+    rest_takes: int | None = None
+    """The seconds that all that is left of a build's stage takes the player alone. None: a tap does the whole of it, or none does."""
+    steps: int | None = None
+    """The equal steps of a build's stage, each a tap, before it is begun too. None: as `rest_takes`, whether or not the player can work now."""

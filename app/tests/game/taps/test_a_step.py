@@ -1,5 +1,4 @@
 """A tap, an entry of Next and a rule each give a build the player's hands for one step (SC23), and the hands are free between two."""
-import json
 from dataclasses import replace
 from fractions import Fraction
 from functools import reduce
@@ -14,16 +13,16 @@ from ashfall_app.economy.cardlife.run_in import steps
 from ashfall_app.economy.settling.alike import Known
 from ashfall_app.economy.state import CardShare, Queued, QueuedTap, Rule, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId
+from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.engine.core.units import RATE_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetQueue, SetRules
-from ashfall_app.game.api import advance, view
-from ashfall_app.game.codec import Json
+from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, SetQueue, SetRules, Why
+from ashfall_app.game.api import act, advance, view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.show.desk import desk
 from tests.economy.small import HOUR
 from tests.game.taps.test_next_takes_all import HOLDS
-from tests.game.taps.test_tap_a_build import MIX, did, hands, on
+from tests.game.taps.test_tap_a_build import MIX, SNARES, WOOD, did, hands, on, round_of, seen
 from tests.game.taps.test_tap_a_build import made as builds
 from tests.game.taps.test_tap_a_build import town as town
 from tests.story.conftest import made as whole
@@ -38,6 +37,12 @@ def made(builds: Catalogue) -> Catalogue:
     roofs = builds.cards[WATCH]
     work = tuple(replace(case, value=Fraction(6)) for case in roofs.work_hh)
     return replace(builds, cards={**builds.cards, WATCH: replace(roofs, when=ALWAYS, needs={}, inputs=(), work_hh=work)})
+
+
+def next_end(save: Save) -> int:
+    step = save.economy.days[PLAYER].step
+    assert step
+    return step[1]
 
 
 def hours(made: Catalogue, card: CardId) -> Fraction:
@@ -142,11 +147,10 @@ def test_one_long_absence_and_thirty_short_ones_give_one_town(begun: Save, made:
 
 def test_a_town_saved_with_no_step_goes_on_to_the_next_notch(town: Save, made: Catalogue) -> None:
     half = on(did(town, made, Send(TRACK, ())), made, 60)
-    doc = json.loads(encode(half))
-    economy = doc["economy"]
-    assert isinstance(economy, dict) and isinstance(days := economy["days"], dict) and isinstance(day := days[PLAYER], dict) and day["step"]
-    bare: dict[str, Json] = {name: value for name, value in day.items() if name != "step"}
-    old = decode(json.dumps({**doc, "economy": {**economy, "days": {**days, PLAYER: bare}}}))
+    step = f'"step":["{TRACK}",{next_end(half)}]'
+    text = encode(half)
+    assert text.count(step) == 1
+    old = decode(text.replace("," + step, ""))
     assert old.economy.days[PLAYER].step is None
     assert freed(old, made).economy == freed(half, made).economy
 
@@ -164,3 +168,41 @@ def test_a_town_is_never_taken_for_one_with_another_step(town: Save, made: Catal
         return known.like(replace(economy, cards={**economy.cards, TRACK: there}))
     assert known.like(economy) and worked(day.step[1] - 1) and not worked(day.step[1])
     assert not known.like(replace(economy, days={**economy.days, PLAYER: replace(day, step=(TRACK, day.step[1] + 1))}))
+
+
+@pytest.mark.parametrize("busy", (TRACK, WATCH, SNARES))
+def test_a_step_and_a_round_are_finished_before_any_other_tap(town: Save, made: Catalogue, busy: CardId) -> None:
+    save = on(did(town, made, round_of(town, SNARES) if busy == SNARES else Send(busy, ())), made, 60)
+    for action in (Send(FLOOR, ()), round_of(save, WOOD)):
+        got = act(save, made, save.economy.time, action, save.actions)
+        assert isinstance(got, Refusal) and got.why is Why.BUSY and got.card == busy
+    assert seen(save, made, FLOOR).may_queue and hands(did(save, made, SetQueue((*save.economy.orders.queue, QueuedTap(FLOOR, 1))))) == busy
+
+
+def test_a_round_of_the_slowest_line_is_a_quarter_of_its_thing_in_an_hour(town: Save, made: Catalogue) -> None:
+    poles = CardId("fell_long_poles")
+    line = replace(made.cards[poles], when=ALWAYS, needs={})
+    assert line.standing and line.standing.makes[0][1] == Fraction(1, 4)
+    of = replace(made, cards={**made.cards, poles: line})
+    run = did(town, of, round_of(town, poles))
+    ready, store = seen(run, of, poles).ready_at, line.standing.makes[0][0]
+    assert ready is not None and ready - run.economy.time <= HOUR
+    assert hands(on(run, of, ready - run.economy.time)) is None
+    assert abs(dict(seen(run, of, poles).makes)[store] - ONE // 4) <= 1
+
+
+def test_the_view_has_the_steps_and_what_the_next_tap_and_the_rest_take(town: Save, made: Catalogue) -> None:
+    before = seen(town, made, TRACK)
+    helped = seen(others(town, made, TRACK), made, TRACK)
+    assert before.steps == steps(hours(made, TRACK)) and before.steps and before.tap_takes and before.rest_takes
+    assert (helped.steps, helped.tap_takes, helped.rest_takes) == (before.steps, before.tap_takes, before.rest_takes), "the player alone"
+    assert abs(before.tap_takes * before.steps - before.rest_takes) < before.steps
+    begun = did(town, made, Send(TRACK, ()))
+    now = seen(begun, made, TRACK)
+    assert now.tap_takes is None and now.steps == before.steps and now.rest_takes == before.rest_takes
+    end = town.economy.time + before.tap_takes
+    assert seen(begun, made, FLOOR).opens_at == end
+    assert hands(advance(begun, made, end - 1).save) == TRACK and hands(advance(begun, made, end).save) is None
+    after = seen(advance(begun, made, end).save, made, TRACK)
+    assert after.rest_takes and abs(after.rest_takes + before.tap_takes - before.rest_takes) <= 1
+    assert (seen(town, made, WOOD).steps, seen(town, made, WOOD).rest_takes) == (None, None)

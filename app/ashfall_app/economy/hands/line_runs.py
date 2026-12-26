@@ -34,19 +34,21 @@ def by_sheet(card: Card, facts: Facts) -> int:
 
 def whole(town: Town, card: Card) -> int:
     """Thousandths of a hand-second in its one round, at the pace the card's skill makes of an hour, as every bar is worked. A line of a
-    later stretch makes a whole one of its first thing in it, and more if that takes under `SHORTEST`. Nothing for a line that has none."""
+    later stretch makes a whole one of its first thing in it, more if that takes under `SHORTEST`, and if it takes over an hour the
+    largest equal part that fits one. Nothing for a line that has none."""
     if card.standing is None or card.stretch == OPENING:
         return by_sheet(card, town.facts)
     return _bar(town, card, SHORTEST)
 
 
 def _bar(town: Town, card: Card, shortest: int) -> int:
-    """As many whole ones of the line's first thing as take so many seconds, and one at least."""
+    """As many whole ones of the line's first thing as take so many seconds, and one at least, or a part of one (`whole`)."""
     use = line_use(town, card, True) if card.standing and runs_by_tap(card) else None
     an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use and card.standing else NONE
     if an_hour <= 0:
         return 0
-    return math.ceil(max(1, math.ceil(an_hour * shortest / HOUR)) / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
+    makes = Fraction(1, math.ceil(1 / an_hour)) if an_hour < 1 else Fraction(max(1, math.ceil(an_hour * shortest / HOUR)))
+    return math.ceil(makes / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
 
 
 def length(town: Town, entry: QueuedRun) -> int:

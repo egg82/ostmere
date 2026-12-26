@@ -29,6 +29,7 @@ from ...economy.hands.times import bar_shown, round_now, tap_takes, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room, laid_for
 from ...economy.needs.cures import gives
+from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
 from ...economy.stages import by_level, goes, runs_by_tap, mixable, only_read, own_days, reached, takes_hands, under_way
 from ...economy.state import CardState
@@ -59,9 +60,10 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     idle = {c for c, s in d.save.economy.cards.items() if under_way(s) and c in mine and not d.at.table.hands.get(c)}
     glows, a_day = glowing(d.at.town, [c for c in d.cards if c.id not in others]), _work_a_day(d)
     crews = frozenset[CardId]().union(*jobs_of_crews(d.at.town)[0].values())
-    lasts = tap_takes(d.at.town, d.at.table.each, d.cards)
+    lasts = tap_takes(d.at.town, d.cards)
     made = tuple(replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
-                         opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id), tap_takes=lasts.get(card.id),
+                         opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id), tap_takes=lasts[card.id].tap if card.id in lasts else None,
+                         rest_takes=lasts[card.id].rest if card.id in lasts else None, steps=steps_of(d.at.town, card),
                          queue_as=None if card.id in barred else queues_as(card, d.facts))
                  for card in d.cards)
     block = everyday(d)
