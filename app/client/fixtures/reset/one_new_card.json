@@ -3137,6 +3137,7 @@
     "active": "m1",
     "running": "m1",
     "job": null,
+    "job_parts": [],
     "rules": [],
     "passed": [],
     "rule_on": null,

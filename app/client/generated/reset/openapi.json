@@ -2466,6 +2466,14 @@
             ],
             "description": "The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did."
           },
+          "job_parts": {
+            "description": "On somebody else's day, the jobs that have a part of it and aren't in the mix that is on: each a line of the day.",
+            "items": {
+              "$ref": "#/components/schemas/JobPart"
+            },
+            "title": "Job Parts",
+            "type": "array"
+          },
           "rules": {
             "items": {
               "$ref": "#/components/schemas/Rule"
@@ -2544,6 +2552,7 @@
           "active",
           "running",
           "job",
+          "job_parts",
           "rules",
           "passed",
           "rule_on",
@@ -3370,6 +3379,24 @@
         "maxLength": 120,
         "minLength": 1,
         "type": "string"
+      },
+      "JobPart": {
+        "additionalProperties": false,
+        "description": "A job that has a part of somebody's day.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "share": {
+            "$ref": "#/components/schemas/Share"
+          }
+        },
+        "required": [
+          "card",
+          "share"
+        ],
+        "title": "JobPart",
+        "type": "object"
       },
       "Kept": {
         "additionalProperties": false,

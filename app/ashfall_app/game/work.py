@@ -133,7 +133,7 @@ class DayView:
     """While the pot is dry, what the row says in place of what they usually do (EN56)."""
     job: CardId | None
     """The card that has their hands before their mix does: of the player, one that a tap, a rule or the queue put them on; of anybody
-    else, a job they are out on, one of their own that ends, or their crew's under way (781)."""
+    else, a job they are out on, or one that ends and has every hour of their day (781)."""
     and_waits: tuple[int, ...] = ()
     """The positions in `rules` of those that wait for the second of their two things alone."""
     may_add: tuple[CardId, ...] = ()
@@ -141,6 +141,9 @@ class DayView:
     of every job that no crew has (CardView.crews_job). With either, the jobs that name the row's person and nobody else."""
     person: PersonId | None = None
     """On a crew of one named person: whose day it is."""
+    job_parts: tuple[tuple[CardId, int], ...] = ()
+    """Of anybody but the player: the jobs that have a part of their day and aren't in the mix that is on, each with the part in
+    basis points (807). Each is a line of the day, and none comes before the mix."""
 
 
 @dataclass(frozen=True)

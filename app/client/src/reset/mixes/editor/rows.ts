@@ -5,6 +5,7 @@ import type { ScreenContext } from "../../shell/screen";
 import { hueOf } from "../bar";
 import { change, type Line } from "./does";
 import { shared } from "../facts";
+import { partJobs } from "../job";
 import { nudge } from "../nudge";
 import { keyFace, KEYS, OUT, THIRD } from "../keys";
 import { takesOut } from "../takeout";
@@ -26,6 +27,8 @@ export interface Hooks {
 
 export interface Rows {
   readonly node: HTMLElement;
+  /** The jobs that have a part of the day, between the mix's rows and idle time. */
+  readonly parts: ReturnType<typeof partJobs>;
   /** `rest` are lines of stores that no row makes. */
   draw(rows: Row[], idle: number, rest: readonly Line[], label: string): void;
   /** Puts the keyboard on this one, or else on the first. */
@@ -42,11 +45,11 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
   const jobs = el("ul", "mt-list"), after = el("ul", "mt-list");
   const idle = el("li", "mt plain idle");
   const idleName = el("span", "mt-tap"), idleShare = el("b");
-  const idleRight = el("span", "mt-r");
+  const idleRight = el("span", "mt-r"), parts = partJobs(ctx);
   let made = new Map<string, Made>();
   idleRight.append(idleShare);
   idle.append(idleName, " ", idleRight);
-  node.append(jobs, after);
+  node.append(jobs, parts.node, after);
   node.setAttribute("role", "group");
   // Up and down go to the next row's button, or its plus where that one is open.
   jobs.addEventListener("keydown", (e) => {
@@ -60,6 +63,7 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
 
   return {
     node,
+    parts,
     draw: (rows, left, rest, label) => {
       node.setAttribute("aria-label", label);
       made = keyed(jobs, rows, (r) => keyOf(r.ref), made, (r) => shareRow(ctx, r.ref, on));

@@ -14,24 +14,25 @@ from ashfall_app.economy.state import CardState, Segment
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import view
 from ashfall_app.game.work import DayView
-from tests.economy.small import card
+from tests.economy.small import card, line
 from tests.game.shown.test_people_listed import ANN, BOB, HEARTH, begun, game, met, working
 
 CARVE = CardId("carve")
 WALLS = replace(card("walls"), doer=ByCrew(CrewTarget(HEARTH)), work_hh=(Case(ALWAYS, Fraction(80)),))
+QUARRY = replace(line("ore", {"wood": 1}), doer=ByCrew(CrewTarget(HEARTH)))
 
 
-def crewed(size: int | None) -> Catalogue:
+def crewed(size: int | None, beside: bool = False) -> Catalogue:
     made = game(CARVE)
     members = (ANN,) if size == 1 else (ANN, BOB)
     crew = Crew(HEARTH, ALWAYS, None, tuple(Member(PersonTarget(who), ALWAYS) for who in members), size, (), StretchId("i-0"))
     word = Screen("ui-words", "crew:hearth", ALWAYS, {"kind": "crew", "text": "The hearth crew"})
     lines = {**made.lines, "card:walls": (replace(made.lines["card:carve"][0], id="name_walls", text="name_walls"),)}
-    return replace(made, cards={**made.cards, WALLS.id: WALLS}, lines=lines, crews=(crew,), screens=(*made.screens, word))
+    return replace(made, cards={**made.cards, WALLS.id: WALLS, **({QUARRY.id: QUARRY} if beside else {})}, lines={**lines, "card:ore": (replace(made.lines["card:carve"][0], id="name_ore", text="name_ore"),)}, crews=(crew,), screens=(*made.screens, word))
 
 
-def day(size: int | None, state: CardState) -> DayView:
-    made = crewed(size)
+def day(size: int | None, state: CardState, beside: bool = False) -> DayView:
+    made = crewed(size, beside)
     save = met(working(begun(made), ANN, CARVE), ANN, BOB)
     save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, WALLS.id: state}))
     [found] = [d for d in view(save, made).days if ANN in (d.who, d.person)]
@@ -43,3 +44,8 @@ def test_their_day_names_the_crews_job_until_it_ends(size: int | None) -> None:
     under_way = day(size, CardState(work=Segment(0, 0, 0)))
     assert (under_way.job, under_way.on) == (WALLS.id, None) and under_way.running == ANN
     assert day(size, CardState(stage=1)).job is None
+
+
+def test_a_job_with_a_part_of_their_day_is_a_line_of_it_and_not_what_has_them() -> None:
+    under_way = day(None, CardState(work=Segment(0, 0, 0)), beside=True)
+    assert (under_way.job, under_way.job_parts) == (None, ((WALLS.id, 5_000),))

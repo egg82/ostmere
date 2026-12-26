@@ -41,3 +41,20 @@ assert.equal(one(p, ".mt-on").textContent, `after ${card.name}`);
 const notes = all(p, ".mt-mixlist .tq-note").map((n) => n.textContent);
 assert.ok(notes.some((n) => n.startsWith(`after ${card.name}`)) && !notes.some((n) => n.includes("on now")), notes.join("|"));
 assert.equal(all(p, ".mt-mixlist .tq-row.on").length, 0);
+
+// with a part of their day it is a line under the mix's rows, with its share, its time and its bar, and nothing says "after" (807)
+p = await page(["mixes/small"], (server) => {
+  const open = server.open.bind(server);
+  server.open = async () => changed(await open(), (v) => hers(v, { job: null, job_parts: [{ card: v.cards[1]!.card, share: 3333 }] }));
+});
+press(all(p, ".th-edit")[0]!);
+await wait(200);
+assert.equal(all(p, ".mt-part").length, 0);
+choose(p, ".mix-head .head-pick", "ann");
+await wait(200);
+assert.equal(one(p, ".mt-job").hidden, true);
+const part = one(p, ".mix-rows .mt-part");
+assert.ok(part.textContent.includes(card.name) && part.textContent.includes("33%"), part.textContent);
+assert.ok(one(p, ".mt-part .mt-job-when").textContent.length > 0);
+assert.ok(one(p, ".mt-part .card-fill"));
+assert.ok(!all(p, ".mt-on, .mt-mixlist .tq-note").some((n) => n.textContent.includes("after ")));

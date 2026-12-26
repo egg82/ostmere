@@ -3,10 +3,9 @@ import { el, setText } from "../../ui/dom";
 import { listed } from "../shell/amounts";
 import { picker, type Choice } from "../shell/pick/picker";
 import type { ScreenContext, View } from "../shell/screen";
-import { timeBar } from "../work/bar";
-import { whenText } from "../work/facts";
 import type { Drafts } from "./drafts";
 import { named } from "./hands";
+import { wholeJob } from "./job";
 import { mixList } from "./list/list";
 
 export interface HeadShown { view: View; people: Choice[]; owner: string; name: string; state: string; users: string[] }
@@ -34,7 +33,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   mix.append(name, el("span", "tq-chev"));
   const person = personPick(ctx, on.person);
   const list = mixList(ctx, drafts, mix, { edit: on.mix, place: hang(node, mix), className: "tq-up mt-mixlist" });
-  const job = theirJob(ctx);
+  const job = wholeJob(ctx);
   node.append(back, person.node, list.node, state, users, job.node, list.said);
 
   return {
@@ -51,33 +50,6 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       job.draw(shown.view, shown.owner);
     },
   };
-}
-
-const TICK_MS = 1000;
-
-/** The job that has somebody else, with its time and its bar (SC78). The player's own stands on their strip. */
-function theirJob(ctx: ScreenContext): { node: HTMLElement; draw(view: View, owner: string): void } {
-  const node = el("div", "mt-job"), name = el("span", "mt-job-name"), when = el("span", "mt-job-when"), bar = timeBar(ctx);
-  node.append(name, " ", when, bar.node);
-  node.hidden = true;
-  let shown: View | null = null, owner = "";
-  const draw = (view: View, whose: string): void => {
-    shown = view;
-    owner = whose;
-    const id = owner === view.days[0]?.owner ? null : view.days.find((d) => d.owner === owner)?.job;
-    const card = view.cards.find((c) => c.card === id);
-    node.hidden = !card;
-    if (!card) return;
-    setText(name, card.name);
-    setText(when, whenText(ctx, card) ?? "");
-    bar.draw(card, view);
-  };
-  const tick = (): void => {
-    window.setTimeout(tick, TICK_MS);
-    if (node.isConnected && shown) draw(shown, owner);
-  };
-  window.setTimeout(tick, TICK_MS);
-  return { node, draw };
 }
 
 /** Whose day it is, and the others to turn to. */

@@ -848,6 +848,11 @@ export interface components {
             running: components["schemas"]["Id"] | null;
             /** @description The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did. */
             job: components["schemas"]["Id"] | null;
+            /**
+             * Job Parts
+             * @description On somebody else's day, the jobs that have a part of it and aren't in the mix that is on: each a line of the day.
+             */
+            job_parts: components["schemas"]["JobPart"][];
             /** Rules */
             rules: components["schemas"]["Rule"][];
             /**
@@ -1168,6 +1173,14 @@ export interface components {
         };
         /** @description An id of something on screen. Never shown to the player. */
         Id: string;
+        /**
+         * JobPart
+         * @description A job that has a part of somebody's day.
+         */
+        JobPart: {
+            card: components["schemas"]["Id"];
+            share: components["schemas"]["Share"];
+        };
         /**
          * Kept
          * @description Somebody who can't go, and why.

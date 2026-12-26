@@ -132,6 +132,13 @@ class Waste(Counted):
     wasted: Rate
 
 
+class JobPart(Wire):
+    """A job that has a part of somebody's day."""
+
+    card: Id
+    share: Share
+
+
 class Day(Wire):
     """One person's or crew's row."""
 
@@ -146,6 +153,8 @@ class Day(Wire):
     """The mix that runs now, which a rule may have put over it."""
     job: Id | None
     """The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did."""
+    job_parts: list[JobPart]
+    """On somebody else's day, the jobs that have a part of it and aren't in the mix that is on: each a line of the day."""
     rules: list[Rule]
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
