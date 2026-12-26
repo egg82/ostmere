@@ -20,7 +20,6 @@
 {"id": "beams", "kind": "item", "text": "beam", "plural": "beams", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "find"}
 {"id": "planks", "kind": "item", "text": "plank", "plural": "planks", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "timber", "kind": "item", "text": "timber", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-2/card_house_build"}
-{"id": "frames", "kind": "item", "text": "frame", "plural": "frames", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-2/card_house_build"}
 {"id": "sand", "kind": "item", "text": "sand", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "charcoal", "kind": "item", "text": "charcoal", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.801"}
 {"id": "charwood", "kind": "item", "text": "charwood", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.801"}
@@ -33,7 +32,7 @@
 {"id": "mourner_hair", "kind": "item", "text": "mourner's hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "find"}
 {"id": "dust", "kind": "item", "text": "moth dust", "unit": "measures", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/moths.11", "comes_by": "job"}
 {"id": "road_iron", "kind": "item", "text": "road-iron", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-6/card_latches.2", "comes_by": "find"}
-{"id": "old_iron", "kind": "item", "text": "old iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep", "comes_by": "scene"}
+{"id": "old_iron", "kind": "item", "text": "old iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep", "comes_by": "find"}
 {"id": "iron", "kind": "item", "text": "iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
 {"id": "ore", "kind": "item", "text": "ore", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "chitin", "kind": "item", "text": "chitin", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}

@@ -69,7 +69,7 @@ def closed(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
 def abilities(sheets: list[Sheet], rows: list[Record]) -> Iterator[str]:
     """What people can do names people there are and skills that a job in a mix has, each once in a row."""
     people = {p["person"] for s in sheets for p in s["people"]}
-    skills = {c["skill"] for s in sheets for c in s["play"] if c.get("kind") == "standing"}
+    skills = {c["skill"] for s in sheets for c in s["play"] if not isinstance(c["who"], dict) and isinstance(c["skill"], str)}
     for row in rows:
         listed = [*row["cant"], *row["slow"], *row["good"]]
         if row["person"] not in people:
