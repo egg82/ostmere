@@ -114,7 +114,7 @@ def claimed(town: Town, effect: Effect) -> Economy:
 
 
 def show(economy: Economy, cards: tuple[CardId, ...]) -> Economy:
-    """The first visit to show a card is the one that counts (EN51)."""
+    """The first visit to show a card is the one that counts."""
     states = {card: economy.cards.get(card, CardState()) for card in cards}
     new = {card: replace(state, first_shown=economy.time) for card, state in states.items() if state.first_shown is None}
     return replace(economy, cards={**economy.cards, **new})
