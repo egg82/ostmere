@@ -5,7 +5,7 @@ from ...design.evaluate import first
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
 from ..shares import Held, Source, Table
-from ..cardlife.aside import kept
+from ..cardlife.aside import first_started, kept
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_short, open_backings
 from .cellar import packed
 from .pot import NO_MEAL, gets
@@ -23,24 +23,24 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
     getting = {card.id: gets(card) for card in town.plan.standing} if NO_MEAL in town.economy.tallies else {}
     aside = kept(town, wants)
+    filled = {store for store, top in caps.items() if amount_in(town.economy, store) >= top or packed(town, store)}
+    spare_to = first_started(town, wants, filled - aside.keys())
     out: dict[StoreId, Held] = {}
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
-        full = there >= top or packed(town, store)
+        full = store in filled
         slows = tuple(card for card, made in getting.items() if made == store)
         job, left_by = aside.get(store, (None, ()))
-        wanted_by = (job,) if job is not None else _first_started(town, wants, store, full)
+        wanted_by = (job,) if job is not None else _spare_to(wants, store, spare_to.get(store))
         out[store] = Held(full or job is not None, there == 0 or parted and dry, full or parted and not dry, slows, there > top, wanted_by,
                           behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), left_by)
     return out
 
 
-def _first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: StoreId, full: bool) -> tuple[CardId, ...]:
+def _spare_to(wants: Mapping[tuple[CardId, StoreId], int], store: StoreId, started: CardId | None) -> tuple[CardId, ...]:
     """A full store's spare goes whole to one started build, which `rooms.laid_for` names too (863). Where none has started, to all that
     want it."""
-    open_ = tuple(card for card, s in wants if s == store)
-    first_ = town.goes_to(town, wants, store) if full and open_ else None
-    return open_ if first_ is None else (first_,)
+    return (started,) if started is not None else tuple(card for card, s in wants if s == store)
 
 
 def gone_out(town: Town, table: Table, store: StoreId) -> tuple[str, ...]:
