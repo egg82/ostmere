@@ -18,8 +18,12 @@ def files() -> dict[str, str]:
 
 def test_the_three_rates_carry_what_they_cut(files: dict[str, str]) -> None:
     effects = compile_effects(files, parse).effects
-    assert {str(i): e.cuts for i, e in effects.items() if e.cuts} == {
+    cutting = {str(i): e.cuts for i, e in effects.items() if e.cuts}
+    assert {i: cutting.pop(i) for i in ("iii-1/r_yard_panes", "iii-6/r_lamp_glass", "iii-6/r_lamp_glass_pick")} == {
         "iii-1/r_yard_panes": ("iii-1/r_colony_fat", "iii-2/r_cage_first"), "iii-6/r_lamp_glass": LAMPS, "iii-6/r_lamp_glass_pick": LAMPS}
+    assert sorted(cutting) == sorted([*(f"iii-9/r_fed_hearth{low}" for low in ("", "_low")),
+                                      *(f"after-the-ending/r_rim_out_{p}" for p in "post camp watch house gate stop halt wool".split()),
+                                      *(f"after-the-ending/r_dune_slow_{p}" for p in "camp watch post house".split())])
 
 
 @pytest.mark.parametrize(("extra", "says"), [
