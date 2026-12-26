@@ -192,7 +192,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - `claimed_by` on an answer names the rate of the same sheet that takes its cost. The answer shows the cost and charges nothing.
 - Where an answer opens a card that takes the same things, the card is the price and the answer has none.
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
-- `told` is the line that says something follows (S23). It never says what.
+- `told` is the line with the terms of the question: until when the answer can be changed, or a fact that is the same for every answer. It is null where there are none. It never says that something follows, that it will matter, or how somebody will take it: a scene shows that afterwards (S23). A card is clear when the player can tell its answers apart and say what each costs and does now.
 - An answer's card says what the answer costs and does. It doesn't say how somebody will feel about it: a line or a scene after it shows that. A feeling is on the card only as the reason for a price that is on it too.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` is the condition under which it still can be, once the question is answered (GB12): it means *while*. Somebody remarks the first time.
   A change to what already stands is refused: one whose every plain value in `sets` is so now, with no `"+1"` compared.

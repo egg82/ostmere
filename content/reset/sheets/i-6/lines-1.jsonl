@@ -5,7 +5,6 @@
 {"id": "rack_ask.3", "in": "rack_ask", "seq": 3, "who": "martin", "when": "always", "text": "A strip is half a portion, so somebody is going short. There are no tracks round the legs of the rack.", "from": "new"}
 {"id": "rack_ask.4", "in": "rack_ask", "seq": 4, "who": "lucy", "when": "always", "text": "Somebody has to sit up by the rack tonight, so I know if I'm losing it to rats or to people.", "from": "path"}
 {"id": "card_rack", "in": "card:o_rack", "seq": 1, "who": "telling", "when": "always", "text": "A strip of meat goes missing every night. Will you sit up and watch?", "from": "new"}
-{"id": "card_rack_told", "in": "card:o_rack", "seq": 2, "who": "telling", "when": "always", "text": "Whoever sits up will know something that Lucy doesn't.", "from": "new"}
 {"id": "btn_rack_yes", "in": "card:o_rack=yes", "seq": 1, "who": "telling", "when": "always", "text": "Sit up by the rack", "from": "new"}
 {"id": "card_rack_yes", "in": "card:o_rack=yes", "seq": 2, "who": "telling", "when": "always", "text": "You watch all night, then sleep late.", "from": "new"}
 {"id": "btn_rack_no", "in": "card:o_rack=no", "seq": 1, "who": "telling", "when": "always", "text": "Say no", "from": "new"}
@@ -19,7 +18,6 @@
 {"id": "rack_night.3", "in": "rack_night", "seq": 3, "who": "elizabeth", "when": "always", "text": "Just one. There's plenty left.", "from": "new"}
 {"id": "rack_night.4", "in": "rack_night", "seq": 4, "who": "telling", "when": "always", "text": "There's nobody with her. She hasn't seen you. Through the door you watch her lie down and push the strip under her blanket, where there are others already.", "from": "new"}
 {"id": "card_told", "in": "card:o_told", "seq": 1, "who": "telling", "when": "always", "text": "Lucy will want to know who it was. What will you tell her?", "from": "new"}
-{"id": "card_told_told", "in": "card:o_told", "seq": 2, "who": "telling", "when": "always", "text": "Sooner or later Elizabeth will know what you told Lucy.", "from": "path"}
 {"id": "btn_told_tell", "in": "card:o_told=tell", "seq": 1, "who": "telling", "when": "always", "text": "Tell Lucy it was Elizabeth", "from": "new"}
 {"id": "card_told_tell", "in": "card:o_told=tell", "seq": 2, "who": "telling", "when": "always", "text": "You tell her where the strips are as well, and she decides what happens to Elizabeth.", "from": "new"}
 {"id": "btn_told_rats", "in": "card:o_told=rats", "seq": 1, "who": "telling", "when": "always", "text": "Say it was rats", "from": "new"}
@@ -127,7 +125,7 @@
 {"id": "cart_ask.3", "in": "cart_ask", "seq": 3, "who": "john", "when": "always", "text": "That's ours. We had to leave it there. I could find it again.", "from": "new"}
 {"id": "cart_ask.4", "in": "cart_ask", "seq": 4, "who": "lucy", "when": "always", "text": "Somebody has to go back for it, so the road crew stops carrying stone in their arms.", "from": "path"}
 {"id": "card_cart", "in": "card:o_cart", "seq": 1, "who": "telling", "when": "always", "text": "The family's handcart is still out on the old road. Will you go with John and fetch it?", "from": "new"}
-{"id": "card_cart_told", "in": "card:o_cart", "seq": 2, "who": "telling", "when": "always", "text": "The road crew gets the cart whoever goes. John will remember whether you came with him.", "from": "new"}
+{"id": "card_cart_told", "in": "card:o_cart", "seq": 2, "who": "telling", "when": "always", "text": "The road crew gets the cart whoever goes.", "from": "new"}
 {"id": "btn_cart_yes", "in": "card:o_cart=yes", "seq": 1, "who": "telling", "when": "always", "text": "Go with John", "from": "new"}
 {"id": "card_cart_yes", "in": "card:o_cart=yes", "seq": 2, "who": "telling", "when": "always", "text": "It's half a day there and back.", "from": "new"}
 {"id": "btn_cart_no", "in": "card:o_cart=no", "seq": 1, "who": "telling", "when": "always", "text": "Say no", "from": "new"}
@@ -139,7 +137,6 @@
 {"id": "cart_fork.2", "in": "cart_fork", "seq": 2, "who": "john", "when": "always", "text": "I've tied the axle up, and it'll roll if we go slowly. These are our own prints here, from when we came in. I can't find any others.", "from": "new"}
 {"id": "cart_fork.3", "in": "cart_fork", "seq": 3, "who": "john", "when": "always", "text": "Can we go on a little way past the fork?", "from": "new"}
 {"id": "card_fork", "in": "card:o_fork", "seq": 1, "who": "telling", "when": "always", "text": "The cart is ready to go home, and John wants to walk on.", "from": "new"}
-{"id": "card_fork_told", "in": "card:o_fork", "seq": 2, "who": "telling", "when": "always", "text": "People will come down this road again after today.", "from": "new"}
 {"id": "row_o_fork", "in": "row:o_fork", "seq": 1, "who": "telling", "when": "always", "text": "Do you go on with John?", "from": "new"}
 {"id": "btn_fork_on", "in": "card:o_fork=on", "seq": 1, "who": "telling", "when": "always", "text": "Go on with him", "from": "new"}
 {"id": "card_fork_on", "in": "card:o_fork=on", "seq": 2, "who": "telling", "when": "always", "text": "It takes the rest of the day.", "from": "new"}
@@ -213,7 +210,7 @@
 {"id": "bench_ask.5.3", "in": "bench_ask", "seq": 5, "who": "telling", "when": "always", "text": "She's already dragged in a birch trunk that Robert felled, and started sawing it. She holds the saw out to you before you've answered.", "from": "new"}
 {"id": "card_bench", "in": "card:o_bench", "seq": 1, "who": "telling", "when": "asks_way=yes", "text": "The hall needs one more bench. Will you make it?", "from": "new"}
 {"id": "card_bench.2", "in": "card:o_bench", "seq": 1, "who": "telling", "when": "always", "text": "The hall needs one more bench. Lucy has asked Robert, but you can still take the job off him.", "from": "new"}
-{"id": "card_bench_told", "in": "card:o_bench", "seq": 2, "who": "telling", "when": "always", "text": "People will sit on it for as long as the hall stands. Once it's made, it can't be changed.", "from": "new"}
+{"id": "card_bench_told", "in": "card:o_bench", "seq": 2, "who": "telling", "when": "always", "text": "Once it's made, it can't be changed.", "from": "new"}
 {"id": "row_o_bench", "in": "row:o_bench", "seq": 1, "who": "telling", "when": "always", "text": "Do you make the hall's bench?", "from": "new"}
 {"id": "btn_bench_low", "in": "card:o_bench=low", "seq": 1, "who": "telling", "when": "always", "text": "Make it low, for Ivo and Edward", "from": "new"}
 {"id": "card_bench_low", "in": "card:o_bench=low", "seq": 2, "who": "telling", "when": "always", "text": "It goes by the fire, and leaves two places free at the table.", "from": "new"}
@@ -254,7 +251,7 @@
 {"id": "B16.4", "in": "B16", "seq": 4, "who": "telling", "when": "always", "text": "You tell her it wasn't. She looks at the knot, and then at your hands.", "from": "new"}
 {"id": "B16.5", "in": "B16", "seq": 5, "who": "alice", "when": "always", "text": "He's gone out with nothing inside him. He left his whole supper.", "from": "new"}
 {"id": "card_knot", "in": "card:o_knot", "seq": 1, "who": "telling", "when": "always", "text": "Somebody tied the near snares again in the night. They're in your knot, the one your hands already knew. You never showed it to him.", "from": "path"}
-{"id": "card_knot_told", "in": "card:o_knot", "seq": 2, "who": "telling", "when": "always", "text": "People will notice whose knot it is. You can tie them the other way on any day, for a morning's work.", "from": "new"}
+{"id": "card_knot_told", "in": "card:o_knot", "seq": 2, "who": "telling", "when": "always", "text": "You can tie them the other way on any day, for a morning's work.", "from": "new"}
 {"id": "row_o_knot", "in": "row:o_knot", "seq": 1, "who": "telling", "when": "always", "text": "Which knot holds the near snares?", "from": "new"}
 {"id": "btn_knot_keep", "in": "card:o_knot=keep", "seq": 1, "who": "telling", "when": "always", "text": "Leave them as he tied them", "from": "new"}
 {"id": "card_knot_keep", "in": "card:o_knot=keep", "seq": 2, "who": "telling", "when": "always", "text": "Your knot holds better, and they'll catch about {c}% more.", "from": "new", "fills": {"c": {"from": "r_knot, as a share more than the usual catch", "example": "30"}}}

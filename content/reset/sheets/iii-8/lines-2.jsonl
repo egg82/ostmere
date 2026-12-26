@@ -282,7 +282,7 @@
 {"id": "btn_message_lucy", "in": "card:btn_message_lucy", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's question.", "from": "new"}
 {"id": "card_message_ivo", "in": "card:card_message_ivo", "seq": 1, "who": "telling", "when": "always", "text": "He tells the elder about the frog in the water barrel. Nobody asks her what the Warm folk are short of.", "from": "new"}
 {"id": "card_message_lucy", "in": "card:card_message_lucy", "seq": 1, "who": "telling", "when": "always", "text": "He asks the elder what the Warm folk are short of. She doesn't hear about the frog.", "from": "new"}
-{"id": "card_message_told", "in": "card:o_message", "seq": 1, "who": "telling", "when": "always", "text": "What should Owen take back to the elder? He can only hold one message. She'll hear it as soon as he's home, and she's bound to have something to say to it.", "from": "new"}
+{"id": "card_message_told", "in": "card:o_message", "seq": 1, "who": "telling", "when": "always", "text": "What should Owen take back to the elder? He can only hold one message. She'll hear it as soon as he's home.", "from": "new"}
 {"id": "row_o_message", "in": "row:o_message", "seq": 1, "who": "telling", "when": "always", "text": "What does Owen take back to the elder?", "from": "new"}
 {"id": "o_message.ivo", "in": "o_message=ivo", "seq": 1, "who": "ivo", "when": "always", "text": "Don't leave Edward out!", "from": "new"}
 {"id": "o_message.ivo.2", "in": "o_message=ivo", "seq": 2, "who": "owen", "when": "always", "text": "I won't. He's at the end.", "from": "new"}
@@ -328,7 +328,7 @@
 {"id": "btn_posts_straight", "in": "card:btn_posts_straight", "seq": 1, "who": "telling", "when": "always", "text": "Go straight.", "from": "new"}
 {"id": "card_posts_follow", "in": "card:card_posts_follow", "seq": 1, "who": "telling", "when": "always", "text": "It's one more section to lay. Nothing on that line sinks, so a section of stone takes {s}. It crosses at the bend, where the raiders can reach it, and that'll be the worst place on the causeway until it has a guard.", "from": "new", "fills": {"s": {"from": "section's stones with posts_way=follow", "example": "nine hundred"}}}
 {"id": "card_posts_straight", "in": "card:card_posts_straight", "seq": 1, "who": "telling", "when": "always", "text": "It's the shorter way, and it keeps clear of the bend. The ground's soft, so 25% of the stone goes down twice, and a section takes {s}.", "from": "new", "fills": {"s": {"from": "section's stones with posts_way=straight", "example": "eleven hundred and twenty-five"}}}
-{"id": "card_posts_told", "in": "card:o_posts", "seq": 1, "who": "telling", "when": "always", "text": "Which way should the causeway go from here? People will be crossing by it for a long time. You can change your mind until the next section's down.", "from": "new"}
+{"id": "card_posts_told", "in": "card:o_posts", "seq": 1, "who": "telling", "when": "always", "text": "Which way should the causeway go from here? You can change your mind until the next section's down.", "from": "new"}
 {"id": "row_o_posts", "in": "row:o_posts", "seq": 1, "who": "telling", "when": "always", "text": "Which way does the causeway go?", "from": "new"}
 {"id": "o_posts.follow", "in": "o_posts=follow", "seq": 1, "who": "ralph", "when": "always", "text": "Keep to the smooth side of the posts. That's the side people walked on.", "from": "new"}
 {"id": "o_posts.straight", "in": "o_posts=straight", "seq": 1, "who": "lucy", "when": "always", "text": "Straight. Good. The string can stay where it is.", "from": "new"}

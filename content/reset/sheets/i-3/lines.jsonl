@@ -48,7 +48,7 @@
 {"id": "U2.1", "in": "U2", "seq": 1, "who": "telling", "when": "always", "text": "Mary has tipped the mushrooms out on a cloth. She goes through them one at a time and puts half of them in the fire.", "from": "new"}
 {"id": "U2.2", "in": "U2", "seq": 2, "who": "mary", "when": "always", "text": "I don't know the dark ones, so nobody's eating them. The pale ones I've cooked all my life.", "from": "new"}
 {"id": "U2.3", "in": "U2", "seq": 3, "who": "telling", "when": "caps_way=dry", "text": "The other half goes up over the hearth on strings.", "from": "new"}
-{"id": "U2.3.2", "in": "U2", "seq": 3, "who": "telling", "when": "always", "text": "The other half goes in the pot. The pot goes round, and it comes back with some left in it. That's never happened here.", "from": "new"}
+{"id": "U2.3.2", "in": "U2", "seq": 3, "who": "telling", "when": "always", "text": "The other half goes in the pot. The pot goes round, and it comes back with some left in it.", "from": "new"}
 {"id": "U2.4", "in": "U2", "seq": 4, "who": "edward", "when": "caps_way=dry", "text": "That cord's thin. If one of those strings slips, tell me, and I'll tie it again.", "from": "new"}
 {"id": "U2.4.2", "in": "U2", "seq": 4, "who": "edward", "when": "always", "text": "I've had three bowls. There's still some in the pot, if anybody wants it.", "from": "new"}
 {"id": "bait_night.1", "in": "bait_night", "seq": 1, "who": "telling", "when": "always", "text": "You put the meat down where the light stops, and you wait. One wolf comes for it, on its own, just as the note says.", "from": "new"}
@@ -96,7 +96,7 @@
 {"id": "WA2_last.3", "in": "WA2_last", "seq": 4, "who": "martin", "when": "always", "text": "This is the only way in they've got left, and it's narrow enough for one spear.", "from": "new"}
 {"id": "wall_walk.1", "in": "wall_walk", "seq": 1, "who": "telling", "when": "always", "text": "Lucy walks along the inside of the wall with one hand on it. It goes from stakes to stones, and from stones to thorn, and then she comes to the stakes again.", "from": "new"}
 {"id": "wall_walk.2", "in": "wall_walk", "seq": 2, "who": "lucy", "when": "always", "text": "It's out of the wind behind those stones. We could stack the dry wood there.", "from": "new"}
-{"id": "wall_walk.3", "in": "wall_walk", "seq": 3, "who": "edward", "when": "always", "text": "That's the second time she's been round. I don't believe she's thinking about wood.", "from": "new"}
+{"id": "wall_walk.3", "in": "wall_walk", "seq": 3, "who": "edward", "when": "always", "text": "That's the second time she's been round.", "from": "new"}
 {"id": "up_last.1", "in": "up_last", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "Martin gets up before it's light and goes to look at the wall.", "from": "new"}
 {"id": "up_last.1.2", "in": "up_last", "seq": 1, "who": "telling", "when": "always", "text": "You can stand up this morning. You go and look at the wall.", "from": "new"}
 {"id": "up_last.2.0", "in": "up_last", "seq": 2, "who": "lucy", "when": "sides_up=3 & sent:stand_last=martin", "text": "It's shut, all the way round. Martin's cross that he slept through the end of it.", "from": "new"}
@@ -142,7 +142,7 @@
 {"id": "stand_last_held.b.2", "in": "stand_last=held", "seq": 2, "who": "telling", "when": "always", "text": "The next one tries to come in low, under the spear. You drop the point in front of it, and it stops with its nose almost touching.", "from": "new"}
 {"id": "stand_last_held.c", "in": "stand_last=held", "seq": 3, "who": "telling", "when": "always", "text": "After that none of them wants to go first. They sit and look at the fire for a while, and then they get up and leave.", "from": "new"}
 {"id": "stand_last_held.2", "in": "stand_last=held", "seq": 4, "who": "martin", "when": "spear_iron=spike", "text": "Edward's spike has a bend in it now. It held, though.", "from": "new"}
-{"id": "stand_last_held.2.2", "in": "stand_last=held", "seq": 4, "who": "lucy", "when": "always", "text": "They didn't get anything. I'm going to walk round and look at all of it, just to see it there.", "from": "new"}
+{"id": "stand_last_held.2.2", "in": "stand_last=held", "seq": 4, "who": "lucy", "when": "always", "text": "They didn't get anything. I'm going to walk round and look at all of it.", "from": "new"}
 {"id": "stand_last_got_past.1", "in": "stand_last=got_past", "seq": 1, "who": "telling", "when": "sent:stand_last=martin", "text": "Two of them come at Martin together. He gets the spear across the opening, and one of them takes hold of it in its teeth.", "from": "new"}
 {"id": "stand_last_got_past.1.2", "in": "stand_last=got_past", "seq": 1, "who": "telling", "when": "always", "text": "Two of them come at you together. You get the spear across the opening, and one of them takes hold of it in its teeth.", "from": "new"}
 {"id": "stand_last_got_past.2", "in": "stand_last=got_past", "seq": 2, "who": "telling", "when": "sent:stand_last=martin", "text": "While Martin is pulling it back, a third wolf goes in past his knees.", "from": "new"}
@@ -312,13 +312,11 @@
 {"id": "card_side_ridge.2", "in": "card:o_side.ridge", "seq": 2, "who": "telling", "when": "always", "text": "It's the shortest. It goes up in two halves, with {n} cord in each. While it's open the wolves can reach the woodpile.", "from": "new", "fills": {"n": "input:wall_ridge.cord"}}
 {"id": "card_side_change", "in": "card:o_side.change", "seq": 1, "who": "telling", "when": "always", "text": "You can change sides at any time. Whatever is already up stays up.", "from": "new"}
 {"id": "card_o_wire.1", "in": "card:o_wire", "seq": 1, "who": "telling", "when": "always", "text": "The knot on that old snare wire is yours. Do you show it to Lucy?", "from": "new"}
-{"id": "card_wire_told", "in": "card:o_wire", "seq": 2, "who": "telling", "when": "always", "text": "If you show her, she'll remember it. If you don't, she may find out some other way.", "from": "new"}
 {"id": "btn_wire_tell", "in": "card:o_wire.tell", "seq": 1, "who": "telling", "when": "always", "text": "Show her the knot", "from": "new"}
 {"id": "card_wire_tell", "in": "card:o_wire.tell", "seq": 2, "who": "telling", "when": "always", "text": "You'd have to say that you don't remember tying it.", "from": "new"}
 {"id": "btn_wire_keep", "in": "card:o_wire.keep", "seq": 1, "who": "telling", "when": "always", "text": "Keep it to yourself", "from": "new"}
 {"id": "card_wire_keep", "in": "card:o_wire.keep", "seq": 2, "who": "telling", "when": "always", "text": "The wire stays on its stake.", "from": "new"}
 {"id": "card_o_roof.1", "in": "card:o_roof", "seq": 1, "who": "telling", "when": "always", "text": "Ash is piling up on the roofs, and it's heavy. What do you do about it?", "from": "new"}
-{"id": "card_roof_told", "in": "card:o_roof", "seq": 2, "who": "telling", "when": "always", "text": "This won't be the last Drift.", "from": "new"}
 {"id": "btn_roof_shovel", "in": "card:o_roof.shovel", "seq": 1, "who": "telling", "when": "always", "text": "Shovel them every day", "from": "new"}
 {"id": "card_roof_shovel", "in": "card:o_roof.shovel", "seq": 2, "who": "telling", "when": "always", "text": "It takes about {n} hours of somebody's time, every day of the Drift. Whoever does it wears a wet cloth over their mouth.", "from": "new", "fills": {"n": {"from": "rate r_roof_shovel", "example": "4"}}}
 {"id": "btn_roof_steep", "in": "card:o_roof.steep", "seq": 1, "who": "telling", "when": "always", "text": "Rebuild them steep", "from": "new"}

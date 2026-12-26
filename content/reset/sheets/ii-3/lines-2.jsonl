@@ -149,7 +149,7 @@
 {"id": "ring.5", "in": "ring", "seq": 5, "who": "telling", "when": "always", "text": "Thomasina holds out her hand to Sorrel, who is standing just outside the light.", "from": "new"}
 {"id": "ring.6", "in": "ring", "seq": 6, "who": "sorrel", "when": "always", "text": "No. Thank you. I'm all right here.", "from": "new"}
 {"id": "card_o_ring.1", "in": "card:o_ring", "seq": 1, "who": "telling", "when": "always", "text": "Will you kneel in the ring?", "from": "new"}
-{"id": "card_ring_told", "in": "card:o_ring", "seq": 2, "who": "telling", "when": "always", "text": "You're asked this once. It can't be changed afterwards, and people will remember where you were. It costs nothing.", "from": "new"}
+{"id": "card_ring_told", "in": "card:o_ring", "seq": 2, "who": "telling", "when": "always", "text": "You're asked this once. It can't be changed afterwards. It costs nothing.", "from": "new"}
 {"id": "btn_ring_kneel", "in": "card:o_ring=kneel", "seq": 1, "who": "telling", "when": "always", "text": "Kneel in the ring", "from": "new"}
 {"id": "card_ring_kneel", "in": "card:o_ring=kneel", "seq": 2, "who": "telling", "when": "always", "text": "You take the space next to the bedesman.", "from": "new"}
 {"id": "btn_ring_outside", "in": "card:o_ring=outside", "seq": 1, "who": "telling", "when": "always", "text": "Stand outside it, with Sorrel", "from": "new"}

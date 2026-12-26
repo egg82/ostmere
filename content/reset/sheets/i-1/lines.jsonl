@@ -10,7 +10,7 @@
 {"id": "K5.3", "in": "K5", "seq": 3, "who": "lucy", "when": "always", "text": "Well, tell him where he's sleeping. He can't stand there all night.", "from": "new"}
 {"id": "K3.1", "in": "K3", "seq": 1, "who": "telling", "when": "always", "text": "In the night a wolf howls on the ridge, and another one answers it from much closer.", "from": "old:l_night_3a"}
 {"id": "K3.1.5.v2", "in": "K3", "seq": 1.5, "who": "lucy", "when": "ridge_by=lucy", "text": "I've been up there. I know how near they come.", "from": "new", "silent": true}
-{"id": "K3.1.5", "in": "K3", "seq": 1.5, "who": "lucy", "when": "always", "text": "You went up there for me when I could have gone myself. Go to sleep. I'll watch.", "from": "new"}
+{"id": "K3.1.5", "in": "K3", "seq": 1.5, "who": "lucy", "when": "always", "text": "You went up there for my cart. Go to sleep. I'll watch.", "from": "new"}
 {"id": "K3.2", "in": "K3", "seq": 2, "who": "telling", "when": "done:watch_fire", "text": "Lucy sits at her fire by the gap with her back to the camp, and she stays there until it gets light. Nothing comes.", "from": "old:l_watch_lit"}
 {"id": "K3.2.2", "in": "K3", "seq": 2, "who": "telling", "when": "always", "text": "Lucy puts more wood on the camp fire and watches the gap. Nothing comes.", "from": "old:l_night_3b"}
 {"id": "K3.3", "in": "K3", "seq": 3, "who": "telling", "when": "always", "text": "In the morning there's frost on everything, right out to the thorn. There's none on the warm stone, and none on the ground round it.", "from": "old:l_morning_4"}
@@ -113,7 +113,7 @@
 {"id": "nag.3", "in": "nag", "seq": 3, "who": "lucy", "when": "visited:K2>=7 & !stage:clay_hearth>=1", "text": "Somebody has to start on the hearth, so I can stop holding our supper over the fire on a shovel.", "from": "new", "silent": true}
 {"id": "nag.3.2", "in": "nag", "seq": 3, "who": "lucy", "when": "visited:K2>=7 & !done:clay_hearth", "text": "Somebody has to finish the hearth, so I can stop holding our supper over the fire on a shovel.", "from": "path", "silent": true}
 {"id": "return.1", "in": "return", "seq": 1, "who": "martin", "when": "away>=60 & martin_is=town & told_by=lucy", "text": "You've worked for {days} days without a word to any of us. Lucy has been counting too, so ask her.", "from": "new", "fills": {"days": "away"}, "sets": {"told_by": "martin"}}
-{"id": "return.1.2", "in": "return", "seq": 1, "who": "lucy", "when": "away>=60", "text": "I moved my stool next to yours in the third week, so I'd be here when you looked up.", "from": "path", "sets": {"told_by": "lucy"}}
+{"id": "return.1.2", "in": "return", "seq": 1, "who": "lucy", "when": "away>=60", "text": "I moved my stool next to yours in the third week.", "from": "path", "sets": {"told_by": "lucy"}}
 {"id": "return.1.3", "in": "return", "seq": 1, "who": "martin", "when": "away>=14 & martin_is=town & told_by=lucy", "text": "You've eaten on your feet for {days} days. Sit down for this one.", "from": "new", "fills": {"days": "away"}, "sets": {"told_by": "martin"}}
 {"id": "return.1.4", "in": "return", "seq": 1, "who": "lucy", "when": "away>=14 & martin_is=town", "text": "That's {days} nights of wood burned since you last sat down with me. Somebody has to tell you all of it, so you don't get it from Martin in portions.", "from": "path", "fills": {"days": "away"}, "sets": {"told_by": "lucy"}}
 {"id": "return.1.5", "in": "return", "seq": 1, "who": "lucy", "when": "away>=14", "text": "We've burned {days} nights of wood since you last sat down with me. Sit, and I'll tell you where it went.", "from": "new", "fills": {"days": "away"}, "sets": {"told_by": "lucy"}}
@@ -140,7 +140,7 @@
 {"id": "screen_ground", "in": "screen", "seq": 3, "who": "telling", "when": "always", "text": "The ground near the camp is picked clean. Wood and roots are a walk away now, so an hour brings in much less than it did. The snares need somebody to walk them, or they bring in nothing.", "from": "new"}
 {"id": "screen_needs", "in": "screen", "seq": 4, "who": "telling", "when": "always", "text": "From now on everybody in the camp gets cold, hungry and tired, and works slower for it. It isn't only you any more.", "from": "new"}
 {"id": "card_o_stay.1", "in": "card:o_stay", "seq": 1, "who": "telling", "when": "always", "text": "Martin asks if he can stay. Where does he sleep?", "from": "new"}
-{"id": "card_stay_told", "in": "card:o_stay", "seq": 2, "who": "telling", "when": "always", "text": "Martin will remember where you put him.", "from": "path"}
+{"id": "card_stay_told", "in": "card:o_stay", "seq": 2, "who": "telling", "when": "always", "text": "Some of what you choose will come back to you.", "from": "path"}
 {"id": "btn_stay_room", "in": "card:o_stay.room", "seq": 1, "who": "telling", "when": "always", "text": "Room at your fire", "from": "new"}
 {"id": "card_stay_room", "in": "card:o_stay.room", "seq": 2, "who": "telling", "when": "always", "text": "Martin sleeps on the warm side. He helps Lucy build the hearth until it's finished, so the hearth goes up faster.", "from": "new"}
 {"id": "btn_stay_bay", "in": "card:o_stay.bay", "seq": 1, "who": "telling", "when": "always", "text": "His own bay by the gap", "from": "new"}
@@ -158,7 +158,6 @@
 {"id": "card_move_bay", "in": "card:o_stay.move", "seq": 2, "who": "telling", "when": "done:bay", "text": "His bay is still there. He looks out for wolves at night, and he stops helping with the hearth.", "from": "new"}
 {"id": "card_move_bay.2", "in": "card:o_stay.move", "seq": 2, "who": "telling", "when": "always", "text": "He builds a low roof there first, with {n} poles. Then he looks out for wolves at night.", "from": "new", "fills": {"n": "input:bay.poles"}}
 {"id": "card_o_bank.1", "in": "card:o_bank", "seq": 1, "who": "telling", "when": "always", "text": "Bank the hearth for the night: cover the coals, so they're still alive in the morning.", "from": "path"}
-{"id": "card_bank_told", "in": "card:o_bank", "seq": 2, "who": "telling", "when": "always", "text": "Lucy and Martin will both remember whose way you picked.", "from": "new"}
 {"id": "row_o_bank", "in": "row:o_bank", "seq": 1, "who": "telling", "when": "always", "text": "Whose way do you bank the hearth?", "from": "new"}
 {"id": "btn_bank_hers", "in": "card:o_bank.hers", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's way", "from": "new"}
 {"id": "card_bank_hers", "in": "card:o_bank.hers", "seq": 2, "who": "telling", "when": "always", "text": "The fire's own black ash goes over the coals. It saves {n} dry wood a night, but the first hour of the morning goes on getting it burning again.", "from": "new", "fills": {"n": {"from": "rate r_bank_hers_wood", "example": "8"}}}
