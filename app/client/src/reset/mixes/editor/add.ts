@@ -21,8 +21,9 @@ function rateOf(name: string, n: string): HTMLElement {
   return said;
 }
 
-/** Whether the tiles are up as a person or a mix is picked: a phone has them on "New mix" alone, a wide page says at the next draw. */
-export const byItself = (mix?: string): boolean | null => (wide() ? null : mix === "");
+/** Whether the tiles are up as a person or a mix is picked. Null: the next draw says, which has them up where the mix is new and empty
+ * (827): on a wide page always, on a phone on "New mix" alone. */
+export const byItself = (mix?: string): false | null => (wide() || mix === "" ? null : false);
 
 /** What an hour takes, red where the store holds less, then what it makes. */
 function figures(ctx: ScreenContext, view: View, hour: Wire["Card"]["hour"]): HTMLElement[] {

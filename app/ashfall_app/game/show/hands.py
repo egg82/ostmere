@@ -1,5 +1,6 @@
 """Everybody's day: mixes, rules, claims and what a full store wastes (SC41 to SC43)."""
 import math
+from collections.abc import Set
 from dataclasses import replace
 
 from ...design.evaluate import first
@@ -21,10 +22,12 @@ from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
+from ..actions import Refusal
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
 from ..work import DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
+from .picked import line_waits
 
 HOUR = 3600
 ALL = 10_000
@@ -111,7 +114,13 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
                    () if crew else full_waste(d, PersonId(who)),
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
-                   on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job)
+                   on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job,
+                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}) if crew and not person else ())
+
+
+def _waiting_lines(d: Desk, cards: Set[CardId]) -> tuple[tuple[CardId, Refusal], ...]:
+    return tuple((card.id, why) for card in d.catalogue.cards.values()
+                 if card.id in cards and card.standing and (why := line_waits(d.at.town, card)))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:

@@ -1,8 +1,8 @@
 // Why something that was asked for wasn't done, in one line, wherever it was asked.
 import type { Wire } from "../../api/reset";
-import { setText } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
 import { itemsNeeded } from "./amounts";
-import type { ScreenContext } from "./screen";
+import type { ScreenContext, View } from "./screen";
 
 /** No answer came to what a button asked for: the line says so, and the button asks again. */
 export function noAnswer(ctx: ScreenContext, line: HTMLElement, button: HTMLElement): void {
@@ -18,6 +18,15 @@ export const reasonOf = (ctx: ScreenContext, block: Wire["Block"]): string | nul
 export function blockedLines(ctx: ScreenContext, block: Wire["Block"]): string[] {
   const reason = reasonOf(ctx, block);
   return [...(reason === null ? [] : [reason]), ...block.unmet, ...shortLines(ctx, block)];
+}
+
+/** What each of a day's lines that waits is short of, by its card, a node to a line (823). */
+export function waitLines(ctx: ScreenContext, day: View["days"][number] | undefined): (card: string) => HTMLElement[] {
+  const by = new Map((day?.line_waits ?? []).map((w) => [w.card, w.blocked]));
+  return (card) => {
+    const block = by.get(card);
+    return block ? blockedLines(ctx, block).map((t) => el("p", "why-not", t)) : [];
+  };
 }
 
 const shortLines = (ctx: ScreenContext, block: Wire["Block"]): string[] =>

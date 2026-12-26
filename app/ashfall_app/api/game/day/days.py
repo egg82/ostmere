@@ -6,6 +6,7 @@ from pydantic import Field, model_validator
 from ....economy.state import Me, Pick
 from ....game.actions import OrderList
 from ..base import Counted, Id, Rate, Share, Thing, Units, Wire, Words
+from ..work import Block
 from .waits import (AmountMark as AmountMark, AndWhen as AndWhen, Mark as Mark, NeedIs as NeedIs, OnStore as OnStore, Otherwise as Otherwise,
                     SeasonIs as SeasonIs, ShareMark as ShareMark, When as When)
 
@@ -147,6 +148,13 @@ class JobPart(Wire):
     share: Share
 
 
+class LineWait(Wire):
+    """A line that a store holds, with what it is short of."""
+
+    card: Id
+    blocked: Block
+
+
 class Day(Wire):
     """One person's or crew's row."""
 
@@ -163,6 +171,8 @@ class Day(Wire):
     """The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did."""
     job_parts: list[JobPart]
     """On somebody else's day, the lines of it that aren't their mix's: jobs, and the work of a crew of several."""
+    line_waits: list[LineWait]
+    """On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day."""
     claims: list[Claim]
     """On somebody else's day, the claims beside `job` or `job_parts`."""
     crew_has: Id | None
