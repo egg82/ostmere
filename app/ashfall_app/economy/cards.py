@@ -30,7 +30,7 @@ from .limits.floors import spare
 from .skills.learning import came_back, drilled
 from .skills.tops import faster
 from .stores import Town, amount_in, put, shut
-from .went import as_set, back_home, before_marks
+from .went import as_set, back_home, before_marks, kept_home
 
 HOUR = 3600
 DAY = 24 * HOUR
@@ -185,7 +185,7 @@ def leaves_out(town: Town, card: Card) -> frozenset[PersonId]:
     assert isinstance(card.doer, ByParty)
     holding = [m.who for m in card.doer.leaves_out if town.facts.holds(m.when)]
     named = [w.person if isinstance(w, PersonTarget) else town.facts.value((Fact.STATE, w.state)) for w in holding if isinstance(w, PersonTarget | StateTarget)]
-    return frozenset(PersonId(p) for p in named if isinstance(p, str))
+    return frozenset(PersonId(p) for p in named if isinstance(p, str)) | kept_home(town, card.id)
 
 
 def _alone(town: Town, card: Card) -> Trip | None:
@@ -229,9 +229,11 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     economy = drilled(replace(town, economy=economy), card, state.trip) if last else economy
     economy = noted(replace(town, economy=economy), card, lambda: state.paid) if last else economy
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if last and state.trip and not card.at_share else economy
-    trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
-    after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
-                    last_trip=trip if last else state.last_trip, owed=last or between_loads(town, card, stage))
+    home = card.home_between and not last and state.trip is not None
+    economy = back_home(economy, (*state.trip.people, *state.trip.along)) if home and state.trip else economy
+    trip = replace(state.trip, back_at=economy.time) if state.trip and (last or home) else state.trip
+    after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP, before=before_marks(town, card.id) if last else {}, trip=None if last or home else trip,
+                    last_trip=trip if last or home else state.last_trip, next_party=trip.people if home and trip else state.next_party, owed=last or between_loads(town, card, stage))
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     for store, n in brought.items():

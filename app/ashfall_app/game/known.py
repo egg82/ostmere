@@ -111,7 +111,8 @@ class FromEconomy(NothingKnown):
         if card in self._stopped:
             state = replace(state, stage=0)
         done = stages is not None and state.stage >= stages
-        trip = state.trip or (state.last_trip if done else None)
+        card_home = card in self.catalogue.cards and self.catalogue.cards[card].home_between
+        trip = state.trip or (state.last_trip if done or card_home else None)
         people = frozenset(str(p) for p in trip.people) if trip else frozenset[str]()
         answers = {Fact.STAGE: state.stage, Fact.DONE: done, Fact.SENT: people, Fact.PARTY: len(people)}
         return answers.get(fact)

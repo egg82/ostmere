@@ -32,7 +32,8 @@ BY_WORKS = (EffectId("i-5/r_field"), EffectId("i-5/r_road"))
 SAID = (EffectId("iii-5/r_melt_next"), EffectId("iii-5/r_melt_after"))
 """These act by being read: a line's sum works out by one how many the next Clear brings, and nothing else goes by that number."""
 BY_PARTY = tuple(EffectId(f"ii-2/r_haul_{site}") for site in ("road", "elk", "patch"))
-"""A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not)."""
+"""A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not), and at home
+between its loads is still off the cards these reach (went.kept_home)."""
 ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"))
 """Another row does these. The hunt's own odds take the 15 by the flag boar_many, which never holds where the sounder was scattered.
 Davy leaves the post by the answer that gives him the spear, which sets davy_is=town."""

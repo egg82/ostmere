@@ -11,7 +11,9 @@ from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.cardlife.parties import Why, party_now
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.owners import owing
-from ashfall_app.economy.stores import mouths
+from ashfall_app.economy.stores import mouths, put
+from ashfall_app.engine.core.units import units
+from ashfall_app.game.known import FromEconomy
 from ashfall_app.engine.core.ids import CardId
 from tests.economy.small import Played, there, went
 from tests.economy.towns import holding
@@ -34,7 +36,7 @@ def hauling(made: Catalogue, site: str, walkers: int, rates: tuple[str, ...] = (
     facts = {(Fact.OPENED, s): True for s in ("one", "ii-1", "ii-2")}
     facts |= {(Fact.STATE, "site"): site, (Fact.STATE, "player_is"): "town", (Fact.STAGE, "cook_pot"): 1}
     facts |= {(Fact.STATE, f"{p}_is"): "town" for p in people}
-    town = holding(stones=100, stakes=100, meals=900, **stock)
+    town = holding(**{"stones": 100, "stakes": 100, "meals": 900, **stock})
     return Played(send(town, card.id, people) if walkers else town, only, facts)
 
 
@@ -88,3 +90,64 @@ def test_haulers_whose_strips_run_out_are_back_at_the_pot_from_then(made: Catalo
     went(loop, 24)
     went(at_home, 24)
     assert there(loop.economy, "smoked_strips") == 0 and there(loop.economy, "meals") - there(at_home.economy, "meals") == 9
+
+
+def waiting(made: Catalogue, rates: tuple[str, ...] = (), **stock: int) -> Played:
+    """The road's first load carried, with nothing in the store for the second."""
+    loop = hauling(made, "road", 3, rates, ("walk_1",), stones=8, stakes=10, **stock)
+    went(loop, 13)
+    return loop
+
+
+def restocked(loop: Played) -> Played:
+    now = loop.economy.time
+    stores = {**loop.economy.stores, "stones": put(units(8), now), "stakes": put(units(10), now)}
+    return went(Played(replace(loop.economy, stores=stores), loop.plan.catalogue, loop.given), 0)
+
+
+def test_the_cards_whose_party_comes_home_between_loads_are_the_haulers_own(made: Catalogue) -> None:
+    assert {str(c.id) for c in made.cards.values() if c.home_between} == set(SITES.values())
+
+
+def test_while_a_load_waits_the_three_are_at_home_and_still_off_the_walks(made: Catalogue) -> None:
+    loop = waiting(made, ("ii-2/r_haul_road",))
+    state = state_of(loop.economy, CardId("post_road"))
+    assert state.stage == 1 and state.trip is None and state.last_trip
+    assert not busy(loop, "walk_1")
+    town = loop.now().town
+    walk = party_now(town, town.plan.catalogue.cards[CardId("walk_1")])
+    assert set(state.last_trip.people) <= {c.person for c in walk.cant if c.why is Why.LEFT_OUT}
+    kept = FromEconomy(loop.economy, loop.plan.catalogue).value((Fact.SENT, "post_road"))
+    assert kept == set(state.last_trip.people)
+
+
+def test_at_home_they_eat_from_the_pot_and_take_no_strips(made: Catalogue) -> None:
+    loop = waiting(made, ("ii-2/r_haul_eats",), smoked_strips=200)
+    strips, meals = there(loop.economy, "smoked_strips"), there(loop.economy, "meals")
+    at_home = hauling(made, "road", 0, ("ii-2/r_haul_eats",), (), smoked_strips=200)
+    went(loop, 24)
+    went(at_home, 37)
+    assert there(loop.economy, "smoked_strips") == strips and meals - there(loop.economy, "meals") > 0
+    assert mouths(loop.now().town) == mouths(at_home.now().town)
+
+
+def test_the_same_three_go_again_the_moment_the_load_can_be_paid_for(made: Catalogue) -> None:
+    loop = waiting(made)
+    before = state_of(loop.economy, CardId("post_road")).last_trip
+    assert before
+    again = restocked(loop)
+    trip = state_of(again.economy, CardId("post_road")).trip
+    assert trip and trip.people == before.people and trip.left_at == again.economy.time
+    went(again, 12)
+    assert state_of(again.economy, CardId("post_road")).stage == 2
+
+
+def test_somebody_hurt_keeps_the_next_load_waiting_and_the_card_says_who(made: Catalogue) -> None:
+    loop = waiting(made)
+    who = state_of(loop.economy, CardId("post_road")).next_party
+    assert who
+    hurt = Played(loop.economy, loop.plan.catalogue, {**loop.given, (Fact.STATE, f"{who[0]}_is"): "away"})
+    again = restocked(hurt)
+    town = again.now().town
+    party = party_now(town, town.plan.catalogue.cards[CardId("post_road")])
+    assert state_of(again.economy, CardId("post_road")).trip is None and who[0] in {c.person for c in party.missing}
