@@ -107,6 +107,7 @@ export class Playing {
 
   /** Each second: the gap between pieces is time that passes. */
   tick(): void {
+    this.lapse();
     this.step();
   }
 
@@ -117,6 +118,7 @@ export class Playing {
     if (this.audible()) this.quietSince = null;
     else { this.quietSince ??= this.deps.now(); this.cut(() => true); this.samples.stop(); }
     this.put();
+    this.lapse();
     this.step(tap);
   }
 
@@ -127,6 +129,11 @@ export class Playing {
     if (looping.some((s) => s.plays === "silence")) return;
     if (kind === "others") void this.samples.fire();
     else if (!this.song && music) void this.samples.piece(inOrder(music.recordings, this.music.kept.heard));
+  }
+
+  /** Not in step(): lines said on no scene's screen are opened and shown in one go, with no scene on the page. */
+  private lapse(): void {
+    if (!this.deps.scene()) this.placed.lapse();
   }
 
   private audible(): boolean {

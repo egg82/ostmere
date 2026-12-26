@@ -19,6 +19,7 @@ async function playing() {
 // as the scene opens, before its line: what was playing fades over 4 s
 {
   const { d, page } = await playing();
+  page.state.scene = true;
   await page.open([bed, tunes, song], ["l1", "l2"]);
   assert.deepEqual(d.fades, [4000]);
   assert.ok(d.said().at(-1)!.startsWith("end reason=placed piece="));
@@ -27,6 +28,7 @@ async function playing() {
   assert.equal(d.heard().length, 1);
   // the gap runs from the placed piece's end
   page.show(["l2"]);
+  page.state.scene = false;
   await page.draw([bed, tunes]);
   await page.pass(3 * MIN + SEC);
   assert.equal(d.said().at(-1), "end reason=done piece=p");
