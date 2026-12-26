@@ -1,35 +1,73 @@
 """What is counted as it moves: a rate that can move only so much in all, what has been taken from a pool that cards draw down
 (EN112), and what a standing card makes of something that it counts down (format.md, "Rates" and `thins`)."""
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.cards import Card
 from ...design.catalogue import Catalogue
-from ...design.effects import CardTarget, Do, Effect, On, Per
+from ...design.effects import CardTarget, Do, Effect, On, Per, StoreTarget
 from ...design.ids import EffectId, StateId
 from ...design.parts.kept import Holder
 from ...design.sum_index import item_key
-from ...engine.core.ids import CardId
+from ...design.until_change.same import Same
+from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..plan import Plan
 from ..settling.spans import moved
-from ..shares import Line, Source
+from ..shares import NONE, Line, Source, Use
 from ..state import CardState, Economy
+from .later import LATER, town_stores
 
 POOLED = "pool:"
 """A tally by rate: what it has moved of its `pool`, or what the cards of a pool have taken out of it."""
 MADE = "made:"
 """A tally by standing card with `thins`: what it has made of the first thing it makes."""
+_INTAKES: Same[Mapping[Source, Effect]] = Same()
 
 
-def pool_left(plan: Plan, tallies: Mapping[str, int], source: Source) -> int | None:
-    """What a rate with a `pool` can still move, in engine units. None for one without."""
-    if (effect := plan.pooled.get(EffectId(source))) is None:
+def intakes(catalogue: Catalogue) -> Mapping[Source, Effect]:
+    """The caps on what takes a store's new stock for itself, so much `each` for what stands of another store. By rate."""
+    return _INTAKES.of(catalogue, lambda: {e.id: e for e in catalogue.effects.values() if e.on is On.CAP and e.per is Per.EACH and e.unit is None
+                                           and e.id not in LATER and town_stores(e) and e.each and all(isinstance(t, StoreTarget) for t in e.each)})
+
+
+def pool_left(plan: Plan, economy: Economy, source: Source) -> int | None:
+    """What a rate with a `pool`, or an intake, can still move, in engine units. None for any other."""
+    if effect := plan.pooled.get(EffectId(source)):
+        assert effect.pool is not None
+        most = plan.catalogue.effects[effect.pool].amount
+        assert isinstance(most, Fraction)
+        units = int(most * QUANTITY_SCALE)
+    elif effect := intakes(plan.catalogue).get(source):
+        assert isinstance(effect.amount, Fraction)
+        units = int(effect.amount * sum(economy.stores[t.store].start_value for t in effect.each
+                                        if isinstance(t, StoreTarget) and t.store in economy.stores))
+    else:
         return None
-    assert effect.pool is not None
-    most = plan.catalogue.effects[effect.pool].amount
-    assert isinstance(most, Fraction)
-    return max(0, int(most * QUANTITY_SCALE) - tallies.get(POOLED + source, 0))
+    return max(0, units - economy.tallies.get(POOLED + source, 0))
+
+
+def taken_in(plan: Plan, economy: Economy, uses: list[Use], acting: Callable[[Effect], bool],
+             over: Callable[[StoreId], bool]) -> list[Use]:
+    """What each acting intake draws: as much as comes in of its store, so that what was stored stays. Nothing comes in to a store
+    that holds more than its cap."""
+    out: list[Use] = []
+    for source, effect in intakes(plan.catalogue).items():
+        if acting(effect) and pool_left(plan, economy, source) != 0:
+            new = {store: sum((n for u in uses if not u.worked for s, n in u.makes if s == store), NONE) for store in town_stores(effect) if not over(store)}
+            out.append(Use(source, tuple((store, n) for store, n in new.items() if n)))
+    return [use for use in out if use.takes]
+
+
+def counted_by(plan: Plan, line: Line) -> Fraction:
+    """What of a line counts against its source's pool: what it brings in, and what an intake draws."""
+    return -line.gets if line.source in intakes(plan.catalogue) else line.gets
+
+
+def let_go(catalogue: Catalogue, tallies: Mapping[str, int]) -> Mapping[str, int]:
+    """The tallies with every intake's count at its start."""
+    counts = {POOLED + source for source in intakes(catalogue)}
+    return {name: n for name, n in tallies.items() if name not in counts}
 
 
 def pools(catalogue: Catalogue) -> tuple[Effect, ...]:
@@ -73,14 +111,14 @@ def nothing_over(catalogue: Catalogue, card: Card, tallies: Mapping[str, int]) -
                for pay, _ in card.pays if pay.leaves is not None)
 
 
-def tallied(plan: Plan, tallies: Mapping[str, int], lines: tuple[Line, ...], since: int, to: int) -> dict[str, int]:
+def tallied(plan: Plan, economy: Economy, lines: tuple[Line, ...], to: int) -> dict[str, int]:
     """The tallies once these lines have run from `since` to `to`. What a full store has no room for isn't moved, nor made."""
-    out = dict(tallies)
+    out, since = dict(economy.tallies), economy.time
     for line in lines:
-        if line.gets <= 0:
+        if (got := counted_by(plan, line)) <= 0:
             continue
-        if left := pool_left(plan, tallies, line.source):
-            out[POOLED + line.source] = out.get(POOLED + line.source, 0) + min(left, moved(line.gets, since, to))
+        if left := pool_left(plan, economy, line.source):
+            out[POOLED + line.source] = out.get(POOLED + line.source, 0) + min(left, moved(got, since, to))
         card = plan.catalogue.cards.get(CardId(line.source))
         if card and card.standing and card.standing.thins and line.store == card.standing.makes[0][0]:
             out[MADE + card.id] = out.get(MADE + card.id, 0) + moved(line.gets, since, to)

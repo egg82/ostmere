@@ -16,7 +16,7 @@ from .nights.jars import R_JAR
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
-from .limits.pools import of_pools
+from .limits.pools import intakes, of_pools
 from .nights.counted import SILVER, STONE
 from .limits.kinds import COMB, HER_SHARE, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
@@ -105,7 +105,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
-                       *plan.raiding, *of_pools(catalogue), *(e for e in map(catalogue.effects.get, (CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, *TURNS)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
+                       *plan.raiding, *of_pools(catalogue), *intakes(catalogue).values(), *(e for e in map(catalogue.effects.get, (CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, *TURNS)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

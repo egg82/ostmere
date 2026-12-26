@@ -5,11 +5,12 @@ from fractions import Fraction
 
 from ...design.catalogue import Catalogue
 from ...design.conditions import Atom, Fact, Join, Op
-from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
+from ...design.compile.checks_names import atoms
+from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StateTarget, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId
 from ...design.until_change.same import Same
-from ...engine.core.ids import StoreId
+from ...engine.core.ids import CardId, StoreId
 from ..hands.hours import HAND_HOURS
 from ..nights.jars import in_jars as in_jars
 from .later import town_stores
@@ -65,11 +66,13 @@ def none_comes_back(effect: Effect) -> bool:
 
 def shares_in(share: Effect, rate: Effect) -> bool:
     """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
-    return ((rate.on is On.STORE or share.id == HER_SHARE and rate.on is On.YIELD) and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
+    return ((rate.on is On.STORE or share.id in (HER_SHARE, FROSTED) and rate.on is On.YIELD) and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
             and bool(set(town_stores(share)) & set(town_stores(rate))))
 
 
 HER_SHARE = EffectId("ii-2/r_site_patch_share")
+FROSTED = EffectId("ii-6/r_frost_beds")
+"""A season's share of what some beds bear. The beds are those of the cards that its state is worked out from."""
 
 
 def multiplies(by: Effect, effect: Effect, store: StoreId) -> bool:
@@ -93,6 +96,16 @@ def her_share_off(effect: Effect) -> Effect:
 POST_SAVED = EffectId("iii-4/r_at_post")
 SAVED_BY = {EffectId("iii-4/r_at_forge"): "fed_forge", EffectId("iii-4/r_at_gallery"): "fed_gallery", POST_SAVED: "fed_post"}
 """What the working saves where it stands, by the state that says what it reaches there."""
+
+
+def frost_off(effect: Effect, catalogue: Catalogue) -> Effect:
+    """What the frost leaves of the yields by the day of the new beds, while its `when` holds."""
+    if effect.id != FROSTED:
+        return effect
+    assert isinstance(effect.amount, Fraction)
+    rules = (catalogue.states[w.state].rule or () for w in effect.within if isinstance(w, StateTarget))
+    cards = dict.fromkeys(CardId(a.name) for rule in rules for case in rule for a in atoms(case.when) if a.fact is Fact.DONE)
+    return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount, within=tuple(CardTarget(c) for c in cards))
 
 
 def reached(effect: Effect) -> tuple[Effect, ...]:
