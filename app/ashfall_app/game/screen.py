@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from ..design.effects import Target
-from ..design.ids import BillId, ConsumerId, EffectId, PlaceId
+from ..design.ids import BillId, ConsumerId, PlaceId
 from ..economy.state import Mix, Orders
 from ..economy.steps import Forecast as Forecast
 from ..engine.core.ids import CardId, MixId, SkillId, StoreId
