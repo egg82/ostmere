@@ -5,7 +5,7 @@ from ....design.cards import Card
 from ....economy.cardlife import one_round
 from ....economy.cards import paces
 from ....economy.hands.line_runs import has_hands, length, rest_of, whole
-from ....economy.hands.times import OF, WORKED, fill_of
+from ....economy.hands.times import OF, THEIRS, WORKED, fill_of
 from ....economy.stores import amount_in, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
@@ -14,9 +14,9 @@ from ..desk import Desk
 
 
 def fill(d: Desk, card: CardId) -> Segment | None:
-    """In engine units, QUANTITY_SCALE to a whole fill, going at the pace of now. Of a line that the player has ever had hands on it is
-    their round and nothing else, whoever else works it (854): at rate 0 while their hands are off it. Of any other line a fill is one whole
-    one of the first thing it makes, so it stands where the store is between two; where something else moves the store too, it goes by the
+    """In engine units, QUANTITY_SCALE to a whole fill, going at the pace of now. It shows who is at work now (864): of a line that the player
+    has hands on, their round; once they leave it, the others', from empty; and with nobody on it, what is left of the player's, at rate 0.
+    Of a line that they never had, a fill is one whole one of the first thing it makes, so it stands where the store is between two; where something else moves the store too, it goes by the
     clock at the job's own pace, or each view would set it back. Of a job in rounds it is one round, at whose end it pays. None: it stands
     empty, since nothing is being made or done of it, or there is no room for it."""
     kind = d.catalogue.cards[card]
@@ -36,7 +36,9 @@ def _line(d: Desk, card: Card) -> Segment | None:
     if own := fill_of(d.at.town, d.at.table.each, card):
         return own if rate > 0 or has_hands(d.at.town.economy, card.id) else None
     if _worked(d, card):
-        return None if _full(d, store) else _kept(d, card)
+        if _full(d, store):
+            return None
+        return Segment(d.at.town.economy.time, d.at.town.economy.tallies.get(THEIRS + card.id, 0), rate) if rate > 0 else _kept(d, card)
     if rate <= 0 or _full(d, store):
         return None
     economy = d.at.town.economy
@@ -51,7 +53,7 @@ def _worked(d: Desk, card: Card) -> bool:
 
 
 def _kept(d: Desk, card: Card) -> Segment | None:
-    """What is done of the player's round of the line, standing until their hands are back (855): a tap's run, which the next tap goes on
+    """What is done of the player's round of the line, standing while nobody is on it (855): a tap's run, which the next tap goes on
     with, or else the mix's."""
     economy = d.at.town.economy
     run = rest_of(economy, card.id)

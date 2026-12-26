@@ -1,4 +1,5 @@
-"""854: the bar of a job that others work too is the player's own round of it, and nothing else, so it goes on from view to view."""
+"""854, 864: a bar shows who is at work now. The player's round while their hands are on the job, the others' from empty once they leave it, and
+what is left of the player's, standing, when nobody is on it. Each view's bar is where the last one's was going, but at an end and at a tap."""
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
@@ -14,6 +15,8 @@ __all__ = ["made", "town", "whole"]
 
 ROOTS = "dig_roots"
 """Somebody who isn't the player has it in her day, all through these."""
+ALONE = "cut_poles"
+"""Nobody else works it."""
 
 
 def bar(save: Save, made: Catalogue, card: str = ROOTS) -> tuple[int, int]:
@@ -32,38 +35,47 @@ def mix(save: Save, made: Catalogue, *cards: str) -> Save:
     return did(save, made, SaveMix(MIX, tuple(CardShare(CardId(c), 3333) for c in cards), "m"))
 
 
-def test_a_tap_and_its_end_move_no_bar_but_the_round(town: Save, made: Catalogue) -> None:
-    idle = later(mix(later(town, made, 500), made, "cut_wood", "scavenge"), made, 100)
+def left(town: Save, made: Catalogue) -> tuple[Save, int]:
+    """The player's mix has had the job and no longer has, and where their round of it stands."""
+    mixed = later(town, made, 500)
+    assert bar(mixed, made)[0] > 0 < bar(mixed, made)[1]
+    return mix(mixed, made, "cut_wood", "scavenge"), bar(mixed, made)[0]
+
+
+def test_theirs_runs_from_empty_once_the_hands_leave(town: Save, made: Catalogue) -> None:
+    idle, _ = left(town, made)
     assert dict(next(s for s in view(idle, made).stores if s.store == "roots").sources)[ROOTS] > 0
-    stands = bar(idle, made)[0]
-    assert bar(idle, made) == (stands, 0) and stands > 0
+    assert bar(idle, made)[0] == 0 < bar(idle, made)[1]
+    on = later(idle, made, 100)
+    assert bar(on, made)[0] > 0 and follows(idle, on, made)
+    assert bar(later(idle, made, 3000, 30), made) == bar(later(idle, made, 3000), made)
+    other = tap(on, made, "cut_wood")
+    assert follows(on, other, made) and follows(other, later(other, made, 10), made)
+
+
+def test_a_tap_shows_the_round_and_theirs_is_empty_at_its_end(town: Save, made: Catalogue) -> None:
+    idle = later(left(town, made)[0], made, 100)
     run = tap(idle, made, ROOTS)
     assert bar(run, made)[0] == 0 < bar(run, made)[1] and follows(run, later(run, made, 10), made)
     ready = shown(run, made, ROOTS).ready_at
     assert ready is not None
     nearly = later(run, made, ready - run.economy.time - 1)
     end = later(nearly, made, 1)
-    assert bar(nearly, made)[0] > QUANTITY_SCALE * 9 // 10 and bar(end, made) == bar(later(end, made, 60), made) == (stands, 0)
+    assert bar(nearly, made)[0] > QUANTITY_SCALE * 9 // 10 and bar(end, made)[0] == 0 < bar(end, made)[1]
+    assert follows(end, later(end, made, 60), made)
+
+
+def test_the_round_stands_only_when_nobody_is_on_it(town: Save, made: Catalogue) -> None:
+    mixed = later(mix(later(town, made, 500), made, "cut_wood", "scavenge", ALONE), made, 300)
+    stood = bar(mixed, made, ALONE)[0]
+    idle = mix(mixed, made, "cut_wood", "scavenge")
+    assert stood > 0 and bar(idle, made, ALONE) == bar(later(idle, made, 100), made, ALONE) == (stood, 0)
 
 
 def test_the_mix_takes_it_up_where_it_left_it(town: Save, made: Catalogue) -> None:
-    mixed = later(town, made, 500)
-    stands = bar(mixed, made)[0]
-    assert stands > 0
-    away = mix(mixed, made, "cut_wood", "scavenge")
-    assert bar(away, made) == bar(later(away, made, 100), made) == (stands, 0)
+    away, stood = left(town, made)
     back = mix(later(away, made, 100), made, "cut_wood", "scavenge", ROOTS)
-    assert bar(back, made)[0] == stands and follows(back, later(back, made, 60), made)
-
-
-def test_it_stands_while_a_tap_has_the_hands_elsewhere(town: Save, made: Catalogue) -> None:
-    mixed = later(town, made, 500)
-    other = tap(mixed, made, "cut_wood")
-    assert bar(other, made) == (bar(mixed, made)[0], 0)
-    ready = shown(other, made, "cut_wood").ready_at
-    assert ready is not None
-    after = later(other, made, ready - other.economy.time)
-    assert bar(after, made)[0] == bar(mixed, made)[0] and follows(after, later(after, made, 60), made)
+    assert bar(back, made)[0] == stood and follows(back, later(back, made, 60), made)
 
 
 def test_it_stands_empty_with_no_room_for_it(town: Save, made: Catalogue) -> None:

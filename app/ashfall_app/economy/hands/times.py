@@ -1,12 +1,16 @@
 """How often a card that repeats was done, and the round that the player's hands are on. One with a bar of its own counts its stages. A
 line of the mix has none, so what the player's hands put in is kept, and a round is each whole bar of it, however the work was asked for."""
+from collections.abc import Sequence
+from fractions import Fraction
+
 from ...design.cards import Again, Card
 from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..cards import state_of
-from ..settling.spans import reaches
+from ..settling.spans import moved, reaches
+from ..shares import NONE, Line
 from ..stages import runs_by_tap
 from ..state import Economy
 from ..stores import Town
@@ -34,6 +38,24 @@ def worked_at(town: Town, each: Each, to: int) -> dict[str, int]:
                 of, times = bar, times + 1 + rounds
             out |= {key + OF: of, key + TIMES: times}
         out[key] = done
+    return out
+
+
+THEIRS = "theirs:"
+"""A tally by line that has a `WORKED` one: what others have made of its thing since the player's hands left it, less the whole ones."""
+
+
+def theirs_at(town: Town, each: Each, lines: Sequence[Line], to: int) -> dict[str, int]:
+    out, tallies = dict[str, int](), town.economy.tallies
+    for card in town.plan.standing:
+        if card.standing is None or not card.standing.makes:
+            continue
+        key, store = THEIRS + card.id, card.standing.makes[0][0]
+        if rate_of(town, each, card.id) > 0:
+            out[key] = 0
+        elif WORKED + card.id in tallies:
+            gets = sum((line.gets for line in lines if line.source == card.id and line.store == store), NONE)
+            out[key] = (tallies.get(key, 0) + moved(gets, town.economy.time, to)) % QUANTITY_SCALE
     return out
 
 
