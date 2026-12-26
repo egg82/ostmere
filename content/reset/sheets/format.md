@@ -190,6 +190,7 @@ and so can chatter from earlier stretches of the same act. An act's chatter stop
 - Where an answer opens a card that takes the same things, the card is the price and the answer has none.
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
 - `told` is the line that says something follows (S23). It never says what.
+- An answer's card says what the answer costs and does. It doesn't say how somebody will feel about it: a line or a scene after it shows that. A feeling is on the card only as the reason for a price that is on it too.
 - `change` lists what the answer can be changed to, in the same shape and with its own `cost`, and `until` is the condition under which it still can be, once the question is answered (GB12): it means *while*. Somebody remarks the first time.
   A change to what already stands is refused: one whose every plain value in `sets` is so now, with no `"+1"` compared.
 - A later stretch shuts an older one's questions and cards with `closes` in its `stretch.json`: a list of `{"when", "offers", "cards", "talk"}`. While
