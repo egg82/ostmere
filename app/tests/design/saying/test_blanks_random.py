@@ -68,6 +68,8 @@ def excused(made: Catalogue, blank: Blank, facts: KeptFacts) -> bool:
                 return True
             case Ref() if node.text == "game:days_to_clear_end" and facts.value((Fact.STATE, "season")) != "clear":
                 return True
+            case Ref() if node.text == "game:pot_meals_day":
+                return True   # a rolled save puts nobody on any card: tests/economy/saying/test_pot_meals.py says its lines with the pot worked
             case _:
                 pass
     return False
