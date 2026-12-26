@@ -34,7 +34,7 @@
    Ruled (design session 21): yes, as proposed.
 12. The second ash sum is 450; the path's store holds 360, and no sheet has a rate for it.
    Proposed: III-6 raises the store after a first great working. Until then only a page pays for a second.
-   Ruled (design session 21): 360 until a great working has been paid for in ash, 450 after: r_ash_room_before and r_ash_room.
+   Ruled: ii-6's r_cap_ash until a working is held, 450 after: r_ash_room.
 13. The reach on top of a hold paid by page: a second page, or 300 ash, since that is the first sum in ash.
    Proposed: keep. Both in ash (750) can't be paid.
    Ruled (design session 21): yes, as proposed.
@@ -42,7 +42,7 @@
    Proposed: `grey` may be a list of {"when", "line"}, hidden when none holds. Until then a line on the card says why not.
    Ruled (design session 21): yes, with the tool's next change. Until then as proposed.
 15. The forge stays done:forge while it is down (forge_is=cracked). `reopens` would wake the old card and price, III-2's nag, and Martin at the gate.
-   Proposed: keep. Stalled: r_iron_charcoal, r_forge_hand, r_lewis_anvil, r_at_forge, r_need_forge_*, second_anvil, lesson_smith, every card that takes iron.
+   Proposed: keep. Stalled: r_iron_charcoal, r_lewis_anvil, r_at_forge, r_need_forge_*, second_anvil, lesson_smith, every card that takes iron.
    Ruled (design session 21): yes, as proposed.
 16. The path doesn't say what becomes of a working that stood at the forge when the seam burst.
    Proposed: it feeds nothing and its share comes back, or under Ember it feeds the drying wall, until the rebuild is done.
