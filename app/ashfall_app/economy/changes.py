@@ -131,7 +131,7 @@ def _left_of_load(town: Town, pay: Effect, found: tuple[tuple[StoreId, Fraction]
 
 def _as_paid(town: Town, rate: Effect) -> Town:
     """A rate on a card itself is read as the card is when it pays, which is done: its row says beforehand what will come."""
-    done = {(Fact.DONE, str(t.card)): True for t in rate.reaches if isinstance(t, CardTarget)}
+    done = {(fact, str(t.card)): True for t in rate.reaches if isinstance(t, CardTarget) for fact in (Fact.BEGUN, Fact.DONE)}
     return replace(town, facts=town.facts.supposing(done)) if done else town
 
 

@@ -85,16 +85,17 @@ def taken_over(town: Town) -> tuple[Economy, tuple[Name, ...]]:
 
 def written(economy: Economy, new: Mapping[CardId, CardState]) -> tuple[Economy, tuple[Name, ...]]:
     changed = {card: state for card, state in new.items() if state != state_of(economy, card)}
-    names = tuple((fact, str(card)) for card, state in changed.items() for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY)
+    names = tuple((fact, str(card)) for card, state in changed.items() for fact in (Fact.BEGUN, Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY)
                   if _seen(state) != _seen(state_of(economy, card)))
     return (replace(economy, cards={**economy.cards, **changed}) if changed else economy), names
 
 
 def left(before: Economy, after: Economy) -> tuple[Name, ...]:
-    """Every name that somebody's leaving has changed."""
+    """Every name that somebody's leaving, or a job's start, has changed."""
     gone = (card for card, state in after.cards.items() if state.trip != state_of(before, card).trip)
-    return tuple((fact, str(card)) for card in gone for fact in (Fact.SENT, Fact.PARTY))
+    new = ((Fact.BEGUN, str(card)) for card, state in after.cards.items() if state.begun != state_of(before, card).begun)
+    return (*((fact, str(card)) for card in gone for fact in (Fact.SENT, Fact.PARTY)), *new)
 
 
 def _seen(state: CardState) -> tuple[object, ...]:
-    return state.stage, state.trip, state.last_trip
+    return state.begun, state.stage, state.trip, state.last_trip

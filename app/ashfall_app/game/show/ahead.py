@@ -243,4 +243,4 @@ def _stages(town: Town) -> Iterator[tuple[int, Mapping[Name, Value]]]:
         for more, stage in enumerate(range(state.stage + 1, card.stages + 1)):
             if more and (not lasts or stage in card.needs):
                 break
-            yield state.ends + more * lasts, {(Fact.STAGE, name): stage, (Fact.DONE, name): stage >= card.stages}
+            yield state.ends + more * lasts, {(Fact.BEGUN, name): True, (Fact.STAGE, name): stage, (Fact.DONE, name): stage >= card.stages}

@@ -24,7 +24,7 @@ def line_leads(r: Json, when: Condition) -> Lead | None:
     asked = {atom.name for atom, denied in _atoms(when) if atom.fact is Fact.OPEN and not denied}
     if len(asked) == 1:
         return Lead(LeadTo.OFFER, asked.pop())
-    undone = {atom.name for atom, denied in _atoms(when) if atom.fact in (Fact.DONE, Fact.STAGE) and denied}
+    undone = {atom.name for atom, denied in _atoms(when) if atom.fact in (Fact.BEGUN, Fact.DONE, Fact.STAGE) and denied}
     return Lead(LeadTo.CARD, undone.pop()) if len(undone) == 1 else None
 
 

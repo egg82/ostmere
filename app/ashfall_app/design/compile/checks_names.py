@@ -82,7 +82,7 @@ def _homes(made: Catalogue) -> Homes:
     homes: dict[Fact, dict[str, int]] = {
         Fact.STATE: {**states}, Fact.SEEN: {**beats}, Fact.WAITS: {**beats}, Fact.SIGN: {**beats}, Fact.OPEN: {**asked}, Fact.DAYS: {**since},
         Fact.VISITED: {**since}, Fact.OPENED: {str(i): n for i, n in order.items()}} | {
-            f: {**cards} for f in (Fact.DONE, Fact.STAGE, Fact.SENT, Fact.PARTY)}
+            f: {**cards} for f in (Fact.BEGUN, Fact.DONE, Fact.STAGE, Fact.SENT, Fact.PARTY)}
     for fact, names in GAMES.items():
         homes[fact] |= dict.fromkeys(names, -1)
     return homes
