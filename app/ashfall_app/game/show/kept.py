@@ -109,7 +109,7 @@ def asked_skills(d: Desk, card: CardId) -> frozenset[SkillId]:
 
 def waited_on(d: Desk, card: CardId) -> tuple[Waited, ...]:
     """A line for each need of the next stage that isn't met and has words, as main's card draws them: stores and clocks, then
-    skills, then steps. A store that hasn't opened is never named."""
+    skills, then steps. A store is named had or not (SC80)."""
     needs = d.catalogue.cards[card].needs.get(state_of(d.save.economy, card).stage + 1)
     lacking = sorted((part for part in _parts(needs) if not d.facts.holds(part)), key=lambda part: _drawn(d, part))
     return tuple(said for part in lacking if (said := _need(d, part)))
@@ -158,7 +158,7 @@ def _said(d: Desk, part: Condition) -> Waited | None:
     level = _asks_level(d, part)
     if level is None:
         return None
-    if level.measures is Measures.STORE and StoreId(level.of) in d.stores:
+    if level.measures is Measures.STORE and StoreId(level.of) in d.catalogue.named_stores:
         there = amount_in(d.save.economy, StoreId(level.of)) // QUANTITY_SCALE
         return _worded(d, "store", d.words.own.get(f"item:{level.of}"), int(level.level), there)
     return None

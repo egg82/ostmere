@@ -107,7 +107,7 @@ def may(save: Save, catalogue: Catalogue) -> May:
     doing = _doing(save, catalogue, facts, cards, met - {"player"}, held)
     known = (*_known(save, catalogue, met), *_worked(save, catalogue))
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
-               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *_store_needs(save, catalogue, cards | mixed | ended, stores | moved), *(x.text for x in known)}),
+               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *_store_needs(save, catalogue, cards | mixed | ended), *(x.text for x in known)}),
                frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing,
                frozenset(s for c in cards for s in _card_stores(catalogue, CardId(c))) & catalogue.named_stores)
 
@@ -246,8 +246,8 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed))
 
 
-def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str], stores: Set[str]) -> Iterator[str]:
-    """The line for a store that a card's next stage is short of, of a store that may be shown."""
+def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str]) -> Iterator[str]:
+    """The line for a store that a card's next stage is short of, had or not (SC80)."""
     words = {s.id: s.fields for s in catalogue.screens if s.kind == "ui-words" and "text" in s.fields}
     for card in cards:
         state = save.economy.cards.get(CardId(card))
@@ -255,7 +255,7 @@ def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str], stores: Set[
         for part in needs.parts if isinstance(needs, Join) and needs.every else (needs,):
             record = catalogue.states.get(StateId(part.name)) if isinstance(part, Atom) and part.fact is Fact.STATE else None
             level = record.level if record else None
-            if level and level.measures is Measures.STORE and level.of in stores:
+            if level and level.measures is Measures.STORE and level.of in catalogue.named_stores:
                 asks, item = str(words["wait:store"]["text"]).replace("{n}", str(int(level.level))), words[f"item:{level.of}"]
                 yield from (asks.replace("{store}", str(item[k])) + str(words["wait:have"]["text"]) for k in ("text", "plural") if k in item)
 

@@ -12,7 +12,7 @@ from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
-from ashfall_app.game.show import cards
+from ashfall_app.game.show import cards, kept
 from ashfall_app.game.show.desk import Desk, desk
 from ashfall_app.game.views.choices import CardView
 from tests.game.past_opening import past_opening
@@ -66,6 +66,18 @@ def test_a_count_that_is_no_store_is_never_named(made: Catalogue) -> None:
     of = [c for c in made.cards.values() if c.standing and counts & {s for s, _ in c.standing.makes}]
     assert of, "no card's record puts anything in a count"
     assert {s for card in of for s in named(cards._card(now, card, None, False)) & counts} == set()
+
+
+def test_a_need_line_names_a_store_whether_it_was_ever_held_or_not(made: Catalogue) -> None:
+    later = past_opening(small.new(made), made)
+    every = frozenset(s.id for s in made.stretches)
+    now = desk(bare(replace(later, story=replace(later.story, opened=every))), made, Seam())
+    had = replace(now)
+    had.__dict__["stores"] = tuple(sorted(made.named_stores))
+    parts = [part for c in made.cards.values() for needs in c.needs.values() for part in kept._parts(needs) if not now.facts.holds(part)]
+    said = [(kept._need(now, part), kept._need(had, part)) for part in parts]
+    assert any(all_of_it and all_of_it.words for _, all_of_it in said), "no card waits for a store"
+    assert [all_of_it for none_of_it, all_of_it in said if none_of_it != all_of_it] == []
 
 
 @pytest.mark.parametrize("seed", [2, 4, 9])
