@@ -729,7 +729,7 @@
 {"stretch": "iii-7", "from": "r_toby_sing", "source": "rate:iii-7/r_toby_sing"}
 {"stretch": "iii-7", "from": "r_traps_oil", "source": "rate:iii-6/r_traps_oil"}
 {"stretch": "iii-7", "from": "rack_strips' gives", "source": "gives:rack_strips.smoked_strips"}
-{"stretch": "iii-7", "from": "ralph_oil's inputs, all its stages", "source": "input:ralph_oil.oil*all"}
+{"stretch": "iii-7", "from": "ralph_oil's inputs, all its stages", "source": "input:ralph_oil.eel_oil*all"}
 {"stretch": "iii-7", "from": "ralph_oil's stages", "source": "stages:ralph_oil"}
 {"stretch": "iii-7", "from": "snare_runs's cord, with snare_way=cord", "source": "input:snare_runs.cord@snare_way=cord@runs_torn=0", "as": "words"}
 {"stretch": "iii-7", "from": "stones laid on this section, Sorrel's among them", "source": "game:stones_laid_section"}
@@ -770,6 +770,8 @@
 {"stretch": "iii-8", "from": "r_need_bed_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_bed_clear_whole"}, {"when": "season=drift", "source": "rate:iii-8/r_need_bed_drift_whole"}, {"when": "always", "source": "rate:iii-8/r_need_bed_still_whole"}]}
 {"stretch": "iii-8", "from": "r_need_camp_lamps_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_camp_lamps_clear_lesser"}, {"when": "season=drift", "source": "rate:iii-8/r_need_camp_lamps_drift_lesser"}, {"when": "always", "source": "rate:iii-8/r_need_camp_lamps_still_lesser"}]}
 {"stretch": "iii-8", "from": "r_need_camp_lamps_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_camp_lamps_clear_whole"}, {"when": "season=drift", "source": "rate:iii-8/r_need_camp_lamps_drift_whole"}, {"when": "always", "source": "rate:iii-8/r_need_camp_lamps_still_whole"}]}
+{"stretch": "iii-8", "from": "r_fed_bed", "source": "rate:iii-8/r_fed_bed"}
+{"stretch": "iii-8", "from": "r_fed_bed_low", "source": "rate:iii-8/r_fed_bed_low"}
 {"stretch": "iii-8", "from": "r_price_split, as a percent more", "source": "rate:iii-8/r_price_split * 100"}
 {"stretch": "iii-8", "from": "r_run_pelts divided by r_run_wraps, in digits", "source": "rate:iii-8/r_run_pelts / rate:iii-8/r_run_wraps"}
 {"stretch": "iii-8", "from": "r_run_share, as a percent", "source": "-rate:iii-8/r_run_share * 100"}
