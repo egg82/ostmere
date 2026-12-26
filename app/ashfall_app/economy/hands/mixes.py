@@ -109,8 +109,10 @@ def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
 
 
 def _can_run(town: Town, mix: MixId) -> bool:
-    """A rule's mix runs: none of its cards is retired, and one of them has something to do."""
-    return not retired_in(town, mix) and any(_to_do(town, card) for card in shares_of(town, mix))
+    """A rule's mix runs: none of its cards is retired, and one of them has something to do. One that has been emptied runs too, and the
+    day is idle under it (802)."""
+    shares = shares_of(town, mix)
+    return not retired_in(town, mix) and (not shares or any(_to_do(town, card) for card in shares))
 
 
 def _to_do(town: Town, card: CardId) -> bool:

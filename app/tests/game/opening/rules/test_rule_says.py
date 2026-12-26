@@ -44,9 +44,9 @@ def test_it_runs_over_otherwise(also: Waits | None) -> None:
         assert (got.on, got.running, got.holding, got.and_waits, got.passed) == (0, WORK, (0, 1), (), ())
 
 
-def test_a_mix_with_no_job_is_passed_over() -> None:
+def test_a_mix_with_no_job_holds_and_runs() -> None:
     got = day(ruled(free(), NONE_OF_IT, ALSO))
-    assert (got.on, got.running, got.passed) == (1, REST, (0,))
+    assert (got.on, got.running, got.passed) == (0, NONE_OF_IT, ())
 
 
 def test_past_the_opening_too() -> None:
@@ -54,4 +54,4 @@ def test_past_the_opening_too() -> None:
     anything, also = (OnStore(store, True, ShareMark(0), ShareMark(0)) for store in list(save.economy.stores)[:2])
     got = done(save, SaveMix(WORK, (CardShare(CardId("cut_wood"), 10_000),), "w"), SaveMix(NONE_OF_IT, (), "e"),
                SetRules(PLAYER, (MixRule(anything, NONE_OF_IT, also), MixRule(anything, WORK, also), MixRule(Otherwise(), NONE_OF_IT))))
-    assert (day(got).on, day(got).running, day(got).passed) == (1, WORK, (0,))
+    assert (day(got).on, day(got).running, day(got).passed) == (0, NONE_OF_IT, ())
