@@ -2,12 +2,16 @@
 from dataclasses import replace
 from fractions import Fraction
 
+import pytest
+
 from ashfall_app.design.cards import ByParty, Card, Outcome, SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact, Name, Op, Value
 from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, SkillTarget, Target, Top
 from ashfall_app.design.ids import PLAYER, EffectId, OutcomeId, PersonId
 from ashfall_app.economy.cardlife.odds import WORST
+from ashfall_app.economy.cards import send, state_of
+from ashfall_app.economy.owners import owing
 from ashfall_app.economy.skills.tops import steps as levels
 from ashfall_app.economy.state import Economy, Learned
 from ashfall_app.economy.steps import begin, odds
@@ -15,8 +19,8 @@ from ashfall_app.engine.core.ids import CardId, SkillId
 from ashfall_app.engine.core.segments import Segment
 from tests.economy.cardlife.test_odds import FIRST_HOURS, able
 from tests.economy.cardlife.test_parties import WALK, walk
-from tests.economy.small import HOUR, OPEN, small
-from tests.economy.towns import facts_of
+from tests.economy.small import HOUR, OPEN, Played, small, went
+from tests.economy.towns import facts_of, holding
 from tests.story.small import state
 
 JOHN, DAVY, A = PersonId("john"), PersonId("davy"), PersonId("m0")
@@ -176,3 +180,48 @@ def test_the_ward_makes_one_real_hunt_ten_better_and_no_other_card(made: Catalog
             if was != now:
                 moved[str(card.id)] = next(iter(now.values())) - next(iter(was.values()))
     assert moved == {"hunt_rut": 10}
+
+
+def test_a_thinned_sounder_takes_nothing_off_where_a_thick_one_takes_fifteen(made: Catalogue) -> None:
+    """`ii-2/r_boar_thin`: the hunt's own odds read the flag that the first morning's fight keeps down, so the rate is not owed."""
+    given: dict[Name, Value] = {(Fact.OPENED, "ii-1"): True, (Fact.OPENED, "ii-2"): True, (Fact.STATE, "site"): "road", (Fact.DONE, "post_road"): True}
+    party = (PersonId("john"), PersonId("elizabeth"))
+    thick, thin = (real(made, "hunt_boar", party, {**given, (Fact.STATE, "boar_went"): went}) for went in ("john_hurt", "scattered"))
+    assert (thick["brought_down"], thin["brought_down"]) == (50, 65)
+    without = replace(made, effects={k: v for k, v in made.effects.items() if k != "ii-2/r_boar_thin"})
+    assert owing(without) == owing(made)
+
+
+PRACTISED: dict[Name, Value] = {(Fact.OPENED, "ii-3"): True, (Fact.DONE, "practice_davy"): True}
+
+
+def test_the_lesson_betters_a_fight_that_he_is_in_and_no_other(made: Catalogue) -> None:
+    before: dict[Name, Value] = {(Fact.OPENED, "ii-3"): True}
+    good = [str(o.id) for o in made.cards[CardId("spear_pack")].outcomes][0]
+    with_him, without_him = (PLAYER, DAVY), (PLAYER, PersonId("richard"))
+    was, now = (real(made, "spear_pack", with_him, given)[good] for given in (before, PRACTISED))
+    assert now - was == 10
+    assert real(made, "spear_pack", without_him, before) == real(made, "spear_pack", without_him, PRACTISED)
+
+
+@pytest.mark.parametrize(("holder", "was", "now"), [("davy", 95, 100), ("oliver", 98, 98)])
+def test_a_fight_that_is_whoever_holds_the_house_is_his_when_he_holds_it(made: Catalogue, holder: str, was: int, now: int) -> None:
+    home = (Fact.STATE, "lives_up")
+    safe = [str(o.id) for o in made.cards[CardId("door_fight")].outcomes][0]
+    got = (real(made, "door_fight", (), {**given, home: holder})[safe] for given in ({(Fact.OPENED, "ii-3"): True}, PRACTISED))
+    assert tuple(got) == (was, now)
+
+
+def test_a_party_already_out_keeps_the_chances_it_left_with(made: Catalogue) -> None:
+    card = replace(made.cards[CardId("spear_pack")], when=ALWAYS, needs={})
+    rate = EffectId("ii-3/r_davy_odds")
+    only = replace(made, cards={card.id: card}, effects={rate: made.effects[rate]}, people={p: (Case(ALWAYS, True),) for p in made.people}, questions={})
+    given: dict[Name, Value] = {(Fact.OPENED, "ii-3"): True, (Fact.STATE, "player_is"): "town"}
+    loop = Played(send(holding(meals=900), card.id, (PLAYER, DAVY)), only, given)
+    out = state_of(went(loop, 1).economy, card.id)
+    assert out.trip and DAVY in out.trip.people
+    loop.given = PRACTISED | given
+    loop.sets = []
+    loop.put()
+    assert state_of(went(loop, 1).economy, card.id).chances == out.chances
+    assert real(made, "spear_pack", out.trip.people, PRACTISED) != real(made, "spear_pack", out.trip.people, given)
