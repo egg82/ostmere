@@ -14,8 +14,9 @@ from ..design.parts.worked_out import left_at
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.segments import Segment
 from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
+from .cardlife.comes_round import not_yet
 from .cardlife.hurts import mended
-from .cardlife.odds import can_hurt, odds_now, parts
+from .cardlife.odds import odds_now, parts
 from .changes import ends, held, shift
 from .fires import taken_along
 from .food import fed
@@ -48,6 +49,8 @@ class Wait(Enum):
     """Nobody has been sent, too few can go, or somebody picked can't (cardlife/parties.py, `party_now`)."""
     DAY = "day"
     """The player's day is on another card."""
+    DAYS = "days"
+    """It goes by itself, and not yet (EN89, EN90)."""
     NOTHING = "nothing"
     """As the card is set, nothing can come of it for whoever would go."""
 
@@ -109,6 +112,7 @@ WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
     (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts)),
+    (Wait.DAYS, not_yet),
     (Wait.PILE, _short),
     (Wait.TAP, _untapped),
     (Wait.PARTY, _nobody_goes),
@@ -222,22 +226,6 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
             quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
             out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole * RATE_SCALE - state.work.start_value)
     return out
-
-
-def stops_short(town: Town, card: Card) -> bool:
-    """Its last stage is done, somebody could be hurt by what comes, and no visit has let it go on (EN51)."""
-    state = state_of(town.economy, card.id)
-    last = card.stages is None or state.stage + 1 >= card.stages
-    return last and not state.held and can_hurt(card, state.chances)
-
-
-def held_up(economy: Economy, card: CardId) -> Economy:
-    return replace(economy, cards={**economy.cards, card: replace(state_of(economy, card), held=True, lit=False)})
-
-
-def let_on(economy: Economy) -> Economy:
-    """Somebody is looking: whatever stopped one step short can finish."""
-    return replace(economy, cards={c: replace(s, lit=True) if s.held else s for c, s in economy.cards.items()})
 
 
 def finish(town: Town, card: Card) -> tuple[Economy, Finished]:

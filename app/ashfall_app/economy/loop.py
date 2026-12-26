@@ -16,8 +16,9 @@ from .cardlife.hurts import hurt_now
 from .cardlife.parties import lasts_now, leaves_now
 from .cardlife.repeats import Seen as SeenBar, asked, begun as bar_begun, earlier, ends_before, next_begun, with_bars
 from .cardlife.rounds import GO_ON, Over as Over, unnoticed
-from .cards import finish, held_up, state_of, stops_short, withdrawn
-from .changes import came_home_empty
+from .cardlife.comes_round import coming
+from .cards import finish, state_of, withdrawn
+from .changes import came_home_empty, held_up, stops_short
 from .working.feeding import added
 from .fires import fired
 from .live import LiveFacts
@@ -286,4 +287,4 @@ class Loop:
 def events(at: Instant) -> list[int]:
     """Every instant at which a rate or a count could change."""
     ends = full_at(at.town, at.table.each)
-    return crossings(at) if ends is None else [*crossings(at), ends]
+    return [*crossings(at), *coming(at.town), *(() if ends is None else (ends,))]

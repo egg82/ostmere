@@ -12,6 +12,7 @@ from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..engine.core.ids import CardId, StoreId
 from ..engine.core.units import QUANTITY_SCALE
+from .cardlife.odds import can_hurt
 from .cardlife.sick import for_one, given
 from .hands.claims import owe
 from .hands.hours import cost_in_hours
@@ -125,7 +126,23 @@ def ends(town: Town, card: Card, stage: int) -> tuple[bool, int]:
             spent = taken >= open_to(pool, pay, town.economy.tallies)
             if spent or pool.scope == card.id:
                 return spent, card.stages if spent else min(stage, card.stages - 1)
-    return card.stages is None or stage >= card.stages, stage
+    return card.stages is None or stage >= card.stages, stage if card.between is None or card.stages is None else min(stage, card.stages)
+
+
+def stops_short(town: Town, card: Card) -> bool:
+    """Its last stage is done, somebody could be hurt by what comes, and no visit has let it go on (EN51)."""
+    state = town.economy.cards.get(card.id, CardState())
+    last = card.stages is None or state.stage + 1 >= card.stages
+    return last and not state.held and can_hurt(card, state.chances)
+
+
+def held_up(economy: Economy, card: CardId) -> Economy:
+    return replace(economy, cards={**economy.cards, card: replace(economy.cards.get(card, CardState()), held=True, lit=False)})
+
+
+def let_on(economy: Economy) -> Economy:
+    """Somebody is looking: whatever stopped one step short can finish."""
+    return replace(economy, cards={c: replace(s, lit=True) if s.held else s for c, s in economy.cards.items()})
 
 
 def came_home_empty(town: Town, card: Card) -> Economy:

@@ -180,6 +180,8 @@ class Card:
     """Hand-hours towards `skill` beside `work_hh`, once as the card finishes, for the player if they were on it. They take no time."""
     on_tasks: bool = False
     """Nobody can be put on it: it stands on Tasks while it is open, with its text in sight (SC24)."""
+    between: EffectId | None = None
+    """The rate that says how long after one party left the next goes by itself (EN89). Once it has had its first, it has no last."""
 
 
 @dataclass(frozen=True)

@@ -13,7 +13,7 @@ from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, PersonId
 from ...engine.core.ids import CardId
 from ..cards import base, leaves_out, set_now, state_of
-from ..stages import only_read, price
+from ..stages import goes_again, only_read, price
 from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
@@ -101,7 +101,10 @@ def party_now(town: Town, card: Card) -> Party:
     places = first(doer.slots, town.facts.holds) or 0
     could = (*doer.come, *(p for p in doer.if_empty if p not in doer.come))
     cant = {c.person: c for p in could if (c := why_not(town, card, p))}
-    picked = tuple(p for p in state.next_party or () if not _lost(town, p))
+    named = state.next_party
+    if named == () and goes_again(state, card) and state.last_trip:
+        named = tuple(p for p in state.last_trip.people if p != PLAYER)
+    picked = tuple(p for p in named or () if not _lost(town, p))
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
@@ -121,6 +124,8 @@ def comes_off(town: Town, card: Card) -> bool:
     """Naming nobody takes off who goes next (EN38): those the player named, and on an unlimited card whoever it sends by itself.
     A card that goes once has nobody to take off once it is out."""
     state = state_of(town.economy, card.id)
+    if card.between is not None and (state.trip or goes_again(state, card)):
+        return state.next_party is not None
     if card.stages is not None:
         return bool(state.next_party) and not state.trip
     if not isinstance(card.doer, ByParty) or only_read(card) or card.at_share or card.at_dawn or state.next_party is None:
