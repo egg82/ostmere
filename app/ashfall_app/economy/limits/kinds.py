@@ -4,7 +4,7 @@ from dataclasses import replace
 from fractions import Fraction
 
 from ...design.catalogue import Catalogue
-from ...design.conditions import Atom, Fact, Op
+from ...design.conditions import Atom, Fact, Join, Op
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StoreTarget
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId
@@ -68,6 +68,21 @@ def her_share_off(effect: Effect) -> Effect:
         return effect
     assert isinstance(effect.amount, Fraction)
     return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount)
+
+
+POST_SAVED = EffectId("iii-4/r_at_post")
+
+
+def reached(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The post's saving as what multiplies its fire's need (761): all of it saved while the working reaches the whole need,
+    half while it reaches the lesser, as `fed_post` says."""
+    saved = catalogue.effects.get(POST_SAVED)
+    if saved is None:
+        return ()
+    assert isinstance(saved.amount, Fraction)
+    return tuple(replace(saved, id=EffectId(f"{POST_SAVED}@{gets}"), op=Do.TIMES, unit=None, amount=1 - saved.amount * part,
+                         when=Join(True, (saved.when, Atom(Fact.STATE, "fed_post", Op.IS, gets))))
+                 for gets, part in (("whole", 1), ("lesser", Fraction(1, 2))))
 
 
 def spoils(effect: Effect) -> bool:

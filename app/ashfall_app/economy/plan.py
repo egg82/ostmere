@@ -17,7 +17,7 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import NIGHTS_OF_WOOD, a_night, by_store, fires, her_share_off, is_gift, loaded, none_comes_back, shares_in, spoils
+from .limits.kinds import NIGHTS_OF_WOOD, a_night, by_store, fires, her_share_off, is_gift, loaded, none_comes_back, reached, shares_in, spoils
 from .limits.later import LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -212,7 +212,7 @@ class Plan:
     def scaling(self) -> tuple[Effect, ...]:
         """What multiplies the needs of a store, and the yields by the day that multiply what a rate brings in."""
         needs = tuple(e for e in self._brought if e.on is On.NEED and e.op is Do.TIMES and town_stores(e))
-        return needs + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in HOURS and e.unit is None
+        return needs + reached(self.catalogue) + tuple(e for e in self._brought if e.on is On.YIELD and e.op is Do.TIMES and e.per in HOURS and e.unit is None
                              and any(shares_in(e, flow) for flow in self._flows))
 
     @cached_property
