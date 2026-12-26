@@ -9,9 +9,11 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.effects import Measured
 from ashfall_app.design.ids import EffectId
+from ashfall_app.design.records import Slot
 from ashfall_app.economy.settling.counts import count_of
 from ashfall_app.economy.state import Claim, Economy
 from ashfall_app.economy.stores import amount_in
+from ashfall_app.story.lines import versions
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from tests.economy.nights.lamps.test_relight import FOLK, HOUR, WALK, on
@@ -93,3 +95,23 @@ def test_one_long_step_over_the_walk_equals_many_short_ones(made: Catalogue) -> 
     start = in_town(made, saved(3, 2)).economy
     long, short = walked_out(in_town(made, start), 72, 72), walked_out(in_town(made, start), 72, 1)
     assert long.economy == short.economy and not owed(long)
+
+
+@pytest.mark.parametrize("seen", [{"anne_is": "town"}, {"anne_is": "away"}])
+@pytest.mark.parametrize(("nights", "cracked"), [(1, 1), (1, 2), (3, 0), (3, 1), (3, 2)])
+@pytest.mark.parametrize("answer", ["spirit", "hand"])
+def test_no_answer_promises_light_tonight_while_the_walk_is_owed(made: Catalogue, answer: str, nights: int, cracked: int,
+                                                                 seen: Mapping[str, str]) -> None:
+    facts = {**ANSWERED, (Fact.STATE, "road_oil"): answer, **{(Fact.STATE, name): value for name, value in seen.items()}}
+    loop = in_town(made, saved(nights, cracked), facts)
+    assert owed(loop)
+    [line] = versions(made, f"o_road_oil>{answer}", loop.now().town.facts)
+    assert line.id.startswith(f"road_oil_to_{answer}.1.v") and "tonight" not in line.text
+
+
+@pytest.mark.parametrize(("cracked", "said"), [(1, "v1.chatter.8899.v2"), (2, "v1.chatter.8899.v3")])
+def test_the_talk_says_how_many_cracked(made: Catalogue, cracked: int, said: str) -> None:
+    facts = {**ANSWERED, (Fact.STATE, "player_is"): "town", (Fact.STATE, "season"): "clear", (Fact.STATE, "anne_is"): "town"}
+    town = in_town(made, saved(1, cracked), facts).now().town
+    [line] = versions(made, Slot.CHATTER, town.facts, lambda line: line.id.startswith("v1.chatter.8899"))
+    assert line.id == said
