@@ -3,6 +3,7 @@
 {"id": "store_ore", "when": "done:first_face", "beside": {"store": "ore"}, "why": "A new store: ore, with the forge's plan counting it"}
 {"id": "store_chitin", "when": "done:bait_first", "lines": ["screen.1903"], "why": "A new store"}
 {"id": "store_peat", "when": "done:peat_cut", "lines": ["screen.1904"], "why": "A new store, beside the charcoal"}
+{"id": "kitchen_fat", "when": "seen:first_shift", "lines": ["screen.1905"], "why": "The kitchen's fat comes out of the pot, by the round"}
 {"id": "snd_cage_slow", "when": "seen:first_shift & !days:first_shift>=1", "sound": "a drum turning slowly and a rope creaking", "piece": ["rope_creak", "drum_turning"], "asset": ["rope_creak", "drum_turning"], "why": "first_shift", "plays": "once"}
 {"id": "snd_rope_run", "when": "done:splice & !days:splice>=1", "sound": "a drum turning slowly and a rope creaking, as snd_cage_slow", "why": "The whole rope", "plays": "once", "same_as": "iii-1/snd_cage_slow"}
 {"id": "snd_woodlice", "when": "seen:crawlers & (open:o_colony | colony_way=lit)", "sound": "a great many small hard feet on stone", "piece": "tiny_feet", "asset": "tiny_feet", "why": "The yard at night while it's lit", "plays": "bed", "at": "lift"}

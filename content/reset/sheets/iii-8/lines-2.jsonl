@@ -63,9 +63,9 @@
 {"id": "owen_comes.2", "in": "owen_comes", "seq": 2, "who": "owen", "when": "always", "text": "The elder will trade. She will trade at the crack in the rock by the hot spring, and only with the one the stone keepers step round.", "from": "new"}
 {"id": "owen_comes.3", "in": "owen_comes", "seq": 3, "who": "telling", "when": "always", "text": "He says it very slowly, like an old woman. Then he points at you.", "from": "new"}
 {"id": "owen_comes.4", "in": "owen_comes", "seq": 4, "who": "lucy", "when": "always", "text": "Who told her the keepers do that?", "from": "new"}
-{"id": "owen_comes.5", "in": "owen_comes", "seq": 5, "who": "owen", "when": "sticks_why=none & notches<2", "text": "We saw the stone keepers fight your people. We were watching through a crack in the rock. Nobody came to tell us.", "from": "path"}
+{"id": "owen_comes.5", "in": "owen_comes", "seq": 5, "who": "owen", "when": "sticks_why=none", "text": "We saw the stone keepers fight your people. We were watching through a crack in the rock. Nobody came to tell us.", "from": "path"}
 {"id": "owen_comes.5.v2", "in": "owen_comes", "seq": 5, "who": "owen", "when": "always", "text": "Your charcoal woman cuts her tally at our spring, and she talks while she cuts. She said the stone keepers stepped round one of you. It was in every gallery by the next pour.", "from": "path"}
-{"id": "owen_comes.6", "in": "owen_comes", "seq": 6, "who": "telling", "when": "sticks_why=none & notches<2", "text": "Nobody says anything. Mary fills a bowl and gives it to him.", "from": "new"}
+{"id": "owen_comes.6", "in": "owen_comes", "seq": 6, "who": "telling", "when": "sticks_why=none", "text": "Nobody says anything. Mary fills a bowl and gives it to him.", "from": "new"}
 {"id": "owen_comes.6.v2", "in": "owen_comes", "seq": 6, "who": "telling", "when": "always", "text": "Mary gives him a bowl. He eats half of it without stopping.", "from": "new"}
 {"id": "owen_comes.7", "in": "owen_comes", "seq": 7, "who": "lucy", "when": "always", "text": "It's coming down too thick for you to go home in. You can sleep here.", "from": "new"}
 {"id": "owen_comes.8", "in": "owen_comes", "seq": 8, "who": "owen", "when": "always", "text": "It is coming down too thick for you to go home in. You can sleep here.", "from": "new"}
