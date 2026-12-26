@@ -6,7 +6,7 @@ import type { Speaker } from "../../../src/reset/sound/speaker";
 import { wait } from "../page";
 
 const sound = (id: string, plays: Sound["plays"], recordings: string[], more: Partial<Sound> = {}): Sound =>
-  ({ sound: id, plays, recordings, place: null, keeps: [], caption: null, ...more });
+  ({ sound: id, plays, recordings, place: null, keeps: [], caption: null, placed: null, ...more });
 
 const old = sound("old", "once", ["gull"], { caption: "Old." });
 const birds = sound("birds", "once", ["crow", "wing"], { caption: "Ten calls." });

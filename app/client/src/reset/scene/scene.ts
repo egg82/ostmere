@@ -2,6 +2,7 @@
 // next scene's first. A tap anywhere goes on, but only the button leaves. Nothing goes by itself, and a line that waits goes on only
 // by the thing it is about. The end of each scene is reported at its own last line; a reload starts that scene from its first again.
 import { el, pulse, setText, tapFeedback } from "../../ui/dom";
+import { cues } from "../sound/cues";
 import { itemsHeld, itemsNeeded, nameFor } from "../shell/amounts";
 import type { Column, Screen, ScreenContext, View } from "../shell/screen";
 import { lightWord, Pictured } from "./picture";
@@ -70,6 +71,7 @@ class SceneScreen implements Screen {
     this.running = true;
     if (first) this.saying.clear();
     this.saying.begin();
+    cues().open(view.sounds, play.lines.map((l) => l.line));
     this.picture.point(null);
     this.picture.draw(play.picture, play.picture && this.ctx.word(lightWord(play.picture.light)));
     setText(this.rest, this.ctx.word("show_rest"));
@@ -154,6 +156,7 @@ class SceneScreen implements Screen {
     const { play } = this;
     if (!play) return;
     this.saying.add(play.lines.slice(this.shown, count), play.whole && this.view ? { view: this.view, went: this.follow } : null, play.heads);
+    cues().show(play.lines.slice(this.shown, count).map((l) => l.line));
     this.shown = count;
     const tap = play.lines[count - 1]?.tap ?? null;
     this.waits = tap !== null;

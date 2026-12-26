@@ -15,12 +15,13 @@ export interface Picked {
   starting: Sound[];
 }
 
-export function pick(sounds: readonly Sound[], place: string): Picked {
-  let here = sounds.filter((s) => s.place === null || s.place === place);
+/** `placed`: the beds that their lines have started. One that is placed on a line is heard by that alone. */
+export function pick(sounds: readonly Sound[], place: string, placed: readonly Sound[] = []): Picked {
+  let here = sounds.filter((s) => !s.placed && (s.place === null || s.place === place));
   const record = here.find((s) => s.plays === "music") ?? null;
   const hush = here.find((s) => s.plays === "silence");
   if (hush) here = here.filter((s) => s === hush || hush.keeps.includes(s.sound));
-  const beds = here.filter((s) => s.plays === "bed").slice(0, BEDS_MOST - (hush?.recordings.length ? 1 : 0));
+  const beds = [...placed, ...here.filter((s) => s.plays === "bed")].slice(0, BEDS_MOST - (hush?.recordings.length ? 1 : 0));
   const music = here.find((s) => s.plays === "music") ?? null;
   const once = here.filter((s) => s.plays === "once");
   const looping = hush ? [hush, ...beds] : beds;

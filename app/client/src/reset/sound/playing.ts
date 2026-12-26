@@ -11,6 +11,7 @@ import { read, readKept, write, writeKept } from "./kept";
 import { pick, type Picked, type Sound } from "./pick";
 import type { LevelKind } from "./levels";
 import { sampler, type After } from "./sample";
+import { Placed } from "./placed";
 import { HELD_BREATH } from "./breath";
 import type { Speaker } from "./speaker";
 
@@ -63,11 +64,24 @@ export class Playing {
   private opened = false;
 
   private readonly samples: ReturnType<typeof sampler>;
+  private readonly placed: Placed;
 
   constructor(private readonly deps: PlayingDeps) {
     this.samples = sampler(deps.speaker, deps.after, () => this.audible() && !this.deps.scene());
     this.started = read(deps);
     this.music = begin(readKept(deps), deps.now(), deps.draw);
+    this.placed = new Placed({
+      speaker: deps.speaker, after: deps.after, log: deps.log, caption: deps.caption,
+      may: (plays) => this.audible() && !(plays === "music" && deps.choices().music === 0),
+      order: (recordings) => inOrder(recordings, this.music.kept.heard),
+      piece: (recording, on) => {
+        notePiece(on ? recording : null);
+        if (!on) return;
+        this.music.kept = hearing(this.music.kept, recording);
+        this.stored = writeKept(this.deps, this.music.kept);
+      },
+      beds: () => this.put(),
+    });
     deps.page.addEventListener("visibilitychange", () => this.changed());
   }
 
@@ -75,6 +89,15 @@ export class Playing {
     this.sounds = sounds;
     this.put();
     this.step();
+  }
+
+  /** Lines are about to be shown (cues.ts), with the view's sounds. */
+  open(sounds: readonly Sound[], lines: readonly string[]): void {
+    this.placed.open(sounds, lines);
+  }
+
+  show(lines: readonly string[]): void {
+    this.placed.show(lines);
   }
 
   /** Each second: the gap between pieces is time that passes. */
@@ -108,7 +131,7 @@ export class Playing {
   /** Nothing is started while the page is hidden: what is listed then starts when it is shown. */
   private put(): void {
     if (!this.sounds || this.deps.page.hidden) return;
-    this.picked = pick(this.sounds, this.deps.place());
+    this.picked = pick(this.sounds, this.deps.place(), this.placed.beds());
     const heard = new Set(this.picked.starting.map((s) => s.sound));
     const placed = new Set(this.sounds.filter((s) => s.place !== null).map((s) => s.sound));
     const hushed = this.picked.looping.some((s) => s.plays === "silence");

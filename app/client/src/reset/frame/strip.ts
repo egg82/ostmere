@@ -4,6 +4,7 @@ import { el } from "../../ui/dom";
 import { told } from "../party/ended";
 import { endKey, owedBy, playOf, shortScene, type Play } from "../scene/play";
 import { lineNode } from "../scene/saying";
+import { cues } from "../sound/cues";
 import type { ScreenContext, View } from "../shell/screen";
 import { phone, wide } from "./scroll";
 
@@ -170,6 +171,9 @@ export class Strip {
     if (!this.standing()) return this.covers();
     const here = [...this.from.values()], now = performance.now();
     this.fresh = here.filter((h) => !h.stood).map((h) => h.line);
+    const shown = this.fresh.map((l) => l.line);
+    cues().open(this.view!.sounds, shown);
+    cues().show(shown);
     for (const h of here) {
       h.at ??= now;
       h.stood = true;
