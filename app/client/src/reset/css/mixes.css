@@ -119,6 +119,7 @@
 .mt-shade > .sheet { box-sizing: border-box; width: 100%; max-width: 30rem; max-height: calc(100dvh - 2.75rem); overflow-y: auto; padding: 1rem 1.1rem 0; background: var(--raise); }
 .mt-stores { margin: .5rem; font-size: var(--t-body); }
 .mt-on:empty { display: none; }
+.mt-has { align-self: center; }
 .mt-crew { align-self: center; margin-left: auto; }
 .mt-crew + .mt-on { margin-left: 0; }
 .mt-claim .mt-r { grid-area: 1 / 2; }

@@ -1,5 +1,6 @@
 // A crew's job or a mix that gets nothing, and the day of somebody with no mix who has lines from the sheets (818).
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { Wire } from "../../../src/api/reset";
 import { changed, choose, page, wait } from "../page";
 import { all, one, press } from "../mixes/editor/helpers";
@@ -51,3 +52,8 @@ const job = p.held.view!.cards[2]!.card;
 p = await open({ active: p.held.view!.mixes[0]!.mix, running: p.held.view!.mixes[0]!.mix, job, job_has: 8200, job_parts: [], mix_has: 0, claims: [{ source: "rounds", name: "Rounds", share: 1800, fails: false }] });
 assert.equal(one(p, ".mt-has").hidden, true);
 assert.equal(one(p, ".mt-job .mt-r").textContent, "82%");
+
+// Layout, which fake-dom cannot draw (src/reset/css/mixes.css): the number beside the mix's name stands level with the name
+const css = readFileSync("src/reset/css/mixes.css", "utf8");
+const rule = (selector: string): string => css.split("\n").filter((line) => line.startsWith(`${selector} {`)).join("\n");
+assert.match(rule(".mt-has"), /align-self: center;/);
