@@ -96,6 +96,8 @@
 .mt-foot > button { white-space: nowrap; padding-inline: 0.7rem; font-size: var(--t-body); }
 .mt-foot > .mt-undo { width: 2.75rem; margin-left: auto; padding: 0; font-size: var(--t-display); line-height: 1; }
 .mt-foot > .mt-undo + .main-button { min-width: 4rem; }
+/* on a phone the two Saves have a line to themselves, side by side */
+@media (max-width: 47.99rem) { .mt-foot > .main-button:has(+ .mt-save-all:not([hidden])), .mt-foot > .mt-save-all { flex: 1 1 40%; } }
 .mt-foot > [aria-expanded="true"] { background: var(--press); box-shadow: inset 0 0 0 1px var(--ink-dim); }
 /* jobs to add: over the foot, and the rows scroll behind it */
 .mt-offer { max-height: 45dvh; overflow-y: auto; padding: 0 0.5rem 0.5rem; border-top: 1px solid var(--rule); }

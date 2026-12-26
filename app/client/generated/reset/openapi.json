@@ -719,6 +719,7 @@
             "place_person": "#/components/schemas/PlacePerson",
             "run_mix": "#/components/schemas/RunMix",
             "save_mix": "#/components/schemas/SaveMix",
+            "save_own": "#/components/schemas/SaveOwn",
             "scene_shown": "#/components/schemas/SceneShown",
             "send": "#/components/schemas/Send",
             "set_order": "#/components/schemas/SetOrder",
@@ -775,6 +776,9 @@
           },
           {
             "$ref": "#/components/schemas/StartShare"
+          },
+          {
+            "$ref": "#/components/schemas/SaveOwn"
           }
         ]
       },
@@ -5877,6 +5881,55 @@
           "parts"
         ],
         "title": "SaveMix",
+        "type": "object"
+      },
+      "SaveOwn": {
+        "additionalProperties": false,
+        "description": "A mix that somebody else has too, saved for one day alone: `mix`, the page's own id for a copy of `shared` with these parts, goes\non for `owner`, whose rules that ran `shared` run it, and `shared` stays as it is.",
+        "properties": {
+          "kind": {
+            "const": "save_own",
+            "title": "Kind",
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "shared": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the player called the copy. Null: the game names it."
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "maxItems": 200,
+            "title": "Parts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "owner",
+          "shared",
+          "mix",
+          "name",
+          "parts"
+        ],
+        "title": "SaveOwn",
         "type": "object"
       },
       "Scene": {

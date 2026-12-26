@@ -214,7 +214,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -2102,6 +2102,25 @@ export interface components {
             kind: "save_mix";
             mix: components["schemas"]["Id"];
             /** @description What the player called it. Null: it keeps the name it has. */
+            name: components["schemas"]["Words"] | null;
+            /** Parts */
+            parts: components["schemas"]["Part"][];
+        };
+        /**
+         * SaveOwn
+         * @description A mix that somebody else has too, saved for one day alone: `mix`, the page's own id for a copy of `shared` with these parts, goes
+         *     on for `owner`, whose rules that ran `shared` run it, and `shared` stays as it is.
+         */
+        SaveOwn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "save_own";
+            owner: components["schemas"]["Id"];
+            shared: components["schemas"]["Id"];
+            mix: components["schemas"]["Id"];
+            /** @description What the player called the copy. Null: the game names it. */
             name: components["schemas"]["Words"] | null;
             /** Parts */
             parts: components["schemas"]["Part"][];

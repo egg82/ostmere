@@ -235,7 +235,7 @@ export class Notes {
 
   /** The server has done this. */
   did(ctx: ScreenContext, view: View, action: Action): void {
-    if (action.kind === "save_mix") this.used(ctx, view, "part", "mix");
+    if (action.kind === "save_mix" || action.kind === "save_own") this.used(ctx, view, "part", "mix");
   }
 
   /** This thing has been used: its note counts as dismissed. */

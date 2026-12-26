@@ -24,10 +24,13 @@ export abstract class MixSends {
   protected abstract foresee(): void;
   protected abstract redraw(): void;
 
-  protected async save(): Promise<void> {
+  protected async save(forAll = false): Promise<void> {
     if (!this.now) return;
-    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving();
-    await this.send(doing, from, () => { if (unsaved) this.back(doing); }, () => this.save());
+    const { unsaved } = this.now, from = this.now.mix.mix, doing = this.now.saving(forAll), { owner } = this;
+    await this.send(doing, from, () => {
+      if (unsaved) this.back(doing);
+      else if (doing[0]?.kind === "save_own") this.now?.picked.set(owner, doing[0].mix);
+    }, () => this.save(forAll));
   }
 
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
@@ -78,7 +81,7 @@ export abstract class MixSends {
           this.said.textContent = whyNot(this.ctx, got);
           return;
         }
-        if (from !== null && (action.kind === "save_mix" || action.kind === "delete_mix")) this.drafts.drop(from);
+        if (from !== null && (action.kind === "save_mix" || action.kind === "save_own" || action.kind === "delete_mix")) this.drafts.drop(from);
       }
       done();
     } catch {
