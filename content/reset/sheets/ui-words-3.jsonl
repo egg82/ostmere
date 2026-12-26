@@ -263,7 +263,7 @@
 {"id": "stays:mine", "kind": "state", "text": "They're below for the whole of the day.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
 {"id": "stays:forge", "kind": "state", "text": "It takes somebody who can work iron.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
 {"id": "stays:lamp_makers", "kind": "state", "text": "It takes somebody who knows how to make a lamp.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
-{"id": "stays:scribes", "kind": "state", "text": "It takes somebody who can read and write.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
+{"id": "stays:scribes", "kind": "state", "text": "They work with the books all day.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
 {"id": "stays:carters", "kind": "state", "text": "They're on the road with the carts most of the day.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
 {"id": "stays:lamplighters", "kind": "state", "text": "The lamps have to be seen to every night.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
 {"id": "stays:field", "kind": "state", "text": "That's where you asked them to work.", "where": "Town and the mix editor, on the row of a crew whose people can't be moved", "serves": "SC41", "from": "new"}
