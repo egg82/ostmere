@@ -17,6 +17,7 @@ assert.ok(/^@media \(max-width: 47\.99rem\) \{\n {2}\.page-head:has\(~ \* \.mix-
 assert.ok(/^\.mt-top > \.mt-name \{[^}]*min-width: 0;[^}]*overflow-wrap: anywhere;/m.test(css("mixes")), "a long name never breaks an open row");
 assert.ok(/^\.row-nudge \{[^}]*width: 3rem; min-height: 2\.75rem;/m.test(css("mixes")) && /^\.mix-grips \{ display: none; \}$/m.test(css("mixes")), "44 px to tap, and nothing to drag on a phone");
 assert.ok(/^@media \(min-width: 48rem\) \{\n {2}\.mix-page \{ width: 100%; max-width: 36rem;/m.test(css("mixes")), "a column on a wide page");
+assert.ok(/^\.mix-day \{[^}]*overflow-x: clip;/m.test(css("mixes")), "a grip at the track's end, which reaches past it, never lets the page move sideways");
 
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
