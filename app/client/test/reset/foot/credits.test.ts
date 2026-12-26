@@ -30,8 +30,8 @@ assert.deepEqual(names(), ["Ann | CC BY 4.0", "Zed"]);
 const art = (): string[] => sheet().querySelector(".sm-credits")!.children.slice(0, 2).map((n) => n.textContent);
 assert.deepEqual(art(), [word("credits_art"), word("credits_stains")], "the art does not stand first");
 const link = sheet().querySelector(".sm-credits a") as FakeEl & { href: string; target: string; rel: string };
-assert.equal(link.textContent, "Jason Perry");
-assert.deepEqual([link.href, link.target, link.rel], ["https://finalbossblues.com", "_blank", "noopener"]);
+assert.equal(link.textContent, word("link_words/credits_art"));
+assert.deepEqual([link.href, link.target, link.rel], [word("link/credits_art"), "_blank", "noopener"]);
 assert.equal(sheet().querySelector(".sm-credits > [role=status]")!.textContent, word("credits_lead"));
 
 // no answer: it says so and names nobody
