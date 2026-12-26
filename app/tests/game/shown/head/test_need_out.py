@@ -43,6 +43,29 @@ def town(sheets: Catalogue, **stores: int) -> Save:
     return advance(replace(save, economy=replace(save.economy, stores=had)), sheets, at + 1).save
 
 
+@pytest.fixture(scope="module")
+def out(sheets: Catalogue) -> Save:
+    """The fire out and damp wood lying."""
+    return town(sheets, dry_wood=0, warmth=0, damp_wood=18)
+
+
+@pytest.fixture(scope="module")
+def bare(sheets: Catalogue) -> Save:
+    """The fire out and no wood to lay."""
+    return town(sheets, dry_wood=0, warmth=0, damp_wood=0)
+
+
+@pytest.fixture(scope="module")
+def burning(sheets: Catalogue) -> Save:
+    return town(sheets, dry_wood=12, warmth=0, damp_wood=18)
+
+
+@pytest.fixture
+def lying(request: pytest.FixtureRequest) -> Save:
+    """One of the towns above by name, got before the test is timed."""
+    return request.getfixturevalue(request.param)
+
+
 def cold(seen: View) -> tuple[CardId, ...]:
     return next(n.cards for n in seen.rule_needs if n.state == "cold")
 
@@ -58,33 +81,30 @@ def lines(seen: View) -> dict[str, tuple[str, str | None] | None]:
     return {f.state: f.need_out and (f.need_out.text, f.need_out.leads and f.need_out.leads.id) for f in seen.felt}
 
 
-@pytest.mark.parametrize("damp", [18, 0], ids=["damp wood lies", "none to lay"])
-def test_cold_is_met_by_the_job_that_gives_what_the_fire_burns_whether_it_can_run_or_not(sheets: Catalogue, damp: int) -> None:
-    assert cold(view(town(sheets, dry_wood=0, warmth=0, damp_wood=damp), sheets)) == (LAY,)
+@pytest.mark.parametrize("lying", ["out", "bare"], ids=["damp wood lies", "none to lay"], indirect=True)
+def test_cold_is_met_by_the_job_that_gives_what_the_fire_burns_whether_it_can_run_or_not(sheets: Catalogue, lying: Save) -> None:
+    assert cold(view(lying, sheets)) == (LAY,)
 
 
-def test_while_the_fire_is_out_the_need_has_a_line_that_leads_to_it(sheets: Catalogue) -> None:
-    save = town(sheets, dry_wood=0, warmth=0, damp_wood=18)
-    assert takes(save) > 1 and lines(view(save, sheets)) == {"cold": (OUT.format(takes(save)), LAY), "hungry": None, "tired": None}
+def test_while_the_fire_is_out_the_need_has_a_line_that_leads_to_it(sheets: Catalogue, out: Save) -> None:
+    assert takes(out) > 1 and lines(view(out, sheets)) == {"cold": (OUT.format(takes(out)), LAY), "hungry": None, "tired": None}
 
 
 @pytest.mark.parametrize("short", [1, 0])
-def test_the_line_stands_until_there_is_what_it_says_the_fire_takes(sheets: Catalogue, short: int) -> None:
-    out = town(sheets, dry_wood=0, warmth=0, damp_wood=18)
+def test_the_line_stands_until_there_is_what_it_says_the_fire_takes(sheets: Catalogue, out: Save, short: int) -> None:
     at, needs = out.economy.time, takes(out)
     had = {**out.economy.stores, StoreId("dry_wood"): Segment(at, (needs - short) * QUANTITY_SCALE, 0, None)}
     got = lines(view(advance(replace(out, economy=replace(out.economy, stores=had)), sheets, at + 1).save, sheets))["cold"]
     assert (got and got[0]) == (OUT.format(needs) if short else None)
 
 
-def test_while_the_fire_burns_there_is_no_line(sheets: Catalogue) -> None:
-    assert lines(view(town(sheets, dry_wood=12, warmth=0, damp_wood=18), sheets)) ["cold"] is None
+def test_while_the_fire_burns_there_is_no_line(sheets: Catalogue, burning: Save) -> None:
+    assert lines(view(burning, sheets)) ["cold"] is None
 
 
-def test_a_rule_on_cold_runs_it(sheets: Catalogue) -> None:
-    save = town(sheets, dry_wood=0, warmth=0, damp_wood=18)
-    at = save.economy.time
-    got = act(save, sheets, at, SetRules(PLAYER, (TapRule(NeedIs(StateId("cold")), LAY),)), save.actions)
+def test_a_rule_on_cold_runs_it(sheets: Catalogue, out: Save) -> None:
+    at = out.economy.time
+    got = act(out, sheets, at, SetRules(PLAYER, (TapRule(NeedIs(StateId("cold")), LAY),)), out.actions)
     assert isinstance(got, Done), got
     after = advance(got.save, sheets, at + 60).save
     assert after.economy.cards[LAY].stage == 1 and [f.state for f in view(after, sheets).felt] == ["hungry"]
