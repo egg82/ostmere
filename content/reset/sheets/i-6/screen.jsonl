@@ -3,6 +3,8 @@
 {"id": "spellcraft_opens", "when": "seen:B15", "lines": ["card_spellcraft.1", "card_spellcraft.2"], "beside": {"skill": "spellcraft"}, "why": "The new skill's page"}
 {"id": "ash_store", "when": "seen:SL27", "lines": ["card_ash_store.1", "card_ash_store.2"], "why": "Pale ash is a store that piles up without loss"}
 {"id": "snd_axe", "when": "seen:T9", "sound": "one axe, a long way off, unhurried", "piece": "far_axe", "asset": "far_axe", "why": "Robert at the road's head by day", "plays": "bed", "at": "town"}
-{"id": "snd_gap", "when": "seen:song", "sound": "i-5's snd_song, with a small boy shouting in the empty line", "piece": ["women_singing", "boy_shouting"], "asset": ["women_singing", "boy_shouting"], "why": "With song", "plays": "once"}
+{"id": "snd_gap", "when": "always", "sound": "i-5's song, until a small boy shouts", "piece": "the_song", "asset": "the_song", "on_line": ["song.1", "song.1.2"], "off_line": {"line": "song.2", "how": "cut"}, "why": "With song", "plays": "once"}
+{"id": "snd_gap_boy", "when": "always", "sound": "a small boy shouting", "piece": "boy_shouting", "asset": "boy_shouting", "on_line": "song.2", "why": "He takes the empty line for a forgotten one", "plays": "once"}
+{"id": "snd_gap_again", "when": "always", "sound": "the song again, from its beginning", "piece": "the_song", "asset": "the_song", "on_line": "song.3", "off_line": {"line": "song.4", "how": "fade"}, "why": "Joan starts it again", "plays": "once"}
 {"id": "music_beds", "when": "always", "sound": "the slow, strange tune", "piece": "hand_tune", "asset": "hand_tune", "on_line": "SL27.1", "why": "The tune of the ground and of what the player's hands know: whole", "plays": "music"}
 {"id": "music_knot", "when": "always", "sound": "the first phrase of that tune, alone", "piece": "hand_phrase", "asset": "hand_phrase", "on_line": ["B16.4", "B16.4.2"], "why": "The tune of the ground and of what the player's hands know: the phrase alone", "plays": "music"}
