@@ -93,6 +93,14 @@ def her_share_off(effect: Effect) -> Effect:
     return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount)
 
 
+def brought_home(effect: Effect, catalogue: Catalogue) -> Effect:
+    """What a run of a card priced in points brings home of a store, as the pay it is: into the store each time the card finishes."""
+    priced = any(isinstance(t, CardTarget) and t.card in catalogue.priced_in_points for t in effect.reaches)
+    if not (priced and effect.on is On.YIELD and effect.op is Do.SET and any(isinstance(w, StoreTarget) for w in effect.within)):
+        return effect
+    return replace(effect, on=On.STORE, op=Do.ADD, reaches=effect.within, within=())
+
+
 POST_SAVED = EffectId("iii-4/r_at_post")
 SAVED_BY = {EffectId("iii-4/r_at_forge"): "fed_forge", EffectId("iii-4/r_at_gallery"): "fed_gallery", POST_SAVED: "fed_post"}
 """What the working saves where it stands, by the state that says what it reaches there."""

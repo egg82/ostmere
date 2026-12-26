@@ -135,6 +135,8 @@
 .mt-part .mt-job-name { grid-area: 1 / 1; color: var(--ink-hi); font-size: var(--t-body); line-height: 1.25; }
 .mt-part .mt-job-when { grid-area: 2 / 1; font-size: var(--t-meta); line-height: 1.3; }
 .mt-part .mt-r { grid-area: 1 / 2 / 3; }
+.mt-part .mt-store { grid-column: 1; }
+.mt-part .mt-store:empty { display: none; }
 .mt-part .card-track { grid-column: 1 / -1; }
 :is(.mt-job, .mt-part) .card-track { flex: 1 0 100%; height: 3px; margin-top: 3px; background: var(--track); }
 :is(.mt-job, .mt-part) .card-fill { display: block; height: 100%; width: calc(var(--done) * 100%); transform: none; background: var(--ember); animation: card-fill var(--left) linear both; }

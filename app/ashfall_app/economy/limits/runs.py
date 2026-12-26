@@ -39,9 +39,16 @@ def of_runs(catalogue: Catalogue) -> tuple[Effect, ...]:
     return tuple(e for e in catalogue.effects.values() if e.on is On.WORTH and (read(e, CardTarget, PRICE) or read(e, StoreTarget, WORTH)))
 
 
+def of_beds(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The roots that a bed brings to each run."""
+    return tuple(e for e in catalogue.effects.values() if e.on is On.YIELD and e.unit == ROOTS and e.per is Per.EACH
+                 and any(isinstance(t, CardTarget) and t.card in catalogue.priced_in_points for t in e.each))
+
+
 def price_of(town: Town, card: CardId) -> tuple[Fraction, Fraction] | None:
     """The base and the price of one run. The base is the full price less what is counted off it, never under the lowest, and then
-    what is put on flat. Each share is of the base, and the shares are added together. None while no full price holds."""
+    what is put on flat. Each share is of the base, and the shares are added together. This is the price that is said: clay and a
+    bed's roots come off it only in what the card takes (EN88). None while no full price holds."""
     rates = [e for e in of_runs(town.plan.catalogue) if CardTarget(card) in e.reaches and acts(town, e)]
     full = next((_amount(e) for e in rates if e.op is Do.SET and e.scope != LOWEST), None)
     if full is None:
@@ -53,6 +60,11 @@ def price_of(town: Town, card: CardId) -> tuple[Fraction, Fraction] | None:
     shares = sum((_amount(e) * _count(town, e) for e in rates if e.unit == SHARE), Fraction(0))
     shares += sum((_amount(e) - 1 for e in rates if e.op is Do.TIMES), Fraction(0))
     return base, base * (1 + shares)
+
+
+def _grown(town: Town, card: CardId) -> Fraction:
+    """The roots that a bed brings to the run."""
+    return sum((_amount(e) for e in of_beds(town.plan.catalogue) if CardTarget(card) in e.each and acts(town, e)), Fraction(0))
 
 
 def worth(town: Town, store: StoreId, loads: int = 0, seconds: int = 0, before: int = 0) -> Fraction | None:
@@ -77,13 +89,13 @@ def loads_in(town: Town, card: CardId, store: StoreId, taken: int) -> int:
 
 
 def takes(town: Town, card: Card) -> Mapping[StoreId, Fraction]:
-    """What the next stage takes from the stores: the card's inputs, and for a card priced in points, roots for what its clay isn't
-    worth of the price today, rounded up once (EN88)."""
+    """What the next stage takes from the stores: the card's inputs, and for a card priced in points, roots for what its clay and
+    its bed don't make up of the price today, rounded up once (EN88)."""
     out = price(card, town.facts)
     if card.id not in town.plan.catalogue.priced_in_points or (found := price_of(town, card.id)) is None:
         return out
     loads = loads_in(town, card.id, CLAY, int(out.get(CLAY, Fraction(0)) * QUANTITY_SCALE))
-    roots = ceil(found[1] - sum(worth(town, CLAY, loads=n) or 0 for n in range(loads)))
+    roots = ceil(found[1] - _grown(town, card.id) - sum(worth(town, CLAY, loads=n) or 0 for n in range(loads)))
     return {**out, ROOTS: out.get(ROOTS, Fraction(0)) + roots} if roots > 0 else out
 
 
