@@ -70,3 +70,42 @@ const quietBetween = (d: ReturnType<typeof device>): number[] => {
   await page.pass(MIN);
   assert.equal(d.starts().length, 1);
 }
+
+// drawn anew from zero towards a longer quiet too: none of what had passed counts
+{
+  const d = device();
+  d.picked.plays = "often";
+  const page = await d.visit();
+  await page.pass(2 * MIN);
+  d.picked.plays = "sometimes";
+  await page.pass(11.5 * MIN - SEC);
+  assert.equal(d.starts().length, 0, "what had passed counted");
+  await page.pass(2 * SEC);
+  assert.equal(d.starts().length, 1);
+}
+
+// with Seldom the running quiet is dropped, however little was left of it
+{
+  const d = device();
+  const page = await d.visit();
+  await page.pass(11 * MIN);
+  d.picked.plays = "seldom";
+  await page.pass(HOUR);
+  assert.equal(d.starts().length, 0, "the running quiet was kept");
+}
+
+// a piece that plays plays on through a change, to its own end
+{
+  const d = device();
+  d.picked.plays = "often";
+  const page = await d.visit();
+  await page.pass(3 * MIN + SEC);
+  assert.equal(d.starts().length, 1);
+  for (const plays of ["seldom", "sometimes", "often"] as const) {
+    d.picked.plays = plays;
+    await page.pass(30 * SEC);
+  }
+  assert.deepEqual([d.starts().length, d.fades], [1, []]);
+  await page.pass(2 * MIN);
+  assert.deepEqual(d.said().map((l) => l.replace(/ piece=.*/, "")), ["start reason=gap", "end reason=done"]);
+}
