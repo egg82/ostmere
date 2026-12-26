@@ -51,8 +51,19 @@ def none_comes_back(effect: Effect) -> bool:
 
 def shares_in(share: Effect, rate: Effect) -> bool:
     """A yield by the day multiplies what a rate brings into a store that both reach, where both name the same scope."""
-    return (rate.on is On.STORE and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
+    return ((rate.on is On.STORE or share.id == HER_SHARE and rate.on is On.YIELD) and rate.op is Do.ADD and bool(set(share.within) & set(rate.within))
             and bool(set(town_stores(share)) & set(town_stores(rate))))
+
+
+HER_SHARE = EffectId("ii-2/r_site_patch_share")
+
+
+def her_share_off(effect: Effect) -> Effect:
+    """The sheets give the part of what is burned at the post that is Marian's. What the town has of it is the rest."""
+    if effect.id != HER_SHARE:
+        return effect
+    assert isinstance(effect.amount, Fraction)
+    return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount)
 
 
 def spoils(effect: Effect) -> bool:
