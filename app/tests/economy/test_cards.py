@@ -10,10 +10,10 @@ from ashfall_app.design.effects import CardTarget, On, Per, PersonTarget, StoreT
 from ashfall_app.design.ids import PLAYER, PersonId, StateId
 from ashfall_app.economy.cards import Wait, all_day, chosen, send, state_of, waits
 from ashfall_app.economy.loop import Loop
-from ashfall_app.economy.state import Economy, Finished
+from ashfall_app.economy.state import CardShare, Day, Economy, Finished, Mix
 from ashfall_app.economy.steps import Chosen, Dawn, Sent, apply, dawn
 from ashfall_app.economy.went import as_it_went
-from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from tests.economy.small import DAY, HOUR, OPEN, begun, card, line, rate, small, there
 from tests.economy.towns import facts_of, holding
@@ -188,11 +188,13 @@ def test_a_rate_comes_with_each_thing_a_line_uses() -> None:
 
 
 def test_stages_end_the_same_wherever_a_span_is_cut() -> None:
+    """The player's share begins each, as it takes something (857 b)."""
     made = job({"wood": 5}, 7, stages=None, brings={StoreId("stones"): Fraction(1)})
     catalogue = small(rate("wood", On.STORE, "wood", "5/3"), cards=(made,))
 
     def played(stops: list[int]) -> tuple[Economy, int]:
-        economy, done = holding(), 0
+        share = Mix(MixId("on_it"), "on_it", (CardShare(JOB, 10_000),))
+        economy, done = replace(holding(), mixes=(share,), days={PLAYER: Day(share.id)}), 0
         for stop in stops:
             loop = begun(economy, catalogue, hands={"job": Fraction(3, 7)})
             while loop.run(stop) is not None:
