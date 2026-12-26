@@ -6,7 +6,7 @@ from functools import cached_property, lru_cache
 
 from ..design.cards import Again, Card
 from ..design.catalogue import Catalogue
-from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per, StateTarget
+from ..design.effects import CardTarget, Do, Effect, Flow, Measured, On, Per
 from ..design.compile.heaps import FAR_OIL as FAR_OIL, POST_FUEL as POST_FUEL, POST_MEALS as POST_MEALS, on_heap
 from ..design.parts.kept import Holder
 from ..design.ids import EffectId, StateId
@@ -17,7 +17,7 @@ from .cardlife.numbered import numbered
 from .hands.gives import by_card, by_pay, handed
 from .hands.hours import by_awaited, changes_day, first_share, held_daily, owed_anew, owed_once, owed_season
 from .hands.leaving import owed_by_card
-from .limits.kinds import NIGHTS_OF_WOOD, TURNS, a_night, brought_home, by_store, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, reached, shares_in, spoils
+from .limits.kinds import NIGHTS_OF_WOOD, TURNS, a_night, brought_home, by_lots, by_store, fires, frost_off, her_share_off, in_jars, is_gift, loaded, none_comes_back, reached, shares_in, spoils
 from .limits.later import FIRST_GOODS, LATER, NOT_THE_TOWNS, town_stores as town_stores
 from .limits.raiders import of_raids
 from .limits.unread import for_the_story
@@ -50,17 +50,7 @@ class Plan:
     @cached_property
     def even(self) -> tuple[Effect, ...]:
         """Amounts that run by the hour, day or week."""
-        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1 and e not in self.at_post and e.id not in loaded(self.catalogue) and not any(e in lot for lot in self.weekly.values()))
-
-    @cached_property
-    def weekly(self) -> Mapping[StateId, tuple[Effect, ...]]:
-        """What comes in whole lots once in seven dawns (nights/weekly.py): the rates by the week `for` a state, by that state."""
-        out: dict[StateId, tuple[Effect, ...]] = {}
-        for effect in self._flows:
-            for target in effect.each if effect.per is Per.WEEK and effect.on is On.STORE else ():
-                if isinstance(target, StateTarget):
-                    out[target.state] = (*out.get(target.state, ()), effect)
-        return out
+        return tuple(e for e in self._flows if e.per in HOURS and e.per is not Per.NIGHT and e.unit is None and e.every == 1 and e not in self.at_post and e.id not in loaded(self.catalogue) and not by_lots(e))
 
     @cached_property
     def nightly(self) -> tuple[Effect, ...]:

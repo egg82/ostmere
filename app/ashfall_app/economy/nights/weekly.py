@@ -3,12 +3,13 @@ one state are one lot's, so that it is paid for as it comes."""
 from dataclasses import replace
 from fractions import Fraction
 
-from ...design.effects import StateTarget
+from ...design.effects import Effect, StateTarget
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..changes import shift
 from ..limits.floors import spare
+from ..limits.kinds import by_lots
 from ..limits.pot import dry
 from ..state import Economy
 from ..stores import Town, acts, amounts, number_of
@@ -23,6 +24,8 @@ def came(town: Town, state: StateId) -> Economy:
     economy, mark = town.economy, CAME + state
     if mark in economy.tallies and economy.dusk - economy.tallies[mark] < SEVEN_DAYS:
         return economy
+    if state not in _lots(town):
+        return economy
     wanted, moves = _set(town, state)
     paid = (spare(town, store) // int(-n * QUANTITY_SCALE / wanted) for _, store, n in moves if n < 0)
     if not (lots := min((wanted, *paid))):
@@ -33,18 +36,28 @@ def came(town: Town, state: StateId) -> Economy:
 
 
 def every_week(town: Town) -> Economy:
-    for state in town.plan.weekly:
+    for state in _lots(town):
         town = replace(town, economy=came(town, state))
     return town.economy
 
 
 def on_order(town: Town) -> tuple[tuple[EffectId, StoreId, Fraction], ...]:
     """What a week's lots come to in each store as the number stands, below 0 for out of it. For the stores page alone."""
-    return tuple(move for state in town.plan.weekly for move in _set(town, state)[1])
+    return tuple(move for state in _lots(town) for move in _set(town, state)[1])
+
+
+def _lots(town: Town) -> dict[StateId, tuple[Effect, ...]]:
+    """Each lot's rates, by the state that says how many there are."""
+    out: dict[StateId, tuple[Effect, ...]] = {}
+    for effect in town.plan.catalogue.effects.values():
+        for target in effect.each if by_lots(effect) else ():
+            if isinstance(target, StateTarget):
+                out[target.state] = (*out.get(target.state, ()), effect)
+    return out
 
 
 def _set(town: Town, state: StateId) -> tuple[int, tuple[tuple[EffectId, StoreId, Fraction], ...]]:
     """How many lots are set, and what they all move. None of them while the pot is dry."""
-    rates = tuple(e for e in town.plan.weekly[state] if acts(town, e))
+    rates = tuple(e for e in _lots(town).get(state, ()) if acts(town, e))
     wanted = int(number_of(town, (StateTarget(state),))) if rates and not dry(town) else 0
     return wanted, tuple((e.id, store, n) for e in rates if wanted for store, n in amounts(town, e))

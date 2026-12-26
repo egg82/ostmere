@@ -194,7 +194,7 @@ def apply(economy: Economy, catalogue: Catalogue, facts: Facts, changes: tuple[C
                 after = sent(town, card, people)
             case Chosen(card, setting):
                 after = chosen(town.economy, card, setting)
-                after = came(replace(town, economy=after), setting) if setting in town.plan.weekly else after
+                after = came(replace(town, economy=after), setting)
             case SeasonTurned(by):
                 billed = paying.season_turned(replace(town, economy=pelts.turned(replace(town, economy=worn(town)), by)), by, lambda at: turned(at, True, night=False)[0])
                 after, sets = billed.economy if held_back(billed.economy) else rested(billed.economy), [*sets, *billed.sets]
