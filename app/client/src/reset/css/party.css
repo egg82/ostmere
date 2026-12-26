@@ -36,6 +36,8 @@
 
 .party-foot { position: sticky; z-index: 2; bottom: var(--bar-h); margin: .9rem -1rem -1rem; padding: .6rem 1rem .75rem; background: var(--bg); border-top: 1px solid var(--ink-dim); }
 .party-board > .party-foot { margin-top: .9rem; }
+/* The sheet stands beside the page's columns, not in the home screen: the foot sticks above the sheet's Close, at the tabs' height. */
+.card-sheet { --bar-h: calc(3.75rem + env(safe-area-inset-bottom)); }
 /* The foot is never taller than the screen leaves: the odds give way first, then the words under them, and Send never does. */
 .party-foot { display: flex; flex-direction: column; box-sizing: border-box; max-height: calc(100dvh - var(--goal-h, 0px) - var(--bar-h)); }
 .outcomes { flex: 0 1000 auto; min-height: 2.5rem; max-height: 20dvh; overflow-y: auto; }
