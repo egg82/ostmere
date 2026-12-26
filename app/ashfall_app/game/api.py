@@ -186,12 +186,12 @@ def party(save: Save, catalogue: Catalogue, card: CardId, people: tuple[PersonId
 
 
 def forecast(save: Save, catalogue: Catalogue, until: int, trying: tuple[Action, ...] = (),
-             stop: Stop | None = None, paced: bool = False) -> Forecast | Refusal:
+             stop: Stop | None = None, paced: bool = False, of: CardId | None = None) -> Forecast | Refusal:
     """When things land if nobody looks in, with `trying` applied first to a copy. It moves time as `advance` does, by the same steps,
     so what it says is what happens. It is slow on a full save: `stop` bounds the work, and Forecast.until says how far it got.
-    `paced`: what lies past that has a time too, by the pace of the look (SC40)."""
+    `paced`: what lies past that has a time too, by the pace of the look (SC40). `of`: only this card's time is wanted."""
     copy = attempt(save, catalogue, trying)
-    return copy if isinstance(copy, Refusal) else ahead(copy, catalogue, until, stop, paced)
+    return copy if isinstance(copy, Refusal) else ahead(copy, catalogue, until, stop, paced, of)
 
 
 def goals(save: Save, catalogue: Catalogue) -> tuple[GoalView, ...]:

@@ -4,7 +4,7 @@ import type { Wire } from "../../api/reset";
 import { el, setText } from "../../ui/dom";
 import { freeId } from "../mixes/editing";
 import { landsIn } from "../mixes/facts";
-import { Forecast, Way } from "../mixes/forecast";
+import { Asking } from "../mixes/forecast";
 import { KEYS, keyFace, OUT } from "../mixes/keys";
 import { kept, withShare } from "../mixes/shares";
 import { takesOut } from "../mixes/takeout";
@@ -35,12 +35,18 @@ function startShare(view: View, card: string, share: number): Action {
 export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, marked: (card: Wire["Card"]) => number | null = () => null): Part {
   const node = el("section", "card-ask");
   const question = el("p"), row = el("div", "mt-keys");
-  const way = new Way();
   let shown: { card: Wire["Card"]; view: View } | null = null;
   /** What the times on the keys answer: each asking costs the server, so a redraw with the same asks nothing. Null: to be asked. */
   let asked: string | null = null;
   let sheet: Element | null = null;
   const doing = new Doing(ctx, () => { node.setAttribute("aria-busy", String(doing.busy)); });
+  // one request answers for all the keys, so that their times come in together
+  const times = new Asking<Wire["Times"]>((trying) => ctx.actions.times(shown!.card.card, trying), () => ctx.actions.open(), () => {
+    timed.forEach(({ when }, i) => {
+      const one = times.after?.times[i];
+      setText(when, one ? landsIn(ctx, one.lands_at, one) ?? "" : "");
+    });
+  });
   const made = keys.map((key) => {
     const b = el("button"), share = el("b", "", String(key)), when = el("span");
     b.type = "button";
@@ -50,13 +56,9 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
       void doing.ask(startShare(shown.view, shown.card.card, keyShare(key))).then((got) => { if (got === "done") node.closest("dialog")?.close(); });
     });
     row.append(b);
-    const forecast: Forecast = new Forecast(ctx.actions, () => { paint(); }, false, way);
-    const paint = (): void => {
-      const after = forecast.after, landing = after?.landings.find((l) => l.card === shown?.card.card);
-      setText(when, after && landing ? landsIn(ctx, landing.lands_at, after) ?? "" : "");
-    };
-    return { key, b, forecast, paint };
+    return { key, b, when };
   });
+  const timed = made.filter(({ key }) => key !== OUT);
   row.setAttribute("role", "group");
   node.append(question, row, doing.said);
   return {
@@ -74,17 +76,16 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
       setText(question, ctx.word("share_ask"));
       // an everyday job never ends, so no key says when; it is taken out only where it is in
       const every = everyDay(card), has = every ? shareNow(view, card.card) : 0;
-      const trying = every ? [] : made.map(({ key }) => startShare(view, card.card, keyShare(key)));
+      const trying = every ? [] : timed.map(({ key }) => startShare(view, card.card, keyShare(key)));
       const now = JSON.stringify([view.actions, trying]), ask = now !== asked;
       asked = now;
-      made.forEach(({ key, b, forecast, paint }, i) => {
+      made.forEach(({ key, b, when }) => {
         keyFace(ctx, key, b, b.querySelector("b")!);
         b.hidden = key === OUT && has === 0;
         b.setAttribute("aria-pressed", String((every ? (has > 0 && keyShare(key) === has) : marked(card) === key)));
-        if (every || key === OUT) return;
-        if (ask) forecast.try([trying[i]!]);
-        else paint();
+        when.hidden = every || key === OUT;
       });
+      if (ask && !every) times.try(trying);
     },
   };
 }

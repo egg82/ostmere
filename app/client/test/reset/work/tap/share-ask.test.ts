@@ -1,5 +1,6 @@
 // A job with no share in the player's mix: its card asks how much of the day it gets, and a key does it all at once (765).
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import type { Wire } from "../../../../src/api/reset";
 import { changed, page, payload, wait } from "../../page";
 import { at, row, send, sheet, tap } from "../tiles";
@@ -13,15 +14,19 @@ const shown = (others: string | null = null): Wire["View"] => at([{ upside: "pla
   days: [day("player", "main"), ...(others ? [day(others, "main")] : [])], mixes: [{ ...base.mixes[0]!, mix: "main", name: "Main", parts: MIX, retired: null }],
 });
 
-const sent: Wire["Action"][] = [], tried: Wire["Action"][] = [];
+const sent: Wire["Action"][] = [], tried: Wire["Action"][] = [], askings: string[] = [];
+let held = Promise.resolve(), answer = (): void => undefined;
+const hold = (): void => { held = new Promise((done) => { answer = done; }); };
 let view = shown();
 const p = await page(["thirty_cards"], (s) => {
   const { open } = s;
   s.open = async () => changed(await open.call(s), () => view);
-  s.preview = async ({ trying }) => {
+  s.times = async ({ card, trying }) => {
+    askings.push(card);
     tried.push(...trying);
-    const until = view.at + 86_400;
-    return { kind: "preview", until_at: until, whole: true, bar: view.bar, landings: [{ card: "x1", name: "", lands_at: view.at + 7200, short_of: null }], goals: [], rows_full: [], skill_levels: [], mix_names: [], stores_after: [] };
+    await held;
+    // one share's time can't be told
+    return { kind: "times", times: trying.map((_, i) => (i === 3 ? null : { lands_at: view.at + 7200, until_at: view.at + 86_400 })) };
   };
   s.act = async (request) => { sent.push(request.action); return { kind: "view", view } as Wire["Shown"]; };
 });
@@ -34,15 +39,27 @@ assert.equal(row(p, "x1").querySelector(".card-upside")!.hidden, false);
 assert.equal(titles()[0], "card 1");
 assert.ok(row(p, "x1").classList.contains("ready"));
 
+hold();
 await tap(p, "x1");
 await wait(600);
+// the five are asked in one request
+assert.deepEqual(askings, ["x1"]);
+assert.equal(tried.length, 5);
+const whens = (): string[] => keys().map((b) => b.querySelector("span")!.textContent);
+assert.deepEqual(whens(), ["", "", "", "", ""]);
+// their times come in together, and the one that can't be told has none
+answer();
+await wait(20);
+assert.deepEqual(whens().map((t) => t !== ""), [true, true, true, false, true]);
+// the room for them is kept from the start, so nothing moves as they come
+assert.ok(/^\.card-ask > \.mt-keys > button > span:not\(\[hidden\]\) \{ display: block; min-height: 1lh;/m.test(readFileSync("src/reset/css/work.css", "utf8")));
+assert.ok(keys().every((b) => !b.querySelector("span")!.hidden));
 assert.equal(sheet(p, "x1").querySelector(".card-ask p")!.textContent, "How much of your day goes into it?");
 assert.deepEqual(keys().map((b) => b.querySelector("b")!.textContent), ["10", "25", "33", "50", "75"]);
 assert.ok(keys().every((b) => b.getAttribute("aria-pressed") === "false"));
-assert.ok(keys()[1]!.querySelector("span")!.textContent.length > 0, "each key says when");
 assert.equal(sheet(p, "x1").querySelector(".card-start")!.hidden, true);
 assert.equal(sent.length, 0);
-assert.equal(tried.filter((a) => a.kind === "start_share").length >= 5, true);
+assert.ok(tried.every((a) => a.kind === "start_share"));
 
 // a redraw with the same actions asks nothing; another count, or the card opened again, asks
 const asked = tried.length;
@@ -53,13 +70,16 @@ send(p, view = { ...view, actions: view.actions + 1 });
 await wait(900);
 assert.equal(tried.length, asked + 5);
 sheet(p, "x1").close();
+hold();
 await tap(p, "x1");
 await wait(900);
 assert.equal(tried.length, asked + 10);
+// and a key works before the answer is there
 
 keys()[1]!.click();
 await wait();
 assert.deepEqual(sent, [{ kind: "start_share", card: "x1", mix: "main", parts: [CARD("x0", 2000), CARD("x9", 5500), CARD("x1", 2500)] }]);
+answer();
 
 // where somebody else runs the same mix, what is sent is a copy (773)
 sent.length = 0;

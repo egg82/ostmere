@@ -47,21 +47,27 @@ def tried(save: Save, catalogue: Catalogue, trying: Sequence[Action]) -> Save | 
     return save
 
 
-def ahead(save: Save, catalogue: Catalogue, until: int, stop: Stop | None, paced: bool = False) -> Forecast:
-    """`paced`: what the look didn't reach goes by the pace of what it saw (`by_pace`)."""
+def ahead(save: Save, catalogue: Catalogue, until: int, stop: Stop | None, paced: bool = False, of: CardId | None = None) -> Forecast:
+    """`paced`: what the look didn't reach goes by the pace of what it saw (`by_pace`). `of`: only this card's landing is wanted, so
+    the look ends as it lands."""
     goals = tuple(card.id for card in desk(save, catalogue, Seam()).cards if goes(card))
     watch = _Watch(save.economy, goals, catalogue.effects)
 
-    def run(economy: Economy, made: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None, over: Over | None) -> Step:
-        return steps.run(economy, made, facts, to, seed, watched, watch.see, over)
+    landed = False
 
-    gone = go(save, catalogue, until, replace(Seam(), run=run), stop)
+    def run(economy: Economy, made: Catalogue, facts: Facts, to: int, seed: int, watched: frozenset[StateId] | None, over: Over | None) -> Step:
+        nonlocal landed
+        step = steps.run(economy, made, facts, to, seed, watched, watch.see, over)
+        landed = landed or of in watch.home or any(done is not None and done.card == of for done in (*step.earlier, step.finished))
+        return step
+
+    gone = go(save, catalogue, until, replace(Seam(), run=run), lambda: landed or stop is not None and stop())
     lands = dict[CardId, int]()
     for done in gone.finished:
         lands.setdefault(done.card, done.at)
     landings = tuple(Landing(card, lands.get(card, watch.home.get(card)), watch.short.get(card)) for card in goals)
     found = Forecast(gone.save.economy.time, landings, watch.rates or {}, watch.fills, watch.empties, {})
-    if not paced or found.until <= save.economy.time:
+    if not paced or landed or found.until <= save.economy.time:
         return found
     then = desk(gone.save, catalogue, Seam())
     return by_pace(save.economy, then.at, then.facts, found, watch.levelled)

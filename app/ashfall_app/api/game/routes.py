@@ -15,7 +15,7 @@ from ...game.actions import Refusal, Why
 from ...game.save import Save
 from ...game.screen import View
 from ...game.work import Named
-from ...saves.towns.interface import ActionsLimited, Behind, NoTown, Now, Refused, Tried, TownUnavailable
+from ...saves.towns.interface import ActionsLimited, Behind, NoTown, Now, Refused, Timed, Tried, TownUnavailable
 from ...engine.core.ids import CardId, LineKey
 from ...game.views.book import BookPart, PartView
 from ...game.told import Beside, LinkTo
@@ -30,7 +30,7 @@ from .convert_words import day_line
 from .convert_work import block
 from .names import Names
 from .picture import Credit, Credits
-from .requests import ActRequest, BeginRequest, DayRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest
+from .requests import ActRequest, BeginRequest, DayRequest, LookRequest, OpenRequest, PartyRequest, PreviewRequest, TimesRequest
 
 _SETTINGS = Beside(LinkTo.PART, "settings")
 
@@ -164,6 +164,17 @@ def add_town_routes(router: APIRouter) -> None:
                 return _not_now(got, catalogue, account, services.of(request).accounts)
             return preview(_view(got.save, catalogue, account), got.forecast, got.whole, api.goals(got.save, catalogue),
                            api.skills(got.stood, got.save, catalogue, got.forecast))
+
+    @router.post("/town/times", response_model=answers.TimesReply, operation_id="ask_times", responses=_ERRORS)
+    def ask_times(request: Request, sent: TimesRequest) -> answers.TimesReply:
+        """When the card would be done after each action by itself. Nothing is stored or counted."""
+        account, towns = session.account(request), services.of(request).towns
+        with _answered():
+            catalogue = towns.catalogue()
+            got = towns.times(account, CardId(sent.card), tuple(asked.action(a, catalogue) for a in sent.trying), sent.after)
+            if not isinstance(got, Timed):
+                return _not_now(got, catalogue, account, services.of(request).accounts)
+            return answers.Times(kind="times", times=[None if x is None else answers.When(lands_at=x[0], until_at=x[1]) for x in got.each])
 
 
 def _for_account(v: View, accounts: Accounts, account: int) -> View:

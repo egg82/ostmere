@@ -17,6 +17,7 @@ from ...db import reminders as reminder_rows
 from ...db import towns as rows
 from ...db import unit
 from ...design.catalogue import Catalogue
+from ...engine.core.ids import CardId
 from ...game import api, calendar
 from ...game.actions import Action, Refusal, Why
 from ...game.save import Save, SaveFormatError, decode, encode
@@ -24,7 +25,7 @@ from ...game.show.happened.record import Kept
 from ...game.show.seen import card_looks, pages_there, people_drawn
 from ...game.told import DaySpoken
 from ..wall import game_now, wall_budget
-from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Tried, TownUnavailable
+from .interface import ActionsLimited, Behind, NoTown, Now, Refused, Seen, Timed, Tried, TownUnavailable
 from . import record
 from .phases import log, phase, who
 
@@ -57,9 +58,9 @@ class PgTowns:
                  stop_for: Callable[[], Callable[[], bool]] = wall_budget, seed: Callable[[], int] = lambda: secrets.randbits(63)) -> None:
         """`stop_for` is called once for each request, as it begins, tries again included."""
         self._engine, self._catalogue, self._clock, self._stop_for, self._seed = engine, catalogue, clock, stop_for, seed
-        self._newest = dict[tuple[int, bool], object]()
+        self._newest = dict[tuple[int, bool | None], object]()
         """What each account asked for last on each side of the mix editor: its preview of the mix as saved (True), its other previews
-        (False), and an action, which counts for both. An open doesn't: the page opens the town every few seconds by itself."""
+        (False), the times of the share keys (None), and an action, which counts for all. An open doesn't: the page opens the town every few seconds by itself."""
 
     def catalogue(self) -> Catalogue:
         return self._catalogue
@@ -136,7 +137,27 @@ class PgTowns:
             told |= {"result": "done", "ahead_s": found.until - copy.economy.time, "landings": sum(x.at is not None for x in found.landings)}
         return Tried(copy, found, now.save, found.until >= to)
 
-    def _outrun(self, account_id: int, as_saved: bool) -> Callable[[], bool]:
+    def times(self, account_id: int, card: CardId, trying: tuple[Action, ...], after: int) -> Timed | Behind | Refused:
+        stop, outrun = self._stop_for(), self._outrun(account_id, None)
+        now = self._moved(account_id, after, stop)
+        if not isinstance(now, Now):
+            return now
+        over = lambda: stop() or outrun()
+
+        def one(action: Action) -> tuple[int | None, int] | None:
+            if over():
+                return None
+            found = api.forecast(now.save, self._catalogue, now.save.economy.time + AHEAD, (action,), stop=over, paced=True, of=card)
+            if isinstance(found, Refusal):
+                return None
+            return next(((x.at, found.until) for x in found.landings if x.card == card), None)
+
+        with phase("ahead", account_id, trying=len(trying)) as told:
+            each = tuple(one(action) for action in trying)
+            told |= {"result": "done", "told": sum(x is not None for x in each)}
+        return Timed(each)
+
+    def _outrun(self, account_id: int, as_saved: bool | None) -> Callable[[], bool]:
         """Whether the account has asked for something that replaces this preview since this call. It looks no further then: nobody
         waits for it, and it would take the time that the next request needs."""
         side = (account_id, as_saved)
@@ -144,7 +165,7 @@ class PgTowns:
         return lambda: self._newest[side] is not mine
 
     def _cut(self, account_id: int) -> None:
-        for as_saved in (False, True):
+        for as_saved in (False, True, None):
             self._newest[account_id, as_saved] = object()
 
     def _moved(self, account_id: int, after: int, stop: Callable[[], bool]) -> Now | Behind | Refused:
