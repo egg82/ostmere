@@ -12,7 +12,7 @@ from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, StartShare
+from ashfall_app.game.actions import Action, RunMix, SaveMix, Send
 from ashfall_app.game.api import advance, new_save, view
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Since
@@ -45,9 +45,8 @@ def offered(made: Catalogue) -> Save:
 
 
 def started(save: Save, made: Catalogue) -> Save:
-    """Tapped while short of the store in an older save, which no tap can do now (869), and then given its share."""
-    tapped = replace(save, economy=replace(save.economy, cards={**save.economy.cards, JOB: replace(state_of(save.economy, JOB), tapped=True)}))
-    return did(tapped, made, StartShare(JOB, MAIN, parts(tapped)))
+    """With the store short a tap is refused (869), so its share of the mix is what starts it."""
+    return did(save, made, SaveMix(MAIN, parts(save), None))
 
 
 @pytest.fixture(scope="module")
@@ -105,23 +104,17 @@ def test_one_step_and_thirty_come_to_the_same(waiting: Save, made: Catalogue) ->
 
 
 @pytest.fixture(scope="module")
-def shared(offered: Save, made: Catalogue) -> Save:
-    """With the store short the tile has no button, so the mix is what starts it."""
-    return did(offered, made, SaveMix(MAIN, parts(offered), None))
+def at_once(waiting: Save, made: Catalogue) -> Save:
+    return on(waiting, made, 30 * HOUR)
 
 
 @pytest.fixture(scope="module")
-def at_once(shared: Save, made: Catalogue) -> Save:
-    return on(shared, made, 30 * HOUR)
+def by_hours(waiting: Save, made: Catalogue) -> Save:
+    return reduce(lambda save, _: on(save, made, HOUR), range(30), waiting)
 
 
-@pytest.fixture(scope="module")
-def by_hours(shared: Save, made: Catalogue) -> Save:
-    return reduce(lambda save, _: on(save, made, HOUR), range(30), shared)
-
-
-def test_a_share_alone_has_the_store_before_the_wall(shared: Save, made: Catalogue) -> None:
-    held = on(shared, made, HOUR)
+def test_a_share_alone_has_the_store_before_the_wall(waiting: Save, made: Catalogue) -> None:
+    held = on(waiting, made, HOUR)
     assert 0 < laid(held, JOB) and not amount_in(held.economy, DAMP) and hourly(held, made, DRY, WALL) == 0
 
 
