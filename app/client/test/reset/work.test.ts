@@ -38,7 +38,7 @@ assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), [
 assert.equal(card(p, "c01").querySelector(".card-count")!.textContent, "2 / 5New stage");
 
 // one under way with nobody on it says so in its details and not on its row (rulings 461, 628)
-const nobody = "Nobody is working on this. Give it a share of your mix.";
+const nobody = "Nobody is working on this.";
 const foot = (id: string): string => card(p, id).querySelector(".card-foot")!.textContent;
 assert.equal(foot("c08"), "");
 assert.ok(!card(p, "c08").querySelector(".card-tap")!.textContent.includes(nobody));
