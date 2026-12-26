@@ -18,6 +18,7 @@ from ..state import Economy, Trip
 from ..stores import Town, acts, number_of
 from .hurts import in_bed, off_work
 from .on_it import on_it as on_it
+from .places import barred, places_of
 from .standing import Unfilled, fills, rule_for
 
 HOUR = 3600
@@ -83,7 +84,7 @@ def why_not(town: Town, card: Card, person: PersonId) -> Cant | None:
     whole = next((c for c, s in town.economy.cards.items() if s.whole_day), None) if person == PLAYER else None
     if job := busy_with(town.economy, town.plan.catalogue, person) or whole:
         return Cant(person, Why.BUSY, job)
-    if person in leaves_out(town, card):
+    if person in leaves_out(town, card) or barred(town, card, person):
         return Cant(person, Why.LEFT_OUT)
     if away(town, person):
         return Cant(person, Why.GONE)
@@ -100,13 +101,13 @@ def party_now(town: Town, card: Card) -> Party:
     nobody has to be sent, or whoever the player's rule picks (EN44)."""
     doer, state = card.doer, state_of(town.economy, card.id)
     assert isinstance(doer, ByParty)
-    places = first(doer.slots, town.facts.holds) or 0
+    places = places_of(town, card)
     could = (*doer.come, *(p for p in doer.if_empty if p not in doer.come))
     cant = {c.person: c for p in could if (c := why_not(town, card, p))}
     named = state.next_party
     if named == () and goes_again(state, card) and state.last_trip:
         named = tuple(p for p in state.last_trip.people if p != PLAYER)
-    picked = tuple(p for p in named or () if not _lost(town, p))
+    picked = tuple(p for p in named or () if not _lost(town, p) and not barred(town, card, p))
     asked = [m.who.person for m in doer.along if isinstance(m.who, PersonTarget) and town.facts.holds(m.when)]
     kept_from = [c for p in asked if (c := why_not(town, card, p))]
     missing = [cant[p] for p in picked if p in cant] + [c for c in kept_from if c.person == PLAYER]
@@ -117,7 +118,7 @@ def party_now(town: Town, card: Card) -> Party:
     unfilled = ruled if isinstance(ruled, Unfilled) else None
     by_rule = () if ruled is None or isinstance(ruled, Unfilled) else (ruled,)
     people = picked or by_rule or (tuple(p for p in doer.if_empty if p not in cant)[:places] if by_itself and not rule else ())
-    least = 1 if len(people) == 1 and people[0] in doer.alone else doer.least
+    least = 1 if len(people) == 1 and people[0] in doer.alone else min(doer.least, places)
     along = tuple(p for p in asked if p not in people and all(c.person != p for c in kept_from))
     return Party(people, along, least, places, tuple(cant.values()), not (picked or alone or by_itself or rule), tuple(missing), unfilled)
 

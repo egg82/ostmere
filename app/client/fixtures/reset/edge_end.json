@@ -146,7 +146,10 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s00"
+     {
+      "id": "s00",
+      "name": "buttons"
+     }
     ],
     "makes": [],
     "hour": null,
@@ -230,7 +233,10 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s01"
+     {
+      "id": "s01",
+      "name": "red paint"
+     }
     ],
     "makes": [],
     "hour": null,
@@ -314,7 +320,10 @@
     "done_work": null,
     "work_a_day": null,
     "gives": [
-     "s02"
+     {
+      "id": "s02",
+      "name": "tin kettles"
+     }
     ],
     "makes": [],
     "hour": null,

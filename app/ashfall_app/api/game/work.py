@@ -285,8 +285,8 @@ class Card(Wire):
     work_a_day: HandSeconds | None
     """The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""
-    gives: list[Id]
-    """The stores on screen that it makes."""
+    gives: list[Thing]
+    """The stores that it makes, had or not. One the town has never had isn't among the view's `stores`."""
     makes: list[Amount]
     """What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar
     that is begun, what is left to make. A store of `gives` that isn't here has no amount that is sure."""

@@ -5,9 +5,9 @@ from fractions import Fraction
 from hashlib import sha256
 from math import lcm
 
-from ...design.cards import Card
+from ...design.cards import ByCrew, Card
 from ...design.conditions import Atom, Fact, Facts, Name, Op, Value
-from ...design.effects import CardTarget, Do, Effect, Event, Measured, On
+from ...design.effects import CardTarget, Do, Effect, Event, Measured, On, PersonTarget, StateTarget
 from ...design.evaluate import first, reads
 from ...design.ids import PLAYER, OutcomeId, PersonId, StateId
 from ...engine.core.ids import CardId, SkillId
@@ -38,13 +38,31 @@ class Odds:
 
 def built(effect: Effect) -> bool:
     """A rate on odds that acts. The rest wait in economy/owners.py."""
-    return WORST in effect.reaches or effect.each == (MARKED,) or _betters(effect)
+    return WORST in effect.reaches or effect.each == (MARKED,) or _betters(effect) or _theirs(effect)
 
 
 def _betters(effect: Effect) -> bool:
     """Points onto the good outcome of the cards it names (r_ward_walk)."""
     cards = all(isinstance(t, CardTarget) for t in (*effect.reaches, *effect.within))
     return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and cards
+
+
+def _theirs(effect: Effect) -> bool:
+    """Points onto the good outcome of the cards it is within, where a townsperson it names is in them (ii-3/r_davy_odds). Not the
+    player's: whether that wants the player alone, no field says yet (ii-7/r_dog_guard)."""
+    named = all(isinstance(t, PersonTarget) and t.person != PLAYER for t in effect.reaches)
+    cards = bool(effect.within) and all(isinstance(t, CardTarget) for t in effect.within)
+    return effect.op is Do.ADD and effect.unit == "percent_points" and not effect.each and named and cards
+
+
+def _in_it(town: Town, card: Card, party: tuple[PersonId, ...], effect: Effect) -> bool:
+    """Somebody it names is in the party, or is who the card is for."""
+    holder = card.doer.crew if isinstance(card.doer, ByCrew) else None
+    if isinstance(holder, StateTarget):
+        there = {*party, town.facts.value((Fact.STATE, holder.state))}
+    else:
+        there = {*party, holder.person if isinstance(holder, PersonTarget) else None}
+    return CardTarget(card.id) in effect.within and any(isinstance(t, PersonTarget) and t.person in there for t in effect.reaches)
 
 
 def odds_now(town: Town, card: Card, party: tuple[PersonId, ...], settings: Mapping[StateId, Value]) -> Odds:
@@ -125,7 +143,7 @@ def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Eff
         if WORST not in effect.reaches and isinstance(effect.amount, Fraction):
             if effect.each == (MARKED,):
                 out += effect.amount * marked
-            elif CardTarget(card.id) in effect.reaches:
+            elif CardTarget(card.id) in effect.reaches or _theirs(effect) and _in_it(town, card, party, effect):
                 out += effect.amount
     return out / 100
 

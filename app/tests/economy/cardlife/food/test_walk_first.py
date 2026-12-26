@@ -2,6 +2,7 @@
 then what the kitchen gives."""
 from collections.abc import Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
@@ -142,7 +143,9 @@ def brought(made: Catalogue, kitchen: str, had: Mapping[str, int], then: str) ->
     pytest.param("stewpot", {"meals": 99}, "smokehouse", True, id="the pot goes while it is out"),
     pytest.param("smokehouse", {"smoked_strips": 99}, "stewpot", False, id="the pot comes while it is out")])
 def test_only_a_walk_that_took_meals_brings_less(made: Catalogue, kitchen: str, had: dict[str, int], then: str, cooked: bool) -> None:
-    whole = int(walk(made).pays[0][0].amount) * units(1)  # type: ignore[arg-type]
+    amount = walk(made).pays[0][0].amount
+    assert isinstance(amount, Fraction)
+    whole = int(amount) * units(1)
     load = whole * 3 // 4 if cooked else whole
     assert brought(made, kitchen, had, then) == (load, load, load)
 

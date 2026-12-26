@@ -1939,9 +1939,9 @@
             "description": "The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to\nthe hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."
           },
           "gives": {
-            "description": "The stores on screen that it makes.",
+            "description": "The stores that it makes, had or not. One the town has never had isn't among the view's `stores`.",
             "items": {
-              "$ref": "#/components/schemas/Id"
+              "$ref": "#/components/schemas/Thing"
             },
             "title": "Gives",
             "type": "array"

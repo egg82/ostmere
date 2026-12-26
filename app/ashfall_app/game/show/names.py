@@ -6,7 +6,7 @@ from ...design.ids import EffectId, PersonId
 from ...economy.hands.days import waits_of
 from ...economy.saying.mix_names import names_of
 from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
-from ...engine.core.ids import CardId
+from ...engine.core.ids import CardId, StoreId
 from ..drawn import PersonView
 from ..screen import BillView, ClaimView, RaidView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
@@ -34,7 +34,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in (*s.sources, *s.wants) if k} | {
         c for s in stores for c in s.made_by} | {r.card for day in days for r in day.rules if isinstance(r, TapRule)} | {
         e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}
-    of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | {
+    of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | _rows(cards) | {
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
         s for day in days for _, s, _ in day.full} | {s for day in days for _, why in day.line_waits for s, _ in why.short} | {
         when.store for when in waited if isinstance(when, OnStore)} | {s for row in rows for s, _ in row.price} | {
@@ -78,6 +78,12 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= _raid_names(d, raids)
     out |= kept_words(d, (*refusals, *(why for c in cards for why in c.cannot_go)))
     return {key: word for key, word in out.items() if word}
+
+
+def _rows(cards: tuple[CardView, ...]) -> set[StoreId]:
+    """What the cards make, and what they take by the hour."""
+    hours = [h for c in cards for h in (c.hour, c.round_hour) if h]
+    return {s for c in cards for s in (*c.gives, *(s for s, _ in c.makes))} | {s for h in hours for s in (*(s for s, _, _ in h.takes), *(s for s, _ in h.makes))}
 
 
 def _raid_names(d: Desk, raids: Sequence[RaidView]) -> Names:

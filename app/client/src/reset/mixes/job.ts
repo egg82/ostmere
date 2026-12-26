@@ -6,7 +6,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { whenText } from "../work/facts";
 import { fill } from "../places/townsrow";
-import { makes, storeLine, type Line as Said } from "./editor/does";
+import { makes, storeLine, unhad, type Line as Said } from "./editor/does";
 import { shared } from "./facts";
 
 const TICK_MS = 1000;
@@ -85,7 +85,7 @@ export function partJobs(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
     const waits = waitLines(ctx, day);
     const storeOf = (card: string): Said | null => {
       const [first] = makes(view, card);
-      return first ? storeLine(ctx, { view, owner, was: "view", after: null }, first, card, false) : null;
+      return first ? storeLine(ctx, { view, owner, was: "view", after: null }, first, card, false) : unhad(ctx, view, card)[0] ?? null;
     };
     const rows: Item[] = [
       ...(day?.job_parts ?? []).filter((line) => !rowed.has(line.card)).flatMap(({ card: id, share }) => view.cards.filter((c) => c.card === id).map((card) => ({ key: id, share, card, name: null, store: storeOf(id), waits: waits(id) }))),

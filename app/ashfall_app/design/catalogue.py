@@ -8,7 +8,7 @@ from itertools import groupby
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
 from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
-from .effects import CardTarget, Effect, On, Per, StateTarget
+from .effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget
 from .parts.worked_out import counted
 from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
 from .opening.needs import Need
@@ -100,6 +100,15 @@ class Catalogue:
     def shown_stores(self) -> frozenset[StoreId]:
         """Those that are stores to the player. A need of their own isn't one: it has a chip of its own and no name."""
         return self.stores - {need.store for need in self.needs}
+
+    @cached_property
+    def named_stores(self) -> frozenset[StoreId]:
+        """Those that a card names. One with room for one that nothing spends only counts that something has happened: no store."""
+        ones = {t.store for e in self.effects.values() if e.on is On.CAP and e.op is Do.SET and e.amount == 1
+                for t in e.reaches if isinstance(t, StoreTarget)}
+        spent = {s for card in self.cards.values() for case in card.inputs for s in case.value}
+        spent |= {s for card in self.cards.values() if card.standing for s, _ in card.standing.takes}
+        return self.shown_stores - (ones - spent)
 
     @cached_property
     def rounded_up(self) -> frozenset[StoreId]:

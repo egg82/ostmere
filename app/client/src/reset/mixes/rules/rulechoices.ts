@@ -48,7 +48,7 @@ function fitting(view: View, when: Rule["when"] | null | undefined): (card: View
     const met = view.rule_needs.find((n) => n.need === when.need)?.met_by ?? [];
     return (card) => met.some((c) => c.id === card.card);
   }
-  return onStore(when) && !when.over ? (card) => card.gives.includes(when.store) : () => false;
+  return onStore(when) && !when.over ? (card) => card.gives.some((g) => g.id === when.store) : () => false;
 }
 
 /** Only a level or a need can have a job tapped for it. */
