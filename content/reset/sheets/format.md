@@ -196,6 +196,7 @@ cost:o_read.roads.scribes_days   an answer's cost as it stands now
 work:lamp_glass              a card's work_hh for one stage
 stages:hall  stage:hall      how many stages a card has, and how many are done
 pays:drag_fetch.meals        what a card pays of one item
+leaves:fish_some.fish        what a card's pay of one item leaves in its pool (`leaves`)
 gives:B22.meals  takes:grown.stakes   what a scene gives or takes; in that scene's own lines, what it actually moved
                              (a take stops at what was there, and `all` is the amount), so no min() with a store is needed
 makes:cut_wood.damp_wood     what a standing card makes in a hand-hour; uses:cook_pot.roots what it takes for one of the first thing it makes

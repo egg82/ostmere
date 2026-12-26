@@ -130,6 +130,7 @@ class EffectCompiler:
                       cart_days=_maybe(record.get("cart_days")), unit=unit,
                       skips=tuple(EffectId(i) for i in skips if "/" in i), as_they_leave=bool(record.get("as_they_leave", False)),
                       held_in=held_in, meant=meant, every=int(exact(acts.get("every", 1))),
+                      leaves=None if "leaves" not in acts else exact(acts["leaves"]),
                       person=person.person if isinstance(person, PersonTarget) else None)
 
     def _word(self, field: str, acts: Record, at: str) -> Reach:
