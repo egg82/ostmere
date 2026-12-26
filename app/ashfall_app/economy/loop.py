@@ -26,7 +26,7 @@ from .hands.called import begins, full_at
 from .hands.claims import on_owed
 from .hands.heads import cant_start, fed_lacks
 from .hands.mixes import order_now
-from .hands.people import hands_now, room_now
+from .hands.people import hands_now
 from .plan import plan_of
 from .settling.alike import Known, Settled, rested
 from .settling.day import a_day
@@ -38,7 +38,7 @@ from .state import Economy, Finished, Queued, Trip
 from .bill.prices import at_once
 from .limits.floors import backings_now
 from .limits.held import how_held
-from .limits.rooms import running_now
+from .limits.rooms import room_now, running_now
 from .nights.guards import pins_down
 from .skills.learning import lifted
 from .stores import (Backing, Town, cap, open_backings, wanting)

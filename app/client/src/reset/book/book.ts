@@ -137,6 +137,7 @@ class BookTab implements Tab {
   private turn(by: -1 | 1): boolean {
     const hand = document.activeElement as HTMLElement | null, held = this.node.contains(hand);
     if (!this.over.turn(by)) return false;
+    this.kept.pageAt = 0;
     this.render();
     this.node.scrollIntoView({ block: "start" });
     if (held && (!hand?.isConnected || hand.hidden)) this.node.querySelector<HTMLElement>(".leaf-title")?.focus({ preventScroll: true });

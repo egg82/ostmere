@@ -2,7 +2,7 @@
 {"id": "btn_hen_round", "in": "card:o_hen", "seq": 2, "who": "telling", "when": "always", "text": "Build round the hen", "from": "path"}
 {"id": "card_hen_round", "in": "card:o_hen", "seq": 3, "who": "telling", "when": "always", "text": "It takes the stone crew half a day.", "from": "path"}
 {"id": "btn_hen_move", "in": "card:o_hen", "seq": 4, "who": "telling", "when": "always", "text": "Move her", "from": "path"}
-{"id": "card_hen_move", "in": "card:o_hen", "seq": 5, "who": "telling", "when": "always", "text": "Catherine will carry her to a box by Sorrel's fire. It takes no time, and Toby will mind.", "from": "path"}
+{"id": "card_hen_move", "in": "card:o_hen", "seq": 5, "who": "telling", "when": "always", "text": "Catherine will carry her to a box by Sorrel's fire. It takes no time.", "from": "path"}
 {"id": "row_o_hen", "in": "row:o_hen", "seq": 1, "who": "telling", "when": "always", "text": "What's done about the hen?", "from": "new"}
 {"id": "o_hen=round.1", "in": "o_hen=round", "seq": 1, "who": "telling", "when": "always", "text": "The stone crew build round her. The charwood for that corner goes in by hand, stick by stick, over her back. Maud sits beside her and explains each stick.", "from": "new"}
 {"id": "o_hen=move.1", "in": "o_hen=move", "seq": 1, "who": "telling", "when": "francisca_is=town", "text": "Catherine carries her off under one arm, to a box that Francisca has already put some straw in. The hen gets out twice, and is fetched back twice. Toby spends the rest of the day telling the stone crew what they may and may not stand on.", "from": "new"}

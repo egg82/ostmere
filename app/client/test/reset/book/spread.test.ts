@@ -1,6 +1,7 @@
 // The journal (SC52): up at its newest page, or the first new one, turned by Back and Next and by the arrows, one page or a
 // spread of two by the column's width, and read is what is on screen.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
 import type { Wire } from "../../../src/api/reset";
 import { page, wait, type Page } from "../page";
@@ -79,3 +80,19 @@ Object.assign(p.root.querySelector(".spread-measure")!.children[0]!, { clientWid
 await open(p, '.book-part[data-part="journal"]');
 assert.deepEqual(titles(p), [KETTLE]);
 assert.equal(all(p, ".book-spread > .book-leaf").length, 2);
+
+// the two leaves never scroll in themselves: the spread is as tall as the longer one, and .bf-page scrolls it
+const bookCss = readFileSync("src/reset/css/book.css", "utf8");
+const leafRules = bookCss.split("\n").filter((l) => /^ *\.book-spread[^{]*\{/.test(l));
+assert.ok(leafRules.length >= 3 && !leafRules.some((l) => /overflow/.test(l)), "a leaf scrolls in itself");
+assert.ok(/^\.book-spread \{[^}]* min-height: var\(--page-h\);/m.test(bookCss) && !/^\.book-spread \{[^}]*[ {;]height:/m.test(bookCss), "the spread grows with its longer page");
+
+// a turned page is read from its top, wherever the last one was left
+p = await book("visit", 900);
+await open(p, '.book-part[data-part="journal"]');
+const box = one(p, ".bf-page") as FakeEl & { scrollTop: number };
+box.scrollTop = 200;
+box.dispatchEvent(new FakeEvent("scroll"));
+turn(p, -1).click();
+await wait(5);
+assert.equal(box.scrollTop, 0, "the page turned to starts at its top");
