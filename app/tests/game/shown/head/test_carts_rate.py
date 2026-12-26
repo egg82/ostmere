@@ -36,7 +36,8 @@ def sending(made: Catalogue, way: str, has: int) -> Save:
     economy = stocked(save.economy, made)
     full = Segment(economy.time, has * QUANTITY_SCALE, 0)
     stores = {**economy.stores, StoreId("charcoal"): full, StoreId("peat"): full, StoreId("post_fuel"): full}
-    return replace(save, story=story, economy=replace(economy, stores=stores))
+    gone = {**economy.tallies, "post:cart": economy.dusk}  # today's cart has left
+    return replace(save, story=story, economy=replace(economy, stores=stores, tallies=gone))
 
 
 def shown(made: Catalogue, save: Save, store: str):
@@ -54,14 +55,12 @@ def test_the_carts_share_is_a_row_and_is_in_the_time_it_is_out(made: Catalogue, 
     assert after.now is not None and before.now is not None
     assert sum(rows.values()) == after.now.rate + after.carted
     assert after.now.rate == before.now.rate, "the amount moves as it did: a load leaves at once, with its cart"
-    assert after.empties_at is not None
-    left = (after.empties_at - after.now.since) * -(after.now.rate + after.carted)
-    assert left == pytest.approx(30 * QUANTITY_SCALE, rel=0.01)
+    assert after.empties_at == 86_400, "the next cart takes all there is (707)"
 
 
 def test_of_an_empty_store_the_carts_take_no_more_than_comes(made: Catalogue) -> None:
     found = shown(made, sending(made, "one", 0), "charcoal")
-    assert found.now is not None and found.carted == -max(0, min(A_LOAD, found.now.rate)) and found.empties_at is None
+    assert found.now is not None and found.carted == -max(0, min(A_LOAD, found.now.rate))
 
 
 def test_what_a_change_would_do_is_said_with_the_share_too(made: Catalogue) -> None:
@@ -70,5 +69,5 @@ def test_what_a_change_would_do_is_said_with_the_share_too(made: Catalogue) -> N
     ahead = Forecast(save.economy.time + 3600, (), {StoreId("charcoal"): Fraction(1)}, {}, {}, {})
     [after] = [s for s in preview(seen, ahead, True, (), ()).stores_after if s.store == "charcoal"]
     assert after.rate == RATE_SCALE - A_LOAD and after.fills_at is None
-    assert after.empties_at is not None
-    assert (after.empties_at - save.economy.time) * -after.rate == pytest.approx(30 * QUANTITY_SCALE, rel=0.01)
+    [before] = [s for s in wire_view(seen).stores if s.store == "charcoal" and s.at_place is None]
+    assert after.empties_at == before.empties_at == 86_400

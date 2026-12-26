@@ -4,7 +4,6 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from fractions import Fraction
 
-from ...economy.settling.spans import reaches
 from ...economy.steps import Forecast
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
@@ -38,11 +37,8 @@ def _goal(g: GoalView) -> rows.MixGoal:
 def _after(s: StoreView, f: Forecast) -> answers.StoreAfter:
     rate, fills, empties = math.floor(f.rates.get(s.store, 0) * RATE_SCALE), f.fills.get(s.store), f.empties.get(s.store)
     day = None if (average := f.averages.get(s.store)) is None else math.floor(average * RATE_SCALE)
-    if s.carted and s.now is not None:  # The forecast leaves the carts' share out, so the times are counted here, as the view's are.
-        rate, day = rate + s.carted, None
-        by = Fraction(rate, RATE_SCALE)
-        fills = None if s.cap is None else reaches(by, s.now.start, s.cap - s.now.start_value)
-        empties = reaches(by, s.now.start, -s.now.start_value)
+    if s.carted:  # A load is no rate of the look's: the share is put in, and the times are the view's of the tried copy (707).
+        rate, day, fills, empties = rate + s.carted, None, s.fills_at, s.empties_at
     return answers.StoreAfter(store=s.store, rate=rate, day_rate=day, fills_at=fills, empties_at=empties)
 
 

@@ -7,9 +7,12 @@ from ....design.conditions import Atom, Fact
 from ....design.effects import CardTarget, Cause, PersonTarget
 from ....design.ids import EffectId
 from ....design.saying.words import digits
+from ....economy.limits.floors import floor
 from ....economy.limits.held import gone_out
 from ....economy.nights.post import leaving
 from ....economy.nights.raids import coming
+from ....economy.plan import NIGHTFALL
+from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
 from ....economy.stores import NO_CAP, STRIPS, cap
 from ....engine.core.ids import CardId, StoreId
@@ -75,6 +78,21 @@ def _carted(d: Desk, store: StoreId, there: int, rate: Fraction) -> list[tuple[s
     return out
 
 
+def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction) -> tuple[int | None, int | None]:
+    """When it is full and when it is at nothing. `total` has the day's share of the loads in it, and is the way the store goes. One that
+    is taken of in loads goes by them (707): a cart leaves as each dawn ends."""
+    now = d.save.economy.time
+    if load := sum(n for _, of, n in leaving(d.at.town) if of == store):
+        if top is not None and there >= top:   # it is made again as soon as a load has made room
+            rate = sum((line.want for line in d.at.table.lines if line.store == store), Fraction(0))
+        fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL)
+        if total <= 0:
+            return None, empties
+        return (fills, None) if fills is not None else (None, empties)
+    return (None if top is None or top <= there or total <= 0 else reaches(total, now, top - there),
+            None if total >= 0 or there == 0 else reaches(total, now, -there))
+
+
 def store_view(d: Desk, store: StoreId) -> StoreView:
     economy, shown = d.save.economy, {c.id for c in d.cards}
     lines = [line for line in d.at.table.lines if line.store == store and line.gets]
@@ -95,8 +113,7 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     top, there = _limit(d, store), seg.start_value
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
-    fills = None if top is None or top <= there or total <= 0 else reaches(total, economy.time, top - there)
-    empties = None if total >= 0 or there == 0 else reaches(total, economy.time, -there)
+    fills, empties = _times(d, store, there, top, rate, total)
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else 0 if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
