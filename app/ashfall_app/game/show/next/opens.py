@@ -18,7 +18,7 @@ from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
 from ....economy.stores import Town
 from ....engine.core.ids import CardId, StoreId
-from ...work import Queueing, queues_as
+from ...work import Queueing, in_next, queues_as
 from ..desk import Desk
 from ..picked import lacks
 
@@ -27,7 +27,7 @@ def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     """It can't be tapped now, and waits for nothing but stores or the hands. A full store is a store too. A card left under way waits for
     the hands, unless a tap would give it them now. Never another crew's job."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
-    if kind is None or card.id in anothers(town):
+    if kind is None or not in_next(card) or card.id in anothers(town):
         return False
     if kind is Queueing.RUN:
         return lacking is not None and needs_of(town, rest_of(town.economy, card.id)) is not None

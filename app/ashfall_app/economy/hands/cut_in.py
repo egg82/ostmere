@@ -71,9 +71,9 @@ def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
     if not starts or not isinstance(head, QueuedRun):
         return economy
     if not cuts_in(replace(town, economy=economy), town.plan.catalogue.cards[head.card]):
-        return tapped(economy, head.card)
+        return tapped(replace(town, economy=economy), head.card)
     cut = _cut(replace(town, economy=replace(economy, orders=replace(economy.orders, queue=tuple(rest)))), head.card)
-    return tapped(replace(cut, orders=replace(cut.orders, queue=(head, *cut.orders.queue))), head.card)
+    return tapped(replace(town, economy=replace(cut, orders=replace(cut.orders, queue=(head, *cut.orders.queue)))), head.card)
 
 
 def _cut(town: Town, by: CardId) -> Economy:

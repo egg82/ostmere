@@ -3,7 +3,6 @@ import math
 from collections.abc import Set
 from dataclasses import replace
 
-from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
@@ -13,7 +12,7 @@ from ...economy.cardlife.theirs import named_alone
 from ...economy.cards import all_day, state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
-from ...economy.hands.line_runs import has_hands, running
+from ...economy.hands.line_runs import has_hands, running, whole
 from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
@@ -25,7 +24,7 @@ from ...engine.core.units import RATE_SCALE
 from ..actions import Refusal
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
-from ..work import DayView, QueueRow, QueueView, queues_as
+from ..work import DayView, QueueRow, QueueView, in_next, queues_as
 from .desk import Desk
 from .picked import line_waits
 
@@ -125,7 +124,7 @@ def _waiting_lines(d: Desk, cards: Set[CardId]) -> tuple[tuple[CardId, Refusal],
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
     return tuple(RuleNeedView(told.state, d.words.own[f"need:{told.state}"],
-                              tuple(card.id for card in d.cards if queues_as(card, d.facts) and cures(d.at.town, need, card)))
+                              tuple(card.id for card in d.cards if in_next(card) and queues_as(card, d.facts) and cures(d.at.town, need, card)))
                  for need, told in opened(d.at.town))
 
 
@@ -184,7 +183,7 @@ def _ruled(d: Desk) -> bool:
 
 
 def _work(d: Desk, card: CardId) -> int:
-    return int((first(d.catalogue.cards[card].work_hh, d.facts.holds) or 0) * HOUR)
+    return whole(d.at.town, d.catalogue.cards[card]) // RATE_SCALE
 
 
 def bar(d: Desk) -> DayBar:

@@ -62,16 +62,18 @@ def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
 def an_hour(town: Town, card: Card) -> tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None:
     """What an hour of work takes and makes, in engine units, or for a card that works by itself what it does in one. It goes by no share
     of a mix. None for a card that has a round, and nothing while the line is closed."""
-    return None if card.standing is None or whole(card, town.facts) else _line_hour(town, card)
+    return None if card.standing is None or whole(town, card) else _line_hour(town, card)
 
 
 def round_by_hour(town: Town, card: Card) -> tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None:
     """What a round takes and makes by the hour, for a job that has a round and never ends: the round's amounts over the hours it lasts,
     with the hands and the skill's pace that a mix works it at. None for a job that ends, one without a round, and a party's."""
-    if not goes_on(card) or isinstance(card.doer, ByParty) or not (round_hh := first(card.work_hh, town.facts.holds)):
+    if not goes_on(card) or isinstance(card.doer, ByParty):
         return None
     if card.standing:
-        return _line_hour(town, card)   # a bar's amounts over its hours come to what an hour of the line does
+        return _line_hour(town, card) if whole(town, card) else None   # a bar's amounts over its hours come to what an hour of the line does
+    if not (round_hh := first(card.work_hh, town.facts.holds)):
+        return None
     hands = hour_on(town, card.id)
     by = hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects) / round_hh
     made = {store: int(n * by) for store, n in makes(town, card).items()}

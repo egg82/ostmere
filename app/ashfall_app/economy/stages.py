@@ -4,12 +4,13 @@ from fractions import Fraction
 
 from ..design.cards import Again, ByCrew, Card
 from ..design.conditions import ALWAYS, Facts
-from ..design.effects import PersonTarget
+from ..design.effects import Per, PersonTarget
 from ..design.evaluate import first
-from ..design.ids import OPENING, PLAYER
+from ..design.ids import OPENING, PLAYER, PlaceId
 from ..engine.core.ids import StoreId
 from .state import CardState
 
+TOWN = PlaceId("town")
 OWN_DAYS = StoreId("own_days")
 """An input that is no store: days of the player's whole share. The stage lasts that long (EN105)."""
 
@@ -68,6 +69,21 @@ def costs(card: Card) -> bool:
     return any(n for case in card.inputs for store, n in case.value.items() if store != OWN_DAYS)
 
 
+def of_every_day(card: Card) -> bool:
+    """One in the town with no last time that is anybody's or the player's by name, has no setting, and pays nothing per time or per thing."""
+    if card.place != TOWN or not goes_on(card) or card.on_tasks or card.hours_out is not None or not isinstance(card.doer, ByCrew):
+        return False
+    return card.doer.crew in (None, PersonTarget(PLAYER)) and not card.settings and not any(e.per in (Per.ONCE, Per.EACH) for e, _ in card.pays)
+
+
+def runs_by_tap(card: Card) -> bool:
+    """An everyday job of a later stretch, a line of the mix or not, whose one round a tap gives all of the player's hands (854). The
+    opening's own go by their records."""
+    if card.stretch == OPENING or not of_every_day(card):
+        return False
+    return not card.standing.by_itself and bool(card.standing.makes) if card.standing else any(case.value for case in card.work_hh)
+
+
 def taps(card: Card, facts: Facts) -> bool:
     """A job that costs something (SC81), a card with stages that the player does, and one whose outcome a crew brings, wait to be sent
     (ruling 339). A party's own is whoever picks it."""
@@ -80,6 +96,8 @@ def taps(card: Card, facts: Facts) -> bool:
 
 def takes_hands(card: Card, facts: Facts) -> bool:
     """A tap of it has all of the player's hands until its bar is full."""
+    if runs_by_tap(card):
+        return card.standing is None
     return taps(card, facts) and card.stretch == OPENING and isinstance(card.doer, ByCrew) and not card.passes and not own_days(card, facts)
 
 

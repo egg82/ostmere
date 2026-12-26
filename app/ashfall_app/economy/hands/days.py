@@ -157,11 +157,13 @@ class QueuedMix:
 
 @dataclass(frozen=True)
 class QueuedRun:
-    """A line of the mix is run once: it has all of the hands until `done` comes to the card's `work_hh`."""
+    """A line of the mix is run once: it has all of the hands until `done` comes to its one round."""
 
     card: CardId
     done: int = 0
     """In thousandths of a hand-second. The game counts it, and what an action says of it is not read."""
+    of: int = 0
+    """The round as it was when it began, for a line of a later stretch: its length goes by the line's rate, which may change (854)."""
 
 
 type Queued = QueuedTap | QueuedMix | QueuedRun

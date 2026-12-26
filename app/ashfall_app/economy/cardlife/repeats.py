@@ -58,7 +58,7 @@ def begun(at: Instant) -> Bar | None:
     if at.table.piles:
         return None
     if run is not None:
-        pace, size = rate_of(town, at.table.each, run.card), whole(town.plan.catalogue.cards[run.card], town.facts)
+        pace, size = rate_of(town, at.table.each, run.card), whole(town, town.plan.catalogue.cards[run.card])
         return None if run.done or (ends := reaches(pace, now, size)) is None else Bar(run.card, True, pace, size, ends)
     if not (cards := [card for card in town.economy.cards if _comes_round(town.plan, town.economy, card)]):
         return None

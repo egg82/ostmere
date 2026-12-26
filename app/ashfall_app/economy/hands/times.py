@@ -1,40 +1,80 @@
-"""How often a card that repeats was done. One with a bar of its own counts its stages. A line of the mix has none, so what the player's
-hands put in is kept, and a round is each whole bar of it, however the work was asked for."""
+"""How often a card that repeats was done, and the round that the player's hands are on. One with a bar of its own counts its stages. A
+line of the mix has none, so what the player's hands put in is kept, and a round is each whole bar of it, however the work was asked for."""
 from ...design.cards import Again, Card
 from ...design.conditions import Facts
-from ...design.ids import PLAYER
-from ...engine.core.units import RATE_SCALE
+from ...design.ids import OPENING, PLAYER
+from ...engine.core.segments import Segment
+from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..cards import state_of
 from ..settling.spans import reaches
+from ..stages import runs_by_tap
 from ..state import Economy
 from ..stores import Town
-from .line_runs import Each, bar_now, put_in, rate_of, running, whole
+from .line_runs import Each, bar_now, by_sheet, left, put_in, rate_of, running, whole
 
 WORKED = "worked:"
-"""A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill."""
+"""A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill. For a line of a later
+stretch, whose rounds may differ in length, what is in the round it is on, with two more tallies beside it."""
+OF, TIMES = ":of", ":times"
+"""How long the round is that `WORKED` counts, as it was when that began, and how many were done before it."""
 
 
 def worked_at(town: Town, each: Each, to: int) -> dict[str, int]:
-    cards, tallies = town.plan.catalogue.cards, town.economy.tallies
-    return {WORKED + card: tallies.get(WORKED + card, 0) + more for card in each.get(PLAYER, {})
-            if cards[card].standing and whole(cards[card], town.facts) and (more := put_in(town, each, card, to))}
+    out, tallies = dict[str, int](), town.economy.tallies
+    for name in each.get(PLAYER, {}):
+        card = town.plan.catalogue.cards[name]
+        if not card.standing or not (bar := whole(town, card)) or not (more := put_in(town, each, name, to)):
+            continue
+        key = WORKED + name
+        done = tallies.get(key, 0) + more
+        if card.stretch != OPENING:
+            of, times = tallies.get(key + OF, bar), tallies.get(key + TIMES, 0)
+            if done >= of:
+                rounds, done = divmod(done - of, bar)
+                of, times = bar, times + 1 + rounds
+            out |= {key + OF: of, key + TIMES: times}
+        out[key] = done
+    return out
+
+
+def round_on(town: Town, each: Each, card: Card) -> tuple[int, int] | None:
+    """What is done of the round of the line that the player's hands are on, and how long it is, in thousandths of a hand-second: of a
+    tap's, or else of the mix's. None where they aren't on it."""
+    if card.standing is None or rate_of(town, each, card.id) <= 0 or not (bar := whole(town, card)):
+        return None
+    now = running(town.economy)
+    if run := now[1] if now else bar_now(town.economy):
+        return (run.done, run.done + left(town, run)) if run.card == card.id else None
+    done = town.economy.tallies.get(WORKED + card.id, 0)
+    return (done % bar, bar) if card.stretch == OPENING else (done, town.economy.tallies.get(WORKED + card.id + OF, bar))
+
+
+def fill_of(town: Town, each: Each, card: Card) -> Segment | None:
+    """The same round as a bar that goes at the pace of now, QUANTITY_SCALE to a whole one."""
+    if (now := round_on(town, each, card)) is None:
+        return None
+    done, bar = now
+    rate = rate_of(town, each, card.id)
+    return Segment(town.economy.time, done * QUANTITY_SCALE // bar, int(rate * RATE_SCALE * QUANTITY_SCALE / bar))
 
 
 def round_now(town: Town, each: Each, card: Card) -> tuple[int, int] | None:
-    """The hand-seconds done of the round that the player's mix is on, and when it ends. None where the mix has no hands on the line."""
-    now, rate = town.economy.time, rate_of(town, each, card.id)
-    if times_done(town.economy, card, town.facts) is None or card.standing is None or rate <= 0 or running(town.economy) or bar_now(town.economy):
+    """The hand-seconds done of the round that the player's mix is on, and when it ends; of a later stretch's line, of a tap's too. None
+    where they have no hands on the line."""
+    if card.stretch == OPENING and (times_done(town.economy, card, town.facts) is None or running(town.economy) or bar_now(town.economy)):
         return None
-    bar = whole(card, town.facts)
-    done = town.economy.tallies.get(WORKED + card.id, 0) % bar
-    ends = reaches(rate, now, bar - done)
-    return None if ends is None else (done // RATE_SCALE, ends)
+    if (now := round_on(town, each, card)) is None:
+        return None
+    ends = reaches(rate_of(town, each, card.id), town.economy.time, now[1] - now[0])
+    return None if ends is None else (now[0] // RATE_SCALE, ends)
 
 
 def times_done(economy: Economy, card: Card, facts: Facts) -> int | None:
     """None for a card that doesn't repeat by the player's own hand."""
+    if runs_by_tap(card):
+        return economy.tallies.get(WORKED + card.id + TIMES, 0) if card.standing else state_of(economy, card.id).stage
     if card.stages is not None or card.again is not Again.TAP:
         return None
     if card.standing is None:
         return state_of(economy, card.id).stage
-    return economy.tallies.get(WORKED + card.id, 0) // bar if (bar := whole(card, facts)) else None
+    return economy.tallies.get(WORKED + card.id, 0) // bar if (bar := by_sheet(card, facts)) else None

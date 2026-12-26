@@ -3,7 +3,7 @@ After it, one of anybody's day, for a job that costs something (SC81). Every oth
 from ...design.cards import Again, ByCrew, Card
 from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER
-from ..stages import costs, takes_hands, under_way
+from ..stages import costs, runs_by_tap, takes_hands, under_way
 from ..state import CardState
 from ..stores import Town
 from .mixes import has_share
@@ -21,5 +21,6 @@ def by_share(town: Town, card: Card) -> bool:
 
 
 def lent(state: CardState, card: Card, facts: Facts) -> bool:
-    """A share began its bar, or a cure cut in on it, so a tap can still give the bar all of the hands."""
-    return takes_hands(card, facts) and under_way(state) and not state.tapped
+    """A share began its bar, or a cure cut in on it, or it is an everyday job that any hands begin (854): a tap can still give the bar all
+    of the hands."""
+    return takes_hands(card, facts) and (under_way(state) or runs_by_tap(card)) and not state.tapped

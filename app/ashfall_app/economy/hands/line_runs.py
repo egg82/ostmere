@@ -8,7 +8,7 @@ from fractions import Fraction
 from ...design.cards import Card
 from ...design.conditions import Facts
 from ...design.evaluate import first
-from ...design.ids import PLAYER, PersonId
+from ...design.ids import OPENING, PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..limits.floors import spare
@@ -16,21 +16,36 @@ from ..limits.rooms import has_room, room_turns
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
+from ..stages import runs_by_tap
 from ..state import Day, Economy, Queued, QueuedRun, TapRule
 from ..stores import Town, amount_in, line_use
 from .days import stores_on
 
 HOUR = 3600
+SHORTEST = 300
+"""The least seconds of all the player's hands in a round of a later stretch's line (854)."""
 type Each = Mapping[PersonId, Mapping[CardId, Fraction]]
 
 
-def whole(card: Card, facts: Facts) -> int:
-    """Thousandths of a hand-second in its bar, at the pace the card's skill makes of an hour, as every other bar is worked."""
+def by_sheet(card: Card, facts: Facts) -> int:
+    """The bar that its record has, as `whole`."""
     return int((first(card.work_hh, facts.holds) or NONE) * HOUR) * RATE_SCALE
 
 
+def whole(town: Town, card: Card) -> int:
+    """Thousandths of a hand-second in its one round, at the pace the card's skill makes of an hour, as every bar is worked. A line of a
+    later stretch makes a whole one of its first thing in it, and more if that takes under `SHORTEST`. Nothing for a line that has none."""
+    if card.standing is None or card.stretch == OPENING:
+        return by_sheet(card, town.facts)
+    use = line_use(town, card, True) if runs_by_tap(card) else None
+    an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use else NONE
+    if an_hour <= 0:
+        return 0
+    return math.ceil(math.ceil(an_hour * SHORTEST / HOUR) / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
+
+
 def left(town: Town, entry: QueuedRun) -> int:
-    return max(0, whole(town.plan.catalogue.cards[entry.card], town.facts) - entry.done)
+    return max(0, (entry.of or whole(town, town.plan.catalogue.cards[entry.card])) - entry.done)
 
 
 def running(economy: Economy) -> tuple[int, QueuedRun] | None:
@@ -56,13 +71,20 @@ def _run_now(economy: Economy) -> QueuedRun | None:
     return now[1] if now else bar_now(economy)
 
 
-def tapped(economy: Economy, card: CardId) -> Economy:
+def _begun(town: Town, entry: QueuedRun) -> QueuedRun:
+    """With the length that its round has from its beginning to its end."""
+    card = town.plan.catalogue.cards[entry.card]
+    return entry if entry.done and entry.of or card.stretch == OPENING else replace(entry, of=whole(town, card))
+
+
+def tapped(town: Town, card: CardId) -> Economy:
     """The line has the hands, and goes on from what is done of its bar. The first entry of the queue that runs it counts, if one does."""
+    economy = town.economy
     day = economy.days.get(PLAYER, Day(None))
     n = next((n for n, entry in enumerate(economy.orders.queue) if isinstance(entry, QueuedRun) and entry.card == card), None)
     if n is None:
         return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card, bars={card: 0, **day.bars})})
-    queue = tuple(replace(entry, done=entry.done + day.bars.get(card, 0)) if at == n and isinstance(entry, QueuedRun) else entry
+    queue = tuple(_begun(town, replace(entry, done=entry.done + day.bars.get(card, 0))) if at == n and isinstance(entry, QueuedRun) else entry
                   for at, entry in enumerate(economy.orders.queue))
     return replace(barless(economy, card, tap=card), orders=replace(economy.orders, queue=queue))
 
@@ -166,9 +188,9 @@ def untapped(economy: Economy) -> Economy:
 
 def sent_again(was: tuple[Queued, ...], queue: tuple[Queued, ...]) -> tuple[Queued, ...]:
     """The player's new list, in which each run has the count that the same one of its line had in the old."""
-    counts = dict[CardId, list[int]]()
+    counts = dict[CardId, list[QueuedRun]]()
     for entry in was:
         if isinstance(entry, QueuedRun):
-            counts.setdefault(entry.card, []).append(entry.done)
-    return tuple(replace(entry, done=counts[entry.card].pop(0) if counts.get(entry.card) else 0) if isinstance(entry, QueuedRun) else entry
+            counts.setdefault(entry.card, []).append(entry)
+    return tuple((counts[entry.card].pop(0) if counts.get(entry.card) else QueuedRun(entry.card)) if isinstance(entry, QueuedRun) else entry
                  for entry in queue)

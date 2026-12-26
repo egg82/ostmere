@@ -1,0 +1,180 @@
+"""854: after the opening a tap on an everyday job does it, as in the opening: one round with all the player's hands, and the mix goes on."""
+from dataclasses import replace
+
+import pytest
+
+from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS
+from ashfall_app.design.ids import OPENING, PLAYER
+from ashfall_app.economy.stages import runs_by_tap
+from ashfall_app.economy.state import CardShare, CardState, Trip
+from ashfall_app.economy.stores import amount_in, put
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
+from ashfall_app.game.actions import RunMix, SaveMix, Send, SetQueue, Why
+from ashfall_app.game.api import Done, act, advance, new_save, view
+from ashfall_app.game.save import Save, decode, encode
+from ashfall_app.game.views.choices import CardView
+from ashfall_app.economy.state import QueuedRun
+from ashfall_app.engine.core.ids import MixId
+from tests.economy.small import HOUR
+from tests.game.past_opening import past_opening
+from tests.story.conftest import made as whole
+
+__all__ = ["whole"]
+
+LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "cut_stakes", "smoke_meat", "walk_snares")
+JOBS = ("hand_on_stone", "shovel_roofs")
+MIX = MixId("m")
+FLOOR = 300
+
+
+@pytest.fixture(scope="module")
+def made(whole: Catalogue) -> Catalogue:
+    """The real catalogue, with every job of i-1 to i-3 open."""
+    return replace(whole, cards={**whole.cards, **{CardId(c): replace(whole.cards[CardId(c)], when=ALWAYS, needs={}) for c in (*LINES, *JOBS)}})
+
+
+@pytest.fixture(scope="module")
+def town(made: Catalogue) -> Save:
+    """Just past the opening, with a mix of three jobs on, room for whatever is made and something of all that is taken."""
+    save = past_opening(new_save(made, 1, 6 * HOUR), made)
+    work = [made.cards[CardId(c)].standing for c in LINES]
+    stores = {**save.economy.stores, **{s: put(0, save.economy.time) for w in work if w for s, _ in w.makes}}
+    stores |= {s: put(6 * ONE, save.economy.time) for w in work if w for s, _ in w.takes} | {StoreId("damp_wood"): put(30 * ONE, save.economy.time)}
+    save = replace(save, economy=replace(save.economy, stores=stores))
+    parts = tuple(CardShare(CardId(c), 3333) for c in ("cut_wood", "scavenge", "dig_roots"))
+    return did(did(save, made, SaveMix(MIX, parts, "m")), made, RunMix(PLAYER, MIX))
+
+
+def did(save: Save, made: Catalogue, action: SaveMix | RunMix | SetQueue | Send) -> Save:
+    got = act(save, made, save.economy.time, action, save.actions)
+    assert isinstance(got, Done), got
+    return got.save
+
+
+def tap(save: Save, made: Catalogue, card: str) -> Save:
+    ident = CardId(card)
+    return did(save, made, SetQueue((QueuedRun(ident),), True) if made.cards[ident].standing else Send(ident, ()))
+
+
+def shown(save: Save, made: Catalogue, card: str) -> CardView:
+    return next(c for c in view(save, made).cards if c.card == card)
+
+
+def later(save: Save, made: Catalogue, seconds: int, steps: int = 1) -> Save:
+    start = save.economy.time
+    for n in range(1, steps + 1):
+        save = advance(save, made, start + seconds * n // steps).save
+    return save
+
+
+def first(save: Save, made: Catalogue, card: str) -> int:
+    work = made.cards[CardId(card)].standing
+    assert work
+    return amount_in(save.economy, work.makes[0][0])
+
+
+@pytest.mark.parametrize("card", (*LINES, *JOBS))
+def test_one_tap_is_one_round_and_the_mix_goes_on(town: Save, made: Catalogue, card: str) -> None:
+    before = shown(town, made, card)
+    assert before.lacks is None and not before.share_ask
+    run = tap(town, made, card)
+    tile = shown(run, made, card)
+    assert view(run, made).days[0].job == card and tile.ready_at is not None and tile.fill is not None
+    lasts = tile.ready_at - run.economy.time
+    assert lasts >= FLOOR
+    nearly = later(run, made, lasts - 1)
+    end = later(nearly, made, 1)
+    if card in LINES:   # others may help with a job, which then ends sooner
+        assert view(nearly, made).days[0].job == card
+    day = view(end, made).days[0]
+    assert day.job is None and day.running == MIX and not end.economy.orders.queue
+    if card in LINES:   # a whole one more than if nobody had tapped, with no mix on
+        idle = replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(town.economy.days[PLAYER], active=None)}))
+        more = first(later(tap(idle, made, card), made, lasts), made, card) - first(later(idle, made, lasts), made, card)
+        assert more >= ONE and more % ONE <= ONE // 100
+
+
+def test_a_tap_and_the_mix_give_the_same_hours(town: Save, made: Catalogue) -> None:
+    """Half an hour: taps of the three jobs by turns, as long on each as the mix is."""
+    def put_in(save: Save) -> list[int]:
+        out = list[int]()
+        for card in ("cut_wood", "scavenge", "dig_roots"):
+            t, of = save.economy.tallies, f"worked:{card}"
+            out.append(t.get(of, 0) + t.get(of + ":times", 0) * t.get(of + ":of", 0))
+        return out
+    mixed, by_hand = later(town, made, HOUR // 2), town
+    for card, times in (("cut_wood", 2), ("scavenge", 2), ("dig_roots", 1)):
+        for _ in range(times):
+            by_hand = tap(by_hand, made, card)
+            ends = shown(by_hand, made, card).ready_at
+            assert ends is not None
+            by_hand = advance(by_hand, made, ends).save
+    assert abs(by_hand.economy.time - mixed.economy.time) <= 20
+    assert all(abs(a - b) <= HOUR * 10 for a, b in zip(put_in(mixed), put_in(by_hand), strict=True)), (put_in(mixed), put_in(by_hand))
+
+
+def test_thirty_steps_are_one(town: Save, made: Catalogue) -> None:
+    run = later(tap(town, made, "dig_roots"), made, 100)
+    assert later(run, made, 3000, 30).economy == later(run, made, 3000).economy
+
+
+def test_a_second_tap_is_refused_for_the_hands_and_a_rate_that_changes_leaves_the_round(town: Save, made: Catalogue) -> None:
+    run = later(tap(town, made, "dig_roots"), made, 60)
+    got = act(run, made, run.economy.time, SetQueue((QueuedRun(CardId("cut_wood")), QueuedRun(CardId("dig_roots"))), True), run.actions)
+    assert not isinstance(got, Done) and got.why is Why.BUSY
+    assert (why := shown(run, made, "cut_wood").lacks) and why.why is Why.BUSY
+    half = replace(made, cards={**made.cards, CardId("dig_roots"): replace(made.cards[CardId("dig_roots")], when=ALWAYS)})
+    assert decode(encode(run)) == run and shown(run, half, "dig_roots").ready_at == shown(run, made, "dig_roots").ready_at
+
+
+def test_next_and_the_rules_stay_shut(town: Save, made: Catalogue) -> None:
+    got = act(town, made, town.economy.time, SetQueue((QueuedRun(CardId("cut_wood")),)), town.actions)
+    assert not isinstance(got, Done) and got.why is Why.NOT_OPENING
+    assert not any(c.may_queue for c in view(tap(town, made, "cut_wood"), made).cards)
+
+
+def test_a_tap_while_the_player_is_out_is_refused_and_the_tile_says_so(town: Save, made: Catalogue) -> None:
+    trip = next(c.id for c in made.cards.values() if c.hours_out and c.stretch != OPENING)
+    out = replace(town.economy, cards={**town.economy.cards, trip: CardState(trip=Trip((PLAYER,), (), town.economy.time, town.economy.time + HOUR, {}))})
+    away = replace(town, economy=out)
+    for card, action in (("cut_wood", SetQueue((QueuedRun(CardId("cut_wood")),), True)), ("shovel_roofs", Send(CardId("shovel_roofs"), ()))):
+        got = act(away, made, away.economy.time, action, away.actions)
+        assert not isinstance(got, Done) and got.why is Why.BUSY and got.people == ((PLAYER, trip),)
+        assert shown(away, made, card).cannot_go[0].people == ((PLAYER, trip),)
+
+
+def test_dry_and_full_start_nothing(town: Save, made: Catalogue) -> None:
+    def refusal(store: str, n: int, card: str) -> Why:
+        save = replace(town, economy=replace(town.economy, stores={**town.economy.stores, StoreId(store): put(n, town.economy.time)}))
+        got = act(save, made, save.economy.time, SetQueue((QueuedRun(CardId(card)),), True), save.actions)
+        assert not isinstance(got, Done) and shown(save, made, card).lacks == got
+        return got.why
+    assert refusal("roots", 0, "cook_pot") is Why.SHORT
+    assert refusal("stones", 10**6 * ONE, "scavenge") is Why.GREYED
+
+
+def test_the_mix_and_the_tap_have_one_length(town: Save, made: Catalogue) -> None:
+    mixed = later(town, made, 500)
+    tile, run = shown(mixed, made, "cut_wood"), shown(tap(town, made, "cut_wood"), made, "cut_wood")
+    assert tile.fill and tile.done_work is not None and tile.work == run.work
+    assert abs(tile.fill.start_value * tile.work // ONE - tile.done_work) <= 1
+    assert shown(later(town, made, 3 * HOUR), made, "cut_wood").times
+
+
+def test_a_mix_of_today_that_has_no_count_plays_on(town: Save, made: Catalogue) -> None:
+    old = replace(town, economy=replace(town.economy, tallies={k: v for k, v in town.economy.tallies.items() if not k.startswith("worked:")}))
+    assert "worked:cut_wood" in later(decode(encode(old)), made, 200).economy.tallies
+
+
+def test_a_run_written_before_a_round_had_a_length_loads(town: Save, made: Catalogue) -> None:
+    run = replace(town, economy=replace(town.economy, orders=replace(town.economy.orders, queue=(QueuedRun(CardId("forage"), 5),))))
+    written = encode(run)
+    assert written.count('"of":0,') == 1 and decode(written.replace('"of":0,', "")) == run
+
+
+def test_every_job_that_a_tap_runs_is_known_here(made: Catalogue) -> None:
+    assert {c.id for c in made.cards.values() if runs_by_tap(c) and c.stretch in ("i-1", "i-2", "i-3")} == {*LINES, *JOBS}
+
+

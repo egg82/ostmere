@@ -33,6 +33,12 @@ def has_room(town: Town, card: Card) -> bool:
                for store in made)
 
 
+def all_full(town: Town, card: Card) -> bool:
+    """No store that the line fills has room for a whole thing, and no open build wants any of it: a round would be for nothing."""
+    use, wanted = line_use(town, card, True), {store for _, store in wanting(town)}
+    return use is not None and all(store not in wanted and amount_in(town.economy, store) >= _mark(town, store) for store, _ in use.makes)
+
+
 def room_turns(town: Town, card: Card) -> list[tuple[StoreId, int]]:
     """What each store that the line makes crosses as there is room for a whole thing, as measures.Turn."""
     return [(store, _mark(town, store)) for store in _made(town, card) or ()]

@@ -3,14 +3,16 @@ from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
 from ...design.cards import ByParty, Card
-from ...design.ids import OPENING, PersonId, StateId
+from ...design.ids import OPENING, PLAYER, PersonId, StateId
 from ...economy.cardlife import parties
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
 from ...economy.hands.line_runs import can_begin, price_of
+from ...economy.cardlife.on_it import on_it
+from ...economy.limits.rooms import all_full
 from ...economy.limits.floors import spare
 from ...economy.needs.cures import unfelt
-from ...economy.stages import takes_hands
+from ...economy.stages import runs_by_tap, takes_hands
 from ...economy.state import Trip
 from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, StoreId
@@ -76,11 +78,20 @@ def _cant_go(now: parties.Party) -> Refusal | None:
     return None if now.goes else Refusal(Why.PARTY_SIZE)
 
 
+def out_on(town: Town, who: PersonId) -> CardId | None:
+    """The job whose trip has them out."""
+    cards = town.plan.catalogue.cards
+    return next((card for card, state in town.economy.cards.items() if state.trip and not cards[card].at_share and who in on_it(town.plan.catalogue, state)), None)
+
+
 def lacks(town: Town, card: Card) -> Refusal | None:
-    """Why a tap of one of the opening's cards starts nothing. None too for a card of any later stretch, which keeps the tap."""
+    """Why a tap of a card that has the hands for a round starts nothing. None too for any other of a later stretch, which keeps the tap."""
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
-    if card.stretch != OPENING:
+    later = runs_by_tap(card)
+    if card.stretch != OPENING and not later:
         return None
+    if later and (trip := out_on(town, PLAYER)):
+        return Refusal(Why.BUSY, people=((PLAYER, trip),))
     if card.standing:
         return _line_lacks(town, card)
     if not others:
@@ -93,7 +104,11 @@ def lacks(town: Town, card: Card) -> Refusal | None:
 def _line_lacks(town: Town, card: Card) -> Refusal | None:
     if held := line_held(town, card):
         return Refusal(Why.BUSY, card=held)
-    if busy_with(town) == card.id or can_begin(town, card.id):
+    if busy_with(town) == card.id:
+        return None
+    if runs_by_tap(card) and all_full(town, card):
+        return Refusal(Why.GREYED, card=card.id)
+    if can_begin(town, card.id):
         return None
     return _line_short(town, card) or Refusal(Why.GREYED, card=card.id, unfelt=unfelt(town, card))
 

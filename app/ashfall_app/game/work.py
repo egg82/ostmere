@@ -6,7 +6,7 @@ from enum import Enum
 from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
 from ..design.ids import OPENING, EffectId, PersonId, PlaceId, StateId
-from ..economy.stages import taps
+from ..economy.stages import runs_by_tap, taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
 from ..economy.state import Queued, Rule, Until
@@ -67,9 +67,14 @@ class Queueing(Enum):
     """A line of the mix."""
 
 
+def in_next(card: Card) -> bool:
+    """Next and the rules that tap take the opening's cards alone. Any other that a tap runs has that tap and nothing after it."""
+    return card.stretch == OPENING
+
+
 def queues_as(card: Card, facts: Facts) -> Queueing | None:
     """For the view and for the refusals alike. None: neither."""
-    if card.stretch != OPENING or not isinstance(card.doer, ByCrew):
+    if not (in_next(card) or runs_by_tap(card)) or not isinstance(card.doer, ByCrew):
         return None
     if card.standing is not None:
         return Queueing.RUN
