@@ -25,11 +25,12 @@ const view: Wire["View"] = at([
 ], { days: [{ ...base.days[0]!, owner: "player", running: "main", active: "main", job: null }], mixes: MIXES });
 
 const sent: Wire["Action"][] = [];
+let now = 0;
 const p = await page(["thirty_cards"], (s) => {
   const { open } = s;
   s.open = async () => changed(await open.call(s), () => view);
   s.act = async (request) => { sent.push(request.action); return { kind: "view", view } as Wire["Shown"]; };
-});
+}, () => now);
 const foot = (id: string): string => row(p, id).querySelector(".card-foot")!.textContent;
 const keys = (id: string) => sheet(p, id).querySelectorAll(".card-ask .mt-keys > button").filter((b) => !b.hidden);
 const said = (id: string): string[] => keys(id).map((b) => b.querySelector("b")!.textContent);
@@ -63,6 +64,23 @@ await wait(600);
 keys("x1").at(-1)!.click();
 await wait();
 assert.deepEqual(sent.at(-1), { kind: "start_share", card: "x1", mix: "main", parts: [{ kind: "mix", mix: "in", share: 5000 }] });
+
+// pressed again at once, here or on another card, it sends nothing (791); another key answers
+const taken = sent.length;
+await tap(p, "x2");
+await wait(600);
+keys("x2").at(-1)!.click();
+await wait();
+assert.equal(sent.length, taken);
+keys("x2")[0]!.click();
+await wait();
+assert.equal(sent.length, taken + 1);
+await tap(p, "x2");
+await wait(600);
+now += 1500;
+keys("x2").at(-1)!.click();
+await wait();
+assert.equal(sent.length, taken + 2);
 
 // one that isn't in the mix has nothing to take out
 await tap(p, "x3");

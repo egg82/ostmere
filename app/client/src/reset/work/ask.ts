@@ -7,6 +7,7 @@ import { landsIn } from "../mixes/facts";
 import { Forecast, Way } from "../mixes/forecast";
 import { KEYS, keyFace, OUT } from "../mixes/keys";
 import { kept, withShare } from "../mixes/shares";
+import { takesOut } from "../mixes/takeout";
 import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
@@ -45,7 +46,7 @@ export function askPart(ctx: ScreenContext, keys: readonly number[] = KEYS, mark
     b.type = "button";
     b.append(share, " ", when);
     b.addEventListener("click", () => {
-      if (!shown) return;
+      if (!shown || key === OUT && !takesOut(ctx.press)) return;
       void doing.ask(startShare(shown.view, shown.card.card, keyShare(key))).then((got) => { if (got === "done") node.closest("dialog")?.close(); });
     });
     row.append(b);

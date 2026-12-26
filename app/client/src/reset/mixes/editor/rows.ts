@@ -7,6 +7,7 @@ import { change, type Line } from "./does";
 import { shared } from "../facts";
 import { nudge } from "../nudge";
 import { keyFace, KEYS, OUT, THIRD } from "../keys";
+import { takesOut } from "../takeout";
 import { keyOf, PERCENT, typed, WHOLE, type Ref } from "../shares";
 
 export interface Row {
@@ -104,7 +105,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
     const b = el("button");
     b.type = "button";
     b.addEventListener("click", () => {
-      if (key === OUT) on.out(ref);
+      if (key === OUT) { if (takesOut(ctx.press)) on.out(ref); }
       else on.set(ref, key === 33 ? THIRD : key * PERCENT);
     });
     keys.append(b);
