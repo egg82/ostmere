@@ -8,7 +8,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..limits.rooms import running_now
 from ..limits.spared import spared
 from ..plan import NIGHTFALL
-from ..shares import NONE, Held, Source, Table, Use, Worker
+from ..shares import NONE, Held, Table, Use, Worker
 from ..stores import Town, acts, amounts
 
 type Asked = tuple[tuple[Use, ...], tuple[Worker, ...], Mapping[StoreId, Held], Mapping[CardId, Fraction]]
@@ -23,8 +23,6 @@ class Day:
 
     draws: Fraction
     comes: Fraction
-    by: Mapping[Source, Fraction]
-    """What of `comes` each line of the table brings. A night's own is in none."""
 
 
 def brought(town: Town) -> Mapping[StoreId, Fraction]:
@@ -42,7 +40,7 @@ def a_day(town: Town, asked: Asked, settle: Callable[[Asked], Table], store: Sto
     _, workers, held, room = asked
     if store in held:
         held = {**held, store: replace(held[store], full=False, eases=False, over=False)}
-    draws, comes, by = NONE, brought(town).get(store, NONE), dict[Source, Fraction]()
+    draws, comes = NONE, brought(town).get(store, NONE)
     now = town.economy.time
     for dark in (False, True):
         if dark is (now >= town.economy.dusk):
@@ -54,5 +52,4 @@ def a_day(town: Town, asked: Asked, settle: Callable[[Asked], Table], store: Sto
         for line in table.lines:
             if line.store == store and line.want > 0:
                 comes += HALF * line.gets
-                by[line.source] = by.get(line.source, NONE) + HALF * line.gets
-    return Day(draws, comes, by)
+    return Day(draws, comes)

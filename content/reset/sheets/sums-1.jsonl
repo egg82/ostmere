@@ -724,7 +724,6 @@
 {"stretch": "iii-7", "from": "r_snare_hides", "source": "rate:iii-7/r_snare_hides"}
 {"stretch": "iii-7", "from": "r_still_bread", "source": "rate:iii-7/r_still_bread"}
 {"stretch": "iii-7", "from": "r_table_tenth", "source": "abs(rate:iii-7/r_table_tenth)"}
-{"stretch": "iii-7", "from": "r_table_tenth over the pot's meals a day, as a percent", "source": "-rate:iii-7/r_table_tenth / game:pot_meals_day * 100"}
 {"stretch": "iii-7", "from": "r_toby_fish", "source": "abs(rate:iii-7/r_toby_fish)"}
 {"stretch": "iii-7", "from": "r_toby_oil", "source": "abs(rate:iii-7/r_toby_oil)"}
 {"stretch": "iii-7", "from": "r_toby_sing", "source": "rate:iii-7/r_toby_sing"}
@@ -779,7 +778,6 @@
 {"stretch": "iii-9", "from": "iii-8 r_bundles_rot, as a percent", "source": "rate:iii-8/r_bundles_rot * 100"}
 {"stretch": "iii-9", "from": "r_feast_slow, as a percent", "source": "abs(rate:iii-9/r_feast_slow)"}
 {"stretch": "iii-9", "from": "r_fed_hearth_low, as a percent", "source": "rate:iii-9/r_fed_hearth_low * 100"}
-{"stretch": "iii-9", "from": "r_grown_pay, as a percent of the pot's day", "source": "-rate:iii-9/r_grown_pay / game:pot_meals_day * 100"}
 {"stretch": "iii-9", "from": "r_grown_pay", "source": "abs(rate:iii-9/r_grown_pay)"}
 {"stretch": "iii-9", "from": "r_quarry_half, as a percent", "source": "rate:iii-9/r_quarry_half * 100"}
 {"stretch": "iv-1", "from": "wasp_cure's odds with wasps_late, out of 100", "source": "odds:wasp_cure.whoever_holds_the_ladder_is_stung_and_laid_up_for_a_day_or_two"}
