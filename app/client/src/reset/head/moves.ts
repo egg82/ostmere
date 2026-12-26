@@ -30,9 +30,12 @@ export function taken(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLEle
 }
 
 /** "2 → 4 / 12", the last its limit. Null: how much comes isn't sure, or nobody has counted what there is. */
-export function given(ctx: ScreenContext, view: View, card: Card, store: Store): (Node | string)[] | null {
-  const units = card.makes.find((m) => m.store === store.store)?.units;
-  if (units === undefined || !store.now) return null;
+export function given(ctx: ScreenContext, view: View, card: Card, made: { store: string; row: Store | undefined }): (Node | string)[] | null {
+  const units = card.makes.find((m) => m.store === made.store)?.units, store = made.row;
+  if (units === undefined) return null;
+  // of a store that the town has never had there is none, and no limit is known
+  if (!store) return [change(ctx, itemsStored(undefined, 0), itemsStored(undefined, units))];
+  if (!store.now) return null;
   const there = heldAt(store.now, ctx.now());
   // of a round that the hands are on the view has what was left as it was sent
   const from = handsOn(view, card) ? heldAt(store.now, view.at) : there;

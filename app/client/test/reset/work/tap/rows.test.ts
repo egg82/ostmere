@@ -71,7 +71,7 @@ assert.deepEqual(order(), ["x0", "x1", "x2"]);
 
 // what it needs, have and need where it is short, and what it gives, with the store's mark when that is full
 const stores = [store("dry wood", 2), store("wattle", 18), store("damp wood", 9)];
-p = await up(at([{ price: [price("damp wood", 7, 9)], gives: ["dry wood", "wattle"], upside: "Warmer nights." }, { price: [price("roots", 3, 0)], upside: "Warmer nights." }], { stores }));
+p = await up(at([{ price: [price("damp wood", 7, 9)], gives: ["dry wood", "wattle"].map((id) => ({ id, name: id })), upside: "Warmer nights." }, { gives: [], price: [price("roots", 3, 0)], upside: "Warmer nights." }], { stores }));
 assert.deepEqual(["x0", "x1"].map((id) => row(p, id).querySelector(".card-upside")!.hidden), [true, false], "gone from a row that gives to a store, kept beside what is short");
 const facts = (id: string, on: string): string[] => row(p, id).querySelectorAll(on).map((n) => n.textContent);
 assert.deepEqual(facts("x0", ".card-need"), ["damp wood now 9 →  after 2"]);
@@ -80,7 +80,7 @@ assert.deepEqual(facts("x0", ".card-give"), ["→ dry wood", "wattle"]);
 assert.deepEqual(facts("x0", ".card-full"), ["full"]);
 assert.equal(row(p, "x0").querySelectorAll(".card-give")[1]!.nextElementSibling!.textContent, "full", "after the store that is full");
 assert.deepEqual(facts("x1", ".card-need b"), ["0 / 3"]);
-assert.deepEqual(facts("x1", ".card-give"), [], "a card that makes nothing the player has");
+assert.deepEqual(facts("x1", ".card-give"), [], "a card that makes nothing");
 
 // how often it was done is in the details and not on the row, from the first time on
 p = await up(at([{ times: 12 }]));

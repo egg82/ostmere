@@ -657,9 +657,9 @@ export interface components {
             work_a_day: components["schemas"]["HandSeconds"] | null;
             /**
              * Gives
-             * @description The stores on screen that it makes.
+             * @description The stores that it makes, had or not. One the town has never had isn't among the view's `stores`.
              */
-            gives: components["schemas"]["Id"][];
+            gives: components["schemas"]["Thing"][];
             /**
              * Makes
              * @description What the round it is on or that is next puts in the stores of `gives`, as things are now, before their room limits it: of a line's bar

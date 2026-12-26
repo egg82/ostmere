@@ -115,18 +115,23 @@ function haveOf(ctx: ScreenContext, have: string): (Node | string)[] {
   return [pre, el("b", "need-have", have), post];
 }
 
-/** The stores it makes, of those the player has, with those whose overflow wastes its work. */
-export function madeBy(view: View, card: Card): View["stores"] {
+/** A store that a job makes. `row` is the Stores page's, which has none of a store that the town has never had. */
+export interface Made { store: string; name: string; row: View["stores"][number] | undefined }
+
+/** The stores it makes, had or not (SC80), with those whose overflow wastes its work. */
+export function madeBy(view: View, card: Card): Made[] {
   const wasting = fullOf(view, card.card);
-  return view.stores.filter((s) => card.gives.includes(s.store) || wasting.some((f) => f.store === s.store));
+  const had = view.stores.filter((s) => card.gives.some((g) => g.id === s.store) || wasting.some((f) => f.store === s.store));
+  return [...had.map((s) => ({ store: s.store, name: s.name, row: s })),
+    ...card.gives.filter((g) => !view.stores.some((s) => s.store === g.id)).map((g) => ({ store: g.id, name: g.name, row: undefined }))];
 }
 
-/** The stores it makes, of those the player has, now and after where it is sure how much comes; each that is full says so, as does one whose overflow wastes its work. */
+/** The stores it makes, now and after where it is sure how much comes; each that is full says so, as does one whose overflow wastes its work. */
 export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement[] {
   const wasting = new Set(fullOf(view, card.card).map((f) => f.store)), made = madeBy(view, card);
   const waits = card.no_room && !worked(view, card);
   return made.flatMap((s, i) => {
-    const full = wasting.has(s.store) || lasts(ctx, s)?.shape === "full", moved = full ? null : given(ctx, view, card, s);
+    const full = wasting.has(s.store) || fullHere(ctx, s), moved = full ? null : given(ctx, view, card, s);
     const units = full ? 0 : card.hour?.makes.find((m) => m.store === s.store)?.units ?? 0;
     const rate = units && !underWritten(units) ? [el("b", "", ctx.word("per_hour", { n: `+${itemsRate(units)}` }))] : null;
     const name = el("span", "card-give", full || moved || rate || i > 0 ? s.name : `\u2192 ${s.name}`);
@@ -134,6 +139,9 @@ export function givesOf(ctx: ScreenContext, view: View, card: Card): HTMLElement
     return full ? [name, el("span", waits ? "card-full no-room" : "card-full", ctx.word("full"))] : [name];
   });
 }
+
+/** At its limit now. */
+export const fullHere = (ctx: ScreenContext, made: Made): boolean => made.row !== undefined && lasts(ctx, made.row)?.shape === "full";
 
 /** What is left while it is under way, else how long it takes: the time alone. A line with no bar has none. */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {

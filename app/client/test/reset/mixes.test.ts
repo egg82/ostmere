@@ -152,7 +152,7 @@ assert.deepEqual(await words(["The gate", 7000, false], [null, 5000, true]), [["
 
 // SC40: the goal's store on its line shows the cards that make it, and the same tap goes back
 const rope = structuredClone(payload<Wire["Shown"]>("largest_mix"));
-const made = rope.view.cards.find((c) => c.card === "c05")!.gives[0]!;
+const made = rope.view.cards.find((c) => c.card === "c05")!.gives[0]!.id;
 const holding = rope.view.stores.find((s) => s.store === made)!;
 const moves = { ...after, landings: [{ ...after.landings[0]!, lands_at: rope.view.at + 9 * 86_400, short_of: { id: made, name: holding.name } }] };
 p = await theirs(["largest_mix"], (server) => {
@@ -180,7 +180,7 @@ p = await opened(["quiet"], (server) => {
 });
 assert.deepEqual([listed(p), headName(p), one(p, ".mix-head .mix-new").textContent], [[], "New mix", "New mix"]);
 // SC39: what the first mix would do shows before it is saved, as an edit of any other does
-const maker = none.view.cards.find((c) => c.gives.includes(slow.store))!.card;
+const maker = none.view.cards.find((c) => c.gives.some((g) => g.id === slow.store))!.card;
 addCard(p, maker);
 await wait(200);
 assert.ok(/\+0\.04(?!\d)/.test(rowTexts(p)[0]!), "a slow rate is never written as nought, and has two places");

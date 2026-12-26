@@ -22,7 +22,7 @@ const p = await page(["mixes/small"], (server) => {
       cards: [...v.cards,
         job("y0", "Dig", { hour: hour([takes("damp", 6, 2)], [makes("roots", 6), makes("ash", 4)]) }),
         job("y1", "Rake", { hour: hour([takes("damp", 1, 2)], [makes("roots", 0.004)]) }),
-        job("y2", "Mend", { gives: ["ash"] }),
+        job("y2", "Mend", { gives: [{ id: "ash", name: "ash" }] }),
         job("y4", "Fetch", { round_hour: hour([takes("damp", 1, 2)], [makes("roots", 12), makes("ash", 1)]) }),
         job("y3", "Dig", { hour: hour([], [makes("roots", 3)]), crews_job: true })],
     };

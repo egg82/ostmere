@@ -4,7 +4,7 @@ import type { Wire } from "../../../api/reset";
 import { waitLines } from "../../shell/refusal";
 import type { ScreenContext, View } from "../../shell/screen";
 import { restLines } from "./after";
-import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was } from "./does";
+import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was, unhad } from "./does";
 import { edited, type Draft } from "../drafts";
 import type { Editing } from "../editing";
 import { idleIn, idlePercent, nameOf, noMixOn } from "../facts";
@@ -60,8 +60,9 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
   const lines = (ref: Ref, isOpen: boolean): Line[] => {
     if (ref.kind !== "card") return [];
     const stores = makes(view, ref.id);
-    if (!isOpen) return stores.slice(0, 1).map((s) => storeLine(ctx, sides, s, ref.id, true));
-    return [...[...stores, ...takes(ctx, sides, ref.id)].map((s) => storeLine(ctx, sides, s, ref.id, false)), ...skillsOf(ctx, skills, ref.id)];
+    const never = unhad(ctx, view, ref.id);
+    if (!isOpen) return [...stores.slice(0, 1).map((s) => storeLine(ctx, sides, s, ref.id, true)), ...never].slice(0, 1);
+    return [...stores.map((s) => storeLine(ctx, sides, s, ref.id, false)), ...never, ...takes(ctx, sides, ref.id).map((s) => storeLine(ctx, sides, s, ref.id, false)), ...skillsOf(ctx, skills, ref.id)];
   };
   const waits = waitLines(ctx, day);
   const said = wholes(draft.now).parts, asSaved = wholes(mix.parts).parts;
