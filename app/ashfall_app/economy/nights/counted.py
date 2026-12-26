@@ -1,4 +1,4 @@
-"""What the sheets count of raids and carts, read off the economy alone."""
+"""What the sheets count of raids, carts and the old oil, read off the economy alone."""
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 from fractions import Fraction
@@ -7,6 +7,7 @@ from ...design.conditions import Value
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
 from ..state import Economy
+from .jars import all_burned
 
 CARTS_ROBBED, FUEL_ROBBED, SMALL_CARTS = "carts:robbed", "carts:fuel", "carts:small"
 """Tallies: carts robbed on the line since `carried_up`; the carts of fuel for the post that were robbed; and one that is there while small carts run, as the line's page sets it."""
@@ -50,6 +51,7 @@ COUNTED: Mapping[str, Callable[[Economy], Value]] = {
     "carts_gone": lambda economy: economy.tallies.get(FUEL_ROBBED, 0) >= 2,
     "cart_size": lambda economy: "small" if SMALL_CARTS in economy.tallies else "big",
     "raid_took": lambda economy: economy.raids.took,
+    "old_oil_gone": all_burned,
     "gate_raided": lambda economy: any(place == "town" for place, _, _ in economy.raids.untold),
 }
 """By state."""

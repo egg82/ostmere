@@ -11,6 +11,7 @@ from ...design.ids import EffectId
 from ...design.until_change.same import Same
 from ...engine.core.ids import StoreId
 from ..hands.hours import HAND_HOURS
+from ..nights.jars import in_jars as in_jars
 from .later import town_stores
 
 NO_STORE = {HAND_HOURS, StoreId("loads"), StoreId("carry_loads"), StoreId("cart_days")}

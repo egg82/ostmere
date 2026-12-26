@@ -20,6 +20,7 @@ from ..limits.inside import inside
 from ..limits.pools import left_standing
 from ..nights.lamps import NIGHT_FACE, OPEN, SHUT, days_of_oil, nights_of_oil, road_night
 from ..plan import HOURS
+from ..nights.jars import lamp_nights_left
 from ..settling.counts import LAMPS_BEFORE
 from ..state import CardState
 from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
@@ -279,6 +280,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "store_nights_old_oil": _store_nights(OLD_OIL, BURN), "store_nights_no_old_oil": _store_nights(OLD_OIL, KEEP),
     "reserve_lamp_nights": lambda town: Fraction(amount_in(town.at.town.economy, RESERVE_OIL), QUANTITY_SCALE),
     "mine_lamp_oil": _mine_lamp_oil, "jars_burned_nights": _jars_burned_nights,
+    "old_oil": lambda town: lamp_nights_left(town.at.town.economy, town.catalogue.effects),
     "road_burn_night": lambda town: road_night(town.at.town, pair_lit=True), "road_burn_as_stands": lambda town: road_night(town.at.town),
     "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
     "section_left": lambda town: _sections(town, {}),

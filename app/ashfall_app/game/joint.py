@@ -10,6 +10,7 @@ from ..design.facts import KeptFacts
 from ..design.ids import StateId
 from ..design.until_change.same import Same
 from ..economy import arcana, crews_mixes
+from ..economy.nights.jars import JARS, brought
 from ..economy.saying import mix_names
 from ..economy.state import Economy
 from ..economy.steps import Change, Reopen
@@ -122,6 +123,8 @@ def settled(save: Save, catalogue: Catalogue, seam: Seam) -> Save:
     if (economy := stocked(save.economy, catalogue)) is not save.economy:
         save = replace(save, economy=economy)
     while True:
+        if (economy := brought(save.economy, save.story.states.get(StateId(JARS)))) is not save.economy:
+            save = replace(save, economy=economy)
         now = working(save, catalogue, seam)
         story = steps.settle(save.story, catalogue, now.rest, now.now, now.facts).story
         if story is save.story:
