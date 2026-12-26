@@ -220,8 +220,8 @@ suite still runs in seconds.
 - **`tests` runs as eight parallel shards** (`app/tools/shards.py`), dealt by measured time so each takes about the same:
   shard a is `tests/saves` less `tests/saves/catching_up`, and `tests/web`; shard c is `tests/rules`, `tests/harness`
   and `tests/api/wire`; shard d is `tests/saves/catching_up`, `tests/api_contract`, `tests/reminders`, `tests/db` and
-  `tests/accounts`; shards e to h are the new game's own suites (e `tests/design`, `tests/api/reset` and
-  `tests/game/opening/cut_in`, h `tests/game/shown`, f the rest of `tests/game` but the folders dealt to the others (`*_LEAVES`), g `tests/economy` and `tests/story`); shard b is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
+  `tests/accounts`; shards e to h are the new game's own suites (e `tests/design`, `tests/api/reset`,
+  `tests/game/opening/cut_in` and `tests/game/opening/drawn`, h `tests/game/shown` and `tests/game/runs`, f the rest of `tests/game` but the folders dealt to the others (`*_LEAVES`), g `tests/economy` and `tests/story`); shard b is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
   unless they together collect exactly what one run does. Each job's pytest should stay under about 5 minutes on a slow runner
   (runner speed varies about 1.65x).
 - **Test jobs install from pip's cache**, keyed on `requirements*.txt`, so a job spends seconds, not minutes, on
