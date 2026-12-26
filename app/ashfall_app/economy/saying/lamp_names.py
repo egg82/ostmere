@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ...design.cards import SetTo
 from ...design.facts import KeptFacts
-from ...design.ids import EffectId, StateId
+from ...design.ids import EffectId
 from ...design.saying.sums import Answer, NoNumber
 from ...design.saying.words import SAID
 from ...engine.core.ids import CardId
