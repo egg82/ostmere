@@ -31,7 +31,7 @@ function section(word: Word): Section {
 }
 
 /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
-export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string) => void): Screen & { showSkill(id: string): void } {
+export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string) => void): Screen & { showSkill(id: string): void; showWork(): void } {
   return new PlacePage(ctx, id, toDay);
 }
 
@@ -79,6 +79,10 @@ class PlacePage implements Screen {
 
   showSkill(id: string): void {
     this.skills?.show(id);
+  }
+
+  showWork(): void {
+    this.cards.box.scrollIntoView({ block: "start" });
   }
 
   draw(view: View): void {

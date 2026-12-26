@@ -32,8 +32,8 @@ import { column, screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
 
-type OnATab = "card" | "skill" | "rules" | "book" | "day" | "store";
-const onATab = (to: Where): to is Where & { readonly page: OnATab } => ["card", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide());
+/** Whether a link goes to one of the home screen's tabs rather than to a page over this one. The town's page is the Town tab. */
+const onATab = (to: Where): boolean => ["card", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide()) || (to.page === "place" && to.id === TOWN);
 
 export class Shell {
   private readonly asking: Asking;
@@ -90,7 +90,7 @@ export class Shell {
         if (!this.shown || this.up?.screen.holding?.()) return;
         this.going = to;
         if (to.page === "store" || to.page === "skill") this.ctx.notes.used(this.ctx, this.shown, to.page, to.id);
-        if (onATab(to)) { this.leave(to.page); this.visits.clear(); asking.closeAll(); }
+        if (onATab(to)) { this.leave(to); this.visits.clear(); asking.closeAll(); }
         if (onATab(to) || this.up?.row.goalOnly) this.ctx.done();
         else this.arrive();
       },
@@ -127,17 +127,17 @@ export class Shell {
     if (!going || !up || up.row.goalOnly || (onATab(going) && !up.screen.goTo)) return;
     this.going = null;
     if (going.page === "store" && !wide()) this.head.toStore(going.id);
-    else if (going.page === "place" || going.page === "road" || going.page === "rim") this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
+    else if (!onATab(going) && (going.page === "place" || going.page === "road" || going.page === "rim")) this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
   }
 
-  /** A card is on the work page, a store on its own, a skill on the town's and a person's page in the Book: whatever else is up is left, and Back comes to it again, as far down
-   * (SC2). A skill's row is further down its page, so Back is offered from that page too. */
-  private leave(to: OnATab): void {
+  /** A card is on the work page, a store on its own, a skill and the town's page on the Town tab and a person's page in the Book: whatever else is up is left, and Back comes to it
+   * again, as far down (SC2). A skill's row is further down its page, so Back is offered from that page too. */
+  private leave(to: Where): void {
     const { up, asking, visits } = this;
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
-    const own = to === "card" ? "work" : to === "store" ? "stores" : null;
+    const own = to.page === "card" ? "work" : to.page === "store" ? "stores" : to.page === "place" ? "town" : null;
     if (!up || (own !== null && (tab ?? "work") === own && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
     const at = scrolled(), hand = keyboard(this.root), book = keptOf(this.ctx.actions).keep();
     // The home screen's own, under what is over it.

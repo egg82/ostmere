@@ -27,7 +27,7 @@ export interface Where {
   readonly id: string;
   /** Of a store: whose it is. Left out: the first of its name, the town's before an outpost's. */
   readonly at?: string;
-  /** Of a day: the mix it opens on, and the row of it that has the keyboard, by its `keyOf`. */
+  /** Of a day: the mix it opens on, and the row of it that has the keyboard, by its `keyOf`. Of the town's page, `part` is what it comes into view at. */
   readonly mix?: string;
   readonly part?: string;
   /** Of a day's rules: the one that opens, by its place, or the store that a new one waits on. */
