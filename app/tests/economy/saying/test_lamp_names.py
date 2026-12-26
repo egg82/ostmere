@@ -44,3 +44,14 @@ def test_no_lamp_is_the_last_filled_where_only_the_far_pair_stands(made: Catalog
     with pytest.raises(NoNumber):
         asked(road(made, (2, 0, 0)), made, "last_lamp_filled")
     assert "stop at the [?]." in said(road(made, (2, 0, 0)), made, "where_house.9")
+
+
+@pytest.mark.parametrize(("name", "lamps"), [("lamps_back_beds", 1), ("lamps_back_stones", 2), ("lamps_back_working", 3)])
+def test_each_thing_taken_off_an_order_gives_its_lamps_back(made: Catalogue, name: str, lamps: int) -> None:
+    """Said before the orders are answered, so each as though that were what came off."""
+    assert asked(road(made, (4, 4, 4)), made, name) == lamps
+
+
+def test_the_orders_card_says_what_each_gives_back(made: Catalogue) -> None:
+    text = said(road(made, (4, 4, 4)), made, "card_orders_set.lamps")
+    assert "beds give back 1 lamp, the stones 2, and what a working feeds first 3." in text

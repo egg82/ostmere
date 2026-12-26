@@ -3,6 +3,7 @@ from collections.abc import Callable, Mapping
 from fractions import Fraction
 
 from ...design.cards import SetTo
+from ...design.conditions import Fact
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId
 from ...design.saying.sums import Answer, NoNumber
@@ -51,7 +52,18 @@ def _last_lamp_filled(town: TownAsked) -> str:
     return SAID["ordinal"](Fraction(last))
 
 
+def _lamps_back(off: str) -> Callable[[TownAsked], Answer]:
+    """What the orders would give back if that were what came off, said before they are answered."""
+    def back(town: TownAsked) -> Fraction:
+        told = _facts(town).supposing({(Fact.STATE, "o_orders"): "set", (Fact.STATE, "night_off"): off})
+        lamps = told.value((Fact.STATE, "night_back"))
+        assert isinstance(lamps, int)
+        return Fraction(lamps)
+    return back
+
+
 LAMPS: Mapping[str, Callable[[TownAsked], Answer]] = {
     "lodge_stones_total": _lodge_stones_total, "beacon_share_total": _beacon_share_total,
     "last_lamp_filled": _last_lamp_filled,
+    "lamps_back_beds": _lamps_back("beds"), "lamps_back_stones": _lamps_back("stones"), "lamps_back_working": _lamps_back("first"),
 }

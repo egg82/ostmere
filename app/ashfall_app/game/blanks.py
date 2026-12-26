@@ -48,9 +48,20 @@ def _post_dwellers(catalogue: Catalogue, facts: KeptFacts) -> Answer:
     return f"{', '.join(found[:-1])} and {found[-1]}" if len(found) > 1 else found[0]
 
 
+def _crack_walker(catalogue: Catalogue, facts: KeptFacts) -> Answer:
+    for card in reversed(CRACKS):
+        went = facts.value((Fact.SENT, card))
+        if facts.value((Fact.DONE, card)) and isinstance(went, frozenset) and went:
+            return _named(catalogue, facts, next(iter(went)))
+    raise NoNumber("nobody has been down the crack")
+
+
 WALKERS = "davy", "lettice", "baldwin", "nest"
 """In the order the sheet lists them."""
-WHO: Mapping[str, Callable[[Catalogue, KeptFacts], Answer]] = {"deep_down_name": _deep_down, "post_dwellers": _post_dwellers}
+CRACKS = "crack_1", "crack_2", "crack_3"
+"""The trips down, in the order they are made."""
+WHO: Mapping[str, Callable[[Catalogue, KeptFacts], Answer]] = {
+    "deep_down_name": _deep_down, "post_dwellers": _post_dwellers, "crack_walker": _crack_walker}
 """The `game:` names that are people, called as the sheets call them by the facts the line is said by."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
@@ -78,7 +89,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:watch_sacks_night game:woodshed_nights game:coat_nights
         game:lodge_share_new game:deaths_risen game:william_away game:days_william_next
         game:store_food_nights game:herd_tahr game:others_on_job game:cauk_dig game:cauk_dig_last
-        game:william_walk_days game:crack_walker game:days_william_eve_left game:camp_people game:short_bowls
+        game:william_walk_days game:days_william_eve_left game:camp_people game:short_bowls
         game:names_written game:stayer_name game:trade_least game:trade_most game:furthest_behind game:names_short
         game:cheapest_warm game:last_lamp_reach game:far_cold_name game:near_cold_name
         game:dark_lamps_names game:lamps_going_dark game:answers_no game:answers_yes game:clerks_home_count
@@ -88,7 +99,7 @@ OWED: Mapping[str, tuple[str, ...]] = {
         game:onion_days_sooner game:run_price_base game:clay_worth_next
         game:hearth_points_stone
         game:hearth_points_charwood game:hearth_points_ruddle game:hearth_points_records game:hearth_points_cauk
-        game:lamps_back_beds game:lamps_back_stones game:lamps_back_working game:old_oil""".split()),
+        game:old_oil""".split()),
     "E10": tuple("""
         game:wards_paid game:season_card_count""".split()),
     "S1": tuple("""
