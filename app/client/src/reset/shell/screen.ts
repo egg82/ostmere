@@ -33,6 +33,8 @@ export interface Where {
   /** Of a day's rules: the one that opens, by its place, or the store that a new one waits on. */
   readonly rule?: number;
   readonly store?: string;
+  /** Of a day: run once its Back has closed it. */
+  back?(): void;
 }
 
 export interface Screen {
@@ -53,6 +55,15 @@ export interface Screen {
   away?(): void;
 }
 
+/** The mix page as it stands: whose day, which mix, and for a new mix the one it was begun from and who is told what it was saved as.
+ * A link out of it is left this, and Back opens it so. */
+export interface DayLeft {
+  readonly owner: string;
+  readonly mix?: string | undefined;
+  readonly from?: string | null;
+  readonly made?: ((mix: string) => void) | null;
+}
+
 export interface ScreenContext {
   readonly actions: Actions;
   /** Feedback, Notifications, Another device and Sound (foot/more/). */
@@ -67,8 +78,8 @@ export interface ScreenContext {
   readonly last: Last;
   /** Where the server is told of what has been in the player's view. */
   readonly sight: Sight;
-  /** Where the player was last: the place, which the map's tab shows, the tab, and whose day was open over it. */
-  readonly visited: { place: string | null; tab: TabId | null; day: string | null };
+  /** Where the player was last: the place, which the map's tab shows, the tab, and the day that was open over it. */
+  readonly visited: { place: string | null; tab: TabId | null; day: DayLeft | null };
   /** Whether a finger is at the page. */
   readonly press: Press;
   /** The way back from a link that changed page. */

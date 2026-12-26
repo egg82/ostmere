@@ -17,6 +17,9 @@ export const GAPS: Readonly<Record<Every, readonly [number, number] | null>> = {
   sometimes: [8 * 60_000, 15 * 60_000],
   often: [2 * 60_000, 4 * 60_000],
 };
+/** A sound that is far off before its line is this much down, and comes near over this long at it. */
+export const FAR_DB = 8;
+export const NEAR_MS = 3000;
 /** A piece whose record no longer holds fades out over this long. */
 export const FADE_MS = 4000;
 /** After such a fade, the new record's piece waits this long. */

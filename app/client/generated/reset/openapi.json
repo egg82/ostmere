@@ -7186,6 +7186,11 @@
             "title": "Rated",
             "type": "boolean"
           },
+          "rounded_up": {
+            "description": "True: what there is of it is said rounded up, so that 0 is only said when none is left. A price or a bar over it isn't.",
+            "title": "Rounded Up",
+            "type": "boolean"
+          },
           "went_out": {
             "description": "What has gone out for want of it, in the order it went.",
             "items": {
@@ -7226,6 +7231,7 @@
           "made_by",
           "split",
           "rated",
+          "rounded_up",
           "went_out",
           "untimed",
           "wolves"

@@ -13,7 +13,11 @@ export interface Draft {
   readonly now: readonly Part[];
   /** Whose row it was last edited on. */
   readonly owner?: string | undefined;
+  /** What was last sent to be saved from it, under the mix's id or a new one: a saved mix that reads so is the player's own. */
+  readonly sent?: Saved | undefined;
 }
+
+export type Saved = Pick<View["mixes"][number], "mix" | "parts">;
 
 export const fresh = (saved: readonly Part[]): Draft => ({ from: saved, steps: [], now: saved });
 export const edited = (d: Draft): boolean => !alike(d.from, d.now);
@@ -42,6 +46,8 @@ type Store = Pick<Storage, "getItem" | "setItem">;
 export class Drafts {
   private readonly by: Map<string, Draft>;
   private readonly last = new Map<string, string>();
+  /** The drafts that have landed since the editor last looked: the mix each was of, and the mix its save is in. */
+  readonly went = new Map<string, string>();
 
   /** `store` is null where the browser keeps nothing: then a draft lasts as long as the page. */
   constructor(private readonly store: Store | null) {
@@ -86,9 +92,26 @@ export class Drafts {
     return this.has(mix) ? kept(this.by.get(mix)!.now) : [];
   }
 
+  sending(mix: string, sent: Saved): void {
+    const d = this.by.get(mix);
+    if (d) this.keep(mix, { ...d, sent });
+  }
+
+  /** A draft whose save is in the saved mixes is done, answered or not. What was edited since stays, made from what was saved. */
+  landed(mixes: View["mixes"]): void {
+    for (const [mix, { sent, ...d }] of [...this.by]) {
+      const saved = sent && mixes.find((m) => m.mix === sent.mix);
+      if (!saved || !alike(saved.parts, sent.parts)) continue;
+      this.drop(mix);
+      this.went.set(mix, saved.mix);
+      if (!alike(d.now, sent.parts)) this.keep(saved.mix, { ...d, from: saved.parts });
+    }
+  }
+
   /** Drops from each draft what the saved mix hasn't got and can't come in any more: a job that no mix can take, and a job or a mix
    * that the draft's row can't. */
   fit(view: Pick<View, "cards" | "mixes" | "days">): void {
+    this.landed(view.mixes);
     const shut = new Set(view.cards.filter((c) => !c.mixable).map((c) => c.card));
     for (const [mix, d] of this.by) {
       const saved = new Set(view.mixes.find((m) => m.mix === mix)?.parts.map((p) => keyOf(refOf(p))));
@@ -112,7 +135,7 @@ export class Drafts {
 
   private write(): void {
     try {
-      this.store?.setItem(KEY, JSON.stringify([...this.by].filter(([, d]) => edited(d))));
+      this.store?.setItem(KEY, JSON.stringify([...this.by].filter(([, d]) => edited(d) || d.sent)));
     } catch { /* the store is full or shut: the draft lasts as long as the page */ }
   }
 }

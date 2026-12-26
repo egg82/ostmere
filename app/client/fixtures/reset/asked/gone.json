@@ -590,6 +590,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -627,6 +628,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -664,6 +666,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -696,6 +699,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -733,6 +737,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -770,6 +775,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -816,6 +822,7 @@
      }
     ],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -856,6 +863,7 @@
     ],
     "split": [],
     "rated": true,
+    "rounded_up": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2867,6 +2875,14 @@
    {
     "word": "share_itself",
     "text": "by itself"
+   },
+   {
+    "word": "share_through",
+    "text": "{n}% comes through {mix}"
+   },
+   {
+    "word": "mix_change",
+    "text": "Change {mix}"
    },
    {
     "word": "jobs_more",

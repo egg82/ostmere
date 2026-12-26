@@ -65,15 +65,14 @@ WHO: Mapping[str, Callable[[Catalogue, KeptFacts], Answer]] = {
 """The `game:` names that are people, called as the sheets call them by the facts the line is said by."""
 
 OWED: Mapping[str, tuple[str, ...]] = {
-    "E6": tuple("""
-        odds: game:odds_door""".split()),
+    "E6": ("game:odds_door",),
     "E8": tuple("""
         game:days_courses_up""".split()),
     "E9": tuple("""
         game:run_price_after game:run_price game:short_on_list
         game:day_pole_note game:clay_worth_first game:clay_worth_second
-        game:days_run_west game:days_baldwin_came game:furthest_paces game:times_counted_food
-        game:far_table_give game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
+        game:furthest_paces game:times_counted_food
+        game:city_walkers_gone game:risky_jobs game:scribes_whole game:beds_empty game:clerks_at_desks
         game:daily_jobs game:people_free game:scribes_free game:trade_clay_sacks
         game:job_days_left game:days_clear_began game:days_order_changed game:fingers_lost game:nights_out_share
         game:card_days_kate game:sheets_finished game:answer_arrives game:share_days_left

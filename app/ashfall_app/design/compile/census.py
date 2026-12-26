@@ -47,7 +47,7 @@ CARRIED = {
              "reached[].when reached[].text became became[].when became[].text", "pictures": "picture name size views[].when views[].size states ash ash_over seats",
     "pieces": "id kind from pack file box cut credit by[].name by[].licence parts[].pack parts[].file parts[].box parts[].cut",
     "spots": "id picture at for holds footprint.w footprint.h box door row shares instead[].when instead[].spot", "sums": "stretch from source as source[].when "
-    "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by unit when fills.* link_words link", "poses": "person pose state fit",
+    "source[].source", "sum-names": "name since.state since.stage since.cards.*", "ui-words": "id kind text plural comes_by rounds unit when fills.* link_words link", "poses": "person pose state fit",
     "scenes": "record piece foot layer over burns[].state burns[].flames day day[].when day[].state night night[].when night[].state unlit.* fit", "files": "piece state file frames ms",
     "targets": "field phrase kind ids rates on as unit upto", "acts-vocabulary": "field value",
     "maps": "id title when shows[].when shows[].shows marks[].place marks[].when marks[].until marks[].at marks[].at[].when marks[].at[].at "
@@ -55,7 +55,7 @@ CARRIED = {
             "ground[].at ground[].at[].when ground[].at[].at ground[].line ground[].line[].when ground[].line[].line ground[].box "
             "lamps.when lamps.line rim_from rim_dunes rim[].id rim[].when rim[].to rim[].at rim[].at[].when rim[].at[].at "
             "rim[].line rim[].line[].when rim[].line[].line",
-    "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change",
+    "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change leaves",
 }
 DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",

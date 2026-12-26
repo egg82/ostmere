@@ -36,7 +36,7 @@ export const WORDS = [
   "heading/order_all", "order_own", "order_none", "order_none_waits", "order_who", "order_who=hand", "order_who=rested", "order_who=best", "order_twice", "order_twice=off", "order_twice=on",
   "order_me", "order_me=never", "order_me=dark", "order_me=any", "order_nobody", "order_last", "order_you",
   "ask_keep", "devices_signs_out", "devices_signs_out_this",
-  "heading/every_day", "share_day", "share_none", "share_itself", "jobs_more", "many/jobs_more",
+  "heading/every_day", "share_day", "share_none", "share_itself", "share_through", "mix_change", "jobs_more", "many/jobs_more",
   "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",
   "devices_open", "code_gone", "code_new", "make_limited", "heading/words_heading", "heading/credits", "credits_art", "link_words/credits_art", "link/credits_art", "credits_stains", "credits_lead",
   "words_save", "words_copy", "words_copied", "words_copy_failed", "heading/devices_list_heading", "devices_list_this", "devices_list_seen", "devices_list_remove",

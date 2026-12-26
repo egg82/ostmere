@@ -79,6 +79,8 @@ class Store(Wire):
     split: list[Split]
     rated: bool
     """False: hours or carts, so the page says how much is left and no rate."""
+    rounded_up: bool
+    """True: what there is of it is said rounded up, so that 0 is only said when none is left. A price or a bar over it isn't."""
     went_out: list[Words]
     """What has gone out for want of it, in the order it went."""
     untimed: bool
