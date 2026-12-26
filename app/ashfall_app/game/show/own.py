@@ -32,7 +32,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "new_rule", "rules_full", "heading/rule_run",
              "coming_new", "coming_later", "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
              "rate_none", "wasted_here", "stores_more", "wood_out", "not_counted", "catching_up", "sound_on", "sound_off", "nobody_on",
-             "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "rule_up", "rule_down", "when_ready", "times_done",
+             "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
              "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
              "level", "skill_from", "pin", "people_find",
              "feedback_open", "feedback_prompt", "feedback_note", "feedback_send", "feedback_thanks", "feedback_later",

@@ -27,10 +27,8 @@ const unnamed = (rule: Rule): Rule => {
 export const setRules = (owner: string, rules: readonly Rule[]): Action => ({ kind: "set_rules", owner, rules: rules.map(unnamed) });
 
 /** The list with the rule at `at` one place up or down, or null at an end. */
-export function moved(rules: readonly Rule[], at: number, by: -1 | 1): Rule[] | null {
-  const to = at + by;
-  if (to < 0 || to >= rules.length) return null;
+export function moved(rules: readonly Rule[], from: number, to: number): Rule[] {
   const next = [...rules];
-  [next[at], next[to]] = [next[to]!, next[at]!];
+  next.splice(to, 0, ...next.splice(from, 1));
   return next;
 }

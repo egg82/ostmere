@@ -1,10 +1,11 @@
 // The day's rules, first to last (SC75): the list on the page, which one is open, and the new one.
 import type { Wire } from "../../../api/reset";
 import { el, place as placeIn, rekey, setText, tapFeedback } from "../../../ui/dom";
+import { moveRows } from "../../../ui/handle/rows";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { Ahead, marksOn } from "./ahead";
-import { found, isSet, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
+import { found, isSet, moveRule, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
 import { setRules, type Draft, type Rule } from "./ruleset";
@@ -71,10 +72,17 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   let made = 0;
   /** The day as the server has it. */
   let theirs: Wire["Day"];
+  let latest: View;
   const list: List = {
     ahead, toDay, start, now: null, moved: null, rows: new Map(), known: [], open: null, draft: null, own: new Set(),
-    redraw: () => { if (list.now) draw(list.now.view, theirs); },
+    redraw: () => { if (list.now) draw(latest, theirs); },
   };
+  const moves = moveRows({
+    root: node,
+    labels: () => ({ handle: ctx.word("row_handle"), up: ctx.word("rule_up"), down: ctx.word("rule_down") }),
+    move: (key, to) => { moveRule(list, Number(key), Number(to)); },
+    later: (run) => { ctx.press.whenOver(run); },
+  });
   start.type = "button";
   make.append(start, full);
   node.append(ol, make, doing.said, place);
@@ -107,6 +115,8 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   }
 
   function draw(view: View, sent: Wire["Day"]): void {
+    [latest, theirs] = [view, sent];
+    if (moves.holds(() => { draw(latest, theirs); })) return;
     doing.draw(view);
     if (list.now && list.now.day.owner !== sent.owner) {
       doing.forget();
@@ -114,7 +124,6 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
       list.known = [];
     }
     if (list.moved !== null || list.now?.day.owner !== sent.owner) setText(place, "");
-    theirs = sent;
     const day = seenAs(list, sent, () => ++made);
     const seen = list.now = { view, day };
     if (list.open !== null && list.open >= 0 && !found(list, list.open)) list.open = null;
@@ -122,10 +131,11 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     const holds = ol.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     const before = list.rows;
     const all = entries(seen, list.draft, (n) => idAt(list, n));
-    list.rows = rekey(all, (e) => `${day.owner} ${e.id}`, list.rows, (e) => ruleRow(ctx, rowHooks(list, e.id)));
+    list.rows = rekey(all, (e) => `${day.owner} ${e.id}`, list.rows, (e) => ruleRow(ctx, rowHooks(list, e.id), moves));
     for (const [key, row] of before) if (list.rows.get(key) !== row) row.shut();
     for (const e of all) rowOf(list, e.id)!.draw(shownOf(ctx, seen, e, list.open, isSet(list, e.id)));
     placeIn(ol, withNext(seen, all, all.map((e) => rowOf(list, e.id)!.node)));
+    moves.drawn();
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
     start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !canMake(view);
     full.hidden = day.rules.length < MOST_RULES;

@@ -1,6 +1,7 @@
 // The jobs of the mix, one row each. One is open at a time and holds its share, − and +, what it does and the keys; a closed one says
 // its share and its first store, and is one button. Idle time has the last row while there is any.
 import { el, keyed, setText } from "../../../ui/dom";
+import { moveRows, type Moves } from "../../../ui/handle/rows";
 import type { ScreenContext } from "../../shell/screen";
 import { hueOf } from "../bar";
 import { change, type Line } from "./does";
@@ -24,6 +25,8 @@ export interface Hooks {
   nudge(r: Ref, way: 1 | -1, going: boolean): void;
   set(r: Ref, share: number): void;
   out(r: Ref): void;
+  /** The job `key` takes the place of the job `to`. */
+  move(key: string, to: string): void;
 }
 
 export interface Rows {
@@ -49,29 +52,39 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
   idle.append(idleName, " ", idleRight);
   node.append(jobs, parts.node, after);
   node.setAttribute("role", "group");
+  const moves = moveRows({
+    root: node,
+    labels: () => ({ handle: ctx.word("row_handle"), up: ctx.word("rule_up"), down: ctx.word("rule_down") }),
+    move: on.move,
+    later: (run) => { ctx.press.whenOver(run); },
+  });
   // Up and down go to the next row's button, or its plus where that one is open.
   jobs.addEventListener("keydown", (e) => {
     const way = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
-    if (way === 0 || !(e.target instanceof HTMLButtonElement)) return;
+    if (way === 0 || e.defaultPrevented || !(e.target instanceof HTMLButtonElement)) return;
     e.preventDefault();
     const rows = Array.from(jobs.children);
     const next = rows[rows.indexOf(e.target.closest("li.mt")!) + way];
     if (next instanceof HTMLElement) made.get(next.dataset["part"]!)!.focus();
   });
 
+  const draw: Rows["draw"] = (rows, left, rest, label) => {
+    if (moves.holds(() => { draw(rows, left, rest, label); })) return;
+    node.setAttribute("aria-label", label);
+    made = keyed(jobs, rows, (r) => keyOf(r.ref), made, (r) => shareRow(ctx, r.ref, on, moves));
+    for (const r of rows) made.get(keyOf(r.ref))!.draw(r);
+    setText(idleName, ctx.word("idle"));
+    setText(idleShare, `${left}%`);
+    // with no mix, a job's line says what part of the day is spoken for, and the rest is the day's own
+    const free = left > 0 && (rows.length > 0 || parts.node.childElementCount === 0);
+    after.replaceChildren(...(free ? [idle] : []), ...rest.map(plain));
+    moves.drawn();
+  };
+
   return {
     node,
     parts,
-    draw: (rows, left, rest, label) => {
-      node.setAttribute("aria-label", label);
-      made = keyed(jobs, rows, (r) => keyOf(r.ref), made, (r) => shareRow(ctx, r.ref, on));
-      for (const r of rows) made.get(keyOf(r.ref))!.draw(r);
-      setText(idleName, ctx.word("idle"));
-      setText(idleShare, `${left}%`);
-      // with no mix, a job's line says what part of the day is spoken for, and the rest is the day's own
-      const free = left > 0 && (rows.length > 0 || parts.node.childElementCount === 0);
-      after.replaceChildren(...(free ? [idle] : []), ...rest.map(plain));
-    },
+    draw,
     focus: (r) => { ((r && made.get(keyOf(r))) ?? [...made.values()][0])?.focus(); },
   };
 }
@@ -110,8 +123,8 @@ function keysInto(keys: HTMLElement, ctx: ScreenContext, ref: Ref, on: Hooks): H
   });
 }
 
-function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
-  const node = el("li", "mt");
+function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks, moves: Moves): Made {
+  const node = el("li", "mt"), grip = moves.grip(node);
   const tap = el("button", "mt-tap"), name = el("span"), under = el("small"), right = el("span", "mt-r"), share = el("span"), rate = el("small"), chev = el("span", "mt-chev");
   const top = el("div", "mt-top"), title = el("span", "mt-name"), word = el("span"), was = el("small");
   const does = el("ul", "mt-does"), waits = el("div", "mt-waits"), keys = el("div", "mt-keys"), over = el("span", "tile-mark"), set = el("div", "mt-set");
@@ -141,13 +154,14 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks): Made {
   field.append(number, el("span", "", "%"));
   set.append(less, field, more);
   top.append(title, set, over);
-  node.append(tap, " ", right, chev, top, does, waits, keys);
+  node.append(grip.cell, tap, " ", right, chev, top, does, waits, keys, grip.menu);
   node.dataset["part"] = keyOf(ref);
   return {
     node,
     focus: () => { (open ? more : tap).focus(); },
     draw: (r) => {
       [at, told] = [r.share, r.said];
+      grip.draw(keyOf(r.ref));
       open = r.open;
       node.className = `mt ${hueOf(r.order)}${r.open ? " open" : ""}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${at === 0 ? " none" : ""}`;
       tap.hidden = right.hidden = chev.hidden = r.open;

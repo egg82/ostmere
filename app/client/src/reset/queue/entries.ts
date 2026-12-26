@@ -80,10 +80,10 @@ export function withoutKey(rows: readonly Row[], key: string): SetQueue | null {
   return at < 0 ? null : without(rows, at);
 }
 
-/** The entry of this key put at `to`, or null when it is gone or stands there. */
-export function placedKey(rows: readonly Row[], key: string, to: number): SetQueue | null {
-  const from = whereNow(rows, key);
-  return from < 0 || from === to || [from, to].includes(rows.findIndex(stays)) ? null : placed(rows, from, to);
+/** The entry of this key put where the entry of the key `to` is, or null when either is gone or they are one. */
+export function movedKey(rows: readonly Row[], key: string, to: string): SetQueue | null {
+  const from = whereNow(rows, key), at = whereNow(rows, to);
+  return from < 0 || at < 0 || from === at || [from, at].includes(rows.findIndex(stays)) ? null : placed(rows, from, at);
 }
 
 /** Where the entry of this key is now, or -1. Copies of one entry are the same thing, so the last one left stands in for another. */
