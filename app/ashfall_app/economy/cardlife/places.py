@@ -4,7 +4,10 @@ from ...design.cards import ByParty, Card
 from ...design.effects import CardTarget, Do, Effect, Measured, On, Per, StateTarget
 from ...design.evaluate import first
 from ...design.ids import PLAYER, PersonId
+from ...design.until_change.same import Same
 from ..stores import Town, acts
+
+_SEATS: Same[tuple[Effect, ...]] = Same()
 
 
 def seats(effect: Effect) -> bool:
@@ -36,4 +39,5 @@ def barred(town: Town, card: Card, person: PersonId) -> bool:
 
 def _acting(town: Town, card: Card) -> list[Effect]:
     at = CardTarget(card.id)
-    return [e for e in town.plan.catalogue.effects.values() if seats(e) and at in e.reaches and acts(town, e)]
+    rates = _SEATS.of(town.plan.catalogue, lambda: tuple(e for e in town.plan.catalogue.effects.values() if seats(e)))
+    return [e for e in rates if at in e.reaches and acts(town, e)]
