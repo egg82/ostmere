@@ -285,6 +285,9 @@ class Forecast:
     levels: Mapping[SkillId, int]
     """When a skill's next level comes: as the look saw it, or by its pace. One that gained nothing has none, and without the pace
     (SC40) there are none at all."""
+    averages: Mapping[StoreId, Fraction] = field(default_factory=dict[StoreId, Fraction])
+    """Items an hour over the look, of a store whose time in `fills` or `empties` goes by that pace (SC40). One whose time the look saw
+    isn't in it."""
 
 
 type Stop = Callable[[], bool]

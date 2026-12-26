@@ -12,7 +12,7 @@ const p = await page(["mixes/small", "mixes/small_after"], (server) => {
   server.preview = async (request) => {
     const got = await preview(request) as Wire["Preview"], { view } = await server.open() as Wire["Shown"];
     const fills_at = view.at + (request.as_saved ? 3 : 5) * DAY;
-    return { ...got, until_at: view.at + DAY, rows_full: [], stores_after: view.stores.map((s) => ({ store: s.store, rate: request.as_saved ? 1000 : 2000, fills_at, empties_at: null })) };
+    return { ...got, until_at: view.at + DAY, rows_full: [], stores_after: view.stores.map((s) => ({ store: s.store, rate: request.as_saved ? 1000 : 2000, day_rate: null, fills_at, empties_at: null })) };
   };
 });
 press(all(p, ".th-edit")[0]!);

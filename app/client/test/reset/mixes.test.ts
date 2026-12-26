@@ -191,7 +191,7 @@ const inSeconds = (at: number, s: { fills?: number; empties?: number }): object 
 const beyond = async (rate: number, now: Partial<Wire["Motion"]>, looked: { fills?: number; empties?: number } = {}): Promise<string> => {
   const shown = structuredClone(none);
   shown.view.stores = [{ ...shown.view.stores[0]!, cap: 3_600_000_000, fills_at: null, empties_at: null, now: { since: shown.view.at, value: 0, rate: 40, limit: 3_600_000_000, ...now } }];
-  const got = { ...quicker, until_at: shown.view.at + 86_400, stores_after: [{ store: slow.store, rate, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
+  const got = { ...quicker, until_at: shown.view.at + 86_400, stores_after: [{ store: slow.store, rate, day_rate: null, fills_at: null, empties_at: null, ...inSeconds(shown.view.at, looked) }] };
   const q = await opened(["quiet"], (server) => { server.open = () => Promise.resolve(shown); server.preview = () => Promise.resolve(got); });
   addCard(q, maker);
   await wait(200);

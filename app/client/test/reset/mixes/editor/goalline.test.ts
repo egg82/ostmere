@@ -26,7 +26,7 @@ const up = async (): Promise<Page> => {
       const now = view.at;
       const short = view.stores.find((s) => s.now)!;
       return { ...got, whole: side.whole, until_at: now + (side.looked ?? 14 * 24 * HOUR), landings: [{ card: "goal", name: "Goal", lands_at: side.in === null ? null : now + side.in, short_of: { id: short.store, name: short.name } }],
-        stores_after: [...got.stores_after, { store: "fall", rate: -2000, fills_at: null, empties_at: at + 2 * HOUR }, { store: "still", rate: 0, fills_at: null, empties_at: null }] };
+        stores_after: [...got.stores_after, { store: "fall", rate: -2000, day_rate: null, fills_at: null, empties_at: at + 2 * HOUR }, { store: "still", rate: 0, day_rate: null, fills_at: null, empties_at: null }] };
     };
   });
   view = (await p.server.open() as Wire["Shown"]).view;

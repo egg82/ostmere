@@ -90,6 +90,9 @@ class PartyShown(Wire):
 class StoreAfter(Wire):
     store: Id
     rate: Rate
+    """As it begins."""
+    day_rate: Rate | None
+    """The average over the look, where `fills_at` or `empties_at` lies past it and goes by it (SC40). None: no time goes by it."""
     fills_at: At | None
     empties_at: At | None
 

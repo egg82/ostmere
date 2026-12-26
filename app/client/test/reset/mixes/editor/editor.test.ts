@@ -21,7 +21,7 @@ const up = (): Promise<Page> => page(["mixes/small", "mixes/small_after"], (serv
   server.preview = async (request) => {
     trying.push(request.trying);
     const got = await preview(request) as Wire["Preview"];
-    const after = (store: string, rate: number): Wire["StoreAfter"] => ({ store, rate: moved ? rate : 0, fills_at: null, empties_at: null });
+    const after = (store: string, rate: number): Wire["StoreAfter"] => ({ store, rate: moved ? rate : 0, day_rate: null, fills_at: null, empties_at: null });
     return { ...got, stores_after: [...got.stores_after, after("fall", -2), after("rise", 3)], landings: [{ card: "goal", name: "Goal", lands_at: at + (moved && !request.as_saved ? 7200 : 10800), short_of: { id: "rise", name: "rise" } }] };
   };
 });
