@@ -2,6 +2,8 @@
 what is left of the player's, standing, when nobody is on it. Each view's bar is where the last one's was going, but at an end and at a tap."""
 from dataclasses import replace
 
+import pytest
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -42,20 +44,30 @@ def left(town: Save, made: Catalogue) -> tuple[Save, int]:
     return mix(mixed, made, "cut_wood", "scavenge"), bar(mixed, made)[0]
 
 
-def test_theirs_runs_from_empty_once_the_hands_leave(town: Save, made: Catalogue) -> None:
-    idle, _ = left(town, made)
+@pytest.fixture(scope="module")
+def idle(town: Save, made: Catalogue) -> Save:
+    return left(town, made)[0]
+
+
+def test_theirs_runs_from_empty_once_the_hands_leave(idle: Save, made: Catalogue) -> None:
     assert dict(next(s for s in view(idle, made).stores if s.store == "roots").sources)[ROOTS] > 0
     assert bar(idle, made)[0] == 0 < bar(idle, made)[1]
     on = later(idle, made, 100)
     assert bar(on, made)[0] > 0 and follows(idle, on, made)
+
+
+def test_theirs_stands_the_same_after_one_step_and_after_thirty(idle: Save, made: Catalogue) -> None:
     assert bar(later(idle, made, 3000, 30), made) == bar(later(idle, made, 3000), made)
+
+
+def test_theirs_goes_on_through_a_tap_on_another_job(idle: Save, made: Catalogue) -> None:
+    on = later(idle, made, 100)
     other = tap(on, made, "cut_wood")
     assert follows(on, other, made) and follows(other, later(other, made, 10), made)
 
 
-def test_a_tap_shows_the_round_and_theirs_is_empty_at_its_end(town: Save, made: Catalogue) -> None:
-    idle = later(left(town, made)[0], made, 100)
-    run = tap(idle, made, ROOTS)
+def test_a_tap_shows_the_round_and_theirs_is_empty_at_its_end(idle: Save, made: Catalogue) -> None:
+    run = tap(later(idle, made, 100), made, ROOTS)
     assert bar(run, made)[0] == 0 < bar(run, made)[1] and follows(run, later(run, made, 10), made)
     ready = shown(run, made, ROOTS).ready_at
     assert ready is not None
