@@ -1,7 +1,7 @@
 // Edits that aren't saved: the steps undo goes back through, and what is kept when the player leaves. A draft remembers the saved mix
 // it was made from, so that one changed elsewhere since is never written over unasked.
 import type { View } from "../shell/screen";
-import { alike, anothers, holds, keyOf, mayRun, refOf, type Part } from "./shares";
+import { alike, anothers, holds, kept, keyOf, mayRun, refOf, type Part } from "./shares";
 
 const MOST_STEPS = 60;
 const KEY = "ostmere.mix-drafts";
@@ -79,6 +79,11 @@ export class Drafts {
   has(mix: string): boolean {
     const d = this.by.get(mix);
     return d !== undefined && edited(d);
+  }
+
+  /** What the mix's draft has in it that isn't saved: none where it has no job. */
+  work(mix: string): Part[] {
+    return this.has(mix) ? kept(this.by.get(mix)!.now) : [];
   }
 
   /** Drops from each draft what the saved mix hasn't got and can't come in any more: a job that no mix can take, and a job or a mix
