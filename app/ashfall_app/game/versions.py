@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from .. import RELEASED as RELEASED
 from ..economy.shares import shared_over
+from ..engine.core.units import QUANTITY_SCALE
 from .codec import Json
 
 @dataclass(frozen=True)
@@ -53,6 +54,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
         doc = {**doc, "economy": {**economy, "mixes": [_hands_only(mix) for mix in mixes]}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(days := economy.get("days"), dict):
         doc = {**doc, "economy": {**economy, "days": {who: _marks_named(day) for who, day in days.items()}}}
+    doc = one_store(doc)
     page = doc.get("page")
     if not isinstance(page, dict):
         return doc
@@ -67,6 +69,38 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     page = {"top_line": None} | page
     page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
     return {**doc, "page": page}
+
+
+def one_store(doc: dict[str, Json]) -> dict[str, Json]:
+    """A save that kept its ward-stones as a state beside the store (EN162): they go into the store, with the deep stacks' own, less
+    those under lamps. Its lenses and silver follow by `deep:stored` (economy/nights/bound.py). A stripped stack is in already."""
+    story, economy = doc.get("story"), doc.get("economy")
+    if not (isinstance(story, dict) and isinstance(economy, dict)):
+        return doc
+    states, tallies, cards = story.get("states"), economy.get("tallies"), economy.get("cards")
+    if not (isinstance(states, dict) and isinstance(tallies, dict) and isinstance(cards, dict)):
+        return doc
+    strip, loads = cards.get("deep_strip"), states.get("deep_loads", 0)
+    stripped = isinstance(strip, dict) and bool(strip.get("stage"))
+    deep = 0 if stripped or "deep:stored" in tallies or not isinstance(loads, int) else min(loads, 6)
+    lifts, spent = states.get("ward_stones", 0), tallies.get("lodge:stones_spent", 0)
+    if not (deep or "ward_stones" in states or "lodge:stones_spent" in tallies):
+        return doc
+    assert isinstance(lifts, int) and isinstance(spent, int)
+    stores, time = economy.get("stores"), economy.get("time")
+    assert isinstance(stores, dict)
+    there = stores.get("ward_stones")
+    had = there.get("start_value") if isinstance(there, dict) else 0
+    assert isinstance(had, int)
+    kept: dict[str, Json] = {name: n for name, n in tallies.items() if name not in ("lodge:stones_spent", "lodge:uncounted")}
+    if deep:
+        kept["deep:stored"] = deep
+    amount = max(0, had + (lifts + deep - spent) * QUANTITY_SCALE)
+    one: dict[str, Json] = {"start": time, "start_value": amount, "rate": 0, "limit": None}
+    into: dict[str, Json] = {**stores, "ward_stones": one}
+    held: dict[str, Json] = {name: v for name, v in states.items() if name != "ward_stones"}
+    moved: dict[str, Json] = {**economy, "stores": into, "tallies": kept}
+    return {**doc, "story": {**story, "states": held}, "economy": moved}
 
 
 def _hands_only(mix: Json) -> Json:

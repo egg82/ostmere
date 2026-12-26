@@ -13,7 +13,9 @@ OF_THE_ORDER = frozenset(StateId(name) for name in (
 
 FEEDS = StateId("feeds")
 """How many of the feeds the player set were paid for (EN113). What they are set to is `left_at`."""
-WORKED_OUT = OF_THE_WORKING | OF_THE_ORDER | {FEEDS}
+OF_STORES = frozenset({StateId("ward_stones")})
+"""States that are a store's amount. A card's mark for one is a gift to the store (economy/nights/bound.py), and the story keeps none."""
+WORKED_OUT = OF_THE_WORKING | OF_THE_ORDER | OF_STORES | {FEEDS}
 
 
 def counted(state: StateDef) -> bool:

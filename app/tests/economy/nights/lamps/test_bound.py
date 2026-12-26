@@ -8,7 +8,6 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.effects import StateTarget
 from ashfall_app.design.ids import PLAYER, StateId
-from ashfall_app.economy.cards import finish
 from ashfall_app.economy.fires import fired
 from ashfall_app.economy.hands.claims import parts_of
 from ashfall_app.economy.loop import Loop
@@ -31,11 +30,14 @@ def town(made: Catalogue, economy: Economy, facts: Mapping[Name, Value]) -> Loop
     return Loop(economy, made, facts_of(made, facts))
 
 
-def lit(made: Catalogue, economy: Economy, card: str, lamps: Mapping[int, int], mix: str = "plain", had: Mapping[int, int] = {},
-        **more: Value) -> Economy:
-    """The card has just finished: its marks have put `lamps` where `had` stood."""
-    before = {StateId(f"lamps_{n}"): had.get(n, 0) for n in lamps}
-    state = CardState(stage=1, owed=True, before=before, settings={StateId("lodge_mix"): mix})
+def stored(economy: Economy, stones: int) -> Economy:
+    """The town with this many ward-stones in the store, whatever was there."""
+    return replace(economy, stores={**economy.stores, **holding(ward_stones=stones).stores})
+
+
+def lit(made: Catalogue, economy: Economy, card: str, lamps: Mapping[int, int], mix: str = "plain", **more: Value) -> Economy:
+    """The card has just finished: its marks have put `lamps` on the road."""
+    state = CardState(stage=1, owed=True, settings={StateId("lodge_mix"): mix})
     facts = LODGE | {(Fact.STATE, f"lamps_{n}"): count for n, count in lamps.items()}
     facts |= {(Fact.STATE, name): value for name, value in more.items()}
     economy = replace(economy, cards={**economy.cards, CardId(card): state})
@@ -54,54 +56,40 @@ def silver(economy: Economy) -> int:
 @pytest.mark.parametrize(("stones", "bound"), [(10, 4), (9, 3), (6, 3), (1, 1), (0, 0)])
 def test_the_stones_bind_one_more_for_each_lamp_and_the_rest_are_as_the_card_was_set(made: Catalogue, mix: str, stones: int,
                                                                                      bound: int) -> None:
-    after = lit(made, holding(), "road_1", {1: 4}, mix, ward_stones=stones)
+    after = lit(made, holding(ward_stones=stones), "road_1", {1: 4}, mix)
     assert counted(after) == (bound, 4 - bound if mix == "plain" else 0)
 
 
-def test_the_deep_stacks_first_six_loads_are_stones_and_silver_stands_for_one_at_three(made: Catalogue) -> None:
-    deep = lit(made, holding(silver=12), "road_1", {1: 4}, deep_loads=14)
-    assert counted(deep) == (4, 0) and silver(deep) == 0, "six stones bind three, and the fourth takes four in silver"
-    short = lit(made, holding(silver=17), "road_1", {1: 4}, ward_stones=1)
+def test_silver_stands_for_a_stone_at_three_and_the_stones_leave_the_store(made: Catalogue) -> None:
+    short = lit(made, holding(silver=17, ward_stones=1), "road_1", {1: 4})
     assert counted(short) == (3, 1) and silver(short) == 2, "one stone and five in silver, at three a stone"
+    assert amount_in(short, StoreId("ward_stones")) == 0
 
 
 def test_a_stretch_lit_earlier_keeps_what_it_had_and_its_stones_are_spent(made: Catalogue) -> None:
-    first = lit(made, holding(), "road_1", {1: 2}, "dim", ward_stones=1)
+    first = lit(made, holding(ward_stones=1), "road_1", {1: 2}, "dim")
     assert counted(first) == (1, 0)
-    second = lit(made, first, "road_2", {2: 2}, "plain", ward_stones=1)
+    second = lit(made, first, "road_2", {1: 2, 2: 2}, "plain")
     assert counted(second) == (1, 2), "the one stone is under the first lamp, and the first stretch's dim one stays dim"
-    third = lit(made, second, "road_3", {3: 2}, ward_stones=6)
-    assert counted(third) == (3, 2), "five left: the second lamp takes two and the third takes three"
+    third = lit(made, stored(second, 5), "road_3", {1: 2, 2: 2, 3: 2})
+    assert counted(third) == (3, 2), "five: the second lamp takes two and the third takes three"
 
 
 def test_the_road_filled_in_counts_the_new_lamps_alone(made: Catalogue) -> None:
-    first = lit(made, holding(), "road_1", {1: 2}, ward_stones=3)
-    filled = lit(made, first, "fill_in", {1: 4}, had={1: 2}, ward_stones=10)
+    first = lit(made, holding(ward_stones=3), "road_1", {1: 2})
+    filled = lit(made, stored(first, 10), "fill_in", {1: 4})
     assert counted(first) == (2, 0) and counted(filled) == (4, 0)
-
-
-def test_a_town_that_lit_a_stretch_before_this_was_counted_says_nothing(made: Catalogue) -> None:
-    old = holding(silver=3)
-    assert counted(old) == (None, None)
-    after = lit(made, old, "road_2", {1: 2, 2: 2}, had={1: 2}, ward_stones=10)
-    assert counted(after) == (None, None), "no number for the road, when nothing says what the first stretch had"
+    assert amount_in(filled, StoreId("ward_stones")) // QUANTITY_SCALE == 3, "the third lamp takes three and the fourth four"
 
 
 def test_without_the_lodge_nothing_is_bound_or_taken(made: Catalogue) -> None:
-    after = lit(made, holding(silver=9), "road_1", {1: 4}, o_cold="beacon", ward_stones=1)
+    after = lit(made, holding(silver=9, ward_stones=1), "road_1", {1: 4}, o_cold="beacon")
     assert counted(after) == (None, None) and silver(after) == 9
 
 
-def test_finishing_the_card_keeps_what_stood_before_its_marks(made: Catalogue) -> None:
-    economy = replace(holding(), cards={CardId("road_3"): CardState(stage=0)})
-    at = town(made, economy, LODGE | {(Fact.STATE, "lamps_3"): 0}).now().town
-    done, _ = finish(at, made.cards[CardId("road_3")])
-    assert done.cards[CardId("road_3")].before == {"lamps_3": 0}
-
-
 def test_one_step_counts_as_many_do(made: Catalogue) -> None:
-    after = lit(made, holding(silver=30), "road_1", {1: 4}, ward_stones=2)
-    facts = LODGE | {(Fact.STATE, "lamps_1"): 4, (Fact.STATE, "ward_stones"): 2}
+    after = lit(made, holding(silver=30, ward_stones=2), "road_1", {1: 4})
+    facts = LODGE | {(Fact.STATE, "lamps_1"): 4}
     once, many = town(made, after, facts), town(made, after, facts)
     once.run(2 * 86_400)
     for hour in range(1, 49):
@@ -119,8 +107,8 @@ def taken(made: Catalogue, rate: str, economy: Economy, **more: Value) -> float:
 
 @pytest.mark.parametrize(("stones", "percent"), [(10, 0), (3, 4), (0, 8)])
 def test_each_plain_lamp_standing_in_takes_two_in_a_hundred(made: Catalogue, stones: int, percent: int) -> None:
-    after = lit(made, holding(), "road_1", {1: 4}, ward_stones=stones)
-    assert taken(made, "iv-7/r_lodge_plain_share", after, ward_stones=stones) == percent
+    after = lit(made, holding(ward_stones=stones), "road_1", {1: 4})
+    assert taken(made, "iv-7/r_lodge_plain_share", after) == percent
 
 
 def test_a_town_that_counted_nothing_is_charged_nothing(made: Catalogue) -> None:
@@ -129,6 +117,6 @@ def test_a_town_that_counted_nothing_is_charged_nothing(made: Catalogue) -> None
 
 @pytest.mark.parametrize(("stones", "bound"), [(10, 4), (3, 2), (0, 0)])
 def test_each_bound_lamp_is_bound_again_each_drift(made: Catalogue, stones: int, bound: int) -> None:
-    after = lit(made, holding(), "road_1", {1: 4}, ward_stones=stones)
+    after = lit(made, holding(ward_stones=stones), "road_1", {1: 4})
     at = town(made, after, LODGE | {(Fact.STATE, "lamps_1"): 4}).now().town
     assert count_of(StateTarget(StateId("lamps_bound")), at.economy, at.facts, ()) == bound

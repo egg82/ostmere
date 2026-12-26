@@ -17,7 +17,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .changes import held, shift
 from .food import is_food
 from .limits.kinds import starts
-from .nights.bound import lit
+from .nights.bound import hauled, lifted as stones_up, lit
 from .nights.post import sent_fuel
 from .plan import town_stores
 from .settling.signs import signed
@@ -58,10 +58,15 @@ def fired(town: Town) -> Economy:
     for ident, state in tuple(town.economy.cards.items()):
         if state.owed:
             town = _with(town, town.plan.catalogue.cards[ident], state)
-            town = replace(town, economy=lit(replace(town, facts=as_it_went(town, ident, state.last_trip, state.settings)), state))
+            went = replace(town, facts=as_it_went(town, ident, state.last_trip, state.settings))
+            town = replace(town, economy=stones_up(went, town.plan.catalogue.cards[ident]))
+            town = replace(town, economy=hauled(town))
+            town = replace(town, economy=lit(replace(went, economy=town.economy), state.settings))
             economy = hurt_on(town, ident) if state.harmed else town.economy
             cards = {**economy.cards, ident: replace(economy.cards[ident], owed=False, harmed=False)}
             town = replace(town, economy=replace(economy, cards=cards))
+    town = replace(town, economy=hauled(town))
+    town = replace(town, economy=lit(town))
     return answered(town)
 
 

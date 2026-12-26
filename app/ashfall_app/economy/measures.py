@@ -253,7 +253,7 @@ ROWS: Mapping[StateId, Row] = {StateId(name): row for name, row in {
     **{name: Row(lambda seen, of=of: of(seen.town)) for name, of in {**GIVEN, **LENSES}.items()}, OIL_OUT: _unlit(OIL_OUT), OIL_LOW: _unlit(OIL_LOW), "face_fell": Row(lambda seen: face_fell(seen.town.economy)),
     "relight_due": Row(lambda seen: walk_owed(seen.town.economy)), "oil_holds": Row(lambda seen: days_of_oil(seen.town, seen.day(LAMP_OIL).comes) is None),
     "last_work": Row(lambda seen: str(seen.town.economy.last_work or "")),
-    "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
+    "ward_stones": Row(lambda seen: amount_in(seen.town.economy, StoreId("ward_stones")) // QUANTITY_SCALE), "asked_yes": _all("yes"), "asked_no": _all("no"), "asked_left": _all("left"),
 }.items()} | {name: Row(lambda seen, name=name: seen.town.economy.tallies.get(name, 0)) for name in DAYS} | {
     name: Row(lambda seen, name=name: name in seen.town.economy.tallies) for name in LEFT}
 
