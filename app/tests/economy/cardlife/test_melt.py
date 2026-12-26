@@ -44,10 +44,10 @@ def test_r_melt_small_halves_the_row_and_the_pay_of_a_herd_cut_down_before(made:
     before = replace(holding(), cards={HUNT: CardState(stage=(card.stages or 0) - 1)})
     town = Loop(before, made, facts_of(made, facts)).now().town
     row = makes(town, card)
-    assert (row["meals"], row["hides"]) == (units(meals), units(hides))
+    assert (row[StoreId("meals")], row[StoreId("hides")]) == (units(meals), units(hides))
     if done:
         paid = apply(holding(), made, facts_of(made, facts), tuple(pay for pay, _ in card.pays)).moved
-        assert paid["hides"] == units(hides)  # An empty town has no room for the meals.
+        assert paid[StoreId("hides")] == units(hides)  # An empty town has no room for the meals.
 
 
 @pytest.mark.parametrize(("stages", "hides"), [(0, 6), (2, 3)])
