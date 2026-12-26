@@ -6,7 +6,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
-from ashfall_app.economy.state import CardState, Economy
+from ashfall_app.economy.state import CardState, Economy, Trip
 from ashfall_app.economy.steps import SeasonTurned, Sent, apply
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.story.lines import versions
@@ -82,8 +82,8 @@ def offered(made: Catalogue, economy: Economy) -> bool:
     return is_open(now, made.cards[CardId("fish_some")])
 
 
-@pytest.mark.parametrize(("holds", "stage", "is_offered"), [(21, 0, True), (20, 0, False), (0, 0, False), (20, 1, True)])
-def test_fish_some_with_no_stage_begun_is_not_offered_at_20_or_less(made: Catalogue, holds: int, stage: int, is_offered: bool) -> None:
+@pytest.mark.parametrize(("holds", "stage", "is_offered"), [(21, 0, True), (20, 0, False), (0, 0, False), (20, 1, False), (21, 1, True)])
+def test_fish_some_is_not_offered_at_20_or_less_begun_or_not(made: Catalogue, holds: int, stage: int, is_offered: bool) -> None:
     economy = town(holds)
     assert offered(made, replace(economy, cards={**economy.cards, CardId("fish_some"): CardState(stage=stage)})) == is_offered
 
@@ -98,6 +98,23 @@ def test_after_four_stages_of_fish_all_the_next_still_gives_fish_some_16(made: C
     first, done = fished(made, economy, "fish_some")
     second, last = fished(made, first, "fish_some", 1)
     assert (done, last, left(second), second.cards[CardId("fish_some")].stage) == (False, True, 20, 4)
+
+
+def test_fish_some_that_fish_all_leaves_nothing_for_keeps_its_stage_and_is_offered_again(made: Catalogue) -> None:
+    economy, _ = fished(made, town(60), "fish_some")
+    held = replace(economy.cards[CardId("fish_some")], trip=None)  # The party has been taken off.
+    economy = replace(economy, cards={**economy.cards, CardId("fish_some"): held})
+    for stage in range(3):
+        economy, _ = fished(made, economy, "fish_all", stage)
+    assert (left(economy), offered(made, economy), held.stage) == (14, False, 1)
+    economy = turned(made, economy, "still")
+    assert (offered(made, economy), economy.cards[CardId("fish_some")]) == (True, held)
+
+
+def test_a_party_out_on_fish_some_is_not_shut_out_of_it(made: Catalogue) -> None:
+    economy = town(14)
+    out = CardState(stage=1, trip=Trip((PersonId("edward"),), (), 0, 0, {}))
+    assert offered(made, replace(economy, cards={**economy.cards, CardId("fish_some"): out}))
 
 
 def turned(made: Catalogue, economy: Economy, season: str, **more: Value) -> Economy:
