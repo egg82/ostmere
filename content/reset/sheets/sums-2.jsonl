@@ -398,8 +398,6 @@
 {"stretch": "iv-6", "from": "r_worst_day", "source": "rate:iv-6/r_worst_day", "as": "article"}
 {"stretch": "iv-6", "from": "shelves of the ledger", "source": "4"}
 {"stretch": "iv-6", "from": "sunk_n, as a word that opens a sentence", "source": "sunk_n", "as": "capital"}
-{"stretch": "iv-6", "from": "the chandlery's clerks who still walk", "source": "game:chandlery_walkers"}
-{"stretch": "iv-6", "from": "the lens office's clerks who still walk", "source": "game:lens_walkers"}
 {"stretch": "iv-6", "from": "the loads in the deep stacks when nobody had been", "source": "24"}
 {"stretch": "iv-6", "from": "the party that would go on water_burning, with the word person or people", "source": "game:party_water_burning", "as": "noun:person"}
 {"stretch": "iv-6", "from": "the season card's count", "source": "game:season_card_count"}
@@ -457,7 +455,6 @@
 {"stretch": "iv-7", "from": "the lamps, the third-cairn card", "source": "4"}
 {"stretch": "iv-7", "from": "the loads on this stretch, by iv-7's gaps.txt, gap 60", "source": "game:stretch_loads"}
 {"stretch": "iv-7", "from": "the loads the party that is set can carry, less its food, by iv-7's gaps.txt, gap 60", "source": "game:party_loads_less_food"}
-{"stretch": "iv-7", "from": "the real number of stones the lamp's place in the row takes", "source": "game:lamp_stones_real"}
 {"stretch": "iv-7", "from": "what the road's lamps burn in a night, as they stand", "source": "game:road_burn_as_stands"}
 {"stretch": "v-1", "from": "days away", "source": "away"}
 {"stretch": "v-1", "from": "days since Grace was born", "source": "game:days_grace_born"}

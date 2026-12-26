@@ -141,7 +141,6 @@
 {"stretch": "the-close", "from": "questions put to the player, picks of a path left out", "source": "game:questions_put"}
 {"stretch": "the-close", "from": "the last lamp the light reached, by number or by Maud's name", "source": "game:last_lamp_lit"}
 {"stretch": "the-close", "from": "the nights of charcoal Marian counted in the home shed", "source": "game:shed_nights"}
-{"stretch": "the-close", "from": "the share of the town's work the player did by hand, as a plain fraction", "source": "game:hand_share"}
 {"stretch": "the-close", "from": "trade_least", "source": "game:trade_least"}
 {"stretch": "the-close", "from": "trade_most", "source": "game:trade_most"}
 {"stretch": "after-the-ending", "from": "away", "source": "away"}

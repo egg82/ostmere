@@ -91,8 +91,6 @@
 {"name": "game:taken_name", "means": "name of whoever taken_is holds"}
 {"name": "game:season_card_count", "means": "the season card's count"}
 {"name": "game:clerk_names_left", "means": "names found for the water office's clerks who are still there"}
-{"name": "game:chandlery_walkers", "means": "the chandlery's clerks who still walk"}
-{"name": "game:lens_walkers", "means": "the lens office's clerks who still walk"}
 {"name": "game:party_water_burning", "means": "how many would go on water_burning"}
 {"name": "game:watson_time", "means": "Watson's time (words)"}
 {"name": "game:frost_down", "means": "how far frost_down counts"}
@@ -102,7 +100,6 @@
 {"name": "game:hours_till_wake", "means": "hours until the player wakes, from the party's walk home"}
 {"name": "game:stretch_loads", "means": "loads on this stretch (iv-7 gaps.txt, gap 60)"}
 {"name": "game:party_loads_less_food", "means": "loads the party set can carry, less its food (iv-7 gaps.txt, gap 60)"}
-{"name": "game:lamp_stones_real", "means": "stones the lamp's place in the row really takes"}
 {"name": "game:road_burn_as_stands", "means": "what the road's lamps burn in a night as they stand"}
 {"name": "game:days_grace_born", "means": "days since Grace was born"}
 {"name": "game:watch_sacks_night", "means": "sacks of charcoal the watch burns a night"}
@@ -159,7 +156,6 @@
 {"name": "game:questions_put", "means": "questions put to the player, picks of a path left out"}
 {"name": "game:last_lamp_lit", "means": "the last lamp the light reached, by number or Maud's name"}
 {"name": "game:shed_nights", "means": "nights of charcoal Marian counted in the home shed"}
-{"name": "game:hand_share", "means": "share of the town's work the player did by hand, as a fraction"}
 {"name": "game:days_season_turned", "means": "days since the season turned, first as one"}
 {"name": "game:stores_list", "means": "everything in the stores, with counts"}
 {"name": "game:spoons_silver", "means": "spoons the silver left over would make"}
