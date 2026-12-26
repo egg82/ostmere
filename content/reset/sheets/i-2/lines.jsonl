@@ -294,8 +294,6 @@
 {"id": "card_fogbound.2.4", "in": "card:fogbound", "seq": 2, "who": "telling", "when": "always", "text": "The drying wall works 50% slower. A roof over it would cure that.", "from": "new"}
 {"id": "card_goal_rack", "in": "card:two_goals", "seq": 2, "who": "telling", "when": "always", "text": "The wolves will come down when the spear is ready and the rack is full. They won't come while you're away.", "from": "new"}
 {"id": "card_ash", "in": "card:ash", "seq": 1, "who": "telling", "when": "always", "text": "Ash from your own hand. It's fine and pale, not like the black ash from the hearth.", "from": "new"}
-{"id": "card_row_mary", "in": "card:row_mary", "seq": 1, "who": "telling", "when": "always", "text": "Mary's day", "from": "new"}
-{"id": "card_row_edward", "in": "card:row_edward", "seq": 1, "who": "telling", "when": "always", "text": "Edward's day", "from": "new"}
 {"id": "card_twist_cord.1", "in": "card:twist_cord", "seq": 1, "who": "telling", "when": "always", "text": "Twist cord", "from": "new"}
 {"id": "card_twist_cord.2", "in": "card:twist_cord", "seq": 2, "who": "telling", "when": "always", "text": "Cord is twisted from bark, {m_cord} an hour for each pair of hands. If Edward was asked to make it, what he twists is on top of this.", "from": "new", "fills": {"m_cord": {"from": "twist_cord's makes, cord", "example": "6"}}}
 {"id": "screen_twist_cord", "in": "screen", "seq": 103, "who": "telling", "when": "seen:SL11", "text": "Anybody with time to spare can twist bark into cord now.", "from": "new", "silent": true}

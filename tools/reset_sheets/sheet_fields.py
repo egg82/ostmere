@@ -33,7 +33,7 @@ def problems(sheets: list[Sheet], root: Path) -> list[str]:
     out += [f"{sheet.id}: sound {s['id']} is of the fire of {r}, which is no rate" for sheet in sheets for s in sheet["screen"] for r in s.get("fire_of", []) if r not in rates]
     out += [f"{sheet.id}: rate {r['id']} cuts {x}, which {'is no rate' if x not in rates else 'only a times can'}" for sheet in sheets for r in sheet["rates"] for x in r.get("cuts", []) if x not in rates or r["acts"]["op"] != "times"]
     ui = shared(root, "ui-words")
-    out += [*twice(ui), *crews(sheets, ui), *claims(sheets, ui), *upsides(sheets, ui)]
+    out += [*twice(ui), *crews(sheets, ui), *closed(sheets, ui), *abilities(sheets, shared(root, "abilities")), *claims(sheets, ui), *upsides(sheets, ui)]
     return out + standing(sheets, ui, {w["id"] for w in ui if w["kind"] == "skill"}) + pieces(sheets, root) + places(sheets, root) + sources(sheets, ui)
 
 
@@ -53,6 +53,31 @@ def crews(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
     cards = {c["id"] for s in sheets for c in s["play"]}
     yield from (f"{s.id}: crew {c['crew']} works {i}, which is no card" for s in sheets for c in s["crews"] for i in c.get("works", []) if i not in cards)
     yield from (f"ui-words: {i} is {'missing' if i in want else 'the name of no crew with a row'}" for i in sorted(want ^ have))
+
+
+def closed(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
+    """Every crew whose people the player can't move says why, and no other does."""
+    named = [c for s in sheets for c in s["crews"] if c["crew"] not in ("party", "water_office_clerks")]
+    opened = {c["crew"] for c in named if c.get("open")}
+    yield from (f"crews: {c} is open in one row and not in another" for c in sorted({c["crew"] for c in named if not c.get("open")} & opened))
+    want = {f"stays:{c['crew']}" for c in named} - {f"stays:{c}" for c in opened}
+    have = {w["id"] for w in ui if w["id"].startswith("stays:")}
+    yield from (f"ui-words: {i} is {'missing' if i in want else 'the reason of no closed crew'}" for i in sorted(want ^ have))
+
+
+def abilities(sheets: list[Sheet], rows: list[Record]) -> Iterator[str]:
+    """What people can do names people there are and skills that a job in a mix has, each once in a row."""
+    people = {p["person"] for s in sheets for p in s["people"]}
+    skills = {c["skill"] for s in sheets for c in s["play"] if c.get("kind") == "standing"}
+    for row in rows:
+        listed = [*row["cant"], *row["slow"], *row["good"]]
+        if row["person"] not in people:
+            yield f"abilities: {row['person']} is nobody"
+        yield from (f"abilities: {row['person']} has {i}, which no job in a mix has" for i in listed if i not in skills)
+        if len(listed) != len(set(listed)):
+            yield f"abilities: {row['person']} has a skill twice"
+    first = [r["person"] for r in rows if "when" not in r]
+    yield from (f"abilities: {p} has more than one row without a when" for p in sorted({p for p in first if first.count(p) > 1}))
 
 
 def upsides(sheets: list[Sheet], ui: list[Record]) -> Iterator[str]:
