@@ -85,44 +85,62 @@ export function moveRows(list: MoveList): Moves {
       held = draw;
       return true;
     },
-    grip: (row) => {
-      const cell = el("span", "row-grip"), menu = el("div", "row-menu");
-      let key = "";
-      const step = (way: -1 | 1): void => {
-        const to = beside(key, way);
-        if (to === undefined) return;
-        move(key, to);
-        rowOf(key)?.querySelector<HTMLElement>(".rule-handle")?.focus();
-      };
-      const handle = moveHandle("", false, () => { open = open === key ? null : key; drawn(); }, step);
-      drag.attach(handle, () => key);
-      menu.hidden = true;
-      grips.set(row, () => {
-        const labels = list.labels(), shown = open === key && rows().length > 1;
-        handle.hidden = rows().length < 2;   // alone, it can't be moved
-        handle.setAttribute("aria-label", labels.handle);
-        handle.setAttribute("aria-expanded", String(shown));
-        menu.hidden = !shown;
-        if (!shown) { menu.replaceChildren(); return; }
-        const had = menu.contains(document.activeElement) ? [...menu.querySelectorAll("button")].indexOf(document.activeElement as HTMLButtonElement) : -1;
-        menu.replaceChildren(moveMenu({ ...labels, cls: "quiet-button" }, { first: beside(key, -1) === undefined, last: beside(key, 1) === undefined, move: step }));
-        if (had >= 0) handle.focus();
-      });
-      return {
-        cell,
-        menu,
-        draw: (to) => {
-          if (to === null) {
-            delete row.dataset["move"];
-            cell.replaceChildren();
-            menu.hidden = true;
-            menu.replaceChildren();
-            return;
-          }
-          key = row.dataset["move"] = to;
-          if (handle.parentElement !== cell) cell.append(handle);
-        },
-      };
+    grip: (row) => gripOf(row, {
+      list, drag, grips, rowOf, beside, move, many: () => rows().length > 1,
+      toggle: (key) => { open = open === key ? null : key; drawn(); },
+      isOpen: (key) => open === key,
+    }),
+  };
+}
+
+interface Shared {
+  list: MoveList;
+  drag: RowDrag<string>;
+  grips: WeakMap<HTMLElement, () => void>;
+  rowOf(key: string): HTMLElement | null;
+  beside(key: string, step: -1 | 1): string | undefined;
+  move(key: string, to: string): void;
+  many(): boolean;
+  toggle(key: string): void;
+  isOpen(key: string): boolean;
+}
+
+function gripOf(row: HTMLElement, { list, drag, grips, rowOf, beside, move, many, toggle, isOpen }: Shared): Grip {
+  const cell = el("span", "row-grip"), menu = el("div", "row-menu");
+  let key = "";
+  const step = (way: -1 | 1): void => {
+    const to = beside(key, way);
+    if (to === undefined) return;
+    move(key, to);
+    rowOf(key)?.querySelector<HTMLElement>(".rule-handle")?.focus();
+  };
+  const handle = moveHandle("", false, () => { toggle(key); }, step);
+  drag.attach(handle, () => key);
+  menu.hidden = true;
+  grips.set(row, () => {
+    const labels = list.labels(), shown = isOpen(key) && many();
+    handle.hidden = !many();   // alone, it can't be moved
+    handle.setAttribute("aria-label", labels.handle);
+    handle.setAttribute("aria-expanded", String(shown));
+    menu.hidden = !shown;
+    if (!shown) { menu.replaceChildren(); return; }
+    const had = menu.contains(document.activeElement) ? [...menu.querySelectorAll("button")].indexOf(document.activeElement as HTMLButtonElement) : -1;
+    menu.replaceChildren(moveMenu({ ...labels, cls: "quiet-button" }, { first: beside(key, -1) === undefined, last: beside(key, 1) === undefined, move: step }));
+    if (had >= 0) handle.focus();
+  });
+  return {
+    cell,
+    menu,
+    draw: (to) => {
+      if (to === null) {
+        delete row.dataset["move"];
+        cell.replaceChildren();
+        menu.hidden = true;
+        menu.replaceChildren();
+        return;
+      }
+      key = row.dataset["move"] = to;
+      if (handle.parentElement !== cell) cell.append(handle);
     },
   };
 }

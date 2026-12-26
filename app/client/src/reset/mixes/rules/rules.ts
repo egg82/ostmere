@@ -1,7 +1,7 @@
 // The day's rules, first to last (SC75): the list on the page, which one is open, and the new one.
 import type { Wire } from "../../../api/reset";
 import { el, place as placeIn, rekey, setText, tapFeedback } from "../../../ui/dom";
-import { moveRows } from "../../../ui/handle/rows";
+import { moveRows, type Moves } from "../../../ui/handle/rows";
 import type { ScreenContext, View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { Ahead, marksOn } from "./ahead";
@@ -56,6 +56,13 @@ function rested(ctx: ScreenContext, list: List, place: HTMLElement): void {
   if (at >= 0) setText(place, ctx.word("bar_need", { n: String(at + 1), all: String(rules.filter((r) => r.when.kind !== "otherwise").length) }));
 }
 
+const ruleMoves = (ctx: ScreenContext, root: HTMLElement, list: List): Moves => moveRows({
+  root,
+  labels: () => ({ handle: ctx.word("row_handle"), up: ctx.word("rule_up"), down: ctx.word("rule_down") }),
+  move: (key, to) => { moveRule(list, Number(key), Number(to)); },
+  later: (run) => { ctx.press.whenOver(run); },
+});
+
 type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: { rule?: number; store?: string }): void };
 
 export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
@@ -70,19 +77,13 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   place.setAttribute("role", "status");
   const ahead = new Ahead(ctx.actions, doing, () => { list.redraw(); }, () => { rested(ctx, list, place); });
   let made = 0;
-  /** The day as the server has it. */
-  let theirs: Wire["Day"];
-  let latest: View;
+  /** `theirs` is the day as the server has it. */
+  let theirs: Wire["Day"], latest: View;
   const list: List = {
     ahead, toDay, start, now: null, moved: null, rows: new Map(), known: [], open: null, draft: null, own: new Set(),
     redraw: () => { if (list.now) draw(latest, theirs); },
   };
-  const moves = moveRows({
-    root: node,
-    labels: () => ({ handle: ctx.word("row_handle"), up: ctx.word("rule_up"), down: ctx.word("rule_down") }),
-    move: (key, to) => { moveRule(list, Number(key), Number(to)); },
-    later: (run) => { ctx.press.whenOver(run); },
-  });
+  const moves = ruleMoves(ctx, node, list);
   start.type = "button";
   make.append(start, full);
   node.append(ol, make, doing.said, place);
@@ -115,8 +116,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   }
 
   function draw(view: View, sent: Wire["Day"]): void {
-    [latest, theirs] = [view, sent];
-    if (moves.holds(() => { draw(latest, theirs); })) return;
+    if (([latest, theirs] = [view, sent], moves.holds(() => { draw(latest, theirs); }))) return;
     doing.draw(view);
     if (list.now && list.now.day.owner !== sent.owner) {
       doing.forget();
