@@ -5,6 +5,7 @@ from ...design.conditions import Fact
 from ...design.effects import CardTarget, CrewTarget, Effect, Measured, On, StateTarget, StoreTarget, Target
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId, StateId
+from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
 from ...design.cards import Crew
 from ..nights.counted import STRETCHES
@@ -50,6 +51,17 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence
         size = next((c.size for c in crews if c.crew == target.crew and facts.holds(c.when)), None)
         return _whole(facts.value((Fact.STATE, size)) if isinstance(size, str) else size)
     return 0
+
+
+def unwaited(effect: Effect, facts: KeptFacts) -> int:
+    """The stages of its card that a rate's `after` still holds back. A stage with no day kept was done before one was, and has
+    waited."""
+    after = effect.after
+    if after is None or after.card is None or CardTarget(after.card) not in effect.each:
+        return 0
+    stages = _whole(facts.value((Fact.STAGE, after.card)))
+    days = (facts.value((Fact.DAYS, stage_name(after.card, stage))) for stage in range(1, stages + 1))
+    return sum(isinstance(since, int) and since < after.days for since in days)
 
 
 def less_tank_fed(effect: Effect, economy: Economy, facts: KeptFacts) -> KeptFacts:

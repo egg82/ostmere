@@ -16,13 +16,15 @@ from .nights.jars import R_JAR
 from .hands.hours import HAND_HOURS, cost_in_hours, is_less
 from .hands.gives import handed
 from .limits.later import LATER, POOLS
-from .limits.pools import of_pools
+from .limits.pools import intakes, of_pools
 from .nights.counted import SILVER, STONE
 from .limits.kinds import COMB, HER_SHARE, NIGHTS_OF_WOOD, TURNS, NO_STORE, POST_SAVED, fires, is_gift, none_comes_back, spoils, starts
 from .plan import AMOUNTS, CAPS, HOURS, plan_of, town_stores
 from .settling.counts import COUNTS
 
 RUNS = {*HOURS, Per.HAND_HOUR}
+SAID = (EffectId("iii-5/r_melt_next"), EffectId("iii-5/r_melt_after"))
+"""These act by being read: a line's sum works out by one how many the next Clear brings, and nothing else goes by that number."""
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
 """What the carts and the roads do."""
 
@@ -36,7 +38,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 23, "people": 37}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 8, "steps": 1, "percent": 2}},
-    "E10": {On.CAP: {"season": 12, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
+    "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
             On.STORE: {"loads": 2, "fires season": 6}, On.YIELD: {"fraction": 1},
             On.HOURS: {"season": 55}},
     "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 4, "fraction": 3, "sacks": 1, "legs_guarded": 1,
@@ -81,7 +83,7 @@ def kind(effect: Effect) -> str | None:
         return effect.held_in.value
     if effect.every != 1:
         return "every"
-    if effect.after is not None:
+    if effect.after is not None and effect.after.rate is not None:
         return "after"
     if effect.unit not in (None, NIGHTS_OF_WOOD) and not spoils(effect):
         return effect.unit
@@ -105,7 +107,7 @@ def owing(catalogue: Catalogue) -> Counter[tuple[On, str]]:
     passed_on, plan = handed(catalogue), plan_of(catalogue)
     done = {e.id for by in (plan.on_card, plan.on_pay, plan.awaiting) for rates in by.values() for e in rates} | {
         e.id for e in (*plan.daily, *plan.day_changes, *plan.owed_once, *plan.owed_anew, *plan.draws, *plan.at_post, *plan.town_feeds, *plan.scaling, *plan.spoiling,
-                       *plan.raiding, *of_pools(catalogue), *(e for e in map(catalogue.effects.get, (CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, *TURNS)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
+                       *plan.raiding, *of_pools(catalogue), *intakes(catalogue).values(), *(e for e in map(catalogue.effects.get, (CRACK, MEND, STONE, SILVER, HER_SHARE, POST_SAVED, R_JAR, COMB, *TURNS, *SAID)) if e), *(e for e in catalogue.effects.values() if is_gift(e)), *rates_of(catalogue).read)} | {e.load.worth for e in catalogue.effects.values() if e.load}
     left = ((e.on, lacking(e, passed_on)) for e in (on_heap(e, catalogue.heaps) for e in catalogue.effects.values()) if e.id not in LATER and e.id not in done)
     return Counter((on, what) for on, what in left if what)
 

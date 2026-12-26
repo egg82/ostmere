@@ -1,12 +1,15 @@
-"""When a rate pays after another's hours."""
+"""The wait that a rate's `after` puts on it."""
 from dataclasses import dataclass
 
+from ...engine.core.ids import CardId
 from ..ids import EffectId
 
 
 @dataclass(frozen=True)
 class After:
-    """It pays at this many dawns after the hours of `rate` are worked off."""
+    """It does nothing until this many dawns after the hours of `rate` are worked off, or after `card` was finished. With a card that
+    the rate counts the stages of, each stage's part waits from its own."""
 
-    rate: EffectId
+    rate: EffectId | None
     days: int
+    card: CardId | None = None

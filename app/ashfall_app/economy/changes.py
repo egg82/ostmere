@@ -7,7 +7,7 @@ from fractions import Fraction
 from ..design.cards import Card
 from ..design.compile.heaps import on_heap
 from ..design.conditions import ALWAYS, Fact
-from ..design.effects import Effect, On, Per, StateTarget
+from ..design.effects import CardTarget, Effect, On, Per, StateTarget
 from ..design.records import Move
 from ..design.scenes.moves import Held, comes_to
 from ..engine.core.ids import CardId, StoreId
@@ -21,7 +21,7 @@ from .shares import Source, parted
 from .state import CardState, Economy
 from .limits.asked import SEASON
 from .limits.floors import spare
-from .limits.pools import POOLED, drawn_from, of_pools, open_to, pools, stands
+from .limits.pools import POOLED, drawn_from, let_go, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
 from .stores import Town, acts, amount_in, amounts, cap, put, wanting
 from .went import back_home
@@ -91,11 +91,17 @@ def _firing(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:
         effect = replace(effect, each=counted)
     by = Fraction(1)
     for other in town.plan.on_pay.get(effect.id, ()):
-        by *= other.amount if acts(town, other) and isinstance(other.amount, Fraction) else 1
+        by *= other.amount if acts(_as_paid(town, other), other) and isinstance(other.amount, Fraction) else 1
     found = tuple((store, n * by) for store, n in amounts(town, effect))
     if pool := drawn_from(town.plan.catalogue, effect.id):  # EN112: what the card says, or what it may still take.
         return tuple((store, min(n, Fraction(open_to(pool, effect, town.economy.tallies), QUANTITY_SCALE))) for store, n in found)
     return found
+
+
+def _as_paid(town: Town, rate: Effect) -> Town:
+    """A rate on a card itself is read as the card is when it pays, which is done: its row says beforehand what will come."""
+    done = {(Fact.DONE, str(t.card)): True for t in rate.reaches if isinstance(t, CardTarget)}
+    return replace(town, facts=town.facts.supposing(done)) if done else town
 
 
 def price(town: Town, cost: tuple[Effect, ...]) -> Moved:
@@ -139,8 +145,10 @@ def came_home_empty(town: Town, card: Card) -> Economy:
 
 def refilled(town: Town) -> Economy:
     """At a turn into the Still each pool comes back to so many times what was left, as much as it holds at most. An emptied one
-    stays empty."""
-    if town.facts.value((Fact.STATE, SEASON)) != "still":
+    stays empty. At a turn into the Clear each intake's count begins again."""
+    if (season := town.facts.value((Fact.STATE, SEASON))) == "clear":
+        return replace(town.economy, tallies=let_go(town.plan.catalogue, town.economy.tallies))
+    if season != "still":
         return town.economy
     economy = town.economy
     held, rates = pools(town.plan.catalogue), of_pools(town.plan.catalogue)

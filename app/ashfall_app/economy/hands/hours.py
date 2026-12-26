@@ -130,6 +130,6 @@ def by_awaited(effects: Iterable[Effect]) -> Mapping[EffectId, tuple[Effect, ...
     """What pays some dawns after a rate's hours are worked off, by that rate."""
     out: dict[EffectId, tuple[Effect, ...]] = {}
     for effect in effects:
-        if effect.after is not None:
+        if effect.after is not None and effect.after.rate is not None:
             out[effect.after.rate] = (*out.get(effect.after.rate, ()), effect)
     return out
