@@ -40,7 +40,8 @@ def laid_for(town: Town, card: Card) -> CardId | None:
     """The started build (SC81) whose pile gets what an everyday job of a later stretch makes, while its stores are full (863)."""
     if not runs_by_tap(card) or (made := _made(town, card)) is None or _any_room(town, card, made):
         return None
-    return next((build for build, store in wanting(town) if store in made and town.started(town, build)), None)
+    wants = wanting(town)
+    return next((build for store in dict.fromkeys(s for _, s in wants if s in made) if (build := town.goes_to(town, wants, store))), None)
 
 
 def _any_room(town: Town, card: Card, made: frozenset[StoreId]) -> bool:

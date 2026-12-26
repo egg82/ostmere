@@ -73,7 +73,7 @@ class Town:
     billed: Callable[["Town"], Mapping[StoreId, Fraction]]
     cant_start: Callable[["Town", Queued], bool]
     takes: Callable[["Town", Card], Mapping[StoreId, Fraction]]
-    started: Callable[["Town", CardId], bool]
+    goes_to: Callable[["Town", Mapping[tuple[CardId, StoreId], int], StoreId], CardId | None]
 
     @cached_property
     def asked(self) -> Mapping[StoreId, Fraction]:

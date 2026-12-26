@@ -36,10 +36,10 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
 
 
 def _first_started(town: Town, wants: Mapping[tuple[CardId, StoreId], int], store: StoreId, full: bool) -> tuple[CardId, ...]:
-    """A full store's spare goes whole to the first started build that wants it, the one that `rooms.laid_for` names (863).
-    Where none has started, to all that want it."""
+    """A full store's spare goes whole to one started build, which `rooms.laid_for` names too (863). Where none has started, to all that
+    want it."""
     open_ = tuple(card for card, s in wants if s == store)
-    first_ = next((card for card in open_ if town.started(town, card)), None) if full else None
+    first_ = town.goes_to(town, wants, store) if full and open_ else None
     return open_ if first_ is None else (first_,)
 
 
