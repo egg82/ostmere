@@ -54,6 +54,7 @@ export class Placed {
   /** True where a piece of music has newly taken the scene. */
   open(sounds: readonly Sound[], lines: readonly string[]): boolean {
     let taken = false;
+    this.lapse(lines);
     for (const sound of sounds) {
       if (!sound.placed || sound.recordings.length === 0 || !some(sound.placed.on_line, lines) || this.hung.has(sound.sound)) continue;
       if (sound.plays === "music") {
@@ -63,6 +64,11 @@ export class Placed {
       this.hang(sound);
     }
     return taken;
+  }
+
+  /** What still waits for its line waits no more, save for a line of `keep`: its scene has gone, or another's lines have come. */
+  lapse(keep: readonly string[] = []): void {
+    for (const [id, hung] of this.hung) if (!hung.started && !some(hung.sound.placed!.on_line, keep)) this.hung.delete(id);
   }
 
   show(lines: readonly string[]): void {

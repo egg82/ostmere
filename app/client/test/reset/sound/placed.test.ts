@@ -89,3 +89,31 @@ for (const off of ["sound", "level"] as const) {
   await page.pass(SEC);
   assert.deepEqual(d.music, [], off);
 }
+// hung and never shown: it lapses as its scene goes, files or no files, and the ordinary music goes on
+for (const missing of [[], ["p"]]) {
+  const d = device();
+  const page = d.open([bed, tunes, song], missing);
+  await page.draw();
+  page.state.scene = true;
+  await page.open(page.state.sounds, ["l1", "l2"]);
+  page.show(["l1"]);
+  page.state.scene = false;
+  await page.tap();
+  await page.pass(20 * 60 * SEC);
+  assert.ok(d.heard().includes("one"), `ordinary music after ${missing.length} missing`);
+  page.state.scene = true;
+  await page.open([bed, tunes, song], ["l2"]);
+  page.show(["l2"]);
+  assert.equal(d.music.includes("p"), missing.length === 0, "it may still start, with its line shown");
+}
+// one replaced by another scene's lapses too
+{
+  const d = device();
+  const page = await d.visit([bed]);
+  page.state.scene = true;
+  const other = sound("other", "music", ["q"], on({ on_line: ["m2"] }));
+  await page.open([bed, song], ["l1", "l2"]);
+  await page.open([bed, song, other], ["m1", "m2"]);
+  page.show(["l2", "m2"]);
+  assert.deepEqual(d.music, ["q"]);
+}
