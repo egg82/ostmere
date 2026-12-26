@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from sheet_check import Names
 from sheet_model import Record, Sheet
 
-COMES_BY = ("job", "scene", "claim")
+COMES_BY = ("job", "scene", "find", "claim")
 
 
 def problems(sheets: list[Sheet], words: list[Record], skills: set[str]) -> list[str]:
