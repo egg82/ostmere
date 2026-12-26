@@ -2471,12 +2471,31 @@
             "description": "The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did."
           },
           "job_parts": {
-            "description": "On somebody else's day, the jobs that have a part of it and aren't in the mix that is on: each a line of the day.",
+            "description": "On somebody else's day, the lines of it that aren't their mix's: jobs, and the work of a crew of several.",
             "items": {
               "$ref": "#/components/schemas/JobPart"
             },
             "title": "Job Parts",
             "type": "array"
+          },
+          "claims": {
+            "description": "On somebody else's day, the claims beside `job` or `job_parts`.",
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "crew_has": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The crew of several that has them while their own mix gets no hours. It may have no row of its own."
           },
           "rules": {
             "items": {
@@ -2557,6 +2576,8 @@
           "running",
           "job",
           "job_parts",
+          "claims",
+          "crew_has",
           "rules",
           "passed",
           "rule_on",

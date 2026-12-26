@@ -31,8 +31,10 @@ def crewed(size: int | None, beside: bool = False) -> Catalogue:
     return replace(made, cards={**made.cards, WALLS.id: WALLS, **({QUARRY.id: QUARRY} if beside else {})}, lines={**lines, "card:ore": (replace(made.lines["card:carve"][0], id="name_ore", text="name_ore"),)}, crews=(crew,), screens=(*made.screens, word))
 
 
-def day(size: int | None, state: CardState, beside: bool = False) -> DayView:
+def day(size: int | None, state: CardState, beside: bool = False, word: bool = True) -> DayView:
     made = crewed(size, beside)
+    if not word:
+        made = replace(made, screens=tuple(s for s in made.screens if s.id != "crew:hearth"))
     save = met(working(begun(made), ANN, CARVE), ANN, BOB)
     save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, WALLS.id: state}))
     [found] = [d for d in view(save, made).days if ANN in (d.who, d.person)]
@@ -43,9 +45,16 @@ def day(size: int | None, state: CardState, beside: bool = False) -> DayView:
 def test_their_day_names_the_crews_job_until_it_ends(size: int | None) -> None:
     under_way = day(size, CardState(work=Segment(0, 0, 0)))
     assert (under_way.job, under_way.on) == (WALLS.id, None) and under_way.running == ANN
+    assert under_way.crew_has == (None if size else HEARTH)
     assert day(size, CardState(stage=1)).job is None
 
 
 def test_a_job_with_a_part_of_their_day_is_a_line_of_it_and_not_what_has_them() -> None:
     under_way = day(None, CardState(work=Segment(0, 0, 0)), beside=True)
-    assert (under_way.job, under_way.job_parts) == (None, ((WALLS.id, 5_000),))
+    assert (under_way.job, under_way.job_parts) == (None, ((WALLS.id, 5_000), (QUARRY.id, 5_000)))
+
+
+@pytest.mark.parametrize("word", [True, False])
+def test_the_crews_lines_leave_their_mix_unsaid_and_name_the_crew(word: bool) -> None:
+    lines = day(None, CardState(stage=1), beside=True, word=word)
+    assert (lines.job, lines.job_parts, lines.crew_has) == (None, ((QUARRY.id, 10_000),), HEARTH)

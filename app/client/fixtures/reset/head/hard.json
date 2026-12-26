@@ -1854,6 +1854,8 @@
     "running": "m1",
     "job": null,
     "job_parts": [],
+    "claims": [],
+    "crew_has": null,
     "rules": [],
     "passed": [],
     "rule_on": null,

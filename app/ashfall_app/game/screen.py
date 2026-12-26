@@ -14,7 +14,7 @@ from .views.book import PartView
 from .told import Beside, CampView, ComingView, EndedView, EndView, FeltView, HomeSpoken, OpenView, RuleNeedView, SceneView, SeasonView, Spoken, TalkSpoken
 from .views.choices import Asked, CardView, QuestionView
 from .views.notes import NoteView
-from .work import DayView, GuardView, Named, QueueView, ScreenView, SettingView
+from .work import ClaimView as ClaimView, DayView, GuardView, Named, QueueView, ScreenView, SettingView
 
 
 @dataclass(frozen=True)
@@ -66,13 +66,6 @@ class SkillView:
     """What the next level brings, or that there is none. None for a level that makes nothing faster."""
     raised_by: tuple[CardId, ...]
     """The cards on screen that raise it."""
-
-
-@dataclass(frozen=True)
-class ClaimView:
-    source: EffectId | CardId
-    share_bp: int
-    fails: bool
 
 
 @dataclass(frozen=True)

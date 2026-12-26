@@ -5,7 +5,7 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
-from ...economy.cardlife.has_them import jobs_of
+from ...economy.cardlife.has_them import Jobs, jobs_of
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cardlife.theirs import named_alone
@@ -92,12 +92,12 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
-    job, job_parts = day.tap, tuple[tuple[CardId, int], ...]()
+    job, got = day.tap, Jobs()
     if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
-        got, rows = jobs_of(d.at.town, d.at.workers, d.at.table, whose), shares_of(d.at.town, now.mix)
-        # a job in the mix that is on is one of its rows already; a crew's mix that has it is what has them
+        rows = shares_of(d.at.town, now.mix)
+        got = jobs_of(d.at.town, d.at.workers, d.at.table, whose, rows)
+        # a crew's mix that has the job is what has them
         job = None if key != whose and got.whole in rows else got.whole
-        job_parts = tuple((card, round(part * ALL)) for card, part in got.parts if card not in rows)
     by = now.by if now.by is not None else next((n for n, rule in kept.items()
         if isinstance(rule, TapRule) and rule.card == day.tap and rule_holds(d.at.town, day, n)), None)
     if whose != PLAYER and job is not None:
@@ -107,7 +107,9 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    () if crew else full_waste(d, PersonId(who)),
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
-                   tuple(c.id for c in d.cards if c.id in may_add), person, job_parts)
+                   tuple(c.id for c in d.cards if c.id in may_add), person,
+                   tuple((card, round(part * ALL)) for card, part in got.parts),
+                   tuple(ClaimView(c.source, round(c.gets * ALL), c.short > 0) for c in got.claims), got.crew)
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:

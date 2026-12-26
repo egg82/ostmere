@@ -5,7 +5,7 @@ from enum import Enum
 
 from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
-from ..design.ids import OPENING, PersonId, PlaceId, StateId
+from ..design.ids import OPENING, EffectId, PersonId, PlaceId, StateId
 from ..economy.stages import taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
@@ -111,6 +111,13 @@ class GuardView:
 
 
 @dataclass(frozen=True)
+class ClaimView:
+    source: EffectId | CardId
+    share_bp: int
+    fails: bool
+
+
+@dataclass(frozen=True)
 class DayView:
     """The day of one person or crew that has a row (SC41, SC43)."""
 
@@ -142,8 +149,12 @@ class DayView:
     person: PersonId | None = None
     """On a crew of one named person: whose day it is."""
     job_parts: tuple[tuple[CardId, int], ...] = ()
-    """Of anybody but the player: the jobs that have a part of their day and aren't in the mix that is on, each with the part in
-    basis points (807). Each is a line of the day, and none comes before the mix."""
+    """Of anybody but the player: the lines of their day that aren't their mix's, each with its part in basis points (807, 811): jobs,
+    and the work of a crew of several that they are in. None of them comes before the mix."""
+    claims: tuple[ClaimView, ...] = ()
+    """Of anybody but the player: the claims beside `job` or `job_parts`, each with its own part and not a sum of those before (810)."""
+    crew_has: str | None = None
+    """The crew of several whose work has them, while their own mix gets no hours: the mix is then nowhere said to be on (811)."""
 
 
 @dataclass(frozen=True)

@@ -7,13 +7,16 @@ import pytest
 
 from ashfall_app.design.cards import ByCrew, Card, Crew, Member
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.effects import CrewTarget, PersonTarget
+from ashfall_app.design.effects import CrewTarget, Effect, PersonTarget
 from ashfall_app.design.ids import CrewId, PersonId, StretchId
-from ashfall_app.economy.cardlife.has_them import jobs_of
+from ashfall_app.economy.cardlife.has_them import Jobs, jobs_of
+from ashfall_app.economy.hands.bar import bar_of
+from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.loop import Asks, Loop
 from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix, Segment, Trip
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from tests.economy.hands.test_claims import takes
 from tests.economy.small import OPEN, Played, card, line, small
 from tests.economy.towns import holding
 
@@ -28,9 +31,9 @@ UNDER_WAY = CardState(work=Segment(0, 0, 0))
 
 
 def town(people: Sequence[PersonId], states: dict[CardId, CardState], cards: Sequence[Card] = (WALLS,),
-         crews_mix: Sequence[CardShare] = (), size: int | None = None) -> Loop:
+         crews_mix: Sequence[CardShare] = (), size: int | None = None, effects: Sequence[Effect] = ()) -> Loop:
     crew = Crew(STONE, ALWAYS, None, tuple(Member(PersonTarget(who), ALWAYS) for who in people), size, (), StretchId("i-0"))
-    made = replace(small(cards=(CARVE, *cards), stores=("spoons", "nails")),
+    made = replace(small(*effects, cards=(CARVE, *cards), stores=("spoons", "nails")),
                    people={p: (Case(ALWAYS, True),) for p in (ANN, BOB, CAT)}, crews=(crew,))
     mixes = [Mix(MixId("own"), "own", (CardShare(CARVE.id, 10_000),))]
     days: dict[PersonId | CrewId, Day] = {ANN: Day(MixId("own"))}
@@ -43,26 +46,47 @@ def town(people: Sequence[PersonId], states: dict[CardId, CardState], cards: Seq
     return loop
 
 
-def jobs(loop: Loop) -> tuple[CardId | None, tuple[tuple[CardId, Fraction], ...]]:
+def found(loop: Loop) -> Jobs:
+    """Ann's, whose lines, claims, mix and idle time come to the whole day."""
     at = loop.now()
-    got = jobs_of(at.town, at.workers, at.table, ANN)
+    mix = shares_of(at.town, MixId("own"))
+    got, of = jobs_of(at.town, at.workers, at.table, ANN, mix), bar_of(at.town, at.workers, at.table, ANN)
+    assert of is not None
+    claimed = sum((n for _, n in claims(got)), Fraction(0))
+    assert claimed == sum((c.gets for c in of.claims), Fraction(0))
+    if got.whole is not None:
+        assert of.lines[got.whole] + claimed == 1
+    elif got.crew is not None:
+        assert sum((n for _, n in got.parts), Fraction(0)) + claimed + of.idle == 1
+    return got
+
+
+def claims(got: Jobs) -> list[tuple[str, Fraction]]:
+    return [(c.source, c.gets) for c in got.claims]
+
+
+def jobs(loop: Loop) -> tuple[CardId | None, tuple[tuple[CardId, Fraction], ...]]:
+    got = found(loop)
     return got.whole, got.parts
 
 
 @pytest.mark.parametrize("size", [1, None])
 def test_a_job_that_is_all_of_their_day_has_them(size: int | None) -> None:
-    assert jobs(town((ANN,) if size else (ANN, BOB), {WALLS.id: UNDER_WAY}, size=size)) == (WALLS.id, ())
+    got = found(town((ANN,) if size else (ANN, BOB), {WALLS.id: UNDER_WAY}, size=size))
+    assert (got.whole, got.parts, got.crew) == (WALLS.id, (), None if size else STONE)
 
 
 def test_a_crew_of_three_with_two_lines_gives_the_job_a_part() -> None:
     loop = town((ANN, BOB, CAT), {WALLS.id: UNDER_WAY}, (WALLS, QUARRY, SAW))
-    assert jobs(loop) == (None, ((WALLS.id, Fraction(1, 3)),))
+    third = Fraction(1, 3)
+    assert jobs(loop) == (None, ((WALLS.id, third), (QUARRY.id, third), (SAW.id, third)))
+    assert found(loop).crew == STONE
 
 
 def test_a_crews_own_mix_sets_the_part_or_leaves_the_job_out() -> None:
     half = (CardShare(WALLS.id, 5_000), CardShare(QUARRY.id, 5_000))
-    assert jobs(town((ANN, BOB), {WALLS.id: UNDER_WAY}, (WALLS, QUARRY), half)) == (None, ((WALLS.id, Fraction(1, 2)),))
-    assert jobs(town((ANN, BOB), {WALLS.id: UNDER_WAY}, (WALLS, QUARRY), (CardShare(QUARRY.id, 10_000),))) == (None, ())
+    assert jobs(town((ANN, BOB), {WALLS.id: UNDER_WAY}, (WALLS, QUARRY), half)) == (None, ((WALLS.id, Fraction(1, 2)), (QUARRY.id, Fraction(1, 2))))
+    assert jobs(town((ANN, BOB), {WALLS.id: UNDER_WAY}, (WALLS, QUARRY), (CardShare(QUARRY.id, 10_000),))) == (None, ((QUARRY.id, 1),))
 
 
 def test_a_walk_has_all_of_them() -> None:
@@ -79,3 +103,26 @@ def test_a_job_of_their_own_has_them_only_once_it_can_run() -> None:
 
 def test_with_no_job_their_mix_has_them() -> None:
     assert jobs(town((ANN,), {WALLS.id: CardState(stage=1)}, size=1)) == (None, ())
+
+
+def test_claims_and_a_job_that_has_the_rest_are_after_it_with_the_claims_as_lines() -> None:
+    got = found(town((ANN,), {WALLS.id: UNDER_WAY}, size=1, effects=(takes("rounds", 18, "percent", PersonTarget(ANN)),)))
+    assert (got.whole, got.parts, claims(got)) == (WALLS.id, (), [("rounds", Fraction(18, 100))])
+
+
+def test_a_job_that_leaves_the_mix_a_tenth_is_a_line() -> None:
+    nine = replace(ALONE, id=CardId("most"), work_hh=HOURS)
+    got = found(town((ANN, BOB), {WALLS.id: UNDER_WAY}, (WALLS, nine), (CardShare(WALLS.id, 9_000),)))
+    assert (got.whole, got.parts) == (None, ((WALLS.id, Fraction(9, 10)),))
+
+
+def test_a_crews_lines_have_somebody_with_a_mix_of_their_own_until_they_run_dry() -> None:
+    lines = found(town((ANN, BOB, CAT), {}, (QUARRY, SAW)))
+    half = Fraction(1, 2)
+    assert (lines.whole, lines.parts, lines.crew) == (None, ((QUARRY.id, half), (SAW.id, half)), STONE)
+    dry = tuple(replace(line(n, {"spoons": 1}, {"nails": 1}), doer=ByCrew(CrewTarget(STONE))) for n in ("ore", "saw"))
+    assert found(town((ANN, BOB, CAT), {}, dry)) == Jobs()
+
+
+def test_a_crew_of_one_is_not_a_crew_that_has_them() -> None:
+    assert found(town((ANN,), {}, (QUARRY,), size=1)).crew is None

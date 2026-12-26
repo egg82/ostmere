@@ -850,9 +850,16 @@ export interface components {
             job: components["schemas"]["Id"] | null;
             /**
              * Job Parts
-             * @description On somebody else's day, the jobs that have a part of it and aren't in the mix that is on: each a line of the day.
+             * @description On somebody else's day, the lines of it that aren't their mix's: jobs, and the work of a crew of several.
              */
             job_parts: components["schemas"]["JobPart"][];
+            /**
+             * Claims
+             * @description On somebody else's day, the claims beside `job` or `job_parts`.
+             */
+            claims: components["schemas"]["Claim"][];
+            /** @description The crew of several that has them while their own mix gets no hours. It may have no row of its own. */
+            crew_has: components["schemas"]["Id"] | null;
             /** Rules */
             rules: components["schemas"]["Rule"][];
             /**
