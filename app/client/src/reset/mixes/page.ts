@@ -49,7 +49,7 @@ export class MixPage extends MixSends implements Screen {
   private wanted: string | null = null;
   /** `wanted` is what a link out of this page left. */
   private resumed = false;
-  /** Null: on a wide page, until the next draw has the mix, which has the tiles up where it is new and empty (827). */
+  /** Null: until the next draw has the mix, as `byItself` says. */
   private adding: boolean | null = false;
   /** The store whose makers the tiles show, in place of all that could be added. */
   private short: string | null = null;

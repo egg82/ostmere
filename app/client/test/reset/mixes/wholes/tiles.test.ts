@@ -11,12 +11,12 @@ const [me, them] = shown.view.days.map((d) => d.owner) as [string, string];
 const card = shown.view.cards.find((c) => c.mixable && c.most === 0)!.card;
 
 /** `theirs`: what is changed of the second person's day. */
-const up = async (theirs: Partial<Wire["Day"]>): Promise<Page> => {
+const up = async (theirs: Partial<Wire["Day"]>, wide = true): Promise<Page> => {
   const got = structuredClone(shown);
   got.view.days = got.view.days.map((d) => (d.owner === them ? { ...d, ...theirs } : d));
   got.view.cards = got.view.cards.map((c) => (c.card === card ? { ...c, stages: [] } : c));
   const p = await page(["mixes/small"], (server) => {
-    Object.assign(window, { matchMedia: (q: string) => ({ matches: q === RAIL, addEventListener: () => undefined }) });
+    Object.assign(window, { matchMedia: (q: string) => ({ matches: wide && q === RAIL, addEventListener: () => undefined }) });
     server.open = () => Promise.resolve(got);
   });
   press(one(p, ".th-edit"));
@@ -58,3 +58,12 @@ newMix(p);
 assert.equal(adding(p), true, "a new mix of one's own is empty");
 edit(p, shown.view.mixes[0]!.name);
 assert.equal(adding(p), false, "another mix");
+
+// on a phone too, a new mix that opens with their lines in it has no tiles up; an empty one of one's own has them as before
+p = await up({ active: null, running: null, job_parts: [{ card, share: 6000 }] }, false);
+turn(p, them);
+newMix(p);
+assert.deepEqual([adding(p), rows(p).length], [false, 1], "asked for on a phone");
+turn(p, me);
+newMix(p);
+assert.deepEqual([adding(p), rows(p).length], [true, 0]);
