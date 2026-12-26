@@ -6,9 +6,11 @@ from dataclasses import dataclass, replace
 from ...engine.core.ids import CardId, StoreId
 from ..catalogue import Catalogue, CatalogueError, Sum
 from ..compile_effects import cards as cards_of
-from ..conditions import Cases, Fact
+from ..cards import Card
+from ..conditions import Atom, Cases, Fact, Join
 from ..effect_sheets import Sheets, by_kind, effects_of, known
 from ..effects import CardTarget, Effect, Meant, SceneTarget, Target
+from ..records import Stretch
 from ..ids import BUILT, BeatId, EffectId, SumId
 from ..sum_index import Bad, Index
 from ..sum_language import parse as parse_sum
@@ -36,6 +38,12 @@ class _Sheet:
 
     def __getitem__(self, kind: str, /) -> list[Json]:
         return self.records[kind]
+
+
+def _outlived(card: Card, order: Mapping[str, Stretch]) -> Card:
+    """What it needed of its own stretch it has had, once the next one is open: the save forgets that stretch's jobs."""
+    after = [s for s in order.values() if s.order > order[card.stretch].order]
+    return replace(card, needs={n: Join(False, (when, Atom(Fact.OPENED, min(after, key=lambda s: s.order).id))) for n, when in card.needs.items()})
 
 
 def digest(files: Mapping[str, str]) -> str:
@@ -169,5 +177,6 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
     made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src))
+    made = replace(made, cards={**made.cards, **{card: _outlived(made.cards[card], order) for card in made.heirs}})
     made = replace(made, awaited=frozenset(CardId(a.name) for when, _ in conditions(made) for a in atoms(when) if a.fact is Fact.BEGUN))
     return made, tuple(src.problems)
