@@ -22,7 +22,7 @@ none of them met. Before that, a few players who always look in after the same g
 | `lines.jsonl` | one line of text | `id`, `in`, `seq`, `who`, `when`, `text`, `from`, `fills`, `sets`, `tap`, `struck`, `after_scene`, `mark` |
 | `rates.jsonl` | one lasting effect on a rate, a store or somebody's hours | `id`, `when`, `what`, `amount`, `source` |
 | `people.jsonl` | one person in one state, the player included | `person`, `when`, `day`, `night`, `job`, `sprite`, `guest` |
-| `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `source` |
+| `crews.jsonl` | one crew, each time it changes | `crew`, `when`, `lead`, `members`, `size`, `hold`, `works`, `source` |
 | `scene.jsonl` | one building, prop or effect | `id`, `at`, `when`, `until`, `day`, `night`, `art` |
 | `screen.jsonl` | one change to the screen, or one sound | `id`, `when`, `lines` (ids) or `sound`, `beside`, `page`, `leads`, `why` |
 | `pages.jsonl` | one place with a page of its own | `place`, `name`, `opens`, `picture`, `reached`, `became` |
@@ -409,6 +409,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - A person's day is 24 hand-hours. A crew's standing card is a line in the mix, and a build that names the crew takes its hours until its own are spent. When claims pass the
   hands there are, the last in the mix goes short first. An empty crew's standing card stops, and a build that waits on it is worked by anybody free.
 - A crew whose mix the player hasn't set gives equal parts to its standing cards and open builds that can run. Somebody with no mix and no crew at work does the same with the town's cards. Only the player's own spare time stays idle.
+- `works` is for a crew that no card names: the ids of the cards for anyone that are its own while the player hasn't set its mix. They count as its standing cards and builds in the rules here, and its people work no others while one of them can run. A crew without a card or `works` has no work of its own.
 - A job that ends and whose `crew` is one person other than the player, by name or by a state, comes first in that person's day until it is done, whatever their mix or their crew's says. While it can't run, as for want of a store, they go on with their own day. One that goes round without end is never first. Before it come a job they are out on already, what claims their day, and food while `no_meal` holds.
 - A crew has work while a standing card or a build of its own can run. `scribes` have it while there is anything to read, and `causeway` always. A crew with none takes no hours, and its people work the cards for anyone, by their own shares.
 - `crew_last=hides` is the `racks` crew, and `crew_last=readers` is `scribes`.
@@ -495,6 +496,7 @@ The plain words (`at`, `where`, `what`, `who`) are for people. Beside each stand
   It is on every rate `on` a `store`, or a `need` or `yield` of one, that is `per` `hour`, `day`, `night` or `week`, and on one with `"draws": "new"`, which takes what comes into its store as it comes, until it has had its amount, and leaves alone what was there. It is on no other. A rate that is `per: used` has no row: it changes the row of what uses or makes the thing. An item that `comes_by` a `claim` is no store, a need counted in `measures` is met by a working and not from a store, and a `times` or `divide` has no row but changes the ones it acts on.
   A `cause` has to be true of every rate that uses it.
 - `takes_over` on a rate names the older rates it replaces while its `when` holds. On a scene record it names the older scene records that aren't drawn while its `when` holds, with the stretch before the name where two have it: `i-1/camp_fire`.
+- `instead_of` on a rate that is a `need` lists the stores it spares: what is there of its own store, up to its amount, is taken first, one for one, and only the rest comes out of those.
 - `top` on a rate that lifts a skill's top says which: `old`, `second` or `story`.
 - `sized_hh` on a skill's top is the work it takes to get there. `same_pace: true` beside it says that the levels it opens make no work faster.
 - `with` on a crew or a party is who goes along and takes no place. They are out for as long as the job is, and `sent:`, `party:`, `slots` and `least` count only those picked. An entry may be `{"person", "when"}`, read as a crew's `members` are: they go along only if its `when` holds as the job starts.

@@ -6,7 +6,7 @@ from dataclasses import replace
 from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
-from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said
+from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
 from ...economy.cardlife import one_round
 from ...economy.cardlife.standing import can_rule, rule_of
 from ...economy.cardlife.theirs import named_alone
@@ -111,7 +111,7 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
     return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
-                   () if crew else full_waste(d, PersonId(who)),
+                   full_waste(d, person or PersonId(who)) if person or not crew else _crews_waste(d, CrewId(who)),
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job,
@@ -197,16 +197,22 @@ def bar(d: Desk) -> DayBar:
     return DayBar(tuple(out), None, round(of.idle * ALL) if of else 0, unfilled(d.at.town, of) if of else ())
 
 
-def full_waste(d: Desk, who: PersonId) -> tuple[tuple[CardId, StoreId, int], ...]:
-    """What this one's own work comes to that the full store has no room for, where it is the first thing the card makes: the others are
-    by-products (SC43). A need is no store to the player."""
+def _crews_waste(d: Desk, crew: CrewId) -> tuple[tuple[CardId, StoreId, int], ...]:
+    who, cards = work_at(d.at.town, crew)
+    return full_waste(d, *who, of=cards)
+
+
+def full_waste(d: Desk, *who: PersonId, of: Set[CardId] | None = None) -> tuple[tuple[CardId, StoreId, int], ...]:
+    """What these people's work comes to that the full store has no room for, where it is the first thing the card makes: the others are
+    by-products (SC43). A need is no store to the player. `of` keeps to these cards, as a crew's work does."""
     table, shown, out = d.at.table, {c.id for c in d.cards}, list[tuple[CardId, StoreId, int]]()
-    mine, full = table.each.get(who, {}), d.at.full & d.catalogue.shown_stores
+    full = d.at.full & d.catalogue.shown_stores
     first = {c.id: c.standing.makes[0][0] for c in d.cards if c.standing and c.standing.makes}
     for line in table.lines:
         card = CardId(line.source)
-        if card in shown and line.store == first.get(card) and line.store in full and line.want > line.gets and mine.get(card) and table.wasted.get(card):
-            wasted = math.floor((line.want - line.gets) * mine[card] / table.hands[card] * RATE_SCALE)
+        if card in shown and line.store == first.get(card) and line.store in full and line.want > line.gets and table.wasted.get(card) and (of is None or card in of):
+            mine = sum((table.each.get(p, {}).get(card, NONE) for p in who), NONE)
+            wasted = math.floor((line.want - line.gets) * mine / table.hands[card] * RATE_SCALE)
             if wasted >= SAID:
                 out.append((card, line.store, wasted))
     return tuple(out)

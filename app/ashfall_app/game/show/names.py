@@ -76,7 +76,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.SETTING, s.state): own[f"setting:{s.state}"] for c in cards for s in c.setting_rows}
     out |= {(Named.BILL, row.line): own.get(f"bill:{row.line}", "") for row in rows}
     out |= _raid_names(d, raids)
-    out |= kept_words(d, refusals)
+    out |= kept_words(d, (*refusals, *(why for c in cards for why in c.cannot_go)))
     return {key: word for key, word in out.items() if word}
 
 

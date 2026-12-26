@@ -24,6 +24,7 @@ from .raids import raided
 from .places import worn
 from .post import burned, landed
 from .road import on_road, rested
+from .weekly import every_week
 from ..settling.day import brought
 from ..shares import NONE
 from ..state import Economy
@@ -125,6 +126,7 @@ def passed(dawned: Dawned) -> Billed:
     paid = take(town, dawned.bill) if dawned.bill else Billed(town.economy)
     town = replace(town, economy=raided(replace(town, economy=paid.economy), dawned.seen_week, dawned.visited))
     economy = landed(replace(town, economy=on_road(town, dawned.seen_week, dawned.first_days)))
+    economy = every_week(replace(town, economy=economy))  # after the raids: none takes what these bring
     economy = worn(replace(town, economy=economy)) if dawned.turn else economy
     return Billed(rested(economy) if dawned.turn or dawned.bill and not held_back(town.economy) else economy, paid.sets)
 

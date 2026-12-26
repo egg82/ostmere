@@ -8,6 +8,7 @@
 {"id": "pale_ash", "kind": "item", "text": "pale ash", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:i-2/B6.5", "comes_by": "job"}
 {"id": "meat", "kind": "item", "text": "meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "smoked_strips", "kind": "item", "text": "smoked strip", "plural": "smoked strips", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
+{"id": "dried_caps", "kind": "item", "text": "dried mushroom", "plural": "dried mushrooms", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "walked_meat", "kind": "item", "text": "walked meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-1/screen.702", "comes_by": "job"}
 {"id": "meals", "kind": "item", "text": "meal", "plural": "meals", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611"}
 {"id": "stakes", "kind": "item", "text": "stake", "plural": "stakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-2/screen.804"}
@@ -48,7 +49,6 @@
 {"id": "chewed_paper", "kind": "item", "text": "chewed paper", "unit": "bundles", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-6/nest_again_cut", "comes_by": "job"}
 {"id": "records", "kind": "item", "text": "records", "unit": "loads", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-5/card_hearth.stand", "comes_by": "job"}
 {"id": "cauk", "kind": "item", "text": "cauk", "unit": "points", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:v-3/text_scarp_walk", "comes_by": "job"}
-{"id": "oil", "kind": "item", "text": "oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "eel_oil", "kind": "item", "text": "eel oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_trade_run_text.v2", "comes_by": "job"}
 {"id": "jars", "kind": "item", "text": "jar of old oil", "plural": "jars of old oil", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-5/card_old_oil_jars_nights", "comes_by": "job", "rounds": "up"}
 {"id": "bundles", "kind": "item", "text": "bundle of brush", "plural": "bundles of brush", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-8/card_section_text.v3"}

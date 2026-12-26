@@ -3,6 +3,7 @@ import type { Wire } from "../../api/reset";
 import { heldAt } from "../shell/amounts";
 import { TOWN } from "../places/town";
 import type { View } from "../shell/screen";
+import { wastes } from "../work/facts";
 import { rateOf, type Store } from "./rates";
 
 export type Waste = Wire["Waste"];
@@ -23,7 +24,7 @@ export const drawnOn = (s: Store, now: number): boolean =>
 export function wasteAt(view: View, s: Store, now: number): Waste[] {
   if (!fullAt(s, now)) return [];
   const there = (card: string): string => view.cards.find((c) => c.card === card)?.at_place?.id ?? TOWN;
-  return view.days.flatMap((d) => d.full).filter((w) => w.store === s.store && there(w.card) === placeOf(s));
+  return wastes(view).filter((w) => w.store === s.store && there(w.card) === placeOf(s));
 }
 
 /** Something changes it, so it is a row to press. */

@@ -164,8 +164,7 @@ class Folk:
                      or not isinstance(card.doer, ByParty) and card.doer.crew is not None and self._is(card.doer.crew, who))
 
     def work_of(self, crew: CrewId, also: tuple[CardId, ...] = ()) -> tuple[Shares, ...]:
-        """A job that takes the crew away from the town has all of them, one at a time. Else it is their mix, and with none equal parts of
-        their own cards. `also` shares it with them."""
+        """A job away from the town has all of them, one at a time. Else their mix, else equal parts of their cards or `works`, and `also`."""
         cards = self.for_crew.get(crew, ())
         if away := next((card.id for card in cards if card.hours_out is not None), None):
             return ({away: WHOLE},)
@@ -173,7 +172,8 @@ class Folk:
             return self._that_can(shares_of(self.town, mix), {card.id for card in cards} | {*self.for_all, *also})
         if (day := self.day_key(crew)) != crew and ((now := runs(self.town, day)).mix is not None or now.card is not None):
             cards = tuple(card for card in cards if not card.standing)   # their mix is the crew's day: only a job under way goes before it
-        return alike((*(card.id for card in cards), *also))
+        works = self.records[crew].works if crew in self.records else ()
+        return alike((*(card.id for card in cards), *(card for card in works if card in self.for_all), *also))
 
     def _that_can(self, shares: Shares, cards: set[CardId]) -> tuple[Shares, ...]:
         """The share of a card that can't run now goes to the others. One that is gone for good leaves its share idle."""

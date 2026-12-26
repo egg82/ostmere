@@ -22,7 +22,7 @@ from .shares import Source, parted
 from .state import CardState, Economy
 from .limits.asked import SEASON
 from .limits.floors import spare
-from .limits.pools import POOLED, drawn_from, let_go, of_pools, open_to, pools, stands
+from .limits.pools import POOLED, ash_turned, drawn_from, let_go, of_pools, open_to, pools, stands
 from .limits.wood import in_dry_wood
 from .cardlife.piles import wanting
 from .stores import Town, acts, amount_in, amounts, cap, put
@@ -56,10 +56,11 @@ def shift(town: Town, store: StoreId, by: int) -> Economy:
     return replace(economy, stores={s: stores[s] for s in sorted(stores)}, cards=cards if by > 0 else economy.cards)
 
 
-def unlaid(town: Town, card: CardId) -> Economy:
-    """With what its pile held back in the stores. What a store has no room for stays laid by, for the next time (833)."""
+def unlaid(town: Town, card: CardId, only: StoreId | None = None) -> Economy:
+    """With what its pile held back in the stores, of `only` one store if it names one. What a store has no room for stays laid by,
+    for the next time (833)."""
     economy = town.economy
-    for store, n in economy.cards[card].pile.items():
+    for store, n in ((s, n) for s, n in economy.cards[card].pile.items() if only in (None, s)):
         if (back := min(n, cap(town, store) - amount_in(economy, store))) > 0:
             state = economy.cards[card]
             pile = {**state.pile, store: n - back}
@@ -175,12 +176,13 @@ def came_home_empty(town: Town, card: Card) -> Economy:
 
 def refilled(town: Town) -> Economy:
     """At a turn into the Still each pool comes back to so many times what was left, as much as it holds at most. An emptied one
-    stays empty. At a turn into the Clear each intake's count begins again."""
-    if (season := town.facts.value((Fact.STATE, SEASON))) == "clear":
-        return replace(town.economy, tallies=let_go(town.plan.catalogue, town.economy.tallies))
+    stays empty. At a turn into the Clear each intake's count begins again, and what the ashed beds yield is kept until the next."""
+    season = town.facts.value((Fact.STATE, SEASON))
+    economy = replace(town.economy, tallies=ash_turned(town.plan.catalogue, town.economy, town.facts, season == "clear"))
+    if season == "clear":
+        return replace(economy, tallies=let_go(town.plan.catalogue, economy.tallies))
     if season != "still":
-        return town.economy
-    economy = town.economy
+        return economy
     held, rates = pools(town.plan.catalogue), of_pools(town.plan.catalogue)
     for rate in rates:
         for pool in held:

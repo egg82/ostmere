@@ -118,7 +118,7 @@ def waited(want: dict[str, Any], acts: Mapping[str, Any], at: str) -> None:
 
 
 def rate(e: Effect) -> Said:
-    return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "cuts": list(e.cuts), "days": e.days, "sized_hh": e.sized_hh,
+    return effect(e) | {"id": e.id, "takes_over": list(e.takes_over), "instead_of": list(e.instead_of), "cuts": list(e.cuts), "days": e.days, "sized_hh": e.sized_hh,
                         "cart_days": e.cart_days, "as_they_leave": e.as_they_leave, "no_cap": e.no_cap,
                         "past_floor": e.past_floor, "draws": "new" if e.draws else None, "hurt": e.hurt and e.hurt.value, "clears": e.clears, "head_start": e.head_start, "same_pace": e.same_pace,
                         "from": e.out_of, "pool": e.pool, "goes_out_with": e.goes_out_with, "shown_as": shown_as(e), "out_as": e.out_as, "claim_as": e.claim_as,
@@ -178,7 +178,7 @@ def card(c: Card) -> Said:
 
 def crew(c: Crew) -> Said:
     return {"crew": c.crew, "when": when(c.when), "lead": c.lead, "members": [member(m) for m in c.members], "size": c.size,
-            "hold": list(c.hold)}
+            "hold": list(c.hold), **({"works": list(c.works)} if c.works else {})}
 
 
 def bill(b: BillLine) -> Said:

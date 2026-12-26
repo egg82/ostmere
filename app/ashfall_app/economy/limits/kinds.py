@@ -45,6 +45,11 @@ def fires(effect: Effect) -> bool:
     return effect.per is Per.ONCE or effect.per is Per.USED and bool(effect.each) and all(isinstance(t, StoreTarget) for t in effect.each)
 
 
+def by_lots(effect: Effect) -> bool:
+    """What comes in whole lots once in seven dawns (nights/weekly.py): a rate by the week `for` a state, which says how many."""
+    return effect.per is Per.WEEK and effect.on is On.STORE and any(isinstance(t, StateTarget) for t in effect.each)
+
+
 def by_store(rates: Iterable[Effect]) -> dict[StoreId, tuple[Effect, ...]]:
     """By each store that they reach, in their order."""
     out: dict[StoreId, tuple[Effect, ...]] = {}
@@ -91,6 +96,14 @@ def her_share_off(effect: Effect) -> Effect:
         return effect
     assert isinstance(effect.amount, Fraction)
     return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount)
+
+
+def brought_home(effect: Effect, catalogue: Catalogue) -> Effect:
+    """What a run of a card priced in points brings home of a store, as the pay it is: into the store each time the card finishes."""
+    priced = any(isinstance(t, CardTarget) and t.card in catalogue.priced_in_points for t in effect.reaches)
+    if not (priced and effect.on is On.YIELD and effect.op is Do.SET and any(isinstance(w, StoreTarget) for w in effect.within)):
+        return effect
+    return replace(effect, on=On.STORE, op=Do.ADD, reaches=effect.within, within=())
 
 
 POST_SAVED = EffectId("iii-4/r_at_post")

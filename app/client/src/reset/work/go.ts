@@ -23,7 +23,7 @@ function startOf(view: View, card: Card): Action | null {
 }
 
 const stuck = (view: View, card: Card): boolean =>
-  card.blocked !== null || card.unmet_need !== null || going(view, card) || card.price.some((p) => shortBy(p) > 0);
+  card.blocked !== null || card.unmet_need !== null || card.cannot_go.length > 0 || going(view, card) || card.price.some((p) => shortBy(p) > 0);
 
 /** Whether a tap starts the card, or opens what it asks first; any other tap only opens it. A job the mix is doing can be started too,
  *  where a tap takes the hands to it; the job the hands are on can't. */

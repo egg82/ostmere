@@ -48,7 +48,8 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
   const running = day.running === mix.mix;
   // What stood before is worked out as the edit is (SC40): the mix as saved, foretold. Of the mix that is on, the view stands until
   // that answer is in.
-  const was: Was = now.unsaved ? null : running ? saved ?? "view" : saved;
+  // An untouched new mix is the day's own lines, so the day as it stands is what it was.
+  const was: Was = now.untouched ? "view" : now.unsaved ? null : running ? saved ?? "view" : saved;
   const sides: Sides = { view, owner: day.owner, was, after: edited(draft) || now.unsaved ? after : running ? null : saved, pending };
   const skills: Sides = !edited(draft) && running ? { ...sides, was: after, after } : sides;
   const bar = day.owner !== view.days[0]?.owner ? null : after?.bar ?? (running ? view.bar : null);

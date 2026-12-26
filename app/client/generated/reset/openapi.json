@@ -1815,6 +1815,22 @@
             ],
             "description": "`unmet_need`, apart."
           },
+          "cannot_go": {
+            "description": "Who a card that goes by itself waits for.",
+            "items": {
+              "$ref": "#/components/schemas/Kept"
+            },
+            "title": "Cannot Go",
+            "type": "array"
+          },
+          "hurts": {
+            "description": "Those of `cannot_go` whom a hurt keeps. These times say why better than `because` does.",
+            "items": {
+              "$ref": "#/components/schemas/Hurt"
+            },
+            "title": "Hurts",
+            "type": "array"
+          },
           "goes_at": {
             "anyOf": [
               {
@@ -1996,6 +2012,8 @@
           "unmet_need",
           "unmet_link",
           "unmet_halves",
+          "cannot_go",
+          "hurts",
           "goes_at",
           "mixable",
           "crews_job",

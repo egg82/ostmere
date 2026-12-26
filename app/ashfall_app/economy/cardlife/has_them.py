@@ -90,6 +90,12 @@ def crews_days(town: Town) -> Mapping[CrewId, Jobs]:
     return out
 
 
+def work_at(town: Town, crew: CrewId) -> tuple[tuple[PersonId, ...], frozenset[CardId]]:
+    """Those whose crew it is, and the cards of its work."""
+    folk = Folk(town)
+    return tuple(who for who, at in folk.crew_of.items() if at == crew), frozenset(card for plan in folk.work_of(crew) for card in plan)
+
+
 def _percents(of: Sequence[Fraction]) -> list[int]:
     """Of parts that come to the whole: the largest remainders get what rounding down leaves, and no part is rounded to nothing."""
     out = [math.floor(n * 100) for n in of]

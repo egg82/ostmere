@@ -5,7 +5,6 @@ from enum import Enum
 class Holder(Enum):
     """What a cap is the cap of when that isn't the town's store. What such a thing holds is its own."""
 
-    WALK_BAG = "walk_bag"
     POOL = "pool"
     CACHE = "cache"
     LAMP_CAN = "lamp_can"

@@ -85,7 +85,7 @@
 {"field": "for", "phrase": "leg pinned, each season turn", "kind": "card", "ids": ["iii-2/iron_pins"]}
 {"field": "for", "phrase": "lens that cracks", "kind": "event", "ids": ["game:lens_cracks"]}
 {"field": "for", "phrase": "level", "kind": "measured", "ids": ["game:skill_level"]}
-{"field": "for", "phrase": "load", "rates": ["i-3/pick_bloom/pays/0", "i-3/r_caps_kept"], "kind": "card", "ids": ["i-3/pick_bloom"]}
+{"field": "for", "phrase": "load", "rates": ["i-3/pick_bloom/pays/0", "i-3/r_caps_kept", "i-3/r_caps_strung"], "kind": "card", "ids": ["i-3/pick_bloom"]}
 {"field": "for", "phrase": "load", "rates": ["ii-6/r_load_house", "ii-6/r_load_line"], "kind": "card", "ids": ["ii-6/load_house"]}
 {"field": "for", "phrase": "load", "rates": ["ii-7/r_room_share", "ii-7/r_rope_half"], "kind": "event", "ids": ["game:cart_trip"]}
 {"field": "for", "phrase": "load", "rates": ["ii-6/r_scav_nest"], "kind": "none", "ids": []}
@@ -161,7 +161,7 @@
 {"field": "for", "phrase": "trip of the player's", "kind": "card", "ids": ["iii-5/carry_fuel"]}
 {"field": "for", "phrase": "undimmed_road_lamp", "kind": "measured", "ids": ["game:road_lamps_bright"]}
 {"field": "for", "phrase": "unsearched_room", "kind": "none", "ids": []}
-{"field": "for", "phrase": "walk", "rates": ["i-7/r_stew_carry", "ii-1/r_edith_eats", "ii-1/r_edith_walks", "ii-1/r_walk_stew", "ii-1/r_walk_stew_food", "ii-1/r_walk_stew_raw", "ii-1/r_walked_bags", "ii-7/r_dog_nose", "ii-7/r_way_alone_save", "ii-7/r_way_line_slow", "ii-7/r_way_party", "ii-7/r_way_party_more", "ii-7/r_wayfind_gate"], "kind": "tag", "ids": ["walk"]}
+{"field": "for", "phrase": "walk", "rates": ["i-7/r_stew_carry", "ii-1/r_edith_eats", "ii-1/r_edith_walks", "ii-1/r_walk_caps", "ii-1/r_walk_stew", "ii-1/r_walk_stew_food", "ii-1/r_walk_stew_raw", "ii-1/r_walked_bags", "ii-7/r_dog_nose", "ii-7/r_way_alone_save", "ii-7/r_way_line_slow", "ii-7/r_way_party", "ii-7/r_way_party_more", "ii-7/r_wayfind_gate"], "kind": "tag", "ids": ["walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iii-4/deep_walk/pays/0"], "kind": "card", "ids": ["iii-4/deep_walk"]}
 {"field": "for", "phrase": "walk", "rates": ["iii-4/deep_again/pays/0"], "kind": "card", "ids": ["iii-4/deep_again"]}
 {"field": "for", "phrase": "walk", "rates": ["iv-2/r_street_paper_few"], "kind": "card", "ids": ["iv-2/clerks_first", "iv-2/clerks_home"]}
@@ -589,6 +589,7 @@
 {"field": "of", "phrase": "walk", "kind": "tag", "ids": ["walk"]}
 {"field": "of", "phrase": "walk", "rates": ["iv-7/r_edge_wind"], "kind": "card", "ids": ["iv-7/road_2"]}
 {"field": "of", "phrase": "walked_meat", "kind": "store", "ids": ["walked_meat"]}
+{"field": "of", "phrase": "dried_caps", "kind": "store", "ids": ["dried_caps"]}
 {"field": "of", "phrase": "walker", "kind": "measured", "ids": ["game:walker"]}
 {"field": "of", "phrase": "wall", "kind": "consumer", "ids": ["game:wall"]}
 {"field": "of", "phrase": "walls", "kind": "card", "ids": ["v-3/walls"]}

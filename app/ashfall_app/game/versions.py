@@ -57,7 +57,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(economy := doc.get("economy"), dict):
         whole: dict[str, Json] = {"worths": {}}
         doc = {**doc, "economy": whole | economy}
-    doc = one_store(doc)
+    doc = one_oil(one_store(doc))
     page = doc.get("page")
     if not isinstance(page, dict):
         return doc
@@ -104,6 +104,37 @@ def one_store(doc: dict[str, Json]) -> dict[str, Json]:
     held: dict[str, Json] = {name: v for name, v in states.items() if name != "ward_stones"}
     moved: dict[str, Json] = {**economy, "stores": into, "tallies": kept}
     return {**doc, "story": {**story, "states": held}, "economy": moved}
+
+
+def one_oil(doc: dict[str, Json]) -> dict[str, Json]:
+    """A save from when the sheets had two oils (836): what it holds of `oil`, in the store and in a card, is `eel_oil`."""
+    if not (isinstance(economy := doc.get("economy"), dict) and isinstance(stores := economy.get("stores"), dict)
+            and isinstance(cards := economy.get("cards"), dict)):
+        return doc
+    if isinstance(old := stores.get("oil"), dict):
+        new = stores.get("eel_oil")
+        kept = {name: segment for name, segment in stores.items() if name != "oil"}
+        kept["eel_oil"] = {**new, "start_value": _count_of(new) + _count_of(old)} if isinstance(new, dict) else old
+        economy = {**economy, "stores": kept}
+    return {**doc, "economy": {**economy, "cards": {card: _oil_held(state) for card, state in cards.items()}}}
+
+
+def _oil_held(card: Json) -> Json:
+    if not isinstance(card, dict):
+        return card
+    out = dict(card)
+    for key in ("pile", "paid"):
+        if isinstance(had := card.get(key), dict) and isinstance(n := had.get("oil"), int):
+            there = had.get("eel_oil", 0)
+            assert isinstance(there, int)
+            out[key] = {name: v for name, v in had.items() if name != "oil"} | {"eel_oil": there + n}
+    return out
+
+
+def _count_of(segment: dict[str, Json]) -> int:
+    n = segment["start_value"]
+    assert isinstance(n, int)
+    return n
 
 
 def _hands_only(mix: Json) -> Json:

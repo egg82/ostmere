@@ -190,7 +190,7 @@ class Cards:
         size = r["size"]
         return Crew(CrewId(r["crew"]), self.src.opened(at, self.src.when(r["when"])), PersonId(r["lead"]) if r["lead"] else None,
                     tuple(self.member(m) for m in r["members"]), StateId(size) if isinstance(size, str) else size, people(r, "hold"),
-                    StretchId(at))
+                    StretchId(at), tuple(CardId(c) for c in r.get("works", [])))
 
     def named(self, name: str) -> EffectId | CardId | OfferId:
         """A bill's `<stretch>/<id>`: an effect keeps its stretch, a card or a question has none."""
