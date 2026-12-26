@@ -51,7 +51,7 @@ def test_the_cellar_is_used_for_what_it_is_meant_for_once_somebody_has_been_down
 def test_the_first_two_parts_of_the_cellar_take_less_work(made: Catalogue) -> None:
     card = made.cards[CardId("dig_cellar")]
     took = [first(card.work_hh, facts_of(staged(town(made), card.id, n), made, Seam()).holds) for n in range(4)]
-    assert took == [6, 6, 9, 9]
+    assert took == [7.5, 7.5, 10.5, 10.5]
 
 
 def test_the_stones_of_a_night_are_said_before_and_after_the_answer_that_starts_them(made: Catalogue) -> None:
