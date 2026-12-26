@@ -39,9 +39,16 @@ def of_runs(catalogue: Catalogue) -> tuple[Effect, ...]:
     return tuple(e for e in catalogue.effects.values() if e.on is On.WORTH and (read(e, CardTarget, PRICE) or read(e, StoreTarget, WORTH)))
 
 
+def of_beds(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """The roots that a bed brings to each run."""
+    return tuple(e for e in catalogue.effects.values() if e.on is On.YIELD and e.unit == ROOTS and e.per is Per.EACH
+                 and any(isinstance(t, CardTarget) and t.card in catalogue.priced_in_points for t in e.each))
+
+
 def price_of(town: Town, card: CardId) -> tuple[Fraction, Fraction] | None:
     """The base and the price of one run. The base is the full price less what is counted off it, never under the lowest, and then
-    what is put on flat. Each share is of the base, and the shares are added together. None while no full price holds."""
+    what is put on flat. Each share is of the base, and the shares are added together. A bed's roots come off the price, never under
+    none. None while no full price holds."""
     rates = [e for e in of_runs(town.plan.catalogue) if CardTarget(card) in e.reaches and acts(town, e)]
     full = next((_amount(e) for e in rates if e.op is Do.SET and e.scope != LOWEST), None)
     if full is None:
@@ -52,7 +59,8 @@ def price_of(town: Town, card: CardId) -> tuple[Fraction, Fraction] | None:
     base = max(counted, floor) + sum(_amount(e) for e in adds if not _is_counted(e))
     shares = sum((_amount(e) * _count(town, e) for e in rates if e.unit == SHARE), Fraction(0))
     shares += sum((_amount(e) - 1 for e in rates if e.op is Do.TIMES), Fraction(0))
-    return base, base * (1 + shares)
+    bed = sum((_amount(e) for e in of_beds(town.plan.catalogue) if CardTarget(card) in e.each and acts(town, e)), Fraction(0))
+    return base, max(Fraction(0), base * (1 + shares) - bed)
 
 
 def worth(town: Town, store: StoreId, loads: int = 0, seconds: int = 0, before: int = 0) -> Fraction | None:

@@ -1,21 +1,35 @@
 """What a trade run takes from the stores (EN88): the clay its card says, and roots for what that clay isn't worth of the price."""
+from dataclasses import replace
+
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
+from ashfall_app.economy.cardlife import one_round
+from ashfall_app.economy.cardlife.piles import wanting
 from ashfall_app.economy.cards import Wait, asks, waits
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.saying.asked import TownAsked
+from ashfall_app.economy.saying.run_names import RUNS
+from ashfall_app.economy.stores import Town
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from tests.economy.floors.test_run_price import SEEN
 from tests.economy.small import begun
 from tests.economy.towns import holding
 
-RUN = CardId("trade_run")
+RUN, ROOTS = CardId("trade_run"), StoreId("roots")
+
+
+def town_of(made: Catalogue, roots: int, states: dict[str, Value]) -> Town:
+    """What the working feeds is told over the top, as it is not worked out here from the chain."""
+    facts: dict[Name, Value] = {**SEEN, (Fact.SEEN, "price_asked"): True, (Fact.DONE, "crack_walk"): True}
+    facts |= {(Fact.STATE, name): value for name, value in ({"price_way": "stand"} | states).items()}
+    town = begun(holding(clay=60, roots=roots), made, facts).now().town
+    told: dict[Name, Value] = {name: value for name, value in facts.items() if name[1] in ("fifth_is", "fed_trade")}
+    return replace(town, facts=town.facts.supposing(told)) if told else town
 
 
 def takes(made: Catalogue, roots: int = 200, **states: Value) -> tuple[dict[str, float], bool]:
     """What the run takes, and whether the stores are short of it."""
-    facts: dict[Name, Value] = {**SEEN, (Fact.SEEN, "price_asked"): True, (Fact.DONE, "crack_walk"): True}
-    facts |= {(Fact.STATE, name): value for name, value in ({"price_way": "stand"} | states).items()}
-    town = begun(holding(clay=60, roots=roots), made, facts).now().town
+    town = town_of(made, roots, states)
     card = made.cards[RUN]
     return {str(s): n / QUANTITY_SCALE for s, n in asks(town, card, None).items()}, Wait.PILE in waits(town, card)
 
@@ -31,3 +45,29 @@ def test_the_roots_are_the_price_less_what_each_load_is_worth_rounded_up_once(ma
 
 def test_a_run_short_of_its_roots_waits(made: Catalogue) -> None:
     assert [takes(made, roots=n, trade_pay="one")[1] for n in (39, 40)] == [True, False]
+
+
+BED: dict[str, Value] = {"fifth_is": "bed", "fed_trade": "whole"}
+
+
+def said(made: Catalogue, **states: Value) -> tuple[object, ...]:
+    """The roots the run takes, what the card's price line has, what its pile wants and what the words say."""
+    town = town_of(made, 0, states)
+    line, pile = one_round.takes(town, made.cards[RUN]).get(ROOTS, 0), wanting(town).get((RUN, ROOTS), 0)
+    words = RUNS["run_price"](TownAsked(town.economy, made, town.facts))
+    return takes(made, **states)[0].get("roots", 0), line / QUANTITY_SCALE, pile / QUANTITY_SCALE, words
+
+
+def test_the_beds_roots_come_off_the_price_of_every_run(made: Catalogue) -> None:
+    table: list[tuple[dict[str, Value], int]] = [
+        ({}, 60), (BED, 48), (BED | {"fed_trade": "lesser"}, 54),
+        (BED | {"fed_trade": "cold"}, 60), (BED | {"fifth_is": "pans"}, 60),
+        (BED | {"refused_runs": 1}, 56), (BED | {"refused_runs": 2}, 64),       # 60 x 1.13 - 12, and 60 x 1.26 - 12
+    ]
+    assert [said(made, trade_pay="roots", **states) for states, _ in table] == [(n, n, n, n) for _, n in table]
+
+
+def test_the_bed_comes_off_before_the_one_rounding_and_never_below_none(made: Catalogue) -> None:
+    split = takes(made, trade_pay="two", pair_at="town", season="drift", **BED)[0]   # 60 x 1.13 - 20 - 14 - 12 = 21.8
+    assert split == {"clay": 48, "roots": 22}
+    assert takes(made, trade_pay="two", notches=20, sticks_why="second", **BED)[0] == {"clay": 48}   # 36 - 20 - 14 - 12
