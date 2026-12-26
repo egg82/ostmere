@@ -30,15 +30,10 @@
 {"name": "game:candle_ends", "means": "candle ends"}
 {"name": "game:nights_to_sixth", "means": "nights until the sixth after the hold"}
 {"name": "game:people_ridge", "means": "people on the ridge"}
-{"name": "game:people_from_post", "means": "people who came home from the post"}
 {"name": "game:pins_box", "means": "pins left in the box"}
 {"name": "game:pins_today", "means": "pins made today"}
 {"name": "game:meat_sides_before", "means": "sides of meat in the cold store before the loss"}
 {"name": "game:stones_martin_today", "means": "stones Martin has carried today"}
-{"name": "game:wake_hour", "means": "the hour the player wakes after a death (words)"}
-{"name": "game:answer_hour", "means": "when the answer reaches the player or a thing happens, as a time of day"}
-{"name": "game:sit_hour", "means": "the hour sit_last's card gave"}
-{"name": "game:shift_hours", "means": "hours of the two shifts together"}
 {"name": "game:deer_now", "means": "deer on the grass now"}
 {"name": "game:fuel_carts_road", "means": "fuel carts on the road"}
 {"name": "game:post_dwellers", "means": "which of Davy, Lettice, Baldwin and Nest live at the post (names)"}
@@ -46,7 +41,6 @@
 {"name": "game:working_takes", "means": "measures the thing the working stands at takes today"}
 {"name": "game:days_to_drift", "means": "days from eel_sign to III-8's Drift"}
 {"name": "game:lesser_fed", "means": "what the sick are short of, the lesser amount (words)"}
-{"name": "game:ill_recovered_away", "means": "people ill when the player left who are up now"}
 {"name": "game:stones_laid_section", "means": "stones laid on this section, Sorrel's among them"}
 {"name": "game:section_left_before_last", "means": "sections section_due lets be laid before last_three"}
 {"name": "game:section_left", "means": "sections section_due lets be laid"}
