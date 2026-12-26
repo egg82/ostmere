@@ -24,6 +24,8 @@ from ..settling.counts import LAMPS_BEFORE
 from ..state import CardState
 from ..stores import DRY_WOOD, EATS, LAMP_OIL, MEALS, STRIPS, acts, amount_in, amounts, cap, cellar_room, mouths, tonight
 from .asked import DAY, HOUR, TownAsked, amount, of
+from .food_names import FOOD as FOOD_NAMES
+from .working_names import WORKING as WORKING_NAMES
 
 def _fire_burn_night(town: TownAsked) -> Answer:
     """What the needs for dry wood that hold now come to over a day and its night."""
@@ -281,5 +283,6 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "section_left_before_last": lambda town: _sections(town, {(Fact.STATE, "last_three"): False}),
     "day_left_first_pct": lambda town: _day_left(town, second=False), "day_left_pct": lambda town: _day_left(town, second=True),
     "stones_laid_section": _stones_laid, "people_ridge": _people_ridge, "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
+    **FOOD_NAMES, **WORKING_NAMES,
 }
 """One row for each `game:` name that the town works out."""
