@@ -2780,7 +2780,11 @@
     ],
     "retired": {
      "id": "c31",
-     "name": "Repaint the weathercock"
+     "name": "Repaint the weathercock",
+     "heir": {
+      "id": "c32",
+      "name": "Gild the weathercock"
+     }
     }
    }
   ],
@@ -3841,8 +3845,8 @@
     "text": "No longer done"
    },
    {
-    "word": "retired_mix",
-    "text": "{card} is no longer done, so this mix can't run. Take it out and the mix runs again."
+    "word": "retired_heir",
+    "text": "{card} is over, so this mix has stopped. {new} takes its place."
    },
    {
     "word": "heading/stores",
