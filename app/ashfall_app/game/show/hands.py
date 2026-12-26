@@ -14,7 +14,7 @@ from ...economy.cards import all_day, state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, running
-from ...economy.hands.mixes import before_next, controlling, goes_by, retired, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
+from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -58,8 +58,7 @@ def over(d: Desk, mixes: tuple[Mix, ...]) -> frozenset[CardId]:
     town, ended = d.at.town, d.save.story.ended
 
     def is_over(card: Card) -> bool:
-        ran_out = card.standing is not None and card.standing.out_of is not None and retired(town, card.id)
-        return ran_out or card.stretch in ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
+        return ran_out(town, card.id) or card.stretch in ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
     cards = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare)}
     return frozenset(c for c in cards if is_over(d.catalogue.cards[c]))
 

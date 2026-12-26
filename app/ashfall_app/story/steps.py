@@ -212,6 +212,13 @@ def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ..
     return talk.shown_sets(catalogue, lines)
 
 
+def once(story: Story, catalogue: Catalogue, facts: Facts, key: LineKey, words: str, now: Since) -> tuple[Story, Said]:
+    """`words` as a line of its own, which `key` keeps from being said again."""
+    work = Working(story, catalogue, facts, now)
+    line = results.once(work, key, words)
+    return work.story, line
+
+
 def raid_heard(story: Story, lines: Set[LineKey]) -> tuple[Story, int]:
     """The raid line has had its turn if it is among `lines`, and how many raids it told."""
     return talk.raid_heard(story, lines)

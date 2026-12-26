@@ -109,8 +109,13 @@ def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
 
 
 def _stops(town: Town, card: CardId) -> bool:
+    return retired(town, card) and not ran_out(town, card) and share_to(town, card) is not None
+
+
+def ran_out(town: Town, card: CardId) -> bool:
+    """It has used up what it lived on, and is gone for good."""
     work = town.plan.catalogue.cards[card].standing
-    return retired(town, card) and not (work and work.out_of) and share_to(town, card) is not None
+    return work is not None and work.out_of is not None and retired(town, card)
 
 
 def _can_run(town: Town, mix: MixId) -> bool:
