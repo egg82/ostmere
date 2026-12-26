@@ -24,39 +24,66 @@ export function resultOf(ctx: ScreenContext, ends: readonly Ended[]): HTMLElemen
   })].flatMap((n) => [n, " "] as HTMLElement[]);
 }
 
-/** A line stands this long at the least, however long ago the last press was. */
-const STANDS_MS = 1500;
+/** A line that came as the player watched stands this long at the least, whatever is pressed. */
+const WATCHED_MS = 8000;
 
-/** The lines of the jobs that ended and took their card with them. */
+/** The lines of the jobs that ended and took their card with them (801). One that ended before the page was opened stands until it
+ *  is left. */
 export class GoneLines {
   /** Since when each has stood where it could be seen. */
   private readonly since = new Map<string, number>();
+  /** Those drawn last, by card. */
+  private readonly drawn = new Map<string, { key: string; at: number }>();
+  /** The story's time as the page was opened. */
+  private opened: number | null = null;
   /** Milliseconds until the next of them goes. */
   due = Infinity;
 
   /** `cleared`: those that have gone, which outlasts the page. */
   constructor(private readonly press: Press, private readonly cleared: Set<string>) {}
 
-  /** The page is left: what still stood has its whole time again. */
-  forget(): void { this.since.clear(); }
+  /** The page is come back to: what ended meanwhile is as what ended before it was opened. */
+  forget(): void { this.since.clear(); this.opened = null; }
 
-  /** `view.ended`: of jobs with no card on the page. */
-  draw(ctx: ScreenContext, view: View): HTMLElement[] {
+  /** The page is left: what could be seen has been read. */
+  leave(): void {
+    for (const key of this.since.keys()) this.cleared.add(key);
+    this.drawn.clear();
+    this.forget();
+  }
+
+  /** Comes before each draw. */
+  look(ctx: ScreenContext): void {
     this.due = Infinity;
-    const gone = told(view).filter((e) => e.card !== null && !e.left_undone && !view.cards.some((c) => c.card === e.card && c.group !== null));
-    return Array.from(new Set(gone.map((e) => e.card))).flatMap((card) => {
-      const ends = gone.filter((e) => e.card === card);
-      const key = `${card} ${ends.at(-1)!.at}`;
-      return this.stands(key) ? [line(ctx, ends)] : [];
+    if (document.visibilityState !== "hidden") this.opened ??= ctx.now();
+  }
+
+  /** The card has a line that still stands: it has no row until that has gone. */
+  holds(card: string): boolean {
+    const line = this.drawn.get(card);
+    return line !== undefined && this.stands(line);
+  }
+
+  /** `view.ended`: of jobs with no row on the page. */
+  draw(ctx: ScreenContext, view: View): HTMLElement[] {
+    const gone = told(view).filter((e) => e.card !== null && !e.left_undone && (this.drawn.has(e.card) || !view.cards.some((c) => c.card === e.card && c.group !== null)));
+    this.drawn.clear();
+    return Array.from(new Set(gone.map((e) => e.card!))).flatMap((card) => {
+      const ends = gone.filter((e) => e.card === card), at = ends.at(-1)!.at;
+      const stood = { key: `${card} ${at}`, at };
+      if (!this.stands(stood)) return [];
+      this.drawn.set(card, stood);
+      return [line(ctx, ends)];
     });
   }
 
-  private stands(key: string): boolean {
+  private stands({ key, at }: { key: string; at: number }): boolean {
     if (this.cleared.has(key)) return false;
     if (document.visibilityState === "hidden") return true;
     const now = this.press.now(), since = this.since.get(key) ?? now;
     this.since.set(key, since);
-    const wait = Math.max(this.press.wait(since), since + STANDS_MS - now);
+    if (at <= this.opened!) return true;
+    const wait = Math.max(since + WATCHED_MS - now, this.press.wait(now));
     if (wait <= 0) this.cleared.add(key);
     else this.due = Math.min(this.due, wait);
     return wait > 0;
