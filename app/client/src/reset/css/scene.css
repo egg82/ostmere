@@ -64,6 +64,7 @@
 .journal { padding: .6rem .9rem .7rem; background: var(--parchment); }
 .journal > .who { font-size: var(--t-meta); font-weight: 400; color: var(--hand-pencil); background: var(--parchment); }
 .journal > .words { font: 400 1.35rem/1.2 "Reenie Beanie", "Segoe Print", cursive; color: var(--hand-ink); background: var(--parchment); }
+[data-journal="plain"] .journal > .words { font: 400 var(--t-story)/1.45 "Alegreya Sans", system-ui, sans-serif; }
 .said.journal + .said.journal.same { margin-top: 0; padding-top: 0; }
 .words > s { text-decoration-thickness: 2px; }
 

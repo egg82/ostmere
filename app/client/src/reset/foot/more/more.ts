@@ -13,11 +13,13 @@ import type { Server } from "../../shell/server";
 import type { WordId } from "../../shell/words";
 import { CreditsPart } from "./credits";
 import { FeedbackPart } from "./feedback";
+import { holdUnder, letGo } from "./hold";
 import { NotifyPart } from "./notify";
+import { ReadingPart } from "./reading";
 import { button, row, type Row } from "./row";
 
-type Id = "feedback" | "notify" | "device" | "credits";
-const NAMES: Readonly<Record<Id, WordId>> = { feedback: "feedback_open", notify: "heading/reminders_heading", device: "devices_open", credits: "heading/credits" };
+type Id = "feedback" | "reading" | "notify" | "device" | "credits";
+const NAMES: Readonly<Record<Id, WordId>> = { feedback: "feedback_open", reading: "heading/reading", notify: "heading/reminders_heading", device: "devices_open", credits: "heading/credits" };
 const IDS = Object.keys(NAMES) as Id[];
 /** Less than this off the window's height is the address bar, not a keyboard. */
 const KEYBOARD_PX = 150;
@@ -41,6 +43,7 @@ export class More {
   private readonly feedbackCell = button("sm-cell", () => this.beside(false));
   private readonly rows: Record<Id, Row>;
   private readonly feedback: FeedbackPart;
+  private readonly reading: ReadingPart;
   private readonly notify: NotifyPart;
   private readonly device: ReturnType<typeof devicePart>;
   private readonly credits: CreditsPart;
@@ -55,6 +58,7 @@ export class More {
 
   constructor(private readonly word: ScreenContext["word"], server: Pick<Server, "feedback" | "credits">, account: AccountServer) {
     this.feedback = new FeedbackPart((text) => server.feedback(text), word, () => this.draw());
+    this.reading = new ReadingPart(word, (under, change) => holdUnder(this.panel, under, () => { change(); this.draw(); this.place(); }));
     this.notify = new NotifyPart(word, () => { if (this.drawn) this.draw(); });
     this.device = devicePart(account, word);
     this.credits = new CreditsPart(() => server.credits(), word, () => this.draw());
@@ -98,6 +102,7 @@ export class More {
     this.drawSound();
     if (!this.up) return;
     if (this.at === "feedback") this.feedback.draw();
+    if (this.at === "reading") this.reading.draw();
     if (this.at === "notify") this.notify.draw();
     if (this.at === "credits") this.credits.draw();
     const title = this.word(this.menu ? "settings" : NAMES.feedback);
@@ -165,16 +170,23 @@ export class More {
   private show(): void {
     this.up = true;
     document.body.append(this.shade, this.panel);
-    // the tabs are at the foot on a phone and at the top on a tablet held upright
-    const bar = this.tab.parentElement?.getBoundingClientRect();
-    const tall = bar && bar.bottom >= window.innerHeight - 1 ? window.innerHeight - bar.top : 0;
-    for (const node of [this.shade, this.panel]) node.style.setProperty("--bar-h", `${tall}px`);
+    letGo(this.panel);
+    this.place();
     this.layer.set(true);
     this.draw();
   }
 
+  /** The sheet stands on the tabs, as tall as they are now. */
+  private place(): void {
+    // the tabs are at the foot on a phone and at the top on a tablet held upright
+    const bar = this.tab.parentElement?.getBoundingClientRect();
+    const tall = bar && bar.bottom >= window.innerHeight - 1 ? window.innerHeight - bar.top : 0;
+    for (const node of [this.shade, this.panel]) node.style.setProperty("--bar-h", `${tall}px`);
+  }
+
   private turn(id: Id | null): void {
     if (this.at === "device") this.device.close();
+    if (this.at !== id) letGo(this.panel);
     this.at = id;
     if (id === "device") this.device.open();
     if (id === "notify") void this.notify.open();

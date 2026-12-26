@@ -81,7 +81,7 @@ assert.equal(p.root.querySelector(".sm-more"), null, "More is up over a question
 p = await page(["quiet"]);
 openMore(p.root);
 assert.deepEqual(sheet()!.querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent),
-  [word("feedback_open"), word("heading/reminders_heading"), word("devices_open"), word("heading/credits")]);
+  [word("feedback_open"), word("heading/reading"), word("heading/reminders_heading"), word("devices_open"), word("heading/credits")]);
 assert.equal(part(".sm-soundrow").children[1]!.textContent, word("sound"));
 assert.equal(p.root.querySelector(".sm-more")!.textContent, word("close"));
 assert.equal(bodies(), 0);
@@ -146,7 +146,7 @@ cell(p, 0).click();
 assert.equal(fakeDocument.body.querySelectorAll(".sm-sheet").length, 1);
 assert.equal(part("h2").textContent, word("settings"));
 assert.deepEqual(sheet()!.querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent),
-  [word("heading/reminders_heading"), word("devices_open"), word("heading/credits")]);
+  [word("heading/reading"), word("heading/reminders_heading"), word("devices_open"), word("heading/credits")]);
 assert.equal(up().at(-1), "sm-soundrow");
 assert.equal(sheet()!.querySelector("textarea"), null);
 assert.equal(bodies(), 0);

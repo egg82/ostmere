@@ -12,6 +12,7 @@ export function apply(): void {
   const root = document.documentElement, picked = chosen();
   root.dataset["motion"] = picked.motion ?? (deviceStill() ? "off" : "on");
   root.style.setProperty("--ts", String(picked.size ?? 1));
+  root.dataset["journal"] = picked.journal ?? "hand";
 }
 
 export function follow(): void {

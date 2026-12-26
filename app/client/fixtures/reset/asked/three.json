@@ -2677,6 +2677,38 @@
     "text": "Settings"
    },
    {
+    "word": "heading/reading",
+    "text": "Reading"
+   },
+   {
+    "word": "text_size",
+    "text": "Text size"
+   },
+   {
+    "word": "size_normal",
+    "text": "Normal"
+   },
+   {
+    "word": "size_large",
+    "text": "Large"
+   },
+   {
+    "word": "size_larger",
+    "text": "Larger"
+   },
+   {
+    "word": "by_hand",
+    "text": "By hand"
+   },
+   {
+    "word": "by_type",
+    "text": "Plain"
+   },
+   {
+    "word": "motion",
+    "text": "Motion"
+   },
+   {
     "word": "share_out",
     "text": "Out"
    },
