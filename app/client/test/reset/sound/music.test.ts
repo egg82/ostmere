@@ -134,16 +134,26 @@ for (const [away, why] of [[4 * HOUR, ["return"]], [3 * HOUR, []]] as const) {
   assert.deepEqual(d.why(), ["gap", "record"]);
 }
 
-// a reason that comes while the page is hidden, muted or hushed lapses: nothing starts later as if by chance
-for (const how of ["hidden", "muted", "hushed"] as const) {
+// SC62: a record that comes to hold while the page is hidden starts once the page is seen again
+{
   const d = device();
   const page = await d.visit([bed]);
-  if (how === "hidden") await page.hide(true);
+  await page.hide(true);
+  await page.draw([bed, tunes]);
+  await page.pass(MIN);
+  assert.equal(d.starts().length, 0);
+  await page.hide(false);
+  await page.pass(SEC);
+  assert.deepEqual(d.why(), ["record"]);
+}
+// one that comes while muted or hushed lapses: nothing starts later as if by chance
+for (const how of ["muted", "hushed"] as const) {
+  const d = device();
+  const page = await d.visit([bed]);
   if (how === "muted") await page.mute(true);
   if (how === "hushed") await page.draw([bed, hush]);
   await page.draw(how === "hushed" ? [bed, hush, tunes] : [bed, tunes]);
   await page.pass(MIN);
-  if (how === "hidden") await page.hide(false);
   if (how === "muted") await page.mute(false);
   if (how === "hushed") await page.draw([bed, tunes]);
   await page.pass(5 * MIN);

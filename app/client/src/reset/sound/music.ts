@@ -67,7 +67,8 @@ export function begin(kept: Kept | null, at: number, draw: () => number): Music 
 }
 
 /** `stop`: the piece that is playing is to fade out. `start`: one is to begin, for this reason. A reason that comes while the
- * page is hidden, muted or hushed lapses; one that comes under a scene or before the first tap waits for it. */
+ * page is hidden, muted or hushed lapses, but for a record that came to hold out of sight; one that comes under a scene or
+ * before the first tap waits for it. */
 export function turn(music: Music, now: Now, draw: () => number): { music: Music; start: Reason | null; stop: boolean } {
   const busy = now.playing !== null;
   const counted = music.inSight && !music.busy ? Math.min(now.at - music.at, STEP_MS) : 0;
@@ -77,8 +78,10 @@ export function turn(music: Music, now: Now, draw: () => number): { music: Music
   const tapped = music.tapped || now.tap;
   let { owed } = music;
   if (now.inSight && now.at - music.kept.seen >= AWAY_MS) owed = { reason: "return", from: null };
-  if (music.record !== undefined && now.record !== music.record) {
-    if (now.record !== null) owed = { reason: "record", from: clear };
+  // one that comes to hold out of sight has not been taken yet: it is new when the page is seen
+  const record = now.inSight ? now.record : music.record;
+  if (music.record !== undefined && record !== music.record) {
+    if (record !== null) owed = { reason: "record", from: clear };
     else if (owed?.reason === "record") owed = null;
   }
   if (silent) owed = null;
@@ -99,7 +102,7 @@ export function turn(music: Music, now: Now, draw: () => number): { music: Music
   }
   if (start) { owed = null; quiet = gap(draw); }
   const seen = now.inSight || music.inSight ? now.at : music.kept.seen;
-  return { music: { kept: { ...music.kept, seen, quiet }, record: now.record, owed, clear, at: now.at, inSight: now.inSight, busy: busy || start !== null, tapped }, start, stop };
+  return { music: { kept: { ...music.kept, seen, quiet }, record, owed, clear, at: now.at, inSight: now.inSight, busy: busy || start !== null, tapped }, start, stop };
 }
 
 /** A record's recordings in the order to try them: the one heard longest ago first, so never the same twice running. */
