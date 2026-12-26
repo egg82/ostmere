@@ -98,6 +98,8 @@ def test_a_change_of_where_the_ash_goes_keeps_what_the_beds_had(made: Catalogue)
     economy = turned(taken(100), made)
     moved: dict[Name, Value] = {**GROWN, (Fact.STATE, "ash_to"): "larder"}
     assert meals(economy, made, moved) == times(plain(made), Fraction(5, 4))
+    later = days(economy, made, moved, 3)
+    assert meals(replace(later, stores=taken(None).stores), made, moved) == times(plain(made), Fraction(5, 4))
 
 
 def test_a_month_away_is_the_same_in_one_step_and_in_thirty(made: Catalogue) -> None:
