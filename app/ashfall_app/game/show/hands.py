@@ -3,7 +3,6 @@ import math
 from collections.abc import Set
 from dataclasses import replace
 
-from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
@@ -184,7 +183,7 @@ def _ruled(d: Desk) -> bool:
 
 
 def _work(d: Desk, card: CardId) -> int:
-    return int((first(d.catalogue.cards[card].work_hh, d.facts.holds) or 0) * HOUR)
+    return int((d.catalogue.cards[card].work(d.facts.holds) or 0) * HOUR)
 
 
 def bar(d: Desk) -> DayBar:

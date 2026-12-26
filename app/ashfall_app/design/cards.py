@@ -1,6 +1,6 @@
 """Cards as the catalogue holds them. A field's meaning is the one in content/reset/sheets/format.md, "Cards" and "Crews and
 the season's bill"; only what the compiled form changes is said here."""
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
@@ -8,6 +8,7 @@ from fractions import Fraction
 from ..engine.core.ids import CardId, OfferId, SkillId, StoreId
 from .conditions import Cases, Condition, Value
 from .effects import Effect, Target, Who
+from .evaluate import first
 from .ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
 
 type Sets = Mapping[StateId, SetTo | AddTo]
@@ -182,6 +183,13 @@ class Card:
     """Nobody can be put on it: it stands on Tasks while it is open, with its text in sight (SC24)."""
     between: EffectId | None = None
     """The rate that says how long after one party left the next goes by itself (EN89). Once it has had its first, it has no last."""
+    more_hh: Cases[Fraction] = ()
+    """Hand-hours that rates ask of each stage on top of `work_hh`, each while it holds."""
+
+    def work(self, holds: Callable[[Condition], bool]) -> Fraction | None:
+        """What a stage asks as things are, None where no case of `work_hh` holds."""
+        own = first(self.work_hh, holds)
+        return None if own is None else own + sum((case.value for case in self.more_hh if holds(case.when)), Fraction(0))
 
 
 @dataclass(frozen=True)

@@ -155,7 +155,7 @@ def _start(town: Town, card: Card) -> Economy:
     pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
     days = own_days(card, facts)
     lasts = passes_in(card, facts) if card.passes and not by_level(card) else int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
-    once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
+    once = card.stages is not None or not (took or lasts or card.work(facts.holds))
     people = trip.people if trip else ()
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
     started = replace(state, tapped=state.tapped or players_start(card), chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
@@ -171,7 +171,7 @@ def _start(town: Town, card: Card) -> Economy:
 
 
 def passes_in(card: Card, facts: Facts) -> int:
-    return int((first(card.work_hh, facts.holds) or 0) * HOUR)
+    return int((card.work(facts.holds) or 0) * HOUR)
 
 
 def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
@@ -215,7 +215,7 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
     out: dict[CardId, tuple[Fraction, int]] = {}
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and not state.held and is_open(town, town.plan.catalogue.cards[card]):
-            whole = int((first(town.plan.catalogue.cards[card].work_hh, as_set(town, state).holds) or Fraction(0)) * HOUR)
+            whole = int((town.plan.catalogue.cards[card].work(as_set(town, state).holds) or Fraction(0)) * HOUR)
             quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
             out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole * RATE_SCALE - state.work.start_value)
     return out
@@ -224,7 +224,7 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
 def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     """The stage is done. What the card brings goes in at once. What else fires with it waits for the story's marks (`owed`)."""
     state = state_of(town.economy, card.id)
-    economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
+    economy = came_back(town, card, state.trip, card.work(as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last, stage = ends(replace(town, economy=economy), card, state.stage + 1)
     economy = drilled(replace(town, economy=economy), card, state.trip) if last else economy
     economy = noted(replace(town, economy=economy), card, lambda: state.paid) if last else economy
