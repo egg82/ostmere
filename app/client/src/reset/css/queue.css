@@ -23,6 +23,9 @@
 .tq-pick :is([hidden], small:empty) { display: none; }
 .tq-bar { display: flex; gap: 1px; height: 5px; margin-top: 4px; background: var(--track); }
 .tq-bar > i { background: var(--hue); }
+.tq-row.stopped .tq-name { color: var(--ink-dim); }
+.tq-row.stopped .tq-bar { filter: saturate(.15) brightness(.6); }
+.tq-words > .tq-stopped { display: block; font-size: var(--t-meta); }
 .tq-on::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--ember); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .tq-side { flex: 0 0 auto; min-width: 56px; min-height: 50px; padding: 0 .5rem; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: var(--t-meta); cursor: pointer; }
 div.tq-pick { cursor: default; }

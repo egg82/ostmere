@@ -7,6 +7,7 @@ import { Doing } from "../../work/doing";
 import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
+import { stoppedSaid } from "../says";
 import { nameOf, noMixOn } from "../facts";
 import { offers, refOf, wholes, WHOLE } from "../shares";
 
@@ -127,12 +128,12 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
 
 function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; edit(mix: string): void }): Row {
   const node = el("li", "tq-row"), pick = el("button", "tq-pick"), side = el("button", "tq-side");
-  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), jobs = el("small", "tq-jobs"), bar = el("span", "tq-bar");
+  const tick = el("i"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), jobs = el("small", "tq-jobs"), why = el("small", "tq-stopped"), bar = el("span", "tq-bar");
   let id = "", drawn = "", waits = false;
   pick.type = side.type = "button";
   tick.setAttribute("aria-hidden", "true");
   bar.setAttribute("aria-hidden", "true");
-  words.append(name, " ", note, " ", jobs, bar);
+  words.append(name, " ", note, " ", why, " ", jobs, bar);
   pick.append(tick, words);
   node.append(pick, side);
   pick.addEventListener("click", () => { (waits ? on.edit : on.pick)(id); });
@@ -144,8 +145,11 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
-      const held = runs && day.job !== null, off = runs && noMixOn(day);
-      node.classList.toggle("on", runs && !held && !off);
+      const stopped = stoppedSaid(ctx, mix), held = runs && day.job !== null, off = runs && noMixOn(day);
+      node.classList.toggle("on", runs && !held && !off && !stopped);
+      node.classList.toggle("stopped", stopped !== "");
+      setText(why, stopped);
+      why.hidden = stopped === "";
       pick.setAttribute("aria-pressed", String(chosen));
       setText(tick, chosen ? "\u2713" : "");
       setText(name, mix.name);
@@ -153,7 +157,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       side.setAttribute("aria-label", `${ctx.word("edit")}: ${mix.name}`);
       side.classList.toggle("glow", mix.retired !== null);
       const notes = [
-        ...(held ? [afterJob(ctx, view, day), ...byRule(ctx, day)] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
+        ...(stopped ? [] : held ? [afterJob(ctx, view, day), ...byRule(ctx, day)] : runs && !off ? [ctx.word("rule_on"), ...byRule(ctx, day)] : []),
         ...(chosen && !runs && day?.running ? [ctx.word("rule_else")] : []),
         ...(drafts.has(id) ? [ctx.word("draft")] : []),
         ...view.days.filter((d) => d.owner !== owner && d.active === id).map((d) => d.name),

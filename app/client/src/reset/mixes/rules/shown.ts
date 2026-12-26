@@ -1,5 +1,6 @@
 // What each row of the list is shown (SC75): the rows in order, and what each says and why it is or isn't on.
 import type { Wire } from "../../../api/reset";
+import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored } from "../../shell/amounts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { emptied, noMixOn, percent } from "../facts";
@@ -91,14 +92,16 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
   const rest = day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
-  const on = id === FALLBACK ? rest : n >= 0 && day.rule_on === n && !noMixOn(day);
+  const stopped = rule.kind === "mix" ? stoppedSaid(ctx, view.mixes.find((m) => m.mix === rule.mix)) : "";
+  const on = id === FALLBACK ? rest && !stopped : n >= 0 && day.rule_on === n && !noMixOn(day);   // the server runs no rule of a stopped mix
   return {
     rule, number, marks: (on: StoreRule) => ruleMarks(ctx, on),
     thing: when ? thingOf(ctx, view, when) : { name: "", store: null },
     also: and_when ? thingOf(ctx, view, and_when) : null,
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
-    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id === FALLBACK ? (rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "") : reason(ctx, seen, rule, n),
+    why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "",
+    stopped,
     on,
     passed: day.passed.includes(n),
     open: open === id,
