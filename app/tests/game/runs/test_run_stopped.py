@@ -2,7 +2,8 @@
 from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.economy.stores import put, wanting
+from ashfall_app.economy.cardlife.piles import wanting
+from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Send
