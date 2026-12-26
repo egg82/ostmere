@@ -140,7 +140,7 @@
 {"id": "widowers_in.1", "in": "widowers_in", "seq": 1, "who": "telling", "when": "always", "text": "Three men come in at the gate as the light goes. The big one has a bundle of barrel staves on his back. The oldest has a stick, and he's walking slowest.", "from": "new"}
 {"id": "widowers_in.2", "in": "widowers_in", "seq": 2, "who": "ulric", "when": "always", "text": "How many does that pot feed?", "from": "new"}
 {"id": "widowers_in.3", "in": "widowers_in", "seq": 3, "who": "lucy", "when": "always", "text": "Everybody who's here. Who are you?", "from": "new"}
-{"id": "widowers_in.4", "in": "widowers_in", "seq": 4, "who": "ulric", "when": "always", "text": "Ulric. That's Oliver, and that's Ambrose. We've come two days from the east. You said everybody, and I'll remember it.", "from": "new"}
+{"id": "widowers_in.4", "in": "widowers_in", "seq": 4, "who": "ulric", "when": "always", "text": "Ulric. That's Oliver, and that's Ambrose. We've come two days from the east. You said everybody.", "from": "new"}
 {"id": "widowers_in.5", "in": "widowers_in", "seq": 5, "who": "ambrose", "when": "always", "text": "Good evening. Is there a bench out of the draught? My wife feels it in her neck.", "from": "new"}
 {"id": "widowers_in.6", "in": "widowers_in", "seq": 6, "who": "telling", "when": "always", "text": "You look past him at the road. There are only the three of them.", "from": "new"}
 {"id": "widowers_in.7", "in": "widowers_in", "seq": 7, "who": "mary", "when": "always", "text": "There's one by the door. Come in, all of you.", "from": "new"}
