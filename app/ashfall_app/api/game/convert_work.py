@@ -1,6 +1,5 @@
 """Questions, cards and parties, from the view to the wire."""
 from collections.abc import Iterable, Mapping
-from fractions import Fraction
 from types import MappingProxyType
 
 from ...economy.cardlife.odds import percents

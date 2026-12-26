@@ -15,7 +15,7 @@ from ...engine.core.ids import AnswerId, OfferId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..cardlife.odds import odds_of, percents
 from ..cardlife.parties import hours_of, with_rates
-from ..cards import base, goes_now, set_now, state_of
+from ..cards import base, goes_now, state_of
 from ..changes import price as price_of
 from ..hands.gives import an_hour
 from ..plan import plan_of

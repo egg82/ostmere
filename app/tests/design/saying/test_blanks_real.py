@@ -185,7 +185,7 @@ def test_the_odds_a_line_says_are_the_ones_the_card_shows(made: Catalogue, card:
 
 def test_what_act_iiis_lines_count_from_the_story(made: Catalogue) -> None:
     """The days a run takes and since somebody came, and a gift to the nearest ten."""
-    lines = {x.id: x for each in made.lines.values() for x in each}
+    lines = {str(x.id): x for each in made.lines.values() for x in each}
     save = new_save(made, 7, 20 * 3600)
     assert UNKNOWN in spoken(save, made, lines["two_notches.2"], Seam())
     came = Since(since(save.calendar).dawn - 80, 0)
