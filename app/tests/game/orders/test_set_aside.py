@@ -1,6 +1,7 @@
 """852: what a started job still wants of a store is set aside before a line that works by itself takes it."""
 from dataclasses import replace
 from fractions import Fraction
+from functools import reduce
 
 import pytest
 
@@ -101,6 +102,32 @@ def test_one_step_and_thirty_come_to_the_same(waiting: Save, made: Catalogue) ->
     for _ in range(30):
         many = on(many, made, HOUR)
     assert one.economy.stores == many.economy.stores and one.economy.cards == many.economy.cards
+
+
+@pytest.fixture(scope="module")
+def shared(offered: Save, made: Catalogue) -> Save:
+    """With the store short the tile has no button, so the mix is what starts it."""
+    return did(offered, made, SaveMix(MAIN, parts(offered), None))
+
+
+@pytest.fixture(scope="module")
+def at_once(shared: Save, made: Catalogue) -> Save:
+    return on(shared, made, 30 * HOUR)
+
+
+@pytest.fixture(scope="module")
+def by_hours(shared: Save, made: Catalogue) -> Save:
+    return reduce(lambda save, _: on(save, made, HOUR), range(30), shared)
+
+
+def test_a_share_alone_has_the_store_before_the_wall(shared: Save, made: Catalogue) -> None:
+    held = on(shared, made, HOUR)
+    assert 0 < laid(held, JOB) and not amount_in(held.economy, DAMP) and hourly(held, made, DRY, WALL) == 0
+
+
+def test_a_share_alone_takes_it_through_every_stage(at_once: Save, by_hours: Save, made: Catalogue) -> None:
+    assert state_of(at_once.economy, JOB).stage == made.cards[JOB].stages
+    assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
 
 
 def never(*_: object) -> None:
