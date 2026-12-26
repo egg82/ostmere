@@ -2,7 +2,7 @@
 // Its piece is the scene's only music.
 import { BED_FADE_MS } from "./beds";
 import type { Turn } from "./caption";
-import { FADE_MS } from "./music";
+import { FADE_MS, FAR_DB, NEAR_MS } from "./music";
 import type { Sound } from "./pick";
 import type { Kind, Speaker } from "./speaker";
 
@@ -25,8 +25,9 @@ export interface PlacedDeps {
 
 /** One that shows its end with its start is under way this long before it ends. */
 const HEARD_FIRST_MS = 100;
+const FAR = 10 ** (-FAR_DB / 20);
 
-interface Voice { recording: string; stop(ms: number): void }
+interface Voice { recording: string; stop(ms: number): void; level(to: number, ms: number): void }
 
 interface Hung {
   sound: Sound;
@@ -36,6 +37,8 @@ interface Hung {
   started: boolean;
   /** Started and not yet ended. */
   on: boolean;
+  /** Started from an earlier line, and not yet come near. */
+  far: boolean;
   voices: Voice[];
 }
 
@@ -76,6 +79,8 @@ export class Placed {
       const placed = hung.sound.placed!;
       let fresh = false;
       if (!hung.started && some(placed.on_line, lines)) { this.start(hung, "line"); fresh = true; }
+      else if (!hung.started && some(placed.far_line, lines) && hung.sound.plays !== "bed" && this.deps.may(hung.sound.plays)) this.start(hung, "far_line");
+      else if (hung.far && some(placed.on_line, lines)) this.near(hung);
       if (hung.on && placed.off_line && lines.includes(placed.off_line)) {
         const end = () => this.end(hung, "off_line", placed.cut ? 0 : hung.sound.plays === "bed" ? BED_FADE_MS : FADE_MS);
         if (fresh) this.deps.after(end, HEARD_FIRST_MS);
@@ -113,7 +118,7 @@ export class Placed {
     const recordings = sound.plays === "music" ? this.deps.order(sound.recordings) : sound.recordings;
     const loading = Promise.all(recordings.map(async (r) => await this.deps.speaker.load(how(sound.plays), r) ? [r] : []))
       .then((got) => got.flat());
-    const hung: Hung = { sound, loading, ready: null, started: false, on: false, voices: [] };
+    const hung: Hung = { sound, loading, ready: null, started: false, on: false, far: false, voices: [] };
     void loading.then((ready) => { hung.ready = ready; });
     this.hung.set(sound.sound, hung);
     return hung;
@@ -125,15 +130,25 @@ export class Placed {
     this.end(hung, "placed", FADE_MS);
   }
 
-  private start(hung: Hung, reason: "line" | "record"): void {
+  private near(hung: Hung): void {
+    hung.far = false;
+    if (!hung.on) return;
+    for (const voice of hung.voices) {
+      voice.level(1, NEAR_MS);
+      this.deps.log(`event=${event(hung.sound.plays)}.near reason=line piece=${voice.recording}`);
+    }
+  }
+
+  private start(hung: Hung, reason: "line" | "far_line" | "record"): void {
     hung.started = true;
+    hung.far = reason === "far_line";
     if (!this.deps.may(hung.sound.plays)) return;
     hung.on = true;
     if (hung.sound.caption !== null) this.deps.caption(hung.sound.caption);
     if (hung.ready) this.begin(hung, hung.ready, `reason=${reason}`);
     else void hung.loading.then((ready) => {
       if (!hung.on) return;
-      if (this.deps.may(hung.sound.plays)) this.begin(hung, ready, reason === "line" ? "reason=line late=true" : "reason=record");
+      if (this.deps.may(hung.sound.plays)) this.begin(hung, ready, reason === "record" ? "reason=record" : `reason=${reason} late=true`);
       else hung.on = false;
     });
   }
@@ -149,7 +164,8 @@ export class Placed {
     for (const recording of plays === "music" ? ready.slice(0, 1) : ready) {
       const voice = this.deps.speaker.music(recording, () => this.done(hung, recording), 0, plays === "music" ? "music" : "shot");
       if (!voice) continue;
-      hung.voices.push({ recording, stop: (ms) => voice.stop(ms) });
+      if (hung.far) voice.level(FAR, 0);
+      hung.voices.push({ recording, stop: (ms) => voice.stop(ms), level: (to, ms) => voice.level(to, ms) });
       if (plays === "music") this.deps.piece(recording, true);
       this.deps.log(`event=${event(plays)}.start ${why} piece=${recording}`);
     }
