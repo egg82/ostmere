@@ -244,7 +244,7 @@
 {"id": "larder_after.11.2", "in": "larder_after", "seq": 11, "who": "lucy", "when": "always", "text": "Then all the food goes out by the wood store, under covers, until there's a door they can't open.", "from": "new"}
 {"id": "Y11.1.5", "in": "Y11", "seq": 1, "who": "telling", "when": "hunter_down & hunt_hurt=richard", "text": "Richard is up on the larder wall with one arm in a sling, pushing burned poles down into the yard with his foot.", "from": "new"}
 {"id": "Y11.1", "in": "Y11", "seq": 1, "who": "telling", "when": "larder_kind=dug & done:dig_store", "text": "Richard is treading the earth down round the new slab beside the cellar.", "from": "new"}
-{"id": "Y11.1.2", "in": "Y11", "seq": 1, "who": "telling", "when": "larder_kind=dug", "text": "Richard is digging beside the cellar. He's in the hole up to his knees.", "from": "new"}
+{"id": "Y11.1.2", "in": "Y11", "seq": 1, "who": "telling", "when": "larder_kind=dug & begun:dig_store", "text": "Richard is digging beside the cellar. He's in the hole up to his knees.", "from": "new"}
 {"id": "Y11.1.3", "in": "Y11", "seq": 1, "who": "telling", "when": "larder_kind=iron | larder_kind=ward", "text": "Richard is up on the larder wall, setting the first pole of a new roof.", "from": "new"}
 {"id": "Y11.1.4", "in": "Y11", "seq": 1, "who": "telling", "when": "always", "text": "Richard is up on the larder wall, throwing burned poles down into the yard.", "from": "new"}
 {"id": "Y11.2", "in": "Y11", "seq": 2, "who": "ivo", "when": "always", "text": "There's a cat! It's up there, look! It's watching Richard!", "from": "new"}
