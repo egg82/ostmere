@@ -182,7 +182,8 @@ def test_the_real_walks_bring_less_where_a_rate_says_so(made: Catalogue) -> None
     on_pay = {pay: [e.id for e in rates] for pay, rates in plan_of(made).on_pay.items()}
     walks = [pay.id for c in made.cards.values() if c.id.startswith("walk_") and c.standing is None for pay, _ in c.pays
              if StoreTarget(StoreId("charwood")) in pay.reaches]
-    assert len(walks) == 7 and on_pay == {pay: ["ii-1/r_walk_stew"] for pay in walks}
+    melt = {pay.id: ["iii-5/r_melt_small"] for pay, _ in made.cards[CardId("hunt_melt")].pays}
+    assert len(walks) == 7 and len(melt) == 2 and on_pay == {pay: ["ii-1/r_walk_stew"] for pay in walks} | melt
 
 
 @pytest.mark.parametrize(("days", "brought"), [(None, 18), (0, 0), (1, 18)], ids=["before", "that day", "past the next dawn"])
