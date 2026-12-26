@@ -214,13 +214,16 @@ def test_a_scene_can_land_at_its_instant_but_not_repeat_or_chain() -> None:
     assert [any(name in p and "lands now" in p for p in problems) for name in ids] == [False, True, True]
 
 
-def test_a_card_with_no_end_takes_time_in_every_case() -> None:
+TIMED: dict[str, Any] = {"when": "camp_level_1", "work_hh": "1/360"}
+NEVER: dict[str, Any] = {"when": "always", "work_hh": 0}
+
+
+@pytest.mark.parametrize(("cases", "refused"), [([TIMED, NEVER], True), ([TIMED], True), ([TIMED, NEVER | {"work_hh": "1/80"}], False)])
+def test_a_card_with_no_end_takes_time_in_every_case(cases: list[dict[str, Any]], refused: bool) -> None:
     """Else it would go round at one instant in that case."""
     found = {p: "" if "/lines" in p else text for p, text in files().items()}
     path = "i-0/play.jsonl"
     records = [json.loads(row) for row in found[path].splitlines()]
-    timed, never = {"when": "camp_level_1", "work_hh": "1/360"}, {"when": "always", "work_hh": 0}
-    for cases, refused in (([timed, never], True), ([timed], True), ([timed, never | {"work_hh": "1/80"}], False)):
-        planted = "\n".join(json.dumps(r | {"work_hh": cases} if r["id"] == "rest" else r) for r in records)
-        problems = compile_found(found | {path: planted})[1]
-        assert any(p.startswith("i-0/rest: ValueError it has no end") for p in problems) is refused
+    planted = "\n".join(json.dumps(r | {"work_hh": cases} if r["id"] == "rest" else r) for r in records)
+    problems = compile_found(found | {path: planted})[1]
+    assert any(p.startswith("i-0/rest: ValueError it has no end") for p in problems) is refused

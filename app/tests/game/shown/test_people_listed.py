@@ -206,17 +206,26 @@ def parts(save: Save, who: CrewId) -> list[tuple[CardId, int]]:
     return [(p.card, p.share_bp) for p in mix.parts if isinstance(p, CardShare)]
 
 
-def test_a_town_past_the_beat_with_nothing_set_for_her_starts_her_on_one_job(made: Catalogue):
-    assert parts(late(made, 2, unset=True), N1) == [(FORAGE, 10_000)]
+@pytest.fixture(scope="module")
+def nothing_set(made: Catalogue) -> Save:
+    """A town past the beat, where nobody had set her a day."""
+    return late(made, 2, unset=True)
 
 
-def test_what_is_set_for_her_after_stays(made: Catalogue):
-    save = late(made, 2, unset=True)
+def test_a_town_past_the_beat_with_nothing_set_for_her_starts_her_on_one_job(nothing_set: Save):
+    assert parts(nothing_set, N1) == [(FORAGE, 10_000)]
+
+
+@pytest.fixture(scope="module")
+def set_for_her(made: Catalogue, nothing_set: Save) -> Save:
     mine = MixId("hers")
-    save = done(save, made, SaveMix(mine, (CardShare(CUT, 10_000),), "hers"))
-    save = done(save, made, RunMix(N1, mine))
-    save = done(save, made, SetRules(N1, ()))
-    save = visit(save, made, save.economy.time + 3600, False).save
+    return done(done(nothing_set, made, SaveMix(mine, (CardShare(CUT, 10_000),), "hers")), made, RunMix(N1, mine))
+
+
+@pytest.mark.parametrize("ruled", [False, True])
+def test_what_is_set_for_her_after_stays(made: Catalogue, set_for_her: Save, ruled: bool):
+    save = done(set_for_her, made, SetRules(N1, ())) if ruled else set_for_her
+    save = visit(save, made, save.economy.time + 600, False).save
     assert parts(save, N1) == [(CUT, 10_000)]
 
 
