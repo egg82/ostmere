@@ -37,7 +37,8 @@ def _running(town: Town, table: Table, of: str) -> int:
 
 
 def _rules(town: Town, _: Table, of: str) -> int:
-    day = town.economy.days.get(CrewId(of))
+    from ..hands.people import day_key  # deferred: people -> cards -> ... -> measures -> levels
+    day = town.economy.days.get(day_key(town, CrewId(of)))
     return len(day.made) if day else 0
 
 

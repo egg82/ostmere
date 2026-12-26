@@ -39,6 +39,8 @@ class StoreView:
     """Drawn as the camp's bar (`View.camp`), and as no store."""
     rated: bool = True
     """False for hours and carts, which are no store to the player: only how much is left (525)."""
+    rounded_up: bool = False
+    """Its count is said rounded up, its price and its bars aren't (774)."""
     went_out: tuple[str, ...] = ()
     """The words for what has gone out for want of it, in the order it went (477)."""
     untimed: bool = False

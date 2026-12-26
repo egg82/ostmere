@@ -865,6 +865,7 @@ CLAY: Record = {"id": "clay", "kind": "item"}
     ({}, {"comes_by": "job"}, "can't come by job"),
     ({}, {"id": "silver"}, "item silver: no standing card makes it"),
     ({}, {"id": "silver", "comes_by": "luck"}, "comes by luck"),
+    ({}, {"id": "silver", "rounds": "off"}, "rounds off"),
 ])
 def test_a_faulty_standing_card_or_store_is_found(card: Record, item: Record, says: str) -> None:
     def found(card: Record, items: list[Record]) -> list[str]:

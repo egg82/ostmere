@@ -1,7 +1,7 @@
 // One store (SC46). One that something changes is a row, and the whole row is one button; a still one is its name and its numbers, and no button
 // until it starts to move.
 import { el, place, setText } from "../../ui/dom";
-import { heldAt, itemsHeld, itemsRate, listed } from "../shell/amounts";
+import { heldAt, itemsHeld, itemsRate, itemsStored, listed } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
@@ -37,7 +37,7 @@ function marked(node: HTMLElement, words: string): void {
 
 /** "18 / 18", the limit fainter. */
 function numbers(ctx: ScreenContext, s: Store, node: HTMLElement): void {
-  const n = itemsHeld(heldAt(s.now!, ctx.now()));
+  const n = itemsStored(s, heldAt(s.now!, ctx.now()));
   const whole = s.cap === null ? n : ctx.word("amount", { n, cap: itemsHeld(s.cap) });
   if (node.textContent === whole) return;
   node.replaceChildren(...(whole.startsWith(n) && whole !== n ? [n, el("i", "", whole.slice(n.length))] : [whole]));

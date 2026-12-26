@@ -141,7 +141,8 @@ def _began(learned: Learned, effects: Mapping[EffectId, Effect], level: int) -> 
 
 def stores(d: Desk) -> tuple[StoreView, ...]:
     camp = _camp_store(d)
-    return tuple(replace(store_view(d, store), camp=store == camp, raid=raid_said(d, store)) for store in d.stores)
+    return tuple(replace(store_view(d, store), camp=store == camp, raid=raid_said(d, store),
+                         rounded_up=store in d.catalogue.rounded_up) for store in d.stores)
 
 
 PAYS = "camp_pays:"

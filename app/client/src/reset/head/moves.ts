@@ -2,7 +2,7 @@
 import type { Wire } from "../../api/reset";
 import { el } from "../../ui/dom";
 import { around, change } from "../mixes/editor/does";
-import { heldAt, itemsHeld, itemsNeeded } from "../shell/amounts";
+import { heldAt, itemsHeld, itemsNeeded, itemsStored } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { type Card, handsOn, shortBy } from "../work/facts";
 
@@ -23,8 +23,8 @@ function laidBy(ctx: ScreenContext, p: Wire["Price"]): HTMLElement {
 export function taken(ctx: ScreenContext, view: View, p: Wire["Price"]): HTMLElement {
   if (p.have_units === null) return el("b", "need-have", itemsNeeded(p.need_units));
   if (p.need_units > 0 && p.laid_units >= p.need_units) return laidBy(ctx, p);
-  const now = storeOf(view, p.store)?.now, there = now ? heldAt(now, ctx.now()) : p.have_units - p.laid_units;
-  const was = itemsHeld(there), then = itemsHeld(Math.max(0, there - (p.need_units - p.laid_units)));
+  const store = storeOf(view, p.store), there = store?.now ? heldAt(store.now, ctx.now()) : p.have_units - p.laid_units;
+  const was = itemsStored(store, there), then = itemsStored(store, Math.max(0, there - (p.need_units - p.laid_units)));
   if (shortBy(p) > 0 || was === then) return el("b", "need-have", ctx.word("amount", { n: itemsHeld(Math.min(p.have_units, p.need_units)), cap: itemsNeeded(p.need_units) }));
   return change(ctx, was, then);
 }
@@ -37,6 +37,6 @@ export function given(ctx: ScreenContext, view: View, card: Card, store: Store):
   // of a round that the hands are on the view has what was left as it was sent
   const from = handsOn(view, card) ? heldAt(store.now, view.at) : there;
   const then = Math.max(there, store.cap === null ? from + units : Math.min(store.cap, from + units));
-  const moved = change(ctx, itemsHeld(there), itemsHeld(then));
+  const moved = change(ctx, itemsStored(store, there), itemsStored(store, then));
   return store.cap === null ? [moved] : around(ctx, "amount", { n: GAP, cap: itemsHeld(store.cap) }, moved);
 }
