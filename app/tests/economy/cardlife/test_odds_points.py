@@ -221,7 +221,6 @@ def test_a_party_already_out_keeps_the_chances_it_left_with(made: Catalogue) -> 
     out = state_of(went(loop, 1).economy, card.id)
     assert out.trip and DAVY in out.trip.people
     loop.given = PRACTISED | given
-    loop.sets = []
     loop.put()
     assert state_of(went(loop, 1).economy, card.id).chances == out.chances
     assert real(made, "spear_pack", out.trip.people, PRACTISED) != real(made, "spear_pack", out.trip.people, given)
