@@ -91,7 +91,7 @@ class Plan:
     def _firing(self) -> tuple[Effect, ...]:
         """What a card pays and an answer costs is asked for by the story, and isn't here, nor is what the season's bill takes."""
         passed_on = handed(self.catalogue) | {name for line in self.catalogue.bill for name in line.price}
-        return tuple(e for e in self._flows if e.unit in (None, NIGHTS_OF_WOOD) and e.id not in passed_on | TURNS.keys() and e.per not in HOURS and fires(e))
+        return tuple(e for e in self._flows if e.unit in (None, NIGHTS_OF_WOOD) and e.id not in passed_on | TURNS.keys() and e.per not in HOURS and not e.draws and fires(e))
 
     @cached_property
     def at_once(self) -> tuple[Effect, ...]:

@@ -35,7 +35,7 @@ class EffectCompiler:
         return replace(made, when=self._waited(made.when, record), takes_over=tuple(self.rate_id(stretch, i) for i in names(record, "takes_over")),
                        cuts=tuple(self.rate_id(stretch, i) for i in names(record, "cuts")),
                        out_of=self._out_of(record), pool=pool, goes_out_with=beside, shown_as=_shown_as(record.get("shown_as")),
-                       no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
+                       draws=_draws(record.get("draws")), no_cap=bool(record.get("no_cap", False)), past_floor=bool(record.get("past_floor", False)),
                        hurt=None if record.get("hurt") is None else Laid(record["hurt"]),
                        clears=None if record.get("clears") is None else StateId(str(record["clears"])),
                        in_place_of=None if record.get("in_place_of") is None else StateId(str(record["in_place_of"])),
@@ -177,6 +177,12 @@ def reaches_store(effect: Effect, store: str) -> bool:
 def cards(effect: Effect) -> tuple[CardId, ...]:
     """Every card an effect names, in any of its three places."""
     return tuple(t.card for t in (*effect.reaches, *effect.within, *effect.each) if isinstance(t, CardTarget))
+
+
+def _draws(word: object) -> bool:
+    if word not in (None, "new"):
+        raise ValueError(f"`draws` is `new`, not {word!r}")
+    return word == "new"
 
 
 def _shown_as(named: Record | None) -> ShownAs | None:

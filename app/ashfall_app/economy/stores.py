@@ -165,7 +165,7 @@ def tonight(town: Town, store: StoreId) -> dict[Source, Fraction]:
 def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out: list[Use] = []
     for effect in (*town.facts.holding(town.plan.gated_even), *(town.facts.holding(town.plan.gated_nightly) if town.economy.time >= town.economy.dusk else ())):
-        if acts(town, effect) and pool_left(town.plan, town.economy, effect.id) != 0:
+        if acts(town, effect) and pool_left(town.plan, town.economy, town.facts, effect.id) != 0:
             flows = by_night(town, effect) if effect.per is Per.NIGHT else amounts(town, effect)
             hourly = [(s, n / HOURS[effect.per]) for s, n in flows]
             out.append(Use(effect.id, tuple((s, -n) for s, n in hourly if n < 0), tuple((s, n) for s, n in hourly if n > 0),
@@ -175,7 +175,7 @@ def uses(town: Town, workers: tuple[Worker, ...]) -> tuple[Use, ...]:
     out += [use for card in town.facts.holding(town.plan.gated_standing) if (use := line_use(town, card, card.id in has_a_share))]
     out = with_work(out, {card: made for card, rates in town.plan.catalogue.by_hand.items()
                           if (made := by_hand(e for e in rates if acts(town, e)))}, {card.id for card in town.plan.standing})
-    out += taken_in(town.plan, town.economy, out, lambda e: acts(town, e), lambda s: amount_in(town.economy, s) > cap(town, s))
+    out += taken_in(town.plan, town.economy, town.facts, out, lambda e: acts(town, e), lambda s: amount_in(town.economy, s) > cap(town, s))
     eaten = mouths(town) * EATS
     return (*(u for u in out if u.takes or u.makes), *((Use(MOUTHS, ((MEALS, eaten),)),) if eaten else ()))
 

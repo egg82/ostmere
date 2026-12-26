@@ -64,6 +64,22 @@ FROST: dict[Name, Value] = {(Fact.OPENED, "ii-3"): True, (Fact.OPENED, "ii-6"): 
 """Eight new beds under covers, and a bed that isn't one of them."""
 
 
+@pytest.mark.parametrize(("seen", "left"), [(False, 22), (True, 0)])
+def test_beds_sown_since_the_last_clear_take_none_until_it_has_ended(made: Catalogue, seen: bool, left: int) -> None:
+    facts: dict[Name, Value] = {**ASH, (Fact.DONE, "beds_half"): True, (Fact.SEEN, "still_turn"): seen}
+    assert ash(holding(beds=8, pale_ash=0), made, facts, 4) == left
+
+
+@pytest.mark.parametrize("turned", [False, True])
+def test_the_larder_takes_a_hundred_of_the_new_ash_in_all(made: Catalogue, turned: bool) -> None:
+    facts: dict[Name, Value] = {**ASH, (Fact.STATE, "ash_to"): "larder"}
+    economy = days(holding(pale_ash=10), made, facts, 3)
+    assert there(economy, "pale_ash") == 10
+    if turned:
+        economy = apply(economy, made, facts_of(made, facts), (SeasonTurned(None),)).economy
+    assert ash(economy, made, facts, 3) == 10 + 6 * 18 - 100
+
+
 def meals(made: Catalogue, facts: Mapping[Name, Value], pelts: int) -> dict[str, Fraction]:
     lines = Loop(holding(meals=50, pelts=pelts), made, facts_of(made, facts)).now().table.lines
     return {str(line.source): line.want * 24 for line in lines if line.store == "meals" and line.want > 0}

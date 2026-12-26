@@ -47,7 +47,7 @@ def crossings(at: Instant) -> list[int]:
         out.append(reaches(rate, economy.time, -there))
     out += [reaches(rate, economy.time, at.wants[key]) for key, rate in at.table.piles.items()]
     out += [reaches(got, economy.time, left) for x in at.table.lines
-            if (left := pool_left(at.town.plan, economy, x.source)) and (got := counted_by(at.town.plan, x)) > 0]
+            if (left := pool_left(at.town.plan, economy, at.town.facts, x.source)) and (got := counted_by(at.town.plan, x)) > 0]
     for (card, store), left in (*at.wants.items(), *at.lacks.items()):
         more = left + floor(at.town, store) - amount_in(economy, store)
         out += [reaches(rate, economy.time, more) for rate in (at.table.rates.get(store, NONE), at.table.piles.get((card, store), NONE))]
@@ -63,7 +63,7 @@ def after(at: Instant, to: int) -> Economy:
     was = {s: amount_in(economy, s) for s in sorted({*economy.stores, *at.table.rates})}
     amounts = {s: there + moved(at.table.rates.get(s, NONE), economy.time, to) for s, there in was.items()}
     cellar.held_to(at.town, was, amounts, at.caps)
-    tallies = tallied(at.town.plan, economy, at.table.lines, to) | worked_at(at.town, at.table.each, to)
+    tallies = tallied(at.town.plan, economy, at.town.facts, at.table.lines, to) | worked_at(at.town, at.table.each, to)
     cards = dict(economy.cards)
     for (card, store), rate in at.table.piles.items():
         state = cards.get(card, CardState())
