@@ -27,7 +27,7 @@ export function waitGroups(ctx: ScreenContext, view: View): Group[] {
   return [
     { id: "needs", title: ctx.word("heading/rule_needs"), choices: view.rule_needs.map((n) => ({ id: `need ${n.need}`, text: n.name })) },
     { id: "seasons", title: ctx.word("heading/rule_seasons"), choices: seasons(view) },
-    { id: "stores", title: ctx.word("heading/stores"), choices: realStores(view).map((s) => ({ id: `store ${s.store}`, text: s.name })) },
+    { id: "stores", title: ctx.word("heading/stores"), choices: realStores(view).filter((s) => !s.find).map((s) => ({ id: `store ${s.store}`, text: s.name })) },
   ].filter((g) => g.choices.length > 0);
 }
 
@@ -38,7 +38,7 @@ export function andGroups(ctx: ScreenContext, view: View, when: Rule["when"] | n
     ...waitGroups(ctx, view).map((g) => ({ ...g, choices: g.choices.filter((c) => c.id !== taken) }))];
 }
 
-export const canMake = (view: View): boolean => view.rule_needs.length > 0 || realStores(view).length > 0;
+export const canMake = (view: View): boolean => view.rule_needs.length > 0 || realStores(view).some((s) => !s.find);
 
 const taps = (view: View, day: Wire["Day"]): boolean => day.owner === view.days[0]!.owner;
 

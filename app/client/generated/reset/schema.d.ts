@@ -2660,6 +2660,11 @@ export interface components {
              */
             rounded_up: boolean;
             /**
+             * Find
+             * @description It comes by a find: the page lists it after the others, and not at all with none left.
+             */
+            find: boolean;
+            /**
              * Went Out
              * @description What has gone out for want of it, in the order it went.
              */

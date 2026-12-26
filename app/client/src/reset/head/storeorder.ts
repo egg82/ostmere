@@ -29,7 +29,7 @@ export function wasteAt(view: View, s: Store, now: number): Waste[] {
 
 /** Something changes it, so it is a row to press. */
 export const changes = (view: View, s: Store, now: number): boolean =>
-  s.now !== null && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.went_out.length > 0 || wasteAt(view, s, now).length > 0);
+  !s.find && s.now !== null && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.went_out.length > 0 || wasteAt(view, s, now).length > 0);
 
 /** Empty and drawn on, falling or to run out, wasting, rising, the rest; and within falling and rising the soonest first. */
 function rank(view: View, s: Store, now: number): [number, number] {
@@ -48,14 +48,19 @@ export interface Order { rows: string[]; still: string[] }
 export function orderOf(view: View, stores: readonly Store[], now: number): Order {
   const rows = stores.filter((s) => changes(view, s, now)).map((s) => ({ key: keyOf(s), at: rank(view, s, now) }));
   rows.sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1]);
-  return { rows: rows.map((r) => r.key), still: stores.filter((s) => !changes(view, s, now)).map(keyOf) };
+  return { rows: rows.map((r) => r.key), still: findsLast(stores, stores.filter((s) => !changes(view, s, now)).map(keyOf)) };
+}
+
+function findsLast(stores: readonly Store[], keys: string[]): string[] {
+  const finds = new Set(stores.filter((s) => s.find).map(keyOf));
+  return [...keys.filter((k) => !finds.has(k)), ...keys.filter((k) => finds.has(k))];
 }
 
 /** The order as it was taken, less what has gone, with what has come since at the end of its list. */
 export function kept(order: Order, view: View, stores: readonly Store[], now: number): Order {
   const there = new Set(stores.map(keyOf)), had = new Set([...order.rows, ...order.still]);
   const came = orderOf(view, stores.filter((s) => !had.has(keyOf(s))), now);
-  return { rows: [...order.rows.filter((k) => there.has(k)), ...came.rows], still: [...order.still.filter((k) => there.has(k)), ...came.still] };
+  return { rows: [...order.rows.filter((k) => there.has(k)), ...came.rows], still: findsLast(stores, [...order.still.filter((k) => there.has(k)), ...came.still]) };
 }
 
 /** What the player saves that takes the order anew: the mixes and the rules. */

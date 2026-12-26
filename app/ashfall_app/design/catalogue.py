@@ -129,6 +129,11 @@ class Catalogue:
         return frozenset(StoreId(s.id.removeprefix("item:")) for s in self.screens if s.kind == "ui-words" and s.fields.get("rounds") == "up")
 
     @cached_property
+    def finds(self) -> frozenset[StoreId]:
+        """Those that come by a find: no limit, and no rule names one (SC46)."""
+        return frozenset(StoreId(s.id.removeprefix("item:")) for s in self.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "find")
+
+    @cached_property
     def heirs(self) -> Mapping[CardId, tuple[Condition, CardId]]:
         """Who gets the share of a card that outlives its stretch, and from when."""
         return {CardId(r.id): (r.until, CardId(r.to)) for r in self.carried if r.keeps is Keeps.OUTLIVES and r.to and r.until}

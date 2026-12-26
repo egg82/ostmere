@@ -7340,6 +7340,11 @@
             "title": "Rounded Up",
             "type": "boolean"
           },
+          "find": {
+            "description": "It comes by a find: the page lists it after the others, and not at all with none left.",
+            "title": "Find",
+            "type": "boolean"
+          },
           "went_out": {
             "description": "What has gone out for want of it, in the order it went.",
             "items": {
@@ -7381,6 +7386,7 @@
           "split",
           "rated",
           "rounded_up",
+          "find",
           "went_out",
           "untimed",
           "wolves"
