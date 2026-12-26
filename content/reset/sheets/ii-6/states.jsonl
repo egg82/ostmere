@@ -35,3 +35,4 @@
 {"id": "sung_home", "kind": "flag", "about": "Lucy has told the player, on coming home, that their name was in Joan's song every night they were gone.", "read_later": []}
 {"id": "cart_size", "kind": "choice", "values": ["big", "small"], "start": "big", "about": "Which carts run on the line, as set on the line's page. big: the usual way. small: twice as often, and they carry less.", "odd": true}
 {"id": "wall_sheets", "kind": "count", "start": 0, "about": "How many sheets of the waystation's map have been copied, up to five. The first comes with B24 and each note of a new one adds the next. It never goes down: what has been read is kept when the house goes dark.", "read_later": ["ii-7"]}
+{"id": "beds_grown", "kind": "flag", "about": "The Clear after the late beds were sown is over: they are beds like the others, and so is any sown later. Set by ii-7's still_turn.", "read_later": ["ii-7"]}
