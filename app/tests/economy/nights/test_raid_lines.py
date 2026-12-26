@@ -43,7 +43,7 @@ def untold(made: Catalogue, leg: Leg, facts: Mapping[Name, Value]) -> Economy | 
 
 def test_the_house_first_lets_a_raid_on_the_line_take_twelve_loads_more_and_one_on_the_larder_none(made: Catalogue) -> None:
     opened: Mapping[Name, Value] = {**{(Fact.OPENED, s.id): True for s in made.stretches}, **ROAD}
-    taken = {}
+    taken = dict[str, list[int]]()
     for first in ("", "house"):
         facts = facts_of(made, {**opened, **({(Fact.STATE, "loads_first"): first} if first else {})})
         now = town(holding(meals=900, charwood=900), made, facts)

@@ -40,12 +40,12 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 """What the carts and the roads do."""
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
-    "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "solo_cards": 1, "entries": 1, "snares": 1, "pieces": 1},
+    "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
            On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 4},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 48, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},
-    "E5": {On.CAP: {"people": 17, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
+    "E5": {On.CAP: {"people": 15, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
            On.STORE: {"counted": 14}, On.HOURS: {"to have": 21, "people": 37}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 6, "steps": 1, "percent": 2}},

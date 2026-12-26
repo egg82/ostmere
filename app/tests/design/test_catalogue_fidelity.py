@@ -329,7 +329,7 @@ def test_every_record_says_what_its_sheet_says(kind: str) -> None:
 
 
 def test_every_kind_of_file_is_compared() -> None:
-    elsewhere = {"sums", "targets", "acts-vocabulary", "effect-fields"}
+    elsewhere = {"sums", "targets", "acts-vocabulary", "effect-fields", "abilities"}
     assert set(raw()) == set(KINDS) | elsewhere
 
 
