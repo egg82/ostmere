@@ -83,10 +83,12 @@ def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction,
     """When it is full and when it is at nothing. `total` has the day's share of the loads in it, and is the way the store goes. One that
     is taken of in loads goes by them (707): a cart leaves as each dawn ends."""
     now = d.save.economy.time
-    if load:
-        if top is not None and there >= top:   # it is made again as soon as a load has made room
+    over = top is not None and there > top
+    if load or over:
+        past = rate if over else Fraction(0)
+        if top is not None and there >= top:   # it is made again as soon as there is room
             rate = sum((line.want for line in d.at.table.lines if line.store == store), Fraction(0))
-        fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL)
+        fills, empties = by_loads(rate, now, there, top, floor(d.at.town, store), load, d.save.economy.dusk + NIGHTFALL, past)
         if total <= 0:
             return None, empties
         return (fills, None) if fills is not None else (None, empties)
@@ -117,7 +119,8 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
     fills, empties = _times(d, store, there, top, rate, total, sum(n for _, n in taken))
-    limit = None if not whole else max(top, there) if whole > 0 and top is not None else 0 if whole < 0 else None
+    room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
+    limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
                      untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else (), carted=summed - whole)

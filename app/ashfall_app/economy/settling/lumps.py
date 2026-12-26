@@ -9,12 +9,19 @@ MOST = 400
 """Days looked ahead."""
 
 
-def by_loads(rate: Fraction, now: int, there: int, top: int | None, least: int, load: int, first: int) -> tuple[int | None, int | None]:
+def by_loads(rate: Fraction, now: int, there: int, top: int | None, least: int, load: int, first: int,
+             past: Fraction = Fraction(0)) -> tuple[int | None, int | None]:
     """The first second the store is full, and the first it is at nothing; None where it isn't within `MOST` days, and no filling is
     looked for past an emptying. `rate` is what moves it between loads, `least` what a load leaves there, `load` what is taken at
-    `first` and every day after. Amounts are in engine units."""
+    `first` and every day after. `past` moves it in `rate`'s place while it is past its room, 0 or below (847). Amounts are in engine units."""
     fills, held, at, taking, before = None, there, now, first, None
     for _ in range(MOST):
+        if top is not None and held > top:
+            down = reaches(past, at, top - held)
+            if down is None or down >= taking:
+                held, at = held + moved(past, at, taking), taking
+            else:
+                held, at = top, down
         if fills is None and top is not None and held < top and (full := reaches(rate, at, top - held)) is not None and full <= taking:
             fills = full
         if held > 0 and (out := reaches(rate, at, -held)) is not None and out <= taking:
