@@ -7,7 +7,7 @@ import { queueWay } from "../queue/way";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
-import { type Card, going } from "./facts";
+import { type Card, going, unworked } from "./facts";
 import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
@@ -102,6 +102,10 @@ export class CardRow {
     }
     // on the row what it gives says what it is good for
     this.upside.hidden ||= madeBy(view, card).length > 0;
+    if (unworked(card)) {
+      setText(this.upside, ctx.word("nobody_row"));
+      this.upside.hidden = false;
+    }
     const tally = card.times ? ctx.word("times_done", { n: String(card.times) }) : "";
     setText(this.tally, tally);   // a row has no line for it
     this.tally.hidden = tally === "";

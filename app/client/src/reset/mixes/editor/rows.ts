@@ -6,6 +6,7 @@ import { hueOf } from "../bar";
 import { change, type Line } from "./does";
 import { shared } from "../facts";
 import { nudge } from "../nudge";
+import { KEYS, THIRD } from "../keys";
 import { keyOf, PERCENT, typed, WHOLE, type Ref } from "../shares";
 
 export interface Row {
@@ -31,9 +32,6 @@ export interface Rows {
 
 interface Made { node: HTMLElement; draw(row: Row): void; focus(): void }
 
-/** Out, and the shares in a hundred. */
-const KEYS = [0, 10, 25, 33, 50, 75] as const;
-const THIRD = 3333;
 /** Less than this reads as no whole percent: what three thirds leave over is not idle time. */
 const HALF = 50;
 

@@ -104,7 +104,7 @@ export class Editing {
 }
 
 /** The page's own id for a new mix, one that no mix has. */
-function freeId(view: View): string {
+export function freeId(view: View): string {
   let n = view.mixes.length + 1;
   while (view.mixes.some((m) => m.mix === `mix_${n}`)) n += 1;
   return `mix_${n}`;
