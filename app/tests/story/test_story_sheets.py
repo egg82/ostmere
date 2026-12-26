@@ -91,18 +91,34 @@ def test_en18_a_scene_that_says_a_state_has_the_lines_of_its_value_alone(made: C
         assert names(silent) == [b.id] and not spoken(silent), b.id
 
 
-def test_en18_no_scene_of_its_own_lines_hears_what_they_set(made: Catalogue) -> None:
-    """The versions are those of the save as the scene starts. Some would be others if each were picked as it is said."""
-    hears = [b for b in made.beats.values() if b.says is None and _sets(made, b) & {
+def _hearing(made: Catalogue) -> list[Beat]:
+    """The scenes of no one card's saying whose lines read what they set."""
+    return [b for b in made.beats.values() if b.says is None and _sets(made, b) & {
         name for x in made.lines.get(b.id, ()) for name in reads(x.when)}]
+
+
+def _as_it_starts(made: Catalogue, b: Beat) -> tuple[Catalogue, Save, Working, set[LineKey]]:
+    """A book of the one scene, a save it is opened in, and the versions as that save has them."""
+    book = only(made, [replace(b, lands=OnVisit(False))])
+    save = opened(book)
+    work = Working(save.story, book, World(), Since(1, 1))
+    return book, save, work, {x.id for x in versions(book, b.id, work.facts) if x.text}
+
+
+@pytest.mark.parametrize("half", [0, 1])
+def test_en18_no_scene_of_its_own_lines_hears_what_they_set(made: Catalogue, half: int) -> None:
+    """The versions are those of the save as the scene starts."""
+    for b in _hearing(made)[half::2]:
+        book, save, _, before = _as_it_starts(made, b)
+        assert spoken(look(save, book, 1)) == before, b.id
+
+
+def test_en18_some_would_be_others_if_each_were_picked_as_it_is_said(made: Catalogue) -> None:
+    hears = _hearing(made)
     assert len(hears) > 20
     differ = 0
     for b in hears:
-        book = only(made, [replace(b, lands=OnVisit(False))])
-        save = opened(book)
-        work = Working(save.story, book, World(), Since(1, 1))
-        before = {x.id for x in versions(book, b.id, work.facts) if x.text}
-        assert spoken(look(save, book, 1)) == before, b.id
+        book, _, work, before = _as_it_starts(made, b)
         for x in versions(book, b.id, work.facts):
             work.put(x.sets)
         differ += before != {x.id for x in versions(book, b.id, work.facts) if x.text}
