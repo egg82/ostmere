@@ -25,4 +25,4 @@ assert.deepEqual(glows(stopped), [true, true]);
 press(one(stopped, ".th-foot .th-mix"));
 assert.equal(one(stopped, ".th-foot .th-mix").getAttribute("aria-expanded"), "true");
 assert.deepEqual(glows(await up([main])), [false, false]);
-assert.match(readFileSync("src/reset/css/mixes.css", "utf8"), /\.th-mix\[aria-expanded="true"\]::after \{ display: none; \}/);
+assert.ok(/\.th-mix\[aria-expanded="true"\]::after \{ display: none; \}/.test(readFileSync("src/reset/css/mixes.css", "utf8")));

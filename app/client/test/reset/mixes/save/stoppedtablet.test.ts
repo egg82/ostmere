@@ -8,7 +8,7 @@ const parts = [{ kind: "card" as const, card: base.cards[1]!.card, share: 10_000
 const retired = { id: base.cards[1]!.card, name: base.cards[1]!.name, heir: { id: base.cards[2]!.card, name: base.cards[2]!.name } };
 const main = { mix: "m", name: "Main", parts, retired: null };
 const day = { ...base.days[0]!, active: "m", running: null, job: null, rule_on: null };
-const ran = { line: "ran_out:x", text: "Nothing left.", speaker: null, name: null, face: null, reply: true, unheard: true };
+const ran = { line: "ran_out:x", text: "Nothing left.", voice: "telling" as const, person: null, name: null, face: null, struck: false, tap: null, links: [], leads: null, reply: true, unheard: true };
 
 const up = (change: Partial<Wire["View"]>): Promise<Page> => page(["first_day"], (server) => {
   Object.assign(window, { matchMedia: () => ({ matches: false, addEventListener: () => undefined }) });
