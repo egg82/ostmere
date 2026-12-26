@@ -15,7 +15,7 @@ from ashfall_app.design.cards import SetTo
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact
 from ashfall_app.design.facts import KeptFacts
-from ashfall_app.design.ids import OutcomeId, PersonId
+from ashfall_app.design.ids import BeatId, OutcomeId, PersonId
 from ashfall_app.design.saying.sums import READ, Answer, NoNumber, comes_to
 from ashfall_app.design.saying.words import words
 from ashfall_app.design.sum_language import Num, Ref, nodes
@@ -34,6 +34,7 @@ from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.story.lines import UNKNOWN, worth
 from ashfall_app.story.reading import Working
+from ashfall_app.story.state import Since
 
 STORY = {"away", "gives", "takes", *READ}
 
@@ -180,3 +181,18 @@ def test_the_odds_a_line_says_are_the_ones_the_card_shows(made: Catalogue, card:
         shown = odds(save.economy, made, facts_of(save, made, Seam()), CardId(card), tuple(PersonId(p) for p in fought))
         figures = dict(zip((o for o, _ in shown.chances), percents(tuple(c for _, c in shown.chances)), strict=True))
         assert f"{figures[OutcomeId('scattered')]}%" in said, said
+
+
+def test_what_act_iiis_lines_count_from_the_story(made: Catalogue) -> None:
+    """The days a run takes and since somebody came, and a gift to the nearest ten."""
+    lines = {x.id: x for each in made.lines.values() for x in each}
+    save = new_save(made, 7, 20 * 3600)
+    assert UNKNOWN in spoken(save, made, lines["two_notches.2"], Seam())
+    came = Since(since(save.calendar).dawn - 80, 0)
+    save = replace(save, story=replace(save.story, seen={**save.story.seen, BeatId("walk_in"): came}))
+    assert spoken(save, made, lines["two_notches.2"], Seam()) == "Seventy-seven. Seventy-eight. Seventy-nine. Eighty-one."
+    assert "nine days" in spoken(save, made, lines["william_west.5"], Seam())
+    gift = made.questions[OfferId("o_far_table")].answers
+    first = next(a for a in gift if a.id == "broken").gives[0].amount
+    said = [spoken(save, made, lines[x], Seam()) for x in ("card_far_table_broken", "card_far_table_broken.v2")]
+    assert first == 1632 and all("1630" in each for each in said), said
