@@ -13,7 +13,8 @@ from .convert_words import hurts, link
 from .names import Names
 
 def block(n: Names, r: Refusal | None) -> work.Block | None:
-    """GREYED and SHORT say why in themselves. Any other `why` is one of the page's own words, sent under its name."""
+    """GREYED and SHORT say why in themselves, and so does a trip that has somebody out, by naming it among who can't go. Any other `why` is
+    one of the page's own words, sent under its name."""
     if r is None:
         return None
     needs = n.listed(Named.NEED, r.card) if r.card else []
@@ -23,7 +24,8 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
     elif r.line is not None:
         reason = n.words[r.line] or None
     else:
-        reason = None if needs or r.why is Why.SHORT else n.maybe(Named.KEEPS, r.why.value)
+        named = r.why is Why.SHORT or r.why is Why.BUSY and bool(r.people)
+        reason = None if needs or named else n.maybe(Named.KEEPS, r.why.value)
     return work.Block(reason=reason, unmet=needs, halves=_apart(n, r), short=n.amounts(r.short), waits_for=list(r.waits), unfelt=unfelt)
 
 

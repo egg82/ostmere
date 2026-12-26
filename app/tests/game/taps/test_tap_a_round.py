@@ -3,6 +3,7 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import OPENING, PLAYER
@@ -157,6 +158,8 @@ def test_a_tap_while_the_player_is_out_is_refused_and_the_tile_says_so(town: Sav
         got = act(away, made, away.economy.time, action, away.actions)
         assert not isinstance(got, Done) and got.why is Why.BUSY and got.people == ((PLAYER, trip),)
         assert shown(away, made, card).cannot_go[0].people == ((PLAYER, trip),)
+        said = next(c for c in wire_view(view(away, made)).cards if c.card == card)
+        assert said.blocked and said.blocked.reason is None and said.cannot_go, "one line, the one that names the trip"
 
 
 def test_dry_and_full_start_nothing(town: Save, made: Catalogue) -> None:
