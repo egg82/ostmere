@@ -296,3 +296,4 @@
 {"id": "picked_row", "kind": "state", "text": "You said you'd do this, so it stays here until it starts.", "where": "under Next, in the opened row of a job that an answer picked", "serves": "SC81", "from": "new"}
 {"id": "picked_gone", "kind": "state", "text": "{card} can't be done any more, so it's off the list.", "where": "the strip, once, when a picked job leaves Next without having started", "serves": "SC81", "from": "new"}
 {"id": "kept_for", "kind": "state", "text": "{store}: kept for {card}.", "where": "a row under Next that could start, but for a store that an entry above it needs", "serves": "SC23", "from": "new"}
+{"id": "laid_by", "kind": "state", "text": "For {card}.", "where": "an everyday job's tile whose store is full, while what it brings is laid by for a job that has started", "serves": "SC24", "from": "new"}

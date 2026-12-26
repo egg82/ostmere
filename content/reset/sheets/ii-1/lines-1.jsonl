@@ -86,7 +86,7 @@
 {"id": "o_smoker_elizabeth.1", "in": "o_smoker=elizabeth", "seq": 1, "who": "elizabeth", "when": "always", "text": "All right. Don't tell Alice it was me until it's finished.", "from": "new"}
 {"id": "o_smoker_martin.1", "in": "o_smoker=martin", "seq": 1, "who": "martin", "when": "always", "text": "It'll want watching the whole time it's on the rack. Keep Ivo on the other side of the hall.", "from": "new"}
 {"id": "o_smoker_john.1", "in": "o_smoker=john", "seq": 1, "who": "john", "when": "always", "text": "I'll cut it thin, the way Mary does. Is it all right to use my own knife, if I burn the handle after?", "from": "new"}
-{"id": "o_smoker_left.1", "in": "o_smoker=left", "seq": 1, "who": "elizabeth", "when": "always", "text": "Nobody else was going to do it, so I've started. I'll need dry wood out here.", "from": "new"}
+{"id": "o_smoker_left.1", "in": "o_smoker=left", "seq": 1, "who": "elizabeth", "when": "always", "text": "Nobody else was going to do it, so I will. I'll need dry wood out here.", "from": "new"}
 {"id": "card_smoke_walked.1", "in": "card:smoke_walked", "seq": 1, "who": "telling", "when": "always", "text": "Smoke the walked meat", "from": "new"}
 {"id": "card_smoke_walked.2", "in": "card:smoke_walked", "seq": 2, "who": "telling", "when": "always", "text": "It's smoked hard, for longer than anything on the other rack. It's only for walks.", "from": "new"}
 {"id": "smoke_walked_1", "in": "smoke_walked@1", "seq": 1, "who": "telling", "when": "always", "text": "The walked meat comes down off its rack. It's black, and it goes in a sack with a red string round the neck.", "from": "new"}
