@@ -789,8 +789,8 @@
 {"stretch": "iii-8", "from": "r_price_split, as a percent more", "source": "rate:iii-8/r_price_split * 100"}
 {"stretch": "iii-8", "from": "r_run_pelts divided by r_run_wraps, in digits", "source": "rate:iii-8/r_run_pelts / rate:iii-8/r_run_wraps"}
 {"stretch": "iii-8", "from": "r_run_share, as a percent", "source": "-rate:iii-8/r_run_share * 100"}
-{"stretch": "iii-8", "from": "what is left of the player's day after both claims, as a percent", "source": "game:day_left_pct"}
-{"stretch": "iii-8", "from": "what is left of the player's day after the first claim, as a percent", "source": "game:day_left_first_pct"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), less r_claim_2, as a percent", "source": "game:day_left_pct"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), as a percent", "source": "game:day_left_first_pct"}
 {"stretch": "iii-9", "from": "iii-8 r_bundles_rot, as a percent", "source": "rate:iii-8/r_bundles_rot * 100"}
 {"stretch": "iii-9", "from": "r_feast_slow, as a percent", "source": "abs(rate:iii-9/r_feast_slow)"}
 {"stretch": "iii-9", "from": "r_fed_hearth_low, as a percent", "source": "rate:iii-9/r_fed_hearth_low * 100"}
