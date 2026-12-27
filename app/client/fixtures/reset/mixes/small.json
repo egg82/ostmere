@@ -2155,6 +2155,18 @@
     "text": "Nothing left for: {card}. Your mix has nothing to do now."
    },
    {
+    "word": "picked_next",
+    "text": "It goes to the top of Next, and starts as soon as you have what it takes."
+   },
+   {
+    "word": "picked_row",
+    "text": "You said you'd do this, so it stays here until it starts."
+   },
+   {
+    "word": "picked_gone",
+    "text": "Off the list, because it can't be done any more: {card}"
+   },
+   {
     "word": "stopped_edit",
     "text": "{card} is over, so your mix has stopped. Open Edit."
    },

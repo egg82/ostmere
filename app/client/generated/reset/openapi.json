@@ -1008,6 +1008,11 @@
             "description": "How things stand now, for a question that can be changed or is asked again.",
             "title": "Stands",
             "type": "boolean"
+          },
+          "picks": {
+            "description": "It picks a job, which goes to the top of Next (SC81).",
+            "title": "Picks",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1019,7 +1024,8 @@
           "work_name",
           "work_one",
           "blocked",
-          "stands"
+          "stands",
+          "picks"
         ],
         "title": "Answer",
         "type": "object"

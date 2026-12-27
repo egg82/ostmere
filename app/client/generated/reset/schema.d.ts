@@ -277,6 +277,11 @@ export interface components {
              * @description How things stand now, for a question that can be changed or is asked again.
              */
             stands: boolean;
+            /**
+             * Picks
+             * @description It picks a job, which goes to the top of Next (SC81).
+             */
+            picks: boolean;
         };
         /**
          * AnswerQuestion

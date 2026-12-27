@@ -63,6 +63,8 @@ class Answer(Wire):
     """Null: it can be picked."""
     stands: bool
     """How things stand now, for a question that can be changed or is asked again."""
+    picks: bool
+    """It picks a job, which goes to the top of Next (SC81)."""
 
 
 class Question(Wire):

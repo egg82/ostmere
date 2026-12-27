@@ -31,7 +31,7 @@ from .show.party import party as party_shown
 from .show.people import said_page
 from .show.desk import desk
 from .show.tasks.everyday import had_used, jobs_shown, named, with_used
-from .town import lesson, ran_out
+from .town import lesson, picked_gone, ran_out
 from .show.seen import people_read
 from .show.whole import shown
 from .town.met import in_order, remembered
@@ -136,7 +136,7 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     page = told(seen.save.page, seen.began, _said(seen, catalogue), seen.notes, story.kept_lines(catalogue), story.raid_lines(catalogue))
     page = timed(page, seen.save.story.unread, catalogue, now)
     save = jobs_shown(here(replace(seen.save, page=page), catalogue, Seam()), catalogue, Seam())
-    return replace(seen, save=ran_out.told(save, catalogue, Seam()))
+    return replace(seen, save=picked_gone.told(ran_out.told(save, catalogue, Seam()), catalogue, Seam()))
 
 
 def _said(seen: visits.LookedIn, catalogue: Catalogue) -> LastVisit:

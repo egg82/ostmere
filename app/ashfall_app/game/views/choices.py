@@ -35,6 +35,8 @@ class AnswerView:
     """The text after the button's label, cut at its headings (SC21). One with no heading for a plain answer."""
     stands: bool
     """How things stand now, for a question that can be changed or is asked again."""
+    picks: bool = False
+    """It picks a job, which goes to the top of Next (SC81)."""
 
 
 @dataclass(frozen=True)

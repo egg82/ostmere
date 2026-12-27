@@ -29,6 +29,10 @@ from .pace import paced
 from .until import done_turns, is_there, queued_share
 
 
+PICKED_GONE = "picked_gone:"
+"""Before the card's id in the tallies: it left Next without having started, which the strip still has to say."""
+
+
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
     for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
@@ -78,11 +82,20 @@ def _left(town: Town) -> Economy:
     for n in reversed(range(len(counted_off))):
         counted_off = _stage_off(town, counted_off, n)
     queue = tuple(entry for entry in counted_off if not _gone(town, entry))
+    unstarted = {PICKED_GONE + e.card: 1 for e in counted_off if _gone(town, e) and _unstarted(town, e)}
     while (head := controlling(_queued(town, queue))) and isinstance(head, QueuedMix) and is_there(town, head.until):
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
     free = untapped(economy) if now and (ended or _gone(town, now[1])) else economy
-    return replace(free, orders=replace(economy.orders, queue=queue))
+    return replace(free, orders=replace(economy.orders, queue=queue), tallies={**free.tallies, **unstarted})
+
+
+def _unstarted(town: Town, entry: Queued) -> bool:
+    """An answer picked it and nothing of it was ever begun or paid for (SC81)."""
+    if not isinstance(entry, QueuedTap) or not entry.answered or entry.began is not None:
+        return False
+    state = state_of(town.economy, entry.card)
+    return not state.stage and not state.paid
 
 
 def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, ...]:

@@ -72,7 +72,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks": false
      },
      {
       "answer": "a2",
@@ -111,7 +112,8 @@
        "waits_for": [],
        "unfelt": null
       },
-      "stands": false
+      "stands": false,
+      "picks": false
      },
      {
       "answer": "a3",
@@ -134,7 +136,8 @@
        "waits_for": [],
        "unfelt": null
       },
-      "stands": false
+      "stands": false,
+      "picks": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -181,7 +184,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks": false
      },
      {
       "answer": "a5",
@@ -205,7 +209,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks": false
      },
      {
       "answer": "a6",
@@ -229,7 +234,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -269,7 +275,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": true
+      "stands": true,
+      "picks": false
      },
      {
       "answer": "a8",
@@ -285,7 +292,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -326,7 +334,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": true
+      "stands": true,
+      "picks": false
      },
      {
       "answer": "a10",
@@ -351,7 +360,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks": false
      }
     ],
     "told": "She'll notice.",
@@ -382,7 +392,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": true
+      "stands": true,
+      "picks": false
      },
      {
       "answer": "a10",
@@ -407,7 +418,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks": false
      }
     ],
     "told": "She'll notice.",
@@ -2186,6 +2198,18 @@
    {
     "word": "ran_out_all",
     "text": "Nothing left for: {card}. Your mix has nothing to do now."
+   },
+   {
+    "word": "picked_next",
+    "text": "It goes to the top of Next, and starts as soon as you have what it takes."
+   },
+   {
+    "word": "picked_row",
+    "text": "You said you'd do this, so it stays here until it starts."
+   },
+   {
+    "word": "picked_gone",
+    "text": "Off the list, because it can't be done any more: {card}"
    },
    {
     "word": "stopped_edit",
