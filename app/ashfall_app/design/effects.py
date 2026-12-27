@@ -159,9 +159,9 @@ COMES_TO_HOLD = Event("game:comes_to_hold")
 
 
 type Who = PersonTarget | CrewTarget | StateTarget
+"""People a card names. A state is whoever its value names, and nobody while it has none."""
 type Changed = StoreTarget | CardTarget | PlaceTarget | PersonTarget
 """The one thing that an answer changes, where the row to change it stands (SC85)."""
-"""People a card names. A state is whoever its value names, and nobody while it has none."""
 
 
 class Bound(Enum):
