@@ -1,5 +1,6 @@
 // Edits that aren't saved: the steps undo goes back through, and what is kept when the player leaves. A draft remembers the saved mix
 // it was made from, so that one changed elsewhere since is never written over unasked.
+import { firstTown, madeFor } from "./editor/town";
 import type { View } from "../shell/screen";
 import { alike, anothers, holds, kept, keyOf, linesOf, mayRun, refOf, type Part } from "./shares";
 
@@ -141,6 +142,12 @@ export class Drafts {
     this.write();
   }
 
+  /** A new mix begun on this day, or on nobody's in particular, is left for the town's work (SC41). */
+  leave(owner: string): void {
+    const by = this.by.get("")?.owner;
+    if (by === undefined || by === owner) this.drop("");
+  }
+
   private write(): void {
     try {
       this.store?.setItem(KEY, JSON.stringify([...this.by].filter(([, d]) => edited(d) || d.sent)));
@@ -152,7 +159,8 @@ export class Drafts {
 function rowOf(view: Pick<View, "mixes" | "days">, mix: string, owner: string | undefined): View["days"][number] {
   const names = (d: View["days"][number]): boolean => [d.active, ...d.rules.map((r) => (r.kind === "mix" ? r.mix : null))]
     .some((m) => m !== null && holds(view.mixes, m, mix));
-  return view.days.find((d) => d.owner === owner) ?? view.days.find((d) => d.is_crew && names(d)) ?? view.days[0]!;
+  // a town mix that isn't made yet takes what the first one takes
+  return view.days.find((d) => d.owner === owner) ?? (madeFor(owner ?? "") === null ? undefined : firstTown(view)) ?? view.days.find((d) => d.kind === "crew" && names(d)) ?? view.days[0]!;
 }
 
 function read(store: Store | null): [string, Draft][] {

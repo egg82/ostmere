@@ -10,7 +10,7 @@ from ....economy.hands.times import WORKED
 from ....economy.stages import mixable, of_every_day as of_every_day
 from ....economy.state import CardShare, Economy, QueuedRun, QueuedTap, TapRule
 from ....engine.core.ids import CardId
-from ...actions import Action, SaveMix, SaveOwn, Send, SetQueue, SetRules, StartShare
+from ...actions import Action, NewTownMix, SaveMix, SaveOwn, Send, SetQueue, SetRules, StartShare
 from ...known import Seam
 from ...page import Page
 from ...save import Save
@@ -75,7 +75,7 @@ def named(action: Action) -> frozenset[CardId]:
     match action:
         case Send(card=card):
             return frozenset({card})
-        case SaveMix(parts=parts) | StartShare(parts=parts) | SaveOwn(parts=parts):
+        case SaveMix(parts=parts) | StartShare(parts=parts) | SaveOwn(parts=parts) | NewTownMix(parts=parts):
             return frozenset(part.card for part in parts if isinstance(part, CardShare))
         case SetQueue(queue=queue):
             return frozenset(entry.card for entry in queue if isinstance(entry, QueuedTap | QueuedRun))

@@ -7,7 +7,7 @@ type Day = View["days"][number];
 
 /** A crew's row takes the jobs that it names, anybody else's those too and every job that is nobody else's. A crew of one named person is
  * that person's day. */
-export const mayTake = (day: Day, c: Wire["Card"]): boolean => day.may_add.includes(c.card) || (!day.is_crew || day.person !== null) && !c.crews_job && !c.theirs;
+export const mayTake = (day: Day, c: Wire["Card"]): boolean => day.may_add.includes(c.card) || (day.kind !== "crew" || day.person !== null) && !c.crews_job && !c.theirs;
 
 /** Cards that a mix can take in on this row and nobody is picked for, and the mixes that don't hold this one, that aren't in it yet. */
 export function offered(view: View, mix: Wire["Mix"], parts: readonly Part[], day: Day): Ref[] {

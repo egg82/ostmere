@@ -7,13 +7,14 @@ from ...economy.hands.days import waits_of
 from ...economy.saying.mix_names import names_of
 from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId, StoreId
-from ..drawn import PersonView
+from ..drawn import GroupKind, PersonView
 from ..screen import EATING, BillView, ClaimView, RaidView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
-from ..work import REST, TURNED_AWAY, WORK, DayView, Named, QueueRow
+from ..work import REST, TURNED_AWAY, WORK, DayKind, DayView, Named, QueueRow
 from ..actions import Refusal
 from .desk import Desk
+from .placing.groups import town_mixes
 from .hands import mixes as shown_mixes
 from .kept import kept_words
 from .places import page_name
@@ -47,7 +48,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores} | {
         s for row in queued for s, _ in row.kept}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
-        s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.person or d_.who for d_ in days if d_.person or not d_.crew} | set(drawn) | {p.person for p in folk}
+        s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.person or d_.who for d_ in days if d_.person or d_.kind is DayKind.PERSON} | set(drawn) | {p.person for p in folk}
     doers = [one for c in cards for one in c.theirs or ()]
     people |= {PersonId(who) for kind, who in doers if kind is Named.PERSON}
     places = {c.place for c in cards} | {q.place for q in questions} | set(pages)
@@ -73,8 +74,11 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
     named = names_of(shown_mixes(d), lambda card: card_name(d, card) if card in d.catalogue.cards else "", d.words.page.get("idle", ""))
     out |= {(Named.MIX, mix): word for mix, word in named.items()}
-    out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.crew}
+    out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.kind is DayKind.CREW}
     out |= {(Named.CREW, p.crew): own.get(f"crew:{p.crew}", "") for p in folk if p.crew}
+    out |= {(Named.TOWN_MIX, mix): name for mix, name in town_mixes(d).items()}
+    out |= {(Named.CREW, crew): own.get(f"crew:{crew}", "") for p in folk for crew in p.goes_to}
+    out |= {(Named.CREW, p.group.who): own.get(f"crew:{p.group.who}", "") for p in folk if p.group and p.group.kind is GroupKind.CREW}
     out |= {(kind, who): own.get(f"crew:{who}", "") for kind, who in doers if kind is Named.CREW}
     out |= {(Named.SKILL, e.until.skill): own.get(f"skill:{e.until.skill}", "")
             for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and isinstance(e.until, SkillAt)}

@@ -17,7 +17,7 @@ from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
 from ..economy.hands.cut_in import busy_with
 from ..economy.hands.mixes import retired_in, spare
-from ..economy.hands.people import crews_now, day_key, in_town
+from ..economy.hands.people import crews_now, day_key
 from ..economy.limits.held import draining
 from ..economy.loads.lying import by_load
 from ..economy.settling.notch import steps_of
@@ -27,8 +27,9 @@ from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
 from ..story import steps
 from . import answers, sharing
-from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SizeCarts, SplitStore, FeedStore, StartShare, SaveOwn, Why)
+from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePeople, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
+                      SetQueue, SetRules, SizeCarts, SplitStore, FeedStore, StartShare, SaveOwn, NameTownMix, DeleteTownMix,
+                      NewTownMix, Why)
 from .answers import Given
 from .calendar import since
 from .going import kept
@@ -36,6 +37,7 @@ from .joint import facts_of, settled
 from .known import Seam
 from .save import Save
 from .sharing.asked import added, has, here, mix_asked, queue_asked, rules_asked
+from .sharing.town_mixes import can_not_move, town_mix_asked
 from .show.desk import desk
 from .show.head.drains import drains
 from .show.party import unnamed
@@ -59,6 +61,8 @@ def do(save: Save, catalogue: Catalogue, action: Action, seam: Seam) -> Given | 
             return sharing.started(save, catalogue, action, seam, do)
         case SaveOwn():
             return sharing.saved_own(save, catalogue, action, seam, do)
+        case NewTownMix():
+            return sharing.new_town(save, catalogue, action, seam, do)
         case _:
             town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
             asked = change(save, catalogue, town, action, seam)
@@ -74,7 +78,7 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
     return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | FeedStore | SetOrder | PayBill | SizeCarts
+type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | NameTownMix | DeleteTownMix | SplitStore | FeedStore | SetOrder | PayBill | SizeCarts
 
 
 def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -93,6 +97,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
         case RunMix(who, mix) if mix is not None:
             if not has(town, mix) or not here(town, who):
                 return Refusal(Why.GONE)
+            if can_not_move(town, who):
+                return Refusal(Why.NOT_OFFERED)
             return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(day_key(town, who), mix)
         case RunMix(who):
             # the player and a crew have no town's work to go back to
@@ -103,11 +109,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
             return rules_asked(town, action)
         case SetQueue():
             return queue_asked(catalogue, town, action)
-        case PlacePerson(person, crew):
-            crews = crews_now(town)
-            if person not in in_town(town) or crew not in crews:
-                return Refusal(Why.GONE)
-            return orders.Placed(person, crew) if person in crews[crew] else Refusal(Why.NOT_OFFERED)
+        case PlacePeople() | NameTownMix() | DeleteTownMix():
+            return town_mix_asked(town, action)
         case SplitStore():
             return _split(save, catalogue, action, seam)
         case FeedStore():

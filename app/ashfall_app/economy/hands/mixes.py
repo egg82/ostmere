@@ -274,9 +274,10 @@ def delete_mix(economy: Economy, mix: MixId) -> Economy:
     mixes = tuple(replace(m, parts=tuple(p for p in m.parts if not (isinstance(p, MixShare) and p.mix == mix)))
                   for m in economy.mixes if m.id != mix)
     queue = tuple(entry for entry in economy.orders.queue if not (isinstance(entry, QueuedMix) and entry.mix == mix))
-    return replace(economy, mixes=mixes, orders=replace(economy.orders, queue=queue), days={who: _without(day, mix) for who, day in economy.days.items()})
+    return replace(economy, mixes=mixes, orders=replace(economy.orders, queue=queue), days={who: after for who, day in economy.days.items()
+                                                                            if (after := _without(day, mix)) != Day(None) or day.own is None})
 
 
 def _without(day: Day, mix: MixId) -> Day:
     kept = [i for i, rule in enumerate(day.rules) if isinstance(rule, TapRule) or rule.mix != mix]
-    return replace(only(day, kept), active=None if day.active == mix else day.active)
+    return replace(only(day, kept), active=None if day.active == mix else day.active, own=None if day.own == mix else day.own)

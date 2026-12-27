@@ -6,7 +6,7 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import StateId, StretchId
-from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.loads.lying import count_of, lies
 from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedMix, QueuedRun, QueuedTap, TapRule, Trip
 from ashfall_app.economy.stores import amount_in, cap, put

@@ -24,11 +24,12 @@ from ...economy.hands.days import in_next
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.mixes import places_taken, runs, shares_of
-from ...economy.hands.people import anothers, could_work, jobs_of_crews, one_named
+from ...economy.hands.people import anothers, jobs_of_crews, one_named
 from ...economy.hands.times import bar_shown, tap_takes, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room, laid_for
 from ...economy.needs.cures import gives
+from ...economy.placing.could import could_work
 from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
 from ...economy.stages import by_level, goes, mixable, only_read, reached, takes_hands, under_way

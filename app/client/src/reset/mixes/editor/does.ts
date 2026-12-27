@@ -14,8 +14,8 @@ type Store = View["stores"][number];
 export type Was = Preview | "view" | null;
 /** `pending`: the answer to the edit isn't in, so nothing is said of how it will be. */
 export interface Sides { view: View; owner: string; was: Was; after: Preview | null; pending?: boolean }
-/** `under`: what `left` says after the store's name. */
-export interface Line { left: (Node | string)[]; right: (Node | string)[]; name?: string; under?: (Node | string)[] }
+/** `under`: what `left` says after the store's name. `full`: it says that the store is full. */
+export interface Line { left: (Node | string)[]; right: (Node | string)[]; name?: string; under?: (Node | string)[]; full?: boolean }
 
 const HOUR = 3600;
 /** The editor leaves out a rate, or a waste, that is too small to write, on both sides of an edit. */
@@ -88,7 +88,7 @@ function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | n
   const waste = card === null || short ? null : wasteIn(sides, sides.was, card);
   if (waste && waste.store === store.store) {
     const wasted = around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, itemsRate(waste.wasted * HOUR), NOT_YET)).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
-    return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
+    return { left: [`${store.name} `, fullMark(ctx)], right: wasted, full: true };
   }
   const until = was?.until;
   const said = !until ? [change(ctx, null, NOT_YET)]
@@ -97,7 +97,7 @@ function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | n
   return {
     left: [said.length > 0 ? `${store.name}, ` : store.name, ...said],
     right: short && until?.word === "full" ? [] : [change(ctx, was && writeRate(was.rate), NOT_YET), ` ${ctx.word("heading/an_hour")}`],
-    name: store.name, under: said,
+    name: store.name, under: said, full: until?.word === "full",
   };
 }
 
@@ -111,7 +111,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
     const before = wasteIn(sides, sides.was, card!);
     const per = (w: Wire["Waste"]): string => itemsRate(w.wasted * HOUR);
     const wasted = short || unwritten(waste.wasted, before?.wasted) ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
-    return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
+    return { left: [`${store.name} `, fullMark(ctx)], right: wasted, full: true };
   }
   const { now, was } = both(ctx, sides, store);
   const full = now.until.word === "full";
@@ -121,7 +121,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
   return {
     left: [said.length > 0 && !full ? `${store.name}, ` : `${store.name} `, ...said],
     right: still || short && full || unwritten(now.rate, was?.rate) ? [] : [change(ctx, was && writeRate(was.rate), writeRate(now.rate)), ` ${ctx.word("heading/an_hour")}`],
-    name: store.name, under: said,
+    name: store.name, under: said, full,
   };
 }
 

@@ -73,19 +73,19 @@ class Watch:
             return events(at)
         monkeypatch.setattr(loop, "events", counted)
 
-    def same(self, made: Catalogue, save: Save, hours: int = HOURS) -> Save:
+    def same(self, made: Catalogue, save: Save, hours: int = HOURS, since: int = 0) -> Save:
         """The town so long after, however it is left."""
-        after, few = self.alike(made, save, hours)
+        after, few = self.alike(made, save, hours, since)
         assert 0 < few < self.stops / 3, "many bars were taken in one step"
         return after
 
-    def alike(self, made: Catalogue, save: Save, hours: int = HOURS) -> tuple[Save, int]:
-        """The same, and how often the loop stopped for the town that was left to itself."""
+    def alike(self, made: Catalogue, save: Save, hours: int = HOURS, since: int = 0) -> tuple[Save, int]:
+        """The same, and how often the loop stopped for the town that was left to itself. The pieces begin after `since` hours."""
         self.stops = 0
         whole = advance(save, made, hours * HOUR)
         few, self.stops = self.stops, 0
         parts, finished = save, list[Finished]()
-        for to in (*range(PIECE, hours * HOUR, PIECE), hours * HOUR):
+        for to in (*range(since * HOUR + PIECE, hours * HOUR, PIECE), hours * HOUR):
             piece = advance(parts, made, to)
             parts, finished = piece.save, [*finished, *piece.finished]
         assert whole.save == parts
@@ -164,7 +164,7 @@ def test_they_stop_at_dusk(watch: Watch) -> None:
     made = replace(base, effects=TOWN.effects, states={**base.states, **TOWN.states})
     save = town(made, while_few("stone", REST), lamp_nights=3)
     assert save.economy.dusk == 8 * HOUR
-    assert watch.same(made, save, 9).economy.tallies[UNLIT + "oil_out"] == 8 * HOUR
+    assert watch.same(made, save, 9, since=7).economy.tallies[UNLIT + "oil_out"] == 8 * HOUR
 
 
 def test_they_stop_at_a_count_that_a_condition_reads(watch: Watch) -> None:

@@ -15,10 +15,12 @@ from ...economy.hands.bar import bar_of, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
-from ...economy.hands.people import Folk, day_key, in_town, jobs_of_crews, one_named
+from ...economy.hands.people import Folk, day_key, jobs_of_crews, one_named
+from ...economy.placing.on_crew import in_town
 from ...economy.hands.times import run_takes
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
+from ...economy.placing.stays import stays
 from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.settling.free import kept_from
 from ...economy.shares import NONE
@@ -29,8 +31,9 @@ from ...engine.core.units import RATE_SCALE
 from ..actions import Refusal, Why
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
-from ..work import DayView, QueueRow, QueueView, queues_as
+from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
+from .placing.groups import town_mixes
 from .head.store import lost_share
 from .picked import held_off, lacks, line_waits
 from .tasks.loaded import load_left
@@ -82,39 +85,29 @@ def greyed(d: Desk) -> dict[MixId, tuple[CardId, CardId]]:
 
 
 def days(d: Desk) -> tuple[DayView, ...]:
-    """The player's is always there and first, since a first mix is made on it. Then everybody met and in town who can be moved, with
+    """The player's is always there and first, since a first mix is made on it. Then the town mixes, and everybody met and in town who can be moved, with
     a row of their own or none. A crew that the sheets have no word for has no row yet:
     nothing would say whose it is. A crew of one named person is that person's, whatever word it has and saved or not."""
     here = in_town(d.at.town)
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
-    rows, sole = d.save.economy.days, {crew: who for crew, who in one_named(d.at.town).items() if who in d.met}
-    stays = _stays(d)
-    people = [PLAYER, *(w for w in here if w in d.met and w != PLAYER and w not in sole.values() and (w in rows or w not in stays))]
+    rows = {who for who, day in d.save.economy.days.items() if day.own is None or day != Day(None, own=day.own)}   # one left behind is no row
+    sole = {crew: who for crew, who in one_named(d.at.town).items() if who in d.met}
+    held, mixes = stays(d.at.town), town_mixes(d)
+    people = [w for w in here if w in d.met and w != PLAYER and w not in sole.values() and (w in rows or w not in held)]
     jobs, players = jobs_of_crews(d.at.town)
     working = crews_days(d.at.town)
     theirs = dict.fromkeys((*(w for w in rows if w in crews and w not in here and w not in sole), *(w for w in working if w in crews)))
     crews, named = crews | {*sole}, named_alone(d.at.town)
-    return tuple(_day(d, who, who in crews, 
+    kinds = dict.fromkeys(mixes, DayKind.TOWN_MIX) | dict.fromkeys(crews, DayKind.CREW)
+    return tuple(_day(d, who, kinds.get(CrewId(who), DayKind.PERSON),
                       (jobs.get(CrewId(who), frozenset()) if who in crews else players)
                       | {card for card, names in named.items() if sole.get(CrewId(who), who) in names},
-                      sole.get(CrewId(who)), working.get(CrewId(who), Jobs())) for who in (*people, *theirs, *sole))
+                      sole.get(CrewId(who)), working.get(CrewId(who), Jobs())) for who in (PLAYER, *mixes, *people, *theirs, *sole))
 
 
-def _stays(d: Desk) -> set[PersonId]:
-    """Those in town whom the player can't move: the people of a crew that isn't `open` and those it holds, whoever is out, and a
-    `guest`, who is only drawn."""
-    folk = Folk(d.at.town)
-    held = {who for record in folk.records.values() for who in folk.members(record, folk.here) if not record.open or who in record.hold}
-    drawn = dict[str, object]()
-    for screen in d.catalogue.screens:
-        if screen.kind == "people" and screen.id not in drawn and d.facts.holds(screen.when):
-            drawn[screen.id] = screen.fields.get("guest", False)
-    return held | set(folk.away) | {who for who in folk.here if drawn.get(who)}
-
-
-def _day(d: Desk, who: PersonId | CrewId, crew: bool, may_add: frozenset[CardId], person: PersonId | None,
+def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[CardId], person: PersonId | None,
          crews: Jobs) -> DayView:
-    key = day_key(d.at.town, who) if person else who
+    crew, key = kind is not DayKind.PERSON, day_key(d.at.town, who) if person else who
     day, now, known = d.save.economy.days.get(key, Day(None)), runs(d.at.town, key), {m.id for m in d.save.economy.mixes}
     kept = {n: rule for n, rule in enumerate(day.rules)
             if (rule.card in d.catalogue.cards if isinstance(rule, TapRule) else rule.mix in known)
@@ -133,16 +126,28 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, may_add: frozenset[CardId]
     if whose != PLAYER and job is not None:
         by = None   # no rule of theirs is what has them
     on = said(replace(got, whole=job if whose is not None else crews.whole), whose not in (None, PLAYER) and now.mix in known)
-    return DayView(who, crew, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
+    return DayView(who, kind, day.active if day.active in known else None, now.mix if now.mix in known else None, tuple(kept.values()),
                    tuple(place[n] for n in passed if n in place),
                    None if by is None else place.get(by), tuple(i for n, i in place.items() if rule_holds(d.at.town, day, n)),
                    full_waste(d, person or PersonId(who)) if person or not crew else _crews_waste(d, CrewId(who)),
                    job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job,
-                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, bool(crew) and not person),
+                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, crew and not person),
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
-                   idle=_idle(d, who, whose))
+                   idle=_idle(d, who, whose), people=_people(d, CrewId(who)) if whose is None else (),
+                   idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None,
+                   own_mix=day.own if day.own in known else None)
+
+
+def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:
+    folk = Folk(d.at.town)
+    return tuple(who for who in folk.here if who in d.met and whose == folk.town_mix_of.get(who, folk.crew_of.get(who)))
+
+
+def _unused(d: Desk, mix: CrewId) -> int | None:
+    bars = [of for who in work_at(d.at.town, mix)[0] if (of := bar_of(d.at.town, d.at.workers, d.at.table, who))]
+    return round(min(of.idle for of in bars) * ALL) if bars else None
 
 
 def _idle(d: Desk, who: PersonId | CrewId, whose: PersonId | None) -> bool:

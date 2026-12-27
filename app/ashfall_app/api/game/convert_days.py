@@ -3,7 +3,7 @@ from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, Sto
 from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, ClaimView, DayBar
-from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
+from ...game.work import CardShare, DayKind, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
 from . import around
 from .convert_work import block, priced
 from .day import days
@@ -91,9 +91,12 @@ def reached(n: Names, u: Until) -> rows.StoreReached | rows.ShareReached | rows.
             return rows.SkillReached(kind="skill", skill=skill, name=n(Named.SKILL, skill), level=level)
 
 
+OF_KIND = {DayKind.PERSON: Named.PERSON, DayKind.CREW: Named.CREW, DayKind.TOWN_MIX: Named.TOWN_MIX}
+
+
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
-        owner=d.who, name=n(Named.PERSON, d.person) if d.person else n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, person=d.person, active=d.active, running=d.running, job=d.job,
+        owner=d.who, name=n(Named.PERSON, d.person) if d.person else n(OF_KIND[d.kind], d.who), kind=d.kind, person_ids=list(d.people), idle=d.idle_bp, person=d.person, active=d.active, own_mix=d.own_mix, running=d.running, job=d.job,
         rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), jobs_over=list(d.jobs_over), stands_idle=d.idle, rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
         line_waits=[days.LineWait(card=card, blocked=b) for card, why in d.line_waits if (b := block(n, why))],
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],

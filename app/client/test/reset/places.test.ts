@@ -29,11 +29,11 @@ assert.equal(p.server.looked.filter((x) => x === "map").length, 1);
 // the town's page: who is there or has a day to set and what can still be changed. Its cards are on the work page
 tab(p, "town").click();
 assert.deepEqual(all(p, ".person-name").map((n) => n.textContent).sort(),
-  [...here("town"), ...hard.people.filter((x) => x.at_place?.id !== "town" && hard.days.some((d) => d.owner === x.person)).map((x) => x.doing ?? x.name)].sort());
+  [...hard.people.filter((x) => x.at_place?.id === "town").map((x) => x.name), ...hard.people.filter((x) => x.at_place?.id !== "town" && hard.days.some((d) => d.owner === x.person)).map((x) => x.name)].sort());
 assert.ok(hard.cards.some((c) => c.at_place!.id === "town" && c.most === 0));
 assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place!.id === "town" && c.most > 0).length);
 assert.equal(all(p, ".decided_here .changeable").length, 1);
-assert.deepEqual(all(p, ".to-person").map((n) => n.dataset["owner"]), hard.days.slice(1).map((d) => d.owner));
+assert.deepEqual(all(p, ".to-person").map((n) => n.dataset["owner"]), hard.days.slice(1).filter((d) => d.kind !== "person").map((d) => d.owner));
 
 // the map's tab: every place and no page under them; a row opens the place's page over the tabs, and Back is the map as it was.
 // The town's page hasn't been up, so a place's new store is new on its own page

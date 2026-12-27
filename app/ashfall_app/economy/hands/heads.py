@@ -14,7 +14,7 @@ from ..stores import Town
 from .by_share import lent
 from .line_runs import can_begin, has_hands
 from .mixes import retired_in
-from .people import in_town
+from ..placing.on_crew import in_town
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
 """The queue taps it, and comes to it when the hands are free. Whether a card needs a tap follows from what runs, which asks this."""

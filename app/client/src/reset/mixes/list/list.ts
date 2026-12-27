@@ -54,22 +54,26 @@ function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; dr
 }
 
 /** The town's work, for a person in town: a press takes their mix off (SC41). */
-function townRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; draw(day: View["days"][number]): void } {
-  const node = el("li", "tq-row"), pick = el("button", "tq-pick"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note");
+function townRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; draw(view: View, day: View["days"][number]): void } {
+  const node = el("li", "tq-row"), pick = el("button", "tq-pick"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note"), does = el("small", "tq-jobs");
   const tick = el("i");
   pick.type = "button";
   tick.setAttribute("aria-hidden", "true");
-  words.append(name, " ", note);
+  words.append(name, " ", note, " ", does);
   pick.append(tick, words);
   node.append(pick);
   pick.addEventListener("click", press);
-  return { node, draw: (day) => {
+  return { node, draw: (view, day) => {
     const chosen = day.active === null;
     node.classList.toggle("on", day.running === null && day.job === null && day.crew_has === null);
     pick.setAttribute("aria-pressed", String(chosen));
     setText(tick, chosen ? "\u2713" : "");
     setText(name, ctx.word("town_mix"));
-    setText(note, ctx.word("town_open"));
+    // under a job it says that it comes after, as a mix does, and what it does stands where a mix's jobs do
+    const held = chosen && day.job !== null;
+    setText(note, held ? afterJob(ctx, view, day) : ctx.word("town_open"));
+    does.hidden = !held;
+    setText(does, held ? ctx.word("town_open") : "");
   } };
 }
 
@@ -146,7 +150,7 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose);
       if (day && ofTown(next, day)) {
         list.prepend(town.node);
-        town.draw(day);
+        town.draw(next, day);
       } else town.node.remove();
       if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
       held.panel.setAttribute("aria-label", ctx.word("heading/which_mix"));

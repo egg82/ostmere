@@ -3,7 +3,7 @@ import type { Wire } from "../../../src/api/reset";
 import { changed, page, payload, wait, type Page } from "../page";
 
 const hard = payload<Wire["Shown"]>("place/hard").view;
-export const who = hard.days.slice(1).find((d) => !d.is_crew)!.owner;
+export const who = hard.days.slice(1).find((d) => d.kind === "person")!.owner;
 export const name = hard.people.find((p) => p.person === who)!.name;
 export const word = (id: string): string => hard.own_words.find((w) => w.word === id)!.text;
 

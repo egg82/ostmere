@@ -278,15 +278,16 @@ class Catalogue:
         whens |= {(Settles.PLAYS, beat): (when,) for beat, when in self.whens.items()}
         whens |= {(Settles.ASKS, str(q.id)): tuple(w for w in (q.when, q.again) if w is not None) for q in self.questions.values()}
         whens |= {(Settles.FIXES, str(s.id)): (s.fixed,) for s in self.states.values() if s.fixed is not None}
-        return {of: self._counted(_states(read) | ({of[1]} if of[0] is Settles.FIXES else set[str]())) for of, read in whens.items()}
+        counts = frozenset(s.id for s in self.states.values() if counted(s))
+        return {of: counts & self._behind(_states(read) | ({of[1]} if of[0] is Settles.FIXES else set[str]())) for of, read in whens.items()}
 
-    def _counted(self, todo: set[str]) -> frozenset[StateId]:
-        """The states the game counts among these and all that their rules read."""
-        out = set[str]()
+    def _behind(self, todo: set[str]) -> set[StateId]:
+        """These states and all that their rules read."""
+        out = set[StateId]()
         while todo:
-            out.add(name := todo.pop())
+            out.add(StateId(name := todo.pop()))
             todo |= _states(case.when for case in self.rules.get(name, ())) - out
-        return frozenset(s.id for s in self.states.values() if counted(s) and s.id in out)
+        return out
 
     @cached_property
     def settles_by(self) -> frozenset[StateId]:

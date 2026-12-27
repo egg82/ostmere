@@ -117,7 +117,10 @@ const kinds: Record<Action["kind"], Case[]> = {
     same: [other, (v) => { v.roads[0].posted = ["x"]; v.roads[0].forecast = true; }],
     differs: [(v) => { v.roads[0].settings[0].option = "small"; }, (v) => { v.roads[0].settings = []; }, (v) => { v.roads = []; }],
   }],
-  place_person: [refused({ kind: "place_person", person: "p01", crew: "g1" })],
+  place_people: [refused({ kind: "place_people", person_ids: ["p01"], goes_to: "g1" })],
+  name_town_mix: [refused({ kind: "name_town_mix", town_mix: null, name: null })],
+  delete_town_mix: [refused({ kind: "delete_town_mix", town_mix: "town_2" })],
+  new_town_mix: [refused({ kind: "new_town_mix", person_id: "p01", mix: "new-1", parts: [], name: null })],
   set_order: [refused({ kind: "set_order", which: "chain", ids: [], picks: [] })],
   split_store: [refused({ kind: "split_store", store: "s01", shares: [] })],
   feed_store: [{

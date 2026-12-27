@@ -11,7 +11,7 @@ from ashfall_app.game.drawn import Light, PersonView, Picture
 from ashfall_app.game.screen import DayBar, StoreView, View
 from ashfall_app.game.views.choices import AnswerView, CardView, Party, QuestionView
 from ashfall_app.game.told import SceneView, SeasonView, Spoken, Voice
-from ashfall_app.game.work import CardGroup, DayView, Matters, Named, StageView
+from ashfall_app.game.work import CardGroup, DayKind, DayView, Matters, Named, StageView
 
 SECRETS = ("secret_wait", "secret_name", "secret_state")
 ANN, BO, SHED, CARD, STORE = PersonId("p1"), PersonId("p2"), PlaceId("l1"), CardId("c1"), StoreId("s1")
@@ -51,4 +51,4 @@ def made_view() -> View:
         home=(), scene=SceneView(BeatId("b1"), (spoken("Hello."),), PICTURE, ((STORE, -2),), 9, False), end=None, ended=(), top_line=None, stood=(), talk=(), notes=(),
         book=(), goal_links=(), goal_counts=((1, 3),), picture=PICTURE,
         people=(PersonView(ANN, None, None, SHED, "Painting", None),), places=(), map=(), sounds=(), screens=(),
-        days=(DayView("p1", False, MixId("m1"), MixId("m1"), (), (), None, (), (), None),), greyed_mixes={})
+        days=(DayView("p1", DayKind.PERSON, MixId("m1"), MixId("m1"), (), (), None, (), (), None),), greyed_mixes={})

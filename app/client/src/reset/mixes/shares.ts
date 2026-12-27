@@ -171,7 +171,21 @@ export const offers = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["D
   mix.parts.some((p) => p.share > 0) && mayRun(view, day, mix.mix);
 
 /** A person in town, whose work is the town's while no mix is on their day (SC41). */
-export const ofTown = (view: Pick<View, "days">, day: View["days"][number]): boolean => !day.is_crew && day.owner !== view.days[0]?.owner;
+export const ofTown = (view: Pick<View, "days">, day: View["days"][number]): boolean => day.kind === "person" && day.owner !== view.days[0]?.owner;
+
+/** The days that a page has a row or a name to pick for: the player's, then the town mixes, then the others. The first town mix is
+ * among them only while somebody is on it. */
+export function listedDays(view: Pick<View, "days">): View["days"] {
+  const [own, ...others] = view.days, first = view.days.find((d) => d.kind === "town_mix");
+  const towns = others.filter((d) => d.kind === "town_mix" && (d !== first || d.person_ids.length > 0));
+  return own ? [own, ...towns, ...others.filter((d) => d.kind !== "town_mix")] : [];
+}
+
+/** The town mix that this person is on. */
+export function townMixOf(view: Pick<View, "days" | "people">, day: View["days"][number]): View["days"][number] | undefined {
+  const group = view.people.find((p) => p.person === day.owner)?.in_group;
+  return group?.kind === "town_mix" ? view.days.find((d) => d.owner === group.owner) : undefined;
+}
 
 /** The lines of a day with no mix of its own, which a mix begun on it starts with: saving one added job takes nobody off them (818). */
 export function linesOf(view: Pick<View, "cards" | "days">, day: View["days"][number]): Part[] {

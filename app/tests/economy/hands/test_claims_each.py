@@ -10,7 +10,7 @@ from ashfall_app.economy.hands.claims import parts_of
 from ashfall_app.economy.nights.night import Dawned, passed
 from ashfall_app.economy.state import Economy
 from tests.economy.hands.test_claims import ME, takes
-from tests.economy.small import DAY, OPEN, Played, begun, small
+from tests.economy.small import DAY, OPEN, Played, begun, none_left, small
 from tests.economy.test_cards_start import A, B, JOB, PARTY, WALK, send
 from tests.economy.towns import holding
 
@@ -19,7 +19,7 @@ OUT = StateTarget(StateId("out"))
 
 
 def day(loop: Played) -> list[tuple[str, float]]:
-    return [(p.source, float(p.of_day)) for p in parts_of(loop.now().town, (PLAYER,), {}, frozenset()).get(PLAYER, ())]
+    return [(p.source, float(p.of_day)) for p in parts_of(loop.now().town, (PLAYER,), {}, frozenset(), none_left).get(PLAYER, ())]
 
 
 def test_what_stands_is_held_every_day_by_how_many_there_are() -> None:

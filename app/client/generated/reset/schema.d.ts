@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -849,17 +849,23 @@ export interface components {
         };
         /**
          * Day
-         * @description One person's or crew's row.
+         * @description One person's, crew's or town mix's row.
          */
         Day: {
             owner: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** Is Crew */
-            is_crew: boolean;
+            kind: components["schemas"]["DayKind"];
+            /**
+             * Person Ids
+             * @description The people in a crew of several or on a town mix, each in the view's `people`. Empty on any other day.
+             */
+            person_ids: components["schemas"]["Id"][];
             /** @description On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day. */
             person: components["schemas"]["Id"] | null;
             /** @description The mix the player chose. */
             active: components["schemas"]["Id"] | null;
+            /** @description The mix of their own that they were moved off for a town mix or a crew, while it exists. */
+            own_mix: components["schemas"]["Id"] | null;
             /** @description The mix that runs now, which a rule may have put over it. */
             running: components["schemas"]["Id"] | null;
             /** @description The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did. */
@@ -871,7 +877,7 @@ export interface components {
             job_parts: components["schemas"]["JobPart"][];
             /**
              * Line Waits
-             * @description On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day.
+             * @description On the day of a crew of several or a town mix, its lines that wait, in the mix or out of it. Empty on any other day.
              */
             line_waits: components["schemas"]["LineWait"][];
             /**
@@ -879,6 +885,11 @@ export interface components {
              * @description On somebody else's day, the claims beside `job` or `job_parts`.
              */
             claims: components["schemas"]["Claim"][];
+            /**
+             * @description On a town mix with something set, the part of the day that is set and that no job set in it can take now. The part that isn't set is
+             *     what the shares of its mix leave. Null: nothing is set, or nobody's day is its.
+             */
+            idle: components["schemas"]["Share"] | null;
             /**
              * Stands Idle
              * @description Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied.
@@ -950,6 +961,11 @@ export interface components {
              */
             empty: components["schemas"]["Id"][];
         };
+        /**
+         * DayKind
+         * @enum {string}
+         */
+        DayKind: "person" | "crew" | "town_mix";
         /**
          * DayLine
          * @description A line of the chronicle.
@@ -1031,6 +1047,18 @@ export interface components {
              */
             kind: "delete_mix";
             mix: components["schemas"]["Id"];
+        };
+        /**
+         * DeleteTownMix
+         * @description Whoever is on it goes to the first, which can't be deleted.
+         */
+        DeleteTownMix: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "delete_town_mix";
+            town_mix: components["schemas"]["Id"];
         };
         /** Drain */
         Drain: {
@@ -1190,6 +1218,22 @@ export interface components {
             /** Tallies */
             tallies: components["schemas"]["Count"][];
         };
+        /**
+         * Group
+         * @description Whom somebody stands with on Town.
+         */
+        Group: {
+            kind: components["schemas"]["GroupKind"];
+            /** @description Whose row of `days` is the group's: the town mix's, the crew's, or their own on a mix of their own. A crew may have no row. */
+            owner: components["schemas"]["Id"];
+            /** @description Null: on a mix of their own, or in a crew that has no name. */
+            name: components["schemas"]["Words"] | null;
+        };
+        /**
+         * GroupKind
+         * @enum {string}
+         */
+        GroupKind: "town_mix" | "crew" | "own_mix";
         /** Guard */
         Guard: {
             guard: components["schemas"]["Id"];
@@ -1623,6 +1667,18 @@ export interface components {
             /** @description Null: nothing stops it. */
             limit: components["schemas"]["Units"] | null;
         };
+        /** NameTownMix */
+        NameTownMix: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "name_town_mix";
+            /** @description Null: a new one. */
+            town_mix: components["schemas"]["Id"] | null;
+            /** @description Null: the game names it. */
+            name: components["schemas"]["Words"] | null;
+        };
         /**
          * Need
          * @description One need as its two halves, so that the page can set the number off.
@@ -1670,6 +1726,24 @@ export interface components {
              * @description The need's, as a season's is: shown with the rule and never sent.
              * @default null
              */
+            name: components["schemas"]["Words"] | null;
+        };
+        /**
+         * NewTownMix
+         * @description A new town mix with this person on it and a new mix running in it, all of it or nothing.
+         */
+        NewTownMix: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "new_town_mix";
+            person_id: components["schemas"]["Id"];
+            /** @description The page's own id for the new mix. */
+            mix: components["schemas"]["Id"];
+            /** Parts */
+            parts: components["schemas"]["Part"][];
+            /** @description The town mix's. Null: the game names it. */
             name: components["schemas"]["Words"] | null;
         };
         /**
@@ -1898,6 +1972,8 @@ export interface components {
             at_place: components["schemas"]["Thing"] | null;
             /** @description The whole sentence, shown in place of the name. Null: the name alone. */
             doing: components["schemas"]["Words"] | null;
+            /** @description What `doing` says, without the name: for where their name stands already. */
+            job_name: components["schemas"]["Words"] | null;
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
             /** @description The card that they are on. Null: on none that may be named. */
@@ -1912,6 +1988,21 @@ export interface components {
              * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.
              */
             short_jobs: components["schemas"]["Id"][];
+            /** @description Null: they aren't in town, or are out on a job. */
+            in_group: components["schemas"]["Group"] | null;
+            /**
+             * Can Go
+             * @description The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives
+             *     them a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved.
+             */
+            can_go: components["schemas"]["Id"][];
+            /**
+             * Crews To Go
+             * @description The crews of `can_go`, each with its name. One that the sheets have no word for isn't here.
+             */
+            crews_to_go: components["schemas"]["Thing"][];
+            /** @description Why they can't be moved. Null: they can, or nothing says why. */
+            stays: components["schemas"]["Words"] | null;
         };
         /**
          * Pick
@@ -1987,15 +2078,20 @@ export interface components {
              */
             past: components["schemas"]["Words"][];
         };
-        /** PlacePerson */
-        PlacePerson: {
+        /**
+         * PlacePeople
+         * @description All of them go to one place at once, or nobody does. Each leaves the mix of their own and keeps their rules.
+         */
+        PlacePeople: {
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            kind: "place_person";
-            person: components["schemas"]["Id"];
-            crew: components["schemas"]["Id"];
+            kind: "place_people";
+            /** Person Ids */
+            person_ids: components["schemas"]["Id"][];
+            /** @description A crew or a town mix. Null: a new town mix, which comes last of them. */
+            goes_to: components["schemas"]["Id"] | null;
         };
         /**
          * Placed

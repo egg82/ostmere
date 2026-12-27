@@ -19,7 +19,7 @@ const open = async (mixed: boolean, seeded = false, crewed = true, room = false)
     const sent = server.open.bind(server);
     server.open = async () => changed(await sent(), (v): View => {
       const mix = mixed ? v.mixes[0]!.mix : null;
-      const crew = { ...v.days[0]!, owner: "crew", name: crewed ? "Stone crew" : "Ann", is_crew: crewed, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null,
+      const crew = { ...v.days[0]!, owner: "crew", name: crewed ? "Stone crew" : "Ann", kind: crewed ? "crew" as const : "person" as const, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null,
         job_parts: mixed ? [] : [{ card: waste.card, share: 6000 }], line_waits: [], full: room ? [] : [{ ...waste, wasted: 500 }] };
       const cards = v.cards.map((c) => (seeded && c.card === waste.card ? { ...c, mixable: true, stages: [], crews_job: false, theirs: null } : c));
       return { ...v, cards, stores: room ? v.stores : v.stores.map(full), days: [v.days[0]!, crew] };
@@ -60,7 +60,7 @@ assert.ok(roomy.includes(waste.name) && roomy.includes(`${writeRate(rateOf(store
 assert.ok(!roomy.includes("wasted"), roomy);
 
 // a crew of several says again what its people's days say; a crew of one person is that person's day, and says it once
-const days = (person: string | null): View => ({ ...small, stores: small.stores.map(full), days: [small.days[0]!, { ...small.days[0]!, owner: "crew", is_crew: true, person }] });
+const days = (person: string | null): View => ({ ...small, stores: small.stores.map(full), days: [small.days[0]!, { ...small.days[0]!, owner: "crew", kind: "crew" as const, person }] });
 const total = (view: View): number[] => [fullOf(view, waste.card)[0]!.wasted, wasteAt(view, view.stores.find((s) => s.store === waste.store)!, view.at).reduce((sum, w) => sum + w.wasted, 0)];
 assert.deepEqual(total(days(null)), [waste.wasted, waste.wasted]);
 assert.deepEqual(total(days("ann")), [2 * waste.wasted, 2 * waste.wasted]);

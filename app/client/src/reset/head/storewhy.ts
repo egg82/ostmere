@@ -4,7 +4,7 @@ import { percent, rowSaid } from "../mixes/facts";
 import { ruleMarks } from "../mixes/rules/level";
 import { canMake } from "../mixes/rules/rulechoices";
 import { onStore, rulesOpen } from "../mixes/rules/ruleset";
-import { keyOf, refOf, shareIn } from "../mixes/shares";
+import { keyOf, listedDays, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
 import { itemsStored } from "../shell/amounts";
@@ -62,7 +62,7 @@ function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
   return view.days.flatMap((day) => day.rules.flatMap((rule, n) => {
     const { when } = rule;
     if (!onStore(when) || when.store !== store.store) return [];
-    const who = view.days.length > 1 ? `${day.name}, ` : "";
+    const who = listedDays(view).length > 1 ? `${day.name}, ` : "";
     return [{ key: `rule ${day.owner} ${n}`, cls: "rate-rule", says: [text("span", `${who}${n + 1}. ${store.name} ${ruleMarks(ctx, when)}`)], to: { page: "rules" as const, id: day.owner, rule: n } }];
   }));
 }

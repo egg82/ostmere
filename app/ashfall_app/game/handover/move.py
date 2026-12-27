@@ -97,7 +97,7 @@ def _economy(save: Save, catalogue: Catalogue) -> Economy:
     mixes, days = _hands(old, rows, alone, frozenset(StateId(need.id) for need in catalogue.town_needs))
     return replace(
         begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores, mixes=mixes, days=days,
-        placed={who: crew for who, crew in old.placed.items() if crew not in alone}, last_work=old.last_work, worths=old.worths,
+        placed={who: crew for who, crew in old.placed.items() if crew not in alone}, town_mixes=old.town_mixes, last_work=old.last_work, worths=old.worths,
         cards={card: CardState(stage=stage) for card, stage in done.items() if stage} | _under_way(old, rows),
         skills={skill: Learned(work=put(0, now), old=level) for skill, level in _levels(old, catalogue).items()},
     )

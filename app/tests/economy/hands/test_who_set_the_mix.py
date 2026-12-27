@@ -1,13 +1,14 @@
 """Who set a mix decides what its people do while nothing in it can run (EN81, SC43): on one the player set they stand idle, on one that
 the story gave they go over to the town's cards."""
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
 from ashfall_app.design.cards import Card
 from ashfall_app.design.conditions import Atom, Fact, Name, Op, Value
 from ashfall_app.design.effects import Do, Effect, On as Acts, Per
-from ashfall_app.economy.hands.bar import stands_idle
+from ashfall_app.economy.hands.bar import bar_of, stands_idle
 from ashfall_app.economy.loop import Instant
 from ashfall_app.economy.orders import MixRun, MixSaved, ordered
 from ashfall_app.economy.state import AmountMark, Day, Economy, MixRule, OnStore
@@ -79,6 +80,19 @@ def test_idle_is_said_only_of_a_mix_with_jobs_that_the_player_set(job: Card) -> 
     assert not idle(on_it(job, Day(OWN, given=True)).now())
     assert not idle(on_it(DIG, Day(OWN)).now())
     assert not idle(town(small(cards=(DIG, job), mouths=1), mix("own"), days={"m0": "own"}, facts=FACTS).now())
+
+
+@pytest.mark.parametrize("clay", ["dry", "shut", "full", "over"])
+def test_a_set_share_of_a_town_mix_that_cannot_run_goes_to_the_others_set_and_never_to_the_open_part(clay: str) -> None:
+    """Design 966, by its own numbers: 40% on one job and 20% on another, and 40% that isn't set."""
+    for wood, does, idles in ((CUT, {"cut": Fraction(4, 5), "dig": Fraction(1, 5)}, 0),
+                              (replace(CUT, when=SHUT.when), {"dig": Fraction(2, 5)}, Fraction(3, 5))):
+        made = small(rate("cellar", Acts.CAP, "roots", 5, Per.STANDING, Do.SET), cards=(wood, JOBS[clay], DIG), mouths=1, stores=("roots", "stone", "meals", "wood"))
+        loop = town(made, mix("own", **{"cut": 4000, JOBS[clay].id: 2000}), days={"town": "own"}, facts=FACTS, roots=0 if clay == "dry" else 5, wood=9)
+        at = loop.now()
+        of = bar_of(at.town, at.workers, at.table, ANN)
+        assert {card: n for card, n in on(loop)[ANN].items() if n} == does
+        assert of is not None and of.idle == idles and not idle(at)
 
 
 @pytest.mark.parametrize(("job", "moves", "seen"), [
