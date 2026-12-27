@@ -55,6 +55,8 @@ def shed_of(crew: bool, slows: bool, leaves: tuple[str, ...], shares: tuple[str,
 
 CHANGES = {
     "cold_slows_the_player": (shed_of(False, True, (), ("player",)), (1000, 800)),
+    "one_of_four_leaves": (shed_of(True, False, (ZED,), ("player", "ann", "bob", ZED)), (4000, 3000)),
+    "the_only_worker_leaves": (shed_of(False, False, ("player",), ("player",)), (1000, 0)),
 }
 
 
