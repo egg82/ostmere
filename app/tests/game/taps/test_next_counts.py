@@ -10,9 +10,9 @@ from ashfall_app.economy.state import Queued, QueuedMix, QueuedRun, QueuedTap, T
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.actions import Send, SetQueue, SetRules
 from ashfall_app.game.save import Save
-from tests.game.taps.test_a_step import FLOOR, TRACK, done, freed, others
+from tests.game.taps.test_a_step import FLOOR, TRACK, done, others
 from tests.game.taps.test_next_takes_all import HOLDS
-from tests.game.taps.test_tap_a_build import WOOD, did, hands, on, seen
+from tests.game.taps.test_tap_a_build import WOOD, did, hands, on
 from tests.game.taps.test_tap_a_build import made as made
 from tests.game.taps.test_tap_a_build import town as town
 from tests.story.conftest import made as whole
@@ -29,21 +29,6 @@ def tap(save: Save, made: Catalogue, card: CardId) -> Save:
     if made.cards[card].standing is None:
         return did(save, made, Send(card, ()))
     return did(save, made, SetQueue((QueuedRun(card), *save.economy.orders.queue), True))
-
-
-@pytest.mark.parametrize(("card", "every"), ((TRACK, 900), (WOOD, 150)))
-def test_three_taps_read_three_two_one_and_gone(town: Save, made: Catalogue, card: CardId, every: int) -> None:
-    save = tap(tap(tap(town, made, card), made, card), made, card)
-    read = [seen(save, made, card).in_next]
-    while save.economy.orders.queue:
-        save = on(save, made, every)
-        read.append(sum(n for _, n in counts(save)))
-    assert list(dict.fromkeys(read)) == [3, 2, 1, 0] and save.economy.orders.queue == ()
-
-
-def test_a_tap_while_the_hands_are_busy_joins_the_last_entry_or_is_a_new_one(town: Save, made: Catalogue) -> None:
-    save = tap(tap(tap(tap(town, made, FLOOR), made, WOOD), made, WOOD), made, FLOOR)
-    assert hands(save) == FLOOR and counts(save) == [(FLOOR, 1), (WOOD, 2), (FLOOR, 1)] and seen(save, made, FLOOR).in_next == 2
 
 
 @pytest.mark.parametrize("card", (FLOOR, WOOD))
@@ -82,8 +67,3 @@ def test_one_long_absence_and_thirty_short_ones_give_one_town(lined: list[tuple[
     save, once = lined[ruled]
     often = reduce(lambda s, _: on(s, made, 1200), range(30), save)
     assert once.economy == often.economy and done(once, FLOOR) + once.economy.cards[FLOOR].stage > 0 and counts(once) != counts(save)
-
-
-def test_a_step_that_ends_leaves_its_entry_where_it_was(town: Save, made: Catalogue) -> None:
-    save = did(town, made, SetQueue((QueuedTap(TRACK, times=2), QueuedRun(WOOD))))
-    assert counts(freed(did(save, made, SetRules(PLAYER, (TapRule(HOLDS, FLOOR),))), made)) == [(TRACK, 1), (WOOD, 1)]

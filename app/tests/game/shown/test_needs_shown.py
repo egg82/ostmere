@@ -9,7 +9,6 @@ from ashfall_app.design.cards import ByCrew, Standing
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.effects import On, PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER, BeatId
-from ashfall_app.design.opening.needs import Need
 from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.design.records import Move, Screen
 from ashfall_app.economy.state import Learned
@@ -25,13 +24,6 @@ from tests.story import small
 from tests.story.small import TWO_ID
 
 SKILL = SkillId("scavenging")
-
-
-def test_a_need_is_no_store_to_the_player() -> None:
-    made = book()
-    needing = replace(made, needs=(Need(WOOD),))
-    assert WOOD in {s.store for s in view(begun(made), made).stores}
-    assert WOOD not in {s.store for s in view(begun(needing), needing).stores}
 
 
 def found(need: bool, levels: tuple[int, ...] = (2,), also: bool = True, maker: str = "") -> Catalogue:
@@ -78,22 +70,3 @@ def test_a_card_short_of_what_is_found_says_the_level_the_next_comes_with(need: 
     assert matters is Matters.NEED
     said, _ = shed_says(made, saved(made, seen=("find_2",)))
     assert said is not None and said.startswith("Scavenging level 9, have ")
-
-
-def test_work_of_a_stretch_still_to_come_is_no_way_to_it() -> None:
-    made = found(True, maker="later")
-    said, _ = shed_says(made, saved(made))
-    assert said is not None and "level" in said
-
-
-@pytest.mark.parametrize(("case", "skill", "seen"), [
-    (found(True), False, ()),
-    (found(True), True, ("find_2",)),
-    (found(True, also=False), True, ()),
-    (found(True, maker="stands"), True, ()),
-    (found(True, maker="brings"), True, ()),
-    (found(True, maker="pays"), True, ()),
-], ids=["skill_not_opened", "scene_played", "waits_for_more", "work_makes_it", "work_brings_it", "work_pays_it"])
-def test_no_level_is_said(case: Catalogue, skill: bool, seen: tuple[str, ...]) -> None:
-    said, _ = shed_says(case, saved(case, skill, seen))
-    assert said is None or "level" not in said

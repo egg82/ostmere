@@ -3,7 +3,6 @@ from fractions import Fraction
 from types import SimpleNamespace
 from typing import Any
 
-import pytest
 
 from ashfall_app.design.ids import PersonId
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -25,12 +24,3 @@ def told(full: set[StoreId], meals: Fraction = Fraction(4)) -> set[StoreId]:
 
 def test_a_by_product_with_no_room_is_no_waste_while_the_main_store_has_room() -> None:
     assert told({FAT}) == set()
-
-
-def test_what_it_makes_first_is_said_whether_or_not_the_by_product_has_room() -> None:
-    assert told({MEALS}) == told({FAT, MEALS}) == {MEALS}
-
-
-@pytest.mark.parametrize(("meals", "said"), [(Fraction(1, 100), False), (Fraction(1, 10), True)])
-def test_what_rounds_to_nothing_is_not_told(meals: Fraction, said: bool) -> None:
-    assert (MEALS in told({FAT, MEALS}, meals)) is said

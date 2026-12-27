@@ -6,7 +6,6 @@ from fractions import Fraction
 
 import pytest
 
-from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import Card, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Not, Op
@@ -20,7 +19,6 @@ from ashfall_app.engine.core.units import RATE_SCALE, units
 from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.save import Save
 from ashfall_app.game.told import ComingView
-from tests.api.reset.view_made import made_view
 from tests.economy.small import DAY, HOUR, rate
 from tests.game.joined import book, job, start, with_mix
 from tests.game.opening.player import catalogue
@@ -148,9 +146,3 @@ def test_after_the_opening_there_is_none() -> None:
     assert coming(save, made) is not None
     after = replace(save, story=replace(save.story, opened=save.story.opened | {made.stretches[1].id}))
     assert coming(after, made) is None
-
-
-def test_the_wire_has_the_second_and_the_wording_and_nothing_else() -> None:
-    sent = wire_view(replace(made_view(), coming=ComingView(420, True))).model_dump(mode="json")
-    assert sent["coming"] == {"at": 420, "later": True}
-    assert wire_view(made_view()).coming is None

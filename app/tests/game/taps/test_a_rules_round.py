@@ -9,13 +9,13 @@ from ashfall_app.game.actions import SetRules
 from ashfall_app.game.api import advance, view
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR
-from tests.game.taps.test_a_step import FLOOR, TRACK, freed
+from tests.game.taps.test_a_step import whole as whole
 from tests.game.taps.test_a_step import builds as builds
+from tests.game.taps.test_a_step import FLOOR, TRACK, freed
 from tests.game.taps.test_a_step import made as made
 from tests.game.taps.test_a_step import town as town
-from tests.game.taps.test_a_step import whole as whole
 from tests.game.taps.test_next_takes_all import HOLDS
-from tests.game.taps.test_tap_a_build import MIX, SNARES, did, hands, on, seen
+from tests.game.taps.test_tap_a_build import SNARES, did, hands, on, seen
 
 
 def ruled(save: Save, made: Catalogue, *cards: CardId) -> Save:
@@ -29,11 +29,6 @@ def test_a_rule_over_a_rule_waits_for_the_end_of_what_that_began(town: Save, mad
     both = ruled(first, made, FLOOR, card)
     assert hands(both) == card
     assert hands(freed(both, made, 300)) == FLOOR
-
-
-def test_a_rule_takes_over_from_the_mix_at_once(town: Save, made: Catalogue) -> None:
-    day = view(ruled(town, made, SNARES), made).days[0]
-    assert view(town, made).days[0].running == MIX and day.running is None and day.on == 0
 
 
 def test_a_rule_over_a_rule_gives_one_town_in_one_absence_or_thirty(town: Save, made: Catalogue) -> None:

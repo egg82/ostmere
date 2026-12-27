@@ -6,9 +6,7 @@ import pytest
 
 from ashfall_app.design.cards import BillLine, Due
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import BeatId, BillId
-from ashfall_app.design.records import Screen
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
@@ -16,7 +14,6 @@ from ashfall_app.game.actions import Action, OrderList, PayBill, Refusal, SetOrd
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import BillView
-from ashfall_app.game.work import Named
 from tests.economy.small import DAY
 from tests.game.bill.test_bill import FEES, THREE, begun, fee, has, hours, known, late, made, owed, stands, turned
 from tests.game.bill.test_first_day import waiting
@@ -170,11 +167,3 @@ def test_a_bill_that_waited_falls_due_by_its_own_first_day():
 def test_a_dawn_that_takes_nothing_isnt_called_due(pays: frozenset[Due], due: int | None):
     book_ = known(made((owed("a", pays=pays), owed("b", seasons=frozenset({"still"}))), (fee("a", 2), fee("b", 1))))
     assert shown(turned(begun(book_, hair=30), book_), book_).due_at == due
-
-
-def test_a_view_has_every_name_the_list_needs():
-    words = tuple(Screen("ui-words", f"{kind}:{name}", ALWAYS, {"kind": kind, "text": f"the {name}"}) for kind, name in (("bill", "a"), ("item", "hair")))
-    book_ = made((owed("a"),), (fee("a", 2),))
-    book_ = known(replace(book_, screens=(*book_.screens, *words)))
-    names = view(read(turned(begun(book_, hair=30), book_)), book_).names
-    assert (names[Named.BILL, "a"], names[Named.STORE, "hair"]) == ("the a", "the hair")

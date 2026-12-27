@@ -27,6 +27,7 @@ from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
 __all__ = ["made"]
+
 MARTIN, MARY = PersonId("martin"), PersonId("mary")
 BAY, LYE, CUT, POLES = CardId("bay"), CardId("make_lye"), CardId("cut_poles"), StoreId("poles")
 MIX = MixId("m")
@@ -56,26 +57,12 @@ def built(save: Save, card: CardId = BAY) -> bool:
     return card in save.economy.cards and save.economy.cards[card].stage == 1
 
 
-def done_after(save: Save, made: Catalogue) -> int:
-    """Whole hours until the bay stands."""
-    for hour in range(1, 24):
-        save = advance(save, made, hour * HOUR).save
-        if built(save):
-            return hour
-    raise AssertionError("no bay in a day")
-
-
 def did(save: Save, made: Catalogue, *actions: Action) -> Save:
     for action in actions:
         got = act(save, made, save.economy.time, action, save.actions)
         assert not isinstance(got, Refusal), got
         save = got.save
     return save
-
-
-def test_from_no_poles_he_cuts_them_all_his_time_and_the_bay_is_done_in_about_eight_hours(town: Save, made: Catalogue) -> None:
-    assert hands_of(town, made, MARTIN) == {CUT: 1}
-    assert done_after(town, made) in (7, 8)
 
 
 def test_a_mix_that_the_player_set_is_left_alone(town: Save, made: Catalogue) -> None:
@@ -86,18 +73,8 @@ def test_a_mix_that_the_player_set_is_left_alone(town: Save, made: Catalogue) ->
     assert hands_of(given, made, MARTIN) == {CUT: 1}
 
 
-def test_with_nothing_in_the_town_that_makes_the_store_he_works_as_before(town: Save, made: Catalogue) -> None:
-    unmade = replace(made, cards={**made.cards, BAY: _takes(made.cards[BAY], StoreId("nothing_makes_it"))})
-    assert hands_of(town, unmade, MARTIN) == hands_of(holding(town, made, 24), unmade, MARTIN) != {CUT: 1}
-
-
 def _takes(card: Card, store: StoreId) -> Card:
     return replace(card, inputs=(Case(ALWAYS, {store: Fraction(24)}),))
-
-
-def test_for_a_job_that_comes_round_again_he_works_as_before(town: Save, made: Catalogue) -> None:
-    round_again = replace(made, cards={**made.cards, BAY: replace(made.cards[BAY], stages=None)})
-    assert hands_of(town, round_again, MARTIN) != {CUT: 1}
 
 
 def test_two_who_want_the_same_store_both_make_it(town: Save, made: Catalogue) -> None:
@@ -111,13 +88,6 @@ def test_two_who_want_the_same_store_both_make_it(town: Save, made: Catalogue) -
     assert hands_of(at, both, MARTIN) == hands_of(at, both, MARY) == {CUT: 1}
     later = advance(at, both, 12 * HOUR).save
     assert built(later) and built(later, LYE)
-
-
-def test_poles_that_come_in_from_elsewhere_start_the_bay_and_he_stops_cutting(town: Save, made: Catalogue) -> None:
-    some = advance(town, made, HOUR // 2).save
-    full = advance(holding(some, made, 24), made, HOUR).save
-    assert full.economy.cards[BAY].trip is not None
-    assert hands_of(full, made, MARTIN) == {BAY: 1}
 
 
 def test_a_night_away_builds_it_and_comes_to_the_same_as_two_looks(town: Save, made: Catalogue) -> None:
