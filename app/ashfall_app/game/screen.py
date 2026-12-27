@@ -18,6 +18,20 @@ from .work import ClaimView as ClaimView, DayView, GuardView, Named, QueueView, 
 
 
 @dataclass(frozen=True)
+class DrainView:
+    """A line under a store: what takes from it all the time (SC82)."""
+
+    id: str
+    name: str
+    out: bool
+    rate: int
+    """What it takes an hour, as `sources` has a rate."""
+    movable: bool
+    costs: str | None
+    """What it costs while it is out. None: the sheets name nothing."""
+
+
+@dataclass(frozen=True)
 class StoreView:
     store: StoreId
     place: PlaceId | None
@@ -53,6 +67,8 @@ class StoreView:
     """What of its rate carts (667) and a rule's loads take a load at a time: in `sources`, `fills_at` and `empties_at`, and not in `now`. Not above 0."""
     held: tuple[tuple[CardId, int], ...] = ()
     """What each entry of Next holds of it, in the list's order (SC46)."""
+    drains: tuple[DrainView, ...] = ()
+    """The first fed first."""
 
 
 @dataclass(frozen=True)

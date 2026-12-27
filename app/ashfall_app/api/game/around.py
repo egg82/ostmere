@@ -65,6 +65,15 @@ class HeldUnits(Wire):
     units: Units
 
 
+class Drain(Wire):
+    id: Id
+    name: Words
+    out: bool
+    rate: Rate
+    movable: bool
+    costs: Words | None
+
+
 class Store(Wire):
     store: Id
     name: Words
@@ -94,6 +103,8 @@ class Store(Wire):
     """True: what there is of it is said rounded up, so that 0 is only said when none is left. A price or a bar over it isn't."""
     find: bool
     """It comes by a find: the page lists it after the others, and not at all with none left."""
+    drains: list[Drain]
+    """What takes from it all the time, the first fed first."""
     went_out: list[Words]
     """What has gone out for want of it, in the order it went."""
     """Its rate is about to change, so the page says no time of when it fills or empties."""

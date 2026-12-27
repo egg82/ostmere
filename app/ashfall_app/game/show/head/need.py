@@ -102,3 +102,8 @@ def _joined(names: list[str]) -> str:
 def _waiting(rules: Sequence[Rule], state: StateId, behind: StoreId | None) -> tuple[int, ...]:
     return tuple(n for n, rule in enumerate(rules)
                  if any(w == NeedIs(state) or isinstance(w, OnStore) and w.store == behind for w in waits_of(rule)))
+
+
+def change(times: Fraction) -> str:
+    """As main writes it: cut to hundredths of a percent, without zeros at the end."""
+    return f"{math.trunc((times - 1) * 10000) / 100:+.2f}".rstrip("0").rstrip(".") + "%"
