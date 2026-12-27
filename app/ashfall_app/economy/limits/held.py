@@ -81,6 +81,25 @@ def stopped(table: Table, store: StoreId) -> frozenset[str]:
 
 
 def first_out(town: Town, store: StoreId) -> tuple[str, ...]:
+    """The first to go out first, each with what goes out beside it."""
+    return tuple(one for named in reversed(fed_order(town, store)) for one in (named, *town.plan.beside.get(named, ())))
+
+
+def fed_order(town: Town, store: StoreId) -> tuple[EffectId, ...]:
+    """What the store's `goes_out` names, the first fed first: that list read from its end, until the player moves one (SC82). One that
+    the player's order doesn't have yet stands after the one it follows in the sheet's."""
     state = town.plan.catalogue.states.get(EMPTY[store]) if store in EMPTY else None
-    listed = first(state.goes_out, town.facts.holds) if state else None
-    return tuple(one for named in listed or () for one in (named, *town.plan.beside.get(named, ())))
+    usual = tuple(reversed((first(state.goes_out, town.facts.holds) if state else None) or ()))
+    if not (saved := town.economy.orders.fed.get(store)):
+        return usual
+    out = [name for name in saved if name in usual]
+    for at, name in enumerate(usual):
+        if name not in out:
+            out.insert(out.index(usual[at - 1]) + 1 if at else 0, name)
+    return tuple(out)
+
+
+def draining(town: Town, store: StoreId) -> tuple[EffectId, ...]:
+    """Of `fed_order`, those with a rate that holds now: itself or one beside it."""
+    effects, holds = town.plan.catalogue.effects, town.facts.holds
+    return tuple(name for name in fed_order(town, store) if any(holds(effects[one].when) for one in (name, *town.plan.beside.get(name, ()))))

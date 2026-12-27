@@ -194,6 +194,8 @@ class Orders:
     """The working's feeds as the player had set them when the economy last looked."""
     feeds_paid: int = 0
     """Those paid for since the last dawn (EN113). They run until the next."""
+    fed: Mapping[StoreId, tuple[EffectId, ...]] = field(default_factory=dict[StoreId, tuple[EffectId, ...]])
+    """What drains a store all the time, the first fed first, where the player has moved one (SC82)."""
     queue: tuple[Queued, ...] = ()
     """What the player's hands do next, in the opening alone (ruling 463). Only the first acts, after the rules and before the mix."""
 
