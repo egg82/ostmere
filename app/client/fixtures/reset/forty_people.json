@@ -3154,6 +3154,14 @@
     "text": "Remove"
    },
    {
+    "word": "queue_place",
+    "text": "Next ×{n}"
+   },
+   {
+    "word": "queue_times",
+    "text": "{card} ×{n}"
+   },
+   {
     "word": "rule_up",
     "text": "Move up"
    },

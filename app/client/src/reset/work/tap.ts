@@ -6,8 +6,9 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { everyDay } from "./every/day";
-import { type Card, held, inHand, onlyShares } from "./facts";
-import { handsBusy, runOnce, tapInNext, waits } from "./run";
+import { type Card, handsOn, held, inHand, onlyShares } from "./facts";
+import { handsBusy, oneMore, runOnce, tapInNext, waits } from "./run";
+import { wishes } from "../shell/turn/wishes";
 import type { Part } from "./parts";
 
 /** Why a tap does nothing: a full store by the tile's own word, the job that has the hands by its name, else what the server says. Nothing
@@ -42,9 +43,18 @@ export function tapPart(ctx: ScreenContext): Part {
     }
   };
   const doing = new Doing(ctx, show, () => why ?? []);
+  const wish = wishes(ctx.actions, doing);
   button.type = "button";
   node.append(button, doing.said);
-  button.addEventListener("click", () => { if (why === null) void doing.ask(run ?? { kind: "send", card, person_ids: [] }); });
+  button.addEventListener("click", () => {
+    if (why !== null) return;
+    const pressed = card, send: Action = { kind: "send", card: pressed, person_ids: [] };
+    if (run === null) { void doing.ask(send); return; }
+    wish((view) => {
+      const now = view.cards.find((c) => c.card === pressed);
+      return now ? oneMore(view, now)?.action ?? null : null;
+    });
+  });
   return {
     node,
     said: doing.said,
@@ -52,7 +62,8 @@ export function tapPart(ctx: ScreenContext): Part {
       card = drawn.card.card;
       const queued = onlyShares(drawn.card) ? null : tapInNext(drawn.view, drawn.card);
       next = queued !== null;
-      run = onlyShares(drawn.card) ? null : queued ?? runOnce(drawn.view, drawn.card);
+      // the button of one that the hands are on is its stop; a tap of its row is what adds one
+      run = onlyShares(drawn.card) || handsOn(drawn.view, drawn.card) ? null : queued ?? runOnce(drawn.view, drawn.card);
       tap = onlyShares(drawn.card) ? null : run ? "start" : drawn.card.one_tap;
       const away = everyDay(drawn.card) ? drawn.card.cannot_go : [];
       const kept = keptFrom(ctx, drawn.view, drawn.card);

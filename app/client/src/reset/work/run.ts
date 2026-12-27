@@ -1,24 +1,53 @@
-// Start on a card that is a line of the mix: the player's hands do it once, before what waits in the queue, as a tap has them at once. Null: it can't be, or is asked already.
+// What one more of a job by a tap asks for: the hands do it at once where they are free or only the mix has them, or else it goes in Next.
 import type { Wire } from "../../api/reset";
 import { entryOf, setQueue, withCard } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
-import { held, inHand } from "./facts";
+import { handsOn, inHand, onlyShares, shortBy, underWay } from "./facts";
 
-export function runOnce(view: View, card: Wire["Card"]): Action | null {
-  if (card.queue_as !== "run" || card.blocked || view.queued.some((q) => q.kind === "run" && q.card === card.card)) return null;
-  return setQueue([{ kind: "run", card: card.card, times: 1 }, ...view.queued.map(entryOf)], true);
+type Card = Wire["Card"];
+
+/** Start on a card that is a line of the mix: one in front of Next, on the first entry where that is this line's. Null: it can't be. */
+export function runOnce(view: View, card: Card): Action | null {
+  if (card.queue_as !== "run" || card.blocked) return null;
+  const rows = view.queued.map(entryOf), first = rows[0];
+  const joins = first?.kind === "run" && first.card === card.card;
+  return setQueue([{ kind: "run", card: card.card, times: joins ? first.times + 1 : 1 }, ...(joins ? rows.slice(1) : rows)], true);
 }
 
 /** The card at the end of Next. What is begun of it, by others too, is taken up where it stands. */
-export const inNext = (view: View, card: Wire["Card"]): Action | null => withCard(view, card);
+export const inNext = (view: View, card: Card): Action | null => withCard(view, card);
 
-/** It waits its turn in Next, where a tap would add no second. */
-export const waits = (view: View, card: Wire["Card"]): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
+/** It waits its turn in Next. */
+export const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
 
 /** Other work has the hands, and nothing else keeps it. */
-export const handsBusy = (view: View, card: Wire["Card"]): boolean => !card.no_room && held(view, card) && inHand(view) !== undefined;
+export const handsBusy = (view: View, card: Card): boolean => !card.no_room && card.blocked !== null
+  && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && inHand(view) !== undefined;
 
 /** What a tap of it sends while other work has the hands: its place in Next. Null where that isn't what keeps it, or it can't go there. */
-export const tapInNext = (view: View, card: Wire["Card"]): Action | null =>
-  (card.may_queue && handsBusy(view, card) && !waits(view, card) ? inNext(view, card) : null);
+export const tapInNext = (view: View, card: Card): Action | null => (card.may_queue && handsBusy(view, card) ? inNext(view, card) : null);
+
+/** Who goes, or a setting, comes before the start. */
+const asksFirst = (card: Card): boolean => card.settings.length > 0 || card.most > 0;
+
+export function startOf(view: View, card: Card): Action | null {
+  // taking up what was left asks nothing again: its settings were read as the stage started
+  if (onlyShares(card) || card.blocked !== null || asksFirst(card) && !card.nobody_on) return null;
+  // short of a store before anything is begun, it opens with what is short (775)
+  if (!underWay(view, card) && card.price.some((p) => shortBy(p) > 0)) return null;
+  return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);
+}
+
+/** What a tap of its row sends, and whether that starts it now. Null: the tap opens it. */
+export function oneMore(view: View, card: Card): { starts: boolean; action: Action } | null {
+  // the hands are on it, and asked what it asks already
+  if (handsOn(view, card)) {
+    const action = inNext(view, card);
+    return action && { starts: false, action };
+  }
+  const start = startOf(view, card);
+  if (start) return { starts: true, action: start };
+  const next = onlyShares(card) || asksFirst(card) && !card.nobody_on ? null : tapInNext(view, card);
+  return next && { starts: false, action: next };
+}

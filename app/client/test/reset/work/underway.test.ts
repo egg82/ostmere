@@ -1,4 +1,4 @@
-// The card that the hands are on doesn't stand "in Next" as well, unless another round of it does.
+// The card that the hands are on keeps "Add to Next" like every other: a press puts one more of it there (SC23).
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { changed, page, payload, wait } from "../page";
@@ -14,5 +14,5 @@ const inNext = async (queued: Wire["View"]["queued"], queued_on: number | null):
   return !row.querySelector(".card-queue")!.hidden;
 };
 assert.equal(await inNext([run(0)], null), true);
-assert.equal(await inNext([run(2)], 0), false);
+assert.equal(await inNext([run(2)], 0), true);
 assert.equal(await inNext([run(2), run(0)], 0), true);

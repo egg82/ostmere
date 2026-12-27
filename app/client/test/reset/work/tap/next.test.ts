@@ -26,8 +26,12 @@ for (const [id, entry] of [
   assert.equal(row(p, id).querySelector(".card-more")!.getAttribute("aria-expanded"), "false", `${id}: it doesn't open`);
 }
 
-// where Next can't take it, where it stands there already, and where its store is full, a tap opens it
-for (const id of ["x4", "x5", "x6"]) {
+// one that stands there already gets one more on its entry
+await tap(p, "x5");
+assert.deepEqual(sent(), [{ kind: "set_queue", queue: [kept[0], { kind: "tap", card: "x5", times: 2 }], tapped: false }]);
+
+// where Next can't take it, and where its store is full, a tap opens it
+for (const id of ["x4", "x6"]) {
   await tap(p, id);
   assert.deepEqual(sent(), [], id);
   assert.equal(row(p, id).querySelector(".card-more")!.getAttribute("aria-expanded"), "true", id);

@@ -32,15 +32,15 @@ for (const [card, start, waits] of [
   [line, { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "x0" }, { kind: "run", times: 1, card: "x1" }], tapped: true }, { kind: "run", times: 1, card: "x0" }],
 ] as const) {
   const mine = "queue_as" in card ? run("x0") : entry;
-  const p = await late(card, "busy", at([{ ...card, ...held }, line], { queued: [run("x1"), mine], queued_on: 0 }));
+  const p = await late(card, "busy", at([{ ...card, ...held, in_next: 1 }, line], { queued: [run("x1"), mine], queued_on: 0 }));
   await tap(p, "x0");
   assert.deepEqual(sent(p), [start, { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "x1" }, waits], tapped: false }]);
   const way = row(p, "x0").querySelector(".card-queue")!;
-  assert.deepEqual([way.textContent, way.getAttribute("aria-pressed"), row(p, "x0").classList.contains("ready")], ["Next 1", "true", false]);
+  assert.deepEqual([way.textContent, row(p, "x0").classList.contains("ready")], ["Next ×1", false]);
   assert.equal(row(p, "x0").querySelector(".refused")!.textContent, "", "its place is all it says");
   way.click();
   await wait(5);
-  assert.deepEqual(sent(p).at(-1), { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "x1" }], tapped: false }, "one more press takes it out");
+  assert.deepEqual(sent(p).at(-1), { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "x1" }, { ...waits, times: 2 }], tapped: false }, "a press adds one more");
 }
 
 // short by then: nothing waits in Next, and the row says why

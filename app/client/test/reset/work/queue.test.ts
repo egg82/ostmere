@@ -65,7 +65,7 @@ const card = (id: string): FakeEl => all(p, ".work-card").find((c) => c.querySel
 const way = (id: string): FakeEl | null => { const b = card(id).querySelector(".card-queue"); return b && !b.hidden ? b : null; };
 const empty = as((v) => ({ ...v, queued: [], queued_on: null }));
 await (async () => { p = await page(["largest_mix"]); })();
-assert.equal(way("c01")!.textContent, "Next 1");
+assert.equal(way("c01")!.textContent, "Add to Next");
 assert.equal(way("c00"), null);
 await empty(p);
 assert.equal(one(p, ".tq-queue-list").hidden, true);
@@ -83,7 +83,7 @@ way("c01")!.click();
 await wait(5);
 assert.deepEqual(sent(p), { kind: "set_queue", queue: [{ ...TAP, times: 1 }], tapped: false });
 await as((v) => ({ ...v, queued: [], cards: v.cards.map((c) => (c.card === "c01" ? { ...c, one_tap: "start" as const, opens_at: null } : c)) }))(p);
-assert.equal(way("c01"), null, "what can be started now is started");
+assert.equal(way("c01")!.textContent, "Add to Next", "what can be started has it too");
 
 // after the opening none of it is there
 p = await page(["quiet"]);
