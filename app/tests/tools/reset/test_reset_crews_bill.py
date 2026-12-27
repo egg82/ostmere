@@ -27,7 +27,7 @@ PLANTS: list[tuple[Callable[[Sheet], object], str]] = [
     (lambda s: hearth(s).update(when="gone"), "no state called 'gone'"),
     (lambda s: hearth(s).update(members=[{"person": "lucy", "when": "gone"}]), "no state called 'gone'"),
     (lambda s: hearth(s).update(size="gone"), "no state called 'gone' for its size"),
-    (lambda s: s.records.update(crews=[]), "no crew called hearth"),
+    (lambda s: s["play"][0].update(crew={"kind": "crew", "of": "gone"}), "no crew called gone"),
     (lambda s: s["play"][0].update(crew={"kind": "state", "of": "gone"}), "no state called 'gone' for its crew"),
 ]
 
