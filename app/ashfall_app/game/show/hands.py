@@ -16,6 +16,7 @@ from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, in_town, jobs_of_crews, one_named
+from ...economy.hands.times import run_takes
 from ...economy.needs.cures import cures, opened
 from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.settling.free import kept_from
@@ -167,16 +168,16 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     if isinstance(entry, QueuedMix):
         return QueueRow(entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
-    bar = length(town, entry) // RATE_SCALE if isinstance(entry, QueuedRun) else 0
+    bar, ahead = (length(town, entry) // RATE_SCALE, run_takes(town, entry)) if isinstance(entry, QueuedRun) else (0, None)
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
-        return QueueRow(entry, bar)
+        return QueueRow(entry, bar, ahead)
     state = state_of(town.economy, card.id)
     lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
                   if (have := one_round.towards(town, state, store)) is None or have < need)
     after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
     flag = held_off(town, card)
     kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
-    return QueueRow(entry, bar, lacks, one_round.laid(town, card), kept, flag, after=after)
+    return QueueRow(entry, bar, ahead, lacks, one_round.laid(town, card), kept, flag, after=after)
 
 
 def _has(d: Desk, entry: Queued) -> bool:

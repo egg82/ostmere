@@ -2999,6 +2999,7 @@
     "name": "Repaint the long fence behind the bakery (3)",
     "done_work": 3600,
     "work": 7200,
+    "left_s": 18000,
     "times": 3,
     "before_rules": false,
     "after_job": null,

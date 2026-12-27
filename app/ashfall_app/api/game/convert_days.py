@@ -71,7 +71,7 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
         case QueuedTap(card):
             return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, kept_stores=kept, held=held, all_day=r.all_day)
         case QueuedRun(card, done):
-            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, kept_stores=kept, held=held)
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, left_s=r.left_s, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, kept_stores=kept, held=held)
         case QueuedMix(mix, until):
             return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 

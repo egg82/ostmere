@@ -80,3 +80,10 @@ def test_a_goal_reached_before_the_load_ends_says_when(cutting: Save, room: int,
 
 def test_with_a_rule_to_lay_the_next_a_goal_counts_the_load(cutting: Save, made: Catalogue) -> None:
     assert 2_500 in lands(ruled(loaded(cutting, made)), made)
+
+
+def test_with_a_rule_the_load_s_wood_is_net_of_what_the_next_takes(cutting: Save, made: Catalogue) -> None:
+    bare, store = row(view(loaded(cutting, made), made), "damp_wood"), row(view(ruled(loaded(cutting, made)), made), "damp_wood")
+    assert bare.now is not None and store.now is not None and not bare.carted
+    assert store.now.rate == bare.now.rate and store.carted < 0, "the amount moves by the look's rate, and the figure has the take"
+    assert (store.fills_at is None) == (store.now.rate + store.carted <= 0), "the time goes the way the figure says"

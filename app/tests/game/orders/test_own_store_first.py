@@ -101,9 +101,10 @@ def test_for_a_job_that_comes_round_again_he_works_as_before(town: Save, made: C
 
 
 def test_two_who_want_the_same_store_both_make_it(town: Save, made: Catalogue) -> None:
-    lye = made.cards[LYE]
-    assert isinstance(lye.doer, ByParty)
-    both = replace(made, cards={**made.cards, LYE: replace(_takes(lye, POLES), when=made.cards[BAY].when)})
+    lye, bay = made.cards[LYE], made.cards[BAY]
+    assert isinstance(lye.doer, ByParty) and isinstance(bay.doer, ByParty)
+    goes = replace(lye.doer, if_empty=(MARY,), waits=bay.doer.waits)   # by herself, as he does: on the sheets it waits for a tap
+    both = replace(made, cards={**made.cards, LYE: replace(_takes(lye, POLES), doer=goes, when=bay.when)})
     opened = town.story.opened | {s.id for s in made.stretches[:4]}
     story = replace(town.story, opened=opened, states={**town.story.states, "mary_is": "town"})
     at = settled(replace(town, story=story), both, Seam())

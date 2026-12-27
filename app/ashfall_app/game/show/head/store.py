@@ -9,6 +9,7 @@ from ....design.ids import PLAYER, EffectId
 from ....design.saying.words import digits
 from ....economy.limits.floors import floor
 from ....economy.limits.held import gone_out
+from ....economy.loads.laying import price
 from ....economy.loads.lying import by_load, count_of, lies
 from ....economy.loop import Instant
 from ....economy.nights.post import leaving
@@ -71,11 +72,28 @@ def _wants(d: Desk, store: StoreId, shown: set[CardId]) -> tuple[tuple[str | Non
     return tuple((row, math.floor(by * RATE_SCALE)) for row, by in of.items())
 
 
-def _carted(taken: list[tuple[str, int]], there: int, rate: Fraction) -> list[tuple[str, Fraction]]:
-    """The loads that carts take of it, as a day's share an hour (667, EN117). Of an empty store no more than comes."""
+def _ruled(d: Desk) -> set[CardId]:
+    """The cards that a rule of the player's lays."""
+    return {rule.card for rule in d.save.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)}
+
+
+def next_loads(d: Desk, at: Instant, store: StoreId) -> list[tuple[str, Fraction]]:
+    """What a rule's loads take of it, at the pace of the one that lies there, which is what the next one took of it."""
+    out = list[tuple[str, Fraction]]()
+    for name in _ruled(d):
+        card = d.catalogue.cards[name]
+        if not by_load(card) or not card.standing or not lies(d.save.economy.stores, card) or store not in (takes := price(card)):
+            continue
+        pace = -at.table.rates.get(count_of(card), Fraction(0))
+        out.append((str(name), pace * takes[store] / takes[card.standing.takes[0][0]]))
+    return sorted(out)
+
+
+def _carted(taken: list[tuple[str, Fraction]], there: int, rate: Fraction) -> list[tuple[str, Fraction]]:
+    """What is taken of it a load at a time: by carts, as a day's share an hour (667, EN117), and by a rule's loads. Of an empty store
+    no more than comes."""
     left, out = max(rate, Fraction(0)), list[tuple[str, Fraction]]()
-    for source, n in taken:
-        by = Fraction(n, 24 * QUANTITY_SCALE)
+    for source, by in taken:
         by = by if there else min(by, left)
         left -= by
         out.append((source, -by))
@@ -85,7 +103,7 @@ def _carted(taken: list[tuple[str, int]], there: int, rate: Fraction) -> list[tu
 def passing_loads(d: Desk, at: Instant, store: StoreId, there: int, top: int | None, total: Fraction) -> Fraction:
     """What lying loads bring it that its times leave out: of a load that ends before the store is at `top`, with no rule to lay the next."""
     now = d.save.economy.time
-    ruled = {rule.card for rule in d.save.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)}
+    ruled = _ruled(d)
     full = reaches(total, now, top - there) if top is not None else None
     passing = Fraction(0)
     for line in at.table.lines:
@@ -123,7 +141,8 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     seg, new, rated = economy.stores.get(store), store not in d.real.page.looked.stores, store not in d.words.claims
     rate = d.at.table.rates.get(store, Fraction(0))
     taken = [(str(source), n) for source, of, n in leaving(d.at.town) if of == store]
-    carts = _carted(taken, seg.start_value if seg else 0, rate)
+    takers = [*((source, Fraction(n, 24 * QUANTITY_SCALE)) for source, n in taken), *next_loads(d, d.at, store)]
+    carts = _carted(takers, seg.start_value if seg else 0, rate)
     ordered = [(str(source), n / (7 * 24)) for source, of, n in on_order(d.at.town) if of == store]
     total = rate + sum(by for _, by in (*carts, *ordered))
     of = _by_row(d, shown, (*((line.source, line.gets) for line in lines), *((source, by) for source, by in (*carts, *ordered) if by)))
@@ -140,7 +159,8 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
     passing = passing_loads(d, d.at, store, there, top, total)
-    fills, empties = _times(d, store, there, top, rate - passing, total - passing, sum(n for _, n in taken))
+    laid = sum((by for _, by in carts[len(taken):]), Fraction(0))   # not a cart: it goes by no dawn
+    fills, empties = _times(d, store, there, top, rate - passing + laid, total - passing, sum(n for _, n in taken))
     room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),

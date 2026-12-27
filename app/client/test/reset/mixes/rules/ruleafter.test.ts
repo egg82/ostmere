@@ -38,7 +38,7 @@ assert.equal(on(p), 0);
 p = await up({ holding: [1, 3], rule_on: 1 });
 assert.equal(whys(p)[1], "on now");
 assert.equal(on(p), 1);
-const run = { kind: "run" as const, times: 1, before_rules: false, after_job: null, held: null, card: "cut", name: "Cut", work: 40, done_work: 10, kept_stores: [], lacks: [], laid: [] };
+const run = { kind: "run" as const, times: 1, before_rules: false, after_job: null, held: null, card: "cut", name: "Cut", left_s: null, work: 40, done_work: 10, kept_stores: [], lacks: [], laid: [] };
 p = await up({ holding: [1, 3] }, { queued_on: 0, queued: [run] });
 assert.equal(whys(p)[1], "");
 

@@ -31,10 +31,16 @@ def works(stores: Mapping[StoreId, Segment], card: Card) -> bool:
     return not by_load(card) or lies(stores, card) > 0
 
 
-def dries_until(cards: Mapping[CardId, CardState], catalogue: Catalogue, card: Card) -> int | None:
-    """A load that was under way at the hand-over ends when its round of the opening was to end (ruling 929)."""
+def handed_over(cards: Mapping[CardId, CardState], catalogue: Catalogue, card: Card) -> CardState | None:
+    """The round of the opening that was under way at the hand-over, as the load that lies on this job (ruling 929)."""
     was = (cards.get(CardId(row.id)) for row in catalogue.carried if row.keeps is Keeps.CARD and row.to == card.id)
-    return next((state.ends for state in was if state and state.ends is not None), None)
+    return next((state for state in was if state and state.ends is not None), None)
+
+
+def dries_until(cards: Mapping[CardId, CardState], catalogue: Catalogue, card: Card) -> int | None:
+    """That load ends when its round was to end."""
+    was = handed_over(cards, catalogue, card)
+    return was.ends if was else None
 
 
 def draws_on(card: Card) -> tuple[tuple[StoreId, Fraction], ...]:
