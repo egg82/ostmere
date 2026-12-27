@@ -35,9 +35,13 @@ const picked = (row: Row): boolean => row.kind === "tap" && row.answered;
 /** How many of the row's jobs wait: all of them but the one under way. */
 export const waiting = (row: Row, on: boolean): number => (row.kind === "mix" ? 1 : row.times - (on ? 1 : 0));
 
-/** The rows that stay where they stand: a job under way, with some waiting or none, and what only a picked answer can change. */
+/** It has the one place before the rules (914). */
+const first = (row: Row): boolean => row.kind !== "mix" && row.before_rules;
+
+/** The rows that stay where they stand: a job under way, with some waiting or none, the one before the rules, and what only a picked
+ *  answer can change. */
 export const fixedRows = (rows: readonly Row[], on: number | null): ReadonlySet<number> =>
-  new Set(rows.flatMap((r, i) => (stays(r) || picked(r) || i === on && r.kind !== "mix" ? [i] : [])));
+  new Set(rows.flatMap((r, i) => (stays(r) || picked(r) || first(r) || i === on && r.kind !== "mix" ? [i] : [])));
 
 /** Nothing of it can be taken out. */
 export const onlyRead = (row: Row, on: boolean): boolean => stays(row) || picked(row) || waiting(row, on) <= 0;
@@ -78,9 +82,10 @@ export function keysOf(rows: readonly Row[]): string[] {
   const seen = new Map<string, number>();
   return rows.map((r) => {
     const what = r.kind === "tap" ? `tap ${r.card}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
-    const n = (seen.get(what) ?? 0) + 1;
-    seen.set(what, n);
-    return `${what} ${n}`;
+    const own = first(r) ? `${what} first` : what;
+    const n = (seen.get(own) ?? 0) + 1;
+    seen.set(own, n);
+    return `${own} ${n}`;
   });
 }
 

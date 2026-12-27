@@ -28,7 +28,7 @@ for (const [id, entry] of [
 
 // one that stands there already gets one more on its entry
 await tap(p, "x5");
-assert.deepEqual(sent(), [{ kind: "set_queue", queue: [kept[0], { kind: "tap", card: "x5", times: 2 }], tapped: false }]);
+assert.deepEqual(sent(), [{ kind: "set_queue", queue: [kept[0], { kind: "tap", card: "x5", times: 2, before_rules: false }], tapped: false }]);
 
 // where Next can't take it, and where its store is full, a tap opens it
 for (const id of ["x4", "x6"]) {
