@@ -103,5 +103,5 @@
 .idle-mark::after, .idle-said::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--alarm); }
 .face.idle-mark::after, .tab.idle-mark::after { position: absolute; top: .1rem; right: .1rem; box-shadow: 0 0 0 1px var(--bg); }
 .tab.idle-mark { position: relative; }
-@media (max-width: 1023px) { .tab.idle-mark::after { right: calc(50% + .65rem); top: .35rem; } }   /* left of the icon: the news square stands right of it */
+@media (max-width: 1023px) { .tab.idle-mark::after { right: auto; left: max(.25rem, calc(50% - 1.2rem)); top: .35rem; } }   /* left of the icon, never past the tab: the news square stands right of it */
 .idle-said::before { display: inline-block; margin-right: .35em; }
