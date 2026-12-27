@@ -19,10 +19,11 @@ export const canPlan = (view: View): boolean => queueable(view).length > 1;
 type Landing = Wire["Preview"]["goals"][number];
 const MARKS = { 2500: "mark_quarter", 5000: "mark_half", 7500: "mark_three_quarters", 10000: "full" } as const;
 
-export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: View): void } {
+export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: View, mine?: boolean): void } {
   const node = el("section", "plan");
   const body = el("div", "plan-body");
   let view: View | null = null;
+  let own = true;
   /** Null: the button is up. An empty mix: the mixes are. */
   let step: { mix: string } | null = null;
   let drawn = "";
@@ -52,7 +53,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
   function redraw(): void {
     if (!view) return;
     const mixes = queueable(view);
-    node.hidden = !canPlan(view);
+    node.hidden = !own || !canPlan(view);
     if (node.hidden) {
       step = null;
       drawn = "";
@@ -88,8 +89,9 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
 
   return {
     node,
-    draw: (next) => {
+    draw: (next, mine = true) => {
       view = next;
+      own = mine;
       doing.draw(next);
       redraw();
     },
