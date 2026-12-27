@@ -5,7 +5,7 @@ import type { Hooks } from "./row";
 import type { RuleRow } from "./rulerow";
 import { andOn, close, picked, waitsOn } from "./rulechoices";
 import { isRule, moved, onStore, type Draft, type Rule, type Slot } from "./ruleset";
-import { DRAFT, FALLBACK, type Shown } from "./shown";
+import { DRAFT, FALLBACK, otherwise, type Shown } from "./shown";
 
 export type ToDay = (owner: string, mix: string, made?: (mix: string) => void) => void;
 
@@ -86,7 +86,7 @@ export function moveRule(list: List, id: number, to: number): void {
 
 /** What one row can ask for. */
 export function rowHooks(list: List, id: number): Hooks {
-  const rule = (): Draft => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: list.now!.day.active! } : found(list, id)!.rule);
+  const rule = (): Draft => (id === FALLBACK ? otherwise(list.now!.day.active) : found(list, id)!.rule);
   const near = (to: Draft): Draft => close(list.now!.view, to, isSet(list, id));
   return {
     toggle: (on) => {

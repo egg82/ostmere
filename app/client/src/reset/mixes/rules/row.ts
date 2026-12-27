@@ -24,7 +24,7 @@ export interface RuleShown {
   marks: (when: StoreRule) => string;
   runs: string;
   why: string;
-  /** Why the mix it runs has stopped, or nothing (SC43). */
+  /** Why the mix it runs has stopped (SC43), what a town mix with nothing set runs (SC41), or nothing. */
   stopped: string;
   on: boolean;
   passed: boolean;
