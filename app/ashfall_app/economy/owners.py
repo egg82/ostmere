@@ -43,32 +43,32 @@ CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
-           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 3},
+           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 11, "percent": 3},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
-           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 48, "visit": 9}},
-    "E4": {On.STORE: {"every": 5}},
-    "E5": {On.CAP: {"people": 15, "places": 5, "beds": 1, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
-           On.STORE: {"counted": 14}, On.HOURS: {"to have": 21, "people": 37}},
+           On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 35, "visit": 9}},
+    "E4": {On.STORE: {"every": 3}},
+    "E5": {On.CAP: {"people": 13, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
+           On.STORE: {"counted": 14}, On.HOURS: {"to have": 16, "people": 28}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
-    "E6": {On.ODDS: {"percent_points": 6, "steps": 1, "percent": 2}},
-    "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 11},
+    "E6": {On.ODDS: {"percent_points": 2, "steps": 1, "percent": 2}},
+    "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 10},
             On.STORE: {"loads": 2, "fires season": 6}, On.YIELD: {"fraction": 1},
             On.HOURS: {"season": 55}},
-    "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 4, "fraction": 3, "sacks": 1, "legs_guarded": 1,
+    "S1": {On.CAP: {"carts": 4, "loads": 3, "fraction_of_load": 1, "percent": 2, "fraction": 2, "sacks": 1, "legs_guarded": 1,
                     "teams": 1}, On.ODDS: {"bad_nights": 2},
            On.NEED: {"fires each raid": 2, "fires each cart": 1, "fires each load": 1, "fires once load": 1},
            # Raids' visits: r_ounce_cans, r_ounce_cart, r_house_load.
            On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
            On.YIELD: {"fires each load": 1, "times": 1}},
     # What the beds bear (EN115).
-    "S2": {On.YIELD: {"times": 6, "fraction": 4}},
-    "S3": {On.CAP: {"lamps": 2, "elsewhere": 6, "lamp_can": 1}, On.ODDS: {"fraction": 2},
-           On.NEED: {"measures": 3, "lamp_nights": 3, "nights_of_the_road": 1, "housings": 1, "elsewhere": 14},
+    "S2": {On.YIELD: {"times": 3, "fraction": 3}},
+    "S3": {On.CAP: {"lamps": 1, "elsewhere": 5, "lamp_can": 1}, On.ODDS: {"fraction": 2},
+           On.NEED: {"measures": 3, "lamp_nights": 2, "housings": 1, "elsewhere": 12},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
-    "S4": {On.CAP: {"nights": 6, "half_nights": 4, "steps": 3, "runs": 2, "loads_a_stay": 1, "cache": 1},
+    "S4": {On.CAP: {"nights": 3, "half_nights": 4, "steps": 3, "runs": 2, "cache": 1},
            On.STORE: {"packs": 1}, On.YIELD: {"crates": 1, "loads": 10, "map_sheets": 2, "runs": 1}},
     "S5": {On.YIELD: {"sheets": 1}},
-    "S6": {On.CAP: {"road_end": 1, "hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
+    "S6": {On.CAP: {"hearth_stack": 1}, On.NEED: {"points": 1}, On.STORE: {"points": 3}, On.YIELD: {"points": 3, "times": 1}},
 }
 """The rates that a later item brings and that go by kind: by that item, then by what `kind` or `owing` calls them, and how many.
 Those that go one by one are in plan.OWED_RATES. An item that brings some lowers their count or takes the entry off. No count is ever raised."""

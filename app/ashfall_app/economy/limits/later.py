@@ -9,20 +9,19 @@ FIRST_GOODS = EffectId("iii-8/r_first_goods")
 """Paid as its scene takes the first run's load (limits/runs.py), and never as a rate that fires."""
 
 OWED_RATES: Mapping[str, tuple[str, ...]] = {
-    "E3": ("iv-3/r_unpick_arcana",),
-    "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low", "iv-3/r_bedstones_full"),
+    "E5": ("iv-2/r_clerks_bed", "iv-3/r_water_bed", "iv-3/r_bedstones_low"),
     "S1": ("ii-7/r_post_bare", "v-3/r_ounce_turned", "v-3/r_house_turned"),
     "S2": ("iii-5/r_greens_early", "iii-5/r_greens_tired", "iii-4/r_bank_bare", "iii-4/r_barley_sprout", "iii-7/r_greens_pot",
-           "ii-7/r_edward_beds", "iii-4/r_hold_ash", "iii-5/r_wall_fog",
-           "iii-5/r_wall_kept", "iii-5/r_forge_down", "iii-8/r_salt_light"),
+           "ii-7/r_edward_beds", "iii-5/r_wall_fog",
+           "iii-5/r_wall_kept", "iii-5/r_forge_down"),
     "S3": ("iii-5/r_home_regrow", 
            "iv-6/r_pupil_metal", "iv-7/r_crack_lens", "iii-6/carry_post/pays/0"),
     "S4": ("iii-4/r_deep_paper", "iii-5/r_sacks_saved", "iii-8/r_haul_melt",
            "iii-8/r_haul_dig", "iii-8/r_fed_pans_low", "iv-1/r_sheet_load", "iv-1/r_clerk_load",
            "iv-1/r_run_more", "iv-1/r_run_less", "iv-1/r_run_gut_more", "iv-1/r_run_gut_less", "iv-1/r_run_again",
-           "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_water_shut", "iv-6/r_cold_shut",
-           "iv-1/price_run/pays/0", "iii-1/r_sack_price", "iv-5/r_marian_price"),
-    "S5": ("iv-2/r_cold_paper", "iv-3/r_water_cold_paper", "iv-4/r_lens_crates", "iv-4/r_lens_crate",
+           "iv-3/r_water_load", "iv-4/r_letter_space", "iv-6/r_deep_trip", "iv-6/r_cold_shut",
+           "iv-1/price_run/pays/0", "iv-5/r_marian_price"),
+    "S5": ("iv-4/r_lens_crates", "iv-4/r_lens_crate",
            "iv-6/r_cold_burn_wood"),
     "S6": ("iii-8/r_bundles_rot", "v-2/r_gully_cauk", "v-3/r_lit_cauk", "v-5/r_house_far_cauk", "v-5/r_crock_keep",
            "v-5/r_crock_gone", "iii-5/r_ash_next", "v-3/r_piece_cauk", "v-3/r_new_claim", "v-4/r_ward_cauk",
@@ -32,7 +31,7 @@ OWED_RATES: Mapping[str, tuple[str, ...]] = {
 """Rates that nothing does yet, by the item that brings each, beside those that economy/owners.py counts by kind. An item takes its
 own off as it builds them, and none is ever added. Those on raids and on worth came on at once, when they were first counted."""
 NOT_THE_TOWNS: Mapping[str, tuple[str, ...]] = {
-    "S3": ("iii-5/r_home_pool", "iii-9/r_reserve_kept", "iii-9/r_reserve_margin", "iii-9/r_reserve_grown", "iii-9/r_feast_reserve",
+    "S3": ("iii-5/r_home_pool", "iii-9/r_reserve_kept", "iii-9/r_reserve_margin", "iii-9/r_feast_reserve",
            "iv-7/r_oil_floor", "iv-7/r_oil_floor_raised"),
     "S5": ("iii-6/r_read_wrappers",),
 }

@@ -110,7 +110,7 @@
 {"field": "for", "phrase": "paid_stretch", "kind": "measured", "ids": ["game:stretches_paid"]}
 {"field": "for", "phrase": "pelt", "kind": "event", "ids": ["game:pelt_plucked"]}
 {"field": "for", "phrase": "person placed", "kind": "event", "ids": ["game:placed"]}
-{"field": "for", "phrase": "person with a lasting mark from the keepers", "kind": "measured", "ids": ["game:marked_people"]}
+{"field": "for", "phrase": "person with a lasting mark", "kind": "measured", "ids": ["game:marked_people"]}
 {"field": "for", "phrase": "place the light reaches, first season", "kind": "measured", "ids": ["game:places_reached"]}
 {"field": "for", "phrase": "place with its bar full", "kind": "place", "ids": ["post", "camp", "watch", "house"]}
 {"field": "for", "phrase": "place with its bar not full", "kind": "place", "ids": ["post", "camp", "watch", "house"]}

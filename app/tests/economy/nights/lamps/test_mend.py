@@ -2,6 +2,7 @@
 until it is walked."""
 from collections.abc import Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 import pytest
 
@@ -10,17 +11,23 @@ from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.effects import Measured
 from ashfall_app.design.ids import EffectId
 from ashfall_app.design.records import Slot
+from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.settling.counts import count_of
 from ashfall_app.economy.state import Claim, Economy
+from ashfall_app.economy.steps import dawn
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.story.lines import versions
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from tests.economy.nights.lamps.test_relight import FOLK, HOUR, WALK, on
+from tests.economy.nights.lamps.test_far_pair import ROAD
 from tests.economy.small import Played, went
-from tests.economy.towns import holding, past
+from tests.economy.towns import facts_of, holding, past
 
 MEND = EffectId("v-1/r_dark_mend")
+HOUR = 3_600
+FOLK: Mapping[Name, Value] = {**ROAD, (Fact.OPENED, "i-3"): True, (Fact.OPENED, "i-6"): True,
+                              (Fact.STATE, "anne_is"): "town", (Fact.STATE, "john_is"): "town"}
+"""With two setters in town."""
 ANSWERED: Mapping[Name, Value] = {**FOLK, (Fact.OPENED, "v-1"): True, (Fact.STATE, "road_oil"): "spirit"}
 DARK: Mapping[Name, Value] = {**ANSWERED, (Fact.STATE, "road_oil"): "dark"}
 
@@ -35,9 +42,21 @@ def in_town(made: Catalogue, economy: Economy, facts: Mapping[Name, Value] = ANS
     return went(Played(economy, made, facts), 0)
 
 
-def owed(loop: Played, walk: EffectId = MEND) -> list[Claim]:
+def on(loop: Played, hours: int, step: int, folk: Mapping[Name, Value]) -> Played:
+    """So many hours on, a step at a time, through every dawn."""
+    made = loop.plan.catalogue
+    end = loop.economy.time + hours * HOUR
+    while loop.economy.time < end:
+        to_dawn = loop.economy.dusk + NIGHTFALL - loop.economy.time
+        loop = went(loop, Fraction(min(step * HOUR, to_dawn, end - loop.economy.time), HOUR))
+        if loop.economy.time == loop.economy.dusk + NIGHTFALL:
+            loop = Played(dawn(loop.economy, made, facts_of(made, folk), frozenset(), 1).economy, made, folk)
+    return loop
+
+
+def owed(loop: Played) -> list[Claim]:
     loop.now()
-    return [claim for claim in loop.economy.claims if claim.source == walk and claim.done_at is None]
+    return [claim for claim in loop.economy.claims if claim.source == MEND and claim.done_at is None]
 
 
 def lamps(loop: Played) -> int:
@@ -67,7 +86,6 @@ def test_each_cracked_lens_owes_hours_and_a_lens(made: Catalogue, nights: int, c
         assert not owed(loop) and lamps(loop) == 6
         return
     assert [c.whole for c in owed(loop)] == [12 * HOUR * max(1, cracked)] and lamps(loop) == 4
-    assert not owed(loop, WALK), "no walk to light it again for want of a lens"
     loop = walked_out(loop)
     assert not owed(loop) and read(loop) == (0, False) and lenses(loop) == 5 - cracked and lamps(loop) == 6
 

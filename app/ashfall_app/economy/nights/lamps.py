@@ -31,10 +31,6 @@ NIGHT_FACE, OPEN, SHUT = StateId("night_face"), "open", "shut"
 OIL_FALLS = StateId("oil_falls")
 HOUSE = "where_house"
 """The beat from which `oil_low` means an empty store with no way to close the gap in use (EN129)."""
-RELIGHT = EffectId("iv-7/r_dark_relight")
-"""The walk out to light the far pair again. The pair is dark until it is done (`relight_due`)."""
-
-
 MEND = EffectId("v-1/r_dark_mend")
 """The walk that carries new lenses out, and puts those brought in back (EN87). The pair is out until it is done."""
 LENS = StoreId("lens")
@@ -46,15 +42,11 @@ def lens_cracked(economy: Economy) -> int:
     return sum(name.startswith(CRACKED) for name in economy.tallies)
 
 
-def walk_owed(economy: Economy) -> bool:
-    return any(claim.source == RELIGHT and claim.done_at is None for claim in economy.claims)
-
-
 def waits_for_oil(economy: Economy, claim: Claim) -> bool:
-    """Nobody walks out while there is no oil for the pair, or with new lenses until the store holds them."""
+    """Nobody walks out with new lenses until the store holds them, or while there is no oil for the lamp."""
     if claim.source == MEND and amount_in(economy, LENS) < lens_cracked(economy) * QUANTITY_SCALE:
         return True
-    return claim.source in (RELIGHT, MEND) and UNLIT + OIL_LOW in economy.tallies
+    return claim.source == MEND and UNLIT + OIL_LOW in economy.tallies
 
 
 def went_dark(economy: Economy) -> bool:
@@ -132,8 +124,8 @@ def way_taken(town: Town) -> Economy:
 
 def darkened(town: Town) -> Economy:
     """What the store holds at dusk against the whole of tonight's need, the town's lamps first and then the road's. Where the far
-    pair would go dark and their tank holds a night of theirs, they burn it instead, and `oil_low` waits (EN130). A pair that waits
-    for its walk burns none."""
+    pair would go dark and their tank holds a night of theirs, they burn it instead, and `oil_low` waits (EN130). A pair that has
+    gone dark is lit again as any lamp is, so its tank doesn't light it (EN129)."""
     if face_shuts(town):
         return town.economy
     lit = _untanked(town, True)
@@ -147,11 +139,10 @@ def darkened(town: Town) -> Economy:
     low = not (after and _way_in_use(town)) and (short or was_low and there < ROAD_NIGHTS * road)
     pair = int((whole - _wanted(pair_dark(lit))[0]) * QUANTITY_SCALE)
     stores = town.economy.stores
-    if low and 0 < pair <= amount_in(town.economy, FAR_OIL):
+    if low and not was_low and 0 < pair <= amount_in(town.economy, FAR_OIL):
         low = False
-        if not walk_owed(town.economy):
-            stores = {**stores, FAR_OIL: put(amount_in(town.economy, FAR_OIL) - pair, town.economy.time)}
-            tallies[TANKED] = town.economy.time
+        stores = {**stores, FAR_OIL: put(amount_in(town.economy, FAR_OIL) - pair, town.economy.time)}
+        tallies[TANKED] = town.economy.time
     elif tallies.get(TANKED) != town.economy.time:
         tallies.pop(TANKED, None)
     unlit = {OIL_OUT: there < whole - road, OIL_LOW: low}

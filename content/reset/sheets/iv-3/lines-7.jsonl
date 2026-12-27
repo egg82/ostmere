@@ -56,7 +56,7 @@
 {"id": "goal_iv3_now.18", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_daybook", "text": "Say what should happen to Thompson's daybook.", "from": "new"}
 {"id": "goal_iv3_now.19", "in": "goal", "seq": 1, "who": "telling", "when": "open:o_street", "text": "Say what should be done about the warm street.", "from": "new"}
 {"id": "goal_iv3_unpick", "in": "goal", "seq": 1, "who": "telling", "when": "ward_way=unpick & ward_is=shut & at_watch", "text": "Loosen the lines in the stone heron until it lifts out.", "from": "new"}
-{"id": "goal_iv3_unpick.2", "in": "goal", "seq": 1, "who": "telling", "when": "ward_way=unpick & ward_is=shut", "text": "Go back over to the stone heron. The lines you'd loosened are lying down again.", "from": "new"}
+{"id": "goal_iv3_unpick.2", "in": "goal", "seq": 1, "who": "telling", "when": "ward_way=unpick & ward_is=shut", "text": "Go back over to the stone heron. The work's waiting where you left it.", "from": "new"}
 {"id": "goal_iv3_break", "in": "goal", "seq": 1, "who": "telling", "when": "ward_way=break & ward_is=shut", "text": "Break the stone heron.", "from": "new"}
 {"id": "goal_iv3_stone", "in": "goal", "seq": 1, "who": "telling", "when": "seen:stone_found & ward_is=shut & !done:sleep_room", "text": "Put a roof on the sleeping room at the gatehouse. The stone heron can wait until there's somewhere over there to sleep.", "from": "new"}
 {"id": "goal_iv3_stone.2", "in": "goal", "seq": 1, "who": "telling", "when": "seen:stone_found & ward_is=shut & !o_beds", "text": "Hear from Denis about the new roof, and then say where you'll sleep.", "from": "new"}

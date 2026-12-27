@@ -644,7 +644,7 @@
 {"field": "for", "value": "paid_stretch", "what": "each stretch of the causeway whose upkeep is paid for, stone or brush"}
 {"field": "for", "value": "pelt", "what": "each unsinged pelt that is combed"}
 {"field": "for", "value": "person placed", "what": "each person placed on that road for the night"}
-{"field": "for", "value": "person with a lasting mark from the keepers", "what": "each person with one of the marks `what` lists"}
+{"field": "for", "value": "person with a lasting mark", "what": "each person with one of the marks `what` lists"}
 {"field": "for", "value": "place the light reaches, first season", "what": "each place the light reaches, in its first season"}
 {"field": "for", "value": "place with its bar full", "what": "each place the light reaches whose bar is full"}
 {"field": "for", "value": "place with its bar not full", "what": "each place the light reaches whose bar isn't full"}

@@ -30,7 +30,7 @@
 {"id": "fish", "kind": "item", "text": "fish", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "wolf_hair", "kind": "item", "text": "wolf hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "find"}
 {"id": "mourner_hair", "kind": "item", "text": "mourner's hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "find"}
-{"id": "dust", "kind": "item", "text": "moth dust", "unit": "measures", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/moths.11", "comes_by": "job"}
+{"id": "dust", "kind": "item", "text": "moth dust", "unit": "measures", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/moths.11"}
 {"id": "road_iron", "kind": "item", "text": "road-iron", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-6/card_latches.2", "comes_by": "find"}
 {"id": "old_iron", "kind": "item", "text": "old iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep", "comes_by": "find"}
 {"id": "iron", "kind": "item", "text": "iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
@@ -99,7 +99,7 @@
 {"id": "glow_yard", "kind": "screen", "text": "The yard is lit red from the forge.", "where": "town picture, screen reader", "serves": "SC3", "from": "new"}
 {"id": "map_stair", "kind": "screen", "text": "Lamps on the deep stair: {n}", "where": "the lift's page", "serves": "SC3", "from": "new", "fills": {"n": "stage:lampway"}}
 {"id": "party_four", "kind": "screen", "text": "There's room for a fourth person.", "where": "party board, deep walks", "serves": "SC3", "from": "new"}
-{"id": "post_quiet_line", "kind": "screen", "text": "If nobody sits up at the Ashwood post, raiders will go there first, and to the waystation next.", "where": "raid line", "serves": "SC3", "from": "new"}
+{"id": "post_quiet_line", "kind": "screen", "text": "If nobody sits up at the Ashwood post, raiders will go there first.", "where": "raid line", "serves": "SC3", "from": "new"}
 {"id": "hunt_wolf=won", "kind": "outcome", "text": "the wolf is killed", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
 {"id": "got_away", "kind": "outcome", "text": "it gets away", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}
 {"id": "knocked_down", "kind": "outcome", "text": "somebody is knocked down", "where": "cards, beside the odds", "serves": "SC28 SC29 SC31", "from": "new"}

@@ -28,7 +28,7 @@ def fat_an_hour(made: Catalogue, **says: Value) -> Fraction:
     town = Town(made, 0, **says)
     town.light()
     now = town.loop().now().town
-    saved = [e for e in now.plan.even if e.id.startswith("iii-4/r_at_gallery") and acts(now, e)]
+    saved = [e for e in now.plan.even if e.id.startswith("iii-5/r_fed_gallery") and acts(now, e)]
     return sum((e.amount for e in saved if isinstance(e.amount, Fraction)), Fraction(0))
 
 

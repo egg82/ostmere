@@ -308,7 +308,6 @@
 {"stretch": "ii-6", "from": "r_post_frost less r_post_daubed", "source": "rate:ii-6/r_post_frost - rate:ii-6/r_post_daubed"}
 {"stretch": "ii-6", "from": "r_rut_round", "source": "rate:ii-6/r_rut_round"}
 {"stretch": "ii-6", "from": "r_scav_top", "source": "rate:ii-6/r_scav_top"}
-{"stretch": "ii-6", "from": "r_swarm_dust", "source": "rate:ii-6/r_swarm_dust"}
 {"stretch": "ii-6", "from": "r_wake_hunt", "source": "rate:ii-6/r_wake_hunt"}
 {"stretch": "ii-6", "from": "r_ward_gate", "source": "rate:ii-6/r_ward_gate", "as": "noun:person"}
 {"stretch": "ii-6", "from": "r_ward_walk", "source": "rate:ii-6/r_ward_walk"}
@@ -493,7 +492,6 @@
 {"stretch": "iii-4", "from": "o_anchor, in words", "source": "say:o_anchor"}
 {"stretch": "iii-4", "from": "one less r_quiet_humphrey, as a percent", "source": "(1 - rate:iii-4/r_quiet_humphrey) * 100"}
 {"stretch": "iii-4", "from": "portions in the pot, in words", "source": "game:pot_portions"}
-{"stretch": "iii-4", "from": "r_at_beds, as a percent more", "source": "(rate:iii-4/r_at_beds - 1) * 100"}
 {"stretch": "iii-4", "from": "r_claim", "source": "rate:iii-4/r_claim"}
 {"stretch": "iii-4", "from": "r_collar", "source": "abs(rate:iii-4/r_collar)"}
 {"stretch": "iii-4", "from": "r_cradle_oliver", "source": "rate:iii-4/r_cradle_oliver"}
@@ -578,7 +576,6 @@
 {"stretch": "iii-5", "from": "r_join_yard_still_whole", "source": "rate:iii-5/r_join_yard_still_whole"}
 {"stretch": "iii-5", "from": "r_martin_slow, as a percent", "source": "rate:iii-5/r_martin_slow * 100"}
 {"stretch": "iii-5", "from": "r_moves and r_feed_*", "source": "game:working_moves"}
-{"stretch": "iii-5", "from": "r_moves with r_feed_* at three feeds", "source": "rate:iii-4/r_moves_top"}
 {"stretch": "iii-5", "from": "r_need_beds_clear_least", "source": "rate:iii-4/r_need_beds_clear_least"}
 {"stretch": "iii-5", "from": "r_need_beds_clear_whole", "source": "rate:iii-4/r_need_beds_clear_whole"}
 {"stretch": "iii-5", "from": "r_need_beds_drift_least", "source": "rate:iii-4/r_need_beds_drift_least"}
@@ -735,7 +732,6 @@
 {"stretch": "iii-8", "from": "input:anchor_2.cut_stone", "source": "input:anchor_2.cut_stone"}
 {"stretch": "iii-8", "from": "lesson_mine_2's work_hh", "source": "work:lesson_mine_2"}
 {"stretch": "iii-8", "from": "measures your working moves today", "source": "game:working_moves", "as": "words"}
-{"stretch": "iii-8", "from": "notches", "source": "notches"}
 {"stretch": "iii-8", "from": "r_bundles_rot, as a percent", "source": "rate:iii-8/r_bundles_rot * 100"}
 {"stretch": "iii-8", "from": "r_camp_far", "source": "rate:iii-8/r_camp_far"}
 {"stretch": "iii-8", "from": "r_camp_near", "source": "rate:iii-8/r_camp_near"}
@@ -810,7 +806,6 @@
 {"stretch": "v-3", "from": "ounce_hunt's odds as a percent that nobody is hurt, for three", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@3"}
 {"stretch": "v-3", "from": "ounce_hunt's odds as a percent that nobody is hurt, for two", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@2"}
 {"stretch": "v-3", "from": "press_walk's odds as a percent that nobody is hurt, for the party that is out", "source": "odds:press_walk.everybody_comes_home_whole"}
-{"stretch": "v-3", "from": "r_press_mark as a percent, without its sign", "source": "abs(rate:v-3/r_press_mark)"}
 {"stretch": "v-4", "from": "r_dinner_lamps, as a percent less", "source": "-rate:v-4/r_dinner_lamps"}
 {"stretch": "v-4", "from": "r_house_hurt, as a percent", "source": "rate:v-4/r_house_hurt"}
 {"stretch": "v-4", "from": "r_house_hurt_guard, as a percent", "source": "rate:v-4/r_house_hurt_guard"}
