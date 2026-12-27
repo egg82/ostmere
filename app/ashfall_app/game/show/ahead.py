@@ -33,7 +33,7 @@ from ..save import Save
 from ..told import ComingView
 from ..work import GoalView, SkillAheadView
 from .desk import Desk, desk
-from .head.store import next_loads, passing_loads
+from .head.store import for_a_while, next_loads
 
 
 def tried(save: Save, catalogue: Catalogue, trying: Sequence[Action]) -> Save | Refusal:
@@ -152,6 +152,8 @@ def _by_mix(save: Save, catalogue: Catalogue) -> tuple[Desk, MixId | None, Insta
 
 
 def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
+    if for_a_while(d, ((line.source, line.gets) for line in at.table.lines if line.store == store)):
+        return
     town, there = at.town, amount_in(at.town.economy, store)
     room, name = cap(town, store), d.words.own.get(f"item:{store}", "")
     asked = [n - state_of(town.economy, card.id).pile.get(store, 0) + floor(town, store) for card in d.cards
@@ -163,7 +165,7 @@ def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
         if top <= there:   # a share that is held already, as a store past its room holds them all
             continue
         rate = at.table.rates.get(store, Fraction(0))
-        rate -= passing_loads(d, at, store, there, top, rate) + sum(by for _, by in next_loads(d, at, store))
+        rate -= sum(by for _, by in next_loads(d, at, store))
         if (lands := reaches(rate, town.economy.time, top - there)) is not None:
             yield GoalView(until, name, lands)
 

@@ -117,20 +117,15 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
     return max(over - used, NONE) / over if over else NONE
 
 
-def passing_loads(d: Desk, at: Instant, store: StoreId, there: int, top: int | None, total: Fraction) -> Fraction:
-    """What lying loads bring it that its times leave out: of a load that ends before the store is at `top`, with no rule to lay the next."""
-    now = d.save.economy.time
-    ruled = _ruled(d)
-    full = reaches(total, now, top - there) if top is not None else None
-    passing = Fraction(0)
-    for line in at.table.lines:
-        card = d.catalogue.cards.get(CardId(line.source))
-        if line.store != store or line.gets <= 0 or card is None or not by_load(card) or card.id in ruled:
-            continue
-        ends = reaches(at.table.rates.get(count_of(card), Fraction(0)), now, -lies(d.save.economy.stores, card))
-        if ends is not None and (full is None or ends < full):
-            passing += line.gets
-    return passing
+def for_a_while(d: Desk, lines: Iterable[tuple[str, Fraction]]) -> bool:
+    """Of what moves a store: something fills it for a known while only, so no time is said of it, for empty or for full (953). A card on a
+    lying load or carrying out of a heap, and a rate that moves only so much in all."""
+    for source, gets in lines:
+        card = d.catalogue.cards.get(CardId(source))
+        finite = card and card.standing and (by_load(card) or card.standing.out_of)
+        if gets > 0 and (finite or EffectId(source) in d.at.town.plan.pooled):
+            return True
+    return False
 
 
 def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction,
@@ -179,9 +174,8 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     there = seg.start_value
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
-    passing = passing_loads(d, d.at, store, there, top, total)
     laid = sum((by for _, by in carts[len(taken):]), Fraction(0))   # not a cart: it goes by no dawn
-    fills, empties = _times(d, store, there, top, rate - passing + laid, total - passing, sum(n for _, n in taken))
+    fills, empties = (None, None) if for_a_while(d, lines) else _times(d, store, there, top, rate + laid, total, sum(n for _, n in taken))
     room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),

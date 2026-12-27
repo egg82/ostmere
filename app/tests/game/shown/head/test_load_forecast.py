@@ -1,5 +1,5 @@
-"""What a lying load makes is in the store's "full in" only if the store is full before the load ends, or a rule of the player's lays
-the next. Else the time is that of the rest."""
+"""A store that something fills for a known while only, as a lying load does, says its true rate and no time (953). What a rule's loads take
+is in the figure of the store they take from."""
 from dataclasses import replace
 
 import pytest
@@ -41,26 +41,6 @@ def times(store: StoreView) -> tuple[int | None, int | None]:
     return store.fills_at, store.empties_at
 
 
-def test_a_load_that_ends_first_is_left_out_of_the_time(cutting: Save, made: Catalogue) -> None:
-    bare, lying = dry(cutting, made), dry(loaded(cutting, made), made)
-    assert bare.now is not None and lying.now is not None
-    assert lying.now.rate > bare.now.rate, "the amount moves as the load has it"
-    assert times(lying) == times(bare)
-
-
-def test_a_store_full_before_the_load_ends_says_when(cutting: Save, room: int, made: Catalogue) -> None:
-    near = holding(cutting, "dry_wood", room - 0.25)
-    store = dry(loaded(near, made), made)
-    assert store.now is not None and store.now.rate > 0
-    assert store.fills_at is not None and store.empties_at is None
-
-
-def test_with_a_rule_to_lay_the_next_the_load_counts(cutting: Save, made: Catalogue) -> None:
-    store = dry(ruled(loaded(cutting, made)), made)
-    assert store.now is not None and store.now.rate > 0
-    assert store.fills_at is not None and store.empties_at is None
-
-
 def lands(save: Save, made: Catalogue) -> dict[int, int]:
     """When each share of the dry store is come to with no mix of the player's. A mix with a job past the opening has no goals."""
     days = {**save.economy.days, PLAYER: replace(save.economy.days.get(PLAYER, Day(None)), active=None)}
@@ -69,17 +49,14 @@ def lands(save: Save, made: Catalogue) -> dict[int, int]:
             if isinstance(goal.until, StoreShare) and goal.until.store == "dry_wood"}
 
 
-def test_a_goal_a_load_ends_short_of_has_no_time_from_it(cutting: Save, made: Catalogue) -> None:
-    assert lands(loaded(cutting, made), made) == lands(cutting, made)
-
-
-def test_a_goal_reached_before_the_load_ends_says_when(cutting: Save, room: int, made: Catalogue) -> None:
-    near = holding(cutting, "dry_wood", room / 4 - 0.25)
-    assert 2_500 in lands(loaded(near, made), made)
-
-
-def test_with_a_rule_to_lay_the_next_a_goal_counts_the_load(cutting: Save, made: Catalogue) -> None:
-    assert 2_500 in lands(ruled(loaded(cutting, made)), made)
+def test_a_store_that_a_load_fills_says_its_rate_and_no_time(cutting: Save, room: int, made: Catalogue) -> None:
+    near = holding(cutting, "dry_wood", room - 0.25)
+    bare = dry(near, made)
+    assert times(bare) != (None, None) and bare.now is not None, "without a load it says when"
+    for save in (loaded(near, made), ruled(loaded(cutting, made))):
+        store = dry(save, made)
+        assert store.now is not None and store.now.rate > bare.now.rate and str(WALL) in dict(store.sources), "the load is in the rate"
+        assert times(store) == (None, None) and not lands(save, made), "and nothing says when, a goal neither"
 
 
 def test_with_a_rule_the_load_s_wood_is_net_of_what_the_next_takes(cutting: Save, made: Catalogue) -> None:
