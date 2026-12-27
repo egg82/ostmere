@@ -160,7 +160,7 @@ export class Townsfolk {
     const open = (owner: string): void => { this.toDay?.(owner); };
     const doing = this.still.say(new Map(shown.map((p) => [p.person, p.doing ?? ""])));
     this.sections = rekey(groups, (g) => g.key, this.sections, () => new Section(() => this.say()));
-    this.tiles = rekey(shown, (p) => p.person, this.tiles, (p) => new TownsTile(this.ctx, p.person, () => { this.sheet.open(p.person, this.node); this.say(); }));
+    this.tiles = rekey(shown, (p) => p.person, this.tiles, (p) => new TownsTile(this.ctx, p.person, () => { this.sheet.open(p.person, this.node); }));
     for (const g of groups) {
       const name = g.kind === "own" ? this.ctx.word("heading/own_mixes") : g.name;
       this.sections.get(g.key)!.drawHead(this.ctx, view, name, g.kind === "own" ? undefined : days.get(g.key), open);
