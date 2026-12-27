@@ -32,7 +32,7 @@ assert.deepEqual([bar(p, "x5")!.classList.contains("still"), row(p, "x5").queryS
 assert.equal(bar(p, "x1")!.classList.contains("still"), false);
 
 // that nobody is on it is in the details and not on the row, whose line of what it is good for stays
-const mine: View["queued"][number] = { kind: "tap", card: "x9", name: "other", times: 1, held: null, lacks: [], all_day: false, answered: false };
+const mine: View["queued"][number] = { kind: "tap", card: "x9", name: "other", times: 1, before_rules: false, after: null, held: null, lacks: [], all_day: false, answered: false };
 p = await up(at([{ ...left, upside: "Warmer nights.", gives: [] }, { ...left, one_tap: null, may_queue: true, opens_at: 60 }], { queued: [mine] }));
 const said = (id: string, on: string): string => row(p, id).querySelector(on)!.textContent;
 assert.deepEqual([said("x0", ".card-upside"), said("x0", ".card-foot"), row(p, "x0").querySelector(".card-upside")!.hidden], ["Warmer nights.", "", false]);
@@ -42,14 +42,14 @@ assert.ok(sheet(p, "x0").textContent.includes("Nobody is working on this"), "the
 assert.deepEqual([has(p, "x1", "unready"), row(p, "x1").querySelector(".card-queue")!.hidden], [true, false]);
 row(p, "x1").querySelector(".card-queue")!.click();
 await wait(5);
-assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", card: "x9", times: 1 }, { kind: "tap", card: "x1", times: 1 }], tapped: false });
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", card: "x9", times: 1, before_rules: false }, { kind: "tap", card: "x1", times: 1 , before_rules: false}], tapped: false });
 
 // a line of the mix that waits for the hands is flat with "When ready" too, and goes in as a run
 p = await up(at([{ queue_as: "run", one_tap: null, blocked: held, may_queue: true, opens_at: 60 }]));
 assert.deepEqual([has(p, "x0", "ready"), has(p, "x0", "running"), row(p, "x0").querySelector(".card-queue")!.hidden], [false, false, false]);
 row(p, "x0").querySelector(".card-queue")!.click();
 await wait(5);
-assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "x0" }], tapped: false });
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", times: 1, before_rules: false, card: "x0" }], tapped: false });
 
 // a press on one left alone takes it up, one that asks for a setting too
 p = await up(at([{ ...left, settings: [{} as Card["settings"][number]] }]));

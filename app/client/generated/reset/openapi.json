@@ -6165,6 +6165,12 @@
             "minimum": 1,
             "title": "Times",
             "type": "integer"
+          },
+          "before_rules": {
+            "default": false,
+            "description": "As a tap's.",
+            "title": "Before Rules",
+            "type": "boolean"
           }
         },
         "required": [
@@ -6224,6 +6230,22 @@
             "title": "Times",
             "type": "integer"
           },
+          "before_rules": {
+            "description": "As on a tap's row.",
+            "title": "Before Rules",
+            "type": "boolean"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "As on a tap's row."
+          },
           "lacks": {
             "description": "As on a tap's row.",
             "items": {
@@ -6251,6 +6273,8 @@
           "done_work",
           "work",
           "times",
+          "before_rules",
+          "after",
           "lacks",
           "held"
         ],
@@ -7720,6 +7744,12 @@
             "minimum": 1,
             "title": "Times",
             "type": "integer"
+          },
+          "before_rules": {
+            "default": false,
+            "description": "As its row has it. It keeps the place, or leaves it by being left out, and none is put there by a list.",
+            "title": "Before Rules",
+            "type": "boolean"
           }
         },
         "required": [
@@ -7773,6 +7803,22 @@
             "title": "Times",
             "type": "integer"
           },
+          "before_rules": {
+            "description": "It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on.",
+            "title": "Before Rules",
+            "type": "boolean"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands."
+          },
           "answered": {
             "description": "An answer picked it: it can't be moved or taken out.",
             "title": "Answered",
@@ -7808,6 +7854,8 @@
           "card",
           "name",
           "times",
+          "before_rules",
+          "after",
           "answered",
           "lacks",
           "held",

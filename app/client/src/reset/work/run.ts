@@ -7,7 +7,7 @@ import { held, inHand } from "./facts";
 
 export function runOnce(view: View, card: Wire["Card"]): Action | null {
   if (card.queue_as !== "run" || card.blocked || view.queued.some((q) => q.kind === "run" && q.card === card.card)) return null;
-  return setQueue([{ kind: "run", card: card.card, times: 1 }, ...view.queued.map(entryOf)], true);
+  return setQueue([{ kind: "run", card: card.card, times: 1, before_rules: false }, ...view.queued.map(entryOf)], true);
 }
 
 /** The card at the end of Next. What is begun of it, by others too, is taken up where it stands. */

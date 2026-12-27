@@ -14,7 +14,7 @@ const as = (change: (v: Wire["View"]) => Wire["View"]) => async (p: Page): Promi
   await wait();
 };
 const sent = (p: Page): unknown => p.server.asked.at(-1)?.action;
-const TAP = { kind: "tap", card: "c01", times: 2 }, RUN = { kind: "run", times: 3, card: "c02" };
+const TAP = { kind: "tap", card: "c01", times: 2, before_rules: false }, RUN = { kind: "run", times: 3, before_rules: false, card: "c02" };
 const MIX = { kind: "mix", mix: "m2", until: { kind: "store", store: "s01", level_units: 144_000_000 } };
 
 // in order, with what ends each, how far a run is, and the hands' own

@@ -17,8 +17,8 @@ export function untilOf(goal: Goal): Until {
 }
 
 export function entryOf(row: Row): Entry {
-  if (row.kind === "tap") return { kind: "tap", card: row.card, times: row.times };
-  if (row.kind === "run") return { kind: "run", card: row.card, times: row.times };
+  if (row.kind === "tap") return { kind: "tap", card: row.card, times: row.times, before_rules: row.before_rules };
+  if (row.kind === "run") return { kind: "run", card: row.card, times: row.times, before_rules: row.before_rules };
   return { kind: "mix", mix: row.mix, until: untilOf(row.until) };
 }
 
@@ -43,8 +43,8 @@ export const placed = (rows: readonly Row[], from: number, to: number): SetQueue
 export function withCard(view: View, card: Wire["Card"]): SetQueue | null {
   if (card.queue_as === null) return null;
   const rows = view.queued.map(entryOf), last = view.queued.at(-1);
-  const joins = last !== undefined && last.kind === card.queue_as && last.card === card.card && !(last.kind === "tap" && last.answered);
-  const entry = { kind: card.queue_as, card: card.card, times: joins ? last.times + 1 : 1 };
+  const joins = last !== undefined && last.kind === card.queue_as && last.card === card.card && !last.before_rules && !(last.kind === "tap" && last.answered);
+  const entry = { kind: card.queue_as, card: card.card, times: joins ? last.times + 1 : 1, before_rules: false };
   return setQueue([...(joins ? rows.slice(0, -1) : rows), entry]);
 }
 

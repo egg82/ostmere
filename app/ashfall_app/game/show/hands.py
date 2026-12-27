@@ -17,6 +17,7 @@ from ...economy.hands.line_runs import has_hands, length, running, seconds
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
+from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.shares import NONE
 from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
@@ -153,12 +154,13 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
         return QueueRow(entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
     bar, done = (seconds(town, card, n) for n in (length(town, entry), entry.done)) if isinstance(entry, QueuedRun) else (0, 0)
-    if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id):
+    if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
         return QueueRow(entry, bar, done)
     state = state_of(town.economy, card.id)
     lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
                   if (have := one_round.towards(town, state, store)) is None or have < need)
-    return QueueRow(entry, bar, done, lacks, one_round.laid(town, card), held_off(town, card))
+    after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
+    return QueueRow(entry, bar, done, lacks, one_round.laid(town, card), held_off(town, card), after=after)
 
 
 def _has(d: Desk, entry: Queued) -> bool:
@@ -177,7 +179,7 @@ def _on(d: Desk) -> int | None:
     if taken := all_day(d.at.town):
         return next((n for n, entry in enumerate(d.at.town.economy.orders.queue) if isinstance(entry, QueuedTap) and entry.card in taken), None)
     head = controlling(d.at.town)
-    if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and d.at.table.hands.get(head.card):
+    if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and not head.before_rules and d.at.table.hands.get(head.card):
         return d.at.town.economy.orders.queue.index(head)
     return None
 

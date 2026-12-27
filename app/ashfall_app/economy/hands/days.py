@@ -122,6 +122,10 @@ class QueuedTap:
     """The stage that its own step under way is in. None: it waits, whoever else is on the card. The game's own, as a run's `done` is."""
     answered: bool = field(default=False, kw_only=True)
     """An answer picked it, so the player can't move it or take it out (SC81)."""
+    before_rules: bool = field(default=False, kw_only=True)
+    """It waits in the one place before the rules, that a tap takes while a rule has the hands (914). None is there once it starts."""
+    rule_first: bool = field(default=False, kw_only=True)
+    """It waits there since another tap's round was under way: the rule has a round before it."""
 
 
 @dataclass(frozen=True)
@@ -170,6 +174,9 @@ class QueuedRun:
     """The round as it was when it began, for a line of a later stretch: its length goes by the line's rate, which may change (854)."""
     times: int = field(default=1, kw_only=True)
     """As a QueuedTap's."""
+    before_rules: bool = field(default=False, kw_only=True)
+    """As a QueuedTap's, and so is `rule_first`."""
+    rule_first: bool = field(default=False, kw_only=True)
 
 
 type Queued = QueuedTap | QueuedMix | QueuedRun
@@ -188,6 +195,11 @@ def one_off(queue: tuple[Queued, ...], n: int, by: int = 1) -> tuple[Queued, ...
 def in_next(queue: tuple[Queued, ...], card: CardId) -> int:
     """How often it is in the queue in all, with the one under way."""
     return sum(entry.times for entry in queue if not isinstance(entry, QueuedMix) and entry.card == card)
+
+
+def placed(queue: tuple[Queued, ...]) -> int | None:
+    """Where the entry is that has the place before the rules."""
+    return next((n for n, entry in enumerate(queue) if not isinstance(entry, QueuedMix) and entry.before_rules), None)
 
 
 def same_job(a: Queued, b: Queued) -> bool:

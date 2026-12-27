@@ -87,11 +87,11 @@ def _counted(queue: list[Json], economy: dict[str, Json]) -> list[Json]:
     stage, out = state.get("stage") if isinstance(state, dict) else None, list[Json]()
     for entry in queue:
         if isinstance(entry, dict) and "done" in entry:
-            entry = {"of": 0, "times": 1, **entry}
+            entry = {"of": 0, "times": 1, "before_rules": False, "rule_first": False, **entry}
         elif isinstance(entry, dict) and "until" in entry and "card" in entry:
             on = stage if entry["card"] == tap else None
             stage = None if on is not None else stage
-            entry = {"times": 1, "began": on, "answered": False} | {name: value for name, value in entry.items() if name != "until"}
+            entry = {"times": 1, "began": on, "answered": False, "before_rules": False, "rule_first": False} | {name: value for name, value in entry.items() if name != "until"}
         out.append(entry)
     return out
 

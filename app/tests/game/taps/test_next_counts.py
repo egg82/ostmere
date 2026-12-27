@@ -49,7 +49,8 @@ def test_a_tap_while_the_hands_are_busy_joins_the_last_entry_or_is_a_new_one(tow
 @pytest.mark.parametrize("card", (FLOOR, WOOD))
 def test_a_rules_own_step_takes_none_of_the_entrys(town: Save, made: Catalogue, card: CardId) -> None:
     ruled = on(did(town, made, SetRules(PLAYER, (TapRule(HOLDS, card),))), made, 60)
-    save = tap(ruled, made, card)
+    entry = QueuedTap(card) if made.cards[card].standing is None else QueuedRun(card)   # a tap would go before the rule (914)
+    save = did(ruled, made, SetQueue((entry,)))
     assert counts(save) == [(card, 1)]
     later = on(save, made, 1800)
     assert counts(later) == [(card, 1)] and later != save

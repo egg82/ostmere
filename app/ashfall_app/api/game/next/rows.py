@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from ..base import At, HandSeconds, Id, Price, Share, Units, Wire, Words
+from ..base import At, HandSeconds, Id, Price, Share, Thing, Units, Wire, Words
 
 
 class StoreReached(Wire):
@@ -33,6 +33,10 @@ class TapRow(Wire):
     name: Words
     times: int
     """How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps."""
+    before_rules: bool
+    """It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on."""
+    after: Thing | None
+    """The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands."""
     answered: bool
     """An answer picked it: it can't be moved or taken out."""
     lacks: list[Price]
@@ -51,6 +55,10 @@ class RunRow(Wire):
     work: HandSeconds
     """The whole of one round."""
     times: int
+    """As on a tap's row."""
+    before_rules: bool
+    """As on a tap's row."""
+    after: Thing | None
     """As on a tap's row."""
     lacks: list[Price]
     """As on a tap's row."""

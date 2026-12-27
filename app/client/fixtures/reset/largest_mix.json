@@ -2975,6 +2975,8 @@
     "card": "c01",
     "name": "Repaint the north shed (2)",
     "times": 2,
+    "before_rules": false,
+    "after": null,
     "answered": false,
     "lacks": [
      {
@@ -2996,6 +2998,8 @@
     "done_work": 3600,
     "work": 7200,
     "times": 3,
+    "before_rules": false,
+    "after": null,
     "lacks": [],
     "held": null
    },
