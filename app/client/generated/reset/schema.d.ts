@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -1033,6 +1033,18 @@ export interface components {
             mix: components["schemas"]["Id"];
         };
         /**
+         * DeleteTownMix
+         * @description Whoever is on it goes to the first, which can't be deleted.
+         */
+        DeleteTownMix: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "delete_town_mix";
+            town_mix: components["schemas"]["Id"];
+        };
+        /**
          * DropMix
          * @description A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.
          */
@@ -1597,6 +1609,18 @@ export interface components {
             /** @description Null: nothing stops it. */
             limit: components["schemas"]["Units"] | null;
         };
+        /** NameTownMix */
+        NameTownMix: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "name_town_mix";
+            /** @description Null: a new one. */
+            town_mix: components["schemas"]["Id"] | null;
+            /** @description Null: the game names it. */
+            name: components["schemas"]["Words"] | null;
+        };
         /**
          * Need
          * @description One need as its two halves, so that the page can set the number off.
@@ -1961,15 +1985,20 @@ export interface components {
              */
             past: components["schemas"]["Words"][];
         };
-        /** PlacePerson */
-        PlacePerson: {
+        /**
+         * PlacePeople
+         * @description All of them go to one place at once, or nobody does. Each leaves the mix of their own and keeps their rules.
+         */
+        PlacePeople: {
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            kind: "place_person";
-            person: components["schemas"]["Id"];
-            crew: components["schemas"]["Id"];
+            kind: "place_people";
+            /** Person Ids */
+            person_ids: components["schemas"]["Id"][];
+            /** @description A crew or a town mix. Null: a new town mix, which comes last of them. */
+            to: components["schemas"]["Id"] | null;
         };
         /**
          * Placed

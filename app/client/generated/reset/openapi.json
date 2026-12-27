@@ -787,9 +787,11 @@
             "answer": "#/components/schemas/AnswerQuestion",
             "change_setting": "#/components/schemas/ChangeSetting",
             "delete_mix": "#/components/schemas/DeleteMix",
+            "delete_town_mix": "#/components/schemas/DeleteTownMix",
             "drop_mix": "#/components/schemas/DropMix",
+            "name_town_mix": "#/components/schemas/NameTownMix",
             "pay_bill": "#/components/schemas/PayBill",
-            "place_person": "#/components/schemas/PlacePerson",
+            "place_people": "#/components/schemas/PlacePeople",
             "run_mix": "#/components/schemas/RunMix",
             "save_mix": "#/components/schemas/SaveMix",
             "save_own": "#/components/schemas/SaveOwn",
@@ -833,7 +835,7 @@
             "$ref": "#/components/schemas/SetQueue"
           },
           {
-            "$ref": "#/components/schemas/PlacePerson"
+            "$ref": "#/components/schemas/PlacePeople"
           },
           {
             "$ref": "#/components/schemas/SetOrder"
@@ -855,6 +857,12 @@
           },
           {
             "$ref": "#/components/schemas/SaveOwn"
+          },
+          {
+            "$ref": "#/components/schemas/NameTownMix"
+          },
+          {
+            "$ref": "#/components/schemas/DeleteTownMix"
           }
         ]
       },
@@ -2990,6 +2998,26 @@
         "title": "DeleteMix",
         "type": "object"
       },
+      "DeleteTownMix": {
+        "additionalProperties": false,
+        "description": "Whoever is on it goes to the first, which can't be deleted.",
+        "properties": {
+          "kind": {
+            "const": "delete_town_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "town_mix": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "town_mix"
+        ],
+        "title": "DeleteTownMix",
+        "type": "object"
+      },
       "DropMix": {
         "additionalProperties": false,
         "description": "A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.",
@@ -4542,6 +4570,45 @@
         "title": "Motion",
         "type": "object"
       },
+      "NameTownMix": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "name_town_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "town_mix": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: a new one."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the game names it."
+          }
+        },
+        "required": [
+          "kind",
+          "town_mix",
+          "name"
+        ],
+        "title": "NameTownMix",
+        "type": "object"
+      },
       "Need": {
         "additionalProperties": false,
         "description": "One need as its two halves, so that the page can set the number off.",
@@ -5533,27 +5600,42 @@
         "title": "Place",
         "type": "object"
       },
-      "PlacePerson": {
+      "PlacePeople": {
         "additionalProperties": false,
+        "description": "All of them go to one place at once, or nobody does. Each leaves the mix of their own and keeps their rules.",
         "properties": {
           "kind": {
-            "const": "place_person",
+            "const": "place_people",
             "title": "Kind",
             "type": "string"
           },
-          "person": {
-            "$ref": "#/components/schemas/Id"
+          "person_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Person Ids",
+            "type": "array"
           },
-          "crew": {
-            "$ref": "#/components/schemas/Id"
+          "to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A crew or a town mix. Null: a new town mix, which comes last of them."
           }
         },
         "required": [
           "kind",
-          "person",
-          "crew"
+          "person_ids",
+          "to"
         ],
-        "title": "PlacePerson",
+        "title": "PlacePeople",
         "type": "object"
       },
       "Placed": {
