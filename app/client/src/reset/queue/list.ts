@@ -1,5 +1,5 @@
 // "Next": what the player lined up for their hands, in order. A row is moved by its ≡ (ui/handle); "Next mix" is at the foot. On a wide page it is one line over the cards, which its rows push down.
-import { el, keyed, setText, tapFeedback } from "../../ui/dom";
+import { bringIntoView, el, keyed, setText, tapFeedback } from "../../ui/dom";
 import { moveRows, type Moves } from "../../ui/handle/rows";
 import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
@@ -18,6 +18,8 @@ interface Press { out(at: number): void; store(id: string): void }
  * that line in Next's row of the rules. */
 export interface QueueList {
   node: HTMLElement;
+  /** Unfolds at that job's first entry, which gets the keyboard. */
+  bring(card: string): void;
   draw(view: View, inline: boolean, note?: string): void;
   /** A tap in it is about to open something else: what it stands in gets out of the way. */
   leaving?: () => void;
@@ -97,8 +99,17 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     else if (held && !held.isConnected) list.querySelector<HTMLElement>("button.tq-side")?.focus({ preventScroll: true });
   }
 
-  const made: QueueList = { node, draw };
+  const bring = (card: string): void => { unfolded = true; redraw(); reach(lines.get(ids[shown?.view.queued.findIndex((row) => row.kind !== "mix" && row.card === card) ?? -1] ?? "")?.node); };
+  const made: QueueList = { node, draw, bring };
   return made;
+}
+
+/** The row is brought on screen and has the keyboard. */
+function reach(row: HTMLElement | undefined): void {
+  if (!row) return;
+  row.tabIndex = -1;
+  row.focus({ preventScroll: true });
+  bringIntoView(document, row);
 }
 
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry is never passed over for that. */
@@ -156,16 +167,23 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;
-      const lacked = row.kind === "mix" ? [] : row.lacks;
-      short = keyed(lacks, lacked, (p) => p.store, short, (p) => lack(p.store));
-      for (const p of lacked) short.get(p.store)!.node.replaceChildren(priceOf(ctx, view, p));
-      lacks.hidden = lacked.length === 0;
+      const why = shortOf(ctx, view, row);
+      short = keyed(lacks, why, (p) => p.store, short, (p) => lack(p.store));
+      for (const p of why) short.get(p.store)!.node.replaceChildren(p.says());
+      lacks.hidden = why.length === 0;
       if (!read) {
         setText(out, ctx.word("queue_out"));
         out.setAttribute("aria-label", `${ctx.word("queue_out")}: ${said}`);
       }
     },
   };
+}
+
+/** What the row lacks, as its card prints it, or else each store that is kept for an entry above it (SC23). */
+function shortOf(ctx: ScreenContext, view: View, row: Row): { store: string; says(): Node }[] {
+  if (row.kind === "mix") return [];
+  const kept = row.kept.map((k) => ({ store: k.store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.store.name, card: k.job.name })) }));
+  return [...row.lacks.map((p) => ({ store: p.store, says: () => priceOf(ctx, view, p) })), ...kept];
 }
 
 const hours = (work: number, round: (n: number) => number): string => String(round((work / HOUR) * 10) / 10);

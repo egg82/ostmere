@@ -28,7 +28,7 @@ export const WORDS = [
   "heading/rim", "arrived", "on_road", "bar_need", "first_short", "none_short",
   "rules", "rule_under", "rule_over", "rule_else", "rule_passed", "rule_job_over", "rule_on", "with_crew", "mix_by_rule", "run_by_rule", "rule_behind", "rule_after", "rule_not", "rule_now", "rule_now_of", "heading/rule_needs", "heading/rule_seasons", "heading/rule_mixes", "heading/rule_fit", "heading/rule_jobs", "delete_rule", "heading/rule_when", "heading/rule_until", "heading/rule_and", "rule_and_none",
   "new_rule", "rules_full", "heading/rule_run", "rule_reaches", "rule_falls",
-  "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "queue_place", "queue_times", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
+  "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "kept_for", "held_for", "queue_out", "queue_place", "queue_times", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
   "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
   "level", "skill_from", "pin", "people_find", "somebody_idle", "hands_idle",
   "share_out", "share_ask", "nobody_row", "add_job", "jobs_hour", "mix_more", "share_was", "mix_on_now", "mix_draft", "other_stores",

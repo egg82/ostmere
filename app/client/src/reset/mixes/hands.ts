@@ -48,7 +48,8 @@ export function named(ctx: ScreenContext, button: HTMLButtonElement, name: HTMLE
   button.setAttribute("aria-label", `${ctx.word("heading/which_mix")}: ${mix}`);
 }
 
-export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void, next: QueueList): { node: HTMLElement; draw(view: View): void } {
+/** `openNext`: what "Next" opens, at that job. */
+export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void, next: QueueList): { node: HTMLElement; draw(view: View): void; openNext(card: string): void } {
   const node = el("div", "th th-foot");
   const now = el("div", "th-now"), job = el("span", "th-job"), track = el("span", "th-bar"), done = el("i");
   const first = el("button", "th-open to-day first"), mix = el("button", "th-open th-mix"), count = el("button", "th-open th-next");
@@ -107,5 +108,5 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     if (node.isConnected && shown) draw(shown);
   };
   window.setTimeout(tick, TICK_MS);
-  return { node, draw };
+  return { node, draw, openNext: (card) => { queue.popup.show(); next.bring(card); } };
 }

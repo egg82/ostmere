@@ -18,6 +18,7 @@ from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, r
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
 from ...economy.settling.finishing import next_ruled, ruled_card
+from ...economy.settling.free import kept_from
 from ...economy.shares import NONE
 from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
@@ -174,7 +175,9 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
                   if (have := one_round.towards(town, state, store)) is None or have < need)
     after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
-    return QueueRow(entry, bar, lacks, one_round.laid(town, card), held_off(town, card), after=after)
+    flag = held_off(town, card)
+    kept = () if lacks or flag else kept_from(town, entry)
+    return QueueRow(entry, bar, lacks, one_round.laid(town, card), kept, flag, after=after)
 
 
 def _has(d: Desk, entry: Queued) -> bool:

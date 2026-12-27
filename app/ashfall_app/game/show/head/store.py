@@ -13,6 +13,7 @@ from ....economy.nights.post import leaving
 from ....economy.nights.raids import coming
 from ....economy.nights.weekly import on_order
 from ....economy.plan import NIGHTFALL
+from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
 from ....economy.stores import NO_CAP, STRIPS, cap
@@ -124,7 +125,8 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
-                     untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else (), carted=summed - whole)
+                     untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else (), carted=summed - whole,
+                     held=tuple((card, n) for card, of, n in held(d.at.town) if of == store))
 
 
 def _limit(d: Desk, store: StoreId) -> int | None:

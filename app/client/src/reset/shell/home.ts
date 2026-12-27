@@ -36,6 +36,8 @@ export interface Tab extends Screen {
   fresh?(view: View, up: boolean): number;
   /** Brings this card on screen. The tab is open. */
   showCard?(card: string): void;
+  /** Opens Next at that job. */
+  showNext?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
   showSkill?(skill: string): void;
   /** Brings this store's row on screen, open. The tab is open. */
@@ -172,7 +174,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (to.page === "place") { fromTop(node, page, () => go("town")); if (to.part === "work_here") open()?.tab?.showWork?.(); return; }
     go(to.page === "skill" ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
-    else open()?.tab?.showCard?.(to.id);
+    else open()?.tab?.[to.page === "next" ? "showNext" : "showCard"]?.(to.id);
   }
 
   function go(id: TabRow["id"]): void {

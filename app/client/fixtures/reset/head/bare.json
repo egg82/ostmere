@@ -1878,6 +1878,14 @@
     "text": "{skill} {n}"
    },
    {
+    "word": "kept_for",
+    "text": "{store} kept for: {card}"
+   },
+   {
+    "word": "held_for",
+    "text": "{n} kept for: {card}"
+   },
+   {
     "word": "queue_out",
     "text": "Remove"
    },

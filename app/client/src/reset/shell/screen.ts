@@ -23,7 +23,7 @@ export type Column = "scene" | "end";
 
 /** What a link on the page leads to. */
 export interface Where {
-  readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
+  readonly page: "card" | "next" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
   readonly id: string;
   /** Of a store: whose it is. Left out: the first of its name, the town's before an outpost's. */
   readonly at?: string;

@@ -14,6 +14,7 @@ from ....economy.hands.times import round_now
 from ....economy.hands.people import anothers
 from ....economy.limits.floors import floor, spare
 from ....economy.limits.rule_lines import lines
+from ....economy.settling.free import freed_at
 from ....economy.settling.notch import ends_at
 from ....economy.settling.spans import reaches
 from ....economy.stages import under_way
@@ -91,6 +92,6 @@ def _there(d: Desk, store: StoreId, takes: int) -> int | None:
         return None
     day = town.economy.days.get(PLAYER, Day(None))
     on = [(rule, when) for i, rule in enumerate(day.rules) if rule_holds(town, day, i) for when in waits_of(rule)]
-    if any(isinstance(w, OnStore) and w.store == store and not w.over and lines(town, rule, w)[1] < need for rule, w in on):
+    if any(isinstance(w, OnStore) and w.store == store and not w.over and freed_at(town, store, lines(town, rule, w)[1]) < need for rule, w in on):
         return None
     return reaches(d.at.table.rates.get(store, Fraction(0)), d.save.economy.time, takes - spare(town, store))

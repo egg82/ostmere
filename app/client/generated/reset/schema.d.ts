@@ -1178,6 +1178,15 @@ export interface components {
             jobs: number;
         };
         /**
+         * HeldUnits
+         * @description What an entry of Next holds of a store (SC46).
+         */
+        HeldUnits: {
+            card: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            units: components["schemas"]["Units"];
+        };
+        /**
          * HomeLine
          * @description A line of the coming-home scene.
          */
@@ -1249,6 +1258,15 @@ export interface components {
             person: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             because: components["schemas"]["Words"] | null;
+        };
+        /**
+         * KeptStore
+         * @description A store that has too little for it and for what stands above it.
+         */
+        KeptStore: {
+            store: components["schemas"]["Thing"];
+            /** @description The first job above that holds some of it. */
+            job: components["schemas"]["Thing"];
         };
         /**
          * LampState
@@ -2261,6 +2279,11 @@ export interface components {
              * @description As on a tap's row.
              */
             lacks: components["schemas"]["Price"][];
+            /**
+             * Kept
+             * @description As on a tap's row.
+             */
+            kept: components["schemas"]["KeptStore"][];
             /** @description As on a tap's row. */
             held: components["schemas"]["Words"] | null;
         };
@@ -2709,6 +2732,11 @@ export interface components {
             /** Split */
             split: components["schemas"]["Split"][];
             /**
+             * Held
+             * @description In the list's order. What is held is still in the store and in its number.
+             */
+            held: components["schemas"]["HeldUnits"][];
+            /**
              * Rated
              * @description False: hours or carts, so the page says how much is left and no rate.
              */
@@ -2867,6 +2895,11 @@ export interface components {
              * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
              */
             lacks: components["schemas"]["Price"][];
+            /**
+             * Kept
+             * @description Where it lacks none and no flag keeps it back: each store that the entries above need (SC23).
+             */
+            kept: components["schemas"]["KeptStore"][];
             /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
             held: components["schemas"]["Words"] | null;
             /**

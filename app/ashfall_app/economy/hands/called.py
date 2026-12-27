@@ -8,6 +8,7 @@ from ..cardlife.aside import set_aside
 from ..cards import all_day, started, state_of
 from ..limits import rule_lines
 from ..settling.finishing import finishing
+from ..settling.free import start_turns
 from ..settling.notch import stepped
 from ..settling.place import goes_first
 from ..shares import Table
@@ -17,7 +18,7 @@ from ..stores import Town
 from .by_share import lent
 from .cut_in import begin, tap_it
 from .days import one_off, only
-from .heads import away, tap_turns, tappable
+from .heads import away, tappable
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
 from .mixes import Runs, before_next, controlling, queued_mix, retired, rule_holds, runs, shares_now, shares_of
@@ -145,7 +146,7 @@ def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
 
 def marks(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
-    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *tap_turns(town)]
+    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *start_turns(town)]
 
 
 def called(town: Town) -> Economy:
