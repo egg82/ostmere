@@ -47,7 +47,7 @@ assert.ok(fakeDocument.body.contains(noteBox()));
 // a key that would scroll past an end of the words is not passed on to the page; one with words left to go is the browser's
 Object.assign(lines(), { scrollHeight: 689, clientHeight: 330 });
 const kept = (key: string, at: number, shiftKey = false): boolean => {
-  lines().scrollTop = at;
+  Object.assign(lines(), { scrollTop: at });
   const e = Object.assign(new FakeEvent("keydown"), { key, shiftKey });
   lines().dispatchEvent(e);
   return e.defaultPrevented;
