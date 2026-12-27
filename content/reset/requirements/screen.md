@@ -23,7 +23,7 @@ Serves: the owner: "Never enough room on mobile", and other idle games manage it
 |---|---|---|
 | The newest question | 0 to see that it's there, 1 to answer it | 1, a sheet (`ui/asks/asks.ts`) |
 | Your own mix, open for editing | 1 | Edit, in a row that scrolls away on a phone (`ui/hands/hands.ts`) |
-| Another person's day | 2 | Town, then Change (`ui/town/personpage.ts`) |
+| Another person's day | 2 | Town, then the person (SC72) |
 | The stores | 1 | Stores, a tab of its own |
 | The place you were last at, or one a card or question names | 1; 2 from a question, which is opened first, and on a phone 2 from a card, by its mark | Map, then a scroll through its list (`ui/map/mappage.ts`) |
 | Any other place | 2 | the same |
