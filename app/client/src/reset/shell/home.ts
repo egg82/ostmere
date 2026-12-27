@@ -151,6 +151,21 @@ function linkedDay(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw
   };
 }
 
+/** What every tab is given. The strip by the thumb and its Next are Tasks' to draw (work/work.ts); `lend` puts them under a phone's
+ *  Stores, in `page`. */
+function tabContext(ctx: ScreenContext, own: Pick<TabContext, "toDay" | "recount" | "lead">, page: HTMLElement) {
+  const drafts = new Drafts(browserStore()), queue = queueList(ctx), hands = handsRow(ctx, drafts, own.toDay, queue);
+  const tabCtx: TabContext = { ...ctx, ...own, drafts, hands, queue };
+  function lend(next: View): void {
+    if (!phone()) { hands.node.remove(); return; }
+    const seen = ctx.last.of(next, false);
+    hands.draw(seen);
+    queue.draw(seen, false);
+    if (hands.node.parentNode !== page) page.append(hands.node);
+  }
+  return { tabCtx, lend };
+}
+
 /** Opens on the first tab there is, which is the work page. */
 export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const node = el("div", "home-screen");
@@ -165,9 +180,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   /** The `wide()` that Town last had something on it in: its tab stays while the page is so. */
   let town: boolean | null = null;
   const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { forget(); day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
-  const drafts = new Drafts(browserStore()), queue = queueList(ctx);
-  const hands = handsRow(ctx, drafts, toDay, queue);
-  const tabCtx: TabContext = { ...ctx, toDay, drafts, hands, queue, recount, lead: frame.lead };
+  const { tabCtx, lend } = tabContext(ctx, { toDay, recount, lead: frame.lead }, page);
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, page, back.node);
   frame.control(node, page, nav, ctx.more.foot);
@@ -217,7 +230,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next, on!);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
-    if (on === "stores") thumb(next);
+    if (on === "stores") lend(next);
     nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds the Book, from the first screen on
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
@@ -225,14 +238,6 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     ctx.more.draw();
     back.draw();
     if (last.day !== null) { toDay(last.day.owner); again(); }   // Back to a day that a link led away from
-  }
-  /** Stores on a phone has the strip by the thumb under its rows. Tasks draws its own (work/work.ts). */
-  function thumb(next: View): void {
-    if (!phone()) { hands.node.remove(); return; }
-    const seen = ctx.last.of(next, false);
-    hands.draw(seen);
-    queue.draw(seen, false);
-    if (hands.node.parentNode !== page) page.append(hands.node);
   }
   function recount(): void {
     if (!view) return;
