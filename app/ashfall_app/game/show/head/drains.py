@@ -9,14 +9,10 @@ from ....economy.needs.town import at_pace, handed
 from ....economy.stores import MEALS, amount_in
 from ....engine.core.ids import StoreId
 from ....engine.core.units import RATE_SCALE
-from ...screen import DrainView
+from ...screen import EATING, DrainView
 from ..desk import Desk
 from .need import change
 from .store import cause
-
-
-
-EATING = "eating"
 
 
 def drains(d: Desk, store: StoreId) -> tuple[DrainView, ...]:

@@ -17,6 +17,10 @@ from .views.notes import NoteView
 from .work import ClaimView as ClaimView, DayView, GuardView, Named, QueueView, ScreenView, SettingView
 
 
+EATING = "eating"
+"""The line under meals for what everybody eats: its `id`, and the one line with no name of its own."""
+
+
 @dataclass(frozen=True)
 class DrainView:
     """A line under a store: what takes from it all the time (SC82)."""

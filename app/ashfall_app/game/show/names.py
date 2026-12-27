@@ -8,7 +8,7 @@ from ...economy.saying.mix_names import names_of
 from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId, StoreId
 from ..drawn import PersonView
-from ..screen import BillView, ClaimView, RaidView, SkillView, StoreView
+from ..screen import EATING, BillView, ClaimView, RaidView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
 from ..work import REST, TURNED_AWAY, WORK, DayView, Named, QueueRow
@@ -67,7 +67,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.SOURCE, k): card_name(d, CardId(k)) for s in stores for k in _rows_of(s)}
     out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k in _rows_of(s) if k in d.words.causes}
     out |= {(Named.SOURCE, k): called(d, k, d.facts) for s in stores for k in _rows_of(s) if k in d.catalogue.people}
-    if any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
+    unnamed = any(x.row is None and x.id != EATING for s in stores for x in s.drains)   # not always among the sources: one that takes nothing now
+    if unnamed or any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
         out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
     named = names_of(shown_mixes(d), lambda card: card_name(d, card) if card in d.catalogue.cards else "", d.words.page.get("idle", ""))
