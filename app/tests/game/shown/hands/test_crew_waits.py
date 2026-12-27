@@ -19,7 +19,7 @@ from ashfall_app.game.screen import View
 from ashfall_app.game.work import DayView
 from ashfall_app.story.state import Since
 from tests.economy.small import rate, units
-from tests.game.shown.hands.test_crews_job_shown import QUARRY, crewed
+from tests.game.shown.hands.crewed import QUARRY, crewed
 from tests.game.past_opening import past_opening
 from tests.game.shown.test_people_listed import ANN, BOB, HEARTH, begun, late, met
 from tests.story.conftest import compiled

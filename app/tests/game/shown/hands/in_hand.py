@@ -1,4 +1,4 @@
-"""`job` (rulings 462 and 463): the card that the player's hands are on, whoever put them there, and in `rule_on` the rule that did."""
+"""A small town with a line and a job of the player's own, and rules that run them."""
 from dataclasses import replace
 from fractions import Fraction
 

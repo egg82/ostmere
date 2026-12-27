@@ -1,4 +1,4 @@
-"""While a crew's job has a person, the view's `job` on their day names it, as the player's own day names a tapped one (781)."""
+"""A small town with a crew of one or several, its job `walls` and, beside it, its line `ore`."""
 from dataclasses import replace
 from fractions import Fraction
 

@@ -12,7 +12,7 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.api import goals, view
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import StoreView
-from tests.game.shown.head.test_everyday_fill import WALL, cutting, holding, loaded, row
+from tests.game.shown.head.loads import WALL, cutting, holding, loaded, row
 from tests.game.test_start_share import offered
 from tests.story.conftest import made
 

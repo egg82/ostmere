@@ -16,7 +16,7 @@ from ashfall_app.game.actions import Refusal, Send, SetQueue
 from ashfall_app.game.api import act, advance
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR
-from tests.game.shown.hands.test_job_in_hand import made, ruled
+from tests.game.shown.hands.in_hand import made, ruled
 from tests.story import small
 
 CLIMB = CardId("walk")
