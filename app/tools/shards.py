@@ -19,6 +19,7 @@ A_LEAVES = ("tests/saves/catching_up",)   # under A_PATHS but shard D's
 C_LEAVES = ("tests/game/bill", "tests/game/stops")   # under F_PATHS but shard C's
 D_LEAVES = ("tests/game/ahead", "tests/game/pictured")   # under F_PATHS but shard D's
 H_LEAVES = ("tests/game/shown",)   # under F_PATHS but shard H's
+G_LEFT = ("tests/economy/nights",)   # under G_PATHS but shard H's: a third of their time
 # under F_PATHS but shard J's: half of the taps' tests by time, for all of them are too long for either
 J_LEAVES = tuple(f"tests/game/taps/test_{name}.py" for name in ("a_step", "counts_and_cures", "next_counts", "next_takes_all", "over_and_gone", "tap_a_round"))
 E_LEAVES = ("tests/game/opening/cut_in", "tests/game/shown/hands")   # under I_PATHS and H_PATHS but shard E's
@@ -27,7 +28,7 @@ C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire", *C_LEAVES)
 D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts", *D_LEAVES)
 E_PATHS = ("tests/design", "tests/api/reset", *E_LEAVES)
 G_PATHS = ("tests/economy",)
-H_PATHS = H_LEAVES
+H_PATHS = (*H_LEAVES, *G_LEFT)
 I_PATHS = ("tests/game/opening", *I_LEAVES)   # under F_PATHS but shard I's
 J_PATHS = ("tests/story", "tests/scene", "tests/tools", *J_LEAVES)
 F_PATHS = ("tests/game",)
@@ -49,7 +50,7 @@ def shard_args(shard: str) -> list[str]:
     if shard == "f":
         return [*F_PATHS, *(f"--ignore={path}" for path in (*C_LEAVES, *D_LEAVES, *H_LEAVES, *I_PATHS, *J_LEAVES))]
     if shard == "g":
-        return list(G_PATHS)
+        return [*G_PATHS, *(f"--ignore={path}" for path in G_LEFT)]
     if shard == "h":
         return [*H_PATHS, *(f"--ignore={path}" for path in E_LEAVES)]
     if shard == "i":
