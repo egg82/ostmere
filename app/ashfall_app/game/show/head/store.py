@@ -39,7 +39,7 @@ def _added_up(named: tuple[tuple[str | None, int], ...], whole: int) -> tuple[tu
     return tuple((source, by + rest if n == at else by) for n, (source, by) in enumerate(named))
 
 
-def _cause(d: Desk, source: str) -> str:
+def cause(d: Desk, source: str) -> str:
     """What a rate is shown as, so that the rates of one cause are one row. None for a person the player hasn't met, or a card
     they haven't seen."""
     effect = d.catalogue.effects.get(EffectId(source))
@@ -60,7 +60,7 @@ def _by_row(d: Desk, shown: set[CardId], rates: Iterable[tuple[str, Fraction]]) 
     """A card on screen is its own row, another source its cause's, and None is what has no name for the player."""
     of: dict[str | None, Fraction] = {}
     for source, by in rates:
-        row = str(source) if source in shown else _cause(d, str(source)) or None
+        row = str(source) if source in shown else cause(d, str(source)) or None
         of[row] = of.get(row, Fraction(0)) + by
     return of
 

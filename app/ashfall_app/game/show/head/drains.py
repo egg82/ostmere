@@ -2,8 +2,6 @@
 import math
 from fractions import Fraction
 
-from ....design.conditions import Atom, Fact
-from ....design.effects import CardTarget, Cause, PersonTarget
 from ....design.ids import EffectId
 from ....design.parts.town_needs import FiresOut, StoreEmpty
 from ....economy.limits.held import draining
@@ -14,6 +12,9 @@ from ....engine.core.units import RATE_SCALE
 from ...screen import DrainView
 from ..desk import Desk
 from .need import change
+from .store import cause
+
+
 
 EATING = "eating"
 
@@ -28,7 +29,7 @@ def drains(d: Desk, store: StoreId) -> tuple[DrainView, ...]:
         group = tuple(one for one in (name, *d.at.town.plan.beside.get(name, ())) if holds(effects[one].when))
         mine = [line for line in lines if str(line.source) in group]
         takes = -sum((line.want for line in mine), Fraction(0))
-        out.append(DrainView(name, _row(d, group[0]), any(not line.gets for line in mine), math.floor(takes * RATE_SCALE), True,
+        out.append(DrainView(name, cause(d, str(group[0])) or None, any(not line.gets for line in mine), math.floor(takes * RATE_SCALE), True,
                              _costs(d, store, group)))
     return tuple(out)
 
@@ -39,19 +40,6 @@ def _eating(d: Desk) -> tuple[DrainView, ...]:
         return ()
     out = not amount_in(d.at.town.economy, MEALS) and all(line.gets > line.want for line in d.at.table.lines if line.store == MEALS and line.want < 0)
     return (DrainView(EATING, None, out, math.floor(eaten * RATE_SCALE), False, _costs(d, MEALS, ())),)
-
-
-def _row(d: Desk, source: EffectId) -> str | None:
-    """Its row among the store's sources, as `store._cause` has it: None where the player knows no name for it."""
-    match d.catalogue.effects[source].shown_as:
-        case Cause(word):
-            return word if d.cause(word) else None
-        case PersonTarget(person):
-            return person if person in d.met else None
-        case CardTarget(card=card):
-            return card if any(c.id == card for c in d.cards) or d.facts.holds(Atom(Fact.DONE, card)) else None
-        case None:
-            return None
 
 
 def _costs(d: Desk, store: StoreId, group: tuple[EffectId, ...]) -> str | None:
