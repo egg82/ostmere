@@ -42,6 +42,7 @@ const told = (v: View, card: string, blocked: unknown): View => ({ ...v, days: [
 await check((v, card) => told(v, card, block(PLANKS)), "Not enough planks: 3 more needed");
 await check((v, card) => only(v, card, { blocked: null, no_room: true, gives: [{ id: "planks", name: "planks" }] as Card["gives"] }), "Full: planks");
 await check((v, card) => told(v, card, block([], "Held for now.")), "Held for now.");
+await check((v, card) => told(v, card, { ...block([]), waits_for: ["unfelt"], unfelt: "hungry" }), "not hungry");
 
 // a finished job's row keeps its own look and words; its part of both bars is dimmed too
 const done = await open((v, card) => ({ ...v, mixes: v.mixes.map((m) => ({ ...m, parts: m.parts.map((x) => (x.kind === "card" && x.card === card ? { ...x, finished: true } : x)) })) }));
