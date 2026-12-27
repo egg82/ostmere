@@ -68,7 +68,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(economy := doc.get("economy"), dict):
         whole: dict[str, Json] = {"worths": {}}
         doc = {**doc, "economy": whole | economy}
-    doc = bridge_in_two(one_oil(one_store(doc)))
+    doc = one_oil(one_store(doc))
     page = doc.get("page")
     if not isinstance(page, dict):
         return doc
@@ -113,25 +113,6 @@ def _counted(queue: list[Json], economy: dict[str, Json]) -> list[Json]:
             entry = {"times": 1, "began": on, "answered": False, "before_rules": False, "rule_first": False} | {name: value for name, value in entry.items() if name != "until"}
         out.append({"taps": 0, **entry} if isinstance(entry, dict) and "card" in entry else entry)
     return out
-
-
-def bridge_in_two(doc: dict[str, Json]) -> dict[str, Json]:
-    """A save from when road_bridge was one stage of 58 hand-hours. One that B17 has come after has both of its two. What was put into one
-    under way beyond the first stage's 40 is the second's to start with."""
-    story, economy = doc.get("story"), doc.get("economy")
-    if not (isinstance(story, dict) and isinstance(economy, dict)):
-        return doc
-    seen, cards = story.get("seen"), economy.get("cards")
-    if not (isinstance(seen, dict) and isinstance(cards, dict) and isinstance(bridge := cards.get("road_bridge"), dict)):
-        return doc
-    stage, work = bridge.get("stage"), bridge.get("work")
-    put = work.get("start_value") if isinstance(work, dict) else None
-    first = 40 * 3_600_000   # a card's work counts thousandths of a hand-second
-    if stage == 1 and "B17" in seen:
-        bridge = {**bridge, "stage": 2}
-    elif stage == 0 and isinstance(put, int) and put > first:
-        bridge = {**bridge, "given": put - first}
-    return {**doc, "economy": {**economy, "cards": {**cards, "road_bridge": bridge}}}
 
 
 def one_store(doc: dict[str, Json]) -> dict[str, Json]:
