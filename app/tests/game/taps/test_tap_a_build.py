@@ -119,7 +119,7 @@ def test_a_short_round_keeps_the_hands_from_a_build(town: Save, made: Catalogue)
     lacks = seen(wood, made, track).lacks
     assert lacks and lacks.why is Why.BUSY and lacks.card == WOOD
     after = did(wood, made, Send(track, ()))
-    assert hands(after) == WOOD and after.economy.orders.queue == (*wood.economy.orders.queue, QueuedTap(track))
+    assert hands(after) == WOOD and after.economy.orders.queue == (*wood.economy.orders.queue, QueuedTap(track, taps=1))
 
 
 def test_a_dry_store_and_a_trip_refuse_it(town: Save, made: Catalogue) -> None:

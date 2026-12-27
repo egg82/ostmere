@@ -80,7 +80,7 @@ def test_it_takes_the_hands_from_a_card_that_an_entry_or_a_rule_has(put: Callabl
     save = put(at_work(catalogue, fullness=9))
     assert lacks(save, catalogue) is None
     after = tap(save, catalogue, RING, NOW)
-    assert (has_hands(after), after.economy.orders.queue) == (RING, (QueuedTap(RING, began=0), *queue))
+    assert (has_hands(after), after.economy.orders.queue) == (RING, (QueuedTap(RING, began=0, taps=1), *queue))
     work = after.economy.cards[FIRST].work
     assert work is not None and work.start_value == HAND_HOUR
 
@@ -94,7 +94,7 @@ def test_it_takes_the_hands_from_a_line_which_keeps_its_count_and_gets_no_entry(
     assert has_hands(after) == RING
     entry = next((e.done for e in save.economy.orders.queue if isinstance(e, QueuedRun)), save.economy.days[PLAYER].bars.get(CHOP, 0))
     assert entry == HOUR * 1000
-    assert after.economy.orders.queue == (QueuedTap(RING, began=0), *save.economy.orders.queue)
+    assert after.economy.orders.queue == (QueuedTap(RING, began=0, taps=1), *save.economy.orders.queue)
     assert after.economy.days[PLAYER].bars == save.economy.days[PLAYER].bars
 
 
@@ -111,7 +111,7 @@ def test_it_does_not_take_them_from_a_card_that_the_player_tapped() -> None:
     catalogue = made()
     save = at_work(catalogue, fullness=9)
     after = tap(save, catalogue, RING, NOW)
-    assert (has_hands(after), after.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0), QueuedTap(RING)))
+    assert (has_hands(after), after.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0, taps=1), QueuedTap(RING, taps=1)))
     assert lacks(save, catalogue) == Refusal(Why.BUSY, card=FIRST)
 
 
@@ -127,7 +127,7 @@ def test_nor_does_one_with_no_glow_or_that_was_done_once_or_that_can_not_be_star
         assert isinstance(got, Refusal) and got == lacks(save, catalogue)
         return
     assert isinstance(got, Done), got
-    assert (has_hands(got.save), got.save.economy.orders.queue) == (FIRST, (*save.economy.orders.queue, QueuedTap(RING)))
+    assert (has_hands(got.save), got.save.economy.orders.queue) == (FIRST, (*save.economy.orders.queue, QueuedTap(RING, taps=1)))
     assert lacks(save, catalogue) == Refusal(Why.BUSY, card=FIRST)
 
 
@@ -143,3 +143,24 @@ def test_a_cut_anywhere_and_a_page_left_open_give_the_same_save(before: Callable
         assert advance(advance(cut, catalogue, at).save, catalogue, end).save.economy == whole
         seen = visit(visit(cut, catalogue, at, True).save, catalogue, end, True).save.economy
         assert (seen.stores, seen.days, seen.orders, seen.cards) == (whole.stores, whole.days, whole.orders, whole.cards)
+
+
+def test_times_that_were_added_behind_a_tapped_one_are_an_entrys() -> None:
+    """Two of FIRST, one tapped for and one by "Add to Next": the glow waits while the first is under way and cuts in on the second."""
+    catalogue = made()
+    busy = at_work(catalogue, fullness=9)
+    got = act(busy, catalogue, NOW, SetQueue((QueuedTap(FIRST, times=2),)), busy.actions)
+    assert isinstance(got, Done), got
+    assert got.save.economy.orders.queue == (QueuedTap(FIRST, times=2, began=0, taps=1),) and lacks(got.save, catalogue) == Refusal(Why.BUSY, card=FIRST)
+    later = visit(got.save, catalogue, 5 * HOUR, True).save
+    assert later.economy.orders.queue == (QueuedTap(FIRST, began=1),) and lacks(later, catalogue) is None
+    assert has_hands(tap(later, catalogue, RING, 5 * HOUR)) == RING
+
+
+def test_a_tapped_line_is_not_cut_in_on_and_a_list_can_not_say_that_one_was_tapped() -> None:
+    catalogue = made()
+    save = visit(start(catalogue, fullness=9, energy=9), catalogue, HOUR, True).save
+    for by_tap in (True, False):
+        got = act(save, catalogue, HOUR, SetQueue((QueuedRun(CHOP, taps=1),), tapped=by_tap), save.actions)
+        assert isinstance(got, Done) and has_hands(got.save) == CHOP
+        assert lacks(got.save, catalogue) == (Refusal(Why.BUSY, card=CHOP) if by_tap else None)

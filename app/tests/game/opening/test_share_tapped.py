@@ -34,7 +34,7 @@ def test_the_view_offers_the_tap_until_it_is_made() -> None:
     assert isinstance(tapped, Done) and tapped.save.economy.days[PLAYER].tap == SIT
     assert next(c for c in view(tapped.save, made).cards if c.card == SIT).one_tap is None
     again = act(tapped.save, made, HOUR, Send(SIT, ()), tapped.save.actions)
-    assert isinstance(again, Done) and again.save.economy.orders.queue == (QueuedTap(SIT, times=2, began=0),)
+    assert isinstance(again, Done) and again.save.economy.orders.queue == (QueuedTap(SIT, times=2, began=0, taps=2),)
 
 
 def test_every_uncapped_card_of_the_players_time_can_be_in_the_mix_as_on_main() -> None:

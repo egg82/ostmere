@@ -73,7 +73,7 @@ def test_one_that_nobody_queued_is_in_hand_too_with_an_entry_of_its_own() -> Non
     assert not isinstance(done, Refusal)
     got = view(done.save, catalogue)
     assert (got.days[0].job, got.days[0].running, got.queue.on) == ("walk", None, 0)
-    assert done.save.economy.orders.queue == (QueuedTap(CLIMB, began=0),)
+    assert done.save.economy.orders.queue == (QueuedTap(CLIMB, began=0, taps=1),)
 
 
 def test_one_that_a_rule_started_is_in_hand_with_no_entry() -> None:
@@ -83,7 +83,7 @@ def test_one_that_a_rule_started_is_in_hand_with_no_entry() -> None:
     assert (got.days[0].job, got.days[0].running, got.queue.on, save.economy.orders.queue) == ("walk", None, None, ())
 
 
-@pytest.mark.parametrize(("action", "waits"), [(Send(SHED, ()), QueuedTap(SHED)), (SetQueue((QueuedRun(CUT), QueuedTap(CLIMB)), True), QueuedRun(CUT))],
+@pytest.mark.parametrize(("action", "waits"), [(Send(SHED, ()), QueuedTap(SHED, taps=1)), (SetQueue((QueuedRun(CUT), QueuedTap(CLIMB)), True), QueuedRun(CUT, taps=1))],
                          ids=["a_job_that_glows", "a_line_put_in_front"])
 def test_a_tap_that_would_start_something_waits_in_next(action: Send | SetQueue, waits: QueuedTap | QueuedRun) -> None:
     catalogue = catalogue_of()
@@ -146,7 +146,7 @@ def test_it_keeps_the_hands_when_its_own_when_stops_holding() -> None:
     assert (got.job, got.running) == ("walk", None)
     done = act(save, catalogue, 0, Send(SHED, ()), save.actions)
     assert not isinstance(done, Refusal), done
-    assert (done.save.economy.days[PLAYER].tap, done.save.economy.orders.queue) == (CLIMB, (QueuedTap(CLIMB, began=0), QueuedTap(SHED)))
+    assert (done.save.economy.days[PLAYER].tap, done.save.economy.orders.queue) == (CLIMB, (QueuedTap(CLIMB, began=0), QueuedTap(SHED, taps=1)))
 
 
 def test_the_player_is_in_no_party_that_leaves_meanwhile() -> None:

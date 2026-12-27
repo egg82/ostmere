@@ -117,7 +117,7 @@ def test_a_sent_list_keeps_the_place_or_takes_it_out(town: Save, made: Catalogue
     there = save.economy.orders.queue
     kept: tuple[Queued, ...] = (QueuedRun(WOOD, times=4), QueuedRun(WOOD, times=3, before_rules=True))
     got = did(save, made, SetQueue(kept)).economy.orders.queue
-    assert got == (there[0], QueuedRun(WOOD, times=4))
+    assert got == (there[0], QueuedRun(WOOD, times=4, taps=1))
     assert did(save, made, SetQueue((QueuedRun(WOOD),))).economy.orders.queue == (there[1],)
 
 

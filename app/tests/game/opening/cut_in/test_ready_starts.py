@@ -137,10 +137,11 @@ def test_a_line_that_is_short_says_of_what() -> None:
     assert act(save, catalogue()[0], save.economy.time, SetQueue((QueuedRun(SHORT),), tapped=True), save.actions) == row.lacks
 
 
-def test_a_tap_that_a_rule_came_before_waits_in_next() -> None:
+def test_a_tap_that_a_rule_came_before_waits_in_the_place_before_the_rules() -> None:
+    """Ruling 914."""
     made, drawn = catalogue()[0], kept(9200)
     late = done(drawn, SetRules(PLAYER, (TapRule(LOW, LINE),)))
     assert next(c.lacks for c in view(drawn, made).cards if c.card == OTHER) is None
     got = act(late, made, late.economy.time + 3, SetQueue((QueuedRun(OTHER),), tapped=True), late.actions)
     assert isinstance(got, Done), got
-    assert (got.save.economy.days[PLAYER].tap, got.save.economy.orders.queue) == (LINE, (QueuedRun(OTHER),))
+    assert (got.save.economy.days[PLAYER].tap, got.save.economy.orders.queue) == (LINE, (QueuedRun(OTHER, taps=1, before_rules=True),))

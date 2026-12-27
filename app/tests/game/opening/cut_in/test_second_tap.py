@@ -44,7 +44,7 @@ def test_a_tap_that_is_no_cure_waits_in_next_while_another_card_has_the_hands_an
     assert (second.one_tap, second.lacks) == (None, Refusal(Why.BUSY, card=FIRST))
     got = act(save, catalogue, HOUR, Send(SECOND, ()), save.actions)
     assert isinstance(got, Done), got
-    assert (got.save.economy.days[PLAYER].tap, got.save.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0), QueuedTap(SECOND)))
+    assert (got.save.economy.days[PLAYER].tap, got.save.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0, taps=1), QueuedTap(SECOND, taps=1)))
 
 
 @pytest.mark.parametrize("cuts", [(), (2,), (2, 3)])

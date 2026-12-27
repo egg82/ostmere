@@ -79,7 +79,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
 
 def _counted(queue: list[Json], economy: dict[str, Json]) -> list[Json]:
     """The queue from before its entries had a count of times (SC75): each is one, and a tap's `until` is dropped. The first of the card that
-    has the hands is under way, or its step would count for nothing."""
+    has the hands is under way, or its step would count for nothing. None of its times is known to be a tap's: main kept no entry of a tap."""
     days, cards = economy.get("days"), economy.get("cards")
     day = days.get("player") if isinstance(days, dict) else None
     tap = day.get("tap") if isinstance(day, dict) else None
@@ -92,7 +92,7 @@ def _counted(queue: list[Json], economy: dict[str, Json]) -> list[Json]:
             on = stage if entry["card"] == tap else None
             stage = None if on is not None else stage
             entry = {"times": 1, "began": on, "answered": False, "before_rules": False, "rule_first": False} | {name: value for name, value in entry.items() if name != "until"}
-        out.append(entry)
+        out.append({"taps": 0, **entry} if isinstance(entry, dict) and "card" in entry else entry)
     return out
 
 

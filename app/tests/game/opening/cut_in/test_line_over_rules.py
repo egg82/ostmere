@@ -27,12 +27,12 @@ def test_over_a_rules_mix() -> None:
     save = advance(ruled(made(), MixRule(Otherwise(), DOZING.id)), made(), AT).save
     assert save.economy.days[PLAYER].tap is None
     got = started(save).economy
-    assert (got.days[PLAYER].tap, got.orders.queue) == (DOZE, (QueuedRun(DOZE),))
+    assert (got.days[PLAYER].tap, got.orders.queue) == (DOZE, (QueuedRun(DOZE, taps=1),))
 
 
 @pytest.mark.parametrize(("rules", "sends", "behind"), [
     ((TapRule(TIRED, FIRST),), (), ()),
-    ((), (Send(FIRST, ()),), (QueuedTap(FIRST),))],
+    ((), (Send(FIRST, ()),), (QueuedTap(FIRST, taps=1),))],
     ids=["a rule's job", "their own"])
 def test_over_a_job(rules: tuple[Rule, ...], sends: tuple[Action, ...], behind: tuple[QueuedTap, ...]) -> None:
     catalogue = made()
@@ -43,5 +43,5 @@ def test_over_a_job(rules: tuple[Rule, ...], sends: tuple[Action, ...], behind: 
         save = got.save
     assert save.economy.days[PLAYER].tap == FIRST
     after = started(save)
-    assert (after.economy.days[PLAYER].tap, after.economy.orders.queue) == (DOZE, (QueuedRun(DOZE), *behind))
+    assert (after.economy.days[PLAYER].tap, after.economy.orders.queue) == (DOZE, (QueuedRun(DOZE, taps=1), *behind))
     assert after.economy.cards[FIRST] == replace(save.economy.cards[FIRST], tapped=False), "what was done of it is kept"

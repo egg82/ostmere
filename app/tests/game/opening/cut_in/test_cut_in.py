@@ -77,7 +77,7 @@ def test_a_cure_of_a_need_that_shows_takes_the_hands_and_the_job_goes_to_the_que
     catalogue = made(**first)
     save = tap(at_work(catalogue), catalogue, MEAL, 2 * HOUR)
     assert has_hands(save) == MEAL
-    assert save.economy.orders.queue == (QueuedTap(MEAL, began=0), QueuedTap(FIRST))
+    assert save.economy.orders.queue == (QueuedTap(MEAL, began=0, taps=1), QueuedTap(FIRST, taps=1))
     work = save.economy.cards[FIRST].work
     assert work is not None and work.start_value == HAND_HOUR
 
@@ -118,7 +118,7 @@ def test_a_cure_whose_need_does_not_show_and_a_card_that_is_no_cure_wait_in_next
     save = at_work(catalogue, fullness=fullness)
     assert next(c.lacks for c in view(save, catalogue).cards if c.card == card) == Refusal(Why.BUSY, card=FIRST, unfelt=unfelt)
     after = tap(save, catalogue, card, 2 * HOUR)
-    assert (has_hands(after), after.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0), QueuedTap(card)))
+    assert (has_hands(after), after.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0, taps=1), QueuedTap(card, taps=1)))
 
 
 def test_one_cure_does_not_cut_in_on_another() -> None:
@@ -126,7 +126,7 @@ def test_one_cure_does_not_cut_in_on_another() -> None:
     save = visit(start(catalogue, fullness=1, energy=1), catalogue, HOUR, True).save
     save = tap(save, catalogue, NAP, HOUR)
     after = tap(save, catalogue, MEAL, HOUR)
-    assert (has_hands(after), after.economy.orders.queue) == (NAP, (QueuedTap(NAP, began=0), QueuedTap(MEAL)))
+    assert (has_hands(after), after.economy.orders.queue) == (NAP, (QueuedTap(NAP, began=0, taps=1), QueuedTap(MEAL, taps=1)))
 
 
 def test_the_view_offers_the_cure_and_not_the_rest() -> None:
@@ -157,13 +157,13 @@ def by_rule(s: Save, card: CardId = FIRST) -> Save:
 def test_a_job_that_an_entry_or_a_rule_that_is_on_has_gets_no_second_entry(own: Callable[[Save], Save], kept: tuple[QueuedTap, ...]) -> None:
     catalogue = made()
     save = own(at_work(catalogue))
-    assert tap(save, catalogue, MEAL, 2 * HOUR).economy.orders.queue == (QueuedTap(MEAL, began=0), *kept)
+    assert tap(save, catalogue, MEAL, 2 * HOUR).economy.orders.queue == (QueuedTap(MEAL, began=0, taps=1), *kept)
 
 
 def test_a_rule_that_is_on_taps_its_card_before_the_job_comes_back() -> None:
     catalogue = made()
     save = advance(tap(by_rule(at_work(catalogue), SECOND), catalogue, MEAL, 2 * HOUR), catalogue, 3 * HOUR + 1).save
-    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (SECOND, 0, (QueuedTap(FIRST),))
+    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (SECOND, 0, (QueuedTap(FIRST, taps=1),))
 
 
 @pytest.mark.parametrize("first", STAGED)
