@@ -4,7 +4,7 @@
 {"field": "for", "phrase": "bed", "rates": ["i-6/r_covers_bed", "i-6/r_stones_bed"], "kind": "card", "ids": ["i-6/more_beds"]}
 {"field": "for", "phrase": "bed", "rates": ["ii-6/r_frost_covers", "ii-6/r_frost_stones"], "kind": "state", "ids": ["late_beds"]}
 {"field": "for", "phrase": "bed", "rates": ["i-6/r_ash_beds", "i-6/r_ash_beds_crop"], "kind": "store", "ids": ["beds"]}
-{"field": "for", "phrase": "bed", "rates": ["iii-4/r_tired_ash"], "kind": "measured", "ids": ["game:quickened_beds"]}
+{"field": "for", "phrase": "bed", "rates": ["iii-4/r_tired_ash", "iii-5/r_fed_beds_ash"], "kind": "measured", "ids": ["game:quickened_beds"]}
 {"field": "for", "phrase": "bed with no pelt", "kind": "card", "ids": ["v-1/clear_beds"]}
 {"field": "for", "phrase": "bound_lamp", "kind": "state", "ids": ["lamps_bound"]}
 {"field": "for", "phrase": "bound_lamp_more_than_last", "kind": "state", "ids": ["lamps_bound"]}
@@ -932,7 +932,6 @@
 {"field": "scope", "phrase": "nets", "kind": "when", "ids": ["nets_way=traps"]}
 {"field": "scope", "phrase": "newt", "kind": "when", "ids": ["newt_is=shelf"]}
 {"field": "scope", "phrase": "next Clear", "kind": "when", "ids": ["season=clear"]}
-{"field": "scope", "phrase": "next sowing", "kind": "event", "ids": ["game:next_sowing"]}
 {"field": "scope", "phrase": "night gallery", "kind": "when", "ids": ["ralph_sees"]}
 {"field": "scope", "phrase": "night_lamps", "kind": "when", "ids": ["guard_line=lamps"]}
 {"field": "scope", "phrase": "night_stakes", "kind": "card", "ids": ["ii-3/night_stakes"]}

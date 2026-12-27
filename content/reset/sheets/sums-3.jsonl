@@ -225,10 +225,12 @@
 {"stretch": "iii-4", "from": "r_at_forge", "source": "rate:iii-4/r_at_forge"}
 {"stretch": "iii-4", "from": "r_at_gallery", "source": "rate:iii-4/r_at_gallery"}
 {"stretch": "iii-4", "from": "r_at_beds, as a percent more", "source": "(rate:iii-4/r_at_beds - 1) * 100"}
+{"stretch": "iii-4", "from": "r_at_beds_tired, as a percent more", "source": "(rate:iii-4/r_at_beds_tired - 1) * 100"}
 {"stretch": "iii-4", "from": "r_feed_2", "source": "rate:iii-4/r_feed_2"}
 {"stretch": "iii-5", "from": "r_fed_forge", "source": "rate:iii-5/r_fed_forge"}
 {"stretch": "iii-5", "from": "r_fed_gallery", "source": "rate:iii-5/r_fed_gallery"}
 {"stretch": "iii-5", "from": "r_fed_beds, as a percent more", "source": "(rate:iii-5/r_fed_beds - 1) * 100"}
+{"stretch": "iii-5", "from": "r_fed_beds_tired, as a percent more", "source": "(rate:iii-5/r_fed_beds_tired - 1) * 100"}
 {"stretch": "iii-5", "from": "r_moves with r_feed_* at three feeds", "source": "rate:iii-4/r_moves + rate:iii-4/r_feed_1 + rate:iii-4/r_feed_2 + rate:iii-4/r_feed_3"}
 {"stretch": "iii-8", "from": "what a run costs in roots now: r_price_full, less r_price_sticks_each or r_price_sticks_some, and r_price_elder", "source": "game:run_price_base"}
 {"stretch": "iii-8", "from": "r_price_refused: an eighth of the price after Marian's sticks, in roots", "source": "round(rate:iii-8/r_price_refused * game:run_price_base)", "as": "words"}
