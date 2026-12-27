@@ -1,16 +1,18 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
-import { scrollPage, wide } from "../frame/scroll";
+import { phone, scrollPage, wide } from "../frame/scroll";
 import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
 import { freshStores, storesTab } from "../head/storespage";
 import { bookTab } from "../book/book";
 import { keptOf } from "../book/kept";
 import { browserStore, Drafts } from "../mixes/drafts";
+import { handsRow } from "../mixes/hands";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { rulesTab } from "../mixes/rules/page";
 import { placesTab } from "../places/list";
 import { placePage } from "../places/page";
+import { queueList, type QueueList } from "../queue/list";
 import { TOWN } from "../places/town";
 import { newCards, newOnTown, workPage } from "../work/work";
 import { bookOpen, storesShown, townOpen } from "./parts";
@@ -25,6 +27,9 @@ export interface TabContext extends ScreenContext {
   toDay(owner: string, mix?: string, made?: (mix: string) => void): void;
   /** The mixes as they were left, not saved. */
   readonly drafts: Drafts;
+  /** A phone's strip by the thumb (mixes/hands.ts) and the Next it opens. Tasks and Stores have them (972). */
+  readonly hands: ReturnType<typeof handsRow>;
+  readonly queue: QueueList;
   /** Over everything else in a wide page's panel (frame/frame.ts). */
   readonly lead: HTMLElement;
   /** The tab's screen has turned to another of its pages, or looked at something: its count and where the player is. */
@@ -160,7 +165,9 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   /** The `wide()` that Town last had something on it in: its tab stays while the page is so. */
   let town: boolean | null = null;
   const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { forget(); day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
-  const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
+  const drafts = new Drafts(browserStore()), queue = queueList(ctx);
+  const hands = handsRow(ctx, drafts, toDay, queue);
+  const tabCtx: TabContext = { ...ctx, toDay, drafts, hands, queue, recount, lead: frame.lead };
   nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, page, back.node);
   frame.control(node, page, nav, ctx.more.foot);
@@ -210,6 +217,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next, on!);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
+    if (on === "stores") thumb(next);
     nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds the Book, from the first screen on
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
@@ -217,6 +225,14 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     ctx.more.draw();
     back.draw();
     if (last.day !== null) { toDay(last.day.owner); again(); }   // Back to a day that a link led away from
+  }
+  /** Stores on a phone has the strip by the thumb under its rows. Tasks draws its own (work/work.ts). */
+  function thumb(next: View): void {
+    if (!phone()) { hands.node.remove(); return; }
+    const seen = ctx.last.of(next, false);
+    hands.draw(seen);
+    queue.draw(seen, false);
+    if (hands.node.parentNode !== page) page.append(hands.node);
   }
   function recount(): void {
     if (!view) return;

@@ -16,7 +16,7 @@ import { Strip } from "./strip";
 /** The tabs that take the middle too. */
 const WIDE_TABS: readonly string[] = ["map", "book"];
 /** The tabs that have the strip on a phone (SC77). */
-const STRIP_TABS: readonly string[] = ["work", "town"];
+const STRIP_TABS: readonly string[] = ["work", "stores", "town"];
 
 export class Frame {
   readonly node = el("div", "game");
