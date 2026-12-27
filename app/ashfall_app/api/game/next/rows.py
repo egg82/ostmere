@@ -88,7 +88,7 @@ class MixRow(Wire):
     mix: Id
     name: Words
     until: Annotated[StoreReached | ShareReached | SkillReached, Field(discriminator="kind")]
-    waits: bool
+    cant_start: bool
     """Nothing in it can run now: it keeps its place, and what is under it goes on."""
     job: Id | None
     """Of one that waits, its first job, whose reason the row gives. Null: it runs, or has none to give."""

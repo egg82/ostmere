@@ -12,7 +12,7 @@ const up = async (stopped: boolean): Promise<Page> => page(["largest_mix"], (ser
     ...v,
     queued_on: null,
     mixes: v.mixes.map((m, i) => (i === 0 && stopped ? { ...m, retired } : m)),
-    queued: [{ kind: "mix", mix: v.mixes[0]!.mix, name: v.mixes[0]!.name, until: { kind: "skill", skill: "s", name: "S", level: 2 } }],
+    queued: [{ kind: "mix", mix: v.mixes[0]!.mix, name: v.mixes[0]!.name, until: { kind: "skill", skill: "s", name: "S", level: 2 }, cant_start: false, job: null, lacks: [], held: null }],
   }));
 });
 const said = (p: Page): string => p.root.querySelector(".tq-queue-list")!.querySelector(".tq-row small")!.textContent;
