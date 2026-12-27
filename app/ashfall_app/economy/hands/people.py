@@ -204,12 +204,10 @@ class Folk:
         return not keeps_to_mix(self.town, who, crew) and all(runs(self.town, whose).card is None for whose in (who, crew) if whose)
 
     def rest_of(self, who: PersonId, day: tuple[Shares, ...]) -> Shares:
-        """The part of a tired town's rest in a mix that nobody has set, equal to that of each other job in it. A job of their own, and a store it waits for, go before it."""
+        """While the town is tired, half of a mix that nobody has set rests, however many jobs it has (942). A job of their own, and a store it waits for, go before it."""
         if not self.mix_unset(who) or not (rest := rests(self.town, self.for_all)) or firsts(self.town, who, self.own(who)) or self._makers(who, tuple(card.id for card in self.open)):
             return {}
-        mix = (self.work_of(crew) if (crew := self.crew_of.get(who)) else ()) or self._that_can(shares_now(self.town, who), {card.id for card in self.open})
-        jobs = {*rest, *(mix or alike((*self.for_all, *self.own(who))))[0]}
-        return {card: Fraction(1, len(jobs)) for card in rest if any(card in plan for plan in day)}
+        return {card: Fraction(1, 2 * len(rest)) for card in rest if any(card in plan for plan in day)}
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""

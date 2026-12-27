@@ -1,5 +1,5 @@
 """A mix that nobody has set looks after hunger and tiredness (SC41; format.md, "Standing cards"): being away is the same as staying while both
-needs come and go, rest has its equal part and no more, and a mix that the player set does only what is in it."""
+needs come and go, half of it rests while the town is tired, and a mix that the player set does only what is in it."""
 from collections.abc import Iterator
 from dataclasses import replace
 from fractions import Fraction
@@ -17,7 +17,7 @@ from tests.economy.test_empty_stores import HOUR
 
 NEEDS = (TownNeed("hungry", (NeedOn(StoreEmpty(StoreId("meals")), Fraction(20), ALWAYS),), ()),
          TownNeed("tired", (NeedOn(WorkedOut(Fraction(12)), Fraction(20), ALWAYS),), ()))
-RESTS = Standing((), (), None, None, None, meets=Meets("tired", (Gives(Fraction(72), ALWAYS),)))
+RESTS = Standing((), (), None, None, None, meets=Meets("tired", (Gives(Fraction(12), ALWAYS),)))
 OTHERS = ("clay", "stone", "sand", "moss", "bark", "reeds", "flint", "resin")
 """So many that an equal part of the pot doesn't feed them all."""
 END = 72 * HOUR
@@ -52,7 +52,7 @@ def test_away_is_the_same_as_staying_while_both_needs_come_and_go() -> None:
         assert sum(a and not b for a, b in zip(on, on[1:])) >= 2, f"{need} ends and comes on again"
 
 
-def test_rest_has_an_equal_part_and_a_mix_that_is_set_does_what_it_says() -> None:
+def test_half_of_it_rests_and_a_mix_that_is_set_does_what_it_says() -> None:
     both = 0
     for look in seen(1977):
         now = look.now()
@@ -61,7 +61,7 @@ def test_rest_has_an_equal_part_and_a_mix_that_is_set_does_what_it_says() -> Non
         hands = each[PersonId("m0")]
         whole = sum(hands.values())
         if "tired" in needs:
-            assert hands[CardId("rest")] == whole / 11
+            assert hands[CardId("rest")] == whole / 2
         if needs >= {"tired", "hungry"}:
             both += 1
             assert hands.keys() <= {CardId("rest"), CardId("dig"), CardId("cook_pot")}
