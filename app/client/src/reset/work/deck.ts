@@ -28,7 +28,8 @@ function outSection() {
 
 function drawOut(ctx: ScreenContext, to: ReturnType<typeof outSection>, view: View, row: HTMLElement | null): void {
   const card = view.cards.find((c) => c.card === view.away_on), home = card?.back_at ?? card?.ready_at ?? null;
-  to.box.hidden = card === undefined || home === null;
+  to.box.hidden = card === undefined;
+  to.said.hidden = home === null;
   if (card && home !== null) setText(to.said, ctx.word("away_home", { where: card.name, t: lasting(home - ctx.now()) }));
   only(to.list, row ? [row] : []);
 }
