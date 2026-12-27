@@ -46,7 +46,6 @@ def test_a_load_that_ends_first_is_left_out_of_the_time(cutting: Save, made: Cat
     assert bare.now is not None and lying.now is not None
     assert lying.now.rate > bare.now.rate, "the amount moves as the load has it"
     assert times(lying) == times(bare)
-    assert lying.now.rate + lying.carted == bare.now.rate + bare.carted, "the figure beside the time goes by the same law"
 
 
 def test_a_store_full_before_the_load_ends_says_when(cutting: Save, room: int, made: Catalogue) -> None:

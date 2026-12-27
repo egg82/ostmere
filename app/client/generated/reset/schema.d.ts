@@ -2746,10 +2746,7 @@ export interface components {
              * @description Everything that changes the rate, adding up to it: `now.rate` and `carted`.
              */
             sources: components["schemas"]["Source"][];
-            /**
-             * @description What `now` leaves out of the rate: what carts take a load at a time, less what a lying load brings that ends first. The page writes it with
-             *     the rate. Not above 0.
-             */
+            /** @description What of the rate carts take a load at a time: the page writes it with the rate, and `now` leaves it out. Not above 0. */
             carted: components["schemas"]["Rate"];
             /**
              * Wants

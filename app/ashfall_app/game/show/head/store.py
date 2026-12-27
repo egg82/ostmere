@@ -117,20 +117,19 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
     return max(over - used, NONE) / over if over else NONE
 
 
-def passing_loads(d: Desk, at: Instant, store: StoreId, there: int, top: int | None, total: Fraction) -> dict[str, Fraction]:
-    """What lying loads bring it that its rate and times leave out, by load: of a load that ends before the store is at `top`, with no rule to
-    lay the next."""
+def passing_loads(d: Desk, at: Instant, store: StoreId, there: int, top: int | None, total: Fraction) -> Fraction:
+    """What lying loads bring it that its times leave out: of a load that ends before the store is at `top`, with no rule to lay the next."""
     now = d.save.economy.time
     ruled = _ruled(d)
     full = reaches(total, now, top - there) if top is not None else None
-    passing = dict[str, Fraction]()
+    passing = Fraction(0)
     for line in at.table.lines:
         card = d.catalogue.cards.get(CardId(line.source))
         if line.store != store or line.gets <= 0 or card is None or not by_load(card) or card.id in ruled:
             continue
         ends = reaches(at.table.rates.get(count_of(card), Fraction(0)), now, -lies(d.save.economy.stores, card))
         if ends is not None and (full is None or ends < full):
-            passing[line.source] = passing.get(line.source, NONE) + line.gets
+            passing += line.gets
     return passing
 
 
@@ -167,6 +166,9 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     ordered = [(str(source), n / (7 * 24)) for source, of, n in on_order(d.at.town) if of == store]
     filled = sum((gets for _, gets in lines), NONE) - sum((line.gets for line in d.at.table.lines if line.store == store), NONE)
     total = rate + filled + sum(by for _, by in (*carts, *ordered))
+    of = _by_row(d, shown, (*lines, *((source, by) for source, by in (*carts, *ordered) if by)))
+    rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
+    named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
     if seg is None and not d.first_day:   # past the opening nobody has counted it (SC47)
         return StoreView(store, None, None, _limit(d, store), (), makes, (), None, None, new, rated=rated)
@@ -175,13 +177,9 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
         return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), _limit(d, store), (), makes, (), None, None, new,
                          rated=rated)
     there = seg.start_value
-    loads = passing_loads(d, d.at, store, there, top, total)
-    passing = sum(loads.values(), NONE)
-    of = _by_row(d, shown, (*((source, by) for source, by in lines if source not in loads), *((source, by) for source, by in (*carts, *ordered) if by)))
-    rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
-    named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
-    whole, summed = math.floor(rate * RATE_SCALE), math.floor((total - passing) * RATE_SCALE)
+    whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
+    passing = passing_loads(d, d.at, store, there, top, total)
     laid = sum((by for _, by in carts[len(taken):]), Fraction(0))   # not a cart: it goes by no dawn
     fills, empties = _times(d, store, there, top, rate - passing + laid, total - passing, sum(n for _, n in taken))
     room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
