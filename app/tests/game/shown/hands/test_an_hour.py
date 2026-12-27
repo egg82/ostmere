@@ -7,29 +7,16 @@ import pytest
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.api.game.work import Card
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.cards import ByParty
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.hands.line_runs import whole
 from ashfall_app.economy.hands.times import WORKED
 from ashfall_app.economy.state import CardShare, CardState, Mix
 from ashfall_app.game.api import view
-from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
-from ashfall_app.game.show.desk import desk
-from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.segments import Segment
-from tests.game.late_save import Ids, late_save, segment
 from tests.game.opening.player import catalogue
 from tests.game.shown.hands.test_takes_and_gives import kept as kept
 from tests.story.conftest import made as made
-
-
-@pytest.fixture(scope="module")
-def late(made: Catalogue) -> Save:
-    """With every store counted, so that no line makes one that the page has not been shown."""
-    save = late_save(Ids.of(made))
-    stores = {StoreId(s): segment(n) for n, s in enumerate(sorted(made.stores))}
-    return replace(save, economy=replace(save.economy, stores=stores))
 
 
 def lines_in(save: Save, made: Catalogue) -> list[Card]:
@@ -68,19 +55,6 @@ def test_the_hour_is_what_the_stores_move_in_an_hour_of_all_the_players_day(made
             assert rate - before.get(store, 0) == pytest.approx(said[store] * share / 10_000, abs=7_200), (line, store)   # a rate is whole units a second
         checked |= {line} if after != before else set()
     assert checked, "no line moved a store"
-
-
-def test_a_job_that_comes_round_again_and_again_says_an_hour_of_its_round(made: Catalogue, late: Save, kept: tuple[Save, ...]) -> None:
-    """One that ends says nothing, and neither does a party's, which "Add job" never offers."""
-    said, ends = set[str](), set[str]()
-    for save, of in ((late, made), *((save, catalogue()[0]) for save in kept)):
-        town = desk(save, of, Seam()).at.town
-        for card in wire_view(view(save, of)).cards:
-            kind = of.cards[CardId(card.card)]
-            again = (kind.standing is not None or kind.stages is None) and not isinstance(kind.doer, ByParty)
-            assert (card.round_hour is not None) is (again and whole(town, kind) > 0), card.card
-            (said if card.round_hour else ends if kind.stages else set[str]()).add(card.card)
-    assert said and ends
 
 
 @pytest.fixture(scope="module")

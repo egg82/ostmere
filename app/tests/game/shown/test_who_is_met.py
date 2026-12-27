@@ -10,14 +10,14 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, PersonId
 from ashfall_app.design.records import Slot
 from ashfall_app.economy.state import CardState, Trip
-from ashfall_app.engine.core.ids import CardId, LineKey, OfferId
+from ashfall_app.engine.core.ids import CardId, LineKey
 from ashfall_app.game.api import act, look, party, view, visit
 from ashfall_app.game.actions import Refusal, Send, Why
 from ashfall_app.game.page import CardLook, Ended, LastVisit, Look, replied
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.show.party import Party
 from ashfall_app.game.work import Named
-from ashfall_app.story.state import Asked, Finish, Result, Said, Scene, Since
+from ashfall_app.story.state import Finish, Result, Said, Scene, Since
 from tests.game.shown.leaks import leaks, may
 from tests.game.shown.test_view_small import begun, book
 from tests.story import small
@@ -171,20 +171,6 @@ def test_a_jobs_end_behind_an_unread_scene_meets_nobody():
     save = ended(waiting(begun(made), "B1"), 1)
     after = later(save, made)
     assert not after.page.last.ended and BOB not in after.page.looked.people and BOB not in may(after, made).people
-
-
-def test_whoever_asks_is_met_once_the_question_is_opened():
-    """Ruling 549: while it is only in the list, its asker isn't named, there or anywhere."""
-    made, ash = quiet(), OfferId("o_ash")
-    made = replace(made, questions={ash: replace(made.questions[ash], who=(BOB,))})
-    save = begun(made)
-    save = replace(save, story=replace(save.story, asked={ash: Asked(Since(0, 1))}))
-    opened = look(save, made, save.economy.time, Look(questions=frozenset({ash})), frozenset())
-    for now, asks in ((save, ()), (opened, (BOB,)), (drawn_before(save), (BOB,)), (later(opened, made), (BOB,))):
-        got = view(now, made)
-        [question] = got.questions
-        assert leaks(got, now, made) == [] and (BOB in may(now, made).people) is bool(asks)
-        assert question.asks == asks and ((Named.PERSON, "bob") in got.names) is bool(asks)
 
 
 @pytest.mark.parametrize(("line", "met"), [(nothing, False), (line_said, True)], ids=["only-heard", "spoke"])

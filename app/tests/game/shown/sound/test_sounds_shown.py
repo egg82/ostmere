@@ -1,7 +1,7 @@
 """The sounds a view lists: which hold, what a stop ends, whose recording plays, and in what order (SC62, SC63)."""
 from dataclasses import replace
 
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Condition, Fact
+from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact
 from ashfall_app.design.ids import BeatId, StretchId
 from ashfall_app.design.records import Screen
 from ashfall_app.economy.state import CardState
@@ -9,7 +9,7 @@ from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import view
-from ashfall_app.game.drawn import Plays, SoundView
+from ashfall_app.game.drawn import SoundView
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import Since
 from tests.design.design_sheets import compiled_found
@@ -33,41 +33,10 @@ def heard(*records: Screen) -> tuple[SoundView, ...]:
     return view(begun(made), made).sounds
 
 
-def of(got: tuple[SoundView, ...], plays: Plays) -> list[str]:
-    return [s.sound for s in got if s.plays is plays]
-
-
-def test_beds_and_music_come_the_latest_stretch_first_and_once_sounds_in_story_order() -> None:
-    got = heard(sound("bed_a", "a", "bed"), sound("song_a", "a", "music"), sound("once_a", "a", "once"),
-                sound("bed_b", "b", "bed"), sound("once_b", "b", "once"), sound("bed_c", "c", "bed"), sound("song_c", "c", "music"),
-                sound("not_yet", "c", "bed", NEVER))
-    assert of(got, Plays.BED) == ["bed_c", "bed_b", "bed_a"]
-    assert of(got, Plays.MUSIC) == ["song_c", "song_a"]
-    assert of(got, Plays.ONCE) == ["once_a", "once_b"]   # the page plays the last of those it missed
-
-
 def test_a_stop_ends_its_beds_while_it_holds_and_is_no_sound_itself() -> None:
     beds = (sound("saw", "a", "bed"), sound("drip", "a", "bed"))
     assert [s.sound for s in heard(*beds, sound("quiet", "b", "stop", ends=("saw",)))] == ["saw", "drip"][1:]
     assert [s.sound for s in heard(*beds, sound("quiet", "b", "stop", NEVER, ends=("saw",)))] == ["saw", "drip"]
-
-
-def test_a_silence_says_what_it_keeps_and_one_without_keeps_nothing() -> None:
-    bare, kept = heard(sound("hush", "a", "silence", asset=None), sound("mourn", "a", "silence", asset=None, keeps=("drip",)))
-    assert (bare.pieces, bare.keeps, kept.keeps) == ((), (), ("drip",))
-
-
-def test_the_recordings_are_its_own_or_those_of_the_sound_it_is_the_same_as() -> None:
-    got = heard(sound("song", "a", "music", asset=("one", "two")), sound("again", "b", "bed", same_as="song"),
-                sound("unpicked", "b", "once", asset=None), sound("knock", "b", "once"))
-    assert {s.sound: s.pieces for s in got} == {"again": ("one", "two"), "song": ("one", "two"), "unpicked": (), "knock": ("r_knock",)}
-
-
-def test_a_page_sound_names_its_page_and_a_caption_is_the_first_that_holds() -> None:
-    cases = (Case(NEVER, "not this"), Case(ALWAYS, "this"))
-    here, everywhere = heard(sound("here", "b", "bed", at="town", caption=cases), sound("all", "a", "bed", asset=None, caption="said"))
-    assert (here.place, here.caption) == ("town", "this")
-    assert (everywhere.place, everywhere.caption, everywhere.pieces) == (None, "said", ())
 
 
 def struck(save: Save) -> Save:

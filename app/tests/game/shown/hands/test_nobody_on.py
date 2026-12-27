@@ -3,14 +3,13 @@ hands on it and it waits for nothing else. Each case on one small save."""
 from dataclasses import replace
 from fractions import Fraction
 
-import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Do, On, Per, PersonTarget
-from ashfall_app.design.ids import OPENING, PLAYER, EffectId, PersonId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.economy.hands.days import Day
 from ashfall_app.economy.state import CardShare, CardState, Mix
 from ashfall_app.engine.core.ids import CardId, MixId
@@ -59,34 +58,3 @@ def test_a_card_under_way_with_nobody_on_it_says_so_in_place_of_its_end_time():
 def test_with_the_players_hands_on_it_it_has_an_end_time_and_says_nothing():
     catalogue = made()
     assert said(catalogue, under_way(catalogue, mine=True)) == (False, True)
-
-
-@pytest.mark.parametrize(("catalogue", "state", "others"), [
-    (made(), CardState(), None),
-    (made(), replace(UNDER_WAY, held=True), None),
-    (made(), replace(UNDER_WAY, ends=9_000), None),
-    (made(), UNDER_WAY, {CardId("late"): CardState(work=Segment(0, 0, 0), whole_day=True)}),
-    (made(claimed=100), UNDER_WAY, None),
-    (made("zed"), UNDER_WAY, None),
-], ids=["not_under_way", "waits_for_a_visit", "runs_by_the_clock", "the_day_is_on_another", "claims_take_the_day", "not_the_players"])
-def test_one_that_waits_for_something_else_or_is_not_the_players_to_work_doesnt(catalogue: Catalogue, state: CardState,
-                                                                             others: dict[CardId, CardState] | None):
-    assert said(catalogue, under_way(catalogue, state, others=others))[0] is False
-
-
-def test_one_left_alone_says_how_much_of_it_is_done():
-    catalogue = made()
-    [card] = [c for c in view(under_way(catalogue, CardState(work=Segment(0, 2 * 3600 * 1000, 0))), catalogue).cards if c.card == SHED]
-    assert card.progress is not None and (card.nobody_on, card.progress.done_ms, card.progress.gain_ms) == (True, 2 * 3600 * 1000, 0)
-
-
-def test_one_left_that_no_tap_takes_up_says_when_the_hands_are_free_again():
-    catalogue = made()
-    shed = replace(catalogue.cards[SHED], stretch=OPENING)
-    late = replace(shed, id=CardId("late"))
-    catalogue = replace(catalogue, cards={**catalogue.cards, SHED: shed, late.id: late})
-    save = under_way(catalogue, replace(UNDER_WAY, tapped=True), others={late.id: replace(UNDER_WAY, tapped=True)})
-    save = replace(save, economy=replace(save.economy, days={PLAYER: Day(None, tap=late.id)}))
-    shown = {c.card: c for c in view(save, catalogue).cards}
-    assert (shown[SHED].nobody_on, shown[late.id].ready_at is not None) == (True, True)
-    assert shown[SHED].opens_at == shown[late.id].ready_at

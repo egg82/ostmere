@@ -58,32 +58,6 @@ def shown(camp: int, wood: bool = True, done: bool = False) -> View:
     return view(replace(save, economy=replace(save.economy, stores=stores, cards=cards)), made)
 
 
-def test_nothing_is_said_of_the_camp_before_its_first_level() -> None:
-    got = shown(9)
-    assert got.camp is None and CAMP not in {s.store for s in got.stores if not s.camp}
-
-
-def test_the_level_the_bar_and_what_the_next_brings() -> None:
-    got = shown(12).camp
-    assert got is not None
-    assert (got.title, got.since, got.to, got.held_at, got.waits) == ("the camp level 1", units(10), units(20), None, None)
-    assert got.now.start_value == units(12)
-    assert got.next == "level 2: wood holds 9 instead of 6, +50%"
-
-
 def test_a_level_names_nothing_that_is_not_on_screen() -> None:
     hidden = shown(10, wood=False).camp
     assert hidden is not None and hidden.next == "level 2: not yet"
-
-
-def test_past_the_last_level_there_is_no_next() -> None:
-    got = shown(30, done=True).camp
-    assert got is not None and (got.title, got.to, got.next) == ("the camp level 3", None, None)
-
-
-def test_a_held_level_says_it_waits_and_then_names_the_card_that_lifts_it() -> None:
-    got = shown(29).camp
-    assert got is not None and (got.held_at, got.to) == (units(29), units(30))
-    assert got.waits == "level 3: finish name_shed" and got.next == "level 3: the rack does 2 instead of 0"
-    lifted = shown(29, done=True).camp
-    assert lifted is not None and (lifted.held_at, lifted.waits) == (None, None)

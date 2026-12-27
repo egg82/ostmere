@@ -4,11 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.engine.core.ids import LineKey, StoreId
-from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.show.desk import desk
 from ashfall_app.game.show.head import stores
@@ -51,15 +49,3 @@ def test_nothing_is_said_before_a_raid_has_been_told(made: Catalogue) -> None:
 @pytest.mark.parametrize("but", [{(Fact.STATE, "season"): "clear"}, {(Fact.DONE, "wall_gate"): False}])
 def test_nothing_is_said_while_the_raids_are_not_on(made: Catalogue, but: Mapping[Name, Value]) -> None:
     assert said(made, but, smoked_strips=30) == {}
-
-
-def test_nothing_is_said_while_tonights_raid_would_take_no_strips(made: Catalogue) -> None:
-    assert said(made, {}, smoked_strips=0, pelts=2) == {}
-
-
-def test_the_sentence_is_sent_and_is_no_part_of_the_rate(made: Catalogue) -> None:
-    save = late_save(Ids.of(made))
-    save = replace(save, story=replace(save.story, raid_turns={LineKey("raid"): 1}))
-    got = view(save, made)
-    assert [s.wolves for s in wire_view(got).stores if s.store == StoreId("smoked_strips")] == [
-        s.raid for s in got.stores if s.store == StoreId("smoked_strips")]

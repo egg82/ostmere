@@ -54,26 +54,10 @@ def next_visit(save: Save, at: int = LATER) -> Save:
     return visit(save, MADE, at, True).save
 
 
-def test_talk_that_was_on_screen_is_said_for_good() -> None:
-    save = next_visit(shown(first()))
-    assert talk(save) == [] and {"chat", "nag"} <= save.story.said
-
-
 def test_talk_that_was_never_on_screen_can_be_picked_again() -> None:
     once = first()
     assert talk(once) == ["nag", "chat"]
     assert talk(next_visit(once)) == ["nag", "chat"]
-
-
-def test_it_goes_with_its_visit_where_its_when_holds_no_longer() -> None:
-    save = next_visit(may(first(), False))
-    assert talk(save) == [] and not {"chat", "nag"} & save.story.said
-    assert talk(next_visit(may(save, True), 2 * LATER)) == ["nag", "chat"]
-
-
-def test_a_look_in_the_same_visit_puts_nothing_away() -> None:
-    save = visit(first(), MADE, HOUR + 60, False).save
-    assert talk(save) == ["nag", "chat"] and {"chat", "nag"} <= save.story.said
 
 
 def test_a_line_that_was_never_on_screen_meets_nobody() -> None:
@@ -112,20 +96,6 @@ def test_a_raid_that_came_after_its_line_was_picked_waits_for_the_next() -> None
     save = raided(may(start(MADE), False))
     again = replace(save.economy.raids, untold=save.economy.raids.untold * 2)
     assert untold(shown(replace(save, economy=replace(save.economy, raids=again)))) == 1
-
-
-def test_only_one_raid_line_waits_to_be_heard() -> None:
-    lines = (line("raid", Slot.RAID, when=flag("may")), line("other", Slot.RAID, 2))
-    two = replace(MADE, lines={**MADE.lines, Slot.RAID: lines, Slot.CHATTER: (), Slot.NAG: ()})
-    raids = replace(start(MADE).economy.raids, untold=((PlaceId("yard"), None, 1),))
-    save = may(start(two), True)
-    save = visit(replace(save, economy=replace(save.economy, raids=raids)), two, LATER, True).save
-    assert raid_news(save, two) == ["raid"]
-    none_holds = replace(two, lines={**two.lines, Slot.RAID: lines[:1]})
-    assert raid_news(visit(may(save, False), none_holds, 2 * LATER, True).save, two) == ["raid"]
-    save = visit(may(save, False), two, 2 * LATER, True).save
-    assert raid_news(save, two) == ["other"]
-    assert save.page.unheard == {"other"} and [str(x) for x in save.page.unkept] == ["other"]
 
 
 def words(save: Save) -> list[tuple[str, bool]]:

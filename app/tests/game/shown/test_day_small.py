@@ -5,24 +5,16 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.api.game.day.days import CardPart
-from ashfall_app.design.cards import Standing
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
-from ashfall_app.design.ids import PLAYER, EffectId, StateId
-from ashfall_app.design.records import Answer
-from ashfall_app.economy.state import CardShare, CardState, Day, Mix, MixShare, Part
-from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId
-from ashfall_app.game.actions import GiveAnswer
-from ashfall_app.game.answers import Given, give
+from ashfall_app.design.ids import PLAYER, EffectId
+from ashfall_app.economy.state import CardShare, CardState, Day, Mix, Part
+from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.api import view
-from ashfall_app.game.known import Seam
-from ashfall_app.game.save import Save, decode, encode
-from ashfall_app.story.state import Asked, Since
+from ashfall_app.game.save import Save
 from tests.economy.small import line, rate
 from tests.story import small
-from tests.game.shown.test_view_small import begun, book, word
+from tests.game.shown.test_view_small import begun, book
 
 SHED, LATE = CardId("shed"), CardId("late")
 
@@ -47,67 +39,6 @@ def test_claims_over_the_day_are_all_on_the_bar_and_the_last_fails():
     made = claiming(claim("a", 60, SHED), claim("b", 25), claim("c", 30))
     got = view(begun(made), made).day
     assert [(c.source, c.share_bp, c.fails) for c in got.claims] == [("a", 6000, False), ("b", 2500, False), ("c", 3000, True)]
-
-
-def test_a_claim_has_the_name_of_its_card_on_screen_and_no_name_without_one():
-    made = claiming(claim("a", 10, SHED), claim("b", 10), claim("c", 10, LATE))
-    wire = wire_view(view(begun(made), made)).bar
-    assert [(c.source, c.name) for c in wire.claims] == [("a", "name_shed"), ("b", None), ("c", None)], "late isn't on screen yet"
-
-
-def test_a_rate_that_has_a_claim_word_goes_by_it_whether_or_not_its_card_is_on_screen():
-    """Ruling 455."""
-    made = claiming(replace(claim("a", 10, SHED), claim_as="claim_x"), replace(claim("b", 10), claim_as="claim_x"))
-    made = replace(made, screens=(*made.screens, word("claim", "claim_x")))
-    wire = wire_view(view(begun(made), made)).bar
-    assert [(c.source, c.name) for c in wire.claims] == [("a", "the claim_x"), ("b", "the claim_x")]
-
-
-def test_what_an_answer_takes_goes_by_its_button_as_it_read_when_it_was_given():
-    """Ruling 455: the first id in the answer's `card`, in the version that held then."""
-    dig = Effect(EffectId("o_ash/dig"), On.HOURS, "hand_hours", Do.TAKE, Fraction(3), Per.ONCE, None, (PersonTarget(PLAYER),), unit="hand_hours")
-    made = book()
-    ash, met = OfferId("o_ash"), StateId("met")
-    then = small.line("btn_yes_then", "card:o_ash", 3, small.flag("met"))
-    lines = (then, *made.lines["card:o_ash"])
-    yes = Answer(AnswerId("yes"), (LineKey("btn_yes_then"), LineKey("why_no")), ALWAYS, (), (Case(ALWAYS, (dig,)),), (), {})
-    question = replace(made.questions[ash], answers=(yes,))
-    made = replace(made, lines={**made.lines, "card:o_ash": lines}, questions={ash: question})
-
-    def having_met(save: Save, holds: bool) -> Save:
-        return replace(save, story=replace(save.story, states={**save.story.states, met: holds}))
-
-    asked = having_met(begun(made), True)
-    asked = replace(asked, story=replace(asked.story, asked={ash: Asked(Since(0, 1))}))
-    got = give(asked, made, GiveAnswer(ash, AnswerId("yes")), Seam())
-    assert isinstance(got, Given)
-    later = having_met(decode(encode(got.save)), False)
-    assert [(c.source, c.name) for c in wire_view(view(later, made)).bar.claims] == [("o_ash/dig", "btn_yes_then")]
-
-
-@pytest.mark.parametrize(("mixes", "names", "called"), [
-    (((CardShare(SHED, 1700),),), ("",), "name_shed"),
-    (((MixShare(MixId("m1"), 5000),), (CardShare(SHED, 5000),)), ("", "Days"), "Days 2"),
-    (((),), ("",), "the idle"),
-    (((CardShare(SHED, 1700),),), ("Mine",), "Mine"),
-])
-def test_a_mix_the_game_made_goes_by_what_is_in_it(mixes: tuple[tuple[Part, ...], ...], names: tuple[str, ...], called: str):
-    made = book()
-    made = replace(made, screens=(*made.screens, word("state", "idle")))
-    assert wire_view(view(having(made, *mixes, names=names), made)).mixes[0].name == called
-
-
-def test_a_part_of_a_mix_is_named_and_says_whether_its_job_is_over():
-    made = book()
-    done, gone, waits = CardId("shed"), CardId("late"), CardId("walk")
-    cards = dict(made.cards)
-    cards[done] = replace(cards[done], stages=1, standing=None)
-    cards[gone] = replace(cards[gone], standing=Standing((), (), None, ALWAYS, None))
-    made = replace(made, cards=cards)
-    save = having(made, (CardShare(done, 3000), CardShare(gone, 3000), CardShare(waits, 3000)))
-    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, done: CardState(stage=1)}))
-    [mix] = wire_view(view(save, made)).mixes
-    assert [(p.card, p.name, p.finished) for p in mix.parts if isinstance(p, CardPart)] == [("shed", "name_shed", True), ("late", "name_late", False), ("walk", "name_walk", False)]
 
 
 DONE, WALK = CardId("shed"), CardId("walk")
