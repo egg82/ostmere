@@ -108,7 +108,7 @@ def brought_home(effect: Effect, catalogue: Catalogue) -> Effect:
 
 
 POST_SAVED = EffectId("iii-4/r_at_post")
-SAVED_BY = {POST_SAVED: "fed_post"}
+SAVED_BY = {EffectId("iii-4/r_at_forge"): "fed_forge", EffectId("iii-4/r_at_gallery"): "fed_gallery", POST_SAVED: "fed_post"}
 """What the working saves where it stands, by the state that says what it reaches there."""
 
 

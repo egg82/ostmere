@@ -15,10 +15,13 @@ from tests.economy.working.test_feeding import Town, told
 IRON, CHARCOAL = StoreId("iron"), StoreId("charcoal")
 
 
-def charcoal_an_iron(made: Catalogue, joined: bool, **says: Value) -> Fraction:
+def charcoal_an_iron(made: Catalogue, joined: bool, newest: str | None = None, **says: Value) -> Fraction:
     town = Town(made, 0, **says)
     town.light()
     facts = told(made, **town.says) | {(Fact.SEEN, "B29"): True, (Fact.DONE, "far_anchor"): joined}
+    if newest:
+        ids = [str(s.id) for s in made.stretches]
+        facts |= {(Fact.OPENED, s): False for s in ids[ids.index(newest) + 1:]}
     use = line_use(Loop(town.economy, made, facts_of(made, facts)).now().town, made.cards[CardId("make_iron")], True)
     assert use is not None
     return dict(use.makes).get(CHARCOAL, Fraction(0)) / dict(use.makes)[IRON]
@@ -28,7 +31,7 @@ def fat_an_hour(made: Catalogue, **says: Value) -> Fraction:
     town = Town(made, 0, **says)
     town.light()
     now = town.loop().now().town
-    saved = [e for e in now.plan.even if e.id.startswith("iii-5/r_fed_gallery") and acts(now, e)]
+    saved = [e for e in now.plan.even if e.id.startswith("iii-4/r_at_gallery") and acts(now, e)]
     return sum((e.amount for e in saved if isinstance(e.amount, Fraction)), Fraction(0))
 
 
@@ -39,6 +42,11 @@ def fat_an_hour(made: Catalogue, **says: Value) -> Fraction:
 def test_the_forge_saves_by_what_reaches_it(made: Catalogue, says: dict[str, Value], joined: bool, saved: Fraction) -> None:
     """Joined to it, and before it in the order, the post's fire leaves the forge cold."""
     assert charcoal_an_iron(made, joined, **says) == saved
+
+
+def test_the_forge_saves_from_the_workings_own_stretch_on(made: Catalogue) -> None:
+    """A rate counts once its own stretch is open, so the first day of the working has these already."""
+    assert charcoal_an_iron(made, False, "iii-4") == 1
 
 
 @pytest.mark.parametrize("says, saved", [({}, Fraction(1)), ({"chain_way": "low"}, Fraction(1, 2))])

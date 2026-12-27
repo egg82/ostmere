@@ -222,9 +222,9 @@
 {"stretch": "ii-5", "from": "sweep_dust's makes after the rates on it, moth dust", "source": "now:sweep_dust.dust"}
 {"stretch": "iii-1", "from": "r_pot_yield_plain, or the picked pot's: r_pot_yield_fat, _smoke or _stew", "source": [{"when": "o_kitchen=renderer", "source": "rate:iii-1/r_pot_yield_fat"}, {"when": "o_kitchen=smokehouse", "source": "rate:iii-1/r_pot_yield_smoke"}, {"when": "o_kitchen=stewpot", "source": "rate:iii-1/r_pot_yield_stew"}, {"when": "always", "source": "rate:iii-1/r_pot_yield_plain"}]}
 {"stretch": "iii-4", "from": "r_quiet_rob", "source": "rate:iii-4/r_quiet_rob"}
-{"stretch": "iii-4", "from": "r_fed_forge", "source": "1"}
-{"stretch": "iii-4", "from": "r_fed_gallery", "source": "1"}
-{"stretch": "iii-4", "from": "r_fed_beds, as a percent more", "source": "50"}
+{"stretch": "iii-4", "from": "r_at_forge", "source": "rate:iii-4/r_at_forge"}
+{"stretch": "iii-4", "from": "r_at_gallery", "source": "rate:iii-4/r_at_gallery"}
+{"stretch": "iii-4", "from": "r_at_beds, as a percent more", "source": "(rate:iii-4/r_at_beds - 1) * 100"}
 {"stretch": "iii-4", "from": "r_feed_2", "source": "rate:iii-4/r_feed_2"}
 {"stretch": "iii-5", "from": "r_fed_forge", "source": "rate:iii-5/r_fed_forge"}
 {"stretch": "iii-5", "from": "r_fed_gallery", "source": "rate:iii-5/r_fed_gallery"}
