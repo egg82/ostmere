@@ -13,7 +13,7 @@ import { placesTab } from "../places/list";
 import { placePage } from "../places/page";
 import { TOWN } from "../places/town";
 import { newCards, newOnTown, workPage } from "../work/work";
-import { partOpen, storesShown, townOpen } from "./parts";
+import { bookOpen, storesShown, townOpen } from "./parts";
 import type { Screen, ScreenContext, TabId, View, Where } from "./screen";
 import type { Frame } from "../frame/frame";
 import { trailBar } from "./trail";
@@ -68,7 +68,7 @@ interface TabRow {
 
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, idle: (view) => (view.days[0]?.stands_idle ? "hands_idle" : null), make: workPage },
-  { id: "stores", word: "tab_stores", there: (view) => wide() && storesShown(view).length > 0, count: freshStores, make: storesTab },
+  { id: "stores", word: "tab_stores", there: (view) => storesShown(view).length > 0, count: freshStores, make: storesTab },
   { id: "town", word: "tab_town", count: newOnTown, idle: (view) => (view.people.some((p) => p.stands_idle) ? "somebody_idle" : null), make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
   { id: "rules", word: "rules", count: () => 0, make: rulesTab },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
@@ -152,7 +152,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   let town: boolean | null = null;
   const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { forget(); day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
   const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
-  nav.append(...tabs.map((t) => t.button), ctx.more.tab);
+  nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, page, back.node);
   frame.control(node, page, nav, ctx.more.foot);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
@@ -163,7 +163,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
   }
 
-  /** Only what a tab has: a card, a skill, the town's page, a wide page's store, a day's rules or a page of the Book. Another place opens over the page, and one column's stores above it. */
+  /** Only what a tab has: a card, a skill, the town's page, a store, a day's rules or a page of the Book. Another place opens over the page. */
   function goTo(to: Where): void {
     forget(); day.close();   // another link leaves the day: that is no Back
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
@@ -196,13 +196,15 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     day.tidy(next); for (const t of tabs) drawIdle(ctx, t, next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     if (townOpen(next)) town = wide();
-    const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town === wide()));
-    const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
+    const opened = tabs.filter((t) => (t.row.id === "book" ? bookOpen(next) : t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "town" || town === wide()));
+    const first = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
+    // one column's settings are in the Book (SC79), so its tab is there from the start
+    const usable = wide() ? first : tabs.filter((t) => t.row.id === "book" || first.includes(t));
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next, on!);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
-    nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds "More", from the first screen on
+    nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds the Book, from the first screen on
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
     frame.draw(next, true);

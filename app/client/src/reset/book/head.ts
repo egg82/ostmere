@@ -24,9 +24,11 @@ function partButton(ctx: ScreenContext, part: Part, go: (part: Part) => void) {
 export function head(ctx: ScreenContext, kept: Kept, go: (part: Part) => void): { readonly node: HTMLElement; draw(view: View): void } {
   const node = el("div", "bf-side");
   const name = el("h1", "screen-title");
+  const over = el("div", "bf-over");
   const parts = el("div", "bf-parts");
   parts.setAttribute("role", "group");
-  node.append(name, parts);
+  over.append(ctx.more.inBook);
+  node.append(name, over, parts);
   let buttons = new Map<string, ReturnType<typeof partButton>>();
   return {
     node,

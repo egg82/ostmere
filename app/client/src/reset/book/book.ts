@@ -5,6 +5,7 @@ import { scrollPage } from "../frame/scroll";
 import { el } from "../../ui/dom";
 import { Layer } from "../../ui/back";
 import type { Tab, TabContext } from "../shell/home";
+import { bookOpen } from "../shell/parts";
 import type { View } from "../shell/screen";
 import { bar, type BarShows } from "./bar";
 import { Chronicle } from "./chronicle";
@@ -69,12 +70,14 @@ class BookTab implements Tab {
 
   draw(view: View): void {
     this.view = view;
+    this.frame.classList.toggle("bare", !bookOpen(view));
+    if (!bookOpen(view)) { this.head.draw(view); return; }   // the settings alone, until a part has something
     void this.kept.fetch(view)?.then(() => { if (this.view === view && this.node.isConnected) this.arrived(view); });
     this.render();
   }
 
   tapped(): void {
-    if (!this.view) return;
+    if (!this.view || !bookOpen(this.view)) return;
     const first = this.kept.unread(this.view)[0];
     this.kept.goes = first === undefined;
     this.kept.wanted = null;

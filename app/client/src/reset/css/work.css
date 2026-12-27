@@ -168,7 +168,6 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
   .tab[data-tab="rules"] { grid-column: 3; }
   .tab[data-tab="map"] { grid-column: 4; }
   .tab[data-tab="book"] { grid-column: 5; }
-  .tab.sm-more { grid-column: 6; }
   .tab > .tab-new { position: absolute; top: calc(.3rem / var(--ts, 1)); left: calc(50% + .55rem / var(--ts, 1)); font-size: min(.75rem, 3.4vw); }
   .tab > .tab-new:not(:has(.heard-only)) { top: calc(.5rem / var(--ts, 1)); width: calc(.4rem / var(--ts, 1)); min-width: 0; height: calc(.4rem / var(--ts, 1)); padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
 }

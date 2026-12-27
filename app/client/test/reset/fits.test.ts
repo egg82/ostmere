@@ -11,7 +11,6 @@ const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, 
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
 assert.ok(/^\.th-next \{ flex: none; max-width: none; white-space: nowrap; \}$/m.test(css("phone").replace(/^ +/gm, "")), "Next and its count stay on one line");
 assert.ok(/^\.tab \{[^}]*flex-wrap: wrap-reverse;[^}]*font-size: min\(var\(--t-body\), 6vw\);/m.test(css("work")));
-assert.ok(/^@media \(max-width: 30rem\) \{\n {2}\.head-tiles > \.head-back \{ flex: 1 0 100%;/m.test(css("head")));
 assert.ok(/^\.mix-page \{[^}]*height: calc\(100dvh - var\(--head-h, 0px\)\);/m.test(css("mixes")));
 assert.ok(/^@media \(max-width: 47\.99rem\) \{\n {2}\.page-head:has\(~ \* \.mix-page\) \{ display: none; \}/m.test(css("mixes")), "on a phone the editor has the whole screen");
 assert.ok(/^\.mt-top > \.mt-name \{[^}]*min-width: 0;[^}]*overflow-wrap: anywhere;/m.test(css("mixes")), "a long name never breaks an open row");

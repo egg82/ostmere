@@ -1,5 +1,5 @@
-// The settings (SC79): every choice about the page in one place. Where the page has no rail it is the last button of the tabs, which
-// opens a sheet of rows over them and closes it again. On a wide page the rail's foot has Settings, which opens the same rows beside
+// The settings (SC79): every choice about the page in one place. Where the page has no rail it is a button in the Book, over its parts,
+// which opens a sheet of rows over the tabs and closes it again. On a wide page the rail's foot has Settings, which opens the same rows beside
 // itself without Feedback, and Feedback and Sound. Rows open in place, one at a time, all shut when the settings open. One for the
 // page: the sheet is outside the screens, so a redraw, or a screen made again, leaves what is open and what was typed as they were.
 import { browserSoundSwitch } from "../../../audio/mute";
@@ -27,10 +27,9 @@ const IDS = Object.keys(NAMES) as Id[];
 const KEYBOARD_PX = 150;
 
 export class More {
-  /** The last of the tabs, and the three at the rail's foot. */
-  readonly tab = button("tab sm-more", () => this.toggle());
+  /** The Book's button, and the three at the rail's foot. */
+  readonly inBook = button("quiet-button sm-more", () => this.toggle());
   readonly foot = el("div", "foot");
-  private readonly tabWord = el("span", "tab-word");
   private readonly shade = el("div", "sm-shade");
   private readonly panel = el("div", "sm-sheet");
   private readonly title = el("div", "sm-title");
@@ -67,8 +66,7 @@ export class More {
     this.levels = new SoundLevels(word, () => this.turn(this.at === "sound" ? null : "sound"));
     this.rows = Object.fromEntries(IDS.map((id) => [id, row(`sm-${id}-row`, () => this.turn(this.at === id ? null : id))])) as Record<Id, Row>;
     for (const id of IDS) this.rows[id].body.append(this[id].node);
-    this.tab.dataset["part"] = this.settingsCell.dataset["part"] = "settings";   // what a note names it by (talk/things.ts)
-    this.tab.append(this.tabWord);
+    this.inBook.dataset["part"] = this.settingsCell.dataset["part"] = "settings";   // what a note names it by (talk/things.ts)
     this.foot.append(this.settingsCell, this.feedbackCell, this.soundCell);
     const both = el("div", "sm-two"), mark = el("span", "sm-mark");
     mark.setAttribute("aria-hidden", "true");
@@ -92,8 +90,8 @@ export class More {
   draw(): void {
     this.drawn = true;
     const sheetUp = this.up && !this.wide();
-    setText(this.tabWord, this.word(sheetUp ? "close" : "settings"));
-    this.tab.setAttribute("aria-expanded", String(sheetUp));
+    setText(this.inBook, this.word("settings"));
+    this.inBook.setAttribute("aria-expanded", String(sheetUp));
     const draft = this.feedback.draft ? this.word("unsent") : "";
     for (const id of IDS) {
       this.rows[id].draw(this.word(NAMES[id]), id === "feedback" ? draft : id === "notify" ? this.notify.summary : "");
@@ -154,7 +152,7 @@ export class More {
     if (this.up) return this.close();
     this.menu = true;
     this.panel.className = "sm-sheet";
-    this.panel.replaceChildren(...IDS.map((id) => this.rows[id].node), this.soundRow);
+    this.panel.replaceChildren(this.title, ...IDS.map((id) => this.rows[id].node), this.soundRow);
     this.show();
     this.panel.focus();
   }
@@ -184,7 +182,7 @@ export class More {
   /** The sheet stands on the tabs, as tall as they are now. */
   private place(): void {
     // the tabs are at the foot on a phone and at the top on a tablet held upright
-    const bar = this.tab.parentElement?.getBoundingClientRect();
+    const bar = document.querySelector(".tabs")?.getBoundingClientRect();
     const tall = bar && bar.bottom >= window.innerHeight - 1 ? window.innerHeight - bar.top : 0;
     for (const node of [this.shade, this.panel]) node.style.setProperty("--bar-h", `${tall}px`);
   }
@@ -206,7 +204,7 @@ export class More {
 
   close(): void {
     if (!this.up) return;
-    const from = !this.wide() ? this.tab : this.menu ? this.settingsCell : this.feedbackCell;
+    const from = !this.wide() ? this.inBook : this.menu ? this.settingsCell : this.feedbackCell;
     const inside = this.panel.contains(document.activeElement);
     if (this.at === "device") this.device.close();
     if (!this.menu) this.rows.feedback.node.append(this.rows.feedback.body);

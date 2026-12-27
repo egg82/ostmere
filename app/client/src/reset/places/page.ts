@@ -123,7 +123,7 @@ class PlacePage implements Screen {
     this.answered = decidedRows(ctx, open, this.answered);
     only(this.decided.body, Array.from(this.answered.values(), (r) => r.node));
     this.part(this.decided, open.length > 0);
-    const listed = !wide() || this.node.closest(".places-tab") !== null;   // css/frame.css hides them on the others
+    const listed = this.node.closest(".places-tab") !== null;   // css/frame.css hides them on the others
     ctx.fresh.openAll([[id, at?.new ?? false], ...(listed ? this.storeList.inSight(held) : []).map((s) => [s.store, s.new] as const)]);
   }
 

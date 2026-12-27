@@ -14,6 +14,9 @@ export function partOpen(view: View, part: Part): boolean {
   return part === "mix" && (view.mixes.length > 0 || view.orders.length > 0);
 }
 
+/** Whether the Book has its parts yet. */
+export const bookOpen = (view: View): boolean => view.screens.some((s) => s.screen === "book") && partOpen(view, "book");
+
 /** Whether Town's page, as the window is now, has more on it than its title (SC3): somebody other than the player, who isn't among the
  * people. One column has its picture there too, and keeps the tab the player has opened; a wide page has the picture beside it. */
 export const townOpen = (view: View): boolean => view.opened === null || view.people.length > 0 || (!wide() && (view.picture !== null || view.screens.some((s) => s.screen === "town" && !s.new)));

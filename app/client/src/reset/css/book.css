@@ -3,6 +3,12 @@
    hand on its parchment. */
 .book-screen, .bf, .bf-page { width: 100%; box-sizing: border-box; }
 .book-screen { container: book / inline-size; }
+/* one column's settings are the Book's (SC79), at the right end of the line over its parts */
+.bf-over { display: flex; justify-content: flex-end; padding: .4rem 1rem 0; }
+.bf-over > .sm-more { min-height: 44px; }
+@media (min-width: 1024px) { .bf-over { display: none; } }
+/* before any part has something, they are all there is */
+.bf.bare > :not(.bf-side), .bf.bare > .bf-side > .bf-parts { display: none; }
 .book-body { padding: 0 1rem; }
 .bf-parts .book-part { flex: none; min-height: 44px; min-width: 44px; white-space: nowrap; padding: 0; cursor: pointer; font: inherit; text-align: left; color: var(--ink-dim); background: none; border: 0; }
 .bf-parts .book-part[aria-pressed="true"] { color: var(--ink-hi); }

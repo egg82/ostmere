@@ -4,7 +4,6 @@
 // the room goes to the work (css/phone.css): the strip is pinned over the cards, and "Something new" is under the last of them.
 import { el } from "../../ui/dom";
 import { RAIL, UPRIGHT } from "../../ui/layout";
-import { bringRow } from "../head/stores";
 import { Looking } from "../places/looking";
 import { SkillList } from "../places/skills";
 import { TOWN } from "../places/town";
@@ -179,11 +178,6 @@ export class Frame {
     this.box.hidden = picture === null;
     if (picture) this.picture.draw(view, picture);
     this.skills.draw(view);
-  }
-
-  /** Brings this store on screen where Town is open on a phone and lists them, and answers whether it does. */
-  toStore(id: string): boolean {
-    return phone() && this.node.dataset["over"] === "town" && this.screen !== null && bringRow(this.screen, id);
   }
 
   /** Where what scrolls begins on a phone: under the strip, or under `goal` where there is none. */
