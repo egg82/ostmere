@@ -1,32 +1,27 @@
-"""Which jobs are somebody else's (SC24, ruling 704): everybody the card's `crew` names now is somebody other than the player, and
-it asks nothing of the player. Those leave Tasks, Next and the number. Held over every card, in every kept save and in random ones."""
+"""Which jobs are somebody else's (SC24): the player can't be one of the people on it. Those leave Tasks, Next and the number, and one
+that waits for the player to start it, to send somebody or to tap how it went keeps what a tap needs, for Town (SC72)."""
 import json
-from collections.abc import Iterator
 from dataclasses import replace
 from functools import cache
 
 import pytest
 
-from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import StateTarget
 from ashfall_app.economy.cardlife.theirs import theirs
-from ashfall_app.economy.stages import players_start, taps
+from ashfall_app.economy.stages import players_start
 from ashfall_app.economy.state import CardState
 from ashfall_app.economy.stores import Town
 from ashfall_app.engine.core.ids import CardId
-from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode
 from ashfall_app.game.show.cards import cards
 from ashfall_app.game.show.desk import desk
+from ashfall_app.game.views.choices import CardView
+from ashfall_app.game.work import CardTap, Named
 from tests.game.opening.late.stretches import FILE
 from tests.game.opening.player import catalogue
-from tests.game.shown.random_saves import random_save
-from tests.story.conftest import made
-
-__all__ = ["made"]
 
 PUPILS = ("smoke_walked", "practice_building", "practice_wood", "practice_building_2", "practice_scav", "practice_craft",
           "practice_wayfind", "lesson_smith", "lesson_mine_2")
@@ -37,29 +32,22 @@ def kept() -> tuple[Save, ...]:
     return tuple(decode(json.dumps(json.loads(line)["save"])) for line in FILE.read_text(encoding="utf-8").splitlines())
 
 
-def asking(town: Town) -> Iterator[CardId]:
-    """The cards that ask something of the player, whoever does them. A round that a crew takes up again by itself doesn't."""
-    for card in town.plan.catalogue.cards.values():
-        state = town.economy.cards.get(card.id)
-        sent = card.standing is None and taps(card, town.facts)
-        settable = card.stages is not None and any(case.value for s in card.settings for case in s.values)
-        if isinstance(card.doer, ByParty) or sent or settable or state is not None and state.trip is not None:
-            yield card.id
+PARTIES = ("bay", "spear", "seed_ground", "seed_ground_again", "make_lye")
+"""Parties of the first act that the player can't be picked for."""
 
 
-def held(saves: tuple[Save, ...], made: Catalogue) -> tuple[set[CardId], set[CardId]]:
-    towns = [desk(save, made, Seam()).at.town for save in saves]
-    return {c for town in towns for c in set(theirs(town)) & set(asking(town))}, {c for town in towns for c in theirs(town)}
+def town_of(save: Save, made: Catalogue) -> Town:
+    return desk(save, made, Seam()).at.town
 
 
-def test_no_kept_save_takes_a_job_that_asks_from_tasks() -> None:
-    wrong, others = held(kept(), catalogue()[0])
-    assert wrong == set() and others
+@pytest.mark.parametrize("card", PARTIES)
+def test_a_party_that_the_player_cant_be_picked_for_is_somebody_elses(card: str) -> None:
+    assert CardId(card) in theirs(town_of(kept()[0], catalogue(True)[0]))
 
 
-@pytest.mark.parametrize("seed", range(20))
-def test_no_random_save_takes_a_job_that_asks_from_tasks(made: Catalogue, seed: int) -> None:
-    assert held((random_save(made, seed, seed % 2 == 1),), made)[0] == set()
+@pytest.mark.parametrize("card", ("clay_hearth", "fight_boar", "walk_steam"))
+def test_a_job_that_the_player_can_be_on_is_not(card: str) -> None:
+    assert CardId(card) not in theirs(town_of(kept()[0], catalogue(True)[0]))
 
 
 def with_pupil(made: Catalogue, card: str, value: str) -> Town:
@@ -80,20 +68,34 @@ def test_a_pupils_job_leaves_tasks_and_the_players_own_stays(card: str) -> None:
         assert CardId(card) in theirs(with_pupil(made, card, "left"))
 
 
-def test_another_job_is_sent_as_theirs_and_asks_for_nothing(made: Catalogue) -> None:
-    seen = 0
-    for save in kept():
-        got = wire_view(view(save, catalogue()[0]))
-        for card in got.cards:
-            if card.theirs is None:
-                continue
-            seen += 1
-            assert (card.group, card.changes, card.may_queue, card.queue_as, card.opens_at, card.one_tap, card.glows) == (
-                None, [], False, None, None, None, False), card.card
-    assert seen
-
-
-def test_somebody_elses_job_says_nothing_of_why_the_player_couldnt_start_it() -> None:
+def test_a_job_that_waits_to_be_tapped_is_somebody_elses_too() -> None:
     made = catalogue(True)[0]
-    shown = [card for save in kept() for card in cards(desk(save, made, Seam())) if card.theirs is not None]
-    assert shown and [card.card for card in shown if card.lacks is not None] == []
+    town = with_pupil(made, "practice_wood", "martin")
+    untapped = replace(town, economy=replace(town.economy, cards={**town.economy.cards, CardId("practice_wood"): CardState()}))
+    assert CardId("practice_wood") in theirs(untapped)
+
+
+@cache
+def shown() -> tuple[CardView, ...]:
+    made = catalogue(True)[0]
+    return tuple(card for save in kept() for card in cards(desk(save, made, Seam())) if card.theirs is not None)
+
+
+def test_somebody_elses_job_takes_none_of_the_players_time() -> None:
+    assert shown()
+    for card in shown():
+        assert (card.may_queue, card.queue_as, card.opens_at, card.glows) == (False, None, None, False), card.card
+
+
+@pytest.mark.xfail(strict=True, reason="no kept save has a job of others that waits: needs a first-act save")
+def test_one_that_waits_for_the_player_stands_in_a_group_and_names_people() -> None:
+    waiting = [card for card in shown() if card.group is not None]
+    assert {card.card for card in waiting} & set(PARTIES)
+    assert {kind for card in waiting for kind, _ in card.theirs or ()} == {Named.PERSON}
+    assert any(card.most for card in waiting) and any(card.one_tap is CardTap.START for card in waiting)
+
+
+def test_one_that_waits_for_nothing_of_the_players_asks_for_nothing() -> None:
+    for card in shown():
+        if card.group is None:
+            assert (card.changes, card.one_tap, card.lacks) == ((), None, None), card.card

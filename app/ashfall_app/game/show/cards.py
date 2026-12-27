@@ -13,7 +13,7 @@ from ...design.saying.sums import NoNumber
 from ...design.parts.worked_out import left_at
 from ...economy.cardlife import one_round
 from ...economy.cardlife.comes_round import goes_at
-from ...economy.cardlife.theirs import Named as Doers, theirs
+from ...economy.cardlife.theirs import Named as Doers, theirs, waits_for_player
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.places import places_of
 from ...economy.cardlife.standing import by_every_job, one_place
@@ -93,7 +93,14 @@ def _asking(d: Desk, card: CardView) -> CardView:
 
 
 def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
-    """Who does it, a crew by its own word where it has a row and else those of it who are met. It asks for nothing and counts nowhere."""
+    """It takes none of the player's time. While it waits for them it stands in a group, for Town, and names who would go (SC72).
+    Else it says who does it, a crew by its own word where it has a row and else those of it who are met, and asks for nothing."""
+    theirs = replace(card, may_queue=False, opens_at=None, queue_as=None, glows=False)
+    job = d.catalogue.cards[card.card]
+    if waits_for_player(d.at.town, job):
+        going = card.usual or tuple(p for _, people in who for p in people if p in d.met and (not isinstance(job.doer, ByParty) or why_not(d.at.town, job, p) is None))
+        group = CardGroup.GOAL if job.on_tasks else CardGroup.CHANGED if card.changes else CardGroup.COULD_START
+        return replace(theirs, theirs=tuple(dict.fromkeys((Named.PERSON, p) for p in going)), group=group)
     sole = one_named(d.at.town)
     names = list[tuple[Named, str]]()
     for crew, people in who:
@@ -101,8 +108,7 @@ def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
             names.append((Named.CREW, crew))
         else:
             names += [(Named.PERSON, p) for p in people if p in d.met]
-    return replace(card, theirs=tuple(dict.fromkeys(names)), group=None, changes=(), may_queue=False, opens_at=None, queue_as=None,
-                   one_tap=None, lacks=None, glows=False)
+    return replace(theirs, theirs=tuple(dict.fromkeys(names)), group=None, changes=(), one_tap=None, lacks=None)
 
 
 def _work_a_day(d: Desk) -> Mapping[CardId, int]:

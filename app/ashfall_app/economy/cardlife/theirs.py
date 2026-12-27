@@ -1,17 +1,16 @@
-"""What is another's job (SC24, ruling 704): everybody its `crew` names now is somebody other than the player, and it asks nothing
-of the player. One rule for every card. Such a job is on its place's page and its doer's row, and nowhere that asks."""
+"""What is another's job (SC24): the player can't be one of the people on it, now or at another time. One rule for every card. Such a
+job is on Town, its place's page and its doer's row, and nowhere that asks what the player does."""
 from collections.abc import Iterable, Mapping
 
 from ...design.cards import ByParty, Card
 from ...design.effects import CrewTarget, PersonTarget, Who
-from ...design.evaluate import first
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
-from ..cards import state_of
+from ..cards import Wait, state_of, waits
 from ..hands.people import Folk
-from ..stages import players_start, taps, under_way
 from ..stores import Town
+from .parties import why_not
 
 type Named = tuple[CrewId | None, tuple[PersonId, ...]]
 """Those that one entry of a card's `crew` names, under the crew where it names one."""
@@ -34,7 +33,14 @@ def _naming(town: Town) -> tuple[Card, ...]:
 
 def _names(card: Card) -> bool:
     """The part that no town changes: a job that could be somebody else's."""
-    return not (isinstance(card.doer, ByParty) or card.doer.crew in (None, PersonTarget(PLAYER)) or card.passes or card.on_tasks)
+    if isinstance(card.doer, ByParty):
+        return not (card.at_share or PLAYER in _picked(card.doer) or any(m.who == PersonTarget(PLAYER) for m in card.doer.along))
+    return card.doer.crew not in (None, PersonTarget(PLAYER))
+
+
+def _picked(doer: ByParty) -> tuple[PersonId, ...]:
+    """Those the player can send, and those who go with nobody sent."""
+    return tuple(dict.fromkeys((*doer.come, *doer.if_empty)))
 
 
 def named_alone(town: Town) -> Mapping[CardId, frozenset[PersonId]]:
@@ -47,12 +53,15 @@ def named_alone(town: Town) -> Mapping[CardId, frozenset[PersonId]]:
 def _doers(folk: Folk, card: Card) -> tuple[Named, ...]:
     """Nothing: the job is the player's business."""
     doer = card.doer
-    if isinstance(doer, ByParty) or doer.crew is None:
+    if isinstance(doer, ByParty):
+        trip = state_of(folk.town.economy, card.id).trip
+        return ((None, trip.people if trip else _picked(doer)),)
+    if doer.crew is None or any(m.who is not None and (m.who == PersonTarget(PLAYER) or folk.state_names(m.who) == PLAYER) for m in doer.along):
         return ()
     lead = _named(folk, doer.crew)
     along = [_named(folk, m.who) for m in doer.along if m.who is not None and folk.town.facts.holds(m.when)]
     who = tuple(named for named in (lead, *along) if named[1])
-    return who if lead[1] and not any(PLAYER in people for _, people in who) and not _asks(folk.town, card) else ()
+    return who if lead[1] and not any(PLAYER in people for _, people in who) else ()
 
 
 def _named(folk: Folk, who: Who) -> Named:
@@ -64,10 +73,9 @@ def _named(folk: Folk, who: Who) -> Named:
     return None, (PersonId(str(name)),) if name == PLAYER or name in folk.town.plan.catalogue.people else ()
 
 
-def _asks(town: Town, card: Card) -> bool:
-    """It waits to be sent or its outcome waits for a tap, it has stages and a setting to change, or somebody is out on it. A round that
-    a crew takes up again by itself waits for no tap, and a job whose start is the player's waits for none once it is started (SC81)."""
-    state = state_of(town.economy, card.id)
-    begun = players_start(card) and not card.outcomes and (state.tapped or under_way(state))
-    settable = card.stages is not None and any(first(s.values, town.facts.holds) for s in card.settings)
-    return card.standing is None and taps(card, town.facts) and not begun or settable or state.trip is not None
+def waits_for_player(town: Town, card: Card) -> bool:
+    """It waits to be started, to have somebody sent, or for the tap that says how it went."""
+    why = set(waits(town, card))
+    if not why & {Wait.TAP, Wait.PARTY} or why - {Wait.TAP, Wait.PARTY, Wait.PILE, Wait.HELD}:
+        return False
+    return Wait.PARTY not in why or not isinstance(card.doer, ByParty) or any(why_not(town, card, p) is None for p in _picked(card.doer))
