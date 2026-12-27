@@ -53,6 +53,11 @@ def fires_out(table: Table, of: tuple[str, ...]) -> int:
     return len({line.source for line in table.lines if line.want < 0 and not line.gets}.intersection(of))
 
 
+def counting(town: Town) -> tuple[NeedOn, ...]:
+    """Of each need that is on, the entry that counts."""
+    return tuple(on for need in _needs(town) if (on := _counts(town, need)))
+
+
 def met(town: Town, table: Table, hour: Callable[[StoreId], int]) -> dict[str, int]:
     """The tallies from here on. `hour` is what is eaten of a store in an hour, or the whole store if that is less."""
     out: dict[str, int] = {}
