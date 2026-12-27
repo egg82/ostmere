@@ -321,7 +321,7 @@
 {"id": "card_roof_shovel", "in": "card:o_roof.shovel", "seq": 2, "who": "telling", "when": "always", "text": "It takes about {n} hours of somebody's time, every day of the Drift. Whoever does it wears a wet cloth over their mouth.", "from": "new", "fills": {"n": {"from": "rate r_roof_shovel", "example": "4"}}}
 {"id": "btn_roof_steep", "in": "card:o_roof.steep", "seq": 1, "who": "telling", "when": "always", "text": "Rebuild them steep", "from": "new"}
 {"id": "card_roof_steep", "in": "card:o_roof.steep", "seq": 2, "who": "telling", "when": "always", "text": "The ash slides off a steep roof and piles up on the ground next to it. Each roof takes {s} poles and {c} cord, and the palisade wants those too. Until a roof is rebuilt, it still needs shovelling.", "from": "new", "fills": {"s": "input:steep_roofs.poles", "c": "input:steep_roofs.cord"}}
-{"id": "card_roof_change", "in": "card:o_roof.change", "seq": 1, "who": "telling", "when": "always", "text": "You can change this on any day. A roof that's been rebuilt stays steep.", "from": "new"}
+{"id": "card_roof_change", "in": "card:o_roof.change", "seq": 1, "who": "telling", "when": "always", "text": "You can change this on any day until work on the first roof starts.", "from": "new"}
 {"id": "card_o_bloom.1", "in": "card:o_bloom", "seq": 1, "who": "telling", "when": "always", "text": "Mushrooms have come up all at once, on every stump. What do you do with them?", "from": "new"}
 {"id": "card_bloom_told", "in": "card:o_bloom", "seq": 2, "who": "telling", "when": "always", "text": "No more will come up when these are gone.", "from": "new"}
 {"id": "btn_bloom_eat", "in": "card:o_bloom.eat", "seq": 1, "who": "telling", "when": "always", "text": "Eat them now", "from": "new"}
