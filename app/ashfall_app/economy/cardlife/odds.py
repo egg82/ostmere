@@ -136,8 +136,7 @@ def _moved(town: Town, card: Card, party: tuple[PersonId, ...], chances: dict[Ou
 def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Effect]) -> Fraction:
     """What goes onto the good outcome from all the others, or off it onto them where it is below none."""
     read = {name for o in card.outcomes for case in o.odds for name in reads(case.when)}
-    marked = len({who for flag, who in town.plan.catalogue.marks.items() if who in party and (Fact.STATE, flag) not in read
-                  and town.facts.holds(Atom(Fact.STATE, flag, Op.TRUE, None))})
+    marked = len(_marked(town, party, read))
     out = Fraction(0)
     for effect in rates:
         if WORST not in effect.reaches and isinstance(effect.amount, Fraction):
@@ -146,6 +145,19 @@ def _points(town: Town, card: Card, party: tuple[PersonId, ...], rates: list[Eff
             elif CardTarget(card.id) in effect.reaches or _theirs(effect) and _in_it(town, card, party, effect):
                 out += effect.amount
     return out / 100
+
+
+def _marked(town: Town, party: tuple[PersonId, ...], read: set[Name]) -> set[PersonId]:
+    """Whoever of the party carries a lasting mark, each once. A choice of who marks the one it names, and never the player."""
+    out = set[PersonId]()
+    for name, whose in town.plan.catalogue.marks.items():
+        if (Fact.STATE, name) in read:
+            continue
+        if whose == "value":
+            out |= {who for who in party if who != PLAYER and town.facts.value((Fact.STATE, name)) == who}
+        elif whose in party and town.facts.holds(Atom(Fact.STATE, name, Op.TRUE, None)):
+            out.add(whose)
+    return out
 
 
 def _shifted(chances: dict[OutcomeId, Fraction], good: OutcomeId, points: Fraction) -> dict[OutcomeId, Fraction]:

@@ -158,17 +158,27 @@ def test_a_level_on_the_real_cards_moves_only_what_the_sheets_mark(made: Catalog
 
 
 def test_a_marked_party_of_every_real_card_still_adds_up_to_a_hundred(made: Catalogue) -> None:
-    flags: dict[Name, Value] = {(Fact.STATE, flag): True for flag in made.marks}
+    flags: dict[Name, Value] = {(Fact.STATE, flag): True for flag, who in made.marks.items() if who != "value"}
     flags |= {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "carried_up"): True}
-    assert made.marks == {"john_arm": "john", "davy_limp": "davy", "oliver_knee": "oliver", "baldwin_thumb": "baldwin"}
+    own = {flag: who for flag, who in made.marks.items() if who != "value"}
+    assert own == {"john_arm": "john", "davy_limp": "davy", "oliver_knee": "oliver", "baldwin_thumb": "baldwin"}
     moved = set[str]()
     for card in made.cards.values():
         if card.outcomes and isinstance(card.doer, ByParty):
-            party = tuple(made.marks.values())
+            party = tuple(own.values())
             whole, less = (real(made, str(card.id), party, given) for given in (dict[Name, Value]({(Fact.OPENED, "iii-1"): True}), flags))
             if whole != less:
                 moved.add(str(card.id))
     assert "deep_walk" in moved
+
+
+def test_a_mark_that_is_a_choice_of_who_counts_the_one_it_names(made: Catalogue) -> None:
+    """format.md, `"mark_of": "value"`: nobody is counted twice, and the player carries none."""
+    party, opened = (PersonId("john"), PLAYER), dict[Name, Value]({(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "carried_up"): True})
+    hurt: Name = (Fact.STATE, "walk_hurt")
+    bare, named, own, both, mine = (real(made, "hunt_wolf", party, opened | more) for more in (
+        dict[Name, Value](), {hurt: "john"}, {(Fact.STATE, "john_arm"): True}, {hurt: "john", (Fact.STATE, "john_arm"): True}, {hurt: PLAYER}))
+    assert named == own == both != bare and mine == bare
 
 
 def test_the_ward_makes_one_real_hunt_ten_better_and_no_other_card(made: Catalogue) -> None:
