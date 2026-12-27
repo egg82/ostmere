@@ -41,5 +41,5 @@ export function rulesTab(ctx: TabContext): Tab {
     if (day) list.draw(view, day);
   }
 
-  return { node, draw, showDay: show, showRule: list.show, left: () => { owner = ""; now.left(); foot.left(); } };
+  return { node, draw, showDay: show, showRule: list.show, tapped: () => { show(""); }, left: () => { owner = ""; now.left(); foot.left(); } };
 }
