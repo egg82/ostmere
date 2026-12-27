@@ -22,19 +22,25 @@ button.goal-line, .goal-way, .head-tile { cursor: pointer; }
 .coming-line::first-letter { text-transform: uppercase; }
 .coming-line[hidden] { display: none; }
 
-/* the needs that are on (head/felt.ts): each its shape and word, what it costs under it; a row of as many as fit */
+/* the needs that are on (head/felt.ts): each its shape and word, what it costs under it; a row of as many as fit. A press opens it under them (head/need.ts) */
 .felt { display: flex; flex-wrap: wrap; gap: .2rem .9rem; padding: .35rem 1rem; box-sizing: border-box; list-style: none; line-height: 1.3; font-size: var(--t-meta); background: var(--bg); border-bottom: 1px solid var(--rule); }
 .felt[hidden] { display: none; }
 .chip-word { display: block; color: var(--ink-hi); }
 .chip-word::before { margin-right: .3em; }
-.chip[data-tone="cold"] > .chip-word::before { content: "\2744\FE0E" / ""; }
-.chip[data-tone="hungry"] > .chip-word::before { content: "\25D0" / ""; }
-.chip[data-tone="tired"] > .chip-word::before { content: "\263E" / ""; }
+.chip[data-tone="cold"] .chip-word::before { content: "\2744\FE0E" / ""; }
+.chip[data-tone="hungry"] .chip-word::before { content: "\25D0" / ""; }
+.chip[data-tone="tired"] .chip-word::before { content: "\263E" / ""; }
 .chip-cost { display: block; color: var(--ink); }
 .chip-out { display: block; color: var(--ink); }
-button.chip-out { display: flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; text-align: left; font: inherit; color: var(--ink-hi); background: transparent; cursor: pointer; }
-button.chip-out::after { content: "\203A"; padding-left: .5rem; font-size: var(--t-story); line-height: 1; }
-button.chip-out:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.chip-out[hidden] { display: none; }
+.chip-open { display: block; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .3rem; border: 0; text-align: left; font: inherit; line-height: inherit; background: transparent; cursor: pointer; }
+.chip-open[aria-expanded="true"] { background: var(--raise); box-shadow: inset 0 -3px 0 var(--ink-hi); }
+.chip-open:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
+.need-panel[hidden], .need-panel > section[hidden], .need-panel :is(.rate-go, .need-line, .rule-make)[hidden] { display: none; }
+.need-panel { padding-bottom: .5rem; }
+.need-line { margin: 0; padding: 0 1rem; }
+.need-panel .rule-row { display: block; }
+.need-rule > .rule-make { margin: .5rem 1rem 0; }
 
 .head-tiles { display: flex; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .head-tiles.unfolded { position: sticky; z-index: 4; top: var(--goal-h, 0px); }
@@ -118,7 +124,7 @@ button.chip-out:focus-visible { outline: 2px solid var(--ink-hi); outline-offset
 :is(.store-top, .rate-go, .store-turn, .store-more):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 :is(.store-top, .rate-go, .store-turn, .store-more):active { background: var(--press); }
 @media (hover: hover) { :is(.store-top, .rate-go, .store-turn, .store-more):hover { background: var(--press); } }
-@media (hover: hover) { .head-tile:hover, .goal-way:hover, button.goal-line:hover, button.chip-out:hover { background: var(--press); } }
+@media (hover: hover) { .head-tile:hover, .goal-way:hover, button.goal-line:hover, .chip-open:hover { background: var(--press); } }
 :is(.goal-line, .goal-way, .head-tile):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
 /* the camp's level (head/camp.ts): its level, the next thing and the bar to it. It is warm, being the player's, and no control. */

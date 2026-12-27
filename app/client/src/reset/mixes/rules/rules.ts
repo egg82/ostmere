@@ -2,7 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { el, place as placeIn, rekey, setText, tapFeedback } from "../../../ui/dom";
 import { moveRows, type Moves } from "../../../ui/handle/rows";
-import type { ScreenContext, View } from "../../shell/screen";
+import type { ScreenContext, View, Where } from "../../shell/screen";
 import { Doing } from "../../work/doing";
 import { Ahead, marksOn } from "./ahead";
 import { found, isSet, moveRule, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
@@ -63,7 +63,7 @@ const ruleMoves = (ctx: ScreenContext, root: HTMLElement, list: List): Moves => 
   later: (run) => { ctx.press.whenOver(run); },
 });
 
-type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: { rule?: number; store?: string }): void };
+type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
 
 export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const node = el("section", "mix-rules");
@@ -89,11 +89,12 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   node.append(ol, make, doing.said, place);
 
   /** A new rule with nothing picked, or one already waiting on the `value` it was started from. */
-  function begin(value?: string): RuleRow | undefined {
+  function begin(value?: string, filled?: Where["filled"]): RuleRow | undefined {
     const { view, day } = list.now!;
     const none: Draft = { kind: null, when: null, and_when: null };
     for (const slot of ["when", "and_when"]) list.own.delete(`${DRAFT} ${slot}`);
-    list.draft = value === undefined ? none : close(view, waitsOn(view, day, none, value, true), isSet(list, DRAFT));
+    list.draft = filled ? { kind: "tap", when: filled.when, and_when: null, card: filled.card, name: filled.name ?? null }
+      : value === undefined ? none : close(view, waitsOn(view, day, none, value, true), isSet(list, DRAFT));
     list.open = DRAFT;
     list.redraw();
     return rowOf(list, DRAFT);
@@ -105,8 +106,9 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     row?.when.open(() => { row.use.open(); });
   });
 
-  function show({ rule, store }: { rule?: number; store?: string }): void {
+  function show({ rule, store, filled }: Pick<Where, "rule" | "store" | "filled">): void {
     if (!list.now) return;
+    if (filled) { if (list.now.day.rules.length < MOST_RULES) begin(undefined, filled)?.focus(); return; }
     if (store !== undefined) { if (list.now.day.rules.length < MOST_RULES) begin(`store ${store}`)?.focus(); return; }
     if (rule === undefined || !list.now.day.rules[rule]) return;
     list.draft = null;

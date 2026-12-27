@@ -124,7 +124,7 @@
 }
 @media (max-width: 1023px) {
   /* the goal, the needs, the camp's level and the foot step aside in the Book */
-  .game[data-tab="book"] :is(.foot, .coming-line, .goal-bar, .felt, .camp-bar) { display: none; }
+  .game[data-tab="book"] :is(.foot, .coming-line, .goal-bar, .felt, .need-panel, .camp-bar) { display: none; }
   .bf { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-h, 0px) - var(--under, 0px)); }
   .bf-side { flex: none; }
   .bf-page { flex: 1 1 0; min-height: min(8rem, 22dvh); overflow-y: auto; overscroll-behavior: contain; }

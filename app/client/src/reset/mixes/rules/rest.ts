@@ -5,7 +5,7 @@ import { arrow, button, type Hooks, type RuleShown, type Thing } from "./row";
 
 export interface Rest { node: HTMLElement; tap: HTMLButtonElement; draw(shown: RuleShown): void }
 
-export function restLine(ctx: ScreenContext, hooks: Hooks, now: () => RuleShown): Rest {
+export function restLine(ctx: ScreenContext, hooks: Pick<Hooks, "toggle" | "openMix">, now: () => RuleShown): Rest {
   const node = el("div", "rule-line");
   const number = el("span", "rule-n"), tap = button("rule-tap", () => { hooks.toggle(true); });
   const waits = el("span", "rule-waits"), small = el("small");
