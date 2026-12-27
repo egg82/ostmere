@@ -127,6 +127,7 @@ def waits_for_player(town: Town, card: Card) -> bool:
     if card.at_dawn or _only_holds_a_setting(card):
         return False
     why = set(waits(town, card))
-    if not why & {Wait.TAP, Wait.PARTY} or why - {Wait.TAP, Wait.PARTY, Wait.PILE, Wait.HELD}:
+    unsent = isinstance(card.doer, ByParty) and state_of(town.economy, card.id).trip is None   # a party waits to be sent
+    if not (why & {Wait.TAP, Wait.PARTY} or unsent) or why - {Wait.TAP, Wait.PARTY, Wait.PILE, Wait.HELD}:
         return False
-    return Wait.PARTY not in why or not isinstance(card.doer, ByParty) or any(why_not(town, card, p) is None for p in _picked(card.doer))
+    return not isinstance(card.doer, ByParty) or any(why_not(town, card, p) is None for p in _picked(card.doer))

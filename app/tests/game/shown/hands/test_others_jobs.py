@@ -6,6 +6,7 @@ from functools import cache
 
 import pytest
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import StateTarget
@@ -13,15 +14,19 @@ from ashfall_app.design.ids import PLAYER, PersonId, StateId
 from ashfall_app.economy.cardlife.theirs import theirs, waits_for_player
 from ashfall_app.economy.stages import players_start
 from ashfall_app.economy.state import CardState, Trip
-from ashfall_app.economy.stores import Town
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.economy.stores import Town, put
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.units import QUANTITY_SCALE
+from ashfall_app.game.api import advance, view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode
 from ashfall_app.game.show.cards import cards
 from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.views.choices import CardView
-from ashfall_app.game.work import CardTap, Named
+from ashfall_app.game.work import CardChange, Named
 from tests.game.opening.late.stretches import FILE
+from tests.game.opening.test_handover import PLAYS, pair
 from tests.game.opening.player import catalogue
 
 PUPILS = ("smoke_walked", "practice_building", "practice_wood", "practice_building_2", "practice_scav", "practice_craft",
@@ -135,12 +140,23 @@ def test_somebody_elses_job_takes_none_of_the_players_time() -> None:
         assert (card.may_queue, card.queue_as, card.opens_at, card.glows) == (False, None, None, False), card.card
 
 
-@pytest.mark.xfail(strict=True, reason="no kept save has a job of others that waits: needs a first-act save")
-def test_one_that_waits_for_the_player_stands_in_a_group_and_names_people() -> None:
-    waiting = [card for card in shown() if card.group is not None]
-    assert {card.card for card in waiting} & set(PARTIES)
-    assert {kind for card in waiting for kind, _ in card.theirs or ()} == {Named.PERSON}
-    assert any(card.most for card in waiting) and any(card.one_tap is CardTap.START for card in waiting)
+def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> None:
+    made = catalogue(True)[0]
+    save = pair(PLAYS[0])[1]
+    states = {**save.story.states, StateId("martin_sleeps"): "bay", StateId("martin_is"): "town"}
+    looked = replace(save.page.looked, people=save.page.looked.people | {PersonId("martin")})   # met
+    save = replace(save, story=replace(save.story, states=states), page=replace(save.page, looked=looked))
+    seen = view(save, made)
+    (bay,) = (c for c in seen.cards if c.card == "bay")
+    assert "bay" in seen.others_jobs and wire_view(seen).others_jobs == list(seen.others_jobs)
+    assert (bay.may_queue, bay.changes) == (False, (CardChange.FIRST_SHOWN,))
+    assert bay.theirs and {kind for kind, _ in bay.theirs} == {Named.PERSON}
+    looks = card_looks(save, made, (CardId("bay"),))
+    after = view(replace(save, page=replace(save.page, looked=replace(save.page.looked, cards={**save.page.looked.cards, **looks}))), made)
+    assert [c.changes for c in after.cards if c.card == "bay"] == [()]
+    stores = {**save.economy.stores, **{StoreId(x): put(99 * QUANTITY_SCALE, save.economy.time) for x in made.cards[CardId("bay")].inputs[0].value}}
+    paid = replace(save, economy=replace(save.economy, stores=dict(sorted(stores.items()))))
+    assert "bay" not in view(advance(paid, made, paid.economy.time).save, made).others_jobs
 
 
 def test_one_that_waits_for_nothing_of_the_players_asks_for_nothing() -> None:

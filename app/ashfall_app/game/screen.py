@@ -201,6 +201,11 @@ class View:
     """The cards in the mixes whose job is done or gone for good."""
     spare_mixes: frozenset[MixId] = frozenset()
     """The mixes with nothing in them that nothing names (803)."""
+
+    @property
+    def others_jobs(self) -> tuple[CardId, ...]:
+        """The jobs of others that wait for the player, for the top of Town (SC72), in the order of `cards`."""
+        return tuple(card.card for card in self.cards if card.theirs is not None and card.group is not None)
     felt: tuple[FeltView, ...] = ()
     rule_needs: tuple[RuleNeedView, ...] = ()
     """What a rule can wait on besides a store and the season."""
