@@ -8,12 +8,14 @@ from ....economy.cards import Wait, asks, is_open, paces, state_of, waits
 from ....economy.hands.by_share import lent
 from ....economy.hands.cut_in import busy_with, line_held
 from ....economy.hands.days import waits_of
+from ....economy.hands.heads import away
 from ....economy.hands.line_runs import full_at, needs_of, price_of, rest_of
 from ....economy.hands.mixes import rule_holds, runs
 from ....economy.hands.times import round_now
 from ....economy.hands.people import anothers
 from ....economy.limits.floors import floor, spare
 from ....economy.limits.rule_lines import lines
+from ....economy.loads.laying import stands
 from ....economy.settling.free import freed_at
 from ....economy.settling.notch import ends_at
 from ....economy.settling.spans import reaches
@@ -29,9 +31,11 @@ from ..picked import held_off, lacks
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     """It can't be tapped now, and waits for nothing but stores or the hands. A full store is a store too. A card left under way waits for
     the hands, unless a tap would give it them now, and after the opening so does one that others are on. Never another crew's job, and nothing
-    while the player is out."""
+    while the player is out. A load can be asked for whatever lies there and whatever the stores hold."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
-    if kind in (None, Queueing.LOAD) or card.id in anothers(town) or lacking and lacking.people:
+    if kind is Queueing.LOAD:
+        return stands(town, card) and not away(town, card)
+    if kind is None or card.id in anothers(town) or lacking and lacking.people:
         return False
     if kind is Queueing.RUN:
         return lacking is not None and needs_of(town, rest_of(town.economy, card.id)) is not None
@@ -46,7 +50,7 @@ def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
 def opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool) -> int | None:
     """When a card that may be queued could be tapped, as things go now. None for a line that only lacks room, and where nobody can say."""
     town = d.at.town
-    if held_off(town, card) or not may_queue(town, card, nobody_on):
+    if held_off(town, card) or queues_as(card, d.facts) is Queueing.LOAD or not may_queue(town, card, nobody_on):
         return None
     if queues_as(card, d.facts) is Queueing.RUN:
         held = line_held(town, card)

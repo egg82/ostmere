@@ -5,6 +5,8 @@ from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cards import WAITS, Wait, is_open, state_of, waits
 from ..food import is_food
+from ..loads.laying import stands
+from ..loads.lying import by_load
 from ..settling.free import kept_from, lacks
 from ..stages import between, under_way
 from ..state import Queued, QueuedMix, QueuedRun
@@ -26,6 +28,8 @@ def cant_start(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedRun):
         return not has_hands(town.economy, entry.card) and (not can_begin(town, entry.card) or bool(kept_from(town, entry)))
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
+    if by_load(card):
+        return not stands(town, card) or bool(kept_from(town, entry))
     if under_way(state) and (card.stretch == OPENING or is_open(town, card)):
         return False
     return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS) or bool(kept_from(town, entry))

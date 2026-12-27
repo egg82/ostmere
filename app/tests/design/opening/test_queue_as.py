@@ -54,5 +54,5 @@ def test_of_the_later_stretches_next_and_a_rule_take_what_has_the_hands_and_a_li
             not isinstance(doing.change(save, made, town, action, Seam()), Refusal)
             for action in (SetQueue((QueuedTap(card.id),)), SetQueue((QueuedRun(card.id),)), SetRules(PLAYER, (TapRule(low, card.id),)))
         )
-        assert got == (says is Queueing.TAP, says is Queueing.RUN, says is not None), card.id
+        assert got == (says in (Queueing.TAP, Queueing.LOAD), says is Queueing.RUN, says is not None), card.id
     assert seen == {Queueing.TAP, Queueing.RUN, Queueing.LOAD, None}

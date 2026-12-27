@@ -81,7 +81,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null && !byLoad(c)));
+    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
     foot.hidden = inRules || !canPlan(view);
@@ -114,17 +114,18 @@ function reach(row: HTMLElement | undefined): void {
   bringIntoView(document, row);
 }
 
-/** Its job makes only what is full, so it is passed over until there is room. A tap entry is never passed over for that. */
-const waits = (view: View, row: Row): boolean => row.kind === "run" && view.cards.some((c) => c.card === row.card && c.no_room);
+/** Its job makes only what is full, so it is passed over until there is room. A tap entry that takes hands is never passed over for that. */
+const waits = (view: View, row: Row): boolean => row.kind !== "mix" && view.cards.some((c) => c.card === row.card && c.no_room && (row.kind === "run" || byLoad(c)));
 
 /** The one before the rules says whose job it waits for (914). */
 const after = (ctx: ScreenContext, row: Row): string[] => (row.kind !== "mix" && row.after_job ? [ctx.word("rule_after", { job: row.after_job.name })] : []);
 
-/** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day says its
- * time left in place of that, as its card does. */
+/** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day, or whose
+ * load lies there, says its time left in place of that, as its card does. */
 function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
   const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
-  const said = on ? [el("span", "tq-on", (stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way"))] : [];
+  const load = row.kind === "tap" && row.load_on;
+  const said = on || load ? [el("span", "tq-on", ((load || stays(row)) && card && whenText(ctx, card)) || ctx.word("heading/under_way"))] : [];
   said.push(...after(ctx, row).map((words) => el("span", "tq-after", words)));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
