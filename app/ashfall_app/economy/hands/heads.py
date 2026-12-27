@@ -3,12 +3,13 @@
 from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
+from ..cardlife.parties import busy_with, needs_player
 from ..cards import WAITS, Wait, is_open, state_of, waits
 from ..food import is_food
 from ..loads.laying import stands
 from ..loads.lying import by_load
 from ..settling.free import kept_from, lacks
-from ..stages import between, under_way
+from ..stages import between, own_days, runs_by_tap, takes_hands, under_way
 from ..state import Queued, QueuedMix, QueuedRun
 from ..stores import Town
 from .by_share import lent
@@ -53,3 +54,12 @@ def tappable(town: Town, card: Card) -> bool:
 def away(town: Town, card: Card) -> bool:
     """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is out: a tap isn't taken then either."""
     return card.stretch != OPENING and not card.passes and PLAYER not in in_town(town)
+
+
+def needs_home(town: Town, card: Card) -> bool:
+    """The player's hands, their tap or their place in a party, while they are out: the job they are out on isn't one (SC86)."""
+    if not away(town, card) or busy_with(town.economy, town.plan.catalogue, PLAYER) == card.id:
+        return False
+    if isinstance(card.doer, ByParty):
+        return needs_player(town, card)
+    return runs_by_tap(card) or takes_hands(card, town.facts) or bool(own_days(card, town.facts))

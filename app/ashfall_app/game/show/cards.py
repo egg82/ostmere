@@ -14,12 +14,12 @@ from ...design.parts.worked_out import left_at
 from ...economy.cardlife import one_round
 from ...economy.cardlife.comes_round import goes_at
 from ...economy.cardlife.theirs import Named as Doers, only_one, theirs, waits_for_player
-from ...economy.cardlife.parties import busy_with, comes_off, party_now, restarts, why_not
+from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.places import places_of
 from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.changes import past_room
-from ...economy.hands.heads import away
+from ...economy.hands.heads import needs_home
 from ...economy.hands.by_share import lent
 from ...economy.hands.days import in_next
 from ...economy.hands.glow import glowing
@@ -33,7 +33,7 @@ from ...economy.needs.cures import gives
 from ...economy.placing.could import could_work
 from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, mixable, only_read, reached, runs_by_tap, takes_hands, under_way
+from ...economy.stages import by_level, goes, mixable, only_read, reached, takes_hands, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
@@ -173,7 +173,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         work=bar_shown(town, d.at.table.each, card), one_tap=None if lacking else _one_tap(town, card, why), lacks=lacking, nobody_on=nobody_on,
         one_place=one_place(town, card), every_job=by_every_job(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card), laid_for=laid_for(town, card),
-        mixable=mixable(state, card) and not card.on_tasks, needs_home=_needs_home(town, card),
+        mixable=mixable(state, card) and not card.on_tasks, needs_home=needs_home(town, card),
         times=times_done(d.save.economy, card, d.facts, (d.catalogue.cards[old] for old in places_taken(d.at.town).get(card.id, ()))), progress=progress(d, card, state, turn),
         gives=tuple(sorted(store for store in d.catalogue.named_stores if gives(card, store, d.facts.holds))),
         makes=_amounts(d, one_round.makes(town, card)), makes_whole=() if card.standing else tuple(s for s, n in _amounts(d, one_round.makes(town, card)) if past_room(town, s, n, card.comes_again)),
@@ -238,13 +238,6 @@ def _changes(stage: int, takes: Mapping[StoreId, int], could: bool, looked: Card
         return (CardChange.NEW_STAGE,)
     need = (CardChange.NEED_MET,) if could and not looked.could_start else ()
     return (*need, *((CardChange.PRICE,) if dict(looked.price) != dict(takes) else ()))
-
-
-def _needs_home(town: Town, card: Card) -> bool:
-    """The player's hands or their tap, while they are out: the job they are out on isn't one (SC86)."""
-    if not away(town, card) or not (runs_by_tap(card) or takes_hands(card, town.facts)):
-        return False
-    return busy_with(town.economy, town.plan.catalogue, PLAYER) != card.id
 
 
 def _group(card: Card, running: bool, why: tuple[Wait, ...], changes: tuple[CardChange, ...]) -> CardGroup | None:
