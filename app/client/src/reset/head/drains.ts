@@ -98,8 +98,11 @@ export class Drains {
     this.shown = { view, store };
     this.node.hidden = store.drains.length === 0;
     if (this.moves.holds(() => { this.draw(this.shown!.view, this.shown!.store); })) return;
+    // a line that changes places is put in again, and that drops the keyboard from its handle
+    const held = this.node.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     this.lines = keyed(this.node, store.drains, (d) => d.id, this.lines, () => new Line(this.ctx, this.moves, () => this.shown!.store));
     for (const d of store.drains) this.lines.get(d.id)!.draw(this.ctx, view, d);
     this.moves.drawn();
+    if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
   }
 }
