@@ -9,6 +9,7 @@ from ..cardlife.aside import set_aside
 from ..cardlife.run_in import one_more
 from ..cards import Wait, all_day, is_open, started, state_of, waits
 from ..limits import rule_lines
+from ..settling.finishing import finishing
 from ..settling.notch import stepped
 from ..shares import Table
 from ..stages import finished, runs_by_tap, started_once, takes_hands, under_way
@@ -28,10 +29,14 @@ from .until import done_turns, is_there, queued_share
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, set_aside, started, called, _next):
+    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _finishing, set_aside, started, called, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
+
+
+def _finishing(town: Town) -> Economy:
+    return finishing(town, called)
 
 
 def _handed(town: Town) -> Economy:

@@ -100,6 +100,7 @@
     "tap_takes": null,
     "rest_takes": null,
     "steps": null,
+    "step_ends_at": null,
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,
@@ -193,6 +194,7 @@
     "tap_takes": null,
     "rest_takes": null,
     "steps": null,
+    "step_ends_at": null,
     "one_tap": null,
     "blocked": {
      "reason": null,
@@ -300,6 +302,7 @@
     "tap_takes": null,
     "rest_takes": null,
     "steps": null,
+    "step_ends_at": null,
     "one_tap": null,
     "blocked": {
      "reason": null,
@@ -414,6 +417,7 @@
     "tap_takes": null,
     "rest_takes": null,
     "steps": null,
+    "step_ends_at": null,
     "one_tap": "start",
     "blocked": null,
     "unmet_need": null,

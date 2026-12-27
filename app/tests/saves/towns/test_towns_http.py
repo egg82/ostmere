@@ -219,3 +219,20 @@ def test_one_request_says_when_each_try_would_have_a_job_done(town: Town, caplog
     assert lands is not None and first == second == {"lands_at": lands, "until_at": lands}, "the look ends as it lands"
     assert town.row() == before
     assert town.post("/times", {"after": 0, "card": "chore", "trying": [send]}).json()["why"] == "stale"
+
+
+def test_a_tap_tells_when_its_job_is_done_once_no_more_than_its_step_is_left(town: Town):
+    """A tap is one step. Before the last one the job lands later than the step ends, if at all, and with the last as it ends."""
+    ready(town)
+    tap: dict[str, Any] = {"kind": "send", "card": "chore", "person_ids": []}
+    after, taps, lands, ends = 1, 0, None, 0
+    while lands != ends:
+        assert taps < 24
+        when = town.post("/times", {"after": after, "card": "chore", "trying": [tap]}).json()["whens"][0]
+        taps, lands = taps + 1, when and when["lands_at"]
+        view = town.act(tap, after)["view"]
+        after, ends = view["actions"], next(c for c in view["cards"] if c["card"] == "chore")["step_ends_at"]
+        assert ends is not None and (lands is None or lands >= ends)
+        town.game.clock.tick(ends - view["at"])
+        town.open()
+    assert taps > 1 and all(c["card"] != "chore" for c in town.open()["view"]["cards"]), "it is done"

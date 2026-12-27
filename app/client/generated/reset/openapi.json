@@ -1801,6 +1801,16 @@
             ],
             "title": "Steps"
           },
+          "step_ends_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "one_tap": {
             "anyOf": [
               {
@@ -1809,8 +1819,7 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."
+            ]
           },
           "blocked": {
             "anyOf": [
@@ -2071,6 +2080,7 @@
           "tap_takes",
           "rest_takes",
           "steps",
+          "step_ends_at",
           "one_tap",
           "blocked",
           "unmet_need",
