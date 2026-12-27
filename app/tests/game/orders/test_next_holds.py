@@ -9,12 +9,13 @@ from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import SetQueue, SetRules
-from ashfall_app.game.api import visit
+from ashfall_app.game.api import view, visit
 from ashfall_app.game.save import Save
 from tests.game.opening.cut_in.test_ready_starts import done, kept
 from tests.game.opening.player import catalogue
 
 LEAN_TO, LARDER, LAY = CardId("build_lean_to"), CardId("build_larder"), CardId("lay_to_dry")
+HEARTH = CardId("clay_hearth")
 DRY, DAMP, STONES = StoreId("dry_wood"), StoreId("damp_wood"), StoreId("stones")
 LOW = OnStore(DRY, False, AmountMark(units(6)), AmountMark(units(6)))
 FIRST = 9200
@@ -51,3 +52,45 @@ def test_a_rule_fills_the_store_until_the_build_in_next_has_all_it_takes() -> No
 def test_an_entry_below_takes_only_what_leaves_enough_for_all_above_it(dry: int, stage: int) -> None:
     save = later(done(bare(dry), SetQueue((QueuedTap(LEAN_TO), QueuedTap(LARDER)))), 600)
     assert (save.economy.cards[LARDER].stage if LARDER in save.economy.cards else 0) == stage
+
+
+def stoneless(dry: int, damp: int = 0) -> Save:
+    """No stones and no mix that gathers any, so the lean-to waits on, for a store and nothing else."""
+    economy = bare(dry, damp).economy
+    days = {**economy.days, PLAYER: replace(economy.days[PLAYER], active=None)}
+    return replace(bare(dry, damp), economy=replace(economy, stores={**economy.stores, STONES: put(0, economy.time)}, days=days))
+
+
+def over(mark: int) -> OnStore:
+    return OnStore(DRY, True, AmountMark(units(mark)), AmountMark(units(mark)))
+
+
+def test_a_rule_lets_go_at_a_full_store_whatever_next_holds() -> None:
+    """Its "until" is past the room with the lean-to's ten on top, and the lean-to has no stones, so it goes on holding."""
+    fill = TapRule(OnStore(DRY, False, AmountMark(units(6)), AmountMark(units(1000))), LAY)
+    save = done(stoneless(5), SetQueue((QueuedTap(LEAN_TO),)), SetRules(PLAYER, (fill,)))
+    assert save.economy.days[PLAYER].on == (0,)
+    stores = {**save.economy.stores, DRY: put(units(18), save.economy.time)}
+    full = later(replace(save, economy=replace(save.economy, stores=stores)), 1).economy
+    assert not full.days[PLAYER].on and full.orders.queue
+
+
+def test_an_entry_that_waits_for_more_than_stores_holds_nothing() -> None:
+    """The clay hearth takes six of the nine dry wood, and nobody has opened it yet. The larder takes four."""
+    save = later(done(bare(9), SetQueue((QueuedTap(HEARTH), QueuedTap(LARDER)))), 600)
+    assert LARDER in save.economy.cards and save.economy.cards[LARDER].stage == 1
+    assert [entry.card for entry in save.economy.orders.queue if isinstance(entry, QueuedTap)] == [HEARTH]
+
+
+@pytest.mark.parametrize(("dry", "on"), [(14, ()), (20, (0,))], ids=["all over the mark is held", "enough is free"])
+def test_a_rule_at_or_over_does_not_start_on_what_next_holds(dry: int, on: tuple[int, ...]) -> None:
+    """Over eight, with the lean-to holding ten of it."""
+    save = done(stoneless(dry), SetQueue((QueuedTap(LEAN_TO),)), SetRules(PLAYER, (TapRule(over(8), LAY),)))
+    assert save.economy.days[PLAYER].on == on
+
+
+def test_a_rules_job_spends_what_next_holds() -> None:
+    """The lean-to holds all nine of the dry wood, one short of its ten, and the rule on the stones builds the larder from it."""
+    stones = OnStore(STONES, True, AmountMark(units(10)), AmountMark(units(10)))
+    save = later(done(bare(9), SetQueue((QueuedTap(LEAN_TO),)), SetRules(PLAYER, (TapRule(stones, LARDER),))), 600)
+    assert save.economy.cards[LARDER].stage == 1

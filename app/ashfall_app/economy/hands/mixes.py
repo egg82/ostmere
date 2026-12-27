@@ -9,7 +9,7 @@ from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
 from ..limits.rooms import RULED
-from ..limits.rule_lines import lines
+from ..limits.rule_lines import full, lines
 from ..settling.free import free
 from ..shares import NONE, WHOLE
 from ..stages import finished, under_way
@@ -251,6 +251,8 @@ def ruled(town: Town) -> dict[str, int]:
 
 def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:
     if not isinstance(when, OnStore):
+        return False
+    if not when.over and full(town, when.store):
         return False
     there, line = free(town, when.store), lines(town, rule, when)[was]
     return there > line if when.over else there < line

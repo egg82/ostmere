@@ -47,6 +47,11 @@ def moving_lines(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple
     return line(at, at_it), line(until, 0)
 
 
+def full(town: Town, store: StoreId) -> bool:
+    """A rule that fills it lets go here, whatever Next holds of it."""
+    return amount_in(town.economy, store) >= max(cap(town, store), 1)
+
+
 def bend_rooms(when: OnStore) -> set[int]:
     """The rooms at which a line of `moving_lines` starts to move another way."""
     marks = (when.at, when.until)
@@ -61,8 +66,13 @@ def rules_on_stores(town: Town) -> list[tuple[Rule, OnStore]]:
 
 
 def turns(town: Town) -> list[tuple[StoreId, int]]:
-    """What a store crosses as a rule comes on or lets go, as measures.Turn."""
-    return [(when.store, freed_at(town, when.store, line + when.over)) for rule, when in rules_on_stores(town) for line in lines(town, rule, when)]
+    """What a store crosses as a rule comes on or lets go, as measures.Turn. A rule that fills one lets go at full at the latest."""
+    out = list[tuple[StoreId, int]]()
+    for rule, when in rules_on_stores(town):
+        for line in lines(town, rule, when):
+            at = freed_at(town, when.store, line + when.over)
+            out.append((when.store, at if when.over else min(at, cap(town, when.store))))
+    return out
 
 
 def moving_turns(town: Town, table: Table, queued: StoreShare | None) -> Iterable[int | None]:

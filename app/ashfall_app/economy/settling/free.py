@@ -6,7 +6,7 @@ from ...design.cards import Card
 from ...engine.core.ids import CardId, StoreId
 from ..limits.floors import floor, spare
 from ..stages import under_way
-from ..state import Queued, QueuedMix, QueuedTap
+from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town, amount_in
 
 type Holds = tuple[CardId, StoreId, int]
@@ -21,15 +21,28 @@ def lacks(town: Town, card: Card) -> dict[StoreId, int]:
 
 
 def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
-    """What the stores must still hold for it to start. Nothing for a mix, or for what is under way."""
+    """What the stores must still hold for its next round, where stores are all it waits for. Nothing for a mix, or for what is under way."""
     from ..cards import state_of  # deferred, as in `lacks`
     from ..hands.line_runs import has_begun, price_of
-    if isinstance(entry, QueuedMix):
+    if isinstance(entry, QueuedMix) or _waits_for_more(town, entry):
         return {}
     if isinstance(entry, QueuedTap):
         card = town.plan.catalogue.cards[entry.card]
         return {} if under_way(state_of(town.economy, card.id)) else lacks(town, card)
     return {} if has_begun(town, entry.card) else price_of(town, entry.card)
+
+
+def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
+    """A season, a person, a level or a flag keeps it from starting, whatever is in the stores."""
+    from ..cards import WAITS, Wait, is_open  # deferred, as in `lacks`
+    from ..hands.heads import HANDS, away
+    from ..hands.line_runs import held_line
+    card = town.plan.catalogue.cards[entry.card]
+    if away(town, card):
+        return True
+    if isinstance(entry, QueuedRun):
+        return held_line(town, card.id)
+    return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS and why is not Wait.PILE)
 
 
 def _asked(town: Town, entries: Sequence[Queued]) -> list[Holds]:
