@@ -3,7 +3,8 @@
 // there, and one on another tab from that tab's mark; neither holds back a note whose thing is in sight. A note goes with its cross,
 // or when its thing is used: every tap and every done action comes here.
 // It comes in only with no finger down and none just lifted (work/press.ts). A scene and a sheet have the page to themselves. One that
-// has no room waits, its thing unlit and the next behind it; after a whole visit of that (waited.ts) it may lie over things to tap.
+// has no room waits, its thing unlit, and the next behind it while its thing is in sight (925); after a whole visit of that
+// (waited.ts) it may lie over things to tap.
 import type { Wire } from "../../api/reset";
 import { bringIntoView, el } from "../../ui/dom";
 import { wide } from "../frame/scroll";
@@ -51,8 +52,8 @@ export class Notes {
   private readonly mention = new Mention();
   private readonly waited = new Waited();
   private up: Due | null = null;
-  /** The line of the note that found no room. */
-  private held: string | null = null;
+  /** The lines of the notes that found no room. */
+  private readonly held = new Set<string>();
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
   private timer = 0;
@@ -102,7 +103,8 @@ export class Notes {
     this.draw();
   }
 
-  /** Puts up the note whose turn it is and places it, or takes the box away. One that finds no place holds the next back (921). */
+  /** Puts up the note whose turn it is and places it, or takes the box away. One that finds no place holds the next back while its
+   *  thing is in sight (925): out of sight it lets them go first, and is first again when it is back. */
   private draw(): void {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
@@ -110,12 +112,25 @@ export class Notes {
     if (document.visibilityState !== "hidden") this.waited.here();
     if (covered()) return this.clear();
     const rank = (d: Due): number => (d.n.line === this.up?.n.line && d.at !== "tab" ? -1 : RANK[d.at]);
-    const live = this.mention.among(view).filter((n) => !this.gone.has(n.line));
-    const waiting = live.some((n) => n.line === this.held);   // the next is behind it, in sight or not
-    const due = live.filter((n) => !waiting || n.line === this.held)
-      .flatMap((n): Due[] => { const found = thingOf(view, n); return found ? [{ ...found, n }] : []; }).sort((a, b) => rank(a) - rank(b));
-    const one = due[0];
-    if (one && this.comes(one)) {
+    const found = this.mention.among(view).filter((n) => !this.gone.has(n.line))
+      .flatMap((n): Due[] => { const at = thingOf(view, n); return at ? [{ ...at, n }] : []; });
+    const back = found.find((d) => d.at === "here" && this.held.has(d.n.line));
+    const shown = this.box.hidden ? null : this.up;
+    for (const due of back ? [back] : found.sort((a, b) => rank(a) - rank(b))) {
+      if (this.fits(ctx, view, due)) return this.come(ctx, view, due, shown);
+      if (due.at !== "here") continue;
+      this.held.add(due.n.line);
+      this.waited.waits(due.n.line);
+      break;
+    }
+    this.since = null;
+    this.clear();
+  }
+
+  /** One that would come in where none stood, another note or the same by its thing after its tab, waits for the finger to be up. */
+  private come(ctx: ScreenContext, view: View, due: Due, shown: Due | null): void {
+    const { n } = due;
+    if (shown?.n.line !== n.line || (shown.at === "tab") !== (due.at === "tab")) {
       this.since ??= this.press.now();
       const wait = this.press.wait(this.since);
       if (wait > 0) {
@@ -125,24 +140,7 @@ export class Notes {
       }
     }
     this.since = null;
-    if (one && this.stand(ctx, view, one)) { this.held = null; return; }
-    this.clear();
-    if (!one) return;
-    this.held = one.n.line;
-    this.waited.waits(one.n.line);
-  }
-
-  /** Whether this would come in where none stood: another note, or the same by its thing after its tab. */
-  private comes({ n, at }: Due): boolean {
-    return this.box.hidden || this.up?.n.line !== n.line || (this.up.at === "tab") !== (at === "tab");
-  }
-
-  /** False: no side of what it stands by has room. */
-  private stand(ctx: ScreenContext, view: View, due: Due): boolean {
-    const { n } = due;
-    if (n.line !== this.box.dataset["note"]) this.fill(ctx, view, n);
-    this.box.hidden = false;
-    if (!this.place(due)) { this.box.hidden = true; return false; }
+    this.held.delete(n.line);
     this.waited.found(n.line);
     this.light(view, due);
     const words = wordsOf(this.box);
@@ -152,7 +150,15 @@ export class Notes {
     if (!this.told.has(n.line)) this.say.textContent = n.text;
     this.told.add(n.line);
     this.mention.shown(n);
-    return true;
+  }
+
+  /** False: no side of what it stands by has room. */
+  private fits(ctx: ScreenContext, view: View, due: Due): boolean {
+    if (due.n.line !== this.box.dataset["note"]) this.fill(ctx, view, due.n);
+    this.box.hidden = false;
+    const fits = this.place(due);
+    this.box.hidden = !fits;
+    return fits;
   }
 
   private clear(): void {

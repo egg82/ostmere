@@ -269,7 +269,7 @@ fakeDocument.body.dispatchEvent(new FakeEvent("click"));
 await wait(5);
 assert.equal(upNote(), "a", "the waiting one didn't come once there was room");
 
-// one that waits and then has its thing out of sight still holds the next back
+// one that waits and then has its thing out of sight lets the next one go (925)
 p = await open([note("a", "card", card), note("b", "part", "mix")], { opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
 Object.defineProperty(noteBox(), "offsetHeight", { configurable: true, get: () => (noteBox().textContent.includes("About a.") ? 500 : 60) });
 noteBox().rect = { left: 0, top: 0, width: 240, height: 60, right: 240, bottom: 60 };
@@ -278,4 +278,4 @@ set(p, ".th", 10, 300);
 await pressed();
 for (const n of p.root.querySelectorAll(CARD)) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
 await pressed();
-assert.equal(upNote(), null, "the next one came while the first was out of sight");
+assert.equal(upNote(), "b", "one out of sight holds the next back");
