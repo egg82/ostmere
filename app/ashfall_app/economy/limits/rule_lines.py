@@ -5,6 +5,7 @@ from fractions import Fraction
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..hands.days import waits_of
+from ..settling.free import free, freed_at
 from ..settling.spans import moved, reaches
 from ..shares import NONE, Table
 from ..state import AmountMark, Mark, OnStore, Rule, ShareMark, StoreShare, TapRule
@@ -46,6 +47,11 @@ def moving_lines(rule: Rule, when: OnStore, room: int, falls: Fraction) -> tuple
     return line(at, at_it), line(until, 0)
 
 
+def full(town: Town, store: StoreId) -> bool:
+    """A rule that fills it lets go here, whatever Next holds of it."""
+    return amount_in(town.economy, store) >= max(cap(town, store), 1)
+
+
 def bend_rooms(when: OnStore) -> set[int]:
     """The rooms at which a line of `moving_lines` starts to move another way."""
     marks = (when.at, when.until)
@@ -60,8 +66,13 @@ def rules_on_stores(town: Town) -> list[tuple[Rule, OnStore]]:
 
 
 def turns(town: Town) -> list[tuple[StoreId, int]]:
-    """What a store crosses as a rule comes on or lets go, as measures.Turn."""
-    return [(when.store, line + when.over) for rule, when in rules_on_stores(town) for line in lines(town, rule, when)]
+    """What a store crosses as a rule comes on or lets go, as measures.Turn. A rule that fills one lets go at full at the latest."""
+    out = list[tuple[StoreId, int]]()
+    for rule, when in rules_on_stores(town):
+        for line in lines(town, rule, when):
+            at = freed_at(town, when.store, line + when.over)
+            out.append((when.store, at if when.over else min(at, cap(town, when.store))))
+    return out
 
 
 def moving_turns(town: Town, table: Table, queued: StoreShare | None) -> Iterable[int | None]:
@@ -87,7 +98,7 @@ def _crosses(town: Town, table: Table, ruled: tuple[Rule, OnStore], falls: Fract
 
     def past(at: int) -> int:
         """How far the store is over the line, below 0 for under it."""
-        return there + moved(rate, now, at) - moving_lines(rule, when, room - moved(falls, now, at), falls)[which][0] - when.over
+        return free(town, when.store, there + moved(rate, now, at)) - moving_lines(rule, when, room - moved(falls, now, at), falls)[which][0] - when.over
 
     closing, over = rate - moving_lines(rule, when, room, falls)[which][1], past(now) >= 0
     way = -1 if over else 1

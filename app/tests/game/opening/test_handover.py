@@ -259,7 +259,7 @@ def as_the_sheets_say(play: str) -> None:
     assert now.skills and {speed(had, made().effects) for had in now.skills.values()} == {1}
 
 
-GOES_ON = {"forage": "dig_roots", "n1_cut": "cut_wood", "n1_forage": "dig_roots", "n1_scavenge": "scavenge"}
+GOES_ON = {"lay_to_dry": "drying_wall", "forage": "dig_roots", "n1_cut": "cut_wood", "n1_forage": "dig_roots", "n1_scavenge": "scavenge"}
 """The cards that the plays' standing orders name and that go on."""
 
 
@@ -269,9 +269,13 @@ def orders(play: str, hers: bool) -> list[dict[str, Any]]:
 
 
 def runs_all(save: Save, who: PersonId) -> list[str]:
-    """The one card of each rule's mix."""
+    """The one card of each rule's mix. Background work is in no mix, so its rule goes on tapping it."""
     out = list[str]()
     for rule in save.economy.days[who].rules:
+        if isinstance(rule, TapRule):
+            assert rule.card == "drying_wall", rule
+            out.append(str(rule.card))
+            continue
         assert isinstance(rule, MixRule)
         ((card, share),) = shares(save, rule.mix).items()
         assert share == 10_000
@@ -370,9 +374,9 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "woodcutting, gather_wood": is_same_share(("gather_wood", "woodcutting", "n1_cut", "n1_gather"), "cut_wood"),
     "scavenge": is_same_share(("scavenge_opening", "n1_scavenge"), "scavenge"), "forage": is_same_share(("forage", "n1_forage"), "dig_roots"),
     "lay_to_dry": absent("lay_to_dry"), "the standing snares, set_snare": is_same_share((), "walk_snares"),
-    "cook_roots, n1_eating": is_same_share(("cook_roots",), "cook_roots"),
+    "cook_roots": is_same_share(("cook_roots",), "cook_roots"),
     "smoke_catch, smoke_roots": absent("smoke_catch", "smoke_roots", "smoked"), "Lucy's n1_ cards": hers,
-    "rest, weave_wattle, every one-off": absent("rest", "weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"),
+    "weave_wattle, every one-off": absent("weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"), "rest": is_same_share(("rest",), "rest_town"),
     "raised_bed": left_standing, "screen_fire": taken_apart, "wattle, nails, flint, wire, tinder_fungus, the camp's level": ended,
     "a rule on a card": on_a_card, "the day's number": day_number,
 }
@@ -384,7 +388,7 @@ def _is(got: object, wants: object) -> None:
 
 def test_every_record_has_its_check() -> None:
     names = [json.loads(line)["name"] for line in (SHEETS / "i-1" / "handover.jsonl").read_text().splitlines()]
-    assert len(names) == 41 and names == list(CHECKS)
+    assert len(names) == 42 and names == list(CHECKS)
 
 
 @pytest.mark.parametrize("play", PLAYS)
@@ -521,8 +525,8 @@ def test_the_tap_and_the_queue_under_way_end_and_a_rule_that_goes_on_stays_on() 
     taps = [TapRule(at_most("roots", 5, 9), CardId(c)) for c in ("lay_to_dry", "forage", "rest", "woodcutting")]
     now = over(with_rules(*taps, on=(0, 1, 3))).economy
     assert now.orders.queue == () and now.days[PLAYER].tap is None
-    assert runs_all(over(with_rules(*taps)), PLAYER) == ["dig_roots", "cut_wood"] and now.days[PLAYER].on == (0, 1)
-    assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (1,)
+    assert runs_all(over(with_rules(*taps)), PLAYER) == ["drying_wall", "dig_roots", "rest_town", "cut_wood"] and now.days[PLAYER].on == (0, 1, 3)
+    assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (0, 3)
 
 
 def test_a_rule_that_tapped_takes_a_mix_that_is_the_card_alone_or_gets_one() -> None:
@@ -552,9 +556,9 @@ def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends(
 
 def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes_the_rule() -> None:
     """The latches of the one after them go with it to its new place."""
-    all_of, tired, season = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired")), SeasonIs("wet")
+    all_of, ended, season = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), at_most("energy", 1, 4), SeasonIs("wet")
     both, tap = MixRule(at_most("catch", 5, 9), all_of.id, at_most("smoked", 1, 4)), TapRule(season, CardId("forage"), at_most("roots", 5, 9))
-    gone = (replace(both, and_when=tired), replace(both, when=tired), replace(both, and_when=at_most("heap_of_old", 5, 9)))
+    gone = (replace(both, and_when=ended), replace(both, when=ended), replace(both, and_when=at_most("heap_of_old", 5, 9)))
     was = with_rules(*gone, both, tap, on=(0, 3), mixes=(all_of,))
     days = {who: replace(day, and_on=(1, 3, 4)) for who, day in was.economy.days.items()}
     now = over(replace(was, economy=replace(was.economy, days=days))).economy.days[PLAYER]
@@ -562,12 +566,11 @@ def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes
     assert (now.on, now.and_on) == ((0,), (0, 1))
 
 
-def test_a_rule_on_a_need_goes_with_the_needs() -> None:
-    """With a card and with a mix that both go on, and the rule after them stays."""
+def test_a_rule_on_a_need_goes_on() -> None:
     all_of, tired = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired"))
-    now = over(with_rules(TapRule(tired, CardId("forage")), MixRule(tired, all_of.id), MixRule(Otherwise(), all_of.id), mixes=(all_of,)))
-    assert now.economy.days[PLAYER].rules == (MixRule(Otherwise(), all_of.id),)
-    assert view(now, made()).rule_needs == ()
+    was = with_rules(TapRule(tired, CardId("rest")), MixRule(tired, all_of.id), mixes=(all_of,))
+    now = over(was).economy
+    assert [r.when for r in now.days[PLAYER].rules] == [tired, tired] and [shares(over(was), r.mix) for r in now.days[PLAYER].rules if isinstance(r, MixRule)] == [{"rest_town": 10_000}, {"dig_roots": 10_000}]
 
 
 @pytest.mark.parametrize("night", [False, True])

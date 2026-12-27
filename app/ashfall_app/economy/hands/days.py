@@ -95,7 +95,7 @@ class MixRule:
 @dataclass(frozen=True)
 class TapRule:
     """While `when` holds, the card is tapped each time it can start, and a line of the mix has all of the hands. Only for the opening's
-    cards (ruling 462). On a store it holds at `at` too, as main's do."""
+    cards (ruling 462), and for background work, of which it lays a load. On a store it holds at `at` too, as main's do."""
 
     when: Waits
     card: CardId
@@ -232,12 +232,16 @@ class Day:
     """What is done of the bar of each line that a rule began and no entry of the queue counts, in thousandths of a hand-second."""
     slowed: tuple[CardId, frozenset[StateId]] | None = None
     """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""
+    slower: int = 0
+    """What the town's needs slowed that tap by as it began, in thousandths of a percent."""
     step: tuple[CardId, int] | None = None
     """The tapped build, and what is done of its stage where this tap ends, in thousandths of a hand-second (settling/notch.py)."""
     made: tuple[int, ...] = ()
     """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""
     and_on: tuple[int, ...] = ()
     """As `on`, of each rule's `and_when`. A rule holds by both: ask mixes.rule_holds."""
+    given: bool = False
+    """The story put `active` on it, and the player has neither saved that mix since nor chosen one (EN81): ask mixes.set_by_player."""
 
 
 def stores_on(day: Day, n: int) -> bool:

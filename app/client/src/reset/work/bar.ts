@@ -4,7 +4,7 @@ import { el } from "../../ui/dom";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "./every/day";
-import { atHour, barEnds, type Card, handsOn, shareDone } from "./facts";
+import { atHour, barEnds, byLoad, type Card, handsOn, shareDone } from "./facts";
 
 /** A fill that takes fewer seconds than this would flicker: the bar stands full instead. */
 const SHORTEST = 2;
@@ -17,20 +17,21 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
   let until: number | null = null;
   let turning = "";
 
-  /** Where the server says the job stands in its fill, going on at its pace, or still at none. Nothing where it sends none. */
-  function turn(fill: Card["fill"]): void {
+  /** Where the server says the job stands in its fill, going on at its pace, or still at none. Nothing where it sends none.
+   *  `once`: the fill of a load, which ends when full and doesn't begin again. */
+  function turn(fill: Card["fill"], once: boolean): void {
     if (!fill) { turning = ""; node.replaceChildren(); return; }
-    const takes = UNITS_PER_ITEM / fill.rate, done = heldAt(fill, ctx.now()) % UNITS_PER_ITEM / UNITS_PER_ITEM;
+    const takes = UNITS_PER_ITEM / fill.rate, held = heldAt(fill, ctx.now()), done = (once ? Math.min(held, UNITS_PER_ITEM) : held % UNITS_PER_ITEM) / UNITS_PER_ITEM;
     node.style.setProperty("--done", String(done));   // the still form, for reduced motion
     const same = JSON.stringify(fill);
     if (turning === same) return;
     turning = same;
     if (!fill.rate) { node.replaceChildren(el("span", "card-fill still")); return; }
     if (takes < SHORTEST) { node.replaceChildren(el("span", "card-fill whole")); return; }
-    const bar = el("span", "card-fill turns");
-    bar.style.setProperty("--from", "0");
-    bar.style.setProperty("--left", `${takes}s`);
-    bar.style.animationDelay = `${-done * takes}s`;
+    const bar = el("span", once ? "card-fill" : "card-fill turns");
+    bar.style.setProperty("--from", once ? String(done) : "0");
+    bar.style.setProperty("--left", `${once ? takes * (1 - done) : takes}s`);
+    if (!once) bar.style.animationDelay = `${-done * takes}s`;
     node.replaceChildren(bar);
   }
 
@@ -44,7 +45,7 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
 
   function fillOf(card: Card, view: View): void {
     // the player's own round of one runs to its end once, as in the opening (854)
-    if (everyDay(card) && !handsOn(view, card)) { until = null; turn(card.fill); return; }
+    if (everyDay(card) && !handsOn(view, card)) { until = null; turn(card.fill, byLoad(card)); return; }
     turning = "";
     if (atHour(view, card)) {
       until = null;

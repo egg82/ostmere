@@ -1,7 +1,7 @@
 """The bar of somebody's day (EN53): what the claims take, what each line of their plans gets, and what is left idle. It is read off the
 table that the stores are worked out from, and is never worked out again. Every part is a part of the day, and they come to the whole."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ...design.ids import PLAYER, EffectId, PersonId
@@ -10,9 +10,9 @@ from ..cardlife.parties import busy_with
 from ..cards import all_day
 from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
-from .mixes import runs, shares_of
+from .mixes import runs, saved_shares, set_by_player, shares_of
 from .pace import fit
-from .people import in_town
+from .people import Folk, in_town
 
 LEAST_IDLE = Fraction(1, 100)
 """Less than this of the day isn't said to be idle."""
@@ -52,11 +52,11 @@ def bar_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId)
         return DayBar((), {away[0]: WHOLE}, NONE)
     if who not in in_town(town) or not (able := fit(town, who)):
         return None
-    worker = next((w for w in workers if any(who == p for p, _ in w.people)), Worker((), ()))
-    able = dict(worker.people).get(who, able)
-    lines = dict.fromkeys((c for plan in worker.plans for c in plan), NONE) | {c: n * worker.times(c) / able for c, n in table.each.get(who, {}).items()}
+    on = [(worker, n) for worker in workers for p, n in worker.people if p == who]
+    able = sum((n for _, n in on), NONE) or able
+    lines = dict.fromkeys((c for worker, _ in on for plan in worker.plans for c in plan), NONE) | {c: n / able for c, n in table.each.get(who, {}).items()}
     claims = list[Claimed]()
-    for part in worker.claims:
+    for part in (replace(part, of_day=part.of_day * n / able) for worker, n in on for part in worker.claims):
         gets = part.of_day if part.card is None else min(part.of_day, lines.get(part.card, NONE))
         if part.card is not None:
             lines[part.card] = lines.get(part.card, NONE) - gets
@@ -83,3 +83,13 @@ def _out(town: Town, who: PersonId) -> tuple[CardId, ...]:
 def is_full(workers: tuple[Worker, ...]) -> bool:
     """A claim on the player's day has no room left in it."""
     return any(part.short for w in workers if any(p == PLAYER for p, _ in w.people) for part in w.claims)
+
+
+def stands_idle(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId) -> bool:
+    """A mix that the player set for them, or for their crew, has jobs, and nothing on their day can run (SC72). It is read off the hours that
+    the table gives, so a store at its edge holds it as it holds its makers (Economy.parted)."""
+    crew = None if who == PLAYER else Folk(town).crew_of.get(who)
+    if not any(whose and set_by_player(town, whose) and saved_shares(town, runs(town, whose).mix) for whose in (who, crew)):
+        return False
+    of = bar_of(town, workers, table, who)
+    return of is not None and of.idle >= LEAST_IDLE and not any(of.lines.values())

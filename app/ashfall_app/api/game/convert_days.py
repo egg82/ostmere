@@ -1,6 +1,7 @@
 """Mixes, rules, claims and the bill, from the view to the wire."""
 from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits
 from ...engine.core.ids import CardId
+from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, ClaimView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
 from . import around
@@ -54,10 +55,15 @@ def _waits(n: Names, k: Waits) -> days.OnStore | days.SeasonIs | days.NeedIs:
             return days.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
 
 
+def tap_rule(n: Names, r: TapRule) -> days.TapRule:
+    also = r.and_when and _waits(n, r.and_when)
+    return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_when(n, r.when), and_when=also)
+
+
 def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
     also = r.and_when and _waits(n, r.and_when)
     if isinstance(r, TapRule):
-        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_when(n, r.when), and_when=also)
+        return tap_rule(n, r)
     return days.MixRule(kind="mix", when=_when(n, r.when), and_when=also, mix=r.mix)
 
 
@@ -65,11 +71,12 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
     lacks = priced(n, ((s, need, have) for s, have, need in r.lacks), r.laid)
     held = n.words[r.held.line] if r.held and r.held.line else None
     after = n.thing(Named.CARD, r.after) if r.after else None
+    kept = [rows.KeptStore(kept_store=n.thing(Named.STORE, store), kept_for=n.thing(Named.CARD, job)) for store, job in r.kept]
     match r.entry:
         case QueuedTap(card):
-            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after=after, answered=r.entry.answered, lacks=lacks, held=held, all_day=r.all_day)
-        case QueuedRun(card):
-            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, r.done), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after=after, lacks=lacks, held=held)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, kept_stores=kept, held=held, all_day=r.all_day)
+        case QueuedRun(card, done):
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, left_s=r.left_s, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, kept_stores=kept, held=held)
         case QueuedMix(mix, until):
             return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 
@@ -87,7 +94,7 @@ def reached(n: Names, u: Until) -> rows.StoreReached | rows.ShareReached | rows.
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.PERSON, d.person) if d.person else n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, person=d.person, active=d.active, running=d.running, job=d.job,
-        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), jobs_over=list(d.jobs_over), rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), doing=d.doing, may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
+        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), jobs_over=list(d.jobs_over), stands_idle=d.idle, rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
         line_waits=[days.LineWait(card=card, blocked=b) for card, why in d.line_waits if (b := block(n, why))],
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )

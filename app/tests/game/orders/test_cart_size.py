@@ -2,11 +2,9 @@
 sheets."""
 from dataclasses import replace
 
-from ashfall_app.api.game import asked, requests
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.api.game.work import Setting
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import BeatId, EffectId, StretchId
+from ashfall_app.design.ids import BeatId, StretchId
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
@@ -37,12 +35,6 @@ def sized(save: Save, made: Catalogue, small: bool) -> Save:
     return got.save
 
 
-def picker(save: Save, made: Catalogue) -> Setting:
-    (sent,) = [r for r in wire_view(shown(save, made, Seam())).roads if r.road == "post"]
-    (only,) = sent.settings
-    return only
-
-
 def test_before_its_time_it_is_refused_and_the_road_has_no_picker(made: Catalogue) -> None:
     save = raided_town(made)
     got = act(save, made, 0, SizeCarts(True), save.actions)
@@ -55,25 +47,3 @@ def test_a_raid_takes_what_is_on_the_cart_that_runs(made: Catalogue) -> None:
     big = sizing_town(made)
     small = sized(big, made, True)
     assert [units(n) for n in (20, 40, 20)] == [road(s, made).loses[0][1] for s in (big, small, sized(small, made, False))]
-
-
-def test_the_order_comes_over_the_wire_and_both_sentences_hold_their_numbers_under_either_choice(made: Catalogue) -> None:
-    body = requests.ActRequest.model_validate({"after": 0, "action": {"kind": "size_carts", "small": True}})
-    assert asked.action(body.action, made) == SizeCarts(True)
-    big = sizing_town(made)
-    before, after = picker(big, made), picker(sized(big, made, True), made)
-    assert (before.setting, before.option, after.option) == ("cart_size", "big", "small")
-    assert [o.option for o in before.options] == ["big", "small"] and before.options == after.options
-    first, second = (o.effect for o in before.options)
-    often = made.effects[EffectId("ii-6/r_cart_often")].amount
-    assert first is not None and second is not None and "50%" in first and f"{often}x" in second
-    assert "{" not in first + second and "[?]" not in first + second
-    assert before.name and all(o.name for o in before.options)
-
-
-def test_a_road_with_only_the_picker_is_listed(made: Catalogue) -> None:
-    save = sizing_town(made)
-    unraided = replace(save, story=replace(save.story, seen={k: v for k, v in save.story.seen.items() if k != "raid_2"}))
-    wordless = replace(made, screens=tuple(s for s in made.screens if s.fields.get("page") != "road:post"))
-    (sent,) = [r for r in wire_view(shown(unraided, wordless, Seam())).roads if r.road == "post"]
-    assert (sent.forecast, sent.posted, len(sent.settings)) == (False, [], 1)

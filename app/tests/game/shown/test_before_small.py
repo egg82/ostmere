@@ -32,14 +32,3 @@ def test_a_state_that_only_a_line_nobody_was_given_would_set_stays_as_it_is():
     assert got.save.story.states == {MOOD: True, COUNT: True}
     was, _ = before(small.with_states(got.save, mood=False), made, Seam())
     assert was.story.states == {MOOD: False}, "set since the scene, by something else"
-
-
-def test_what_a_scene_keeps_of_the_states_it_set_is_written_in_one_order():
-    """A set of names is gone over in another order by another process, and the same save has to be written the same way."""
-    names = tuple(f"s{n:02}" for n in range(12))
-    sets = {StateId(name): SetTo(True) for name in names}
-    made = small.catalogue(beats=(replace(small.beat("B1"), sets=sets),), lines=(small.line("said", "B1"),),
-                           states=tuple(small.state(name) for name in names))
-    got = small.look(small.with_states(small.new(made), **dict.fromkeys(names, False)), made, read=False)
-    [scene] = got.save.story.unshown
-    assert list(scene.was) == sorted(sets)

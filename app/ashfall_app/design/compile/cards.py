@@ -7,6 +7,7 @@ from ..cards import (Again, BillLine, ByCrew, ByParty, Card, Crew, Due, EachSeas
 from ..conditions import ALWAYS, Case, Cases, Condition, Not, Value
 from ..effects import CardTarget, CrewTarget, Do, Effect, On, Per, PersonTarget, StateTarget, StoreTarget, Target, Who
 from ..ids import PLAYER, BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
+from ..parts.town_needs import Gives, Meets
 from ..sets import read_sets
 from ..sum_index import item_key
 from ..targets import exact
@@ -138,7 +139,19 @@ class Cards:
                         self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")),
                         self.src.cases(r["share_to"], "card", self.heir) if "share_to" in r else (),
                         tuple((StateId(name), int(exact(made))) for name, made in r.get("thins", {}).items()),
-                        SaysLeft(self.src.when(left["when"]), left["word"]) if (left := r.get("says_left")) else None, out_of)
+                        SaysLeft(self.src.when(left["when"]), left["word"]) if (left := r.get("says_left")) else None, out_of, self.load(r),
+                        self.meets(r["meets"]) if "meets" in r else None)
+
+    def meets(self, raw: Json) -> Meets:
+        return Meets(raw["need"], tuple(Gives(exact(g["hours"]), self.src.when(g.get("when")), tuple(self.src.rate("", n) for n in g.get("lit", ())))
+                                        for g in raw["gives"]))
+
+    def load(self, r: Json) -> Fraction | None:
+        if "load" not in r:
+            return None
+        if not r.get("by_itself") or not r.get("takes"):
+            raise ValueError("a load is laid on what works by itself and takes something")
+        return exact(r["load"])
 
     def counted(self, name: str) -> StoreId:
         if not any(r["id"] == name and r["kind"] == "count" and r.get("odd") for _, r in self.src.rows["states"]):

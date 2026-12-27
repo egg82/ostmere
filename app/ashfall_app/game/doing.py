@@ -11,12 +11,14 @@ from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cardlife.parties import comes_off
 from ..economy.cardlife.standing import can_rule, one_place
+from ..economy.cardlife.theirs import only_one
 from ..economy.cards import is_open, state_of
 from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
 from ..economy.hands.cut_in import busy_with
 from ..economy.hands.mixes import retired_in, spare
 from ..economy.hands.people import crews_now, day_key, in_town
+from ..economy.loads.lying import by_load
 from ..economy.settling.notch import steps_of
 from ..economy.stages import between, counts_taps, finished, takes_hands, taps
 from ..economy.state import PartyRule, QueuedMix
@@ -36,7 +38,7 @@ from .sharing.asked import added, has, here, mix_asked, queue_asked, rules_asked
 from .show.desk import desk
 from .show.party import unnamed
 from .show.places.carts import offered
-from .show.picked import picked, tap_lacks
+from .show.picked import load_lacks, picked, tap_lacks
 from .town.telling import read
 
 WHOLE = 10_000
@@ -173,6 +175,8 @@ def _setting(save: Save, catalogue: Catalogue, action: ChangeSetting, seam: Seam
 
 def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
     card = catalogue.cards.get(action.card)
+    if card is not None and by_load(card):
+        return Refusal(Why.BAD_SHAPE) if action.people else load_lacks(town, card) or Sent(card.id)
     if card is None or not is_open(town, card):
         return Refusal(Why.GONE)
     if isinstance(card.doer, ByParty) and not card.at_share:
@@ -185,6 +189,8 @@ def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
 def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) -> Change | Refusal:
     if not people and comes_off(town, card):
         return Sent(card.id)
+    if not people and (one := only_one(town, card)):
+        people = (one,)
     got = picked(town, card, people)
     if isinstance(got, Refusal):
         return got

@@ -6,11 +6,13 @@ from ....economy.cardlife import one_round
 from ....economy.cards import paces
 from ....economy.hands.line_runs import has_hands, length, rest_of, whole
 from ....economy.hands.times import OF, THEIRS, WORKED, fill_of
+from ....economy.loads.lying import by_load
 from ....economy.stores import amount_in, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..desk import Desk
+from .loaded import load_fill
 
 
 def fill(d: Desk, card: CardId) -> Segment | None:
@@ -20,6 +22,8 @@ def fill(d: Desk, card: CardId) -> Segment | None:
     clock at the job's own pace, or each view would set it back. Of a job in rounds it is one round, at whose end it pays. None: it stands
     empty, since nothing is being made or done of it, or there is no room for it."""
     kind = d.catalogue.cards[card]
+    if by_load(kind):
+        return load_fill(d, kind)
     return _line(d, kind) if kind.standing else _round(d, kind)
 
 

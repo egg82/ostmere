@@ -81,6 +81,8 @@ class Look:
     """What was known of each person as their page of the Book was last read."""
     ends: frozenset[StretchId] = frozenset()
     """The last open stretches whose end screen the player has gone on from (EN159)."""
+    used: frozenset[CardId] = frozenset()
+    """The jobs that the player has tapped, opened or put in a mix, Next or a rule: an everyday one among them is new no more (SC24)."""
 
 
 @dataclass(frozen=True)
@@ -111,6 +113,8 @@ class Page:
     met_order: tuple[PersonId, ...] | None = None
     """Those met, in the order a request first found them so, the player among them. No record of who is met, which is met()'s
     to say. None: a save that no request has put in order."""
+    had_used: bool = False
+    """What the save had used before Look.used was kept is in it."""
 
 
 def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), shown: frozenset[LineKey] = frozenset()) -> Page:
@@ -118,7 +122,7 @@ def looked(page: Page, look: Look, dismissed: frozenset[LineKey] = frozenset(), 
     was = page.looked
     now = Look(was.screens | look.screens, was.places | look.places, was.sheets | look.sheets, was.stores | look.stores,
                was.questions | look.questions, was.read | look.read, {**was.cards, **look.cards}, was.people | look.people,
-               {**was.known, **look.known}, was.ends | look.ends)
+               {**was.known, **look.known}, was.ends | look.ends, was.used | look.used)
     first = shown & (page.unheard | page.unseen)
     groups = (*(e.result.lines for e in page.last.ended), *((s,) for s in page.last.talk))
     seen = replace(page, looked=now, unheard=page.unheard - shown, unseen=page.unseen - shown, notes=tuple(

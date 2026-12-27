@@ -9,6 +9,7 @@ from ...design.effects import PlaceTarget
 from ...design.ids import PLAYER, PlaceId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
+from ..loads.lying import by_load
 from ..plan import town_stores
 from ..shares import Use, Worker
 from ..stages import finished, runs_by_tap
@@ -31,14 +32,18 @@ def has_room(town: Town, card: Card) -> bool:
     """For the line that has the hands any room will do, and another begins once there is room for a whole thing. What an open build
     wants always has room, and so has a line that takes nothing. An everyday job of a later stretch has room by the stores alone, whatever
     it takes, or by a build that has started (`laid_for`): the tile, the opened card, the refusal and the hands' letting go all ask here."""
-    if (made := _made(town, card)) is None or _any_room(town, card, made):
+    if (made := _made(town, card)) is None:
+        return True
+    if by_load(card):   # any room at all takes a load
+        return any(amount_in(town.economy, store) < cap(town, store) and not packed(town, store) for store in made) or laid_for(town, card) is not None
+    if _any_room(town, card, made):
         return True
     return laid_for(town, card) is not None if runs_by_tap(card) else any(store in made for _, store in wanting(town))
 
 
 def laid_for(town: Town, card: Card) -> CardId | None:
     """The started build (SC81) whose pile gets what an everyday job of a later stretch makes, while its stores are full (863)."""
-    if not runs_by_tap(card) or (made := _made(town, card)) is None or _any_room(town, card, made):
+    if not (runs_by_tap(card) or by_load(card)) or (made := _made(town, card)) is None or _any_room(town, card, made):
         return None
     wants = wanting(town)
     return next((build for store in dict.fromkeys(s for _, s in wants if s in made) if (build := town.goes_to(town, wants, store))), None)
@@ -77,8 +82,12 @@ def _mark(town: Town, store: StoreId) -> int:
 
 
 def _made(town: Town, card: Card) -> frozenset[StoreId] | None:
-    """What it is worked for, the needs that it meets among them. None for a line that takes nothing, or is closed.
+    """What it is worked for, the needs that it meets among them. None for a line that takes nothing, or is closed, or `meets` a town's need.
     Of an everyday job of a later stretch, what it makes alone."""
+    if card.standing and card.standing.meets:
+        return None
+    if by_load(card) and card.standing:   # with nothing lying on it, it has no line to ask
+        return frozenset(store for store, _ in card.standing.makes)
     if runs_by_tap(card):
         use = line_use(town, card, True) if card.standing else None
         return None if use is None else frozenset(store for store, _ in use.makes)

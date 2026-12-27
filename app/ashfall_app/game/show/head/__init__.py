@@ -9,25 +9,27 @@ from ....design.conditions import Atom, Condition, Fact
 from ....design.effects import Do, Effect, On, StoreTarget
 from ....design.evaluate import holds
 from ....design.ids import EffectId, StateId, StretchId
-from ....design.opening.needs import Need, NeedTold
+from ....design.opening.needs import Need, NeedTold, Tone
 from ....design.parts.levels import Level
 from ....design.parts.tap import Lead
+from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, WorkedOut
 from ....design.records import Slot
 from ....design.saying.words import digits
-from ....economy.needs.cures import gives_burned
+from ....economy.needs.town import at_pace, fires_out, handed, on as town_needs_on
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
 from ....economy.skills.tops import NEW, reach, speed, steps
 from ....economy.state import Learned
+from ....economy.stores import amount_in
 from ....engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ....story.lines import speaks
-from ...told import Beside, CampView, EndView, FeltOutView, FeltView, LinkTo, Spoken, Voice
+from ...told import CampView, EndView, FeltView, Spoken, Voice
 from ...screen import SkillView, StoreView
 from ...views.choices import CardView
-from ...work import queues_as
 from ..desk import Desk
 from ..kept import asked_skills
+from .need import lights_at
 from .store import raid_said, store_view
 
 
@@ -60,7 +62,26 @@ def end(d: Desk) -> EndView | None:
 
 
 def felt(d: Desk) -> tuple[FeltView, ...]:
-    return tuple(_felt(d))
+    """The opening's needs, and from the hand-over on the town's."""
+    return tuple(_town_felt(d) if handed(d.at.town) else _felt(d))
+
+
+def _town_felt(d: Desk) -> Iterator[FeltView]:
+    for need, entry in town_needs_on(d.at.town):
+        word = _ran_out(d, entry)
+        yield FeltView(StateId(need.id), d.words.own[f"need:{need.id}"], d.words.own["need_cost:need_slows"].replace("{pct}", change(at_pace(entry.slows))),
+                       Tone(need.id), None if word is None else d.words.own[f"state:{word}"])
+
+
+def _ran_out(d: Desk, entry: NeedOn) -> str | None:
+    """The word for what has run out behind a town's need, while it is still out."""
+    match entry.brought:
+        case FiresOut(of=of):
+            return "need_fire_out" if fires_out(d.at.table, of) else None
+        case StoreEmpty(store):
+            return None if amount_in(d.at.town.economy, store) else f"need_no_{store}"
+        case WorkedOut():
+            return None
 
 
 def _felt(d: Desk) -> Iterator[FeltView]:
@@ -70,18 +91,9 @@ def _felt(d: Desk) -> Iterator[FeltView]:
             yield FeltView(told.state, d.words.own[f"need:{told.state}"], cost, told.tone, _out(d, need, told))
 
 
-def _out(d: Desk, need: Need, told: NeedTold) -> FeltOutView | None:
-    """Said while the rate that fills the need is paused on its store, with how much of it starts it again and the way to the first job that gives some of it."""
-    text = d.words.own.get(f"need_out:{told.state}")
-    fill = need.fill
-    if text is None or fill is None or fill.rate is None:
-        return None
-    paused = next((p for p in d.at.town.economy.pauses if str(p.runner) == str(fill.rate)), None)
-    if paused is None:
-        return None
-    rate = d.catalogue.effects[fill.rate]
-    card = next((c.id for c in d.cards if queues_as(c, d.facts) and gives_burned(c, rate, d.facts.holds)), None)
-    return FeltOutView(text.replace("{n}", str(math.ceil(Fraction(paused.resume_at, QUANTITY_SCALE)))), None if card is None else Beside(LinkTo.CARD, card))
+def _out(d: Desk, need: Need, told: NeedTold) -> str | None:
+    text, wants = d.words.own.get(f"need_out:{told.state}"), lights_at(d, need)
+    return text.replace("{n}", wants) if text and wants else None
 
 
 def change(times: Fraction) -> str:

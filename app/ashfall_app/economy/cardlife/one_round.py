@@ -12,6 +12,8 @@ from ..changes import gain
 from ..food import noted
 from ..fires import comes_with
 from ..limits.floors import spare
+from ..loads.laying import brings, price
+from ..loads.lying import by_load
 from ..needs.felt import by_hand
 from ..hands.line_runs import makes_of, price_of, rest_of, whole
 from ..hands.people import hour_on
@@ -26,6 +28,8 @@ from ...engine.core.units import QUANTITY_SCALE
 def takes(town: Town, card: Card) -> Mapping[StoreId, int]:
     """In engine units. Of a bar that is begun, what is left to take. Nothing for a job under way, which paid as it started, and for a line
     whose record has no work for a bar."""
+    if by_load(card):
+        return price(card)
     if card.standing:
         return {store: n for store, n in price_of(town, card.id).items() if n}
     return {} if under_way(state_of(town.economy, card.id)) else asks(town, card, goes_now(town, card))
@@ -46,6 +50,8 @@ def towards(town: Town, state: CardState, store: StoreId) -> int | None:
 def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
     """In engine units, before the room there is limits it: what is sure to come as the round ends, as things are now. What hangs on
     how it ends, or on who comes back, isn't in it."""
+    if by_load(card):
+        return brings(card)
     if card.standing:
         return {store: n for store, n in makes_of(town, rest_of(town.economy, card.id)).items() if n}
     state = state_of(town.economy, card.id)
@@ -62,13 +68,13 @@ def makes(town: Town, card: Card) -> Mapping[StoreId, int]:
 def an_hour(town: Town, card: Card) -> tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None:
     """What an hour of work takes and makes, in engine units, or for a card that works by itself what it does in one. It goes by no share
     of a mix. None for a card that has a round, and nothing while the line is closed."""
-    return None if card.standing is None or whole(town, card) else _line_hour(town, card)
+    return None if card.standing is None or by_load(card) or whole(town, card) else _line_hour(town, card)
 
 
 def round_by_hour(town: Town, card: Card) -> tuple[Mapping[StoreId, int], Mapping[StoreId, int]] | None:
     """What a round takes and makes by the hour, for a job that has a round and never ends: the round's amounts over the hours it lasts,
     with the hands and the skill's pace that a mix works it at. None for a job that ends, one without a round, and a party's."""
-    if not goes_on(card) or isinstance(card.doer, ByParty):
+    if not goes_on(card) or by_load(card) or isinstance(card.doer, ByParty):
         return None
     if card.standing:
         return _line_hour(town, card) if whole(town, card) else None   # a bar's amounts over its hours come to what an hour of the line does

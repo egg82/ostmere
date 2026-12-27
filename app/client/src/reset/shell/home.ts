@@ -12,7 +12,7 @@ import { rulesTab } from "../mixes/rules/page";
 import { placesTab } from "../places/list";
 import { placePage } from "../places/page";
 import { TOWN } from "../places/town";
-import { newCards, workPage } from "../work/work";
+import { newCards, newOnTown, workPage } from "../work/work";
 import { partOpen, storesShown, townOpen } from "./parts";
 import type { Screen, ScreenContext, TabId, View, Where } from "./screen";
 import type { Frame } from "../frame/frame";
@@ -36,6 +36,8 @@ export interface Tab extends Screen {
   fresh?(view: View, up: boolean): number;
   /** Brings this card on screen. The tab is open. */
   showCard?(card: string): void;
+  /** Opens Next at that job. */
+  showNext?(card: string): void;
   /** Brings this skill's row on screen. The tab is open. */
   showSkill?(skill: string): void;
   /** Brings this store's row on screen, open. The tab is open. */
@@ -45,7 +47,7 @@ export interface Tab extends Screen {
   /** Turns to this person's day. The tab is open. */
   showDay?(owner: string): void;
   /** Opens this rule of the day that is up, or a new one that waits on the store. */
-  showRule?(at: Pick<Where, "rule" | "store">): void;
+  showRule?(at: Pick<Where, "rule" | "store" | "filled">): void;
   /** Opens the Book on this page, or on this person's. The tab is open. `linked`: from a link, so Back leaves the Book. */
   showPage?(id: string, linked: boolean): void;
   /** The player tapped its button, whether or not it was up. */
@@ -59,13 +61,15 @@ interface TabRow {
   readonly word: WordId;
   /** How many new things are on it. */
   count(view: View, ctx: ScreenContext): number;
+  /** Who is idle on a mix the player set, in the words a screen reader hears, while the dot is on the tab (SC72). */
+  idle?(view: View): WordId | null;
   make(ctx: TabContext): Tab;
 }
 
 const TABS: readonly TabRow[] = [
-  { id: "work", word: "tab_work", count: newCards, make: workPage },
+  { id: "work", word: "tab_work", count: newCards, idle: (view) => (view.days[0]?.stands_idle ? "hands_idle" : null), make: workPage },
   { id: "stores", word: "tab_stores", there: (view) => wide() && storesShown(view).length > 0, count: freshStores, make: storesTab },
-  { id: "town", word: "tab_town", count: () => 0, make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
+  { id: "town", word: "tab_town", count: newOnTown, idle: (view) => (view.people.some((p) => p.stands_idle) ? "somebody_idle" : null), make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
   { id: "rules", word: "rules", count: () => 0, make: rulesTab },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
   { id: "book", word: "tab_book", count: (v, ctx) => keptOf(ctx.actions).unread(v).length, make: bookTab },
@@ -77,9 +81,10 @@ function tabButton(row: TabRow, tap: () => void) {
   const count = el("span", "tab-new");
   button.type = "button";
   button.dataset["tab"] = row.id;
-  button.append(word, count);
+  const heard = el("span", "heard-only");
+  button.append(word, count, heard);
   button.addEventListener("click", tap);
-  return { row, button, word, count, tab: null as Tab | null };
+  return { row, button, word, count, heard, tab: null as Tab | null };
 }
 
 /** A tab's button: which is up, its name, and its count or New mark. */
@@ -92,6 +97,13 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
   const first = ctx.fresh.marked(t.row.id, opens);
   t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
   t.count.hidden = n === 0 && !first;
+}
+
+/** The dot of somebody idle, on every draw: looking doesn't clear it (SC72). */
+function drawIdle(ctx: ScreenContext, t: ReturnType<typeof tabButton>, view: View): void {
+  const said = t.row.idle?.(view) ?? null;
+  t.button.classList.toggle("idle-mark", said !== null);
+  setText(t.heard, said === null ? "" : ` ${ctx.word(said)}`);
 }
 
 /** Turns to a page and starts at its top. A keyboard in `home` that the turn takes away is put at the page's title. */
@@ -160,9 +172,9 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
     if (to.page === "place") { fromTop(node, page, () => go("town")); if (to.part === "work_here") open()?.tab?.showWork?.(); return; }
-    go(to.page === "skill" ? "town" : "work");
+    go(to.page === "skill" || view?.others_jobs.includes(to.id) ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
-    else open()?.tab?.showCard?.(to.id);
+    else open()?.tab?.[to.page === "next" ? "showNext" : "showCard"]?.(to.id);
   }
 
   function go(id: TabRow["id"]): void {
@@ -181,7 +193,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   function draw(next: View): void {
     view = next;
-    day.tidy(next);
+    day.tidy(next); for (const t of tabs) drawIdle(ctx, t, next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     if (townOpen(next)) town = wide();
     const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town === wide()));

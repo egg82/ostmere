@@ -4,7 +4,7 @@ from itertools import pairwise
 
 import pytest
 
-from ashfall_app.economy.cardlife.run_in import steps
+from ashfall_app.economy.cardlife.stage_steps import steps
 
 
 @pytest.mark.parametrize(("minutes", "count"), [(1, 1), (10, 1), (11, 2), (40, 4), (60, 6), (120, 6), (240, 12), (12 * 60, 24), (24 * 60, 24), (48 * 60, 48)])

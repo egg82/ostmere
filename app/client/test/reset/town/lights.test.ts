@@ -8,8 +8,10 @@ Object.assign(globalThis, {
   matchMedia: () => ({ matches: wants.reduced }),
   window: { setTimeout: (fn: () => void) => due.push(fn), clearTimeout: () => { due = []; }, matchMedia: () => ({ matches: wants.reduced }) },
 });
+let clock = 0;
+Object.defineProperty(performance, "now", { value: () => clock });
 const light = { style: { opacity: "" }, get isConnected() { return page.shown; } };
-const run = (): number[] => Array.from({ length: 60 }, () => { const now = due; due = []; now.forEach((fn) => { fn(); }); return Number(light.style.opacity); });
+const run = (): number[] => Array.from({ length: 60 }, () => { clock += 70; const now = due; due = []; now.forEach((fn) => { fn(); }); return Number(light.style.opacity); });
 
 new Lights().show([light]);
 const levels = run();

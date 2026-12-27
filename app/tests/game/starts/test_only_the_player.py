@@ -22,10 +22,16 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import Since
 from tests.economy.small import DAY, HOUR
-from tests.game.past_opening import past_opening
-from tests.story.conftest import made
+from tests.game.past_opening import no_needs, past_opening
+from tests.story.conftest import made as whole
 
-__all__ = ["made"]
+__all__ = ["whole"]
+
+
+@pytest.fixture(scope="module")
+def made(whole: Catalogue) -> Catalogue:
+    return no_needs(whole)
+
 FOUR = tuple(CardId(c) for c in ("clay_hearth", "larder_floor", "rack_roof", "watch_fire"))
 LARGEST = 10_000 * QUANTITY_SCALE
 MIX = MixId("mine")

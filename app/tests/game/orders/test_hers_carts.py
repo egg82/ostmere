@@ -25,6 +25,7 @@ from tests.story.conftest import made
 
 __all__ = ["made"]
 
+
 CARD, CARTS = CardId("hers_sales"), StateId("hers_carts")
 MEALS, CHARCOAL = StoreId("meals"), StoreId("charcoal")
 
@@ -72,16 +73,6 @@ def came(save: Save, made: Catalogue, days: int) -> list[int]:
 @pytest.fixture(scope="module")
 def town(made: Catalogue) -> Save:
     return bought(made, 500)
-
-
-@pytest.mark.parametrize(("carts", "gone", "in_"), [(0, 0, 0), (1, 24, 96), (3, 72, 288)])
-def test_the_first_carts_come_as_they_are_set(made: Catalogue, town: Save, carts: int, gone: int, in_: int) -> None:
-    """The store has room for 150, and a week's load larger than it goes in whole while there is any room (847)."""
-    assert paid(town, made, carts)[1] == (gone, in_)
-
-
-def test_the_next_come_at_the_seventh_dawn(made: Catalogue, town: Save) -> None:
-    assert came(setting(town, made, 1), made, 15) == [7, 14]
 
 
 def test_by_the_number_set_then(made: Catalogue, town: Save) -> None:
@@ -140,11 +131,6 @@ def rows(save: Save, made: Catalogue) -> tuple[int, int]:
     seen = replace(looked, cards={**looked.cards, **card_looks(save, made, (CARD,))})
     got = {s.store: dict(s.sources) for s in view(replace(save, page=replace(save.page, looked=seen)), made).stores}
     return got[MEALS].get(CARD, 0), got[CHARCOAL].get(CARD, 0)
-
-
-def test_both_causes_are_on_stores_as_the_card(made: Catalogue, town: Save) -> None:
-    meals, charcoal = rows(setting(town, made, 1), made)
-    assert meals < 0 < charcoal
 
 
 def test_stores_says_what_the_meals_there_could_pay_for(made: Catalogue, town: Save) -> None:

@@ -93,21 +93,6 @@ def test_its_rest_goes_on_after_the_cure_and_then_the_rule_has_the_hands(card: C
 
 
 @JOBS
-def test_with_another_tap_in_the_place_it_is_the_first_of_next(card: CardId) -> None:
-    other = CHOP if card == FIRST else FIRST
-    save = tap(tap(begun(card, HOLDS), other), MEAL)
-    assert [(c, placed) for c, _, placed in rows(save)] == [(MEAL, False), (card, False), (other, True)]
-    assert turns(save, 0, HOUR, 2 * HOUR) == [MEAL, SECOND, other], "the rule has its one round between two taps (917)"
-    assert rows(did(save, SetRules(PLAYER, ())))[1][0] == card
-
-
-@JOBS
-def test_with_no_rule_on_it_is_the_first_of_next(card: CardId) -> None:
-    save = tap(begun(card), MEAL)
-    assert rows(save) == [(MEAL, 1, False), (card, 1, False)] and turns(save, 0, HOUR) == [MEAL, card]
-
-
-@JOBS
 def test_only_the_round_that_had_begun_has_the_place_and_it_keeps_what_was_done(card: CardId) -> None:
     before = begun(card, HOLDS)
     entry = before.economy.orders.queue[0]

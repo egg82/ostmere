@@ -14,10 +14,11 @@ from .names import Names
 
 def block(n: Names, r: Refusal | None) -> work.Block | None:
     """GREYED and SHORT say why in themselves, and so does a trip that has somebody out, by naming it among who can't go. Any other `why` is
-    one of the page's own words, sent under its name."""
+    one of the page's own words, sent under its name. BUSY's card is the one that has the hands, whose needs aren't this one's."""
     if r is None:
         return None
-    needs = n.listed(Named.NEED, r.card) if r.card else []
+    waits = None if r.why is Why.BUSY else r.card
+    needs = n.listed(Named.NEED, waits) if waits else []
     unfelt = n.maybe(Named.FELT, r.unfelt) if r.unfelt else None
     if unfelt is not None:
         reason = None
@@ -26,11 +27,7 @@ def block(n: Names, r: Refusal | None) -> work.Block | None:
     else:
         named = r.why is Why.SHORT or r.why is Why.BUSY and bool(r.people)
         reason = None if needs or named else n.maybe(Named.KEEPS, r.why.value)
-    return work.Block(reason=reason, unmet=needs, halves=_apart(n, r), short=n.amounts(r.short), waits_for=list(r.waits), unfelt=unfelt)
-
-
-def _apart(n: Names, r: Refusal) -> list[work.Need]:
-    return [_need(a) for a in n.halves.get(r.card, ())] if r.card else []
+    return work.Block(reason=reason, unmet=needs, halves=[_need(a) for a in n.halves.get(waits, ())] if waits else [], short=n.amounts(r.short), waits_for=list(r.waits), unfelt=unfelt)
 
 
 def _need(a: Asked) -> work.Need:

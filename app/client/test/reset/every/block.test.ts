@@ -19,7 +19,7 @@ const view: Wire["View"] = at([
   { ...JOB, hour: hourly([]) },
   { ...JOB, hour: hourly([]) },
   { ...JOB, changes: ["first_shown"] },
-  { ...JOB, mixable: false },
+  { ...JOB, mixable: false, queue_as: "load", one_tap: "start", tap_takes: 1800 },
   { ...JOB, hour: null, price: [{ store: "s", name: "stones", one: null, need_units: 3_600_000, have_units: 0, laid_units: 0 }] },
   { group: null, at_place: { id: "town", name: "Town" } },
 ], { days: [{ ...base.days[0]!, owner: "player", running: "main", active: "main", job: null }], mixes: MIXES });
@@ -37,8 +37,10 @@ const said = (id: string): string[] => keys(id).map((b) => b.querySelector("b")!
 
 const groups = p.root.querySelectorAll(".work-group").filter((g) => !g.hidden);
 assert.equal(groups.at(-1)!.querySelector(".group-title")!.textContent.trim(), "Every day");
-assert.deepEqual(groups.at(-1)!.querySelectorAll(".card-title").map((n) => n.textContent), ["card 1", "card 2", "card 3", "card 4", "card 5"]);
-assert.deepEqual(["x1", "x2", "x3", "x4"].map(foot), ["45s", "45s", "45s", "by itself"]);
+assert.deepEqual(groups.at(-1)!.querySelectorAll(".card-title").map((n) => n.textContent), ["card 1", "card 2", "card 4", "card 5"]);
+// the new one stands on top, the same tile, until it has been used (SC24)
+assert.deepEqual(groups[0]!.querySelectorAll(".card-title").map((n) => n.textContent), ["card 3"]);
+assert.deepEqual(["x1", "x2", "x3", "x4"].map(foot), ["45s", "45s", "45s", "30 minutes"]);
 assert.ok(["x1", "x2", "x3", "x4"].every((id) => row(p, id).classList.contains("every-day") && !row(p, id).classList.contains("unready")));
 assert.ok(row(p, "x5").classList.contains("unready"), "a store short");
 assert.ok(row(p, "x5").querySelector(".card-needs")!.textContent.includes("stones"));
@@ -88,7 +90,7 @@ await wait(600);
 assert.deepEqual(said("x3"), ["10", "25", "33", "50", "75"]);
 sheet(p, "x3").close();
 
-// one that works by itself opens with no question
-await tap(p, "x4");
+// one that is laid a load at a time opens with no question
+await tap(p, "x4", ".card-more");
 await wait(600);
 assert.equal(sheet(p, "x4").querySelector(".card-ask")!.hidden, true);

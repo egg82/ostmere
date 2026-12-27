@@ -8,7 +8,7 @@ import { worked } from "../work/facts";
 import { el } from "../../ui/dom";
 import { idleOf, keyOf, refOf, shareIn, wholes, WHOLE, type Part, type Ref } from "./shares";
 
-type Moving = { rate: number; fills_at: number | null; empties_at: number | null; untimed?: boolean };
+type Moving = { rate: number; fills_at: number | null; empties_at: number | null };
 
 /** "4.2", never "0" for a share there is. */
 export const percent = (bp: number): string => String(bp > 0 ? Math.max(0.1, Math.round(bp / 10) / 10) : 0);
@@ -52,7 +52,6 @@ export function until(ctx: ScreenContext, store: View["stores"][number], s: Movi
   const have = heldAt(store.now!, ctx.now());
   if (store.cap !== null && have >= store.cap && s.rate >= 0) return { word: "full" };
   if (have <= 0 && (s.rate < 0 || s.rate === 0 && s.fills_at === null)) return { word: "store_empty" };
-  if (s.untimed) return { word: "" };
   const full = s.rate > 0 && (s.fills_at !== null || s.empties_at === null) || s.rate === 0 && (s.empties_at === null || s.fills_at !== null)
     || seen !== null && s.fills_at !== null && s.fills_at > seen;
   let at = full ? s.fills_at : s.empties_at;

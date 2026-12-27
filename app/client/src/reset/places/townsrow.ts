@@ -9,7 +9,9 @@ import { changeableOn, decidedRows, type Decided } from "../questions/changeable
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
-import { givesOf } from "../work/tile";
+import { shortBy } from "../work/facts";
+import { givesOf, priceOf } from "../work/tile";
+import { idleDay, idleSaid } from "./idle";
 
 export type Person = View["people"][number];
 export type Day = View["days"][number];
@@ -21,6 +23,15 @@ export function dayButton(owner: string, open: (owner: string) => void): HTMLBut
   button.dataset["owner"] = owner;
   button.addEventListener("click", () => { open(button.dataset["owner"]!); });
   return button;
+}
+
+/** A line for each job of theirs that waits for a store: its name, and each store that is short as a card's price prints it (SC24). */
+export function shortJobs(ctx: ScreenContext, view: View, p: Person): HTMLElement[] {
+  return p.short_jobs.flatMap((id) => view.cards.filter((c) => c.card === id)).map((card) => {
+    const line = el("span", "person-does");
+    line.append(`${card.name} `, ...card.price.filter((price) => shortBy(price) > 0).map((price) => priceOf(ctx, view, price)));
+    return line;
+  });
 }
 
 /** What each filled node says. Not on the node: a control is found again by its data attributes (shell/focus.ts). */
@@ -55,7 +66,7 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
       const at = el("span", mix.retired ? "person-mix stopped" : "person-mix"), bar = el("span", "mix-split");
       bar.setAttribute("aria-hidden", "true");
       bar.append(...split.map((share, i) => {
-        const part = el("span", `${hueOf(i)}${still[i] ? " empty" : ""}`);
+        const part = el("span", `${hueOf(i)}${still[i] ? " faded" : ""}`);
         part.style.flexGrow = String(share / WHOLE);
         return part;
       }));
@@ -97,9 +108,9 @@ export class TownsRow {
     fill(this.gives, rows.map((n) => [n.className, n.textContent]), () => rows);
   }
 
-  /** `day`: theirs, where the player can set it. `food`: what their day says of itself. `pinned` is null where a pin is no use, and its star
+  /** `day`: theirs, where the player can set it. `pinned` is null where a pin is no use, and its star
    *  shows only while `pinning`. */
-  draw(view: View, p: Person, says: { doing: string; food: string; away: boolean; pinned: boolean | null; pinning: boolean }, day: Day | undefined, open: (owner: string) => void): void {
+  draw(view: View, p: Person, says: { doing: string; away: boolean; pinned: boolean | null; pinning: boolean }, day: Day | undefined, open: (owner: string) => void): void {
     const { ctx } = this;
     if (this.taps !== (day !== undefined)) {
       this.taps = day !== undefined;
@@ -107,16 +118,19 @@ export class TownsRow {
       this.main = day ? dayButton(day.owner, open) : el("div", "person-main");
     }
     const at = says.away ? p.at_place?.name ?? null : null;
+    // what they do says "idle" too, so their name stands alone over the word
+    const idle = p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
+    const short = shortJobs(ctx, view, p);
     const lead = (): Node[] => {
       const said = el("span", "person-said");
-      said.append(el("span", "person-name", says.doing || p.name));
-      if (says.food) said.append(" ", el("span", "person-does", says.food));
+      said.append(el("span", "person-name", (!idle && says.doing) || p.name));
+      if (idle) said.append(" ", el("span", "person-idle", idle));
       if (at !== null) said.append(" ", el("span", "person-at", at));
       if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
-      said.append(this.work);
-      return [face(ctx.art, this.id, p.face, p.name), said];
+      said.append(this.work, ...short);
+      return [face(ctx.art, this.id, p.face, p.name, p.stands_idle), said];
     };
-    const shown = [p.name, p.face, p.kept, at, says, p.card];
+    const shown = [p.name, p.face, p.kept, at, says, p.card, idle, short.map((n) => n.textContent)];
     if (day) fillDay(ctx, view, this.main, day, shown, lead, p.card);
     else fill(this.main, shown, lead);
     this.brings(view, p.card);

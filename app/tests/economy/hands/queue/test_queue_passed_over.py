@@ -7,7 +7,7 @@ import pytest
 
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.cards import Wait, waits
-from ashfall_app.economy.hands.heads import tap_turns
+from ashfall_app.economy.settling.free import start_turns
 from ashfall_app.economy.state import AmountMark, CardState, Day, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, Rule, StoreAt, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from tests.economy.hands.test_hands import mix, on, town
@@ -65,14 +65,14 @@ def test_a_party_job_in_the_queue_turns_at_what_it_takes_to_start_with_its_food(
     walk = replace(walk, orders=replace(walk.orders, queue=(QueuedTap(JOB),)))
     town = begun(walk, small(*FOOD, cards=(WALK,)), way("far"), out=12).now().town
     assert (Wait.PILE in waits(town, WALK)) == (strips < 15)
-    assert tap_turns(town) == [(StoreId("strips"), units(15))]
+    assert start_turns(town) == [(StoreId("strips"), units(15))]
 
 
-def test_nothing_is_kept_aside_for_it() -> None:
-    """The one behind takes the three roots, and the first waits for its four."""
-    loop = through(lined(POTS, run("soup"), roots=3), 2 * HOUR)
-    assert there(loop.economy, "roots") == 2 and loop.economy.orders.queue == (POTS,)
-    assert has(through(loop, 4 * HOUR + 1)) == "pot"
+def test_what_the_one_ahead_takes_is_held_from_those_behind() -> None:
+    """Ruling 885: the one behind could take the three roots, and the first, which waits for its four, holds them."""
+    loop = through(lined(POTS, run("soup"), roots=3), HOUR // 2)
+    assert there(loop.economy, "roots") * 2 == 7 and loop.economy.orders.queue == (POTS, run("soup"))
+    assert has(through(loop, HOUR + 1)) == "pot"
 
 
 def test_a_mix_behind_it_runs_and_gives_the_hands_up_as_it_can_start() -> None:

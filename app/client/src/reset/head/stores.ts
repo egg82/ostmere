@@ -79,10 +79,12 @@ export class Stores {
   }
 }
 
-/** Brings the store's row under `root` on screen, out of its fold where it is in one, and answers whether there is one. */
+/** Brings the store's row under `root` on screen, out of its fold where it is in one, and opens it. Answers whether there is one. */
 export function bringRow(root: ParentNode, id: string): boolean {
   const row = root.querySelector<HTMLElement>(`.store-row[data-store="${id}"]`);
   if (row?.closest<HTMLElement>(".store-still")?.hidden) row.closest(".store-group")!.querySelector<HTMLButtonElement>(".store-more")!.click();
+  const top = row?.querySelector<HTMLButtonElement>(".store-top[aria-expanded=\"false\"]");
+  top?.click();
   row?.scrollIntoView({ block: "nearest" });
   return row !== null;
 }

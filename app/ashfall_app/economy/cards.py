@@ -27,6 +27,7 @@ from .limits.runs import spent_on
 from .stages import between, by_level, finished, goes, had_them, held_word, needs_met, own_days, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
+from .needs.cures import idle_need
 from .skills.learning import came_back, drilled
 from .skills.tops import faster
 from .stores import Town, amount_in, put, shut
@@ -55,6 +56,8 @@ class Wait(Enum):
     """As the card is set, nothing can come of it for whoever would go."""
     HELD = "held"
     """A flag holds it back (`waits` of states.jsonl)."""
+    UNFELT = "unfelt"
+    """It is for a need alone that nobody can have now (needs/cures.py)."""
 
 
 def state_of(economy: Economy, card: CardId) -> CardState:
@@ -76,10 +79,10 @@ def goes_now(town: Town, card: Card) -> Trip | None:
     return _alone(town, card) if card.at_share else town.leaves(town, card)
 
 
-def _short(town: Town, card: Card) -> bool:
-    """The pile and what is in the store come to less than that. A store always has room for the largest single price."""
+def lacking(town: Town, card: Card) -> tuple[StoreId, ...]:
+    """The stores where the pile and what is there come to less than that. A store always has room for the largest single price."""
     pile = state_of(town.economy, card.id).pile
-    return any(n - pile.get(store, 0) > spare(town, store) for store, n in asks(town, card, goes_now(town, card)).items())
+    return tuple(store for store, n in asks(town, card, goes_now(town, card)).items() if n - pile.get(store, 0) > spare(town, store))
 
 
 def _untapped(town: Town, card: Card) -> bool:
@@ -105,11 +108,12 @@ def _comes_to_nothing(town: Town, card: Card) -> bool:
 
 WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.HELD, lambda town, card: held_word(town.plan.catalogue, town.facts, card.id) is not None),
+    (Wait.UNFELT, lambda town, card: idle_need(town, card) is not None),
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
     (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts) and not had_them(town.plan.catalogue, town.facts, card)),
     (Wait.DAYS, lambda town, card: not_yet(town.economy, town.plan.catalogue, card)),
-    (Wait.PILE, _short),
+    (Wait.PILE, lambda town, card: bool(lacking(town, card))),
     (Wait.TAP, _untapped),
     (Wait.PARTY, _nobody_goes),
     (Wait.DAY, _day_taken),

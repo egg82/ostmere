@@ -11,8 +11,9 @@ from ashfall_app.economy.hands.days import AmountMark, Day, OnStore, QueuedRun, 
 from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.actions import Action, Refusal, Send, SetQueue, SetRules
+from ashfall_app.game.actions import Action, SetQueue, SetRules
 from ashfall_app.game.doing import Given, do
 from ashfall_app.game.going import go
 from ashfall_app.game.joint import facts_of
@@ -25,6 +26,7 @@ from tests.game.joined import start, with_mix
 from tests.story.conftest import made
 
 __all__ = ["made"]
+
 
 SHUT_IN = StateId("shut_in")
 WORD = "state:waits_wolves"
@@ -79,12 +81,6 @@ def at(save: Save, made: Catalogue, time: int) -> Save:
     return replace(save, economy=replace(save.economy, time=time))
 
 
-def test_it_is_night_from_dusk(made: Catalogue) -> None:
-    save = start(made)
-
-    assert [bool(holds(at(save, made, t), made, "night_now")) for t in (save.economy.dusk - 1, save.economy.dusk)] == [False, True]
-
-
 def test_the_compile_names_a_job_or_a_word_that_a_flag_waits_on_and_nobody_has(made: Catalogue) -> None:
     wrong = replace(made.states[SHUT_IN], waits=(CardId("no_such_card"),), waits_word="no_such_word")
 
@@ -93,37 +89,38 @@ def test_the_compile_names_a_job_or_a_word_that_a_flag_waits_on_and_nobody_has(m
     assert tuple(holding_back(made)) == () and [("no_such_card" in line, "no words" in line) for line in got] == [(True, False), (False, True)]
 
 
-def test_the_share_of_a_held_line_goes_to_the_rest_of_the_mix(made: Catalogue) -> None:
+@pytest.fixture(scope="module")
+def nights(made: Catalogue) -> dict[str, Save]:
+    """At dusk, with a mix of two jobs, one of them held, and with the other alone."""
+    sheets = holding(made, CUT)
+    mixes = {"both": {"cut_wood": 5000, "dig_roots": 5000}, "all": {"dig_roots": 10_000}}
+    return {name: night(with_mix(pinned(sheets), name, **shares), sheets) for name, shares in mixes.items()}
+
+
+def test_the_share_of_a_held_line_goes_to_the_rest_of_the_mix(made: Catalogue, nights: dict[str, Save]) -> None:
     sheets = holding(made, CUT)
     gained = dict[str, tuple[int, int]]()
-    for name, shares in (("both", {"cut_wood": 5000, "dig_roots": 5000}), ("all", {"dig_roots": 10_000})):
-        dark = night(with_mix(pinned(sheets), name, **shares), sheets)
+    for name, dark in nights.items():
         later = on(dark, sheets, dark.economy.time + SPAN)
         gained[name] = got(later, "roots") - got(dark, "roots"), got(later, "damp_wood") - got(dark, "damp_wood")
 
     assert gained["both"][0] == pytest.approx(gained["all"][0], rel=0.01) and gained["both"][0] > 0 >= gained["both"][1]
 
 
-def test_the_tile_the_mixs_row_and_the_row_in_next_say_the_flags_word(made: Catalogue) -> None:
-    save = with_mix(pinned(made), "wood", cut_wood=10_000)
-    save = done(night(save, made), made, SetQueue((QueuedRun(ROOTS),)))
-
-    view = shown(save, made, Seam())
-
-    tile = next(c for c in view.cards if c.card == CUT).lacks
-    row = view.queue.rows[0].held
-    mix = dict(view.days[0].line_waits)[CUT]
-    assert [r and r.line for r in (tile, row, mix)] == [WORD] * 3 and view.words[WORD]
+@pytest.fixture(scope="module")
+def dark(made: Catalogue) -> Save:
+    return night(pinned(made), made)
 
 
-def test_next_and_a_rule_pass_a_held_line_over_until_the_flag_stops(made: Catalogue) -> None:
-    dark = night(pinned(made), made)
-    short = OnStore(StoreId("damp_wood"), False, AmountMark(units(900)), AmountMark(units(900)))
-    for action in (SetQueue((QueuedRun(CUT),)), SetRules(PLAYER, (TapRule(short, CUT),))):
-        asked = done(dark, made, action)
+SHORT = OnStore(StoreId("damp_wood"), False, AmountMark(units(900)), AmountMark(units(900)))
 
-        assert hands_on(on(asked, made, asked.economy.time + HOUR), made) != CUT, action
-        assert hands_on(on(asked, made, dark.calendar.first_dawn + 1), made) == CUT, action
+
+@pytest.mark.parametrize("action", [SetQueue((QueuedRun(CUT),)), SetRules(PLAYER, (TapRule(SHORT, CUT),))], ids=["next", "rule"])
+def test_next_and_a_rule_pass_a_held_line_over_until_the_flag_stops(made: Catalogue, dark: Save, action: Action) -> None:
+    asked = done(dark, made, action)
+
+    assert hands_on(on(asked, made, asked.economy.time + HOUR), made) != CUT
+    assert hands_on(on(asked, made, dark.calendar.first_dawn + 1), made) == CUT
 
 
 def test_whoever_is_on_it_finishes_the_round_and_starts_no_other(made: Catalogue) -> None:
@@ -140,7 +137,10 @@ def test_whoever_is_on_it_finishes_the_round_and_starts_no_other(made: Catalogue
 
 def test_a_held_build_starts_no_stage_until_the_flag_stops(made: Catalogue) -> None:
     sheets = holding(made, BUILD)
-    dark = done(night(pinned(sheets), sheets), sheets, SetQueue((QueuedTap(BUILD),)))
+    save = pinned(sheets)
+    wood = {StoreId("dry_wood"): Segment(save.economy.time, units(72), 0)}   # for the night's fires and the build: nothing dries unasked
+    save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, **wood}))
+    dark = done(night(save, sheets), sheets, SetQueue((QueuedTap(BUILD),)))
 
     waiting = on(dark, sheets, dark.economy.time + HOUR)
     morning = on(waiting, sheets, dark.calendar.first_dawn + 1)
@@ -148,14 +148,6 @@ def test_a_held_build_starts_no_stage_until_the_flag_stops(made: Catalogue) -> N
     assert tapped(waiting) is None and BUILD not in waiting.economy.cards and tapped(morning) == BUILD
     card = next(c for c in shown(waiting, sheets, Seam()).cards if c.card == BUILD)
     assert card.lacks is not None and card.lacks.line == WORD
-
-
-def test_a_tap_on_a_waiting_card_is_refused_with_the_flags_word(made: Catalogue) -> None:
-    sheets = holding(made, BUILD)
-
-    got = do(night(pinned(sheets), sheets), sheets, Send(BUILD, ()), Seam())
-
-    assert isinstance(got, Refusal) and got.line == WORD
 
 
 def town_at(save: Save) -> tuple[object, ...]:

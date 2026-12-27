@@ -1,4 +1,4 @@
-// The row of a job in a mix that can't run is dimmed and says why in the tile's words (907 b), and its part of both bars is dimmed.
+// The row of a job in a mix that can't run is dimmed and says why in the tile's words (907 b), and its part of every bar keeps the job's colour, faded (919): the empty track is idle time's alone.
 import assert from "node:assert/strict";
 import { changed, page, wait } from "../../page";
 import type { View } from "../rules";
@@ -15,7 +15,7 @@ const open = async (change: (v: View, card: string) => View) => {
     const sent = server.open.bind(server);
     server.open = async () => changed(await sent(), (v): View => change(v, (v.mixes[0]!.parts.find((x) => x.kind === "card") as { card: string }).card));
   });
-  const head = all(p, ".th-split .empty").length;
+  const head = all(p, ".th-split .faded").length;
   press(all(p, ".th-edit")[0]!);
   await wait(20);
   return { p, head };
@@ -26,8 +26,14 @@ async function check(change: (v: View, card: string) => View, said: string): Pro
   const rows = all(p, ".mix-rows .mt.waits");
   assert.equal(rows.length, 1, all(p, ".mix-rows .mt").map((n) => `${n.className} ${n.textContent}`).join("|"));
   assert.ok(rows[0]!.textContent.includes(said), rows[0]!.textContent);
-  assert.equal(all(p, ".mix-seg.empty").length, 1);
+  faded(p);
   assert.equal(head, 1);
+}
+
+/** One part is faded in the editor, in its own colour, and no part anywhere is drawn as empty. */
+function faded(p: Awaited<ReturnType<typeof open>>["p"]): void {
+  assert.deepEqual(all(p, ".mix-seg.faded").map((n) => /\bhue-\d\b/.test(n.className)), [true]);
+  assert.equal(all(p, ".mix-seg.empty, .th-split > .empty, .tq-bar > .empty, .mix-split > .empty").length, 0);
 }
 
 const only = (v: View, card: string, more: Partial<Card>): View => ({ ...v, cards: v.cards.map((c) => (c.card === card ? { ...still(c), ...more } : c)) });
@@ -36,9 +42,10 @@ const told = (v: View, card: string, blocked: unknown): View => ({ ...v, days: [
 await check((v, card) => told(v, card, block(PLANKS)), "Not enough planks: 3 more needed");
 await check((v, card) => only(v, card, { blocked: null, no_room: true, gives: [{ id: "planks", name: "planks" }] as Card["gives"] }), "Full: planks");
 await check((v, card) => told(v, card, block([], "Held for now.")), "Held for now.");
+await check((v, card) => told(v, card, { ...block([]), waits_for: ["unfelt"], unfelt: "hungry" }), "not hungry");
 
 // a finished job's row keeps its own look and words; its part of both bars is dimmed too
 const done = await open((v, card) => ({ ...v, mixes: v.mixes.map((m) => ({ ...m, parts: m.parts.map((x) => (x.kind === "card" && x.card === card ? { ...x, finished: true } : x)) })) }));
-assert.equal(all(done.p, ".mix-seg.empty").length, 1);
+faded(done.p);
 assert.equal(done.head, 1);
-assert.ok(all(done.p, ".tq-bar > .empty").length > 0, "and in the list of mixes");
+assert.ok(all(done.p, ".tq-bar > .faded").length > 0, "and in the list of mixes");

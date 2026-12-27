@@ -19,7 +19,7 @@ def unknown(row: Carry, ids: Mapping[str, Collection[str]]) -> tuple[str, ...]:
     """The ids in it that are nowhere. `ids` is those of each kind: state, store, card, rate, and scene: a scene record of a stretch that carries things."""
     asked: dict[Keeps, list[tuple[str, tuple[str, ...]]]] = {
         Keeps.STATE: [(row.id, ("state",))], Keeps.COUNT: [(row.id, ("state", "store"))],
-        Keeps.STORE: [(row.id, ("store",)), (row.to or "", ("store",))], Keeps.CARD: [(row.id, ("card",))],
+        Keeps.STORE: [(row.id, ("store",)), (row.to or "", ("store",))], Keeps.CARD: [(row.id, ("card",)), *(((row.to, ("card",)),) if row.to else ())],
         Keeps.SHARE: [(row.id, ("card",)), (row.to or "", ("card",))],
         Keeps.BUILD: [(row.id, ("card",)), *((s, ("store",)) for s in row.back)],
         Keeps.CHOICE: [(row.id, ("state",)), (row.to or "", ("state",))],

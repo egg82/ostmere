@@ -250,8 +250,8 @@ for (const [phone, wide] of [[true, false], [false, false], [false, true]] as co
   assert.equal(upNote(), phone || wide ? "s" : null);
 }
 
-// no place for the first (ruling 634), with no strip on the page either: it holds nobody back. The next that has a place shows; the first is neither told
-// nor dismissed, has no ring meanwhile, and shows once there is room
+// no place for the first, with no strip on the page either: it waits, unlit, and the next waits behind it (921); it is neither told nor
+// dismissed, and shows once there is room
 p = await open([note("a", "card", card), note("b", "part", "mix")], { opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
 Object.defineProperty(noteBox(), "offsetHeight", { configurable: true, get: () => (noteBox().textContent.includes("About a.") ? 500 : 60) });
 noteBox().rect = { left: 0, top: 0, width: 240, height: 60, right: 240, bottom: 60 };
@@ -260,16 +260,22 @@ set(p, ".th", 10, 300);
 await wait(5);
 fakeDocument.body.dispatchEvent(new FakeEvent("click"));
 await wait(5);
-assert.equal(upNote(), "b", "the one with no place held the next back");
-assert.deepEqual(ringed(), [one(p, ".th")]);
-assert.equal(fakeDocument.body.querySelectorAll(".note").length, 1);
-assert.equal(fakeDocument.body.querySelector(".note-said")!.textContent, "About b.");
-noteBox().querySelector(".cross")!.click();
-await wait(30);
-assert.equal(upNote(), null);
-assert.deepEqual(ringed(), [one(p, CARD)], "alone, it waits with its thing lit");
+assert.equal(upNote(), null, "the next one passed the one that waits");
+assert.deepEqual(ringed(), [], "the thing of a waiting note is lit");
+assert.equal(fakeDocument.body.querySelector(".note-said")!.textContent, "");
 set(p, CARD, 0, 650, 360, 40);
 set(p, ".th", 10, 750);
 fakeDocument.body.dispatchEvent(new FakeEvent("click"));
 await wait(5);
-assert.equal(upNote(), "a", "the skipped one didn't come once there was room");
+assert.equal(upNote(), "a", "the waiting one didn't come once there was room");
+
+// one that waits and then has its thing out of sight lets the next one go (925)
+p = await open([note("a", "card", card), note("b", "part", "mix")], { opened: { open_parts: ["mix", "book"], open_skills: [] } }, true);
+Object.defineProperty(noteBox(), "offsetHeight", { configurable: true, get: () => (noteBox().textContent.includes("About a.") ? 500 : 60) });
+noteBox().rect = { left: 0, top: 0, width: 240, height: 60, right: 240, bottom: 60 };
+set(p, CARD, 0, 100, 360, 2000);
+set(p, ".th", 10, 300);
+await pressed();
+for (const n of p.root.querySelectorAll(CARD)) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+await pressed();
+assert.equal(upNote(), "b", "one out of sight holds the next back");

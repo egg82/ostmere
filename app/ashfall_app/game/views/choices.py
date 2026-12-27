@@ -188,7 +188,8 @@ class CardView:
     crews_job: bool = False
     """A crew has it."""
     theirs: tuple[tuple[Named, str], ...] | None = None
-    """Somebody else's job (SC24), and who does it, of those the player can name. None: it is the player's business."""
+    """Somebody else's job (SC24), and who does it, of those the player can name; while it has a `group` it waits for the player, and
+    these are who would go (SC72). None: it is the player's business."""
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
     progress: Progress | None = None

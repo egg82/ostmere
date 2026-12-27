@@ -12,7 +12,7 @@ const got = payload<Wire["Shown"]>("map/all").view, HOUR = 3600;
 const town = got.stores.filter((s) => s.rated && !s.at_place && s.now), l1 = got.places.find((p) => p.place === "l1")!;
 const [a, b] = town as [Store, Store];
 const base = (s: Store, value: number, rate: number, more: Partial<Store>): Store =>
-  ({ ...s, cap: null, untimed: false, fills_at: null, empties_at: null, sources: [], wants: [], went_out: [], ...more, now: { ...s.now!, value, rate } });
+  ({ ...s, cap: null, fills_at: null, empties_at: null, sources: [], wants: [], went_out: [], ...more, now: { ...s.now!, value, rate } });
 const falls = (s: Store, inSeconds: number, more: Partial<Store> = {}): Store => base(s, 1e9, -1, { empties_at: got.at + inSeconds, ...more });
 const empty = (s: Store, drawn: boolean): Store => base(s, 0, 0, { wants: drawn ? [{ source: "x", name: "a source", rate: -100 }] as Store["wants"] : [] });
 const view = (stores: Store[]): View => ({ ...got, scene: null, home: [], ended: [], talk: [], stores });

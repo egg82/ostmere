@@ -59,7 +59,7 @@ sheet(p, "x3").close();
 const BUSY = { reason: "Not now", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 const filling: Card["fill"] = { since: base.at, value: 0, rate: 36_000, limit: null };
 const running = (ready: number): Wire["View"] => ({
-  ...view, days: [{ ...view.days[0]!, job: "x0" }], queued: [{ kind: "run", times: 1, before_rules: false, after: null, card: "x0", name: "card 0", work: 300, done_work: 30, held: null, lacks: [] }], queued_on: 0,
+  ...view, days: [{ ...view.days[0]!, job: "x0" }], queued: [{ kind: "run", times: 1, before_rules: false, after_job: null, card: "x0", name: "card 0", left_s: null, work: 300, done_work: 30, held: null, kept_stores: [], lacks: [] }], queued_on: 0,
   cards: view.cards.map((c) => (c.card === "x0" ? { ...c, ready_at: view.at + ready, progress: { since: view.at, done_ms: 30000, gain_ms: Math.round(270000 / ready), whole_ms: 300000 }, fill: filling } : c.card === "x1" ? { ...c, blocked: BUSY } : c)),
 });
 send(p, running(200));
@@ -91,6 +91,11 @@ await tap(p, "x0");
 assert.ok(open("x0"));
 assert.ok(sheet(p, "x0").querySelector(".card-start")!.textContent.includes("You: far trip"));
 assert.equal(sent.length, taken);
+
+// for a need alone that nobody can have now: dimmed, with that as its reason
+send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, blocked: { ...BUSY, reason: null, waits_for: ["unfelt" as const], unfelt: "hungry" } } : c)) });
+assert.ok(row(p, "x0").classList.contains("unready") && !row(p, "x0").classList.contains("ready"));
+assert.ok(needs("x0").includes("not hungry"), needs("x0"));
 
 // full: the tile says so by its own marks, whether or not the mix has the line, and nothing is said of the hands; the opened card says no more
 send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, no_room: true, blocked: BUSY, ready_at: view.at + 100 } : c)) });

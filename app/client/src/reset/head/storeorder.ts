@@ -1,6 +1,6 @@
 // What the list of stores is made of (SC46): which store is a row, which of two marks it has and where it stands. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
-import { heldAt } from "../shell/amounts";
+import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { TOWN } from "../places/town";
 import type { View } from "../shell/screen";
 import { wastes } from "../work/facts";
@@ -27,16 +27,19 @@ export function wasteAt(view: View, s: Store, now: number): Waste[] {
   return wastes(view).filter((w) => w.store === s.store && there(w.card) === placeOf(s));
 }
 
-/** Something changes it, so it is a row to press. */
-export const changes = (view: View, s: Store, now: number): boolean =>
-  !s.find && s.now !== null && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.went_out.length > 0 || wasteAt(view, s, now).length > 0);
+/** The entries of Next that hold a whole one of it or more. */
+export const heldOf = (s: Store): Store["held_by"] => s.held_by.filter((h) => h.units >= UNITS_PER_ITEM);
+
+/** Something changes it, or Next holds some of it, so it is a row to press. */
+export const changes = (view: View, s: Store, now: number): boolean => s.now !== null && (heldOf(s).length > 0
+  || !s.find && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.went_out.length > 0 || wasteAt(view, s, now).length > 0));
 
 /** Empty and drawn on, falling or to run out, wasting, rising, the rest; and within falling and rising the soonest first. */
 function rank(view: View, s: Store, now: number): [number, number] {
   const rate = rateOf(s);
   if (drawnOn(s, now)) return [0, 0];
   // one that rises between two carts has a time it runs out, and its row says that one
-  if (rate < 0 || (!s.untimed && s.empties_at !== null && !fullAt(s, now))) return [1, s.empties_at ?? Number.MAX_SAFE_INTEGER];
+  if (rate < 0 || (s.empties_at !== null && !fullAt(s, now))) return [1, s.empties_at ?? Number.MAX_SAFE_INTEGER];
   if (wasteAt(view, s, now).length > 0) return [2, 0];
   if (rate > 0) return [3, s.fills_at ?? Number.MAX_SAFE_INTEGER];
   return [4, 0];

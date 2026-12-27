@@ -17,6 +17,9 @@ export function tasksOf(view: View): View {
   return { ...view, cards, ended: view.ended.filter((e) => e.card === null || !not.has(e.card)) };
 }
 
+/** The jobs of others that wait for the player, for Town (SC72). */
+export const othersWaiting = (view: View): Card[] => view.cards.filter((c) => view.others_jobs.includes(c.card));
+
 /** "6 red paint", with the store's name as the server has it. */
 export const amount = (a: Wire["Amount"]): string => {
   const n = itemsNeeded(a.units);
@@ -85,6 +88,10 @@ export const shareDone = (card: Card, now: number): number =>
 export const barEnds = ({ progress: bar }: Card): number | null => (bar && bar.gain_ms > 0 ? bar.since + Math.ceil((bar.whole_ms - bar.done_ms) / bar.gain_ms) : null);
 
 /** When what is under way on it ends, on the story's clock. */
+/** A job that is laid a load at a time (SC24), and whether one lies there now. Nobody's hands are on it, and Next takes none. */
+export const byLoad = (card: Card): boolean => card.queue_as === "load";
+export const lies = (card: Card): boolean => byLoad(card) && card.fill !== null;
+
 export const endsOf = (card: Card): number | null => card.ready_at ?? barEnds(card);
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */
@@ -123,8 +130,8 @@ export const held = (view: View, card: Card): boolean =>
   // after the opening the mix's round and what others do is none that a tap goes on with
   && !(view.opened === null ? handsOn(view, card) : worked(view, card));
 
-/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands it is started, and the keys stay in the opened card (869). */
-export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start";
+/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands, now or in its turn in Next, the keys stay in the opened card (869). */
+export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start" && !card.may_queue;
 
 /** Begun, with no share in the player's mix (765). */
 export const unworked = (card: Card): boolean => card.share_ask && card.nobody_on;

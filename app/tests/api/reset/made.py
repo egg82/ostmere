@@ -50,7 +50,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
-        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "stop_lesson": False, "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
+        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "others_jobs": [], "stop_lesson": False, "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -69,7 +69,7 @@ def mix(parts: int, retired: d.Retired | None = None) -> d.Mix:
 
 def people(count: int) -> list[p.Person]:
     kept = {1: "In bed until Thursday, with a paint tin's dent in one foot.", 2: "Out at the quay until tomorrow."}
-    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", in_crew=Thing(id=f"g{i % 4}", name=f"Painters, table {i % 4 + 1}"),
+    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", stands_idle=False, short_jobs=[], in_crew=Thing(id=f"g{i % 4}", name=f"Painters, table {i % 4 + 1}"),
                      at_place=QUAY if i == 2 else TOWN, doing=None if i % 3 == 0 else f"{t.name}: mixing red paint by the back shed", kept=kept.get(i), card=None)
             for i, t in enumerate(PEOPLE[:count])]
 
@@ -217,7 +217,7 @@ def largest_mix() -> r.Shown:
     rules = [d.MixRule(kind="mix", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.AmountMark(kind="units", units=2000), lets_go=d.AmountMark(kind="units", units=4000), name=STORES[1].name), mix="m2"),
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
              d.TapRule(kind="tap", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.ShareMark(kind="share", share=2500), lets_go=d.ShareMark(kind="share", share=7500), name=STORES[1].name), card="c01", name=card(1).name)]
-    queued = [q.TapRow(kind="tap", card="c01", name=card(1).name, times=2, before_rules=False, after=None, answered=False, lacks=[price(1, 6, 24)], all_day=False, held=None), q.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, held=None, work=7200, times=3, before_rules=False, after=None, lacks=[]),
+    queued = [q.TapRow(kind="tap", card="c01", name=card(1).name, times=2, before_rules=False, after_job=None, answered=False, lacks=[price(1, 6, 24)], all_day=False, kept_stores=[], held=None), q.RunRow(kind="run", card="c02", name=card(2).name, done_work=3600, left_s=18000, kept_stores=[], held=None, work=7200, times=3, before_rules=False, after_job=None, lacks=[]),
               q.MixRow(kind="mix", mix="m2", name="Sundays", until=q.StoreReached(kind="store", store="s01", name=STORES[1].name, level_units=40 * Q))]
     waste = d.Waste(card="c04", store="s04", name="marbles", one="marble", wasted=1600)
     claims = [("e2", "The first coat on the mill", 5000, False), ("e3", "What you promised the bakery", 4000, False),

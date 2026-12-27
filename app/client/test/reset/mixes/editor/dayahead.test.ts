@@ -8,7 +8,7 @@ import { all, nudge, one, press } from "./helpers";
 const DAY = 86_400;
 const p = await page(["mixes/small", "mixes/small_after"], (server) => {
   const opened = server.open.bind(server), preview = server.preview.bind(server);
-  server.open = async () => changed(await opened(), (v) => ({ ...v, stores: v.stores.map((s) => (s.now ? { ...s, untimed: false, fills_at: v.at + 7200, empties_at: null } : s)) }));
+  server.open = async () => changed(await opened(), (v) => ({ ...v, stores: v.stores.map((s) => (s.now ? { ...s, fills_at: v.at + 7200, empties_at: null } : s)) }));
   server.preview = async (request) => {
     const got = await preview(request) as Wire["Preview"], { view } = await server.open() as Wire["Shown"];
     const fills_at = view.at + (request.as_saved ? 3 : 5) * DAY;

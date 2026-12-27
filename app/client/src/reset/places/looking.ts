@@ -10,6 +10,7 @@ import { lightWord, Pictured } from "../scene/picture";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { fill } from "./townsrow";
+import { idleDay, idleSaid } from "./idle";
 
 type Picture = Wire["Picture"];
 type Figure = Picture["figures"][number];
@@ -199,20 +200,22 @@ export class Looking {
     const paged = partOpen(view, "book") ? view.book.person_ids : [];
     const rows = here.map((f) => {
       const p = view.people.find((q) => q.person === f.person), linked = paged.includes(f.person);
-      return { f, p, linked, says: [f.person, f.name, p?.doing, p?.kept, p?.face, linked && ctx.word("heading/book")] };
+      const idle = p?.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
+      return { f, p, linked, idle, says: [f.person, f.name, p?.doing, p?.kept, p?.face, idle, linked && ctx.word("heading/book")] };
     });
     fill(this.card, [ctx.word("back"), rows.map((r) => r.says)], () => {
       const shut = el("button", "quiet-button who-close");
       shut.type = "button";
       setText(shut, ctx.word("back"));
       shut.addEventListener("click", () => this.close());
-      return [...rows.map(({ f, p, linked }) => {
+      return [...rows.map(({ f, p, linked, idle }) => {
         const row = el("div", "who");
         const said = el("div", "person-said");
-        said.append(el("span", "person-name", p?.doing ?? f.name));
+        said.append(el("span", "person-name", (!idle && p?.doing) || f.name));
+        if (idle) said.append(el("span", "person-idle", idle));
         if (p && p.kept !== null) said.append(el("span", "person-kept", p.kept));
         const main = linked ? this.toPage(f.person) : row;
-        main.append(face(ctx.art, f.person, p?.face ?? null, f.name), said);
+        main.append(face(ctx.art, f.person, p?.face ?? null, f.name, p?.stands_idle), said);
         if (linked) { said.append(el("span", "heard-only", ctx.word("heading/book"))); row.append(main); }
         return row;
       }), shut];

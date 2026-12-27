@@ -7,9 +7,10 @@ import { onStore, rulesOpen } from "../mixes/rules/ruleset";
 import { keyOf, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
+import { itemsStored } from "../shell/amounts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
-import { emptyAt, wasteAt } from "./storeorder";
+import { emptyAt, heldOf, wasteAt } from "./storeorder";
 
 /** Whose job it is, the player's own day first. Null: nobody does it. */
 function doneBy(view: View, card: string): { share: number; said: string; to: Where } | null {
@@ -46,6 +47,14 @@ function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
   return lines.sort((a, b) => Number(b.to !== null) - Number(a.to !== null));
 }
 
+/** What each entry of Next holds of it, which leads to Next at that entry. */
+function heldLines(ctx: ScreenContext, store: Store): Line[] {
+  return heldOf(store).map((h) => {
+    const n = itemsStored(store, h.units);
+    return { key: `held ${h.card}`, cls: "rate-held", says: [text("span", ctx.word("held_for", { n, card: h.name }))], to: { page: "next" as const, id: h.card } };
+  });
+}
+
 function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
   if (!rulesOpen(view) || store.at_place !== null) return [];
   return view.days.flatMap((day) => day.rules.flatMap((rule, n) => {
@@ -59,13 +68,13 @@ function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
 /** A store that started to move says first when it is out or full, and its rate. */
 function ownLine(ctx: ScreenContext, store: Store): Line {
   const now = ctx.now(), rate = rateOf(store);
-  const at = store.untimed || emptyAt(store, now) && rate <= 0 ? null : store.empties_at ?? store.fills_at;
+  const at = emptyAt(store, now) && rate <= 0 ? null : store.empties_at ?? store.fills_at;
   const when = at === null ? "" : ctx.word(store.empties_at !== null ? "empties" : "fills", { d: span(at - now) });
   return { key: "own", cls: "rate-own", says: [text("span", when), " ", text("b", ctx.word("per_hour", { n: writeRate(rate) }))], to: null };
 }
 
 function linesOf(ctx: ScreenContext, view: View, store: Store, turned: boolean): Line[] {
-  const lines = [...(turned && rateOf(store) !== 0 ? [ownLine(ctx, store)] : []), ...sourceLines(ctx, view, store), ...ruleLines(ctx, view, store)];
+  const lines = [...(turned && rateOf(store) !== 0 ? [ownLine(ctx, store)] : []), ...sourceLines(ctx, view, store), ...heldLines(ctx, store), ...ruleLines(ctx, view, store)];
   if (store.wolves !== null) lines.push({ key: "raid", cls: "rate-raid", says: [store.wolves], to: null });
   if (rulesOpen(view) && store.at_place === null && canMake(view)) {
     lines.push({ key: "new", cls: "rate-new", says: [ctx.word("new_rule")], to: { page: "rules", id: view.days[0]!.owner, store: store.store } });

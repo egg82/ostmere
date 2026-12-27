@@ -30,6 +30,10 @@ body > .note { position: fixed; z-index: 30; background: var(--press); border: s
 body > .note > .cross { background: none; box-shadow: none; }
 @media (hover: hover) { body > .note > .cross:hover { background: var(--raise); } }
 body > .note[hidden] { display: none; }
+/* one cut to the room there is (925): the words scroll, beside the cross all the way down, and the page stays put */
+body > .note.long { padding-bottom: 0; }
+body > .note.long > .note-words { overflow-y: auto; overscroll-behavior: contain; padding-right: calc(44px - .8rem); }
+body > .note.long > .note-words::before { display: none; }
 /* its pointer: a corner of a square turned over the side its thing is on */
 body > .note:not([data-side=""])::after { content: ""; position: absolute; box-sizing: border-box; width: 14px; height: 14px; background: inherit; border: solid var(--ink-dim); border-width: 1px 0 0 1px; }
 body > .note[data-side="under"]::after { left: calc(var(--point) - 7px); top: -8px; transform: rotate(45deg); }
@@ -37,13 +41,13 @@ body > .note[data-side="over"]::after { left: calc(var(--point) - 7px); bottom: 
 body > .note[data-side="right"]::after { top: calc(var(--point) - 7px); left: -10px; transform: rotate(-45deg); }
 body > .note[data-side="left"]::after { top: calc(var(--point) - 7px); right: -8px; transform: rotate(135deg); }
 /* the noted thing: one light round the whole of it, breathing outside its edge and never a line, which means picked. */
-.noted { position: relative; z-index: 3; animation: noted 3.2s ease-in-out infinite alternate; }
+.noted { position: relative; z-index: 3; animation: noted 3.2s ease-in-out infinite alternate paused; }
 .tab.noted, .th-foot .noted { z-index: auto; }
 /* the shadow each has of its own stays */
 .rule-two.noted { --own: inset 0 0 0 1px var(--ink-dim); }
 @keyframes noted { from { box-shadow: 0 0 10px 2px color-mix(in srgb, var(--ember-hot) 45%, transparent), var(--own, 0 0 transparent); } to { box-shadow: 0 0 18px 5px color-mix(in srgb, var(--ember-hot) 75%, transparent), var(--own, 0 0 transparent); } }
 :where([data-motion="off"]) .noted { animation: none; box-shadow: 0 0 14px 4px color-mix(in srgb, var(--ember-hot) 60%, transparent), var(--own, 0 0 transparent); }
 /* the next tap's card has the same light, while no note's thing has it; Edit's stays while a mix is stopped (SC43) */
-.glow:not(.strip)::after { inset: 0; border: 0; animation: noted 3.2s ease-in-out infinite alternate; }
+.glow:not(.strip)::after { inset: 0; border: 0; animation: noted 3.2s ease-in-out infinite alternate paused; }
 :where([data-motion="off"]) .glow:not(.strip)::after { animation: none; box-shadow: 0 0 14px 4px color-mix(in srgb, var(--ember-hot) 60%, transparent); }
 body:has(.noted) .work-card.glow::after { display: none; }

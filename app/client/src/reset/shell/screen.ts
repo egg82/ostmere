@@ -23,7 +23,7 @@ export type Column = "scene" | "end";
 
 /** What a link on the page leads to. */
 export interface Where {
-  readonly page: "card" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
+  readonly page: "card" | "next" | "place" | "road" | "rim" | "store" | "skill" | "rules" | "book" | "day";
   readonly id: string;
   /** Of a store: whose it is. Left out: the first of its name, the town's before an outpost's. */
   readonly at?: string;
@@ -33,6 +33,8 @@ export interface Where {
   /** Of a day's rules: the one that opens, by its place, or the store that a new one waits on. */
   readonly rule?: number;
   readonly store?: string;
+  /** Of a day's rules: a new one filled in like this, which nothing saves but the player. */
+  readonly filled?: NonNullable<View["felt"][number]["new_rule"]>;
   /** Of a day: run once its Back has closed it. */
   back?(): void;
 }

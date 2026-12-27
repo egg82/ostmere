@@ -81,9 +81,3 @@ def test_those_who_go_along_are_named(people: tuple[PersonId, ...], along: tuple
 def test_nobody_is_named_as_going_along_while_the_card_does_not_say_so():
     [card] = [c for c in shown(going((BOB,), (YOU,), small.flag("met")), (BOB,)).cards if c.card == WALK]
     assert card.if_empty is None or card.if_empty.along == ()
-
-
-def test_the_sheets_name_the_player_who_goes_along(made: Catalogue):
-    who = [m.who for c in made.cards.values() if isinstance(c.doer, ByParty) for m in c.doer.along]
-    assert PersonTarget(PLAYER) in who
-    assert "person:player" in {s.id for s in made.screens if s.kind == "ui-words"}

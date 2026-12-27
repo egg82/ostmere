@@ -1,4 +1,4 @@
-"""The four kinds of file that only the opening has, each record as its sheet says it and as the catalogue does (test_catalogue_fidelity.py)."""
+"""The four kinds of file that only the opening has, and the town's needs, each record as its sheet says it and as the catalogue does (test_catalogue_fidelity.py)."""
 from collections.abc import Callable, Iterable
 from typing import Any
 
@@ -7,6 +7,7 @@ from sheet_said import condition, every, full, said
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import StateId
+from ashfall_app.design.parts.town_needs import FiresOut, StoreEmpty, WorkedOut
 
 type Rows = list[tuple[str, dict[str, Any]]]
 type Pair = tuple[str, dict[str, Any], dict[str, Any]]
@@ -61,4 +62,22 @@ def needs(rows: Rows, made: Catalogue, stretches: Rows) -> Iterable[Pair]:
         yield n.store, full(want), full(got)
 
 
-KINDS: dict[str, Callable[[Rows, Catalogue, Rows], Iterable[Pair]]] = {"carried": carried, "thresholds": thresholds, "opens": opens, "needs": needs}
+def town_needs(rows: Rows, made: Catalogue, _stretches: Rows) -> Iterable[Pair]:
+    for (_, r), n in zip(rows, made.town_needs, strict=True):
+        on: list[dict[str, Any]] = []
+        for entry in n.on:
+            brought: dict[str, Any]
+            match entry.brought:
+                case FiresOut(count, of):
+                    brought = {"out": count, "of": list(of)}
+                case StoreEmpty(store):
+                    brought = {"empty": store}
+                case WorkedOut(hours):
+                    brought = {"worked": hours}
+            on.append(brought | {"slows": entry.slows, "when": back.when(entry.when)})
+        want = said("town-needs", r)
+        want["on"] = [e | {"when": condition(e.get("when", "always"))} for e in r["on"]]
+        yield r["id"], full(want), full({"id": n.id, "on": on, "met_by": list(n.met_by)})
+
+
+KINDS: dict[str, Callable[[Rows, Catalogue, Rows], Iterable[Pair]]] = {"carried": carried, "thresholds": thresholds, "opens": opens, "needs": needs, "town-needs": town_needs}

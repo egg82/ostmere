@@ -26,7 +26,7 @@ def start_crews(town: Town) -> Economy:
         if crew not in economy.days and card and town.facts.holds(card.when) and not retired(town, name):
             ident = fresh({m.id for m in economy.mixes}, name)
             mix = Mix(ident, "", (CardShare(name, ALL),))
-            economy = replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, crew: Day(ident)})
+            economy = replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, crew: Day(ident, given=True)})
     return economy
 
 
@@ -39,10 +39,11 @@ def start_with(town: Town, effect: Effect) -> Economy:
     least = int(effect.amount * 100)
     own = _Own(economy, target.card, least)
     active = own.of(day.active) if day.active is not None and day.active in own.mixes else None
-    if active is None and least:
+    made = active is None and bool(least)
+    if made:
         active = own.new(target.card, "", (CardShare(target.card, least),))
     rules = tuple(rule if isinstance(rule, TapRule) else replace(rule, mix=own.of(rule.mix)) for rule in day.rules)
-    days = economy.days if (active, rules) == (day.active, day.rules) else {**economy.days, PLAYER: replace(day, active=active, rules=rules)}
+    days = economy.days if (active, rules) == (day.active, day.rules) else {**economy.days, PLAYER: replace(day, active=active, rules=rules, given=made or day.given)}
     others = {e.id for e in town.plan.first_shares if e.within == effect.within}
     spent = {**{e: n for e, n in economy.spent.items() if e not in others}, effect.id: 1}
     return replace(economy, mixes=tuple(own.mixes.values()), days=days, spent=spent)

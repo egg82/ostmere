@@ -10,6 +10,7 @@
 // own lands (the card it tapped, by tap or failed, completing at that game second), and, when the server names the
 // card that wrote it (LogLine.card), only when that is the card. The probe's verdict for each line it saw show is
 // joined to the server's lines by key, in order. Output: seen.json (lines by key, never their text) and a summary.
+// It sets no rule of its own on drying_wall: it stops soon after the opening, and an untouched town running out of dry wood is meant.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 

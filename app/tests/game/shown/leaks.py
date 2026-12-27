@@ -19,7 +19,6 @@ from ashfall_app.design.ids import OPENING, ROW_OF, EffectId, PersonId, PlaceId,
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.design.sets import applied
 from ashfall_app.economy.food import IN_THE_POT, MEALS
-from ashfall_app.economy.limits.pot import NO_MEAL
 from ashfall_app.economy.hands.mixes import retired, share_to
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
@@ -136,8 +135,6 @@ def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met:
     """Ruling 522. Each person's own names, and only the cards on screen."""
     template = next((str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:doing")), "")
     jobs = [job for c in cards for job in _held(catalogue, facts, f"card:{c}", held)]
-    if NO_MEAL in Loop(save.economy, catalogue, facts).now().town.economy.tallies:   # while the pot is dry (EN56), the word for that too
-        jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:getting_food")]
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:idle")]   # on no card
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:at_work")]   # on nothing that may be named
     jobs += [str(s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words" and s.id.startswith("claim:")]   # a claim's own word (702)
@@ -249,8 +246,11 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     goals = [x for x in catalogue.lines.get(Slot.GOAL, ()) if x.stretch in opened]
     newest = max((opened[x.stretch] for x in goals), default=0)
     first = next((x for x in goals if opened[x.stretch] == newest and facts.holds(x.when) and facts.holds(x.hush)), None)
-    changed = _by_scenes(save, catalogue) if held else set[str]()
-    yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & changed))
+    asked = {str(q) for q, on in save.story.asked.items() if on.seen is None} if held else set[str]()
+    changed = _by_scenes(save, catalogue) | asked if held else asked
+    then = facts_of(_was(save, catalogue), catalogue, Seam()) if held else facts
+    before = next((x for x in goals if opened[x.stretch] == newest and then.holds(x.when) and then.holds(x.hush)), None)   # it stood before the scenes too
+    yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & (asked if x is before else changed)))
 
 
 def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str]) -> Iterator[str]:
@@ -268,11 +268,10 @@ def _store_needs(save: Save, catalogue: Catalogue, cards: Set[str]) -> Iterator[
 
 
 def _by_scenes(save: Save, catalogue: Catalogue) -> set[str]:
-    """What the unread scenes changed, and the questions that wait behind them: a goal that is first now and reads any of it may be new."""
+    """What the unread scenes changed. A goal that is first now and reads any of it, or of the questions that wait behind them, may be new."""
     scenes = {s.beat for s in save.story.unshown}
     lines = [x.sets for b in scenes for x in catalogue.lines.get(str(b), ())]
-    asked = {str(q) for q, on in save.story.asked.items() if on.seen is None}
-    return {str(b) for b in scenes} | asked | {str(k) for sets in (*(catalogue.beats[b].sets for b in scenes), *lines) for k in sets}
+    return {str(b) for b in scenes} | {str(k) for sets in (*(catalogue.beats[b].sets for b in scenes), *lines) for k in sets}
 
 
 def _reads(catalogue: Catalogue, when: Condition) -> set[str]:

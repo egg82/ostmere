@@ -1,7 +1,7 @@
 """The save as a stretch that is carried ends (`Catalogue.carried`): one move, made once. What the table names is kept, under the
 name it gives, and the rest of what the economy held is gone. Days count from here (ruling 449).
 
-The needs end here too (ruling 453): they are part of the economy that `_economy` begins afresh."""
+The opening's needs end here too (ruling 453): they are part of the economy that `_economy` begins afresh. The town's take their place, and everybody starts rested."""
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import replace
 
@@ -94,13 +94,23 @@ def _economy(save: Save, catalogue: Catalogue) -> Economy:
     stores |= {StoreId(row.id): put(int(row.amount * QUANTITY_SCALE), now) for row in rows if row.keeps is Keeps.COUNT and row.amount is not None}
     done = {CardId(row.id): state_of(old, CardId(row.id)).stage for row in rows if row.keeps is Keeps.CARD}
     alone = _alone(catalogue)
-    mixes, days = _hands(old, rows, alone)
+    mixes, days = _hands(old, rows, alone, frozenset(StateId(need.id) for need in catalogue.town_needs))
     return replace(
         begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores, mixes=mixes, days=days,
         placed={who: crew for who, crew in old.placed.items() if crew not in alone}, last_work=old.last_work, worths=old.worths,
-        cards={card: CardState(stage=stage) for card, stage in done.items() if stage},
+        cards={card: CardState(stage=stage) for card, stage in done.items() if stage} | _under_way(old, rows),
         skills={skill: Learned(work=put(0, now), old=level) for skill, level in _levels(old, catalogue).items()},
     )
+
+
+def _laid(rows: tuple[Carry, ...]) -> Mapping[CardId, CardId]:
+    """The background work that goes on under another name."""
+    return {CardId(row.id): CardId(row.to) for row in rows if row.keeps is Keeps.CARD and row.to}
+
+
+def _under_way(old: Economy, rows: tuple[Carry, ...]) -> dict[CardId, CardState]:
+    """A load under way goes on as the round it was, so it ends when its tile said (ruling 929)."""
+    return {was: state for was in _laid(rows) if (state := state_of(old, was)).ends is not None}
 
 
 def _levels(old: Economy, catalogue: Catalogue) -> Mapping[SkillId, int]:
@@ -115,33 +125,36 @@ def _alone(catalogue: Catalogue) -> Mapping[PersonId | CrewId, PersonId]:
     return {c.crew: c.lead for c in catalogue.crews if c.stretch in ends and c.lead and len(c.members) == 1}
 
 
-def _hands(old: Economy, rows: tuple[Carry, ...],
-           alone: Mapping[PersonId | CrewId, PersonId]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
+def _hands(old: Economy, rows: tuple[Carry, ...], alone: Mapping[PersonId | CrewId, PersonId],
+           needs: Collection[StateId]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
     """Shares under their new names. A card that ends with the stretch keeps its row, and the others have its share (SC43). The day of a crew of one that ends is its person's, before one of
     their own. Whatever else a Day or Orders holds of the opening is cleared, as both are made afresh."""
     to = {CardId(row.id): CardId(new) for row in rows if row.keeps is Keeps.SHARE and (new := row.to)}
+    laid = _laid(rows)
     stores = {StoreId(row.id): StoreId(row.to or row.id) for row in rows if row.keeps in (Keeps.STORE, Keeps.COUNT)}
     mixes = {mix.id: replace(mix, parts=_parts(mix.parts, to)) for mix in old.mixes}
     works = {mix for mix in mixes if _works(tuple(mixes.values()), frozenset(to.values()), mix, ())}
     days = {who: day for who, day in old.days.items() if who not in alone} | {alone[who]: day for who, day in old.days.items() if who in alone}
     out = dict[PersonId | CrewId, Day]()
     for who, day in days.items():
-        kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, stores, works, mixes))]
+        kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, laid, stores, needs, works, mixes))]
         had = only(day, [n for n, _ in kept])
-        out[who] = Day(day.active, tuple(new for _, new in kept), had.on, made=had.made, and_on=had.and_on)
+        out[who] = Day(day.active, tuple(new for _, new in kept), had.on, made=had.made, and_on=had.and_on, given=day.given)
     return tuple(mixes.values()), out
 
 
-def _goes_on(rule: Rule, to: Mapping[CardId, CardId], stores: Mapping[StoreId, StoreId], works: Collection[MixId],
-             mixes: dict[MixId, Mix]) -> MixRule | None:
+def _goes_on(rule: Rule, to: Mapping[CardId, CardId], laid: Mapping[CardId, CardId], stores: Mapping[StoreId, StoreId], needs: Collection[StateId],
+             works: Collection[MixId], mixes: dict[MixId, Mix]) -> Rule | None:
     """The one place that says which of the player's rules outlive the opening, and as what. A rule goes with the last of its mix's cards
-    (ruling 452), or with the card it taps, with either store it reads, or with the needs if it waits on one. One that taps becomes a mix's at the same level (ruling 462)."""
-    if any(isinstance(when, NeedIs) or isinstance(when, OnStore) and when.store not in stores for when in waits_of(rule)):
+    (ruling 452), or with the card it taps, with either store it reads, or with a need it waits on that the town doesn't have. One that taps becomes a mix's at the same level (ruling 462), but for background work, which is in no mix."""
+    if any(isinstance(when, NeedIs) and when.state not in needs or isinstance(when, OnStore) and when.store not in stores for when in waits_of(rule)):
         return None
 
     def renamed[W](when: W) -> W | OnStore:
         return replace(when, store=stores[when.store]) if isinstance(when, OnStore) else when
     when, also = renamed(rule.when), renamed(rule.and_when)
+    if isinstance(rule, TapRule) and rule.card in laid:
+        return TapRule(renamed(rule.when), laid[rule.card], also)
     if isinstance(rule, TapRule):
         return MixRule(when, _all_on(to[rule.card], mixes), also) if rule.card in to else None
     return MixRule(when, rule.mix, also) if rule.mix in works else None

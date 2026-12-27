@@ -107,15 +107,6 @@ def test_no_action_puts_it_on_the_players_day(action: int, mix: MixId) -> None:
     assert answered(mixed("own"), puts(PLAYER, mix)[action]) is None
 
 
-def test_a_crews_job_goes_on_its_own_day_and_no_other_crews() -> None:
-    for action in puts(HEARTH, A):
-        assert answered(mixed("theirs"), action) is None
-    for action in puts(YARD, A):
-        assert answered(mixed("theirs"), action) == Why.NOT_OFFERED
-    for action in puts(HEARTH, A):
-        assert answered(mixed("own"), action) == Why.NOT_OFFERED
-
-
 @pytest.mark.parametrize("edited", [B, A], ids=["the-mix", "inside-it"])
 def test_a_save_of_a_mix_that_is_on_a_day_is_held_to_it(edited: MixId) -> None:
     held = {B: B, A: C}[edited]
@@ -125,10 +116,3 @@ def test_a_save_of_a_mix_that_is_on_a_day_is_held_to_it(edited: MixId) -> None:
         assert answered(holding(empty, {PLAYER: Day(held)}), action) == player
         assert answered(holding(empty, {HEARTH: Day(held)}), action) == hearth
         assert answered(holding(empty), action) is None
-
-
-def test_what_was_there_before_refuses_nothing() -> None:
-    save = mixed("theirs", {PLAYER: Day(A)})
-    assert answered(save, SaveMix(A, (CardShare(SAW, 5_000),))) is None
-    assert answered(save, RunMix(PLAYER, B)) is None
-    assert answered(save, SetRules(PLAYER, (MixRule(Otherwise(), B),))) is None

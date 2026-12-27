@@ -26,12 +26,18 @@ class EffectSheets:
 type Sheets = Mapping[str, list[tuple[str, Record]]]
 
 
+def kind_of(kind: str, stretch: str) -> str:
+    """The needs.jsonl beside the stretches' folders is the town's, and has none of the opening's fields."""
+    return "town-needs" if kind == "needs" and not stretch else kind
+
+
 def by_kind(files: Mapping[str, str]) -> Sheets:
     """Records by kind of file, each with its stretch, or "" for a file that serves them all."""
     found: dict[str, list[tuple[str, Record]]] = {}
     for path, text in files.items():
         if hit := NAME.fullmatch(path):
-            found.setdefault(hit["kind"], []).extend((hit["stretch"] or "", r) for r in read_rows(text))
+            at = hit["stretch"] or ""
+            found.setdefault(kind_of(hit["kind"], at), []).extend((at, r) for r in read_rows(text))
     return found
 
 

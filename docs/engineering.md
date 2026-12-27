@@ -89,7 +89,8 @@ structural checks hold (`docs/research/agentic-engineering.md`). So:
   caller imports a system's implementation) are import tests in CI, not prose.
 - **A gate checks structure, never the wording of prose**: paths, symbols, ids, headings and explicit fields, not a
   phrase found in a doc, which breaks on an unrelated reword.
-- **Every defect becomes a permanent guard**: the fix lands with the test or lint rule that would have caught it.
+- **A check is throwaway unless it earns its keep.** Show that the change works, red without it, then delete the check. It is
+  kept only where the break would be silent or can't be undone, and goes when its rule does. A fixed bug gets no test of its own.
 - **Tests come from a different agent than the code**, written from the contract, and are proven able to fail:
   red against a deliberately broken implementation first, then a mutation run against the real one.
 - **An interface change that removes or renames a type ports the existing suites in the same stage.** A suite that
@@ -100,7 +101,7 @@ structural checks hold (`docs/research/agentic-engineering.md`). So:
   Why, How and Verified, with Risk, After merge, Rollback or Screenshots only when they apply. Story beats are named
   by id, never by what happens (`CLAUDE.md`, "Never spoil the owner"). Earlier pull requests are not the model.
 - **Ceremony scales with the task.** A new system gets interface first, review, then implementer and contract tests in
-  parallel; a change you can describe in one sentence just gets made, with its test.
+  parallel; a change you can describe in one sentence just gets made, and shown to work.
 - **Reviewers look for correctness and contract gaps only**, never "anything that could be better": that is how
   abstraction layers, defensive code and tests for impossible cases get added.
 - **Locally, run what the change touches**: the targeted tests for it, `app/tools/gates.sh` (every gate in the
@@ -165,8 +166,8 @@ an outside one, never the suite's own history: a unit test costs milliseconds, 0
 request. The pull-request jobs' timeouts sum to at most 10 minutes on their longest chain, which `tests/tools/test_ci_budget.py`
 checks; a job that needs more is split or moves to the nightly, never given a longer timeout. Locally, and in every subagent, run the tests a change touches plus the structural gates; CI runs the rest.
 
-Test depth follows risk. The engine, saves, catch-up maths, the content loader and its checks, accounts and anything
-that can lose a player's progress get behaviour-level tests written first, blind where they are a contract. Routes,
+Which tests are kept follows risk. The engine, saves, catch-up maths, the content loader and its checks, accounts and anything
+that can lose a player's progress keep tests of their rules, over many cases, blind where they are a contract. Routes,
 registrations and config plumbing get one smoke test per entry point. The client's look gets render-and-look, never a
 snapshot assertion. One-off tools get none.
 
@@ -217,11 +218,8 @@ suite still runs in seconds.
   about 115 ms (create its database 26 ms, drop it 38 ms, boot the app 85 ms). Tried and left out: caching the opening per
   session (7-8%, inside the box's ~20% run-to-run noise) and one reused database truncated between tests (no gain, and
   three tests rename a table).
-- **`tests` runs as eight parallel shards** (`app/tools/shards.py`), dealt by measured time so each takes about the same:
-  shard a is `tests/saves` less `tests/saves/catching_up`, and `tests/web`; shard c is `tests/rules`, `tests/harness`
-  and `tests/api/wire`; shard d is `tests/saves/catching_up`, `tests/api_contract`, `tests/reminders`, `tests/db` and
-  `tests/accounts`; shards e to h are the new game's own suites (e `tests/design`, `tests/api/reset`,
-  `tests/game/opening/cut_in` and `tests/game/opening/drawn`, h `tests/game/shown` and `tests/game/runs`, f the rest of `tests/game` but the folders dealt to the others (`*_LEAVES`), g `tests/economy` and `tests/story`); shard b is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
+- **`tests` runs as parallel shards**, dealt by measured time so each takes about the same; `app/tools/shards.py` says which
+  paths each has. Shard b is everything else, as an `--ignore` of those paths, so a new test directory lands in b. The `shards-cover` job fails
   unless they together collect exactly what one run does. Each job's pytest should stay under about 5 minutes on a slow runner
   (runner speed varies about 1.65x).
 - **Test jobs install from pip's cache**, keyed on `requirements*.txt`, so a job spends seconds, not minutes, on

@@ -10,6 +10,7 @@
 {"keeps": "share", "id": "scavenge_opening", "to": "scavenge"}
 {"keeps": "share", "id": "forage", "to": "dig_roots"}
 {"keeps": "share", "id": "cook_roots", "to": "cook_roots"}
+{"keeps": "share", "id": "rest", "to": "rest_town"}
 {"keeps": "build", "id": "screen_fire", "back": ["damp_wood", "stones"], "leaves": "old_screen"}
 {"keeps": "store", "id": "smoked", "to": "smoked_strips"}
 {"keeps": "store", "id": "catch", "to": "meat"}
@@ -38,7 +39,7 @@
 {"keeps": "outlives", "id": "woodstack", "until": "!always"}
 {"keeps": "outlives", "id": "fireback", "until": "seen:clay_out"}
 {"keeps": "outlives", "id": "stool", "until": "edward_is=town"}
-{"keeps": "card", "id": "lay_to_dry"}
+{"keeps": "card", "id": "lay_to_dry", "to": "drying_wall"}
 {"keeps": "outlives", "id": "drying_rail", "until": "mary_digs=stone"}
 {"keeps": "outlives", "id": "birch", "until": "seen:Z1"}
 {"keeps": "outlives", "id": "snares", "until": "seen:WA1"}

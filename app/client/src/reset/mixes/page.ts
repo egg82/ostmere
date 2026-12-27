@@ -1,7 +1,6 @@
 // The mix editor (SC37 to SC43): one person's day, the jobs of one mix with one of them open, and what an edit does.
 import { el } from "../../ui/dom";
 import type { DayLeft, Screen, ScreenContext, View } from "../shell/screen";
-import { Still } from "../work/press";
 import { noAnswer, whyNot } from "../shell/refusal";
 import { queuePlan } from "../queue/plan";
 import { addTiles, byItself } from "./editor/add";
@@ -54,12 +53,10 @@ export class MixPage extends MixSends implements Screen {
   private short: string | null = null;
   private allStores = false;
   private readonly sheet;
-  private readonly still: Still;
   readonly via = new CrewBack((left) => { this.resume(left); if (this.now) this.draw(this.now.view); });
 
   constructor(ctx: ScreenContext, drafts: Drafts, close: () => void) {
     super(ctx, drafts, close);
-    this.still = new Still(ctx.press, () => { this.redraw(); });
     const way = new Way(); // the two previews are out one at a time, in the order they were asked
     this.forecast = new Forecast(ctx.actions, () => { this.redraw(); }, false, way);
     this.saved = new Forecast(ctx.actions, () => { this.redraw(); }, true, way);
@@ -266,8 +263,7 @@ export class MixPage extends MixSends implements Screen {
     const s = shown(ctx, now, saved, after, pending, open);
     this.bar.draw({ view, bar: s.bar, parts: counted(draft.now, now.aside), chosen: s.open, idle: s.idle, still: s.still });
     this.goal.draw(s.sides, saved, this.short);
-    const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
-    this.tell(now, food);
+    this.tell(now);
     this.node.classList.toggle("cannot-run", now.stopped);
     this.node.setAttribute("aria-busy", String(this.forecast.waiting));
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);

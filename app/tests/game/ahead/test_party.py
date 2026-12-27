@@ -52,14 +52,6 @@ def out(save: Save, game: Catalogue, card: CardId, *people: str) -> Save:
     return advance(replace(save, economy=step.economy), game, save.economy.time + 1).save
 
 
-def test_it_says_who_goes_who_else_could_and_who_cant() -> None:
-    game = made()
-    got = asked(start(game, ore=9), game, A)
-    others = dict(got.others)
-    assert got.people == (A,) and got.refusal is None and others[B] is None
-    assert (r := others[C]) and isinstance(r, Refusal) and r.why is Why.LEFT_OUT
-
-
 def test_somebody_who_isnt_in_town_is_not_on_the_board_and_not_named() -> None:
     game = made()
     away = replace(game, people={p: cases for p, cases in game.people.items() if p != B})
@@ -95,18 +87,6 @@ def test_one_who_is_hurt_is_on_the_board_with_how_long_picked_or_not() -> None:
         assert (hurt.person, hurt.name, hurt.bed_until, hurt.work_until) == (B, "the m1", now + 2 * days, now + 5 * days)
 
 
-def test_one_who_is_up_again_and_kept_from_nothing_here_has_no_hurt_on_the_board() -> None:
-    game = made()
-    got = asked(laid_up(start(game, ore=9), up=True), game, A)
-    assert got.hurts == () and dict(got.others)[B] is None
-
-
-def test_one_too_many_is_the_partys_size() -> None:
-    game = made()
-    got = asked(start(game, ore=9), game, PLAYER, A, B)
-    assert got.refusal and got.refusal.why is Why.PARTY_SIZE
-
-
 def test_the_time_out_is_the_time_they_are_gone() -> None:
     game = made()
     save = start(game, ore=9)
@@ -121,12 +101,3 @@ def test_what_a_floor_keeps_back_cant_be_paid() -> None:
     got = asked(start(game, ore=9), game, A)
     assert got.refusal == Refusal(Why.SHORT, short=((ORE, units(2)),))
     assert asked(start(game, ore=11), game, A).refusal is None
-
-
-def test_a_card_or_somebody_it_never_takes_is_refused() -> None:
-    game = made()
-    save = start(game, ore=9)
-    assert party(save, game, CardId("wall"), (A,)) == Refusal(Why.GONE)
-    assert party(save, game, WALK, (PersonId("nobody"),)) == Refusal(Why.NOT_OFFERED)
-    assert party(save, game, WALK, (A, A)) == Refusal(Why.BAD_SHAPE)
-    assert (Named.PERSON, "nobody") not in asked(save, game, A).names

@@ -309,5 +309,20 @@
 {"id": "high_fires", "kind": "upside", "text": "better odds against the wolves", "where": "cards", "serves": "SC23", "from": "new"}
 {"id": "queue_times", "kind": "state", "text": "{card} ×{n}", "where": "the list under Next: a job that is in it more than once in a row", "serves": "SC23", "from": "new"}
 {"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next, in a mix and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}
+{"id": "somebody_idle", "kind": "state", "text": "somebody is idle", "where": "the Town tab, for a screen reader only, while the red dot is on it", "serves": "SC72", "from": "new"}
+{"id": "hands_idle", "kind": "state", "text": "your hands are idle", "where": "the Tasks tab, for a screen reader only, while the red dot is on it", "serves": "SC72", "from": "new"}
 {"id": "waits_fog", "kind": "state", "text": "Nobody goes out until everybody is back.", "where": "the dimmed tile of a walk or a post's work, while in_fog holds", "serves": "SC24 SC86", "from": "new"}
 {"id": "waits_naming", "kind": "state", "text": "Everybody's at home until the naming.", "where": "the dimmed tile of a walk or a stone's work, while full_days holds", "serves": "SC24 SC86", "from": "new"}
+{"id": "others_jobs", "kind": "heading", "text": "Jobs for others", "where": "Town, over the groups: jobs that the player can't be on and that wait for the player to start them", "serves": "SC24 SC72", "from": "new"}
+{"id": "need_slows", "kind": "need_cost", "text": "{pct} hands speed", "where": "a need of the town that is on, beside its name; the names are cold, hungry and tired, as in the opening", "serves": "SC83", "from": "new"}
+{"id": "need_fire_out", "kind": "state", "text": "fire out", "where": "on cold, beside what it costs, while a fire is out", "serves": "SC83", "from": "new"}
+{"id": "need_no_roots", "kind": "state", "text": "no roots", "where": "on hungry, beside what it costs, while roots are what is eaten and there are none", "serves": "SC83", "from": "new"}
+{"id": "need_no_meals", "kind": "state", "text": "no meals", "where": "on hungry, beside what it costs, while meals are what is eaten and there are none", "serves": "SC83", "from": "new"}
+{"id": "need_why_cold", "kind": "state", "text": "Gone out: {what}. There's no dry wood.", "where": "cold, opened, under Why; {what} is the fires that are out, by their words in wood_out, joined; leads to dry wood on Stores", "serves": "SC83", "from": "new"}
+{"id": "need_why_roots", "kind": "state", "text": "There are no roots left to eat.", "where": "hungry, opened, under Why, before the pot; leads to roots on Stores", "serves": "SC83", "from": "new"}
+{"id": "need_why_meals", "kind": "state", "text": "There are no meals left.", "where": "hungry, opened, under Why, once the pot hangs; leads to meals on Stores", "serves": "SC83", "from": "new"}
+{"id": "need_why_tired", "kind": "state", "text": "Everybody has about {h} hours of work to rest off.", "where": "tired, opened, under Why; {h} is what the pool is short of, for each pair of hands, rounded up; a 1 says hour", "serves": "SC83", "from": "new"}
+{"id": "need_why_lag", "kind": "state", "text": "There isn't enough to eat for everybody yet.", "where": "hungry, opened, under Why, while there is some food again but less than an hour of it; leads to that store on Stores", "serves": "SC83", "from": "new"}
+{"id": "need_why_cold_first", "kind": "state", "text": "The fire's out. It takes {n} dry wood to light.", "where": "cold in the opening, opened, under Why, while the chip says that the fire is out, with its {n}; leads to dry wood on Stores", "serves": "SC83", "from": "new"}
+{"id": "need_why_hungry_first", "kind": "state", "text": "You haven't had enough to eat.", "where": "hungry in the opening, opened, under Why", "serves": "SC83", "from": "new"}
+{"id": "need_why_tired_first", "kind": "state", "text": "You've been on your feet too long without a rest.", "where": "tired in the opening, opened, under Why", "serves": "SC83", "from": "new"}

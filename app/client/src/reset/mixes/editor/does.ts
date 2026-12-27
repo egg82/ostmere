@@ -67,7 +67,7 @@ interface Side { rate: number; until: Until }
 /** The store on one side of the edit. Beside an "about" time the rate is that look's average, not this moment's (SC40). */
 export function side(ctx: ScreenContext, store: Store, p: Was): Side {
   const then = foretold(p, store.store);
-  const as = then ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at, untimed: store.untimed };
+  const as = then ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at };
   const said = until(ctx, store, as, then ? (p as Preview).until_at : null);
   return { rate: said.about ? then!.day_rate ?? as.rate : as.rate, until: said };
 }

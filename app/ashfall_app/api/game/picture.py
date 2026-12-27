@@ -82,6 +82,10 @@ class Person(Wire):
     """Why they can't be sent. Null: they can."""
     card: Id | None
     """The card that they are on. Null: on none that may be named."""
+    stands_idle: bool
+    """Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied."""
+    short_jobs: list[Id]
+    """The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short."""
 
 
 class Place(Wire):

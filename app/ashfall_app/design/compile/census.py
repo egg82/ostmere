@@ -14,6 +14,7 @@ CARRIED = {
     "thresholds": "state measures of set level ends",
     "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands "
              "told.state told.opens told.tone told.rate",
+    "town-needs": "id on[].when on[].out on[].of on[].empty on[].worked on[].slows met_by",
     "opens": "id kind when",
     "carried": "keeps id to amount back leaves until values.* stands",
     "beats": "id late when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
@@ -27,12 +28,12 @@ CARRIED = {
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* outcomes[].worst outcomes[].harms odds_known setting.* setting[].* "
-            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* says_left.when says_left.word retired_by out_of pool until again lands crosses home_between "
+            "makes[].what makes[].amount takes[].what takes[].amount by_itself load thins.* says_left.when says_left.word retired_by out_of pool until again lands crosses home_between "
             "street heat at_once lesson crew.left passes glows practice_hh on_tasks takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card "
-            "spot spot[].when spot[].spot",
+            "spot spot[].when spot[].spot meets.need meets.gives[].lit meets.gives[].when meets.gives[].hours",
     "lines": "id late in seq who when text sets.* silent tap tap.name tap.spot struck after_scene fills.* leads leads.* mark",
     "rates": "id when but cards amount takes_over instead_of cuts cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor draws hurt clears head_start in_place_of first_waits_for acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every acts.person from pool after.rate after.card after.days load.rate load.worth goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",
@@ -64,6 +65,7 @@ DROPPED = {
     "states": {"about": NOTE, "read_later": "the sheet tools' check of unread states"},
     "thresholds": {"source": FROM},
     "needs": {"source": FROM},
+    "town-needs": {"source": FROM},
     "opens": {"source": FROM},
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},

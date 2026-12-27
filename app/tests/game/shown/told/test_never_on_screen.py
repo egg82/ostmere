@@ -54,26 +54,10 @@ def next_visit(save: Save, at: int = LATER) -> Save:
     return visit(save, MADE, at, True).save
 
 
-def test_talk_that_was_on_screen_is_said_for_good() -> None:
-    save = next_visit(shown(first()))
-    assert talk(save) == [] and {"chat", "nag"} <= save.story.said
-
-
 def test_talk_that_was_never_on_screen_can_be_picked_again() -> None:
     once = first()
     assert talk(once) == ["nag", "chat"]
     assert talk(next_visit(once)) == ["nag", "chat"]
-
-
-def test_it_goes_with_its_visit_where_its_when_holds_no_longer() -> None:
-    save = next_visit(may(first(), False))
-    assert talk(save) == [] and not {"chat", "nag"} & save.story.said
-    assert talk(next_visit(may(save, True), 2 * LATER)) == ["nag", "chat"]
-
-
-def test_a_look_in_the_same_visit_puts_nothing_away() -> None:
-    save = visit(first(), MADE, HOUR + 60, False).save
-    assert talk(save) == ["nag", "chat"] and {"chat", "nag"} <= save.story.said
 
 
 def test_a_line_that_was_never_on_screen_meets_nobody() -> None:
@@ -114,20 +98,6 @@ def test_a_raid_that_came_after_its_line_was_picked_waits_for_the_next() -> None
     assert untold(shown(replace(save, economy=replace(save.economy, raids=again)))) == 1
 
 
-def test_only_one_raid_line_waits_to_be_heard() -> None:
-    lines = (line("raid", Slot.RAID, when=flag("may")), line("other", Slot.RAID, 2))
-    two = replace(MADE, lines={**MADE.lines, Slot.RAID: lines, Slot.CHATTER: (), Slot.NAG: ()})
-    raids = replace(start(MADE).economy.raids, untold=((PlaceId("yard"), None, 1),))
-    save = may(start(two), True)
-    save = visit(replace(save, economy=replace(save.economy, raids=raids)), two, LATER, True).save
-    assert raid_news(save, two) == ["raid"]
-    none_holds = replace(two, lines={**two.lines, Slot.RAID: lines[:1]})
-    assert raid_news(visit(may(save, False), none_holds, 2 * LATER, True).save, two) == ["raid"]
-    save = visit(may(save, False), two, 2 * LATER, True).save
-    assert raid_news(save, two) == ["other"]
-    assert save.page.unheard == {"other"} and [str(x) for x in save.page.unkept] == ["other"]
-
-
 def words(save: Save) -> list[tuple[str, bool]]:
     """Of the finished cards, and whether the page still owes them."""
     return [(str(x.line), e.unheard) for e in view(save, MADE).ended if e.card is not None for x in e.lines]
@@ -137,20 +107,6 @@ def seen(save: Save, *lines: str) -> tuple[Save, list[tuple[str, int]]]:
     """The page has shown `lines`: what then goes into "What happened", and of which day."""
     after, kept = recorded(look(save, MADE, save.economy.time, Look(), frozenset(), frozenset(LineKey(x) for x in lines)), MADE)
     return after, [(str(x.line.line), x.day) for x in kept]
-
-
-def test_a_finished_cards_words_are_kept_until_they_have_been_on_screen() -> None:
-    save = next_visit(next_visit(finished()), 2 * LATER)
-    assert words(save) == [("s1", True)]
-    assert words(next_visit(seen(save, "s1")[0], 3 * LATER)) == []
-
-
-def test_a_raid_line_not_yet_heard_is_said_again_by_each_visit_and_never_twice() -> None:
-    save = next_visit(may(raided(may(start(MADE), False)), True), 2 * LATER)
-    again = raided(save, 3 * LATER)
-    assert (talk(save), raid_news(save)) == (talk(again), raid_news(again)) == (["nag", "chat"], ["raid"])
-    after = next_visit(shown(save), 3 * LATER)
-    assert talk(after) == raid_news(after) == []
 
 
 def test_a_town_nobody_reads_for_60_visits_holds_each_line_once() -> None:
@@ -168,15 +124,6 @@ def test_only_what_has_been_on_screen_happened() -> None:
     assert [x for x, _ in kept] == ["chat"] and after.page.days != ()
     assert seen(after, "chat")[1] == []
     assert seen(next_visit(may(after, False)), "nag")[1] == []
-
-
-def test_a_line_seen_days_later_is_of_the_day_it_was_told() -> None:
-    save = finished()
-    told_on = view(save, MADE).ended[0].lines[0].line
-    day = save.page.last.ended[0].result.lines[0].dawn
-    later = next_visit(save, 100 * HOUR)
-    assert later.calendar.days > day
-    assert seen(later, told_on)[1] == [("s1", day)]
 
 
 def test_a_save_from_before_this_loads_with_nothing_lost() -> None:

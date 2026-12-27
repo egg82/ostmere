@@ -27,7 +27,7 @@ function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => v
   };
 }
 
-interface Part { key: string; name: string; share: number | null; empty: boolean }
+interface Part { key: string; name: string; share: number | null; faded: boolean }
 
 export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("div", "th th-head");
@@ -60,14 +60,14 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     });
     split.replaceChildren(...shown.flatMap((p, i) => {
       if (p.share === null) return [];
-      const seg = el("span", `${hueOf(i)}${p.empty ? " empty" : ""}`);
+      const seg = el("span", `${hueOf(i)}${p.faded ? " faded" : ""}`);
       seg.style.width = `${(p.share / WHOLE) * 100}%`;
       return [seg];
     }));
   }
 
   function drawState(says: DaySays, job: string): void {
-    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], ["hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped]] as const;
+    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped]] as const;
     state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " "]));
     state.hidden = state.children.length === 0;
   }
@@ -96,8 +96,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       node.classList.toggle("greyed", says.stopped !== "");
       edit.classList.toggle("glow", says.stopped !== "");
       drawParts(says.mix === null
-        ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, empty: false }))
-        : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, empty: says.mix!.parts[i]?.empty ?? false })));
+        ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, faded: false }))
+        : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, faded: says.mix!.parts[i]?.faded ?? false })));
       drawState(says, by ? "" : inHand(view)?.name ?? "");
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();

@@ -30,16 +30,14 @@ export abstract class MixSends {
   protected abstract foresee(): void;
   protected abstract redraw(): void;
 
-  /** Over the rows: the next step while the player has never dealt with a stopped mix, then why this one has stopped, or
-   * what the day goes on. */
-  protected tell({ view, mix, draft, stopped }: Editing, food: string): void {
+  /** Over the rows: the next step while the player has never dealt with a stopped mix, then why this one has stopped. */
+  protected tell({ view, mix, draft, stopped }: Editing): void {
     const gone = view.stop_lesson ? mix.retired : null;
     const swapped = gone && shareOf(draft.now, { kind: "card", id: gone.id }) === 0 && shareOf(draft.now, { kind: "card", id: gone.heir.id }) > 0;
     this.step.textContent = gone ? this.ctx.word(swapped ? "stopped_save" : "stopped_add", { card: gone.name, new: gone.heir.name }) : "";
     this.step.hidden = !gone;
-    this.notice.textContent = stopped && mix.retired ? this.ctx.word("retired_heir", { card: mix.retired.name, new: mix.retired.heir.name }) : food;
+    this.notice.textContent = stopped && mix.retired ? this.ctx.word("retired_heir", { card: mix.retired.name, new: mix.retired.heir.name }) : "";
     this.notice.hidden = this.notice.textContent === "";
-    this.notice.classList.toggle("getting-food", !stopped);
   }
 
   protected async save(forAll = false): Promise<void> {

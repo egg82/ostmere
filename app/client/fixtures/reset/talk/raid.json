@@ -359,6 +359,7 @@
     "round_hour": null
    }
   ],
+  "others_jobs": [],
   "stores": [
    {
     "store": "s00",
@@ -387,11 +388,11 @@
      "c00"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -426,11 +427,11 @@
      "c01"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -465,11 +466,11 @@
      "c02"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -499,11 +500,11 @@
      "c03"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -538,11 +539,11 @@
      "c04"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -577,11 +578,11 @@
      "c05"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -625,11 +626,11 @@
       "share": 4000
      }
     ],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -667,11 +668,11 @@
      "c07"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    }
   ],
@@ -711,6 +712,7 @@
     "job_parts": [],
     "line_waits": [],
     "claims": [],
+    "stands_idle": false,
     "crew_has": null,
     "mix_has": null,
     "job_has": null,
@@ -721,8 +723,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
-    "may_add": [],
-    "doing": null
+    "may_add": []
    }
   ],
   "mixes": [
@@ -906,7 +907,9 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p01",
@@ -922,7 +925,9 @@
     },
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
-    "card": null
+    "card": null,
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p02",
@@ -938,7 +943,9 @@
     },
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow.",
-    "card": null
+    "card": null,
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p03",
@@ -954,7 +961,9 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false,
+    "short_jobs": []
    }
   ],
   "places": [
@@ -1398,6 +1407,10 @@
    {
     "word": "heading/work_here",
     "text": "Work here"
+   },
+   {
+    "word": "heading/others_jobs",
+    "text": "Jobs for others"
    },
    {
     "word": "heading/decided_here",
@@ -2092,6 +2105,18 @@
     "text": "Needs"
    },
    {
+    "word": "heading/need_why",
+    "text": "Why"
+   },
+   {
+    "word": "heading/need_helps",
+    "text": "What helps"
+   },
+   {
+    "word": "heading/need_rule",
+    "text": "Rule"
+   },
+   {
     "word": "heading/rule_seasons",
     "text": "Seasons"
    },
@@ -2240,6 +2265,14 @@
     "text": "{skill} {n}"
    },
    {
+    "word": "kept_for",
+    "text": "{store} kept for: {card}"
+   },
+   {
+    "word": "held_for",
+    "text": "{n} kept for: {card}"
+   },
+   {
     "word": "queue_out",
     "text": "Remove"
    },
@@ -2318,6 +2351,14 @@
    {
     "word": "people_find",
     "text": "Search"
+   },
+   {
+    "word": "somebody_idle",
+    "text": "somebody is idle"
+   },
+   {
+    "word": "hands_idle",
+    "text": "your hands are idle"
    },
    {
     "word": "feedback_open",
@@ -2726,10 +2767,6 @@
    {
     "word": "heading/every_day",
     "text": "Every day"
-   },
-   {
-    "word": "share_itself",
-    "text": "by itself"
    },
    {
     "word": "share_through",

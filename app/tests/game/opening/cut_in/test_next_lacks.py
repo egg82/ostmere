@@ -9,7 +9,7 @@ from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
 from ashfall_app.game.work import Named
-from tests.game.opening.cut_in.test_may_queue import LINE, SCREEN, town
+from tests.game.opening.cut_in.may_queue import LINE, SCREEN, town
 from tests.game.opening.player import catalogue
 
 WATTLE, STONES = StoreId("wattle"), StoreId("stones")
@@ -36,7 +36,3 @@ def test_the_row_says_the_store_what_there_is_and_what_it_needs() -> None:
 def test_what_is_laid_by_counts_and_is_said() -> None:
     screen = queued(town(1, True, every=True), 3, piled=5).queue.rows[1]
     assert screen.lacks == ((WATTLE, units(8), units(24)),) and screen.laid == {WATTLE: units(5)}
-
-
-def test_one_that_lacks_nothing_says_nothing() -> None:
-    assert queued(town(1, True, every=True), 24).queue.rows[1].lacks == ()

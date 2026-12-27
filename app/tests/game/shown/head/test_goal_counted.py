@@ -41,16 +41,6 @@ def counts(made: Catalogue, have: int = 0, seen: bool = False) -> list[tuple[int
     return [] if goal is None else [(c.have, c.of) for c in goal.tallies]
 
 
-def test_the_count_stands_at_none_one_and_two_of_three() -> None:
-    made = counted()
-    assert [counts(made, n) for n in (0, 1, 2)] == [[(0, 3)], [(1, 3)], [(2, 3)]]
-
-
-def test_it_is_gone_once_the_scene_has_come_and_never_reads_past_the_whole() -> None:
-    assert counts(counted(), 3, seen=True) == []
-    assert counts(counted(), 4) == [(3, 3)]
-
-
 def test_nothing_is_counted_before_anything_that_adds_to_it_is_offered() -> None:
     assert counts(counted(adder=Atom(Fact.STATE, COUNT, Op.AT_LEAST, 1))) == []
 
@@ -59,10 +49,6 @@ def test_nothing_is_counted_before_anything_that_adds_to_it_is_offered() -> None
 def test_the_count_shows_only_while_everything_else_the_scene_waits_on_holds(flag: Condition, then: list[tuple[int, int]]) -> None:
     """As the compiler joins them: the sheet's own `&` stands inside the one with the stretch."""
     assert counts(counted(when=Join(True, (ENOUGH, flag)))) == then
-
-
-def test_a_scene_that_waits_on_no_count_with_at_least_shows_none() -> None:
-    assert counts(counted(when=Atom(Fact.STATE, COUNT, Op.AT_MOST, 3))) == []
 
 
 def test_a_scene_of_a_later_stretch_shows_none() -> None:

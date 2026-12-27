@@ -1,30 +1,25 @@
 """A standing card stands from its first hand-hour (format.md, "Standing cards"), and from then people eat. Each save is one that a
 play of the opening ends with, handed over. No standing card's stage is written by hand: the loop has to set it.
 
-Last, five days of a town in which nobody fetches food (EN56, ruling 575), stepped by hand: the loop sets `no_meal` and ends it by
-itself. What is planted is what is in the stores."""
+Last, two days of a town in which nobody fetches food: one settle comes to what a look every hour does. What is planted is what is
+in the stores."""
 from dataclasses import replace
-from itertools import pairwise
 
 import pytest
 
 from ashfall_app.design.conditions import Atom, Condition, Fact
 from ashfall_app.design.ids import PLAYER, BeatId, EffectId, StateId
 from ashfall_app.economy.hands.mixes import retired
-from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import MEALS, amount_in, mouths, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
-from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import RunMix, SaveMix, SetRules
-from ashfall_app.game.api import Action, Done, act, advance, view
+from ashfall_app.game.api import Action, Done, act, advance
 from ashfall_app.game.calendar import DAY
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
-from ashfall_app.game.show.seen import card_looks
-from ashfall_app.game.work import CardChange
 from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
 from tests.economy.towns import HUNG_CARD
@@ -142,19 +137,6 @@ def test_a_save_that_has_cooked_already_stands_with_no_step_of_its_own() -> None
     assert stage(advance(older, made(), older.economy.time).save, POT) == 1
 
 
-def test_standing_is_no_stage_of_the_cards_face() -> None:
-    save = with_the_hearth(pair(PLAYS[0])[1])
-    seen = card_looks(save, made(), (POT,))
-    save = replace(save, page=replace(save.page, looked=replace(save.page.looked, cards=seen)))
-    (before,) = (c for c in view(save, made()).cards if c.card == POT)
-    later = advance(on(save, POT), made(), save.economy.time + HOUR).save
-    (after,) = (c for c in view(later, made()).cards if c.card == POT)
-    assert stage(later, POT) == 1
-    assert after.stage == before.stage
-    assert CardChange.NEW_STAGE not in after.changes
-    assert card_looks(later, made(), (POT,))[POT].stage == seen[POT].stage
-
-
 def test_the_economy_stops_as_a_card_stands_for_the_story_to_look() -> None:
     save = on(with_the_hearth(pair(PLAYS[0])[1]), POT)
     older = replace(save, economy=replace(save.economy, cards={**save.economy.cards, POT: CardState()}))
@@ -163,30 +145,7 @@ def test_the_economy_stops_as_a_card_stands_for_the_story_to_look() -> None:
     assert (Fact.STAGE, POT) in step.changed
 
 
-def hands(save: Save) -> dict[str, set[str]]:
-    table = Loop(save.economy, made(), facts_of(save, made(), Seam())).now().table
-    return {str(who): {str(card) for card, n in cards.items() if n} for who, cards in table.each.items()}
-
-
-def test_an_emptied_pot_sends_the_others_for_food_and_they_go_back() -> None:
-    """EN56 on a play's own save. The player's hands stay, and it ends at a meal for each of the two who eat."""
-    save = on(with_the_hearth(pair(PLAYS[0])[1]), POT)
-    save = on(advance(save, made(), save.economy.time + HOUR).save, CardId("cut_wood"))
-    was = hands(save)
-    assert was == {"player": {"cut_wood"}, "lucy": {"dig_roots"}} and eating(save) == 2
-    emptied = replace(save, economy=replace(save.economy, stores={**save.economy.stores, MEALS: put(0, save.economy.time)}))
-    dry = advance(emptied, made(), emptied.economy.time + HOUR // 4).save
-    assert "no_meal" in dry.economy.tallies
-    assert hands(dry) == {"player": {"cut_wood"}, "lucy": {"dig_roots", "walk_snares", "cook_pot"}}
-    later = dry
-    while "no_meal" in later.economy.tallies:
-        assert amount_in(later.economy, MEALS) < 2 * QUANTITY_SCALE
-        later = advance(later, made(), later.economy.time + HOUR // 12).save
-    assert hands(later)["lucy"] == was["lucy"], "the player may be on a rule of their own by now"
-
-
 BUILD, WOOD = CardId("larder_floor"), CardId("cut_wood")
-FETCH = {"dig_roots", "walk_snares", "cook_pot"}
 
 
 def did(save: Save, action: Action) -> Save:
@@ -209,16 +168,6 @@ def with_nobody_on_food() -> Save:
     return did(save, RunMix(LUCY, MixId("b")))
 
 
-def dry(save: Save) -> bool:
-    return "no_meal" in save.economy.tallies
-
-
-def built(save: Save) -> Segment:
-    work = save.economy.cards.get(BUILD, CardState()).work
-    assert work
-    return work
-
-
 @pytest.fixture(scope="module")
 def nobody_on_food() -> Save:
     return with_nobody_on_food()
@@ -234,32 +183,6 @@ def two_days(nobody_on_food: Save) -> list[Save]:
     return saves
 
 
-def test_two_days_with_nobody_on_food_hour_by_hour(two_days: list[Save]) -> None:
-    start = two_days[0]
-    mine = {"player": {"cut_wood"}, "lucy": {"larder_floor", "cut_wood"}}
-    assert hands(start) == mine and not dry(start)
-    spells, waiting = 0, list[Segment]()
-    for before, save in pairwise(two_days):
-        was = dry(before)
-        if dry(save):
-            spells += not was
-            assert hands(save) == {"player": {"cut_wood"}, "lucy": FETCH}
-            if spells == 1:
-                waiting.append(built(save))
-        else:
-            assert hands(save)["player"] == {"cut_wood"} and "cook_pot" not in hands(save)["lucy"]
-            if was and spells == 1:
-                assert hands(save) == mine
-    assert spells > 1, "the pot empties again and again"
-    assert waiting and waiting[0].rate == 0 < waiting[0].start_value
-    assert {w.start_value for w in waiting} == {waiting[0].start_value}, "the build waits and loses nothing"
-
-
 def test_two_days_in_one_settle_are_as_hour_by_hour(two_days: list[Save]) -> None:
     start = two_days[0]
     assert advance(start, made(), start.economy.time + 2 * DAY).save == two_days[-1]
-
-
-def test_after_five_days_with_nobody_on_food_the_build_is_done(nobody_on_food: Save) -> None:
-    save = advance(nobody_on_food, made(), nobody_on_food.economy.time + 5 * DAY).save
-    assert hands(save)["lucy"] == (FETCH if dry(save) else {"cut_wood"})

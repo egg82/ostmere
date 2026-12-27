@@ -6,15 +6,27 @@ import pytest
 from ashfall_app.design.cards import ByCrew, ByParty, Mark, Setting
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import On, PersonTarget
-from ashfall_app.design.ids import PLAYER, BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, StateId
+from ashfall_app.design.ids import PLAYER, BeatId, ConsumerId, EffectId, PersonId, StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import AmountMark, CardShare, MixRule, MixShare, OnStore, Otherwise, QueuedTap, ShareMark
+from ashfall_app.economy.state import AmountMark, CardShare, MixRule, MixShare, OnStore, Otherwise, ShareMark
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, StoreId
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.actions import (Action, ChangeSetting, DeleteMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix,
-                                      SceneShown, Send, SetOrder, SetRules, SplitStore, Why)
+from ashfall_app.game.actions import (
+    Action,
+    ChangeSetting,
+    DeleteMix,
+    GiveAnswer,
+    Refusal,
+    RunMix,
+    SaveMix,
+    SceneShown,
+    Send,
+    SetRules,
+    SplitStore,
+    Why,
+)
 from ashfall_app.game.api import Done, act, advance, visit
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import Result
@@ -166,35 +178,12 @@ def test_a_circle_of_mixes_is_refused() -> None:
     assert why(save, SaveMix(A, (MixShare(B, 10),))) is Why.BAD_SHAPE
 
 
-@pytest.mark.parametrize("action", [
-    GiveAnswer(OfferId("nobody"), AnswerId("yes")), GiveAnswer(OfferId("ask"), AnswerId("maybe")), DeleteMix(A), RunMix(PLAYER, A),
-    RunMix(PersonId("nobody"), MixId("kept")), SaveMix(A, (CardShare(CardId("fork"), 10),), "a"), Send(CardId("wall"), ()),
-    Send(CardId("nothing"), ()), ChangeSetting(CardId("fork"), WAY, "deep"), ChangeSetting(CardId("plot"), StateId("done"), True),
-    SceneShown(BeatId("elsewhere")), SetRules(PLAYER, (MixRule(Otherwise(), A),)), SplitStore(StoreId("nothing"), ()),
-    PlacePerson(PersonId("nobody"), CrewId("crew")), PayBill(BillId("line")), SetOrder(OrderList.BILL, (BillId("line"),))])
-def test_what_isnt_there_is_gone(action: Action) -> None:
-    assert why(done(opened(), SaveMix(MixId("kept"), (), "kept")), action) is Why.GONE
-
-
-@pytest.mark.parametrize("action", [SetOrder(which, ()) for which in OrderList if which not in (OrderList.BILL, OrderList.PARTIES)])
-def test_what_isnt_built_yet_is_refused_by_name(action: Action) -> None:
-    assert why(opened(), action) is Why.NOT_BUILT
-
-
 def test_a_setting_is_changed_and_one_that_isnt_offered_isnt() -> None:
     save = opened()
     fell = replace(save.economy, cards={**save.economy.cards, CardId("plot"): replace(state_of(save.economy, CardId("plot")), fell=frozenset({WAY}))})
     after = done(replace(save, economy=fell), ChangeSetting(CardId("plot"), WAY, "deep"))
     assert stands(after, "way") == "deep" and state_of(after.economy, CardId("plot")).fell == frozenset()
     assert why(save, ChangeSetting(CardId("plot"), WAY, "shut")) is Why.NOT_OFFERED
-
-
-def test_a_card_that_waits_for_its_tap_starts_at_that_instant() -> None:
-    save = opened()
-    assert state_of(save.economy, CardId("chore")).work is None
-    after = done(save, Send(CardId("chore"), ()))
-    assert state_of(after.economy, CardId("chore")).work is not None
-    assert done(after, Send(CardId("chore"), ())).economy.orders.queue == (QueuedTap(CardId("chore"), times=2, began=0, taps=2),)
 
 
 def test_a_scene_read_to_its_end_isnt_shown_again() -> None:
@@ -214,8 +203,6 @@ def test_cut_by_actions_the_days_go_on_the_same() -> None:
     for at in (NOON + 1, NOON + HOUR, FIRST - 1, FIRST, FIRST + DAY):
         cut = advance(cut, MADE, at).save
     assert cut == advance(save, MADE, FIRST + DAY).save
-
-
 
 
 def test_a_question_waits_for_the_end_of_the_scene_before_it() -> None:

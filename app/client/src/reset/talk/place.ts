@@ -1,11 +1,12 @@
 // Where a lesson's box goes (SC53), apart from the page: beside its thing, whole and inside the screen, never over what is `never` to
-// be covered nor over what can be pressed now, and over as few other things to tap as may be.
+// be covered. On empty ground, else on a group's heading, else on what can't be pressed now; where none of these has room it waits,
+// and one that has waited a visit comes over what can, as few as may be.
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 export type Side = "under" | "over" | "right" | "left";
 export interface Spot { readonly left: number; readonly top: number; readonly side: Side }
 interface Size { readonly width: number; readonly height: number }
-/** What the box is placed among. `ready` are those of `taps` that it may not lie on, for they can be pressed. */
-export interface Round { readonly screen: Box; readonly never: readonly Box[]; readonly taps: readonly Box[]; readonly ready?: readonly Box[] }
+/** What the box is placed among. `ready` are those of `taps` that can be pressed now. `headings` are the groups'. */
+export interface Round { readonly screen: Box; readonly never: readonly Box[]; readonly taps: readonly Box[]; readonly ready?: readonly Box[]; readonly headings?: readonly Box[] }
 
 const GAP = 10;
 const SIDES: readonly Side[] = ["under", "over", "right", "left"];
@@ -19,7 +20,7 @@ const within = (n: number, low: number, high: number): number => Math.min(Math.m
 
 export const may = (box: Box, thing: Box, { screen, never }: Round): boolean =>
   box.left >= screen.left && box.top >= screen.top && box.left + box.width <= screen.left + screen.width
-  && box.top + box.height <= screen.top + screen.height && !over(box, thing) && !never.some((n) => over(box, n));
+  && box.top + box.height <= screen.top + screen.height && (thing.height === 0 || !over(box, thing)) && !never.some((n) => over(box, n));
 
 /** Under or over the thing, and past any of these that lies there. */
 function past(box: Box, down: boolean, never: readonly Box[]): Box {
@@ -30,18 +31,45 @@ function past(box: Box, down: boolean, never: readonly Box[]): Box {
   }
 }
 
-/** The best spot for a box of this size and its cost: how many things to tap it covers, and more than all of them where it stands
- *  past a bar and not right beside the thing. Under or over, it goes past what can be tapped now. Null: no side has a place that
- *  leaves all of those clear, and the note waits. */
-export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES): { spot: Spot; cost: number } | null {
-  const { screen, never, taps, ready = [] } = round, { width, height } = size;
+/** How tall a box this wide may be beside this thing. `most`: the tallest stretch between what is never covered, less the thing where
+ *  it lies in one. `here`: the most under or over the thing where it now stands. */
+export function roomFor(thing: Box, width: number, { screen, never }: Round): { most: number; here: number } {
+  const left = within(thing.left + (thing.width - width) / 2, screen.left, screen.left + screen.width - width), end = screen.top + screen.height;
+  const bars = never.filter((n) => n.left < left + width && left < n.left + n.width).sort((a, b) => a.top - b.top);
+  let from = screen.top, most = 0, here = 0;
+  for (const bar of [...bars, { top: end, height: 0 }]) {
+    const to = Math.min(bar.top, end), foot = thing.top + thing.height;
+    const on = thing.height > 0 && thing.top < to && from < foot;
+    most = Math.max(most, to - from - (on ? thing.height + GAP : 0));
+    here = Math.max(here, thing.height > 0 ? Math.max(to - Math.max(from, foot + GAP), Math.min(to, thing.top - GAP) - from) : to - from);
+    from = Math.max(from, bar.top + bar.height + GAP);   // past a bar it stands a gap off
+  }
+  return { most, here };
+}
+
+/** The best spot for a box of this size and its cost: how many things to tap it covers, of those alike how many headings, and more
+ *  than all of the things to tap where it stands past a bar and not right beside the thing. A place over what can be pressed is for
+ *  one that has `waited` alone, and costs more than any that leaves it all clear. Null: no side has a place, and the note waits. */
+export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES, waited = false): { spot: Spot; cost: number } | null {
+  const clear = bestBy(thing, size, round, sides);
+  if (clear) return clear;
+  const dearer = (got: ReturnType<typeof bestBy>, by: number): ReturnType<typeof bestBy> => got && { spot: got.spot, cost: got.cost + by * (round.taps.length + 1) };
+  return dearer(bestBy(thing, size, round, sides, true), 2)
+    ?? (waited ? dearer(bestBy(thing, size, { ...round, ready: [] }, sides, true), 4) : null);
+}
+
+/** Under or over, it goes past what of `ready` can be tapped now, and no side of it lies on that. `held`: one that runs off the
+ *  screen is drawn back into it, below any bar it then lies on. */
+function bestBy(thing: Box, size: Size, round: Round, sides: readonly Side[], held = false): { spot: Spot; cost: number } | null {
+  const { screen, never, taps, ready = [], headings = [] } = round, { width, height } = size;
   const off = ready.filter((r) => !over(r, thing)), bars = [...never, ...off];
   const right = screen.left + screen.width - width, bottom = screen.top + screen.height - height;
   const lefts = [thing.left, thing.left + (thing.width - width) / 2, thing.left + thing.width - width].map((n) => within(n, screen.left, right));
   const down = within(thing.top, screen.top, bottom);
+  const back = (box: Box): Box => (held ? past({ ...box, top: within(box.top, screen.top, bottom) }, true, never) : box);
   const at: Record<Side, () => Box[]> = {
-    under: () => lefts.map((left) => past({ left, top: thing.top + thing.height + GAP, width, height }, true, bars)),
-    over: () => lefts.map((left) => past({ left, top: thing.top - height - GAP, width, height }, false, bars)),
+    under: () => lefts.map((left) => back(past({ left, top: thing.top + thing.height + GAP, width, height }, true, bars))),
+    over: () => lefts.map((left) => back(past({ left, top: thing.top - height - GAP, width, height }, false, bars))),
     right: () => [{ left: thing.left + thing.width + GAP, top: down, width, height }],
     left: () => [{ left: thing.left - width - GAP, top: down, width, height }],
   };
@@ -49,7 +77,8 @@ export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Si
   let best: { spot: Spot; cost: number } | null = null;
   for (const side of sides) {
     for (const box of at[side]()) {
-      const cost = taps.filter((t) => over(box, t)).length + (gap(box) > GAP + 1 ? taps.length + 1 : 0);
+      const covers = (of: readonly Box[]): number => of.filter((t) => over(box, t)).length;
+      const cost = covers(taps) + covers(headings) / (headings.length + 1) + (gap(box) > GAP + 1 ? taps.length + 1 : 0);
       if (may(box, thing, round) && !off.some((r) => over(box, r)) && (!best || cost < best.cost)) best = { spot: { left: box.left, top: box.top, side }, cost };
     }
   }

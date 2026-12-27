@@ -9,12 +9,14 @@ from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
 from ..limits.rooms import RULED
-from ..limits.rule_lines import lines
+from ..limits.rule_lines import full, lines
+from ..loads.lying import by_load
+from ..settling.free import free
 from ..shares import NONE, WHOLE
 from ..stages import finished, under_way
 from ..state import (CardShare, CardState, Day, Economy, MixRule, MixShare, NeedIs, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, Rule,
                      RuleKind, SeasonIs, TapRule)
-from ..stores import Town, amount_in
+from ..stores import Town
 from .days import only, waits_of
 from .line_runs import can_begin
 
@@ -41,7 +43,7 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
         return Runs(None, (), tap)
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
-            if rule_holds(town, day, n) and town.plan.catalogue.cards[rule.card].standing:
+            if rule_holds(town, day, n) and (card := town.plan.catalogue.cards[rule.card]).standing and not by_load(card):
                 if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card) and can_begin(town, rule.card):
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)
@@ -209,6 +211,18 @@ def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None) -> bool:
     return emptied(who) or crew is not None and not shares_now(town, who) and emptied(crew)
 
 
+def set_by_player(town: Town, whose: PersonId | CrewId) -> bool:
+    """The mix that is on for them is one that the player set (EN81): their rule's, or the day's own unless the story gave it. It does only
+    what is in it."""
+    now, day = runs(town, whose), town.economy.days.get(whose, Day(None))
+    return now.mix is not None and not (day.given and now.by is None)
+
+
+def keeps_to_mix(town: Town, who: PersonId, crew: CrewId | None) -> bool:
+    """The mix on their day, or on their crew's, is the player's: nothing outside it takes their time."""
+    return any(whose and set_by_player(town, whose) for whose in (who, crew))
+
+
 def order_now(town: Town) -> tuple[Card, ...]:
     """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
     come after, in the order of the story."""
@@ -239,7 +253,9 @@ def ruled(town: Town) -> dict[str, int]:
 def _on(town: Town, rule: Rule, when: RuleKind | None, was: bool) -> bool:
     if not isinstance(when, OnStore):
         return False
-    there, line = amount_in(town.economy, when.store), lines(town, rule, when)[was]
+    if not when.over and full(town, when.store):
+        return False
+    there, line = free(town, when.store), lines(town, rule, when)[was]
     return there > line if when.over else there < line
 
 

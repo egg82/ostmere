@@ -27,6 +27,14 @@ class SkillReached(Wire):
     level: int
 
 
+class KeptStore(Wire):
+    """A store that has too little for it and for what stands above it."""
+
+    kept_store: Thing
+    kept_for: Thing
+    """The first job above that holds some of it."""
+
+
 class TapRow(Wire):
     kind: Literal["tap"]
     card: Id
@@ -35,12 +43,14 @@ class TapRow(Wire):
     """How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps."""
     before_rules: bool
     """It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on."""
-    after: Thing | None
+    after_job: Thing | None
     """The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands."""
     answered: bool
     """An answer picked it: it can't be moved or taken out."""
     lacks: list[Price]
     """The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none."""
+    kept_stores: list[KeptStore]
+    """Where it lacks none and no flag keeps it back: each store that the entries above need (SC23)."""
     held: Words | None
     """Why a flag keeps it back. Null: none does, or somebody is on it."""
     all_day: bool
@@ -54,13 +64,17 @@ class RunRow(Wire):
     done_work: HandSeconds
     work: HandSeconds
     """The whole of one round."""
+    left_s: int | None
+    """What `times` rounds, less what is done, would take, in seconds as of the view. Null while the player can't work."""
     times: int
     """As on a tap's row."""
     before_rules: bool
     """As on a tap's row."""
-    after: Thing | None
+    after_job: Thing | None
     """As on a tap's row."""
     lacks: list[Price]
+    """As on a tap's row."""
+    kept_stores: list[KeptStore]
     """As on a tap's row."""
     held: Words | None
     """As on a tap's row."""

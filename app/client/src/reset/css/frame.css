@@ -35,6 +35,7 @@
   .stage > .scene-head:has(> .camp-bar:not([hidden])) { display: block; }   /* today's sheet hides a head with no need in it, and knows the camp's level by another name */
   .scene-head > .felt > .chip::before { content: none; }   /* today's sheet draws the shape too */
   .scene-head > .felt, .scene-head > .camp-bar { max-width: none; padding: .2rem 0 .3rem; border: 0; }
+  .scene-head > .need-panel { max-width: none; max-height: 45vh; overflow-y: auto; }   /* in itself: the picture and the strip stay */
 
   /* the picture fills the column from edge to edge at its own shape (places/looking.ts says how high that is), and gives way only
      where the strip would have less than its least */

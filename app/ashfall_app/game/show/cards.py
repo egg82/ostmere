@@ -13,7 +13,7 @@ from ...design.saying.sums import NoNumber
 from ...design.parts.worked_out import left_at
 from ...economy.cardlife import one_round
 from ...economy.cardlife.comes_round import goes_at
-from ...economy.cardlife.theirs import Named as Doers, theirs
+from ...economy.cardlife.theirs import Named as Doers, only_one, theirs, waits_for_player
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.places import places_of
 from ...economy.cardlife.standing import by_every_job, one_place
@@ -44,9 +44,10 @@ from .seen import could_start
 from ..sharing import asks_share, later_stage, short_of, tapped_short
 from ..work import CardChange, CardGroup, CardTap, Matters, SettingView, StageView, Named, queues_as
 from .desk import Desk
-from .tasks.everyday import everyday
+from .tasks.everyday import everyday, unused
 from .tasks.done import by_days, progress, turn_of
 from .tasks.fill import fill
+from .tasks.loaded import load_shown
 from .kept import found_at, run_waits, waited_on
 from .next.opens import may_queue, opens_at, step_ends_at
 from .head import change
@@ -61,14 +62,21 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     glows, a_day = glowing(d.at.town, [c for c in d.cards if c.id not in others]), _work_a_day(d)
     crews = frozenset[CardId]().union(*jobs_of_crews(d.at.town)[0].values())
     lasts = tap_takes(d.at.town, d.cards)
-    made = tuple(replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
+    made = tuple(load_shown(d, card, replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id), tap_takes=lasts[card.id].tap if card.id in lasts else None,
                          rest_takes=lasts[card.id].rest if card.id in lasts else None, steps=steps_of(d.at.town, card), step_ends_at=step_ends_at(d, card, ready),
-                         queue_as=None if card.id in barred else queues_as(card, d.facts), in_next=in_next(d.save.economy.orders.queue, card.id))
+                         queue_as=None if card.id in barred else queues_as(card, d.facts), in_next=in_next(d.save.economy.orders.queue, card.id)))
                  for card in d.cards)
     block = everyday(d)
+    new = unused(d, block)
     return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others
-                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False, fill=fill(d, card.card)) if card.card in block else _asking(d, card) for card in made), block)
+                           else replace(card, group=CardGroup.EVERY_DAY, nobody_on=False, fill=fill(d, card.card), changes=_news(card, new)) if card.card in block else _asking(d, card) for card in made), block)
+
+
+def _news(card: CardView, new: frozenset[CardId]) -> tuple[CardChange, ...]:
+    """An everyday job's "new" goes with its use, not with a look (SC24)."""
+    rest = tuple(c for c in card.changes if c is not CardChange.FIRST_SHOWN)
+    return (CardChange.FIRST_SHOWN, *rest) if card.card in new else rest
 
 
 def _in_order(made: tuple[CardView, ...], block: tuple[CardId, ...]) -> tuple[CardView, ...]:
@@ -93,7 +101,15 @@ def _asking(d: Desk, card: CardView) -> CardView:
 
 
 def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
-    """Who does it, a crew by its own word where it has a row and else those of it who are met. It asks for nothing and counts nowhere."""
+    """It takes none of the player's time. While it waits for them it stands in a group, for Town, and names who would go (SC72).
+    Else it says who does it, a crew by its own word where it has a row and else those of it who are met, and asks for nothing."""
+    theirs = replace(card, may_queue=False, opens_at=None, queue_as=None, glows=False)
+    job = d.catalogue.cards[card.card]
+    if waits_for_player(d.at.town, job):
+        going = card.usual or tuple(p for _, people in who for p in people if p in d.met and (not isinstance(job.doer, ByParty) or why_not(d.at.town, job, p) is None))
+        group = CardGroup.GOAL if job.on_tasks else CardGroup.CHANGED if card.changes else CardGroup.COULD_START
+        one_tap = CardTap.START if card.lacks is None and only_one(d.at.town, job) else card.one_tap
+        return replace(theirs, theirs=tuple(dict.fromkeys((Named.PERSON, p) for p in going)), group=group, one_tap=one_tap)
     sole = one_named(d.at.town)
     names = list[tuple[Named, str]]()
     for crew, people in who:
@@ -101,8 +117,7 @@ def _theirs(d: Desk, card: CardView, who: tuple[Doers, ...]) -> CardView:
             names.append((Named.CREW, crew))
         else:
             names += [(Named.PERSON, p) for p in people if p in d.met]
-    return replace(card, theirs=tuple(dict.fromkeys(names)), group=None, changes=(), may_queue=False, opens_at=None, queue_as=None,
-                   one_tap=None, lacks=None, glows=False)
+    return replace(theirs, theirs=tuple(dict.fromkeys(names)), group=None, changes=(), one_tap=None, lacks=None)
 
 
 def _work_a_day(d: Desk) -> Mapping[CardId, int]:
@@ -140,7 +155,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     wants, laid = one_round.takes(town, card), one_round.laid(town, card)
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) else None
-    lacking = lacks(town, card) if Wait.TAP in why or Wait.HELD in why or card.standing or lent(town, card) or Wait.PILE in why and later_stage(card, state) else None
+    lacking = lacks(town, card) if {Wait.TAP, Wait.HELD, Wait.UNFELT} & {*why} or card.standing or lent(town, card) or Wait.PILE in why and later_stage(card, state) else None
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}

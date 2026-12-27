@@ -30,7 +30,7 @@ from .show.sound.credits import credits as credits
 from .show.party import party as party_shown
 from .show.people import said_page
 from .show.desk import desk
-from .show.tasks.everyday import jobs_shown
+from .show.tasks.everyday import had_used, jobs_shown, named, with_used
 from .town import lesson, ran_out
 from .show.seen import people_read
 from .show.whole import shown
@@ -116,7 +116,7 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     given = do(seen.save, catalogue, action, Seam())
     if isinstance(given, Refusal):
         return given
-    kept = lesson.learned(seen.save, replace(given.save, page=replied(given.save.page, given.lines)), catalogue, Seam())
+    kept = lesson.learned(seen.save, replace(given.save, page=with_used(replied(given.save.page, given.lines), named(action))), catalogue, Seam())
     done = here(kept, catalogue, Seam())
     brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.to_tell else visits.LookedIn(done, False)
     save, told_now = record.heard(record.dated(counted(brought.save, action), read), catalogue, Seam())
@@ -131,7 +131,7 @@ def _ordered(save: Save, catalogue: Catalogue) -> Save:
 
 def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits.LookedIn:
     """With what it told kept for the page, which an action's own answer has no room for."""
-    save = replace(save, page=remembered(save.story, save.page, catalogue))
+    save = had_used(replace(save, page=remembered(save.story, save.page, catalogue)), catalogue)
     seen = visits.visit(save, catalogue, now, asks, Seam())
     page = told(seen.save.page, seen.began, _said(seen, catalogue), seen.notes, story.kept_lines(catalogue), story.raid_lines(catalogue))
     page = timed(page, seen.save.story.unread, catalogue, now)

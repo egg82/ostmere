@@ -20,7 +20,7 @@
 .picture-drawn > .glow, .picture-lit { mix-blend-mode: screen; }
 .picture-burning, .picture-lit, .picture-ash { pointer-events: none; }
 .ash { position: absolute; overflow: hidden; }
-.ash-falling { position: absolute; inset: -288px 0 0; image-rendering: pixelated; animation: ash-falls 48s linear infinite; }   /* 288: the drawing's height */
+.ash-falling { position: absolute; inset: -288px 0 0; image-rendering: pixelated; animation: ash-falls 48s steps(288) -17ms infinite paused; }   /* 288: the drawing's height, so a step is one drawn pixel; -17ms keeps the steps off the clock's beats */
 @keyframes ash-falls { to { transform: translateY(288px); } }
 .picture-drawn > .unseen { position: absolute; display: grid; place-items: center; width: calc(26px * var(--ts, 1)); height: calc(26px * var(--ts, 1)); border-radius: 50%; font-size: calc(15px * var(--ts, 1)); font-weight: 500; color: var(--ink-hi); background: var(--raise); box-shadow: 0 0 0 2px var(--bg); }
 .wash { position: absolute; inset: 0; pointer-events: none; }
@@ -38,7 +38,7 @@
 
 /* the thing to tap: two rings, dark on light so one of them shows on any drawing, and a pointer over it */
 .tap-mark { position: absolute; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; padding: 0; box-sizing: border-box; cursor: pointer; background: transparent; border: 3px dashed var(--ink-hi); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 2px var(--bg); }
-.tap-mark::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + .35rem); width: 1.5rem; height: 1.1rem; margin-left: -.75rem; background: var(--ink-hi); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 0 2px var(--bg)); animation: point 1.6s ease-in-out infinite; }
+.tap-mark::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + .35rem); width: 1.5rem; height: 1.1rem; margin-left: -.75rem; background: var(--ink-hi); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 0 2px var(--bg)); animation: point 1.6s ease-in-out infinite paused; }
 @keyframes point { 50% { transform: translateY(-.35rem); } }
 
 .saying { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .75rem 1rem 1rem; }
@@ -98,3 +98,10 @@
 :where([data-motion="off"]) .picture.eases > .picture-drawn, :where([data-motion="off"]) .picture.eases > .wash { transition: none; }
 :where([data-motion="off"]) .here { animation: here-still .6s linear; }
 @keyframes here-still { 0%, 90% { outline: 3px solid var(--ink-hi); outline-offset: 3px; } }
+
+/* somebody idle on a mix the player set (SC72): one small red dot, on the corner of a face or a tab, or before the word where neither is */
+.idle-mark::after, .idle-said::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--alarm); }
+.face.idle-mark::after, .tab.idle-mark::after { position: absolute; top: .1rem; right: .1rem; box-shadow: 0 0 0 1px var(--bg); }
+.tab.idle-mark { position: relative; }
+@media (max-width: 1023px) { .tab.idle-mark::after { right: auto; left: max(.25rem, calc(50% - 1.2rem)); top: .35rem; } }   /* left of the icon, never past the tab: the news square stands right of it */
+.idle-said::before { display: inline-block; margin-right: .35em; }

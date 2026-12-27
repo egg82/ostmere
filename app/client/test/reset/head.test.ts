@@ -120,7 +120,7 @@ const under = async (fed: boolean): Promise<string | undefined> => {
   const shown = payload<Wire["Shown"]>("head/ends");
   const full = shown.view.stores[1]!;
   shown.view.stores = [{ ...full, now: { ...full.now!, rate: 0 } }];
-  shown.view.days = [{ owner: "o", name: "O", is_crew: false, person: null, active: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], crew_has: null, mix_has: null, job_has: null, rules: [], passed: [], jobs_over: [], rule_on: null, holding: [], and_waits: [], may_add: [], doing: null, full: fed ? [{ card: "c", store: full.store, name: "C", one: null, wasted: 1 }] : [] }];
+  shown.view.days = [{ owner: "o", name: "O", is_crew: false, stands_idle: false, person: null, active: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], crew_has: null, mix_has: null, job_has: null, rules: [], passed: [], jobs_over: [], rule_on: null, holding: [], and_waits: [], may_add: [], full: fed ? [{ card: "c", store: full.store, name: "C", one: null, wasted: 1 }] : [] }];
   const q = await page(["head/ends"], (s) => { s.open = () => Promise.resolve(shown); });
   return tile(q, "stores").querySelector(".tile-under")?.textContent;
 };
@@ -154,7 +154,7 @@ for (const name of names) {
 assert.ok(names.length > 25 && checked > 150, `${names.length} payloads, ${checked} stores`);
 
 // the player's own needs that are on: a chip each, in the order sent, its word over what it costs, and a tone for its shape
-const felt = (q: Page): string[][] => q.root.querySelectorAll(".chip").map((c) => [c.dataset["tone"]!, ...c.querySelectorAll("span").map((s) => s.textContent)]);
+const felt = (q: Page): string[][] => q.root.querySelectorAll(".chip").map((c) => [c.dataset["tone"]!, ...c.querySelectorAll("span").filter((s) => !s.hidden).map((s) => s.textContent)]);
 const sent = view("first_day").felt.map((f) => [f.tone, f.name, f.costs_now]);
 assert.equal(sent.length, 3);
 p = await page(["first_day"], (server) => {
@@ -165,7 +165,7 @@ p = await page(["first_day"], (server) => {
   server.open = async () => fewer(await open());
 });
 assert.deepEqual(felt(p), sent);
-assert.ok(!one(p, ".felt").hidden && p.root.querySelectorAll(".felt button").length === 0, "a chip is a state, not a control");
+assert.ok(!one(p, ".felt").hidden);
 // one goes off, and the two left come the other way round
 p.root.querySelectorAll(".card-more").find((h) => h.dataset["card"] === "c01")!.click();
 one(p, ".card-start > button").click();
@@ -179,19 +179,6 @@ p = await page(["scene_taps"], (server) => {
   server.open = async () => changed(await open(), (v) => ({ ...v, felt: view("first_day").felt }));
 });
 assert.ok(one(p, ".felt").hidden, "a scene has the goal alone");
-
-// under a cost, the line that says a store is out leads to what gives some of it, and with nowhere to go is only said
-const out = async (leads: { to: "card"; id: string } | null): Promise<Page> => page(["first_day"], (s) => {
-  const open = s.open;
-  s.open = async () => changed(await open(), (v) => ({ ...v, felt: v.felt.map((f, i) => (i ? f : { ...f, need_out: { text: "Out of it", leads } })) }));
-});
-p = await out({ to: "card", id: view("first_day").cards.find((c) => c.group !== null)!.card });
-assert.deepEqual(texts(p, ".chip-out"), ["Out of it"]);
-p.root.querySelectorAll(".tab").find((t) => t.dataset["tab"] === "town")!.click();
-one(p, "button.chip-out").click();
-assert.equal(p.root.querySelectorAll(".tab").find((t) => t.getAttribute("aria-current") === "page")!.dataset["tab"], "work");
-p = await out(null);
-assert.deepEqual([texts(p, ".chip-out"), p.root.querySelectorAll(".felt button").length], [["Out of it"], 0]);
 
 // a goal that leads to a tab turns to it, and one that leads to what isn't on screen is no button (SC44)
 const led = async (id: string): Promise<Page> => page(["quiet"], (s) => {

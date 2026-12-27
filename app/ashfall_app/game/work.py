@@ -6,6 +6,7 @@ from enum import Enum
 from ..design.cards import ByCrew, Card
 from ..design.conditions import Facts
 from ..design.ids import OPENING, EffectId, PersonId, PlaceId, StateId
+from ..economy.loads.lying import by_load
 from ..economy.stages import own_days, runs_by_tap, takes_hands, taps
 from ..economy.state import CardShare as CardShare
 from ..economy.state import Mix as Mix
@@ -65,12 +66,16 @@ class Queueing(Enum):
     """It has a bar of its own, that the player can tap."""
     RUN = "run"
     """A line of the mix."""
+    LOAD = "load"
+    """Background work, laid a load at a time. A rule takes it, and the queue doesn't."""
 
 
 def queues_as(card: Card, facts: Facts) -> Queueing | None:
     """For the view and for the refusals alike. None: neither. After the opening, only what a tap gives the player's hands or their whole day."""
     if not isinstance(card.doer, ByCrew):
         return None
+    if by_load(card):
+        return Queueing.LOAD
     if card.standing is not None:
         return Queueing.RUN if card.stretch == OPENING or runs_by_tap(card) else None
     tapped = taps(card, facts) if card.stretch == OPENING else takes_hands(card, facts) or bool(own_days(card, facts))
@@ -138,8 +143,6 @@ class DayView:
     """The positions in `rules` of those that hold now, whatever they run."""
     full: tuple[tuple[CardId, StoreId, int], ...]
     """Cards whose store is full, and what each wastes, in engine units a second."""
-    doing: str | None
-    """While the pot is dry, what the row says in place of what they usually do (EN56)."""
     job: CardId | None
     """The card that has their hands before their mix does: of the player, one that a tap, a rule or the queue put them on; of anybody
     else, a job they are out on, or one that ends and has every hour of their day (781)."""
@@ -165,6 +168,8 @@ class DayView:
     """Of a crew of several: its lines that a store holds, each with what it is short of (823)."""
     jobs_over: tuple[int, ...] = ()
     """The positions in `rules` of those whose job is over for good."""
+    idle: bool = False
+    """Nothing in the mix that the player set can run (SC72): of a crew of several, for everybody in it."""
 
 
 @dataclass(frozen=True)
@@ -174,12 +179,14 @@ class QueueRow:
     entry: Queued
     work: int = 0
     """The whole of a run, in hand-seconds."""
-    done: int = 0
-    """What is done of that."""
+    left_s: int | None = None
+    """Of a run, what its rounds still to be done would take, in seconds. None while the player can't work."""
     lacks: tuple[tuple[StoreId, int | None, int], ...] = ()
     """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """What of that lies in the job's pile."""
+    kept: tuple[tuple[StoreId, CardId], ...] = ()
+    """Where nothing else keeps it back: each store that entries above it need, with the first such job (SC23)."""
     held: Refusal | None = None
     """A flag keeps it back (`held_off`)."""
     all_day: bool = False

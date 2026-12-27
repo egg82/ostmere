@@ -1,24 +1,41 @@
 # The Breaking of Ostmere (Ostmere)
 
-A single-player idle game, *The Breaking of Ostmere* (`ostmere.yggdrasil.pub`), made for its owner and played by them. The package and cluster names still say ashfall. Design rules: read the index `docs/decisions.md`, then the files in `docs/decisions/` for the systems a change touches, before designing anything.
-The queue is the Ostmere: Work board (https://github.com/users/egg82/projects/2): issues, top first, and a PR that
-finishes one says `Closes #n`.
-How code is built and shipped, the rules carried over from habits' mistakes, and where the design canvas and tests
-live: `docs/engineering.md`. Before changing a chapter's data, go through `docs/adding-content.md`.
-**Load the `agentic-engineering` skill before changing anything here**, and name it in every writer's brief.
-Every change reaches `main` through a pull request (`gh pr create`); GitHub Actions runs the full suite and the merge
-waits on its `ci-ok` check. Locally, run only the tests a change touches plus `app/tools/gates.sh` (every structural gate). A push to `main`
-releases the image `ghcr.io/egg82/ostmere` (and `egg82/ostmere` on Docker Hub), and Flux deploys it from the registry.
+A single-player idle game, *The Breaking of Ostmere* (`ostmere.yggdrasil.pub`), made for its owner and played by them. The package
+and cluster names still say ashfall.
+Read the index `docs/decisions.md`, then the files in `docs/decisions/` for the systems a change touches, before designing
+anything. How code is built and shipped, and where the design canvas and tests live: `docs/engineering.md`. The inventory of
+systems: `docs/systems.md`. Before changing a chapter's data: `docs/adding-content.md`.
+The queue is the Ostmere: Work board (https://github.com/users/egg82/projects/2): issues, top first; a PR that finishes one says
+`Closes #n`.
+**Load the `agentic-engineering` skill before changing code here**, and name it in every writer's brief.
+Every change goes through a pull request (`gh pr create`) and merges once its `ci-ok` check is green. A push to `main` deploys: it
+releases the image `ghcr.io/egg82/ostmere` (and `egg82/ostmere` on Docker Hub), and Flux takes it from the registry.
 
-**An ask that adds a new kind of thing (a system, something placed in the world, new data, a new roll or schedule)
-starts with a fit pass, not a design:** what is it an instance of, which system in `docs/systems.md` already does that
-kind of thing, and how do games usually solve it (Nystrom's Game Programming Patterns, gameprogrammingpatterns.com: read
-the chapter, not a summary; the Gang of Four; what has been built on them since)? Extend that system or combine the
-two; build a new one only when none fits, and say why. Its issue carries a "Fits into:" line. Tweaks to
-lines, art and numbers need no fit pass. `docs/engineering.md`, "Patterns", has the dos and don'ts.
+## The same in every repo
 
-**Never raise a held count to get a change through; split, reduce or report instead.** The structural gates' ledgers are in
-`docs/engineering.md`, "Structural gates".
+<!-- From agentic-engineering's templates/project-docs/CLAUDE.md. Change a line here only where this repo really differs;
+a change that holds everywhere goes there first. -->
+- **A new kind of thing starts with a fit pass, not a design** (a system, new data, a new schedule): what is it an instance
+  of, what in `docs/systems.md` already does that, and which known pattern solves it? Extend or combine; build new only when
+  nothing fits, and say why. Its issue has a "Fits into:" line. Tweaks need none.
+- **Never raise a held count or loosen a check to get a change through**: fix the cause, or report it.
+- **A refactor, port or move lands first and changes nothing**; a change in behaviour is its own commit after it.
+- **Run the tests your change touches plus the structural gates**; CI runs the rest. A skipped test is not a pass.
+- **A test is kept only where the break would be silent or can't be undone.** Any other test you write is throwaway: see it
+  fail without the change, then delete it. A fixed bug's case joins the rule's one test, or there is none. A rule's tests go
+  when the rule does. Ask of a slow test whether to keep it; never split it to fit. A removal says why (`docs/engineering.md`).
+- **Behaviour keys on fields, never on words in text.**
+- **Logs carry ids and counts, never people's content.** Household names are never committed.
+- **A secret comes from the environment or the secret store**, never from a file in git or a command line; print that it is
+  set, never its value.
+- **Small files, each doing one thing**; the limits are in `docs/engineering.md`.
+
+## Only here
+
+- **Something placed in the world and a new roll are new kinds of things too**, so they start with a fit pass. How games
+  usually solve it: Nystrom's Game Programming Patterns (gameprogrammingpatterns.com: the chapter, not a summary) and the Gang
+  of Four. The dos and don'ts: `docs/engineering.md`, "Patterns".
+- **The structural gates run with `app/tools/gates.sh`**; their ledgers are in `docs/engineering.md`, "Structural gates".
 
 ## Never spoil the owner
 

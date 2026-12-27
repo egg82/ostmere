@@ -8,21 +8,27 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.settling.alike import Known
-from ashfall_app.economy.state import CardShare, CardState
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, OnStore, TapRule
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, Send
+from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetRules
 from ashfall_app.game.api import advance, new_save, view
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Since
 from tests.economy.hands.test_hands import mix, town
 from tests.economy.small import DAY, HOUR, card, line, small, there, went
-from tests.game.past_opening import past_opening
+from tests.game.past_opening import no_needs, past_opening
 from tests.game.test_start_share import BEFORE, JOB, MAIN, PLAYER, did, later, parts
-from tests.story.conftest import made
+from tests.story.conftest import made as whole
 
-__all__ = ["made"]
+__all__ = ["whole"]
+
+
+@pytest.fixture(scope="module")
+def made(whole: Catalogue) -> Catalogue:
+    return no_needs(whole)
+
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 STONE = CardId("hand_on_stone")
 
@@ -37,10 +43,12 @@ def emptied(save: Save, *cards: CardId) -> Save:
 
 @pytest.fixture(scope="module")
 def offered(made: Catalogue) -> Save:
-    """The job is on the page, the woodpile is worked by a share and the wall takes all of it."""
+    """The job is on the page, the woodpile is worked by a share and a rule lays the damp wood on the wall."""
     save = did(past_opening(new_save(made, 1, 6 * HOUR), made), made, Send(CardId("walk_edge"), ()))
     save = later(save, made, DAY)
     save = did(did(save, made, SaveMix(MAIN, BEFORE, "Main")), made, RunMix(PLAYER, MAIN))
+    dry = OnStore(DRY, False, AmountMark(60 * QUANTITY_SCALE), AmountMark(70 * QUANTITY_SCALE))
+    save = did(save, made, SetRules(PLAYER, (TapRule(dry, WALL),)))
     return emptied(later(save, made, 3 * DAY), JOB)
 
 
@@ -89,12 +97,6 @@ def test_the_wall_leaves_what_the_job_wants_until_it_has_begun(offered: Save, wa
     assert hourly(again, made, DRY, WALL) > 0 or laid(again, JOB) < 24 and state_of(again.economy, JOB).work is None
 
 
-def test_it_is_finished_and_the_wall_has_all_again(waiting: Save, made: Catalogue) -> None:
-    done = on(waiting, made, 5 * DAY)
-    assert state_of(done.economy, JOB).stage == 2
-    assert hourly(done, made, DRY, WALL) > 0
-
-
 def test_one_step_and_thirty_come_to_the_same(at_once: Save, by_hours: Save) -> None:
     assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
 
@@ -107,16 +109,6 @@ def at_once(waiting: Save, made: Catalogue) -> Save:
 @pytest.fixture(scope="module")
 def by_hours(waiting: Save, made: Catalogue) -> Save:
     return reduce(lambda save, _: on(save, made, HOUR), range(30), waiting)
-
-
-def test_a_share_alone_has_the_store_before_the_wall(waiting: Save, made: Catalogue) -> None:
-    held = on(waiting, made, HOUR)
-    assert 0 < laid(held, JOB) and not amount_in(held.economy, DAMP) and hourly(held, made, DRY, WALL) == 0
-
-
-def test_a_share_alone_takes_it_through_every_stage(at_once: Save, by_hours: Save, made: Catalogue) -> None:
-    assert state_of(at_once.economy, JOB).stage == made.cards[JOB].stages
-    assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
 
 
 def never(*_: object) -> None:

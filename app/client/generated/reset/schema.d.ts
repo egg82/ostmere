@@ -617,7 +617,7 @@ export interface components {
             crews_job: boolean;
             /**
              * Theirs
-             * @description Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.
+             * @description Somebody else's job (SC24). With a `group` it waits for the player: Town has it, with these as who would go. Null: the player's.
              */
             theirs: components["schemas"]["Thing"][] | null;
             /** In Next */
@@ -879,6 +879,11 @@ export interface components {
              * @description On somebody else's day, the claims beside `job` or `job_parts`.
              */
             claims: components["schemas"]["Claim"][];
+            /**
+             * Stands Idle
+             * @description Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied.
+             */
+            stands_idle: boolean;
             /** @description The crew of several that has them while their own mix gets no hours. It may have no row of its own. */
             crew_has: components["schemas"]["Id"] | null;
             /**
@@ -927,8 +932,6 @@ export interface components {
              *     top of every job whose card has `crews_job` false.
              */
             may_add: components["schemas"]["Id"][];
-            /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
-            doing: components["schemas"]["Words"] | null;
         };
         /**
          * DayBar
@@ -1101,15 +1104,30 @@ export interface components {
             /** @description What it costs while it is on, drawn beside the name. */
             costs_now: components["schemas"]["Words"];
             tone: components["schemas"]["Tone"];
-            need_out: components["schemas"]["FeltOut"] | null;
+            /** @description What has run out behind it. */
+            need_out: components["schemas"]["Words"] | null;
+            /** @description Opened, under "Why". Null: nothing to say of what brought it on. */
+            brought: components["schemas"]["FeltOut"] | null;
+            /**
+             * Helps
+             * @description The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.
+             */
+            helps: components["schemas"]["Id"][];
+            /**
+             * Waiting
+             * @description The player's rules under "Rule": places in the `rules` of the first of `days`.
+             */
+            waiting: number[];
+            /** @description What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled. */
+            new_rule: components["schemas"]["TapRule"] | null;
         };
         /**
          * FeltOut
-         * @description What fills the need stands still for want of the store it burns.
+         * @description What brought the need on.
          */
         FeltOut: {
             text: components["schemas"]["Words"];
-            /** @description Where a tap on it goes: a job that gives some. Null: none is on screen. */
+            /** @description Where a tap on it goes: the store that is short. Null: the words are only said. */
             leads: components["schemas"]["Beside"] | null;
         };
         /** Figure */
@@ -1171,6 +1189,15 @@ export interface components {
              * @description Jobs that need somebody.
              */
             jobs: number;
+        };
+        /**
+         * HeldUnits
+         * @description What an entry of Next holds of a store (SC46).
+         */
+        HeldUnits: {
+            card: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            units: components["schemas"]["Units"];
         };
         /**
          * HomeLine
@@ -1244,6 +1271,15 @@ export interface components {
             person: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             because: components["schemas"]["Words"] | null;
+        };
+        /**
+         * KeptStore
+         * @description A store that has too little for it and for what stands above it.
+         */
+        KeptStore: {
+            kept_store: components["schemas"]["Thing"];
+            /** @description The first job above that holds some of it. */
+            kept_for: components["schemas"]["Thing"];
         };
         /**
          * LampState
@@ -1364,6 +1400,12 @@ export interface components {
              * @default []
              */
             end_ids: components["schemas"]["Id"][];
+            /**
+             * Used Ids
+             * @description Cards that the player has opened or tapped: an everyday job among them is new no more.
+             * @default []
+             */
+            used_ids: components["schemas"]["Id"][];
         };
         /**
          * Loop
@@ -1834,6 +1876,16 @@ export interface components {
             kept: components["schemas"]["Words"] | null;
             /** @description The card that they are on. Null: on none that may be named. */
             card: components["schemas"]["Id"] | null;
+            /**
+             * Stands Idle
+             * @description Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.
+             */
+            stands_idle: boolean;
+            /**
+             * Short Jobs
+             * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.
+             */
+            short_jobs: components["schemas"]["Id"][];
         };
         /**
          * Pick
@@ -2096,7 +2148,7 @@ export interface components {
          * @description What the queue takes a card as. A rule that taps takes either.
          * @enum {string}
          */
-        Queueing: "tap" | "run";
+        Queueing: "tap" | "run" | "load";
         /** @description Engine units a second. Times 3600 and divided by 3600000, it is items an hour. */
         Rate: number;
         /**
@@ -2235,6 +2287,11 @@ export interface components {
             /** @description The whole of one round. */
             work: components["schemas"]["HandSeconds"];
             /**
+             * Left S
+             * @description What `times` rounds, less what is done, would take, in seconds as of the view. Null while the player can't work.
+             */
+            left_s: number | null;
+            /**
              * Times
              * @description As on a tap's row.
              */
@@ -2245,12 +2302,17 @@ export interface components {
              */
             before_rules: boolean;
             /** @description As on a tap's row. */
-            after: components["schemas"]["Thing"] | null;
+            after_job: components["schemas"]["Thing"] | null;
             /**
              * Lacks
              * @description As on a tap's row.
              */
             lacks: components["schemas"]["Price"][];
+            /**
+             * Kept Stores
+             * @description As on a tap's row.
+             */
+            kept_stores: components["schemas"]["KeptStore"][];
             /** @description As on a tap's row. */
             held: components["schemas"]["Words"] | null;
         };
@@ -2699,6 +2761,11 @@ export interface components {
             /** Split */
             split: components["schemas"]["Split"][];
             /**
+             * Held By
+             * @description In the list's order. What is held is still in the store and in its number.
+             */
+            held_by: components["schemas"]["HeldUnits"][];
+            /**
              * Rated
              * @description False: hours or carts, so the page says how much is left and no rate.
              */
@@ -2718,11 +2785,6 @@ export interface components {
              * @description What has gone out for want of it, in the order it went.
              */
             went_out: components["schemas"]["Words"][];
-            /**
-             * Untimed
-             * @description Its rate is about to change, so the page says no time of when it fills or empties.
-             */
-            untimed: boolean;
             /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
             wolves: components["schemas"]["Words"] | null;
         };
@@ -2846,7 +2908,7 @@ export interface components {
              */
             before_rules: boolean;
             /** @description The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands. */
-            after: components["schemas"]["Thing"] | null;
+            after_job: components["schemas"]["Thing"] | null;
             /**
              * Answered
              * @description An answer picked it: it can't be moved or taken out.
@@ -2857,6 +2919,11 @@ export interface components {
              * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
              */
             lacks: components["schemas"]["Price"][];
+            /**
+             * Kept Stores
+             * @description Where it lacks none and no flag keeps it back: each store that the entries above need (SC23).
+             */
+            kept_stores: components["schemas"]["KeptStore"][];
             /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
             held: components["schemas"]["Words"] | null;
             /**
@@ -2986,6 +3053,11 @@ export interface components {
             changeable: components["schemas"]["Changeable"][];
             /** Cards */
             cards: components["schemas"]["Card"][];
+            /**
+             * Others Jobs
+             * @description Those of `cards` that are jobs of others waiting for the player, for the top of Town, in their order (SC72).
+             */
+            others_jobs: components["schemas"]["Id"][];
             /** Stores */
             stores: components["schemas"]["Store"][];
             /** Skills */
@@ -3087,7 +3159,7 @@ export interface components {
          * @description Why a card's next stage hasn't started.
          * @enum {string}
          */
-        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing" | "held";
+        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing" | "held" | "unfelt";
         /**
          * Waste
          * @description A card in the running mix whose store is full.
