@@ -37,7 +37,7 @@
 /* who else is on a build, under its time, in room that is kept */
 .work-card.build > .card-tap > .card-foot { grid-row: 1; }
 .card-tap > .card-who { grid-area: 2 / 2; position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 2px; min-width: 5.5rem; min-height: calc(1.15rem / var(--ts, 1)); font-size: var(--t-meta); color: var(--ink-hi); }
-.card-who > .face { width: calc(1.15rem / var(--ts, 1)); height: calc(1.15rem / var(--ts, 1)); font-size: var(--t-meta); }
+.card-who > .face { --side: calc(1.15rem / var(--ts, 1)); --face-text: var(--t-meta); }
 .card-tap > .card-track { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
 /* a cell of its own, 44 px wide: a hairline before it, and the dots as dark as the row's words whether or not it can start */
 .card-more { grid-area: 1 / 3; position: relative; margin-left: 4px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: inherit; background: transparent; }
@@ -169,8 +169,8 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
   .tab[data-tab="map"] { grid-column: 4; }
   .tab[data-tab="book"] { grid-column: 5; }
   .tab.sm-more { grid-column: 6; }
-  .tab > .tab-new { position: absolute; top: .3rem; left: calc(50% + .55rem); font-size: min(.75rem, 3.4vw); }
-  .tab > .tab-new:not(:has(.heard-only)) { top: .5rem; width: .4rem; min-width: 0; height: .4rem; padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
+  .tab > .tab-new { position: absolute; top: calc(.3rem / var(--ts, 1)); left: calc(50% + .55rem / var(--ts, 1)); font-size: min(.75rem, 3.4vw); }
+  .tab > .tab-new:not(:has(.heard-only)) { top: calc(.5rem / var(--ts, 1)); width: calc(.4rem / var(--ts, 1)); min-width: 0; height: calc(.4rem / var(--ts, 1)); padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
 }
 
 @media (min-width: 48rem) {

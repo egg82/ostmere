@@ -14,8 +14,11 @@ assert.ok(sheets.some(([f]) => f === "src/css/tokens.css"), "the test doesn't re
 assert.deepEqual(sheets.flatMap(([f, text]) => fixed(text).map((d) => `${f}: ${d}`)), [], "text that wouldn't grow");
 assert.ok(/^html \{ font-size: calc\(clamp\([^;]*\) \* var\(--ts, 1\)\); \}/m.test(readFileSync("src/css/tokens.css", "utf8")), "the root doesn't take the size");
 
-const faces = sheets.flatMap(([, text]) => [...text.matchAll(/\.face \{[^}]*?width: ([^;]*); height: ([^;]*);/g)].flatMap((m) => [m[1]!, m[2]!]));
-assert.ok(faces.length >= 8, `only ${faces.length} face sizes read`);
+// one side a face, which its box and its letter's cap both read (.face, scene.css)
+const rules = sheets.flatMap(([, text]) => [...text.matchAll(/\.face \{[^}]*\}/g)].map((m) => m[0]));
+const faces = rules.flatMap((r) => [...r.matchAll(/--side: ([^;]*);/g)].map((m) => m[1]!));
+assert.ok(faces.length >= 7, `only ${faces.length} face sizes read`);
+assert.deepEqual(rules.flatMap((r) => [...r.matchAll(/(?<![-\w])(?:width|height): [^;}]*/g)].map((m) => m[0])), ["width: var(--side)", "height: var(--side)"], "a face sized past its side");
 assert.deepEqual(faces.filter((v) => /\d(r?em)\b/.test(v) && !v.includes("/ var(--ts, 1)")), [], "a face grows with the text");
 
 // the three sizes' buttons keep one box while the size changes under the finger: their height and their edge are px
