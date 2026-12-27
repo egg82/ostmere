@@ -23,7 +23,7 @@ from .by_share import lent
 from .cut_in import begin, tap_it
 from ..needs import food_first
 from .days import credited, one_off, only
-from .heads import away, tappable
+from .heads import away, mix_jobs, tappable
 from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
 from .mixes import Runs, before_next, controlling, retired, rule_holds, runs
 from .pace import paced
@@ -129,9 +129,18 @@ def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:
 
 
 def _gone(town: Town, entry: Queued) -> bool:
+    """A mix is gone once none of its jobs can ever be done again (991)."""
+    if isinstance(entry, QueuedMix):
+        jobs = mix_jobs(town, entry.mix)
+        return bool(jobs) and all(over(town, job.id) for job in jobs)
     if isinstance(entry, QueuedTap):
-        return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card]) or _never_again(town, entry.card)
-    return isinstance(entry, QueuedRun) and _never_again(town, entry.card)
+        return over(town, entry.card)
+    return _never_again(town, entry.card)
+
+
+def over(town: Town, card: CardId) -> bool:
+    """Finished, or never to be done again."""
+    return finished(state_of(town.economy, card), town.plan.catalogue.cards[card]) or _never_again(town, card)
 
 
 def _never_again(town: Town, card: CardId) -> bool:

@@ -6,6 +6,7 @@ from ...design.cards import ByParty, Card
 from ...design.ids import OPENING, PLAYER, PersonId, StateId
 from ...economy.cardlife import one_round, parties
 from ...economy.cards import Wait, asks, base, is_open, send, set_now, state_of, waits
+from ...economy.hands.called import over
 from ...economy.hands.cut_in import busy_with, cuts_in, line_held
 from ...economy.hands.heads import mix_jobs
 from ...economy.hands.line_runs import can_begin, price_of
@@ -15,7 +16,7 @@ from ...economy.limits.floors import spare
 from ...economy.loads.laying import free, short, taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import idle_need, unfelt
-from ...economy.stages import counts_taps, finished, held_word, runs_by_tap, takes_hands
+from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import QueuedMix, Trip
 from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, LineKey, StoreId
@@ -188,7 +189,7 @@ def mix_row(town: Town, entry: QueuedMix) -> QueueRow:
     """One that waits says what its first job says (991): a line, what its dry stores lack of what they must hold again."""
     if not town.cant_start(town, entry):
         return QueueRow(entry)
-    card = next((card for card in mix_jobs(town, entry.mix) if not finished(state_of(town.economy, card.id), card)), None)
+    card = next((card for card in mix_jobs(town, entry.mix) if not over(town, card.id)), None)
     if card is None:
         return QueueRow(entry, waits=True)
     if card.standing:
