@@ -267,10 +267,10 @@ def sent_again(economy: Economy, queue: tuple[Queued, ...]) -> tuple[Queued, ...
         stays = now is not None and now[0] == n or at is not None and _place(old) or isinstance(old, QueuedTap) and (old.began is not None or old.answered)
         if at is not None:
             new = sent[at]
-            sent[at] = old if isinstance(old, QueuedMix) or isinstance(new, QueuedMix) else replace(old, times=1 if _place(old) else max(1, new.times))
+            sent[at] = old if isinstance(old, QueuedMix) or isinstance(new, QueuedMix) else _times(old, 1 if _place(old) else max(1, new.times))
             fresh[at] = False
         if stays:
-            fixed.append((n - missing, (old if isinstance(old, QueuedMix) else replace(old, times=1)) if at is None else sent.pop(at)))
+            fixed.append((n - missing, (old if isinstance(old, QueuedMix) else _times(old, 1)) if at is None else sent.pop(at)))
             if at is not None:
                 fresh.pop(at)
         elif at is None:
@@ -279,6 +279,10 @@ def sent_again(economy: Economy, queue: tuple[Queued, ...]) -> tuple[Queued, ...
     for n, entry in fixed:
         sent.insert(n, entry)
     return tuple(sent)
+
+
+def _times(entry: QueuedTap | QueuedRun, times: int) -> Queued:
+    return replace(entry, times=times, taps=min(times, entry.taps))
 
 
 def _place(entry: Queued) -> bool:

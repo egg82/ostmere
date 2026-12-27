@@ -194,7 +194,7 @@ def test_a_card_that_waits_for_its_tap_starts_at_that_instant() -> None:
     assert state_of(save.economy, CardId("chore")).work is None
     after = done(save, Send(CardId("chore"), ()))
     assert state_of(after.economy, CardId("chore")).work is not None
-    assert done(after, Send(CardId("chore"), ())).economy.orders.queue == (QueuedTap(CardId("chore"), times=2, began=0),)
+    assert done(after, Send(CardId("chore"), ())).economy.orders.queue == (QueuedTap(CardId("chore"), times=2, began=0, taps=2),)
 
 
 def test_a_scene_read_to_its_end_isnt_shown_again() -> None:

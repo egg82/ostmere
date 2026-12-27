@@ -44,7 +44,7 @@ def test_it_takes_the_hands_and_the_job_stands_right_behind_it_with_what_was_don
     catalogue, waits = made(), QueuedTap(SECOND)
     save = cut(catalogue, waits)
     assert has_hands(save) == BREW
-    assert save.economy.orders.queue == (QueuedRun(BREW), QueuedTap(FIRST), waits)
+    assert save.economy.orders.queue == (QueuedRun(BREW, taps=1), QueuedTap(FIRST, taps=1), waits)
     work = save.economy.cards[FIRST].work
     assert work is not None and work.start_value == HAND_HOUR
 
@@ -66,7 +66,7 @@ def test_a_line_that_was_only_put_in_the_queue_waits_for_the_job() -> None:
     save = at_work(catalogue)
     got = act(save, catalogue, NOW, SetQueue((QueuedRun(BREW),)), save.actions)
     assert isinstance(got, Done) and has_hands(got.save) == FIRST
-    assert got.save.economy.orders.queue == (QueuedTap(FIRST, began=0), QueuedRun(BREW)), "the one under way can't be taken out"
+    assert got.save.economy.orders.queue == (QueuedTap(FIRST, began=0, taps=1), QueuedRun(BREW)), "the one under way can't be taken out"
 
 
 def test_it_cuts_in_on_a_rules_run_of_another_line_which_keeps_its_count() -> None:
@@ -80,7 +80,7 @@ def test_it_cuts_in_on_a_rules_run_of_another_line_which_keeps_its_count() -> No
     count = save.economy.days[PLAYER].bars
     after = start_on(save, catalogue, BREW)
     assert isinstance(after, Done) and has_hands(after.save) == BREW
-    assert count[CHOP] > 0 and after.save.economy.days[PLAYER].bars == count and after.save.economy.orders.queue == (QueuedRun(BREW),)
+    assert count[CHOP] > 0 and after.save.economy.days[PLAYER].bars == count and after.save.economy.orders.queue == (QueuedRun(BREW, taps=1),)
 
 
 def lacks(save: Save, catalogue: Catalogue, card: CardId) -> Refusal | None:
@@ -95,7 +95,7 @@ def test_one_whose_need_does_not_show_or_that_cures_none_or_can_not_begin_waits_
     assert lacks(save, catalogue, card) == Refusal(Why.BUSY, card=FIRST)
     got = start_on(save, catalogue, card)
     assert isinstance(got, Done), got
-    assert (has_hands(got.save), got.save.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0), QueuedRun(card)))
+    assert (has_hands(got.save), got.save.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0, taps=1), QueuedRun(card, taps=1)))
     assert lacks(at_work(made()), made(), BREW) is None
 
 
@@ -107,7 +107,7 @@ def test_it_does_not_cut_in_on_another_cure() -> None:
     assert lacks(nap.save, catalogue, BREW) == Refusal(Why.BUSY, card=NAP)
     got = start_on(nap.save, catalogue, BREW, *nap.save.economy.orders.queue)
     assert isinstance(got, Done), got
-    assert (has_hands(got.save), got.save.economy.orders.queue) == (NAP, (QueuedTap(NAP, began=0), QueuedTap(FIRST), QueuedRun(BREW)))
+    assert (has_hands(got.save), got.save.economy.orders.queue) == (NAP, (QueuedTap(NAP, began=0, taps=1), QueuedTap(FIRST, taps=1), QueuedRun(BREW, taps=1)))
 
 
 def test_a_tap_is_of_a_line_that_stands_first() -> None:
