@@ -7,7 +7,7 @@ import { queueWay } from "../queue/way";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
-import { facesOf } from "./faces";
+import { facesOf } from "./who";
 import { type Card, going, handsOn, unworked } from "./facts";
 import { everyDay } from "./every/day";
 import { canTap, tileTap } from "./go";
