@@ -16,7 +16,7 @@ from ashfall_app.game.actions import RunMix, SaveMix
 from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import HOUR
 from tests.game.joined import done_work
-from tests.game.taps.test_tap_a_round import JOBS, LATE, LINES, MIX, did, first, later, made, shown, tap, town, whole
+from tests.game.taps.test_tap_a_round import LATE, LINES, MIX, did, first, later, made, shown, tap, town, whole
 
 __all__ = ["made", "town", "whole"]
 LONG = ("walk_snares", "hand_on_stone", *LATE)
