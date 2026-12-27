@@ -11,6 +11,7 @@ from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed
 from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.needs.town import slower
+from ashfall_app.economy.settling.instant import Instant
 from ashfall_app.economy.state import AmountMark, Day, NeedIs, OnStore, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import mix, town
@@ -65,7 +66,7 @@ def waiting_on_need() -> tuple[Catalogue, Played]:
 def test_a_rule_that_a_need_starts_and_ends_is_the_same_away_as_staying() -> None:
     (_, whole), stirred = waiting_on_need(), list[bool]()
 
-    def saw(at: Played) -> None:
+    def saw(at: Instant) -> None:
         cooking = runs(at.town, PLAYER).card == CardId("cook")
         assert cooking == (Fraction(20) <= slower(at.town)), "on with the need and off with it"
         if stirred[-1:] != [cooking]:

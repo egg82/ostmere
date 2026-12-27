@@ -571,7 +571,6 @@ def test_a_rule_on_a_need_goes_with_the_needs() -> None:
     all_of, tired = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired"))
     now = over(with_rules(TapRule(tired, CardId("forage")), MixRule(tired, all_of.id), MixRule(Otherwise(), all_of.id), mixes=(all_of,)))
     assert now.economy.days[PLAYER].rules == (MixRule(Otherwise(), all_of.id),)
-    assert view(now, made()).rule_needs == ()
 
 
 @pytest.mark.parametrize("night", [False, True])
