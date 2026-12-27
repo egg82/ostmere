@@ -11,6 +11,8 @@ from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
 from ...economy.limits.floors import spare
+from ...economy.loads.laying import free, short
+from ...economy.loads.lying import by_load
 from ...economy.needs.cures import unfelt
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import Trip
@@ -86,6 +88,8 @@ def out_on(town: Town, who: PersonId) -> CardId | None:
 
 def lacks(town: Town, card: Card) -> Refusal | None:
     """Why a tap of a card that has the hands starts nothing. None too for any other of a later stretch, which keeps the tap."""
+    if by_load(card):
+        return load_lacks(town, card)
     if held := held_off(town, card):
         return held
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
@@ -101,6 +105,16 @@ def lacks(town: Town, card: Card) -> Refusal | None:
         return Refusal(Why.BUSY, card=busy, unfelt=unfelt(town, card)) if busy else None
     return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(
         Why.GREYED, waits=others, card=card.id)
+
+
+def load_lacks(town: Town, card: Card) -> Refusal | None:
+    """Why no load can be laid now. While one lies there, there is nothing to tap."""
+    if held := held_off(town, card):
+        return held
+    if not free(town, card):
+        return Refusal(Why.GONE)
+    less = short(town, card)
+    return Refusal(Why.SHORT, short=tuple(less.items())) if less else None
 
 
 def tap_lacks(town: Town, card: Card) -> Refusal | None:

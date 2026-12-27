@@ -9,6 +9,7 @@ from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, CrewId, PersonId
 from ...engine.core.ids import CardId, MixId
 from ..limits.rooms import RULED
+from ..loads.lying import by_load
 from ..limits.rule_lines import lines
 from ..shares import NONE, WHOLE
 from ..stages import finished, under_way
@@ -41,7 +42,7 @@ def runs(town: Town, who: PersonId | CrewId) -> Runs:
         return Runs(None, (), tap)
     for n, rule in enumerate(day.rules):
         if isinstance(rule, TapRule):
-            if rule_holds(town, day, n) and town.plan.catalogue.cards[rule.card].standing:
+            if rule_holds(town, day, n) and (card := town.plan.catalogue.cards[rule.card]).standing and not by_load(card):
                 if town.facts.holds(town.plan.catalogue.cards[rule.card].when) and not retired(town, rule.card) and can_begin(town, rule.card):
                     return Runs(None, tuple(passed), rule.card, n)
                 passed.append(n)

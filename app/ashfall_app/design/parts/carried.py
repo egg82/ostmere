@@ -18,7 +18,7 @@ class Keeps(Enum):
     COUNT = "count"
     """It is set to `amount`, whatever was there."""
     CARD = "card"
-    """Its finished stages stay."""
+    """Its finished stages stay. With `to`, a rule that taps it taps that card from then on, and what lies on it is that card's load."""
     SHARE = "share"
     """Its share of every mix goes to the card `to`."""
     BUILD = "build"

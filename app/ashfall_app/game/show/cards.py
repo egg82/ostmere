@@ -47,6 +47,7 @@ from .desk import Desk
 from .tasks.everyday import everyday
 from .tasks.done import by_days, progress, turn_of
 from .tasks.fill import fill
+from .tasks.loaded import load_shown
 from .kept import found_at, run_waits, waited_on
 from .next.opens import may_queue, opens_at, step_ends_at
 from .head import change
@@ -61,10 +62,10 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     glows, a_day = glowing(d.at.town, [c for c in d.cards if c.id not in others]), _work_a_day(d)
     crews = frozenset[CardId]().union(*jobs_of_crews(d.at.town)[0].values())
     lasts = tap_takes(d.at.town, d.cards)
-    made = tuple(replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
+    made = tuple(load_shown(d, card, replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id), tap_takes=lasts[card.id].tap if card.id in lasts else None,
                          rest_takes=lasts[card.id].rest if card.id in lasts else None, steps=steps_of(d.at.town, card), step_ends_at=step_ends_at(d, card, ready),
-                         queue_as=None if card.id in barred else queues_as(card, d.facts), in_next=in_next(d.save.economy.orders.queue, card.id))
+                         queue_as=None if card.id in barred else queues_as(card, d.facts), in_next=in_next(d.save.economy.orders.queue, card.id)))
                  for card in d.cards)
     block = everyday(d)
     return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others

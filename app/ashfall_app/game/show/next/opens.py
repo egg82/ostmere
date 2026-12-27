@@ -30,7 +30,7 @@ def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     the hands, unless a tap would give it them now, and after the opening so does one that others are on. Never another crew's job, and nothing
     while the player is out."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
-    if kind is None or card.id in anothers(town) or lacking and lacking.people:
+    if kind in (None, Queueing.LOAD) or card.id in anothers(town) or lacking and lacking.people:
         return False
     if kind is Queueing.RUN:
         return lacking is not None and needs_of(town, rest_of(town.economy, card.id)) is not None
