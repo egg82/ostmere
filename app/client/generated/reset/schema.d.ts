@@ -2274,6 +2274,11 @@ export interface components {
             /** @description The whole of one round. */
             work: components["schemas"]["HandSeconds"];
             /**
+             * Left S
+             * @description What `times` rounds, less what is done, would take, in seconds as of the view. Null while the player can't work.
+             */
+            left_s: number | null;
+            /**
              * Times
              * @description As on a tap's row.
              */

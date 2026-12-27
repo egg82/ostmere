@@ -4,15 +4,17 @@ import { moveRows, type Moves } from "../../ui/handle/rows";
 import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
+import { lasting } from "../shell/clock";
 import { priceOf } from "../work/tile";
 import { byLoad, whenText } from "../work/facts";
 import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
-const HOUR = 3600;
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
 interface Press { out(at: number): void; store(id: string): void }
+
+const HOUR = 3600;
 
 /** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. `note` is said on
  * that line in Next's row of the rules. */
@@ -128,9 +130,16 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
   if (row.kind !== "mix" && row.held !== null) said.push(el("span", "tq-stopped", row.held));
-  if (row.kind === "run" && row.done_work > 0) said.push(el("span", "tq-done", `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`));
+  const gone = row.kind === "run" && (on || row.done_work > 0) ? howFar(ctx, row) : null;
+  if (gone) said.push(el("span", "tq-done", gone));
   if (row.kind === "tap" && card && card.stages.length > 1) said.push(el("span", "tq-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
   return said;
+}
+
+/** A round of minutes says what is left of all its rounds as a time (SC23, SC81); one of many hours, its hours of work. */
+function howFar(ctx: ScreenContext, row: Extract<Row, { kind: "run" }>): string | null {
+  if (row.work > HOUR) return `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`;
+  return row.left_s === null ? null : lasting(row.left_s);
 }
 
 /** `read`: nothing of it can be taken out, and where "Remove" stands the room is left empty. `fixed`: it has no handle. */
