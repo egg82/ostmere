@@ -141,6 +141,12 @@ export class Drafts {
     this.write();
   }
 
+  /** A new mix begun on this day, or on nobody's in particular, is left for the town's work (SC41). */
+  leave(owner: string): void {
+    const by = this.by.get("")?.owner;
+    if (by === undefined || by === owner) this.drop("");
+  }
+
   private write(): void {
     try {
       this.store?.setItem(KEY, JSON.stringify([...this.by].filter(([, d]) => edited(d) || d.sent)));

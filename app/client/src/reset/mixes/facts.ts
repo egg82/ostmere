@@ -60,9 +60,13 @@ export function rowWaits(ctx: ScreenContext, view: View, day: View["days"][numbe
   return (id) => {
     const lines = told(id), card = view.cards.find((c) => c.card === id);
     if (lines.length > 0 || !card || worked(view, card)) return lines;
-    return card.no_room ? [el("p", "why-not", ctx.word("store_full", { item: card.gives.map((g) => g.name).join(", ") }))] : [];
+    return card.no_room ? [el("p", "why-not store-full", ctx.word("store_full", { item: card.gives.map((g) => g.name).join(", ") }))] : [];
   };
 }
+
+/** What a row says under its lines: one of them that marks the store full has said it already. */
+export const unsaid = (waits: HTMLElement[], lines: readonly { full?: boolean }[]): HTMLElement[] =>
+  (lines.some((line) => line.full) ? waits.filter((w) => !w.classList.contains("store-full")) : waits);
 
 /** Of each part of a mix, whether it is a job that can't run: finished, or its row says why. */
 export function stalled(ctx: ScreenContext, view: View, day: View["days"][number] | undefined, parts: readonly Part[]): boolean[] {

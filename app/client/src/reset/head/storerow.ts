@@ -22,9 +22,9 @@ function saysOf(ctx: ScreenContext, view: View, s: Store): Says {
     const out = s.went_out.length > 0;
     return { when: out ? ctx.word("wood_out", { list: listed(s.went_out) }) : ctx.word("store_empty"), shape: "empty", rate: rate === 0 ? "" : written };
   }
+  if (s.empties_at !== null) return { when: ctx.word("empties", { d: span(s.empties_at - now) }), shape: "falling", rate: written };
   // a full store's numbers say it; a time it was to be full by may still be on it
   if (fullAt(s, now)) return { when: "", shape: "", rate: written };
-  if (s.empties_at !== null) return { when: ctx.word("empties", { d: span(s.empties_at - now) }), shape: "falling", rate: written };
   if (s.fills_at !== null) return { when: ctx.word("fills", { d: span(s.fills_at - now) }), shape: "rising", rate: written };
   return { when: "", shape: "", rate: written };
 }
