@@ -22,19 +22,18 @@ def costs(made: Catalogue, **states: Value) -> tuple[float, float]:
     return float(found[0]), float(found[1])
 
 
-def test_the_price_is_full_less_the_notches_over_the_floor_then_the_elders_and_the_shares_of_that(made: Catalogue) -> None:
-    half = Fraction(1, 2)
+def test_the_price_is_full_less_the_sticks_then_the_elders_and_the_shares_of_that(made: Catalogue) -> None:
+    half, some = Fraction(1, 2), "second"
     table: list[tuple[dict[str, Value], int, float | Fraction]] = [
         ({}, 60, 60),                                                   # r_price_full
-        ({"notches": 1}, 60, 60),                                       # one notch alone takes nothing off
-        ({"notches": 1, "sacks_way": "second"}, 58, 58),               # r_price_notch
-        ({"notches": 8}, 44, 44),
-        ({"notches": 20}, 36, 36),                                      # r_price_floor
-        ({"notches": 20, "elder": True}, 38, 38),                   # r_price_elder, after the floor
-        ({"notches": 8, "elder": True, "pair_at": "town", "season": "drift"}, 46, 46 * 1.13),     # r_price_split
-        ({"notches": 8, "elder": True, "pair_at": "town", "season": "clear", "pair_out": True}, 46, 46 * 1.13),
-        ({"notches": 8, "elder": True, "price_way": "ask"}, 46, 46 * (1 + half)),                  # r_price_ask
-        ({"notches": 8, "elder": True, "price_way": "stand", "refused_runs": 2}, 46, 46 * 1.26),   # r_price_refused
-        ({"notches": 8, "elder": True, "price_way": "ask", "pair_at": "town", "season": "drift"}, 46, 46 * 1.63),
+        ({"sacks_way": "each"}, 36, 36),                                # r_price_sticks_each
+        ({"sacks_way": some}, 46, 46),                                  # r_price_sticks_some
+        ({"sacks_way": "each", "o_sacks": "left"}, 46, 46),             # changed along the way: the same
+        ({"sacks_way": "each", "elder": True}, 38, 38),                 # r_price_elder, after the sticks
+        ({"sacks_way": some, "elder": True, "pair_at": "town", "season": "drift"}, 48, 48 * 1.13),     # r_price_split
+        ({"sacks_way": some, "elder": True, "pair_at": "town", "season": "clear", "pair_out": True}, 48, 48 * 1.13),
+        ({"sacks_way": some, "elder": True, "price_way": "ask"}, 48, 48 * (1 + half)),                  # r_price_ask
+        ({"sacks_way": some, "elder": True, "price_way": "stand", "refused_runs": 2}, 48, 48 * 1.26),   # r_price_refused
+        ({"sacks_way": some, "elder": True, "price_way": "ask", "pair_at": "town", "season": "drift"}, 48, 48 * 1.63),
     ]
     assert [costs(made, **states) for states, _, _ in table] == [(float(base), float(Fraction(str(round(all_, 4))))) for _, base, all_ in table]
