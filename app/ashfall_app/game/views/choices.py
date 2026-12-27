@@ -128,7 +128,7 @@ class CardView:
     if_empty: Party | None
     """Who goes if the player sends nobody. None: nobody does."""
     usual: tuple[PersonId, ...]
-    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s."""
+    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or if none of them can, `if_empty`'s."""
     settings: Mapping[StateId, tuple[Value, ...]]
     back_at: int | None
     """When those who are out come back. None: nobody is out, and a job in the town has nobody out."""

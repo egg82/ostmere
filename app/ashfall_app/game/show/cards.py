@@ -261,11 +261,12 @@ def _matters(running: bool, short: bool, takes: Mapping[StoreId, int], need: boo
 
 
 def _usual(d: Desk, card: Card, party: ByParty | None, state: CardState) -> tuple[PersonId, ...]:
-    """Those the player last sent, less whoever can't go now, or else those who go when nobody is named."""
+    """Those the player last sent, less whoever can't go now. Where that leaves nobody, those who go when nobody is named."""
     if party is None:
         return ()
     sent = state.last_trip.people if state.last_trip else ()
-    return tuple(p for p in sent or party.if_empty if p in d.met and why_not(d.at.town, card, p) is None)
+    can = (tuple(p for p in some if p in d.met and why_not(d.at.town, card, p) is None) for some in (sent, party.if_empty))
+    return next((some for some in can if some), ())
 
 
 def _settings(d: Desk, card: Card, values: Mapping[StateId, tuple[Value, ...]]) -> tuple[SettingView, ...]:
