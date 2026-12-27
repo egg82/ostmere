@@ -17,6 +17,7 @@ from ..stores import Town
 from .by_share import lent
 from .cut_in import hands_on
 from .days import only
+from .finishing import finishing
 from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
@@ -28,10 +29,14 @@ from .until import done_turns, is_there, queued_share
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, set_aside, started, called, _next):
+    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _finishing, set_aside, started, called, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
+
+
+def _finishing(town: Town) -> Economy:
+    return finishing(town, called)
 
 
 def _handed(town: Town) -> Economy:
