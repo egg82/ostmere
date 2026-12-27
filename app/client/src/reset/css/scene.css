@@ -98,3 +98,9 @@
 :where([data-motion="off"]) .picture.eases > .picture-drawn, :where([data-motion="off"]) .picture.eases > .wash { transition: none; }
 :where([data-motion="off"]) .here { animation: here-still .6s linear; }
 @keyframes here-still { 0%, 90% { outline: 3px solid var(--ink-hi); outline-offset: 3px; } }
+
+/* somebody idle on a mix the player set (SC72): one small red dot, on the corner of a face or a tab, or before the word where neither is */
+.idle-mark::after, .idle-said::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--alarm); }
+.face.idle-mark::after, .tab.idle-mark::after { position: absolute; top: .1rem; right: .1rem; box-shadow: 0 0 0 1px var(--bg); }
+.tab.idle-mark { position: relative; }
+.idle-said::before { display: inline-block; margin-right: .35em; }
