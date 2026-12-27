@@ -18,7 +18,7 @@ from ..economy.state import SeasonIs as SeasonIs
 from ..economy.state import AmountMark as AmountMark, Mark as Mark, OnStore as OnStore, ShareMark as ShareMark
 from ..engine.core.ids import CardId, SkillId, StoreId
 from .actions import Refusal
-from .views.days import ClaimView as ClaimView, DayView as DayView
+from .views.days import ClaimView as ClaimView, DayKind as DayKind, DayView as DayView
 
 
 class CardGroup(Enum):
@@ -194,6 +194,7 @@ class Named(Enum):
     CARD = "card"
     PERSON = "person"
     CREW = "crew"
+    TOWN_MIX = "town_mix"
     PLACE = "place"
     SKILL = "skill"
     MIX = "mix"

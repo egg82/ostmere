@@ -2,6 +2,7 @@
 // crew, and anybody at all by searching their name. A row is a tap from its day, and so is a crew's name (SC1). A pin is kept in
 // this browser; the wire has no place for one.
 import { el, rekey, place, setText } from "../../ui/dom";
+import { listedDays } from "../mixes/shares";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { Still } from "../work/press";
@@ -12,7 +13,7 @@ const KEY = "ostmere.reset.pins";
 interface Group { readonly key: string; readonly name: string | null; readonly people: Person[] }
 
 /** The days of others that the player sets: each is that person's or crew's page. */
-const daysToSet = (view: View): Day[] => (partOpen(view, "mix") ? view.days.slice(1) : []);
+const daysToSet = (view: View): Day[] => (partOpen(view, "mix") ? listedDays(view).slice(1) : []);
 /** The row that a day is on: a person's, a crew of one's being its person's, or a crew's name. */
 const rowOf = (day: Day): string => day.person ?? day.owner;
 

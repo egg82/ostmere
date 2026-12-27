@@ -2074,7 +2074,8 @@
    {
     "owner": "player",
     "name": "You",
-    "is_crew": false,
+    "kind": "person",
+    "people": [],
     "person": null,
     "active": "m1",
     "running": "m1",
@@ -2082,6 +2083,7 @@
     "job_parts": [],
     "line_waits": [],
     "claims": [],
+    "idle": null,
     "stands_idle": false,
     "crew_has": null,
     "mix_has": null,
@@ -2279,7 +2281,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p01",
@@ -2297,7 +2302,10 @@
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p02",
@@ -2315,7 +2323,10 @@
     "kept": "Out at the quay until tomorrow.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p03",
@@ -2333,7 +2344,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    }
   ],
   "places": [

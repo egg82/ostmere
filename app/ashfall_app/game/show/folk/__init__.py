@@ -25,6 +25,7 @@ from ..names import card_name
 from ..places import opened_pages
 from ..names import claim_word
 from ..said import called
+from ..placing.groups import Places, group_of
 
 
 def townsfolk(d: Desk) -> tuple[PersonView, ...]:
@@ -36,6 +37,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
     template = d.words.own.get("state:doing", "")
     crews, sole = crews_by(d.at.town), one_named(d.at.town)
     claiming, folk = _claiming(d), Folk(d.at.town)
+    places = Places(d, folk)
     out = list[PersonView]()
     where = _where(d)
     short = _short(d, d.met & where.keys() - {PLAYER})
@@ -53,7 +55,8 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
         crew = crews.get(who)
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
-                              at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who), short.get(who, ())))
+                              at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who), short.get(who, ()),
+                              group_of(d.at.town, folk, who), places.of(who), places.why(who)))
     return tuple(out)
 
 

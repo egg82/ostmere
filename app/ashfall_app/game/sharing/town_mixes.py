@@ -35,4 +35,4 @@ def _placed(town: Town, people: tuple[PersonId, ...], to: CrewId | None) -> Chan
 
 
 def can_not_move(town: Town, *people: PersonId | CrewId) -> bool:
-    return not stays(town).isdisjoint(people)
+    return not stays(town).keys().isdisjoint(people)

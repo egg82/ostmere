@@ -5,6 +5,7 @@ from pydantic import Field, model_validator
 
 from ....economy.state import Me, Pick
 from ....game.actions import OrderList
+from ....game.work import DayKind
 from ..base import Counted, Id, Rate, Share, Thing, Units, Wire, Words
 from ..work import Block
 from .waits import (AmountMark as AmountMark, AndWhen as AndWhen, Mark as Mark, NeedIs as NeedIs, OnStore as OnStore, Otherwise as Otherwise,
@@ -168,11 +169,13 @@ class LineWait(Wire):
 
 
 class Day(Wire):
-    """One person's or crew's row."""
+    """One person's, crew's or town mix's row."""
 
     owner: Id
     name: Words
-    is_crew: bool
+    kind: DayKind
+    people: list[Id]
+    """The people in a crew of several or on a town mix, each in the view's `people`. Empty on any other day."""
     person: Id | None
     """On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day."""
     active: Id | None
@@ -184,9 +187,12 @@ class Day(Wire):
     job_parts: list[JobPart]
     """On somebody else's day, the lines of it that aren't their mix's: jobs, and the work of a crew of several."""
     line_waits: list[LineWait]
-    """On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day."""
+    """On the day of a crew of several or a town mix, its lines that wait, in the mix or out of it. Empty on any other day."""
     claims: list[Claim]
     """On somebody else's day, the claims beside `job` or `job_parts`."""
+    idle: Share | None
+    """On a town mix with something set, the part of the day that is set and that no job set in it can take now. The part that isn't set is
+    what the shares of its mix leave. Null: nothing is set, or nobody's day is its."""
     stands_idle: bool
     """Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied."""
     crew_has: Id | None

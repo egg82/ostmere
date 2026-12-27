@@ -12,7 +12,7 @@ const town = async (name: string, change: (view: Wire["View"]) => Wire["View"] =
   return p;
 };
 const hard = payload<Wire["Shown"]>("place/hard").view;
-const crew = hard.days.find((d) => d.is_crew)!, person = hard.days.slice(1).find((d) => !d.is_crew)!;
+const crew = hard.days.find((d) => d.kind === "crew")!, person = hard.days.slice(1).find((d) => d.kind === "person")!;
 const them = hard.people.find((x) => x.person === person.owner)!;
 assert.ok(them.at_place!.id !== "town", "the case is somebody who is away");
 
@@ -22,7 +22,7 @@ const theirs = button(person.owner);
 assert.ok(theirs.parent!.className.includes("place-person"), "the day is on the person's own row");
 assert.ok(theirs.querySelector(".face"));
 assert.equal(theirs.querySelector(".person-at")!.textContent, them.at_place!.name);
-assert.equal(all(p, ".person-at").length, hard.days.slice(1).filter((d) => !d.is_crew).length, "only of those who are away");
+assert.equal(all(p, ".person-at").length, hard.days.slice(1).filter((d) => d.kind === "person").length, "only of those who are away");
 assert.ok(button(crew.owner).parent!.className.includes("crew-name"), "a crew's is on its name, with nobody of it in sight");
 
 // what is under a finger is the same node after the next view

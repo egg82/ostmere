@@ -1,5 +1,6 @@
 """What a view says of somebody's day."""
 from dataclasses import dataclass
+from enum import Enum
 
 from ...design.ids import EffectId, PersonId
 from ...economy.state import Rule
@@ -14,12 +15,19 @@ class ClaimView:
     fails: bool
 
 
+class DayKind(Enum):
+    PERSON = "person"
+    CREW = "crew"
+    TOWN_MIX = "town_mix"
+    """A crew that the player makes (SC41)."""
+
+
 @dataclass(frozen=True)
 class DayView:
-    """The day of one person or crew that has a row (SC41, SC43)."""
+    """The day of one person, crew or town mix that has a row (SC41, SC43)."""
 
     who: str
-    crew: bool
+    kind: DayKind
     active: MixId | None
     """The player's choice."""
     running: MixId | None
@@ -55,8 +63,13 @@ class DayView:
     job_has: int | None = None
     """Of anybody but the player: what `job` has of the day beside claims, in basis points (814). None: no job, or no claims."""
     line_waits: tuple[tuple[CardId, Refusal], ...] = ()
-    """Of a crew of several: its lines that a store holds, each with what it is short of (823)."""
+    """Of a crew of several and a town mix: its lines that a store holds, each with what it is short of (823)."""
     jobs_over: tuple[int, ...] = ()
     """The positions in `rules` of those whose job is over for good."""
     idle: bool = False
-    """Nothing in the mix that the player set can run (SC72): of a crew of several, for everybody in it."""
+    """Nothing in the mix that the player set can run (SC72): of a crew of several and a town mix, for everybody in it."""
+    people: tuple[PersonId, ...] = ()
+    """Of a crew of several and a town mix: those met who are in it, whether it has them now or a rule of their own does."""
+    idle_bp: int | None = None
+    """Of a town mix with something set: the part of the day that is set and that no job set in it can take (966), as whoever has the least
+    of it has it, since a hurt can leave one of them more. None: nothing is set, or it has nobody's day."""

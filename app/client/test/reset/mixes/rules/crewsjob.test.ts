@@ -10,7 +10,7 @@ import { all, one, press } from "../editor/helpers";
 const hers = (v: View, over: Partial<Wire["Day"]> = {}): View => {
   const job = { ...v.cards[1]!, ready_at: v.at + 3600, progress: { since: v.at, done_ms: 3_600_000, gain_ms: 1000, whole_ms: 7_200_000 }, work: 7200, stages: [{ stage: 1, done: false, takes: [], waits: [] }] };
   const mix = v.days[0]!.running ?? v.mixes[0]!.mix;
-  const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, job: job.card, active: mix, running: mix, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, ...over };
+  const day = { ...v.days[0]!, owner: "ann", name: "Ann", kind: "person", job: job.card, active: mix, running: mix, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, ...over };
   return { ...v, cards: v.cards.map((c) => (c.card === job.card ? job : c)), days: [{ ...v.days[0]!, job: null }, day] };
 };
 const run = { kind: "run" as const, times: 1, before_rules: false, after_job: null, held: null, card: "cut", name: "Cut", left_s: null, work: 40, done_work: 10, kept_stores: [], lacks: [], laid: [] };

@@ -106,6 +106,19 @@ class Picture:
     """How many times what falls in the opening. 0 where there is none."""
 
 
+class GroupKind(Enum):
+    TOWN_MIX = "town_mix"
+    CREW = "crew"
+    OWN_MIX = "own_mix"
+
+
+@dataclass(frozen=True)
+class Group:
+    kind: GroupKind
+    who: str
+    """Whose day is the group's: the town mix, the crew, or the person themselves."""
+
+
 @dataclass(frozen=True)
 class PersonView:
     """Somebody the player has met (SC60, SC72)."""
@@ -125,6 +138,12 @@ class PersonView:
     """Nothing in the mix that the player set for them can run (SC72)."""
     short_jobs: tuple[CardId, ...] = ()
     """The jobs they will go on by themselves that wait for a store (SC24). The card says what it lacks."""
+    group: Group | None = None
+    """None: they aren't in town, or are out on a job."""
+    goes_to: tuple[CrewId, ...] = ()
+    """The town mixes and crews that PlacePeople takes them to, the one they are at among them. Empty: they can't be moved."""
+    stays: str | None = None
+    """Why the player can't move them, in their crew's words (SC41). None: they can be moved, or the sheets don't say."""
 
 
 @dataclass(frozen=True)

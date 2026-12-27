@@ -9,7 +9,7 @@ const stored = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => { stored.set(k, v); } } });
 
 const hard = payload<Wire["Shown"]>("place/hard").view;
-const theirs = hard.days.slice(1).find((d) => !d.is_crew)!;
+const theirs = hard.days.slice(1).find((d) => d.kind === "person")!;
 const on = hard.mixes.find((m) => m.mix === (theirs.running ?? theirs.active))!;
 assert.ok(on && on.parts.length > 0, "the case is a day with a mix on it");
 

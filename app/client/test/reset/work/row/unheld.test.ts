@@ -44,7 +44,7 @@ press(p.root.querySelector(".th-edit")!);
 says(rows(p).map((r) => r.textContent).join("|"), /blue moss.*\+2 an hour/);
 
 // a line of somebody else's day
-const ann = (v: Wire["View"]): Wire["View"] => ({ ...v, days: [v.days[0]!, { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, active: mine!, running: mine!, job: null,
+const ann = (v: Wire["View"]): Wire["View"] => ({ ...v, days: [v.days[0]!, { ...v.days[0]!, owner: "ann", name: "Ann", kind: "person", active: mine!, running: mine!, job: null,
   rules: [], holding: [], passed: [], and_waits: [], rule_on: null, claims: [], job_parts: [{ card: "c01", share: 4000 }] }] });
 p = await with_(byHour, (v) => ann({ ...v, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, gives: [{ id: "moss", name: "blue moss" }], makes: [], hour, round_hour: null } : c)) }));
 press(p.root.querySelector(".th-edit")!);

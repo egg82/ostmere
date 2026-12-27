@@ -152,7 +152,7 @@ export class Drafts {
 function rowOf(view: Pick<View, "mixes" | "days">, mix: string, owner: string | undefined): View["days"][number] {
   const names = (d: View["days"][number]): boolean => [d.active, ...d.rules.map((r) => (r.kind === "mix" ? r.mix : null))]
     .some((m) => m !== null && holds(view.mixes, m, mix));
-  return view.days.find((d) => d.owner === owner) ?? view.days.find((d) => d.is_crew && names(d)) ?? view.days[0]!;
+  return view.days.find((d) => d.owner === owner) ?? view.days.find((d) => d.kind === "crew" && names(d)) ?? view.days[0]!;
 }
 
 function read(store: Store | null): [string, Draft][] {

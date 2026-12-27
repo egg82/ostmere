@@ -677,7 +677,8 @@
    {
     "owner": "player",
     "name": "You",
-    "is_crew": false,
+    "kind": "person",
+    "people": [],
     "person": null,
     "active": "m1",
     "running": "m1",
@@ -685,6 +686,7 @@
     "job_parts": [],
     "line_waits": [],
     "claims": [],
+    "idle": null,
     "stands_idle": false,
     "crew_has": null,
     "mix_has": null,
@@ -934,7 +936,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p01",
@@ -949,7 +954,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p02",
@@ -964,7 +972,10 @@
     "kept": "In bed until Thursday.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p03",
@@ -979,7 +990,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p04",
@@ -994,7 +1008,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p05",
@@ -1009,7 +1026,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p06",
@@ -1024,7 +1044,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p07",
@@ -1039,7 +1062,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p08",
@@ -1054,7 +1080,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p09",
@@ -1069,7 +1098,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p10",
@@ -1084,7 +1116,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p11",
@@ -1099,7 +1134,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p12",
@@ -1114,7 +1152,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p13",
@@ -1129,7 +1170,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p14",
@@ -1144,7 +1188,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p15",
@@ -1159,7 +1206,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p16",
@@ -1174,7 +1224,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p17",
@@ -1189,7 +1242,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p18",
@@ -1204,7 +1260,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p19",
@@ -1219,7 +1278,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p20",
@@ -1234,7 +1296,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p21",
@@ -1249,7 +1314,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p22",
@@ -1264,7 +1332,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p23",
@@ -1279,7 +1350,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p24",
@@ -1294,7 +1368,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p25",
@@ -1309,7 +1386,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p26",
@@ -1324,7 +1404,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p27",
@@ -1339,7 +1422,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p28",
@@ -1354,7 +1440,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p29",
@@ -1369,7 +1458,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p30",
@@ -1384,7 +1476,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p31",
@@ -1399,7 +1494,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p32",
@@ -1414,7 +1512,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p33",
@@ -1429,7 +1530,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p34",
@@ -1444,7 +1548,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p35",
@@ -1459,7 +1566,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p36",
@@ -1474,7 +1584,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p37",
@@ -1489,7 +1602,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p38",
@@ -1504,7 +1620,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    },
    {
     "person": "p39",
@@ -1519,7 +1638,10 @@
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "goes_to": [],
+    "stays": null
    }
   ],
   "places": [

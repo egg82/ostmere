@@ -2,6 +2,7 @@
 import { el, setText } from "../../../ui/dom";
 import type { Tab, TabContext } from "../../shell/home";
 import type { View } from "../../shell/screen";
+import { listedDays } from "../shares";
 import { personPick } from "../head";
 import { ruleList } from "./rules";
 
@@ -19,10 +20,10 @@ export function rulesTab(ctx: TabContext): Tab {
     shown = view;
     const day = view.days.find((d) => d.owner === owner) ?? view.days[0];
     setText(title, ctx.word("rules"));
-    who.node.hidden = view.days.length < 2;
+    who.node.hidden = listedDays(view).length < 2;
     list.node.hidden = !day;
     if (!day) return;
-    who.draw(view.days.map((d) => ({ id: d.owner, text: d.name })), day.owner);
+    who.draw(listedDays(view).map((d) => ({ id: d.owner, text: d.name })), day.owner);
     list.draw(view, day);
   }
 

@@ -6,7 +6,7 @@ from ashfall_app.api.game.base import Amount, Motion, Price, Progress, Thing
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
 from ashfall_app.game.drawn import Layer, Light
 from ashfall_app.game.told import LinkTo, Voice
-from ashfall_app.game.work import CardGroup, Matters
+from ashfall_app.game.work import CardGroup, DayKind, Matters
 
 DAY = 86_400
 NOW = 200 * DAY
@@ -102,5 +102,5 @@ def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:
     owner = Thing(id="player", name="You") if i == 0 else Thing(id="g1", name="The painters") if crew else PEOPLE[i]
-    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "stands_idle": False, "is_crew": crew, "person": None, "active": "m1", "running": "m1", "job": None, "job_parts": [], "line_waits": [], "job_has": None, "claims": [], "crew_has": None, "mix_has": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "may_add": [], 
+    return d.Day.model_validate({"owner": owner.id, "name": owner.name, "stands_idle": False, "kind": DayKind.CREW if crew else DayKind.PERSON, "people": [], "idle": None, "person": None, "active": "m1", "running": "m1", "job": None, "job_parts": [], "line_waits": [], "job_has": None, "claims": [], "crew_has": None, "mix_has": None, "rules": [], "passed": [], "rule_on": None, "holding": [], "and_waits": [], "may_add": [], 
                                  "full": [], **over})

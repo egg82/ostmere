@@ -57,7 +57,7 @@ assert.equal(gone.getAttribute("aria-disabled"), null);
 
 // the town's row: the mix is greyed
 const hard = payload<Wire["Shown"]>("place/hard").view;
-const theirs = hard.days.slice(1).find((d) => !d.is_crew)!;
+const theirs = hard.days.slice(1).find((d) => d.kind === "person")!;
 const on = theirs.running ?? theirs.active;
 const town = async (gone: Wire["View"]["mixes"][number]["retired"]): Promise<FakeEl[]> => {
   const q = await page(["place/hard"], (server) => {

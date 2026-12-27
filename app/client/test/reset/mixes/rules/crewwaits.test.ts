@@ -15,7 +15,7 @@ const open = async (mixed: boolean) => {
       const mix = mixed ? v.mixes[0]!.mix : null;
       const first = v.mixes[0]!.parts.find((x) => x.kind === "card")!;
       const card = mixed ? first.card : v.cards[1]!.card;
-      const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", is_crew: true, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null,
+      const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", kind: "crew", active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null,
         job_parts: mixed ? [] : [{ card, share: 6000 }], line_waits: [{ card, blocked: short }] };
       return { ...v, days: [v.days[0]!, crew] };
     });

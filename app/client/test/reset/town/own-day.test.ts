@@ -9,9 +9,9 @@ const hard = payload<Wire["Shown"]>("place/hard").view;
 const set = new Set(hard.days.map((d) => d.owner));
 const them = hard.people.find((x) => x.at_place?.id === "town" && !set.has(x.person))!;
 const job = hard.cards.find((c) => c.gives.some((s) => hard.stores.some((x) => x.store === s.id)))!;
-const theirs = hard.days.slice(1).find((d) => !d.is_crew)!;
+const theirs = hard.days.slice(1).find((d) => d.kind === "person")!;
 const mix = hard.mixes.find((m) => m.mix === (theirs.running ?? theirs.active))!;
-const day: Wire["Day"] = { ...theirs, owner: "one", name: them.name, is_crew: true, person: them.person };
+const day: Wire["Day"] = { ...theirs, owner: "one", name: them.name, kind: "crew", person: them.person };
 
 const town = async (card: string | null, parts: Wire["View"]["mixes"][number]["parts"] = mix.parts): Promise<Page> => {
   const change = (v: Wire["View"]): Wire["View"] => ({
@@ -59,7 +59,7 @@ assert.equal(bare.querySelector(".person-work")!.hidden, true);
 assert.equal(bare.querySelector(".card-give"), null);
 
 // while a crew of several has them (811), "with {crew}" stands where the mix would, and the press opens that crew's day
-const crew = hard.days.find((d) => d.is_crew)!;
+const crew = hard.days.find((d) => d.kind === "crew")!;
 day.crew_has = crew.owner;
 p = await town(job.card);
 const had = p.root.querySelectorAll(".townsfolk .to-person").filter((b) => b.parent!.querySelector(".person-name")?.textContent.startsWith(them.name));

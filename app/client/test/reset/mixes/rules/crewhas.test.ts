@@ -9,9 +9,9 @@ import { all, one, press } from "../editor/helpers";
 /** Ann's day on the player's first mix, with the second card as her crew's line and a claim beside it, and the crew's own row. */
 const hers = (v: View, over: Partial<Wire["Day"]> = {}, rowed = true): View => {
   const mix = v.days[0]!.running ?? v.mixes[0]!.mix;
-  const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew", mix_has: 0,
+  const day = { ...v.days[0]!, owner: "ann", name: "Ann", kind: "person", active: mix, running: mix, job: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew", mix_has: 0,
     job_parts: [{ card: v.cards[1]!.card, share: 6200 }], claims: [{ source: "rounds", name: "Rounds", share: 1800, fails: false }], ...over };
-  const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", is_crew: true, active: null, running: null, rules: [] };
+  const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", kind: "crew", active: null, running: null, rules: [] };
   return { ...v, days: [v.days[0]!, day, ...(rowed ? [crew] : [])] };
 };
 const open = async (over: Partial<Wire["Day"]> = {}, rowed = true) => {

@@ -6,6 +6,7 @@ from ashfall_app.economy.hands.people import Folk
 from ashfall_app.game.api import view
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
+from ashfall_app.game.work import DayKind
 from tests.game.shown.random_saves import random_save
 from tests.story.conftest import made
 
@@ -21,7 +22,7 @@ def test_every_worded_crew_that_works_in_the_sheets_has_a_row(made: Catalogue) -
         folk = Folk(seam.town(save.economy, made, facts_of(save, made, seam)))
         works = {crew for crew in folk.crew_of.values()
                  if crew not in folk.sole and folk.for_crew.get(crew) and f"crew:{crew}" in words}
-        rows = {CrewId(d.who): d for d in view(save, made).days if d.crew}
+        rows = {CrewId(d.who): d for d in view(save, made).days if d.kind is DayKind.CREW}
         assert works <= set(rows), seed
         for crew in works:
             row, seen = rows[crew], seen + 1

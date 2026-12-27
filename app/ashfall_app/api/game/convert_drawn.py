@@ -19,10 +19,16 @@ def picture(n: Names, p: drawn.Picture) -> wire.Picture:
     )
 
 
+def _group(n: Names, g: drawn.Group) -> wire.Group:
+    name = {drawn.GroupKind.TOWN_MIX: Named.TOWN_MIX, drawn.GroupKind.CREW: Named.CREW}.get(g.kind)
+    return wire.Group(kind=g.kind, owner=g.who, name=name and n.maybe(name, g.who))
+
+
 def people(n: Names, rows: Iterable[drawn.PersonView]) -> list[wire.Person]:
     return [wire.Person(
         person=p.person, name=n(Named.PERSON, p.person), face=p.face, in_crew=None if p.crew is None else n.thing(Named.CREW, p.crew),
         at_place=None if p.place is None else n.thing(Named.PLACE, p.place), doing=p.doing, kept=p.kept, card=p.card, stands_idle=p.idle, short_jobs=list(p.short_jobs),
+        in_group=None if p.group is None else _group(n, p.group), goes_to=list(p.goes_to), stays=p.stays,
     ) for p in rows]
 
 

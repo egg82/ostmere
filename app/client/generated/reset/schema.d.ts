@@ -849,13 +849,17 @@ export interface components {
         };
         /**
          * Day
-         * @description One person's or crew's row.
+         * @description One person's, crew's or town mix's row.
          */
         Day: {
             owner: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
-            /** Is Crew */
-            is_crew: boolean;
+            kind: components["schemas"]["DayKind"];
+            /**
+             * People
+             * @description The people in a crew of several or on a town mix, each in the view's `people`. Empty on any other day.
+             */
+            people: components["schemas"]["Id"][];
             /** @description On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day. */
             person: components["schemas"]["Id"] | null;
             /** @description The mix the player chose. */
@@ -871,7 +875,7 @@ export interface components {
             job_parts: components["schemas"]["JobPart"][];
             /**
              * Line Waits
-             * @description On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day.
+             * @description On the day of a crew of several or a town mix, its lines that wait, in the mix or out of it. Empty on any other day.
              */
             line_waits: components["schemas"]["LineWait"][];
             /**
@@ -879,6 +883,11 @@ export interface components {
              * @description On somebody else's day, the claims beside `job` or `job_parts`.
              */
             claims: components["schemas"]["Claim"][];
+            /**
+             * @description On a town mix with something set, the part of the day that is set and that no job set in it can take now. The part that isn't set is
+             *     what the shares of its mix leave. Null: nothing is set, or nobody's day is its.
+             */
+            idle: components["schemas"]["Share"] | null;
             /**
              * Stands Idle
              * @description Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied.
@@ -950,6 +959,11 @@ export interface components {
              */
             empty: components["schemas"]["Id"][];
         };
+        /**
+         * DayKind
+         * @enum {string}
+         */
+        DayKind: "person" | "crew" | "town_mix";
         /**
          * DayLine
          * @description A line of the chronicle.
@@ -1176,6 +1190,22 @@ export interface components {
             /** Tallies */
             tallies: components["schemas"]["Count"][];
         };
+        /**
+         * Group
+         * @description Whom somebody stands with on Town.
+         */
+        Group: {
+            kind: components["schemas"]["GroupKind"];
+            /** @description Whose row of `days` is the group's: the town mix's, the crew's, or their own on a mix of their own. A crew may have no row. */
+            owner: components["schemas"]["Id"];
+            /** @description Null: on a mix of their own, or in a crew that has no name. */
+            name: components["schemas"]["Words"] | null;
+        };
+        /**
+         * GroupKind
+         * @enum {string}
+         */
+        GroupKind: "town_mix" | "crew" | "own_mix";
         /** Guard */
         Guard: {
             guard: components["schemas"]["Id"];
@@ -1910,6 +1940,16 @@ export interface components {
              * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.
              */
             short_jobs: components["schemas"]["Id"][];
+            /** @description Null: they aren't in town, or are out on a job. */
+            in_group: components["schemas"]["Group"] | null;
+            /**
+             * Goes To
+             * @description The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives
+             *     them a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved.
+             */
+            goes_to: components["schemas"]["Id"][];
+            /** @description Why they can't be moved. Null: they can, or nothing says why. */
+            stays: components["schemas"]["Words"] | null;
         };
         /**
          * Pick

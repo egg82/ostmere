@@ -5,10 +5,12 @@ import type { ScreenContext, View } from "../shell/screen";
 type Day = View["days"][number];
 export type Person = View["people"][number];
 
-/** Their own day, or their crew's: while a crew has them, and where they have none of their own. */
+/** Their own day, or their crew's: while a crew has them, and where they have none of their own. On a town mix, its day while no mix of
+ *  their own runs. */
 export function idleDay(view: View, person: Person): Day | undefined {
   const own = view.days.find((d) => (d.person ?? d.owner) === person.person);
-  const crew = own ? own.crew_has : person.in_crew?.id;
+  const towns = !own?.running && person.in_group?.kind === "town_mix" ? person.in_group.owner : null;
+  const crew = towns ?? (own ? own.crew_has : person.in_crew?.id);
   return view.days.find((d) => d.owner === crew) ?? own;
 }
 

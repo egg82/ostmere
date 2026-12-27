@@ -9,7 +9,7 @@ import type { Editing } from "../editing";
 import { idleIn, idlePercent, nameOf, noMixOn, rowWaits, stalled } from "../facts";
 import { byRule } from "../list/list";
 import type { Row } from "./rows";
-import { counted, HALF, keyOf, refOf, shareOf, wholes, WHOLE, type Ref } from "../shares";
+import { counted, HALF, keyOf, refOf, shareOf, townMixOf, wholes, WHOLE, type Ref } from "../shares";
 
 type Preview = Wire["Preview"] | null;
 
@@ -35,8 +35,9 @@ export function idleSaid(day: number | null, parts: Editing["draft"]["now"], mix
 /** "on now" of the mix being edited, or which other one is. Nothing while none of theirs is on. */
 export function stateOf(ctx: ScreenContext, now: Editing): string {
   const { view, day, mix } = now;
-  if (now.onTown && day.job === null && day.crew_has === null) return ctx.word("town_open");
-  const other = view.mixes.find((m) => m.mix === (day.running ?? day.active));
+  const towns = now.onTown ? townMixOf(view, day)?.running ?? null : null;
+  if (now.onTown && towns === null && day.job === null && day.crew_has === null) return ctx.word("town_open");
+  const other = view.mixes.find((m) => m.mix === (day.running ?? day.active ?? towns));
   if (noMixOn(day) || other?.retired) return "";   // a stopped mix is never on (SC43)
   if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
   if (other === mix) return ctx.word("rule_on");

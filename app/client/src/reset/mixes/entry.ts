@@ -13,7 +13,7 @@ import { refOf, wholes, WHOLE } from "./shares";
 
 /** Whose day it is, by the word for a person or for a crew. A crew of one named person is that person. */
 export function dayName(ctx: ScreenContext, day: View["days"][number]): string {
-  return day.is_crew && day.person === null ? ctx.word("day_of_crew", { crew: day.name }) : ctx.word("day_of", { person: day.name });
+  return day.kind === "crew" && day.person === null ? ctx.word("day_of_crew", { crew: day.name }) : ctx.word("day_of", { person: day.name });
 }
 
 /** Under the head's button, over the cards. */

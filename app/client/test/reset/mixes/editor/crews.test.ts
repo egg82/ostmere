@@ -14,7 +14,7 @@ const job = (id: string, share: number) => ({ kind: "card" as const, card: id, s
 const inner = (mix: string, share: number) => ({ kind: "mix" as const, mix, share });
 const mix = (id: string, ...parts: Wire["Mix"]["parts"]): Wire["Mix"] => ({ mix: id, name: id, parts, retired: null });
 const player = { ...base.days[0]!, active: null, running: null, rules: [], may_add: ["ours"] };
-const hers = { ...player, owner: "n1", is_crew: true, may_add: ["theirs"], active: "hers", running: "hers" };
+const hers = { ...player, owner: "n1", kind: "crew", may_add: ["theirs"], active: "hers", running: "hers" };
 const view = {
   ...base,
   cards: [card("any", false), card("ours", true), card("theirs", true)],
