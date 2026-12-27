@@ -20,8 +20,10 @@ from tests.game.opening.player import begun, catalogue
 from tests.story.small import flag
 
 COLD = FeltView(StateId("cold"), "cold", "-20% hands speed", Tone.COLD)
-HUNGRY = FeltView(StateId("hungry"), "hungry", "+50% energy drain", Tone.HUNGRY)
-TIRED = FeltView(StateId("tired"), "tired", "-50% hands speed", Tone.TIRED)
+HUNGRY = FeltView(StateId("hungry"), "hungry", "+50% energy drain", Tone.HUNGRY,
+                  brought=FeltOutView("You haven't had enough to eat.", None))
+TIRED = FeltView(StateId("tired"), "tired", "-50% hands speed", Tone.TIRED,
+                  brought=FeltOutView("You've been on your feet too long without a rest.", None))
 
 
 def small() -> Catalogue:
@@ -52,7 +54,8 @@ def test_a_need_is_told_while_it_is_on_and_has_opened_in_the_records_order() -> 
 def test_the_wire_has_each() -> None:
     sent = wire_view(replace(made_view(), felt=(COLD, TIRED))).model_dump(mode="json")["felt"]
     assert sent == [{"need": "cold", "name": "cold", "costs_now": "-20% hands speed", "tone": "cold", "need_out": None, "brought": None, "helps": [], "waiting": [], "new_rule": None},
-                    {"need": "tired", "name": "tired", "costs_now": "-50% hands speed", "tone": "tired", "need_out": None, "brought": None, "helps": [], "waiting": [], "new_rule": None}]
+                    {"need": "tired", "name": "tired", "costs_now": "-50% hands speed", "tone": "tired", "need_out": None,
+                     "brought": {"text": "You've been on your feet too long without a rest.", "leads": None}, "helps": [], "waiting": [], "new_rule": None}]
 
 
 def low(save: Save, *stores: str) -> Save:

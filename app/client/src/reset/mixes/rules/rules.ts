@@ -93,8 +93,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     const { view, day } = list.now!;
     const none: Draft = { kind: null, when: null, and_when: null };
     for (const slot of ["when", "and_when"]) list.own.delete(`${DRAFT} ${slot}`);
-    list.draft = filled ? { kind: "tap", when: filled.when, and_when: null, card: filled.card, name: filled.name ?? null }
-      : value === undefined ? none : close(view, waitsOn(view, day, none, value, true), isSet(list, DRAFT));
+    list.draft = filled ? { kind: "tap", when: filled.when, and_when: null, card: filled.card, name: filled.name ?? null } : value === undefined ? none : close(view, waitsOn(view, day, none, value, true), isSet(list, DRAFT));
     list.open = DRAFT;
     list.redraw();
     return rowOf(list, DRAFT);
@@ -108,8 +107,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
 
   function show({ rule, store, filled }: Pick<Where, "rule" | "store" | "filled">): void {
     if (!list.now) return;
-    if (filled) { if (list.now.day.rules.length < MOST_RULES) begin(undefined, filled)?.focus(); return; }
-    if (store !== undefined) { if (list.now.day.rules.length < MOST_RULES) begin(`store ${store}`)?.focus(); return; }
+    if (store !== undefined || filled) { if (list.now.day.rules.length < MOST_RULES) begin(store === undefined ? undefined : `store ${store}`, filled)?.focus(); return; }
     if (rule === undefined || !list.now.day.rules[rule]) return;
     list.draft = null;
     list.open = idAt(list, rule);

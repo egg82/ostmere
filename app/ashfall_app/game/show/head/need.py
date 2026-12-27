@@ -73,7 +73,8 @@ def _why_opening(d: Desk, one: FeltView, behind: StoreId | None) -> FeltOutView 
     """Cold says the chip's own line about its fire. The others have a line that leads nowhere."""
     if one.tone == Tone.COLD:
         return _leads(one.need_out.text, behind) if one.need_out and behind else None
-    return FeltOutView(d.words.own[f"state:need_why_{one.tone}_first"], None)
+    text = d.words.own.get(f"state:need_why_{one.tone.value}_first")
+    return None if text is None else FeltOutView(text, None)
 
 
 def _leads(text: str, store: StoreId) -> FeltOutView:
