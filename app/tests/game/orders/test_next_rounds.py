@@ -4,7 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app.economy.state import CardState, Queued, QueuedRun, QueuedTap
+from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.state import CardState, QueuedRun, QueuedTap
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
@@ -25,7 +26,7 @@ def sheets() -> None:
     catalogue()
 
 
-def stocked(entry: Queued, wattle: int = 0) -> Save:
+def stocked(entry: QueuedTap | QueuedRun, wattle: int = 0) -> Save:
     """60 damp wood, 30 roots, and `entry` in Next."""
     save = bare(9, 60)
     now = save.economy.time
@@ -47,9 +48,9 @@ UNDER_WAY = [
 
 
 @pytest.mark.parametrize(("entry", "store", "seconds", "held"), UNDER_WAY)
-def test_more_of_one_job_holds_its_next_round_while_one_is_under_way(entry: Queued, store: StoreId, seconds: int, held: tuple[tuple[CardId, int], ...]) -> None:
+def test_more_of_one_job_holds_its_next_round_while_one_is_under_way(entry: QueuedTap | QueuedRun, store: StoreId, seconds: int, held: tuple[tuple[CardId, int], ...]) -> None:
     save = later(stocked(entry), seconds)
-    assert save.economy.days["player"].tap == entry.card, "a round is under way"
+    assert save.economy.days[PLAYER].tap == entry.card, "a round is under way"
     assert holds(save, store) == held
 
 
@@ -63,10 +64,10 @@ AWAY = [
 
 
 @pytest.mark.parametrize(("entry", "store", "seconds", "held"), AWAY)
-def test_the_next_round_is_held_while_the_player_is_away(entry: Queued, store: StoreId, seconds: int, held: tuple[tuple[CardId, int], ...]) -> None:
+def test_the_next_round_is_held_while_the_player_is_away(entry: QueuedTap | QueuedRun, store: StoreId, seconds: int, held: tuple[tuple[CardId, int], ...]) -> None:
     """Nothing is asked of the game from the start of Next to then."""
     save = later(stocked(entry), seconds)
-    assert save.economy.days["player"].tap == entry.card, "a round is under way"
+    assert save.economy.days[PLAYER].tap == entry.card, "a round is under way"
     assert holds(save, store) == held
 
 
@@ -89,4 +90,4 @@ def test_the_row_under_way_says_of_no_store_that_it_is_kept() -> None:
     economy = later(done(replace(save, economy=replace(save.economy, stores=stores)), SetQueue((QueuedTap(COOK, times=2),))), 1).economy
     queue = (QueuedTap(SMOKE), *economy.orders.queue)
     page = view(replace(save, economy=replace(economy, orders=replace(economy.orders, queue=queue))), catalogue()[0])
-    assert economy.days["player"].tap == COOK and not page.queue.rows[1].kept
+    assert economy.days[PLAYER].tap == COOK and not page.queue.rows[1].kept
