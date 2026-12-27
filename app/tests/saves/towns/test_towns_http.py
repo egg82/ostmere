@@ -205,7 +205,8 @@ def test_the_book_is_that_of_the_view_the_page_holds_and_moves_nothing(town: Tow
 def test_one_request_says_when_each_try_would_have_a_job_done(town: Town, caplog: pytest.LogCaptureFixture):
     ready(town)
     before = town.row()
-    send: dict[str, Any] = {"kind": "send", "card": "chore", "person_ids": []}
+    # an entry of Next goes on to the stage's end, where a tap is one step of it
+    send: dict[str, Any] = {"kind": "set_queue", "queue": [{"kind": "tap", "card": "chore", "until_stages": 1}]}
     caplog.clear()
     with caplog.at_level(logging.INFO, "ashfall.towns"):
         got = town.post("/times", {"after": 1, "card": "chore", "trying": [NO, send, send]}).json()
