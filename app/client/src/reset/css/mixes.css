@@ -214,12 +214,16 @@
 .hands-draft { color: var(--ink-dim); }
 .th-says { display: flex; flex-wrap: wrap; gap: 0 .75rem; margin: 0; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
 .hands-wasted::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }   /* a full store's mark, as on Stores and in the strip */
-/* one job has the hands: it lies over the split and its legend, which keep the place's height */
-.th-what { display: grid; grid-column: 1 / -1; min-height: calc(var(--t-meta) * 1.2 + 6px); }
+/* one job has the hands: its row, with the ground of the tile in hand, lies over the split and its legend. The row is in the place
+   while unseen too, so the place is one height in both states */
+.th-what { display: grid; grid-column: 1 / -1; }
 .th-what > * { grid-area: 1 / 1; min-width: 0; }
 .th-mixed { display: grid; gap: 6px; align-content: start; }
 .th-what.one > .th-mixed, .th-what:not(.one) > .th-one { visibility: hidden; }
-.th-head .th-one { align-self: center; padding: 0; }
+.th-head .th-one { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; justify-content: space-between; align-content: center; align-items: center; gap: 0 .6rem; box-sizing: border-box; min-height: 48px; padding: .3rem .7rem calc(.3rem + 6px); overflow: hidden; border-radius: 2px; color: var(--ink-hi); }
+.th-one > .mt-job-name { min-width: 0; margin-right: auto; overflow-wrap: anywhere; }
+.th-one > .mt-job-when { font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+.th-head .th-one .card-fill::after { height: 6px; }   /* as thick as the split */
 .th-mixsays { display: grid; min-width: 0; }
 .th-after { font-size: var(--t-meta); color: var(--ink); }
 .th-head > .refused:empty { display: none; }
