@@ -7,10 +7,10 @@ import { onStore, rulesOpen } from "../mixes/rules/ruleset";
 import { keyOf, refOf, shareIn } from "../mixes/shares";
 import { fill } from "../places/townsrow";
 import { span } from "../shell/clock";
-import { itemsStored, UNITS_PER_ITEM } from "../shell/amounts";
+import { itemsStored } from "../shell/amounts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
-import { emptyAt, wasteAt } from "./storeorder";
+import { emptyAt, heldOf, wasteAt } from "./storeorder";
 
 /** Whose job it is, the player's own day first. Null: nobody does it. */
 function doneBy(view: View, card: string): { share: number; said: string; to: Where } | null {
@@ -49,10 +49,9 @@ function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
 
 /** What each entry of Next holds of it, which leads to Next at that entry. */
 function heldLines(ctx: ScreenContext, store: Store): Line[] {
-  return store.held_by.flatMap((h) => {
-    if (h.units < UNITS_PER_ITEM) return [];
+  return heldOf(store).map((h) => {
     const n = itemsStored(store, h.units);
-    return [{ key: `held ${h.card}`, cls: "rate-held", says: [text("span", ctx.word("held_for", { n, card: h.name }))], to: { page: "next" as const, id: h.card } }];
+    return { key: `held ${h.card}`, cls: "rate-held", says: [text("span", ctx.word("held_for", { n, card: h.name }))], to: { page: "next" as const, id: h.card } };
   });
 }
 
