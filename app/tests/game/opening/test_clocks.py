@@ -8,7 +8,7 @@ from ashfall_app.design.cards import Again, Mark
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import BeatId
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.state import CardShare
+from ashfall_app.economy.state import CardShare, QueuedTap
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.actions import SaveMix, Send, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
@@ -59,9 +59,9 @@ def test_a_tapped_one_is_listed_and_runs_beside_everything_else_once_for_each_ta
         got = act(save, MADE, now, Send(RACK, ()), save.actions)
         assert isinstance(got, Done)
         twice = act(got.save, MADE, now + 1, Send(RACK, ()), got.save.actions)
-        assert not isinstance(twice, Done) and twice.why is Why.GONE
-        save = advance(got.save, MADE, now + 99).save
-        assert save.economy.cards[RACK].stage == n
+        assert isinstance(twice, Done) and twice.save.economy.orders.queue == (QueuedTap(RACK, times=2, began=2 * (n - 1)),)
+        save = advance(twice.save, MADE, now + 99).save
+        assert (save.economy.cards[RACK].stage, save.economy.orders.queue) == (2 * n, ())
 
 
 def test_a_cut_anywhere_gives_the_same_save() -> None:
