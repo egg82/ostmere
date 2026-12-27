@@ -36,10 +36,10 @@ def has(loop: Played) -> str:
 
 
 def test_one_whose_store_only_fills_is_passed_over_and_goes_first_as_the_hands_come_free() -> None:
-    loop = through(lined(run("soup"), run("rest"), run("rest", 2), run("rest", 3)), 1)
+    loop = through(lined(run("soup"), run("rest"), run("rest"), run("rest")), 1)
     assert has(loop) == "rest" and loop.economy.orders.queue[0] == run("soup")
     assert has(through(loop, 4 * HOUR - 1)) == "rest", "the store has it since the third hour, and nobody is stopped for it"
-    assert has(through(loop, 4 * HOUR + 1)) == "soup" and loop.economy.orders.queue[-1] == run("rest", 3)
+    assert has(through(loop, 4 * HOUR + 1)) == "soup" and loop.economy.orders.queue[-1] == run("rest")
 
 
 def test_with_the_hands_free_it_starts_the_second_its_store_has_it() -> None:
@@ -62,7 +62,7 @@ def test_with_a_floor_under_its_store_it_starts_the_second_the_store_has_its_pri
 def test_a_party_job_in_the_queue_turns_at_what_it_takes_to_start_with_its_food(strips: int) -> None:
     """Six strips for each of the two who go and three for the far way: the start test asks all of it, and so does the mark."""
     walk = replace(holding(strips=strips), cards={JOB: CardState(next_party=(A, B))})
-    walk = replace(walk, orders=replace(walk.orders, queue=(QueuedTap(JOB, 1),)))
+    walk = replace(walk, orders=replace(walk.orders, queue=(QueuedTap(JOB),)))
     town = begun(walk, small(*FOOD, cards=(WALK,)), way("far"), out=12).now().town
     assert (Wait.PILE in waits(town, WALK)) == (strips < 15)
     assert tap_turns(town) == [(StoreId("strips"), units(15))]
@@ -95,7 +95,7 @@ def test_nothing_makes_what_it_lacks_for_it() -> None:
 
 def rolled(seed: int) -> Played:
     roll = Random(seed)
-    kinds = (run("soup"), run("soup", 2), run("rest"), run("rest", 2), run("dear"), POTS, DIGS, cutting(roll.randint(1, 6)),
+    kinds = (run("soup"), run("soup"), run("rest"), run("rest"), run("dear"), POTS, DIGS, cutting(roll.randint(1, 6)),
              QueuedMix(MixId("pot"), StoreAt(StoreId("meals"), units(roll.randint(1, 4)))))
     low, high = sorted(roll.sample(range(1, 7), 2))
     rules: tuple[Rule, ...] = (

@@ -79,7 +79,7 @@ def test_the_rest_in_a_mix(made: Catalogue, young: Save, stops: list[int]) -> No
 def test_a_run_over_a_full_store(made: Catalogue, young: Save, stops: list[int]) -> None:
     town = left_with(full_of(young, made, WOOD), TapRule(OnStore(WOOD, True, ShareMark(7000), ShareMark(4000)), CUT), queue=(QueuedRun(CUT), QueuedRun(CUT)))
     after = api.advance(town, made, 2 * HOUR).save
-    assert after.economy.tallies[WORKED + CUT] > 500 * 4000 and not after.economy.orders.queue
+    assert after.economy.tallies[WORKED + CUT] > 500 * 4000 and after.economy.orders.queue == town.economy.orders.queue, "the rule's rounds are none of theirs"
     assert 0 < len(stops) <= 110, "53 as this was written"
 
 

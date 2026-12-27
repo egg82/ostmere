@@ -41,10 +41,10 @@ def cut(catalogue: Catalogue, *then: Queued) -> Save:
 
 
 def test_it_takes_the_hands_and_the_job_stands_right_behind_it_with_what_was_done() -> None:
-    catalogue, waits = made(), QueuedTap(SECOND, 1)
+    catalogue, waits = made(), QueuedTap(SECOND)
     save = cut(catalogue, waits)
     assert has_hands(save) == BREW
-    assert save.economy.orders.queue == (QueuedRun(BREW), QueuedTap(FIRST, 1), waits)
+    assert save.economy.orders.queue == (QueuedRun(BREW), QueuedTap(FIRST), waits)
     work = save.economy.cards[FIRST].work
     assert work is not None and work.start_value == HAND_HOUR
 
@@ -105,7 +105,7 @@ def test_it_does_not_cut_in_on_another_cure() -> None:
 def test_a_tap_is_of_a_line_that_stands_first() -> None:
     catalogue = made()
     save = at_work(catalogue)
-    for queue in ((), (QueuedTap(SECOND, 1), QueuedRun(BREW))):
+    for queue in ((), (QueuedTap(SECOND), QueuedRun(BREW))):
         assert act(save, catalogue, NOW, SetQueue(queue, tapped=True), save.actions) == Refusal(Why.BAD_SHAPE)
 
 

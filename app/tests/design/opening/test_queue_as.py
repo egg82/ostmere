@@ -28,7 +28,7 @@ def test_every_opening_card_is_taken_by_the_queue_and_the_rules_as_the_view_says
     for card in (c for c in made.cards.values() if c.stretch == OPENING):
         says = queues_as(card, facts)
         seen.add(says)
-        got = (taken(SetQueue((QueuedTap(card.id, 1),))), taken(SetQueue((QueuedRun(card.id),))), taken(SetRules(PLAYER, (TapRule(low, card.id),))))
+        got = (taken(SetQueue((QueuedTap(card.id),))), taken(SetQueue((QueuedRun(card.id),))), taken(SetRules(PLAYER, (TapRule(low, card.id),))))
         assert got == (says is Queueing.TAP, says is Queueing.RUN, says is not None), card.id
     assert seen == {Queueing.TAP, Queueing.RUN, None}, "the opening has one of each, or this checks less than it says"
     shown = view(save, made).cards
@@ -45,6 +45,6 @@ def test_of_the_later_stretches_a_line_of_the_mix_alone_is_run_by_a_tap_and_none
         says = queues_as(card, facts)
         seen.add(says)
         assert says is (Queueing.RUN if card.standing and runs_by_tap(card) else None), card.id
-        for action in (SetQueue((QueuedTap(card.id, 1),)), SetQueue((QueuedRun(card.id),)), SetRules(PLAYER, (TapRule(low, card.id),))):
+        for action in (SetQueue((QueuedTap(card.id),)), SetQueue((QueuedRun(card.id),)), SetRules(PLAYER, (TapRule(low, card.id),))):
             assert isinstance(doing.change(save, made, town, action, Seam()), Refusal), card.id
     assert seen == {Queueing.RUN, None}

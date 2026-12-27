@@ -53,7 +53,7 @@ def line_at_work(catalogue: Catalogue, do: SetQueue | SetRules) -> Save:
 
 
 def queued_line(catalogue: Catalogue) -> Save:
-    return line_at_work(catalogue, SetQueue((QueuedRun(CHOP), QueuedTap(SECOND, 1))))
+    return line_at_work(catalogue, SetQueue((QueuedRun(CHOP), QueuedTap(SECOND))))
 
 
 def ruled_line(catalogue: Catalogue) -> Save:
@@ -71,7 +71,7 @@ def lacks(save: Save, catalogue: Catalogue) -> Refusal | None:
     return next(c.lacks for c in view(save, catalogue).cards if c.card == RING)
 
 
-@pytest.mark.parametrize(("put", "queue"), [(by_entry, (QueuedTap(SECOND, 1), QueuedTap(FIRST, 1))), (by_rule, ()), (rule_off, (QueuedTap(FIRST, 1),))])
+@pytest.mark.parametrize(("put", "queue"), [(by_entry, (QueuedTap(SECOND), QueuedTap(FIRST))), (by_rule, ()), (rule_off, (QueuedTap(FIRST),))])
 def test_it_takes_the_hands_from_a_card_that_an_entry_or_a_rule_has(put: Callable[[Save], Save], queue: tuple[Queued, ...]) -> None:
     """A card whose rule is off goes to the front of the queue, as any job that is cut in on does."""
     catalogue = made()

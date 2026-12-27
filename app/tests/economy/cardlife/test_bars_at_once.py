@@ -154,7 +154,7 @@ def test_they_stop_short_of_a_need(watch: Watch) -> None:
 
 def test_they_stop_at_the_count_that_an_entry_of_the_queue_asks_for(watch: Watch) -> None:
     made = game(room("stone", 1000))
-    after = watch.same(made, town(made, queue=(QueuedTap(REST.id, 20),), mix={"dig": 10_000})).economy
+    after = watch.same(made, town(made, queue=(QueuedTap(REST.id, times=20),), mix={"dig": 10_000})).economy
     assert (state_of(after, REST.id).stage, there(after, "stone"), after.orders.queue) == (20, 70, ())
 
 

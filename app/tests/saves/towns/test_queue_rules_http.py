@@ -282,7 +282,7 @@ def test_a_queued_card_that_can_no_longer_be_tapped_stays_and_can_be_put_in_a_ne
     page.dusk()
     assert [c["queue_as"] for c in page.view["cards"] if c["card"] == "lamp"] in ([], [None])
     page.done(_queue(_tap("rack", 1), LAMP_TAP))
-    assert town.save().economy.orders.queue == (QueuedTap(CardId("rack"), 1), QueuedTap(CardId("lamp"), 1))
+    assert town.save().economy.orders.queue == (QueuedTap(CardId("rack")), QueuedTap(CardId("lamp")))
 
 
 @pytest.mark.parametrize("rows", [(_tap("lamp", 2),), ({"kind": "run", "card": "lamp"},), (LAMP_TAP, LAMP_TAP)])

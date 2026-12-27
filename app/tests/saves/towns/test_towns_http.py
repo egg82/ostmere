@@ -206,7 +206,7 @@ def test_one_request_says_when_each_try_would_have_a_job_done(town: Town, caplog
     ready(town)
     before = town.row()
     # an entry of Next goes on to the stage's end, where a tap is one step of it
-    send: dict[str, Any] = {"kind": "set_queue", "queue": [{"kind": "tap", "card": "chore", "until_stages": 1}]}
+    send: dict[str, Any] = {"kind": "set_queue", "queue": [{"kind": "tap", "card": "chore", "times": 1}]}
     caplog.clear()
     with caplog.at_level(logging.INFO, "ashfall.towns"):
         got = town.post("/times", {"after": 1, "card": "chore", "trying": [NO, send, send]}).json()

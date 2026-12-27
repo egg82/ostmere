@@ -32,7 +32,7 @@ def test_over_a_rules_mix() -> None:
 
 @pytest.mark.parametrize(("rules", "sends", "behind"), [
     ((TapRule(TIRED, FIRST),), (), ()),
-    ((), (Send(FIRST, ()),), (QueuedTap(FIRST, 1),))],
+    ((), (Send(FIRST, ()),), (QueuedTap(FIRST),))],
     ids=["a rule's job", "their own"])
 def test_over_a_job(rules: tuple[Rule, ...], sends: tuple[Action, ...], behind: tuple[QueuedTap, ...]) -> None:
     catalogue = made()

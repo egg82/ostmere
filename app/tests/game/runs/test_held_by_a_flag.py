@@ -140,7 +140,7 @@ def test_whoever_is_on_it_finishes_the_round_and_starts_no_other(made: Catalogue
 
 def test_a_held_build_starts_no_stage_until_the_flag_stops(made: Catalogue) -> None:
     sheets = holding(made, BUILD)
-    dark = done(night(pinned(sheets), sheets), sheets, SetQueue((QueuedTap(BUILD, 1),)))
+    dark = done(night(pinned(sheets), sheets), sheets, SetQueue((QueuedTap(BUILD),)))
 
     waiting = on(dark, sheets, dark.economy.time + HOUR)
     morning = on(waiting, sheets, dark.calendar.first_dawn + 1)
