@@ -5,6 +5,8 @@ import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.effects import Do
+from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.state import CardState
 from ashfall_app.economy.stores import amount_in, stocked
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -35,7 +37,7 @@ def holding(save: Save, **stores: int) -> Save:
 
 @pytest.fixture(scope="module")
 def late(made: Catalogue) -> Save:
-    """With a room for meals of 100."""
+    """With the room behind the door relined, which adds 100 meals."""
     save = late_save(Ids.of(made))
     return replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("reline"): CardState(stage=1)}))
 
@@ -54,6 +56,8 @@ def town(made: Catalogue) -> Save:
     ("lay_to_dry", 30, False),    # comes again, and fits in the room: it stops at it
 ])
 def test_a_card_says_which_of_its_loads_goes_in_whole(made: Catalogue, late: Save, card: str, meals: int, whole: bool) -> None:
+    room = EffectId("ii-7/r_room_open")
+    made = replace(made, effects={**made.effects, room: replace(made.effects[room], op=Do.SET)})   # the town's meals have no limit it could add to
     d = desk(holding(late, meals=meals, dry_wood=meals), made, Seam())
     seen = card_view(d, made.cards[CardId(card)], None, False)
     store = StoreId("dry_wood" if card == "lay_to_dry" else "meals")

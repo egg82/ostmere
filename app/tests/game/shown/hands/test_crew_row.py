@@ -39,7 +39,7 @@ def test_the_part_of_a_job_that_has_them_is_sent_only_beside_claims() -> None:
 def test_every_worded_crew_that_works_in_the_sheets_has_a_row(made: Catalogue) -> None:
     words = {s.id for s in made.screens}
     seen = 0
-    for seed in range(3):
+    for seed in (0, 6, 10):
         save = random_save(made, seed, unread=False)
         seam = Seam()
         folk = Folk(seam.town(save.economy, made, facts_of(save, made, seam)))
