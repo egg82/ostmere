@@ -114,14 +114,14 @@ export class PersonSheet {
     // somebody who is a crew of one is on their own under the crew's id too
     const own = p.in_group?.kind === "own_mix" || p.in_group?.owner === day?.owner;
     const move = (to: string): Action => ({ kind: "place_people", person_ids: [p.person], goes_to: to });
-    const back = own && day ? { kind: "run_mix" as const, owner: day.owner, mix: day.active } : p.in_group ? move(p.in_group.owner) : null;
+    const back = own && day ? day.person !== null ? move(day.owner) : { kind: "run_mix" as const, owner: day.owner, mix: day.active } : p.in_group ? move(p.in_group.owner) : null;
     const at = (id: string, name: string): To => ({ id, name, press: p.in_group?.owner === id ? null : () => { void this.send(move(id), back); } });
     const places = [
       ...view.days.filter((d) => d.kind === "town_mix" && p.can_go.includes(d.owner)).map((d) => at(d.owner, d.name)),
       ...this.toDay ? [{ id: "new_town_mix", name: this.ctx.word("new_town_mix"), press: () => { this.newTownMix(p.person, back); } }] : [],
       ...p.crews_to_go.filter((c) => c.id !== day?.owner).map((c) => at(c.id, c.name)),
     ];
-    if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { this.ownMix(day, back); } });
+    if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { if (day.person !== null) void this.send(move(day.owner), back); else this.ownMix(day, back); } });
     const now = this.ctx.word("now"), keep = held(this.places);
     fill(this.places, [p.person, now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), back], () => places.map((to) => {
       const li = el("li"), tile = el(to.press ? "button" : "div", to.press ? "quiet-button person-place" : "person-place theirs", to.name);

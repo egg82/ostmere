@@ -105,7 +105,7 @@ def ordered(town: Town, order: Order) -> Economy:
             day = replace(economy.days.get(who, Day(None)), active=mix, given=False, own=None if mix else economy.days.get(who, Day(None)).own)
             # a day with nothing left in it has no row, as before anything was set
             days = {**economy.days, who: day} if day != Day(None) else {w: d for w, d in economy.days.items() if w != who}
-            return replace(economy, days=days)
+            return replace(economy, days=days, placed=town_mixes.back_on(economy, who, one_named(town)) if mix else economy.placed)
         case RulesSet(who, rules):
             day = economy.days.get(who, Day(None))
             held, and_held = [replace(day.rules[n], and_when=None) for n in day.on], [_second(day.rules[n]) for n in day.and_on]

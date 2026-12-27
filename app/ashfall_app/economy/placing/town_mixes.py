@@ -64,15 +64,23 @@ def deleted(economy: Economy, mix: CrewId) -> Economy:
                    days={who: day for who, day in economy.days.items() if who != mix})
 
 
+def back_on(economy: Economy, whose: PersonId | CrewId, sole: Mapping[CrewId, PersonId]) -> Mapping[PersonId, CrewId]:
+    """The mix of whoever is a crew of one is that crew's: put on it, they are back there from wherever they were put."""
+    of = next(((crew, who) for crew, who in sole.items() if whose in (crew, who)), None)
+    return economy.placed if of is None or economy.placed.get(of[1], of[0]) == of[0] else {**economy.placed, of[1]: of[0]}
+
+
 def placed(economy: Economy, people: tuple[PersonId, ...], to: CrewId | None, sole: Mapping[CrewId, PersonId]) -> Economy:
     """They leave the mix of their own, which stays among the player's, and keep their rules (960). With `to` None they are the first on
-    a new town mix. `sole`: the crews of one, whose day is their person's, so it goes on with them there."""
+    a new town mix. `sole`: the crews of one, whose day is their person's, so it goes on with them there, with the mix they had."""
     economy = economy if to is not None else named(economy, None, "")
     at = to or economy.town_mixes.rows[-1].id
     days = dict(economy.days)
     for who in people:
-        if who in days and sole.get(at) != who:
-            day = days[who]
+        day = days.get(who)
+        if day is not None and sole.get(at) == who:
+            days[who] = replace(day, active=day.active or day.own, own=None if day.active is None else day.own)
+        elif day is not None:
             own = day.own if day.active is None or day.given or who == PLAYER else day.active
             days[who] = replace(day, active=None, given=False, own=own)
             if days[who] == Day(None):
