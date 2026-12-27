@@ -1369,6 +1369,12 @@ export interface components {
              * @default []
              */
             end_ids: components["schemas"]["Id"][];
+            /**
+             * Used Ids
+             * @description Cards that the player has opened or tapped: an everyday job among them is new no more.
+             * @default []
+             */
+            used_ids: components["schemas"]["Id"][];
         };
         /**
          * Loop

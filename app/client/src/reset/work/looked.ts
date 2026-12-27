@@ -22,6 +22,8 @@ export class Looked {
   private readonly telling = new Set<string>();
   /** Those opened or started since they changed. */
   private readonly used = new Set<string>();
+  /** The everyday jobs that were new as they were opened or started here. */
+  private readonly handled = new Set<string>();
   private opening = false;
   private from: Card[] | null = null;
   private readonly watch: IntersectionObserver;
@@ -51,8 +53,12 @@ export class Looked {
     if (cards === this.from) return;
     this.marks.clear();
     this.take(cards, opening);
-    for (const card of this.telling) this.marks.delete(card);
+    for (const card of this.telling) if (!this.newJob(card)) this.marks.delete(card);
   }
+
+  /** An everyday job that the player hasn't used: looking at it ends nothing (SC24). */
+  unused(card: Card): boolean { return everyDay(card) && card.changes.includes("first_shown") && !this.handled.has(card.card); }
+  private newJob(id: string): boolean { return this.from?.some((c) => c.card === id && this.unused(c)) ?? false; }
 
   of(card: string): ReadonlySet<Change> {
     return this.marks.get(card) ?? new Set();
@@ -73,7 +79,14 @@ export class Looked {
   drop(top: HTMLElement): void { this.watch.unobserve(top); }
 
   /** It was opened, or started from its row. */
-  opened(card: string): void { this.used.add(card); this.tell([card]); }
+  opened(card: string): void {
+    const unused = this.newJob(card);
+    this.used.add(card);
+    this.handled.add(card);
+    this.tell([card]);
+    // one that doesn't arrive leaves the job new, and the next opening tells it again
+    if (unused) this.ctx.actions.goingPast({ used_ids: [card] }, () => this.handled.delete(card));
+  }
 
   /** The page is out of sight: what was seen is reported. */
   hidden(): void { this.tell(Array.from(this.seen)); }
@@ -81,7 +94,7 @@ export class Looked {
   /** The player went to another page: the next time they look, only later news is marked. */
   left(): void {
     this.hidden();
-    for (const card of this.told) this.marks.delete(card);
+    for (const card of this.told) if (!this.newJob(card)) this.marks.delete(card);
     this.used.clear();
     this.seen.clear();
   }

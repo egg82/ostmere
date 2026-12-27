@@ -3935,6 +3935,16 @@
             "maxItems": 200,
             "title": "End Ids",
             "type": "array"
+          },
+          "used_ids": {
+            "default": [],
+            "description": "Cards that the player has opened or tapped: an everyday job among them is new no more.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Used Ids",
+            "type": "array"
           }
         },
         "required": [
