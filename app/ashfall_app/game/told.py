@@ -196,7 +196,7 @@ class ComingView:
 
 @dataclass(frozen=True)
 class FeltOutView:
-    """What fills a need stands still for want of the store it burns."""
+    """What has run out behind a need."""
 
     text: str
     leads: Beside | None

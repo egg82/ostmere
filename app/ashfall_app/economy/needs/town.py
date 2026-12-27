@@ -32,15 +32,25 @@ def handed(town: Town) -> bool:
 
 def slower(town: Town) -> Fraction:
     """The percent that all the needs of now come to."""
-    return min(MOST, sum((on.slows for need in _needs(town) if (on := _counts(town, need))), NONE))
+    return min(MOST, sum((entry.slows for _, entry in on(town)), NONE))
 
 
 def at_pace(slows: Fraction) -> Fraction:
     return WHOLE - slows / 100
 
 
+def on(town: Town) -> tuple[tuple[TownNeed, NeedOn], ...]:
+    """Each need that is on with the entry that counts, in the sheet's order."""
+    return tuple((need, entry) for need in _needs(town) if (entry := _counts(town, need)))
+
+
 def felt(town: Town) -> frozenset[StateId]:
-    return frozenset(StateId(need.id) for need in _needs(town) if _counts(town, need))
+    return frozenset(StateId(need.id) for need, _ in on(town))
+
+
+def fires_out(table: Table, of: tuple[str, ...]) -> int:
+    """How many of the fires have nothing to burn."""
+    return len({line.source for line in table.lines if line.want < 0 and not line.gets}.intersection(of))
 
 
 def met(town: Town, table: Table, hour: Callable[[StoreId], int]) -> dict[str, int]:
@@ -87,8 +97,7 @@ def _met(town: Town, table: Table, need: TownNeed, on: NeedOn, ends: int | None,
     """What its tally is to be, 0 for none."""
     match on.brought:
         case FiresOut(count, of):
-            out = {line.source for line in table.lines if line.want < 0 and not line.gets}
-            return int(len(out.intersection(of)) >= count)
+            return int(fires_out(table, of) >= count)
         case StoreEmpty(store):
             return _empty(town, store, ends, hour)
         case WorkedOut():

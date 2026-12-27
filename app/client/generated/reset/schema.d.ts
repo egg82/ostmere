@@ -1108,11 +1108,11 @@ export interface components {
         };
         /**
          * FeltOut
-         * @description What fills the need stands still for want of the store it burns.
+         * @description What has run out behind the need.
          */
         FeltOut: {
             text: components["schemas"]["Words"];
-            /** @description Where a tap on it goes: a job that gives some. Null: none is on screen. */
+            /** @description Where a tap on it goes: a job that gives some. Null: the words are only said. */
             leads: components["schemas"]["Beside"] | null;
         };
         /** Figure */

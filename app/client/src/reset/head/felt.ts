@@ -1,5 +1,5 @@
-// The player's own needs that are on: a chip each, its word over what it costs. It is a state, not a control; under them, while what fills
-// it stands still for want of a store, one line that leads to what gives some.
+// The needs that are on, the player's own in the opening and the town's after it: a chip each, its word over what it costs. It is a state,
+// not a control; under them, what has run out behind it, which in the opening leads to what gives some.
 import { el } from "../../ui/dom";
 import { fill } from "../places/townsrow";
 import type { ScreenContext, View } from "../shell/screen";
