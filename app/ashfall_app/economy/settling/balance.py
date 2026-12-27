@@ -73,7 +73,8 @@ def _each(workers: tuple[Worker, ...], hands: Hands) -> dict[PersonId, Mapping[C
     out: dict[PersonId, Mapping[CardId, Fraction]] = {}
     for worker, plans in zip(workers, hands, strict=True):
         on = {card: n for card, n in _summed(plans).items() if n}
-        out |= {who: {card: n * able / worker.whole for card, n in on.items()} for who, able in worker.people}
+        for who, able in worker.people:
+            out[who] = _summed((out.get(who, {}), {card: n * able / worker.whole for card, n in on.items()}))
     return out
 
 

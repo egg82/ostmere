@@ -16,7 +16,8 @@ from ..cardlife.hurts import off_work
 from ..cardlife.own_jobs import firsts, makers, rounds
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
-from .claims import after_claims, parts_of
+from .claims import parts_of
+from .food_first import food_first, parted, rests
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import fit
@@ -188,7 +189,23 @@ class Folk:
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also)
         made = alike(makers(self.town, who, lambda named: self._is(named, who), (*open_, *theirs))) if (unset := who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)) else ()
-        return (*alike(firsts(self.town, who, self.own(who))), *made, *work, *own, *(alike(open_) if unset else ()))
+        food = food_first(self.town, (*open_, *theirs)) if self.mix_unset(who) else ()
+        return (*alike(firsts(self.town, who, self.own(who))), *food, *made, *work, *own, *(alike(open_) if unset else ()))
+
+    def mix_unset(self, who: PersonId) -> bool:
+        """The mix they are on isn't one that the player set, as EN81 has it, and no job has their whole day."""
+        crew = self.crew_of.get(who)
+        if who == PLAYER or who in self.away or any(card.hours_out is not None for card in self.for_crew.get(crew or CrewId(""), ())):
+            return False
+        return not keeps_to_mix(self.town, who, crew) and all(runs(self.town, whose).card is None for whose in (who, crew) if whose)
+
+    def rest_of(self, who: PersonId, day: tuple[Shares, ...]) -> Shares:
+        """The part of a tired town's rest in a mix that nobody has set, equal to that of each other job in it. A job of their own goes before it."""
+        if not self.mix_unset(who) or firsts(self.town, who, self.own(who)) or not (rest := rests(self.town, self.for_all)):
+            return {}
+        mix = (self.work_of(crew) if (crew := self.crew_of.get(who)) else ()) or self._that_can(shares_now(self.town, who), {card.id for card in self.open})
+        jobs = {*rest, *(mix or alike((*self.for_all, *self.own(who))))[0]}
+        return {card: Fraction(1, len(jobs)) for card in rest if any(card in plan for plan in day)}
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
@@ -239,15 +256,16 @@ def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
 
 
 def hands_now(town: Town) -> tuple[Worker, ...]:
-    """Everybody who works, those who spend their time alike together."""
+    """Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
     folk = Folk(town)
     out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...]], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
         claims = folk.claims_of(who)
         day = without(folk.day_of(who), off_work(town, who))
-        plans = after_claims(day, claims, folk.in_order(who)) if claims else day
-        if (able := fit(town, who) * folk.quick(who)) and (plans or claims):
-            out.setdefault((tuple(tuple(plan.items()) for plan in plans), claims), []).append((who, able))
+        able = fit(town, who) * folk.quick(who)
+        for part, plans, on in parted(folk.rest_of(who, day), day, claims, folk.in_order(who)):
+            if able and (plans or on):
+                out.setdefault((tuple(tuple(plan.items()) for plan in plans), on), []).append((who, able * part))
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
 
 

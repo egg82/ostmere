@@ -19,6 +19,7 @@ from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRu
 from ..stores import Town
 from .by_share import lent
 from .cut_in import begin, tap_it
+from . import food_first
 from .days import one_off, only
 from .heads import away, tappable
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
@@ -148,7 +149,7 @@ def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
 
 def marks(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
-    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *start_turns(town), *lay_turns(town)]
+    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *start_turns(town), *lay_turns(town), *food_first.turns(town)]
 
 
 def called(town: Town) -> Economy:
