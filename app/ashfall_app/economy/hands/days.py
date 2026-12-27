@@ -222,6 +222,8 @@ class Day:
     """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""
     and_on: tuple[int, ...] = ()
     """As `on`, of each rule's `and_when`. A rule holds by both: ask mixes.rule_holds."""
+    given: bool = False
+    """The story put `active` on it, and the player has neither saved that mix since nor chosen one (EN81): ask mixes.set_by_player."""
 
 
 def stores_on(day: Day, n: int) -> bool:

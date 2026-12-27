@@ -209,6 +209,13 @@ def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None) -> bool:
     return emptied(who) or crew is not None and not shares_now(town, who) and emptied(crew)
 
 
+def set_by_player(town: Town, whose: PersonId | CrewId) -> bool:
+    """The mix that is on for them is one that the player set (EN81): their rule's, or the day's own unless the story gave it. It does only
+    what is in it."""
+    now, day = runs(town, whose), town.economy.days.get(whose, Day(None))
+    return now.mix is not None and not (day.given and now.by is None)
+
+
 def order_now(town: Town) -> tuple[Card, ...]:
     """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
     come after, in the order of the story."""
