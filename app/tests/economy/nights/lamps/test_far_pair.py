@@ -124,7 +124,7 @@ def test_the_nights_the_share_is_said_to_have_lasted_are_the_nights_it_lasts() -
 
 def counted(made: Catalogue, target: str, states: Mapping[str, Value]) -> int:
     town = north(made, 200, facts=told(**states)).now().town
-    return count_of(Measured(target), town.economy, town.facts, made.crews)
+    return count_of(Measured(target), town.economy, town.facts)
 
 
 @pytest.mark.parametrize(("states", "lamps"), [
@@ -142,10 +142,10 @@ def test_the_dark_pair_is_among_the_lamps_that_are_out(made: Catalogue) -> None:
         town = north(made, 0, facts=told(**FULL, **states))
         assert far(went(town, 13)) == "dark"
         now = town.now().town
-        assert count_of(Measured("game:road_lamps"), now.economy, now.facts, made.crews) == lamps
+        assert count_of(Measured("game:road_lamps"), now.economy, now.facts) == lamps
     for counted, states, plain in ((4, {}, 4), (4, GONE, 1), (2, GONE, 0)):
         now = north(made, 200, facts=told(**FULL, **states), plain=counted).now().town
-        assert count_of(StateTarget(StateId("lamps_plain")), now.economy, now.facts, made.crews) == plain
+        assert count_of(StateTarget(StateId("lamps_plain")), now.economy, now.facts) == plain
 
 
 def test_the_plain_lamps_that_stand_in_are_not_the_players_to_keep_going(made: Catalogue) -> None:

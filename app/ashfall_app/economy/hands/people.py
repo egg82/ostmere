@@ -27,15 +27,15 @@ class Folk(Crews):
 
     @cached_property
     def crew_of(self) -> Mapping[PersonId, CrewId]:
-        """One each: where the player last put them, else the first that names them and has work, else the first that names them. A town mix
-        that has their day counts as one, and one with nothing set has nobody's."""
+        """One each, of those they are on: the first that has work, else the first. A town mix that has their day counts as one, and one with
+        nothing set has nobody's."""
         out: dict[PersonId, CrewId] = {}
         for who in self.here:
-            crews, placed, mix = self._naming(who), self.town.economy.placed.get(who), self.town_mix_of.get(who)
+            crews, mix = [crew for crew, people in self.on.items() if who in people], self.town_mix_of.get(who)
             if mix and town_mixes.works(self.town, who, mix):
                 out[who] = mix
             elif crews and not mix:
-                out[who] = placed if placed and placed in crews else next((crew for crew in crews if self.work_of(crew)), crews[0])
+                out[who] = next((crew for crew in crews if self.work_of(crew)), crews[0])
         return out
 
     @cached_property
@@ -62,11 +62,11 @@ class Folk(Crews):
         return next((c for c in self.named if c == crew), None)
 
     def _for_all(self, card: Card) -> bool:
-        """Anybody's, or that of a crew nobody is in."""
+        """Anybody's, or that of a crew that names nobody here. Of one that everybody has left, a build: its standing cards stop."""
         if isinstance(card.doer, ByParty):
             return False
         crew = self.crew_named(card)
-        return card.doer.crew is None or (not self.named[crew] if crew else isinstance(card.doer.crew, CrewTarget))
+        return card.doer.crew is None or (not self.named[crew] or crew in self.emptied and card.standing is None if crew else isinstance(card.doer.crew, CrewTarget))
 
     @cached_property
     def for_all(self) -> tuple[CardId, ...]:
@@ -76,16 +76,17 @@ class Folk(Crews):
     def for_crew(self) -> Mapping[CrewId, tuple[Card, ...]]:
         out: dict[CrewId, tuple[Card, ...]] = {}
         for card in self.open:
-            if (crew := self.crew_named(card)) and self.named[crew]:
+            if (crew := self.crew_named(card)) and self.on[crew]:
                 out[crew] = (*out.get(crew, ()), card)
         return out
 
     @cached_property
     def of_crews(self) -> Mapping[CrewId, frozenset[CardId]]:
-        """Every card of a crew that somebody is in, whether it could run now or not."""
+        """Every card of a crew that names somebody here, whether it could run now or not. One that everybody has left keeps its standing
+        cards, which nobody else does (882)."""
         out: dict[CrewId, set[CardId]] = {}
         for card in self.town.plan.catalogue.cards.values():
-            if (crew := self.crew_named(card)) and self.named[crew]:
+            if (crew := self.crew_named(card)) and self.named[crew] and (card.standing or crew not in self.emptied):
                 out.setdefault(crew, set()).add(card.id)
         return {crew: frozenset(cards) for crew, cards in out.items()}
 
@@ -163,7 +164,7 @@ class Folk(Crews):
     @cached_property
     def _claims(self) -> Mapping[PersonId, tuple[Part, ...]]:
         there = tuple(who for who in self.here if who not in self.away)
-        return parts_of(self.town, there, self.named, {card.id for card in self.open})
+        return parts_of(self.town, there, self.on, {card.id for card in self.open}, self.left)
 
     def quick(self, who: PersonId) -> Fraction:
         """What the rates on their crew's speed make an hour of theirs worth."""
@@ -222,5 +223,5 @@ def day_key(town: Town, who: PersonId | CrewId) -> PersonId | CrewId:
 
 
 def crews_now(town: Town) -> Mapping[CrewId, tuple[PersonId, ...]]:
-    """Every crew there is now, with those here that its record names."""
+    """Every crew there is now, with those here that its record names: who can be put there, not who is on it."""
     return Folk(town).named

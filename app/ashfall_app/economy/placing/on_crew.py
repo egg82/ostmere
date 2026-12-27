@@ -1,9 +1,9 @@
-"""Who is here, whom each crew's record names, and which town mix they are on."""
-from collections.abc import Iterable, Mapping
+"""Who is here, whom each crew's record names, which of them are on it, and which town mix the others are on."""
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from functools import cached_property
 
-from ...design.cards import Crew
+from ...design.cards import Card, Crew
 from ...design.conditions import Fact
 from ...design.effects import CrewTarget, PersonTarget, Who
 from ...design.evaluate import first
@@ -11,8 +11,10 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cardlife.on_it import on_it
+from ..settling.counts import number
 from ..skills.pupils import pupil
 from ..stages import under_way
+from ..state import CardState
 from ..stores import Town
 from . import town_mixes
 
@@ -22,11 +24,15 @@ _HERE = Same[tuple[PersonId, ...]]()
 def in_town(town: Town) -> tuple[PersonId, ...]:
     """The player first, then the roster's order, but for those out on a job that takes time and not hands. They stay out while it
     waits between two stages."""
-    cards = town.plan.catalogue.cards
-    out = {who for card, state in town.economy.cards.items() if state.trip and (state.ends is not None or cards[card].hours_out is not None)
-           for who in on_it(town.plan.catalogue, state)}
+    out = on_trips(town, lambda card, state: state.ends is not None or card.hours_out is not None)
     here = _HERE.of(town.facts.stands, lambda: tuple(who for who, cases in town.plan.catalogue.people.items() if who != PLAYER and first(cases, town.facts.holds)))
     return tuple(who for who in (PLAYER, *here) if who not in out)
+
+
+def on_trips(town: Town, which: Callable[[Card, CardState], bool] = lambda card, state: True) -> frozenset[PersonId]:
+    cards = town.plan.catalogue.cards
+    return frozenset(who for card, state in town.economy.cards.items() if state.trip and which(cards[card], state)
+                     for who in on_it(town.plan.catalogue, state))
 
 
 @dataclass(frozen=True)
@@ -58,9 +64,43 @@ class Crews:
 
     @cached_property
     def named(self) -> Mapping[CrewId, tuple[PersonId, ...]]:
-        """Those a crew's record names who are here, by crew in the order of the catalogue. Item E5 fills the places its `size` leaves over."""
+        """Those a crew's record names who are here, by crew in the order of the catalogue, wherever the player has put them: who can be
+        put there. Item E5 fills the places its `size` leaves over."""
         there = [who for who in self.here if who not in self.away]
         return {crew: self.members(record, there) for crew, record in self.records.items()}
+
+    @cached_property
+    def on(self) -> Mapping[CrewId, tuple[PersonId, ...]]:
+        """Those of them who work there: the others have left it."""
+        return {crew: tuple(who for who in people if not self.left(crew, who)) for crew, people in self.named.items()}
+
+    @cached_property
+    def emptied(self) -> frozenset[CrewId]:
+        """The crews that everybody has left. One that names nobody here is none of them."""
+        return frozenset(crew for crew, people in self.named.items() if people and not self.on[crew])
+
+    def left(self, crew: CrewId, who: PersonId) -> bool:
+        """The player has put somebody whom the crew names elsewhere: on a town mix, in another crew, or on a mix of their own (959). Nobody
+        leaves a crew that keeps them (962), and the mix of whoever is a crew of one is that crew's."""
+        put = self.town.economy.placed.get(who)
+        own = town_mixes.on_own(self.town, who) and self.sole.get(crew) != who
+        if put is None and not own or town_mixes.keeps(self.records[crew], who):
+            return False
+        if own or who != PLAYER and put in town_mixes.all_of(self.town.economy):
+            return True
+        naming = {name: record for name, record in self.records.items() if self.members(record, (who,))}
+        return put in naming and (put != crew or any(town_mixes.keeps(record, who) for record in naming.values()))
+
+    def heads(self, crew: CrewId) -> int:
+        """How many a rate counts (884): the places of its record, less those who have left. The places that nobody is named for count,
+        until everybody has left."""
+        if crew not in self.records:
+            return 0
+        size = self.records[crew].size
+        places = number(self.town.facts.value((Fact.STATE, size)) if isinstance(size, str) else size)
+        there = self.members(self.records[crew], dict.fromkeys((*self.here, *on_trips(self.town))))
+        gone = sum(self.left(crew, who) for who in there)
+        return 0 if gone and gone == len(there) else min(places, max(places, len(there)) - gone)
 
     @cached_property
     def sole(self) -> Mapping[CrewId, PersonId]:

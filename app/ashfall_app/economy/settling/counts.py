@@ -1,15 +1,14 @@
 """How many there are now of one thing that a rate counts."""
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping
 
 from ...design.catalogue import Catalogue
 from ...design.conditions import Fact
-from ...design.effects import CardTarget, CrewTarget, Effect, Measured, On, StateTarget, StoreTarget, Target
+from ...design.effects import CardTarget, Effect, Measured, On, StateTarget, StoreTarget, Target
 from ...design.facts import KeptFacts
 from ...design.ids import EffectId, PersonId, StateId
 from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ...design.cards import Crew
 from ..nights.counted import STRETCHES
 from ..cardlife.on_it import on_it
 from ..state import Economy
@@ -50,8 +49,8 @@ def hauling(economy: Economy, catalogue: Catalogue) -> frozenset[PersonId]:
     return frozenset(person for state in states for person in on_it(catalogue, state))
 
 
-def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence[Crew]) -> int:
-    """A crew is as many as its record's `size` says. What only the game counts (`Measured`, with the item that owes each) and COUNTS
+def count_of(target: Target, economy: Economy, facts: KeptFacts) -> int:
+    """What only the game counts (`Measured`, with the item that owes each) and COUNTS
     hasn't comes to none, so its rates stand still until then."""
     if target in COUNTS:
         return COUNTS[target](economy)
@@ -59,15 +58,12 @@ def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence
     if target in (ROAD_LAMPS, BRIGHT_LAMPS, HAND_LAMPS):
         return _road_lamps(facts, target == BRIGHT_LAMPS, target == HAND_LAMPS)
     if isinstance(target, StateTarget):
-        n = _whole(facts.value((Fact.STATE, target.state)))
+        n = number(facts.value((Fact.STATE, target.state)))
         if target == BOUND_LAMPS:
-            return max(0, n - _whole(facts.value((Fact.STATE, "lamps_dark"))))
+            return max(0, n - number(facts.value((Fact.STATE, "lamps_dark"))))
         return max(0, n - _out(facts)) if target == PLAIN_LAMPS else n
     if isinstance(target, CardTarget):
-        return _whole(facts.value((Fact.STAGE, target.card)))
-    if isinstance(target, CrewTarget):
-        size = next((c.size for c in crews if c.crew == target.crew and facts.holds(c.when)), None)
-        return _whole(facts.value((Fact.STATE, size)) if isinstance(size, str) else size)
+        return number(facts.value((Fact.STAGE, target.card)))
     return 0
 
 
@@ -77,7 +73,7 @@ def unwaited(effect: Effect, facts: KeptFacts) -> int:
     after = effect.after
     if after is None or after.card is None or CardTarget(after.card) not in effect.each:
         return 0
-    stages = _whole(facts.value((Fact.STAGE, after.card)))
+    stages = number(facts.value((Fact.STAGE, after.card)))
     days = (facts.value((Fact.DAYS, stage_name(after.card, stage))) for stage in range(1, stages + 1))
     return sum(isinstance(since, int) and since < after.days for since in days)
 
@@ -94,7 +90,7 @@ def counted_for(effect: Effect, facts: KeptFacts) -> KeptFacts:
     player's share of keeping them going, which is off them as off lamps that are out."""
     if effect.id != BEACON_SHARE or not facts.value((Fact.STATE, "crew_relit")) or facts.value((Fact.DONE, "relight_road")):
         return facts
-    return facts.supposing({(Fact.STATE, "lamps_dark"): _whole(facts.value((Fact.STATE, "lamps_gone")))})
+    return facts.supposing({(Fact.STATE, "lamps_dark"): number(facts.value((Fact.STATE, "lamps_gone")))})
 
 
 def _road_lamps(facts: KeptFacts, bright: bool, warmed: bool = False) -> int:
@@ -116,16 +112,16 @@ def lamps_to_keep(economy: Economy, facts: KeptFacts) -> Mapping[str, int]:
 
 
 def standing(facts: KeptFacts) -> int:
-    return sum(_whole(facts.value((Fact.STATE, stretch))) for stretch in STRETCHES)
+    return sum(number(facts.value((Fact.STATE, stretch))) for stretch in STRETCHES)
 
 
 def _out(facts: KeptFacts) -> int:
     """The far pair may be among the lamps that are out, and none comes off twice. A lamp without its lens is out (EN87)."""
     lensless = facts.value((Fact.STATE, "lens_in")) or facts.value((Fact.STATE, "lens_cracked"))
     pair = FAR_PAIR if lensless or facts.value((Fact.STATE, FAR_LAMPS)) == "dark" else 0
-    return max(pair, _whole(facts.value((Fact.STATE, "lamps_dark"))))
+    return max(pair, number(facts.value((Fact.STATE, "lamps_dark"))))
 
 
-def _whole(value: object) -> int:
+def number(value: object) -> int:
     """A count, or a choice whose value is a number, as `late_beds` has it. Anything else comes to none."""
     return value if isinstance(value, int) else int(value) if isinstance(value, str) and value.isdecimal() else 0

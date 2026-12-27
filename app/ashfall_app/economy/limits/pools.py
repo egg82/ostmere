@@ -66,7 +66,7 @@ def _planted(store: StoreId, economy: Economy, facts: KeptFacts) -> int:
     there = economy.stores[store].start_value if store in economy.stores else 0
     if store != BEDS or facts.value((Fact.STATE, BEDS_GROWN)):
         return there
-    return max(0, there - count_of(LATE_BEDS, economy, facts, ()) * QUANTITY_SCALE)
+    return max(0, there - count_of(LATE_BEDS, economy, facts) * QUANTITY_SCALE)
 
 
 def taken_in(plan: Plan, economy: Economy, facts: KeptFacts, uses: list[Use], acting: Callable[[Effect], bool],

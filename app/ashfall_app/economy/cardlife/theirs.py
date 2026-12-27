@@ -80,18 +80,19 @@ def _doers(folk: Folk, card: Card) -> tuple[Named, ...]:
         return ((None, trip.people if trip else _picked(doer)),)
     if doer.crew is None or any(m.who is not None and (m.who == PersonTarget(PLAYER) or folk.state_names(m.who) == PLAYER) for m in doer.along):
         return ()
-    lead = _on_the_walk(folk, card) if _walkers_crew(folk.town.plan.catalogue, doer.crew) else _named(folk, doer.crew)
+    lead = _on_the_walk(folk, card) if _walkers_crew(folk.town.plan.catalogue, doer.crew) else _named(folk, doer.crew, card.standing is not None)
     along = [_named(folk, m.who) for m in doer.along if m.who is not None and folk.town.facts.holds(m.when)]
     who = tuple(named for named in (lead, *along) if named[1])
     return who if lead[1] and not any(PLAYER in people for _, people in who) else ()
 
 
-def _named(folk: Folk, who: Who) -> Named:
+def _named(folk: Folk, who: Who, stands: bool = False) -> Named:
     """Those that one entry of a card's `crew` names now, the player too while they are out. A crew with nobody else here is
-    anybody's, so it names none but the player."""
+    anybody's, so it names none but the player. A job that `stands` because everybody has left its crew is still that crew's."""
     name = who.person if isinstance(who, PersonTarget) else who.crew if isinstance(who, CrewTarget) else folk.state_names(who)
     if record := folk.records.get(CrewId(str(name))):
-        return record.crew, tuple(dict.fromkeys((*folk.named[record.crew], *folk.members(record, (PLAYER,)))))
+        there = folk.named if stands and record.crew in folk.emptied else folk.on
+        return record.crew, tuple(dict.fromkeys((*there[record.crew], *folk.members(record, (PLAYER,)))))
     return None, (PersonId(str(name)),) if name == PLAYER or name in folk.town.plan.catalogue.people else ()
 
 

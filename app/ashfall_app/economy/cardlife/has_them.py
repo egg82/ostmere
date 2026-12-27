@@ -76,7 +76,7 @@ def said(got: Jobs, mix: bool) -> Said:
 
 def crews_days(town: Town) -> Mapping[CrewId, Jobs]:
     """Each crew of several that has a job or a line, in the order of the catalogue (818): the job that has all of it, or the lines that
-    it works where no mix of its own names them."""
+    it works where no mix of its own names them. One that everybody has left keeps its row, with neither."""
     folk = Folk(town)
     out_on = {who.crew: card.id for card in (town.plan.catalogue.cards[c] for c in folk.away.values())
               if not isinstance(card.doer, ByParty) and isinstance(who := card.doer.crew, CrewTarget)}
@@ -87,6 +87,8 @@ def crews_days(town: Town) -> Mapping[CrewId, Jobs]:
         elif crew in working and folk.for_crew.get(crew):
             now, plan = runs(town, crew), next(iter(folk.work_of(crew)), dict[CardId, Fraction]())
             out[crew] = Jobs(None, () if now.mix or now.card else tuple((card, n) for card, n in plan.items() if n))
+        elif crew in folk.emptied:
+            out[crew] = Jobs()
     return out
 
 
