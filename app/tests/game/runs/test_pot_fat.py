@@ -29,7 +29,7 @@ def kitchen(made: Catalogue) -> Save:
     now = save.economy.time
     opened = save.story.opened | {StretchId(s) for s in ("i-2", "i-7", "iii-1")}
     story = replace(save.story, opened=opened, seen={**save.story.seen, BeatId("first_shift"): Since(0, 0)})
-    stores = {**save.economy.stores, ROOTS: put(units(40), now), MEAT: put(units(10), now), FAT: put(units(20), now), MEALS: put(units(10), now)}  # A full larder stops the pot.
+    stores = {**save.economy.stores, ROOTS: put(units(40), now), MEAT: put(units(10), now), FAT: put(units(20), now), MEALS: put(units(10), now), StoreId("dry_wood"): put(units(30), now)}  # A full larder stops the pot, and a cold town is slowed.
     return replace(save, story=story, economy=replace(save.economy, stores=stores))
 
 
