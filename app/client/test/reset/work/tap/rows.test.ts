@@ -45,7 +45,7 @@ assert.equal(press(p, "x0").getAttribute("aria-label"), null, "named as any othe
 await tap(p, "x0");
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "x0" }, { kind: "run", card: "x1" }], tapped: true });
 
-// a job of the running mix that waits is flat as any other, with "When ready" alone to press, which asks for the stage it is at; with
+// a job of the running mix that waits is flat as any other, with "Add to Next" alone to press, which asks for the stage it is at; with
 // other work on the hands it is grey. Once worked on it is filled.
 const early = payload<Wire["Shown"]>("first_day").view;
 const runs = { mixes: [{ mix: "m", name: "Main", retired: null, parts: [{ kind: "card", card: "x0", share: 10_000, name: "card 0", finished: false }] }],
@@ -91,17 +91,17 @@ assert.deepEqual([tally().textContent, tally().hidden], ["done 12\u00d7", false]
 send(p, at([{ times: 0 }]));
 assert.equal(tally().hidden, true);
 
-// "When ready" reads "Next 2" once in, and a second press takes the card out
+// "Add to Next" reads "Next 2" once in, and a second press takes the card out
 const queue: View["queued"] = [{ kind: "run", card: "x9", name: "other", work: 5, done_work: 0, held: null, lacks: [] }];
 const flat = { price: [price("roots", 3, 0)], one_tap: null, may_queue: true, opens_at: 60 };
 p = await up(at([flat], { queued: queue }));
 const way = () => row(p, "x0").querySelector(".card-queue")!;
-assert.deepEqual([way().textContent, way().getAttribute("aria-pressed")], ["When ready", "false"]);
+assert.deepEqual([way().textContent, way().getAttribute("aria-pressed")], ["Add to Next", "false"]);
 const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", until_stages: 1, held: null, lacks: [], all_day: false };
 const button = way();
 send(p, at([flat], { queued: [...queue, mine] }));
 assert.equal(way(), button);
-assert.deepEqual([way().textContent, way().getAttribute("aria-pressed"), way().getAttribute("aria-label")], ["Next 2", "true", "Next 2: card 0. Out"]);
+assert.deepEqual([way().textContent, way().getAttribute("aria-pressed"), way().getAttribute("aria-label")], ["Next 2", "true", "Next 2: card 0. Remove"]);
 way().click();
 await wait(5);
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "x9" }], tapped: false });
