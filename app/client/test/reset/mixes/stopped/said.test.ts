@@ -1,5 +1,5 @@
 // A mix that has stopped says so wherever it stands (SC43): its row in the list, the editor's head, a rule that names it and the
-// town's row. It is greyed or said, and is never said to be on.
+// town's tile. It is greyed or said, and is never said to be on.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../../fake-dom";
@@ -55,17 +55,17 @@ const [gone, fine] = [rules.held.view!.mixes[0]!, night].map((m) => tiles(m.mix)
 assert.deepEqual([gone, fine].map((t) => [t.classList.contains("stopped"), t.querySelector(".tile-note")!.textContent]), [[true, SAID], [false, ""]]);
 assert.equal(gone.getAttribute("aria-disabled"), null);
 
-// the town's row: the mix is greyed
+// their tile on Town: the split is greyed
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const theirs = hard.days.slice(1).find((d) => d.kind === "person")!;
 const on = theirs.running ?? theirs.active;
 const town = async (gone: Wire["View"]["mixes"][number]["retired"]): Promise<FakeEl[]> => {
   const q = await page(["place/hard"], (server) => {
     const open = server.open.bind(server);
-    server.open = async () => changed(await open(), (v) => ({ ...v, mixes: v.mixes.map((m) => (m.mix === on ? { ...m, retired: gone } : m)) }));
+    server.open = async () => changed(await open(), (v) => ({ ...v, mixes: v.mixes.map((m) => (m.mix === on ? { ...m, retired: gone } : m)), people: v.people.map((x) => (x.person === theirs.owner ? { ...x, in_group: { kind: "own_mix" as const, owner: x.person, name: "" } } : x)) }));
   });
   await press(q.root.querySelector('.tab[data-tab="town"]')!);
-  return q.root.querySelectorAll(".to-person").filter((b) => b.dataset["owner"] === theirs.owner).map((b) => b.querySelector(".person-mix")!);
+  return q.root.querySelectorAll(`.town-tile .person-main[data-person="${theirs.owner}"] .person-mix`);
 };
 assert.deepEqual((await town(retired)).map((n) => n.classList.contains("stopped")), [true]);
 assert.deepEqual((await town(null)).map((n) => n.classList.contains("stopped")), [false]);

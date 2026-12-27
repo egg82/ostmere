@@ -96,10 +96,6 @@ await press('.place-row[data-place="l1"]');
 await stays("place", ".decided_here .decided-top");
 await stays("place people", ".place-people .decided-top");
 
-await open();
-await press('.tab[data-tab="town"]');
-await stays("town people", ".townsfolk .decided-top");
-
 // the questions: on Tasks, in the list, and their own pages
 await open();
 await stays("tasks", ".newest .question-row");

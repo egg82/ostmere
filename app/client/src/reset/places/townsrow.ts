@@ -1,11 +1,9 @@
-// Somebody's row on the town's page: a face, the name and what they are at. A press opens their sheet (sheet.ts), which draws what is here.
-import { el, only, place } from "../../ui/dom";
+// Somebody's tile on the town's page, the button to a day, and what their sheet (sheet.ts) says of them.
+import { el } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
-import { stalled } from "../mixes/facts";
+import { noMixOn, stalled } from "../mixes/facts";
 import { dayName } from "../mixes/entry";
-import { noMixOn } from "../mixes/facts";
 import { WHOLE } from "../mixes/shares";
-import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
@@ -50,29 +48,32 @@ function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
   return view.mixes.find((m) => m.mix === (day.running ?? day.active));
 }
 
-/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. `beside` is given by a row that says
- *  what they are doing, with the job that it is, or null: a mix that is that job alone, or has no job at all, is not said again, since an
- *  emptied mix is named "idle". No mix that gets none of the day is said (814). While
+/** A split as a bar, the part of a job that can't run dimmed. */
+function splitBar(split: readonly number[], still: readonly boolean[]): HTMLElement {
+  const bar = el("span", "mix-split");
+  bar.setAttribute("aria-hidden", "true");
+  bar.append(...split.map((share, i) => {
+    const part = el("span", `${hueOf(i)}${still[i] ? " faded" : ""}`);
+    part.style.flexGrow = String(share / WHOLE);
+    return part;
+  }));
+  return bar;
+}
+
+/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. A head, which has its group's
+ *  name, is not `named` by the mix. No mix that gets none of the day is said (814). While
  *  a crew has them "with {crew}" stands there, and the button opens that crew's day (811). */
-export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside?: string | null): void {
+export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], named = true): void {
   const held = day.job !== null;   // a job that has the day is all the row says, as of a mix that is that job alone (SC72)
   const crew = held ? undefined : view.days.find((d) => d.owner === day.crew_has), by = crew ? ctx.word("with_crew", { crew: crew.name }) : "";
   button.dataset["owner"] = crew?.owner ?? day.owner;
-  const on = held || noMixOn(day) ? undefined : mixOf(view, day), [first, ...rest] = on?.parts ?? [];
-  const said = beside !== undefined && rest.length === 0 && (!first || first.kind === "card" && first.card === beside);
-  const mix = said ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
+  const mix = held || noMixOn(day) ? undefined : mixOf(view, day), split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
   const still = mix ? stalled(ctx, view, day, mix.parts) : [];
   fill(button, [says, mix?.name, split, still, mix?.retired?.id, whose, by], () => {
     const nodes = [...lead()];
-    if (mix) {
-      const at = el("span", mix.retired ? "person-mix stopped" : "person-mix"), bar = el("span", "mix-split");
-      bar.setAttribute("aria-hidden", "true");
-      bar.append(...split.map((share, i) => {
-        const part = el("span", `${hueOf(i)}${still[i] ? " faded" : ""}`);
-        part.style.flexGrow = String(share / WHOLE);
-        return part;
-      }));
-      at.append(mix.name, bar);
+    if (mix && (named || split.length > 0)) {
+      const at = el("span", mix.retired ? "person-mix stopped" : "person-mix");
+      at.append(...(named ? [mix.name] : []), splitBar(split, still));
       nodes.push(at);
     }
     if (by) nodes.push(el("span", "person-mix person-with", by));
@@ -116,36 +117,32 @@ export function saidOf(first: HTMLElement | null, p: Person, facts: ReturnType<t
   return said;
 }
 
-export class TownsRow {
-  readonly node = el("li", "place-person");
+/** Somebody's tile on Town: their face and name, "idle" under it, and the split of a mix of their own. A press opens their sheet. */
+export class TownsTile {
+  readonly node = el("li", "town-tile");
   private readonly main = el("button", "person-main");
-  private decided = new Map<string, Decided>();
-  private readonly answers = el("div", "person-answers");
-  private readonly work: ReturnType<typeof atWork>;
 
   constructor(private readonly ctx: ScreenContext, private readonly id: string, press: () => void) {
     this.main.type = "button";
     this.main.dataset["person"] = id;
     this.main.setAttribute("aria-haspopup", "dialog");
     this.main.addEventListener("click", press);
-    this.work = atWork(ctx);
+    this.node.append(this.main);
   }
 
-  /** `day`: theirs, where the player can set it. */
-  draw(view: View, p: Person, says: { doing: string; away: boolean }, day: Day | undefined): void {
-    const { ctx } = this;
-    this.main.classList.toggle("to-person", day !== undefined);
-    const facts = factsOf(ctx, view, p, says.away);
-    // what they do says "idle" too, so their name stands alone over the word
-    const lead = (): Node[] => [face(ctx.art, this.id, p.face, p.name, p.stands_idle),
-      saidOf(el("span", "person-name", (!facts.idle && says.doing) || p.name), p, facts, this.work.node)];
-    const shown = [...facts.shape, says];
-    if (day) fillDay(ctx, view, this.main, day, shown, lead, p.card);
-    else fill(this.main, shown, lead);
-    this.work.draw(view, p.card);
-    this.decided = decidedRows(ctx, changeableOn(view, { person: this.id }), this.decided);
-    only(this.answers, Array.from(this.decided.values(), (r) => r.node));
-    this.answers.hidden = this.answers.childElementCount === 0;
-    place(this.node, [this.main, this.answers]);
+  /** `own`: their day, where they are on a mix of their own. */
+  draw(view: View, p: Person, own: Day | undefined): void {
+    const { ctx } = this, mix = own && own.job === null && !noMixOn(own) ? mixOf(view, own) : undefined;
+    const split = mix?.parts.map((x) => x.share) ?? [], still = own && mix ? stalled(ctx, view, own, mix.parts) : [];
+    fill(this.main, [p.name, p.face, p.stands_idle, split, still, mix?.retired?.id], () => {
+      const nodes: Node[] = [face(ctx.art, this.id, p.face, p.name, p.stands_idle), el("span", "person-name", p.name)];
+      if (p.stands_idle) nodes.push(el("span", "person-idle", ctx.word("idle")));
+      if (split.length > 0) {
+        const at = el("span", mix?.retired ? "person-mix stopped" : "person-mix");
+        at.append(splitBar(split, still));
+        nodes.push(at);
+      }
+      return nodes;
+    });
   }
 }
