@@ -26,7 +26,7 @@ press(one(p, ".th-edit"));
 await wait();
 
 const store = (): string => rows(p)[0]!.querySelector(".mt-does > li")!.textContent;
-const falling = (): string => one(p, ".mix-rows").children.at(-1)!.querySelector(".mt-r > small")!.textContent;
+const falling = (): string => one(p, ".mt-falls").querySelector(".mt-r > small")!.textContent;
 const goalSays = (): string => (one(p, ".mt-goal").hidden ? "" : one(p, ".mt-goal").children.at(-1)!.textContent);
 const reads = (): string[] => [store(), falling(), goalSays()];
 const answered = async (got: Wire["Preview"], which = asked.length - 1): Promise<void> => { asked[which]!(got); await wait(); };

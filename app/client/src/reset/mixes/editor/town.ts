@@ -22,6 +22,21 @@ function wayBack(view: View, who: View["people"][number]): Move | null {
 /** The first town mix, which the others' people go back to. */
 export const firstTown = (view: Pick<View, "days">): Day | undefined => view.days.find((d) => d.kind === "town_mix");
 
+const NEW = "new_town_mix:";
+/** Whose day a town mix is that isn't made yet, the person it is for in it. No day of the view has such an id. */
+export const newTown = (person: string): string => `${NEW}${person}`;
+/** Who the town mix at `owner` is being made for. Null: it is made, or `owner` is no town mix. */
+export const madeFor = (owner: string): string | null => (owner.startsWith(NEW) ? owner.slice(NEW.length) : null);
+
+/** The view with the town mix that isn't made yet as one more day, where that is what is open: as the first one with nothing set. */
+export function withNew(view: View, owner: string, name: string): View {
+  const who = madeFor(owner), like = firstTown(view);
+  if (who === null || !like) return view;
+  const made: Day = { ...like, owner, name, person_ids: [who], active: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], idle: null,
+    stands_idle: false, crew_has: null, mix_has: null, job_has: null, rules: [], jobs_over: [], passed: [], rule_on: null, holding: [], and_waits: [], full: [] };
+  return { ...view, days: [...view.days.filter((d) => madeFor(d.owner) === null), made] };
+}
+
 export interface TownPart {
   readonly node: HTMLElement;
   /** Null: the day open is no town mix. */
@@ -41,13 +56,24 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
 
   const waiting: { id: string; owner: string }[] = [];
 
+  /** A tile has the busy mark from its press until its move is in. */
+  function busy(): void {
+    for (const [id, t] of tiles) {
+      if (waiting.some((w) => w.id === id && w.owner === now!.day.owner)) t.tap.setAttribute("aria-busy", "true");
+      else t.tap.removeAttribute("aria-busy");
+    }
+  }
+
   /** A press made while another is on its way waits its turn: so many are moved as fast as they are pressed (SC72). */
   async function press(id: string): Promise<void> {
-    if (waiting.push({ id, owner: now!.day.owner }) > 1) return;
+    const first = waiting.push({ id, owner: now!.day.owner }) === 1;
+    busy();
+    if (!first) return;
     while (waiting.length > 0) {
       // one that wasn't taken: the page says why, and what was pressed after it was pressed against what isn't so
       if (await move(waiting[0]!)) waiting.shift();
       else waiting.length = 0;
+      busy();
     }
   }
 
@@ -92,6 +118,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
         t.tap.setAttribute("aria-pressed", String(on));
         t.tap.setAttribute("aria-disabled", String(on && day.owner === firstTown(view)!.owner));
       }
+      busy();
     },
     moved: (owner) => (back.get(owner)?.length ?? 0) > 0,
     takeBack: (owner) => {

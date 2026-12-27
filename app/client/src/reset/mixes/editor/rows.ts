@@ -32,6 +32,8 @@ export interface Hooks {
 
 export interface Rows {
   readonly node: HTMLElement;
+  /** The lines of stores that no row makes, which the page puts under what belongs to the rows. */
+  readonly rest: HTMLElement;
   /** The jobs that have a part of the day, between the mix's rows and idle time. */
   readonly parts: ReturnType<typeof partJobs>;
   /** `idle` in whole percents. `rest` are lines of stores that no row makes. `town`: `townIdle`. */
@@ -44,7 +46,7 @@ interface Made { node: HTMLElement; draw(row: Row): void; focus(): void }
 
 export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
   const node = el("section", "mix-rows");
-  const jobs = el("ul", "mt-list"), after = el("ul", "mt-list");
+  const jobs = el("ul", "mt-list"), after = el("ul", "mt-list"), stores = el("ul", "mt-list mt-falls");
   const idle = el("li", "mt plain idle");
   const idleName = el("span", "mt-tap"), idleShare = el("b");
   const idleRight = el("span", "mt-r"), parts = partJobs(ctx);
@@ -84,12 +86,15 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
     setText(stoodShare, `${town ?? 0}%`);
     // with no mix, a job's line says what part of the day is spoken for, and the rest is the day's own
     const free = left > 0 && (rows.length > 0 || parts.node.childElementCount === 0);
-    after.replaceChildren(...(free ? [idle] : []), ...(town ? [stood] : []), ...rest.map(plain));
+    after.replaceChildren(...(free ? [idle] : []), ...(town ? [stood] : []));
+    stores.replaceChildren(...rest.map(plain));
+    stores.hidden = rest.length === 0;
     moves.drawn();
   };
 
   return {
     node,
+    rest: stores,
     parts,
     draw,
     focus: (r) => { ((r && made.get(keyOf(r))) ?? [...made.values()][0])?.focus(); },

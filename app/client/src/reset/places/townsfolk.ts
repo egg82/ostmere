@@ -117,7 +117,7 @@ export class Townsfolk {
 
   /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. `storage` is asked for on each
    *  use: even naming `localStorage` can throw. */
-  constructor(private readonly ctx: ScreenContext, private readonly town: string, private readonly toDay?: (owner: string, mix?: string) => void,
+  constructor(private readonly ctx: ScreenContext, private readonly town: string, private readonly toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void,
     private readonly storage: () => Storage = () => localStorage) {
     this.still = new Still(ctx.press, () => this.say());
     this.sheet = new PersonSheet(ctx, (person) => { this.turn(person); }, () => this.say());

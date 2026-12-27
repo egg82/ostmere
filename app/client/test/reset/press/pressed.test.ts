@@ -120,6 +120,7 @@ const kinds: Record<Action["kind"], Case[]> = {
   place_people: [refused({ kind: "place_people", person_ids: ["p01"], goes_to: "g1" })],
   name_town_mix: [refused({ kind: "name_town_mix", town_mix: null, name: null })],
   delete_town_mix: [refused({ kind: "delete_town_mix", town_mix: "town_2" })],
+  new_town_mix: [refused({ kind: "new_town_mix", person_id: "p01", mix: "new-1", parts: [], name: null })],
   set_order: [refused({ kind: "set_order", which: "chain", ids: [], picks: [] })],
   split_store: [refused({ kind: "split_store", store: "s01", shares: [] })],
   pay_bill: [refused({ kind: "pay_bill", line: "b1" })],

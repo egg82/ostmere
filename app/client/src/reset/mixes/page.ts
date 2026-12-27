@@ -21,7 +21,7 @@ import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
 import { counted, dragged, evenly, kept, keyOf, listedDays, movedPart, nudged, past, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
 import { dayIdle, headName, idleSaid, shown, stateOf, townIdle } from "./editor/shown";
-import { townPart } from "./editor/town";
+import { madeFor, townPart, withNew } from "./editor/town";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
@@ -110,7 +110,7 @@ export class MixPage extends MixSends implements Screen {
     this.said.setAttribute("role", "status");
     this.more.type = "button";
     this.more.addEventListener("click", () => { this.allStores = !this.allStores; this.redraw(); });
-    this.body.append(this.step, this.notice, this.twice.node, this.rows.node, this.more, this.who.node, this.plan.node);
+    this.body.append(this.step, this.notice, this.twice.node, this.rows.node, this.who.node, this.rows.rest, this.more, this.plan.node);
     this.under.append(this.said, this.tiles.node, this.foot.node);
     this.node.append(this.title, this.head.node, this.bar.node, this.goal.node, this.body, this.under, this.sheet.node);
   }
@@ -153,13 +153,13 @@ export class MixPage extends MixSends implements Screen {
   /** A new mix starts with nothing in it. The first one of all keeps what was left, as the way in says it does. */
   private empty(): void {
     if (this.now?.view.mixes.length) this.drafts.drop("");
-    if (this.now) this.now.named = null;
+    if (this.now) this.now.named = this.now.townName = null;
   }
 
   draw(view: View): void {
     const news = this.now?.view.actions !== view.actions;
     this.now ??= new Editing(view, this.drafts);
-    this.now.view = view;
+    this.now.view = view = withNew(view, this.owner, this.now.townName ?? this.ctx.word("new_town_mix"));
     if (!view.days.some((d) => d.owner === this.owner)) this.owner = view.days[0]?.owner ?? "";
     this.now.owner = this.owner;
     let wanted = this.wanted;
@@ -283,12 +283,12 @@ export class MixPage extends MixSends implements Screen {
     const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0 && (now.town === null || now.picked.get(this.owner) === "");
     const shows = this.short === null ? adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
-    this.plan.draw(view); this.who.draw(view, now.town);
+    this.plan.draw(view); this.who.draw(view, madeFor(day.owner) === null ? now.town : null);
     const unanswered = this.retry !== null;
     const save = unanswered || now.saving().length > 0 && !elsewhere, two = save && now.shared;
     const mine = day.owner === view.days[0]?.owner ? ctx.word("save_mine") : ctx.word("save_theirs", { who: day.name });
     this.foot.draw({
-      rules: rulesOpen(view), more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
+      rules: rulesOpen(view) && madeFor(day.owner) === null, more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
       undo: draft.steps.length > 0 || this.who.moved(day.owner), save, saving: this.saving, says: two ? mine : ctx.word("save"), all: two && !unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);

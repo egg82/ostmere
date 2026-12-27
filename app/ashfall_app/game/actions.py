@@ -93,6 +93,17 @@ class SetRules:
 
 
 @dataclass(frozen=True)
+class NewTownMix:
+    """A new town mix with `who` on it and a new mix running in it (974), in one."""
+
+    who: PersonId
+    mix: MixId
+    parts: tuple[Part, ...]
+    name: str | None = None
+    """The town mix's. None: the game names it."""
+
+
+@dataclass(frozen=True)
 class SetQueue:
     """The whole of what the player's hands do next, in order. Only the opening has one (ruling 463)."""
 
@@ -170,7 +181,7 @@ class SceneShown:
 
 type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder
                | SplitStore | PayBill | SizeCarts | SceneShown | StartShare
-               | SaveOwn | NameTownMix | DeleteTownMix)
+               | SaveOwn | NameTownMix | DeleteTownMix | NewTownMix)
 
 
 class Why(Enum):

@@ -790,6 +790,7 @@
             "delete_town_mix": "#/components/schemas/DeleteTownMix",
             "drop_mix": "#/components/schemas/DropMix",
             "name_town_mix": "#/components/schemas/NameTownMix",
+            "new_town_mix": "#/components/schemas/NewTownMix",
             "pay_bill": "#/components/schemas/PayBill",
             "place_people": "#/components/schemas/PlacePeople",
             "run_mix": "#/components/schemas/RunMix",
@@ -863,6 +864,9 @@
           },
           {
             "$ref": "#/components/schemas/DeleteTownMix"
+          },
+          {
+            "$ref": "#/components/schemas/NewTownMix"
           }
         ]
       },
@@ -4794,6 +4798,52 @@
           "need"
         ],
         "title": "NeedIs",
+        "type": "object"
+      },
+      "NewTownMix": {
+        "additionalProperties": false,
+        "description": "A new town mix with this person on it and a new mix running in it, all of it or nothing.",
+        "properties": {
+          "kind": {
+            "const": "new_town_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "person_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id",
+            "description": "The page's own id for the new mix."
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "maxItems": 200,
+            "title": "Parts",
+            "type": "array"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The town mix's. Null: the game names it."
+          }
+        },
+        "required": [
+          "kind",
+          "person_id",
+          "mix",
+          "parts",
+          "name"
+        ],
+        "title": "NewTownMix",
         "type": "object"
       },
       "Note": {

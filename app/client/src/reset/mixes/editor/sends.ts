@@ -1,5 +1,5 @@
 // The editor's requests: saving, naming and deleting a mix, one request after another, and where the page goes once they are in.
-import { firstTown } from "./town";
+import { firstTown, madeFor, withNew } from "./town";
 import { el } from "../../../ui/dom";
 import type { Action } from "../../shell/actions";
 import { whyNot } from "../../shell/refusal";
@@ -53,6 +53,12 @@ export abstract class MixSends {
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
   protected async rename(name: string): Promise<void> {
     const town = this.now?.town;
+    if (town && madeFor(town.owner) !== null) {
+      this.now!.townName = name || null;
+      this.now!.view = withNew(this.now!.view, town.owner, name || this.ctx.word("new_town_mix"));
+      this.redraw();
+      return;
+    }
     if (town) {
       if (name !== town.name) await this.send([{ kind: "name_town_mix", town_mix: town.owner, name: name || null }], null, () => {});
       return;
@@ -80,7 +86,7 @@ export abstract class MixSends {
     const { made, from } = this, mix = savedAs(saved);
     this.from = null;
     // what was changed while it was on its way is left to save: the editor stays on it, unless it was asked for elsewhere
-    const stays = !made && this.drafts.has(mix), on = stays ? mix : from;
+    const stays = !made && this.drafts.has(mix) && madeFor(this.owner) === null, on = stays ? mix : from;
     if (on !== null) this.now?.picked.set(this.owner, on);
     if (made) { this.close(); made(mix); }
     else if (on === null) this.close();
@@ -110,7 +116,7 @@ export abstract class MixSends {
     try {
       for (; at < doing.length; at++) {
         const action = doing[at]!;
-        if (from !== null && (action.kind === "save_mix" || action.kind === "save_own")) this.drafts.sending(from, action);
+        if (from !== null && (action.kind === "save_mix" || action.kind === "save_own" || action.kind === "new_town_mix")) this.drafts.sending(from, action);
         const got = await this.ctx.actions.act(action);
         if (got) {
           if (got.why === "stale" && !got.view) await this.ctx.actions.open();   // refused against this very count: what is on screen is old
@@ -135,9 +141,10 @@ export abstract class MixSends {
 
 /** The view has what this request saves, so it was done and only its answer was lost. */
 export function inView(mixes: View["mixes"], action: Action): boolean {
-  if (action.kind !== "save_mix" && action.kind !== "save_own") return false;
+  if (action.kind !== "save_mix" && action.kind !== "save_own" && action.kind !== "new_town_mix") return false;
   const saved = mixes.find((m) => m.mix === action.mix);
-  return saved !== undefined && alike(saved.parts, action.parts) && (action.name === null || saved.name === action.name);
+  // the name sent with a new town mix is the town mix's, not the mix's
+  return saved !== undefined && alike(saved.parts, action.parts) && (action.kind === "new_town_mix" || action.name === null || saved.name === action.name);
 }
 
-const savedAs = (doing: readonly Action[]): string => doing.flatMap((a) => (a.kind === "save_mix" ? [a.mix] : []))[0]!;
+const savedAs = (doing: readonly Action[]): string => doing.flatMap((a) => (a.kind === "save_mix" || a.kind === "new_town_mix" ? [a.mix] : []))[0]!;

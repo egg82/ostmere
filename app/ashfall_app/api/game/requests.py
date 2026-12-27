@@ -124,6 +124,18 @@ class PlacePeople(Wire):
     """A crew or a town mix. Null: a new town mix, which comes last of them."""
 
 
+class NewTownMix(Wire):
+    """A new town mix with this person on it and a new mix running in it, all of it or nothing."""
+
+    kind: Literal["new_town_mix"]
+    person_id: Id
+    mix: Id
+    """The page's own id for the new mix."""
+    parts: Annotated[list[Part], Field(max_length=MOST_ROWS)]
+    name: Words | None
+    """The town mix's. Null: the game names it."""
+
+
 class NameTownMix(Wire):
     kind: Literal["name_town_mix"]
     town_mix: Id | None
@@ -185,7 +197,7 @@ class SceneShown(Wire):
 
 type Action = Annotated[
     AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder | SplitStore | PayBill
-    | SizeCarts | SceneShown | StartShare | SaveOwn | NameTownMix | DeleteTownMix,
+    | SizeCarts | SceneShown | StartShare | SaveOwn | NameTownMix | DeleteTownMix | NewTownMix,
     Field(discriminator="kind"),
 ]
 
