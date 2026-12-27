@@ -332,6 +332,7 @@
     "cap": 144000000,
     "fills_at": 17386560,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c00",
