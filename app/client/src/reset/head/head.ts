@@ -3,7 +3,7 @@
 import { el, setText } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
-import type { ScreenContext, View } from "../shell/screen";
+import type { ScreenContext, View, Where } from "../shell/screen";
 import type { Frame } from "../frame/frame";
 import { phone, scrolled, scrollPage, wide } from "../frame/scroll";
 import { CampBar } from "./camp";
@@ -105,6 +105,15 @@ export class Head {
   goalBottom(): number {
     if (phone()) return this.frame.pinned(this.goal.node);
     return wide() ? 0 : this.goal.node.getBoundingClientRect().bottom;
+  }
+
+  /** For a press that leads to another page: in one column what is open here would stand over it, so it is shut, and what puts it back
+   *  is answered. A store opens under the head itself (toStore). */
+  shut(page: Where["page"]): () => void {
+    const { open, from, was } = this;
+    if (open === null || wide() || page === "store") return () => undefined;
+    this.unfold(null);
+    return () => { this.from = from; this.was = was; this.unfold(open); };
   }
 
   /** Opens the stores at this one. */
