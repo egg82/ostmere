@@ -5,12 +5,12 @@ import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
-import { handsOn, onlyShares } from "../work/facts";
+import { byLoad, handsOn, onlyShares } from "../work/facts";
 import { inNext } from "../work/run";
 
 /** The server says what Next takes. It takes what can start, what waits for stores or the hands, and what the hands are on. */
 const offered = (card: Wire["Card"], view: View): boolean =>
-  card.in_next > 0 || card.may_queue || card.queue_as !== null && (handsOn(view, card) || canStart(card));
+  card.in_next > 0 || card.may_queue || card.queue_as !== null && !byLoad(card) && (handsOn(view, card) || canStart(card));
 
 /** Nothing keeps it: a tap starts it, or it is a line of the mix. */
 const canStart = (card: Wire["Card"]): boolean => card.blocked === null && !onlyShares(card) && (card.queue_as === "run" || card.one_tap !== null);

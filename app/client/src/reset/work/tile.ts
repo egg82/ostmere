@@ -9,8 +9,8 @@ import { counted, lasting, span } from "../shell/clock";
 import { reasons } from "../shell/refusal";
 import { keptNow } from "../party/hurt";
 import type { ScreenContext, View } from "../shell/screen";
-import { atHour, type Card, endsOf, fullOf, handsOn, held, runOf, shortBy, whenText, worked } from "./facts";
-import { alone, everyDay, waits } from "./every/day";
+import { atHour, type Card, endsOf, fullOf, handsOn, held, lies, runOf, shortBy, whenText, worked } from "./facts";
+import { everyDay, waits } from "./every/day";
 import type { Change } from "./looked";
 import { mark } from "./mark";
 
@@ -22,7 +22,7 @@ const MOST_ASKED = 4;
 export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
   if (everyDay(card)) {
     const unready = waits(view, card), busy = !unready && held(view, card);
-    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !busy, busy, unready };
+    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !busy && !lies(card), busy, unready };
   }
   const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, busy = flat && held(view, card);
   return { running, ready: can, busy, unready: flat && !busy };
@@ -56,13 +56,13 @@ export function countOf(ctx: ScreenContext, card: Card, changes: ReadonlySet<Cha
 }
 
 /** What it asks for, a line each: a store with what there is now and after, or of what is asked while it is short, then what else it waits for. Past four the short
- *  ones go first, and a last line says how many others there are. That other work has the hands is said by its grey alone. None while the player's hands are on it. */
+ *  ones go first, and a last line says how many others there are. That other work has the hands is said by its grey alone. None while the player's hands are on it, or a load lies there. */
 export function needsOf(ctx: ScreenContext, view: View, card: Card, changes: ReadonlySet<Change>): HTMLElement[] {
   const rows: HTMLElement[] = [];
   if (card.count !== null) rows.push(el("span", "card-need", card.count));
   const done = atHour(view, card);
   const hour = card.hour?.price.filter((p) => !underWritten(p.need_units)).map((p) => hourTaken(ctx, p, done)) ?? [];
-  if (handsOn(view, card)) return [...rows, ...hour];
+  if (handsOn(view, card) || lies(card)) return [...rows, ...hour];
   // what the job's pile holds all of is said by the opened card alone
   const price = card.price.filter((p) => !(p.need_units > 0 && p.laid_units >= p.need_units)).map((p) => priceOf(ctx, view, p));
   const next = card.stages.find((s) => s.stage === card.stage && !s.done);
