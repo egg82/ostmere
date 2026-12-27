@@ -11,7 +11,7 @@ Five days and twenty are the same: the count stands and he goes on coughing. A q
 
 1. The rulings' o_watch is taken (iii-8, the camp). Proposed: o_keep_watch, with watch_by as ruled. Touches every later sheet that reads it.
    Ruled (design session 33): yes.
-2. The player's hand is a question of its own, o_his_hands, with no "no" on it: going past it is the no, and `soon`, so it's settled before his last evening. hands with Quick, warm for everybody else. Half a day of the player's: proposed, worked out by nobody.
+2. The player's hand is a question of its own, o_his_hands, with no "no" on it: going past it is the no, and `soon`, so it's settled before his last evening. hands with Quick, warm for everybody else. Half a day of the player's (12 hours, design 97): proposed, worked out by nobody.
    Ruled (design session 33): yes. The card says that it buys an evening and mends nothing.
 3. For a player at the watch "the day's end" is one visit more than at home: cart_word says he's worse, and last_cart comes on the next visit. So nobody hears of it only afterwards.
    Ruled (design session 33): yes.
@@ -89,7 +89,7 @@ The card has every room's marks and every answer side by side. It never strikes 
    Ruled again (design session 37): the two are counted in keepers_out. While watch_by=keepers the crew card can't go under 2, and answering keepers with fewer out brings it to 2. Forge heat and chest stones read keepers_out alone. r_keeper_hands leaves the two out, because the watch is what they do.
 21. The crew card opens with none at work (keepers_out 0), so nothing is taken from the forge or the player's share until the player sets it. Proposed: yes.
    Ruled (design session 34): yes.
-22. All three places are cold, so every keeper at work wants a chest stone: 5 in a hundred of the player's share each, or none of it with Ember. Its hours are nobody's number: 24 proposed, twice the crossing.
+22. All three places are cold, so every keeper at work wants a chest stone: 5 in a hundred of the player's share each (1 hour, design 97), or none of it with Ember. Its hours are nobody's number: 24 proposed, twice the crossing.
    Ruled (design session 34): yes, 24 as a starting size.
 23. A keeper can be sent into the stamp office street as well, but nothing is fetched from there, so it buys nothing, and its card says so. The water office is left out, because its anchor is gone. Proposed: keep the card, or drop it.
    Ruled (design session 34): drop it, done. Nobody should be offered a thing that buys nothing. Only the lens office street has the card, so the line about a second one goes too.

@@ -421,7 +421,6 @@
 {"stretch": "iii-2", "from": "input:iron_pins.iron, in words", "source": "input:iron_pins.iron"}
 {"stretch": "iii-2", "from": "input:iron_pins.iron, not in a Clear", "source": [{"when": "season=clear", "source": "input:iron_pins.iron / 2"}, {"when": "always", "source": "input:iron_pins.iron"}]}
 {"stretch": "iii-2", "from": "input:meet_walk.smoked_strips", "source": "input:meet_walk.smoked_strips"}
-{"stretch": "iii-2", "from": "input:second_house.frames, all the stages together", "source": "input:second_house.frames*all"}
 {"stretch": "iii-2", "from": "input:second_house.timber, all the stages together", "source": "input:second_house.timber*all"}
 {"stretch": "iii-2", "from": "iron that the ore and charcoal in store would make, in words", "source": "game:iron_could_make"}
 {"stretch": "iii-2", "from": "loads of ore in store, in words", "source": "store:ore"}
@@ -443,8 +442,6 @@
 {"stretch": "iii-2", "from": "r_nails_house", "source": "rate:iii-2/r_nails_house"}
 {"stretch": "iii-2", "from": "r_pick_ore, as a percent more", "source": "(rate:iii-2/r_pick_ore - 1) * 100"}
 {"stretch": "iii-2", "from": "r_pins_turn, in words", "source": "rate:iii-2/r_pins_turn"}
-{"stretch": "iii-2", "from": "shape_frames's makes, frames", "source": "makes:shape_frames.frames"}
-{"stretch": "iii-2", "from": "shape_frames's takes, timber", "source": "uses:shape_frames.timber"}
 {"stretch": "iii-2", "from": "timber a hand-hour with a stone axe: math/act-3.md, Units", "source": "24"}
 {"stretch": "iii-3", "from": "days since bowl_sign, in words; with one, 'a day'", "source": "days:bowl_sign"}
 {"stretch": "iii-3", "from": "days until the stores are eaten, by what is in them now", "source": "down(stock_lasts:meals)", "as": "words"}
@@ -831,3 +828,21 @@
 {"stretch": "v-5", "from": "r_piece_claim, as a percent", "source": "rate:v-3/r_piece_claim"}
 {"stretch": "v-5", "from": "stage:hearth, as a percent of the five courses, in steps of 20", "source": "down(stage:hearth / 3) * 20"}
 {"stretch": "after-the-ending", "from": "the rate r_bed_oil, as a fraction in digits", "source": "rate:after-the-ending/r_bed_oil", "as": "over"}
+{"stretch": "iii-3", "from": "low_door's hours_out", "source": "there:low_door"}
+{"stretch": "iv-3", "from": "r_entry_share, in hours of the player's day", "source": "round(rate:iv-3/r_entry_share * 24)"}
+{"stretch": "iv-4", "from": "r_keeper_stone, in hours of the player's day, in words with the unit", "source": "rate:iv-4/r_keeper_stone", "as": "count:hour"}
+{"stretch": "v-1", "from": "r_stones_share, in hours of the player's day", "source": "rate:v-1/r_stones_share"}
+{"stretch": "v-1", "from": "r_hand_player, in hours of the player's day", "source": "rate:v-1/r_hand_player"}
+{"stretch": "v-1", "from": "r_beacon_share for twelve lamps, and r_beacon_second, in hours of the player's day", "source": "12 * rate:iv-7/r_beacon_share + rate:iv-7/r_beacon_second"}
+{"stretch": "v-1", "from": "r_beacon_share for the lamps there are, and r_beacon_second if it holds, in hours of the player's day", "source": "game:beacon_share_total"}
+{"stretch": "v-5", "from": "r_piece_claim", "source": "rate:v-3/r_piece_claim"}
+{"stretch": "v-5", "from": "r_hold_piece, in hours of the player's day, with the unit", "source": "rate:v-5/r_hold_piece", "as": "count:hour"}
+{"stretch": "v-5", "from": "r_sorrel_hands, in hours of the player's day", "source": "rate:v-5/r_sorrel_hands"}
+{"stretch": "v-5", "from": "r_hold_roll, in hours of the player's day", "source": "rate:v-5/r_hold_roll"}
+{"stretch": "v-5", "from": "r_hold_roll and r_hold_piece together, in hours of the player's day", "source": "rate:v-5/r_hold_roll + rate:v-5/r_hold_piece"}
+{"stretch": "v-6", "from": "r_hold_roll, with r_hold_piece where the piece is in, in hours of the player's day", "source": [{"when": "holder=player & piece_in", "source": "rate:v-5/r_hold_roll + rate:v-5/r_hold_piece"}, {"when": "always", "source": "rate:v-5/r_hold_roll"}]}
+{"stretch": "v-5", "from": "r_hold_chequer, in hours of the player's day", "source": "rate:v-5/r_hold_chequer"}
+{"stretch": "v-5", "from": "r_hold_chequer and r_hold_piece together, in hours of the player's day", "source": "rate:v-5/r_hold_chequer + rate:v-5/r_hold_piece"}
+{"stretch": "v-6", "from": "r_hold_chequer, with r_hold_piece where the piece is in, in hours of the player's day", "source": [{"when": "holder=player & piece_in", "source": "rate:v-5/r_hold_chequer + rate:v-5/r_hold_piece"}, {"when": "always", "source": "rate:v-5/r_hold_chequer"}]}
+{"stretch": "v-5", "from": "r_new_claim", "source": "rate:v-3/r_new_claim"}
+{"stretch": "v-5", "from": "the hours left after three losses of r_sorrel_hands", "source": "24 - 3 * abs(rate:v-5/r_sorrel_hands)"}

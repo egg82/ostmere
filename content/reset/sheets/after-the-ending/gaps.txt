@@ -313,7 +313,7 @@ AFTER-THE-ENDING, the endings' own (A1a3): tables, then what the path leaves ope
 
 WHAT EACH ENDING TAKES (math/act-5.md, section 6, with this sheet's clock; an evening is 17 percent of one day)
 count | the roll | the Chequer | Sorrel
-the standing claim, percent of the share | 15 (20 with the piece) | 10 (15 with the piece) | none
+the standing claim, percent of the share | 15 (20 with the piece) | 10 (15 with the piece) | none (in hours: 4 (5) | 2 (3), design 97)
 the player's own share gone for good | none | none | 8 from the first morning, 16 from turn 3, 24 from turn 6, then no more
 average share lost over 30 days | 15.0 | 10.0 to 12.3 | 10.4
 over 60 days, every evening sat | 15.6 | 12.3 | 15.6
