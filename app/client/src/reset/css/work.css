@@ -158,16 +158,17 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 @media (hover: hover) { .to-place:hover { color: var(--ink-hi); } }
 :is(.tab, .to-place):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
-/* the bar at the foot of a phone, as today's (css/phone-frame.css): five places that are each a tab's own, its sign (css/shared/tab-signs.css) over
+/* the bar at the foot of a phone, as today's (css/phone-frame.css): six places that are each a tab's own, its sign (css/shared/tab-signs.css) over
    its name, and the mark at the sign's shoulder */
 @media (max-width: 47.99rem) {
   .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .tab { flex-flow: column nowrap; gap: .2rem; padding: 0; font-size: min(var(--t-meta), 4.2vw); }
   .tab::before { content: ""; width: calc(1.25rem / var(--ts, 1)); height: calc(1.25rem / var(--ts, 1)); background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-  .tab[data-tab="town"] { grid-column: 2; }
-  .tab[data-tab="rules"] { grid-column: 3; }
-  .tab[data-tab="map"] { grid-column: 4; }
-  .tab[data-tab="book"] { grid-column: 5; }
+  .tab[data-tab="stores"] { grid-column: 2; }
+  .tab[data-tab="town"] { grid-column: 3; }
+  .tab[data-tab="rules"] { grid-column: 4; }
+  .tab[data-tab="map"] { grid-column: 5; }
+  .tab[data-tab="book"] { grid-column: 6; }
   .tab > .tab-new { position: absolute; top: calc(.3rem / var(--ts, 1)); left: calc(50% + .55rem / var(--ts, 1)); font-size: min(.75rem, 3.4vw); }
   .tab > .tab-new:not(:has(.heard-only)) { top: calc(.5rem / var(--ts, 1)); width: calc(.4rem / var(--ts, 1)); min-width: 0; height: calc(.4rem / var(--ts, 1)); padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
 }
