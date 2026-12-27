@@ -1,8 +1,8 @@
 // The row of a job in a mix that can't run is dimmed and says why in the tile's words (907 b), and its part of both bars is dimmed.
 import assert from "node:assert/strict";
-import { changed, page, wait } from "../page";
-import type { View } from "./rules";
-import { all, press } from "./editor/helpers";
+import { changed, page, wait } from "../../page";
+import type { View } from "../rules";
+import { all, press } from "../editor/helpers";
 
 const block = (short: unknown[], reason: string | null = null) => ({ reason, unmet: [], halves: [], short, waits_for: [], unfelt: null });
 const PLANKS = [{ store: "planks", name: "planks", one: null, units: 3 * 3_600_000 }];
