@@ -8,7 +8,7 @@ from ...design.conditions import Atom, Fact, Join, Op
 from ...design.compile.checks_names import atoms
 from ...design.effects import CardTarget, Do, Effect, On, Per, PlaceTarget, StateTarget, StoreTarget
 from ...design.facts import KeptFacts
-from ...design.ids import EffectId
+from ...design.ids import EffectId, PlaceId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId, StoreId
 from ..hands.hours import HAND_HOURS
@@ -122,9 +122,19 @@ def frost_off(effect: Effect, catalogue: Catalogue) -> Effect:
     return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount, within=tuple(CardTarget(c) for c in cards))
 
 
+AT_BEDS = EffectId("iii-4/r_at_beds")
+
+
+def warms(effect: Effect) -> bool:
+    """Multiplies what a warmed bed yields."""
+    return effect.on is On.YIELD and effect.op is Do.TIMES and PlaceTarget(PlaceId("game:beds")) in effect.within
+
+
 def reached(effect: Effect) -> tuple[Effect, ...]:
     """A saving before the lists, as far as the working reaches the place (761, 779): all of it while it gets the whole need, half
     while it gets the lesser. The post's is a share of its fire's need, so there it multiplies what is left of that."""
+    if effect.id == AT_BEDS:  # EN115: only the whole need warms a bed; the lesser keeps the frost off.
+        return (replace(effect, when=Join(True, (effect.when, Atom(Fact.STATE, "fed_beds", Op.IS, "whole")))),)
     state = SAVED_BY.get(effect.id)
     if state is None:
         return (effect,)

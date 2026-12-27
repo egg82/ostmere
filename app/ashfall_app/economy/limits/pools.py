@@ -20,6 +20,7 @@ from ..settling.counts import count_of
 from ..settling.spans import moved
 from ..shares import NONE, WHOLE, Line, Source, Use
 from ..state import CardState, Economy
+from .kinds import reached, warms
 from .later import LATER, town_stores
 
 POOLED = "pool:"
@@ -31,6 +32,7 @@ ASHED, BEDDED = "ashed:", "bedded:"
 and the beds counted (EN165)."""
 _INTAKES: Same[Mapping[Source, Effect]] = Same()
 _SOWN: Same[frozenset[EffectId]] = Same()
+_WARMED: Same[tuple[Effect, ...]] = Same()
 BEDS, LATE_BEDS = StoreId("beds"), StateTarget(StateId("late_beds"))
 BEDS_STORE = StoreTarget(BEDS)
 BEDS_GROWN = StateId("beds_grown")
@@ -113,12 +115,19 @@ def ash_turned(catalogue: Catalogue, economy: Economy, facts: KeptFacts, clear: 
     return out
 
 
-def from_ash(catalogue: Catalogue, effect: EffectId, tallies: Mapping[str, int]) -> Fraction:
-    """What the ashed beds multiply a rate by: of what each crop rate adds, the share of the beds that were full."""
+def warmed(catalogue: Catalogue) -> tuple[Effect, ...]:
+    """What the working multiplies the meals of sown beds by, while it warms them."""
+    return _WARMED.of(catalogue, lambda: tuple(w for e in catalogue.effects.values() if warms(e) and e.id not in LATER for w in reached(e)))
+
+
+def of_the_beds(catalogue: Catalogue, effect: EffectId, tallies: Mapping[str, int], acting: Callable[[Effect], bool]) -> Fraction:
+    """What the beds multiply a rate by, if they make it: the working's warmth, and of what each crop rate adds, the share of
+    the beds that got their full ash."""
     if effect not in of_sown(catalogue):
         return WHOLE
+    warmth = prod((w.amount for w in warmed(catalogue) if isinstance(w.amount, Fraction) and acting(w)), start=WHOLE)
     return prod((1 + (crop.amount - 1) * Fraction(tallies[ASHED + crop.id], tallies[BEDDED + crop.id])
-                 for crop in crops(catalogue) if ASHED + crop.id in tallies and isinstance(crop.amount, Fraction)), start=WHOLE)
+                 for crop in crops(catalogue) if ASHED + crop.id in tallies and isinstance(crop.amount, Fraction)), start=warmth)
 
 
 def pools(catalogue: Catalogue) -> tuple[Effect, ...]:

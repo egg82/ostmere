@@ -1,13 +1,14 @@
 """What the working saves at the forge and the galleries before the lists (779): the whole saving while it reaches the whole need,
-half while it reaches the lesser, nothing while it reaches neither."""
+half while it reaches the lesser, nothing while it reaches neither. At the beds only the whole need gives more (EN115)."""
 from fractions import Fraction
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Fact, Value
+from ashfall_app.design.ids import EffectId
 from ashfall_app.economy.loop import Loop
-from ashfall_app.economy.stores import acts, line_use
+from ashfall_app.economy.stores import acts, line_use, scaled
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.towns import facts_of
 from tests.economy.working.test_feeding import Town, told
@@ -52,3 +53,10 @@ def test_the_forge_saves_from_the_workings_own_stretch_on(made: Catalogue) -> No
 @pytest.mark.parametrize("says, saved", [({}, Fraction(1)), ({"chain_way": "low"}, Fraction(1, 2))])
 def test_the_galleries_lamps_save_by_what_reaches_them(made: Catalogue, says: dict[str, Value], saved: Fraction) -> None:
     assert fat_an_hour(made, anchor_at="gallery", o_hand="lamp", **says) == saved
+
+
+@pytest.mark.parametrize("says, times", [({}, Fraction(3, 2)), ({"chain_way": "low"}, Fraction(1)), ({"lists_on": True}, Fraction(3, 2))])
+def test_the_beds_give_more_only_while_the_working_warms_them(made: Catalogue, says: dict[str, Value], times: Fraction) -> None:
+    town = Town(made, 0, anchor_at="beds", o_hand="quick", **says)
+    town.light()
+    assert scaled(town.loop().now().town, made.effects[EffectId("ii-3/r_seed_two")], StoreId("meals")) == times
