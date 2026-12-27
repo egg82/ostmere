@@ -3,20 +3,23 @@ and is filled again."""
 from dataclasses import replace
 from fractions import Fraction
 
+import pytest
+
+from ashfall_app.design.cards import Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import On
 from ashfall_app.design.ids import PLAYER, EffectId, StateId
 from ashfall_app.design.parts.levels import Level, Measures
-from ashfall_app.design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed
+from ashfall_app.design.parts.town_needs import FiresOut, Gives, Meets, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.needs.town import slower
 from ashfall_app.economy.settling.instant import Instant
-from ashfall_app.economy.state import AmountMark, Day, NeedIs, OnStore, TapRule
+from ashfall_app.economy.state import AmountMark, Day, NeedIs, OnStore, QueuedRun, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from tests.economy.hands.test_hands import mix, town
 from tests.economy.levels.test_levels import leveled
-from tests.economy.small import Played, line, rate, small, there, through
+from tests.economy.small import OPEN, Played, card, line, rate, small, there, through
 from tests.economy.test_empty_stores import COOKED, HOUR
 from tests.economy.towns import units
 
@@ -80,6 +83,42 @@ def test_a_rule_that_a_need_starts_and_ends_is_the_same_away_as_staying() -> Non
         through(parts, stop)
         parts = Played(parts.economy, found, COOKED)
     through(parts, END)
+    whole.now()
+    parts.now()
+    assert parts.economy == whole.economy
+
+
+def resting(entry: QueuedRun | None) -> tuple[Catalogue, Played]:
+    """Two dig and the player rests, by an entry of the queue or by a rule. The town is rested long before the round under way is full."""
+    rest = card("rest", standing=Standing((), (), None, None, None, meets=Meets("tired", (Gives(Fraction(12), ALWAYS),))))
+    tired = TownNeed("tired", (NeedOn(WorkedOut(Fraction(2)), Fraction(20), ALWAYS),), (CardId("rest"),))
+    found = replace(small(cards=(rest, line("dig", {"stone": Fraction(2, 5)})), mouths=2), town_needs=(tired,))
+    found = leveled(found, {"tired": Level(Measures.NEED, "energy", True, Fraction(0), None)})
+    rules = () if entry else (TapRule(NeedIs(StateId("tired")), CardId("rest")),)
+    loop = town(found, mix("digging", dig=10_000), days={"m0": "digging", "m1": "digging", PLAYER: Day(None, rules)})
+    loop.economy = replace(loop.economy, orders=replace(loop.economy.orders, queue=(entry,) if entry else ()))
+    return found, loop
+
+
+@pytest.mark.parametrize("entry", [QueuedRun(CardId("rest"), times=20), None])
+def test_a_round_of_rest_ends_with_its_need_away_as_staying(entry: QueuedRun | None) -> None:
+    (_, whole), last = resting(entry), dict[int, tuple[bool, int]]()
+
+    def saw(at: Instant) -> None:
+        economy = at.town.economy
+        done = [*(e.done for e in economy.orders.queue if isinstance(e, QueuedRun)), *economy.days[PLAYER].bars.values(), economy.tallies.get("worked:rest", 0)]
+        last[economy.time] = bool(slower(at.town)), sum(done)
+
+    while whole.run(12 * HOUR, seen=saw) is not None:
+        pass
+    slowed = [on for on, _ in last.values()]
+    assert True in slowed and False in slowed[slowed.index(True):], "it came on and ended"
+    assert not any(done for on, done in last.values() if not on), "nothing of a round is left once the town is rested"
+    found, parts = resting(entry)
+    for stop in range(977, 12 * HOUR, 977):
+        through(parts, stop)
+        parts = Played(parts.economy, found, OPEN)
+    through(parts, 12 * HOUR)
     whole.now()
     parts.now()
     assert parts.economy == whole.economy

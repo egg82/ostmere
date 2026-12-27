@@ -19,7 +19,7 @@ from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, line_use
-from .days import placed, same_job, stores_on
+from .days import one_off, placed, same_job, stores_on
 
 HOUR = 3600
 SHORTEST = 300
@@ -209,9 +209,26 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
 
 
 def let_go(town: Town) -> Economy:
-    """The hands leave a line that has run out of what it takes, has no room for what it makes, or is closed. Its count is kept."""
+    """The hands leave a line that has run out of what it takes, has no room for what it makes, or is closed. Its count is kept, but for a round
+    that its need has ended."""
+    if (economy := _rested(town)) != town.economy:
+        return economy
     now = run_now(town.economy)
     return town.economy if now is None or _open(town, now) else untapped(town.economy)
+
+
+def _rested(town: Town) -> Economy:
+    """A round under way of a job whose need is over is done (941): an entry counts it off, and a rule's bar is gone."""
+    economy, now, day = town.economy, running(town.economy), town.economy.days.get(PLAYER, Day(None))
+    under_way = [(n, e) for n, e in enumerate(economy.orders.queue) if isinstance(e, QueuedRun) and (e.done or now == (n, e))]
+    for card in dict.fromkeys((*(e.card for _, e in under_way), *day.bars)):
+        work = town.plan.catalogue.cards[card].standing
+        if not work or not work.meets or not idle_need(town, town.plan.catalogue.cards[card]):
+            continue
+        n = next((n for n, e in under_way if e.card == card), None)
+        queue = economy.orders.queue if n is None else one_off(economy.orders.queue, n)
+        return replace(barless(economy, card, tap=None if day.tap == card else day.tap), orders=replace(economy.orders, queue=queue))
+    return economy
 
 
 def untapped(economy: Economy) -> Economy:

@@ -21,6 +21,7 @@ from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, S
 from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import Folk, in_town
+from ashfall_app.economy.needs.town import LEFT, RESTED
 from ashfall_app.economy.skills.tops import NEW, reach, speed
 from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, SeasonIs, ShareMark, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
@@ -556,9 +557,9 @@ def test_a_rule_reads_its_store_by_the_new_name_and_goes_with_a_store_that_ends(
 
 def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes_the_rule() -> None:
     """The latches of the one after them go with it to its new place."""
-    all_of, tired, season = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired")), SeasonIs("wet")
+    all_of, ended, season = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), at_most("energy", 1, 4), SeasonIs("wet")
     both, tap = MixRule(at_most("catch", 5, 9), all_of.id, at_most("smoked", 1, 4)), TapRule(season, CardId("forage"), at_most("roots", 5, 9))
-    gone = (replace(both, and_when=tired), replace(both, when=tired), replace(both, and_when=at_most("heap_of_old", 5, 9)))
+    gone = (replace(both, and_when=ended), replace(both, when=ended), replace(both, and_when=at_most("heap_of_old", 5, 9)))
     was = with_rules(*gone, both, tap, on=(0, 3), mixes=(all_of,))
     days = {who: replace(day, and_on=(1, 3, 4)) for who, day in was.economy.days.items()}
     now = over(replace(was, economy=replace(was.economy, days=days))).economy.days[PLAYER]
@@ -566,11 +567,13 @@ def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes
     assert (now.on, now.and_on) == ((0,), (0, 1))
 
 
-def test_a_rule_on_a_need_goes_with_the_needs() -> None:
-    """With a card and with a mix that both go on, and the rule after them stays."""
+def test_a_rule_on_a_need_goes_on_and_the_town_is_as_rested_as_its_energy_stood() -> None:
     all_of, tired = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired"))
-    now = over(with_rules(TapRule(tired, CardId("forage")), MixRule(tired, all_of.id), MixRule(Otherwise(), all_of.id), mixes=(all_of,)))
-    assert now.economy.days[PLAYER].rules == (MixRule(Otherwise(), all_of.id),)
+    was = with_rules(TapRule(tired, CardId("rest")), MixRule(tired, all_of.id), mixes=(all_of,))
+    half = put(int(cap_of(was, "energy") * QUANTITY_SCALE / 2), was.economy.time)
+    now = over(replace(was, economy=replace(was.economy, stores={**was.economy.stores, StoreId("energy"): half}))).economy
+    assert [r.when for r in now.days[PLAYER].rules] == [tired, tired] and [shares(over(was), r.mix) for r in now.days[PLAYER].rules if isinstance(r, MixRule)] == [{"rest_town": 10_000}, {"dig_roots": 10_000}]
+    assert now.tallies[LEFT + "tired"] == RESTED // 2
 
 
 @pytest.mark.parametrize("night", [False, True])

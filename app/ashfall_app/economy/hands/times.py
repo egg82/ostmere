@@ -12,6 +12,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ..cards import state_of, work_of
+from ..needs.cures import idle_need
 from ..settling.notch import next_notch
 from ..settling.spans import moved, reaches
 from ..skills.tops import faster
@@ -46,6 +47,13 @@ def worked_at(town: Town, each: Each, to: int) -> dict[str, int]:
             out |= {key + OF: of, key + TIMES: times}
         out[key] = done
     return out
+
+
+def cut_rounds(town: Town) -> dict[str, int]:
+    """A round of a job whose need is over counts as done, however much of it was put in (941)."""
+    tallies = town.economy.tallies
+    return {name: n for card in town.plan.standing if card.standing and card.standing.meets and tallies.get(WORKED + card.id) and idle_need(town, card)
+            for name, n in ((WORKED + card.id, 0), (WORKED + card.id + TIMES, tallies.get(WORKED + card.id + TIMES, 0) + 1))}
 
 
 THEIRS = "theirs:"
