@@ -27,7 +27,7 @@ export class Places {
   /** What takes the last move back. */
   private back: Action | null = null;
 
-  /** `leave` is called before the editor opens over them; `done` once a town mix that was made for them there is saved. */
+  /** `leave` is called before the editor opens over them; `done` once a mix that was made for them there is saved. */
   constructor(private readonly ctx: ScreenContext, private readonly redraw: () => void, turn: (person: string) => void,
     private readonly leave: () => void, private readonly done: (person: string, back: Action | null) => void) {
     this.doing = new Doing(ctx, redraw);
@@ -78,7 +78,7 @@ export class Places {
     const at = (id: string, name: string): To => ({ id, name, press: p.in_group?.owner === id ? null : () => { void this.send(move(id), back); } });
     const places = [
       ...view.days.filter((d) => d.kind === "town_mix" && p.can_go.includes(d.owner)).map((d) => at(d.owner, d.name)),
-      ...this.toDay ? [{ id: "new_town_mix", name: this.ctx.word("new_town_mix"), press: () => { this.newTownMix(p.person, back); } }] : [],
+      ...this.toDay ? [{ id: "new_town_mix", name: this.ctx.word("new_town_mix"), press: () => { this.toEditor(newTown(p.person), back); } }] : [],
       ...p.crews_to_go.filter((c) => c.id !== day?.owner).map((c) => at(c.id, c.name)),
     ];
     if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { if (day.person !== null) void this.send(move(day.owner), back); else this.ownMix(day, back); } });
@@ -108,14 +108,14 @@ export class Places {
   private ownMix(day: Day, back: Action | null): void {
     const mix = day.active ?? day.own_mix;
     if (mix !== null) { void this.send({ kind: "run_mix", owner: day.owner, mix }, back); return; }
-    this.leave();
-    this.toDay?.(day.owner, "");
+    this.toEditor(day.owner, back);
   }
 
-  /** The editor on a town mix for them that isn't made yet: saved, they are up again with what takes them back. */
-  private newTownMix(person: string, back: Action | null): void {
+  /** The editor on a new mix for them, their own or a town mix that isn't made yet: saved, they are up again with what takes them back. */
+  private toEditor(owner: string, back: Action | null): void {
+    const person = this.person!;
     this.leave();
-    this.toDay?.(newTown(person), "", () => {
+    this.toDay?.(owner, "", () => {
       this.done(person, back);
       this.undo.focus();
     });
