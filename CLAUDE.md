@@ -20,6 +20,9 @@ lines, art and numbers need no fit pass. `docs/engineering.md`, "Patterns", has 
 **Never raise a held count to get a change through; split, reduce or report instead.** The structural gates' ledgers are in
 `docs/engineering.md`, "Structural gates".
 
+**A check is throwaway: show that the change works, then delete the check.** Keep one only where the break would be silent or
+can't be undone; a fixed bug gets no test of its own, and a rule's tests go when the rule does (`docs/engineering.md`).
+
 ## Never spoil the owner
 
 The owner plays this game, so story content must stay a surprise to them, as much as can reasonably be done. The owner gives
