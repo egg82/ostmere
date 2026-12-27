@@ -50,7 +50,7 @@
 17. Pick 3's Replaces: no sheet has a card for the forge's charcoal heat, or for the galleries' lamps; they are rates (r_iron_charcoal, r_fat_galleries).
    Proposed: the real game names its two cards and the pick quotes them. greens_hand is here and is Quick's.
    Ruled (design session 20): yes.
-18. Greens by hand takes a tenth of the player's day. Nobody has said how many greens it makes, so pays is null.
+18. Greens by hand takes a tenth of the player's day (2 hours, design 96). Nobody has said how many greens it makes, so pays is null.
    Proposed: III-7's writer sets it with the thin Still's gum sickness.
    Ruled (design session 20): yes, and no line says how many.
 19. The gums ease slowly with the stream or the barley: five days, against two.

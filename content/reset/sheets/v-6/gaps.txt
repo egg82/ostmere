@@ -176,8 +176,8 @@ the fewest | Bridget, Mary: Baldwin hurt, the setter under stones, no answer abo
 
 WHAT EACH ENDING COSTS FROM HERE (v-5's r_hold_*, r_forget, r_sorrel_*; math/act-5.md, section 6)
 what | the roll | the Chequer's | Sorrel | lightest
-the player's share, now | 15% a day, 20 with the piece | 10%, 15 with the piece | 8% gone on the first morning | Sorrel, for the first weeks
-the player's share, later | the same | the same | 8% more each breath, to 76 left | the Chequer's
+the player's share, now | 15% a day, 20 with the piece | 10%, 15 with the piece | 8% gone on the first morning (in hours: 4, 5 | 2, 3 | 2, design 97) | Sorrel, for the first weeks
+the player's share, later | the same | the same | 8% more each breath, to 76 left (2 hours, to 18, design 97) | the Chequer's
 people | the faces of whoever was entered | two facts at each change of season | nothing | Sorrel
 a death | the late waking | the late waking | the late waking, and seven days at half share | the roll and the Chequer's
 the cold road's oil | as it was | as it was | a quarter less, without the piece | Sorrel, without the piece

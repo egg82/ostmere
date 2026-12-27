@@ -138,7 +138,7 @@ Every older change is still open here: o_teller, o_book, o_tell and o_record, ea
 
 THE THREE, AGAINST EACH OTHER (math, section 6)
  | the roll | the Chequer way | Sorrel
-player, share | 15%, for good; 20% with the piece | 10%; 15% with the piece | 8% the first morning, 16% and 24% after three and six seasons, then no more
+player, share | 15%, for good; 20% with the piece | 10%; 15% with the piece | 8% the first morning, 16% and 24% after three and six seasons, then no more (in hours: 4, 5 with the piece; 2, 3 with the piece; 2, 4 and 6; design 97)
 player, first 30 days / 180 days on average | 15 / 15 | 12.4 / 12.4, evenings included | 10.4 / 21.2
 player, else | some of what they remember, if the names run short | one thing about each of two people a season; everybody at a Black Drift | grows old; a death costs seven days at half share
 town | faces and voices of whoever is named, for good | nothing | Sorrel's hours, more with the piece
@@ -147,7 +147,7 @@ lasts | while names are given | about a generation | nobody can say
 None wins in every row.
 
 VERSIONS OF THE CARDS' LINES
-roll | as is; piece_in: 20% and why
+roll | as is; piece_in: 20% (5 hours, design 97) and why
 Chequer | by binds_by (Thompson, or Kate and the smith) and by piece_in: four
 Sorrel | by !sorrel_told (what they have forgotten, and where to tell them) and by piece_in: four
 
@@ -429,7 +429,7 @@ THIRD SCENE PART (A2c): gaps from 58.
    Ruled (design session 53): yes.
 
 LAST SCENE WRITER (A2d): gaps from 64
-64. The late piece (set_piece) gives nothing back that a card can name: the cauk is spent, and only the holder's share changes. Proposed, and written: card_set_piece says the cost and the five in a hundred, and claims no gain. Under Sorrel it points to the cards for who holds it.
+64. The late piece (set_piece) gives nothing back that a card can name: the cauk is spent, and only the holder's share changes. Proposed, and written: card_set_piece says the cost and the five in a hundred (1 hour, design 97), and claims no gain. Under Sorrel it points to the cards for who holds it.
    Ruled (design session 54): yes.
 65. The settled button says that whoever is placed "set out this morning", but walk_out plays on the next visit. Proposed: the words stand, and the real game plays walk_out the next time the player looks in.
    Ruled (design session 54): yes. Changed by design session 55, since two readers tripped on it: "will set out before then".

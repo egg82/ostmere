@@ -224,7 +224,7 @@
 {"id": "card_hugh.v2.stone_lucy", "in": "card:o_hugh", "seq": 1, "who": "telling", "when": "sinking>=1", "text": "Lucy wants to know why Hugh keeps going to look at the heap of stone by the causeway, when it isn't his job. When anybody asks him, he goes quiet. Should you talk to him?", "from": "new"}
 {"id": "card_hugh.v2.wood_lucy", "in": "card:o_hugh", "seq": 1, "who": "telling", "when": "always", "text": "Lucy wants to know why Hugh keeps going to look at the iron and timber stacked by the causeway, when it isn't his job. When anybody asks him, he goes quiet. Should you talk to him?", "from": "new"}
 {"id": "btn_hugh_press", "in": "card:o_hugh.press", "seq": 1, "who": "telling", "when": "always", "text": "Ask him what's the matter", "from": "new"}
-{"id": "card_hugh_press", "in": "card:o_hugh.press", "seq": 2, "who": "telling", "when": "always", "text": "You sit down with him until he tells you. Whatever you'd have done with that time doesn't get done.", "from": "new"}
+{"id": "card_hugh_press", "in": "card:o_hugh.press", "seq": 2, "who": "telling", "when": "always", "text": "You sit down with him until he tells you. Whatever you'd have done with that time has to wait.", "from": "new"}
 {"id": "grey_hugh_press", "in": "card:o_hugh.press.grey", "seq": 1, "who": "telling", "when": "always", "text": "You can't ask him while one of you is away.", "from": "new"}
 {"id": "btn_hugh_leave", "in": "card:o_hugh.leave", "seq": 1, "who": "telling", "when": "always", "text": "Leave him alone", "from": "new"}
 {"id": "card_hugh_leave", "in": "card:o_hugh.leave", "seq": 2, "who": "telling", "when": "always", "text": "You don't ask, and he doesn't say. You won't know if anything's the matter.", "from": "new"}

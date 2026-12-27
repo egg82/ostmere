@@ -40,8 +40,8 @@
 {"name": "game:run_price", "means": "what a run costs in roots now"}
 {"name": "game:short_on_list", "means": "what gets less than its whole need on the list today (names)"}
 {"name": "game:sixth_takes_name", "means": "what would get less if the last thing stood first, by its name on the list (words)"}
-{"name": "game:day_left_pct", "means": "percent of the player's day left after the claims"}
-{"name": "game:day_left_first_pct", "means": "percent of the player's day left after the first claim"}
+{"name": "game:day_left", "means": "hours of the player's day left after the claims"}
+{"name": "game:day_left_first", "means": "hours of the player's day left after the first claim"}
 {"name": "game:clay_worth_first", "means": "what the first load of clay is worth today, in roots"}
 {"name": "game:clay_worth_second", "means": "what the second load is worth today, in roots"}
 {"name": "game:days_run_west", "means": "days his run west takes, there and back"}

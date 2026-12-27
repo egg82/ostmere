@@ -26,6 +26,8 @@ SAVE_FORMAT = 1 + len(STEPS)
 
 ALONE = frozenset({"drying_wall"})
 """The jobs that work by themselves. A mix could hold one before design's ruling 676, and a step reads no catalogue."""
+GONE = frozenset({"cut_stakes"})
+"""The jobs that have left the sheets. A save from before keeps nothing of them."""
 
 
 STARTED = ("n1", "n1_forage")
@@ -59,6 +61,8 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
         doc = {**doc, "economy": {**economy, "orders": unset | orders}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(mixes := economy.get("mixes"), list):
         doc = {**doc, "economy": {**economy, "mixes": [_hands_only(mix) for mix in mixes]}}
+    if isinstance(economy := doc.get("economy"), dict) and isinstance(cards := economy.get("cards"), dict):
+        doc = {**doc, "economy": {**economy, "cards": {card: state for card, state in cards.items() if card not in GONE}}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(days := economy.get("days"), dict):
         doc = {**doc, "economy": {**economy, "days": {who: _marks_named(_who_set(who, day, economy.get("mixes"))) for who, day in days.items()}}}
     if isinstance(economy := doc.get("economy"), dict):
@@ -194,10 +198,10 @@ def _count_of(segment: dict[str, Json]) -> int:
 
 
 def _hands_only(mix: Json) -> Json:
-    """The mix without the jobs no hands go to: their share goes to the rest of it in proportion, or to idle where nothing is left."""
+    """The mix without the jobs no hands go to, and those that are gone: their share goes to the rest of it in proportion, or to idle where nothing is left."""
     if not isinstance(mix, dict) or not isinstance(parts := mix.get("parts"), list):
         return mix
-    rest = [p for p in parts if isinstance(p, dict) and p.get("card") not in ALONE]
+    rest = [p for p in parts if isinstance(p, dict) and p.get("card") not in ALONE | GONE]
     if len(rest) == len(parts):
         return mix
     given = shared_over([_share(p) for p in rest], sum(_share(p) for p in parts if isinstance(p, dict)))

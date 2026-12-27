@@ -84,16 +84,12 @@
 {"stretch": "v-5", "from": "r_ash_next, or the first sum", "source": [{"when": "ash_paid", "source": "rate:iii-5/r_ash_next"}, {"when": "always", "source": "300"}]}
 {"stretch": "v-5", "from": "r_forget", "source": "rate:v-5/r_forget"}
 {"stretch": "v-5", "from": "r_hold_chequer", "source": "rate:v-5/r_hold_chequer"}
-{"stretch": "v-5", "from": "r_hold_chequer and r_hold_piece together", "source": "rate:v-5/r_hold_chequer + rate:v-5/r_hold_piece"}
-{"stretch": "v-5", "from": "r_hold_piece", "source": "rate:v-5/r_hold_piece"}
 {"stretch": "v-5", "from": "r_hold_roll", "source": "rate:v-5/r_hold_roll"}
-{"stretch": "v-5", "from": "r_hold_roll and r_hold_piece together", "source": "rate:v-5/r_hold_roll + rate:v-5/r_hold_piece"}
 {"stretch": "v-5", "from": "r_kate_records", "source": "rate:v-5/r_kate_records"}
 {"stretch": "v-5", "from": "r_partner", "source": "rate:v-5/r_partner"}
 {"stretch": "v-5", "from": "r_piece_cauk", "source": "rate:v-3/r_piece_cauk"}
 {"stretch": "v-5", "from": "r_signed_day", "source": "rate:v-5/r_signed_day"}
 {"stretch": "v-5", "from": "r_sorrel_fall", "source": "rate:v-5/r_sorrel_fall"}
-{"stretch": "v-5", "from": "r_sorrel_hands", "source": "rate:v-5/r_sorrel_hands"}
 {"stretch": "v-5", "from": "r_wait_back", "source": "rate:v-5/r_wait_back"}
 {"stretch": "v-5", "from": "r_wait_burn", "source": "rate:v-5/r_wait_burn"}
 {"stretch": "v-5", "from": "r_wait_stack", "source": "rate:v-5/r_wait_stack"}
@@ -104,7 +100,6 @@
 {"stretch": "v-5", "from": "the walker who took their name off (stayer)", "source": "game:stayer_name"}
 {"stretch": "v-5", "from": "trade_least", "source": "game:trade_least"}
 {"stretch": "v-5", "from": "trade_most", "source": "game:trade_most"}
-{"stretch": "v-5", "from": "what is left after three losses of r_sorrel_hands", "source": "100 - 3 * abs(rate:v-5/r_sorrel_hands)"}
 {"stretch": "v-5", "from": "what the first great working paid in ash cost", "source": "input:last_course.pale_ash@light_price=ash@!ash_paid"}
 {"stretch": "v-5", "from": "which of the five materials is furthest behind", "source": "game:furthest_behind"}
 {"stretch": "v-6", "from": "days laid up for a hurt on the road", "source": "7"}
@@ -113,8 +108,6 @@
 {"stretch": "v-6", "from": "hand-hours for the roofs", "source": "rate:v-6/r_job_roofs"}
 {"stretch": "v-6", "from": "meals from the early sowing", "source": "rate:v-6/r_job_beds_pay"}
 {"stretch": "v-6", "from": "names short of what the Hearth draws each day", "source": "game:names_short"}
-{"stretch": "v-6", "from": "r_hold_chequer, with r_hold_piece where the piece is in", "source": [{"when": "holder=player & piece_in", "source": "rate:v-5/r_hold_chequer + rate:v-5/r_hold_piece"}, {"when": "always", "source": "rate:v-5/r_hold_chequer"}]}
-{"stretch": "v-6", "from": "r_hold_roll, with r_hold_piece where the piece is in", "source": [{"when": "holder=player & piece_in", "source": "rate:v-5/r_hold_roll + rate:v-5/r_hold_piece"}, {"when": "always", "source": "rate:v-5/r_hold_roll"}]}
 {"stretch": "v-6", "from": "the cheapest thing that hasn't gone cold yet", "source": "game:cheapest_warm"}
 {"stretch": "v-6", "from": "the days somebody hurt on the night is laid up", "source": "7"}
 {"stretch": "v-6", "from": "the lamps between the gate and the watch", "source": "game:lamps_gate_watch"}

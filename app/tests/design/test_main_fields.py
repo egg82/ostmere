@@ -75,7 +75,7 @@ def test_a_states_a_cards_an_answers_and_a_stretchs_new_fields(made: Catalogue) 
                      CardId("dig_ore"): ["dig_ore_iron"], CardId("dress_stone"): ["cut_walls"],
                      CardId("gather_wood"): ["woodcutting"], CardId("n1_gather"): ["n1_cut"], CardId("scavenge"): ["stream_bed"]}
     claimed = {(q.id, a.id, a.claimed_by) for q in made.questions.values() for a in (*q.answers, *q.changes) if a.claimed_by}
-    assert claimed == {("o_fog", "hand", "i-2/r_hand_share"), ("o_frost", "stones", "i-5/r_stones"),
+    assert claimed == {("o_frost", "stones", "i-5/r_stones"),
                        ("o_mary", "stone", "i-2/r_mary_wall")}
     assert [s.id for s in made.stretches if s.drops_waiting] == ["after-the-ending"]
 
@@ -94,7 +94,7 @@ def test_where_people_things_and_cards_are_drawn(made: Catalogue) -> None:
     lists = {(s.id, name) for s in of["pages"] for name in ("name", "picture") if isinstance(s.fields[name], tuple)}
     assert lists == {("town", "name"), ("watch", "picture"), ("house", "picture")}
     placed = {i: [case.value for case in c.spot] for i, c in made.cards.items() if c.spot}
-    assert len(placed) == 224 and placed[CardId("anchor")] == ["forge", "gallery_face", "beds", "post_fire"]
+    assert len(placed) == 223 and placed[CardId("anchor")] == ["forge", "gallery_face", "beds", "post_fire"]
 
 
 def spots(there: Any) -> list[str]:

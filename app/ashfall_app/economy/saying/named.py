@@ -14,6 +14,7 @@ from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..hands.bar import bar_of
+from ..hands.hours import A_DAY
 from ..hands.people import Folk, in_town
 from ..limits.inside import inside
 from ..limits.pools import left_standing, pools, stands
@@ -88,13 +89,13 @@ def _people_ridge(town: TownAsked) -> Fraction:
 
 
 def _day_left(town: TownAsked, second: bool) -> Fraction:
-    """In percent, never under nought: the whole less each claim the day bar shows now (SC42), asked and short alike, and `second`
+    """In hours, never under nought: the whole day less each claim the day bar shows now (SC42), asked and short alike, and `second`
     less what the second working would claim and doesn't yet. A job in the mix is no claim (738)."""
     bar = bar_of(town.at.town, town.at.workers, town.at.table, PLAYER)
-    claimed = 100 * sum((c.gets + c.short for c in bar.claims), Fraction(0)) if bar else Fraction(0)
+    claimed = A_DAY * sum((c.gets + c.short for c in bar.claims), Fraction(0)) if bar else Fraction(0)
     claim = EffectId("iii-8/r_claim_2")
     more = amount(town.catalogue.effects[claim]) if second and not (bar and any(c.source == claim for c in bar.claims)) else 0
-    return max(Fraction(0), 100 - claimed - more)
+    return max(Fraction(0), A_DAY - claimed - more)
 
 
 def _stones_laid(town: TownAsked) -> Fraction:
@@ -282,7 +283,7 @@ NAMED: Mapping[str, Callable[[TownAsked], Answer]] = {
     "lamps_before_fill_in": _lamps_before_fill_in, "lamps_gate_watch": _gate_watch_lit, "days_lamps_out": _days_lamps_out,
     "section_left": lambda town: _sections(town, {}),
     "section_left_before_last": lambda town: _sections(town, {(Fact.STATE, "last_three"): False}),
-    "day_left_first_pct": lambda town: _day_left(town, second=False), "day_left_pct": lambda town: _day_left(town, second=True),
+    "day_left_first": lambda town: _day_left(town, second=False), "day_left": lambda town: _day_left(town, second=True),
     "stones_laid_section": _stones_laid, "people_ridge": _people_ridge, "near_trees_left": _trees, "fire_meals_saved": _saved, "iron_could_make": _iron_would_make,
     **FOOD_NAMES, **LAMP_NAMES, **ROAD_NAMES, **RUN_NAMES, **WORKING_NAMES, **STORY_NAMES,
 }

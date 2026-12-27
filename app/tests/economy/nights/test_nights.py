@@ -86,12 +86,14 @@ def test_the_real_yard_takes_its_whole_night(made: Catalogue) -> None:
     assert plain["fat"] - a_day(made, YARD, fat=200)["fat"] == 12
 
 
-def test_the_real_uses_of_fat_share_the_dark(made: Catalogue) -> None:
+def test_the_real_yard_has_its_equal_part_and_the_rest_goes_down_the_list(made: Catalogue) -> None:
     loop = begun(holding(fat=0), made, YARD)
     by_day = drawn(loop, "fat")
     by_night = drawn(went(loop, 12), "fat")
     assert COLONY not in by_day and by_night.keys() == {*by_day, COLONY}
-    assert sum(by_night.values()) == sum(by_day.values()) > 0 and len({*by_night.values()}) == 1
+    assert sum(by_night.values()) == sum(by_day.values()) == Fraction(3, 2)
+    lamps, pot, salve = (f"iii-1/r_fat_{use}" for use in ("galleries", "pot_wants", "salve_wants"))
+    assert by_night == {COLONY: Fraction(3, 8), lamps: 1, pot: Fraction(1, 8), salve: 0}, "the yard is on no list: a fourth is its own"
 
 
 def test_a_gift_at_midnight_is_used_from_then_on() -> None:
