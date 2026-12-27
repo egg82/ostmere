@@ -98,7 +98,7 @@ class Person(Wire):
     """The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short."""
     in_group: Group | None
     """Null: they aren't in town, or are out on a job."""
-    goes_to: list[Id]
+    can_go: list[Id]
     """The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives
     them a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved."""
     stays: Words | None

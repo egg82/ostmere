@@ -174,7 +174,7 @@ class Day(Wire):
     owner: Id
     name: Words
     kind: DayKind
-    people: list[Id]
+    person_ids: list[Id]
     """The people in a crew of several or on a town mix, each in the view's `people`. Empty on any other day."""
     person: Id | None
     """On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day."""
