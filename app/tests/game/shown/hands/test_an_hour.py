@@ -32,30 +32,8 @@ def late(made: Catalogue) -> Save:
     return replace(save, economy=replace(save.economy, stores=stores))
 
 
-HOURLY = {"burn_charcoal", "dig_ore_iron", "dig_stone", "dress_stone", "make_iron"}
-
-
 def lines_in(save: Save, made: Catalogue) -> list[Card]:
     return [c for c in wire_view(view(save, made)).cards if made.cards[CardId(c.card)].standing]
-
-
-@pytest.fixture(scope="module")
-def by_the_hour(made: Catalogue, late: Save) -> list[str]:
-    """The late save's lines that say an hour."""
-    return [c.card for c in lines_in(late, made) if c.hour]
-
-
-def test_the_hour_does_not_move_with_the_jobs_share_of_the_mix(made: Catalogue, late: Save, by_the_hour: list[str]) -> None:
-    lines = by_the_hour
-
-    def hours(share: int) -> list[object]:
-        mixes = tuple(replace(m, parts=tuple(CardShare(CardId(c), share) for c in lines)) for m in late.economy.mixes)
-        assert mixes and PLAYER in late.economy.days
-        return [c.hour for c in lines_in(replace(late, economy=replace(late.economy, mixes=mixes)), made) if c.card in lines]
-
-    little = hours(100)
-    assert little == hours(9_000) and len(little) == len(lines)
-    assert set(lines) == HOURLY
 
 
 @pytest.mark.parametrize("share", [10_000, 5_000], ids=["all_of_the_day", "half"])

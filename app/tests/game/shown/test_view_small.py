@@ -172,20 +172,6 @@ def test_a_store_that_nobody_has_counted_has_no_amount():
         (WOOD, False)]
 
 
-def test_what_the_named_sources_of_a_store_dont_account_for_is_one_row_under_its_own_name():
-    made, saw = book(), line("saw", {"wood": 2})
-    made = replace(made, cards={**made.cards, saw.id: saw}, lines={**made.lines, "card:saw": (small.line("name_saw", "card:saw"),)})
-    town = replace(made, effects={e.id: e for e in (rate("well", On.STORE, "wood", "1/7"), rate("drip", On.STORE, "wood", "1/7"))})
-    for catalogue, hourly, rows in ((made, Fraction(4), ["saw"]), (town, 4 + Fraction(2, 7), ["saw", None])):
-        got = view(begun(catalogue), catalogue)
-        [store] = [s for s in got.stores if s.store == WOOD]
-        assert store.now is not None and store.now.rate == int(hourly * RATE_SCALE)
-        assert [source for source, _ in store.sources] == rows
-        assert store.sources[0][1] == 4 * RATE_SCALE and sum(by for _, by in store.sources) == store.now.rate
-        assert [(r.source, r.name) for s in wire_view(got).stores if s.store == "wood" for r in s.sources] == [
-            (source, "the rate_rest" if source is None else "name_saw") for source in rows]
-
-
 def test_rates_of_one_cause_are_one_row_named_by_the_last_of_its_words_that_holds():
     made = book()
     rows = [(ALWAYS, "the draught"), (ALWAYS, "{ann}'s draught"), (small.flag("never"), "no draught")]

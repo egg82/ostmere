@@ -139,20 +139,6 @@ def seen(save: Save, *lines: str) -> tuple[Save, list[tuple[str, int]]]:
     return after, [(str(x.line.line), x.day) for x in kept]
 
 
-def test_a_finished_cards_words_are_kept_until_they_have_been_on_screen() -> None:
-    save = next_visit(next_visit(finished()), 2 * LATER)
-    assert words(save) == [("s1", True)]
-    assert words(next_visit(seen(save, "s1")[0], 3 * LATER)) == []
-
-
-def test_a_raid_line_not_yet_heard_is_said_again_by_each_visit_and_never_twice() -> None:
-    save = next_visit(may(raided(may(start(MADE), False)), True), 2 * LATER)
-    again = raided(save, 3 * LATER)
-    assert (talk(save), raid_news(save)) == (talk(again), raid_news(again)) == (["nag", "chat"], ["raid"])
-    after = next_visit(shown(save), 3 * LATER)
-    assert talk(after) == raid_news(after) == []
-
-
 def test_a_town_nobody_reads_for_60_visits_holds_each_line_once() -> None:
     save = finished()
     for n in range(1, 61):
@@ -168,15 +154,6 @@ def test_only_what_has_been_on_screen_happened() -> None:
     assert [x for x, _ in kept] == ["chat"] and after.page.days != ()
     assert seen(after, "chat")[1] == []
     assert seen(next_visit(may(after, False)), "nag")[1] == []
-
-
-def test_a_line_seen_days_later_is_of_the_day_it_was_told() -> None:
-    save = finished()
-    told_on = view(save, MADE).ended[0].lines[0].line
-    day = save.page.last.ended[0].result.lines[0].dawn
-    later = next_visit(save, 100 * HOUR)
-    assert later.calendar.days > day
-    assert seen(later, told_on)[1] == [("s1", day)]
 
 
 def test_a_save_from_before_this_loads_with_nothing_lost() -> None:

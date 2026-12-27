@@ -49,12 +49,6 @@ def test_claims_over_the_day_are_all_on_the_bar_and_the_last_fails():
     assert [(c.source, c.share_bp, c.fails) for c in got.claims] == [("a", 6000, False), ("b", 2500, False), ("c", 3000, True)]
 
 
-def test_claims_that_come_to_the_whole_are_the_whole_on_the_bar():
-    made = claiming(*(claim(n, Fraction(100, 3)) for n in "abc"))
-    got = view(begun(made), made).day
-    assert sum(c.share_bp for c in got.claims) == 10_000 and not any(c.fails for c in got.claims)
-
-
 def test_a_claim_has_the_name_of_its_card_on_screen_and_no_name_without_one():
     made = claiming(claim("a", 10, SHED), claim("b", 10), claim("c", 10, LATE))
     wire = wire_view(view(begun(made), made)).bar

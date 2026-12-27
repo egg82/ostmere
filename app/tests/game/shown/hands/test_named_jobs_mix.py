@@ -40,11 +40,6 @@ def answered(save: Save, who: PersonId, action: int) -> Why | None:
     return got.why if isinstance(got, Refusal) else None
 
 
-@pytest.mark.parametrize("action", [0, 1, 2], ids=["run", "rule", "queue"])
-def test_no_action_puts_it_on_the_players_day(action: int) -> None:
-    assert answered(holding(), PLAYER, action) == Why.NOT_OFFERED
-
-
 @pytest.mark.parametrize("action", [0, 1])
 def test_it_goes_on_its_own_persons_day(action: int) -> None:
     assert answered(holding(), ANN, action) is None

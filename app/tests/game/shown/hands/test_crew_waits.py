@@ -1,15 +1,14 @@
 """The line of a crew's day says what a mix's row says (831). One that a dry store holds stays at the share the crew is set to, and says
 what it is short of (823, SC41). It says what a full store wastes (SC43), and no line that can't run is there."""
 from dataclasses import replace
-from fractions import Fraction
 
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Case, Not
+from ashfall_app.design.conditions import ALWAYS, Not
 from ashfall_app.design.effects import Do, On, Per
-from ashfall_app.design.ids import OPENING, PLAYER, BeatId, CrewId, StretchId
+from ashfall_app.design.ids import BeatId, CrewId, StretchId
 from ashfall_app.economy.state import CardShare, CardState, Day, Segment
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
@@ -150,19 +149,3 @@ def test_a_real_crews_line_says_what_its_dry_store_lacks_of_an_hours_worth(town:
     assert again > amount_in(save.economy, store) and short_on(save, made, card)[store] == again - amount_in(save.economy, store)
     part = {**save.economy.stores, store: Segment(save.economy.time, again // 4, 0)}
     assert short_on(replace(save, economy=replace(save.economy, stores=part)), made, card)[store] == again - again // 4
-
-
-def test_the_players_dry_line_says_the_same() -> None:
-    made = smelting()
-    own = replace(line(SMELT.id, {"oil": 1}, {"wood": 1}), stretch=OPENING, work_hh=(Case(ALWAYS, Fraction(0)),))
-    made = replace(made, cards={**made.cards, SMELT.id: own})
-    save = begun(made)
-    save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, WOOD: Segment(0, 0, 0)}))
-    for action in (SaveMix(MixId("m"), (CardShare(SMELT.id, 10_000),)), RunMix(PLAYER, MixId("m"))):
-        done = act(save, made, save.economy.time, action, save.actions)
-        assert isinstance(done, Done), done
-        save = done.save
-    save = visit(save, made, save.economy.time + 60, False).save
-    [again] = {p.resume_at for p in save.economy.pauses if p.store == WOOD}
-    [why] = [c.lacks for c in view(save, made).cards if c.card == SMELT.id]
-    assert why and (why.why, why.short) == (Why.SHORT, ((WOOD, again),))

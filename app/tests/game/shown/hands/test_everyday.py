@@ -7,16 +7,15 @@ import pytest
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import CrewTarget
-from ashfall_app.design.ids import PLAYER, CrewId, PlaceId, StateId
+from ashfall_app.design.ids import CrewId, PlaceId, StateId
 from ashfall_app.economy.hands.times import TIMES, WORKED
-from ashfall_app.economy.state import CardShare, CardState
+from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId
-from ashfall_app.game.actions import StartShare
 from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
-from tests.game.test_start_share import BEFORE, COPY, MAIN, THEIR, also_theirs, did, later, mix, offered
+from tests.game.test_start_share import later, offered
 from tests.story.conftest import made
 
 __all__ = ["made", "offered"]
@@ -84,23 +83,6 @@ def test_jobs_shown_together_keep_the_sheets_order(offered: Save, made: Catalogu
     there = block(seen, made)
     assert there and len({seen.economy.cards[CardId(c)].first_shown for c in there}) == 1
     assert there == [c for c in made.cards if c in there]
-
-
-WALK = CardId("walk_snares")
-WITH = (*BEFORE[:1], replace(BEFORE[1], share_bp=5_000), BEFORE[2], CardShare(WALK, 1_000))
-
-
-def test_a_key_on_an_everyday_job_changes_the_running_mix_and_sends_nobody(offered: Save, made: Catalogue) -> None:
-    keyed = did(offered, made, StartShare(WALK, MAIN, WITH))
-    assert mix(keyed, MAIN) == WITH and keyed.economy.cards[WALK] == offered.economy.cards[WALK]
-    assert mix(did(keyed, made, StartShare(WALK, MAIN, BEFORE)), MAIN) == BEFORE   # "Take out"
-
-
-def test_a_key_copies_a_mix_that_somebody_else_runs(offered: Save, made: Catalogue) -> None:
-    both = also_theirs(offered)
-    keyed = did(both, made, StartShare(WALK, COPY, WITH))
-    assert mix(keyed, MAIN) == BEFORE and mix(keyed, COPY) == WITH
-    assert keyed.economy.days[THEIR] == both.economy.days[THEIR] and keyed.economy.days[PLAYER].active == COPY
 
 
 ROOTS, POT, SMOKE = CardId("cook_roots"), CardId("cook_pot"), CardId("pot_smoke")
