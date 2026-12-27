@@ -240,6 +240,26 @@ class Learned:
 
 
 @dataclass(frozen=True)
+class TownMix:
+    """A crew that the player makes: its day is in Economy.days under its id, and its people are in Economy.placed."""
+
+    id: CrewId
+    name: str
+    """Empty: the game names it."""
+
+
+@dataclass(frozen=True)
+class TownMixes:
+    rows: tuple[TownMix, ...]
+    """In the order they were made. The first of all is there without a row, until the player names it (placing/town_mixes.py)."""
+    newest: int
+    """The highest number an id has had, so that none is used twice."""
+
+
+NO_TOWN_MIXES = TownMixes((), 1)
+
+
+@dataclass(frozen=True)
 class Economy:
     time: int
     stores: Mapping[StoreId, Segment]
@@ -253,7 +273,8 @@ class Economy:
     claims: tuple[Claim, ...]
     """In the order they are filled, so the last goes short first."""
     placed: Mapping[PersonId, CrewId]
-    """Where the player last put somebody."""
+    """Where the player last put somebody: a crew or a town mix."""
+    town_mixes: TownMixes
     orders: Orders
     loads: tuple[Load, ...]
     raids: RaidState

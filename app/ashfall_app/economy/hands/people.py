@@ -18,6 +18,7 @@ from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from .claims import parts_of
 from ..needs.food_first import food_first, parted, rests
+from ..placing import town_mixes
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import fit
@@ -91,16 +92,29 @@ class Folk:
 
     @cached_property
     def crew_of(self) -> Mapping[PersonId, CrewId]:
-        """One each: where the player last put them, else the first that names them and has work, else the first that names them."""
+        """One each: where the player last put them, else the first that names them and has work, else the first that names them. A town mix
+        that has their day counts as one, and one with nothing set has nobody's."""
         out: dict[PersonId, CrewId] = {}
         for who in self.here:
-            crews = [crew for crew, people in self.named.items() if who in people]
+            crews = self._naming(who)
             placed = self.town.economy.placed.get(who)
-            if placed is not None and placed in crews:
+            if mix := self.town_mix_of.get(who):
+                if town_mixes.works(self.town, who, mix):
+                    out[who] = mix
+            elif placed is not None and placed in crews:
                 out[who] = placed
             elif crews:
                 out[who] = next((crew for crew in crews if self.work_of(crew)), crews[0])
         return out
+
+    def _naming(self, who: PersonId) -> list[CrewId]:
+        return [crew for crew, people in self.named.items() if who in people]
+
+    @cached_property
+    def town_mix_of(self) -> Mapping[PersonId, CrewId]:
+        """Everybody who is on a town mix, whether anything is set in it or not."""
+        there = [who for who in self.here if who != PLAYER and who not in self.away]
+        return {who: mix for who in there if (mix := town_mixes.mix_of(self.town, who, [self.records[crew] for crew in self._naming(who)]))}
 
     @cached_property
     def open(self) -> tuple[Card, ...]:
@@ -248,15 +262,6 @@ def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], froze
     return by, by.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
-def could_work(town: Town, who: PersonId) -> frozenset[CardId]:
-    """The cards that `who` could have hands on now, waiting for nothing else: they are here and fit, and nothing has their whole day."""
-    folk = Folk(town)
-    taken = who in folk.away or who == PLAYER and all_day(town) or sum((p.of_day for p in folk.claims_of(who)), NONE) >= WHOLE
-    if taken or not fit(town, who):
-        return frozenset()
-    return frozenset((*folk.for_all, *folk.own(who))) - off_work(town, who)
-
-
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
     folk = Folk(town)
@@ -269,13 +274,6 @@ def hands_now(town: Town) -> tuple[Worker, ...]:
             if able and (plans or on):
                 out.setdefault((tuple(tuple(plan.items()) for plan in plans), on), []).append((who, able * part))
     return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
-
-
-def hour_on(town: Town, card: CardId) -> Fraction:
-    """The hand-hours in an hour of the player's with nothing else to do, or of the first who could where the player can't work the card."""
-    folk = Folk(town)
-    could = (who for who in folk.here if card in {*folk.for_all, *folk.own(who), *(c.id for c in folk.for_crew.get(folk.crew_of.get(who, CrewId("")), ()))} - off_work(town, who))
-    return next((n for who in could if (n := fit(town, who) * folk.quick(who))), WHOLE)
 
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:

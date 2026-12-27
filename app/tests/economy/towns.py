@@ -8,7 +8,7 @@ from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.stores import put
-from ashfall_app.economy.state import CardState, Economy, Orders, RaidState
+from ashfall_app.economy.state import NO_TOWN_MIXES, CardState, Economy, Orders, RaidState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 
@@ -46,5 +46,5 @@ def past(economy: Economy, *rates: str) -> Economy:
 def holding(time: int = 0, **stores: int) -> Economy:
     """A town whose dawns are at every whole day."""
     return Economy(time, {StoreId(s): put(units(n), time) for s, n in sorted(stores.items())}, {}, {}, (), {}, (), (), (),
-                   (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {},
+                   (), {}, NO_TOWN_MIXES, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()), frozenset(), {}, {},
                    time // 86_400 * 86_400 + NIGHTFALL)
