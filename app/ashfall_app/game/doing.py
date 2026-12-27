@@ -18,6 +18,7 @@ from ..economy.hands.by_share import lent
 from ..economy.hands.cut_in import busy_with
 from ..economy.hands.mixes import retired_in, spare
 from ..economy.hands.people import crews_now, day_key, in_town
+from ..economy.limits.held import draining
 from ..economy.loads.lying import by_load
 from ..economy.settling.notch import steps_of
 from ..economy.stages import between, counts_taps, finished, takes_hands, taps
@@ -27,7 +28,7 @@ from ..economy.stores import Town
 from ..story import steps
 from . import answers, sharing
 from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePerson, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SizeCarts, SplitStore, StartShare, SaveOwn, Why)
+                      SetQueue, SetRules, SizeCarts, SplitStore, FeedStore, StartShare, SaveOwn, Why)
 from .answers import Given
 from .calendar import since
 from .going import kept
@@ -72,7 +73,7 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
     return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | SetOrder | PayBill | SizeCarts
+type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SplitStore | FeedStore | SetOrder | PayBill | SizeCarts
 
 
 def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -108,6 +109,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
             return orders.Placed(person, crew) if person in crews[crew] else Refusal(Why.NOT_OFFERED)
         case SplitStore():
             return _split(save, catalogue, action, seam)
+        case FeedStore():
+            return _fed(town, action)
         case SetOrder():
             return _ordered(catalogue, town, action)
         case PayBill(line):
@@ -212,6 +215,14 @@ def _can_tap(town: Town, card: Card) -> bool:
     if busy_with(town) == card.id and counts_taps(card, town.facts):
         return card.stages is None or steps_of(town, card) is not None or state.stage + 1 < card.stages
     return taps(card, town.facts) and between(state, card) and (not state.tapped or takes_hands(card, town.facts)) or lent(town, card)
+
+
+def _fed(town: Town, action: FeedStore) -> Change | Refusal:
+    """The page sends every line it shows, each once."""
+    if len(set(action.order)) < len(action.order):
+        return Refusal(Why.BAD_SHAPE)
+    lines = set(draining(town, action.store))
+    return orders.StoreFed(action.store, action.order) if lines and lines == set(action.order) else Refusal(Why.GONE)
 
 
 def _split(save: Save, catalogue: Catalogue, action: SplitStore, seam: Seam) -> Change | Refusal:

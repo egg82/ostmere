@@ -148,6 +148,14 @@ class SplitStore(Wire):
     shares: Annotated[list[SharePart], Field(max_length=MOST_ROWS)]
 
 
+class FeedStore(Wire):
+    """What drains a store all the time, in its new order, the first fed first."""
+
+    kind: Literal["feed_store"]
+    store: Id
+    order: Annotated[list[Id], Field(max_length=MOST_ROWS)]
+
+
 class PayBill(Wire):
     kind: Literal["pay_bill"]
     line: Id
@@ -166,7 +174,7 @@ class SceneShown(Wire):
 
 
 type Action = Annotated[
-    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
+    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | FeedStore | PayBill
     | SizeCarts | SceneShown | StartShare | SaveOwn,
     Field(discriminator="kind"),
 ]

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from enum import Enum
 
 from ..design.conditions import Value
-from ..design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId
+from ..design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId
 from ..economy.cards import Wait
 from ..economy.state import Part, PartyRule, Queued, Rule
 from ..engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, StoreId
@@ -130,6 +130,14 @@ class SplitStore:
 
 
 @dataclass(frozen=True)
+class FeedStore:
+    """What drains a store all the time, in the order it is to be fed, the first first (SC82)."""
+
+    store: StoreId
+    order: tuple[EffectId, ...]
+
+
+@dataclass(frozen=True)
 class PayBill:
     """Pays a line that went unpaid, on any day."""
 
@@ -151,7 +159,7 @@ class SceneShown:
 
 
 type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
-               | SplitStore | PayBill | SizeCarts | SceneShown | StartShare
+               | SplitStore | FeedStore | PayBill | SizeCarts | SceneShown | StartShare
                | SaveOwn)
 
 

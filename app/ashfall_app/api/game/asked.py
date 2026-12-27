@@ -1,7 +1,7 @@
 """What the page asks, in the game's own values. An action's id that the catalogue lacks goes through as it came, and the game refuses it."""
 from ...design.catalogue import Catalogue
 from ...design.conditions import Value
-from ...design.ids import BeatId, BillId, ConsumerId, CrewId, PersonId, PlaceId, StateId, StretchId
+from ...design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
 from ...economy.state import (AmountMark, CardShare, Mark, MixRule, MixShare, NeedIs, OnStore, Otherwise, PartyRule, ShareMark, QueuedMix, QueuedRun, QueuedTap, Rule, RuleKind,
                               SeasonIs, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits)
 from ...engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
@@ -35,6 +35,8 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return a.SetOrder(sent.which, _order(sent))
         case r.SplitStore():
             return a.SplitStore(StoreId(sent.store), tuple((ConsumerId(s.consumer), s.share) for s in sent.shares))
+        case r.FeedStore():
+            return a.FeedStore(StoreId(sent.store), tuple(EffectId(i) for i in sent.order))
         case r.PayBill():
             return a.PayBill(BillId(sent.line))
         case r.SizeCarts():
