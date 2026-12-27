@@ -138,16 +138,19 @@ def test_three_uses_share_equally_until_the_player_changes_one() -> None:
         "pot": Fraction(3, 4), "lamps": Fraction(3, 2), "salve": Fraction(3, 4)}
 
 
+COOKING: dict[Name, Value] = {(Fact.OPENED, "i-1"): True, (Fact.OPENED, "i-7"): True, (Fact.DONE, "hang_pot"): True}
+
+
 def test_the_real_uses_of_fat_go_out_in_the_order_the_sheet_says(made: Catalogue) -> None:
-    """The lamps below want 1 an hour, the pot 1 and salve a half; the last to go out is fed first."""
+    """The lamps below want 1 an hour, the pot 1 and salve a half; the last to go out is fed first. The fat is what the cooking makes."""
     facts: dict[Name, Value] = {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "first_shift"): True, (Fact.DONE, "first_face"): True,
-                                (Fact.STATE, "o_kitchen"): "stewpot"}
+                                (Fact.STATE, "o_kitchen"): "stewpot", **COOKING}
     pot, salve, lamps = "iii-1/r_fat_pot_wants", "iii-1/r_fat_salve_wants", "iii-1/r_fat_galleries"
-    short = begun(holding(fat=0), made, facts)
+    short = begun(holding(fat=0, meals=0, roots=100, meat=100, dry_wood=100), made, facts, {"pot_stew": "3/2"})
     assert drawn(short, "fat") == {lamps: 1, pot: Fraction(1, 2), salve: 0}
     assert (counted(short, "fat_out"), counted(short, "no_fat")) == (True, True)
     assert set(now_of(made, begin(made), short.now()).out) == {salve}
-    enough = begun(holding(fat=0), made, {**facts, (Fact.STATE, "o_kitchen"): "renderer"})
+    enough = begun(holding(fat=0, meals=0, roots=100, meat=100, dry_wood=100), made, {**facts, (Fact.STATE, "o_kitchen"): "renderer"}, {"pot_fat": 1})
     assert drawn(enough, "fat") == {lamps: 1, pot: 1, salve: Fraction(1, 2)} and counted(enough, "fat_out") is False
 
 
