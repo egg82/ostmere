@@ -79,10 +79,10 @@ def goes_now(town: Town, card: Card) -> Trip | None:
     return _alone(town, card) if card.at_share else town.leaves(town, card)
 
 
-def _short(town: Town, card: Card) -> bool:
-    """The pile and what is in the store come to less than that. A store always has room for the largest single price."""
+def lacking(town: Town, card: Card) -> tuple[StoreId, ...]:
+    """The stores where the pile and what is there come to less than that. A store always has room for the largest single price."""
     pile = state_of(town.economy, card.id).pile
-    return any(n - pile.get(store, 0) > spare(town, store) for store, n in asks(town, card, goes_now(town, card)).items())
+    return tuple(store for store, n in asks(town, card, goes_now(town, card)).items() if n - pile.get(store, 0) > spare(town, store))
 
 
 def _untapped(town: Town, card: Card) -> bool:
@@ -113,7 +113,7 @@ WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
     (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts) and not had_them(town.plan.catalogue, town.facts, card)),
     (Wait.DAYS, lambda town, card: not_yet(town.economy, town.plan.catalogue, card)),
-    (Wait.PILE, _short),
+    (Wait.PILE, lambda town, card: bool(lacking(town, card))),
     (Wait.TAP, _untapped),
     (Wait.PARTY, _nobody_goes),
     (Wait.DAY, _day_taken),
