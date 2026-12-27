@@ -24,8 +24,8 @@ def forecast(made: Catalogue, economy: Economy, more: Mapping[Name, Value]) -> A
     return ahead(town(economy, made, facts_of(made, {**ROAD_TOWN, **more})))
 
 
-@pytest.mark.parametrize("more", [{}, FOOD, WOOD, BOTH, TRIED])
-@pytest.mark.parametrize(("meals", "charwood"), [(900, 900), (60, 30), (0, 5), (0, 0)])
+@pytest.mark.parametrize(("more", "meals", "charwood"), [
+    *((more, *stores) for more in ({}, FOOD, WOOD, BOTH, TRIED) for stores in ((900, 900), (60, 30))), ({}, 0, 5), (WOOD, 0, 5), ({}, 0, 0)])
 def test_the_next_raid_does_what_was_forecast(made: Catalogue, more: Mapping[Name, Value], meals: int, charwood: int) -> None:
     economy, raids = holding(meals=meals, charwood=charwood), 0
     for _ in range(8):

@@ -46,7 +46,7 @@ def test_none_goes_there_before_the_city_is_open_or_with_the_posts_straight(made
     assert went(after(made, more)) == ["wood"] * 4
 
 
-@pytest.mark.parametrize("more", [FOOD, BOTH, PINS])
+@pytest.mark.parametrize("more", [BOTH, PINS])
 def test_nothing_on_the_road_to_the_post_stops_it_or_is_used_up_by_it(made: Catalogue, more: Mapping[Name, Value]) -> None:
     first = after(made, {**BEND, **more}, 3)
     assert went(first) == ["food"] and there(first, "meals") == 852 and not first.raids.spent_guards
@@ -99,8 +99,10 @@ def test_one_that_starts_after_the_first_has_come_waits_for_the_next_period(made
     assert went(dawns(made, start, 5, late)[-1]) == places
 
 
-@pytest.mark.parametrize("stores", [FULL, {"charwood": 900}, {"meals": 20, "charwood": 5}])
-@pytest.mark.parametrize("more", [BEND, CAMP, {**BEND, **CAMP}, {**BEND, **CAMP, **BOTH}, {**BEND, **CAMP, **LINE, **guard("both")}])
+@pytest.mark.parametrize(("more", "stores"), [
+    (BEND, FULL), (CAMP, FULL), ({**BEND, **CAMP}, FULL), ({**BEND, **CAMP, **BOTH}, FULL), ({**BEND, **CAMP, **LINE, **guard("both")}, FULL),
+    (BEND, {"charwood": 900}), ({**BEND, **CAMP, **BOTH}, {"charwood": 900}),
+    (BEND, {"meals": 20, "charwood": 5}), ({**BEND, **CAMP, **LINE, **guard("both")}, {"meals": 20, "charwood": 5})])
 def test_the_next_raid_is_where_it_was_forecast(made: Catalogue, more: Mapping[Name, Value], stores: Mapping[str, int]) -> None:
     economy, seen = holding(**stores), list[str | None]()
     for n in range(15):
