@@ -41,3 +41,4 @@ await check((v, card) => told(v, card, block([], "Held for now.")), "Held for no
 const done = await open((v, card) => ({ ...v, mixes: v.mixes.map((m) => ({ ...m, parts: m.parts.map((x) => (x.kind === "card" && x.card === card ? { ...x, finished: true } : x)) })) }));
 assert.equal(all(done.p, ".mix-seg.empty").length, 1);
 assert.equal(done.head, 1);
+assert.ok(all(done.p, ".tq-bar > .empty").length > 0, "and in the list of mixes");
