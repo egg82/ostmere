@@ -69,12 +69,15 @@ def test_an_everyday_job_that_is_no_line_is_tapped_by_an_entry_and_by_a_rule(tow
 
 @pytest.mark.parametrize("how", ("entry", "rule"))
 def test_a_build_gets_the_hands_and_is_paid_for_once(town: Save, made: Catalogue, how: str) -> None:
-    """As the player's own tap of it does."""
+    """As the player's own tap of it does. One time in Next is one step, so an entry with as many as the stage has ends the stage."""
     tapped = did(town, made, Send(FLOOR, ()))
-    sent = queue(town, made, QueuedTap(FLOOR)) if how == "entry" else ruled(town, made, TapRule(HOLDS, FLOOR))
+    entry = QueuedTap(FLOOR, times=seen(town, made, FLOOR).steps or 1)
+    sent = queue(town, made, entry) if how == "entry" else ruled(town, made, TapRule(HOLDS, FLOOR))
     assert hands(sent) == FLOOR and sent.economy.cards == tapped.economy.cards and sent.economy.stores == tapped.economy.stores
     ready = seen(tapped, made, FLOOR).ready_at
     assert ready is not None and seen(sent, made, FLOOR).ready_at == ready
+    almost = on(sent, made, ready - sent.economy.time - 1)
+    assert amount_in(almost.economy, STONES) == amount_in(sent.economy, STONES), "no step after the first pays again"
     end = on(sent, made, ready - sent.economy.time)
     assert state_of(end.economy, FLOOR).stage == 1 and not end.economy.orders.queue
     assert hands(end) == (None if how == "entry" else FLOOR), "a rule that holds goes on with its next stage"

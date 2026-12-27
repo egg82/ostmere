@@ -58,9 +58,12 @@ def test_a_queue_that_is_sent_again_keeps_what_was_done_and_takes_none_from_the_
     assert there(through(loop, 4 * HOUR + 1).economy, "stone") == 4 and loop.economy.orders.queue == ()
 
 
-def test_one_that_is_taken_out_of_the_queue_lets_go_of_the_hands() -> None:
-    loop = through(replace_queue(through(lined(ONE), HOUR)), 2 * HOUR)
-    assert (there(loop.economy, "stone"), there(loop.economy, "wood")) == (1, 1)
+def test_the_one_under_way_cant_be_taken_out_and_one_that_waits_can() -> None:
+    """Three hands-hours of it: two are its round, and the mix has the third."""
+    loop = replace_queue(through(lined(ONE, POTS), HOUR))
+    assert on(loop) == {PLAYER: {"dig": 1}} and [e.card for e in loop.economy.orders.queue if isinstance(e, QueuedRun)] == ["dig"]
+    through(loop, 3 * HOUR)
+    assert (there(loop.economy, "stone"), there(loop.economy, "wood")) == (2, 1) and loop.economy.orders.queue == ()
 
 
 def test_it_begins_once_the_stores_hold_all_that_it_takes() -> None:
