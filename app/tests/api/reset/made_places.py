@@ -17,7 +17,7 @@ def place(t: Thing, **over: object) -> p.Place:
 
 def people() -> list[p.Person]:
     at = {i: MILL for i in (1, 2, 3)} | {4: QUAY}
-    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", stands_idle=False, short_jobs=[], in_group=None, can_go=[], crews_to_go=[], stays=None, in_crew=None, at_place=at.get(i, TOWN), doing=None if i % 3 == 0 else f"{t.name}: mixing red paint", card=None,
+    return [p.Person(person=t.id, name=t.name, face=f"face_{t.id}", stands_idle=False, short_jobs=[], in_group=None, can_go=[], crews_to_go=[], stays=None, in_crew=None, at_place=at.get(i, TOWN), doing=None if i % 3 == 0 else f"{t.name}: mixing red paint", job=None if i % 3 == 0 else "mixing red paint", card=None,
                      kept="In bed until Thursday." if i == 2 else None) for i, t in enumerate(PEOPLE)]
 
 
