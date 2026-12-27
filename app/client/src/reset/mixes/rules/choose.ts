@@ -3,11 +3,20 @@ import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import { Layer } from "../../../ui/back";
 import type { Choice } from "../../shell/pick/picker";
 
-export interface Group { id: string; title: string; choices: readonly Choice[] }
+/** `note`: why what it picks has stopped. It is dimmed, and picked like any other (908). */
+export interface Tile extends Choice { note?: string }
+export interface Group { id: string; title: string; choices: readonly Tile[] }
 export interface Shown { title: string; close: string; groups: readonly Group[]; value: string; /** What the button reads, offered or not. */ says: string }
 export interface Chooser { node: HTMLElement; draw(shown: Shown): void; open(then?: () => void): void; shut(): void }
 
 interface Part { node: HTMLElement; title: HTMLElement; tiles: HTMLElement; rows: Map<string, { node: HTMLElement }> }
+
+/** A tile's name, and under it why what it picks has stopped. */
+function tileWords(): HTMLElement {
+  const words = el("span", "tile-words");
+  words.append(el("span", "tile-name"), el("small", "tile-note"));
+  return words;
+}
 
 export function chooser(className: string, picked: (value: string) => void): Chooser {
   const node = el("span", "rule-choose");
@@ -38,11 +47,11 @@ export function chooser(className: string, picked: (value: string) => void): Cho
   sheet.addEventListener("click", (e) => { if (e.target === sheet) shut(); });
   sheet.addEventListener("close", () => { back.set(false); });
 
-  const tile = (c: Choice): { node: HTMLElement } => {
+  const tile = (c: Tile): { node: HTMLElement } => {
     const b = el("button", "mix-tile");
     b.type = "button";
     b.setAttribute("data-value", c.id);
-    b.append(el("span", "tile-name"));
+    b.append(tileWords());
     b.addEventListener("click", () => {
       tapFeedback();
       const next = after;
@@ -79,7 +88,9 @@ export function chooser(className: string, picked: (value: string) => void): Cho
         at.rows = keyed(at.tiles, [...g.choices], (c) => c.id, at.rows, tile);
         for (const c of g.choices) {
           const b = at.rows.get(c.id)!.node;
-          setText(b.firstElementChild!, c.text);
+          setText(b.querySelector(".tile-name")!, c.text);
+          setText(b.querySelector(".tile-note")!, c.note ?? "");
+          b.classList.toggle("stopped", !!c.note);
           b.setAttribute("aria-pressed", String(c.id === value));
         }
       }

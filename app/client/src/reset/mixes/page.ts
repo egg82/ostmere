@@ -20,7 +20,7 @@ import { afterJob } from "./list/list";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
-import { dragged, evenly, joined, kept, keyOf, movedPart, nudged, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
+import { counted, dragged, evenly, kept, keyOf, movedPart, nudged, past, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
 import { dayIdle, idleSaid, shown, stateOf } from "./editor/shown";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
@@ -71,7 +71,9 @@ export class MixPage extends MixSends implements Screen {
     this.bar = dayBar(ctx, (i, to, going) => {
       const part = this.now?.draft.now[i];
       if (part) this.tune(refOf(part));
-      return this.edit((d) => stepped(d, dragged(d.now, i, to), going));
+      const aside = this.now?.aside ?? null;
+      // by its place among those that count; the one aside has its grip on the border before it
+      return this.edit((d) => stepped(d, past(d.now, aside, (rest) => dragged(rest, rest.filter((p) => d.now.indexOf(p) <= i).length - 1, to)), going));
     }, (i) => {
       const part = this.now?.draft.now[i];
       if (part) this.openRow(refOf(part));
@@ -87,7 +89,7 @@ export class MixPage extends MixSends implements Screen {
     this.tiles = addTiles(ctx, (r) => {
       // a maker that the mix has already is only opened
       if (this.short !== null && this.now && shareOf(this.now.draft.now, r) > 0) { this.short = null; this.openRow(r); return; }
-      this.share(r, (parts) => joined(parts, r), false);
+      this.share(r, (parts) => this.now?.joins(parts, r) ?? [...parts], false);
     });
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
@@ -96,7 +98,7 @@ export class MixPage extends MixSends implements Screen {
     });
     this.sheet = askSheet(ctx, {
       rename: (name) => { void this.rename(name); }, saveNew: (name) => { void this.saveAs(name).then(() => { if (!this.asking) this.foot.more.focus(); }); }, drop: () => { this.ask("delete"); },
-      evenly: () => { this.ask(null); this.edit((d) => stepped(d, evenly(d.now, this.now?.finished ?? []), false)); },
+      evenly: () => { this.ask(null); this.edit((d) => stepped(d, past(d.now, this.now?.aside ?? null, (rest) => evenly(rest, this.now?.finished ?? [])), false)); },
       yes: () => { if (this.now) void this.drop(this.now.mix.mix); }, no: () => { this.ask(null); this.foot.more.focus(); },
     });
     this.plan = queuePlan(ctx);
@@ -223,7 +225,7 @@ export class MixPage extends MixSends implements Screen {
   /** An edit of one job's share, whose row is then the open one. */
   private share(r: Ref, how: (parts: readonly Part[]) => Part[], going: boolean): void {
     this.tune(r);
-    this.edit((d) => stepped(d, how(d.now), going));
+    this.edit((d) => stepped(d, past(d.now, this.now?.aside ?? null, how, r), going));
   }
 
   private restart(): void {
@@ -262,7 +264,7 @@ export class MixPage extends MixSends implements Screen {
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);
-    this.bar.draw({ view, bar: s.bar, parts: draft.now, chosen: s.open, idle: s.idle });
+    this.bar.draw({ view, bar: s.bar, parts: counted(draft.now, now.aside), chosen: s.open, idle: s.idle });
     this.goal.draw(s.sides, saved, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
     this.tell(now, food);
@@ -270,7 +272,7 @@ export class MixPage extends MixSends implements Screen {
     this.node.setAttribute("aria-busy", String(this.forecast.waiting));
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
     this.rows.parts.draw(view, day.owner, now.seeded ? mix.parts : []);
-    this.rows.draw(s.rows, idleSaid(dayIdle(view, day, now.seeded ? draft : null), draft.now, s.idle), this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
+    this.rows.draw(s.rows, idleSaid(dayIdle(view, day, now.seeded ? draft : null), counted(draft.now, now.aside), s.idle), this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
     this.more.hidden = s.other.length === 0;
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });

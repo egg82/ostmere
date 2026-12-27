@@ -87,12 +87,33 @@ export function evenly(parts: readonly Part[], out: readonly Ref[]): Part[] {
 
 /** The border after the i-th dragged to this place on the bar: what it moves goes between the two at it, or for the last to and from idle time. */
 export function dragged(parts: readonly Part[], i: number, to: number): Part[] {
+  if (i < 0) return [...parts];   // no job that counts stands before this border
   const from = parts.slice(0, i).reduce((sum, p) => sum + p.share, 0);
   const next = parts[i + 1];
   const both = parts[i]!.share + (next ? next.share : idleOf(parts));
   const mine = Math.min(both, Math.max(0, Math.round(to) - from));
   return parts.map((p, n) => (n === i ? { ...p, share: mine } : n === i + 1 ? { ...p, share: both - mine } : p));
 }
+
+/** The job whose place another takes stands aside once that one has a row: its share is no part of the 100% (903). Null: none does. */
+export function asideOf(parts: readonly Part[], retired: View["mixes"][number]["retired"]): Ref | null {
+  if (!retired) return null;
+  const old: Ref = { kind: "card", id: retired.id }, has = (r: Ref): boolean => parts.some((p) => same(p, r));
+  return has(old) && has({ kind: "card", id: retired.heir.id }) ? old : null;
+}
+
+/** `how` on the parts that make up the 100%. The one aside keeps its place and share, and an edit `of` that one is of it alone. */
+export function past(parts: readonly Part[], aside: Ref | null, how: (rest: readonly Part[]) => Part[], of?: Ref): Part[] {
+  const at = aside ? parts.findIndex((p) => same(p, aside)) : -1;
+  if (at < 0) return how(parts);
+  const alone = of !== undefined && keyOf(of) === keyOf(aside!);
+  const rest = parts.filter((_, i) => i !== at), out = how(alone ? [parts[at]!] : rest);
+  return alone ? parts.map((p, i) => (i === at ? out[0]! : p)) : [...out.slice(0, at), parts[at]!, ...out.slice(at)];
+}
+
+/** The parts as the percents and the bar count them: the one aside at nothing, in its place. */
+export const counted = (parts: readonly Part[], aside: Ref | null): Part[] =>
+  parts.map((p) => (aside && same(p, aside) ? { ...p, share: 0 } : p));
 
 /** A card or mix joins with today's first share, an equal slice: out of the idle time, and what that lacks from the others in proportion. */
 export function joined(parts: readonly Part[], r: Ref): Part[] {

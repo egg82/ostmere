@@ -19,7 +19,7 @@ from tests.economy.towns import facts_of, holding, past
 FACTS: dict[Name, Value] = {**NIGHTS, **{(Fact.OPENED, s): True for s in ("ii-1", "ii-4", "ii-5", "iii-1")}, (Fact.SEEN, "I2"): True,
                             (Fact.SEEN, "first_shift"): True, (Fact.STATE, "hall_down"): True, (Fact.STATE, "nest_way"): "empty"}
 """The stores are under covers, so that a quarter of the meals spoils at each dawn."""
-BEGINS, ROOM = 1234, 36
+BEGINS, ROOM, FOOD_ROOM = 1234, 72, 36
 MAKERS = {"cut_wood": 1, "dig_roots": 1, "walk_snares": 1, "cook_pot": 1}
 NO_DIG = {name: n for name, n in MAKERS.items() if name != "dig_roots"}
 DAWN = 86_400
@@ -28,7 +28,7 @@ END = DAWN + 2 * HOUR
 
 def over_room(made: Catalogue, stops: list[int], hands: dict[str, int] = MAKERS) -> Economy:
     """Every food and wood past its room, and stone that nothing here draws on, through each dawn up to the last stop."""
-    economy = past(holding(BEGINS, dry_wood=39, damp_wood=39, roots=39, meat=39, meals=38, stones=90, lamp_nights=20), "iv-5/r_oil_start")
+    economy = past(holding(BEGINS, dry_wood=75, damp_wood=75, roots=75, meat=39, meals=38, stones=90, lamp_nights=20), "iv-5/r_oil_start")
     given = FACTS
     for stop in sorted({*stops, *(d for d in (DAWN,) if d <= stops[-1])}):
         loop = through(Played(economy, made, given, Asks(lambda _: pinned(hands))), stop)
@@ -52,6 +52,7 @@ def test_the_diggers_start_again_the_second_the_roots_are_back_at_their_room(mad
     assert there(over_room(made, [back - 1], NO_DIG), "roots") > ROOM
     for at in (back - 1, back):
         assert there(over_room(made, [at]), "roots") == there(over_room(made, [at], NO_DIG), "roots")
+    assert there(over_room(made, [back + 1]), "roots") == ROOM > there(over_room(made, [back + 1], NO_DIG), "roots")
     later = back + HOUR
     assert there(over_room(made, [later]), "roots") == ROOM > there(over_room(made, [later], NO_DIG), "roots")
 
@@ -68,7 +69,7 @@ def test_a_store_past_its_room_settles_the_same_in_one_step_and_in_thirty(made: 
 def test_the_meals_past_their_room_spoil_by_their_share_and_no_more(made: Catalogue) -> None:
     night = holding(86_400, meals=90)
     after = [there(dawn(night, made, facts_of(made, given), frozenset(), 1).economy, "meals") for given in (NIGHTS, FACTS)]
-    assert after[1] == after[0] * 3 / 4 > ROOM
+    assert after[1] == after[0] * 3 / 4 > FOOD_ROOM
 
 
 def test_a_room_that_grows_and_shrinks_under_what_is_over_it_takes_nothing() -> None:

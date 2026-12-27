@@ -1,5 +1,6 @@
 // What a rule of a day can wait on and can run, and the rule that each pick makes (SC75).
 import type { Wire } from "../../../api/reset";
+import { stoppedSaid } from "../says";
 import { offers } from "../shares";
 import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
@@ -63,7 +64,7 @@ export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule
   const fit = jobs.filter((c) => fits(c) > 0).sort((a, b) => fits(b) - fits(a));
   return [
     { id: "fit", title: fit.length > 0 ? ctx.word("heading/rule_fit") : "", choices: tiles(fit) },
-    { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.filter((m) => offers(view, day, m) || rule.kind === "mix" && rule.mix === m.mix).map((m) => ({ id: `mix ${m.mix}`, text: m.name })), { id: "new", text: ctx.word("new_mix") }] },
+    { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.filter((m) => offers(view, day, m) || rule.kind === "mix" && rule.mix === m.mix).map((m) => ({ id: `mix ${m.mix}`, text: m.name, note: stoppedSaid(ctx, m) })), { id: "new", text: ctx.word("new_mix") }] },
     { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: tiles(jobs.filter((c) => fits(c) === 0)) },
   ];
 }

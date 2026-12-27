@@ -101,10 +101,19 @@ def _comes_to_nothing(town: Town, card: Card) -> bool:
     return not odds_now(town, card, trip.people if trip else (), trip.settings if trip else set_now(card, town.facts)).chances
 
 
+def _had_them(town: Town, card: Card) -> bool:
+    """A job that outlives its stretch has had what it needed of it, once the next is open: the hand-over forgets that stretch's jobs."""
+    made = town.plan.catalogue
+    if card.id not in made.heirs:
+        return False
+    after = next(n for n, s in enumerate(made.stretches, 1) if s.id == card.stretch)
+    return bool(town.facts.value((Fact.OPENED, made.stretches[after].id)))
+
+
 WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
-    (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts)),
+    (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts) and not _had_them(town, card)),
     (Wait.DAYS, lambda town, card: not_yet(town.economy, town.plan.catalogue, card)),
     (Wait.PILE, _short),
     (Wait.TAP, _untapped),

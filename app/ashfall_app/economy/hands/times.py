@@ -137,8 +137,14 @@ def tap_takes(town: Town, each: Each, cards: Iterable[Card]) -> Mapping[CardId, 
     return out
 
 
-def times_done(economy: Economy, card: Card, facts: Facts) -> int | None:
-    """None for a card that doesn't repeat by the player's own hand."""
+def times_done(economy: Economy, card: Card, facts: Facts, taken: Iterable[Card] = ()) -> int | None:
+    """None for a card that doesn't repeat by the player's own hand. With those of the cards whose place it took (SC24)."""
+    if (own := _own_times(economy, card, facts)) is None:
+        return None
+    return own + sum(_own_times(economy, old, facts) or 0 for old in taken)
+
+
+def _own_times(economy: Economy, card: Card, facts: Facts) -> int | None:
     if runs_by_tap(card):
         return economy.tallies.get(WORKED + card.id + TIMES, 0) if card.standing else state_of(economy, card.id).stage
     if card.stages is not None or card.again is not Again.TAP:

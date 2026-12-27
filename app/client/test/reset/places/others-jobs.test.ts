@@ -32,7 +32,7 @@ assert.deepEqual(ids(), ["round", "held"], "the town's page has the other's job 
 assert.deepEqual(shut("held"), [false, false], "its setting is changed there (SC30)");
 assert.deepEqual(shut("round"), [true, true]);
 assert.equal(row("round").querySelector(".card-whose")!.textContent, "Nine");
-assert.equal(row("round").querySelector(".card-foot")!.textContent, "1 hour", "its time");
+assert.equal(row("round").querySelector(".card-foot")!.textContent, "1h", "its time as it runs");
 
 p.root.querySelectorAll(".tab[data-tab]").find((t) => t.dataset["tab"] === "map")!.click();
 p.root.querySelectorAll(".place-row").find((r) => r.dataset["place"] === "l1")!.click();

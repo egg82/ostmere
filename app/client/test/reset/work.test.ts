@@ -30,7 +30,7 @@ const fact = (id: string): string => `${card(p, id).querySelector(".card-needs")
 assert.deepEqual(["c01", "c04", "c09", "c14", "c15", "c20"].map(fact), [
   "red paint 2 / 6Changed rope now 45 →  after 43 Four painters, and there are three. A dry day. Can go on now |6 hours",
   "red paint now 41 →  after 35 |6 hours",
-  "red paint now 41 →  after 35 |Back in 24 hours",
+  "red paint now 41 →  after 35 |Back in 24h",
   "sheets of hand-pressed blotting paper 0 / 12 red paint now 41 →  after 35 |6 hours",
   "|6 hours",
   "red paint now 41 →  after 35 |6 hours",

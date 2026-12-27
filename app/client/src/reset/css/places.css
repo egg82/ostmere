@@ -37,6 +37,8 @@
 .person-with { flex-basis: auto; }
 .mix-split { display: flex; gap: 1px; height: 4px; margin-top: 4px; }
 .mix-split > span { flex-basis: 0; background: var(--hue); }
+.person-mix.stopped { color: var(--ink-dim); }
+.person-mix.stopped .mix-split { filter: saturate(.15) brightness(.6); }
 .person-name { color: var(--ink-hi); }
 .person-work, .person-gives { display: block; font-size: var(--t-meta); }
 .person-work[hidden], .person-work .card-track:empty { display: none; }

@@ -1,7 +1,7 @@
 // What a card says of itself, from the view alone. Nothing here touches the page.
 import type { Wire } from "../../api/reset";
 import { itemsNeeded, itemsRate, nameFor } from "../shell/amounts";
-import { lasting, span } from "../shell/clock";
+import { counted, lasting, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 
 export type Card = Wire["Card"];
@@ -84,12 +84,12 @@ export function endsOf(view: View, card: Card): number | null {
 }
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */
-export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: lasting(seconds) }));
+export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: counted(seconds) }));
 
 /** When it ends or its people are back: the later news first, since a job that is out ends when they are back. */
 export function whenText(ctx: ScreenContext, card: Card): string | null {
   if (card.nobody_on) return ctx.word("nobody_on");
-  if (card.back_at !== null) return ctx.word("out_until", { t: lasting(card.back_at - ctx.now()) });
+  if (card.back_at !== null) return ctx.word("out_until", { t: counted(card.back_at - ctx.now()) });
   if (card.ready_at !== null) return leftText(ctx, card.ready_at - ctx.now());
   return null;
 }

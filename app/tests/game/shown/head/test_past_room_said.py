@@ -5,6 +5,7 @@ import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.economy.state import CardState
 from ashfall_app.economy.stores import amount_in, stocked
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
@@ -23,6 +24,9 @@ from tests.story.conftest import made
 
 __all__ = ["made"]
 
+ROOM = 72
+"""What the camp stores hold from the hand-over on."""
+
 
 def holding(save: Save, **stores: int) -> Save:
     there = {StoreId(s): Segment(save.economy.time, n * QUANTITY_SCALE, 0) for s, n in stores.items()}
@@ -31,7 +35,9 @@ def holding(save: Save, **stores: int) -> Save:
 
 @pytest.fixture(scope="module")
 def late(made: Catalogue) -> Save:
-    return late_save(Ids.of(made))
+    """With a room for meals of 100."""
+    save = late_save(Ids.of(made))
+    return replace(save, economy=replace(save.economy, cards={**save.economy.cards, CardId("reline"): CardState(stage=1)}))
 
 
 @pytest.fixture(scope="module")
@@ -55,13 +61,13 @@ def test_a_card_says_which_of_its_loads_goes_in_whole(made: Catalogue, late: Sav
 
 
 def test_a_store_past_its_room_that_its_makers_will_keep_is_never_said_to_run_out(made: Catalogue, town: Save) -> None:
-    """The fire draws one an hour and the wall makes three, once there is room: from 150 it comes to 36 and stays."""
+    """The fire draws one an hour and the wall makes three, once there is room: from 150 it comes to its room and stays."""
     save = holding(town, dry_wood=150)
     [found] = [s for s in wire_view(view(save, made)).stores if s.store == "dry_wood" and s.at_place is None]
     assert found.now is not None and found.now.rate < 0 and found.empties_at is None
-    assert found.now.limit == 36 * QUANTITY_SCALE, "what the page counts on comes down to the room and no further"
+    assert found.now.limit == ROOM * QUANTITY_SCALE, "what the page counts on comes down to the room and no further"
     later = visit(save, made, save.economy.time + 200 * 3600, False).save
-    assert amount_in(later.economy, StoreId("dry_wood")) >= 36 * QUANTITY_SCALE
+    assert amount_in(later.economy, StoreId("dry_wood")) >= ROOM * QUANTITY_SCALE
 
 
 @pytest.fixture(scope="module")
@@ -75,9 +81,9 @@ def building(made: Catalogue) -> Save:
 
 def test_a_store_past_its_room_that_builds_are_up_for_is_not_said_to_run_out(made: Catalogue, building: Save) -> None:
     """Builds take only what a full store has no room for: they never draw the stock down from there."""
-    save = holding(building, dry_wood=37)
+    save = holding(building, dry_wood=ROOM + 1)
     assert [c for (c, s), _ in desk(save, made, Seam()).at.table.piles.items() if s == "dry_wood"], "no build takes any: nothing is tried"
     [found] = [s for s in wire_view(view(save, made)).stores if s.store == "dry_wood" and s.at_place is None]
     assert found.now is not None and found.now.rate < 0 and found.empties_at is None
     later = visit(save, made, save.economy.time + 20 * 3600, False).save   # past 18h 30m, when it was said to run out
-    assert amount_in(later.economy, StoreId("dry_wood")) >= 35 * QUANTITY_SCALE, "a night takes a little: it has not run out"
+    assert amount_in(later.economy, StoreId("dry_wood")) >= (ROOM - 1) * QUANTITY_SCALE, "a night takes a little: it has not run out"

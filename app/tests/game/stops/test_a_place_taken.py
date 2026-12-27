@@ -11,8 +11,9 @@ from ashfall_app.design.ids import PLAYER, BeatId, CrewId, StateId
 from ashfall_app.economy.hands.mixes import runs, shares_of
 from ashfall_app.economy.hands.people import Folk
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix, Otherwise, MixRule
-from ashfall_app.engine.core.ids import CardId, MixId
-from ashfall_app.economy.stores import Town
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.engine.core.units import QUANTITY_SCALE
+from ashfall_app.economy.stores import Town, put
 from ashfall_app.game.actions import Refusal, SaveMix, Send
 from ashfall_app.game.api import act, advance, new_save, view
 from ashfall_app.game.joint import facts_of
@@ -137,11 +138,14 @@ def test_what_the_heap_leaves_goes_to_the_mixs_others_and_nothing_stops(after: S
     assert Folk(town_of(holding(empty, STONES), made)).day_of(PLAYER) == ()
 
 
-def test_the_heap_runs_out_alike_in_one_absence_and_in_thirty_steps(after: Save, made: Catalogue) -> None:
-    save, whole = holding(after, STONES, WOOD), 60 * HOUR
+def test_the_heap_runs_out_alike_in_one_absence_and_in_twelve_steps(after: Save, made: Catalogue) -> None:
+    save, whole = holding(after, STONES, WOOD), 3 * HOUR
+    few = {**save.economy.stores, StoreId("heap"): put(80 * QUANTITY_SCALE, save.economy.time)}
+    save = replace(save, economy=replace(save.economy, stores=few))
     once, bit = advance(save, made, save.economy.time + whole).save, save
-    for n in range(1, 31):
-        bit = advance(bit, made, save.economy.time + whole * n // 30).save
+    assert len(Folk(town_of(save, made)).day_of(PLAYER)[0]) == 2 and Folk(town_of(once, made)).day_of(PLAYER) == ({WOOD: Fraction(1)},)
+    for n in range(1, 13):
+        bit = advance(bit, made, save.economy.time + whole * n // 12).save
     assert once.economy == bit.economy
 
 
