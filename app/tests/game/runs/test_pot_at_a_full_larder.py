@@ -6,7 +6,7 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import PLAYER, BeatId, PersonId
+from ashfall_app.design.ids import PLAYER, BeatId, EffectId, PersonId
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import AmountMark, CardShare, CardState, OnStore, TapRule
 from ashfall_app.economy.stores import put
@@ -31,8 +31,8 @@ LARDER, HOURS, EATEN = 36, 6, Fraction(1, 2)
 ROOTS_A_HAND_HOUR = 12
 WANTED = Fraction(3, 2)
 """The fat an hour that the pot and salve burn."""
-KITCHENS = {"cook_pot": (None, 6, 2), "pot_stew": ("stewpot", Fraction(15, 2), 1)}
-"""The pot's card by the kitchen chosen, with the meals and the fat of a hand-hour at it (iii-1's r_pot_yield_*)."""
+KITCHENS = {"cook_pot": (None, 6, "r_pot_yield_plain"), "pot_stew": ("stewpot", Fraction(15, 2), "r_pot_yield_stew")}
+"""The pot's card by the kitchen chosen, with the meals of a hand-hour at it and iii-1's rate for its fat."""
 
 
 @pytest.fixture(scope="module")
@@ -83,7 +83,9 @@ def have(save: Save, store: str) -> Fraction:
 def test_at_a_full_larder_the_pot_cooks_what_is_eaten_and_gives_fat_for_that(past: Save, made: Catalogue, card: str, by: str) -> None:
     begun = cooks(full(past, made, card), made, card, by)
     after = advance(begun, made, begun.economy.time + HOURS * HOUR).save
-    _, meals, fat = KITCHENS[card]
+    _, meals, rate = KITCHENS[card]
+    fat = made.effects[EffectId(f"iii-1/{rate}")].amount
+    assert isinstance(fat, Fraction)
     hours = HOURS * EATEN / meals
     """Hand-hours of cooking that make what is eaten. A rule cooks whole meals, so it is up to one meal behind."""
     slack = 1.0 if by == "rule" else 0.01
