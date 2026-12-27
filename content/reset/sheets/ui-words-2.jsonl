@@ -221,6 +221,7 @@
 {"id": "which_mix", "kind": "heading", "text": "Mix", "where": "mix editor, beside the list of mixes", "serves": "SC37", "from": "new"}
 {"id": "name_mix", "kind": "heading", "text": "Name this mix", "where": "mix editor", "serves": "SC39", "from": "new"}
 {"id": "delete_mix_sure", "kind": "state", "text": "Delete {mix}? You can't get it back.", "where": "mix editor", "serves": "SC39", "from": "new"}
+{"id": "delete_town_mix", "kind": "state", "text": "Delete {mix}? Whoever is on it goes to {to}.", "where": "a town mix's page, in the place of delete_mix_sure while somebody is on it; {to} is the first town mix's name", "serves": "SC41", "from": "new"}
 {"id": "delete_mix_ruled", "kind": "state", "text": "A rule runs {mix}. If you delete the mix, the rule goes too.", "where": "mix editor", "serves": "SC39 SC75", "from": "new"}
 {"id": "delete_yes", "kind": "button", "text": "Delete", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}
 {"id": "delete_no", "kind": "button", "text": "Keep it", "where": "mix editor and rules", "serves": "SC39 SC75", "from": "new"}
