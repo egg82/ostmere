@@ -23,6 +23,7 @@ from ..limits import cellar
 from ..limits.floors import floor
 from ..limits.levels import practice
 from ..limits.rooms import room_turns
+from ..needs.town import LEFT
 from ..live import LiveFacts
 from ..measures import FULL, WEEK, Seen, turns
 from ..plan import POST_FUEL, Plan
@@ -198,7 +199,7 @@ def _same_tallies(was: Economy, now: Economy) -> bool:
     a, b = was.tallies, now.tallies
     if a.keys() != b.keys():
         return False
-    return all(n == b[name] or name.startswith((WORKED, THEIRS)) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
+    return all(n == b[name] or name.startswith((WORKED, THEIRS)) or name.startswith(LEFT) and bool(n) == bool(b[name]) or name.startswith(FULL) and now.time - b[name] < WEEK for name, n in a.items())
 
 
 @dataclass(eq=False)

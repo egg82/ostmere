@@ -210,6 +210,6 @@ def test_a_job_that_takes_something_waits_for_a_tap_or_a_share(town: Save, made:
 
 
 def test_every_job_that_a_tap_runs_is_known_here(made: Catalogue) -> None:
-    assert {c.id for c in made.cards.values() if runs_by_tap(c) and c.stretch in ("i-1", "i-2", "i-3")} == {*LINES, *JOBS}
+    assert {c.id for c in made.cards.values() if runs_by_tap(c) and c.stretch in ("i-1", "i-2", "i-3")} == {*LINES, *JOBS, "rest_town"}
 
 
