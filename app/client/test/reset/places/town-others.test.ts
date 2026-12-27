@@ -43,3 +43,11 @@ tab(t, "town").click();
 t.root.querySelector(".others_jobs .card-tap")!.click();
 await wait();
 assert.deepEqual(t.server.asked.map((x) => x.action), [{ kind: "send", card: "x1", person_ids: [] }], "a tap starts it, as on Tasks");
+
+// one person to pick: there is nothing to pick, so the tap starts it
+const only = await up(at([{ ...theirs, most: 1, least: 1, usual: [] }], { others_jobs: ["x0"] }));
+tab(only, "town").click();
+only.root.querySelector(".others_jobs .card-tap")!.click();
+await wait();
+assert.ok(only.root.querySelector(".others_jobs .card-sheet") === null);
+assert.deepEqual(only.server.asked.map((x) => x.action), [{ kind: "send", card: "x0", person_ids: [] }]);

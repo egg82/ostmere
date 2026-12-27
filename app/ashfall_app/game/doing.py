@@ -11,6 +11,7 @@ from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
 from ..economy.cardlife.parties import comes_off
 from ..economy.cardlife.standing import can_rule, one_place
+from ..economy.cardlife.theirs import only_one
 from ..economy.cards import is_open, state_of
 from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
@@ -185,6 +186,8 @@ def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
 def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) -> Change | Refusal:
     if not people and comes_off(town, card):
         return Sent(card.id)
+    if not people and (one := only_one(town, card)):
+        people = (one,)
     got = picked(town, card, people)
     if isinstance(got, Refusal):
         return got

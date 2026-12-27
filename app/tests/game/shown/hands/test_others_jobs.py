@@ -6,10 +6,11 @@ from functools import cache
 
 import pytest
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import StateTarget
-from ashfall_app.design.ids import PLAYER, PersonId, StateId
+from ashfall_app.design.ids import PLAYER, BeatId, PersonId, StateId, StretchId
 from ashfall_app.economy.cardlife.theirs import theirs, waits_for_player
 from ashfall_app.economy.stages import players_start
 from ashfall_app.economy.state import CardState, Trip
@@ -22,8 +23,10 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode
 from ashfall_app.game.show.cards import cards
 from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.seen import card_looks
+from ashfall_app.story.state import Since
 from ashfall_app.game.views.choices import CardView
-from ashfall_app.game.work import Named
+from ashfall_app.game.work import CardChange, CardTap, Named
 from tests.game.opening.late.stretches import FILE
 from tests.game.opening.test_handover import PLAYS, pair
 from tests.game.opening.player import catalogue
@@ -151,6 +154,36 @@ def with_stores(save: Save, made: Catalogue) -> Save:
     """All that the bay takes is there."""
     held = {StoreId(x): put(99 * QUANTITY_SCALE, save.economy.time) for x in made.cards[CardId("bay")].inputs[0].value}
     return replace(save, economy=replace(save.economy, stores=dict(sorted({**save.economy.stores, **held}.items()))))
+
+
+def with_lye() -> Save:
+    """The lye could be made, by a woman the player has met."""
+    save = pair(PLAYS[0])[1]
+    states = {**save.story.states, StateId("mary_is"): "town"}
+    looked = replace(save.page.looked, people=save.page.looked.people | {PersonId("mary")})
+    seen = {**save.story.seen, BeatId("SL15"): Since(0, 0)}
+    opened = save.story.opened | {StretchId("i-2"), StretchId("i-3")}
+    return replace(save, story=replace(save.story, states=states, seen=seen, opened=opened), page=replace(save.page, looked=looked))
+
+
+def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> None:
+    """The lye takes their ash with no answer behind it: it waits for the tap, which picks nobody."""
+    made = catalogue(True)[0]
+    save = with_lye()
+    held = {StoreId("pale_ash"): put(99 * QUANTITY_SCALE, save.economy.time)}
+    save = replace(save, economy=replace(save.economy, stores=dict(sorted({**save.economy.stores, **held}.items()))))
+    seen = view(advance(save, made, save.economy.time).save, made)
+    (lye,) = (c for c in seen.cards if c.card == "make_lye")
+    assert "make_lye" in seen.others_jobs and wire_view(seen).others_jobs == list(seen.others_jobs)
+    assert (lye.may_queue, lye.changes, lye.one_tap) == (False, (CardChange.FIRST_SHOWN,), CardTap.START)
+    looks = card_looks(save, made, (CardId("make_lye"),))
+    save = replace(save, page=replace(save.page, looked=replace(save.page.looked, cards={**save.page.looked.cards, **looks})))
+    assert [c.changes for c in view(save, made).cards if c.card == "make_lye"] == [()]
+    tapped = act(save, made, save.economy.time, Send(lye.card, ()), seen.actions)
+    assert not isinstance(tapped, Refusal), tapped
+    begun = view(advance(tapped.save, made, save.economy.time).save, made)
+    assert "make_lye" not in begun.others_jobs
+    assert {p.person for p in begun.people if p.card == "make_lye"} == {"mary"}
 
 
 def test_one_that_waits_for_nothing_of_the_players_asks_for_nothing() -> None:

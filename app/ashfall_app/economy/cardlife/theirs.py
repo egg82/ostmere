@@ -121,6 +121,13 @@ def _walks(made: Catalogue, card: Card) -> frozenset[CardId]:
     return frozenset(out)
 
 
+def only_one(town: Town, card: Card) -> PersonId | None:
+    """Whom the tap alone sends: the one person there is to pick on a job for others that waits, where nothing is set first."""
+    if not isinstance(card.doer, ByParty) or card.settings or len(could := _picked(card.doer)) != 1:
+        return None
+    return could[0] if card.id in theirs(town) and waits_for_player(town, card) else None
+
+
 def waits_for_player(town: Town, card: Card) -> bool:
     """It waits to be started, to have somebody sent, or for the tap that says how it went. Never one that goes by itself and is only
     short of a store, one that nobody starts, or one that only holds a setting."""
