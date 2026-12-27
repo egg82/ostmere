@@ -22,15 +22,14 @@ class DrainView:
     """A line under a store: what takes from it all the time (SC82)."""
 
     id: str
-    name: str
+    row: str | None
+    """Its row among `sources`, which the store's opened row leaves out, and what it is named by. None for what everybody eats."""
     out: bool
     rate: int
     """What it takes an hour, as `sources` has a rate."""
     movable: bool
     costs: str | None
     """What it costs while it is out. None: the sheets name nothing."""
-    row: str | None
-    """Its row among `sources`, which the store's opened row leaves out."""
 
 
 @dataclass(frozen=True)

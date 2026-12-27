@@ -67,12 +67,13 @@ class HeldUnits(Wire):
 
 class Drain(Wire):
     id: Id
-    name: Words
-    out: bool
+    name: Words | None
+    """Null: what everybody eats."""
+    gets_none: bool
     rate: Rate
     movable: bool
-    costs: Words | None
-    row: Id | None
+    out_costs: Words | None
+    source: Id | None
 
 
 class Store(Wire):

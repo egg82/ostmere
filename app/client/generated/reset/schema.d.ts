@@ -1035,14 +1035,15 @@ export interface components {
         /** Drain */
         Drain: {
             id: components["schemas"]["Id"];
-            name: components["schemas"]["Words"];
-            /** Out */
-            out: boolean;
+            /** @description Null: what everybody eats. */
+            name: components["schemas"]["Words"] | null;
+            /** Gets None */
+            gets_none: boolean;
             rate: components["schemas"]["Rate"];
             /** Movable */
             movable: boolean;
-            costs: components["schemas"]["Words"] | null;
-            row: components["schemas"]["Id"] | null;
+            out_costs: components["schemas"]["Words"] | null;
+            source: components["schemas"]["Id"] | null;
         };
         /**
          * DropMix

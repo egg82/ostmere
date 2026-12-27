@@ -56,15 +56,15 @@ class Line {
   draw(ctx: ScreenContext, view: View, d: Drain): void {
     const store = this.store();
     const low = store.empties_at !== null && store.empties_at - ctx.now() < LOW_S;
-    const state: State = d.out ? "out" : low ? "low" : "fed";
+    const state: State = d.gets_none ? "out" : low ? "low" : "fed";
     this.node.dataset["state"] = state;
-    setText(this.name, d.name);
+    setText(this.name, d.name ?? ctx.word("drain_eating"));
     setText(this.how, ctx.word(`drain_${state}`));
     setText(this.rate, ctx.word("per_hour", { n: writeRate(-d.rate) }));
-    setText(this.costs, d.costs ?? "");
+    setText(this.costs, d.out_costs ?? "");
     setText(this.rule, ctx.word("new_rule"));
     const ruled = rulesOpen(view) && store.at_place === null && canMake(view);
-    place(this.more, [...(d.costs ? [this.costs] : []), ...(ruled ? [this.rule] : [])]);
+    place(this.more, [...(d.out_costs ? [this.costs] : []), ...(ruled ? [this.rule] : [])]);
     this.grip.draw(d.movable ? d.id : null);
   }
 }

@@ -95,7 +95,7 @@ def _store(n: Names, v: View, i: int) -> around.Store:
         sources=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
         wants=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.wants],
         split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split], rated=s.rated, rounded_up=s.rounded_up, find=s.find, went_out=list(s.went_out),
-        drains=[around.Drain(id=x.id, name=x.name, out=x.out, rate=x.rate, movable=x.movable, costs=x.costs, row=x.row) for x in s.drains],
+        drains=[around.Drain(id=x.id, name=None if x.row is None else n(Named.SOURCE, x.row), gets_none=x.out, rate=x.rate, movable=x.movable, out_costs=x.costs, source=x.row) for x in s.drains],
         wolves=s.raid, carted=s.carted,
         held_by=[around.HeldUnits(card=card, name=n(Named.CARD, card), units=units) for card, units in s.held],
     )

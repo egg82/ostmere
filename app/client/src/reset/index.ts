@@ -23,7 +23,6 @@ import "./css/party.css";
 import "./css/mixes.css";
 import "./css/rules.css";
 import "../css/shared/handle.css";
-import "./css/drains.css";
 import "./css/moves.css";
 import "./css/places.css";
 import "./css/map.css";

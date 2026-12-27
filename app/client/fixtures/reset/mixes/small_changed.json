@@ -642,6 +642,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    },
@@ -681,6 +682,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    },
@@ -720,6 +722,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    },
@@ -754,6 +757,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    },
@@ -793,6 +797,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    },
@@ -832,6 +837,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    },
@@ -880,6 +886,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    },
@@ -922,6 +929,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
+    "drains": [],
     "went_out": [],
     "wolves": null
    }
@@ -2097,6 +2105,22 @@
    {
     "word": "store_empty",
     "text": "empty"
+   },
+   {
+    "word": "drain_fed",
+    "text": "fed"
+   },
+   {
+    "word": "drain_low",
+    "text": "low"
+   },
+   {
+    "word": "drain_out",
+    "text": "out"
+   },
+   {
+    "word": "drain_eating",
+    "text": "eating"
    },
    {
     "word": "full",

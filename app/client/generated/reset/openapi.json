@@ -3001,10 +3001,18 @@
             "$ref": "#/components/schemas/Id"
           },
           "name": {
-            "$ref": "#/components/schemas/Words"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: what everybody eats."
           },
-          "out": {
-            "title": "Out",
+          "gets_none": {
+            "title": "Gets None",
             "type": "boolean"
           },
           "rate": {
@@ -3014,7 +3022,7 @@
             "title": "Movable",
             "type": "boolean"
           },
-          "costs": {
+          "out_costs": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Words"
@@ -3024,7 +3032,7 @@
               }
             ]
           },
-          "row": {
+          "source": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Id"
@@ -3038,11 +3046,11 @@
         "required": [
           "id",
           "name",
-          "out",
+          "gets_none",
           "rate",
           "movable",
-          "costs",
-          "row"
+          "out_costs",
+          "source"
         ],
         "title": "Drain",
         "type": "object"
