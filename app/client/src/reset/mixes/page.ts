@@ -64,7 +64,7 @@ export class MixPage extends MixSends implements Screen {
       back: () => { if (!this.via.back()) close(); }, person: (id) => { this.via.drop(); this.turn(id); },
       crew: (id) => { this.via.keep(ctx.visited.day); this.turn(id); },
       mix: (owner, id) => { this.via.drop(); this.owner = owner; if (this.now) this.now.owner = owner; this.pick(id); },
-      town: (owner) => { this.now?.picked.delete(owner); },
+      town: (owner) => { this.now?.picked.delete(owner); drafts.leave(owner); this.restart(); },
     });
     this.bar = dayBar(ctx, (i, to, going) => {
       const part = this.now?.draft.now[i];
