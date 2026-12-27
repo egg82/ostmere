@@ -21,6 +21,16 @@ def pool_turns(at: At) -> Iterator[int | None]:
         yield reaches(rate, at.town.economy.time, RESTED - left if rate > 0 else -left)
 
 
+def rested_at(at: At, need: TownNeed, on: WorkedOut) -> int | None:
+    """When all of it is back, if every rate stays as it is. None while none of it comes back."""
+    return reaches(_rate(at, need, on), at.town.economy.time, RESTED - has_left(at.town, need))
+
+
+def worked_on(at: At) -> set[str]:
+    """The cards whose hands fill or empty it."""
+    return {str(card) for who in _counted(at.town) for card in at.table.each.get(who, {})}
+
+
 def pool_at(at: At, tallies: Mapping[str, int], to: int) -> dict[str, int]:
     """`tallies` with what is left at `to`, and nothing where that is all of it."""
     out = dict(tallies)

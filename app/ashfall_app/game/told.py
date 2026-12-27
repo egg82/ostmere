@@ -216,6 +216,8 @@ class FeltView:
     """What has run out behind it."""
     brought: FeltOutView | None = None
     """What brought it on and where that line leads (SC83). None: no word of the sheets is true of it now."""
+    ends_at: int | None = None
+    """When it is over at the rate of now (SC83). None: there is nothing to say."""
     helps: tuple[CardId, ...] = ()
     """The jobs that end it, as RuleNeedView has them."""
     waiting: tuple[int, ...] = ()

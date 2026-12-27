@@ -6123,6 +6123,10 @@
     "text": "Why"
    },
    {
+    "word": "need_ends",
+    "text": "Gone in about {t} at this rate."
+   },
+   {
     "word": "heading/need_helps",
     "text": "What helps"
    },

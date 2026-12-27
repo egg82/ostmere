@@ -904,6 +904,7 @@
     "tone": "cold",
     "need_out": null,
     "brought": null,
+    "ends_at": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -915,6 +916,7 @@
     "tone": "hungry",
     "need_out": null,
     "brought": null,
+    "ends_at": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -926,6 +928,7 @@
     "tone": "tired",
     "need_out": null,
     "brought": null,
+    "ends_at": null,
     "helps": [],
     "waiting": [],
     "new_rule": null
@@ -2356,6 +2359,10 @@
    {
     "word": "heading/need_why",
     "text": "Why"
+   },
+   {
+    "word": "need_ends",
+    "text": "Gone in about {t} at this rate."
    },
    {
     "word": "heading/need_helps",
