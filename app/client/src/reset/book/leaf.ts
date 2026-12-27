@@ -3,7 +3,7 @@
 import type { Wire } from "../../api/reset";
 import { PageMarks } from "../../marks/layer";
 import { el, tapFeedback } from "../../ui/dom";
-import { changeableOn, changing, decidedRow } from "../questions/changeable";
+import { changeableOn, decidedRow, type Fixed } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { leads, linked, named, pageOf, way, whereIs } from "../talk/leads";
@@ -60,14 +60,18 @@ function under(ctx: ScreenContext, word: "asked" | "talked", cls: string, rows: 
   return node;
 }
 
-type Given = Parameters<typeof decidedRow>[1];
-
-/** What they asked and was given an answer to. One that can be changed is as the view has it, with what each change costs. */
-function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Given[] {
+/** What they asked and was given an answer to, and what else stands on them, as the record: none says "Change" (SC52). */
+function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Fixed[] {
   const theirs = page.person === null ? [] : changeableOn(view, { person: page.person });
-  const rows = page.decided.map((q): Given => (q.change ? view.changeable.filter((c) => c.question === q.question).map((c) => changing(view, c))[0] : undefined)
-    ?? { question: q.question, row_line: q.row_line, in_full: q.paragraphs, answers: [{ button: q.button, stands: true }], fixed: true });
-  return [...rows, ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))];
+  return [
+    ...page.decided.map((q) => record(q.question, q.row_line, q.paragraphs, q.button)),
+    ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))
+      .map((c) => record(c.question, c.row_line, c.in_full, c.answers.find((a) => a.stands)!.button)),
+  ];
+}
+
+function record(question: string, row_line: string, in_full: string[], button: string): Fixed {
+  return { question, row_line, in_full, answers: [{ button, stands: true }], fixed: true };
 }
 
 export interface Leaf {

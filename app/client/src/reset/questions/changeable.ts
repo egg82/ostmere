@@ -22,7 +22,7 @@ export interface Fixed {
 /** One that can still be changed, with the face of who asked. What the player asked alone is asked by nobody. */
 export type Changing = Wire["Changeable"] & { asker: { person: string; face: string | null; name: string } | null };
 
-export function changing(view: View, c: Wire["Changeable"]): Changing {
+function changing(view: View, c: Wire["Changeable"]): Changing {
   const [who] = c.asks, own = c.asks.length === 1 && who?.id === "player";
   return { ...c, asker: who && !own ? { person: who.id, face: view.people.find((p) => p.person === who.id)?.face ?? null, name: who.name } : null };
 }
