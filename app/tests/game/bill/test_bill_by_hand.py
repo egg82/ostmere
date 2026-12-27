@@ -19,7 +19,7 @@ from tests.game.bill.test_bill import FEES, THREE, begun, fee, has, hours, known
 from tests.game.bill.test_first_day import waiting
 from tests.game.joined import FIRST
 from tests.story import small as story
-from tests.story.small import sets
+from tests.story.small import flag, sets
 
 LATER = 200
 TURN = frozenset({Due.TURN})
@@ -103,6 +103,13 @@ def test_nothing_is_paid_or_put_in_order_after_the_bill_has_ended():
     assert [refused(over, book_, action).why for action in (PAY, order("ward"))] == [Why.GONE] * 2 and view(over, book_).bill is None
 
 
+def test_a_season_whose_bill_waits_has_no_list_yet():
+    book_ = waiting(owed("ward"), hair=6)
+    save = turned(turned(begun(book_, hair=5), book_), book_, "still", 150)
+    assert late(save) == {"ward"} and view(read(save), book_).bill is None
+    assert refused(with_hair(save, 20), book_, PAY).why is Why.GONE
+
+
 def test_the_bill_runs_in_the_order_the_player_puts_it_in():
     book_ = known(made(THREE, FEES))
     save = after(begun(book_, hair=20), book_, order("b", "a", "c"))
@@ -115,6 +122,13 @@ def test_a_line_of_another_season_keeps_its_place_as_this_seasons_are_moved():
     book_ = known(made(lines, (fee("a", 1), fee("snow", 1), fee("c", 1))))
     save = after(begun(book_, hair=20), book_, order("c", "a"))
     assert rows(save, book_) == ["c", "a"] and rows(turned(save, book_, at=300), book_) == ["c", "snow", "a"]
+
+
+@pytest.mark.parametrize(("given", "why"), [
+    (("a", "b"), Why.GONE), (("a", "b", "c", "d"), Why.GONE), ((), Why.GONE), (("a", "b", "c", "c"), Why.BAD_SHAPE)])
+def test_an_order_that_isnt_the_whole_list_is_refused(given: tuple[str, ...], why: Why):
+    book_ = known(made((*THREE, owed("d", joins=flag("never"))), (*FEES, fee("d", 1))))
+    assert refused(begun(book_, hair=20), book_, order(*given)).why is why
 
 
 def test_the_list_says_what_each_line_costs_now_and_which_can_be_paid():

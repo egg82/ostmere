@@ -7,7 +7,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import StateId, StretchId
 from ashfall_app.economy.loads.lying import count_of, lies
-from ashfall_app.economy.state import AmountMark, Day, OnStore, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedRun, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
@@ -20,7 +20,7 @@ from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.segments import Segment
 from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
-from tests.game.test_start_share import PLAYER, did, later
+from tests.game.test_start_share import MAIN, PLAYER, did, later
 from tests.story.conftest import made
 
 __all__ = ["made"]
@@ -70,6 +70,18 @@ def test_a_tap_lays_one_load_that_runs_down_and_stops(start: Save, made: Catalog
     long_after = later(laid, made, 5 * HOUR)
     assert damp(long_after) == damp(later(start, made, 5 * HOUR)) - 3 and on_wall(long_after, made) == 0
     assert on_wall(did(later(laid, made, LOAD + 60), made, LAY), made) == 3
+
+
+def test_a_second_load_and_one_of_too_little_are_refused(start: Save, made: Catalogue) -> None:
+    laid = did(start, made, LAY)
+    assert refused(laid, made, LAY).why is Why.GONE
+    short = refused(holding(start, {DAMP: 2}), made, LAY)
+    assert (short.why, short.short) == (Why.SHORT, ((DAMP, QUANTITY_SCALE),))
+
+
+def test_it_is_in_no_mix_and_not_in_next(start: Save, made: Catalogue) -> None:
+    assert refused(start, made, SaveMix(MAIN, (CardShare(WALL, 10_000),), "Main")).why is Why.GONE
+    assert refused(start, made, SetQueue((QueuedRun(WALL),))).why is Why.BAD_SHAPE
 
 
 def test_a_rule_lays_load_after_load_until_it_lets_go(start: Save, made: Catalogue) -> None:

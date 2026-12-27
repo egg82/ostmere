@@ -42,6 +42,12 @@ def refused(save: Save, made: Catalogue) -> bool:
     return said
 
 
+@pytest.mark.parametrize("opens", [False, True], ids=["none", "open"])
+def test_a_full_store_refuses_with_no_build_started(town: Save, made: Catalogue, build: CardId, opens: bool) -> None:
+    save, there = full(town, made, build, opens)
+    assert refused(save, there)
+
+
 @pytest.mark.parametrize("by", ["tap", "share"])
 def test_a_started_build_gets_the_piece(town: Save, made: Catalogue, build: CardId, by: str) -> None:
     save, there = full(town, made, build, True)

@@ -10,7 +10,7 @@ from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Send
-from ashfall_app.game.api import Done, act, advance, new_save
+from ashfall_app.game.api import Done, Refusal, act, advance, new_save, visit
 from ashfall_app.game.save import Save
 from tests.design.design_sheets import compiled
 from tests.economy.small import HOUR
@@ -59,6 +59,27 @@ def sent(made: Catalogue, save: Save, card: CardId) -> Save:
 
 def on(made: Catalogue, save: Save, seconds: int) -> Save:
     return advance(save, made, save.economy.time + seconds).save
+
+
+def said(made: Catalogue, save: Save) -> set[str]:
+    return {str(x) for x in visit(save, made, save.economy.time + 1, True).save.story.said}
+
+
+@pytest.fixture(scope="module")
+def first_stage(made: Catalogue, road_cut: Save) -> Save:
+    return on(made, sent(made, road_cut, BRIDGE), LONG)
+
+
+def test_the_bridge_is_not_there_before_robert_s_road_is_cut(made: Catalogue, before_the_road: Save) -> None:
+    got = act(before_the_road, made, before_the_road.economy.time + 1, Send(BRIDGE, ()), before_the_road.actions)
+    assert isinstance(got, Refusal)
+
+
+def test_the_first_stage_is_built_from_then_on_and_the_second_waits_for_the_last_lengths(made: Catalogue, first_stage: Save) -> None:
+    state = first_stage.economy.cards[BRIDGE]
+    assert (state.stage, state.work) == (1, None)
+    heard = said(made, first_stage)
+    assert "road_bridge_1" in heard and "road_bridge_2" not in heard
 
 
 @pytest.fixture(scope="module")

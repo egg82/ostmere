@@ -7,7 +7,7 @@ from ashfall_app.design.conditions import Atom, Fact, Not, Op
 from ashfall_app.design.ids import BeatId
 from ashfall_app.economy.state import PartyRule, Pick
 from ashfall_app.engine.core.ids import CardId
-from ashfall_app.game.actions import OrderList, Refusal, SetOrder
+from ashfall_app.game.actions import OrderList, Refusal, SetOrder, Why
 from ashfall_app.game.api import act, view
 from ashfall_app.game.calendar import since
 from ashfall_app.game.save import Save
@@ -50,3 +50,12 @@ def test_the_rule_for_every_job_leaves_a_job_alone_only_while_it_waits() -> None
     later = replace(save, story=replace(save.story, seen={**save.story.seen, BeatId("later"): since(save.calendar)}))
     sent = put(later, game, ALL)
     assert isinstance(sent, Save) and out(sent) and shown(sent, game).every_job
+
+
+def test_a_rule_is_refused_before_the_scene_twice_over_and_for_a_card_with_more_places() -> None:
+    game = made(one("walk"), walk("other"))
+    save = begun(game)
+    assert put(start(game), game, ALL) == Refusal(Why.GONE)
+    assert put(save, game, ALL, ALL) == Refusal(Why.BAD_SHAPE)
+    assert put(save, game, PartyRule(Pick.BEST, OTHER)) == Refusal(Why.NOT_OFFERED)
+    assert put(save, game, PartyRule(Pick.BEST, CardId("none"))) == Refusal(Why.GONE)

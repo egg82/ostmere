@@ -2,14 +2,17 @@
 sheets."""
 from dataclasses import replace
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, StretchId
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.actions import SizeCarts
+from ashfall_app.game.actions import Refusal, SizeCarts, Why
 from ashfall_app.game.api import Done, act
+from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
+from ashfall_app.game.show.whole import shown
 from ashfall_app.story.state import Since
 from tests.game.shown.places.test_road_raid import raided_town, road
 from tests.story.conftest import made
@@ -30,6 +33,13 @@ def sized(save: Save, made: Catalogue, small: bool) -> Save:
     got = act(save, made, 0, SizeCarts(small), save.actions)
     assert isinstance(got, Done), got
     return got.save
+
+
+def test_before_its_time_it_is_refused_and_the_road_has_no_picker(made: Catalogue) -> None:
+    save = raided_town(made)
+    got = act(save, made, 0, SizeCarts(True), save.actions)
+    assert isinstance(got, Refusal) and got.why is Why.GONE
+    assert [r.settings for r in wire_view(shown(save, made, Seam())).roads if r.road == "post"] == [[]]
 
 
 def test_a_raid_takes_what_is_on_the_cart_that_runs(made: Catalogue) -> None:

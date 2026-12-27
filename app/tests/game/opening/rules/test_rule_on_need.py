@@ -16,7 +16,7 @@ from ashfall_app.design.effects import Do, On, Per, PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER, StateId
 from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, NeedIs, Rule, TapRule
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
-from ashfall_app.game.actions import SetRules
+from ashfall_app.game.actions import Refusal, SetRules, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.work import Named
@@ -119,6 +119,14 @@ def test_a_need_takes_a_card_that_does_not_meet_it_and_lets_go_at_its_own_level(
     rested = visit(replace(at_three, economy=replace(at_three.economy, stores=full)), catalogue, 3 * HOUR + 60, True).save
     later = advance(rested, catalogue, 5 * HOUR).save
     assert later.economy.days[PLAYER].on == () and later.economy.days[PLAYER].tap is None
+
+
+@pytest.mark.parametrize("rule", [MixRule(HUNGRY, DOZING.id), TapRule(HUNGRY, MEAL), MixRule(NeedIs(StateId("nothing")), DOZING.id)],
+                         ids=["unopened, a mix", "unopened, its card", "no such need"])
+def test_what_cant_be_asked_is_refused(rule: Rule) -> None:
+    catalogue = made(hungry_opens=False)
+    got = act(save := begun(catalogue), catalogue, 0, SetRules(PLAYER, (rule,)), save.actions)
+    assert isinstance(got, Refusal) and got.why is Why.BAD_SHAPE
 
 
 def test_it_is_the_same_all_the_way_round() -> None:
