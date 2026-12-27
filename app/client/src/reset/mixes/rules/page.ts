@@ -21,7 +21,7 @@ export function rulesTab(ctx: TabContext): Tab {
   const list = ruleList(ctx, ctx.toDay), faces = dayFaces(ctx), now = nowPart(ctx, ctx.drafts);
   const redraw = (): void => { if (shown) draw(shown); };
   const foot = dayFoot(ctx, redraw), about = dayWho(ctx, redraw);
-  node.append(title, who.node, faces.node, about.node, now.node, list.node, foot.node);
+  node.append(title, who.node, faces.node, about.node, now.node, list.node, foot.node, list.make);
 
   function draw(view: View): void {
     shown = view;
@@ -31,7 +31,7 @@ export function rulesTab(ctx: TabContext): Tab {
     const day = theirs ?? (person ? undefined : view.days[0]);
     setText(title, ctx.word("rules"));
     who.node.hidden = listedDays(view).length < 2;
-    list.node.hidden = !day;
+    list.node.hidden = list.make.hidden = !day;
     faces.draw(view, day && day.person === null && day.kind !== "person" ? day : undefined);
     about.draw(view, person, day);
     now.draw(view, day, person);

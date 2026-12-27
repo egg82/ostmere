@@ -63,7 +63,8 @@ const ruleMoves = (ctx: ScreenContext, root: HTMLElement, list: List): Moves => 
   later: (run) => { ctx.press.whenOver(run); },
 });
 
-type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
+/** `make` starts a new rule, and stands last on the page (SC84). */
+type Shows = { node: HTMLElement; make: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
 
 export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const node = el("section", "mix-rules");
@@ -86,7 +87,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const moves = ruleMoves(ctx, node, list);
   start.type = "button";
   make.append(start, full);
-  node.append(ol, make, doing.said, place);
+  node.append(ol, doing.said, place);
 
   /** A new rule with nothing picked, or one already waiting on the `value` it was started from. */
   function begin(value?: string, filled?: Where["filled"]): RuleRow | undefined {
@@ -143,5 +144,5 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     setText(full, ctx.word("rules_full"));
   }
 
-  return { node, draw, show };
+  return { node, make, draw, show };
 }
