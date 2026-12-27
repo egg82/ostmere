@@ -82,3 +82,14 @@ def _stores(items: dict[str, Record], made: set[str]) -> Iterator[str]:
             yield f"item {name}: comes by {by}, which is no way to come"
         elif by is not None and name in made:
             yield f"item {name}: a standing card makes it, so it can't come by {by}"
+
+
+def needs(sheets: list[Sheet], rows: list[Record], words: list[Record]) -> Iterator[str]:
+    """A need of the town's comes on by fires, stores and jobs that there are."""
+    rates = {f"{s.id}/{r['id']}" for s in sheets for r in s["rates"]}
+    items = {w["id"] for w in words if w["kind"] == "item"}
+    cards = {c["id"] for s in sheets for c in s["play"]}
+    for row in rows:
+        named = [(r, rates) for on in row["on"] for r in on.get("of", [])] + [(on["empty"], items) for on in row["on"] if "empty" in on]
+        yield from (f"need {row['id']}: there is no {name}" for name, known in named if name not in known)
+        yield from (f"need {row['id']}: no card called {c}" for c in row["met_by"] if c not in cards)

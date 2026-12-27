@@ -22,7 +22,7 @@ from .given import given
 from .heaps import heaps_of
 from .levels import levels_of
 from .maps import maps_of
-from .needs import needs_of
+from .needs import needs_of, town_needs_of
 from .opens import opens_of
 from .page import Pages, sum_of
 from .released import may_join, read_released
@@ -145,7 +145,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     sheets = by_kind(files)
     src = Source(rows, Targets((r for _, r in rows["targets"]), known(sheets)))
     src.problems += census(rows)
-    for kind in ("states", "beats", "offers", "play", "lines"):
+    for kind in ("states", "beats", "offers", "play", "lines", "town-needs"):
         src.problems += _unique(src, kind)
     effects = _effects(src, sheets)
     sums, pages, cards = _Sums(src), Pages(src), Cards(src, effects)
@@ -165,7 +165,8 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
         kept,
         tuple(crew for _, crew in sorted(crews, key=lambda c: -c[0])), pages.roster(), effects,
         tuple(b for _, b in src.each("bill", cards.bill)), story.by_place(src, lines), frozenset(line.id for line in lines),
-        frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), needs_of(src), opens_of(src))
+        frozenset(StoreId(i) for i in src.targets.known.ids["store"]), sums.made, pages.all(), needs_of(src), opens_of(src),
+        town_needs=town_needs_of(src))
     ids = {"state": made.states, "store": made.stores, "card": made.cards, "rate": {r["id"] for _, r in rows["rates"]},
            "scene": {r["id"] for at, r in rows["scene"] if at in src.over}}
     made = replace(made, carried=carries(src, ids), heaps=heaps_of(made.states, made.cards, made.effects), maps=maps_of(src))

@@ -14,6 +14,7 @@ CARRIED = {
     "thresholds": "state measures of set level ends",
     "needs": "need fill.rate fill.card fill.amount fill.times[].when fill.times[].by slows.state slows.when slows.hands "
              "told.state told.opens told.tone told.rate",
+    "town-needs": "id on[].when on[].out on[].of on[].empty on[].worked on[].slows met_by",
     "opens": "id kind when",
     "carried": "keeps id to amount back leaves until values.* stands",
     "beats": "id late when lands light who place backdrop sets.* gives[].when gives[].what gives[].each gives[].amount "
@@ -64,6 +65,7 @@ DROPPED = {
     "states": {"about": NOTE, "read_later": "the sheet tools' check of unread states"},
     "thresholds": {"source": FROM},
     "needs": {"source": FROM},
+    "town-needs": {"source": FROM},
     "opens": {"source": FROM},
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
