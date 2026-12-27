@@ -138,7 +138,7 @@
 .mt-part .mt-store { grid-column: 1; }
 .mt-part .mt-store:empty { display: none; }
 .mt-part .card-track { grid-column: 1 / -1; }
-:is(.mt-job, .mt-part) .card-track { flex: 1 0 100%; height: 3px; margin-top: 3px; background: var(--track); }
+:is(.mt-job, .mt-part) .card-track { position: relative; flex: 1 0 100%; height: 3px; margin-top: 3px; background: var(--track); }
 :is(.mt-job, .mt-part) .card-fill { display: block; height: 100%; width: calc(var(--done) * 100%); transform: none; background: var(--ember); animation: card-fill var(--left) linear both; }
 :is(.mt-job, .mt-part) .card-fill.still { animation: none; }
 :is(.mt-job, .mt-part) .card-fill.whole { width: 100%; animation: none; }
