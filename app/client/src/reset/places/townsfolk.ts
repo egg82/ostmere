@@ -2,7 +2,7 @@
 // a head and one row of tiles each, and anybody at all by searching their name. A tap on a tile opens their sheet (sheet.ts); a head
 // is a tap from its day.
 // A pin is kept in this browser; the wire has no place for one.
-import { el, rekey, place, setText } from "../../ui/dom";
+import { el, only, rekey, place, setText } from "../../ui/dom";
 import { shared } from "../mixes/facts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
@@ -93,12 +93,11 @@ class Section {
 
   /** One row, the last tile being how many more there are; the first `first` are always out. The list is on the page by now. */
   drawTiles(ctx: ScreenContext, tiles: HTMLElement[], first: number, all: boolean): void {
-    place(this.list, tiles);
     const row = across(this.list), out = Math.max(row - 1, first);
-    if (all || this.whole || row === 0 || tiles.length <= row || out >= tiles.length) return;
+    if (all || this.whole || row === 0 || tiles.length <= row || out >= tiles.length) { only(this.list, tiles); return; }
     const heard = el("span", "heard-only", ctx.word("more"));
     fill(this.press, [tiles.length - out, heard.textContent], () => [`+${tiles.length - out}`, heard]);
-    place(this.list, [...tiles.slice(0, out), this.more]);
+    only(this.list, [...tiles.slice(0, out), this.more]);
   }
 }
 
