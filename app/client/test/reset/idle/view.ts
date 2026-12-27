@@ -19,8 +19,8 @@ const idled = (v: Wire["View"], idle: Idle): Wire["View"] => ({
 /** Why, as the tile of the first job in the mix says it. */
 export const why = word("store_full").replace("{item}", hard.cards.find((c) => c.card === "c00")!.gives.map((g) => g.name).join(", "));
 
-export async function town(idle: Idle, tab = "town"): Promise<Page> {
-  const p = await page(["place/hard"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), (v) => idled(v, idle)); });
+export async function town(idle: Idle, tab = "town", phone = false): Promise<Page> {
+  const p = await page(["place/hard"], (s) => { const { open } = s; if (phone) Object.assign(window, { matchMedia: () => ({ matches: true, addEventListener: () => {} }) }); s.open = async () => changed(await open.call(s), (v) => idled(v, idle)); });
   p.root.querySelector(`.tab[data-tab="${tab}"]`)!.click();
   await wait(5);
   return p;
