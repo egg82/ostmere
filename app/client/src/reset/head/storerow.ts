@@ -1,6 +1,7 @@
 // One store (SC46). One that something changes is a row, and the whole row is one button; a still one is its name and its numbers, and no button
 // until it starts to move.
 import { el, place, setText } from "../../ui/dom";
+import { Drains } from "./drains";
 import { heldAt, itemsHeld, itemsRate, itemsStored, listed } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
@@ -52,12 +53,14 @@ export class StoreRow {
   private readonly level = el("span", "store-level");
   private readonly button: HTMLButtonElement;
   private readonly why: Why;
+  private readonly drains: Drains;
   private open = false;
   private shown: { view: View; store: Store } | null = null;
 
   /** `row`: it is one of the rows; otherwise it stands among the still ones. */
   constructor(private readonly ctx: ScreenContext, private readonly row: boolean) {
     this.why = new Why(ctx);
+    this.drains = new Drains(ctx);
     this.button = el("button", row ? "store-top" : "store-turn");
     this.button.type = "button";
     this.button.addEventListener("click", () => {
@@ -101,7 +104,8 @@ export class StoreRow {
     this.node.classList.toggle("turned", !this.row && pressed);
     if (!pressed) {
       this.open = false;
-      place(this.node, [this.name, this.have]);
+      place(this.node, [this.name, this.have, ...(store.drains.length > 0 ? [this.drains.node] : [])]);
+      this.drains.draw(view, store);
       this.button.remove();
       this.why.node.remove();
       return;
@@ -112,7 +116,8 @@ export class StoreRow {
       this.button.classList.toggle("down", rateOf(store) < 0);
       place(this.button, [this.name, this.have]);
     }
-    place(this.node, [this.button, this.why.node]);
+    place(this.node, [this.button, ...(store.drains.length > 0 ? [this.drains.node] : []), this.why.node]);
+    this.drains.draw(view, store);
     this.fold(view, store);
   }
 

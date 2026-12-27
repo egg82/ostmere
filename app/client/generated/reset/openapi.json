@@ -788,6 +788,7 @@
             "change_setting": "#/components/schemas/ChangeSetting",
             "delete_mix": "#/components/schemas/DeleteMix",
             "drop_mix": "#/components/schemas/DropMix",
+            "feed_store": "#/components/schemas/FeedStore",
             "pay_bill": "#/components/schemas/PayBill",
             "place_person": "#/components/schemas/PlacePerson",
             "run_mix": "#/components/schemas/RunMix",
@@ -840,6 +841,9 @@
           },
           {
             "$ref": "#/components/schemas/SplitStore"
+          },
+          {
+            "$ref": "#/components/schemas/FeedStore"
           },
           {
             "$ref": "#/components/schemas/PayBill"
@@ -2990,6 +2994,59 @@
         "title": "DeleteMix",
         "type": "object"
       },
+      "Drain": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "out": {
+            "title": "Out",
+            "type": "boolean"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "movable": {
+            "title": "Movable",
+            "type": "boolean"
+          },
+          "costs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "row": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "out",
+          "rate",
+          "movable",
+          "costs",
+          "row"
+        ],
+        "title": "Drain",
+        "type": "object"
+      },
       "DropMix": {
         "additionalProperties": false,
         "description": "A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.",
@@ -3159,6 +3216,35 @@
         ],
         "title": "ErrorCode",
         "type": "string"
+      },
+      "FeedStore": {
+        "additionalProperties": false,
+        "description": "What drains a store all the time, in its new order, the first fed first.",
+        "properties": {
+          "kind": {
+            "const": "feed_store",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "order": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Order",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "order"
+        ],
+        "title": "FeedStore",
+        "type": "object"
       },
       "Felt": {
         "additionalProperties": false,
@@ -7611,6 +7697,14 @@
             "title": "Find",
             "type": "boolean"
           },
+          "drains": {
+            "description": "What takes from it all the time, the first fed first.",
+            "items": {
+              "$ref": "#/components/schemas/Drain"
+            },
+            "title": "Drains",
+            "type": "array"
+          },
           "went_out": {
             "description": "What has gone out for want of it, in the order it went.",
             "items": {
@@ -7649,6 +7743,7 @@
           "rated",
           "rounded_up",
           "find",
+          "drains",
           "went_out",
           "wolves"
         ],

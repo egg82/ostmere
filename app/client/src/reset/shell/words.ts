@@ -18,7 +18,7 @@ export const WORDS = [
   "waits_sent", "odds", "odds_unknown", "odds_none", "odds_sure", "party_cold", "result", "hurt", "full_day", "meals", "many/meals",
   "save", "save_new", "save_mine", "save_theirs", "save_all", "add", "undo", "share_evenly", "less_share", "more_share", "type_share", "draft", "idle", "now", "after", "makes",
   "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
-  "store_empty", "full", "retired", "retired_heir", "ran_out", "ran_out_all", "stopped_edit", "stopped_add", "stopped_save", "heading/stores", "heading/people", "more", "less",
+  "store_empty", "drain_fed", "drain_low", "drain_out", "full", "retired", "retired_heir", "ran_out", "ran_out_all", "stopped_edit", "stopped_add", "stopped_save", "heading/stores", "heading/people", "more", "less",
   "mix_moved", "keep_mine", "use_saved", "mix_users", "mix_finished", "mix_finished_idle", "time_rests", "heading/an_hour", "heading/which_mix",
   "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "town_mix", "town_open", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
   "heading/finished", "heading/still_waiting", "heading/lost",

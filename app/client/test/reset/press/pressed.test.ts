@@ -120,6 +120,7 @@ const kinds: Record<Action["kind"], Case[]> = {
   place_person: [refused({ kind: "place_person", person: "p01", crew: "g1" })],
   set_order: [refused({ kind: "set_order", which: "chain", ids: [], picks: [] })],
   split_store: [refused({ kind: "split_store", store: "s01", shares: [] })],
+  feed_store: [refused({ kind: "feed_store", store: "s01", order: [] })],
   pay_bill: [refused({ kind: "pay_bill", line: "b1" })],
   scene_shown: [refused({ kind: "scene_shown", scene_id: "x" })],   // it takes the count of its turn before this is asked
 };

@@ -72,6 +72,7 @@ class Drain(Wire):
     rate: Rate
     movable: bool
     costs: Words | None
+    row: Id | None
 
 
 class Store(Wire):

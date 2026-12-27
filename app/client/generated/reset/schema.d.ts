@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePerson"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -1032,6 +1032,18 @@ export interface components {
             kind: "delete_mix";
             mix: components["schemas"]["Id"];
         };
+        /** Drain */
+        Drain: {
+            id: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            /** Out */
+            out: boolean;
+            rate: components["schemas"]["Rate"];
+            /** Movable */
+            movable: boolean;
+            costs: components["schemas"]["Words"] | null;
+            row: components["schemas"]["Id"] | null;
+        };
         /**
          * DropMix
          * @description A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.
@@ -1094,6 +1106,20 @@ export interface components {
          * @enum {string}
          */
         ErrorCode: "no_account" | "cross_site" | "not_found" | "no_such_code" | "stale" | "catching_up" | "confirm_merge" | "too_many_saves" | "last_save" | "not_json" | "too_large" | "invalid_decision" | "rate_limited" | "save_unavailable";
+        /**
+         * FeedStore
+         * @description What drains a store all the time, in its new order, the first fed first.
+         */
+        FeedStore: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "feed_store";
+            store: components["schemas"]["Id"];
+            /** Order */
+            order: components["schemas"]["Id"][];
+        };
         /**
          * Felt
          * @description A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent.
@@ -2780,6 +2806,11 @@ export interface components {
              * @description It comes by a find: the page lists it after the others, and not at all with none left.
              */
             find: boolean;
+            /**
+             * Drains
+             * @description What takes from it all the time, the first fed first.
+             */
+            drains: components["schemas"]["Drain"][];
             /**
              * Went Out
              * @description What has gone out for want of it, in the order it went.

@@ -8,7 +8,7 @@ import { payload } from "../page";
 
 const store = (name: string, have: number, find: boolean): View["stores"][number] => ({
   store: name, name, at_place: null, new: false, now: { since: 0, value: have, rate: 0, limit: null }, cap: find ? null : 9e6, fills_at: null, empties_at: null,
-  sources: [], wants: [], made_by: [], split: [], held_by: [], rated: true, rounded_up: false, find, went_out: [], wolves: null, carted: 0,
+  sources: [], wants: [], made_by: [], split: [], held_by: [], rated: true, rounded_up: false, find, went_out: [], wolves: null, drains: [], carted: 0,
 });
 const base = payload<Wire["Shown"]>("thirty_cards").view;
 const of = (stores: View["stores"]): View => ({ ...base, stores });

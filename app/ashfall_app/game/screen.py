@@ -29,6 +29,8 @@ class DrainView:
     movable: bool
     costs: str | None
     """What it costs while it is out. None: the sheets name nothing."""
+    row: str | None
+    """Its row among `sources`, which the store's opened row leaves out."""
 
 
 @dataclass(frozen=True)

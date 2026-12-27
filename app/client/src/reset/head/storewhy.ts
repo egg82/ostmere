@@ -32,7 +32,9 @@ const text = (tag: "span" | "b" | "i", words: string, cls = ""): HTMLElement => 
 
 function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
   const takes = store.wants.length > 0 ? [...store.sources.filter((s) => s.rate > 0), ...store.wants] : store.sources;
-  const rows: { source: string | null; name: string; rate: string }[] = takes.map((s) => ({ source: s.source, name: s.name, rate: writeRate(s.rate) }));
+  // a drain stands on its own line under the row (SC82)
+  const rest = takes.filter((s) => !store.drains.some((d) => d.row === s.source && s.rate < 0 && (d.row !== null || s.rate === -d.rate)));
+  const rows: { source: string | null; name: string; rate: string }[] = rest.map((s) => ({ source: s.source, name: s.name, rate: writeRate(s.rate) }));
   // a job whose whole make is wasted changes nothing, and is listed for its share
   for (const w of wasteAt(view, store, ctx.now())) {
     const card = view.cards.find((c) => c.card === w.card);
