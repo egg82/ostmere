@@ -10,7 +10,7 @@ const refused = (why: "busy" | "short"): Reply => ({ kind: "refused", why, block
 const held: Partial<Card> = { one_tap: null, may_queue: true, opens_at: 60, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null } };
 const line = { queue_as: "run", one_tap: null } as const;
 const run = (card: string): View["queued"][number] => ({ kind: "run", times: 1, before_rules: false, after_job: null, card, name: card, left_s: null, work: 5, done_work: 0, held: null, kept_stores: [], lacks: [] });
-const entry: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], load_on: false, all_day: false, answered: false };
+const entry: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], left_s: null, all_day: false, answered: false };
 const down = (p: Page): void => { row(p, "x0").querySelector(".card-tap")!.dispatchEvent(new FakeEvent("pointerdown")); };
 const sent = (p: Page): unknown[] => p.server.asked.map((a) => a.action);
 

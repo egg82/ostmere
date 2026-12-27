@@ -132,8 +132,8 @@ const after = (ctx: ScreenContext, row: Row): string[] => (row.kind !== "mix" &&
  * load lies there, says its time left in place of that, as its card does. */
 function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
   const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
-  const load = row.kind === "tap" && row.load_on;
-  const said = on || load ? [el("span", "tq-on", ((load || stays(row)) && card && whenText(ctx, card)) || ctx.word("heading/under_way"))] : [];
+  const load = row.kind === "tap" && row.left_s !== null ? lasting(row.left_s) : null;
+  const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
   said.push(...after(ctx, row).map((words) => el("span", "tq-after", words)));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;

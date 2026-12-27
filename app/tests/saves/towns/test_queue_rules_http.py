@@ -142,7 +142,7 @@ def test_a_rule_takes_no_name_of_a_card_a_store_or_a_season_and_one_that_taps_a_
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
     def bare(part: dict[str, Any]) -> dict[str, Any]:
-        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work", "left_s", "lacks", "kept_stores", "held", "all_day", "load_on", "after_job", "answered")}
+        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work", "left_s", "lacks", "kept_stores", "held", "all_day", "after_job", "answered")}
     return [{k: bare(v) if k in ("when", "until") else v for k, v in bare(row).items()} for row in rows]
 
 
@@ -202,7 +202,7 @@ def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -
     assert (short["store"], short["need_units"]) == ("ore", 360000000) and short["have_units"] < short["need_units"]
     assert view["queued"] == [
         {"kind": "run", "card": "dig", "name": "name_dig", "done_work": 0, "work": 7200, "left_s": 7200, "times": 1, "before_rules": False, "after_job": None, "lacks": [], "kept_stores": [], "held": None},
-        {"kind": "tap", "card": "rack", "name": "name_rack", "times": 2, "before_rules": False, "after_job": None, "answered": False, "all_day": False, "load_on": False, "kept_stores": [], "held": None},
+        {"kind": "tap", "card": "rack", "name": "name_rack", "times": 2, "before_rules": False, "after_job": None, "answered": False, "all_day": False, "left_s": None, "kept_stores": [], "held": None},
         {"kind": "mix", **mine, "until": {"kind": "store", **ore, "level_units": 90 * 10**9}},
         {"kind": "mix", **mine, "until": {"kind": "share", **ore, "share": 5000}},
         {"kind": "mix", **mine, "until": {"kind": "skill", "skill": SKILL, "name": f"the {SKILL}", "level": 3}}]

@@ -2932,10 +2932,11 @@ export interface components {
              */
             all_day: boolean;
             /**
-             * Load On
-             * @description Its load lies where the job is done: its card says for how long. It can still be taken out, and the load goes on.
+             * Left S
+             * @description Of a job laid a load at a time, while one lies there: how long until that one is done, and with it this entry's others when it is its own.
+             *     It can still be taken out, and the load goes on.
              */
-            load_on: boolean;
+            left_s: number | null;
         };
         /**
          * TapRule

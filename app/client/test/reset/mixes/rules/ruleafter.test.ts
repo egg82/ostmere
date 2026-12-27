@@ -43,7 +43,7 @@ p = await up({ holding: [1, 3] }, { queued_on: 0, queued: [run] });
 assert.equal(whys(p)[1], "");
 
 // a tapped job that an entry of Next holds is finished first too, one that has the whole day among them
-const climb = { kind: "tap" as const, held: null, card: "climb", name: "Climb", times: 1, before_rules: false, after_job: null, kept_stores: [], lacks: [], load_on: false, all_day: false, answered: false };
+const climb = { kind: "tap" as const, held: null, card: "climb", name: "Climb", times: 1, before_rules: false, after_job: null, kept_stores: [], lacks: [], left_s: null, all_day: false, answered: false };
 p = await up({ holding: [1, 3] }, { queued_on: 0, queued: [climb], queued_can: true });
 assert.equal(whys(p)[1], `after ${p.held.view!.cards[1]!.name}`);
 

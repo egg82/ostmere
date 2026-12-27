@@ -180,7 +180,8 @@ class QueueRow:
     work: int = 0
     """The whole of a run, in hand-seconds."""
     left_s: int | None = None
-    """Of a run, what its rounds still to be done would take, in seconds. None while the player can't work."""
+    """Of a run, what its rounds still to be done would take, in seconds. None while the player can't work. Of a job laid a load at a time, the
+    same of its loads (show/tasks/loaded.py, `load_left`)."""
     lacks: tuple[tuple[StoreId, int | None, int], ...] = ()
     """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
@@ -191,8 +192,6 @@ class QueueRow:
     """A flag keeps it back (`held_off`)."""
     all_day: bool = False
     """It is under way with the player's whole day (EN105)."""
-    load_on: bool = False
-    """Its own load lies there."""
     after: CardId | None = None
     """The rule's job that it waits for in the place before the rules (914). None too for one there while no rule's job would run."""
 

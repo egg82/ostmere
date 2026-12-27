@@ -32,6 +32,7 @@ from ..told import RuleNeedView
 from ..work import DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
 from .picked import held_off, lacks, line_waits
+from .tasks.loaded import load_left
 
 HOUR = 3600
 ALL = 10_000
@@ -171,8 +172,10 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
     bar, ahead = (length(town, entry) // RATE_SCALE, run_takes(town, entry)) if isinstance(entry, QueuedRun) else (0, None)
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
         return QueueRow(entry, bar, ahead)
-    if isinstance(entry, QueuedTap) and by_load(card) and entry.began is not None:
-        return QueueRow(entry, load_on=True)
+    if isinstance(entry, QueuedTap) and by_load(card):
+        ahead = load_left(d, card, entry)
+        if entry.began is not None or ahead is not None:
+            return QueueRow(entry, left_s=ahead)
     state = state_of(town.economy, card.id)
     lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
                   if (have := one_round.towards(town, state, store)) is None or have < need)

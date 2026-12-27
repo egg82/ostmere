@@ -2,6 +2,7 @@
 from collections.abc import Iterable
 from dataclasses import replace
 
+from ...design.cards import Card
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
@@ -148,14 +149,23 @@ def _next(town: Town) -> Economy:
 def _laid_next(town: Town) -> Economy:
     """The first load in Next that can be laid is, whatever is above it in the list and wherever the hands are: the player's may be out (948)."""
     queue = town.economy.orders.queue
-    for n, entry in enumerate(queue):
+    for entry in queue:
         if not isinstance(entry, QueuedTap) or not of_loads(town, entry) or town.cant_start(town, entry):
             continue
         card = town.plan.catalogue.cards[entry.card]
         if can_lay(town, card):
-            economy = laid(town, card)
-            return replace(economy, orders=replace(economy.orders, queue=(*queue[:n], replace(entry, began=0), *queue[n + 1:])))
+            return _laid(town, card)
     return town.economy
+
+
+def _laid(town: Town, card: Card) -> Economy:
+    """A load that an entry of Next or a rule asks for. It is the entry's when both do, and its count goes down (951)."""
+    economy = laid(town, card)
+    queue = economy.orders.queue
+    n = next((n for n, entry in enumerate(queue) if isinstance(entry, QueuedTap) and entry.card == card.id), None)
+    if n is None:
+        return economy
+    return replace(economy, orders=replace(economy.orders, queue=(*queue[:n], replace(queue[n], began=0), *queue[n + 1:])))
 
 
 def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
@@ -176,7 +186,7 @@ def called(town: Town) -> Economy:
             continue
         card = town.plan.catalogue.cards[rule.card]
         if can_lay(town, card):
-            return laid(town, card)
+            return _laid(town, card)
         if by_load(card) or away(town, card):
             continue
         if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):

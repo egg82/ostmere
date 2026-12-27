@@ -11,7 +11,7 @@ type Kept = Extract<Wire["View"]["queued"][number], { kind: "tap" }>["kept_store
 const first = payload<Wire["Shown"]>("thirty_cards").view;
 const store = first.stores[0]!;
 const tap = (card: string, name: string, kept: Kept) =>
-  ({ kind: "tap" as const, held: null, card, name, times: 1, before_rules: false, after_job: null, lacks: [], kept_stores: kept, load_on: false, all_day: false, answered: false });
+  ({ kind: "tap" as const, held: null, card, name, times: 1, before_rules: false, after_job: null, lacks: [], kept_stores: kept, left_s: null, all_day: false, answered: false });
 const queue: Wire["View"]["queued"] = [
   tap("c01", "Mend", []),
   tap("c02", "Patch", [{ kept_store: { id: store.store, name: store.name }, kept_for: { id: "c01", name: "Mend" } }]),

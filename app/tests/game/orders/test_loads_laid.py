@@ -118,6 +118,14 @@ def test_a_rule_lays_load_after_load_until_it_lets_go(start: Save, made: Catalog
     assert second.economy.days[PLAYER].tap is None and on_wall(second, made) > 2
 
 
+def test_a_rules_load_is_the_entrys_when_both_ask_for_it(start: Save, made: Catalogue) -> None:
+    """Else the entry stands in Next while its own work is done (951)."""
+    asked = did(did(start, made, rule(50, 60)), made, SetQueue((QueuedTap(WALL, times=2),)))
+    assert not later(asked, made, 3 * LOAD + 60).economy.orders.queue
+    alone = did(start, made, rule(50, 60))
+    assert damp(later(asked, made, 3 * LOAD + 60)) == damp(later(alone, made, 3 * LOAD + 60)), "nothing is done sooner or later"
+
+
 def test_a_rule_waits_for_a_whole_load(start: Save, made: Catalogue) -> None:
     ruled = did(holding(start, {DAMP: 2}), made, rule(2, 6))
     assert on_wall(ruled, made) == 0 and on_wall(later(ruled, made, 600), made) == 0

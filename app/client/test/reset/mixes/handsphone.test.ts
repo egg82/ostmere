@@ -25,7 +25,7 @@ const up = (change: Partial<Wire["View"]>): Promise<Page> => page(["first_day"],
 const at = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
 
 const press = async (node: FakeEl): Promise<void> => { node.dispatchEvent(new FakeEvent("click", { detail: 1 })); await wait(10); };
-const TAP = { kind: "tap" as const, held: null, card: one.card, times: 1, before_rules: false, after_job: null, name: one.name, kept_stores: [], lacks: [], load_on: false, all_day: false, answered: false };
+const TAP = { kind: "tap" as const, held: null, card: one.card, times: 1, before_rules: false, after_job: null, name: one.name, kept_stores: [], lacks: [], left_s: null, all_day: false, answered: false };
 let p = await up({ queued: [TAP] });
 const open = (): boolean[] => [".th-mix", ".th-next"].map((s) => at(p, s).getAttribute("aria-expanded") === "true");
 assert.equal(p.root.querySelectorAll(".work-page .th").length, 1, "the phone's strip stands for the wide head");

@@ -97,7 +97,7 @@ const flat = { price: [price("roots", 3, 0)], one_tap: null, may_queue: true, op
 p = await up(at([flat], { queued: queue }));
 const way = () => row(p, "x0").querySelector(".card-queue")!;
 assert.equal(way().getAttribute("title"), "Add to Next");
-const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], load_on: false, all_day: false, answered: false };
+const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], left_s: null, all_day: false, answered: false };
 const button = way();
 send(p, at([{ ...flat, in_next: 2 }], { queued: [...queue, { ...mine, times: 2 }] }));
 assert.equal(way(), button);
