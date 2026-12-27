@@ -55,6 +55,8 @@ class TapRow(Wire):
     """Why a flag keeps it back. Null: none does, or somebody is on it."""
     all_day: bool
     """It is under way with the player's whole day: it is only read, and stays where it is while the others are moved."""
+    load_on: bool
+    """Its load lies where the job is done: its card says for how long. It can still be taken out, and the load goes on."""
 
 
 class RunRow(Wire):

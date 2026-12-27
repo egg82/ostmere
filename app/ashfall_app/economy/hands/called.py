@@ -7,7 +7,7 @@ from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
 from ..cards import all_day, started, state_of
 from ..limits import rule_lines
-from ..loads.laying import can_lay, laid, lay_turns
+from ..loads.laying import can_lay, laid, lay_turns, of_loads, taken
 from ..loads.lying import by_load
 from ..settling.finishing import finishing
 from ..settling.free import start_turns
@@ -31,7 +31,7 @@ from .until import done_turns, is_there, queued_share
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _next):
+    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -90,6 +90,8 @@ def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, .
     entry = queue[n]
     if not isinstance(entry, QueuedTap) or entry.began is None:
         return queue
+    if of_loads(town, entry):
+        return queue if taken(town, town.plan.catalogue.cards[entry.card]) else one_off(queue, n)
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
     if state.stage > entry.began:
         return one_off(queue, n, state.stage - entry.began)
@@ -141,6 +143,19 @@ def _next(town: Town) -> Economy:
     if isinstance(head, QueuedRun):
         return tapped(town, card.id) if can_begin(town, card.id) else town.economy
     return tap_it(begin(town, head), card.id) if tappable(town, card) else town.economy
+
+
+def _laid_next(town: Town) -> Economy:
+    """The first load in Next that can be laid is, whatever is above it in the list and wherever the hands are."""
+    queue = town.economy.orders.queue
+    for n, entry in enumerate(queue):
+        if not isinstance(entry, QueuedTap) or not of_loads(town, entry) or town.cant_start(town, entry):
+            continue
+        card = town.plan.catalogue.cards[entry.card]
+        if not away(town, card) and can_lay(town, card):
+            economy = laid(town, card)
+            return replace(economy, orders=replace(economy.orders, queue=(*queue[:n], replace(entry, began=0), *queue[n + 1:])))
+    return town.economy
 
 
 def moving_turns(town: Town, table: Table) -> Iterable[int | None]:

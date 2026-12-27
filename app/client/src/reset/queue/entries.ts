@@ -58,10 +58,11 @@ export const placed = (rows: readonly Row[], fixed: ReadonlySet<number>, from: n
 
 /** One more of a card in Next: on the last entry if that is the same job and no answer picked it, or else as a new one at the end. */
 export function withCard(view: View, card: Wire["Card"]): SetQueue | null {
-  if (card.queue_as === null || card.queue_as === "load") return null;
+  if (card.queue_as === null) return null;
+  const kind = card.queue_as === "load" ? "tap" : card.queue_as;
   const rows = view.queued.map(entryOf), last = view.queued.at(-1);
-  const joins = last !== undefined && last.kind === card.queue_as && last.card === card.card && !last.before_rules && !(last.kind === "tap" && last.answered);
-  const entry = { kind: card.queue_as, card: card.card, times: joins ? last.times + 1 : 1, before_rules: false };
+  const joins = last !== undefined && last.kind === kind && last.card === card.card && !last.before_rules && !(last.kind === "tap" && last.answered);
+  const entry = { kind, card: card.card, times: joins ? last.times + 1 : 1, before_rules: false };
   return setQueue([...(joins ? rows.slice(0, -1) : rows), entry]);
 }
 

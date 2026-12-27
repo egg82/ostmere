@@ -7984,6 +7984,11 @@
             "description": "It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.",
             "title": "All Day",
             "type": "boolean"
+          },
+          "load_on": {
+            "description": "Its load lies where the job is done: its card says for how long. It can still be taken out, and the load goes on.",
+            "title": "Load On",
+            "type": "boolean"
           }
         },
         "required": [
@@ -7997,7 +8002,8 @@
           "lacks",
           "kept_stores",
           "held",
-          "all_day"
+          "all_day",
+          "load_on"
         ],
         "title": "TapRow",
         "type": "object"

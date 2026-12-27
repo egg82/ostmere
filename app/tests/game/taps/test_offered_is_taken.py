@@ -46,7 +46,7 @@ def test_a_job_is_offered_if_and_only_if_next_and_a_rule_take_it(offered: tuple[
     for card, kind in cards.items():
         entries = {Queueing.TAP: QueuedTap(card), Queueing.RUN: QueuedRun(card)}
         for of, entry in entries.items():
-            if isinstance(queue_asked(made, town, SetQueue((entry,))), Refusal) is (of is kind):
+            if isinstance(queue_asked(made, town, SetQueue((entry,))), Refusal) is (kind is of or (kind, of) == (Queueing.LOAD, Queueing.TAP)):
                 wrong.append((card, kind, of))
         if isinstance(rules_asked(town, SetRules(PLAYER, (TapRule(WHEN, card),))), Refusal) is (kind is not None):
             wrong.append((card, kind, "rule"))

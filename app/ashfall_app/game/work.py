@@ -67,7 +67,7 @@ class Queueing(Enum):
     RUN = "run"
     """A line of the mix."""
     LOAD = "load"
-    """Background work, laid a load at a time. A rule takes it, and the queue doesn't."""
+    """Background work, laid a load at a time. The queue takes it as a tap, and needs no hands for it."""
 
 
 def queues_as(card: Card, facts: Facts) -> Queueing | None:
@@ -191,6 +191,8 @@ class QueueRow:
     """A flag keeps it back (`held_off`)."""
     all_day: bool = False
     """It is under way with the player's whole day (EN105)."""
+    load_on: bool = False
+    """Its own load lies there."""
     after: CardId | None = None
     """The rule's job that it waits for in the place before the rules (914). None too for one there while no rule's job would run."""
 

@@ -5,8 +5,9 @@ from dataclasses import replace
 
 from ...design.cards import Card
 from ...engine.core.ids import CardId, StoreId
-from ..hands.days import in_next
+from ..hands.days import begun, in_next
 from ..limits.floors import floor, spare
+from ..loads.lying import by_load
 from ..stages import under_way
 from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town, amount_in
@@ -27,16 +28,20 @@ def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
     the one after it takes, if there is one in Next: that one has paid."""
     from ..cards import state_of  # deferred, as in `lacks`
     from ..hands.line_runs import has_begun, needs_of, price_of
+    from ..loads.laying import price
     if isinstance(entry, QueuedMix):
         return {}
     more = in_next(town.economy.orders.queue, entry.card) > 1
+    card = town.plan.catalogue.cards[entry.card]
+    if by_load(card):
+        on = begun(town.economy.orders.queue, card.id) is not None
+        return {} if on and not more or _waits_for_more(town, entry) else price(card)
     if isinstance(entry, QueuedRun):
         if _waits_for_more(town, entry):
             return {}
         if not has_begun(town, entry.card):
             return price_of(town, entry.card)
         return (needs_of(town, QueuedRun(entry.card)) or {}) if more else {}
-    card = town.plan.catalogue.cards[entry.card]
     if under_way(state_of(town.economy, card.id)):
         if not (more and _ends_its_stage(town, card)):
             return {}
@@ -65,11 +70,14 @@ def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
     from ..hands.heads import HANDS, away
     from ..hands.line_runs import held_line
     from ..limits.rooms import has_room
+    from ..loads.laying import stands
     card = town.plan.catalogue.cards[entry.card]
     if away(town, card) or card.standing is not None and not has_room(town, card):
         return True
     if isinstance(entry, QueuedRun):
         return held_line(town, card.id)
+    if by_load(card):
+        return not stands(town, card)
     return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS and why is not Wait.PILE)
 
 

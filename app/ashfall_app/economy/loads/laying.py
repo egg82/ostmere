@@ -1,4 +1,4 @@
-"""Laying a load, by the player's tap or a rule of theirs. The game never lays one."""
+"""Laying a load, by the player's tap, a rule of theirs or an entry of Next. The game never lays one."""
 import math
 from collections.abc import Mapping
 from dataclasses import replace
@@ -11,7 +11,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..limits.floors import spare
 from ..limits.rooms import has_room
 from ..stages import held_word
-from ..state import Day, Economy, TapRule
+from ..state import Day, Economy, Queued, QueuedTap, TapRule
 from ..stores import Town, amount_in, cap, line_use, put, shut
 from .lying import by_load, count_of, dries_until, lies
 
@@ -29,10 +29,15 @@ def short(town: Town, card: Card) -> Mapping[StoreId, int]:
     return {store: less for store, n in price(card).items() if (less := n - spare(town, store)) > 0}
 
 
-def free(town: Town, card: Card) -> bool:
-    """It is there, nothing lies on it, and there is room for what it makes."""
+def stands(town: Town, card: Card) -> bool:
+    """It is there to be asked for: no flag keeps it back, and nothing has taken its place."""
     gone = shut(town, card) or card.standing is not None and card.standing.retired_by is not None and town.facts.holds(card.standing.retired_by)
-    return town.facts.holds(card.when) and not gone and held_word(town.plan.catalogue, town.facts, card.id) is None and not taken(town, card) and has_room(town, card)
+    return town.facts.holds(card.when) and not gone and held_word(town.plan.catalogue, town.facts, card.id) is None
+
+
+def free(town: Town, card: Card) -> bool:
+    """It stands, nothing lies on it, and there is room for what it makes."""
+    return stands(town, card) and not taken(town, card) and has_room(town, card)
 
 
 def taken(town: Town, card: Card) -> bool:
@@ -52,9 +57,16 @@ def laid(town: Town, card: Card) -> Economy:
     return replace(economy, stores=stores, pauses=tuple(p for p in economy.pauses if p.store != count_of(card)))
 
 
+def of_loads(town: Town, entry: Queued) -> bool:
+    """An entry of Next for a job laid a load at a time: it wants no hands, and `began` says that its own load lies there."""
+    return isinstance(entry, QueuedTap) and by_load(town.plan.catalogue.cards[entry.card])
+
+
 def lay_turns(town: Town) -> list[tuple[StoreId, int]]:
-    """What a store crosses as a rule's next load can be laid, as measures.Turn."""
-    cards = {rule.card: town.plan.catalogue.cards[rule.card] for rule in town.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)}
+    """What a store crosses as the next load of a rule or an entry can be laid, as measures.Turn."""
+    asked = [rule.card for rule in town.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)]
+    asked += [entry.card for entry in town.economy.orders.queue if isinstance(entry, QueuedTap)]
+    cards = {card: town.plan.catalogue.cards[card] for card in asked}
     ruled = [card for card in cards.values() if by_load(card) and card.standing]
     room = [(store, cap(town, store)) for card in ruled if card.standing for store, _ in card.standing.makes]
     return room + [(store, n + amount_in(town.economy, store) - spare(town, store)) for card in ruled if free(town, card) for store, n in price(card).items()]

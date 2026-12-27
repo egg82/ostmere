@@ -1,4 +1,4 @@
-"""Background work that is laid a load at a time: by a tap or by a rule of the player's, and never by itself."""
+"""Background work that is laid a load at a time: by a tap, a rule of the player's or an entry of Next, and never by itself."""
 from collections.abc import Mapping
 from dataclasses import replace
 
@@ -7,12 +7,12 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import StateId, StretchId
 from ashfall_app.economy.loads.lying import count_of, lies
-from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedRun, TapRule
+from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedRun, QueuedTap, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Refusal, SaveMix, Send, SetQueue, SetRules, Why
-from ashfall_app.game.api import act, new_save
+from ashfall_app.game.api import act, advance, new_save
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
@@ -84,9 +84,19 @@ def test_a_second_load_and_one_of_too_little_are_refused(start: Save, made: Cata
     assert (short.why, short.short) == (Why.SHORT, ((DAMP, QUANTITY_SCALE),))
 
 
-def test_it_is_in_no_mix_and_not_in_next(start: Save, made: Catalogue) -> None:
+def test_it_is_in_no_mix_and_no_run_of_next(start: Save, made: Catalogue) -> None:
     assert refused(start, made, SaveMix(MAIN, (CardShare(WALL, 10_000),), "Main")).why is Why.GONE
     assert refused(start, made, SetQueue((QueuedRun(WALL),))).why is Why.BAD_SHAPE
+
+
+def test_loads_in_next_hold_up_nothing_and_come_to_the_same_in_one_step_and_in_thirty(start: Save, made: Catalogue) -> None:
+    asked = did(start, made, SetQueue((QueuedTap(WALL, times=3), QueuedRun(CardId("cut_wood"), times=2))))
+    assert on_wall(asked, made) == 3 and asked.economy.days[PLAYER].tap == CardId("cut_wood")
+    at_once = advance(asked, made, asked.economy.time + 2 * HOUR).save
+    stepped = asked
+    for _ in range(30):
+        stepped = advance(stepped, made, stepped.economy.time + 2 * HOUR // 30).save
+    assert at_once.economy == stepped.economy and not at_once.economy.orders.queue
 
 
 def test_a_rule_lays_load_after_load_until_it_lets_go(start: Save, made: Catalogue) -> None:

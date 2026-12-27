@@ -12,6 +12,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..limits.floors import spare
 from ..limits.rooms import has_begun, has_room, room_turns
+from ..loads.lying import count_of
 from ..needs.cures import idle_need
 from ..settling.spans import moved, reaches
 from ..shares import NONE
@@ -244,7 +245,7 @@ def sent_again(economy: Economy, queue: tuple[Queued, ...]) -> tuple[Queued, ...
     fresh = [True] * len(sent)
     for n, old in enumerate(economy.orders.queue):
         at = next((i for i, new in enumerate(sent) if fresh[i] and same_job(old, new) and _place(old) == _place(new)), None)
-        stays = now is not None and now[0] == n or at is not None and _place(old) or isinstance(old, QueuedTap) and (old.began is not None or old.answered)
+        stays = now is not None and now[0] == n or at is not None and _place(old) or isinstance(old, QueuedTap) and (_held_to(economy, old) or old.answered)
         if at is not None:
             new = sent[at]
             sent[at] = old if isinstance(old, QueuedMix) or isinstance(new, QueuedMix) else _times(old, 1 if _place(old) else max(1, new.times))
@@ -259,6 +260,11 @@ def sent_again(economy: Economy, queue: tuple[Queued, ...]) -> tuple[Queued, ...
     for n, entry in fixed:
         sent.insert(n, entry)
     return tuple(sent)
+
+
+def _held_to(economy: Economy, entry: QueuedTap) -> bool:
+    """A step of its own is under way. A load that lies there goes on without its entry, which can be taken out."""
+    return entry.began is not None and count_of(entry.card) not in economy.stores
 
 
 def _times(entry: QueuedTap | QueuedRun, times: int) -> Queued:

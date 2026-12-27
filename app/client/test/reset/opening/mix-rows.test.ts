@@ -8,7 +8,7 @@ const base = payload<Wire["Shown"]>("first_day");
 const card = (id: string, on: Partial<Wire["Card"]>): Wire["Card"] => ({ ...base.view.cards[0]!, card: id, name: id, changes: [], group: "could_start", ready_at: null, progress: null, matters: "nothing", work: 6, queue_as: "run", one_tap: null, blocked: null, settings: [], most: 0, ...on });
 const p: Page = await page(["first_day"], (server) => {
   const cards = [card("mixed", { matters: "time_left", progress: { since: base.view.at, done_ms: 3000, gain_ms: 334, whole_ms: 6000 }, ready_at: base.view.at + 9 }), card("idle", {}), card("next", {})];
-  server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], all_day: false, answered: false }], queued_on: null, cards } });
+  server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], load_on: false, all_day: false, answered: false }], queued_on: null, cards } });
 });
 const row = (n: number): FakeEl => p.root.querySelectorAll(".work-card")[n]!;
 const ready = (n: number): boolean => row(n).classList.contains("ready");
