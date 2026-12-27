@@ -11,28 +11,23 @@ from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from ..cardlife.run_in import short_of
 from ..cards import state_of, work_of
 from ..settling.notch import next_notch
 from ..settling.spans import moved, reaches
 from ..skills.tops import faster
-from ..shares import NONE, WHOLE, Line, Worker
+from ..shares import NONE, WHOLE, Line
 from ..stages import runs_by_tap, takes_hands
 from ..state import Day, Economy
 from ..stores import Town
-from .line_runs import Each, bar_now, by_sheet, has_hands, hurried, left, length, put_in, quicker, rate_of, rest_of, running, seconds, whole
+from .line_runs import Each, bar_now, by_sheet, left, length, put_in, rate_of, rest_of, running, whole
 from .pace import fit
-from .people import Folk, hands_now
+from .people import Folk
 
 WORKED = "worked:"
 """A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill. For a line of a later
 stretch, whose rounds may differ in length, what is in the round it is on, with two more tallies beside it."""
 OF, TIMES = ":of", ":times"
 """How long the round is that `WORKED` counts, as it was when that began, and how many were done before it."""
-
-
-def at_work(town: Town) -> tuple[Worker, ...]:
-    return hurried(town, hands_now(town))
 
 
 def worked_at(town: Town, each: Each, to: int) -> dict[str, int]:
@@ -94,22 +89,20 @@ def fill_of(town: Town, each: Each, card: Card) -> Segment | None:
 
 def round_now(town: Town, each: Each, card: Card) -> tuple[int, int] | None:
     """The hand-seconds done of the round that the player's mix is on, and when it ends; of a later stretch's line, of a tap's too. None
-    where they have no hands on the line, and for a mix's while a short round of an old save is under way: the two have no one length."""
-    if short_of(town.economy, card) is not None and not has_hands(town.economy, card.id):
-        return None
+    where they have no hands on the line."""
     if card.stretch == OPENING and (times_done(town.economy, card, town.facts) is None or running(town.economy) or bar_now(town.economy)):
         return None
     if (now := round_on(town, each, card)) is None:
         return None
     ends = reaches(rate_of(town, each, card.id), town.economy.time, now[1] - now[0])
-    return None if ends is None else (seconds(town, card, now[0]), ends)
+    return None if ends is None else (now[0] // RATE_SCALE, ends)
 
 
 def bar_shown(town: Town, each: Each, card: Card) -> int:
-    """The seconds of the round that hands are on, or else of the one that a tap would begin, which is what it says while a short one is under way."""
-    if short_of(town.economy, card) is None and (on := round_on(town, each, card)):
+    """The seconds of the round that hands are on, or else of the one that a tap would begin."""
+    if on := round_on(town, each, card):
         return on[1] // RATE_SCALE
-    return seconds(town, card, length(town, rest_of(town.economy, card.id)))
+    return length(town, rest_of(town.economy, card.id)) // RATE_SCALE
 
 
 @dataclass(frozen=True)
@@ -136,7 +129,7 @@ def tap_takes(town: Town, cards: Iterable[Card]) -> Mapping[CardId, Takes]:
         hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE))
         state, notch, done = state_of(town.economy, card.id), None, 0
         if card.standing:
-            work, hands = left(town, rest_of(town.economy, card.id)), hands * quicker(town, card)
+            work = left(town, rest_of(town.economy, card.id))
         else:
             done = state.work.start_value if state.work else state.given
             work, notch = work_of(town, card) - done, next_notch(town, card)

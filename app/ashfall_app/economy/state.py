@@ -273,8 +273,6 @@ class Economy:
     """The skill of the last card the player's own hands worked on (EN155)."""
     worths: Mapping[StoreId, Segment] = field(default_factory=dict[StoreId, Segment])
     """What a load of a store was worth as it was last paid (limits/runs.py). One with none is worth its whole."""
-    short_rounds: Mapping[CardId, int] = field(default_factory=dict[CardId, int])
-    """The seconds of a short round under way, of a save from when there were any (cardlife/run_in.py)."""
 
 
 @dataclass(frozen=True)

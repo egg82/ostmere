@@ -1,6 +1,7 @@
 """Mixes, rules, claims and the bill, from the view to the wire."""
 from ...economy.state import QueuedMix, QueuedRun, QueuedTap, Rule, SkillAt, StoreAt, StoreShare, TapRule, Until, Waits
 from ...engine.core.ids import CardId
+from ...engine.core.units import RATE_SCALE
 from ...game.screen import BillView, ClaimView, DayBar
 from ...game.work import CardShare, DayView, Mix, Named, AmountMark, Mark, NeedIs, OnStore, Otherwise, QueueRow, RuleKind, SeasonIs
 from . import around
@@ -68,8 +69,8 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
     match r.entry:
         case QueuedTap(card):
             return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, held=held, all_day=r.all_day)
-        case QueuedRun(card):
-            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, r.done), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, held=held)
+        case QueuedRun(card, done):
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, held=held)
         case QueuedMix(mix, until):
             return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 

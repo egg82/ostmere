@@ -125,7 +125,7 @@ def on_owed(workers: tuple[Worker, ...]) -> Mapping[int, Fraction]:
     for worker in workers:
         for part in worker.claims:
             if part.owed is not None:
-                out[part.owed] = out.get(part.owed, NONE) + part.of_day * worker.whole / worker.times(None)
+                out[part.owed] = out.get(part.owed, NONE) + part.of_day * worker.whole
     return out
 
 
