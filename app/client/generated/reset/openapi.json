@@ -5467,7 +5467,7 @@
             ],
             "description": "The whole sentence, shown in place of the name. Null: the name alone."
           },
-          "job": {
+          "job_name": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Words"
@@ -5559,7 +5559,7 @@
           "in_crew",
           "at_place",
           "doing",
-          "job",
+          "job_name",
           "kept",
           "card",
           "stands_idle",

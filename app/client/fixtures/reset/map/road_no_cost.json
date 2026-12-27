@@ -985,7 +985,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1005,7 +1005,7 @@
      "name": "The mill at Farthing Bottom"
     },
     "doing": "Bertrand Attercliffe: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1025,7 +1025,7 @@
      "name": "The mill at Farthing Bottom"
     },
     "doing": "Sunniva Attercliffe: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": "In bed until Thursday.",
     "card": null,
     "stands_idle": false,
@@ -1045,7 +1045,7 @@
      "name": "The mill at Farthing Bottom"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1065,7 +1065,7 @@
      "name": "The quay"
     },
     "doing": "Ghislaine Attercliffe: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1085,7 +1085,7 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Attercliffe: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1105,7 +1105,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1125,7 +1125,7 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Attercliffe: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1145,7 +1145,7 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Attercliffe: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1165,7 +1165,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1185,7 +1185,7 @@
      "name": "Lower Example"
     },
     "doing": "Orla Featherstonehaugh: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1205,7 +1205,7 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Featherstonehaugh: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1225,7 +1225,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1245,7 +1245,7 @@
      "name": "Lower Example"
     },
     "doing": "Pim Featherstonehaugh: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1265,7 +1265,7 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Featherstonehaugh: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1285,7 +1285,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1305,7 +1305,7 @@
      "name": "Lower Example"
     },
     "doing": "Wen Featherstonehaugh: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1325,7 +1325,7 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Featherstonehaugh: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1345,7 +1345,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1365,7 +1365,7 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Featherstonehaugh: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1385,7 +1385,7 @@
      "name": "Lower Example"
     },
     "doing": "Orla Moss: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1405,7 +1405,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1425,7 +1425,7 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Moss: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1445,7 +1445,7 @@
      "name": "Lower Example"
     },
     "doing": "Pim Moss: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1465,7 +1465,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1485,7 +1485,7 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Moss: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1505,7 +1505,7 @@
      "name": "Lower Example"
     },
     "doing": "Wen Moss: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1525,7 +1525,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1545,7 +1545,7 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Moss: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1565,7 +1565,7 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Moss: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1585,7 +1585,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1605,7 +1605,7 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Vandersteen: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1625,7 +1625,7 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Vandersteen: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1645,7 +1645,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1665,7 +1665,7 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Vandersteen: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1685,7 +1685,7 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Vandersteen: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1705,7 +1705,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1725,7 +1725,7 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Vandersteen: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1745,7 +1745,7 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Vandersteen: mixing red paint",
-    "job": "mixing red paint",
+    "job_name": "mixing red paint",
     "kept": null,
     "card": null,
     "stands_idle": false,
@@ -1765,7 +1765,7 @@
      "name": "Lower Example"
     },
     "doing": null,
-    "job": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,

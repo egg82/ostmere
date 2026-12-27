@@ -144,7 +144,7 @@ class PersonView:
     """The town mixes and crews that PlacePeople takes them to, the one they are at among them. Empty: they can't be moved."""
     stays: str | None = None
     """Why the player can't move them, in their crew's words (SC41). None: they can be moved, or the sheets don't say."""
-    job: str | None = None
+    job_name: str | None = None
     """What `doing` says they are doing, without their name: their sheet has that over it (SC72)."""
 
 

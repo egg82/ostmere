@@ -1947,7 +1947,7 @@ export interface components {
             /** @description The whole sentence, shown in place of the name. Null: the name alone. */
             doing: components["schemas"]["Words"] | null;
             /** @description What `doing` says, without the name: for where their name stands already. */
-            job: components["schemas"]["Words"] | null;
+            job_name: components["schemas"]["Words"] | null;
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
             /** @description The card that they are on. Null: on none that may be named. */
