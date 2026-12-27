@@ -89,16 +89,17 @@ def alone(towns: list[str]) -> Alone:
 
 
 def _wrong(towns: list[str], alone: Alone) -> Iterator[Step]:
-    """The steps that come out another way than alone, one by one, where the first town is taken in turn with each that is alike."""
+    """The steps that come out another way than alone, one by one. The first town is taken between two that are alike, so that it is next to
+    each of them at every step: one of the memories holds the last answer alone."""
     first, *others = towns
-    for other in others:
-        pair = [first, other]
+    for n in range(0, len(others), 2):
+        taken = [*others[n:n + 1], first, *others[n + 1:n + 2]]
         for step in STEPS:
-            for i, text in enumerate(pair):
+            for i, text in enumerate(taken):
                 got = _shown(text, step)
                 if alone(text, step) != got:
                     yield step
-                pair[i] = got[0]
+                taken[i] = got[0]
 
 
 def test_towns_taken_in_turn_are_as_each_is_alone(towns: list[str], alone: Alone) -> None:

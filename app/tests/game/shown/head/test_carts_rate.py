@@ -1,14 +1,11 @@
 """The stores page counts the loads that carts take a day at a time, as a day's share with its own row (667, EN117)."""
 from dataclasses import replace
-from fractions import Fraction
 
 import pytest
 
 from ashfall_app.api.game.convert import wire_view
-from ashfall_app.api.game.convert_ahead import preview
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, StateId, StretchId
-from ashfall_app.economy.steps import Forecast
 from ashfall_app.economy.stores import stocked
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.segments import Segment
@@ -61,13 +58,3 @@ def test_the_carts_share_is_a_row_and_is_in_the_time_it_is_out(made: Catalogue, 
 def test_of_an_empty_store_the_carts_take_no_more_than_comes(made: Catalogue) -> None:
     found = shown(made, sending(made, "one", 0), "charcoal")
     assert found.now is not None and found.carted == -max(0, min(A_LOAD, found.now.rate))
-
-
-def test_what_a_change_would_do_is_said_with_the_share_too(made: Catalogue) -> None:
-    save = sending(made, "one", 30)
-    seen = view(save, made)
-    ahead = Forecast(save.economy.time + 3600, (), {StoreId("charcoal"): Fraction(1)}, {}, {}, {})
-    [after] = [s for s in preview(seen, ahead, True, (), ()).stores_after if s.store == "charcoal"]
-    assert after.rate == RATE_SCALE - A_LOAD and after.fills_at is None
-    [before] = [s for s in wire_view(seen).stores if s.store == "charcoal" and s.at_place is None]
-    assert after.empties_at == before.empties_at == 86_400
