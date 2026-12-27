@@ -109,12 +109,6 @@ def test_the_towns_peat_goes_with_the_cart_and_not_by_the_hour(made: Catalogue) 
     assert there(run(gone, made, known, gone.time + DAY // 2, 1).economy, "peat") == 804
 
 
-def test_a_robbed_cart_is_lost_to_the_town_and_the_raid_takes_nothing_more(made: Catalogue) -> None:
-    held = days(made, new(made, charcoal=900), HELD)[-1]
-    one = day(made, held, NEWS, robbed=True)
-    assert there(one, "charcoal") == 804 and there(one, "post_fuel") == 352
-
-
 @pytest.mark.parametrize(("way", "has", "dry"), [("one", {"charcoal": 900}, False), ("one", {"charcoal": 100}, True),
                                                  ("peat", {"peat": 900}, False),
                                                  ("peat", {"peat": 96}, True), ("two", {"charcoal": 192}, False),

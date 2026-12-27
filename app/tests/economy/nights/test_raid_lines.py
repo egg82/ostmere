@@ -1,5 +1,5 @@
 """On the real sheets, a raid that took something in the larder or the yard always finds a line that tells of it (EN68, EN160)."""
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 import pytest
@@ -51,14 +51,30 @@ def test_the_house_first_lets_a_raid_on_the_line_take_twelve_loads_more_and_one_
     assert [b - a for a, b in zip(taken[""], taken["house"], strict=True)] == [12, 0]
 
 
+type Raided = Callable[[Leg, Mapping[Name, Value]], Economy | None]
+
+
+@pytest.fixture(scope="module")
+def raided_in(made: Catalogue) -> Raided:
+    """`untold`, reckoned once for the cases that begin with the same town."""
+    kept = dict[tuple[str, frozenset[tuple[Name, Value]]], Economy | None]()
+
+    def of(leg: Leg, facts: Mapping[Name, Value]) -> Economy | None:
+        key = str(leg.place), frozenset(facts.items())
+        if key not in kept:
+            kept[key] = untold(made, leg, facts)
+        return kept[key]
+    return of
+
+
 @pytest.mark.parametrize("season", ["still", "drift", "clear"])
 @pytest.mark.parametrize("case", CASES)
-def test_one_that_took_something_there_is_told_in_each_stretch_that_it_can_come_in(made: Catalogue, case: str, season: str) -> None:
+def test_one_that_took_something_there_is_told_in_each_stretch_that_it_can_come_in(made: Catalogue, raided_in: Raided, case: str, season: str) -> None:
     leg, then, visit = CASES[case]
     came = 0
     for n in range(len(made.stretches)):
         opened: Mapping[Name, Value] = {**{(Fact.OPENED, s.id): True for s in made.stretches[:n + 1]}, **ROAD, (Fact.STATE, "season"): season}
-        if raided := untold(made, leg, {**opened, **then}):
+        if raided := raided_in(leg, {**opened, **then}):
             came += 1
             took = measure(raided, made, facts_of(made, {**opened, **visit}))
             facts = facts_of(made, {**opened, **visit, **{(Fact.STATE, name): value for name, value in took.items()}})

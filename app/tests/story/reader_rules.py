@@ -43,7 +43,8 @@ class Ruled(Table):
         return tuple(self._visit(run, jobs, RULES[:n]) for n in range(len(RULES) + 1))
 
     def _visit(self, run: Run, jobs: Mapping[str, str], rules: Sequence[str]) -> tuple[str, ...]:
-        self.run, self.jobs, self.rules, self.played, self.page = deepcopy(run), jobs, tuple(rules), list[str](), []
+        own = deepcopy(run, {id(run.rules): run.rules, id(run.whens): run.whens})   # the sheets' own, which no play writes to
+        self.run, self.jobs, self.rules, self.played, self.page = own, jobs, tuple(rules), list[str](), []
         if LAST_DAY in self.rules:
             self.run.since_sign = partial(by_dawns, self.run)
         self.book.ordinary = [b | {"light": "day"} for b in self._ordinary] if STORY_ORDER in rules else self._ordinary
