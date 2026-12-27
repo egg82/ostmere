@@ -30,6 +30,7 @@ from ..skills.tops import reach
 from ..state import CardState, Economy, Learned, QueuedTap
 from ..stores import MEALS, amount_in, open_backings
 from .instant import Instant, an_hour, noted
+from .notch import ends as notch_end
 
 KEEPS = 12
 """How many a loop holds at once, more than the stops of any round there is."""
@@ -152,9 +153,17 @@ def _same_card(plan: Plan, card: CardId, was: CardState, now: CardState, economy
         return False
     if was.work and now.work and bool(was.work.start_value) != bool(now.work.start_value):
         return False
+    if _past(economy, card, was) != _past(economy, card, now):
+        return False
     if was.stage != now.stage and not _past_count(plan, card, min(was.stage, now.stage), economy):
         return False
     return replace(now, work=was.work, pile=was.pile, stage=was.stage) == was
+
+
+def _past(economy: Economy, card: CardId, state: CardState) -> bool:
+    """The hands are due to leave it: its step is done (settling/notch.py). The days are the same in both economies."""
+    end = notch_end(economy, card)
+    return end is not None and state.work is not None and state.work.start_value >= end
 
 
 def _past_count(plan: Plan, ident: CardId, stage: int, economy: Economy) -> bool:

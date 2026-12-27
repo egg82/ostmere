@@ -509,10 +509,7 @@ export interface components {
              * @description The one under way or next, from 1.
              */
             stage: number;
-            /**
-             * Stages
-             * @description Empty for a card that goes on for as long as it has a share.
-             */
+            /** Stages */
             stages: components["schemas"]["Stage"][];
             /**
              * Price
@@ -526,10 +523,7 @@ export interface components {
             price_if_tapped: components["schemas"]["Amount"][] | null;
             ready_at: components["schemas"]["At"] | null;
             back_at: components["schemas"]["At"] | null;
-            /**
-             * Out
-             * @description The people out on it.
-             */
+            /** Out */
             out: components["schemas"]["Thing"][];
             /** Least */
             least: number;
@@ -582,6 +576,10 @@ export interface components {
             share_ask: boolean;
             /** Tap Takes */
             tap_takes: number | null;
+            /** Rest Takes */
+            rest_takes: number | null;
+            /** Steps */
+            steps: number | null;
             /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
             one_tap: components["schemas"]["CardTap"] | null;
             /**
@@ -894,6 +892,12 @@ export interface components {
             job_has: number | null;
             /** Rules */
             rules: components["schemas"]["Rule"][];
+            /**
+             * Jobs Over
+             * @description The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`.
+             * @default []
+             */
+            jobs_over: number[];
             /**
              * Passed
              * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.

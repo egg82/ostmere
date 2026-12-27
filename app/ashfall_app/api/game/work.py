@@ -207,16 +207,14 @@ class Card(Wire):
     """The one number that a closed card shows."""
     stage: int
     """The one under way or next, from 1."""
-    stages: list[Stage]
-    """Empty for a card that goes on for as long as it has a share."""
+    stages: list[Stage]   # empty for a card that goes on for as long as it has a share
     price: list[Price]
     """What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started."""
     price_if_tapped: list[Amount] | None
     """What the next tap would change the price to. Null: it wouldn't."""
     ready_at: At | None
     back_at: At | None
-    out: list[Thing]
-    """The people out on it."""
+    out: list[Thing]   # the people out on it
     least: int
     most: int
     """People it takes. Both 0: nobody is picked for it."""
@@ -242,7 +240,9 @@ class Card(Wire):
     laid_for: Thing | None   # the started build that takes what it makes while its stores are full: `laid_by` stands in place of `full`
     share_ask: bool
     """The player's mix has no share of this job: its card asks for one, and `start_share` gives it. With `one_tap` a tap starts it at once."""
-    tap_takes: int | None   # seconds that a tap would have the player's hands on it; null: it has them, or no tap of it takes them, or the opening is on
+    tap_takes: int | None   # seconds that the next tap takes the player alone, one step of a build; null: it has the hands, or no tap of it takes them, or the opening is on
+    rest_takes: int | None   # seconds that all that is left of a build's stage takes the player alone; null: it isn't done in steps, or the player can't work now
+    steps: int | None   # the equal steps of a build's stage, each a tap, before it is begun too; null: it isn't done in steps
     one_tap: CardTap | None
     """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
     blocked: Block | None
