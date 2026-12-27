@@ -23,7 +23,6 @@ from tests.story.conftest import made
 
 __all__ = ["made"]
 
-
 RUN = CardId("trade_run")
 TWO = (PersonId("william"), PersonId("ralph"))
 
@@ -85,6 +84,15 @@ def test_thirty_days_away_gives_two_runs_three_days_apart(made: Catalogue) -> No
     times = left(save, made, 30)
 
     assert [t - first.left_at for t in times] == [0, 3 * DAY, 6 * DAY]
+
+
+def test_a_later_run_has_the_two_carriers_and_a_quarter_of_the_players_day(made: Catalogue) -> None:
+    save = on(sent_once(made), made, 3 * DAY + HOUR)
+
+    second = trip(save)
+
+    assert second is not None and second.people == TWO and second.along == ()
+    assert [c.source for c in save.economy.claims].count(EffectId("iii-8/r_run_share")) == 1
 
 
 def test_a_carrier_hurt_between_two_runs_holds_the_run_until_they_are_up(made: Catalogue) -> None:

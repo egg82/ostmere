@@ -6,9 +6,10 @@ from ashfall_app.design.cards import Member
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.effects import Do, On, Per, PersonTarget
-from ashfall_app.design.ids import PLAYER, PersonId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.design.records import Screen
 from ashfall_app.economy.cards import state_of
+from ashfall_app.economy.state import Hurt
 from ashfall_app.economy.steps import Sent, apply
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
@@ -66,6 +67,24 @@ def test_the_whole_party_waits_for_one_who_is_on_another_job_and_is_told_which()
     assert got.refusal == Refusal(Why.BUSY, people=((B, OTHER),))
     wire = party_shown(WALK, got).party
     assert [(k.person, k.because) for k in wire.cannot_go] == [(B, "name_other")]
+
+
+def laid_up(save: Save, **more: object) -> Save:
+    """`m1`, for two days, and off some work for three more."""
+    now = save.economy.time
+    hurt = Hurt(B, EffectId("fall"), now, now + 48 * HOUR, now + 120 * HOUR)
+    return replace(save, economy=replace(save.economy, hurts=(replace(hurt, **more),)))
+
+
+def test_one_who_is_hurt_is_on_the_board_with_how_long_picked_or_not() -> None:
+    game = made()
+    save = laid_up(start(game, ore=9))
+    now, days = save.economy.time, 24 * HOUR
+    beside, picked = asked(save, game, A), asked(save, game, A, B)
+    assert beside.refusal is None and picked.refusal == Refusal(Why.HURT, people=((B, StateId("hurt")),))
+    for got in (beside, picked):
+        (hurt,) = party_shown(WALK, got).party.hurts
+        assert (hurt.person, hurt.name, hurt.bed_until, hurt.work_until) == (B, "the m1", now + 2 * days, now + 5 * days)
 
 
 def test_the_time_out_is_the_time_they_are_gone() -> None:

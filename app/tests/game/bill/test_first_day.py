@@ -11,10 +11,10 @@ from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import advance, visit
 from ashfall_app.game.save import Save
 from tests.economy.small import DAY
-from tests.game.bill.test_bill import begun, by_days, fee, has, known, late, made, owed, turned
+from tests.game.bill.test_bill import begun, by_days, fee, has, known, late, made, owed, stands, turned
 from tests.game.joined import FIRST, job
 from tests.story import small as story
-from tests.story.small import flag
+from tests.story.small import flag, sets
 
 LIFTED = Atom(Fact.SEEN, "lift_night", Op.TRUE)
 
@@ -81,6 +81,12 @@ def test_what_already_holds_as_the_season_turns_is_no_wait():
     book_ = waiting(owed("a"))
     save = visit(story.with_states(begun(book_, hair=30), lift=True), book_, 50, True).save
     assert has(turned(save, book_, "still")) == 28
+
+
+def test_until_the_bill_begins_nothing_is_called_unpaid():
+    book_ = waiting(owed("ward", sets=sets(ward=True), unpaid_sets=sets(ward=None)))
+    still = turned(begun(book_, states={"ward": True}, hair=0), book_, "still")
+    assert not late(still) and stands(still, "ward") is True
 
 
 def stakes(opens: str) -> Card:
