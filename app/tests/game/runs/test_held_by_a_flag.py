@@ -12,7 +12,7 @@ from ashfall_app.economy.hands.mixes import runs
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.actions import Action, SetQueue, SetRules
+from ashfall_app.game.actions import Action, Refusal, Send, SetQueue, SetRules
 from ashfall_app.game.doing import Given, do
 from ashfall_app.game.going import go
 from ashfall_app.game.joint import facts_of
@@ -148,6 +148,14 @@ def test_a_held_build_starts_no_stage_until_the_flag_stops(made: Catalogue) -> N
     assert tapped(waiting) is None and BUILD not in waiting.economy.cards and tapped(morning) == BUILD
     card = next(c for c in shown(waiting, sheets, Seam()).cards if c.card == BUILD)
     assert card.lacks is not None and card.lacks.line == WORD
+
+
+def test_a_tap_on_a_waiting_card_is_refused_with_the_flags_word(made: Catalogue) -> None:
+    sheets = holding(made, BUILD)
+
+    got = do(night(pinned(sheets), sheets), sheets, Send(BUILD, ()), Seam())
+
+    assert isinstance(got, Refusal) and got.line == WORD
 
 
 def town_at(save: Save) -> tuple[object, ...]:
