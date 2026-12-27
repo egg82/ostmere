@@ -5898,7 +5898,8 @@
         "description": "What the queue takes a card as. A rule that taps takes either.",
         "enum": [
           "tap",
-          "run"
+          "run",
+          "load"
         ],
         "title": "Queueing",
         "type": "string"
