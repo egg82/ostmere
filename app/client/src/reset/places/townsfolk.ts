@@ -46,14 +46,12 @@ export class Townsfolk {
   private crews = new Map<string, Crew>();
   private view: View | null = null;
   private readonly still: Still;
-  private readonly food: Still;
 
   /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. `storage` is asked for on each
    *  use: even naming `localStorage` can throw. */
   constructor(private readonly ctx: ScreenContext, private readonly town: string, private readonly toDay?: (owner: string) => void,
     private readonly storage: () => Storage = () => localStorage) {
     this.still = new Still(ctx.press, () => this.say());
-    this.food = new Still(ctx.press, () => this.say());
     this.pins = new Set(this.kept());
     this.search.type = "search";
     this.search.addEventListener("input", () => this.say());
@@ -90,7 +88,6 @@ export class Townsfolk {
     const open = (owner: string): void => { this.toDay?.(owner); };
     this.pinMode.setAttribute("aria-pressed", String(this.pinning));
     const doing = this.still.say(new Map(shown.map((p) => [p.person, p.doing ?? ""])));
-    const food = this.food.say(new Map(Array.from(days, ([key, d]) => [key, d.doing ?? ""])));
     this.crews = rekey(groups, (g) => g.key, this.crews, () => new Crew());
     this.rows = rekey(shown, (p) => p.person, this.rows, (p) => new TownsRow(this.ctx, p.person, () => { this.turn(p.person); }));
     for (const g of groups) {
@@ -98,7 +95,7 @@ export class Townsfolk {
       crew.draw(this.ctx, view, g.name, days.get(g.key), open);
       place(crew.list, g.people.map((p) => this.rows.get(p.person)!.node));
       for (const p of g.people) {
-        this.rows.get(p.person)!.draw(view, p, { doing: doing.get(p.person) ?? "", food: food.get(p.person) ?? "",
+        this.rows.get(p.person)!.draw(view, p, { doing: doing.get(p.person) ?? "",
           away: p.at_place?.id !== this.town, pinned: view.people.length < 2 ? null : this.pins.has(p.person), pinning: this.pinning }, days.get(p.person), open);
       }
     }

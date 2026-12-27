@@ -7,7 +7,7 @@ import { at, price, sheet, tap, up } from "../tiles";
 const base = payload<Wire["Shown"]>("thirty_cards").view;
 const UNIT = 3_600_000, HOUR = 3600;
 const store = (name: string, have: number, rate: number): Wire["Store"] => ({
-  ...base.stores[0]!, store: name, name, cap: 40 * UNIT, fills_at: base.at + 9 * HOUR, empties_at: null, untimed: false, carted: 0,
+  ...base.stores[0]!, store: name, name, cap: 40 * UNIT, fills_at: base.at + 9 * HOUR, empties_at: null, carted: 0,
   now: { since: base.at, value: have * UNIT, rate: rate * 1000, limit: 40 * UNIT },
 });
 // 4 of 10 roots, filling at 3 an hour; the clay is as short and stands

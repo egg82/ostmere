@@ -2710,17 +2710,6 @@
             },
             "title": "May Add",
             "type": "array"
-          },
-          "doing": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Not null while the pot is dry and they are getting food: said in place of what they usually do."
           }
         },
         "required": [
@@ -2744,8 +2733,7 @@
           "holding",
           "and_waits",
           "full",
-          "may_add",
-          "doing"
+          "may_add"
         ],
         "title": "Day",
         "type": "object"
@@ -7568,11 +7556,6 @@
             "title": "Went Out",
             "type": "array"
           },
-          "untimed": {
-            "description": "Its rate is about to change, so the page says no time of when it fills or empties.",
-            "title": "Untimed",
-            "type": "boolean"
-          },
           "wolves": {
             "anyOf": [
               {
@@ -7604,7 +7587,6 @@
           "rounded_up",
           "find",
           "went_out",
-          "untimed",
           "wolves"
         ],
         "title": "Store",

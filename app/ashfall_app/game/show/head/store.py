@@ -145,7 +145,7 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
-                     untimed=store in d.untimed, wants=_wants(d, store, shown) if not there else (), carted=summed - whole,
+                     wants=_wants(d, store, shown) if not there else (), carted=summed - whole,
                      held=tuple((card, n) for card, of, n in held(d.at.town) if of == store))
 
 

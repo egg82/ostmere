@@ -5,10 +5,11 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.design.ids import PersonId
+from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.economy.state import CardShare
-from ashfall_app.game.actions import SaveMix
+from ashfall_app.game.actions import RunMix, SaveMix
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
 from tests.game.taps.test_tap_a_round import MIX, did, later, made, shown, tap, town, whole
@@ -18,7 +19,7 @@ __all__ = ["made", "town", "whole"]
 ROOTS = "dig_roots"
 """Somebody who isn't the player has it in her day, all through these."""
 ALONE = "cut_poles"
-"""Nobody else works it."""
+"""Nobody else works it, with Lucy's mix set on wood."""
 
 
 def bar(save: Save, made: Catalogue, card: str = ROOTS) -> tuple[int, int]:
@@ -78,7 +79,9 @@ def test_a_tap_shows_the_round_and_theirs_is_empty_at_its_end(idle: Save, made: 
 
 
 def test_the_round_stands_only_when_nobody_is_on_it(town: Save, made: Catalogue) -> None:
-    mixed = later(mix(later(town, made, 500), made, "cut_wood", "scavenge", ALONE), made, 300)
+    wood = SaveMix(MixId("w"), (CardShare(CardId("cut_wood"), 10_000),), "w")
+    wooded = did(did(town, made, wood), made, RunMix(PersonId("lucy"), MixId("w")))
+    mixed = later(mix(later(wooded, made, 500), made, "cut_wood", "scavenge", ALONE), made, 300)
     stood = bar(mixed, made, ALONE)[0]
     idle = mix(mixed, made, "cut_wood", "scavenge")
     assert stood > 0 and bar(idle, made, ALONE) == bar(later(idle, made, 100), made, ALONE) == (stood, 0)

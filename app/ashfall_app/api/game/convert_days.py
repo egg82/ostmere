@@ -89,7 +89,7 @@ def reached(n: Names, u: Until) -> rows.StoreReached | rows.ShareReached | rows.
 def day(n: Names, d: DayView) -> days.Day:
     return days.Day(
         owner=d.who, name=n(Named.PERSON, d.person) if d.person else n(Named.CREW if d.crew else Named.PERSON, d.who), is_crew=d.crew, person=d.person, active=d.active, running=d.running, job=d.job,
-        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), jobs_over=list(d.jobs_over), stands_idle=d.idle, rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), doing=d.doing, may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
+        rules=[_rule(n, r) for r in d.rules], passed=list(d.passed), jobs_over=list(d.jobs_over), stands_idle=d.idle, rule_on=d.on, holding=list(d.holding), and_waits=list(d.and_waits), may_add=list(d.may_add), job_parts=[days.JobPart(card=card, share=share) for card, share in d.job_parts], claims=[_claim(n, c) for c in d.claims], crew_has=d.crew_has, mix_has=d.mix_has, job_has=d.job_has,
         line_waits=[days.LineWait(card=card, blocked=b) for card, why in d.line_waits if (b := block(n, why))],
         full=[days.Waste(card=c, store=s, name=n(Named.STORE, s), one=n.maybe(Named.ONE_OF, s), wasted=rate) for c, s, rate in d.full],
     )

@@ -36,7 +36,7 @@ function rank(view: View, s: Store, now: number): [number, number] {
   const rate = rateOf(s);
   if (drawnOn(s, now)) return [0, 0];
   // one that rises between two carts has a time it runs out, and its row says that one
-  if (rate < 0 || (!s.untimed && s.empties_at !== null && !fullAt(s, now))) return [1, s.empties_at ?? Number.MAX_SAFE_INTEGER];
+  if (rate < 0 || (s.empties_at !== null && !fullAt(s, now))) return [1, s.empties_at ?? Number.MAX_SAFE_INTEGER];
   if (wasteAt(view, s, now).length > 0) return [2, 0];
   if (rate > 0) return [3, s.fills_at ?? Number.MAX_SAFE_INTEGER];
   return [4, 0];

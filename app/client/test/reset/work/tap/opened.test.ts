@@ -7,7 +7,7 @@ const ITEM = 3_600_000, HOUR = 3600;
 const view = (await up(at([]))).held.view!, like = view.stores[0]!;
 /** `hourly`: items an hour. */
 const store = (name: string, have: number, cap: number | null, hourly = 0, more: Partial<View["stores"][number]> = {}): View["stores"][number] => ({
-  ...like, store: name, name, at_place: null, rated: true, cap: cap === null ? null : cap * ITEM, fills_at: null, empties_at: null, untimed: false, sources: [], split: [], wolves: null,
+  ...like, store: name, name, at_place: null, rated: true, cap: cap === null ? null : cap * ITEM, fills_at: null, empties_at: null, sources: [], split: [], wolves: null,
   now: { since: view.at, value: have * ITEM, rate: (hourly * ITEM) / HOUR, limit: null }, ...more });
 const made = (name: string, n: number): Partial<Card> => ({ gives: [{ id: name, name }], makes: [{ store: name, name, one: null, units: n * ITEM }] });
 

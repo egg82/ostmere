@@ -643,7 +643,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -683,7 +682,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -723,7 +721,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -758,7 +755,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -798,7 +794,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -838,7 +833,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -887,7 +881,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -930,7 +923,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    }
   ],
@@ -989,8 +981,7 @@
       "wasted": 1600
      }
     ],
-    "may_add": [],
-    "doing": null
+    "may_add": []
    },
    {
     "owner": "p01",
@@ -1014,8 +1005,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
-    "may_add": [],
-    "doing": null
+    "may_add": []
    }
   ],
   "mixes": [

@@ -10,7 +10,6 @@ const shown = structuredClone(payload<Wire["Shown"]>("mixes/small"));
 const full = shown.view.stores.find((s) => s.now && s.rated)!;
 Object.assign(full, { cap: full.now!.value, went_out: [] });
 Object.assign(full.now!, { rate: 0, limit: full.cap });
-shown.view.days[0]!.doing = "";
 const mix = shown.view.mixes.find((m) => m.mix === shown.view.days[0]!.active)!;
 mix.parts = mix.parts.slice(0, 1);
 const up = async (shown: Wire["Shown"]): ReturnType<typeof page> => {

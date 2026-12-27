@@ -7,7 +7,7 @@ import { at, row, sheet, tap, up, type Card, type View } from "../tiles";
 const ITEM = 3_600_000;
 const like = (await up(at([]))).held.view!.stores[0]!;
 const meals = (have: number, more: Partial<View["stores"][number]> = {}): View["stores"][number] => ({
-  ...like, store: "meals", name: "meals", at_place: null, rated: true, cap: 36 * ITEM, fills_at: null, empties_at: null, untimed: false, sources: [], split: [], wolves: null,
+  ...like, store: "meals", name: "meals", at_place: null, rated: true, cap: 36 * ITEM, fills_at: null, empties_at: null, sources: [], split: [], wolves: null,
   now: { since: 0, value: have * ITEM, rate: 0, limit: null }, ...more });
 const load = (whole: string[]): Partial<Card> => ({ gives: [{ id: "meals", name: "meals" }], makes: [{ store: "meals", name: "meals", one: null, units: 30 * ITEM }], makes_whole: whole, one_tap: null });
 

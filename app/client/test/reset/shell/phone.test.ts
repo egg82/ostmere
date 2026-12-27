@@ -14,7 +14,7 @@ const view = (more: Partial<View> = {}): View => ({ ...base, home: [], ended: []
 const HOUR = 3600;
 const held = base.stores.find((s) => s.now !== null && heldAt(s.now, base.at) > 1)!;
 const falls = (inSeconds: number): View["stores"] =>
-  [{ ...held, cap: null, untimed: false, fills_at: null, empties_at: base.at + inSeconds, now: { ...held.now!, rate: -1 } }];
+  [{ ...held, cap: null, fills_at: null, empties_at: base.at + inSeconds, now: { ...held.now!, rate: -1 } }];
 
 let scrolledBy = 0, clock = 100_000;
 async function up(v: View): Promise<Page> {

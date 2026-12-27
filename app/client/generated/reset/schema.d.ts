@@ -932,8 +932,6 @@ export interface components {
              *     top of every job whose card has `crews_job` false.
              */
             may_add: components["schemas"]["Id"][];
-            /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
-            doing: components["schemas"]["Words"] | null;
         };
         /**
          * DayBar
@@ -2767,11 +2765,6 @@ export interface components {
              * @description What has gone out for want of it, in the order it went.
              */
             went_out: components["schemas"]["Words"][];
-            /**
-             * Untimed
-             * @description Its rate is about to change, so the page says no time of when it fills or empties.
-             */
-            untimed: boolean;
             /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
             wolves: components["schemas"]["Words"] | null;
         };

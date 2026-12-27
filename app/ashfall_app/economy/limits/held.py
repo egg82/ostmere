@@ -10,7 +10,6 @@ from ..state import Economy
 from ..cardlife.aside import first_started, kept
 from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_out, is_short, open_backings
 from .cellar import packed
-from .pot import NO_MEAL, gets
 
 EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
                                     StoreId("fat"): StateId("fat_out")}
@@ -50,7 +49,6 @@ def spent_kept(economy: Economy, hour: Callable[[StoreId], int]) -> dict[str, in
 
 def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
     behind: dict[StoreId, tuple[Source, StoreId]] = {b.store: (b.source, b.reserve) for b in open_backings(town)}
-    getting = {card.id: gets(card) for card in town.plan.standing} if NO_MEAL in town.economy.tallies else {}
     aside = kept(town, wants)
     filled = {store for store, top in caps.items() if amount_in(town.economy, store) >= top or packed(town, store)}
     spare_to = first_started(town, wants, filled - aside.keys())
@@ -58,10 +56,9 @@ def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapp
     for store, top in caps.items():
         there, parted, dry = amount_in(town.economy, store), store in town.economy.parted, is_short(town.economy, store)
         full = store in filled
-        slows = tuple(card for card, made in getting.items() if made == store)
         job, left_by = aside.get(store, (None, ()))
         wanted_by = (job,) if job is not None else _spare_to(wants, store, spare_to.get(store))
-        out[store] = Held(full or job is not None, there == 0 or parted and dry, full or parted and not dry, slows, there > top, wanted_by,
+        out[store] = Held(full or job is not None, there == 0 or parted and dry, full or parted and not dry, there > top, wanted_by,
                           behind.get(store), town.economy.orders.splits.get(store, {}), first_out(town, store), FED_LAST.get(store, ()), left_by)
     return out
 

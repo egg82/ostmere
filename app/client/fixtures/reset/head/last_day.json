@@ -348,7 +348,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    }
   ],
@@ -399,8 +398,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
-    "may_add": [],
-    "doing": null
+    "may_add": []
    }
   ],
   "mixes": [
