@@ -8,12 +8,19 @@ from ...design.facts import KeptFacts
 from ...design.ids import EffectId, PersonId, StateId
 from ...design.scenes.landing import stage_name
 from ...engine.core.ids import CardId, StoreId
+from ...engine.core.units import QUANTITY_SCALE
 from ...design.cards import Crew
 from ..nights.counted import STRETCHES
 from ..cardlife.on_it import on_it
 from ..state import Economy
 
-COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): lambda economy: int(economy.time >= economy.dusk)}
+def _beds(economy: Economy) -> int:
+    there = economy.stores.get(StoreId("beds"))
+    return there.start_value // QUANTITY_SCALE if there else 0
+
+
+COUNTS: Mapping[Target, Callable[[Economy], int]] = {Measured("game:dark_now"): lambda economy: int(economy.time >= economy.dusk),
+                                                    Measured("game:quickened_beds"): _beds}
 """What the town counts for itself, by the word a rate counts it with."""
 ROAD_LAMPS, BRIGHT_LAMPS = Measured("game:road_lamps"), Measured("game:road_lamps_bright")
 HAND_LAMPS = Measured("game:road_lamps_by_hand")

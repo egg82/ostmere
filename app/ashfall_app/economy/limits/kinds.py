@@ -122,7 +122,7 @@ def frost_off(effect: Effect, catalogue: Catalogue) -> Effect:
     return replace(effect, on=On.YIELD, op=Do.TIMES, per=Per.DAY, unit=None, amount=1 - effect.amount, within=tuple(CardTarget(c) for c in cards))
 
 
-AT_BEDS = EffectId("iii-4/r_at_beds")
+AT_BEDS = frozenset(map(EffectId, ("iii-4/r_at_beds", "iii-4/r_at_beds_tired", "iii-4/r_tired_ash")))
 
 
 def warms(effect: Effect) -> bool:
@@ -133,7 +133,7 @@ def warms(effect: Effect) -> bool:
 def reached(effect: Effect) -> tuple[Effect, ...]:
     """A saving before the lists, as far as the working reaches the place (761, 779): all of it while it gets the whole need, half
     while it gets the lesser. The post's is a share of its fire's need, so there it multiplies what is left of that."""
-    if effect.id == AT_BEDS:  # EN115: only the whole need warms a bed; the lesser keeps the frost off.
+    if effect.id in AT_BEDS:  # EN115: only the whole need warms a bed; the lesser keeps the frost off.
         return (replace(effect, when=Join(True, (effect.when, Atom(Fact.STATE, "fed_beds", Op.IS, "whole")))),)
     state = SAVED_BY.get(effect.id)
     if state is None:

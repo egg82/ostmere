@@ -48,7 +48,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 35, "visit": 9}},
     "E4": {On.STORE: {"every": 3}},
     "E5": {On.CAP: {"people": 13, "places": 4, "tenths": 3, "counted": 2}, On.NEED: {"counted": 6},
-           On.STORE: {"counted": 14}, On.HOURS: {"to have": 16, "people": 28}},
+           On.STORE: {"counted": 13}, On.HOURS: {"to have": 16, "people": 28}},
     # A walker's own mark, the dog and one good lesson (EN108); whom a bright night lays up.
     "E6": {On.ODDS: {"percent_points": 2, "steps": 1, "percent": 2}},
     "E10": {On.CAP: {"season": 11, "week": 2, "meals": 1}, On.NEED: {"loads": 49, "charwood_loads": 1, "fires season": 10},
@@ -61,7 +61,7 @@ _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
            On.STORE: {"fires each raid": 2, "fires each cart": 1, "fires once load": 1, "fires visit": 3},
            On.YIELD: {"fires each load": 1, "times": 1}},
     # What the beds bear (EN115).
-    "S2": {On.YIELD: {"times": 3, "fraction": 3}},
+    "S2": {On.YIELD: {"times": 1, "fraction": 3}},
     "S3": {On.CAP: {"lamps": 1, "elsewhere": 5, "lamp_can": 1}, On.ODDS: {"fraction": 2},
            On.NEED: {"measures": 3, "lamp_nights": 2, "housings": 1, "elsewhere": 12},
            On.STORE: {"elsewhere": 2}, On.HOURS: {"visit": 1}},
