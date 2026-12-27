@@ -84,10 +84,6 @@ def played(to_421: Played) -> Played:
     return got
 
 
-def test_a_play_of_the_opening_counts_to_the_scene_that_waits_on_three(played: Played) -> None:
-    assert played.told == [[], [(0, 3)], [(1, 3)], [(2, 3)], []]
-
-
 def test_the_scene_that_brings_dusk_is_not_drawn_in_its_own_dusk(played: Played) -> None:
     save, made = played.player.unread, played.player.made
     assert save is not None

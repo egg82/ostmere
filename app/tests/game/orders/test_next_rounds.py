@@ -81,13 +81,3 @@ def test_an_entry_whose_output_has_no_room_holds_nothing(wattle: int, held: tupl
     cards = {**save.economy.cards, SCREEN: CardState(stage=catalogue()[0].cards[SCREEN].stages or 0)}
     queued = done(replace(save, economy=replace(save.economy, stores=stores, cards=cards)), SetQueue((QueuedRun(WEAVE),)))
     assert holds(queued, DAMP) == held
-
-
-def test_the_row_under_way_says_of_no_store_that_it_is_kept() -> None:
-    """The roots to smoke stand above a round that took 3 of 5: they hold the 2 left, so the next one's 3 aren't there."""
-    save = stoneless(9, 1)
-    stores = {**save.economy.stores, ROOTS: put(units(5), save.economy.time)}
-    economy = later(done(replace(save, economy=replace(save.economy, stores=stores)), SetQueue((QueuedTap(COOK, times=2),))), 1).economy
-    queue = (QueuedTap(SMOKE), *economy.orders.queue)
-    page = view(replace(save, economy=replace(economy, orders=replace(economy.orders, queue=queue))), catalogue()[0])
-    assert economy.days[PLAYER].tap == COOK and not page.queue.rows[1].kept

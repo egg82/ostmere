@@ -13,8 +13,6 @@ from tests.game.runs.test_run_again import on, sent_once
 from tests.story import small as story
 from tests.story.conftest import made
 
-__all__ = ["made"]
-
 
 @pytest.fixture(scope="module")
 def sent(made: Catalogue) -> Save:

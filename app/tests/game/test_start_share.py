@@ -19,7 +19,6 @@ from tests.economy.small import DAY, HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
-__all__ = ["made"]
 JOB, WOOD, MAIN = CardId("field_track"), StoreId("damp_wood"), MixId("main")
 BEFORE = (CardShare(CardId("cut_wood"), 2_000), CardShare(CardId("scavenge"), 6_000), CardShare(CardId("dig_roots"), 2_000))
 

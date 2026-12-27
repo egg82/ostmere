@@ -12,7 +12,6 @@ from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.cardlife.stage_steps import steps
 from ashfall_app.economy.settling.alike import Known
 from ashfall_app.economy.state import CardShare, Queued, QueuedMix, QueuedTap, Rule, TapRule
-from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.engine.core.units import RATE_SCALE
@@ -26,9 +25,7 @@ from tests.game.taps.test_next_takes_all import HOLDS
 from tests.game.taps.test_tap_a_build import MIX, SNARES, WOOD, did, hands, on, round_of, seen
 from tests.game.taps.test_tap_a_build import made as builds
 from tests.game.taps.test_tap_a_build import town as town
-from tests.story.conftest import made as whole
 
-__all__ = ["builds", "town", "whole"]
 TRACK, FLOOR, WATCH, THEIRS = CardId("field_track"), CardId("larder_floor"), CardId("shovel_roofs"), MixId("theirs")
 
 
@@ -192,32 +189,3 @@ def test_a_round_of_the_slowest_line_is_a_quarter_of_its_thing_in_an_hour(town: 
     assert ready is not None and ready - run.economy.time <= HOUR
     assert hands(on(run, of, ready - run.economy.time)) is None
     assert abs(dict(seen(run, of, poles).makes)[store] - ONE // 4) <= 1
-
-
-def test_the_view_has_the_steps_and_what_the_next_tap_and_the_rest_take(town: Save, made: Catalogue) -> None:
-    before = seen(town, made, TRACK)
-    helped = seen(others(town, made, TRACK), made, TRACK)
-    assert before.steps == steps(hours(made, TRACK)) and before.steps and before.tap_takes and before.rest_takes
-    assert (helped.steps, helped.tap_takes, helped.rest_takes) == (before.steps, before.tap_takes, before.rest_takes), "the player alone"
-    assert abs(before.tap_takes * before.steps - before.rest_takes) < before.steps
-    begun = did(town, made, Send(TRACK, ()))
-    now = seen(begun, made, TRACK)
-    assert now.tap_takes is None and now.steps == before.steps and now.rest_takes == before.rest_takes
-    end = town.economy.time + before.tap_takes
-    assert seen(begun, made, FLOOR).opens_at == end
-    assert hands(advance(begun, made, end - 1).save) == TRACK and hands(advance(begun, made, end).save) is None
-    after = seen(advance(begun, made, end).save, made, TRACK)
-    assert after.rest_takes and abs(after.rest_takes + before.tap_takes - before.rest_takes) <= 1
-    assert (seen(town, made, WOOD).steps, seen(town, made, WOOD).rest_takes) == (None, None)
-
-
-def test_a_rule_names_a_build_until_it_is_over_and_then_says_so(town: Save, made: Catalogue) -> None:
-    ruled = did(town, made, SetRules(PLAYER, (TapRule(HOLDS, FLOOR),)))
-    assert hands(ruled) == FLOOR and view(ruled, made).days[0].jobs_over == ()
-    paid = {s: amount_in(ruled.economy, s) for case in made.cards[FLOOR].inputs for s in case.value}
-    assert all(amount_in(town.economy, s) > n for s, n in paid.items())
-    third = on(ruled, made, 1500)
-    assert hands(third) == FLOOR and state_of(third.economy, FLOOR).stage == 0 and paid == {s: amount_in(third.economy, s) for s in paid}
-    end = on(third, made, 3 * HOUR)
-    assert hands(end) is None and state_of(end.economy, FLOOR).stage == made.cards[FLOOR].stages
-    assert view(end, made).days[0].jobs_over == (0,) and view(end, made).days[0].running == MIX

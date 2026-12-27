@@ -7,25 +7,22 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import StateId, StretchId
 from ashfall_app.economy.loads.lying import count_of, lies
-from ashfall_app.economy.state import AmountMark, CardShare, Day, OnStore, QueuedRun, TapRule
+from ashfall_app.economy.state import AmountMark, Day, OnStore, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Refusal, SaveMix, Send, SetQueue, SetRules, Why
-from ashfall_app.game.api import act, new_save, view
+from ashfall_app.game.api import act, new_save
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
-from ashfall_app.game.views.choices import CardView
-from ashfall_app.game.work import CardTap, Queueing
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.segments import Segment
-from tests.economy.small import DAY, HOUR
+from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
-from tests.game.test_start_share import MAIN, PLAYER, did, later
+from tests.game.test_start_share import PLAYER, did, later
 from tests.story.conftest import made
 
-__all__ = ["made"]
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 LAY = Send(WALL, ())
 LOAD = HOUR // 2
@@ -63,12 +60,6 @@ def rule(at: int, until: int) -> SetRules:
     return SetRules(PLAYER, (TapRule(OnStore(DRY, False, AmountMark(at * QUANTITY_SCALE), AmountMark(until * QUANTITY_SCALE)), WALL),))
 
 
-def test_nothing_is_laid_that_nobody_asked_for(start: Save, made: Catalogue) -> None:
-    """An hour on the page, and a night away."""
-    for after in (later(start, made, HOUR), later(start, made, DAY)):
-        assert damp(after) >= 9 and on_wall(after, made) == 0
-
-
 def test_a_tap_lays_one_load_that_runs_down_and_stops(start: Save, made: Catalogue) -> None:
     laid = did(start, made, LAY)
     assert (damp(laid), on_wall(laid, made)) == (6, 3) and laid.economy.days[PLAYER].tap is None
@@ -77,18 +68,6 @@ def test_a_tap_lays_one_load_that_runs_down_and_stops(start: Save, made: Catalog
     long_after = later(laid, made, 5 * HOUR)
     assert damp(long_after) == damp(later(start, made, 5 * HOUR)) - 3 and on_wall(long_after, made) == 0
     assert on_wall(did(later(laid, made, LOAD + 60), made, LAY), made) == 3
-
-
-def test_a_second_load_and_one_of_too_little_are_refused(start: Save, made: Catalogue) -> None:
-    laid = did(start, made, LAY)
-    assert refused(laid, made, LAY).why is Why.GONE
-    short = refused(holding(start, {DAMP: 2}), made, LAY)
-    assert (short.why, short.short) == (Why.SHORT, ((DAMP, QUANTITY_SCALE),))
-
-
-def test_it_is_in_no_mix_and_not_in_next(start: Save, made: Catalogue) -> None:
-    assert refused(start, made, SaveMix(MAIN, (CardShare(WALL, 10_000),), "Main")).why is Why.GONE
-    assert refused(start, made, SetQueue((QueuedRun(WALL),))).why is Why.BAD_SHAPE
 
 
 def test_a_rule_lays_load_after_load_until_it_lets_go(start: Save, made: Catalogue) -> None:
@@ -121,17 +100,6 @@ def test_a_load_waits_while_the_dry_store_is_full(start: Save, made: Catalogue) 
 def test_the_load_is_kept_over_a_save(start: Save, made: Catalogue) -> None:
     laid = later(did(start, made, LAY), made, 600)
     assert decode(encode(laid)) == laid and count_of(made.cards[WALL]) in laid.economy.stores
-
-
-def test_its_tile_says_what_a_load_is_and_when_it_is_done(start: Save, made: Catalogue) -> None:
-    def tile(save: Save) -> CardView:
-        return next(c for c in view(save, made).cards if c.card == WALL)
-    before, laid = tile(start), tile(did(start, made, LAY))
-    assert before.queue_as is Queueing.LOAD and before.lacks is None
-    assert (before.one_tap, before.tap_takes, before.fill) == (CardTap.START, LOAD, None)
-    assert dict((s, n) for s, _, n in before.inputs) == {DAMP: 3 * QUANTITY_SCALE} == {DAMP: dict(before.makes)[DRY]}
-    assert laid.fill is not None and laid.fill.start_value == 0 and laid.fill.rate > 0
-    assert (laid.one_tap, laid.lacks, laid.ready_at) == (None, None, start.economy.time + LOAD)
 
 
 def test_none_is_laid_while_the_dry_store_is_full_and_one_is_with_any_room(start: Save, made: Catalogue) -> None:

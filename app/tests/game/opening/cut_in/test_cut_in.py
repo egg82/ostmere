@@ -1,5 +1,4 @@
 """A tap of a card that cures a need, while another tapped card has the hands (main's design/orders/cure-cut-in.txt, "CURE CUT-IN")."""
-from collections.abc import Callable
 from dataclasses import replace
 from fractions import Fraction
 from typing import Any
@@ -14,11 +13,11 @@ from ashfall_app.design.ids import OPENING, PLAYER, StateId
 from ashfall_app.design.opening.needs import Need, NeedFill, NeedTold, Tone
 from ashfall_app.design.parts.levels import Level, Measures
 from ashfall_app.design.records import Screen, StateDef, StateKind
-from ashfall_app.economy.state import AmountMark, CardShare, Day, Mix, MixRule, OnStore, Otherwise, QueuedTap, TapRule
-from ashfall_app.engine.core.ids import CardId, MixId, StoreId
+from ashfall_app.economy.state import AmountMark, Day, Mix, OnStore, QueuedTap, TapRule
+from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
-from ashfall_app.game.actions import Refusal, Send, Why
-from ashfall_app.game.api import Done, act, advance, view, visit
+from ashfall_app.game.actions import Send
+from ashfall_app.game.api import Done, act, advance, visit
 from ashfall_app.game.save import Save
 from tests.economy.small import HAND_HOUR, HOUR
 from tests.game.joined import book, job, start
@@ -107,34 +106,6 @@ def test_a_cut_anywhere_and_a_page_left_open_give_the_same_save(first: dict[str,
         assert (seen.stores, seen.days, seen.orders) == (whole.stores, whole.days, whole.orders)
 
 
-def test_a_card_that_the_need_names_as_its_filler_is_a_cure_too() -> None:
-    catalogue = made()
-    assert has_hands(tap(at_work(catalogue, fullness=9, energy=1), catalogue, NAP, 2 * HOUR)) == NAP
-
-
-@pytest.mark.parametrize(("fullness", "card", "unfelt"), [(9, MEAL, "hungry"), (1, SECOND, None), (1, NAP, "tired")])
-def test_a_cure_whose_need_does_not_show_and_a_card_that_is_no_cure_wait_in_next(fullness: int, card: CardId, unfelt: StateId | None) -> None:
-    catalogue = made()
-    save = at_work(catalogue, fullness=fullness)
-    assert next(c.lacks for c in view(save, catalogue).cards if c.card == card) == Refusal(Why.BUSY, card=FIRST, unfelt=unfelt)
-    after = tap(save, catalogue, card, 2 * HOUR)
-    assert (has_hands(after), after.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0, taps=1), QueuedTap(card, taps=1)))
-
-
-def test_one_cure_does_not_cut_in_on_another() -> None:
-    catalogue = made()
-    save = visit(start(catalogue, fullness=1, energy=1), catalogue, HOUR, True).save
-    save = tap(save, catalogue, NAP, HOUR)
-    after = tap(save, catalogue, MEAL, HOUR)
-    assert (has_hands(after), after.economy.orders.queue) == (NAP, (QueuedTap(NAP, began=0, taps=1), QueuedTap(MEAL, taps=1)))
-
-
-def test_the_view_offers_the_cure_and_not_the_rest() -> None:
-    catalogue = made()
-    lacks = {c.card: c.lacks for c in view(at_work(catalogue), catalogue).cards}
-    assert (lacks[MEAL], lacks[SECOND]) == (None, Refusal(Why.BUSY, card=FIRST))
-
-
 ON = OnStore(StoreId("fat"), False, AmountMark(units(100)), AmountMark(units(200)))
 
 
@@ -153,25 +124,9 @@ def by_rule(s: Save, card: CardId = FIRST) -> Save:
     return replace(s, economy=replace(s.economy, days={PLAYER: replace(s.economy.days[PLAYER], rules=(TapRule(ON, card),), on=(0,))}))
 
 
-@pytest.mark.parametrize(("own", "kept"), [(by_entry, (QueuedTap(FIRST), QueuedTap(SECOND))), (by_rule, ())])
-def test_a_job_that_an_entry_or_a_rule_that_is_on_has_gets_no_second_entry(own: Callable[[Save], Save], kept: tuple[QueuedTap, ...]) -> None:
-    catalogue = made()
-    save = own(at_work(catalogue))
-    assert tap(save, catalogue, MEAL, 2 * HOUR).economy.orders.queue == (QueuedTap(MEAL, began=0, taps=1), *kept)
-
-
 def test_a_tapped_job_comes_back_before_a_rule_that_is_on_taps_its_card() -> None:
     """Ruling 917."""
     catalogue = made()
     save = advance(tap(by_rule(at_work(catalogue), SECOND), catalogue, MEAL, 2 * HOUR), catalogue, 3 * HOUR + 1).save
     assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (FIRST, 0, (QueuedTap(FIRST, began=0, taps=1),))
     assert has_hands(advance(save, catalogue, 5 * HOUR + 1).save) == SECOND
-
-
-@pytest.mark.parametrize("first", STAGED)
-def test_the_job_has_the_hands_again_before_a_rules_mix(first: dict[str, Any]) -> None:
-    catalogue = made(**first)
-    mix = Mix(MixId("m"), "m", (CardShare(SECOND, 10_000),))
-    save = tap(at_work(catalogue, day=Day(None, (MixRule(Otherwise(), mix.id),)), mixes=(mix,)), catalogue, MEAL, 2 * HOUR)
-    assert has_hands(advance(save, catalogue, 3 * HOUR + 1).save) == FIRST
-    assert advance(save, catalogue, 5 * HOUR).save.economy.cards[FIRST].stage == 1

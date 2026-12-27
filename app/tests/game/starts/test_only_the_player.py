@@ -25,7 +25,6 @@ from tests.economy.small import DAY, HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
-__all__ = ["made"]
 FOUR = tuple(CardId(c) for c in ("clay_hearth", "larder_floor", "rack_roof", "watch_fire"))
 LARGEST = 10_000 * QUANTITY_SCALE
 MIX = MixId("mine")

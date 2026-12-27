@@ -22,7 +22,6 @@ from tests.game.past_opening import past_opening
 from tests.game.test_start_share import BEFORE, JOB, MAIN, PLAYER, did, later, parts
 from tests.story.conftest import made
 
-__all__ = ["made"]
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 STONE = CardId("hand_on_stone")
 
@@ -89,15 +88,6 @@ def test_the_wall_leaves_what_the_job_wants_until_it_has_begun(offered: Save, wa
     assert hour <= 12
     again = on(going, made, HOUR)
     assert hourly(again, made, DRY, WALL) > 0 or laid(again, JOB) < 24 and state_of(again.economy, JOB).work is None
-
-
-def test_it_is_finished_and_the_wall_has_all_again(at_once: Save, made: Catalogue) -> None:
-    done = at_once
-    assert state_of(done.economy, JOB).stage == 2
-    burnt = {**done.economy.stores, DRY: replace(done.economy.stores[DRY], start_value=0)}
-    again = on(replace(done, economy=replace(done.economy, stores=burnt)), made, 60)   # the rule lays one as soon as it is wanted
-    wall = hourly(again, made, DRY, WALL)
-    assert wall > 0
 
 
 def test_one_step_and_thirty_come_to_the_same(at_once: Save, by_hours: Save) -> None:

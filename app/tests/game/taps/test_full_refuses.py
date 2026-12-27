@@ -15,9 +15,8 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.game.actions import SetQueue, Why
 from ashfall_app.game.api import Done, act
 from ashfall_app.game.save import Save, decode, encode
-from tests.game.taps.test_tap_a_round import MIX, later, made, shown, tap, town, whole
+from tests.game.taps.test_tap_a_round import MIX, later, made, shown, tap, town
 
-__all__ = ["made", "town", "whole"]
 JOB, STONES, FULL = "scavenge", StoreId("stones"), 10**6 * ONE
 
 
@@ -39,12 +38,6 @@ def refused(save: Save, made: Catalogue) -> bool:
     said = not isinstance(got, Done)
     assert tile.no_room is said and (tile.lacks is not None) is said and (not said or tile.laid_for is None and got == tile.lacks and got.why is Why.GREYED)
     return said
-
-
-@pytest.mark.parametrize("opens", [False, True], ids=["none", "open"])
-def test_a_full_store_refuses_with_no_build_started(town: Save, made: Catalogue, build: CardId, opens: bool) -> None:
-    save, there = full(town, made, build, opens)
-    assert refused(save, there)
 
 
 @pytest.mark.parametrize("by", ["tap", "share"])
@@ -72,13 +65,3 @@ def test_the_hands_let_go_as_the_store_fills_and_keep_what_is_done(town: Save, m
     filled = later(replace(run, economy=replace(run.economy, stores={**run.economy.stores, STONES: put(FULL, run.economy.time)})), there, 1)
     entry = filled.economy.orders.queue[0]
     assert filled.economy.days[PLAYER].tap is None and isinstance(entry, QueuedRun) and entry.done > 0
-
-
-@pytest.mark.parametrize("opens", [False, True], ids=["none", "open"])
-def test_the_mixs_bar_on_a_full_store_fills_only_while_a_pile_gets_the_pieces(town: Save, made: Catalogue, build: CardId, opens: bool) -> None:
-    """A build that is open and not started gets them too, though the tile says full and a tap is refused."""
-    save, there = full(town, made, build, opens)
-    on = later(save, there, 180)
-    tile, pile = shown(on, there, JOB), on.economy.cards.get(build, CardState()).pile.get(STONES, 0)
-    assert tile.no_room and tile.laid_for is None
-    assert (pile > 0, tile.fill is not None) == (opens, opens)

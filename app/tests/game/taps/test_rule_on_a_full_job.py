@@ -19,7 +19,6 @@ from tests.game.taps.test_tap_a_build import made as builds
 from tests.game.taps.test_tap_a_build import town as built
 from tests.story.conftest import made as whole
 
-__all__ = ["builds", "built", "whole"]
 LINES = {"scavenge": "stones", "cut_poles": "poles"}
 FULL = 5000 * ONE
 

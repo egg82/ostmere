@@ -12,8 +12,6 @@ from tests.game.joined import with_mix
 from tests.game.runs.test_held_by_a_flag import pinned
 from tests.story.conftest import made
 
-__all__ = ["made"]
-
 
 @pytest.mark.parametrize("line", ["weave_wattle", "cook_pot"], ids=["a_trickle_comes_in", "nothing_comes_in"])
 def test_the_players_row_says_what_its_job_is_short_of_as_the_tile_does(made: Catalogue, line: str) -> None:

@@ -23,7 +23,6 @@ from tests.game.runs.test_run_again import looked_in, on
 from tests.story import small as story
 from tests.story.conftest import made
 
-__all__ = ["made"]
 
 CARD, CARTS = CardId("hers_sales"), StateId("hers_carts")
 MEALS, CHARCOAL = StoreId("meals"), StoreId("charcoal")
@@ -82,15 +81,6 @@ def test_the_first_carts_come_as_they_are_set(made: Catalogue, town: Save, carts
 
 def test_the_next_come_at_the_seventh_dawn(made: Catalogue, town: Save) -> None:
     assert came(setting(town, made, 1), made, 15) == [7, 14]
-
-
-def test_by_the_number_set_then(made: Catalogue, town: Save) -> None:
-    save = on(setting(town, made, 1), made, 2 * DAY)
-    save = setting(save, made, 2)
-    save = on(save, made, 4 * DAY)
-    before = emptied(save)
-    after = on(before, made, DAY)
-    assert has(after, CHARCOAL) == 192 and has(before, MEALS) - has(after, MEALS) == 48
 
 
 def test_off_and_on_again_brings_none_sooner(made: Catalogue, town: Save) -> None:

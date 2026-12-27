@@ -16,7 +16,6 @@ from ashfall_app.game.save import Save
 from ashfall_app.game.views.choices import CardView
 from tests.game.taps.test_tap_a_build import made, refused, town, whole
 
-__all__ = ["made", "town", "whole"]
 TRACK = CardId("field_track")
 
 

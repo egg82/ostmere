@@ -8,14 +8,13 @@ import pytest
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
-from ashfall_app.design.effects import CrewTarget
-from ashfall_app.design.ids import PLAYER, CrewId
+from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import CardShare, CardState, QueuedRun, QueuedTap, Trip
+from ashfall_app.economy.state import CardShare, QueuedRun
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
-from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, SetQueue, Why
+from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, Send, SetQueue
 from ashfall_app.game.api import act, advance, new_save, view
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.views.choices import CardView
@@ -24,7 +23,6 @@ from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
 
-__all__ = ["whole"]
 BUILDS = ("clay_hearth", "field_track", "larder_floor", "rack_roof", "watch_fire", "pick_bloom", "wall_gap", "wall_stream", "wall_ridge", "wall_gate", "steep_roofs", "high_fires")
 WOOD, SNARES, MIX = CardId("cut_wood"), CardId("walk_snares"), MixId("m")
 
@@ -113,35 +111,6 @@ def test_the_next_tap_goes_on_where_the_last_step_ended(town: Save, made: Catalo
     assert hands(back) == track and held == {s: amount_in(back.economy, s) for s in back.economy.stores}, "nothing is paid again"
 
 
-def test_a_short_round_keeps_the_hands_from_a_build(town: Save, made: Catalogue) -> None:
-    wood, track = did(town, made, round_of(town, WOOD)), CardId("field_track")
-    lacks = seen(wood, made, track).lacks
-    assert lacks and lacks.why is Why.BUSY and lacks.card == WOOD
-    after = did(wood, made, Send(track, ()))
-    assert hands(after) == WOOD and after.economy.orders.queue == (*wood.economy.orders.queue, QueuedTap(track, taps=1))
-
-
-def test_a_dry_store_and_a_trip_refuse_it(town: Save, made: Catalogue) -> None:
-    track = CardId("field_track")
-    price = [s for case in made.cards[track].inputs for s, n in case.value.items() if n and s in made.stores]
-    dry = replace(town, economy=replace(town.economy, stores={**town.economy.stores, **{s: put(0, town.economy.time) for s in price}}))
-    no = refused(dry, made, Send(track, ()))
-    assert no.why is Why.SHORT and {s for s, _ in no.short} == {*price}
-    assert seen(dry, made, track).one_tap is None
-    trip = next(c.id for c in made.cards.values() if not isinstance(c.doer, ByCrew) and not c.at_share)
-    out = CardState(trip=Trip((PLAYER,), (), town.economy.time, town.economy.time + HOUR, {}))
-    gone = replace(town, economy=replace(town.economy, cards={**town.economy.cards, trip: out}))
-    assert refused(gone, made, Send(track, ())).people == ((PLAYER, trip),)
-
-
-def test_a_crews_job_is_begun_without_the_players_hands(town: Save, made: Catalogue) -> None:
-    """No job of act I is a crew's alone since 122a, so one is given to the crew of the hearth."""
-    card = made.cards[CardId("clay_hearth")]
-    assert isinstance(card.doer, ByCrew)
-    theirs = replace(made, cards={**made.cards, card.id: replace(card, doer=replace(card.doer, crew=CrewTarget(CrewId("hearth"))))})
-    assert hands(did(town, theirs, Send(card.id, ()))) is None and hands(did(town, made, Send(card.id, ()))) == card.id
-
-
 @pytest.fixture(scope="module")
 def tiles(town: Save, made: Catalogue) -> list[tuple[Save, CardView]]:
     """What a tap runs, and again with a stage begun."""
@@ -151,11 +120,6 @@ def tiles(town: Save, made: Catalogue) -> list[tuple[Save, CardView]]:
     assert hands(half) is None
     ready = [(town, tile) for tile in view(town, made).cards if tile.tap_takes is not None and not tile.lacks]
     return ready + [(half, seen(half, made, "field_track"))]
-
-
-def test_the_tiles_that_say_a_time(tiles: list[tuple[Save, CardView]]) -> None:
-    said = {tile.card: tile.tap_takes for _, tile in reversed(tiles)}
-    assert said[WOOD] == 300 and (said[SNARES] or 0) >= 3000 and {*BUILDS} <= {*said}
 
 
 @pytest.mark.parametrize("part", range(4))

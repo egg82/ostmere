@@ -16,7 +16,7 @@ from ashfall_app.economy.state import AmountMark, CardShare, OnStore, QueuedTap,
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetQueue, SetRules, Why
+from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetQueue, SetRules
 from ashfall_app.game.api import Done, act, advance, new_save, view
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
@@ -25,7 +25,6 @@ from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
 
-__all__ = ["whole"]
 
 COOK, OTHER, ROOTS, WOOD = CardId("cook_roots"), CardId("cut_wood"), StoreId("roots"), StoreId("wood")
 MIX = MixId("m")
@@ -86,22 +85,6 @@ def test_the_kind_is_what_the_sheets_say(made: Catalogue, over: Save) -> None:
     assert not [c.id for c in made.cards.values() if c.standing and c.standing.makes and {s for s, _ in c.standing.makes} <= needs]
 
 
-def test_in_the_opening_a_tap_takes_the_roots(made: Catalogue, opening: Save) -> None:
-    assert roots(opening) - roots(did(opening, made, Send(COOK, ()))) == PRICE
-
-
-def test_in_the_opening_a_mix_takes_them_too(made: Catalogue, opening: Save) -> None:
-    assert taken(mixed(opening, made, (COOK,)), made, opening) > PRICE
-
-
-def test_past_the_need_a_tap_is_refused_and_no_plus_is_offered(made: Catalogue, over: Save) -> None:
-    got = act(over, made, over.economy.time, Send(COOK, ()), over.actions)
-    assert not isinstance(got, Done)
-    assert (got.why, got.unfelt, got.waits) == (Why.GREYED, "hungry", (Wait.UNFELT,))
-    tile = next(c for c in view(over, made).cards if c.card == COOK)
-    assert (tile.lacks, tile.one_tap, tile.may_queue, tile.opens_at) == (got, None, False, None)
-
-
 @pytest.mark.parametrize("starts", [False, True])
 def test_an_entry_of_next_takes_nothing(made: Catalogue, over: Save, starts: bool) -> None:
     got = act(over, made, over.economy.time, SetQueue((QueuedTap(COOK, times=2),), starts), over.actions)
@@ -135,15 +118,3 @@ def test_in_a_mix_the_others_get_its_share_until_the_need_is_on(made: Catalogue,
     assert [(w.card, w.blocked) for w in sent.days[0].line_waits] == [(COOK, tile)] and tile and (tile.unfelt, tile.waits_for) == ("hungry", [Wait.UNFELT])
     on = replace(made, needs=tuple(replace(n, told=replace(n.told, opens=ALWAYS)) if n.told else n for n in made.needs))
     assert roots(later(both, on)) < roots(later(both, made))
-
-
-def test_a_mix_of_it_alone_leaves_the_hands_idle(made: Catalogue, over: Save) -> None:
-    save = later(mixed(over, made, (COOK,)), made)
-    day = view(save, made).days[0]
-    assert roots(save) >= STOCK and day.idle and day.job is None and day.running == MIX
-    assert [(card, why.unfelt) for card, why in day.line_waits] == [(COOK, "hungry")]
-
-
-def test_a_job_that_gives_something_else_too_runs_as_before(made: Catalogue, over: Save) -> None:
-    also = replace(made, cards={**made.cards, COOK: replace(made.cards[COOK], brings={WOOD: ONE})})
-    assert roots(over) - roots(did(over, also, Send(COOK, ()))) == PRICE

@@ -21,8 +21,6 @@ from tests.game.late_save import Ids, late_save
 from tests.game.test_start_share import BEFORE
 from tests.story.conftest import made
 
-__all__ = ["made"]
-
 
 def test_the_late_save_names_real_things_at_the_made_up_counts(made: Catalogue) -> None:
     ids, most = Ids.of(made), Ids()

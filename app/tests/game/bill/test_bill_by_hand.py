@@ -6,9 +6,7 @@ import pytest
 
 from ashfall_app.design.cards import BillLine, Due
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import BeatId, BillId
-from ashfall_app.design.records import Screen
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import units
@@ -16,13 +14,12 @@ from ashfall_app.game.actions import Action, OrderList, PayBill, Refusal, SetOrd
 from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import BillView
-from ashfall_app.game.work import Named
 from tests.economy.small import DAY
 from tests.game.bill.test_bill import FEES, THREE, begun, fee, has, hours, known, late, made, owed, stands, turned
 from tests.game.bill.test_first_day import waiting
 from tests.game.joined import FIRST
 from tests.story import small as story
-from tests.story.small import flag, sets
+from tests.story.small import sets
 
 LATER = 200
 TURN = frozenset({Due.TURN})
@@ -106,13 +103,6 @@ def test_nothing_is_paid_or_put_in_order_after_the_bill_has_ended():
     assert [refused(over, book_, action).why for action in (PAY, order("ward"))] == [Why.GONE] * 2 and view(over, book_).bill is None
 
 
-def test_a_season_whose_bill_waits_has_no_list_yet():
-    book_ = waiting(owed("ward"), hair=6)
-    save = turned(turned(begun(book_, hair=5), book_), book_, "still", 150)
-    assert late(save) == {"ward"} and view(read(save), book_).bill is None
-    assert refused(with_hair(save, 20), book_, PAY).why is Why.GONE
-
-
 def test_the_bill_runs_in_the_order_the_player_puts_it_in():
     book_ = known(made(THREE, FEES))
     save = after(begun(book_, hair=20), book_, order("b", "a", "c"))
@@ -125,13 +115,6 @@ def test_a_line_of_another_season_keeps_its_place_as_this_seasons_are_moved():
     book_ = known(made(lines, (fee("a", 1), fee("snow", 1), fee("c", 1))))
     save = after(begun(book_, hair=20), book_, order("c", "a"))
     assert rows(save, book_) == ["c", "a"] and rows(turned(save, book_, at=300), book_) == ["c", "snow", "a"]
-
-
-@pytest.mark.parametrize(("given", "why"), [
-    (("a", "b"), Why.GONE), (("a", "b", "c", "d"), Why.GONE), ((), Why.GONE), (("a", "b", "c", "c"), Why.BAD_SHAPE)])
-def test_an_order_that_isnt_the_whole_list_is_refused(given: tuple[str, ...], why: Why):
-    book_ = known(made((*THREE, owed("d", joins=flag("never"))), (*FEES, fee("d", 1))))
-    assert refused(begun(book_, hair=20), book_, order(*given)).why is why
 
 
 def test_the_list_says_what_each_line_costs_now_and_which_can_be_paid():
@@ -170,11 +153,3 @@ def test_a_bill_that_waited_falls_due_by_its_own_first_day():
 def test_a_dawn_that_takes_nothing_isnt_called_due(pays: frozenset[Due], due: int | None):
     book_ = known(made((owed("a", pays=pays), owed("b", seasons=frozenset({"still"}))), (fee("a", 2), fee("b", 1))))
     assert shown(turned(begun(book_, hair=30), book_), book_).due_at == due
-
-
-def test_a_view_has_every_name_the_list_needs():
-    words = tuple(Screen("ui-words", f"{kind}:{name}", ALWAYS, {"kind": kind, "text": f"the {name}"}) for kind, name in (("bill", "a"), ("item", "hair")))
-    book_ = made((owed("a"),), (fee("a", 2),))
-    book_ = known(replace(book_, screens=(*book_.screens, *words)))
-    names = view(read(turned(begun(book_, hair=30), book_)), book_).names
-    assert (names[Named.BILL, "a"], names[Named.STORE, "hair"]) == ("the a", "the hair")

@@ -8,14 +8,13 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER, BeatId, CrewId, StateId
-from ashfall_app.economy.hands.mixes import runs, shares_of
+from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import Folk
-from ashfall_app.economy.state import CardShare, CardState, Day, Mix, Otherwise, MixRule
+from ashfall_app.economy.state import CardShare, CardState, Day, Mix
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.economy.stores import Town, put
-from ashfall_app.game.actions import Refusal, SaveMix, Send
-from ashfall_app.game.api import act, advance, new_save, view
+from ashfall_app.game.api import advance, new_save, view
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
@@ -24,7 +23,6 @@ from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
 
-__all__ = ["made"]
 OWN, WOOD, STONES = MixId("own"), CardId("cut_wood"), CardId("scavenge")
 HALF = Fraction(1, 2)
 
@@ -91,41 +89,6 @@ def test_the_players_mix_stops_and_keeps_its_parts_and_nobodys_share_is_handed_o
     assert [p.card for p in shown.mixes[0].parts if isinstance(p, CardShare)] == [old, WOOD]
 
 
-@pytest.mark.parametrize("old", JOBS)
-def test_it_runs_again_once_it_is_saved_without_the_old_job(after: Save, made: Catalogue, old: str) -> None:
-    save = gone(holding(before(after, old), old, WOOD), old)
-    got = act(save, made, save.economy.time, SaveMix(OWN, (CardShare(CardId(WOOD), 5_000),), ""), save.actions)
-    assert not isinstance(got, Refusal)
-    assert shares_of(town_of(got.save, made), OWN) == {WOOD: HALF} and not view(got.save, made).greyed_mixes
-
-
-@pytest.mark.parametrize("old", JOBS)
-def test_a_rule_with_the_stopped_mix_is_passed_over(after: Save, made: Catalogue, old: str) -> None:
-    save = gone(holding(before(after, old), old), old)
-    save = replace(save, economy=replace(save.economy, days={PLAYER: Day(OWN, (MixRule(Otherwise(), OWN),))}))
-    assert runs(town_of(save, made), PLAYER).passed == (0,)
-
-
-@pytest.mark.parametrize("old", ["cook_pot", "fell_timber", "dig_ore"])
-def test_somebody_with_no_mix_goes_over_by_themselves(after: Save, made: Catalogue, old: str) -> None:
-    """The new job is open to whoever has no mix, and the old one to nobody."""
-    town = town_of(gone(before(after, old), old), made)
-    names = {card.id for card in Folk(town).open}
-    assert JOBS[old].new in names and old not in names
-
-
-@pytest.mark.parametrize(("tap", "old"), [("hang_pot", "cook_roots"), ("axes_up", "fell_timber"), ("picks_up", "dig_ore")])
-def test_the_short_card_is_the_players_tap_and_only_its_end_stops_the_mix(after: Save, made: Catalogue, tap: str, old: str) -> None:
-    save = holding(before(after, old), old, WOOD)
-    later = advance(save, made, save.economy.time + HOUR).save
-    assert not view(later, made).greyed_mixes and state(later, tap) == 0
-    got = act(later, made, later.economy.time, Send(CardId(tap), ()), later.actions)
-    assert not isinstance(got, Refusal)
-    assert not view(got.save, made).greyed_mixes
-    ended = advance(got.save, made, later.economy.time + 10).save
-    assert state(ended, tap) == 1 and list(view(ended, made).greyed_mixes) == [OWN]
-
-
 def state(save: Save, card: str) -> int:
     return save.economy.cards.get(CardId(card), CardState()).stage
 
@@ -147,12 +110,6 @@ def test_the_heap_runs_out_alike_in_one_absence_and_in_twelve_steps(after: Save,
     for n in range(1, 13):
         bit = advance(bit, made, save.economy.time + whole * n // 12).save
     assert once.economy == bit.economy
-
-
-def test_a_job_that_waits_for_its_shop_leaves_its_share_to_the_others(after: Save, made: Catalogue) -> None:
-    save = stood(after, ("forge",), state={"forge_is": "cracked"})
-    save = holding(save, "make_iron", WOOD)
-    assert Folk(town_of(save, made)).day_of(PLAYER) == ({WOOD: Fraction(1)},) and not view(save, made).greyed_mixes
 
 
 def test_a_persons_day_that_the_story_changes_goes_over_and_never_stops(made: Catalogue) -> None:

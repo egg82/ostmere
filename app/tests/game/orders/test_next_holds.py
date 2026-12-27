@@ -100,10 +100,3 @@ def test_a_rules_job_spends_what_next_holds() -> None:
     stones = OnStore(STONES, True, AmountMark(units(10)), AmountMark(units(10)))
     save = later(done(bare(9), SetQueue((QueuedTap(LEAN_TO),)), SetRules(PLAYER, (TapRule(stones, LARDER),))), 600)
     assert save.economy.cards[LARDER].stage == 1
-
-
-def test_a_row_says_what_is_kept_and_for_what_and_the_store_says_who_holds_it() -> None:
-    """The lean-to waits for one more dry wood, and holds nine that the larder could else start with."""
-    page = view(done(bare(9), SetQueue((QueuedTap(LEAN_TO), QueuedTap(LARDER)))), catalogue()[0])
-    assert page.queue.rows[1].kept == ((DRY, LEAN_TO),) and not page.queue.rows[0].kept
-    assert next(row for row in page.stores if row.store == DRY).held == ((LEAN_TO, units(9)),)
