@@ -1,12 +1,14 @@
 """How each store stands for those that fill it and draw on it: full, empty, wanted by a pile, backed, and who goes without first."""
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 
 from ...design.evaluate import first
 from ...design.ids import EffectId, StateId
 from ...engine.core.ids import CardId, StoreId
+from ...engine.core.units import QUANTITY_SCALE
 from ..shares import Held, Source, Table
+from ..state import Economy
 from ..cardlife.aside import first_started, kept
-from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_short, open_backings
+from ..stores import DRY_WOOD, LAMP_OIL, Town, amount_in, is_out, is_short, open_backings
 from .cellar import packed
 from .pot import NO_MEAL, gets
 
@@ -17,6 +19,33 @@ FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(nam
     "iv-7/r_road_plain_oil", "iv-7/r_carry_oil", "iv-7/r_beacon_oil", "iv-7/r_lodge_plain_oil", "v-3/r_crew_lit_oil"))}
 """What has only what all the others leave of an empty store: the lamps of the road north (EN129). No field in the sheets tells them
 from the town's."""
+SPENT: Mapping[StateId, tuple[StoreId, int]] = {StateId("no_pelts"): (StoreId("pelts"), QUANTITY_SCALE),
+                                                StateId("no_fat"): (StoreId("fat"), 1)}
+"""The empty states that stop a rate which draws on the store, and the engine units under which each comes to hold. It holds until there
+is an hour of what drew on the store (format.md, "Rates"): such a rate would else stop and start at the mark. The tally of the state's own
+name is the amount that ends it."""
+
+
+def spent(town: Town, state: StateId) -> bool:
+    store, under = SPENT[state]
+    return amount_in(town.economy, store) < town.economy.tallies.get(state, under) or EMPTY.get(store) == state and is_out(town, store)
+
+
+def spent_turns(economy: Economy, state: StateId) -> tuple[tuple[StoreId, int], ...]:
+    store, under = SPENT[state]
+    return (store, under), (store, economy.tallies.get(state, under))
+
+
+def spent_kept(economy: Economy, hour: Callable[[StoreId], int]) -> dict[str, int]:
+    """`hour` is what everything that draws on a store asks in an hour, 0 where nothing does."""
+    out: dict[str, int] = {}
+    for state, (store, under) in SPENT.items():
+        there, ends = amount_in(economy, store), economy.tallies.get(state)
+        if ends is None and there < under and (again := hour(store)):
+            out[state] = under - 1 + again
+        elif ends is not None and there < ends:
+            out[state] = ends
+    return out
 
 
 def how_held(town: Town, wants: Mapping[tuple[CardId, StoreId], int], caps: Mapping[StoreId, int]) -> dict[StoreId, Held]:
