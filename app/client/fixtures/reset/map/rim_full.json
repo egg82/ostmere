@@ -3139,6 +3139,10 @@
     "text": "can't run"
    },
    {
+    "word": "rule_job_over",
+    "text": "This job is over."
+   },
+   {
     "word": "rule_on",
     "text": "on now"
    },
