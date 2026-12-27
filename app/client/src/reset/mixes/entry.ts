@@ -2,7 +2,7 @@
 import { el, keyed, setText } from "../../ui/dom";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { firstFull, inHand, shareDone, whenText, type Card } from "../work/facts";
+import { dayJob, firstFull, inHand, shareDone, whenText, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
@@ -94,7 +94,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       mix.hidden = edit.hidden = says.mix === null;
       setText(offer, ctx.word("new_mix"));
       setText(draft, says.draft);
-      const by = ruled(ctx, view, day);
+      const long = dayJob(view), by = long ? null : ruled(ctx, view, day);
       if (by) {
         sayRuled(mixName, by);
         mix.setAttribute("aria-label", `${ctx.word("heading/which_mix")}: ${by.name}${by.rule}`);
@@ -108,8 +108,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, faded: false }))
         : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, faded: says.mix!.parts[i]?.faded ?? false })));
       const full = firstFull(view);
-      const job = by ? undefined : inHand(view);
-      drawState(says, job?.name ?? "", full ? ctx.word("hands_wasted", { item: full.name }) : "", job?.all_day ? lasts(ctx, job) : []);
+      const job = long ?? (by ? undefined : inHand(view));
+      drawState(says, job?.name ?? "", full ? ctx.word("hands_wasted", { item: full.name }) : "", long ? lasts(ctx, long) : []);
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();
     },
