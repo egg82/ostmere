@@ -19,7 +19,7 @@ from ....economy.plan import NIGHTFALL
 from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
-from ....economy.shares import NONE
+from ....economy.shares import NONE, Line
 from ....economy.state import Day, TapRule
 from ....economy.stores import NO_CAP, STRIPS, amount_in, cap
 from ....engine.core.ids import CardId, StoreId
@@ -118,12 +118,17 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
 
 
 def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
-    """The second at which what moves the store now is known to end: a load that lies runs out and no rule lays the next, the heap that a
-    card carries out of is gone, or a rate has moved all it ever will. None: nothing says it ends."""
+    """The second at which what moves the store now is known to end. None: nothing says it ends."""
+    return known_end(d, at, (line for line in at.table.lines if line.store == store))
+
+
+def known_end(d: Desk, at: Instant, lines: Iterable[Line]) -> int | None:
+    """The second at which the first of `lines` is known to end: a load that lies runs out and no rule lays the next, the heap that a
+    card carries out of is gone, or a rate has moved all it ever will. None: nothing says one ends."""
     town, now, ruled = at.town, at.town.economy.time, _ruled(d)
     ends = list[int]()
-    for line in at.table.lines:
-        if line.store != store or not line.want:
+    for line in lines:
+        if not line.want:
             continue
         card, end = d.catalogue.cards.get(CardId(line.source)), None
         if card and by_load(card) and card.id not in ruled:

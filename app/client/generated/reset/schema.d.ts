@@ -1182,6 +1182,8 @@ export interface components {
             need_out: components["schemas"]["Words"] | null;
             /** @description Opened, under "Why". Null: nothing to say of what brought it on. */
             brought: components["schemas"]["FeltOut"] | null;
+            /** @description Under "Why" too: when the need is over at the rate of now, said as beside a store (`need_ends`). Null: nothing is said. */
+            ends_at: components["schemas"]["At"] | null;
             /**
              * Helps
              * @description The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.

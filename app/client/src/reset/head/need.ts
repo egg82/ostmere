@@ -1,8 +1,9 @@
-// An opened need (SC83): why, the tiles of the jobs that end it, as on Tasks, and the player's rules that wait on it, as the Rules page has
+// An opened need (SC83): why and when it will be over, the tiles of the jobs that end it, as on Tasks, and the player's rules that wait on it, as the Rules page has
 // them at rest. A part with nothing in it has no heading.
 import { el, keyed, only, setText, tapFeedback } from "../../ui/dom";
 import { restLine, type Rest } from "../mixes/rules/rest";
 import { shownOf } from "../mixes/rules/shown";
+import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { leads } from "../talk/leads";
 import { CardRow } from "../work/card";
@@ -21,10 +22,11 @@ export class NeedPanel {
   readonly node = el("div", "head-panel need-panel");
   private readonly line = el("button", "rate-go");
   private readonly said = el("p", "need-line");
+  private readonly over = el("p", "need-line");
   private readonly cards = el("ul", "card-list");
   private readonly rules = el("ol", "rule-list");
   private readonly make = el("button", "quiet-button need-new");
-  private readonly why = part("need-why", this.line, this.said);
+  private readonly why = part("need-why", this.line, this.said, this.over);
   private readonly helps = part("need-helps", this.cards);
   private readonly rule = part("need-rule", this.rules, this.make);
   private readonly looked: Looked;
@@ -64,6 +66,9 @@ export class NeedPanel {
     this.line.hidden = !this.go;
     this.said.hidden = this.go !== null;
     setText(this.go ? this.line : this.said, brought?.text ?? "");
+    const ends = need?.ends_at ?? null;
+    this.over.hidden = ends === null;
+    setText(this.over, ends === null ? "" : this.ctx.word("need_ends", { t: span(ends - this.ctx.now()) }));
   }
 
   private drawHelps(view: View, need: Need | null): void {
