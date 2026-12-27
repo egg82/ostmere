@@ -31,16 +31,6 @@ def tap(save: Save, made: Catalogue, card: CardId) -> Save:
     return did(save, made, SetQueue((QueuedRun(card), *save.economy.orders.queue), True))
 
 
-@pytest.mark.parametrize("card", (FLOOR, WOOD))
-def test_a_rules_own_step_takes_none_of_the_entrys(town: Save, made: Catalogue, card: CardId) -> None:
-    ruled = on(did(town, made, SetRules(PLAYER, (TapRule(HOLDS, card),))), made, 60)
-    entry = QueuedTap(card) if made.cards[card].standing is None else QueuedRun(card)   # a tap would go before the rule (914)
-    save = did(ruled, made, SetQueue((entry,)))
-    assert counts(save) == [(card, 1)]
-    later = on(save, made, 1800)
-    assert counts(later) == [(card, 1)] and later != save
-
-
 def test_a_sent_list_cannot_move_or_drop_what_runs_and_an_old_count_is_taken(town: Save, made: Catalogue) -> None:
     save = tap(tap(town, made, FLOOR), made, WOOD)
     assert counts(did(save, made, SetQueue((QueuedRun(WOOD), QueuedTap(FLOOR, times=5))))) == [(FLOOR, 5), (WOOD, 1)]

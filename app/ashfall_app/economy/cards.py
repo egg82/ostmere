@@ -21,6 +21,7 @@ from .changes import admitted, ends, shift
 from .fires import between_loads, taken_along
 from .food import fed, noted, spared
 from .hands.by_share import by_share
+from .hands.days import credited
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .limits.runs import spent_on
@@ -250,7 +251,7 @@ def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP and not runs_by_tap(card), before=before_marks(town, card.id) if last else {}, trip=None if last or home else trip,
                     last_trip=trip if last or home else state.last_trip, next_party=trip.people if home and trip else state.next_party, owed=last or between_loads(town, card, stage))
     if (day := economy.days.get(PLAYER, Day(None))).tap == card.id:
-        economy = replace(economy, days={**economy.days, PLAYER: replace(day, tap=None if started_once(card) else day.tap, step=None)})
+        economy = replace(economy, days={**economy.days, PLAYER: replace(day, tap=None if started_once(card) else day.tap, step=None)}, orders=replace(economy.orders, queue=credited(economy.orders.queue, day, card.id)) if state.tapped else economy.orders)
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     for store, n in brought.items():

@@ -201,6 +201,14 @@ def in_next(queue: tuple[Queued, ...], card: CardId) -> int:
     return sum(entry.times for entry in queue if not isinstance(entry, QueuedMix) and entry.card == card)
 
 
+def credited(queue: tuple[Queued, ...], day: "Day", card: CardId) -> tuple[Queued, ...]:
+    """The queue once a round or a step that a rule had of the card is over. It is the entry's too where one asks for the job, and its count
+    goes down (951). One before the rules has its own round after this one (914). A round of an entry's own is counted where it ends."""
+    n = next((n for n, entry in enumerate(queue) if not isinstance(entry, QueuedMix) and entry.card == card and not entry.before_rules), None)
+    ruled = begun(queue, card) is None and any(isinstance(rule, TapRule) and rule.card == card for rule in day.rules)
+    return queue if n is None or not ruled else one_off(queue, n)
+
+
 def placed(queue: tuple[Queued, ...]) -> int | None:
     """Where the entry is that has the place before the rules."""
     return next((n for n, entry in enumerate(queue) if not isinstance(entry, QueuedMix) and entry.before_rules), None)

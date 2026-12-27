@@ -20,7 +20,7 @@ from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, line_use
-from .days import one_off, placed, same_job, stores_on
+from .days import credited, one_off, placed, same_job, stores_on
 
 HOUR = 3600
 SHORTEST = 300
@@ -227,7 +227,7 @@ def _rested(town: Town) -> Economy:
         if not work or not work.meets or not idle_need(town, town.plan.catalogue.cards[card]):
             continue
         n = next((n for n, e in under_way if e.card == card), None)
-        queue = economy.orders.queue if n is None else one_off(economy.orders.queue, n)
+        queue = credited(economy.orders.queue, day, card) if n is None else one_off(economy.orders.queue, n)
         return replace(barless(economy, card, tap=None if day.tap == card else day.tap), orders=replace(economy.orders, queue=queue))
     return economy
 
