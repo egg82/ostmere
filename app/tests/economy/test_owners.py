@@ -13,7 +13,7 @@ from ashfall_app.design.effects import Do, Effect, On, Per, PersonTarget
 from ashfall_app.design.parts.kept import Holder
 from ashfall_app.design.ids import EffectId, PersonId, StateId
 from ashfall_app.economy import plan
-from ashfall_app.economy.hands.hours import cost_in_hours
+from ashfall_app.economy.hands.hours import cost_in_hours, held_daily
 from ashfall_app.economy.owners import BY_WORKS, OWED, lacking, owing
 from ashfall_app.economy.limits.later import NOT_THE_TOWNS, OWED_RATES
 from ashfall_app.economy.hands.gives import handed
@@ -149,3 +149,10 @@ def test_a_rate_that_would_be_read_as_another_is_owed(of: Effect, says: str) -> 
 def test_a_rate_on_either_path_owes_nothing() -> None:
     assert not owing(small(rate("a", On.NEED, "fat", 1), rate("b", On.STORE, "fat", 1, Per.NIGHT), rate("c", On.CAP, "fat", 9, Per.STANDING),
                            rate("d", On.NEED, "fat", 2, Per.STANDING, Do.TIMES)))
+
+
+def test_what_the_piece_asks_of_its_holder_is_what_the_hold_of_the_player_takes(made: Catalogue) -> None:
+    told, holds = made.effects[EffectId("v-3/r_piece_claim")], [made.effects[EffectId(f"v-5/r_hold_{part}")] for part in ("roll", "piece")]
+    assert all(map(held_daily, holds)) and {e.unit for e in (told, *holds)} == {"hand_hours"}
+    amounts = [e.amount for e in holds]
+    assert amounts == [4, 1] and told.amount == 5

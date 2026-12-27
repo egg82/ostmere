@@ -25,6 +25,13 @@ def only(made: Catalogue, *names: str) -> Catalogue:
     return replace(made, effects={EffectId(n): made.effects[EffectId(n)] for n in names}, cards={}, people={}, bill=())
 
 
+def with_a_limit(made: Catalogue) -> Catalogue:
+    """The hair as it would be if it weren't a find: the limit of any other item."""
+    hair = "item:wolf_hair"
+    assert any(s.id == hair and s.fields["comes_by"] == "find" for s in made.screens)
+    return replace(made, screens=tuple(replace(s, fields={**s.fields, "comes_by": "scene"}) if s.id == hair else s for s in made.screens))
+
+
 def turns(made: Catalogue, economy: Economy, facts: dict[Name, Value], n: int = 1, by: str | None = None) -> Economy:
     for _ in range(n):
         economy = apply(economy, made, facts_of(made, facts), (SeasonTurned(BeatId(by) if by else None),)).economy
@@ -85,7 +92,7 @@ def test_a_save_that_was_given_the_once_rate_is_not_given_it_again(made: Catalog
     assert held(turns(one, old, {**CLEAR, (Fact.SEEN, "count_2"): True}, 2)) == (0, 0)
 
 
-@pytest.mark.parametrize(("pelts", "left", "hair"), [(0, 0, 0), (1, 0, 2), (36, 18, 36)])  # none, one, and more than the hair's store has room for
+@pytest.mark.parametrize(("pelts", "left", "hair"), [(0, 0, 0), (1, 0, 2), (36, 0, 72)])  # a find has no limit
 def test_those_in_the_store_are_combed_once_hair_is_known(made: Catalogue, pelts: int, left: int, hair: int) -> None:
     one = only(made, COMB)
     start = holding(wolf_pelts=pelts, wolf_hair=0, pelts=3, singed_coats=2)
@@ -106,12 +113,12 @@ def taken(made: Catalogue, one: Catalogue, economy: Economy, times: int = 1) -> 
 
 @pytest.mark.parametrize(("hair", "after"), [(34, (0, 36)), (35, (1, 35)), (36, (1, 36))])
 def test_a_pelt_waits_until_there_is_room_for_all_of_its_hair(made: Catalogue, hair: int, after: tuple[int, int]) -> None:
-    one = only(made, COMB)
+    one = only(with_a_limit(made), COMB)
     assert held(swept(one, holding(wolf_pelts=1, wolf_hair=hair), KNOWN)) == after
 
 
 def test_the_next_is_combed_whenever_the_hair_goes_down_and_one_long_step_is_many(made: Catalogue) -> None:
-    one = only(made, COMB)
+    one = only(with_a_limit(made), COMB)
     full = swept(one, holding(wolf_pelts=8, wolf_hair=36), KNOWN)
     assert held(full) == (8, 36)
     first = taken(made, one, full)
@@ -122,7 +129,7 @@ def test_the_next_is_combed_whenever_the_hair_goes_down_and_one_long_step_is_man
 @pytest.mark.parametrize(("hair", "after"), [(0, (1, 100)), (1, (1, 101)), (36, (2, 36))])
 def test_a_pelt_with_more_hair_than_the_store_can_hold_is_combed_whole_while_there_is_room(
         made: Catalogue, hair: int, after: tuple[int, int]) -> None:
-    one = only(made, COMB)
+    one = only(with_a_limit(made), COMB)
     one = replace(one, effects={EffectId(COMB): replace(one.effects[EffectId(COMB)], amount=Fraction(100))})
     combed = swept(one, holding(wolf_pelts=2, wolf_hair=hair), KNOWN)
     assert held(combed) == after and held(swept(one, combed, KNOWN)) == after

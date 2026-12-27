@@ -99,16 +99,16 @@ def test_one_step_counts_as_many_do(made: Catalogue) -> None:
 
 
 def taken(made: Catalogue, rate: str, economy: Economy, **more: Value) -> float:
-    """The percent of the player's day that the rate has, or for a season's rate the days it has."""
+    """The hours of the player's day that the rate has, or for a season's rate the days it has."""
     facts = LODGE | {(Fact.STATE, "lamps_1"): 4} | {(Fact.STATE, name): value for name, value in more.items()}
     loop = town(made, economy, facts)
-    return float(sum(p.of_day for p in parts_of(loop.now().town, (PLAYER,), {}, set()).get(PLAYER, ()) if p.source == rate)) * 100
+    return float(sum(p.of_day for p in parts_of(loop.now().town, (PLAYER,), {}, set()).get(PLAYER, ()) if p.source == rate) * 24)
 
 
-@pytest.mark.parametrize(("stones", "percent"), [(10, 0), (3, 4), (0, 8)])
-def test_each_plain_lamp_standing_in_takes_two_in_a_hundred(made: Catalogue, stones: int, percent: int) -> None:
+@pytest.mark.parametrize(("stones", "hours"), [(10, 0), (3, 1), (0, 2)])
+def test_each_plain_lamp_standing_in_takes_half_an_hour(made: Catalogue, stones: int, hours: int) -> None:
     after = lit(made, holding(ward_stones=stones), "road_1", {1: 4})
-    assert taken(made, "iv-7/r_lodge_plain_share", after) == percent
+    assert taken(made, "iv-7/r_lodge_plain_share", after) == hours
 
 
 def test_a_town_that_counted_nothing_is_charged_nothing(made: Catalogue) -> None:
