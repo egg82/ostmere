@@ -32,6 +32,8 @@ from .until import done_turns, is_there, queued_share
 
 PICKED_GONE = "picked_gone:"
 """Before the card's id in the tallies: it left Next without having started, which the strip still has to say."""
+MIX_GONE = "mix_gone:"
+"""As PICKED_GONE, before the id of a mix that left because none of its jobs can ever be done again (991)."""
 
 
 def begins(town: Town) -> Economy:
@@ -84,6 +86,7 @@ def _left(town: Town) -> Economy:
         counted_off = _stage_off(town, counted_off, n)
     queue = tuple(entry for entry in counted_off if not _gone(town, entry))
     unstarted = {PICKED_GONE + e.card: 1 for e in counted_off if isinstance(e, QueuedTap) and _gone(town, e) and _unstarted(town, e)}
+    unstarted |= {MIX_GONE + e.mix: 1 for e in counted_off if isinstance(e, QueuedMix) and _gone(town, e)}
     while (head := controlling(_queued(town, queue))) and isinstance(head, QueuedMix) and is_there(town, head.until):
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
