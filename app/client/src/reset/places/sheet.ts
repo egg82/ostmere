@@ -7,6 +7,7 @@ import { changeableOn, decidedRows, type Decided } from "../questions/changeable
 import { face } from "../scene/face";
 import type { Action } from "../shell/actions";
 import { partOpen } from "../shell/parts";
+import { held } from "../shell/focus";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "../work/doing";
 import { openOver } from "../work/onesheet";
@@ -36,6 +37,8 @@ export class PersonSheet {
   private toDay: ToDay | undefined;
   /** What the sheet opened over. */
   private over: HTMLElement | null = null;
+  /** The place pressed last, or "undo": the one with the busy mark while a move is on its way. */
+  private pressed = "";
   /** What takes the last move back. */
   private back: Action | null = null;
 
@@ -55,11 +58,12 @@ export class PersonSheet {
     this.node.addEventListener("close", () => { this.person = null; this.back = null; this.doing.forget(); });
   }
 
-  /** `tile` is on the page that it opens over. The caller draws it next. */
-  open(person: string, tile: HTMLElement): void {
+  /** `tile` is on the page that it opens over. Drawn before it is up, so that the keyboard finds something in it to stand on. */
+  open(person: string, tile: HTMLElement, back: Action | null = null): void {
     this.person = person;
-    this.back = null;
+    this.back = back;
     this.over = tile;
+    this.redraw();
     openOver(tile, this.node);
   }
 
@@ -83,6 +87,8 @@ export class PersonSheet {
     this.stays.hidden = p.can_go.length > 0 || p.stays === null;
     this.undo.hidden = this.back === null;
     this.undo.setAttribute("aria-label", ctx.word("undo"));
+    if (this.doing.busy && this.pressed === "undo") this.undo.setAttribute("aria-busy", "true");
+    else this.undo.removeAttribute("aria-busy");
     setText(this.pin, ctx.word(says.pinned ? "unpin" : "pin"));
     this.pin.hidden = says.pinned === null;
     setText(this.close, ctx.word("close"));
@@ -116,14 +122,18 @@ export class PersonSheet {
       ...p.crews_to_go.filter((c) => c.id !== day?.owner).map((c) => at(c.id, c.name)),
     ];
     if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { this.ownMix(day, back); } });
-    const now = this.ctx.word("now");
+    const now = this.ctx.word("now"), keep = held(this.places);
     fill(this.places, [p.person, now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), back], () => places.map((to) => {
-      const li = el("li"), tile = el(to.press ? "button" : "div", to.press ? "quiet-button person-place" : "person-place here", to.name);
+      const li = el("li"), tile = el(to.press ? "button" : "div", to.press ? "quiet-button person-place" : "person-place theirs", to.name);
       tile.dataset["place"] = to.id;
       if (to.press) {
         tile.setAttribute("type", "button");
-        if (this.doing.busy) tile.setAttribute("aria-busy", "true");
-        tile.addEventListener("click", to.press);
+        if (this.doing.busy && to.id === this.pressed) tile.setAttribute("aria-busy", "true");
+        tile.addEventListener("click", () => {
+          if (this.doing.busy) return;
+          this.pressed = to.id;
+          to.press!();
+        });
       } else {
         tile.setAttribute("aria-current", "true");
         tile.append(" ", el("span", "person-now", now));
@@ -131,6 +141,7 @@ export class PersonSheet {
       li.append(tile);
       return li;
     }));
+    keep?.(this.places);
   }
 
   /** The mix of theirs, or with none yet the editor on a new one: left without saving, nobody has moved. */
@@ -144,9 +155,7 @@ export class PersonSheet {
   private newTownMix(person: string, back: Action | null): void {
     this.node.close();
     this.toDay?.(newTown(person), "", () => {
-      this.open(person, this.over!);
-      this.back = back;
-      this.redraw();
+      this.open(person, this.over!, back);
       this.undo.focus();
     });
   }
@@ -160,8 +169,12 @@ export class PersonSheet {
   }
 
   private async takeBack(): Promise<void> {
+    if (this.doing.busy) return;
+    const from = this.places.querySelector<HTMLElement>("[aria-current]")?.dataset["place"];
+    this.pressed = "undo";
     if (!this.back || await this.doing.ask(this.back) !== "done") return;
     this.back = null;
     this.redraw();
+    this.places.querySelector<HTMLElement>(`[data-place="${from}"]`)?.focus();
   }
 }

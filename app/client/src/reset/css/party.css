@@ -64,7 +64,7 @@
 .choice::before { content: ""; position: absolute; left: .7rem; top: 1.05rem; width: .7rem; height: .7rem; box-sizing: border-box; border: 2px solid var(--ink-dim); border-radius: 50%; }
 .choice[aria-pressed="true"] { background: var(--press); box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .choice[aria-pressed="true"]::before { border-color: var(--ember-hot); background: var(--ember-hot); box-shadow: inset 0 0 0 2px var(--press); }
-:is(.choice, .candidate, .person-place)[aria-busy="true"] { box-shadow: inset 0 0 0 2px var(--ink-dim); cursor: progress; }
+:is(.choice, .candidate, .person-place, .person-undo)[aria-busy="true"] { box-shadow: inset 0 0 0 2px var(--ink-dim); cursor: progress; }
 .choice-name { display: block; font-weight: 500; color: var(--ink-hi); }
 .choice-effect { display: block; font-size: var(--t-meta); }
 .effects { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .75rem; margin: 0; font-size: var(--t-meta); }

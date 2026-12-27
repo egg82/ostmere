@@ -110,7 +110,7 @@ export class Townsfolk {
   private readonly pins: Set<string>;
   private tiles = new Map<string, TownsTile>();
   private sections = new Map<string, Section>();
-  private width = 0;
+  private row = 0;
   private view: View | null = null;
   private readonly still: Still;
   private readonly sheet: PersonSheet;
@@ -127,10 +127,11 @@ export class Townsfolk {
     const head = el("div", "people-head");
     head.append(this.title, this.search);
     this.node.append(head, this.list, this.nobody);
-    // how many tiles a row holds goes by the width, which the page has only once it is shown
+    // how many tiles a row holds goes by the width and the text's size, and the page has neither until it is shown
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => {
-      if (this.node.clientWidth === this.width) return;
-      this.width = this.node.clientWidth;
+      const list = this.list.querySelector<HTMLElement>(".town-tiles"), row = list ? across(list) : 0;
+      if (row === this.row) return;
+      this.row = row;
       this.say();
     }).observe(this.node);
   }
@@ -160,7 +161,7 @@ export class Townsfolk {
     const open = (owner: string): void => { this.toDay?.(owner); };
     const doing = this.still.say(new Map(shown.map((p) => [p.person, p.doing ?? ""])));
     this.sections = rekey(groups, (g) => g.key, this.sections, () => new Section(() => this.say()));
-    this.tiles = rekey(shown, (p) => p.person, this.tiles, (p) => new TownsTile(this.ctx, p.person, () => { this.sheet.open(p.person, this.node); this.say(); }));
+    this.tiles = rekey(shown, (p) => p.person, this.tiles, (p) => new TownsTile(this.ctx, p.person, () => { this.sheet.open(p.person, this.node); }));
     for (const g of groups) {
       const name = g.kind === "own" ? this.ctx.word("heading/own_mixes") : g.name;
       this.sections.get(g.key)!.drawHead(this.ctx, view, name, g.kind === "own" ? undefined : days.get(g.key), open);
