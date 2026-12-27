@@ -161,8 +161,9 @@ ORE, POTS = {"dig_ore", "dig_ore_iron"}, {"cook_pot", "pot_smoke", "pot_stew", "
 REACHES = {
     "i-2/r_fog_wall": {"drying_wall"}, "i-2/r_mary_wall": {"drying_wall"}, "i-3/r_drift_hunt": {"walk_snares"}, "i-6/r_knot": {"walk_snares"},
     "i-3/r_drift_dig": {"dig_roots"}, "i-4/r_fat_still": POTS, "ii-4/r_fat_over": POTS, "i-5/r_lamp_meals": POTS, "i-7/r_smoke_roots": {"pot_smoke"},
-    "i-7/r_stew_meals": {"pot_stew"}, "i-7/r_stew_lamp": {"pot_stew"}, "i-7/r_fat_meat": {"pot_fat"}, "iii-1/r_pot_fat": POTS,
-    "iii-7/r_children_burnt": POTS, "iii-7/r_table_meat": {"smoke_meat"}, "iii-7/r_table_no_meat": {"smoke_meat"}, "iii-1/r_ore_day": ORE, "iii-3/r_air_open": ORE, "iii-3/r_air_shut": ORE, "iii-3/r_air_hand_ore": ORE,
+    "i-7/r_stew_meals": {"pot_stew"}, "i-7/r_stew_lamp": {"pot_stew"}, "i-7/r_fat_meat": {"pot_fat"}, "iii-1/r_pot_yield_plain": POTS, "iii-1/r_pot_yield_fat": {"pot_fat"},
+    "iii-1/r_pot_yield_smoke": {"pot_smoke"}, "iii-1/r_pot_yield_stew": {"pot_stew"},
+    "iii-7/r_children_burnt": POTS, "iii-7/r_table_meat": {"smoke_meat"}, "iii-7/r_table_no_meat": {"smoke_meat"}, "iii-1/r_ore_day": ORE, "iii-3/r_air_shut": ORE,
     "iii-3/r_lewis_mine": ORE, "iii-5/r_gallery_low": ORE, "iv-4/r_down_ore": ORE, "iv-1/r_deep_lewis_forge": {"make_iron"},
     "iii-9/r_drop_stone": {"dig_stone"}}
 """From the words of each rate."""
