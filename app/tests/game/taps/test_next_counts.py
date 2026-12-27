@@ -15,8 +15,9 @@ from tests.game.taps.test_next_takes_all import HOLDS
 from tests.game.taps.test_tap_a_build import WOOD, did, hands, on
 from tests.game.taps.test_tap_a_build import made as made
 from tests.game.taps.test_tap_a_build import town as town
+from tests.story.conftest import made as whole
 
-__all__ = ["made", "town"]
+__all__ = ["made", "town", "whole"]
 
 
 def counts(save: Save) -> list[tuple[str, int]]:

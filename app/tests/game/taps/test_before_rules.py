@@ -15,7 +15,9 @@ from ashfall_app.game.actions import SetQueue, SetRules
 from ashfall_app.game.save import Save, decode, encode
 from tests.game.taps.test_a_step import FLOOR, TRACK, others
 from tests.game.taps.test_a_step import made as made
+from tests.game.taps.test_a_step import builds as builds
 from tests.game.taps.test_a_step import town as town
+from tests.game.taps.test_a_step import whole as whole
 from tests.game.taps.test_next_counts import counts, tap
 from tests.game.taps.test_next_takes_all import HOLDS
 from tests.game.taps.test_tap_a_build import SNARES, WOOD, did, hands, on

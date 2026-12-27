@@ -14,7 +14,9 @@ from ashfall_app.game.actions import SetQueue
 from ashfall_app.game.save import Save
 from tests.game.taps.test_a_step import FLOOR, done, others
 from tests.game.taps.test_a_step import made as steps_made
+from tests.game.taps.test_a_step import builds as builds
 from tests.game.taps.test_a_step import town as town
+from tests.game.taps.test_a_step import whole as whole
 from tests.game.taps.test_next_counts import counts, tap
 from tests.game.taps.test_tap_a_build import WOOD, did, hands, on, seen
 
