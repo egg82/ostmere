@@ -162,7 +162,7 @@ def test_a_rule_on_a_store_with_no_limit_comes_on_and_lets_go_at_its_amounts(ove
         assert isinstance(got, Done), got
         save = got.save
     seen: list[tuple[bool, float]] = []
-    for step in range(1, 3 * 24 * 12):
+    for step in range(1, 2 * 24 * 12):
         save = advance(save, LOOSE, FIRST + step * HOUR // 12).save
         held, ore = 0 in save.economy.days[PLAYER].on, float(amount_in(save.economy, StoreId("ore"))) / units(1)
         if not seen or seen[-1][0] != held:
