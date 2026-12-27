@@ -77,7 +77,7 @@ def test_one_that_waits_for_something_else_or_is_not_the_players_to_work_doesnt(
 def test_one_left_alone_says_how_much_of_it_is_done():
     catalogue = made()
     [card] = [c for c in view(under_way(catalogue, CardState(work=Segment(0, 2 * 3600 * 1000, 0))), catalogue).cards if c.card == SHED]
-    assert (card.nobody_on, card.done_work) == (True, 2 * 3600)
+    assert card.progress is not None and (card.nobody_on, card.progress.done_ms, card.progress.gain_ms) == (True, 2 * 3600 * 1000, 0)
 
 
 def test_one_left_that_no_tap_takes_up_says_when_the_hands_are_free_again():

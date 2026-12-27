@@ -35,10 +35,10 @@ def test_no_row_before_the_opening_shows_it(made: Catalogue) -> None:
     assert rows(made) == {}
 
 
-@pytest.mark.parametrize("first", [0, 4, 8])
+@pytest.mark.parametrize("first", range(0, 12, 2))
 def test_a_row_names_only_cards_on_screen_that_raise_it(made: Catalogue, first: int) -> None:
     raised = 0
-    for seed in range(first, first + 4):
+    for seed in range(first, first + 2):
         got = view(random_save(made, seed, False), made)
         for row in got.skills:
             cards: list[Card] = [made.cards[c] for c in row.raised_by]

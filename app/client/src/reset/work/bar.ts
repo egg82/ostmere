@@ -4,16 +4,12 @@ import { el } from "../../ui/dom";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "./every/day";
-import { atHour, type Card, endsOf, handsOn, underWay, worked } from "./facts";
+import { atHour, barEnds, type Card, handsOn, shareDone } from "./facts";
 
 /** A fill that takes fewer seconds than this would flicker: the bar stands full instead. */
 const SHORTEST = 2;
-
-/** How much of it is filled. A round of the mix goes at its share's pace, so its seconds left aren't its work left. */
-function doneOf(card: Card, view: View, ends: number, left: number): number {
-  if (card.done_work === null) return Math.max(0, 1 - left / card.work);
-  return 1 - (1 - card.done_work / card.work) * left / Math.max(1, ends - view.at);
-}
+/** A bar has this many marks at most (898). */
+const MOST_MARKS = 48;
 
 export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Card, view: View): void } {
   const node = el("span", "card-track");
@@ -38,33 +34,46 @@ export function timeBar(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
     node.replaceChildren(bar);
   }
 
+  /** A mark at each step's end, over whatever fill there is (898). */
+  const marks = el("span", "card-notches");
+  function notch(steps: number | null): void {
+    if (steps === null || steps < 2) { marks.remove(); return; }
+    marks.style.setProperty("--steps", String(Math.min(steps, MOST_MARKS)));
+    if (node.lastElementChild !== marks) node.append(marks);
+  }
+
+  function fillOf(card: Card, view: View): void {
+    // the player's own round of one runs to its end once, as in the opening (854)
+    if (everyDay(card) && !handsOn(view, card)) { until = null; turn(card.fill); return; }
+    turning = "";
+    if (atHour(view, card)) {
+      until = null;
+      node.replaceChildren(el("span", "card-fill whole"));
+      return;
+    }
+    const ends = barEnds(card);
+    if (!card.progress || ends === null) {
+      until = null;
+      if (!card.progress) { node.replaceChildren(); return; }
+      node.style.setProperty("--done", String(shareDone(card, ctx.now())));
+      node.replaceChildren(el("span", "card-fill still"));
+      return;
+    }
+    const left = Math.max(0, ends - ctx.now()), done = String(shareDone(card, ctx.now()));
+    node.style.setProperty("--done", done);   // the still form, for reduced motion
+    if (until === ends) return;
+    until = ends;
+    const fill = el("span", "card-fill");
+    fill.style.setProperty("--from", done);
+    fill.style.setProperty("--left", `${left}s`);
+    node.replaceChildren(fill);
+  }
+
   return {
     node,
     draw: (card, view) => {
-      // the player's own round of one runs to its end once, as in the opening (854)
-      if (everyDay(card) && !handsOn(view, card)) { until = null; turn(card.fill); return; }
-      turning = "";
-      if (atHour(view, card)) {
-        until = null;
-        node.replaceChildren(el("span", "card-fill whole"));
-        return;
-      }
-      const ends = endsOf(view, card);
-      if (card.work > 0 && card.done_work !== null && underWay(view, card) && !worked(view, card)) {
-        until = null;
-        node.style.setProperty("--done", String(card.done_work / card.work));
-        node.replaceChildren(el("span", "card-fill still"));
-        return;
-      }
-      if (ends === null || card.work === 0) { until = null; node.replaceChildren(); return; }
-      const left = Math.max(0, ends - ctx.now()), done = String(doneOf(card, view, ends, left));
-      node.style.setProperty("--done", done);   // the still form, for reduced motion
-      if (until === ends) return;
-      until = ends;
-      const fill = el("span", "card-fill");
-      fill.style.setProperty("--from", done);
-      fill.style.setProperty("--left", `${left}s`);
-      node.replaceChildren(fill);
+      fillOf(card, view);
+      notch(card.steps);
     },
   };
 }

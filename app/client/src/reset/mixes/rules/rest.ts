@@ -17,8 +17,8 @@ export function restLine(ctx: ScreenContext, hooks: Hooks, now: () => RuleShown)
   const card = el("span"), why = el("small", "rule-why"), stopped = el("small", "rule-stopped");
   tap.setAttribute("aria-expanded", "false");
   tap.append(waits, small, also, alsoMarks);
-  run.append(mix, card, why, stopped);
-  node.append(number, tap, arrow(), run, el("span", "rule-chev"));
+  run.append(mix, card, why);
+  node.append(number, tap, arrow(), run, el("span", "rule-chev"), stopped);
 
   const marks = (into: HTMLElement, shown: RuleShown, thing: Thing | null): void => {
     setText(into, thing?.store ? shown.marks(thing.store.on) : "");

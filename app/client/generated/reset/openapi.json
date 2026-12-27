@@ -1610,7 +1610,6 @@
             "type": "integer"
           },
           "stages": {
-            "description": "Empty for a card that goes on for as long as it has a share.",
             "items": {
               "$ref": "#/components/schemas/Stage"
             },
@@ -1661,7 +1660,6 @@
             ]
           },
           "out": {
-            "description": "The people out on it.",
             "items": {
               "$ref": "#/components/schemas/Thing"
             },
@@ -1781,6 +1779,38 @@
             ],
             "title": "Tap Takes"
           },
+          "rest_takes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rest Takes"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "step_ends_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "one_tap": {
             "anyOf": [
               {
@@ -1789,8 +1819,7 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."
+            ]
           },
           "blocked": {
             "anyOf": [
@@ -1888,6 +1917,10 @@
             "description": "Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.",
             "title": "Theirs"
           },
+          "in_next": {
+            "title": "In Next",
+            "type": "integer"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1896,8 +1929,7 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."
+            ]
           },
           "glows": {
             "description": "The page marks it as the next to tap: at most one card is, and none that was ever done.",
@@ -1937,16 +1969,16 @@
             "description": "How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.",
             "title": "Times"
           },
-          "done_work": {
+          "progress": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/HandSeconds"
+                "$ref": "#/components/schemas/Progress"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither."
+            "description": "The bar of a job under way. Null: it has none."
           },
           "work_a_day": {
             "anyOf": [
@@ -2049,6 +2081,9 @@
           "laid_for",
           "share_ask",
           "tap_takes",
+          "rest_takes",
+          "steps",
+          "step_ends_at",
           "one_tap",
           "blocked",
           "unmet_need",
@@ -2060,13 +2095,14 @@
           "mixable",
           "crews_job",
           "theirs",
+          "in_next",
           "queue_as",
           "glows",
           "in_sight",
           "may_queue",
           "opens_at",
           "times",
-          "done_work",
+          "progress",
           "work_a_day",
           "gives",
           "makes",
@@ -2608,6 +2644,15 @@
               "$ref": "#/components/schemas/Rule"
             },
             "title": "Rules",
+            "type": "array"
+          },
+          "jobs_over": {
+            "default": [],
+            "description": "The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Jobs Over",
             "type": "array"
           },
           "passed": {
@@ -5666,6 +5711,37 @@
         "title": "Problem",
         "type": "object"
       },
+      "Progress": {
+        "additionalProperties": false,
+        "description": "What is done of a bar's work at `since` and how fast it goes on. The bar is done_ms / whole_ms, and nothing else says it.",
+        "properties": {
+          "since": {
+            "$ref": "#/components/schemas/At"
+          },
+          "done_ms": {
+            "description": "Thousandths of a second of one person's work, as `gain_ms` and `whole_ms` are.",
+            "title": "Done Ms",
+            "type": "integer"
+          },
+          "gain_ms": {
+            "description": "A second. 0: it stands.",
+            "title": "Gain Ms",
+            "type": "integer"
+          },
+          "whole_ms": {
+            "title": "Whole Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "since",
+          "done_ms",
+          "gain_ms",
+          "whole_ms"
+        ],
+        "title": "Progress",
+        "type": "object"
+      },
       "Question": {
         "additionalProperties": false,
         "description": "Nothing is paid until the player confirms an answer.",
@@ -6074,7 +6150,7 @@
       },
       "RunEntry": {
         "additionalProperties": false,
-        "description": "A line of the mix, run once. The game keeps the count of what is done.",
+        "description": "A line of the mix, run `times` times. The game keeps what is done of a round.",
         "properties": {
           "kind": {
             "const": "run",
@@ -6083,11 +6159,24 @@
           },
           "card": {
             "$ref": "#/components/schemas/Id"
+          },
+          "times": {
+            "description": "As a tap's.",
+            "minimum": 1,
+            "title": "Times",
+            "type": "integer"
+          },
+          "before_rules": {
+            "default": false,
+            "description": "As a tap's.",
+            "title": "Before Rules",
+            "type": "boolean"
           }
         },
         "required": [
           "kind",
-          "card"
+          "card",
+          "times"
         ],
         "title": "RunEntry",
         "type": "object"
@@ -6134,7 +6223,28 @@
           },
           "work": {
             "$ref": "#/components/schemas/HandSeconds",
-            "description": "The whole of the run."
+            "description": "The whole of one round."
+          },
+          "times": {
+            "description": "As on a tap's row.",
+            "title": "Times",
+            "type": "integer"
+          },
+          "before_rules": {
+            "description": "As on a tap's row.",
+            "title": "Before Rules",
+            "type": "boolean"
+          },
+          "after_job": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "As on a tap's row."
           },
           "lacks": {
             "description": "As on a tap's row.",
@@ -6143,6 +6253,17 @@
             },
             "title": "Lacks",
             "type": "array"
+          },
+          "held": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "As on a tap's row."
           }
         },
         "required": [
@@ -6151,7 +6272,11 @@
           "name",
           "done_work",
           "work",
-          "lacks"
+          "times",
+          "before_rules",
+          "after_job",
+          "lacks",
+          "held"
         ],
         "title": "RunRow",
         "type": "object"
@@ -7340,6 +7465,11 @@
             "title": "Rounded Up",
             "type": "boolean"
           },
+          "find": {
+            "description": "It comes by a find: the page lists it after the others, and not at all with none left.",
+            "title": "Find",
+            "type": "boolean"
+          },
           "went_out": {
             "description": "What has gone out for want of it, in the order it went.",
             "items": {
@@ -7381,6 +7511,7 @@
           "split",
           "rated",
           "rounded_up",
+          "find",
           "went_out",
           "untimed",
           "wolves"
@@ -7608,16 +7739,23 @@
           "card": {
             "$ref": "#/components/schemas/Id"
           },
-          "until_stages": {
-            "description": "Stages of the card done in all.",
-            "title": "Until Stages",
+          "times": {
+            "description": "How often it is still to be done, with the one under way: that one stays, whatever is sent.",
+            "minimum": 1,
+            "title": "Times",
             "type": "integer"
+          },
+          "before_rules": {
+            "default": false,
+            "description": "As its row has it. It keeps the place, or leaves it by being left out, and none is put there by a list.",
+            "title": "Before Rules",
+            "type": "boolean"
           }
         },
         "required": [
           "kind",
           "card",
-          "until_stages"
+          "times"
         ],
         "title": "TapEntry",
         "type": "object"
@@ -7660,10 +7798,31 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
-          "until_stages": {
-            "description": "Stages of the card done in all.",
-            "title": "Until Stages",
+          "times": {
+            "description": "How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps.",
+            "title": "Times",
             "type": "integer"
+          },
+          "before_rules": {
+            "description": "It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on.",
+            "title": "Before Rules",
+            "type": "boolean"
+          },
+          "after_job": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Thing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands."
+          },
+          "answered": {
+            "description": "An answer picked it: it can't be moved or taken out.",
+            "title": "Answered",
+            "type": "boolean"
           },
           "lacks": {
             "description": "The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.",
@@ -7672,6 +7831,17 @@
             },
             "title": "Lacks",
             "type": "array"
+          },
+          "held": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why a flag keeps it back. Null: none does, or somebody is on it."
           },
           "all_day": {
             "description": "It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.",
@@ -7683,8 +7853,12 @@
           "kind",
           "card",
           "name",
-          "until_stages",
+          "times",
+          "before_rules",
+          "after_job",
+          "answered",
           "lacks",
+          "held",
           "all_day"
         ],
         "title": "TapRow",
@@ -8293,7 +8467,8 @@
           "party",
           "day",
           "days",
-          "nothing"
+          "nothing",
+          "held"
         ],
         "title": "Wait",
         "type": "string"
@@ -8349,7 +8524,6 @@
           "not_offered",
           "bad_shape",
           "unknown_card",
-          "not_opening",
           "queue_full",
           "queued",
           "not_built"

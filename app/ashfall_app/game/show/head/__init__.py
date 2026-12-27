@@ -25,7 +25,7 @@ from ....story.lines import speaks
 from ...told import Beside, CampView, EndView, FeltOutView, FeltView, LinkTo, Spoken, Voice
 from ...screen import SkillView, StoreView
 from ...views.choices import CardView
-from ...work import in_next, queues_as
+from ...work import queues_as
 from ..desk import Desk
 from ..kept import asked_skills
 from .store import raid_said, store_view
@@ -80,7 +80,7 @@ def _out(d: Desk, need: Need, told: NeedTold) -> FeltOutView | None:
     if paused is None:
         return None
     rate = d.catalogue.effects[fill.rate]
-    card = next((c.id for c in d.cards if in_next(c) and queues_as(c, d.facts) and gives_burned(c, rate, d.facts.holds)), None)
+    card = next((c.id for c in d.cards if queues_as(c, d.facts) and gives_burned(c, rate, d.facts.holds)), None)
     return FeltOutView(text.replace("{n}", str(math.ceil(Fraction(paused.resume_at, QUANTITY_SCALE)))), None if card is None else Beside(LinkTo.CARD, card))
 
 
@@ -142,7 +142,7 @@ def _began(learned: Learned, effects: Mapping[EffectId, Effect], level: int) -> 
 def stores(d: Desk) -> tuple[StoreView, ...]:
     camp = _camp_store(d)
     return tuple(replace(store_view(d, store), camp=store == camp, raid=raid_said(d, store),
-                         rounded_up=store in d.catalogue.rounded_up) for store in d.stores)
+                         rounded_up=store in d.catalogue.rounded_up, find=store in d.catalogue.finds) for store in d.stores)
 
 
 PAYS = "camp_pays:"

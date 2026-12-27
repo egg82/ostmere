@@ -48,7 +48,7 @@
 {"id": "bag_ask.4.3", "in": "bag_ask", "seq": 4, "who": "mary", "when": "ash_to=larder", "text": "If it's sown, it can wait on the larder shelf until the fog's in. It's been dry in there since the wall was limed with ash.", "from": "new"}
 {"id": "bag_ask.4.4", "in": "bag_ask", "seq": 4, "who": "mary", "when": "always", "text": "If it's sown, it can wait on the shelf with the other two until the fog's in.", "from": "new"}
 {"id": "card_bag", "in": "card:o_bag", "seq": 1, "who": "telling", "when": "always", "text": "What should Mary do with the last bag of barley?", "from": "new"}
-{"id": "card_bag_told", "in": "card:o_bag", "seq": 2, "who": "telling", "when": "always", "text": "Mary will remember what you said when the other two bags come up. A bag that's tied up can still be ground, until the day it's sown.", "from": "new"}
+{"id": "card_bag_told", "in": "card:o_bag", "seq": 2, "who": "telling", "when": "always", "text": "A bag that's tied up can still be ground, until the day it's sown.", "from": "new"}
 {"id": "btn_bag_grind", "in": "card:o_bag=grind", "seq": 1, "who": "telling", "when": "always", "text": "Grind it for bread", "from": "new"}
 {"id": "card_bag_grind", "in": "card:o_bag=grind", "seq": 2, "who": "telling", "when": "always", "text": "About {n} flat cakes. The road crew can eat where it works, and the road finishes about half a day sooner.", "from": "new", "fills": {"n": {"from": "flat cakes from one bag", "example": "40"}}}
 {"id": "btn_bag_sow", "in": "card:o_bag=sow", "seq": 1, "who": "telling", "when": "always", "text": "Tie it up and sow it", "from": "new"}
@@ -56,7 +56,7 @@
 {"id": "card_bag_to_grind", "in": "card:o_bag>grind", "seq": 2, "who": "telling", "when": "always", "text": "About {n} flat cakes, and two fewer beds of barley in the Still. It can't be changed back.", "from": "new", "fills": {"n": {"from": "flat cakes from one bag", "example": "40"}}}
 {"id": "o_bag_grind.1", "in": "o_bag=grind", "seq": 1, "who": "mary", "when": "always", "text": "Take the other handle. It goes round to the left. Stop when it stops sounding like gravel.", "from": "new"}
 {"id": "o_bag_sow.1", "in": "o_bag=sow", "seq": 1, "who": "mary", "when": "always", "text": "All right. Put your finger there while I tie the knot.", "from": "new"}
-{"id": "o_bag_left.1", "in": "o_bag=left", "seq": 1, "who": "mary", "when": "always", "text": "I've tied the barley up for sowing. It was only one bag, but I'd have liked to be told.", "from": "path"}
+{"id": "o_bag_left.1", "in": "o_bag=left", "seq": 1, "who": "mary", "when": "always", "text": "I had the string in my hand until dark. I've tied the barley up for sowing.", "from": "path"}
 {"id": "o_bag_to_grind.1", "in": "o_bag>grind", "seq": 1, "who": "mary", "when": "always", "text": "I'll untie it, then. The quern's on the floor behind you.", "from": "new"}
 {"id": "bag_after.1", "in": "bag_after", "seq": 1, "who": "telling", "when": "bag_way=grind", "text": "Mary carries the first flat cakes out to the road under a cloth, still hot. The crew sits down along the edge stones. It's the first bread anybody has had here.", "from": "new"}
 {"id": "bag_after.1.2", "in": "bag_after", "seq": 1, "who": "telling", "when": "o_bag=left", "text": "At noon the road crew walks home for the pot. The three bags are on the shelf over Mary's fire, all tied with the same string. Robert comes in last and sits down with his bowl.", "from": "new"}
@@ -125,7 +125,6 @@
 {"id": "road_dusk.3", "in": "road_dusk", "seq": 3, "who": "robert", "when": "season!=clear", "text": "You can't see the end of the road from here. I'd finish it by feel, then.", "from": "path"}
 {"id": "road_dusk.3.2", "in": "road_dusk", "seq": 3, "who": "robert", "when": "always", "text": "There's light for one more length. I'd finish it now, then.", "from": "path"}
 {"id": "card_light.2", "in": "card:o_light", "seq": 1, "who": "telling", "when": "always", "text": "There's an hour of daylight left, and two lengths of road to go.", "from": "path"}
-{"id": "card_light_told", "in": "card:o_light", "seq": 2, "who": "telling", "when": "always", "text": "Whatever the crew does tonight, it'll show on them in the morning.", "from": "new"}
 {"id": "row_o_light", "in": "row:o_light", "seq": 1, "who": "telling", "when": "always", "text": "Does the crew press on after sundown?", "from": "new"}
 {"id": "btn_light_press", "in": "card:o_light=press", "seq": 1, "who": "telling", "when": "always", "text": "Press on", "from": "new"}
 {"id": "card_light_press.2", "in": "card:o_light=press", "seq": 2, "who": "telling", "when": "always", "text": "One of the two goes down tonight, and the road ends half a day sooner, and that's half a day more for drying wood before the fog. The crew sleeps badly and works 50% slower in the morning, and the food at the road's end is left out for the pack.", "from": "new"}
@@ -180,7 +179,6 @@
 {"id": "B17.10", "in": "B17", "seq": 11, "who": "lucy", "when": "always", "text": "We can go out and look for him now, or we can go when it's light. You say which. I'll get the boots.", "from": "new"}
 {"id": "card_row_anne.1", "in": "card:row_anne", "seq": 1, "who": "telling", "when": "always", "text": "Anne, who looks after the lamp. She works on the road.", "from": "new"}
 {"id": "card_search_above", "in": "card:o_search", "seq": 1, "who": "telling", "when": "always", "text": "Robert went out to the end of the road and hasn't come back. There are wolf prints beside it.", "from": "path"}
-{"id": "card_search_told", "in": "card:o_search", "seq": 2, "who": "telling", "when": "always", "text": "Anne will want to know what was done.", "from": "path"}
 {"id": "row_o_search", "in": "row:o_search", "seq": 1, "who": "telling", "when": "always", "text": "When do you go out to look for Robert?", "from": "new"}
 {"id": "btn_search_yes", "in": "card:o_search=search", "seq": 1, "who": "telling", "when": "always", "text": "Search for Robert in the dark", "from": "path"}
 {"id": "card_search_yes", "in": "card:o_search=search", "seq": 2, "who": "telling", "when": "always", "text": "At least two people go out to the last stretch. The pack may still be there, and one of them could be hurt. None of them can die.", "from": "new"}
@@ -207,7 +205,7 @@
 {"id": "search_hurt.3.2", "in": "search_dark=one_hurt", "seq": 3, "who": "lucy", "when": "search_hurt=player | sent:search_dark=player & player_is=town", "text": "Hold it up higher than your head. It wants washing, and then you're lying down for {n} days.", "from": "new", "fills": {"n": {"from": "days laid up by the pack", "example": "2"}}}
 {"id": "search_hurt.3.3", "in": "search_dark=one_hurt", "seq": 3, "who": "thomasina", "when": "always", "text": "Sit down, Martin. We'll see to that arm.", "from": "new"}
 {"id": "card_lamp", "in": "card:o_lamp", "seq": 1, "who": "telling", "when": "always", "text": "Anne is sitting at the end of the road, and she'll stay there until it's light. Will you sit with her?", "from": "new"}
-{"id": "card_lamp_told", "in": "card:o_lamp", "seq": 2, "who": "telling", "when": "always", "text": "She won't ask anyone to come. She'll know who did.", "from": "path"}
+{"id": "card_lamp_told", "in": "card:o_lamp", "seq": 2, "who": "telling", "when": "always", "text": "She won't ask anyone to come.", "from": "path"}
 {"id": "btn_lamp_sit", "in": "card:o_lamp=sit", "seq": 1, "who": "telling", "when": "always", "text": "Sit with Anne", "from": "new"}
 {"id": "card_lamp_sit", "in": "card:o_lamp=sit", "seq": 2, "who": "telling", "when": "always", "text": "It takes the night. You can search first and still go.", "from": "new"}
 {"id": "btn_lamp_no", "in": "card:o_lamp=no", "seq": 1, "who": "telling", "when": "always", "text": "Stay in", "from": "new"}

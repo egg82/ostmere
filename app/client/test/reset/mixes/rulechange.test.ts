@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
 import { changed, type Page } from "../page";
 import { all, atRest, ITEM, mark, nudge, onScreen, onStore, open, press, reads, rows, rulesPage, sent, share, type, unit, units, withRules, type Rule } from "./rules";
+import { handleOf, menuOf, step } from "../press/handle";
 
 const HELD: Rule[] = [
   { kind: "mix", and_when: null, when: onStore("s01", false, units(2), units(4), "red paint"), mix: "m2" },
@@ -28,7 +29,7 @@ assert.equal(fakeDocument.activeElement, part(p, 0, ".rule-close"));
 assert.equal(part(p, 0, ".rule-close").getAttribute("aria-expanded"), "true");
 open(rows(p)[1]!);
 assert.deepEqual(openRows(p), [1]);
-part(p, 1, ".queue-up").dispatchEvent(Object.assign(new FakeEvent("keydown"), { key: "Escape" }));
+part(p, 1, ".rule-out").dispatchEvent(Object.assign(new FakeEvent("keydown"), { key: "Escape" }));
 assert.deepEqual([openRows(p), fakeDocument.activeElement], [[], part(p, 1, ".rule-tap")]);
 open(rows(p)[1]!);
 press(part(p, 1, ".rule-close"));
@@ -50,34 +51,29 @@ assert.ok(/\.rule-row:not\(\.open\) \.rule-line \{[^}]*min\(5\.7rem, 32vw\) min\
 // and opened there, what it runs stands under what it waits on
 assert.ok(/@container \(max-width: 16em\) \{[^@]*\.rule-to \+ \.rule-choose \{ grid-column: 2; grid-row: 2; \}/.test(readFileSync("src/reset/css/rules.css", "utf8")));
 
-// up and down say which way they go
-const styled = readFileSync("src/reset/css/rules.css", "utf8");
-assert.ok(/:is\(\.queue-up, \.queue-down\)::before \{ content: ""/.test(styled));
-assert.ok(/\.queue-down::before \{[^}]*rotate\(225deg\)/.test(styled));
+// the handle is a finger wide, and a drag by it moves no page
+assert.ok(/\.row-grip \{[^}]*width: 2\.75rem; min-height: 44px;/.test(readFileSync("src/reset/css/moves.css", "utf8")));
+assert.ok(/\.rule-handle \{[^}]*touch-action: none;/.test(readFileSync("src/css/shared/handle.css", "utf8")));
 
-// moved and deleted, the whole list each time. The one that moved stays open, with the keyboard on the button that moved it
+// moved and deleted, the whole list each time. The one that moved stays open, with the keyboard on its handle
 open(rows(p)[0]!);
-const down = part(p, 0, ".queue-down");
-down.focus();
-assert.deepEqual(await sent(p, () => { press(down); }), all([high, low, wet, other]));
-assert.deepEqual([openRows(p), fakeDocument.activeElement === down], [[1], true]);
-assert.deepEqual(await sent(p, () => { press(part(p, 1, ".queue-up")); }), all([low, high, wet, other]));
-assert.deepEqual(await sent(p, () => { press(part(p, 0, ".queue-up")); }), [], "the first has nowhere to go");
-assert.equal(part(p, 0, ".queue-up").getAttribute("aria-disabled"), "true");
-open(rows(p)[3]!);
-assert.equal(part(p, 3, ".queue-down").getAttribute("aria-disabled"), "true");
-assert.deepEqual([".queue-up", ".queue-down"].map((c) => part(p, 3, c).getAttribute("aria-label")), ["Move up", "Move down"]);
+const moving = rows(p)[0]!;
+assert.deepEqual(await sent(p, () => { step(moving, 1); }), all([high, low, wet, other]));
+assert.deepEqual([openRows(p), fakeDocument.activeElement === handleOf(moving)], [[1], true]);
+assert.deepEqual(await sent(p, () => { step(rows(p)[1]!, -1); }), all([low, high, wet, other]));
+assert.deepEqual(await sent(p, () => { step(rows(p)[0]!, -1); }), [], "the first has nowhere to go");
+assert.equal(menuOf(rows(p)[0]!)[0]!.disabled, true);
+assert.deepEqual(menuOf(rows(p)[0]!).map((b) => b.textContent), ["Move up", "Move down"]);
+assert.equal(handleOf(rows(p)[3]!), null, "otherwise has no handle");
 open(rows(p)[1]!);
 assert.equal(part(p, 1, ".rule-out").textContent, "Delete");
 assert.deepEqual(await sent(p, () => { press(part(p, 1, ".rule-out")); }), all([low, wet, other]));
 
 // otherwise stays last (SC75): the rule above it has no way down, and it has no way up
 p = await opened();
-open(rows(p)[2]!);
-assert.equal(part(p, 2, ".queue-down").getAttribute("aria-disabled"), "true");
-assert.deepEqual(await sent(p, () => { press(part(p, 2, ".queue-down")); }), []);
-open(rows(p)[3]!);
-assert.equal(part(p, 3, ".queue-up").getAttribute("aria-disabled"), "true");
+assert.equal(menuOf(rows(p)[2]!)[1]!.disabled, true);
+assert.deepEqual(await sent(p, () => { step(rows(p)[2]!, 1); }), []);
+assert.equal(handleOf(rows(p)[3]!), null);
 
 // Delete: the keyboard goes to the rule that takes the place, and after the last one to "New rule"
 p = await opened();
@@ -122,7 +118,7 @@ open(rows(larger)[0]!);
 assert.deepEqual(reads(rows(larger)[0]!, "until"), ["4", "2%", "units"]);
 const was = larger.server.open.bind(larger.server);
 larger.server.act = () => was().then((got) => changed(got, (v) => ({ ...v, stores: v.stores.map((s) => (s.store === "s01" ? { ...s, cap: 400 * ITEM } : s)) })));
-await sent(larger, () => { press(part(larger, 0, ".queue-down")); });
+await sent(larger, () => { step(rows(larger)[0]!, 1); });
 open(rows(larger)[0]!);
 assert.deepEqual(reads(rows(larger)[0]!, "until"), ["4", "1%", "units"]);
 open(rows(larger)[1]!);
@@ -131,7 +127,7 @@ assert.equal(atRest(rows(larger)[2]!)[1], "The long wet");
 
 // no answer: the line says so
 p.server.act = () => Promise.reject(new Error("no network"));
-await sent(p, () => { press(part(p, 0, ".queue-down")); });
+await sent(p, () => { step(rows(p)[0]!, 1); });
 assert.equal(p.root.querySelector(".mix-rules > .refused")!.textContent, "The game didn't answer. What you did may not have been saved.");
 
 // a side tapped while a step is on its way is what is kept

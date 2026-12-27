@@ -142,6 +142,9 @@
     "laid_for": null,
     "share_ask": false,
     "tap_takes": null,
+    "rest_takes": null,
+    "steps": null,
+    "step_ends_at": null,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -153,13 +156,14 @@
     "mixable": true,
     "crews_job": false,
     "theirs": null,
+    "in_next": 0,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
     "opens_at": null,
     "times": null,
-    "done_work": null,
+    "progress": null,
     "work_a_day": null,
     "gives": [],
     "makes": [],
@@ -337,6 +341,9 @@
     "laid_for": null,
     "share_ask": false,
     "tap_takes": null,
+    "rest_takes": null,
+    "steps": null,
+    "step_ends_at": null,
     "one_tap": null,
     "blocked": null,
     "unmet_need": null,
@@ -348,13 +355,14 @@
     "mixable": true,
     "crews_job": false,
     "theirs": null,
+    "in_next": 0,
     "queue_as": null,
     "glows": false,
     "in_sight": false,
     "may_queue": false,
     "opens_at": null,
     "times": null,
-    "done_work": null,
+    "progress": null,
     "work_a_day": null,
     "gives": [],
     "makes": [],
@@ -394,6 +402,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -432,6 +441,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -470,6 +480,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -503,6 +514,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -541,6 +553,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -579,6 +592,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -626,6 +640,7 @@
     ],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -667,6 +682,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -712,6 +728,7 @@
     "mix_has": null,
     "job_has": null,
     "rules": [],
+    "jobs_over": [],
     "passed": [],
     "rule_on": null,
     "holding": [],
@@ -1420,12 +1437,16 @@
     "text": "Under way"
    },
    {
-    "word": "heading/could_start",
-    "text": "Could be started"
+    "word": "heading/projects",
+    "text": "Projects"
    },
    {
     "word": "ready_in",
     "text": "About {t} left"
+   },
+   {
+    "word": "enough_in",
+    "text": "enough in {d}"
    },
    {
     "word": "goes_in",
@@ -2040,6 +2061,10 @@
     "text": "can't run"
    },
    {
+    "word": "rule_job_over",
+    "text": "This job is over."
+   },
+   {
     "word": "rule_on",
     "text": "on now"
    },
@@ -2229,7 +2254,15 @@
    },
    {
     "word": "queue_out",
-    "text": "Out"
+    "text": "Remove"
+   },
+   {
+    "word": "queue_place",
+    "text": "Next ×{n}"
+   },
+   {
+    "word": "queue_times",
+    "text": "{card} ×{n}"
    },
    {
     "word": "rule_up",
@@ -2240,8 +2273,12 @@
     "text": "Move down"
    },
    {
+    "word": "row_handle",
+    "text": "Move"
+   },
+   {
     "word": "when_ready",
-    "text": "When ready"
+    "text": "Add to Next"
    },
    {
     "word": "times_done",

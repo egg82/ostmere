@@ -7,7 +7,7 @@ from itertools import groupby
 
 from ..engine.core.ids import CardId, LineKey, OfferId, StoreId
 from .cards import BillLine, ByCrew, Card, Crew
-from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value
+from .conditions import Atom, Case, Cases, Condition, Fact, Join, Op, Value, atoms_of
 from .effects import CardTarget, Do, Effect, On, Per, StateTarget, StoreTarget
 from .parts.worked_out import counted
 from .ids import BeatId, EffectId, PersonId, StateId, StretchId, SumId
@@ -19,13 +19,6 @@ from .parts.levels import Level, Measures
 from .parts.maps import MapSheet
 from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
-
-def _atoms(of: Condition) -> Iterable[Atom]:
-    if isinstance(of, Join):
-        for part in of.parts:
-            yield from _atoms(part)
-    elif isinstance(of, Atom):
-        yield of
 
 
 CATALOGUE_FORMAT = 1
@@ -94,6 +87,10 @@ class Catalogue:
     """The jobs whose `begun:` something reads, so that the story looks as one of them starts."""
 
     @cached_property
+    def flags_that_hold(self) -> tuple[StateDef, ...]:
+        return tuple(s for s in self.states.values() if s.waits)
+
+    @cached_property
     def behind(self) -> Mapping[StoreId, StoreId]:
         """By store: the heap that a night's need of it comes out of, where there isn't enough at home."""
         return {heap.makes: name for name, heap in self.heaps.items() if heap.makes}
@@ -119,7 +116,7 @@ class Catalogue:
         spent = {s for card in self.cards.values() for case in card.inputs for s in case.value}
         spent |= {s for card in self.cards.values() if card.standing for s, _ in card.standing.takes}
         states = (self.states[StateId(a.name)] for card in self.cards.values() for needs in card.needs.values()
-                  for a in _atoms(needs) if a.fact is Fact.STATE)
+                  for a in atoms_of(needs) if a.fact is Fact.STATE)
         spent |= {StoreId(s.level.of) for s in states if s.level and s.level.measures is Measures.STORE}
         return self.shown_stores - (ones - spent)
 
@@ -127,6 +124,11 @@ class Catalogue:
     def rounded_up(self) -> frozenset[StoreId]:
         """Those whose count is said rounded up, so that 0 is only said when none is left (ui-words, `rounds`)."""
         return frozenset(StoreId(s.id.removeprefix("item:")) for s in self.screens if s.kind == "ui-words" and s.fields.get("rounds") == "up")
+
+    @cached_property
+    def finds(self) -> frozenset[StoreId]:
+        """Those that come by a find: no limit, and no rule names one (SC46)."""
+        return frozenset(StoreId(s.id.removeprefix("item:")) for s in self.screens if s.kind == "ui-words" and s.fields.get("comes_by") == "find")
 
     @cached_property
     def heirs(self) -> Mapping[CardId, tuple[Condition, CardId]]:
@@ -143,7 +145,7 @@ class Catalogue:
         """The jobs whose place another takes as the story goes on, by a scene and by nothing that the player did: their share goes over
         by itself (SC43)."""
         return frozenset(c.id for c in self.cards.values() if c.standing and c.standing.share_to and c.standing.retired_by is not None
-                         and all(atom.fact is Fact.SEEN for atom in _atoms(c.standing.retired_by)))
+                         and all(atom.fact is Fact.SEEN for atom in atoms_of(c.standing.retired_by)))
 
     @cached_property
     def line_versions(self) -> Mapping[Slot, tuple[tuple[Line, ...], ...]]:

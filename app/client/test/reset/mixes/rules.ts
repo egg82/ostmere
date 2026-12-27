@@ -50,7 +50,7 @@ const says = (node: FakeEl): string => (onScreen(node) ? node.textContent : "");
 
 /** A closed row: its number, what it waits on, its marks, what it runs, and why it is or isn't on. */
 export function atRest(row: FakeEl): string[] {
-  const rest = row.children[0]!;
+  const rest = row.querySelector(".rule-line")!;
   const [mix, card] = rest.querySelector(".rule-run")!.children;
   return [says(rest.querySelector(".rule-n")!), says(rest.querySelector(".rule-waits")!), says(rest.querySelector("small")!),
     says(mix!.hidden ? card! : mix!), says(rest.querySelector(".rule-why")!)];

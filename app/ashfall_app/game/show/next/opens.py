@@ -3,44 +3,49 @@ from collections.abc import Mapping
 from fractions import Fraction
 
 from ....design.cards import Card
-from ....design.ids import PLAYER
-from ....economy.cards import Wait, asks, is_open, state_of, waits
+from ....design.ids import OPENING, PLAYER
+from ....economy.cards import Wait, asks, is_open, paces, state_of, waits
 from ....economy.hands.by_share import lent
 from ....economy.hands.cut_in import busy_with, line_held
 from ....economy.hands.days import waits_of
 from ....economy.hands.line_runs import full_at, needs_of, price_of, rest_of
-from ....economy.hands.mixes import rule_holds
+from ....economy.hands.mixes import rule_holds, runs
+from ....economy.hands.times import round_now
 from ....economy.hands.people import anothers
 from ....economy.limits.floors import floor, spare
 from ....economy.limits.rule_lines import lines
+from ....economy.settling.notch import ends_at
 from ....economy.settling.spans import reaches
 from ....economy.stages import under_way
 from ....economy.state import Day, OnStore
 from ....economy.stores import Town
 from ....engine.core.ids import CardId, StoreId
-from ...work import Queueing, in_next, queues_as
+from ...work import Queueing, queues_as
 from ..desk import Desk
-from ..picked import lacks
+from ..picked import held_off, lacks
 
 
 def may_queue(town: Town, card: Card, nobody_on: bool) -> bool:
     """It can't be tapped now, and waits for nothing but stores or the hands. A full store is a store too. A card left under way waits for
-    the hands, unless a tap would give it them now. Never another crew's job."""
+    the hands, unless a tap would give it them now, and after the opening so does one that others are on. Never another crew's job, and nothing
+    while the player is out."""
     kind, lacking = queues_as(card, town.facts), lacks(town, card)
-    if kind is None or not in_next(card) or card.id in anothers(town):
+    if kind is None or card.id in anothers(town) or lacking and lacking.people:
         return False
     if kind is Queueing.RUN:
         return lacking is not None and needs_of(town, rest_of(town.economy, card.id)) is not None
     state = state_of(town.economy, card.id)
+    if under_way(state) and card.stretch != OPENING:
+        return is_open(town, card) and lacking is not None and busy_with(town) != card.id
     if under_way(state):
         return nobody_on and not (lent(town, card) and lacking is None)
-    return is_open(town, card) and lacking is not None and set(waits(town, card)) <= {Wait.TAP, Wait.PILE}
+    return is_open(town, card) and lacking is not None and set(waits(town, card)) <= {Wait.TAP, Wait.PILE, Wait.HELD}
 
 
 def opens_at(d: Desk, card: Card, ready: Mapping[CardId, int], nobody_on: bool) -> int | None:
     """When a card that may be queued could be tapped, as things go now. None for a line that only lacks room, and where nobody can say."""
     town = d.at.town
-    if not may_queue(town, card, nobody_on):
+    if held_off(town, card) or not may_queue(town, card, nobody_on):
         return None
     if queues_as(card, d.facts) is Queueing.RUN:
         held = line_held(town, card)
@@ -61,11 +66,20 @@ def _paid_at(d: Desk, takes: Mapping[StoreId, int]) -> int | None:
     return max(known) if known and len(known) == len(times) else None
 
 
+def step_ends_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None:
+    """When the player's hands leave the job that a tap, Next or a rule has them on."""
+    if runs(d.at.town, PLAYER).card != card.id:
+        return None
+    now = round_now(d.at.town, d.at.table.each, card)
+    return now[1] if now else _done_at(d, card.id, ready)
+
+
 def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int | None:
-    """When the card that has the hands lets them go: a line's run as its bar is full."""
+    """When the card that has the hands lets them go: a line's run as its bar is full, a build at the end of its step."""
     if card is None:
         return None
-    end = full_at(d.at.town, d.at.table.each)
+    town = d.at.town
+    end = full_at(town, d.at.table.each) or ends_at(town, paces(town, d.at.table.hands))
     return ready.get(card) if end is None else end
 
 

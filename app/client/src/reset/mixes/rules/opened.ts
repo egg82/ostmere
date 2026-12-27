@@ -19,27 +19,19 @@ export interface Opened {
 function footBar(ctx: ScreenContext, hooks: Hooks): { node: HTMLElement; add: HTMLButtonElement; draw(shown: RuleShown): void } {
   const node = el("div", "rule-bar");
   const out = button("quiet-button rule-out", () => { hooks.remove(); });
-  const tools = el("span", "queue-tools");
-  const up = button("quiet-button queue-up", () => { hooks.move(-1); });
-  const down = button("quiet-button queue-down", () => { hooks.move(1); });
   const add = button("main-button rule-add", () => { hooks.add(); });
   const back = button("quiet-button rule-back", () => { hooks.back(); });
-  tools.append(up, down);
-  node.append(add, back, out, tools);
+  node.append(add, back, out);
 
   function draw(shown: RuleShown): void {
     add.hidden = back.hidden = !shown.draft;
-    out.hidden = tools.hidden = shown.draft || shown.fixed;
+    out.hidden = shown.draft || shown.fixed;
     if (shown.draft) {
       setText(add, ctx.word("add"));
       setText(back, ctx.word("back"));
       add.setAttribute("aria-disabled", String(shown.when.value === "" || shown.use.value === ""));
     }
     setText(out, ctx.word("delete_rule"));
-    up.setAttribute("aria-label", ctx.word("rule_up"));
-    down.setAttribute("aria-label", ctx.word("rule_down"));
-    up.setAttribute("aria-disabled", String(shown.first));
-    down.setAttribute("aria-disabled", String(shown.last));
   }
 
   return { node, add, draw };

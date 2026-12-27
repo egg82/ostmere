@@ -54,7 +54,8 @@ def test_a_job_under_way_has_the_hands_to_its_end_and_the_card_is_next() -> None
     play = asked(catalogue()[0])
     assert play.do(play.save.economy.time, Send(REST, ())), play.refused
     at = answered(play, "go")
-    assert play.save.economy.days[PLAYER].tap == REST and play.save.economy.orders.queue == (QueuedTap(WALK, 1),)
+    assert play.save.economy.days[PLAYER].tap == REST
+    assert play.save.economy.orders.queue == (QueuedTap(WALK, answered=True), QueuedTap(REST, began=0, taps=1))
     done = finished(play, at + 4 * HOUR + 60)
     assert at < done[REST] and done[WALK] == done[REST] + 4 * HOUR
 
@@ -62,9 +63,9 @@ def test_a_job_under_way_has_the_hands_to_its_end_and_the_card_is_next() -> None
 def test_it_goes_before_what_was_queued_which_stays() -> None:
     play = asked(catalogue()[0])
     now = play.save.economy.time
-    assert play.do(now, Send(REST, ())) and play.do(now, SetQueue((QueuedTap(REST, 2),))), play.refused
+    assert play.do(now, Send(REST, ())) and play.do(now, SetQueue((QueuedTap(REST, times=2),))), play.refused
     answered(play, "go")
-    assert play.save.economy.orders.queue == (QueuedTap(WALK, 1), QueuedTap(REST, 2))
+    assert play.save.economy.orders.queue == (QueuedTap(WALK, answered=True), QueuedTap(REST, times=2, began=0, taps=1))
 
 
 @pytest.mark.parametrize("ruled", [False, True])

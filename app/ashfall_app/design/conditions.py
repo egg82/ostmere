@@ -1,5 +1,6 @@
 """The one condition language (EN7), as trees. The meanings are those of tools/reset_sheets/sheet_conditions.py; the text is
 parsed once, by the compile step, and the running game never sees it."""
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
 from functools import cached_property
@@ -128,3 +129,11 @@ class Facts(Protocol):
         """The unfinished job that keeps this person: picked for it, along on it, or named for it by a setting. SENT counts
         only those picked."""
         ...
+
+
+def atoms_of(of: Condition) -> Iterable[Atom]:
+    if isinstance(of, Join):
+        for part in of.parts:
+            yield from atoms_of(part)
+    elif isinstance(of, Atom):
+        yield of

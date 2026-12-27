@@ -361,7 +361,7 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "the player's stool": stage("give_stool"), "warm stone": drawn, "snares": stage("set_snare"),
     "damp_wood, dry_wood, stones, roots": moved(*((s, s) for s in ("damp_wood", "dry_wood", "stones", "roots"))),
     "smoked_strips": moved(("smoked", "smoked_strips"), room=36), "meat": moved(("catch", "meat"), room=36),
-    "clay, pelts, poles, stakes, pale_ash, fat": never_touched("clay", "pelts", "poles", "stakes", "pale_ash", "fat"),
+    "clay, pelts, poles, pale_ash, fat": never_touched("clay", "pelts", "poles", "pale_ash", "fat"),
     "scavenging, woodcutting, foraging, cooking": levels,
     "crafting, building, combat, arcana": never_touched("crafting", "building", "combat", "arcana"),
     "gathering speed": as_the_sheets_say, "what the fire burns": fire,
@@ -513,7 +513,7 @@ def test_what_was_taken_apart_is_told_in_the_words_for_it(begun: tuple[str, ...]
 def with_rules(*rules: MixRule | TapRule, on: tuple[int, ...] = (), mixes: tuple[Mix, ...] = ()) -> Save:
     was = before("base")
     day = Day(None, rules, on, CardId("rest"))
-    orders = replace(was.economy.orders, queue=(QueuedTap(CardId("rest"), 3),))
+    orders = replace(was.economy.orders, queue=(QueuedTap(CardId("rest"), began=2),))
     return replace(was, economy=replace(was.economy, mixes=mixes, days={PLAYER: day}, orders=orders))
 
 

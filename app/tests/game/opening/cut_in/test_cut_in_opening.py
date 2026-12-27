@@ -27,7 +27,7 @@ def cut_at(second: int) -> tuple[Save, Save]:
     save = new_save(made, 7, DAY)
     stores = {**save.economy.stores, StoreId("energy"): put(units(2), 0), StoreId("fullness"): put(units(10), 0)}
     seen = {**save.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_tired", "t_hungry")}}
-    orders = replace(save.economy.orders, queue=(QueuedRun(LINE), QueuedTap(STUCK, 1)))
+    orders = replace(save.economy.orders, queue=(QueuedRun(LINE), QueuedTap(STUCK)))
     save = replace(save, economy=replace(save.economy, stores=stores, orders=orders, cards={CardId("knap_edge"): CardState(stage=2)}), story=replace(save.story, seen=seen))
     before = visit(save, made, second, True).save
     got = act(before, made, second, Send(REST, ()), before.actions)
@@ -40,7 +40,7 @@ def test_the_cure_takes_the_hands_and_the_run_keeps_its_place_and_its_count() ->
     run = before.economy.orders.queue[0]
     assert before.economy.days[PLAYER].tap == LINE and isinstance(run, QueuedRun) and run.done > 0
     assert after.economy.days[PLAYER].tap == REST
-    assert after.economy.orders.queue == before.economy.orders.queue
+    assert after.economy.orders.queue == (QueuedTap(REST, began=0, taps=1), *before.economy.orders.queue)
 
 
 @pytest.mark.parametrize("cut", [4, 12, 13, 33])
@@ -51,7 +51,7 @@ def test_the_run_goes_on_from_its_count_after_the_cure_and_the_stuck_entry_stays
     later = advance(after, made, cured + 1).save.economy
     run = later.orders.queue[0]
     assert later.days[PLAYER].tap == LINE and isinstance(run, QueuedRun) and run.done > done
-    assert later.orders.queue[1:] == (QueuedTap(STUCK, 1),)
+    assert later.orders.queue[1:] == (QueuedTap(STUCK),)
     assert advance(advance(after, made, cut).save, made, cured + 1).save.economy == later or cut > cured
 
 
@@ -64,7 +64,7 @@ def test_a_line_whose_rule_is_off_keeps_its_count_and_gets_no_entry() -> None:
     got = act(replace(before, economy=economy), made, 3, Send(REST, ()), before.actions)
     assert isinstance(got, Done), got
     after = got.save.economy
-    assert (after.days[PLAYER].tap, after.days[PLAYER].bars, after.orders.queue) == (REST, {LINE: 2000}, ())
+    assert (after.days[PLAYER].tap, after.days[PLAYER].bars, after.orders.queue) == (REST, {LINE: 2000}, (QueuedTap(REST, began=0, taps=1),))
 
 
 def test_a_meal_that_fills_by_a_rate_of_its_own_card_cuts_in_too() -> None:

@@ -20,7 +20,7 @@ import { afterJob } from "./list/list";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
-import { counted, dragged, evenly, kept, keyOf, nudged, past, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
+import { counted, dragged, evenly, kept, keyOf, movedPart, nudged, past, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
 import { dayIdle, idleSaid, shown, stateOf } from "./editor/shown";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
@@ -84,6 +84,7 @@ export class MixPage extends MixSends implements Screen {
       nudge: (r, way, going) => { this.share(r, (parts) => nudged(parts, r, way), going); },
       set: (r, share) => { this.share(r, (parts) => withShare(parts, r, share), false); },
       out: (r) => { this.edit((d) => stepped(d, takenOut(d.now, r), false)); this.rows.focus(null); },
+      move: (key, to) => { this.edit((d) => stepped(d, movedPart(d.now, key, to), false)); },
     });
     this.tiles = addTiles(ctx, (r) => {
       // a maker that the mix has already is only opened
@@ -263,7 +264,7 @@ export class MixPage extends MixSends implements Screen {
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);
-    this.bar.draw({ view, bar: s.bar, parts: counted(draft.now, now.aside), chosen: s.open, idle: s.idle });
+    this.bar.draw({ view, bar: s.bar, parts: counted(draft.now, now.aside), chosen: s.open, idle: s.idle, still: s.still });
     this.goal.draw(s.sides, saved, this.short);
     const food = this.still.say(new Map([[day.owner, day.doing ?? ""]])).get(day.owner)!;
     this.tell(now, food);

@@ -41,7 +41,7 @@ def lacks(save: Save, catalogue: Catalogue, card: CardId) -> Refusal | None:
 
 def test_over_a_mix_and_an_entry_that_waits_it_has_the_hands_at_once() -> None:
     """The entry before it can't begin, and stays in the queue behind it."""
-    catalogue, waits = made(), QueuedTap(DEAR, 1)
+    catalogue, waits = made(), QueuedTap(DEAR)
     save = visit(start(catalogue), catalogue, HOUR, True).save
     save = after(save, catalogue, SaveMix(MixId("m"), (CardShare(OTHER, 10_000),), "m"), RunMix(PLAYER, MixId("m")), SetQueue((waits,)))
     assert save.economy.days[PLAYER].tap is None and lacks(save, catalogue, LINE) is None
@@ -60,13 +60,15 @@ def test_while_a_tapped_card_has_the_hands_it_says_so(first: Action, has: CardId
 ON = OnStore(StoreId("ore"), False, AmountMark(units(100)), AmountMark(units(200)))
 
 
-@pytest.mark.parametrize("runs", [SetQueue((QueuedRun(LINE),)), SetRules(PLAYER, (TapRule(ON, LINE),))])
-def test_a_job_is_refused_while_a_lines_run_has_the_hands_and_the_view_says_so(runs: Action) -> None:
+@pytest.mark.parametrize(("runs", "ruled"), [(SetQueue((QueuedRun(LINE),)), False), (SetRules(PLAYER, (TapRule(ON, LINE),)), True)], ids=("entry", "rule"))
+def test_a_job_waits_in_next_while_a_lines_run_has_the_hands_and_the_view_says_so(runs: Action, ruled: bool) -> None:
+    """After a rule's run it has the place before the rules (914)."""
     catalogue = made()
     save = after(visit(start(catalogue), catalogue, HOUR, True).save, catalogue, runs)
     assert save.economy.days[PLAYER].tap == LINE
-    got = act(save, catalogue, HOUR, Send(JOB, ()), save.actions)
-    assert got == Refusal(Why.BUSY, card=LINE) == lacks(save, catalogue, JOB)
+    assert lacks(save, catalogue, JOB) == Refusal(Why.BUSY, card=LINE)
+    got = after(save, catalogue, Send(JOB, ()))
+    assert (got.economy.days[PLAYER].tap, got.economy.orders.queue) == (LINE, (*save.economy.orders.queue, QueuedTap(JOB, taps=1, before_rules=ruled)))
 
 
 def test_a_job_has_the_hands_at_once_over_a_mix() -> None:

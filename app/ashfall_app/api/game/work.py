@@ -2,7 +2,7 @@
 from ...economy.cards import Wait
 from ...economy.cardlife.standing import Unfilled
 from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
-from .base import Amount, At, HandSeconds, Id, Motion, Price, Seconds, Thing, Wire, Words
+from .base import Amount, At, HandSeconds, Id, Motion, Price, Progress, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
 
 
@@ -207,16 +207,14 @@ class Card(Wire):
     """The one number that a closed card shows."""
     stage: int
     """The one under way or next, from 1."""
-    stages: list[Stage]
-    """Empty for a card that goes on for as long as it has a share."""
+    stages: list[Stage]   # empty for a card that goes on for as long as it has a share
     price: list[Price]
     """What that round takes, a stage's or the bar of a line's. Empty too while a job is under way, which paid as it started."""
     price_if_tapped: list[Amount] | None
     """What the next tap would change the price to. Null: it wouldn't."""
     ready_at: At | None
     back_at: At | None
-    out: list[Thing]
-    """The people out on it."""
+    out: list[Thing]   # the people out on it
     least: int
     most: int
     """People it takes. Both 0: nobody is picked for it."""
@@ -242,9 +240,11 @@ class Card(Wire):
     laid_for: Thing | None   # the started build that takes what it makes while its stores are full: `laid_by` stands in place of `full`
     share_ask: bool
     """The player's mix has no share of this job: its card asks for one, and `start_share` gives it. With `one_tap` a tap starts it at once."""
-    tap_takes: int | None   # seconds that a tap would have the player's hands on it; null: it has them, or no tap of it takes them, or the opening is on
-    one_tap: CardTap | None
-    """What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked."""
+    tap_takes: int | None   # seconds that the next tap takes the player alone, one step of a build; null: it has the hands, or no tap of it takes them, or the opening is on
+    rest_takes: int | None   # seconds that all that is left of a build's stage takes the player alone; null: it isn't done in steps, or the player can't work now
+    steps: int | None   # the equal steps of a build's stage, each a tap, before it is begun too; null: it isn't done in steps
+    step_ends_at: At | None   # when the step or round ends that a tap, Next or a rule has the player's hands on: the running tile's time; `ready_at` stays the stage's end; null: they are on none
+    one_tap: CardTap | None   # what Send with nobody named does now, for its button; null: nothing, or somebody has to be picked
     blocked: Block | None
     """Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
     or the card says so in `price` and `stages`."""
@@ -266,8 +266,8 @@ class Card(Wire):
     """A crew has it: "Add job" offers it only on a row whose `may_add` names it."""
     theirs: list[Thing] | None
     """Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business."""
-    queue_as: Queueing | None
-    """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
+    in_next: int   # how many of it are in Next in all, with the one under way: what the tile says
+    queue_as: Queueing | None   # what set_queue takes it as: `tap`, or `run` for a line of the mix; a rule that taps takes either; null: neither
     glows: bool
     """The page marks it as the next to tap: at most one card is, and none that was ever done."""
     in_sight: bool
@@ -279,8 +279,8 @@ class Card(Wire):
     Null: nobody can say when, or it may not be queued."""
     times: int | None
     """How often the player did it, however it was asked for. Null: it doesn't repeat by their hand."""
-    done_work: HandSeconds | None
-    """How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither."""
+    progress: Progress | None
+    """The bar of a job under way. Null: it has none."""
     work_a_day: HandSeconds | None
     """The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""

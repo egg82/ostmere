@@ -15,7 +15,8 @@ const two = [c("a", 416), c("b", 9000)];
 assert.equal(idleOf(withShare(two, { kind: "card", id: "z" }, 100)), 484);
 assert.deepEqual(kept(withShare(two, { kind: "card", id: "a" }, 0)), [c("b", 9000)]);
 assert.deepEqual(["4", "4.16", "4,5 %", "100", "101", "-1", "", "4.166"].map(typed), [400, 416, 450, 10_000, null, null, null, null]);
-assert.ok(alike(two, [c("b", 9000), c("a", 416), c("z", 0)]) && !alike(two, [c("a", 417), c("b", 9000)]));
+assert.ok(alike(two, [c("a", 416), c("z", 0), c("b", 9000)]) && !alike(two, [c("a", 417), c("b", 9000)]));
+assert.ok(!alike(two, [c("b", 9000), c("a", 416)]), "their order is the player's: moved, it is an edit");
 const mixes = payload<Wire["Shown"]>("largest_mix").view.mixes;
 assert.deepEqual([holds(mixes, "m2", "m1"), holds(mixes, "m1", "m2")], [true, false]);
 

@@ -1,13 +1,12 @@
 // What the editor draws of a mix, worked out from the view, the draft and the two forecasts: its rows, what stands past them, and
 // what the head says of which mix is on.
 import type { Wire } from "../../../api/reset";
-import { waitLines } from "../../shell/refusal";
 import type { ScreenContext, View } from "../../shell/screen";
 import { restLines } from "./after";
 import { makes, skillsOf, storeLine, takes, type Line, type Sides, type Was, unhad } from "./does";
 import { edited, type Draft } from "../drafts";
 import type { Editing } from "../editing";
-import { idleIn, idlePercent, nameOf, noMixOn } from "../facts";
+import { idleIn, idlePercent, nameOf, noMixOn, rowWaits, stalled } from "../facts";
 import { byRule } from "../list/list";
 import type { Row } from "./rows";
 import { counted, HALF, keyOf, refOf, shareOf, wholes, WHOLE, type Ref } from "../shares";
@@ -64,7 +63,7 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
     if (!isOpen) return [...stores.slice(0, 1).map((s) => storeLine(ctx, sides, s, ref.id, true)), ...never].slice(0, 1);
     return [...stores.map((s) => storeLine(ctx, sides, s, ref.id, false)), ...never, ...takes(ctx, sides, ref.id).map((s) => storeLine(ctx, sides, s, ref.id, false)), ...skillsOf(ctx, skills, ref.id)];
   };
-  const waits = waitLines(ctx, day);
+  const waits = rowWaits(ctx, view, day);
   const said = wholes(counts).parts.map((n, i) => (counts[i]!.share === draft.now[i]!.share ? n : Math.round(draft.now[i]!.share / 100))), asSaved = wholes(mix.parts).parts;
   const rows = refs.map((ref, order): Row => {
     const share = shareOf(draft.now, ref), isOpen = keyOf(ref) === open;
@@ -77,5 +76,5 @@ export function shown(ctx: ScreenContext, now: Editing, saved: Preview, after: P
   });
   const cards = refs.flatMap((r) => (r.kind === "card" ? [r.id] : []));
   const openCard = refs.find((r) => keyOf(r) === open && r.kind === "card")?.id ?? null;
-  return { bar, idle, open, rows, sides, ...restLines(ctx, sides, cards, openCard) };
+  return { bar, idle, still: stalled(ctx, view, day, counts), open, rows, sides, ...restLines(ctx, sides, cards, openCard) };
 }

@@ -33,8 +33,8 @@ export interface RuleShown {
   draft: boolean;
   /** Where it can't be moved or deleted: the mix for otherwise where no rule says it. */
   fixed: boolean;
-  first: boolean;
-  last: boolean;
+  /** The key its row is moved by. Null: it can't be moved. */
+  movable: string | null;
   /** What each list has to pick from, and what is picked. */
   when: { groups: Group[]; value: string };
   and: { groups: Group[]; value: string };
@@ -48,7 +48,6 @@ export interface Hooks {
   pickUse(value: string): void;
   side(slot: Slot, over: boolean): void;
   mark(slot: Slot, which: Which, to: Mark): void;
-  move(by: -1 | 1): void;
   remove(): void;
   add(): void;
   back(): void;

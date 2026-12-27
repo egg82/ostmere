@@ -1,48 +1,48 @@
-// "When ready" on a card's row: puts it at the queue's end, while Card.may_queue says that it may. Once in, the button says
-// its place in Next, and a second press takes the card out.
+// "Add to Next" on a card's row, a plus in a narrow cell: each press puts one more of the job in the list under Next (SC23). With some
+// in it the count stands under the plus. A screen reader and the tip on hover have it in words.
 import { el, setText, tapFeedback } from "../../ui/dom";
 import type { Wire } from "../../api/reset";
 import type { ScreenContext, View } from "../shell/screen";
+import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
-import { underWay } from "../work/facts";
-import { entryOf, setQueue, withCard } from "./entries";
+import { handsOn, onlyShares } from "../work/facts";
+import { inNext } from "../work/run";
+
+/** The server says what Next takes. It takes what can start, what waits for stores or the hands, and what the hands are on. */
+const offered = (card: Wire["Card"], view: View): boolean =>
+  card.in_next > 0 || card.may_queue || card.queue_as !== null && (handsOn(view, card) || canStart(card));
+
+/** Nothing keeps it: a tap starts it, or it is a line of the mix. */
+const canStart = (card: Wire["Card"]): boolean => card.blocked === null && !onlyShares(card) && (card.queue_as === "run" || card.one_tap !== null);
 
 /** `button` stands beside the card's head and `said` under it. */
 export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLElement; draw(card: Wire["Card"], view: View): void } {
   const button = el("button", "quiet-button card-queue");
   button.type = "button";
   button.hidden = true;
-  let shown: { card: Wire["Card"]; view: View } | null = null;
+  let id = "";
   const doing = new Doing(ctx, () => { button.setAttribute("aria-busy", String(doing.busy)); });
-  const mine = (view: View, card: Wire["Card"], n: number): boolean => {
-    const q = view.queued[n]!;
-    return q.kind !== "mix" && q.card === card.card && n !== view.queued_on;
-  };
+  const wish = wishes(ctx.actions, doing);
   button.addEventListener("click", () => {
-    if (!shown) return;
-    const { view, card } = shown;
-    const action = button.getAttribute("aria-pressed") === "true"
-      ? setQueue(view.queued.filter((_, n) => !mine(view, card, n)).map(entryOf))
-      : withCard(view, card, !card.nobody_on && underWay(view, card));   // one left alone is taken up where it stands
-    if (action === null) return;
     tapFeedback();
-    void doing.ask(action);
+    const pressed = id;
+    wish((view) => {
+      const card = view.cards.find((c) => c.card === pressed);
+      return card ? inNext(view, card) : null;
+    });
   });
   return {
     button,
     said: doing.said,
     draw: (card, view) => {
-      shown = { card, view };
+      id = card.card;
       doing.draw(view);
-      const first = view.queued.findIndex((_, n) => mine(view, card, n)), queued = first >= 0;
-      button.hidden = !queued && !card.may_queue;
+      button.hidden = !offered(card, view);
       if (button.hidden) return;
-      // its place among those waiting: what the hands are on is not one of them
-      const at = first + (view.queued_on !== null && view.queued_on < first ? 0 : 1);
-      const words = queued ? `${ctx.word("heading/queue")} ${at}` : ctx.word("when_ready");
-      setText(button, words);
-      button.setAttribute("aria-label", queued ? `${words}: ${card.name}. ${ctx.word("queue_out")}` : `${words}: ${card.name}`);
-      button.setAttribute("aria-pressed", String(queued));
+      const words = card.in_next > 0 ? ctx.word("queue_place", { n: String(card.in_next) }) : ctx.word("when_ready");
+      setText(button, card.in_next > 0 ? String(card.in_next) : "");
+      button.setAttribute("title", words);
+      button.setAttribute("aria-label", `${words}: ${card.name}`);
     },
   };
 }

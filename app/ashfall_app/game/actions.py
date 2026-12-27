@@ -170,8 +170,6 @@ class Why(Enum):
     BAD_SHAPE = "bad_shape"
     """A mix over the whole, a nesting circle, an order that isn't a reordering. The page can't make one."""
     UNKNOWN_CARD = "unknown_card"
-    NOT_OPENING = "not_opening"
-    """The queue and the rules that tap take the opening's cards alone."""
     QUEUE_FULL = "queue_full"
     QUEUED = "queued"
     """An entry of the queue names the mix, so it can't be deleted."""
@@ -193,6 +191,6 @@ class Refusal:
     waits: tuple[Wait, ...] = ()
     """What else an opening's card waits for, for GREYED."""
     card: CardId | None = None
-    """The card that waits. Its needs have words of their own under Named.NEED, where main has any."""
+    """The card that waits, or for BUSY the one that has the hands. The needs of one that waits have words of their own under Named.NEED, where main has any."""
     unfelt: StateId | None = None
     """The state of a need that the card meets and nobody has: it has that need's word, under Named.FELT."""

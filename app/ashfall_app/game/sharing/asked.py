@@ -1,24 +1,22 @@
 """Whether a mix, a person's rules and what is queued can be set as they are asked for."""
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import replace
 
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy import orders
 from ...economy.cards import state_of
-from ...economy.hands.mixes import shares_of
 from ...economy.hands.people import crews_now, day_key, in_town
 from ...economy.limits.asked import rule_fits, until_fits
 from ...economy.stages import mixable
-from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedRun, QueuedTap, TapRule
+from ...economy.state import CardShare, Mix, MixShare, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ...economy.steps import Change
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, MixId
 from ..actions import Refusal, SaveMix, SetQueue, SetRules, Why
 from ..show.own import own_words
-from ..show.picked import lacks
-from ..work import Queueing, in_next, queues_as
+from ..show.picked import tap_lacks
+from ..work import Queueing, queues_as
 
 WHOLE = 10_000
 MOST_QUEUED = 64
@@ -64,8 +62,8 @@ def added[Row](sent: Iterable[Row], saved: Iterable[Row]) -> tuple[Row, ...]:
 
 
 def _uncounted(entry: Queued) -> Queued:
-    """A run's `done` is the game's count and no part of what the player asked for."""
-    return replace(entry, done=0, of=0) if isinstance(entry, QueuedRun) else entry
+    """The job alone. A count that has gone down since the page was read is no reason to refuse a list."""
+    return QueuedRun(entry.card) if isinstance(entry, QueuedRun) else QueuedTap(entry.card) if isinstance(entry, QueuedTap) else entry
 
 
 def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
@@ -83,32 +81,28 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
 
 def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:
     queue = action.queue
-    if len(queue) > MOST_QUEUED:
+    if len(queue) - sum(not isinstance(entry, QueuedMix) and (entry.before_rules or isinstance(entry, QueuedTap) and entry.answered) for entry in town.economy.orders.queue) > MOST_QUEUED:
         return Refusal(Why.QUEUE_FULL)
     for entry in added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
         if isinstance(entry, QueuedTap | QueuedRun):
-            if why := _shut(town, entry.card, PLAYER, action.tapped and entry == _uncounted(queue[0])):
+            if why := _shut(town, entry.card, PLAYER):
                 return Refusal(why)
             if queues_as(catalogue.cards[entry.card], town.facts) is not (Queueing.RUN if isinstance(entry, QueuedRun) else Queueing.TAP):
                 return Refusal(Why.BAD_SHAPE)
         elif not has(town, entry.mix):
             return Refusal(Why.GONE)
-        elif any(not in_next(catalogue.cards[card]) for card in shares_of(town, entry.mix)):
-            return Refusal(Why.NOT_OPENING)
         elif not until_fits(town, entry.until):
             return Refusal(Why.BAD_SHAPE)
     if not action.tapped:
         return orders.QueueSet(queue)
     if not queue or not isinstance(queue[0], QueuedRun):
         return Refusal(Why.BAD_SHAPE)
-    return lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
+    return tap_lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
 
 
-def _shut(town: Town, name: CardId, who: PersonId | CrewId, now: bool = False) -> Why | None:
-    """Why the queue or a rule can't tap that card, or the player `now`. None: it `queues_as` something, for the player."""
+def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:
+    """Why the queue or a rule can't tap that card. None: it `queues_as` something, for the player."""
     card = town.plan.catalogue.cards.get(name)
     if card is None:
         return Why.UNKNOWN_CARD
-    if not in_next(card) and not (now and queues_as(card, town.facts)):
-        return Why.NOT_OPENING
     return None if who == PLAYER and queues_as(card, town.facts) else Why.GONE

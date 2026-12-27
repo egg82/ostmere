@@ -113,11 +113,21 @@ def waits_of(rule: Rule) -> tuple[RuleKind, ...]:
 
 @dataclass(frozen=True)
 class QueuedTap:
-    """The card is tapped each time it can start, until `until` of its stages are done in all. One card may stand in the queue several
-    times, each entry with one more than the one before."""
+    """The card has the player's hands `times` times: for a step of a build, or for a whole bar that a tap fills in one go (SC75)."""
 
     card: CardId
-    until: int
+    times: int = field(default=1, kw_only=True)
+    """How often it is still to be done, with the one under way."""
+    began: int | None = field(default=None, kw_only=True)
+    """The stage that its own step under way is in. None: it waits, whoever else is on the card. The game's own, as a run's `done` is."""
+    answered: bool = field(default=False, kw_only=True)
+    """An answer picked it, so the player can't move it or take it out (SC81)."""
+    before_rules: bool = field(default=False, kw_only=True)
+    """It waits in the one place before the rules, that a tap takes while a rule has the hands (914). None is there once it starts."""
+    rule_first: bool = field(default=False, kw_only=True)
+    """It waits there since another tap's round was under way: the rule has a round before it."""
+    taps: int = field(default=0, kw_only=True)
+    """How many of its times the player tapped for, which are its first. "Add to Next" put in the others. The game's own."""
 
 
 @dataclass(frozen=True)
@@ -157,16 +167,55 @@ class QueuedMix:
 
 @dataclass(frozen=True)
 class QueuedRun:
-    """A line of the mix is run once: it has all of the hands until `done` comes to its one round."""
+    """A line of the mix is run `times` times: it has all of the hands until `done` comes to its round, and then one is taken off."""
 
     card: CardId
     done: int = 0
     """In thousandths of a hand-second. The game counts it, and what an action says of it is not read."""
     of: int = 0
     """The round as it was when it began, for a line of a later stretch: its length goes by the line's rate, which may change (854)."""
+    times: int = field(default=1, kw_only=True)
+    """As a QueuedTap's."""
+    before_rules: bool = field(default=False, kw_only=True)
+    """As a QueuedTap's, and so are `rule_first` and `taps`."""
+    rule_first: bool = field(default=False, kw_only=True)
+    taps: int = field(default=0, kw_only=True)
 
 
 type Queued = QueuedTap | QueuedMix | QueuedRun
+
+
+def one_off(queue: tuple[Queued, ...], n: int, by: int = 1) -> tuple[Queued, ...]:
+    """With so many done of the entry at `n`, which waits again, or is gone with its last."""
+    entry = queue[n]
+    if isinstance(entry, QueuedMix) or entry.times <= by:
+        return (*queue[:n], *queue[n + 1:])
+    times, taps = entry.times - by, max(0, entry.taps - by)
+    less = (replace(entry, times=times, taps=taps, began=None) if isinstance(entry, QueuedTap)
+            else replace(entry, times=times, taps=taps, done=0, of=0))
+    return (*queue[:n], less, *queue[n + 1:])
+
+
+def in_next(queue: tuple[Queued, ...], card: CardId) -> int:
+    """How often it is in the queue in all, with the one under way."""
+    return sum(entry.times for entry in queue if not isinstance(entry, QueuedMix) and entry.card == card)
+
+
+def placed(queue: tuple[Queued, ...]) -> int | None:
+    """Where the entry is that has the place before the rules."""
+    return next((n for n, entry in enumerate(queue) if not isinstance(entry, QueuedMix) and entry.before_rules), None)
+
+
+def same_job(a: Queued, b: Queued) -> bool:
+    """One entry could have both, but for what an answer picked."""
+    if isinstance(a, QueuedMix) or isinstance(b, QueuedMix):
+        return a == b
+    return type(a) is type(b) and a.card == b.card
+
+
+def begun(queue: tuple[Queued, ...], card: CardId) -> int | None:
+    """The place of the entry whose own step of that card is under way."""
+    return next((n for n, entry in enumerate(queue) if isinstance(entry, QueuedTap) and entry.card == card and entry.began is not None), None)
 
 
 @dataclass(frozen=True)
@@ -183,6 +232,8 @@ class Day:
     """What is done of the bar of each line that a rule began and no entry of the queue counts, in thousandths of a hand-second."""
     slowed: tuple[CardId, frozenset[StateId]] | None = None
     """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""
+    step: tuple[CardId, int] | None = None
+    """The tapped build, and what is done of its stage where this tap ends, in thousandths of a hand-second (settling/notch.py)."""
     made: tuple[int, ...] = ()
     """The positions in `rules` of those the player made. Whatever else puts a rule in leaves it out of here."""
     and_on: tuple[int, ...] = ()

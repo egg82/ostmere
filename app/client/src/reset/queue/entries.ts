@@ -17,8 +17,8 @@ export function untilOf(goal: Goal): Until {
 }
 
 export function entryOf(row: Row): Entry {
-  if (row.kind === "tap") return { kind: "tap", card: row.card, until_stages: row.until_stages };
-  if (row.kind === "run") return { kind: "run", card: row.card };
+  if (row.kind === "tap") return { kind: "tap", card: row.card, times: row.times, before_rules: row.before_rules };
+  if (row.kind === "run") return { kind: "run", card: row.card, times: row.times, before_rules: row.before_rules };
   return { kind: "mix", mix: row.mix, until: untilOf(row.until) };
 }
 
@@ -26,32 +26,43 @@ export const setQueue = (rows: readonly Entry[], tapped = false): SetQueue => ({
 
 export const without = (rows: readonly Row[], at: number): SetQueue => setQueue(rows.filter((_, i) => i !== at).map(entryOf));
 
-/** Under way with the whole day: it stays where it stands. */
+/** Under way with the whole day: it is only read. */
 export const stays = (row: Row): boolean => row.kind === "tap" && row.all_day;
 
-/** The entry at `from` taken out and put back at `to`; the one at `fixed` (-1: none) stays, and the others move among themselves. */
-function moved(entries: readonly Entry[], fixed: number, from: number, to: number): Entry[] {
-  const next = entries.filter((_, i) => i !== fixed), among = (at: number): number => at - (fixed >= 0 && at > fixed ? 1 : 0);
+/** What an answer picked: it can't be moved or taken out. */
+const picked = (row: Row): boolean => row.kind === "tap" && row.answered;
+
+/** How many of the row's jobs wait: all of them but the one under way. */
+export const waiting = (row: Row, on: boolean): number => (row.kind === "mix" ? 1 : row.times - (on ? 1 : 0));
+
+/** It has the one place before the rules (914). */
+const first = (row: Row): boolean => row.kind !== "mix" && row.before_rules;
+
+/** The rows that stay where they stand: a job under way, with some waiting or none, the one before the rules, and what only a picked
+ *  answer can change. */
+export const fixedRows = (rows: readonly Row[], on: number | null): ReadonlySet<number> =>
+  new Set(rows.flatMap((r, i) => (stays(r) || picked(r) || first(r) || i === on && r.kind !== "mix" ? [i] : [])));
+
+/** Nothing of it can be taken out. */
+export const onlyRead = (row: Row, on: boolean): boolean => stays(row) || picked(row) || waiting(row, on) <= 0;
+
+/** The entry at `from` taken out and put back at `to`; those at `fixed` stay, and the others move among themselves. */
+function moved(entries: readonly Entry[], fixed: ReadonlySet<number>, from: number, to: number): Entry[] {
+  const next = entries.filter((_, i) => !fixed.has(i)), among = (at: number): number => at - [...fixed].filter((i) => i < at).length;
   next.splice(among(to), 0, ...next.splice(among(from), 1));
-  if (fixed >= 0) next.splice(fixed, 0, entries[fixed]!);
+  for (const at of [...fixed].sort((a, b) => a - b)) next.splice(at, 0, entries[at]!);
   return next;
 }
 
-export const placed = (rows: readonly Row[], from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), rows.findIndex(stays), from, to));
+export const placed = (rows: readonly Row[], fixed: ReadonlySet<number>, from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), fixed, from, to));
 
-/** A card's entry as `queue_as` says; a tap ends one stage past those done, under way or queued before it. */
-export function withCard(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
+/** One more of a card in Next: on the last entry if that is the same job and no answer picked it, or else as a new one at the end. */
+export function withCard(view: View, card: Wire["Card"]): SetQueue | null {
   if (card.queue_as === null) return null;
-  const rows = view.queued.map(entryOf);
-  if (card.queue_as === "run") return setQueue([...rows, { kind: "run", card: card.card }]);
-  const before = rows.flatMap((r) => (r.kind === "tap" && r.card === card.card ? [r.until_stages] : []));
-  return setQueue([...rows, { kind: "tap", card: card.card, until_stages: Math.max(card.stage - 1 + (underWay ? 1 : 0), ...before) + 1 }]);
-}
-
-/** The same entry before all others that can be moved: a start that came too late for the hands goes next. */
-export function cardFirst(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
-  const { queue = [] } = withCard(view, card, underWay) ?? {}, fixed = view.queued.findIndex(stays);
-  return queue.length > 0 ? setQueue(moved(queue, fixed, queue.length - 1, fixed === 0 ? 1 : 0)) : null;
+  const rows = view.queued.map(entryOf), last = view.queued.at(-1);
+  const joins = last !== undefined && last.kind === card.queue_as && last.card === card.card && !last.before_rules && !(last.kind === "tap" && last.answered);
+  const entry = { kind: card.queue_as, card: card.card, times: joins ? last.times + 1 : 1, before_rules: false };
+  return setQueue([...(joins ? rows.slice(0, -1) : rows), entry]);
 }
 
 export function goalWords(ctx: ScreenContext, goal: Goal): string {
@@ -60,30 +71,44 @@ export function goalWords(ctx: ScreenContext, goal: Goal): string {
   return ctx.word("queue_skill", { skill: goal.name, n: String(goal.level) });
 }
 
-export const rowName = (ctx: ScreenContext, row: Row): string =>
-  (row.kind === "mix" ? ctx.word("queue_until", { mix: row.name, goal: goalWords(ctx, row.until) }) : row.name);
+/** A row's name, with how many of the job where there is more than one. */
+export const rowName = (ctx: ScreenContext, row: Row): string => {
+  if (row.kind === "mix") return ctx.word("queue_until", { mix: row.name, goal: goalWords(ctx, row.until) });
+  return row.times > 1 ? ctx.word("queue_times", { card: row.name, n: String(row.times) }) : row.name;
+};
 
 /** What each entry is, with a count where the same one is in the queue twice. */
 export function keysOf(rows: readonly Row[]): string[] {
   const seen = new Map<string, number>();
   return rows.map((r) => {
-    const what = r.kind === "tap" ? `tap ${r.card} ${r.until_stages}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
-    const n = (seen.get(what) ?? 0) + 1;
-    seen.set(what, n);
-    return `${what} ${n}`;
+    const what = r.kind === "tap" ? `tap ${r.card}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
+    const own = first(r) ? `${what} first` : what;
+    const n = (seen.get(own) ?? 0) + 1;
+    seen.set(own, n);
+    return `${own} ${n}`;
   });
 }
 
-/** The entry of this key taken out, or null when it is gone. */
-export function withoutKey(rows: readonly Row[], key: string): SetQueue | null {
-  const at = whereNow(rows, key);
-  return at < 0 ? null : without(rows, at);
+/** One that waits taken off the row of this key, and the row with the last. Null when it is gone, or none of it waits. */
+export function oneOff(rows: readonly Row[], on: number | null, key: string): SetQueue | null {
+  const at = whereNow(rows, key), row = rows[at];
+  if (!row || onlyRead(row, at === on)) return null;
+  if (row.kind === "mix" || row.times === 1) return without(rows, at);
+  return setQueue(rows.map((r, i) => entryOf(i === at ? { ...row, times: row.times - 1 } : r)));
 }
 
-/** The entry of this key put at `to`, or null when it is gone or stands there. */
-export function placedKey(rows: readonly Row[], key: string, to: number): SetQueue | null {
-  const from = whereNow(rows, key);
-  return from < 0 || from === to || [from, to].includes(rows.findIndex(stays)) ? null : placed(rows, from, to);
+/** The entry of this key put where the entry of the key `to` is, or null when either is gone or stays, or they are one. */
+export function movedKey(rows: readonly Row[], on: number | null, key: string, to: string): SetQueue | null {
+  const from = whereNow(rows, key), at = whereNow(rows, to), fixed = fixedRows(rows, on);
+  return from < 0 || at < 0 || from === at || fixed.has(from) || fixed.has(at) ? null : placed(rows, fixed, from, at);
+}
+
+/** The entry of this key one place up or down, past those that stay, or null at an end. */
+export function steppedKey(rows: readonly Row[], on: number | null, key: string, way: -1 | 1): SetQueue | null {
+  const from = whereNow(rows, key), fixed = fixedRows(rows, on);
+  let to = from + way;
+  while (fixed.has(to)) to += way;
+  return from < 0 || fixed.has(from) || to < 0 || to >= rows.length ? null : placed(rows, fixed, from, to);
 }
 
 /** Where the entry of this key is now, or -1. Copies of one entry are the same thing, so the last one left stands in for another. */

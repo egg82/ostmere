@@ -42,7 +42,7 @@ def test_a_card_that_cant_start_has_the_tile_dimmed_and_its_words_at_full_contra
 def test_a_job_of_the_everyday_block_under_way_keeps_the_tiles_ground():
     """The darker ground is the fill's, and these have no fill: on it alone they read as dimmer than one that can't start."""
     work = [r.selector for r in rules((CSS.parent / "reset" / "css" / "work.css").read_text()) if "card-tap" in r.selector and "--track" in r.decls.get("background", "")]
-    assert work == [".work-card.running:not(.every-day) > .card-tap"]
+    assert work == [".work-card.hands:not(.every-day) > .card-tap"]
 
 
 def test_the_check_fails_on_a_low_contrast_pair():

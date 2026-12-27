@@ -10,8 +10,8 @@ for (const opened of [null, { open_parts: ["mix"], open_skills: [] }] satisfies 
   assert.ok(!own.open, "nothing is opened for it");
 }
 
-const p = await up(at([{ queue_as: "run", one_tap: null, done_work: 0 }]));
+const p = await up(at([{ queue_as: "run", one_tap: null, progress: { since: 0, done_ms: 0, gain_ms: 0, whole_ms: 1 } }]));
 const own = sheet(p, "x0");
 await tap(p, "x0");
-assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "set_queue", queue: [{ kind: "run", card: "x0" }], tapped: true }], "the player's hands do it once");
+assert.deepEqual(p.server.asked.map((a) => a.action), [{ kind: "set_queue", queue: [{ kind: "run", times: 1, before_rules: false, card: "x0" }], tapped: true }], "the player's hands do it once");
 assert.ok(!own.open);

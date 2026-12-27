@@ -18,7 +18,7 @@ for (const wide of [false, true]) {
   // the player comes back to the page, and its cards are sorted anew
   await tap(p, "x1", ".card-more");
   const was = list(p, "x1");
-  send(p, at([{}, { group: "under_way", ready_at: 1e9 }, {}]));
+  send(p, at([{}, { group: "changed", changes: ["need_met"] }, {}]));
   Object.assign(fakeDocument, { visibilityState: "visible" });
   fakeDocument.fire({ type: "visibilitychange" } as never, false);
   assert.ok(list(p, "x1") !== was, "the tile went to another list");

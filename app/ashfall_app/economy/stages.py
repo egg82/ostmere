@@ -3,11 +3,12 @@ from collections.abc import Mapping
 from fractions import Fraction
 
 from ..design.cards import Again, ByCrew, Card
-from ..design.conditions import ALWAYS, Facts
+from ..design.catalogue import Catalogue
+from ..design.conditions import ALWAYS, Fact, Facts
 from ..design.effects import Per, PersonTarget
 from ..design.evaluate import first
 from ..design.ids import OPENING, PLAYER, PlaceId
-from ..engine.core.ids import StoreId
+from ..engine.core.ids import CardId, StoreId
 from .state import CardState
 
 TOWN = PlaceId("town")
@@ -110,6 +111,11 @@ def takes_hands(card: Card, facts: Facts) -> bool:
     return card.doer.crew == PersonTarget(PLAYER) or card.doer.crew is None and bool(first(card.work_hh, facts.holds))
 
 
+def counts_taps(card: Card, facts: Facts) -> bool:
+    """A tap of it takes the player's hands or their whole day, and is an entry of Next. A line is one too, as a run."""
+    return isinstance(card.doer, ByCrew) and card.standing is None and (takes_hands(card, facts) or taps(card, facts) and bool(own_days(card, facts)))
+
+
 def started_once(card: Card) -> bool:
     """One start is for all its stages (SC81), so `tapped` says that it is started, and `Day.tap` alone that it has the hands."""
     return card.stretch != OPENING and card.stages is not None and card.again is not Again.TAP
@@ -135,3 +141,16 @@ def goes(card: Card) -> bool:
 def only_read(card: Card) -> bool:
     """Neither a job nor a line of the mix. Nobody is sent on it or taken off it."""
     return card.standing is None and not goes(card)
+
+
+def held_word(catalogue: Catalogue, facts: Facts, card: CardId) -> str | None:
+    """The word of a flag that holds the card back now (`waits`). None: none does."""
+    return next((s.waits_word for s in catalogue.flags_that_hold if card in s.waits and facts.value((Fact.STATE, s.id))), None)
+
+
+def had_them(made: Catalogue, facts: Facts, card: Card) -> bool:
+    """A job that outlives its stretch has had what it needed of it, once the next is open: the hand-over forgets that stretch's jobs."""
+    if card.id not in made.heirs:
+        return False
+    after = next(n for n, s in enumerate(made.stretches, 1) if s.id == card.stretch)
+    return bool(facts.value((Fact.OPENED, made.stretches[after].id)))

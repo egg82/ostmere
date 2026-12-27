@@ -2,29 +2,32 @@
 from collections.abc import Mapping
 
 from ...design.cards import ByParty, Card
+from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
-from ..cards import WAITS, Wait, asks, goes_now, is_open, state_of
+from ..cards import WAITS, Wait, asks, goes_now, is_open, state_of, waits
 from ..limits.floors import floor
 from ..food import is_food
 from ..stages import between, under_way
 from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town
+from .by_share import lent
 from .line_runs import can_begin, has_hands
 from .mixes import retired_in
+from .people import in_town
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
 """The queue taps it, and comes to it when the hands are free. Whether a card needs a tap follows from what runs, which asks this."""
 
 
 def cant_start(town: Town, entry: Queued) -> bool:
-    """Something else than the hands holds it back now. A mix starts unless it has stopped (SC43), and one that is done or under way is no
-    longer held back."""
+    """Something else than the hands holds it back now. A mix starts unless it has stopped (SC43), and one under way is no longer
+    held back, but by a later stretch's card that has closed."""
     if isinstance(entry, QueuedMix):
         return bool(retired_in(town, entry.mix))
     if isinstance(entry, QueuedRun):
         return not has_hands(town.economy, entry.card) and not can_begin(town, entry.card)
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
-    if state.stage >= entry.until or under_way(state):
+    if under_way(state) and (card.stretch == OPENING or is_open(town, card)):
         return False
     return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS)
 
@@ -55,3 +58,12 @@ def tap_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What each store crosses as a tap in the queue can start, or no longer can, as measures.Turn."""
     return [(store, n + floor(town, store)) for entry in town.economy.orders.queue if isinstance(entry, QueuedTap)
             for store, n in tap_takes(town, entry).items()]
+
+
+def tappable(town: Town, card: Card) -> bool:
+    return waits(town, card) == (Wait.TAP,) or lent(town, card) and (card.stretch == OPENING or is_open(town, card))
+
+
+def away(town: Town, card: Card) -> bool:
+    """Nothing of a later stretch is begun or paid for by an entry or a rule while the player is out: a tap isn't taken then either."""
+    return card.stretch != OPENING and not card.passes and PLAYER not in in_town(town)

@@ -5,7 +5,7 @@ from itertools import pairwise
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import CardShare, MixRule, Otherwise, QueuedRun
+from ashfall_app.economy.state import CardShare, MixRule, Otherwise, QueuedRun, QueuedTap
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import Action, SaveMix, SetRules
 from ashfall_app.game.api import Done, act, advance, visit
@@ -44,7 +44,8 @@ def test_the_run_has_the_hands_again_after_the_cure_though_a_rules_mix_is_on(set
     made, before = catalogue()[0], set_up
     cured = next(t for t in range(CUT + 1, END) if advance(before, made, t).save.economy.cards[REST].stage == 1)
     later = advance(before, made, cured + 1).save.economy
-    was, run = before.economy.orders.queue[0], later.orders.queue[0]
+    cure, was, run = *before.economy.orders.queue[:2], later.orders.queue[0]
+    assert cure == QueuedTap(REST, began=0, taps=1)
     assert before.economy.days[PLAYER].tap == REST and later.days[PLAYER].tap == LINE
     assert isinstance(was, QueuedRun) and isinstance(run, QueuedRun) and run.done > was.done > 0
 

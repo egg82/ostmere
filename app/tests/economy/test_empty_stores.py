@@ -2,6 +2,9 @@
 from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
+from itertools import pairwise
+
+import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Name, Op, Value
@@ -9,6 +12,7 @@ from ashfall_app.design.effects import Effect, On
 from ashfall_app.design.ids import ConsumerId, EffectId, StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.loop import Loop
+from ashfall_app.economy.settling.instant import Instant
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import StoreId
@@ -161,3 +165,28 @@ def a_week_away(made: Catalogue, facts: Mapping[Name, Value]) -> None:
 
 def test_the_pot_draws_on_the_reserve_down_to_its_floor() -> None:
     a_week_away(small(counts=("no_meal",), mouths=8), COOKED)
+
+
+COVERS: dict[Name, Value] = {(Fact.OPENED, "i-5"): True, (Fact.STATE, "frost_way"): "covers", (Fact.STATE, "season"): "clear",
+                             (Fact.SEEN, "T4"): True}
+LAMP: dict[Name, Value] = {(Fact.OPENED, "i-5"): True, (Fact.STATE, "door_lamp"): "lit", (Fact.SEEN, "B14"): True}
+
+
+@pytest.mark.parametrize(("drawer", "store", "state", "facts", "held"), [
+    ("i-5/r_covers", "pelts", "no_pelts", COVERS, 1), ("i-5/r_lamp_fat", "fat", "no_fat", LAMP, 0)])
+def test_a_rate_that_an_empty_store_stops_is_back_at_an_hour_of_it(
+        made: Catalogue, drawer: str, store: str, state: str, facts: Mapping[Name, Value], held: int) -> None:
+    """Less comes in than it takes. It would else stop and start at the empty mark every few seconds."""
+    comes = rate("i-5/comes", On.STORE, store, Fraction(1, 20))
+    made = replace(made, effects={**made.effects, comes.id: comes})
+    loop = begun(replace(holding(**{store: held}), time=DUSK), made, facts)
+    drawing: list[bool] = []
+
+    def see(at: Instant) -> None:
+        drawing.append(drawer in {str(x.source) for x in at.table.lines})
+        assert len(drawing) < 100, "stops and starts"
+
+    for look in range(1, 19):
+        assert loop.run(DUSK + look * HOUR // 6, seen=see) is None
+    assert True in drawing and sum(a != b for a, b in pairwise(drawing)) < 8, "stops and starts"
+    assert counted(loop, state) is not (drawer in drawn(loop, store))

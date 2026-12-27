@@ -1,14 +1,19 @@
 """A question of the opening may say nothing of what follows from answering: its own words are then all it has. Every later one says it."""
 import json
 from dataclasses import replace
+from pathlib import Path
+
+import pytest
 
 from ashfall_app.api.game.convert import wire_view
+from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
 from ashfall_app.engine.core.ids import OfferId
 from ashfall_app.game.api import view
 from ashfall_app.game.views.choices import QuestionView
 from ashfall_app.story.state import Asked, Since
 from tests.api.reset.view_made import made_view
+from tests.design.design_sheets import compiled
 from tests.design.opening.opening_sheets import first_two
 from tests.game.opening.player import catalogue
 from tests.game.shown.test_view_small import ASH, begun, book
@@ -50,3 +55,16 @@ def test_a_later_question_without_it_is_a_fault() -> None:
     del offers[0]["told"]
     found["i-1/offers.jsonl"] = "\n".join(json.dumps(r) for r in offers)
     assert any(name in p and "told" in p for p in compile_found(found)[1])
+
+
+@pytest.fixture(scope="module")
+def real() -> Catalogue:
+    return compiled()
+
+
+def test_every_real_one_that_says_null_has_none(real: Catalogue) -> None:
+    """95f. The card then draws nothing in that place (client/src/reset/questions/question.ts, `after`)."""
+    sheets = Path(__file__).resolve().parents[5] / "content" / "reset" / "sheets"
+    offers = (json.loads(line) for path in sheets.glob("*/offers.jsonl") for line in path.read_text(encoding="utf-8").splitlines())
+    null = [o["id"] for o in offers if "told" in o and o["told"] is None]
+    assert len(null) > 40 and all(real.questions[OfferId(name)].told is None for name in null)

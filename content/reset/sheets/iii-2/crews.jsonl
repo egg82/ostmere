@@ -1,5 +1,5 @@
 {"crew": "hearth", "when": "always", "lead": "lucy", "members": ["lucy"], "size": 1, "hold": [], "open": true, "source": "r_forge_hand"}
-{"crew": "road", "when": "always", "lead": "anne", "members": ["anne"], "size": 4, "hold": [], "source": "people.jsonl"}
-{"crew": "forge", "when": "always", "lead": "martin", "members": ["martin"], "size": 1, "hold": ["martin"], "source": "people.jsonl"}
-{"crew": "lamp_makers", "when": "always", "lead": "vincent", "members": ["vincent", "florence"], "size": 2, "hold": [], "source": "people.jsonl"}
+{"crew": "road", "when": "always", "lead": "anne", "members": ["anne"], "size": 4, "hold": [], "source": "people.jsonl", "open": true}
+{"crew": "forge", "when": "always", "lead": "martin", "members": ["martin"], "size": 1, "hold": [], "source": "people.jsonl", "open": true}
+{"crew": "lamp_makers", "when": "always", "lead": "vincent", "members": ["vincent", "florence"], "size": 2, "hold": [], "source": "people.jsonl", "open": true}
 {"crew": "stone", "when": "always", "lead": null, "members": [], "size": 2, "hold": [], "open": true, "source": "dig_stone"}

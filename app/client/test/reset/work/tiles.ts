@@ -9,7 +9,7 @@ const base = payload<Wire["Shown"]>("thirty_cards").view;
 /** A card that a tap starts, short of nothing. */
 const plain: Card = {
   ...base.cards[0]!, changes: [], group: "could_start", matters: "nothing", price: [], stages: [], stage: 1, work: 3, one_tap: "start", blocked: null, unmet_need: null,
-  queue_as: "tap", done_work: null, opens_at: null, ready_at: null, back_at: null, out: [], settings: [], most: 0, least: 0, nobody_on: false, count: null, at_place: null,
+  queue_as: "tap", progress: null, opens_at: null, ready_at: null, back_at: null, out: [], settings: [], most: 0, least: 0, nobody_on: false, count: null, at_place: null,
 };
 /** A view of cards x0, x1 and on, after the opening unless `more` says otherwise. */
 export const at = (cards: Partial<Card>[], more: Partial<View> = {}): View =>

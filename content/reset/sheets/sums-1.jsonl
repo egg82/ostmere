@@ -39,8 +39,6 @@
 {"stretch": "i-2", "from": "twist_cord's makes, cord", "source": "makes:twist_cord.cord"}
 {"stretch": "i-2", "from": "what Edward's basket holds", "source": "rate:i-2/r_edward_basket"}
 {"stretch": "i-2", "from": "rate r_edward_hour, in digits with its hours", "source": "rate:i-2/r_edward_hour", "as": "count:hour"}
-{"stretch": "i-3", "from": "cut_stakes's makes, stakes", "source": "makes:cut_stakes.stakes"}
-{"stretch": "i-3", "from": "cut_stakes's takes, damp_wood", "source": "uses:cut_stakes.damp_wood"}
 {"stretch": "i-3", "from": "days left on the sign; it stays at 1 while a scene it waits for hasn't played", "source": "game:sign_days"}
 {"stretch": "i-3", "from": "meals a load", "source": "pays:pick_bloom.meals"}
 {"stretch": "i-3", "from": "people at the gate", "source": "5"}
@@ -95,7 +93,6 @@
 {"stretch": "i-5", "from": "rate r_lamp_meals, as a percent more", "source": "(rate:i-5/r_lamp_meals - 1) * 100"}
 {"stretch": "i-6", "from": "near_roots, which the digging for the pot runs down", "source": "near_roots"}
 {"stretch": "i-6", "from": "r_ash_beds times the beds that are planted", "source": "rate:i-6/r_ash_beds * game:beds_planted"}
-{"stretch": "i-6", "from": "r_ash_carry", "source": "abs(rate:i-6/r_ash_carry)"}
 {"stretch": "i-6", "from": "r_ash_larder", "source": "rate:i-6/r_ash_larder"}
 {"stretch": "i-6", "from": "r_knot, as a share more than the usual catch", "source": "(rate:i-6/r_knot - 1) * 100"}
 {"stretch": "i-6", "from": "r_stones_bed", "source": "abs(rate:i-6/r_stones_bed)"}
@@ -139,7 +136,7 @@
 {"stretch": "ii-2", "from": "Marian's share, one basket in this many", "source": "round(1 / rate:ii-2/r_site_patch_share)"}
 {"stretch": "ii-2", "from": "days laid up by the boar", "source": "rate:ii-2/r_boar_down"}
 {"stretch": "ii-2", "from": "fight_boar's odds of scattering them, out of 100", "source": "odds:fight_boar.scattered"}
-{"stretch": "ii-2", "from": "grown's takes", "source": "takes:grown.stakes"}
+{"stretch": "ii-2", "from": "grown's takes", "source": "takes:grown.poles"}
 {"stretch": "ii-2", "from": "how many loads post_elk takes", "source": "stages:post_elk"}
 {"stretch": "ii-2", "from": "how many loads post_patch takes", "source": "stages:post_patch"}
 {"stretch": "ii-2", "from": "how many loads post_road takes", "source": "stages:post_road"}
@@ -206,7 +203,7 @@
 {"stretch": "ii-3", "from": "the long poles the job pays", "source": "pays:last_stand.long_poles"}
 {"stretch": "ii-3", "from": "the most days the bedding can add", "source": "2"}
 {"stretch": "ii-3", "from": "the most meals that can be lost before the list is filled", "source": "30"}
-{"stretch": "ii-3", "from": "the most stakes the boar can dig up before the list is filled", "source": "30"}
+{"stretch": "ii-3", "from": "the most poles the boar can dig up before the list is filled", "source": "30"}
 {"stretch": "ii-4", "from": "B22 gives", "source": "gives:B22.meals"}
 {"stretch": "ii-4", "from": "days since the post's first stage", "source": "game:days_since_post_stage"}
 {"stretch": "ii-4", "from": "drag_fetch pays", "source": "pays:drag_fetch.meals"}

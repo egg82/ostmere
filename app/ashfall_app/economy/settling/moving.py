@@ -16,6 +16,7 @@ from ..shares import NONE
 from ..skills.learning import practised, turns_at
 from ..state import CardState, Economy
 from ..stores import amount_in, open_backings, put
+from . import notch
 from .instant import Instant, an_hour
 from .spans import moved, reaches
 
@@ -34,7 +35,7 @@ def finishes_at(at: Instant) -> list[tuple[int, CardId]]:
 def crossings(at: Instant) -> list[int]:
     """The same, but for the end of the bar of a line."""
     economy = at.town.economy
-    out: list[int | None] = [economy.dusk]
+    out: list[int | None] = [economy.dusk, notch.ends_at(at.town, paces(at.town, at.table.hands))]
     marked = [*turns(Seen(at.town, at.table, at.full, at.workers, at.day, at.unread)), *marks(at.town)]
     out += [*cellar.turns(at.town, at.table), *moving_turns(at.town, at.table)]
     packed = cellar.left(at.town) is not None

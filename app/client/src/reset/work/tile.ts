@@ -29,7 +29,7 @@ export function statesOf(view: View, card: Card, can: boolean): Record<"running"
 }
 
 /** The player's mix has the hands on this line. */
-const mixOn = (card: Card): boolean => card.queue_as === "run" && card.done_work !== null;
+const mixOn = (card: Card): boolean => card.queue_as === "run" && card.progress !== null;
 
 /** The hue of its line in the running mix, as the mix's own row has it. */
 export function mixHue(view: View, card: Card): string | null {
@@ -147,13 +147,14 @@ const fullHere = (ctx: ScreenContext, made: Made): boolean => made.row !== undef
 /** Full, to what the card makes of it: never to a load that goes in whole. */
 export const fullFor = (ctx: ScreenContext, card: Card, made: Made): boolean => !card.makes_whole.includes(made.store) && fullHere(ctx, made);
 
-/** What is left while it is under way, else how long it takes: the time alone. A line with no bar has none. */
+/** The end of the step that the hands are on, else what the next tap takes, else what is left of it: the time alone (SC23). */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
   if (alone(card)) return ctx.word("share_itself");
-  if (card.tap_takes !== null && !handsOn(view, card) && (everyDay(card) || !worked(view, card))) return lasting(card.tap_takes);
+  if (card.step_ends_at !== null) return counted(card.step_ends_at - ctx.now());
+  if (card.tap_takes !== null) return lasting(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
   if (card.back_at !== null && !runOf(view, card)) return whenText(ctx, card)!;
-  const ends = endsOf(view, card);
+  const ends = endsOf(card);
   if (ends !== null) return counted(ends - ctx.now());
   return card.work > 0 ? lasting(card.work) : "";
 }

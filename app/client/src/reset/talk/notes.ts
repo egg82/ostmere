@@ -16,18 +16,18 @@ import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
 import { covered, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
-import { inHand } from "../work/facts";
 
 type Note = Wire["Note"];
 
 type Due = Found & { readonly n: Note };
 
 const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
-/** The tiles that a tap would start now, and the one that the player's own tap runs, which is left out of them. A mix at work on one
- *  doesn't take it out. */
-const READY = ".work-card.ready > .card-tap";
-/** The strip, the tabs, and the bars over the tabs. */
-const NEVER = ".strip, .tabs, .trail-bar, .th-foot";
+/** What a note never lies on is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
+const PRESSED = "button, [role=\"button\"], [role=\"tab\"]";
+const pressed = (n: HTMLElement): boolean => !(n as HTMLButtonElement).disabled && n.getAttribute("aria-disabled") !== "true"
+  && !(n.classList.contains("card-tap") && ["unready", "goal"].some((c) => n.parentElement!.classList.contains(c)));
+/** The strip, the tabs, the bars over the tabs, and the step for a stopped mix wherever it stands (SC43). */
+const NEVER = ".strip, .tabs, .trail-bar, .th-foot, .stop-lesson";
 /** The widths the box is tried at, the widest first. */
 const WIDTHS = [320, 240, 180];
 /** How far the box keeps from the screen's edges. */
@@ -172,8 +172,8 @@ export class Notes {
   private round(): Round {
     const all = (selector: string): HTMLElement[] => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((n) => !this.box.contains(n));
     const boxes = (nodes: HTMLElement[]): Box[] => nodes.map(rectOf).filter((r) => r.width > 0 && r.height > 0);
-    const { left, top, width, height } = seenScreen(), held = this.latest && inHand(this.latest.view)?.card;
-    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), ready: boxes(all(READY).filter((n) => n.dataset["card"] !== held)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
+    const { left, top, width, height } = seenScreen();
+    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), ready: boxes(all(PRESSED).filter(pressed)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
   }
 
   private put(spot: Spot, by: Box, points: boolean): void {
@@ -192,12 +192,13 @@ export class Notes {
   private atFoot({ screen, taps }: Round): boolean {
     const strip = document.querySelector<HTMLElement>(".left > .strip"), lines = strip?.querySelector<HTMLElement>(":scope > .lines");
     if (!strip || !lines) return false;
-    const room = rectOf(lines), last = lines.lastElementChild, card = document.querySelector<HTMLElement>(".scene-box .who-card");
+    const room = rectOf(lines), last = lines.lastElementChild;
+    const under = [document.querySelector<HTMLElement>(".scene-box .who-card:not([hidden])"), strip.querySelector<HTMLElement>(":scope > .stop-lesson")];
     this.box.style.width = `${Math.min(WIDTHS[0]!, room.width)}px`;
     const spot: Spot = { left: room.left, top: rectOf(strip).top + rectOf(strip).height - this.size().height - MARGIN, side: "over" };
     const box = { ...spot, ...this.size() };
     if (spot.top < (last ? rectOf(last).top + rectOf(last).height : room.top) + MARGIN || spot.top + box.height > screen.top + screen.height
-      || [...taps, ...(card && !card.hidden ? [rectOf(card)] : [])].some((t) => over(box, t))) return false;
+      || [...taps, ...under.flatMap((n) => (n ? [rectOf(n)] : []))].some((t) => over(box, t))) return false;
     this.put(spot, box, false);
     this.box.classList.add("at-foot");
     this.stood = null;

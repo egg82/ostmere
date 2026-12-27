@@ -16,7 +16,7 @@ const stopped = { ...main, retired };
 const day = { ...base.days[0]!, active: "m", running: "m" };
 /** Half way to the next one, so slowly that the test takes none of it. */
 const half = { since: base.at, value: UNITS_PER_ITEM / 2, rate: 1, limit: null };
-const every: Card = { ...two, group: "every_day", ready_at: null, done_work: null, work: 20, fill: half };
+const every: Card = { ...two, group: "every_day", ready_at: null, progress: null, work: 20, fill: half };
 
 const up = async (change: Partial<Wire["View"]>): Promise<Page> => page(["first_day"], (server) => {
   Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });
@@ -33,5 +33,5 @@ assert.equal(strip(await up({ cards: [one, { ...every, fill: { ...half, rate: 0 
 // a stopped mix has no hands on its jobs, though somebody else may
 assert.deepEqual(strip(await up({ mixes: [stopped] })), [SAID, "0%", true]);
 // a tapped job under a stopped mix is what is being done
-const tapped: Card = { ...one, work: 40, ready_at: base.at + 10, done_work: null };
+const tapped: Card = { ...one, work: 40, ready_at: base.at + 10, progress: { since: base.at, done_ms: 30000, gain_ms: 1000, whole_ms: 40000 } };
 assert.deepEqual(strip(await up({ mixes: [stopped], days: [{ ...day, job: one.card }], cards: [tapped, every] })), [one.name, "75%", true]);

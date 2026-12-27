@@ -1,27 +1,36 @@
 // The rows of an open card, one for each store that the job takes or gives: now and after, and how the store goes (SC23).
 import { el, only } from "../../../ui/dom";
 import { given, storeOf, taken } from "../../head/moves";
-import { lasts } from "../../head/rates";
+import { lasts, rateOf } from "../../head/rates";
 import { storeLine } from "../../mixes/editor/does";
 import { fill } from "../../places/townsrow";
+import { heldAt } from "../../shell/amounts";
+import { span } from "../../shell/clock";
 import type { ScreenContext, View } from "../../shell/screen";
 import { ledTo, named } from "../../talk/leads";
 import { shortBy, type Card } from "../facts";
 import { fullFor, madeBy } from "../tile";
 
 /** `says`: now and after. `goes`: the store whose rate and end stand under it. `there`: the part of what it asks that there is, where that is short. */
-interface Move { key: string; id: string; name: string; says: (Node | string)[]; goes: View["stores"][number] | undefined; there: number | null; whole?: boolean }
+interface Move { key: string; id: string; name: string; says: (Node | string)[]; goes: View["stores"][number] | undefined; there: number | null; misses?: number; whole?: boolean }
 
 /** A store that it both takes and gives has two rows, and says once how it goes. One that is full says that alone, or which build takes what is made (863),
  * but to a load that goes in whole, which says nothing of it (847). */
 export function movesOf(ctx: ScreenContext, view: View, card: Card): Move[] {
   const takes = card.price.map((p, at): Move => ({
-    key: `${at}/${p.store}`, id: p.store, name: p.name, says: [taken(ctx, view, p)], goes: storeOf(view, p.store), there: shortBy(p) > 0 ? 1 - shortBy(p) / p.need_units : null }));
+    key: `${at}/${p.store}`, id: p.store, name: p.name, says: [taken(ctx, view, p)], goes: storeOf(view, p.store), there: shortBy(p) > 0 ? 1 - shortBy(p) / p.need_units : null, misses: shortBy(p) > 0 ? p.need_units - p.laid_units : undefined }));
   const gives = madeBy(view, card).map((s): Move => {
     const full = fullFor(ctx, card, s), into = full && card.laid_for ? [ctx.word("laid_by", { card: card.laid_for.name })] : null;
     return { key: `to/${s.store}`, id: s.store, name: s.name, says: into ?? (full ? [] : given(ctx, view, card, s) ?? []), goes: into || takes.some((t) => t.id === s.store) ? undefined : s.row, there: null, whole: card.makes_whole.includes(s.store) };
   });
   return [...takes, ...gives];
+}
+
+/** When there will be enough for this price at the pace of now. Nothing where it isn't filling, or stops short of it (SC23). */
+function enoughIn(ctx: ScreenContext, store: View["stores"][number], wanted: number): string[] {
+  if (!store.now || store.untimed) return [];
+  const rate = rateOf(store), missing = wanted - heldAt(store.now, ctx.now()), room = store.cap === null || store.cap >= wanted;
+  return rate > 0 && missing > 0 && room ? [ctx.word("enough_in", { d: span(missing / rate) })] : [];
 }
 
 /** The store's name is to tap, so it is kept; what there is of it moves. */
@@ -38,7 +47,7 @@ export function moveRow(ctx: ScreenContext, view: View, m: Move, row: HTMLElemen
   }
   if (m.goes?.now) {
     const line = storeLine(ctx, { view, owner: "player", was: "view", after: null }, m.goes, null, false), { right } = line;
-    const under = m.whole && lasts(ctx, m.goes)?.shape === "full" ? [] : line.under ?? [];
+    const under = m.misses !== undefined ? enoughIn(ctx, m.goes, m.misses) : m.whole && lasts(ctx, m.goes)?.shape === "full" ? [] : line.under ?? [];
     const goes = el("span", "price-goes");
     for (const said of [under, m.goes.now.rate === 0 ? [] : right].filter((s) => s.length > 0)) {
       const part = el("span");

@@ -15,7 +15,7 @@ assert.ok(of(".work-card", "grid-template-columns")!.endsWith(" 48px"));
 assert.equal(of(".card-more", "margin-left"), "4px");
 assert.equal(of(".card-more::after", "width"), "1px");
 // the row's button stops before that column
-assert.equal(of(".work-card > .card-tap", "grid-area"), "1 / 1 / 2 / 3");
+assert.equal(of(".work-card > .card-tap", "grid-area"), "1 / 1");
 assert.equal(of(".card-more", "grid-area"), "1 / 3");
 // the row's colour, and no rule dims it
 assert.equal(of(".card-more", "color"), "inherit");

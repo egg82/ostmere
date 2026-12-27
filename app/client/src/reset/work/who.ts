@@ -1,12 +1,14 @@
-// Who is on an open card, when it ends, and what a full store wastes on it.
+// Who is on a card. On its tile, who else is on a build: a small face each, three at most and then how many more (SC23), in room that
+// is kept with nobody on it, so that nothing moves. On an open card, when it ends and what a full store wastes on it.
 import { el, keyed, only, rekey, setText } from "../../ui/dom";
 import { face } from "../scene/face";
-import { hoursOf } from "../shell/clock";
+import { hoursOf, lasting } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { fill } from "../places/townsrow";
 import { ledTo, named } from "../talk/leads";
-import { fullOf, wastedText, whenText, workersOf, type Card } from "./facts";
+import { barEnds, fullOf, wastedText, whenText, workersOf, type Card } from "./facts";
 import type { Part } from "./parts";
+import { everyDay } from "./every/day";
 
 
 export function whoPart(ctx: ScreenContext): Part {
@@ -27,7 +29,7 @@ export function whoPart(ctx: ScreenContext): Part {
           return [face(ctx.art, t.id, drawn, t.name), name];
         });
       }
-      const facts = [restsText(ctx, card), ...fullOf(view, card.card).flatMap((f) => [
+      const facts = [restsText(ctx, card), wholeText(ctx, card), ...fullOf(view, card.card).flatMap((f) => [
         ctx.word("store_full", { item: f.name }), wastedText(ctx, f)])].filter((f) => f !== null);
       whens = rekey(facts.map((text, at) => ({ text, at })), (f) => String(f.at), whens, () => ({ node: el("p", "when") }));
       for (const [i, text] of facts.entries()) setText(whens.get(String(i))!.node, text);
@@ -37,8 +39,45 @@ export function whoPart(ctx: ScreenContext): Part {
   };
 }
 
+/** What is left of the whole stage for the player alone, where no time of its end stands and a tap does only part of it (SC23). */
+function wholeText(ctx: ScreenContext, card: Card): string | null {
+  const rest = card.rest_takes;
+  return rest === null || rest === card.tap_takes || card.ready_at !== null || card.back_at !== null ? null : ctx.word("ready_in", { t: lasting(rest) });
+}
+
 /** The time left, and beside it how many hours of work a day go into the card, while a mix feeds it (SC24). */
 function restsText(ctx: ScreenContext, card: Card): string | null {
   const when = whenText(ctx, card);
   return when !== null && card.work_a_day !== null ? `${when} ${ctx.word("time_rests", { h: hoursOf(card.work_a_day / 3600) })}` : when;
+}
+
+const MOST = 3;
+
+/** Everybody but the player that a tap, a mix or a rule has on it. A mix's people count while its bar goes on. */
+function othersOn(view: View, card: Card): View["people"] {
+  const me = view.days[0]?.owner;
+  const on = new Set([
+    ...view.people.filter((p) => p.card === card.card).map((p) => p.person),
+    ...view.days.filter((d) => d.job === card.card || d.job_parts.some((j) => j.card === card.card)).map((d) => d.person ?? d.owner),
+    ...(barEnds(card) === null ? [] : workersOf(view, card.card).map((t) => t.id)),
+    ...card.out.map((t) => t.id),
+  ]);
+  return view.people.filter((p) => p.person !== me && on.has(p.person));
+}
+
+export function facesOf(ctx: ScreenContext): { node: HTMLElement; draw(card: Card, view: View): void } {
+  const node = el("span", "card-who");
+  return {
+    node,
+    draw: (card, view) => {
+      node.hidden = everyDay(card) || card.stages.length === 0;
+      const on = node.hidden ? [] : othersOn(view, card);
+      fill(node, on.map((p) => [p.person, p.face, p.name]), () => {
+        if (on.length === 0) return [];
+        const names = el("span", "heard-only", on.map((p) => p.name).join(", "));
+        const more = on.length > MOST ? [el("span", "who-more", `+${on.length - MOST}`)] : [];
+        return [...on.slice(0, MOST).map((p) => face(ctx.art, p.person, p.face, p.name)), ...more, names];
+      });
+    },
+  };
 }

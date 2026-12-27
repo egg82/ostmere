@@ -17,17 +17,18 @@ from ...economy.hands.line_runs import has_hands, length, running, seconds
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
+from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.shares import NONE
 from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
-from ..actions import Refusal
+from ..actions import Refusal, Why
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
-from ..work import DayView, QueueRow, QueueView, in_next, queues_as
+from ..work import DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
-from .picked import line_waits
+from .picked import held_off, lacks, line_waits
 
 HOUR = 3600
 ALL = 10_000
@@ -53,14 +54,15 @@ def _parts(d: Desk, mix: Mix) -> tuple[CardShare | MixShare, ...]:
     return tuple(out.values())
 
 
+def _is_over(d: Desk, card: Card) -> bool:
+    town = d.at.town
+    return ran_out(town, card.id) or card.stretch in d.save.story.ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
+
+
 def over(d: Desk, mixes: tuple[Mix, ...]) -> frozenset[CardId]:
     """The cards in them whose job is done, whose store ran out, or that ended with their stretch: the share of each goes to the others."""
-    town, ended = d.at.town, d.save.story.ended
-
-    def is_over(card: Card) -> bool:
-        return ran_out(town, card.id) or card.stretch in ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
     cards = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare)}
-    return frozenset(c for c in cards if is_over(d.catalogue.cards[c]))
+    return frozenset(c for c in cards if _is_over(d, d.catalogue.cards[c]))
 
 
 def spare_mixes(d: Desk) -> frozenset[MixId]:
@@ -68,9 +70,10 @@ def spare_mixes(d: Desk) -> frozenset[MixId]:
 
 
 def greyed(d: Desk) -> dict[MixId, tuple[CardId, CardId]]:
-    """Each mix that has stopped, with the job that is over and the one that took its place."""
+    """Each mix that has stopped, with the job that is over and the one that took its place, once that one is open (SC43)."""
     gone = {m.id: retired_in(d.at.town, m.id) for m in d.save.economy.mixes}
-    return {mix: (cards[0], new) for mix, cards in gone.items() if cards and (new := share_to(d.at.town, cards[0]))}
+    return {mix: (cards[0], new) for mix, cards in gone.items()
+            if cards and (new := share_to(d.at.town, cards[0])) and d.facts.holds(d.catalogue.cards[new].when)}
 
 
 def days(d: Desk) -> tuple[DayView, ...]:
@@ -119,17 +122,25 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
                    doing, job, tuple(i for n, i in place.items() if waiting(d.at.town, day, n) == (False, True)),
                    tuple(c.id for c in d.cards if c.id in may_add), person,
                    on.parts, tuple(ClaimView(c.source, n, c.short > 0) for c, n in on.claims), got.crew, on.mix, on.job,
-                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}) if crew and not person else ())
+                   _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, bool(crew) and not person),
+                   jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])))
 
 
-def _waiting_lines(d: Desk, cards: Set[CardId]) -> tuple[tuple[CardId, Refusal], ...]:
+def _short(d: Desk, card: Card) -> Refusal | None:
+    """What the tile says a job is short of, where a dry store holds it or no hands are on it. A dry line has some while a little comes in."""
+    why = lacks(d.at.town, card) if card.standing and line_waits(d.at.town, card) or not d.at.table.hands.get(card.id) else None
+    return why if why and why.why is Why.SHORT else None
+
+
+def _waiting_lines(d: Desk, cards: Set[CardId], crews: bool) -> tuple[tuple[CardId, Refusal], ...]:
+    """The jobs in anybody's rows that a flag holds or that are short, and in a crew's the lines that a store holds too."""
     return tuple((card.id, why) for card in d.catalogue.cards.values()
-                 if card.id in cards and card.standing and (why := line_waits(d.at.town, card)))
+                 if card.id in cards and (why := held_off(d.at.town, card) or _short(d, card) or (line_waits(d.at.town, card) if crews and card.standing else None)))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
     return tuple(RuleNeedView(told.state, d.words.own[f"need:{told.state}"],
-                              tuple(card.id for card in d.cards if in_next(card) and queues_as(card, d.facts) and cures(d.at.town, need, card)))
+                              tuple(card.id for card in d.cards if queues_as(card, d.facts) and cures(d.at.town, need, card)))
                  for need, told in opened(d.at.town))
 
 
@@ -149,12 +160,13 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
         return QueueRow(entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
     bar, done = (seconds(town, card, n) for n in (length(town, entry), entry.done)) if isinstance(entry, QueuedRun) else (0, 0)
-    if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id):
+    if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
         return QueueRow(entry, bar, done)
     state = state_of(town.economy, card.id)
     lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
                   if (have := one_round.towards(town, state, store)) is None or have < need)
-    return QueueRow(entry, bar, done, lacks, one_round.laid(town, card))
+    after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
+    return QueueRow(entry, bar, done, lacks, one_round.laid(town, card), held_off(town, card), after=after)
 
 
 def _has(d: Desk, entry: Queued) -> bool:
@@ -173,7 +185,7 @@ def _on(d: Desk) -> int | None:
     if taken := all_day(d.at.town):
         return next((n for n, entry in enumerate(d.at.town.economy.orders.queue) if isinstance(entry, QueuedTap) and entry.card in taken), None)
     head = controlling(d.at.town)
-    if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and d.at.table.hands.get(head.card):
+    if isinstance(head, QueuedMix) and not _ruled(d) or isinstance(head, QueuedTap) and not head.before_rules and d.at.table.hands.get(head.card):
         return d.at.town.economy.orders.queue.index(head)
     return None
 

@@ -1,11 +1,11 @@
 """The first rounds of a line that a tap gives the player's hands are short (863), where its whole round is under an hour (867). Each brings and takes what its whole piece does,
 and the hands count for as many times more while they are on it, so nothing that is worked out by the hand-hour changes."""
+import math
 from collections.abc import Mapping
 from dataclasses import replace
+from fractions import Fraction
 
 from ...design.cards import Card
-from ...design.conditions import Facts
-from ...design.evaluate import first
 from ...design.ids import PLAYER
 from ..stages import runs_by_tap
 from ..state import Day, Economy
@@ -25,11 +25,13 @@ def lasts(tallies: Mapping[str, int], card: Card) -> int | None:
     return LASTS[done] if short and done < len(LASTS) else None
 
 
-def long(card: Card, facts: Facts) -> bool:
-    """An everyday round of an hour or more (867): of a line, an hour of hands makes no more than one thing."""
-    if not runs_by_tap(card):
-        return False
-    return card.standing.makes[0][1] <= 1 if card.standing else (first(card.work_hh, facts.holds) or 0) >= 1
+STEPS = ((10, 6), (20, 12), (30, 24))
+"""A step for each so many minutes of a stage's work, and no more than so many of them."""
+
+
+def steps(work: Fraction) -> int:
+    """The equal steps that a stage of so many hand-hours has, each a tap (SC23): one for each hour, or more where `STEPS` has more."""
+    return max(math.ceil(work), *(min(math.ceil(work * 60 / minutes), most) for minutes, most in STEPS))
 
 
 def one_more(economy: Economy, card: Card) -> Economy:

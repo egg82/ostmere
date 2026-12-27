@@ -33,7 +33,10 @@ def test_the_new_jobs_name_may_be_shown_once_it_is_open(stopped: Save, made: Cat
 def test_the_name_of_a_job_that_isnt_open_is_a_leak(stopped: Save, made: Catalogue) -> None:
     planted = replace(made, carried=tuple(replace(r, to=LATER) if r.id == OLD else r for r in made.carried))
     assert planted.heirs[OLD][1] == LATER
-    assert f"name card {LATER}" in leaks(view(stopped, planted), stopped, planted)
+    got = view(stopped, planted)
+    assert not got.greyed_mixes and not leaks(got, stopped, planted), "the view waits for it to open"
+    named = replace(got, names={**got.names, (Named.CARD, LATER): planted.lines[f"card:{LATER}"][0].text})
+    assert f"name card {LATER}" in leaks(named, stopped, planted)
 
 
 def test_a_mix_without_a_name_goes_by_the_names_of_its_open_jobs(stopped: Save, made: Catalogue) -> None:

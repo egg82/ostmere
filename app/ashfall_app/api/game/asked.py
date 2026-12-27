@@ -69,9 +69,9 @@ def _rule(sent: days.MixRule | days.TapRule) -> Rule:
 def _entry(sent: days.TapEntry | days.RunEntry | days.MixEntry) -> QueuedTap | QueuedRun | QueuedMix:
     match sent:
         case days.TapEntry():
-            return QueuedTap(CardId(sent.card), sent.until_stages)
+            return QueuedTap(CardId(sent.card), times=sent.times, before_rules=sent.before_rules)
         case days.RunEntry():
-            return QueuedRun(CardId(sent.card))
+            return QueuedRun(CardId(sent.card), times=sent.times, before_rules=sent.before_rules)
         case days.MixEntry():
             return QueuedMix(MixId(sent.mix), _until(sent.until))
 

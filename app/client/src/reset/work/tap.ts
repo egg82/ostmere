@@ -6,13 +6,15 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import { Doing } from "./doing";
 import { everyDay } from "./every/day";
-import { type Card, held, inHand, onlyShares } from "./facts";
-import { runOnce } from "./run";
+import { type Card, handsOn, held, inHand, onlyShares } from "./facts";
+import { handsBusy, oneMore, runOnce, tapInNext, waits } from "./run";
+import { wishes } from "../shell/turn/wishes";
 import type { Part } from "./parts";
 
-/** Why a tap starts nothing: a full store by the tile's own word, the job that has the hands by its name, else what the server says. */
+/** Why a tap does nothing: a full store by the tile's own word, the job that has the hands by its name, else what the server says. Nothing
+ *  while other work has the hands and it goes in Next or stands there, which its row says. */
 function keptFrom(ctx: ScreenContext, view: View, card: Card): string[] | null {
-  if (!card.blocked) return null;
+  if (!card.blocked || tapInNext(view, card) || handsBusy(view, card) && waits(view, card)) return null;
   const busy = held(view, card) ? inHand(view) : undefined;
   const reason = card.no_room ? ctx.word("full") : busy ? ctx.word("hands_busy", { card: busy.name }) : card.blocked.reason;
   return blockedLines(ctx, { ...card.blocked, reason });
@@ -25,6 +27,7 @@ export function tapPart(ctx: ScreenContext): Part {
   let tap: "start" | "stop" | null = null;
   let why: string[] | null = null;
   let run: Action | null = null;
+  let next = false;
   const show = (): void => {
     if (doing.busy) button.setAttribute("aria-busy", "true");
     else button.removeAttribute("aria-busy");
@@ -36,19 +39,32 @@ export function tapPart(ctx: ScreenContext): Part {
       button.replaceChildren(...why.flatMap((line) => [el("span", "tap-why", line), " "]).slice(0, -1));
     } else {
       button.removeAttribute("aria-disabled");
-      if (tap !== null) setText(button, ctx.word(doing.unanswered ? "try_again" : tap));
+      if (tap !== null) setText(button, ctx.word(doing.unanswered ? "try_again" : next ? "when_ready" : tap));
     }
   };
   const doing = new Doing(ctx, show, () => why ?? []);
+  const wish = wishes(ctx.actions, doing);
   button.type = "button";
   node.append(button, doing.said);
-  button.addEventListener("click", () => { if (why === null) void doing.ask(run ?? { kind: "send", card, person_ids: [] }); });
+  button.addEventListener("click", () => {
+    if (why !== null) return;
+    const pressed = card, send: Action = { kind: "send", card: pressed, person_ids: [] };
+    if (run === null) { void doing.ask(send); return; }
+    const listed = next;
+    wish((view) => {
+      const now = view.cards.find((c) => c.card === pressed);
+      return now ? (listed ? tapInNext(view, now) : null) ?? oneMore(view, now)?.action ?? null : null;
+    });
+  });
   return {
     node,
     said: doing.said,
     draw: (drawn) => {
       card = drawn.card.card;
-      run = onlyShares(drawn.card) ? null : runOnce(drawn.view, drawn.card);
+      const queued = onlyShares(drawn.card) ? null : tapInNext(drawn.view, drawn.card);
+      next = queued !== null;
+      // the button of one that the hands are on is its stop; a tap of its row is what adds one
+      run = onlyShares(drawn.card) || handsOn(drawn.view, drawn.card) ? null : queued ?? runOnce(drawn.view, drawn.card);
       tap = onlyShares(drawn.card) ? null : run ? "start" : drawn.card.one_tap;
       const away = everyDay(drawn.card) ? drawn.card.cannot_go : [];
       const kept = keptFrom(ctx, drawn.view, drawn.card);

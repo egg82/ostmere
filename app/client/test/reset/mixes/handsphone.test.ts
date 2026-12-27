@@ -12,7 +12,8 @@ const part = (card: string, share: number) => ({ kind: "card" as const, card, sh
 const main = { mix: "m", name: "Main", parts: [part(one.card, 6000), part(two.card, 4000)], retired: null };
 const night = { ...main, mix: "n", name: "Night" };
 const day = { ...base.days[0]!, active: "m", running: "m" };
-const cards = [{ ...one, work: 40, ready_at: base.at + 30 }, { ...two, work: 40, ready_at: base.at + 10 }, ...base.cards.slice(2)];
+const half = (done: number): NonNullable<typeof one.progress> => ({ since: base.at, done_ms: done, gain_ms: 1000, whole_ms: 40000 });
+const cards = [{ ...one, work: 40, ready_at: base.at + 30, progress: half(10000) }, { ...two, work: 40, ready_at: base.at + 10, progress: half(30000) }, ...base.cards.slice(2)];
 
 const asked: unknown[] = [];
 const up = (change: Partial<Wire["View"]>): Promise<Page> => page(["first_day"], (server) => {
@@ -24,7 +25,7 @@ const up = (change: Partial<Wire["View"]>): Promise<Page> => page(["first_day"],
 const at = (p: Page, selector: string): FakeEl => p.root.querySelector(selector)!;
 
 const press = async (node: FakeEl): Promise<void> => { node.dispatchEvent(new FakeEvent("click", { detail: 1 })); await wait(10); };
-const TAP = { kind: "tap" as const, card: one.card, until_stages: 2, name: one.name, lacks: [], all_day: false };
+const TAP = { kind: "tap" as const, held: null, card: one.card, times: 1, before_rules: false, after_job: null, name: one.name, lacks: [], all_day: false, answered: false };
 let p = await up({ queued: [TAP] });
 const open = (): boolean[] => [".th-mix", ".th-next"].map((s) => at(p, s).getAttribute("aria-expanded") === "true");
 assert.equal(p.root.querySelectorAll(".work-page .th").length, 1, "the phone's strip stands for the wide head");

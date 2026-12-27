@@ -6,9 +6,10 @@ from dataclasses import replace
 from ...design.cards import Card
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId, StoreId
+from ..hands.days import only
 from ..hands.mixes import shares_now
 from ..limits.floors import spare
-from ..state import CardState, Day, Economy, QueuedRun
+from ..state import CardState, Day, Economy, QueuedRun, TapRule
 from ..stores import Town, amount_in, put
 from .piles import wanting
 
@@ -27,17 +28,24 @@ def _alone(town: Town) -> Mapping[StoreId, tuple[CardId, ...]]:
 
 
 def _started(town: Town, cards: Collection[CardId]) -> frozenset[CardId]:
-    """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. Asked
-    of all the cards at once: everybody's shares are worked out for it."""
-    economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
+    """Those tapped, or with a share in a mix that is on, or that comes on again after the one round of a line that has the hands. A
+    rule's line is left out as Next's are: whether it can begin asks for its room, and that asks here. Asked of all the cards at once:
+    everybody's shares are worked out for it."""
+    economy = town.economy
     tapped = frozenset(card for card in cards if economy.cards.get(card, CardState()).tapped)
     if len(tapped) == len(set(cards)):
         return tapped
     queue = tuple(entry for entry in economy.orders.queue if not isinstance(entry, QueuedRun))
-    days = {**economy.days, PLAYER: replace(day, tap=None)} if PLAYER in economy.days else economy.days
+    days = {who: _without_lines(town, each) for who, each in economy.days.items()}
+    if PLAYER in days:
+        days[PLAYER] = replace(days[PLAYER], tap=None)
     after = replace(town, economy=replace(economy, days=days, orders=replace(economy.orders, queue=queue)))
     shared = {card for who in days for card, share in shares_now(after, who).items() if share > 0}
     return tapped | shared.intersection(cards)
+
+
+def _without_lines(town: Town, day: Day) -> Day:
+    return only(day, [n for n, rule in enumerate(day.rules) if not (isinstance(rule, TapRule) and town.plan.catalogue.cards[rule.card].standing)])
 
 
 def _first(town: Town, card: Card) -> int:

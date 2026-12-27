@@ -9,7 +9,7 @@ from ...design.conditions import Value
 from ...design.ids import PLAYER, StateId
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
-from ..cards import paces, state_of
+from ..cards import paces
 from ..hands.line_runs import bar_now, needs_of, rate_of, rest_of, whole
 from ..hands.times import WORKED
 from ..limits.floors import floor
@@ -110,9 +110,8 @@ def lines_of(town: Town) -> set[CardId]:
 
 def ends_before(bar: Bar, economy: Economy, event: int) -> list[int]:
     """When this bar and those after it end, before `event`, and no more of them than an entry of the queue asks for."""
-    out, stage = list[int](), state_of(economy, bar.card).stage
-    most = min((entry.until - stage for entry in economy.orders.queue if isinstance(entry, QueuedTap) and entry.card == bar.card and entry.until > stage),
-               default=None)
+    out = list[int]()
+    most = min((entry.times for entry in economy.orders.queue if isinstance(entry, QueuedTap) and entry.card == bar.card), default=None)
     ends: int | None = bar.ends
     while ends is not None and ends < event and (most is None or len(out) < most):
         out.append(ends)

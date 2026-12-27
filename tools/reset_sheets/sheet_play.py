@@ -14,6 +14,8 @@ from sheet_words import holds
 
 GATHER = 12
 """Items of any raw store one hand-hour brings in (numbers/units.md, the shared scale)."""
+TURN = 6
+"""Hand-hours one visit puts into a job without a round that makes stones out of nothing that runs out, such as the stream."""
 SCENES = 3
 """The most waiting scenes one visit plays, besides those a card brought."""
 CHATTER = 2
@@ -59,9 +61,11 @@ class Table(Questions):
             if "lands" in card or self.waits(card):
                 continue
             if card["stages"] is None:
-                if hours >= self.work_hh(card):
-                    hours -= self.work_hh(card)
-                    self.run.stones += card.get("brings", {}).get("stones", 0)
+                made = 0 if "out_of" in card or self.work_hh(card) else sum(m["amount"] for m in card.get("makes", []) if m["what"] == "stones")
+                spent = TURN if made else self.work_hh(card)
+                if hours >= spent:
+                    hours -= spent
+                    self.run.stones += card.get("brings", {}).get("stones", 0) + made * TURN
                     self.finish(card, 1)
                 continue
             if hours > 0 and not self.stops(card) and self.supplied(card):

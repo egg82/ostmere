@@ -57,11 +57,12 @@ def test_a_tap_that_nothing_will_make_ready_is_passed_over_and_stays() -> None:
 
 
 def test_the_one_passed_over_goes_first_again_once_it_can_start() -> None:
-    """Only the entry that controls is looked at, so the one that is done leaves after it."""
-    loop = through(lined(DRY, run("dear"), run("rest"), run("rest", 2)), HOUR)
+    """A round that is done comes off Next at once, whatever stands over it."""
+    loop = through(lined(DRY, run("dear"), run("rest"), run("rest")), HOUR)
     loop.economy = replace(loop.economy, stores={**loop.economy.stores, StoreId("gold"): put(units(1), HOUR)})
-    assert on(through(loop, 2 * HOUR + 1)) == {PLAYER: {"dear": 1}} and len(loop.economy.orders.queue) == 3
-    assert on(through(loop, 4 * HOUR + 1)) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (run("rest", 2),)
+    assert on(through(loop, 2 * HOUR + 1)) == {PLAYER: {"dear": 1}}
+    assert loop.economy.orders.queue == (replace(run("dear"), began=0), run("rest"))
+    assert on(through(loop, 4 * HOUR + 1)) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (replace(run("rest"), began=1),)
 
 
 def test_a_mix_behind_a_stuck_tap_runs_and_nothing_goes_past_the_mix() -> None:
@@ -91,7 +92,7 @@ def test_a_run_of_a_line_that_has_not_enough_is_passed_over() -> None:
 
 
 def test_one_that_is_done_leaves_though_it_could_not_start_again() -> None:
-    assert through(lined(DRY, run("soup"), run("rest"), roots=3), 2 * HOUR + 1).economy.orders.queue == (run("rest"),)
+    assert through(lined(DRY, run("soup"), run("rest"), roots=3), 2 * HOUR + 1).economy.orders.queue == (replace(run("rest"), began=0),)
 
 
 @pytest.mark.parametrize("made", [DRY, FED])

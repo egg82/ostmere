@@ -90,15 +90,21 @@ class RuleNeed(Wire):
 class TapEntry(Wire):
     kind: Literal["tap"]
     card: Id
-    until_stages: int
-    """Stages of the card done in all."""
+    times: int = Field(ge=1)
+    """How often it is still to be done, with the one under way: that one stays, whatever is sent."""
+    before_rules: bool = False
+    """As its row has it. It keeps the place, or leaves it by being left out, and none is put there by a list."""
 
 
 class RunEntry(Wire):
-    """A line of the mix, run once. The game keeps the count of what is done."""
+    """A line of the mix, run `times` times. The game keeps what is done of a round."""
 
     kind: Literal["run"]
     card: Id
+    times: int = Field(ge=1)
+    """As a tap's."""
+    before_rules: bool = False
+    """As a tap's."""
 
 
 class StoreUntil(Wire):
@@ -188,6 +194,8 @@ class Day(Wire):
     job_has: int | None
     """What `job` has of the day beside claims, in basis points. Null: no job, or no claims."""
     rules: list[Rule]
+    jobs_over: list[int] = []
+    """The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`."""
     passed: list[int]
     """The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run."""
     rule_on: int | None

@@ -9,6 +9,7 @@ from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.design.records import Screen
 from ashfall_app.economy.cards import state_of
+from ashfall_app.economy.state import QueuedTap
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.actions import Refusal, Send, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
@@ -35,14 +36,15 @@ def with_the_first(catalogue: Catalogue) -> Save:
     return got.save
 
 
-def test_a_tap_that_is_no_cure_is_refused_while_another_card_has_the_hands_and_the_view_says_so() -> None:
+def test_a_tap_that_is_no_cure_waits_in_next_while_another_card_has_the_hands_and_the_view_says_so() -> None:
     catalogue = made()
     save = with_the_first(catalogue)
     assert save.economy.days[PLAYER].tap == FIRST, "the hands are taken"
-    got = act(save, catalogue, HOUR, Send(SECOND, ()), save.actions)
-    assert got == Refusal(Why.BUSY, card=FIRST)
     second = next(c for c in view(save, catalogue).cards if c.card == SECOND)
-    assert (second.one_tap, second.lacks) == (None, got)
+    assert (second.one_tap, second.lacks) == (None, Refusal(Why.BUSY, card=FIRST))
+    got = act(save, catalogue, HOUR, Send(SECOND, ()), save.actions)
+    assert isinstance(got, Done), got
+    assert (got.save.economy.days[PLAYER].tap, got.save.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0, taps=1), QueuedTap(SECOND, taps=1)))
 
 
 @pytest.mark.parametrize("cuts", [(), (2,), (2, 3)])

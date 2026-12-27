@@ -134,9 +134,16 @@ export function typed(text: string): number | null {
 /** What is sent: a card with no share isn't in the mix. */
 export const kept = (parts: readonly Part[]): Part[] => parts.filter((p) => p.share > 0).map((p) => part(refOf(p), p.share));
 
-/** The same cards with the same shares, whatever their order. */
+/** The part `key` in the place of the part `to`: a mix's order says which build is paid first. */
+export function movedPart(parts: readonly Part[], key: string, to: string): Part[] {
+  const next = [...parts], from = next.findIndex((p) => keyOf(refOf(p)) === key), at = next.findIndex((p) => keyOf(refOf(p)) === to);
+  if (from >= 0 && at >= 0) next.splice(at, 0, ...next.splice(from, 1));
+  return next;
+}
+
+/** The same cards with the same shares, in the same order. */
 export function alike(a: readonly Part[], b: readonly Part[]): boolean {
-  const said = (parts: readonly Part[]): string => kept(parts).map((p) => `${keyOf(refOf(p))}=${p.share}`).sort().join();
+  const said = (parts: readonly Part[]): string => kept(parts).map((p) => `${keyOf(refOf(p))}=${p.share}`).join();
   return said(a) === said(b);
 }
 

@@ -28,8 +28,8 @@ def lined(*queue: Queued, rules: tuple[Rule, ...] = (), wood: int = 2) -> Played
     return loop
 
 
-def run(card: str, until: int = 1) -> QueuedTap:
-    return QueuedTap(CardId(card), until)
+def run(card: str) -> QueuedTap:
+    return QueuedTap(CardId(card))
 
 
 def cutting(level: int) -> QueuedMix:
@@ -38,13 +38,13 @@ def cutting(level: int) -> QueuedMix:
 
 def test_the_head_has_all_the_hands_until_its_bar_is_full_and_then_the_mix_goes_on() -> None:
     loop = through(lined(run("rest")), HOUR)
-    assert on(loop) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (run("rest"),), "it stays until its tap completes"
+    assert on(loop) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (replace(run("rest"), began=0),), "it stays until its tap completes"
     through(loop, 3 * HOUR)
     assert loop.economy.orders.queue == () and there(loop.economy, "stone") == 1
 
 
 def test_one_card_stands_there_twice_and_is_done_twice() -> None:
-    loop = through(lined(run("rest"), run("rest", 2)), 5 * HOUR)
+    loop = through(lined(run("rest"), run("rest")), 5 * HOUR)
     assert loop.economy.cards[CardId("rest")].stage == 2 and there(loop.economy, "stone") == 1
 
 
@@ -81,6 +81,6 @@ def test_a_mix_whose_store_is_there_already_leaves_at_once() -> None:
 @pytest.mark.parametrize("cut", [1, HOUR, 2 * HOUR - 1, 2 * HOUR, 4 * HOUR, 4 * HOUR + 1, 7 * HOUR])
 def test_cut_anywhere_the_save_is_the_same(cut: int) -> None:
     def begun() -> Played:
-        return lined(cutting(4), run("rest"), run("rack"), run("rest", 2))
+        return lined(cutting(4), run("rest"), run("rack"), run("rest"))
     whole, parts = through(begun(), 9 * HOUR), through(through(begun(), cut), 9 * HOUR)
     assert whole.now().town.economy == parts.now().town.economy and whole.economy.orders.queue == ()

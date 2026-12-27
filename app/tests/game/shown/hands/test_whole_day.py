@@ -18,6 +18,7 @@ from ashfall_app.game.save import Save
 from tests.economy.small import HOUR
 from tests.game.shown.hands.test_job_in_hand import made, ruled, tap
 from tests.story import small
+from tests.game.joined import done_work
 
 CLIMB = CardId("walk")
 CUT = CardId("cut")
@@ -39,7 +40,7 @@ def catalogue_of() -> Catalogue:
 
 def before(catalogue: Catalogue, *rules: Rule, queued: bool = True) -> Save:
     save = ruled(catalogue, *rules, active=M, on=tuple(range(len(rules))))
-    orders = replace(save.economy.orders, queue=(QueuedTap(CLIMB, 1),) if queued else ())
+    orders = replace(save.economy.orders, queue=(QueuedTap(CLIMB),) if queued else ())
     return replace(save, economy=replace(save.economy, orders=orders, mixes=(Mix(M, "M", ()),)))
 
 
@@ -61,35 +62,45 @@ def test_only_the_entry_under_way_says_it_has_the_whole_day() -> None:
     """The row has nothing to press by that word; the same card queued again waits like any other."""
     catalogue = catalogue_of()
     save = started(catalogue)
-    orders = replace(save.economy.orders, queue=(QueuedTap(CLIMB, 1), QueuedTap(CLIMB, 2)))
+    orders = replace(save.economy.orders, queue=(QueuedTap(CLIMB, began=0), QueuedTap(CLIMB)))
     got = view(replace(save, economy=replace(save.economy, orders=orders)), catalogue)
     assert [(row.all_day, row.lacks) for row in got.queue.rows] == [(True, ()), (False, ())]
 
 
-def test_one_that_nobody_queued_is_in_hand_too_with_no_entry() -> None:
+def test_one_that_nobody_queued_is_in_hand_too_with_an_entry_of_its_own() -> None:
     catalogue = catalogue_of()
     done = act(before(catalogue, queued=False), catalogue, 0, Send(CLIMB, ()), 0)
     assert not isinstance(done, Refusal)
     got = view(done.save, catalogue)
-    assert (got.days[0].job, got.days[0].running, got.queue.on) == ("walk", None, None)
+    assert (got.days[0].job, got.days[0].running, got.queue.on) == ("walk", None, 0)
+    assert done.save.economy.orders.queue == (QueuedTap(CLIMB, began=0, taps=1),)
 
 
-@pytest.mark.parametrize("action", [Send(SHED, ()), SetQueue((QueuedRun(CUT), QueuedTap(CLIMB, 1)), True)],
+def test_one_that_a_rule_started_is_in_hand_with_no_entry() -> None:
+    catalogue = catalogue_of()
+    save = advance(before(catalogue, tap("walk"), queued=False), catalogue, 0).save
+    got = view(save, catalogue)
+    assert (got.days[0].job, got.days[0].running, got.queue.on, save.economy.orders.queue) == ("walk", None, None, ())
+
+
+@pytest.mark.parametrize(("action", "waits"), [(Send(SHED, ()), QueuedTap(SHED, taps=1)), (SetQueue((QueuedRun(CUT), QueuedTap(CLIMB)), True), QueuedRun(CUT, taps=1))],
                          ids=["a_job_that_glows", "a_line_put_in_front"])
-def test_a_tap_that_would_start_something_is_refused(action: Send | SetQueue) -> None:
+def test_a_tap_that_would_start_something_waits_in_next(action: Send | SetQueue, waits: QueuedTap | QueuedRun) -> None:
     catalogue = catalogue_of()
     save = started(catalogue)
     got = act(save, catalogue, 0, action, save.actions)
-    assert isinstance(got, Refusal) and (got.why, got.card) == (Why.BUSY, CLIMB)
+    assert not isinstance(got, Refusal), got
+    assert (got.save.economy.days[PLAYER].tap, got.save.economy.orders.queue) == (CLIMB, (QueuedTap(CLIMB, began=0), waits))
 
 
 def test_a_tap_that_only_sets_next_is_taken_and_stands_behind_it() -> None:
     catalogue = catalogue_of()
     save = started(catalogue)
-    got = act(save, catalogue, 0, SetQueue((QueuedRun(CUT), QueuedTap(CLIMB, 1))), save.actions)
+    got = act(save, catalogue, 0, SetQueue((QueuedRun(CUT), QueuedTap(CLIMB))), save.actions)
     assert not isinstance(got, Refusal)
     seen = view(got.save, catalogue)
-    assert (seen.days[0].job, seen.queue.on) == ("walk", 1)
+    assert (seen.days[0].job, seen.queue.on) == ("walk", 0)
+    assert got.save.economy.orders.queue == (QueuedTap(CLIMB, began=0), QueuedRun(CUT))
 
 
 def test_a_rule_that_comes_to_hold_is_not_latched_as_running() -> None:
@@ -106,10 +117,10 @@ def test_a_save_that_was_stuck_in_it_comes_right_as_it_is_loaded() -> None:
     catalogue = catalogue_of()
     save = started(catalogue)
     day = replace(save.economy.days[PLAYER], tap=CUT, bars={CUT: 0})
-    orders = replace(save.economy.orders, queue=(QueuedRun(CUT), QueuedTap(CLIMB, 1), QueuedRun(CUT, 7)))
+    orders = replace(save.economy.orders, queue=(QueuedRun(CUT), QueuedTap(CLIMB), QueuedRun(CUT, 7)))
     stuck = replace(save, economy=replace(save.economy, days={PLAYER: day}, orders=orders))
     got = advance(stuck, catalogue, 0).save.economy
-    assert (got.days[PLAYER].tap, got.orders.queue) == (CLIMB, (QueuedTap(CLIMB, 1), QueuedRun(CUT, 7)))
+    assert (got.days[PLAYER].tap, got.orders.queue) == (CLIMB, (QueuedTap(CLIMB), QueuedRun(CUT, 7)))
 
 
 def test_it_ends_the_same_in_one_step_and_in_many() -> None:
@@ -134,7 +145,8 @@ def test_it_keeps_the_hands_when_its_own_when_stops_holding() -> None:
     got = view(save, catalogue).days[0]
     assert (got.job, got.running) == ("walk", None)
     done = act(save, catalogue, 0, Send(SHED, ()), save.actions)
-    assert isinstance(done, Refusal) and done.why is Why.BUSY
+    assert not isinstance(done, Refusal), done
+    assert (done.save.economy.days[PLAYER].tap, done.save.economy.orders.queue) == (CLIMB, (QueuedTap(CLIMB, began=0), QueuedTap(SHED, taps=1)))
 
 
 def test_the_player_is_in_no_party_that_leaves_meanwhile() -> None:
@@ -161,4 +173,4 @@ def test_its_bar_runs_over_the_hours_it_takes() -> None:
     catalogue = catalogue_of()
     save = advance(started(catalogue), catalogue, HOUR).save
     [card] = [c for c in view(save, catalogue).cards if c.card == CLIMB]
-    assert (card.work, card.done_work, card.ready_at) == (LASTS, HOUR, LASTS)
+    assert (card.work, done_work(card), card.ready_at) == (LASTS, HOUR, LASTS)

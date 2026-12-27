@@ -77,11 +77,15 @@ export function runOf(view: View, card: Card): { work: number; done_work: number
 /** The player's own hands are on it, whether a tap, a rule or Next put them there. */
 export const handsOn = (view: View, card: Card): boolean => view.days[0]?.job === card.card || runOf(view, card) !== null;
 
-/** When what is under way on it ends, on the story's clock: a skilled hand ends it sooner than what is left of its work. */
-export function endsOf(view: View, card: Card): number | null {
-  const run = runOf(view, card);
-  return card.ready_at ?? (run ? view.at + run.work - run.done_work : null);
-}
+/** How much of its bar is done at `now`, of one. */
+export const shareDone = (card: Card, now: number): number =>
+  card.progress ? Math.min(1, (card.progress.done_ms + card.progress.gain_ms * Math.max(0, now - card.progress.since)) / card.progress.whole_ms) : 0;
+
+/** When its bar is full at the pace of now. Null: it has none, or it stands. */
+export const barEnds = ({ progress: bar }: Card): number | null => (bar && bar.gain_ms > 0 ? bar.since + Math.ceil((bar.whole_ms - bar.done_ms) / bar.gain_ms) : null);
+
+/** When what is under way on it ends, on the story's clock. */
+export const endsOf = (card: Card): number | null => card.ready_at ?? barEnds(card);
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */
 export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: counted(seconds) }));
@@ -107,6 +111,9 @@ export const atHour = (view: View, card: Card): boolean => card.hour !== null
 /** It is begun and not done, whether or not anybody is on it now. */
 export const underWay = (view: View, card: Card): boolean => card.nobody_on || card.group === "under_way" || worked(view, card);
 
+/** Something of it has been done, or is being done. */
+export const begun = (view: View, card: Card): boolean => underWay(view, card) || card.progress !== null || card.stages.some((s) => s.done);
+
 /** It is under way, or is in a mix that runs. */
 export const going = (view: View, card: Card): boolean => underWay(view, card) || workersOf(view, card.card).length > 0;
 
@@ -116,8 +123,8 @@ export const held = (view: View, card: Card): boolean =>
   // after the opening the mix's round and what others do is none that a tap goes on with
   && !(view.opened === null ? handsOn(view, card) : worked(view, card));
 
-/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands it is started, and the keys stay in the opened card (869). */
-export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start";
+/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands, now or in its turn in Next, the keys stay in the opened card (869). */
+export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start" && !card.may_queue;
 
 /** Begun, with no share in the player's mix (765). */
 export const unworked = (card: Card): boolean => card.share_ask && card.nobody_on;

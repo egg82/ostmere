@@ -14,6 +14,8 @@ def problems(sheets: list[Sheet], ui: list[Record], opening: frozenset[str] = fr
     named = {"card": {c["id"] for s in sheets for c in s["play"]}, "person": {p["person"] for s in sheets for p in s["people"]},
              "word": {w["id"] for w in ui if w["kind"] == "cause"}}
     out = [f"{s.id}: rate {r['id']}: {w}" for s in sheets for r in s["rates"] for w in _wrong(r, stores | (opening if s.id == OPENING and "shown_as" in r else frozenset()), named)]
+    finds = {w["id"] for w in ui if w.get("comes_by") == "find"}
+    out += [f"{s.id}: rate {r['id']}: {r['acts']['of']} is a find, and nothing runs on it" for s in sheets for r in s["rates"] if r.get("acts", {}).get("of") in finds and (r["acts"]["on"] == "cap" or r["acts"].get("per") in RUNS)]
     used = {r["shown_as"].get("word") for s in sheets for r in s["rates"] if "shown_as" in r}
     return out + [f"ui-words: no rate is shown as {w}" for w in sorted(named["word"] - used)]
 

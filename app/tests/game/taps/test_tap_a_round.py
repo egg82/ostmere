@@ -21,10 +21,11 @@ from ashfall_app.engine.core.ids import MixId
 from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
+from tests.game.joined import done_work
 
 __all__ = ["whole"]
 
-LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "cut_stakes", "smoke_meat", "walk_snares")
+LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "smoke_meat", "walk_snares")
 JOBS = ("hand_on_stone", "shovel_roofs")
 LATE = ("warm_beds", "greens_hand")
 MIX = MixId("m")
@@ -123,10 +124,12 @@ def test_thirty_steps_are_one(town: Save, made: Catalogue) -> None:
     assert later(run, made, 3000, 30).economy == later(run, made, 3000).economy
 
 
-def test_a_second_tap_is_refused_for_the_hands(town: Save, made: Catalogue) -> None:
+def test_a_second_tap_waits_in_next_for_the_hands(town: Save, made: Catalogue) -> None:
     run = later(tap(town, made, "dig_roots"), made, 60)
     got = act(run, made, run.economy.time, SetQueue((QueuedRun(CardId("cut_wood")), QueuedRun(CardId("dig_roots"))), True), run.actions)
-    assert not isinstance(got, Done) and got.why is Why.BUSY
+    assert isinstance(got, Done), got
+    assert got.save.economy.days[PLAYER].tap == "dig_roots"
+    assert [(e.card, e.times) for e in got.save.economy.orders.queue if isinstance(e, QueuedRun)] == [("dig_roots", 1), ("cut_wood", 1)]
     assert (why := shown(run, made, "cut_wood").lacks) and why.why is Why.BUSY
 
 
@@ -138,17 +141,19 @@ def test_a_run_under_way_keeps_its_length_when_a_round_of_its_line_changes(town:
     makes = tuple((store, n / 2) for store, n in card.standing.makes)
     half = replace(made, cards={**made.cards, card.id: replace(card, standing=replace(card.standing, makes=makes))})
     before, after = shown(run, made, "dig_roots"), shown(decode(encode(run)), half, "dig_roots")
-    assert (after.work, after.done_work, after.ready_at) == (before.work, before.done_work, before.ready_at)
+    assert (after.work, done_work(after), after.ready_at) == (before.work, done_work(before), before.ready_at)
     assert before.ready_at is not None and view(run, half).queue.rows[0].work == before.work
     end = later(run, half, before.ready_at - run.economy.time)
     assert view(end, half).days[0].job is None and not end.economy.orders.queue
     assert shown(end, half, "dig_roots").work == 2 * before.work
 
 
-def test_next_and_the_rules_stay_shut(town: Save, made: Catalogue) -> None:
-    got = act(town, made, town.economy.time, SetQueue((QueuedRun(CardId("cut_wood")),)), town.actions)
-    assert not isinstance(got, Done) and got.why is Why.NOT_OPENING
-    assert not any(c.may_queue for c in view(tap(town, made, "cut_wood"), made).cards)
+def test_a_line_goes_in_next_too_and_while_it_has_the_hands_the_others_can(town: Save, made: Catalogue) -> None:
+    listed, run = did(town, made, SetQueue((QueuedRun(CardId("cut_wood")),))), tap(town, made, "cut_wood")
+    assert view(listed, made).days[0].job == "cut_wood" and replace(listed.economy, orders=run.economy.orders) == run.economy
+    assert [(e.card, e.times, e.taps) for s in (listed, run) for e in s.economy.orders.queue if isinstance(e, QueuedRun)] == [("cut_wood", 1, 0), ("cut_wood", 1, 1)]
+    may = {c.card for c in view(run, made).cards if c.may_queue}
+    assert {"scavenge", "dig_roots"} <= may and "cut_wood" not in may
 
 
 def test_a_tap_while_the_player_is_out_is_refused_and_the_tile_says_so(town: Save, made: Catalogue) -> None:
@@ -176,8 +181,9 @@ def test_dry_and_full_start_nothing(town: Save, made: Catalogue) -> None:
 def test_the_mix_and_the_tap_have_one_length(town: Save, made: Catalogue) -> None:
     mixed = later(town, made, 500)
     tile, run = shown(mixed, made, "cut_wood"), shown(tap(town, made, "cut_wood"), made, "cut_wood")
-    assert tile.fill and tile.done_work is not None and tile.work == run.work
-    assert abs(tile.fill.start_value * tile.work // ONE - tile.done_work) <= 1
+    done = done_work(tile)
+    assert tile.fill and done is not None and tile.work == run.work
+    assert abs(tile.fill.start_value * tile.work // ONE - done) <= 1
     assert shown(later(town, made, 3 * HOUR), made, "cut_wood").times
 
 

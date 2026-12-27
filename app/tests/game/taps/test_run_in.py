@@ -22,6 +22,7 @@ from ashfall_app.game.api import view
 from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import HOUR
 from tests.game.taps.test_tap_a_round import JOBS, LATE, LINES, first, later, made, shown, tap, town, whole
+from tests.game.joined import done_work
 
 __all__ = ["made", "town", "whole"]
 SHORT = (20, 45, 90, 180)
@@ -59,7 +60,7 @@ def rounds(save: Save, made: Catalogue, card: str, taps: int) -> list[tuple[int,
         save = stocked(save, made, card)
         run = tap(save, made, card)
         tile = shown(run, made, card)
-        assert tile.ready_at is not None and tile.done_work in (0, None)
+        assert tile.ready_at is not None and done_work(tile) in (0, None)
         span = tile.ready_at - save.economy.time
         nearly = later(run, made, span - 1)
         end = later(nearly, made, 1)
@@ -85,7 +86,7 @@ def test_the_tile_the_bar_and_the_queue_say_the_seconds_it_takes(fresh: Save, ma
     run = later(tap(alone(fresh), made, "dig_roots"), made, 5)
     seen = view(run, made)
     tile = next(c for c in seen.cards if c.card == "dig_roots")
-    assert (before.work, tile.work, tile.done_work, seen.queue.rows[0].work, seen.queue.rows[0].done) == (20, 20, 5, 20, 5)
+    assert (before.work, tile.work, done_work(tile), seen.queue.rows[0].work, seen.queue.rows[0].done) == (20, 20, 5, 20, 5)
     assert tile.ready_at == run.economy.time + 15 and tile.fill
     assert abs(tile.fill.start_value * 4 - ONE) < ONE // 100 and abs(tile.fill.rate * 20 - ONE) < ONE // 100
 
@@ -130,7 +131,7 @@ def test_a_round_that_is_left_keeps_what_is_done(fresh: Save, made: Catalogue) -
     assert shown(off, made, "cook_pot").work == 20 and "by_hand:cook_pot" not in off.economy.tallies
     on = tap(stocked(off, made, "cook_pot"), made, "cook_pot")
     tile = shown(on, made, "cook_pot")
-    assert (tile.work, tile.done_work, tile.ready_at) == (20, 8, on.economy.time + 12)
+    assert (tile.work, done_work(tile), tile.ready_at) == (20, 8, on.economy.time + 12)
 
 
 @pytest.mark.parametrize("gains", [False, True], ids=["level", "a level gained"])

@@ -21,6 +21,7 @@
 .rule-run { overflow-wrap: anywhere; color: var(--ink-hi); }
 .rule-run > small { display: block; font-size: var(--t-meta); color: var(--ink-dim); }
 .rule-row.on .rule-run > small { color: var(--ink-hi); }
+.rule-line > .rule-stopped { grid-column: 2 / -1; font-size: var(--t-meta); color: var(--ink-dim); }
 .rule-mix { position: relative; z-index: 1; min-width: 44px; padding: .8rem 0; margin: -.8rem 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-dim); text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
 @media (hover: hover) { .rule-mix:hover { text-decoration-color: currentcolor; } }
 .rule-row.passed :is(.rule-tap, .rule-tap > small, .rule-run) { color: var(--ink-dim); }
@@ -55,10 +56,6 @@
 .rule-type { width: min(4.4rem, 22vw); height: 44px; text-align: center; color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); cursor: text; }
 .rule-ring { flex: none; width: .6rem; height: .6rem; box-sizing: border-box; border: 2px solid currentcolor; border-radius: 50%; }
 .rule-unit[aria-pressed="true"] > .rule-ring { border-color: var(--ember-hot); background: radial-gradient(circle, var(--ember-hot) 35%, transparent 45%); }
-.rule-bar > .queue-tools { flex-wrap: nowrap; gap: 6px; }
-.rule-bar .queue-tools > :is(.queue-up, .queue-down) { width: 44px; padding: 0; }
-.rule-bar .queue-tools > :is(.queue-up, .queue-down)::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border: solid currentcolor; border-width: 2px 0 0 2px; transform: translateY(2px) rotate(45deg); }
-.rule-bar .queue-tools > .queue-down::before { transform: translateY(-2px) rotate(225deg); }
 .rule-next .tq-line { padding-inline: 1rem; }
 .rule-next .tq-first { white-space: normal; font-size: var(--t-meta); color: var(--ink); }
 .rule-new { padding: .6rem 1rem; }
@@ -69,6 +66,7 @@
 .rule-sheet .group-title:empty { display: none; }
 .rule-sheet .mix-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 40%)), 1fr)); gap: 4px; padding: 0; }
 .rule-sheet .mix-tile { background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
+.rule-sheet .tile-name { white-space: normal; overflow-wrap: anywhere; }
 .rule-sheet .mix-tile.stopped .tile-name { color: var(--ink-dim); }
 .rule-sheet .tile-note { display: block; font-size: var(--t-meta); }
 .rule-sheet .tile-note:empty { display: none; }

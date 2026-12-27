@@ -7,7 +7,7 @@ import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "../work/every/day";
-import { endsOf, runOf, type Card } from "../work/facts";
+import { endsOf, runOf, shareDone, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
@@ -29,11 +29,10 @@ function doing(view: View, now: number): { card: Card; ends: number | null; done
   const at = (card: Card): number => parts.findIndex((p) => "card" in p && p.card === card.card);
   const mine = tapped ? [tapped] : view.cards.filter((c) => at(c) >= 0);
   return mine.flatMap((card) => {
-    const end = endsOf(view, card), filling = tapped || end !== null || !everyDay(card) ? null : fillEnds(card, now);
+    const end = endsOf(card), filling = tapped || end !== null || !everyDay(card) ? null : fillEnds(card, now);
     const ends = end ?? filling;
     if (ends === null && !tapped) return [];
-    const togo = ends === null ? null : Math.max(0, ends - now);
-    const done = togo === null ? 0 : filling !== null ? 1 - togo * card.fill!.rate / UNITS_PER_ITEM : card.work > 0 ? 1 - Math.min(1, togo / card.work) : 0;
+    const done = filling !== null ? heldAt(card.fill!, now) % UNITS_PER_ITEM / UNITS_PER_ITEM : shareDone(card, now);
     return [{ card, ends, done, hue: tapped ? "" : hueOf(at(card)) }];
   }).sort((a, b) => a.ends! - b.ends!)[0] ?? null;
 }

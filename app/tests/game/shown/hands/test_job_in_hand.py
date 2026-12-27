@@ -21,6 +21,7 @@ from tests.economy.small import HOUR
 from tests.economy.towns import units
 from tests.game.shown.test_view_small import SHED, WOOD, begun, book, word
 from tests.story import small
+from tests.game.joined import done_work
 
 LOW = OnStore(WOOD, False, AmountMark(units(2)), AmountMark(units(4)))
 
@@ -51,7 +52,7 @@ def test_a_line_that_a_rule_runs_is_the_job_and_says_how_far_it_is() -> None:
     got = view(save, catalogue)
     assert (got.days[0].job, got.days[0].on, got.days[0].running) == ("cut", 0, None)
     [card] = [c for c in got.cards if c.card == "cut"]
-    assert (card.done_work, card.ready_at) == (0, 3 * HOUR)
+    assert (done_work(card), card.ready_at) == (0, 3 * HOUR)
     sent = wire_view(got).days[0]
     assert (sent.job, sent.rule_on) == ("cut", 0)
 
@@ -83,7 +84,7 @@ def test_a_rule_that_cant_run_is_passed_over_while_a_job_is_tapped() -> None:
 
 
 @pytest.mark.parametrize(("entries", "can"), [((), False), ((QueuedMix(MixId("m"), StoreAt(WOOD, units(9))),), True),
-                                              ((QueuedTap(SHED, 1),), False)], ids=["nothing", "a_mix", "a_job_that_waits"])
+                                              ((QueuedTap(SHED),), False)], ids=["nothing", "a_mix", "a_job_that_waits"])
 def test_next_says_whether_an_entry_of_it_can_start(entries: tuple[Queued, ...], can: bool) -> None:
     catalogue = made()
     waits = replace(catalogue.cards[SHED], when=small.flag("met"))

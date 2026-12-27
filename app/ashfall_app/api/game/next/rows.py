@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from ..base import At, HandSeconds, Id, Price, Share, Units, Wire, Words
+from ..base import At, HandSeconds, Id, Price, Share, Thing, Units, Wire, Words
 
 
 class StoreReached(Wire):
@@ -31,10 +31,18 @@ class TapRow(Wire):
     kind: Literal["tap"]
     card: Id
     name: Words
-    until_stages: int
-    """Stages of the card done in all."""
+    times: int
+    """How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps."""
+    before_rules: bool
+    """It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on."""
+    after_job: Thing | None
+    """The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands."""
+    answered: bool
+    """An answer picked it: it can't be moved or taken out."""
     lacks: list[Price]
     """The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none."""
+    held: Words | None
+    """Why a flag keeps it back. Null: none does, or somebody is on it."""
     all_day: bool
     """It is under way with the player's whole day: it is only read, and stays where it is while the others are moved."""
 
@@ -45,8 +53,16 @@ class RunRow(Wire):
     name: Words
     done_work: HandSeconds
     work: HandSeconds
-    """The whole of the run."""
+    """The whole of one round."""
+    times: int
+    """As on a tap's row."""
+    before_rules: bool
+    """As on a tap's row."""
+    after_job: Thing | None
+    """As on a tap's row."""
     lacks: list[Price]
+    """As on a tap's row."""
+    held: Words | None
     """As on a tap's row."""
 
 

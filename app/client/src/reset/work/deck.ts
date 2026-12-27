@@ -6,15 +6,14 @@ import { GoneLines } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
 import { CardRow } from "./card";
 import { folding } from "./every/day";
-import { going, unworked, type Card } from "./facts";
+import { begun, going, type Card } from "./facts";
 import type { Looked } from "./looked";
 import { Slots } from "./slots";
 
-type Group = NonNullable<Card["group"]>;
+type Group = "goal" | "changed" | "projects" | "every_day";
 /** The goal's own card stands ahead of the three groups, under no heading (SC24). */
-const GROUPS: readonly { group: Group; word: "heading/new" | "heading/under_way" | "heading/could_start" | "heading/every_day" | null }[] = [
-  { group: "goal", word: null }, { group: "changed", word: "heading/new" }, { group: "under_way", word: "heading/under_way" }, { group: "could_start", word: "heading/could_start" },
-  { group: "every_day", word: "heading/every_day" },
+const GROUPS: readonly { group: Group; word: "heading/new" | "heading/projects" | "heading/every_day" | null }[] = [
+  { group: "goal", word: null }, { group: "changed", word: "heading/new" }, { group: "projects", word: "heading/projects" }, { group: "every_day", word: "heading/every_day" },
 ];
 /** Fewer cards than this have no headings (SC22). */
 const HEADED_FROM = 4;
@@ -72,9 +71,9 @@ export class Deck {
    *  In the opening all stand together, as on today's page. */
   private groupOf(c: Card, view: View): Group {
     if (c.group === "goal" || c.group === "every_day") return c.group;
-    if (view.opened !== null) return "could_start";
+    if (view.opened !== null) return "projects";
     if (this.looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
-    return c.group !== null && c.group !== "changed" ? c.group : going(view, c) ? "under_way" : "could_start";
+    return "projects";
   }
 
   /** Puts the cards in the page. Call what it gives back once the rest of the page is drawn, to hold the screen still. */
@@ -88,9 +87,9 @@ export class Deck {
     const lines = this.lines.draw(ctx, { ...view, ended: opening ? [] : view.ended }, slots);
     // one that has gone to its place stands here until the page is opened again
     const cards = view.cards.filter((c) => (opening || c.group !== null || slots.has(c.card)) && !lines.has(c.card));
-    // a begun job that nobody is on stands first of what could be started
-    const first = [...cards].sort((a, b) => Number(unworked(b)) - Number(unworked(a)));
-    const wanted = new Map(first.map((c) => [c.card, this.groupOf(c, view)]));
+    // those that were begun stand first of the projects; the opening keeps today's order
+    const early = (c: Card): number => Number(!opening && this.groupOf(c, view) === "projects" && begun(view, c));
+    const wanted = new Map([...cards].sort((a, b) => early(b) - early(a)).map((c) => [c.card, this.groupOf(c, view)]));
     if (!slots.open) this.folded = folding(view, cards);
     // a line stands where its row stood
     const placed = new Set(Array.from(lines.keys()).filter((id) => slots.has(id)));

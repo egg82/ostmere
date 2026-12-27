@@ -116,7 +116,7 @@ def of_stage(town: Town) -> None:
     elif roll < 0.7:
         town.pot = lambda card: replace(card, needs={many: Atom(Fact.SEEN, "never")})
     else:
-        town.after.append(lambda economy: replace(economy, orders=replace(economy.orders, queue=(QueuedTap(POT, many),))))
+        town.after.append(lambda economy: replace(economy, orders=replace(economy.orders, queue=(QueuedTap(POT, times=many),))))
 
 
 def of_time(town: Town) -> None:

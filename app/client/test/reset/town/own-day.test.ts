@@ -18,7 +18,7 @@ const town = async (card: string | null, parts: Wire["View"]["mixes"][number]["p
     ...v, days: [...v.days, day],
     mixes: v.mixes.map((m) => (m.mix === mix.mix ? { ...m, parts } : m)),
     people: v.people.map((x) => (x.person === them.person ? { ...x, card, doing: `${them.name}: ${card ? job.name : "at work"}` } : x)),
-    cards: v.cards.map((c) => (c.card === job.card ? { ...c, ready_at: v.at + 60, work: 120, done_work: null } : c)),
+    cards: v.cards.map((c) => (c.card === job.card ? { ...c, ready_at: v.at + 60, work: 120, progress: { since: v.at, done_ms: 60_000, gain_ms: 1000, whole_ms: 120_000 } } : c)),
   });
   const p = await page(["place/hard"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), change); });
   p.root.querySelector('.tab[data-tab="town"]')!.click();

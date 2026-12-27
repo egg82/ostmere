@@ -73,7 +73,7 @@ class Plan:
     @cached_property
     def uncapped(self) -> frozenset[StoreId]:
         """The stores that have no cap."""
-        return frozenset(self.catalogue.heaps) | {store for e in self.catalogue.effects.values() if e.no_cap for store in town_stores(e)}
+        return self.catalogue.finds | frozenset(self.catalogue.heaps) | {store for e in self.catalogue.effects.values() if e.no_cap for store in town_stores(e)}
 
     @cached_property
     def _brought(self) -> tuple[Effect, ...]:

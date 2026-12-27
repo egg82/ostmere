@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
 import { wait, type Page } from "../page";
 import { atRest, nudge, onStore, open, press, reads, rows, rulesPage, share, units, withCaps, withRules, type Rule, type View } from "./rules";
+import { handleOf, step } from "../press/handle";
 
 type Body = Parameters<Page["server"]["act"]>[0];
 type Reply = Awaited<ReturnType<Page["server"]["act"]>>;
@@ -38,20 +39,19 @@ const sentOrder = (body: Body): number[] => (body.action as { rules: Rule[] }).r
 const part = (p: Page, n: number, selector: string): FakeEl => rows(p)[n]!.querySelector(selector)!;
 const why = (p: Page): string => p.root.querySelector(".mix-rules > .refused")!.textContent;
 const place = (p: Page): string => p.root.querySelector(".rule-place")?.textContent ?? "";
-/** Opens the first rule and taps its down arrow, following it. */
+/** Opens the first rule and taps its Move down, following it. */
 function down(p: Page, times: number): void {
   if (!rows(p).some((r) => r.classList.contains("open"))) open(rows(p)[0]!);
-  for (let i = 0; i < times; i++) press(part(p, rows(p).findIndex((r) => r.classList.contains("open")), ".queue-down"));
+  for (let i = 0; i < times; i++) step(rows(p).find((r) => r.classList.contains("open"))!, 1);
 }
 
 // three quick taps are three places at once, in two requests. The mark of the rule that is on goes with it
 let s = await slow();
 open(rows(s.p)[0]!);
-const arrow = part(s.p, 0, ".queue-down");
-arrow.focus();
+const moving = rows(s.p)[0]!;
 down(s.p, 3);
 assert.deepEqual([order(s.p), onAt(s.p)], [["2", "3", "4", "1"], [3]]);
-assert.equal(fakeDocument.activeElement, arrow);
+assert.equal(fakeDocument.activeElement, handleOf(moving));
 assert.equal(place(s.p), "", "not said while it moves");
 await s.answer();
 assert.deepEqual([order(s.p), place(s.p)], [["2", "3", "4", "1"], ""], "the first answer doesn't undo the other two");

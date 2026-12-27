@@ -13,7 +13,6 @@
 {"id": "SL33.6", "in": "SL33", "seq": 6, "who": "ivo", "when": "always", "text": "Can I see the footprints? Are they big?", "from": "new"}
 {"id": "SL33.7", "in": "SL33", "seq": 7, "who": "lucy", "when": "always", "text": "You can go after them now, with whoever's awake, or we can wait and do it properly. Which is it?", "from": "new"}
 {"id": "card_boar", "in": "card:o_boar", "seq": 1, "who": "telling", "when": "always", "text": "Do you go after the boar now, or wait?", "from": "new"}
-{"id": "card_boar_told", "in": "card:o_boar", "seq": 2, "who": "telling", "when": "always", "text": "What you do this morning changes how many of them you meet later.", "from": "new"}
 {"id": "btn_boar_now", "in": "card:o_boar=now", "seq": 1, "who": "telling", "when": "always", "text": "Go now", "from": "new"}
 {"id": "card_boar_now", "in": "card:o_boar=now", "seq": 2, "who": "telling", "when": "always", "text": "You take whoever is awake and whatever is to hand. The chance of driving them off is {n}%. At worst, one of you is hurt and laid up for {d} days.", "from": "new", "fills": {"n": {"from": "fight_boar's odds of scattering them, out of 100", "example": "50"}, "d": {"from": "days laid up by the boar", "example": "2"}}}
 {"id": "card_boar_now_grey", "in": "card:o_boar=now", "seq": 3, "who": "telling", "when": "always", "text": "You're laid up. You can't go after anything until you're on your feet.", "from": "new"}
@@ -47,8 +46,8 @@
 {"id": "grown.1", "in": "grown", "seq": 1, "who": "telling", "when": "always", "text": "John is at the gate with a stick, drawing the tracks he found round the post.", "from": "new"}
 {"id": "grown.2", "in": "grown", "seq": 2, "who": "john", "when": "boar_many", "text": "They were at the post last night. There were eight of them before, and there's twice that now. They walked right up to the fire.", "from": "new"}
 {"id": "grown.2.2", "in": "grown", "seq": 2, "who": "john", "when": "always", "text": "There aren't many left. I think it was three. They still got some of the stakes out.", "from": "new"}
-{"id": "grown.3", "in": "grown", "seq": 3, "who": "richard", "when": "boar_went=scattered", "text": "Would you call it {n} stakes to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "6"}}}
-{"id": "grown.3.2", "in": "grown", "seq": 3, "who": "richard", "when": "always", "text": "Would you call it {n} stakes to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "20"}}}
+{"id": "grown.3", "in": "grown", "seq": 3, "who": "richard", "when": "boar_went=scattered", "text": "Would you call it {n} poles to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "6"}}}
+{"id": "grown.3.2", "in": "grown", "seq": 3, "who": "richard", "when": "always", "text": "Would you call it {n} poles to set again?", "from": "new", "fills": {"n": {"from": "grown's takes", "example": "20"}}}
 {"id": "grown.4", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=wait", "text": "We said we'd hunt them properly. When are we going?", "from": "new"}
 {"id": "grown.4.2", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=left", "text": "Nobody's said what we're doing about the boar. Are we going after them?", "from": "new"}
 {"id": "grown.4.3", "in": "grown", "seq": 4, "who": "elizabeth", "when": "o_boar=now & boar_went=scattered", "text": "You chased most of them off. Do you want to go after the last few?", "from": "new"}

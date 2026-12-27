@@ -46,7 +46,7 @@ def _button(d: Desk, key: LineKey) -> str:
 
 def reasons(d: Desk, refusals: Iterable[Refusal]) -> dict[LineKey, str]:
     """By the key that a refusal has, which is the line's first version (389), the words of the version that holds."""
-    return {r.line: d.line(r.line) for r in refusals if r.line is not None}
+    return {r.line: d.words.own.get(r.line) or d.line(r.line) for r in refusals if r.line is not None}
 
 
 def _question(d: Desk, shown: Shown) -> QuestionView:

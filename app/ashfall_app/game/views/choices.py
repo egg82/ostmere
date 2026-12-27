@@ -102,6 +102,17 @@ class Hour:
 
 
 @dataclass(frozen=True)
+class Progress:
+    """What is done of a bar's work at `since` and how fast it goes on, in thousandths of a second of one person's work."""
+
+    since: int
+    done_ms: int
+    gain_ms: int
+    """A second. 0: it stands."""
+    whole_ms: int
+
+
+@dataclass(frozen=True)
 class CardView:
     card: CardId
     lines: tuple[str, ...]
@@ -168,6 +179,7 @@ class CardView:
     lacks: Refusal | None = None
     """What a tap would be refused with now, for a card of the opening that waits for one. None: the tap is taken, or there is none."""
     queue_as: Queueing | None = None
+    in_next: int = 0
     may_queue: bool = False
     opens_at: int | None = None
     glows: bool = False
@@ -179,7 +191,7 @@ class CardView:
     """Somebody else's job (SC24), and who does it, of those the player can name. None: it is the player's business."""
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
-    done_work: int | None = None
+    progress: Progress | None = None
     """Seconds of `work` done in the round that the player's mix is on. None: the mix isn't on it, or the opening is over."""
     work_a_day: int | None = None
     """Seconds of work a day that go into it now, for a card under way that a running mix has. None: it has none to say."""
@@ -198,4 +210,9 @@ class CardView:
     share_ask: bool = False
     """The player's mix has no share of this job, so its card asks how much of the day it gets (765)."""
     tap_takes: int | None = None
-    """The seconds that a tap would have the player's hands on it, after the opening. None: it has them, or no tap of it takes them."""
+    """The seconds that the next tap takes the player alone, after the opening: one step of a build. None: it has the hands, or no tap of it takes them."""
+    rest_takes: int | None = None
+    """The seconds that all that is left of a build's stage takes the player alone. None: a tap does the whole of it, or none does."""
+    steps: int | None = None
+    step_ends_at: int | None = None
+    """The equal steps of a build's stage, each a tap, before it is begun too. None: as `rest_takes`, whether or not the player can work now."""

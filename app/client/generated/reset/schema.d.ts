@@ -509,10 +509,7 @@ export interface components {
              * @description The one under way or next, from 1.
              */
             stage: number;
-            /**
-             * Stages
-             * @description Empty for a card that goes on for as long as it has a share.
-             */
+            /** Stages */
             stages: components["schemas"]["Stage"][];
             /**
              * Price
@@ -526,10 +523,7 @@ export interface components {
             price_if_tapped: components["schemas"]["Amount"][] | null;
             ready_at: components["schemas"]["At"] | null;
             back_at: components["schemas"]["At"] | null;
-            /**
-             * Out
-             * @description The people out on it.
-             */
+            /** Out */
             out: components["schemas"]["Thing"][];
             /** Least */
             least: number;
@@ -582,7 +576,11 @@ export interface components {
             share_ask: boolean;
             /** Tap Takes */
             tap_takes: number | null;
-            /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
+            /** Rest Takes */
+            rest_takes: number | null;
+            /** Steps */
+            steps: number | null;
+            step_ends_at: components["schemas"]["At"] | null;
             one_tap: components["schemas"]["CardTap"] | null;
             /**
              * @description Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,
@@ -622,7 +620,8 @@ export interface components {
              * @description Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.
              */
             theirs: components["schemas"]["Thing"][] | null;
-            /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
+            /** In Next */
+            in_next: number;
             queue_as: components["schemas"]["Queueing"] | null;
             /**
              * Glows
@@ -649,8 +648,8 @@ export interface components {
              * @description How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.
              */
             times: number | null;
-            /** @description How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither. */
-            done_work: components["schemas"]["HandSeconds"] | null;
+            /** @description The bar of a job under way. Null: it has none. */
+            progress: components["schemas"]["Progress"] | null;
             /**
              * @description The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
              *     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on.
@@ -894,6 +893,12 @@ export interface components {
             job_has: number | null;
             /** Rules */
             rules: components["schemas"]["Rule"][];
+            /**
+             * Jobs Over
+             * @description The positions in `rules`, from 0, of those that can never run again, because their job is over: `rule_job_over`.
+             * @default []
+             */
+            jobs_over: number[];
             /**
              * Passed
              * @description The positions in `rules`, from 0, of those that hold and are passed over, because their mix can't run.
@@ -2026,6 +2031,25 @@ export interface components {
             message: components["schemas"]["Words"];
         };
         /**
+         * Progress
+         * @description What is done of a bar's work at `since` and how fast it goes on. The bar is done_ms / whole_ms, and nothing else says it.
+         */
+        Progress: {
+            since: components["schemas"]["At"];
+            /**
+             * Done Ms
+             * @description Thousandths of a second of one person's work, as `gain_ms` and `whole_ms` are.
+             */
+            done_ms: number;
+            /**
+             * Gain Ms
+             * @description A second. 0: it stands.
+             */
+            gain_ms: number;
+            /** Whole Ms */
+            whole_ms: number;
+        };
+        /**
          * Question
          * @description Nothing is paid until the player confirms an answer.
          */
@@ -2167,7 +2191,7 @@ export interface components {
         };
         /**
          * RunEntry
-         * @description A line of the mix, run once. The game keeps the count of what is done.
+         * @description A line of the mix, run `times` times. The game keeps what is done of a round.
          */
         RunEntry: {
             /**
@@ -2176,6 +2200,17 @@ export interface components {
              */
             kind: "run";
             card: components["schemas"]["Id"];
+            /**
+             * Times
+             * @description As a tap's.
+             */
+            times: number;
+            /**
+             * Before Rules
+             * @description As a tap's.
+             * @default false
+             */
+            before_rules: boolean;
         };
         /** RunMix */
         RunMix: {
@@ -2197,13 +2232,27 @@ export interface components {
             card: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             done_work: components["schemas"]["HandSeconds"];
-            /** @description The whole of the run. */
+            /** @description The whole of one round. */
             work: components["schemas"]["HandSeconds"];
+            /**
+             * Times
+             * @description As on a tap's row.
+             */
+            times: number;
+            /**
+             * Before Rules
+             * @description As on a tap's row.
+             */
+            before_rules: boolean;
+            /** @description As on a tap's row. */
+            after_job: components["schemas"]["Thing"] | null;
             /**
              * Lacks
              * @description As on a tap's row.
              */
             lacks: components["schemas"]["Price"][];
+            /** @description As on a tap's row. */
+            held: components["schemas"]["Words"] | null;
         };
         /**
          * Said
@@ -2660,6 +2709,11 @@ export interface components {
              */
             rounded_up: boolean;
             /**
+             * Find
+             * @description It comes by a find: the page lists it after the others, and not at all with none left.
+             */
+            find: boolean;
+            /**
              * Went Out
              * @description What has gone out for want of it, in the order it went.
              */
@@ -2750,10 +2804,16 @@ export interface components {
             kind: "tap";
             card: components["schemas"]["Id"];
             /**
-             * Until Stages
-             * @description Stages of the card done in all.
+             * Times
+             * @description How often it is still to be done, with the one under way: that one stays, whatever is sent.
              */
-            until_stages: number;
+            times: number;
+            /**
+             * Before Rules
+             * @description As its row has it. It keeps the place, or leaves it by being left out, and none is put there by a list.
+             * @default false
+             */
+            before_rules: boolean;
         };
         /**
          * TapOn
@@ -2776,15 +2836,29 @@ export interface components {
             card: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             /**
-             * Until Stages
-             * @description Stages of the card done in all.
+             * Times
+             * @description How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps.
              */
-            until_stages: number;
+            times: number;
+            /**
+             * Before Rules
+             * @description It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on.
+             */
+            before_rules: boolean;
+            /** @description The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands. */
+            after_job: components["schemas"]["Thing"] | null;
+            /**
+             * Answered
+             * @description An answer picked it: it can't be moved or taken out.
+             */
+            answered: boolean;
             /**
              * Lacks
              * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
              */
             lacks: components["schemas"]["Price"][];
+            /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
+            held: components["schemas"]["Words"] | null;
             /**
              * All Day
              * @description It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.
@@ -3013,7 +3087,7 @@ export interface components {
          * @description Why a card's next stage hasn't started.
          * @enum {string}
          */
-        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing";
+        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing" | "held";
         /**
          * Waste
          * @description A card in the running mix whose store is full.
@@ -3030,7 +3104,7 @@ export interface components {
          * Why
          * @enum {string}
          */
-        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "hurt" | "party_size" | "not_offered" | "bad_shape" | "unknown_card" | "not_opening" | "queue_full" | "queued" | "not_built";
+        Why: "stale" | "gone" | "greyed" | "short" | "busy" | "left_out" | "hurt" | "party_size" | "not_offered" | "bad_shape" | "unknown_card" | "queue_full" | "queued" | "not_built";
         /**
          * Word
          * @description One of the page's own words that this view needs, by its id in the sheets. A heading is `heading/<id>`, since

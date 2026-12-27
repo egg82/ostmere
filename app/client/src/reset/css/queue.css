@@ -9,9 +9,9 @@
 .tq-rows { list-style: none; margin: 0; padding: 0; }
 .tq-row { display: flex; flex-wrap: wrap; border-top: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.25; font-variant-numeric: tabular-nums; }
 .tq-rows > .tq-row:first-child { border-top: 0; }
-.tq-row.open { box-shadow: inset 2px 0 0 var(--ink-dim); }
 .tq-row.on { box-shadow: inset 3px 0 0 var(--ember); }
-.tq-pick { flex: 1 1 0; min-width: 0; min-height: 50px; display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: .5rem; align-items: center; padding: .35rem .6rem .35rem 1rem; border: 0; background: none; color: var(--ink-hi); font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.tq-pick { flex: 1 1 0; min-width: 0; min-height: 50px; display: grid; align-items: center; padding: .35rem .6rem .35rem .25rem; border: 0; background: none; color: var(--ink-hi); font: inherit; text-align: left; overflow-wrap: anywhere; }
+button.tq-pick { grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: .5rem; padding-left: 1rem; cursor: pointer; }   /* a mix in the list: its tick, then it */
 .tq-pick > i { font-style: normal; color: var(--ink-dim); }
 .tq-words { display: block; min-width: 0; }
 .tq-full { margin-left: .25em; color: var(--ink); }
@@ -28,16 +28,11 @@
 .tq-words > .tq-stopped { display: block; font-size: var(--t-meta); }
 .tq-on::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .45em; background: var(--ember); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .tq-side { flex: 0 0 auto; min-width: 56px; min-height: 50px; padding: 0 .5rem; border: 0; border-left: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: var(--t-meta); cursor: pointer; }
-div.tq-pick { cursor: default; }
 span.tq-side { box-sizing: border-box; border-color: transparent; }
-.tq-places { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: .2rem 1rem .6rem 2.6rem; }
-.tq-places[hidden] { display: none; }
-.tq-lacks { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; padding: 0 1rem 0 2.6rem; }
+.tq-lacks { box-sizing: border-box; flex: 1 0 100%; display: flex; flex-wrap: wrap; padding: 0 1rem 0 3rem; }
 .tq-lacks[hidden] { display: none; }
 .tq-lack { min-height: 44px; padding: 0; margin-right: .7em; border: 0; background: none; font: inherit; font-size: var(--t-meta); cursor: pointer; }
 .tq-lack .card-need { margin-right: 0; }
-.tq-place { min-width: 44px; height: 44px; border: 0; background: var(--track); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-dim); font: inherit; cursor: pointer; }
-.tq-place[aria-pressed="true"] { color: var(--ink-hi); font-weight: 700; box-shadow: inset 0 0 0 2px var(--ember-hot); }
 .tq-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem min(1rem, 4vw); border-top: 1px solid var(--rule); }
 .tq-foot[hidden] { display: none; }
 .tq-foot > .quiet-button, .tq-foot .plan-open { min-height: 44px; background: var(--press); font-size: var(--t-body); }
@@ -60,9 +55,9 @@ span.tq-side { box-sizing: border-box; border-color: transparent; }
 .panel .work-page > .tq-queue-list { margin: 0 -1.2rem .6rem; }
 .panel .tq-queue-list .tq-pick { padding-left: 1.2rem; }
 .tq button:focus-visible, .tq-line:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-button:is(.tq-pick, .tq-side, .tq-place, .tq-line):active { background: var(--rule); }
+button:is(.tq-pick, .tq-side, .tq-line):active { background: var(--rule); }
 @media (hover: hover) {
-  button:is(.tq-pick, .tq-side, .tq-place, .tq-line):hover { background: var(--rule); }
+  button:is(.tq-pick, .tq-side, .tq-line):hover { background: var(--rule); }
 }
 
 .card-said > .refused:empty { display: none; }
