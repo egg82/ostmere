@@ -9,7 +9,7 @@ import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
 import { stoppedSaid } from "../says";
 import { nameOf, noMixOn, stalled } from "../facts";
-import { offers, refOf, wholes, WHOLE } from "../shares";
+import { offers, ofTown, refOf, wholes, WHOLE } from "../shares";
 
 type Mix = View["mixes"][number];
 const JOBS = 3;
@@ -53,6 +53,26 @@ function ruleRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; dr
   return { node, draw: (by) => { sayRuled(name, by); setText(note, ctx.word("rule_on")); } };
 }
 
+/** The town's work, for a person in town: a press takes their mix off (SC41). */
+function townRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; draw(day: View["days"][number]): void } {
+  const node = el("li", "tq-row"), pick = el("button", "tq-pick"), words = el("span", "tq-words"), name = el("span", "tq-name"), note = el("small", "tq-note");
+  const tick = el("i");
+  pick.type = "button";
+  tick.setAttribute("aria-hidden", "true");
+  words.append(name, " ", note);
+  pick.append(tick, words);
+  node.append(pick);
+  pick.addEventListener("click", press);
+  return { node, draw: (day) => {
+    const chosen = day.active === null;
+    node.classList.toggle("on", day.running === null && day.job === null && day.crew_has === null);
+    pick.setAttribute("aria-pressed", String(chosen));
+    setText(tick, chosen ? "\u2713" : "");
+    setText(name, ctx.word("town_mix"));
+    setText(note, ctx.word("town_open"));
+  } };
+}
+
 interface Row { node: HTMLElement; draw(mix: Mix, view: View, owner: string): void }
 
 export interface MixList {
@@ -64,7 +84,7 @@ export interface MixList {
   shut(): void;
 }
 
-export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonElement, on: { edit(owner: string, mix: string): void; place(panel: HTMLElement): void; className: string }): MixList {
+export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonElement, on: { edit(owner: string, mix: string): void; town?(owner: string): void; place(panel: HTMLElement): void; className: string }): MixList {
   const held = drop(handle, on.className, on.place);
   const list = el("ul", "tq-rows"), foot = el("div", "tq-foot");
   const doing = new Doing(ctx, () => { handle.setAttribute("aria-busy", String(doing.busy)); });
@@ -79,6 +99,13 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
   const shut = (): void => { held.popup.shut(); handle.focus(); };
   let at = 0;
   const top = ruleRow(ctx, () => { shut(); ctx.goTo({ page: "rules", id: owner, rule: at }); });
+  const town = townRow(ctx, () => {
+    tapFeedback();
+    shut();
+    const whose = owner;
+    on.town?.(whose);
+    wish((view) => (view.days.find((d) => d.owner === whose)?.active ? { kind: "run_mix", owner: whose, mix: null } : null));
+  });
   const added = button("mix-new", () => { shut(); on.edit(owner, ""); });
   const close = button("tq-close", shut);
   foot.append(added, close);
@@ -117,6 +144,10 @@ export function mixList(ctx: ScreenContext, drafts: Drafts, handle: HTMLButtonEl
       if (by) { at = by.at; top.draw(by); }
       rows = keyed<Mix | null, Row | typeof top>(list, by ? [null, ...mixes] : mixes, (m) => m?.mix ?? "", rows, (m) => (m ? row(ctx, drafts, hooks) : top)) as Map<string, Row>;
       for (const m of mixes) rows.get(m.mix)!.draw(m, next, whose);
+      if (day && ofTown(next, day)) {
+        list.prepend(town.node);
+        town.draw(day);
+      } else town.node.remove();
       if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
       held.panel.setAttribute("aria-label", ctx.word("heading/which_mix"));
       setText(added, ctx.word("new_mix"));

@@ -2272,7 +2272,7 @@ export interface components {
              */
             kind: "run_mix";
             owner: components["schemas"]["Id"];
-            mix: components["schemas"]["Id"];
+            mix: components["schemas"]["Id"] | null;
         };
         /** RunRow */
         RunRow: {

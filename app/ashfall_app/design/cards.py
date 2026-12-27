@@ -217,6 +217,8 @@ class Crew:
     stretch: StretchId
     works: tuple[CardId, ...] = ()
     """Of a crew that no card names: the cards for anyone that are its own while no mix is set for it."""
+    open: bool = False
+    """The player can move its people, but those in `hold` (format.md, "Crews")."""
 
 
 class Due(Enum):

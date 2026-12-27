@@ -6297,7 +6297,14 @@
             "$ref": "#/components/schemas/Id"
           },
           "mix": {
-            "$ref": "#/components/schemas/Id"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
