@@ -35,6 +35,8 @@ export interface Where {
   readonly store?: string;
   /** Of a day's rules: a new one filled in like this, which nothing saves but the player. */
   readonly filled?: NonNullable<View["felt"][number]["new_rule"]>;
+  /** The answer whose row is to be in sight, and what that row stands on, which is opened to it (SC85). */
+  readonly answer?: { readonly question: string; readonly on: Wire["Beside"] };
   /** Of a day: run once its Back has closed it. */
   back?(): void;
 }

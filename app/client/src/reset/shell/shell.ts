@@ -5,6 +5,7 @@ import { layerOpen } from "../../ui/back";
 import { More } from "../foot/more/more";
 import type { AccountServer } from "../foot/device/account";
 import { Head } from "../head/head";
+import { onATab, showAnswer } from "../talk/leads";
 import { TOWN } from "../places/town";
 import { Visits } from "../places/visits";
 import { Lightings } from "../scene/lightings";
@@ -31,9 +32,6 @@ import { scrolled, scrollPage, wide } from "../frame/scroll";
 import { column, screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
-
-/** Whether a link goes to one of the home screen's tabs rather than to a page over this one. The town's page is the Town tab. */
-const onATab = (to: Where): boolean => ["card", "next", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide()) || (to.page === "place" && to.id === TOWN);
 
 export class Shell {
   private readonly asking: Asking;
@@ -129,6 +127,7 @@ export class Shell {
     if (going.page === "store" && !wide()) this.head.toStore(going.id);
     else if (!onATab(going) && (going.page === "place" || going.page === "road" || going.page === "rim")) this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
+    if (going.answer) showAnswer(this.root, going.answer);
   }
 
   /** A card is on the work page, a store on its own, a skill and the town's page on the Town tab and a person's page in the Book: whatever else is up is left, and Back comes to it

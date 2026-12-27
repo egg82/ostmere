@@ -1,7 +1,9 @@
 // Where a link in what the game says leads, for everything that shows one: a line, a note, the coming home (SC2, SC48, SC54).
 import type { Wire } from "../../api/reset";
 import { el, tapFeedback } from "../../ui/dom";
-import { partOpen, storesShown } from "../shell/parts";
+import { wide } from "../frame/scroll";
+import { TOWN } from "../places/town";
+import { partOpen, storesShown, townOpen } from "../shell/parts";
 import type { ScreenContext, View, Where } from "../shell/screen";
 
 type Link = Wire["Link"];
@@ -49,6 +51,36 @@ function changedAt(view: View, question: string): Where | null {
   if (!c) return null;
   const { to, id } = c.beside;
   return to === "person" && partOpen(view, "book") && view.book.person_ids.includes(id) ? { page: "book", id } : pageOf(view, c.beside);
+}
+
+function nameOf(view: View, { to, id }: Wire["Beside"]): string | undefined {
+  switch (to) {
+    case "store": return view.stores.find((s) => s.store === id)?.name;
+    case "card": return view.cards.find((c) => c.card === id)?.name;
+    case "place": return view.places.find((p) => p.place === id)?.name;
+    case "person": return view.people.find((p) => p.person === id)?.name;
+    default: return undefined;
+  }
+}
+
+/** Where the row of an answer that can still be changed stands, and the name of what it stands on (SC85). Somebody's is on Town. */
+export function standsAt(view: View, question: string): { name: string; where: Where } | null {
+  const on = view.changeable.find((c) => c.question === question)?.beside;
+  if (!on) return null;
+  const name = nameOf(view, on);
+  const where: Where | null = on.to === "person" && townOpen(view) ? { page: "place", id: TOWN } : pageOf(view, on);
+  return name !== undefined && where ? { name, where: { ...where, answer: { question, on } } } : null;
+}
+
+/** Whether a link goes to one of the home screen's tabs rather than to a page over this one. The town's page is the Town tab. */
+export const onATab = (to: Where): boolean => ["card", "next", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide()) || (to.page === "place" && to.id === TOWN);
+
+/** Opens what holds an answer's row on the page that a link has come to, and brings the row into sight (SC85). A store's row and a
+ * person's sheet are open by then. */
+export function showAnswer(root: HTMLElement, { question, on }: NonNullable<Where["answer"]>): void {
+  if (on.to === "card") root.querySelector<HTMLButtonElement>(`button.card-more[data-card="${on.id}"]`)?.click();
+  const rows = Array.from(root.querySelectorAll<HTMLElement>(`.changeable.can-change[data-question="${question}"]`));
+  (rows.find((r) => r.closest("dialog[open]")) ?? rows.find((r) => r.offsetParent !== null))?.scrollIntoView({ block: "nearest" });
 }
 
 /** Null: what it names isn't on any page there is. */

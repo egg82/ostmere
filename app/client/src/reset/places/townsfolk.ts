@@ -147,6 +147,12 @@ export class Townsfolk {
   }
 
   /** The days the player sets here, by whose they are. */
+  /** Their sheet, whether or not their tile is among those shown. */
+  show(person: string): void {
+    this.sheet.open(person, this.node);
+    this.say();
+  }
+
   private days(view: View): Map<string, Day> {
     return new Map((this.toDay ? daysToSet(view) : []).map((d) => [rowOf(d), d]));
   }

@@ -33,7 +33,7 @@ function section(word: Word): Section {
 }
 
 /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
-type PlaceTab = Screen & { showSkill(id: string): void; showWork(): void; showCard(card: string): void; fresh(view: View, up: boolean): number };
+type PlaceTab = Screen & { showSkill(id: string): void; showWork(): void; showPerson(person: string): void; showCard(card: string): void; fresh(view: View, up: boolean): number };
 
 export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void): PlaceTab {
   return new PlacePage(ctx, id, toDay);
@@ -92,6 +92,10 @@ class PlacePage implements Screen {
 
   showWork(): void {
     this.cards.box.scrollIntoView({ block: "start" });
+  }
+
+  showPerson(person: string): void {
+    this.townsfolk?.show(person);
   }
 
   showCard(card: string): void {

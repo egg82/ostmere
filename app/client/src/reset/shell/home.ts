@@ -44,6 +44,7 @@ export interface Tab extends Screen {
   showStore?(id: string, at?: string): void;
   /** Brings the work that is at this place on screen. The tab is open. */
   showWork?(): void;
+  showPerson?(person: string): void;
   /** Turns to this person's day. The tab is open. */
   showDay?(owner: string): void;
   /** Opens this rule of the day that is up, or a new one that waits on the store. */
@@ -171,7 +172,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (to.page === "store") { go("stores"); open()?.tab?.showStore?.(to.id, to.at); return; }
     if (to.page === "book") { go("book"); open()?.tab?.showPage?.(to.id, true); return; }
     if (to.page === "skill" && frame.toSkill(to.id)) return;
-    if (to.page === "place") { fromTop(node, page, () => go("town")); if (to.part === "work_here") open()?.tab?.showWork?.(); return; }
+    if (to.page === "place") { fromTop(node, page, () => go("town")); if (to.part === "work_here") open()?.tab?.showWork?.(); if (to.answer?.on.to === "person") open()?.tab?.showPerson?.(to.answer.on.id); return; }
     go(to.page === "skill" || view?.others_jobs.includes(to.id) ? "town" : "work");
     if (to.page === "skill") open()?.tab?.showSkill?.(to.id);
     else open()?.tab?.[to.page === "next" ? "showNext" : "showCard"]?.(to.id);

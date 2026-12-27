@@ -6,7 +6,8 @@ import type { Wire } from "../../api/reset";
 import { el, only, rekey, setText, tapFeedback } from "../../ui/dom";
 import { fill } from "../places/townsrow";
 import { face } from "../scene/face";
-import type { ScreenContext, View } from "../shell/screen";
+import type { ScreenContext, View, Where } from "../shell/screen";
+import { way } from "../talk/leads";
 import type { Part } from "../work/parts";
 import { caseOf, costLine, whyNot } from "./says";
 
@@ -17,12 +18,14 @@ export interface Fixed {
   in_full: string[];
   answers: { button: string; stands: boolean }[];
   fixed: true;
+  /** In the Book, while it can still be changed: where its row stands. */
+  link?: { name: string; where: Where };
 }
 
 /** One that can still be changed, with the face of who asked. What the player asked alone is asked by nobody. */
 export type Changing = Wire["Changeable"] & { asker: { person: string; face: string | null; name: string } | null };
 
-function changing(view: View, c: Wire["Changeable"]): Changing {
+export function changing(view: View, c: Wire["Changeable"]): Changing {
   const [who] = c.asks, own = c.asks.length === 1 && who?.id === "player";
   return { ...c, asker: who && !own ? { person: who.id, face: view.people.find((p) => p.person === who.id)?.face ?? null, name: who.name } : null };
 }
@@ -95,6 +98,10 @@ function decided(ctx: ScreenContext, first: Row): Decided {
     fold();
   });
   node.append(top, rest);
+  if ("link" in first && first.link) {
+    const { name, where } = first.link;
+    node.append(way(() => { ctx.goTo(where); }, name, (go) => { go(); }));
+  }
   let asker: HTMLElement | null = null;
   const draw = (d: Row): void => {
     now = d;

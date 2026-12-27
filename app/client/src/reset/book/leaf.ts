@@ -6,7 +6,7 @@ import { el, tapFeedback } from "../../ui/dom";
 import { changeableOn, decidedRow, type Fixed } from "../questions/changeable";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
-import { leads, linked, named, pageOf, way, whereIs } from "../talk/leads";
+import { leads, linked, named, pageOf, standsAt, way, whereIs } from "../talk/leads";
 import { theirDays } from "./theirdays";
 import type { BookPage, Kept, Part } from "./kept";
 import type { Span } from "./pages";
@@ -63,11 +63,15 @@ function under(ctx: ScreenContext, word: "asked" | "talked", cls: string, rows: 
 /** What they asked and was given an answer to, and what else stands on them, as the record: none says "Change" (SC52). */
 function givenOn(view: View, page: Pick<BookPage, "person" | "decided">): Fixed[] {
   const theirs = page.person === null ? [] : changeableOn(view, { person: page.person });
-  return [
+  const rows = [
     ...page.decided.map((q) => record(q.question, q.row_line, q.paragraphs, q.button)),
     ...theirs.filter((c) => !page.decided.some((q) => q.question === c.question))
       .map((c) => record(c.question, c.row_line, c.in_full, c.answers.find((a) => a.stands)!.button)),
   ];
+  return rows.map((r): Fixed => {
+    const link = standsAt(view, r.question);
+    return link ? { ...r, link } : r;
+  });
 }
 
 function record(question: string, row_line: string, in_full: string[], button: string): Fixed {

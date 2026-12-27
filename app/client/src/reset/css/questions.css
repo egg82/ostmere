@@ -103,6 +103,7 @@
 .decided-answer { grid-column: 1; font-weight: 500; }
 .decided-answer[hidden], .decided-open[hidden] { display: none; }
 .decided-open { padding: 0 var(--decided-pad, 0) .75rem; }
+.changeable > .way { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-left: var(--decided-pad, 0); }   /* of one in the Book: where it is changed */
 .changes { margin: 0 0 .5rem; padding: 0; list-style: none; }
 .changes > li { padding: .35rem 0; border-top: 1px solid var(--rule); }
 .changes > li::before { content: ""; display: inline-block; box-sizing: border-box; width: .7rem; height: .7rem; margin-right: .6rem; border: 2px solid var(--ink-dim); border-radius: 50%; }
