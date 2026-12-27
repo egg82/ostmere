@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from sheet_check import Names, renamed
+from sheet_check import Names
 from sheet_model import FILES, LENT, OPENING, OWN, Record, Sheet, value_cases
 
 FIELDS = {
@@ -43,7 +43,6 @@ def problems(sheets: list[Sheet], ui: list[Record], targets: list[Record], root:
                 "scene": {r["id"] for s in sheets if s.id == OPENING for r in s["scene"]},
                 "skill": {w["id"] for w in ui if w["kind"] == "skill"},
                 "store": {w["id"] for w in ui if w["kind"] == "item"} | {i for t in targets if t["kind"] == "store" for i in t["ids"]}}
-    ids["card"] = ids["card"] | set(renamed(sheets).values())
     out = list[str]()
     for sheet in sheets:
         found = _opening(sheet, names, ids, root) if sheet.id == OPENING else _elsewhere(sheet, root)

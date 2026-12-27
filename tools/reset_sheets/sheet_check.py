@@ -72,13 +72,6 @@ class Names:
         return card in self.by["stage"] if at else where in self.plays or where.startswith("card:")
 
 
-def renamed(sheets: list[Sheet]) -> dict[str, str]:
-    """The cards that a later stretch has again under an opening card's id, and the name the game gives the later one, by the
-    opening's `share` row (app/ashfall_app/design/compile/carried.py)."""
-    return {r["id"]: r["to"] for s in sheets for r in s["carried"]
-            if r["keeps"] == "share" and any(c["id"] == r["id"] for later in sheets if later.id != s.id for c in later["play"])}
-
-
 def problems(sheets: list[Sheet], root: Path = ROOT) -> list[str]:
     names, out, ids = Names(), list[str](), Counter[str]()
     for sheet in sheets:
@@ -86,8 +79,7 @@ def problems(sheets: list[Sheet], root: Path = ROOT) -> list[str]:
         names.stretches.append(sheet.id)
         out += [f"{sheet.id}: {x}" for x in _sheet(sheet, names)]
         ids.update(r["id"] for k in ("states", "beats", "play", "lines") for r in sheet[k])
-    twins = renamed(sheets)
-    out += [f"{i} is declared {n} times" for i, n in ids.items() if n > (2 if i in twins else 1)]
+    out += [f"{i} is declared {n} times" for i, n in ids.items() if n > 1]
     return out + sums.problems(sheets, names, root)
 
 
