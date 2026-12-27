@@ -1,7 +1,7 @@
 """The jobs that wait while a flag holds (`waits` of states.jsonl), and `night_now`: i-3's shut_in over the real sheets."""
 from dataclasses import replace
 
-from pytest import approx
+import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.checks import holding_back
@@ -101,7 +101,7 @@ def test_the_share_of_a_held_line_goes_to_the_rest_of_the_mix(made: Catalogue) -
         later = on(dark, sheets, dark.economy.time + SPAN)
         gained[name] = got(later, "roots") - got(dark, "roots"), got(later, "damp_wood") - got(dark, "damp_wood")
 
-    assert gained["both"][0] == approx(gained["all"][0], rel=0.01) and gained["both"][0] > 0 >= gained["both"][1]
+    assert gained["both"][0] == pytest.approx(gained["all"][0], rel=0.01) and gained["both"][0] > 0 >= gained["both"][1]
 
 
 def test_the_tile_the_mixs_row_and_the_row_in_next_say_the_flags_word(made: Catalogue) -> None:
@@ -163,15 +163,25 @@ def town_at(save: Save) -> tuple[object, ...]:
     return e.time, {s: amount_in(e, s) for s in e.stores}, e.cards, e.days, e.orders
 
 
-def test_one_absence_over_a_dusk_and_a_dawn_and_thirty_short_ones_give_the_same_town(made: Catalogue) -> None:
+@pytest.fixture(scope="module")
+def through(made: Catalogue) -> tuple[Save, Save, Save]:
+    """A mix, a rule and an entry in Next: the first afternoon, the middle of the night after it, and the end of the day after that."""
     short = OnStore(StoreId("roots"), False, AmountMark(units(20)), AmountMark(units(30)))
     save = with_mix(pinned(made), "both", cut_wood=5000, dig_roots=5000)
     save = done(save, made, SetRules(PLAYER, (TapRule(short, ROOTS),)))
     save = done(save, made, SetQueue((QueuedRun(CUT),)))
     end = save.calendar.first_dawn + SPAN
+    middle = on(save, made, end // 2)
+    return save, middle, on(middle, made, end)
 
-    once, thirty = on(save, made, end), save
-    for n in range(1, 31):
-        thirty = on(thirty, made, end * n // 30)
 
-    assert town_at(thirty) == town_at(once)
+@pytest.mark.parametrize("half", [0, 1])
+def test_one_absence_over_a_dusk_and_a_dawn_and_thirty_short_ones_give_the_same_town(made: Catalogue, through: tuple[Save, Save, Save], half: int) -> None:
+    """In two halves, each begun with what the one before left: the dusk is in one of them and the dawn in the other."""
+    short, once = through[half], through[half + 1]
+    whole, end = once.economy.time - short.economy.time, once.economy.time
+    for n in range(14, -1, -1):
+        short = on(short, made, end - whole * n // 15)
+    assert town_at(short) == town_at(once)
+    night = [holds(at, made, "night_now") for at in (through[half], once)]
+    assert night[0] != night[1], "a half that has no dusk and no dawn in it shows nothing"
