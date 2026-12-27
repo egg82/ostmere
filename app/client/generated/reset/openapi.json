@@ -7647,6 +7647,17 @@
               }
             ]
           },
+          "rate_until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/At"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When what moves it now is known to end: a time worked out from the rate is said only up to here (953). Null: nothing ends it."
+          },
           "sources": {
             "description": "Everything that changes the rate, adding up to it: `now.rate` and `carted`.",
             "items": {
@@ -7742,6 +7753,7 @@
           "cap",
           "fills_at",
           "empties_at",
+          "rate_until",
           "sources",
           "carted",
           "wants",
@@ -7768,17 +7780,6 @@
             "$ref": "#/components/schemas/Rate",
             "description": "As it begins."
           },
-          "day_rate": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Rate"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The average over the look, where `fills_at` or `empties_at` lies past it and goes by it (SC40). None: no time goes by it."
-          },
           "fills_at": {
             "anyOf": [
               {
@@ -7803,7 +7804,6 @@
         "required": [
           "store",
           "rate",
-          "day_rate",
           "fills_at",
           "empties_at"
         ],

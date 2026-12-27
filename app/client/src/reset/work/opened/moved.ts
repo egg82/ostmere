@@ -26,11 +26,13 @@ export function movesOf(ctx: ScreenContext, view: View, card: Card): Move[] {
   return [...takes, ...gives];
 }
 
-/** When there will be enough for this price at the pace of now. Nothing where it isn't filling, or stops short of it (SC23). */
+/** When there will be enough for this price at the pace of now. Nothing where it isn't filling, stops short of it (SC23), or the rate
+ * ends before it (953). */
 function enoughIn(ctx: ScreenContext, store: View["stores"][number], wanted: number): string[] {
   if (!store.now) return [];
   const rate = rateOf(store), missing = wanted - heldAt(store.now, ctx.now()), room = store.cap === null || store.cap >= wanted;
-  return rate > 0 && missing > 0 && room ? [ctx.word("enough_in", { d: span(missing / rate) })] : [];
+  const holds = store.rate_until === null || ctx.now() + missing / rate <= store.rate_until;
+  return rate > 0 && missing > 0 && room && holds ? [ctx.word("enough_in", { d: span(missing / rate) })] : [];
 }
 
 /** The store's name is to tap, so it is kept; what there is of it moves. */

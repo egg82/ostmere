@@ -340,6 +340,7 @@
     "cap": 144000000,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c00",
@@ -378,6 +379,7 @@
     "cap": 144000000,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c01",
@@ -411,6 +413,7 @@
     "cap": 144000000,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [],
     "carted": 0,
     "wants": [],
@@ -438,6 +441,7 @@
     "cap": 144000000,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c03",
@@ -476,6 +480,7 @@
     "cap": null,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c04",
@@ -509,6 +514,7 @@
     "cap": 144000000,
     "fills_at": null,
     "empties_at": 22680000,
+    "rate_until": null,
     "sources": [
      {
       "source": "e5",
@@ -537,6 +543,7 @@
     "cap": null,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [],
     "carted": 0,
     "wants": [],
@@ -564,6 +571,7 @@
     "cap": null,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [],
     "carted": 0,
     "wants": [],
@@ -591,6 +599,7 @@
     "cap": 144000000,
     "fills_at": null,
     "empties_at": null,
+    "rate_until": null,
     "sources": [],
     "carted": 0,
     "wants": [],

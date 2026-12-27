@@ -1171,6 +1171,7 @@
     "cap": 1440000000,
     "fills_at": null,
     "empties_at": 17403428,
+    "rate_until": null,
     "sources": [
      {
       "source": "c00",
@@ -1209,6 +1210,7 @@
     "cap": 1440000000,
     "fills_at": null,
     "empties_at": 17387692,
+    "rate_until": null,
     "sources": [
      {
       "source": "c01",
@@ -1247,6 +1249,7 @@
     "cap": 1440000000,
     "fills_at": 18441509,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c02",
@@ -1280,6 +1283,7 @@
     "cap": 1440000000,
     "fills_at": null,
     "empties_at": 17404662,
+    "rate_until": null,
     "sources": [
      {
       "source": "c03",
@@ -1338,6 +1342,7 @@
     "cap": 1440000000,
     "fills_at": 17899534,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c04",
@@ -1371,6 +1376,7 @@
     "cap": 1440000000,
     "fills_at": 23832000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c05",
@@ -1409,6 +1415,7 @@
     "cap": 1440000000,
     "fills_at": 17832147,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c06",
@@ -1447,6 +1454,7 @@
     "cap": 1440000000,
     "fills_at": 17581549,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c07",
@@ -1480,6 +1488,7 @@
     "cap": 1440000000,
     "fills_at": 17521578,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c08",
@@ -1513,6 +1522,7 @@
     "cap": 1440000000,
     "fills_at": 18185000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c09",
@@ -1556,6 +1566,7 @@
     "cap": 1440000000,
     "fills_at": 17433729,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c10",
@@ -1589,6 +1600,7 @@
     "cap": 1440000000,
     "fills_at": 17400595,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c11",
@@ -1622,6 +1634,7 @@
     "cap": 1440000000,
     "fills_at": 17391689,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c12",
@@ -1660,6 +1673,7 @@
     "cap": 1440000000,
     "fills_at": 17394838,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c13",
@@ -1698,6 +1712,7 @@
     "cap": 1440000000,
     "fills_at": 17327330,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c14",
@@ -1734,6 +1749,7 @@
     "cap": 216000000,
     "fills_at": 17448000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "t0",
@@ -1775,6 +1791,7 @@
     "cap": 216000000,
     "fills_at": 17496000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "t1",
@@ -1816,6 +1833,7 @@
     "cap": 216000000,
     "fills_at": 17712000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "t2",
@@ -1857,6 +1875,7 @@
     "cap": 216000000,
     "fills_at": null,
     "empties_at": 18360000,
+    "rate_until": null,
     "sources": [
      {
       "source": "t3",
@@ -1898,6 +1917,7 @@
     "cap": 216000000,
     "fills_at": 17448000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "t0",
@@ -1939,6 +1959,7 @@
     "cap": 216000000,
     "fills_at": 17496000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "t1",
@@ -1980,6 +2001,7 @@
     "cap": 216000000,
     "fills_at": 17712000,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "t2",
@@ -2021,6 +2043,7 @@
     "cap": 216000000,
     "fills_at": null,
     "empties_at": 18360000,
+    "rate_until": null,
     "sources": [
      {
       "source": "t3",

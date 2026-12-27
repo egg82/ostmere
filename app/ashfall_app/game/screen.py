@@ -70,6 +70,8 @@ class StoreView:
     """What each entry of Next holds of it, in the list's order (SC46)."""
     drains: tuple[DrainView, ...] = ()
     """The first fed first."""
+    rate_until: int | None = None
+    """When what moves it now is known to end: nothing is said to happen past here (953)."""
 
 
 @dataclass(frozen=True)
