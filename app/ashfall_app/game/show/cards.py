@@ -48,7 +48,7 @@ from .desk import Desk
 from .tasks.everyday import everyday
 from .tasks.fill import fill
 from .kept import found_at, run_waits, waited_on
-from .next.opens import may_queue, opens_at
+from .next.opens import may_queue, opens_at, step_ends_at
 from .head import change
 
 HOUR = 3600
@@ -63,7 +63,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     lasts = tap_takes(d.at.town, d.cards)
     made = tuple(replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id), tap_takes=lasts[card.id].tap if card.id in lasts else None,
-                         rest_takes=lasts[card.id].rest if card.id in lasts else None, steps=steps_of(d.at.town, card),
+                         rest_takes=lasts[card.id].rest if card.id in lasts else None, steps=steps_of(d.at.town, card), step_ends_at=step_ends_at(d, card, ready),
                          queue_as=None if card.id in barred else queues_as(card, d.facts))
                  for card in d.cards)
     block = everyday(d)

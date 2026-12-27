@@ -580,7 +580,7 @@ export interface components {
             rest_takes: number | null;
             /** Steps */
             steps: number | null;
-            /** @description What Send with nobody named does now, for its button. Null: nothing, or somebody has to be picked. */
+            step_ends_at: components["schemas"]["At"] | null;
             one_tap: components["schemas"]["CardTap"] | null;
             /**
              * @description Why a tap would be refused now, for a card of the opening: its button is grey, and `one_tap` is null. Null: nothing is in the way,

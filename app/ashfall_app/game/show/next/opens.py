@@ -9,7 +9,8 @@ from ....economy.hands.by_share import lent
 from ....economy.hands.cut_in import busy_with, line_held
 from ....economy.hands.days import waits_of
 from ....economy.hands.line_runs import full_at, needs_of, price_of, rest_of
-from ....economy.hands.mixes import rule_holds
+from ....economy.hands.mixes import rule_holds, runs
+from ....economy.hands.times import round_now
 from ....economy.hands.people import anothers
 from ....economy.limits.floors import floor, spare
 from ....economy.limits.rule_lines import lines
@@ -63,6 +64,14 @@ def _paid_at(d: Desk, takes: Mapping[StoreId, int]) -> int | None:
     times = [_there(d, store, n) for store, n in takes.items() if n > spare(d.at.town, store)]
     known = [t for t in times if t is not None]
     return max(known) if known and len(known) == len(times) else None
+
+
+def step_ends_at(d: Desk, card: Card, ready: Mapping[CardId, int]) -> int | None:
+    """When the player's hands leave the job that a tap, Next or a rule has them on."""
+    if runs(d.at.town, PLAYER).card != card.id:
+        return None
+    now = round_now(d.at.town, d.at.table.each, card)
+    return now[1] if now else _done_at(d, card.id, ready)
 
 
 def _done_at(d: Desk, card: CardId | None, ready: Mapping[CardId, int]) -> int | None:
