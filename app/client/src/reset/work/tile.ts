@@ -149,7 +149,6 @@ export const fullFor = (ctx: ScreenContext, card: Card, made: Made): boolean => 
 
 /** The end of the step that the hands are on, else what the next tap takes, else what is left of it: the time alone (SC23). */
 export function footOf(ctx: ScreenContext, view: View, card: Card): string {
-  if (alone(card)) return ctx.word("share_itself");
   if (card.step_ends_at !== null) return counted(card.step_ends_at - ctx.now());
   if (card.tap_takes !== null) return lasting(card.tap_takes);
   if (card.nobody_on || card.hour) return "";   // the row shows it: no fill, and a bar that stands still
