@@ -7,7 +7,7 @@ const rows = p.root.querySelectorAll(".townsfolk .place-person");
 const theirs = rows.find((r) => r.querySelector(".person-name")!.textContent === name)!;
 assert.ok(theirs, "their name, not a sentence that says idle too");
 assert.ok(theirs.querySelector(".face")!.classList.contains("idle-mark"));
-assert.equal(theirs.querySelector(".person-idle")!.textContent, `${word("idle")} ${why}`);
+assert.equal(theirs.querySelector(".person-idle")!.textContent, `${word("idle")} \u00b7 ${why}`);
 assert.equal(theirs.querySelector(".person-said")!.textContent.split(word("idle")).length - 1, 1);
 for (const r of rows.filter((x) => x !== theirs)) {
   assert.ok(!r.querySelector(".face")!.classList.contains("idle-mark"));

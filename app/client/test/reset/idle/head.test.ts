@@ -8,5 +8,5 @@ p.root.querySelector(`.townsfolk .to-person[data-owner="${who}"]`)!.click();
 await wait(5);
 const said = p.root.querySelector(".mix-head .mt-idle")!;
 assert.equal(said.hidden, false);
-assert.equal(said.textContent, `${word("idle")} ${why}`);
+assert.equal(said.textContent, `${word("idle")} \u00b7 ${why}`);
 assert.ok(said.classList.contains("idle-said"));

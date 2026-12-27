@@ -25,5 +25,5 @@ function firstJob(view: View, id: string | null, seen: readonly string[] = []): 
 export function idleSaid(ctx: ScreenContext, view: View, day: Day | undefined): string {
   const job = firstJob(view, day?.running ?? day?.active ?? null);
   const why = !job ? [] : job.finished ? [ctx.word("mix_finished_idle")] : rowWaits(ctx, view, day)(job.card).map((line) => line.textContent);
-  return [ctx.word("idle"), ...why].join(" ");
+  return [ctx.word("idle"), ...why].join(" \u00b7 ");
 }
