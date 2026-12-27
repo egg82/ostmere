@@ -112,8 +112,8 @@
 
 /* in the cards' column every line starts where the column does, which leaves a place's tiles the room for two across, as on Tasks */
 @media (min-width: 1024px) {
-  .panel .place-page :is(.screen-title, .place-became, .place-counts, .place-part > div > p, .people-head, .town-tiles, .to-person, .crew-name, .card-list, .nobody) { padding-inline: 0; }
-  .panel .place-page .to-person { padding-right: 1.2rem; }
+  .panel .place-page :is(.screen-title, .place-became, .place-counts, .place-part > div > p, .people-head, .town-tiles, .crew-name, .card-list, .nobody) { padding-inline: 0; }
+  .panel .place-page .to-person { padding-inline: 0 1.2rem; }   /* its arrow's room */
   .panel .place-page .to-person::after { right: .2rem; }
   .panel .place-part.decided_here { --decided-pad: 0; }
   .panel .place-page .place-person > .changeable { --decided-pad: 0; }
