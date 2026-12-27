@@ -7,8 +7,8 @@ import pytest
 
 from ashfall_app.design.cards import ByCrew, Crew, Member
 from ashfall_app.design.conditions import ALWAYS, Case
-from ashfall_app.design.effects import CrewTarget, PersonTarget
-from ashfall_app.design.ids import CrewId, EffectId, PersonId, StretchId
+from ashfall_app.design.effects import CrewTarget, Do, Effect, On, Per, PersonTarget
+from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId, StretchId
 from ashfall_app.economy.hands.people import Folk, hands_now
 from ashfall_app.economy.loop import Asks
 from ashfall_app.economy.placing.town_mixes import FIRST
@@ -23,15 +23,17 @@ WALLS = replace(card("walls"), doer=ByCrew(CrewTarget(STONE)), work_hh=(Case(ALW
 OWED = Claim(EffectId("owed"), STONE, Segment(0, 0, 0), 24 * HOUR)
 MEMBERS = tuple(Member(PersonTarget(who), ALWAYS) for who in (ANN, BOB))
 STONES = Crew(STONE, ALWAYS, None, MEMBERS, 2, (), StretchId("i-0"), open=True)
+MIND = Effect(EffectId("mind"), On.SHARE, "stone", Do.TAKE, Fraction(6), Per.DAY, None, (CrewTarget(STONE),), unit="hand_hours")
 type Put = tuple[Mapping[PersonId, CrewId], Mapping[PersonId | CrewId, Day]]
 TOWN: Put = ({ANN: FIRST, BOB: FIRST}, {})
 SECOND: Put = ({ANN: WOOD, BOB: WOOD}, {})
 THEIR_OWN: Put = ({}, {ANN: Day(OWN), BOB: Day(OWN)})
 
 
-def played(put: Put = ({}, {}), claims: tuple[Claim, ...] = (), stone: Crew = STONES) -> Played:
+def played(put: Put = ({}, {}), claims: tuple[Claim, ...] = (), stone: Crew = STONES, others: tuple[PersonId, ...] = ()) -> Played:
     """A crew of two with a standing job and a build under way."""
-    made = replace(small(cards=(CARVE, QUARRY, WALLS), stores=("spoons", "nails")), people={p: (Case(ALWAYS, True),) for p in (ANN, BOB)},
+    made = replace(small(MIND, cards=(CARVE, QUARRY, WALLS), stores=("spoons", "nails")),
+                   people={p: (Case(ALWAYS, True),) for p in (ANN, BOB, *others)},
                    crews=(stone, replace(STONES, crew=WOOD)))
     mix = Mix(OWN, "own", (CardShare(CARVE.id, 10_000),))
     return Played(replace(holding(), mixes=(mix,), placed=put[0], days=put[1], claims=claims, cards={WALLS.id: CardState(work=Segment(0, 0, 0))}),
@@ -67,3 +69,19 @@ def test_whoever_left_does_and_owes_nothing(put: Put) -> None:
     made, _, worked = day_of(put, owes)
     assert (made, worked) == (0, 0)
     assert [c.done_at for c in went(played(put, owes), 24).economy.claims] == [None]
+
+
+def test_a_daily_claim_on_a_crew_nobody_is_on_falls_on_somebody_else() -> None:
+    cat, dan = PersonId("cat"), PersonId("dan")
+
+    def minding(put: Put, *others: PersonId) -> dict[PersonId, Fraction]:
+        folk = Folk(played(put, others=others).now().town)
+        return {who: parts[0].of_day * 24 for who in folk.here if (parts := folk.claims_of(who))}
+
+    assert minding(({ANN: FIRST}, {}), cat, dan) == {BOB: 6}
+    assert minding(TOWN, cat, dan) == {cat: 3, dan: 3}
+    assert minding((TOWN[0], {cat: Day(OWN)}), cat, dan) == {cat: 3, dan: 3}
+    assert minding((TOWN[0], {cat: Day(OWN)}), cat, dan, PersonId("eve")) == {dan: 3, PersonId("eve"): 3}
+    assert minding(({ANN: FIRST}, {}), cat) == {BOB: 6}
+    assert minding(TOWN, cat) == {cat: 3, PLAYER: 3}
+    assert minding(TOWN) == {PLAYER: 6}

@@ -74,18 +74,23 @@ export async function page(names: string[], change: (server: FixtureServer) => v
   return { root, server, account, held, actions, main: () => one(".main-button"), rest: () => one(".quiet-button"), lines: () => root.querySelectorAll(".said") };
 }
 
-/** "More" as a phone has it: the sheet, pressed up from the tabs if it isn't, and the row `id` pressed in it. */
+/** The settings as a phone has them: the sheet, opened from the Book if it isn't up, and the row `id` pressed in it. */
 export function openMore(root: FakeEl, id?: "feedback" | "reading" | "notify" | "device" | "credits"): FakeEl {
   if (!fakeDocument.body.querySelector(".sm-sheet")) pressMore(root);
   const sheet = fakeDocument.body.querySelector(".sm-sheet")!;
   if (id) sheet.querySelector(`.sm-${id}-row > .sm-head`)!.click();
   return sheet;
 }
-/** The last of the tabs: it opens the sheet, and closes it again. */
+/** The Book's Settings button: it opens the sheet, and closes it again. The Book is turned to first if it isn't up. */
 export function pressMore(root: FakeEl): void {
-  const tab = root.querySelector(".sm-more");
-  if (!tab) throw new Error('nothing on screen is "More"');
-  tab.click();
+  if (!root.querySelector(".sm-more")) root.querySelector('.tab[data-tab="book"]')?.click();
+  const button = root.querySelector(".sm-more");
+  if (!button) throw new Error("nothing on screen is Settings");
+  button.click();
+}
+/** The Stores tab, turned to. */
+export function openStores(root: FakeEl): void {
+  root.querySelector('.tab[data-tab="stores"]')!.click();
 }
 
 const rect = (left: number, top: number, width: number, height: number): FakeEl["rect"] => ({ left, top, width, height, right: left + width, bottom: top + height });

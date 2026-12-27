@@ -12,10 +12,10 @@ const asked = payload<Wire["Shown"]>("questions").view.changeable[0]!;
 const base = asked.answers[0]!;
 const answer = (id: string, button: string, stands: boolean, units: number): Wire["Answer"] => ({ ...base, answer: id, button, stands, blocked: null, cost_work: 0, work_name: null, work_one: null,
   cost: units === 0 ? [] : [{ ...shown.view.stores[0]!, name: "pegs", one: "peg", store: "s01", laid_units: 0, need_units: units * 3_600_000, have_units: 0 }] });
-const mine: Wire["Changeable"] = { ...asked, question: "q4", place: "town", person: null, paragraphs: [], row_line: "The mill wheel", in_full: ["Which way round?", "Say."],
+const mine: Wire["Changeable"] = { ...asked, question: "q4", place: "town", beside: { to: "place", id: "town" }, paragraphs: [], row_line: "The mill wheel", in_full: ["Which way round?", "Say."],
   answers: [answer("a1", "Sunwise", true, 2), answer("a2", "Against", false, 3), answer("a3", "Neither", false, 0)] };
 const who = shown.view.people.find((p) => p.at_place?.id !== "town")!;
-const theirs: Wire["Changeable"] = { ...mine, question: "q5", place: "l1", person: who.person };
+const theirs: Wire["Changeable"] = { ...mine, question: "q5", place: "l1", beside: { to: "person", id: who.person } };
 const decided = { ...shown, view: { ...shown.view, changeable: [mine, theirs],
   people: shown.view.people.map((p) => (p === who ? { ...p, at_place: { id: "l1", name: "The mill" } } : p)),
   screens: [...shown.view.screens, { ...shown.view.screens[0]!, screen: "map" as const }] } };
@@ -34,14 +34,14 @@ async function town(): Promise<Page> {
 const redraw = async (p: Page): Promise<void> => { p.held.take(changed(decided, (v) => ({ ...v, town: `${v.town}.` }))); await wait(); };
 const rowOf = (p: Page): FakeEl => one(p.root, ".decided_here .changeable");
 
-// closed: a real button with the question in its one line and the answer that stands, and no other answer and nothing to press beside it
+// closed: a real button with the question in its one line and the answer that stands, and no other answer
 let p = await town();
 let row = rowOf(p);
 assert.equal(top(row).tagName, "button");
 assert.equal(top(row).type, "button");
 assert.equal(isOpen(row), false);
 assert.ok(row.shown().includes("The mill wheel") && row.shown().includes("Sunwise"), row.shown());
-for (const not of ["Which way round?", "Say.", "Against", "Neither", "peg", "Change"]) assert.ok(!row.shown().includes(not), `closed says ${not}: ${row.shown()}`);
+for (const not of ["Which way round?", "Say.", "Against", "Neither", "peg"]) assert.ok(!row.shown().includes(not), `closed says ${not}: ${row.shown()}`);
 
 // a tap opens to the whole question and its answers, the chosen one marked, a price only where one is taken; a second closes
 top(row).click();

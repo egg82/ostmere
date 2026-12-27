@@ -1,7 +1,9 @@
 // One store (SC46). One that something changes is a row, and the whole row is one button; a still one is its name and its numbers, and no button
-// until it starts to move.
-import { el, place, setText } from "../../ui/dom";
-import { heldAt, itemsHeld, itemsRate, itemsStored, listed } from "../shell/amounts";
+// until it starts to move or has an answer that can still be changed (SC85).
+import { el, only, place, setText } from "../../ui/dom";
+import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
+import { Drains } from "./drains";
+import { heldAt, itemsHeld, itemsRate, itemsStored } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
@@ -19,8 +21,7 @@ function saysOf(ctx: ScreenContext, view: View, s: Store): Says {
   if (wasted > 0) return { when: "", shape: "full", rate: ctx.word("wasted_here", { n: itemsRate(wasted * HOUR) }) };
   const written = rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: writeRate(rate) });
   if (drawnOn(s, now)) {
-    const out = s.went_out.length > 0;
-    return { when: out ? ctx.word("wood_out", { list: listed(s.went_out) }) : ctx.word("store_empty"), shape: "empty", rate: rate === 0 ? "" : written };
+    return { when: ctx.word("store_empty"), shape: "empty", rate: rate === 0 ? "" : written };
   }
   if (s.empties_at !== null) return { when: ctx.word("empties", { d: span(s.empties_at - now) }), shape: "falling", rate: written };
   // a full store's numbers say it; a time it was to be full by may still be on it
@@ -52,12 +53,16 @@ export class StoreRow {
   private readonly level = el("span", "store-level");
   private readonly button: HTMLButtonElement;
   private readonly why: Why;
+  private readonly drains: Drains;
+  private readonly changed = el("div", "store-changes");
+  private decided = new Map<string, Decided>();
   private open = false;
   private shown: { view: View; store: Store } | null = null;
 
   /** `row`: it is one of the rows; otherwise it stands among the still ones. */
   constructor(private readonly ctx: ScreenContext, private readonly row: boolean) {
     this.why = new Why(ctx);
+    this.drains = new Drains(ctx);
     this.button = el("button", row ? "store-top" : "store-turn");
     this.button.type = "button";
     this.button.addEventListener("click", () => {
@@ -73,6 +78,7 @@ export class StoreRow {
   private fold(view: View, store: Store): void {
     this.button.setAttribute("aria-expanded", String(this.open));
     this.why.node.hidden = !this.open;
+    this.changed.hidden = !this.open || this.decided.size === 0;
     if (this.open) this.why.draw(view, store, this.turned);
   }
 
@@ -93,7 +99,9 @@ export class StoreRow {
     const { ctx } = this;
     this.node.dataset["store"] = store.store;
     const moving = changes(view, store, ctx.now());
-    const pressed = this.row ? store.now !== null : moving || this.open;
+    this.decided = decidedRows(ctx, changeableOn(view, { store: store.store }), this.decided);
+    only(this.changed, Array.from(this.decided.values(), (r) => r.node));
+    const pressed = (this.row ? store.now !== null : moving || this.open) || this.decided.size > 0;
     const name = [store.name, ...(isNew ? [" ", el("span", "news", ctx.word("new_entry"))] : [])];
     if (this.name.textContent !== name.map((n) => (typeof n === "string" ? n : n.textContent)).join("")) this.name.replaceChildren(...name);
     if (store.now) numbers(ctx, store, this.have);
@@ -101,18 +109,21 @@ export class StoreRow {
     this.node.classList.toggle("turned", !this.row && pressed);
     if (!pressed) {
       this.open = false;
-      place(this.node, [this.name, this.have]);
+      place(this.node, [this.name, this.have, ...(store.drains.length > 0 ? [this.drains.node] : [])]);
+      this.drains.draw(view, store);
       this.button.remove();
       this.why.node.remove();
+      this.changed.remove();
       return;
     }
-    if (this.row) this.drawRow(view, store);
+    if (this.row && store.now) this.drawRow(view, store);
     else {
       this.button.classList.toggle("up", rateOf(store) > 0);
       this.button.classList.toggle("down", rateOf(store) < 0);
       place(this.button, [this.name, this.have]);
     }
-    place(this.node, [this.button, this.why.node]);
+    place(this.node, [this.button, ...(store.drains.length > 0 ? [this.drains.node] : []), this.why.node, this.changed]);
+    this.drains.draw(view, store);
     this.fold(view, store);
   }
 

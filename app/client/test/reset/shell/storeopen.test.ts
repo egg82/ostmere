@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
-import { changed, page, payload, until, type Page } from "../page";
+import { changed, openStores, page, payload, until, type Page } from "../page";
 
 type View = Wire["View"];
 const UNIT = 3600000;
@@ -27,7 +27,7 @@ const change = (got: View): View => {
   Object.assign(fed.now!, { rate: 1250, value: 10 * UNIT });
 
   const out = store("s03");
-  Object.assign(out, { sources: [], wants: [{ source: "c00", name: nameOf("c00"), rate: -500 }], went_out: [], fills_at: null, empties_at: null });
+  Object.assign(out, { sources: [], wants: [{ source: "c00", name: nameOf("c00"), rate: -500 }], fills_at: null, empties_at: null });
   Object.assign(out.now!, { rate: 0, value: 0 });
 
   const full = store("s02");
@@ -44,7 +44,7 @@ const up = async (): Promise<Page> => {
     const open = server.open.bind(server);
     server.open = async () => changed(await open(), change);
   });
-  p.root.querySelector('.head-tile[data-card="stores"]')!.click();
+  openStores(p.root);
   return p;
 };
 const row = (p: Page, id: string): FakeEl => p.root.querySelector(`.stores-panel .store-row[data-store="${id}"]`)!;
@@ -82,7 +82,7 @@ p = await page(["largest_mix"], (server) => {
   const open = server.open.bind(server);
   server.open = async () => changed(await open(), (v) => { const got = change(v); got.cards = got.cards.map((c) => (c.card === "c00" ? { ...c, mixable: false } : c)); return got; });
 });
-p.root.querySelector('.head-tile[data-card="stores"]')!.click();
+openStores(p.root);
 const alone = opened(p, "s01").find((l) => l.textContent.startsWith(nameOf("c00")))!;
 assert.equal(alone.textContent, `${nameOf("c00")} +1`);
 assert.equal(alone.querySelector("button"), null);

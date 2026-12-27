@@ -1,6 +1,6 @@
 // Each lesson's thing on the page (SC53): where each kind is, and whether there is one to stand beside at all.
 import type { Wire } from "../../api/reset";
-import { phone, wide } from "../frame/scroll";
+import { wide } from "../frame/scroll";
 import { rulesOpen } from "../mixes/rules/ruleset";
 import { partOpen } from "../shell/parts";
 import type { TabId, View } from "../shell/screen";
@@ -24,8 +24,7 @@ export const TAPPED: readonly (readonly [string, Used, (n: HTMLElement) => strin
 /** Where each kind of thing is in the page. */
 const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
   card: (id) => `[data-card="${id}"]`,
-  // where the page is one column the tiles stand for the stores while those are folded away
-  store: (id) => `.store-row[data-store="${id}"]${wide() ? "" : ", .head-tiles"}`,
+  store: (id) => `.store-row[data-store="${id}"]`,
   skill: (id) => `.skill-row[data-skill="${id}"]`,
   question: (id) => `[data-question="${id}"]`,
   part: (id) => ({ mix: ".th", rules: '.tab[data-tab="rules"]', coming: ".coming-line", rule_mark: ".rule-row.open .rule-two" })[id] ?? `[data-part="${id}"]`,
@@ -36,8 +35,8 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
 const TAB: Readonly<Partial<Record<Beside, (id: string, view: View) => TabId | null>>> = {
   card: (id, view) => (view.others_jobs.includes(id) ? "town" : "work"),
   skill: () => (wide() ? null : "town"),
-  store: () => (wide() ? "stores" : phone() ? "town" : null),
-  part: (id) => (id === "mix" ? "work" : null),
+  store: () => "stores",
+  part: (id) => (id === "mix" ? "work" : id === "settings" && !wide() ? "book" : null),
 };
 
 /** What a note stands by: its thing in sight, its thing past an edge of the screen, or the mark of the tab that has it. */

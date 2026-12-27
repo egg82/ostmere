@@ -32,9 +32,10 @@ assert.ok(!popup.hidden, "Next is open from the strip");
 lacks()[0]!.dispatchEvent(new FakeEvent("click", { detail: 0 }));
 await wait();
 assert.ok(popup.hidden, "it is out of the way of the stores");
-assert.equal(p.root.querySelector(".th-next")!.getAttribute("aria-expanded"), "false");
-assert.equal(p.root.querySelectorAll(".head-tile").find((t) => t.dataset["card"] === "stores")!.getAttribute("aria-expanded"), "true", "the stores are up, in one column");
+assert.equal(p.root.querySelector('.tab[aria-current="page"]')!.dataset["tab"], "stores");
 assert.ok(p.root.querySelector(`.store-row[data-store="${store.store}"]`), "with the row");
+p.root.querySelector('.tab[data-tab="work"]')!.click();
+assert.equal(p.root.querySelector(".th-next")!.getAttribute("aria-expanded"), "false", "Next is shut when Tasks is come back to");
 
 await queued([{ ...row, kept_stores: [], lacks: [] }]);
 assert.equal(lacks().length, 0, "nothing is said of a row that lacks nothing");

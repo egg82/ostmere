@@ -10,7 +10,8 @@ type View = Wire["View"];
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const { queued } = payload<Wire["Shown"]>("largest_mix").view;
 const RENAMED = "Sundry";
-const send = (p: Page, change: (v: View) => void = (v) => { v.stores[0]!.name = RENAMED; }): void => {
+// the goal is on every page
+const send = (p: Page, change: (v: View) => void = (v) => { v.goal!.text = RENAMED; }): void => {
   const view = structuredClone(p.held.view!);
   change(view);
   p.held.take({ kind: "view", view });
@@ -29,7 +30,7 @@ function up(on: FakeEl): boolean {
 
 const KINDS: Record<string, string> = {
   "the mix's Edit": ".th-edit", "the list of mixes": ".th-head .th-mix", "a mix in the list": ".th-head .tq-pick", "a mix's Edit in the list": ".th-head .tq-side", "a tab": '.tab[data-tab="book"]', "a card": ".card-tap", "a card's sheet": ".card-more",
-  "the stores": '.head-tile[data-card="stores"]', "a store": ".store-rate", "a question": ".question-row", "More": ".sm-more", "a cell at the rail's foot": ".foot .sm-cell", "a way in a card": ".card-place .way", "a phone's mix": ".th-foot .th-mix", "a phone's Next": ".th-foot .th-next", "a mix in a phone's list": ".th-foot .tq-pick",
+  "the stores": '.tab[data-tab="stores"]', "a store": ".store-rate", "a question": ".question-row", "the Book's Settings": ".sm-more", "a cell at the rail's foot": ".foot .sm-cell", "a way in a card": ".card-place .way", "a phone's mix": ".th-foot .th-mix", "a phone's Next": ".th-foot .th-next", "a mix in a phone's list": ".th-foot .tq-pick",
 };
 for (const [kind, sel] of Object.entries(KINDS)) {
   const p = await page(["place/hard"], () => {
@@ -37,6 +38,7 @@ for (const [kind, sel] of Object.entries(KINDS)) {
   });
   send(p, (v) => { v.queued = queued; });
   if (sel === ".store-rate") p.root.querySelector(KINDS["the stores"]!)!.click();
+  if (sel === ".sm-more") p.root.querySelector('.tab[data-tab="book"]')!.click();
   if (/ \.tq-/.test(sel)) p.root.querySelector(sel.replace(/ .*/, " .th-mix"))!.click();
   const on = p.root.querySelectorAll(sel).find(seen);
   assert.ok(on, `${kind}: no ${sel} on screen`);
@@ -88,7 +90,7 @@ let p = await page(["place/hard"]);
 const tab = (): FakeEl => p.root.querySelector('.tab[data-tab="work"]')!;
 const finger = (type: string, more: Record<string, unknown> = { button: 0 }): void => { tab().dispatchEvent(new FakeEvent(type, more)); };
 finger("pointerdown");
-send(p, (v) => { v.stores[0]!.name = "First"; });
+send(p, (v) => { v.goal!.text = "First"; });
 send(p);
 finger("pointerup");
 finger("pointerdown");

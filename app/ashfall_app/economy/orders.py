@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
-from ..design.ids import BillId, ConsumerId, CrewId, PersonId
+from ..design.ids import BillId, ConsumerId, CrewId, EffectId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.cut_in import queued
 from .hands.mixes import delete_mix
@@ -64,6 +64,13 @@ class StoreSplit:
 
 
 @dataclass(frozen=True)
+class StoreFed:
+    store: StoreId
+    order: tuple[EffectId, ...]
+    """The first fed first."""
+
+
+@dataclass(frozen=True)
 class BillOrdered:
     lines: tuple[BillId, ...]
     """Every line there is, whatever its season."""
@@ -89,7 +96,7 @@ class CartsSized:
     small: bool
 
 
-type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | BillOrdered | QueueSet | CartsSized
+type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | StoreFed | BillOrdered | QueueSet | CartsSized
 
 
 def ordered(town: Town, order: Order) -> Economy:
@@ -128,6 +135,8 @@ def ordered(town: Town, order: Order) -> Economy:
             return replace(economy, orders=replace(economy.orders, bill=lines))
         case CartsSized(small):
             return sized(economy, small)
+        case StoreFed(store, rates):
+            return replace(economy, orders=replace(economy.orders, fed={**economy.orders.fed, store: rates}))
         case StoreSplit(store, parts):
             splits = {s: p for s, p in economy.orders.splits.items() if s != store}
             return replace(economy, orders=replace(economy.orders, splits={**splits, store: parts} if parts else splits))

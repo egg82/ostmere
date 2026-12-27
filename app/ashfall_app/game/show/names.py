@@ -8,7 +8,7 @@ from ...economy.saying.mix_names import names_of
 from ...economy.state import CardShare, NeedIs, OnStore, QueuedMix, SeasonIs, SkillAt, TapRule
 from ...engine.core.ids import CardId, StoreId
 from ..drawn import GroupKind, PersonView
-from ..screen import BillView, ClaimView, RaidView, SkillView, StoreView
+from ..screen import EATING, BillView, ClaimView, RaidView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
 from ..work import REST, TURNED_AWAY, WORK, DayKind, DayView, Named, QueueRow
@@ -23,6 +23,11 @@ from .said import called
 type Names = Mapping[tuple[Named, str], str]
 
 
+def _rows_of(s: StoreView) -> tuple[str, ...]:
+    """The rows of its sources that have a name, those that stand as drains too."""
+    return tuple(k for k in (*(k for k, _ in (*s.sources, *s.wants)), *(x.row for x in s.drains)) if k)
+
+
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
           days: tuple[DayView, ...], claims: tuple[ClaimView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
           pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None, drawn: Iterable[str], folk: Iterable[PersonView],
@@ -33,7 +38,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     waited = [when for day in days for rule in day.rules for when in waits_of(rule)]
     mixes = [m for m in d.save.economy.mixes]
     shared = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare) and p.card in d.catalogue.cards}
-    of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k, _ in (*s.sources, *s.wants) if k} | {
+    of_cards = {c.card for c in cards} | {e.card for e in ended if e.card is not None} | shared | set(greyed) | {CardId(k) for s in stores for k in _rows_of(s)} | {
         c for s in stores for c in s.made_by} | {r.card for day in days for r in day.rules if isinstance(r, TapRule)} | {
         e.card for e in d.save.economy.orders.queue if not isinstance(e, QueuedMix) and e.card in d.catalogue.cards}
     of_stores = {s.store for s in stores} | set(moved) | {s for c in cards for s, _, _ in c.inputs} | _rows(cards) | {
@@ -60,10 +65,11 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         out[Named.ONE_OF, WORK] = d.words.one_of.get(WORK, "")
     out |= {(Named.PERSON, p): called(d, p, d.facts) for p in people}
     out |= {(Named.PLACE, p): page_name(d, p) or "" for p in places}
-    out |= {(Named.SOURCE, k): card_name(d, CardId(k)) for s in stores for k, _ in (*s.sources, *s.wants) if k}
-    out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k, _ in (*s.sources, *s.wants) if k in d.words.causes}
-    out |= {(Named.SOURCE, k): called(d, k, d.facts) for s in stores for k, _ in (*s.sources, *s.wants) if k and k in d.catalogue.people}
-    if any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
+    out |= {(Named.SOURCE, k): card_name(d, CardId(k)) for s in stores for k in _rows_of(s)}
+    out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k in _rows_of(s) if k in d.words.causes}
+    out |= {(Named.SOURCE, k): called(d, k, d.facts) for s in stores for k in _rows_of(s) if k in d.catalogue.people}
+    unnamed = any(x.row is None and x.id != EATING for s in stores for x in s.drains)   # not always among the sources: a store that says no rate lists none
+    if unnamed or any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
         out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
     named = names_of(shown_mixes(d), lambda card: card_name(d, card) if card in d.catalogue.cards else "", d.words.page.get("idle", ""))

@@ -29,15 +29,6 @@ export function lasts(ctx: ScreenContext, store: Store): Lasts | null {
   return null;
 }
 
-/** The one store that the closed head names: one that is out while something draws on it, then the one that is out soonest,
- * then a full one that something still feeds. */
-export function pressing(ctx: ScreenContext, view: View): Store | null {
-  const at = (shape: Lasts["shape"]): Store[] => view.stores.filter((s) => lasts(ctx, s)?.shape === shape);
-  return at("empty").find((s) => s.sources.some((x) => x.rate < 0))
-    ?? at("falling").sort((a, b) => a.empties_at! - b.empties_at!)[0]
-    ?? at("full").find((s) => view.days.some((d) => d.full.some((w) => w.store === s.store))) ?? null;
-}
-
 /** The camp's store has come to its next level since the view was sent. Held, it stops short of it. */
 const levelled = ({ at, camp }: View, now: number): boolean =>
   camp !== null && camp.level_to !== null && heldAt(camp.now, at) < camp.level_to && heldAt(camp.now, now) >= camp.level_to;

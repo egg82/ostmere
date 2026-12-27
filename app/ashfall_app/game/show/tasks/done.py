@@ -46,7 +46,7 @@ def by_days(d: Desk, card: Card, state: CardState, made: CardView) -> CardView:
     """A stage that has the whole day has no hand-hours: its length is the time of it."""
     if not state.whole_day or state.ends is None:
         return made
-    return replace(made, work=int(own_days(card, d.facts) * DAY))
+    return replace(made, work=int(own_days(card, d.facts) * DAY), all_day=True)
 
 
 def _passing(d: Desk, ends: int, lasts: int) -> Progress:

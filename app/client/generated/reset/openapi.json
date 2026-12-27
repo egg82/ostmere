@@ -789,6 +789,7 @@
             "delete_mix": "#/components/schemas/DeleteMix",
             "delete_town_mix": "#/components/schemas/DeleteTownMix",
             "drop_mix": "#/components/schemas/DropMix",
+            "feed_store": "#/components/schemas/FeedStore",
             "name_town_mix": "#/components/schemas/NameTownMix",
             "new_town_mix": "#/components/schemas/NewTownMix",
             "pay_bill": "#/components/schemas/PayBill",
@@ -843,6 +844,9 @@
           },
           {
             "$ref": "#/components/schemas/SplitStore"
+          },
+          {
+            "$ref": "#/components/schemas/FeedStore"
           },
           {
             "$ref": "#/components/schemas/PayBill"
@@ -1008,6 +1012,11 @@
             "description": "How things stand now, for a question that can be changed or is asked again.",
             "title": "Stands",
             "type": "boolean"
+          },
+          "picks_job": {
+            "description": "It picks a job, which goes to the top of Next (SC81).",
+            "title": "Picks Job",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1019,7 +1028,8 @@
           "work_name",
           "work_one",
           "blocked",
-          "stands"
+          "stands",
+          "picks_job"
         ],
         "title": "Answer",
         "type": "object"
@@ -1755,6 +1765,16 @@
             ],
             "description": "Why the rule that is to fill it sends nobody, as the page's own words name it."
           },
+          "needs_home": {
+            "description": "It needs the player, who is out: it is dimmed and gives no reason of its own (SC86).",
+            "title": "Needs Home",
+            "type": "boolean"
+          },
+          "all_day": {
+            "description": "It has the player's whole day: the strip stands with its time and its bar (SC78).",
+            "title": "All Day",
+            "type": "boolean"
+          },
           "nobody_on": {
             "description": "It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time.",
             "title": "Nobody On",
@@ -2088,6 +2108,8 @@
           "one_place",
           "every_job",
           "unfilled",
+          "needs_home",
+          "all_day",
           "nobody_on",
           "no_room",
           "laid_for",
@@ -2322,7 +2344,7 @@
       },
       "Changeable": {
         "additionalProperties": false,
-        "description": "An answer that can still be changed. It is on the page of the person or place it is about, never with the open questions.",
+        "description": "An answer that can still be changed. Its row is on what it changes or else with whoever asked, never with the open questions.",
         "properties": {
           "question": {
             "$ref": "#/components/schemas/Id"
@@ -2330,16 +2352,17 @@
           "place": {
             "$ref": "#/components/schemas/Id"
           },
-          "person": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Id"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "On this person's page. Null: on the place's."
+          "beside": {
+            "$ref": "#/components/schemas/Beside",
+            "description": "Where its row stands (SC85): a store, a card, a place or a person."
+          },
+          "asks": {
+            "description": "The people who asked, of those the player has met.",
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Asks",
+            "type": "array"
           },
           "paragraphs": {
             "items": {
@@ -2381,7 +2404,8 @@
         "required": [
           "question",
           "place",
-          "person",
+          "beside",
+          "asks",
           "paragraphs",
           "answers",
           "told",
@@ -3063,6 +3087,56 @@
         "title": "DeleteTownMix",
         "type": "object"
       },
+      "Drain": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: what everybody eats."
+          },
+          "gets_none": {
+            "title": "Gets None",
+            "type": "boolean"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/Rate"
+          },
+          "movable": {
+            "title": "Movable",
+            "type": "boolean"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "gets_none",
+          "rate",
+          "movable",
+          "source"
+        ],
+        "title": "Drain",
+        "type": "object"
+      },
       "DropMix": {
         "additionalProperties": false,
         "description": "A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.",
@@ -3232,6 +3306,35 @@
         ],
         "title": "ErrorCode",
         "type": "string"
+      },
+      "FeedStore": {
+        "additionalProperties": false,
+        "description": "What drains a store all the time, in its new order, the first fed first.",
+        "properties": {
+          "kind": {
+            "const": "feed_store",
+            "title": "Kind",
+            "type": "string"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "order": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Order",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "store",
+          "order"
+        ],
+        "title": "FeedStore",
+        "type": "object"
       },
       "Felt": {
         "additionalProperties": false,
@@ -7889,12 +7992,12 @@
             "title": "Find",
             "type": "boolean"
           },
-          "went_out": {
-            "description": "What has gone out for want of it, in the order it went.",
+          "drains": {
+            "description": "What takes from it all the time, the first fed first.",
             "items": {
-              "$ref": "#/components/schemas/Words"
+              "$ref": "#/components/schemas/Drain"
             },
-            "title": "Went Out",
+            "title": "Drains",
             "type": "array"
           },
           "wolves": {
@@ -7928,7 +8031,7 @@
           "rated",
           "rounded_up",
           "find",
-          "went_out",
+          "drains",
           "wolves"
         ],
         "title": "Store",
@@ -8816,6 +8919,17 @@
             ],
             "description": "Null: the opening is over, and all of it is open."
           },
+          "away_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The job the player is out on, which the top of Tasks says (SC86). Null: they are in town."
+          },
           "stop_lesson": {
             "description": "Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).",
             "title": "Stop Lesson",
@@ -8875,6 +8989,7 @@
           "sounds",
           "screens",
           "opened",
+          "away_on",
           "stop_lesson",
           "own_words"
         ],

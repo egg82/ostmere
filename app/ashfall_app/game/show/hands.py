@@ -87,7 +87,8 @@ def greyed(d: Desk) -> dict[MixId, tuple[CardId, CardId]]:
 def days(d: Desk) -> tuple[DayView, ...]:
     """The player's is always there and first, since a first mix is made on it. Then the town mixes, and everybody met and in town who can be moved, with
     a row of their own or none. A crew that the sheets have no word for has no row yet:
-    nothing would say whose it is. A crew of one named person is that person's, whatever word it has and saved or not."""
+    nothing would say whose it is. One whose people can be moved has its row as soon as somebody is on it (989).
+    A crew of one named person is that person's, whatever word it has and saved or not."""
     here = in_town(d.at.town)
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
     rows = {who for who, day in d.save.economy.days.items() if day.own is None or day != Day(None, own=day.own)}   # one left behind is no row
@@ -96,7 +97,9 @@ def days(d: Desk) -> tuple[DayView, ...]:
     people = [w for w in here if w in d.met and w != PLAYER and w not in sole.values() and (w in rows or w not in held)]
     jobs, players = jobs_of_crews(d.at.town)
     working = crews_days(d.at.town)
-    theirs = dict.fromkeys((*(w for w in rows if w in crews and w not in here and w not in sole), *(w for w in working if w in crews)))
+    can_move = {c.crew for c in d.catalogue.crews if c.open and d.facts.holds(c.when)} & crews - {*sole}
+    theirs = dict.fromkeys((*(w for w in rows if w in crews and w not in here and w not in sole), *(w for w in working if w in crews),
+                            *(crew for crew in sorted(can_move) if _people(d, crew))))
     crews, named = crews | {*sole}, named_alone(d.at.town)
     kinds = dict.fromkeys(mixes, DayKind.TOWN_MIX) | dict.fromkeys(crews, DayKind.CREW)
     return tuple(_day(d, who, kinds.get(CrewId(who), DayKind.PERSON),
@@ -115,7 +118,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
-    job, got = day.tap or crews.whole, crews
+    job, got = day.tap or now.card or crews.whole, crews   # a rule's line has the hands with nothing tapped
     if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
         rows = shares_of(d.at.town, now.mix)
         got = jobs_of(d.at.town, d.at.workers, d.at.table, whose, rows)

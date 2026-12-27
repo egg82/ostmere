@@ -17,6 +17,23 @@ from .views.notes import NoteView
 from .work import ClaimView as ClaimView, DayView, GuardView, Named, QueueView, ScreenView, SettingView
 
 
+EATING = "eating"
+"""The line under meals for what everybody eats: its `id`, and the one line with no name of its own."""
+
+
+@dataclass(frozen=True)
+class DrainView:
+    """A line under a store: what takes from it all the time (SC82)."""
+
+    id: str
+    row: str | None
+    """Its row among `sources`, which the store's opened row leaves out, and what it is named by. None for what everybody eats."""
+    out: bool
+    rate: int
+    """What it takes an hour, as `sources` has a rate."""
+    movable: bool
+
+
 @dataclass(frozen=True)
 class StoreView:
     store: StoreId
@@ -43,8 +60,6 @@ class StoreView:
     """Its count is said rounded up, its price and its bars aren't (774)."""
     find: bool = False
     """It comes by a find: the page lists it after the others, and not at all with none left (SC46)."""
-    went_out: tuple[str, ...] = ()
-    """The words for what has gone out for want of it, in the order it went (477)."""
     raid: str | None = None
     """How often raids come and what one tonight would take of it. No part of its rate."""
     wants: tuple[tuple[str | None, int], ...] = ()
@@ -53,6 +68,8 @@ class StoreView:
     """What of its rate carts (667) and a rule's loads take a load at a time: in `sources`, `fills_at` and `empties_at`, and not in `now`. Not above 0."""
     held: tuple[tuple[CardId, int], ...] = ()
     """What each entry of Next holds of it, in the list's order (SC46)."""
+    drains: tuple[DrainView, ...] = ()
+    """The first fed first."""
     rate_until: int | None = None
     """When what moves it now is known to end: nothing is said to happen past here (953)."""
 
@@ -199,6 +216,8 @@ class View:
     """Each that has stopped, with the job in it that is over and the one that took its place (SC43)."""
     stop_lesson: bool = False
     """Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43)."""
+    away_on: CardId | None = None
+    """The job the player is out on. None: they are in town (SC86)."""
     finished_parts: frozenset[CardId] = frozenset()
     """The cards in the mixes whose job is done or gone for good."""
     spare_mixes: frozenset[MixId] = frozenset()

@@ -7,7 +7,7 @@ import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "../work/every/day";
-import { endsOf, runOf, shareDone, type Card } from "../work/facts";
+import { dayJob, endsOf, firstFull, runOf, shareDone, whenText, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
@@ -21,8 +21,10 @@ function fillEnds({ fill }: Card, now: number): number | null {
   return fill && fill.rate > 0 ? now + (UNITS_PER_ITEM - heldAt(fill, now) % UNITS_PER_ITEM) / fill.rate : null;
 }
 
-/** The job that the hands are on and that ends first: a tapped one has them all, and a mix's go on side by side. A stopped mix has none (SC43). */
-function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
+/** The job that the hands are on and that ends first: a whole-day or a tapped one has them all, and a mix's go on side by side. A stopped mix has none (SC43). */
+export function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
+  const long = dayJob(view);
+  if (long) return { card: long, ends: endsOf(long), done: shareDone(long, now), hue: "" };
   const tapped = view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
   const running = view.mixes.find((m) => m.mix === view.days[0]?.running);
   const parts = running && !running.retired ? running.parts : [];
@@ -52,7 +54,7 @@ export function named(ctx: ScreenContext, button: HTMLButtonElement, name: HTMLE
 /** `openNext`: what "Next" opens, at that job. */
 export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void, next: QueueList): { node: HTMLElement; draw(view: View): void; openNext(card: string): void } {
   const node = el("div", "th th-foot");
-  const now = el("div", "th-now"), job = el("span", "th-job"), track = el("span", "th-bar"), done = el("i");
+  const now = el("div", "th-now"), job = el("span", "th-job"), full = el("span", "th-full"), time = el("span", "th-time"), track = el("span", "th-bar"), done = el("i");
   const first = el("button", "th-open to-day first"), mix = el("button", "th-open th-mix"), count = el("button", "th-open th-next");
   const mixName = el("span", "th-name"), countName = el("span", "th-name");
   let owner = "", shown: View | null = null;
@@ -61,7 +63,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   count.append(countName, el("span", "tq-chev"));
   track.setAttribute("aria-hidden", "true");
   track.append(done);
-  now.append(job, track);
+  now.append(job, time, full, track);
   const mixes = mixList(ctx, drafts, mix, { edit: open, place: upward(node), className: "tq-up" });
   const queue = drop(count, "tq-up tq-queue", upward(node));
   next.leaving = () => { if (queue.popup.open) { queue.popup.shut(); count.focus(); } };
@@ -101,6 +103,12 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     setText(job, stands ? says.idle : (!on && says?.stopped) || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
     job.classList.toggle("idle-said", stands);
     now.className = `th-now ${on?.hue ?? ""}`;
+    const long = dayJob(view);
+    setText(time, long ? whenText(ctx, long) ?? "" : "");
+    time.hidden = time.textContent === "";
+    const waste = firstFull(view);
+    setText(full, waste ? ctx.word("store_full", { item: waste.name }) : "");
+    full.hidden = !waste;
     done.style.width = `${(on?.done ?? 0) * 100}%`;
   }
 

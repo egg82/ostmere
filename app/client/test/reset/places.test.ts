@@ -14,15 +14,9 @@ const back = async (): Promise<void> => { p.root.querySelector(".visit-page > .f
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const here = (id: string): string[] => hard.people.filter((x) => x.at_place?.id === id).map((x) => x.doing ?? x.name);
 
-// one tab to begin with: nothing that isn't opened is offered; without a rail the bar is drawn all the same, since "More" is its last cell
-let p = await page(["place/early"]);
-assert.deepEqual(tabs(p), ["work"]);
-assert.equal(p.root.querySelector(".tabs")!.hidden, false);
-assert.ok(p.root.querySelector(".tabs > .sm-more"), "no More beside the one tab");
-
 // each tab is there once its record holds, its first showing marked until it is opened, and the server told once
-p = await page(["place/hard"]);
-assert.deepEqual(tabs(p), ["work", "town", "map", "book"]);
+let p = await page(["place/hard"]);
+assert.deepEqual(tabs(p), ["work", "stores", "town", "map", "book"]);
 assert.equal(tab(p, "map").textContent, "MapNew");
 assert.deepEqual(p.server.looked, []);
 tab(p, "map").click();
@@ -32,13 +26,10 @@ tab(p, "town").click();
 tab(p, "map").click();
 assert.equal(p.server.looked.filter((x) => x === "map").length, 1);
 
-// the town's page: who is there or has a day to set, every place's stores and what can still be changed. Its cards are on the work page
+// the town's page: who is there or has a day to set and what can still be changed. Its cards are on the work page
 tab(p, "town").click();
 assert.deepEqual(all(p, ".person-name").map((n) => n.textContent).sort(),
   [...hard.people.filter((x) => x.at_place?.id === "town").map((x) => x.name), ...hard.people.filter((x) => x.at_place?.id !== "town" && hard.days.some((d) => d.owner === x.person)).map((x) => x.name)].sort());
-assert.deepEqual(all(p, ".place-page .store-name").map((n) => n.textContent).sort(),
-  hard.stores.map((s) => s.name).sort());
-assert.ok(hard.stores.some((s) => s.new && p.server.looked.includes(s.store)), "the New one was seen on the visit before");
 assert.ok(hard.cards.some((c) => c.at_place!.id === "town" && c.most === 0));
 assert.equal(all(p, ".place-page .work-card").length, hard.cards.filter((c) => c.at_place!.id === "town" && c.most > 0).length);
 assert.equal(all(p, ".decided_here .changeable").length, 1);
@@ -90,16 +81,6 @@ await back();
 tab(p, "work").click();
 tab(p, "map").click();
 assert.equal(row(p, "l3").getAttribute("aria-current"), "true");
-
-// a store's first showing marks the tile until the stores are opened
-p = await page(["place/hard"]);
-const stores = (): FakeEl => all(p, ".head-tile").find((t) => t.dataset["card"] === "stores")!;
-const opened = hard.stores.filter((s) => s.new).map((s) => s.store);
-assert.ok(opened.length > 0 && stores().querySelector(".news"));
-stores().click();
-await wait();
-assert.equal(stores().querySelector(".news"), null);
-assert.deepEqual(p.server.looked.filter((x) => opened.includes(x)), opened);
 
 // a card looked at on a place's page leaves the count on Tasks then, though no other view has come
 p = await page(["place/hard"], (server) => {

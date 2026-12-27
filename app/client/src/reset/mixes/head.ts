@@ -33,7 +33,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   const node = el("header", "mix-head");
   const back = el("button", "quiet-button head-sign", "\u2039");
   const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users"), idle = el("p", "mt-idle idle-said"), has = el("span", "mt-r mt-has");
-  const crowd = townFaces(ctx);
+  const crowd = dayFaces(ctx);
   back.type = mix.type = "button";
   back.addEventListener("click", on.back);
   mix.append(name, el("span", "tq-chev"));
@@ -69,20 +69,20 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       setText(users, ctx.word("mix_users", { people: listed(shown.users) }));
       list.node.hidden = madeFor(shown.owner) !== null;   // a town mix that isn't made has no other mix to turn to
       list.draw(shown.view, shown.owner);
-      crowd.draw(shown.view, day);
+      crowd.draw(shown.view, day?.kind === "town_mix" ? day : undefined);
       job.draw(shown.view, shown.owner);
     },
   };
 }
 
-/** A town mix's people under its name (SC84): a few faces and then how many more. */
-function townFaces(ctx: ScreenContext): { node: HTMLElement; draw(view: View, day: View["days"][number] | undefined): void } {
+/** A day's people under its name (SC84): a few faces and then how many more. */
+export function dayFaces(ctx: ScreenContext): { node: HTMLElement; draw(view: View, day: View["days"][number] | undefined): void } {
   const node = el("p", "mt-faces");
   let drawn = "";
   return {
     node,
     draw: (view, day) => {
-      const on = day?.kind === "town_mix" ? day.person_ids.flatMap((id) => view.people.find((p) => p.person === id) ?? []) : [];
+      const on = day?.person_ids.flatMap((id) => view.people.find((p) => p.person === id) ?? []) ?? [];
       node.hidden = on.length === 0;
       const what = JSON.stringify(on.map((p) => [p.person, p.face, p.name]));
       if (what === drawn) return;

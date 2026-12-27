@@ -1,48 +1,15 @@
 // The stores (SC46): the town's and each outpost's under their own names, the ones that something changes as rows in the order they were taken
 // in, and the still ones under them.
 import { el, place, rekey, setText } from "../../ui/dom";
-import { phone, wide } from "../frame/scroll";
+import { phone } from "../frame/scroll";
 import { TOWN } from "../places/town";
-import { storesShown } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import type { Folded } from "./head";
-import { low } from "./low";
-import { lasts, pressing, type Store } from "./rates";
+import type { Store } from "./rates";
 import { keyOf, kept, orderOf, placeOf, savedBy, type Order } from "./storeorder";
 import { StoreRow } from "./storerow";
 
 /** More still stores than this in one place fold into one line on a phone. */
 const MOST_STILL = 12;
-
-export function storesCard(ctx: ScreenContext): Folded {
-  const stores = new Stores(ctx);
-  const panel = stores.node;
-  return {
-    panel,
-    draw(view) {
-      if (wide()) return null;   // they have a tab (storespage.ts)
-      const all = storesShown(view);
-      if (panel.hidden) stores.left();
-      stores.draw(view, all);
-      if (all.length === 0) return null;
-      const name = el("span", "tile-name", ctx.word("heading/stores"));
-      if (all.some((s) => ctx.fresh.marked(s.store, s.new))) name.append(" ", el("span", "news", ctx.word("new_entry")));
-      return [name, under(ctx, view)];
-    },
-    opened: (view) => { ctx.fresh.openAll(stores.inSight(view.stores).map((s) => [s.store, s.new])); },
-    bring: (id) => { stores.bring(id); },
-  };
-}
-
-function under(ctx: ScreenContext, view: View): HTMLElement {
-  const node = el("span", "tile-under");
-  const store = pressing(ctx, view), how = store && lasts(ctx, store);
-  const line = phone() ? low(ctx, view) : null;   // what a phone's line says isn't said again here
-  if (!store || !how || (line && keyOf(line) === keyOf(store))) return node;
-  node.classList.add(how.shape);
-  node.append(el("span", "tile-may-cut", store.at_place ? `${store.name}, ${store.at_place.name}` : store.name), " ", el("span", "lasts-words", how.text));
-  return node;
-}
 
 /** Every place's stores that it is handed, each under its name where there is more than one place. */
 export class Stores {
@@ -73,20 +40,6 @@ export class Stores {
     for (const place of at === undefined ? [TOWN, ...this.groups.keys()] : [at]) if (this.groups.get(place)?.show(id)) return;
   }
 
-  /** Brings this store on screen, and answers whether it is listed here. */
-  bring(id: string): boolean {
-    return bringRow(this.node, id);
-  }
-}
-
-/** Brings the store's row under `root` on screen, out of its fold where it is in one, and opens it. Answers whether there is one. */
-export function bringRow(root: ParentNode, id: string): boolean {
-  const row = root.querySelector<HTMLElement>(`.store-row[data-store="${id}"]`);
-  if (row?.closest<HTMLElement>(".store-still")?.hidden) row.closest(".store-group")!.querySelector<HTMLButtonElement>(".store-more")!.click();
-  const top = row?.querySelector<HTMLButtonElement>(".store-top[aria-expanded=\"false\"]");
-  top?.click();
-  row?.scrollIntoView({ block: "nearest" });
-  return row !== null;
 }
 
 class StoreGroup {
@@ -124,6 +77,7 @@ class StoreGroup {
 
   show(id: string): boolean {
     const row = [...this.rows.values(), ...this.stills.values()].find((r) => r.node.dataset["store"] === id);
+    if (row && this.still.hidden && this.still.contains(row.node)) this.more.click();   // out of its fold, on a phone
     row?.show();
     return row !== undefined;
   }

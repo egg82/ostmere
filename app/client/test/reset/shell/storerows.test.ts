@@ -20,7 +20,7 @@ const change = (view: Wire["View"]): Wire["View"] => {
   Object.assign(wasting!, { cap: wasting!.now!.value });
   Object.assign(wasting!.now!, { rate: 0, limit: wasting!.cap });
   fed!.sources = [{ source: null, name: "Eating", rate: -50 }, ...fed!.sources.filter((s) => s.source === "c01")];
-  Object.assign(still!, { sources: [], wants: [], went_out: [], fills_at: null, empties_at: null });
+  Object.assign(still!, { sources: [], wants: [], fills_at: null, empties_at: null });
   Object.assign(still!.now!, { rate: moving ? -2000 : 0 });
   return got;
 };

@@ -8,7 +8,7 @@ import { Ahead, marksOn } from "./ahead";
 import { found, isSet, moveRule, rowHooks, rowOf, idAt, type List, type ToDay } from "./changes";
 import { canMake, close, waitGroups, waitId, waitsOn } from "./rulechoices";
 import { ruleRow, type RuleRow } from "./rulerow";
-import { setRules, type Draft, type Rule } from "./ruleset";
+import { rulesOpen, setRules, type Draft, type Rule } from "./ruleset";
 import { nextRow } from "./next";
 import { DRAFT, entries, shownOf } from "./shown";
 
@@ -63,7 +63,8 @@ const ruleMoves = (ctx: ScreenContext, root: HTMLElement, list: List): Moves => 
   later: (run) => { ctx.press.whenOver(run); },
 });
 
-type Shows = { node: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
+/** `make` starts a new rule, and stands last on the page (SC84). */
+type Shows = { node: HTMLElement; make: HTMLElement; draw(view: View, day: Wire["Day"]): void; show(at: Pick<Where, "rule" | "store" | "filled">): void };
 
 export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const node = el("section", "mix-rules");
@@ -86,7 +87,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
   const moves = ruleMoves(ctx, node, list);
   start.type = "button";
   make.append(start, full);
-  node.append(ol, make, doing.said, place);
+  node.append(ol, doing.said, place);
 
   /** A new rule with nothing picked, or one already waiting on the `value` it was started from. */
   function begin(value?: string, filled?: Where["filled"]): RuleRow | undefined {
@@ -125,7 +126,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     }
     if (list.moved !== null || list.now?.day.owner !== sent.owner) setText(place, "");
     const day = seenAs(list, sent, () => ++made);
-    const seen = list.now = { view, day };
+    const seen = list.now = { view: list.ahead.view(view), day };
     if (list.open !== null && list.open >= 0 && !found(list, list.open)) list.open = null;
     if (list.draft) offeredStill(ctx, list, view, list.draft);
     const holds = ol.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
@@ -137,11 +138,11 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     placeIn(ol, withNext(seen, all, all.map((e) => rowOf(list, e.id)!.node)));
     moves.drawn();
     if (holds?.isConnected && document.activeElement !== holds) holds.focus({ preventScroll: true });
-    start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !canMake(view);
+    start.hidden = list.draft !== null || day.rules.length >= MOST_RULES || !rulesOpen(view) || !canMake(view);
     full.hidden = day.rules.length < MOST_RULES;
     setText(start, ctx.word("new_rule"));
     setText(full, ctx.word("rules_full"));
   }
 
-  return { node, draw, show };
+  return { node, make, draw, show };
 }

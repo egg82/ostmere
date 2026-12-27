@@ -234,7 +234,7 @@ export interface components {
             after: number;
             action: components["schemas"]["Action"];
         };
-        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
+        Action: components["schemas"]["AnswerQuestion"] | components["schemas"]["Send"] | components["schemas"]["ChangeSetting"] | components["schemas"]["SaveMix"] | components["schemas"]["DeleteMix"] | components["schemas"]["DropMix"] | components["schemas"]["RunMix"] | components["schemas"]["SetRules"] | components["schemas"]["SetQueue"] | components["schemas"]["PlacePeople"] | components["schemas"]["SetOrder"] | components["schemas"]["SplitStore"] | components["schemas"]["FeedStore"] | components["schemas"]["PayBill"] | components["schemas"]["SizeCarts"] | components["schemas"]["SceneShown"] | components["schemas"]["StartShare"] | components["schemas"]["SaveOwn"] | components["schemas"]["NameTownMix"] | components["schemas"]["DeleteTownMix"] | components["schemas"]["NewTownMix"];
         /** Amount */
         Amount: {
             store: components["schemas"]["Id"];
@@ -277,6 +277,11 @@ export interface components {
              * @description How things stand now, for a question that can be changed or is asked again.
              */
             stands: boolean;
+            /**
+             * Picks Job
+             * @description It picks a job, which goes to the top of Next (SC81).
+             */
+            picks_job: boolean;
         };
         /**
          * AnswerQuestion
@@ -559,6 +564,16 @@ export interface components {
             /** @description Why the rule that is to fill it sends nobody, as the page's own words name it. */
             unfilled: components["schemas"]["Unfilled"] | null;
             /**
+             * Needs Home
+             * @description It needs the player, who is out: it is dimmed and gives no reason of its own (SC86).
+             */
+            needs_home: boolean;
+            /**
+             * All Day
+             * @description It has the player's whole day: the strip stands with its time and its bar (SC78).
+             */
+            all_day: boolean;
+            /**
              * Nobody On
              * @description It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time.
              */
@@ -772,13 +787,18 @@ export interface components {
         };
         /**
          * Changeable
-         * @description An answer that can still be changed. It is on the page of the person or place it is about, never with the open questions.
+         * @description An answer that can still be changed. Its row is on what it changes or else with whoever asked, never with the open questions.
          */
         Changeable: {
             question: components["schemas"]["Id"];
             place: components["schemas"]["Id"];
-            /** @description On this person's page. Null: on the place's. */
-            person: components["schemas"]["Id"] | null;
+            /** @description Where its row stands (SC85): a store, a card, a place or a person. */
+            beside: components["schemas"]["Beside"];
+            /**
+             * Asks
+             * @description The people who asked, of those the player has met.
+             */
+            asks: components["schemas"]["Thing"][];
             /** Paragraphs */
             paragraphs: components["schemas"]["Words"][];
             /** Answers */
@@ -1060,6 +1080,18 @@ export interface components {
             kind: "delete_town_mix";
             town_mix: components["schemas"]["Id"];
         };
+        /** Drain */
+        Drain: {
+            id: components["schemas"]["Id"];
+            /** @description Null: what everybody eats. */
+            name: components["schemas"]["Words"] | null;
+            /** Gets None */
+            gets_none: boolean;
+            rate: components["schemas"]["Rate"];
+            /** Movable */
+            movable: boolean;
+            source: components["schemas"]["Id"] | null;
+        };
         /**
          * DropMix
          * @description A mix that the page finds `spare` and has neither open nor in draft (803). Refused as `gone` if it isn't spare any more.
@@ -1122,6 +1154,20 @@ export interface components {
          * @enum {string}
          */
         ErrorCode: "no_account" | "cross_site" | "not_found" | "no_such_code" | "stale" | "catching_up" | "confirm_merge" | "too_many_saves" | "last_save" | "not_json" | "too_large" | "invalid_decision" | "rate_limited" | "save_unavailable";
+        /**
+         * FeedStore
+         * @description What drains a store all the time, in its new order, the first fed first.
+         */
+        FeedStore: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "feed_store";
+            store: components["schemas"]["Id"];
+            /** Order */
+            order: components["schemas"]["Id"][];
+        };
         /**
          * Felt
          * @description A need of the player's own that is on: a chip at the head of the page. One that is off or hasn't opened isn't sent.
@@ -2879,10 +2925,10 @@ export interface components {
              */
             find: boolean;
             /**
-             * Went Out
-             * @description What has gone out for want of it, in the order it went.
+             * Drains
+             * @description What takes from it all the time, the first fed first.
              */
-            went_out: components["schemas"]["Words"][];
+            drains: components["schemas"]["Drain"][];
             /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
             wolves: components["schemas"]["Words"] | null;
         };
@@ -3243,6 +3289,8 @@ export interface components {
             screens: components["schemas"]["Screen"][];
             /** @description Null: the opening is over, and all of it is open. */
             opened: components["schemas"]["Opened"] | null;
+            /** @description The job the player is out on, which the top of Tasks says (SC86). Null: they are in town. */
+            away_on: components["schemas"]["Id"] | null;
             /**
              * Stop Lesson
              * @description Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).

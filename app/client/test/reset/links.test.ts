@@ -74,29 +74,6 @@ await wait(10);   // the sheet's own history step lands before the next Back
 assert.equal(title(p), placeName("l1"), "a person's name is the page of where they are");
 await phoneBack();
 
-// a store in a price: the stores open at it, and Back folds them and goes back down
-const stores = (): FakeEl => all(p, ".head-tile").find((t) => t.dataset["card"] === "stores")!;
-const price = c03.price[0]!;
-for (const back of [phoneBack, async (): Promise<void> => { one(p, ".head-back").click(); await wait(10); }]) {
-  head(p, "c03").click();
-  scroll(200);
-  named(p, ".price-name", price.name).click();
-  await wait(10);   // the sheet's own history step lands before the next Back
-  assert.equal(stores().getAttribute("aria-expanded"), "true");
-  assert.equal(one(p, ".head-back").hidden, false);
-  scroll(20);
-  await back();
-  assert.equal(stores().getAttribute("aria-expanded"), "false");
-  assert.equal(one(p, ".head-back").hidden, true);
-  assert.equal(scroll(), 200);
-}
-
-// stores opened by their tile go back nowhere
-stores().click();
-assert.equal(one(p, ".head-back").hidden, true);
-stores().click();
-await wait(10);
-
 // a question: the asker and a place in its words; a change opened from that place, and each step back in turn
 const q1 = hard.view.questions[0]!, l1 = q1.links[0]!;
 assert.equal(all(p, ".question-row .way").length, 0, "a row that is itself to tap has no link in it");
@@ -143,7 +120,6 @@ for (const data of seen) {
 }
 assert.ok(seen.some((d) => d["screen"] === "place/l1" && d["from"] === "work"));
 assert.ok(seen.some((d) => d["screen"] === "work" && d["from"] === "place/l1"));
-assert.ok(seen.some((d) => d["screen"] === "stores" && d["from"] === "work"));
 assert.ok(seen.some((d) => d["screen"] === `question/${q1.question}` && d["from"] === "work"));
 
 // a name with no page is plain words

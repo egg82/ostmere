@@ -29,7 +29,8 @@ from ...screen import SkillView, StoreView
 from ...views.choices import CardView
 from ..desk import Desk
 from ..kept import asked_skills
-from .need import lights_at
+from .drains import drains
+from .need import change, lights_at
 from .store import raid_said, store_view
 
 
@@ -96,11 +97,6 @@ def _out(d: Desk, need: Need, told: NeedTold) -> str | None:
     return text.replace("{n}", wants) if text and wants else None
 
 
-def change(times: Fraction) -> str:
-    """As main writes it: cut to hundredths of a percent, without zeros at the end."""
-    return f"{math.trunc((times - 1) * 10000) / 100:+.2f}".rstrip("0").rstrip(".") + "%"
-
-
 def skills(d: Desk, cards: tuple[CardView, ...]) -> tuple[SkillView, ...]:
     """In the opening each shows by its own record there (SC3); later by its `screen` record, or with none, from the first card on
     screen that trains it or asks for a level of it, and on from then when that card is done."""
@@ -154,7 +150,8 @@ def _began(learned: Learned, effects: Mapping[EffectId, Effect], level: int) -> 
 def stores(d: Desk) -> tuple[StoreView, ...]:
     camp = _camp_store(d)
     return tuple(replace(store_view(d, store), camp=store == camp, raid=raid_said(d, store),
-                         rounded_up=store in d.catalogue.rounded_up, find=store in d.catalogue.finds) for store in d.stores)
+                         rounded_up=store in d.catalogue.rounded_up, find=store in d.catalogue.finds,
+                         drains=drains(d, store)) for store in d.stores)
 
 
 PAYS = "camp_pays:"

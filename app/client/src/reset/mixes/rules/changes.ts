@@ -1,11 +1,13 @@
 // The changes a row can ask of the list (SC75), and the list's own state that they read and set.
+import { freeId } from "../editing";
+import { joined, offers, shareOf, WHOLE } from "../shares";
 import type { Ahead } from "./ahead";
 import { capOf, firstMarks, marked, untouched } from "./level";
 import type { Hooks } from "./row";
 import type { RuleRow } from "./rulerow";
 import { andOn, close, picked, waitsOn } from "./rulechoices";
 import { isRule, moved, onStore, type Draft, type Rule, type Slot } from "./ruleset";
-import { DRAFT, FALLBACK, type Shown } from "./shown";
+import { DRAFT, FALLBACK, otherwise, type Shown } from "./shown";
 
 export type ToDay = (owner: string, mix: string, made?: (mix: string) => void) => void;
 
@@ -43,6 +45,20 @@ export function found(list: List, id: number): { rule: Draft; n: number } | null
   return rule ? { rule, n } : null;
 }
 
+/**
+ * The rule as it is sent. Only the player's own rules run a job: on another day a picked one is the mix that is that job alone, the
+ * first listed, or one made under the job's name where there is none (SC75).
+ */
+function asSent(list: List, rule: Rule): Rule {
+  const { view, day } = list.now!;
+  if (rule.kind !== "tap" || day.owner === view.days[0]!.owner) return rule;
+  const job = { kind: "card" as const, id: rule.card };
+  const had = view.mixes.find((m) => !m.retired && m.parts.length === 1 && shareOf(m.parts, job) === WHOLE && offers(view, day, m));
+  const mix = had?.mix ?? freeId(view);
+  if (!had) list.ahead.make({ kind: "save_mix", mix, name: view.cards.find((c) => c.card === rule.card)!.name, parts: joined([], job) });
+  return { kind: "mix", when: rule.when, and_when: rule.and_when, mix };
+}
+
 function change(list: List, id: number, to: Draft): void {
   if (id === DRAFT) { list.draft = to; list.redraw(); return; }
   // only the new rule lacks either
@@ -52,7 +68,7 @@ function change(list: List, id: number, to: Draft): void {
     return;
   }
   const at = found(list, id);
-  if (at) send(list, list.now!.day.rules.map((r, i) => (i === at.n ? to : r)));
+  if (at) send(list, list.now!.day.rules.map((r, i) => (i === at.n ? asSent(list, to) : r)));
 }
 
 function newMix(list: List, id: number): void {
@@ -68,7 +84,8 @@ function add(list: List): void {
   const { draft } = list;
   if (!draft || !isRule(draft)) return;
   const rules = list.now!.day.rules, at = rules.findIndex((r) => r.when.kind === "otherwise");
-  const next = at < 0 ? [...rules, draft] : [...rules.slice(0, at), draft, ...rules.slice(at)];
+  const rule = asSent(list, draft);
+  const next = at < 0 ? [...rules, rule] : [...rules.slice(0, at), rule, ...rules.slice(at)];
   list.draft = list.open = null;
   send(list, next);
   const made = idAt(list, at < 0 ? next.length - 1 : at);
@@ -86,7 +103,7 @@ export function moveRule(list: List, id: number, to: number): void {
 
 /** What one row can ask for. */
 export function rowHooks(list: List, id: number): Hooks {
-  const rule = (): Draft => (id === FALLBACK ? { kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: list.now!.day.active! } : found(list, id)!.rule);
+  const rule = (): Draft => (id === FALLBACK ? otherwise(list.now!.day.active) : found(list, id)!.rule);
   const near = (to: Draft): Draft => close(list.now!.view, to, isSet(list, id));
   return {
     toggle: (on) => {

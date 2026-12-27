@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { writeRate } from "../../src/reset/head/rates";
 import { fakeDocument, FakeEvent, type FakeEl } from "../fake-dom";
-import { changed, filesIn, page, payload, wait, type Page } from "./page";
+import { changed, filesIn, openStores, page, payload, wait, type Page } from "./page";
 
 const sized: (() => void)[] = [];
 Object.assign(globalThis, { ResizeObserver: class { constructor(tell: () => void) { sized.push(tell); } observe(): void { /* the test says when */ } } });
@@ -80,22 +80,19 @@ assert.equal(one(p, ".tile-sign").textContent, "\u2192 The long wet\u2264 4 days
 p = await page(["head/last_day"]);
 assert.equal(texts(p, ".season-panel > p").at(-1), "The long wet comes next, in a day at most.");
 
-// the stores: one card open at a time, a group for the town and each outpost, and the store that is out soonest on the tile
+// the stores: a group for the town and each outpost
 p = await page(["head/hard"]);
-tile(p, "season").click();
-tile(p, "stores").click();
-assert.ok(one(p, ".season-panel").hidden && !one(p, ".stores-panel").hidden);
+openStores(p.root);
 assert.deepEqual(texts(p, ".store-group > .group-title"), ["Lower Example", "The mill at Farthing Bottom", "The quay"]);
 assert.deepEqual(p.root.querySelectorAll(".store-group").map((g) => g.querySelectorAll(".store-row").length), [15, 4, 4]);
-assert.equal(tile(p, "stores").querySelector(".tile-under")!.textContent, "red paint empty in 30 hours");
-assert.equal((await page(["head/bare"])).root.querySelector('.head-tile[data-card="stores"]')!.hidden, true);
 
 // each end a store can be at, the rows before the still ones; one that nobody has counted has no number at all
 p = await page(["head/ends"]);
+openStores(p.root);
 const rows = p.root.querySelectorAll(".store-row");
 const part = (s: string): string[] => rows.flatMap((r) => r.querySelectorAll(s).map((n) => n.textContent));
 assert.deepEqual(rows.map((r) => r.dataset["store"]), ["s00", "s08", "s05", "s01", "s04", "s03", "s02", "s06"]);
-assert.deepEqual(part(".store-lasts"), ["empty", "No dry wood. Out: the porch lamp, the stove, and the kiln. It all lights again as soon as there's some to burn.",
+assert.deepEqual(part(".store-lasts"), ["empty", "empty",
   "empty in 63 days", "", "", ""]);
 assert.deepEqual(part(".store-rate"), ["\u22120.5 an hour", "", "\u2212<0.01 an hour", "+1.3 an hour", "+5 an hour", "steady"]);
 assert.deepEqual(part(".store-have"), ["0 / 40", "0 / 40", "6 / 40", "40 / 40", "1204", "9 / 40", "7 / 40", "Not counted yet"]);
@@ -115,21 +112,9 @@ assert.ok(shut(), "a tap on the rate shuts it once");
 rows[7]!.querySelector(".store-name")!.click();
 assert.equal(rows[7]!.querySelector(".rate-list"), null, "a store nobody has counted opens nothing");
 
-// a full store that a mix still goes into is on the closed tile, though its rate is nought; one that nothing feeds isn't
-const under = async (fed: boolean): Promise<string | undefined> => {
-  const shown = payload<Wire["Shown"]>("head/ends");
-  const full = shown.view.stores[1]!;
-  shown.view.stores = [{ ...full, now: { ...full.now!, rate: 0 } }];
-  shown.view.days = [{ owner: "o", name: "O", kind: "person", person_ids: [], idle: null, stands_idle: false, person: null, active: null, own_mix: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], crew_has: null, mix_has: null, job_has: null, rules: [], passed: [], jobs_over: [], rule_on: null, holding: [], and_waits: [], may_add: [], full: fed ? [{ card: "c", store: full.store, name: "C", one: null, wasted: 1 }] : [] }];
-  const q = await page(["head/ends"], (s) => { s.open = () => Promise.resolve(shown); });
-  return tile(q, "stores").querySelector(".tile-under")?.textContent;
-};
-assert.equal(await under(true), `${view("head/ends").stores[1]!.name} full`);
-assert.equal(await under(false), "", "a full store nothing goes into is no news");
-
 // what the named rows don't account for is a row with its figure and no name
 p = await page(["head/hard"]);
-tile(p, "stores").click();
+openStores(p.root);
 const opened = p.root.querySelector('.stores-panel .store-row[data-store="s03"]')!;
 opened.querySelector(".store-top")!.click();
 const list = opened.querySelectorAll(".rate-source");

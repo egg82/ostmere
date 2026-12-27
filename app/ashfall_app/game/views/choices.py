@@ -9,7 +9,7 @@ from ...economy.steps import Odds
 from ...engine.core.ids import AnswerId, CardId, OfferId, StoreId
 from ...engine.core.segments import Segment
 from ..actions import Refusal
-from ..told import HurtView, Link
+from ..told import Beside, HurtView, Link
 from ..work import CardChange, CardGroup, CardTap, Matters, Named, Queueing, SettingView, StageView
 
 
@@ -35,6 +35,8 @@ class AnswerView:
     """The text after the button's label, cut at its headings (SC21). One with no heading for a plain answer."""
     stands: bool
     """How things stand now, for a question that can be changed or is asked again."""
+    picks: bool = False
+    """It picks a job, which goes to the top of Next (SC81)."""
 
 
 @dataclass(frozen=True)
@@ -46,8 +48,8 @@ class QuestionView:
     change: bool
     asks: tuple[PersonId, ...]
     place: PlaceId
-    about: PersonId | None
-    """Whose page a changeable answer is on. None: the place's (SC20)."""
+    beside: Beside
+    """Where the row of a changeable answer stands (SC85)."""
     asked_days: int
     """Days since it was asked, 0 on the day itself: only the day is kept (SC16)."""
     new: bool
@@ -128,7 +130,7 @@ class CardView:
     if_empty: Party | None
     """Who goes if the player sends nobody. None: nobody does."""
     usual: tuple[PersonId, ...]
-    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or else `if_empty`'s."""
+    """Who the party board opens with: those the player last sent on it, less whoever can't go now, or if none of them can, `if_empty`'s."""
     settings: Mapping[StateId, tuple[Value, ...]]
     back_at: int | None
     """When those who are out come back. None: nobody is out, and a job in the town has nobody out."""
@@ -164,6 +166,10 @@ class CardView:
     """A mix can take it in."""
     fill: Segment | None = None
     """An everyday job's bar (show/tasks/fill.py)."""
+    all_day: bool = False
+    """It has the player's whole day (EN105)."""
+    needs_home: bool = False
+    """It needs the player, who is out (SC86)."""
     unmet_need: str | None = None
     """The first unmet need of the next stage that has words."""
     unmet_link: Link | None = None

@@ -1,6 +1,6 @@
 """The payloads for the places (made.py): the town at its fullest, an outpost, a place that is finished, and the first visit's one
 tab. Made up like made_parts.py."""
-from ashfall_app.api.game import around as a, picture as p, words as w, work as k
+from ashfall_app.api.game import around as a, picture as p, questions as qs, words as w
 from ashfall_app.api.game.base import Thing
 from ashfall_app.game.told import LinkTo
 from ashfall_app.game.work import CardGroup, Matters, ScreenKind
@@ -21,8 +21,8 @@ def people() -> list[p.Person]:
                      kept="In bed until Thursday." if i == 2 else None) for i, t in enumerate(PEOPLE)]
 
 
-def changeable(q: str, at: Thing, who: Thing | None, ask: str) -> k.Changeable:
-    return k.Changeable(question=q, place=at.id, person=who.id if who else None, paragraphs=[ask], told="She'll notice.", row_line=ask, in_full=[ask], answers=[
+def changeable(q: str, at: Thing, who: Thing | None, ask: str) -> qs.Changeable:
+    return qs.Changeable(question=q, place=at.id, beside=w.Beside(to=LinkTo.PERSON if who else LinkTo.PLACE, id=(who or at).id), asks=[], paragraphs=[ask], told="She'll notice.", row_line=ask, in_full=[ask], answers=[
         answer(9, "Orla", "She has it now.", stands=True), answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])])
 
 
@@ -41,7 +41,7 @@ def hard() -> dict[str, object]:
         "days": [day(0), day(1), day(2), day(9, crew=True)],
         "changeable": [changeable("q4", TOWN, None, "Who keeps the key to the paint shed?"),
                        changeable("q5", MILL, None, "Who has the key to the mill?"), changeable("q6", MILL, BERTRAND, "Who holds his ladder?")],
-        "questions": [k.Question(question="q1", asks=[ORLA], place=TOWN.id, paragraphs=["What colour for the door at the mill, then?"],
+        "questions": [qs.Question(question="q1", asks=[ORLA], place=TOWN.id, paragraphs=["What colour for the door at the mill, then?"],
                                  answers=[answer(1, "Red", "Two coats."), answer(2, "Green", "As it was.")], told="Somebody will remember.",
                                  asked_days=1, new=True, again=False, holds=None, soon=False,
                                  links=[link(LinkTo.PLACE, MILL, "the mill")])],

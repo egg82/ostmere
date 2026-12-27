@@ -1,7 +1,7 @@
 // A new rule (SC75): a store, a side, its two marks and what it runs, put in before the "otherwise" rule. The stores hold 200.
 import assert from "node:assert/strict";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
-import { wait, type Page } from "../page";
+import { openStores, wait, type Page } from "../page";
 import { all, mark, nudge, offered, onScreen, onStore, open, pick, picked, press, reads, rows, rulesPage, sent, share, units, withCaps, withRules, type Rule } from "./rules";
 
 const WET: Rule = { kind: "mix", and_when: null, when: { kind: "season", season_id: "wet", name: "The long wet" }, mix: "m1" };
@@ -82,16 +82,19 @@ deaf.server.act = (body) => { deaf.server.asked.push(body); return deaf.server.o
 assert.equal((await add(deaf, onFirst(deaf, first!))).length, 1);
 
 /** Opens the first store's row that offers "New rule", and takes it. */
-const fromStore = async (p: Page): Promise<void> => {
+const fromStore = async (p: Page): Promise<string> => {
+  openStores(p.root);
   const top = p.root.querySelector(".store-top")!;
+  const id = top.parent!.dataset["store"]!;
   press(top);
   press(top.parent!.querySelector(".rate-new button")!);
   await wait();
+  return id;
 };
 const stocked = await rulesPage(withRules([WET, OTHER]));
-await fromStore(stocked);
+const taken = await fromStore(stocked);
 const filled = rows(stocked).find((r) => r.classList.contains("open"))!;
-assert.equal(picked(filled, "when"), `store ${stocked.root.querySelector(".store-top")!.parent!.dataset["store"]}`, "with the store filled in");
+assert.equal(picked(filled, "when"), `store ${taken}`, "with the store filled in");
 assert.equal(fakeDocument.activeElement?.closest(".rule-row"), filled);
 assert.equal(picked(filled, "use"), "", "what it runs is still the player's to pick");
 

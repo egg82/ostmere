@@ -89,6 +89,8 @@
 .sheet-at { margin: 0 0 .6rem; font-size: var(--t-meta); }
 html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen still itself */
 .work-card.over { opacity: .55; }   /* over, and standing until no finger is near */
+.work-card.needs-home { opacity: .55; }
+.away-home { margin: 0; padding: .75rem 1rem .4rem; }   /* as a group's title stands */
 
 /* the fill: a tint that fades over its last stretch, with a sharp bar under it for the exact place */
 .card-tap .card-fill { display: block; position: relative; height: 100%; width: calc(var(--done) * 100%); transform: none; background: linear-gradient(90deg, color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent) calc(100% - 2.5rem), transparent); animation: card-fill var(--left) linear both paused; }
@@ -158,17 +160,17 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 @media (hover: hover) { .to-place:hover { color: var(--ink-hi); } }
 :is(.tab, .to-place):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 
-/* the bar at the foot of a phone, as today's (css/phone-frame.css): five places that are each a tab's own, its sign (css/shared/tab-signs.css) over
+/* the bar at the foot of a phone, as today's (css/phone-frame.css): six places that are each a tab's own, its sign (css/shared/tab-signs.css) over
    its name, and the mark at the sign's shoulder */
 @media (max-width: 47.99rem) {
   .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .tab { flex-flow: column nowrap; gap: .2rem; padding: 0; font-size: min(var(--t-meta), 4.2vw); }
   .tab::before { content: ""; width: calc(1.25rem / var(--ts, 1)); height: calc(1.25rem / var(--ts, 1)); background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-  .tab[data-tab="town"] { grid-column: 2; }
-  .tab[data-tab="rules"] { grid-column: 3; }
-  .tab[data-tab="map"] { grid-column: 4; }
-  .tab[data-tab="book"] { grid-column: 5; }
-  .tab.sm-more { grid-column: 6; }
+  .tab[data-tab="stores"] { grid-column: 2; }
+  .tab[data-tab="town"] { grid-column: 3; }
+  .tab[data-tab="rules"] { grid-column: 4; }
+  .tab[data-tab="map"] { grid-column: 5; }
+  .tab[data-tab="book"] { grid-column: 6; }
   .tab > .tab-new { position: absolute; top: calc(.3rem / var(--ts, 1)); left: calc(50% + .55rem / var(--ts, 1)); font-size: min(.75rem, 3.4vw); }
   .tab > .tab-new:not(:has(.heard-only)) { top: calc(.5rem / var(--ts, 1)); width: calc(.4rem / var(--ts, 1)); min-width: 0; height: calc(.4rem / var(--ts, 1)); padding: 0; overflow: hidden; border-radius: 0; font-size: 0; }   /* New, and no count: today's mark, as the word has no room */
 }

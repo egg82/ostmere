@@ -57,6 +57,6 @@ def test_it_is_owed_once_by_whom_it_names(made: Catalogue, name: str, facts: Fac
 def test_it_takes_the_day_of_those_who_owe_it(made: Catalogue, name: str, facts: Facts, who: str | None, hours: int) -> None:
     town = once(made, facts, holding(roots=50))
     here = in_town(town)
-    parts = parts_of(town, here, {}, frozenset(), none_left)
+    parts = parts_of(town, here, {}, frozenset(), none_left, {}, ())
     paying = {p for p, own in parts.items() for part in own if part.source == EffectId(name) and part.of_day}
     assert paying == (set(here) - {PLAYER} if who is None else {PersonId(who)}) and paying

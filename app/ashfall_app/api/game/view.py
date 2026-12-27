@@ -5,7 +5,8 @@ from .day.days import Day, DayBar, Mix, OrderRows, PartyChoice, RuleNeed
 from .next.rows import QueueRow
 from .picture import MapSheet, Person, Picture, Place, Sound
 from .words import BookMarks, End, Ended, HomeLine, Line, Note, Scene, TalkLine
-from .work import Card, Changeable, Question
+from .questions import Changeable, Question
+from .work import Card
 
 
 class Word(Wire):
@@ -90,6 +91,8 @@ class View(Wire):
     screens: list[Screen]
     opened: Opened | None
     """Null: the opening is over, and all of it is open."""
+    away_on: Id | None
+    """The job the player is out on, which the top of Tasks says (SC86). Null: they are in town."""
     stop_lesson: bool
     """Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43)."""
     own_words: list[Word]

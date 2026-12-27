@@ -1,4 +1,4 @@
-// Somebody's tile on the town's page, the button to a day, and what their sheet (sheet.ts) says of them.
+// Somebody's tile on the town's page, and the button to a day.
 import { el } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
 import { noMixOn, stalled } from "../mixes/facts";
@@ -6,10 +6,8 @@ import { dayName } from "../mixes/entry";
 import { WHOLE } from "../mixes/shares";
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
-import { timeBar } from "../work/bar";
 import { shortBy } from "../work/facts";
-import { givesOf, priceOf } from "../work/tile";
-import { idleDay, idleSaid } from "./idle";
+import { priceOf } from "../work/tile";
 
 export type Person = View["people"][number];
 export type Day = View["days"][number];
@@ -82,56 +80,26 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
   });
 }
 
-/** The bar of the job they are on, and what it brings. */
-export function atWork(ctx: ScreenContext): { node: HTMLElement; draw(view: View, card: string | null): void } {
-  const node = el("span", "person-work"), gives = el("span", "person-gives"), bar = timeBar(ctx);
-  node.append(bar.node, gives);
-  return {
-    node,
-    draw: (view, id) => {
-      const card = view.cards.find((c) => c.card === id);
-      node.hidden = !card;
-      if (!card) return;
-      bar.draw(card, view);
-      const rows = givesOf(ctx, view, card);
-      fill(gives, rows.map((n) => [n.className, n.textContent]), () => rows);
-    },
-  };
-}
-
-/** What their words under the face are made from. */
-export function factsOf(ctx: ScreenContext, view: View, p: Person, away: boolean): { idle: string; at: string | null; short: HTMLElement[]; shape: unknown[] } {
-  const idle = p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
-  const at = away ? p.at_place?.name ?? null : null, short = shortJobs(ctx, view, p);
-  return { idle, at, short, shape: [p.name, p.face, p.kept, at, p.card, idle, short.map((n) => n.textContent)] };
-}
-
-/** `first`, then whether they are idle, where they are and why they are kept, the job's bar and what waits for a store. */
-export function saidOf(first: HTMLElement | null, p: Person, facts: ReturnType<typeof factsOf>, work: HTMLElement): HTMLElement {
-  const said = el("span", "person-said");
-  if (first) said.append(first);
-  if (facts.idle) said.append(" ", el("span", "person-idle", facts.idle));
-  if (facts.at !== null) said.append(" ", el("span", "person-at", facts.at));
-  if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
-  said.append(work, ...facts.short);
-  return said;
-}
-
-/** Somebody's tile on Town: their face and name, "idle" under it, and the split of a mix of their own. A press opens their sheet. */
+/** Somebody's tile on Town: their face and name, "idle" under it, and the split of a mix of their own. A press opens their day. */
 export class TownsTile {
   readonly node = el("li", "town-tile");
   private readonly main = el("button", "person-main");
 
-  constructor(private readonly ctx: ScreenContext, private readonly id: string, press: () => void) {
+  /** Whose day a press opens: a crew of one's is under the crew's id, and somebody with none has their own. */
+  private owner: string;
+
+  constructor(private readonly ctx: ScreenContext, private readonly id: string, open: (owner: string) => void) {
+    this.owner = id;
     this.main.type = "button";
     this.main.dataset["person"] = id;
-    this.main.setAttribute("aria-haspopup", "dialog");
-    this.main.addEventListener("click", press);
+    this.main.addEventListener("click", () => { open(this.owner); });
     this.node.append(this.main);
   }
 
-  /** `own`: their day, where they are on a mix of their own. */
-  draw(view: View, p: Person, own: Day | undefined): void {
+  /** `day`: theirs, where the player can set it. `onOwn`: they are on a mix of their own. */
+  draw(view: View, p: Person, day: Day | undefined, onOwn: boolean): void {
+    this.owner = day?.owner ?? this.id;
+    const own = onOwn ? day : undefined;
     const { ctx } = this, mix = own && own.job === null && !noMixOn(own) ? mixOf(view, own) : undefined;
     const split = mix?.parts.map((x) => x.share) ?? [], still = own && mix ? stalled(ctx, view, own, mix.parts) : [];
     fill(this.main, [p.name, p.face, p.stands_idle, split, still, mix?.retired?.id], () => {

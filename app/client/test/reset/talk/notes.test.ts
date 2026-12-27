@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, fakeDocument, type FakeEl } from "../../fake-dom";
-import { noteBox, page, payload, pressed, set, upNote, wait, type Page } from "../page";
+import { noteBox, openStores, page, payload, pressed, set, upNote, wait, type Page } from "../page";
 
 type View = Wire["View"];
 type To = NonNullable<Wire["Note"]["beside"]>["to"];
@@ -54,7 +54,7 @@ await beside("mix", ".home-notes");
 const uses: readonly [string, (p: Page) => void | Promise<void>][] = [
   ["rules", (at) => { press(one(at, '.tab[data-tab="rules"]')); }],
   ["skill", (at) => { press(one(at, '[data-tab="town"]')); press(one(at, ".skill-row .skill-name")); }],
-  ["store", (at) => { press(one(at, '.store-row[data-store="s00"] .store-name')); }],
+  ["store", (at) => { openStores(at.root); press(one(at, '.store-row[data-store="s00"] .store-name')); }],
   ["mix", async (at) => {
     press(one(at, ".th-edit"));
     for (let n = 0; n < 2; n++) { if (all(at, ".mix-tile").length === 0) press(button(at, "Add")); press(all(at, ".mix-tile")[0]!); }

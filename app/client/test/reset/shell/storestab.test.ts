@@ -36,12 +36,7 @@ assert.equal(p.server.looked.filter((id) => id === a.store).length, 1);
 await go(p, "work");
 await go(p, "stores");
 assert.equal(p.root.querySelectorAll(".tab-page .news").length, 0, "they were looked at");
-assert.equal(p.root.querySelector('.head-tile[data-card="stores"]')!.hidden, true, "the tile is gone where there is the tab");
-
 assert.equal(tab(await up(true, { ...view, stores: [] }), "stores").hidden, true, "no store, no tab");
-const narrow = await up(false);
-assert.deepEqual([tab(narrow, "stores").hidden, narrow.root.querySelector('.head-tile[data-card="stores"]')!.hidden], [true, false], "one column has its tile");
-
 // an open tab's rows go with the clock, as the line under the strip does
 const drains = { ...a, cap: null, empties_at: got.at + 7200, fills_at: null, now: { ...a.now!, value: 7200 * 1000, rate: -1000 } };
 const q = await up(true, { ...view, stores: [drains] });

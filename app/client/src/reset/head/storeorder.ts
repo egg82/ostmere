@@ -18,7 +18,7 @@ export const fullAt = (s: Store, now: number): boolean => s.now !== null && s.ca
 
 /** Empty, and something draws on it. */
 export const drawnOn = (s: Store, now: number): boolean =>
-  emptyAt(s, now) && (s.wants.length > 0 || s.went_out.length > 0 || s.sources.some((x) => x.rate < 0));
+  emptyAt(s, now) && (s.wants.length > 0 || s.drains.some((d) => d.gets_none) || s.sources.some((x) => x.rate < 0));
 
 /** What each job makes that this full store has no room for, over everybody's day. */
 export function wasteAt(view: View, s: Store, now: number): Waste[] {
@@ -32,7 +32,7 @@ export const heldOf = (s: Store): Store["held_by"] => s.held_by.filter((h) => h.
 
 /** Something changes it, or Next holds some of it, so it is a row to press. */
 export const changes = (view: View, s: Store, now: number): boolean => s.now !== null && (heldOf(s).length > 0
-  || !s.find && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.went_out.length > 0 || wasteAt(view, s, now).length > 0));
+  || !s.find && (s.now.rate !== 0 || s.sources.length > 0 || s.wants.length > 0 || s.drains.some((d) => d.gets_none) || wasteAt(view, s, now).length > 0));
 
 /** Empty and drawn on, falling or to run out, wasting, rising, the rest; and within falling and rising the soonest first. */
 function rank(view: View, s: Store, now: number): [number, number] {

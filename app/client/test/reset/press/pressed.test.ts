@@ -123,6 +123,11 @@ const kinds: Record<Action["kind"], Case[]> = {
   new_town_mix: [refused({ kind: "new_town_mix", person_id: "p01", mix: "new-1", parts: [], name: null })],
   set_order: [refused({ kind: "set_order", which: "chain", ids: [], picks: [] })],
   split_store: [refused({ kind: "split_store", store: "s01", shares: [] })],
+  feed_store: [{
+    action: { kind: "feed_store", store: base.stores[0]!.store, order: [] },
+    same: [other],
+    differs: [(v) => { v.stores[0].drains = [{ id: "r1" }]; }, (v) => { v.stores = []; }],
+  }],
   pay_bill: [refused({ kind: "pay_bill", line: "b1" })],
   scene_shown: [refused({ kind: "scene_shown", scene_id: "x" })],   // it takes the count of its turn before this is asked
 };

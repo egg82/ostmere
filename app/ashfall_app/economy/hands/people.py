@@ -164,7 +164,9 @@ class Folk(Crews):
     @cached_property
     def _claims(self) -> Mapping[PersonId, tuple[Part, ...]]:
         there = tuple(who for who in self.here if who not in self.away)
-        return parts_of(self.town, there, self.on, {card.id for card in self.open}, self.left)
+        moved = {crew: self.members(record, self.here) for crew, record in self.records.items() if not self.heads(crew)}
+        others = tuple(sorted(there, key=lambda who: (who == PLAYER, self.town_mix_of.get(who) != town_mixes.FIRST)))
+        return parts_of(self.town, there, self.on, {card.id for card in self.open}, self.left, moved, others)
 
     def quick(self, who: PersonId) -> Fraction:
         """What the rates on their crew's speed make an hour of theirs worth."""

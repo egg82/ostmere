@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { UPRIGHT } from "../../../src/ui/layout";
 import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
-import { changed, page, until, type Page } from "../page";
+import { changed, openStores, page, until, type Page, wait } from "../page";
 
 type View = Wire["View"];
 type Store = Wire["Store"];
@@ -15,7 +15,7 @@ let narrow = false;
 let move: (stores: Store[], view: View) => void = () => undefined;
 
 /** A town store that nothing changes, holding 12 of 400. */
-const still = (s: Store): Store => Object.assign(s, { sources: [], wants: [], went_out: [], fills_at: null, empties_at: null, new: false,
+const still = (s: Store): Store => Object.assign(s, { sources: [], wants: [], fills_at: null, empties_at: null, new: false,
   now: { ...s.now!, value: 12 * UNIT, rate: 0, limit: null }, cap: 400 * UNIT });
 const set = (s: Store, rate: number, more: Partial<Store> = {}, value = 12 * UNIT): void => {
   Object.assign(still(s), { sources: [{ source: null, name: "Eating", rate }], ...more });
@@ -45,7 +45,7 @@ const up = async (): Promise<Page> => {
     const open = server.open.bind(server);
     server.open = async () => changed(await open(), change);
   });
-  p.root.querySelector('.head-tile[data-card="stores"]')!.click();
+  openStores(p.root);
   return p;
 };
 const ids = (p: Page, list: string): string[] => p.root.querySelectorAll(`.stores-panel ${list} > .store-row`).map((r) => r.dataset["store"]!);
@@ -71,11 +71,12 @@ assert.equal(row(p, "s09").querySelector(".rate-own")!.textContent, "empty in 6 
 
 // come back to, the order is taken anew
 turn.click();
-const tile = p.root.querySelector('.head-tile[data-card="stores"]')!;
-tile.click();
+const away = (): void => { p.root.querySelector('.tab[data-tab="work"]')!.click(); };
+away();
 move = (stores) => { set(stores[0]!, -100, {}, 0); };
-await again(p, () => row(p, "s09").querySelector("button") === null);
-tile.click();
+await p.actions.open();
+await wait(20);
+openStores(p.root);
 assert.deepEqual(ids(p, ".store-list").slice(0, 2), ["s00", "s05"]);
 
 // and when a rule is saved

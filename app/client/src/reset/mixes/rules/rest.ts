@@ -5,7 +5,7 @@ import { arrow, button, type Hooks, type RuleShown, type Thing } from "./row";
 
 export interface Rest { node: HTMLElement; tap: HTMLButtonElement; draw(shown: RuleShown): void }
 
-export function restLine(ctx: ScreenContext, hooks: Pick<Hooks, "toggle" | "openMix">, now: () => RuleShown): Rest {
+export function restLine(ctx: ScreenContext, hooks: Pick<Hooks, "toggle" | "openMix"> & Partial<Pick<Hooks, "pickUse">>, now: () => RuleShown): Rest {
   const node = el("div", "rule-line");
   const number = el("span", "rule-n"), tap = button("rule-tap", () => { hooks.toggle(true); });
   const waits = el("span", "rule-waits"), small = el("small");
@@ -13,6 +13,7 @@ export function restLine(ctx: ScreenContext, hooks: Pick<Hooks, "toggle" | "open
   const run = el("span", "rule-run"), mix = button("rule-mix", () => {
     const { rule } = now();
     if (rule.kind === "mix") hooks.openMix(rule.mix);
+    else hooks.pickUse?.("new");
   });
   const card = el("span"), why = el("small", "rule-why"), stopped = el("small", "rule-stopped");
   tap.setAttribute("aria-expanded", "false");
@@ -32,10 +33,10 @@ export function restLine(ctx: ScreenContext, hooks: Pick<Hooks, "toggle" | "open
     also.hidden = !shown.also;
     setText(also, shown.also ? `${ctx.word("heading/rule_and").toLowerCase()} ${shown.also.name}` : "");
     marks(alsoMarks, shown, shown.also);
-    const isMix = shown.rule.kind === "mix";
+    const none = shown.fixed && shown.rule.kind === null, isMix = none || shown.rule.kind === "mix";
     mix.hidden = !isMix;
     card.hidden = isMix;
-    setText(isMix ? mix : card, shown.runs);
+    setText(isMix ? mix : card, none ? ctx.word("new_mix") : shown.runs);
     setText(why, shown.why);
     setText(stopped, shown.stopped);
     stopped.hidden = shown.stopped === "";

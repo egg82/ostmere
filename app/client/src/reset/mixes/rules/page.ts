@@ -1,10 +1,15 @@
-// The Rules tab (SC75): one day's list, the player's own until another is picked.
+// The day page (SC75, SC84): one day's list, the player's own until another is picked. Town opens it too, before the Rules tab is there,
+// and for somebody who has no day that the player sets.
 import { el, setText } from "../../../ui/dom";
 import type { Tab, TabContext } from "../../shell/home";
 import type { View } from "../../shell/screen";
 import { listedDays } from "../shares";
-import { personPick } from "../head";
+import { dayFaces, personPick } from "../head";
+import { dayFoot } from "./foot";
+import { partOpen } from "../../shell/parts";
+import { nowPart } from "./now";
 import { ruleList } from "./rules";
+import { dayWho } from "./who";
 
 export function rulesTab(ctx: TabContext): Tab {
   const node = el("div", "rules-page");
@@ -13,19 +18,28 @@ export function rulesTab(ctx: TabContext): Tab {
   let shown: View | null = null;
   const show = (id: string): void => { owner = id; if (shown) draw(shown); };
   const who = personPick(ctx, show);
-  const list = ruleList(ctx, ctx.toDay);
-  node.append(title, who.node, list.node);
+  const list = ruleList(ctx, ctx.toDay), faces = dayFaces(ctx), now = nowPart(ctx, ctx.drafts);
+  const redraw = (): void => { if (shown) draw(shown); };
+  const foot = dayFoot(ctx, redraw), about = dayWho(ctx, redraw);
+  node.append(title, who.node, faces.node, about.node, now.node, list.node, foot.node, list.make);
 
   function draw(view: View): void {
     shown = view;
-    const day = view.days.find((d) => d.owner === owner) ?? view.days[0];
+    const found = view.days.find((d) => d.owner === owner);
+    const person = view.people.find((p) => p.person === (found ? found.person ?? found.owner : owner));
+    const theirs = found && (found === view.days[0] || partOpen(view, "mix")) ? found : undefined;
+    const day = theirs ?? (person ? undefined : view.days[0]);
     setText(title, ctx.word("rules"));
     who.node.hidden = listedDays(view).length < 2;
-    list.node.hidden = !day;
-    if (!day) return;
-    who.draw(listedDays(view).map((d) => ({ id: d.owner, text: d.name })), day.owner);
-    list.draw(view, day);
+    list.node.hidden = list.make.hidden = !day;
+    faces.draw(view, day && day.person === null && day.kind !== "person" ? day : undefined);
+    about.draw(view, person, day);
+    now.draw(view, day, person);
+    foot.draw(view, day, person);
+    const listed = listedDays(view).map((d) => ({ id: d.owner, text: d.name }));
+    who.draw(day ? listed : [...listed, { id: owner, text: person!.name }], day?.owner ?? owner);
+    if (day) list.draw(view, day);
   }
 
-  return { node, draw, showDay: show, showRule: list.show, left: () => { owner = ""; } };
+  return { node, draw, showDay: show, showRule: list.show, tapped: () => { show(""); }, left: () => { owner = ""; now.left(); foot.left(); } };
 }

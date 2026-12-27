@@ -2,7 +2,6 @@
 // their places (SC24).
 import { el, keyed } from "../../ui/dom";
 import { dayEntry } from "../mixes/entry";
-import { handsRow } from "../mixes/hands";
 import { phone, wide } from "../frame/scroll";
 import type { Tab, TabContext } from "../shell/home";
 import type { View } from "../shell/screen";
@@ -12,7 +11,6 @@ import { everyDay } from "./every/day";
 import { TOWN } from "../places/town";
 import { othersWaiting, tasksOf, type Card } from "./facts";
 import { Looked, newsOf, toldAlready } from "./looked";
-import { queueList } from "../queue/list";
 
 const TICK_MS = 30_000;
 
@@ -27,8 +25,8 @@ export function workPage(ctx: TabContext): Tab {
   const deck = new Deck(ctx, node, looked, () => { if (node.isConnected && shown) { draw(shown); ctx.recount(); } });
   const empty = el("p", "work-empty");
   const standing = el("nav", "standing");
-  const queue = queueList(ctx);
-  const entry = dayEntry(ctx, ctx.drafts, ctx.toDay), hands = handsRow(ctx, ctx.drafts, ctx.toDay, queue);
+  const { queue, hands } = ctx;
+  const entry = dayEntry(ctx, ctx.drafts, ctx.toDay);
   const count = counter(ctx, () => { if (node.isConnected && shown) draw(shown); });
   node.append(entry.node, ...deck.boxes, empty, standing);
   const places = new Map<string, { node: HTMLElement }>();

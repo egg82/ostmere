@@ -154,6 +154,17 @@ def _lost(town: Town, person: PersonId) -> bool:
     return any(town.facts.value(state) in LOST for state in states)
 
 
+def needs_player(town: Town, card: Card) -> bool:
+    """A party that can't go without them: they go with it, or too few others could ever make up the least (SC86)."""
+    doer = card.doer
+    assert isinstance(doer, ByParty)
+    if any(isinstance(m.who, PersonTarget) and m.who.person == PLAYER and town.facts.holds(m.when) for m in doer.along):
+        return True
+    could = {*doer.come, *doer.if_empty}
+    others = [p for p in could - {PLAYER} if not _lost(town, p) and not barred(town, card, p) and p not in leaves_out(town, card)]
+    return PLAYER in could and len(others) < doer.least
+
+
 def leaves_now(town: Town, card: Card) -> Trip | None:
     """The party that goes out on a card as its stage could start, None while nobody does."""
     party, now = party_now(town, card), town.economy.time

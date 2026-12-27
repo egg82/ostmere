@@ -14,7 +14,7 @@ import type { Part } from "./parts";
 /** Why a tap does nothing: a full store by the tile's own word, the job that has the hands by its name, else what the server says. Nothing
  *  while other work has the hands and it goes in Next or stands there, which its row says. */
 function keptFrom(ctx: ScreenContext, view: View, card: Card): string[] | null {
-  if (!card.blocked || tapInNext(view, card) || handsBusy(view, card) && waits(view, card)) return null;
+  if (!card.blocked || card.needs_home || tapInNext(view, card) || handsBusy(view, card) && waits(view, card)) return null;
   const busy = held(view, card) ? inHand(view) : undefined;
   const reason = card.no_room ? ctx.word("full") : busy ? ctx.word("hands_busy", { card: busy.name }) : card.blocked.reason;
   return blockedLines(ctx, { ...card.blocked, reason });
@@ -66,7 +66,7 @@ export function tapPart(ctx: ScreenContext): Part {
       // the button of one that the hands are on is its stop; a tap of its row is what adds one
       run = onlyShares(drawn.card) || handsOn(drawn.view, drawn.card) ? null : queued ?? runOnce(drawn.view, drawn.card);
       tap = onlyShares(drawn.card) ? null : run ? "start" : drawn.card.one_tap;
-      const away = everyDay(drawn.card) ? drawn.card.cannot_go : [];
+      const away = everyDay(drawn.card) && !drawn.card.needs_home ? drawn.card.cannot_go : [];
       const kept = keptFrom(ctx, drawn.view, drawn.card);
       why = kept && [...kept, ...reasons(ctx, { blocked: null, cannot_go: away })];
       doing.draw(drawn.view);

@@ -5,6 +5,9 @@
 @import "../../css/ledger.css" (min-width: 1024px);
 @import "../../css/desktop-frame.css" (min-width: 1024px);
 
+/* the stores have their own tab (SC46) */
+.game[data-tab="cards"] .place-page > .stores_here { display: none; }
+
 /* a copy of the strip's lines, to see whether they fit (frame/strip.ts) */
 .strip.probe { display: block; position: absolute; top: 0; left: 0; height: 0; min-height: 0; margin: 0; padding: 0; overflow: hidden; visibility: hidden; }
 
@@ -24,7 +27,7 @@
   .panel { padding: 0 1.2rem 1.6rem; }
   .panel > *, .home-screen, .home-screen > * { max-width: none; }
   .home-screen, .question-screen, .waiting-screen { min-height: 0; padding: 0; }
-  .panel :is(.coming-line, .head-tiles, .group-title, .card-list) { padding-inline: 0; }   /* the tiles stand two across at 1280 */
+  .panel :is(.coming-line, .head-tiles, .group-title, .card-list, .away-home, .day-now > p) { padding-inline: 0; }   /* the tiles stand two across at 1280 */
   .panel > .coming-line { width: auto; margin: .35rem -.6rem 0; padding: .35rem .6rem; }   /* a note rings it: the ring keeps clear of the words */
 
   /* the goal over the picture, and the speaker at the end of its row */
@@ -81,7 +84,7 @@
   .rail .skill-cards { display: none; }
 
   /* what the middle and the rail hold isn't said again on a place's page beside them */
-  .game[data-tab="cards"] .place-page > :is(.looking, .stores_here, .skill-list) { display: none; }
+  .game[data-tab="cards"] .place-page > :is(.looking, .skill-list) { display: none; }
 
   /* a scene that isn't short has the picture's column (SC5) */
   .telling > .left > :is(.stage, .strip, .low-line) { display: none; }

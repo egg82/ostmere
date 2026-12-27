@@ -5,6 +5,7 @@ import { layerOpen } from "../../ui/back";
 import { More } from "../foot/more/more";
 import type { AccountServer } from "../foot/device/account";
 import { Head } from "../head/head";
+import { onATab, showAnswer } from "../talk/leads";
 import { TOWN } from "../places/town";
 import { Visits } from "../places/visits";
 import { Lightings } from "../scene/lightings";
@@ -31,9 +32,6 @@ import { scrolled, scrollPage, wide } from "../frame/scroll";
 import { column, screens } from "./screens";
 import { Trail } from "./trail";
 import { wordIn } from "./words";
-
-/** Whether a link goes to one of the home screen's tabs rather than to a page over this one. The town's page is the Town tab. */
-const onATab = (to: Where): boolean => ["card", "next", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide()) || (to.page === "place" && to.id === TOWN);
 
 export class Shell {
   private readonly asking: Asking;
@@ -88,7 +86,7 @@ export class Shell {
       turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
-        this.going = to; this.head.shut(to.page);
+        this.going = to; this.head.shut();
         if (to.page === "store" || to.page === "skill") this.ctx.notes.used(this.ctx, this.shown, to.page, to.id);
         if (onATab(to)) { this.leave(to); this.visits.clear(); asking.closeAll(); }
         if (onATab(to) || this.up?.row.goalOnly) this.ctx.done();
@@ -121,14 +119,14 @@ export class Shell {
     else this.cover.wait(() => this.show(this.held.view!), () => (this.up?.screen.holding?.() ? null : this.held.latest));
   }
 
-  /** Goes on to where the player asked to go, if no scene is in front of it. A card, a skill and a wide page's stores are on the home screen's tabs. */
+  /** Goes on to where the player asked to go, if no scene is in front of it. A card, a skill and a store are on the home screen's tabs. */
   private arrive(): void {
     const { going, up } = this;
     if (!going || !up || up.row.goalOnly || (onATab(going) && !up.screen.goTo)) return;
     this.going = null;
-    if (going.page === "store" && !wide()) this.head.toStore(going.id);
-    else if (!onATab(going) && (going.page === "place" || going.page === "road" || going.page === "rim")) this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
+    if (!onATab(going) && (going.page === "place" || going.page === "road" || going.page === "rim")) this.visits.open({ page: going.page, id: going.id }, this.over(up.row));
     else up.screen.goTo!(going);
+    if (going.answer) showAnswer(this.root, going.answer);
   }
 
   /** A card is on the work page, a store on its own, a skill and the town's page on the Town tab and a person's page in the Book: whatever else is up is left, and Back comes to it

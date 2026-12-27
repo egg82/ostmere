@@ -74,7 +74,7 @@ await tab(p);
 assert.equal(title(p), "Orla Attercliffe");
 await open(p, ".bf-bar .bf-next");
 assert.equal(title(p), "Bertrand Attercliffe");
-assert.deepEqual(p.server.looked, ["j3", "s07", "j4", "f_p00", "f_p01"]);
+assert.deepEqual(p.server.looked, ["j3", "j4", "f_p00", "f_p01"]);
 assert.equal(mark(p), "");
 assert.equal(all(p, ".bf-next").length, 0, "nothing is new: Next new is gone, over an open page too");
 back(p);

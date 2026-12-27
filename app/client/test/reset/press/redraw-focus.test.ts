@@ -21,8 +21,8 @@ const view: View = {
   roads: mapped.roads.map((r) => ({ ...r, settings: payload<Shown>("map/road").view.roads[0]!.settings })),
   goal: { ...hard.goal!, leads: { to: "place", id: "l1" } },
   questions: [q1, ...asked.questions.slice(1)],
-  changeable: [{ ...mine, question: "q4", place: "town", person: null }, { ...mine, question: "q5", place: "l1", person: null },
-    { ...mine, question: "q6", place: "l1", person: "p01" }, { ...mine, question: "q7", place: "town", person: "p05" }],
+  changeable: [{ ...mine, question: "q4", place: "town", beside: { to: "place", id: "town" } }, { ...mine, question: "q5", place: "l1", beside: { to: "place", id: "l1" } },
+    { ...mine, question: "q6", place: "l1", beside: { to: "person", id: "p01" } }, { ...mine, question: "q7", place: "town", beside: { to: "person", id: "p05" } }],
 };
 /** The same an hour on: what is held has moved, and with it what things cost and what is short. */
 const later = (v: View): View => ({

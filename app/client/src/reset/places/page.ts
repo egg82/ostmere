@@ -1,13 +1,13 @@
 // A place's page (SC32), one for every place: its picture, the line that reaches it, its stores and counts, the
 // answers that can still be changed there, who is there and its cards. One that is finished or shut says what it became and keeps what happened (SC33).
-import { el, keyed, only, place as put, rekey, setText } from "../../ui/dom";
+import { el, keyed, only, place as put, setText } from "../../ui/dom";
 import { Stores } from "../head/stores";
 import { placeOf } from "../head/storeorder";
 import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { wide } from "../frame/scroll";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { storesListed } from "../shell/parts";
-import { CardRow } from "../work/card";
+import { type CardRow, rowsOf } from "../work/card";
 import { counter } from "../work/count";
 import { othersWaiting, type Card } from "../work/facts";
 import { Looked } from "../work/looked";
@@ -32,11 +32,10 @@ function section(word: Word): Section {
   return { box, body, word, head };
 }
 
-/** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
 type PlaceTab = Screen & { showSkill(id: string): void; showWork(): void; showCard(card: string): void; fresh(view: View, up: boolean): number };
 
-export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void): PlaceTab {
-  return new PlacePage(ctx, id, toDay);
+export function placePage(ctx: ScreenContext, id: string): PlaceTab {
+  return new PlacePage(ctx, id);
 }
 
 class PlacePage implements Screen {
@@ -66,12 +65,12 @@ class PlacePage implements Screen {
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
 
-  constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void) {
+  constructor(private readonly ctx: ScreenContext, readonly place: string) {
     this.picture = new Looking(ctx);
     this.count = counter(ctx, () => { if (this.node.isConnected && this.shown) this.draw(this.shown); });
     this.storeList = new Stores(ctx);
     this.looked = new Looked(ctx);
-    this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN, toDay) : null;
+    this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN) : null;
     this.skills = place === TOWN ? new SkillList(ctx) : null;
     this.stores.body.append(this.storeList.node);
     this.others.body.append(this.othersList);
@@ -123,7 +122,7 @@ class PlacePage implements Screen {
     this.answered = decidedRows(ctx, open, this.answered);
     only(this.decided.body, Array.from(this.answered.values(), (r) => r.node));
     this.part(this.decided, open.length > 0);
-    const listed = !wide() || this.node.closest(".places-tab") !== null;   // css/frame.css hides them on the others
+    const listed = this.node.closest(".places-tab") !== null;   // css/frame.css hides them on the others
     ctx.fresh.openAll([[id, at?.new ?? false], ...(listed ? this.storeList.inSight(held) : []).map((s) => [s.store, s.new] as const)]);
   }
 
@@ -172,13 +171,7 @@ class PlacePage implements Screen {
     const here = view.cards.filter((c) => c.at_place?.id === this.place && !waiting.includes(c)
       && (this.place !== TOWN || c.most > 0 || c.theirs !== null || c.group === null && c.settings.length > 0));
     const mine = [...waiting, ...here];
-    // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
-    for (const [id, row] of this.rows) if (!mine.some((c) => c.card === id)) row.shut();
-    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.place));
-    for (const [key, row] of this.rows) if (!next.has(key)) looked.drop(row.top);
-    for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.top);
-    this.rows = next;
-    looked.take(mine, view.opened !== null);
+    const next = this.rows = rowsOf(this.ctx, looked, this.rows, mine, view.opened !== null, this.place);
     const node = (c: Card) => next.get(c.card)!.node;
     put(this.othersList, waiting.map(node));
     put(this.cardList, here.map(node));

@@ -38,13 +38,14 @@ def last_day() -> dict[str, object]:
 
 def ends() -> dict[str, object]:
     """A store at each end: empty and drawn on, full and fed, untouched, balanced, without a cap, very slow, and never counted. Then one that
-    comes by a claim, and an empty one that three things went out for."""
+    comes by a claim, and an empty one whose lamp is out."""
     rows = [
         store(STORES[0], 0, 40, [source(0, "Sorting, row 1", 250), DAMP]), store(STORES[1], 40, 40, [source(1, "Mixing", 1250)]),
         store(STORES[2], 7, 40, []), store(STORES[3], 9, 40, [source(3, "Pressing", 750), DAMP]),
         store(STORES[4], 1204, None, [source(4, "Marbles come back by themselves", 5000)]), store(STORES[5], 6, 40, [source("e5", "Moths", -4)]),
         store(STORES[6], 0, None, [], now=None), store(STORES[7], 18, None, [], rated=False),
-        store(Thing(id="s08", name="lamp wicks"), 0, 40, [], went_out=["the porch lamp", "the stove", "the kiln"]),
+        store(Thing(id="s08", name="lamp wicks"), 0, 40, [],
+              drains=[a.Drain(id="e6", name="The porch lamp", gets_none=True, rate=1000, movable=False, source="e6")]),
     ]
     return {"stores": rows}
 

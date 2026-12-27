@@ -26,9 +26,6 @@ assert.equal(next(p).querySelectorAll(".tq-row").length, 3);
 assert.equal(onScreen(next(p).querySelector(".tq-foot")!), false, "no second way to add");
 assert.equal((await sent(p, () => { press(next(p).querySelector(".tq-side")!); })).length, 1);
 
-// no otherwise rule, and no mix for it: last
-p = await up([MIX], (v) => ({ ...v, days: v.days.map((d, i) => (i ? d : { ...d, active: null })) }));
-assert.deepEqual(order(p), ["rule", "next"]);
 
 // nothing can wait yet: no row
 p = await up([MIX, OTHER], (v) => ({ ...v, queued: [], queued_on: null, mixes: v.mixes.slice(0, 1), cards: v.cards.map((c) => ({ ...c, queue_as: null })) }));

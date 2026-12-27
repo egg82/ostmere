@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { changed, noteBox, page, payload, pressed, set, upNote, wait, watching, type Page } from "./page";
+import { changed, noteBox, openStores, page, payload, pressed, set, upNote, wait, watching, type Page } from "./page";
 
 type Shown = Wire["Shown"];
 const hard = payload<Shown>("talk/hard");
@@ -23,12 +23,12 @@ const notes = hard.view.notes;
 const calm: Shown = { ...hard, view: { ...hard.view, questions: [] } };
 let p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve(calm); });
 const boxes = (): number => fakeDocument.body.querySelectorAll(".note").length;
-set(p, ".head-tiles");
+set(p, '.tab[data-tab="stores"]');
 await pressed();
 assert.equal(boxes(), 1);
 const first = upNote();
-assert.ok(notes.some((n) => n.line === first), "no note is up by the tiles");
-one(p, '.head-tile[data-card="stores"]').click();
+assert.ok(notes.some((n) => n.line === first), "no note is up by the Stores tab");
+openStores(p.root);
 assert.ok(all(p, ".store-row").length > 0, "the stores aren't open");
 set(p, ".store-row");
 await pressed();

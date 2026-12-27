@@ -1,11 +1,11 @@
-// What stands above every screen: the goal, the needs that are on, the season and the stores (SC44 to SC46). A scene has the goal alone. To add a
+// What stands above every screen: the goal, the needs that are on and the season (SC44, SC45). A scene has the goal alone. To add a
 // card, write a Folded and add its row to FOLDED; its tile stands beside the others and its panel opens under them.
-import { el, setText } from "../../ui/dom";
+import { el } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
-import type { ScreenContext, View, Where } from "../shell/screen";
+import type { ScreenContext, View } from "../shell/screen";
 import type { Frame } from "../frame/frame";
-import { phone, scrolled, scrollPage, wide } from "../frame/scroll";
+import { phone, wide } from "../frame/scroll";
 import { CampBar } from "./camp";
 import { ComingLine } from "./coming";
 import { FeltRow } from "./felt";
@@ -14,7 +14,6 @@ import { LowLine } from "./low";
 import { NeedPanel } from "./need";
 import { turned } from "./rates";
 import { seasonCard } from "./season";
-import { storesCard } from "./stores";
 
 export interface Folded {
   readonly panel: HTMLElement;
@@ -22,11 +21,9 @@ export interface Folded {
   draw(view: View): Node[] | null;
   /** The player has the panel open. */
   opened?(view: View): void;
-  /** Brings this one on screen. The panel is open. */
-  bring?(id: string): void;
 }
 
-const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ id: "season", make: seasonCard }, { id: "stores", make: storesCard }];
+const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ id: "season", make: seasonCard }];
 /** What `open` names where it is a need. */
 const NEED = "need:";
 /** Whether this page has the line for a store (SC78). */
@@ -42,12 +39,7 @@ export class Head {
   private readonly low: LowLine;
   private readonly tiles = el("div", "head-tiles");
   private readonly cards;
-  private readonly layer = new Layer(() => { this.back(); });
-  /** Where the player was when a link opened the stores, to go back to. Null: no link did. */
-  private from: number | null = null;
-  /** The need that was open then, which Back opens again. */
-  private was: string | null = null;
-  private readonly return = el("button", "head-back");
+  private readonly layer = new Layer(() => { this.unfold(null); });
   /** The screen an open panel stands over, as reported. Null: none is open. */
   private below: string | null = null;
   private open: string | null = null;
@@ -59,7 +51,7 @@ export class Head {
     this.felt = new FeltRow((need) => { this.unfold(this.open === NEED + need ? null : NEED + need); });
     this.need = new NeedPanel(ctx);
     this.coming = new ComingLine(ctx);
-    this.low = new LowLine(ctx, (id, at) => { if (wide()) ctx.goTo({ page: "store", id, at }); else this.toStore(id); });
+    this.low = new LowLine(ctx, (id, at) => { ctx.goTo({ page: "store", id, at }); });
     this.cards = FOLDED.map(({ id, make }) => {
       const card = make(ctx), tile = el("button", "head-tile");
       tile.type = "button";
@@ -68,9 +60,7 @@ export class Head {
       card.panel.classList.add("head-panel");
       return { id, card, tile };
     });
-    this.return.type = "button";
-    this.return.addEventListener("click", () => { this.back(); });
-    this.tiles.append(...this.cards.map((c) => c.tile), this.return);
+    this.tiles.append(...this.cards.map((c) => c.tile));
     frame.fill(this.goal.node, [this.felt.node, this.need.node, this.camp.node], this.coming.node, this.low.node, [this.tiles, ...this.cards.map((c) => c.card.panel)]);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
@@ -107,25 +97,9 @@ export class Head {
     return wide() ? 0 : this.goal.node.getBoundingClientRect().bottom;
   }
 
-  /** For a press that leads to another page: an open need shuts (SC83), and in one column whatever else would stand over that page.
-   *  A store opens under the head itself (toStore). */
-  shut(page: Where["page"]): void {
-    if (page !== "store" && (this.openNeed() !== null || !wide())) this.unfold(null);
-  }
-
-  /** Opens the stores at this one. */
-  toStore(id: string): void {
-    if (this.frame.toStore(id)) return;
-    this.from ??= scrolled();
-    if (this.openNeed()) this.was = this.open;
-    this.unfold("stores");
-    this.cards.find((c) => c.id === "stores")?.card.bring?.(id);
-  }
-
-  private back(): void {
-    const { from, was } = this;
-    this.unfold(was);
-    if (from !== null) scrollPage(from);
+  /** For a press that leads to another page: an open need shuts (SC83), and in one column whatever else would stand over that page. */
+  shut(): void {
+    if (this.openNeed() !== null || !wide()) this.unfold(null);
   }
 
   private openNeed(): string | null {
@@ -156,9 +130,6 @@ export class Head {
 
   private unfold(id: string | null): void {
     this.open = id;
-    if (id !== "stores") this.from = this.was = null;
-    this.return.hidden = this.from === null;
-    if (this.shown) setText(this.return, this.ctx.word("back"));
     this.tiles.classList.toggle("unfolded", id !== null);
     for (const c of this.cards) {
       c.tile.setAttribute("aria-expanded", String(c.id === id));

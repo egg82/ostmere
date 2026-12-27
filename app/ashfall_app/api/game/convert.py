@@ -3,10 +3,10 @@ from collections.abc import Iterable
 
 from ...economy.steps import Landing
 from ...game.actions import OrderList
-from ...game.screen import View
+from ...game.screen import EATING, View
 from ...game.told import FeltOutView, FeltView, SeasonView
 from ...game.work import REST, TURNED_AWAY, Named
-from . import around, view, work
+from . import around, questions, view, words
 from .day import days
 from .answers import BookShown
 from .convert_days import bar, bill, day, mix, row, tap_rule
@@ -27,7 +27,7 @@ def wire_view(v: View) -> view.View:
         end=end(v.end) if v.end else None, ended=[ended(n, e) for e in v.ended], top_line=line(v.top_line) if v.top_line else None, stood=[line(s) for s in v.stood], talk=[talk_line(s) for s in v.talk],
         notes=[note(x) for x in v.notes], questions=_questions(n, v), changeable=_changeable(n, v),
         cards=[card(n, c) for c in v.cards], others_jobs=list(v.others_jobs), stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
-        queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, queued_can=v.queue.can, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes], spare_mixes=sorted(v.spare_mixes), stop_lesson=v.stop_lesson,
+        queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, queued_can=v.queue.can, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes], spare_mixes=sorted(v.spare_mixes), stop_lesson=v.stop_lesson, away_on=v.away_on,
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
         roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[_felt(n, f) for f in v.felt],
         rule_needs=[days.RuleNeed(need=x.state, name=x.name, met_by=n.things(Named.CARD, x.cards)) for x in v.rule_needs],
@@ -68,22 +68,22 @@ def landings(n: Names, rows: Iterable[Landing]) -> list[around.Landing]:
                            short_of=None if x.short_of is None else n.thing(Named.STORE, x.short_of)) for x in rows]
 
 
-def _questions(n: Names, v: View) -> list[work.Question]:
+def _questions(n: Names, v: View) -> list[questions.Question]:
     asked = sorted((q for q in v.questions if not q.change), key=lambda q: -q.asked_days)
-    return [work.Question(
+    return [questions.Question(
         question=q.question, asks=n.things(Named.PERSON, q.asks), place=q.place, paragraphs=list(q.lines), answers=answers(n, q),
         told=q.told, asked_days=q.asked_days, new=q.new, again=q.again, holds=q.holds,
         soon=q.soon and not q.again and q.holds is None, links=[link(k) for k in q.links],
     ) for q in asked]
 
 
-def _changeable(n: Names, v: View) -> list[work.Changeable]:
-    out: list[work.Changeable] = []
+def _changeable(n: Names, v: View) -> list[questions.Changeable]:
+    out: list[questions.Changeable] = []
     for q in v.questions:
         if not q.change:
             continue
-        out.append(work.Changeable(question=q.question, place=q.place, person=q.about, paragraphs=list(q.lines),
-                                   answers=answers(n, q), told=q.told, row_line=q.row_line or "", in_full=list(q.in_full)))
+        out.append(questions.Changeable(question=q.question, place=q.place, beside=words.Beside(to=q.beside.to, id=q.beside.id),
+                                   asks=n.things(Named.PERSON, q.asks), paragraphs=list(q.lines), answers=answers(n, q), told=q.told, row_line=q.row_line or "", in_full=list(q.in_full)))
     return out
 
 
@@ -94,7 +94,8 @@ def _store(n: Names, v: View, i: int) -> around.Store:
         new=s.new, now=None if s.now is None else n.motion(s.now), cap=s.cap, fills_at=s.fills_at, empties_at=s.empties_at, rate_until=s.rate_until,
         sources=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
         wants=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.wants],
-        split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split], rated=s.rated, rounded_up=s.rounded_up, find=s.find, went_out=list(s.went_out),
+        split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split], rated=s.rated, rounded_up=s.rounded_up, find=s.find,
+        drains=[around.Drain(id=x.id, name=None if x.id == EATING else n(Named.SOURCE, REST if x.row is None else x.row), gets_none=x.out, rate=x.rate, movable=x.movable, source=x.row) for x in s.drains],
         wolves=s.raid, carted=s.carted,
         held_by=[around.HeldUnits(card=card, name=n(Named.CARD, card), units=units) for card, units in s.held],
     )

@@ -2,6 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { stoppedSaid } from "../says";
 import { heldAt, itemsHeld, itemsStored } from "../../shell/amounts";
+import { partOpen } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import { emptied, noMixOn, percent } from "../facts";
 import { afterJob } from "../list/list";
@@ -10,7 +11,7 @@ import type { RuleShown, Thing } from "./row";
 import { andGroups, useGroups, useId, waitGroups, waitId } from "./rulechoices";
 import { onStore, type Draft, type Rule, type Slot, type StoreRule } from "./ruleset";
 
-/** The row of a rule that isn't in the list yet, and of the mix for otherwise where no rule says it. */
+/** The row of a rule that isn't in the list yet, and of otherwise where no rule says it: its mix, or the way to a first one. */
 export const DRAFT = -1;
 export const FALLBACK = -2;
 
@@ -92,7 +93,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   const { view, day } = seen, { when, and_when } = rule;
   const follows = (slot: Slot, w: Rule["when"] | null | undefined): boolean => !!and_when && onStore(w) && !set(slot) && untouched(w, capOf(view, w.store));
   // what is for otherwise runs only while no job of the player's, and no mix of their queue's, has the day
-  const rest = day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
+  const rest = rule.kind !== null && day.rule_on === null && day.job === null && !noMixOn(day) && day.running === day.active;
   const stopped = rule.kind === "mix" ? stoppedSaid(ctx, view.mixes.find((m) => m.mix === rule.mix)) : "";
   const on = id === FALLBACK ? rest && !stopped : n >= 0 && day.rule_on === n && !noMixOn(day);   // the server runs no rule of a stopped mix
   return {
@@ -102,7 +103,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     follows: { when: follows("when", when), and_when: follows("and_when", and_when) },
     runs: rule.kind === "tap" ? rule.name ?? view.cards.find((c) => c.card === rule.card)?.name ?? "" : rule.kind === "mix" ? view.mixes.find((m) => m.mix === rule.mix)?.name ?? "" : "",
     why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "",
-    stopped,
+    stopped: stopped || (day.kind === "town_mix" && rule.kind === null && id === FALLBACK ? ctx.word("town_open") : ""),
     on,
     passed: day.passed.includes(n) || day.jobs_over.includes(n),
     open: open === id,
@@ -116,12 +117,18 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
   };
 }
 
+/** Otherwise where no rule says it. */
+export const otherwise = (mix: string | null): Draft => {
+  const when = { kind: "otherwise" as const };
+  return mix === null ? { kind: null, when, and_when: null } : { kind: "mix", when, and_when: null, mix };
+};
+
 /** The list's rows in order: the rules, the new one before otherwise, and otherwise's mix where no rule says it. */
 export function entries(seen: Shown, draft: Draft | null, idAt: (n: number) => number): Entry[] {
   const { rules, active } = seen.day;
   const out: Omit<Entry, "number">[] = rules.map((rule, n) => ({ rule, id: idAt(n), n }));
   const other = rules.findIndex((r) => r.when.kind === "otherwise");
   if (draft) out.splice(other < 0 ? out.length : other, 0, { rule: draft, id: DRAFT, n: DRAFT });
-  if (other < 0 && active !== null) out.push({ rule: { kind: "mix", when: { kind: "otherwise" }, and_when: null, mix: active }, id: FALLBACK, n: FALLBACK });
+  if (other < 0 && (active !== null || partOpen(seen.view, "mix"))) out.push({ rule: otherwise(active), id: FALLBACK, n: FALLBACK });
   return out.map((e, at) => ({ ...e, number: e.rule.when?.kind === "otherwise" ? "" : String(at + 1) }));
 }

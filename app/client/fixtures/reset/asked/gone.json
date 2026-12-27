@@ -75,7 +75,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks_job": false
      },
      {
       "answer": "a5",
@@ -99,7 +100,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks_job": false
      },
      {
       "answer": "a6",
@@ -123,7 +125,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks_job": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -168,7 +171,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": true
+      "stands": true,
+      "picks_job": false
      },
      {
       "answer": "a8",
@@ -184,7 +188,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks_job": false
      }
     ],
     "told": "Somebody will remember what you say.",
@@ -206,7 +211,11 @@
    {
     "question": "q4",
     "place": "l1",
-    "person": null,
+    "beside": {
+     "to": "place",
+     "id": "l1"
+    },
+    "asks": [],
     "paragraphs": [
      "Who keeps the key to the paint shed?"
     ],
@@ -225,7 +234,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": true
+      "stands": true,
+      "picks_job": false
      },
      {
       "answer": "a10",
@@ -250,7 +260,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks_job": false
      }
     ],
     "told": "She'll notice.",
@@ -262,7 +273,11 @@
    {
     "question": "q4",
     "place": "l1",
-    "person": "p00",
+    "beside": {
+     "to": "person",
+     "id": "p00"
+    },
+    "asks": [],
     "paragraphs": [
      "Who keeps the key to the paint shed?"
     ],
@@ -281,7 +296,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": true
+      "stands": true,
+      "picks_job": false
      },
      {
       "answer": "a10",
@@ -306,7 +322,8 @@
       "work_name": null,
       "work_one": null,
       "blocked": null,
-      "stands": false
+      "stands": false,
+      "picks_job": false
      }
     ],
     "told": "She'll notice.",
@@ -372,6 +389,8 @@
     "one_place": false,
     "every_job": false,
     "unfilled": null,
+    "needs_home": false,
+    "all_day": false,
     "nobody_on": false,
     "no_room": false,
     "laid_for": null,
@@ -467,6 +486,8 @@
     "one_place": false,
     "every_job": false,
     "unfilled": null,
+    "needs_home": false,
+    "all_day": false,
     "nobody_on": false,
     "no_room": false,
     "laid_for": null,
@@ -562,6 +583,8 @@
     "one_place": false,
     "every_job": false,
     "unfilled": null,
+    "needs_home": false,
+    "all_day": false,
     "nobody_on": false,
     "no_room": false,
     "laid_for": null,
@@ -637,7 +660,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    },
    {
@@ -677,7 +700,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    },
    {
@@ -717,7 +740,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    },
    {
@@ -752,7 +775,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    },
    {
@@ -792,7 +815,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    },
    {
@@ -832,7 +855,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    },
    {
@@ -881,7 +904,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    },
    {
@@ -924,7 +947,7 @@
     "rated": true,
     "rounded_up": false,
     "find": false,
-    "went_out": [],
+    "drains": [],
     "wolves": null
    }
   ],
@@ -1545,6 +1568,7 @@
    }
   ],
   "opened": null,
+  "away_on": null,
   "stop_lesson": false,
   "own_words": [
    {
@@ -1774,6 +1798,10 @@
    {
     "word": "wasted",
     "text": "{n} {item} an hour wasted"
+   },
+   {
+    "word": "hands_wasted",
+    "text": "There's no room for more {item}, and somebody is still working on it."
    },
    {
     "word": "goal_in",
@@ -2064,6 +2092,22 @@
     "text": "empty"
    },
    {
+    "word": "drain_fed",
+    "text": "fed"
+   },
+   {
+    "word": "drain_low",
+    "text": "low"
+   },
+   {
+    "word": "drain_out",
+    "text": "out"
+   },
+   {
+    "word": "drain_eating",
+    "text": "eating"
+   },
+   {
     "word": "full",
     "text": "full"
    },
@@ -2086,6 +2130,22 @@
    {
     "word": "ran_out_all",
     "text": "Nothing left for: {card}. Your mix has nothing to do now."
+   },
+   {
+    "word": "away_home",
+    "text": "{where}, home in {t}"
+   },
+   {
+    "word": "picked_next",
+    "text": "It goes to the top of Next, and starts as soon as you have what it takes."
+   },
+   {
+    "word": "picked_row",
+    "text": "You said you'd do this, so it stays here until it starts."
+   },
+   {
+    "word": "picked_gone",
+    "text": "Off the list, because it can't be done any more: {card}"
    },
    {
     "word": "stopped_edit",
@@ -2170,6 +2230,10 @@
    {
     "word": "heading/who_is_on",
     "text": "Who's on it"
+   },
+   {
+    "word": "heading/day_now",
+    "text": "Now"
    },
    {
     "word": "new_mix",
@@ -2506,10 +2570,6 @@
    {
     "word": "stores_more",
     "text": "{n} more stores"
-   },
-   {
-    "word": "wood_out",
-    "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
    {
     "word": "not_counted",

@@ -1,19 +1,21 @@
 // The page when nothing plays: the newest question, the tabs, and the page of the one that is open. To add a tab, add its row to TABS.
-import { scrollPage, wide } from "../frame/scroll";
+import { phone, scrollPage, wide } from "../frame/scroll";
 import { noteScreen } from "../../telemetry";
 import { el, setText } from "../../ui/dom";
 import { freshStores, storesTab } from "../head/storespage";
 import { bookTab } from "../book/book";
 import { keptOf } from "../book/kept";
 import { browserStore, Drafts } from "../mixes/drafts";
+import { handsRow } from "../mixes/hands";
 import { dayOver } from "../mixes/over";
 import { Newest } from "../questions/newest";
 import { rulesTab } from "../mixes/rules/page";
 import { placesTab } from "../places/list";
 import { placePage } from "../places/page";
+import { queueList, type QueueList } from "../queue/list";
 import { TOWN } from "../places/town";
 import { newCards, newOnTown, workPage } from "../work/work";
-import { partOpen, storesShown, townOpen } from "./parts";
+import { bookOpen, storesShown, townOpen } from "./parts";
 import type { Screen, ScreenContext, TabId, View, Where } from "./screen";
 import type { Frame } from "../frame/frame";
 import { trailBar } from "./trail";
@@ -25,6 +27,9 @@ export interface TabContext extends ScreenContext {
   toDay(owner: string, mix?: string, made?: (mix: string) => void): void;
   /** The mixes as they were left, not saved. */
   readonly drafts: Drafts;
+  /** A phone's strip by the thumb (mixes/hands.ts) and the Next it opens. Tasks, Stores and Town have them (983). */
+  readonly hands: ReturnType<typeof handsRow>;
+  readonly queue: QueueList;
   /** Over everything else in a wide page's panel (frame/frame.ts). */
   readonly lead: HTMLElement;
   /** The tab's screen has turned to another of its pages, or looked at something: its count and where the player is. */
@@ -68,8 +73,8 @@ interface TabRow {
 
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, idle: (view) => (view.days[0]?.stands_idle ? "hands_idle" : null), make: workPage },
-  { id: "stores", word: "tab_stores", there: (view) => wide() && storesShown(view).length > 0, count: freshStores, make: storesTab },
-  { id: "town", word: "tab_town", count: newOnTown, idle: (view) => (view.people.some((p) => p.stands_idle) ? "somebody_idle" : null), make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
+  { id: "stores", word: "tab_stores", there: (view) => storesShown(view).length > 0, count: freshStores, make: storesTab },
+  { id: "town", word: "tab_town", count: newOnTown, idle: (view) => (view.people.some((p) => p.stands_idle) ? "somebody_idle" : null), make: (ctx) => placePage(ctx, TOWN) },
   { id: "rules", word: "rules", count: () => 0, make: rulesTab },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
   { id: "book", word: "tab_book", count: (v, ctx) => keptOf(ctx.actions).unread(v).length, make: bookTab },
@@ -92,7 +97,8 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
   if (up) t.button.setAttribute("aria-current", "page");
   else t.button.removeAttribute("aria-current");
   setText(t.word, ctx.word(t.row.word));
-  const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true;
+  // a Book with Settings alone in it is not the Book opening: no New on it, and none spent
+  const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true && (t.row.id !== "book" || bookOpen(next));
   if (up) ctx.fresh.open(t.row.id, opens);
   const first = ctx.fresh.marked(t.row.id, opens);
   t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
@@ -104,6 +110,14 @@ function drawIdle(ctx: ScreenContext, t: ReturnType<typeof tabButton>, view: Vie
   const said = t.row.idle?.(view) ?? null;
   t.button.classList.toggle("idle-mark", said !== null);
   setText(t.heard, said === null ? "" : ` ${ctx.word(said)}`);
+}
+
+/** The tabs there are. `town`: the `wide()` that Town last had something on it in. */
+function tabsUp<T extends { row: TabRow }>(tabs: readonly T[], view: View, town: boolean | null): readonly T[] {
+  const opened = tabs.filter((t) => (t.row.id === "book" ? bookOpen(view) : t.row.there?.(view) ?? view.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "town" || town === wide()));
+  const first = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
+  // one column's settings are in the Book (SC79), so its tab is there from the start
+  return wide() ? first : tabs.filter((t) => t.row.id === "book" || first.includes(t));
 }
 
 /** Turns to a page and starts at its top. A keyboard in `home` that the turn takes away is put at the page's title. */
@@ -137,6 +151,21 @@ function linkedDay(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw
   };
 }
 
+/** What every tab is given. The strip by the thumb and its Next are Tasks' to draw (work/work.ts); `lend` puts them under a phone's
+ *  Stores and Town, in `page`. */
+function tabContext(ctx: ScreenContext, own: Pick<TabContext, "toDay" | "recount" | "lead">, page: HTMLElement) {
+  const drafts = new Drafts(browserStore()), queue = queueList(ctx), hands = handsRow(ctx, drafts, own.toDay, queue);
+  const tabCtx: TabContext = { ...ctx, ...own, drafts, hands, queue };
+  function lend(next: View): void {
+    if (!phone()) { hands.node.remove(); return; }
+    const seen = ctx.last.of(next, false);
+    hands.draw(seen);
+    queue.draw(seen, false);
+    if (hands.node.parentNode !== page) page.append(hands.node);
+  }
+  return { tabCtx, lend };
+}
+
 /** Opens on the first tab there is, which is the work page. */
 export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   const node = el("div", "home-screen");
@@ -151,8 +180,8 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
   /** The `wide()` that Town last had something on it in: its tab stays while the page is so. */
   let town: boolean | null = null;
   const tabs = TABS.map((row) => tabButton(row, () => { ctx.more.close(); if (!node.isConnected) { ctx.toTab(row.id); return; } if (day.up) { forget(); day.close(); tabs.find((t) => t.row === row)!.button.focus({ preventScroll: true }); } if (row.id !== on) ctx.trail.clear(); go(row.id); open()?.tab?.tapped?.(); back.draw(); }));
-  const tabCtx: TabContext = { ...ctx, toDay, drafts: new Drafts(browserStore()), recount, lead: frame.lead };
-  nav.append(...tabs.map((t) => t.button), ctx.more.tab);
+  const { tabCtx, lend } = tabContext(ctx, { toDay, recount, lead: frame.lead }, page);
+  nav.append(...tabs.map((t) => t.button));
   node.append(newest.node, notes, page, back.node);
   frame.control(node, page, nav, ctx.more.foot);
   const open = (): (typeof tabs)[number] | undefined => tabs.find((t) => t.row.id === on);
@@ -163,7 +192,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (view) { open()?.tab?.away?.(); day.open(owner, view, mix, made, part); frame.draw(view, false); }
   }
 
-  /** Only what a tab has: a card, a skill, the town's page, a wide page's store, a day's rules or a page of the Book. Another place opens over the page, and one column's stores above it. */
+  /** Only what a tab has: a card, a skill, the town's page, a store, a day's rules or a page of the Book. Another place opens over the page. */
   function goTo(to: Where): void {
     forget(); day.close();   // another link leaves the day: that is no Back
     if (to.page === "rules") { go("rules"); open()?.tab?.showDay?.(to.id); open()?.tab?.showRule?.(to); return; }
@@ -196,13 +225,13 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     day.tidy(next); for (const t of tabs) drawIdle(ctx, t, next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     if (townOpen(next)) town = wide();
-    const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town === wide()));
-    const usable = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
+    const usable = tabsUp(tabs, next, town);
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
-    if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
+    if ((on !== "rules" && !usable.some((t) => t.row.id === on)) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }   // Town opens a day before the Rules tab is there (SC84)
     newest.draw(next, on!);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
-    nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds "More", from the first screen on
+    if (on === "stores" || on === "town") lend(next);
+    nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds the Book, from the first screen on
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
     frame.draw(next, true);

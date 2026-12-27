@@ -3,6 +3,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from ...design.cards import Card
+from ...design.conditions import Atom, Condition, Fact, Facts, Join, Op
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
@@ -27,6 +28,10 @@ from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, r
 from .mixes import Runs, before_next, controlling, queued_mix, retired, rule_holds, runs, shares_now, shares_of
 from .pace import paced
 from .until import done_turns, is_there, queued_share
+
+
+PICKED_GONE = "picked_gone:"
+"""Before the card's id in the tallies: it left Next without having started, which the strip still has to say."""
 
 
 def begins(town: Town) -> Economy:
@@ -78,11 +83,20 @@ def _left(town: Town) -> Economy:
     for n in reversed(range(len(counted_off))):
         counted_off = _stage_off(town, counted_off, n)
     queue = tuple(entry for entry in counted_off if not _gone(town, entry))
+    unstarted = {PICKED_GONE + e.card: 1 for e in counted_off if isinstance(e, QueuedTap) and _gone(town, e) and _unstarted(town, e)}
     while (head := controlling(_queued(town, queue))) and isinstance(head, QueuedMix) and is_there(town, head.until):
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
     free = untapped(economy) if now and (ended or _gone(town, now[1])) else economy
-    return replace(free, orders=replace(economy.orders, queue=queue))
+    return replace(free, orders=replace(economy.orders, queue=queue), tallies={**free.tallies, **unstarted})
+
+
+def _unstarted(town: Town, entry: Queued) -> bool:
+    """An answer picked it and nothing of it was ever begun or paid for (SC81)."""
+    if not isinstance(entry, QueuedTap) or not entry.answered or entry.began is not None:
+        return False
+    state = state_of(town.economy, entry.card)
+    return not state.stage and not state.paid and not state.work
 
 
 def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, ...]:
@@ -130,8 +144,24 @@ def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:
 
 def _gone(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
-        return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card]) or retired(town, entry.card)
-    return isinstance(entry, QueuedRun) and retired(town, entry.card)
+        return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card]) or _never_again(town, entry.card)
+    return isinstance(entry, QueuedRun) and _never_again(town, entry.card)
+
+
+def _never_again(town: Town, card: CardId) -> bool:
+    """Retired, or a later stretch has closed it for good (EN34). Whoever is out on a closed one finishes it."""
+    if retired(town, card):
+        return True
+    state = state_of(town.economy, card)
+    return not under_way(state) and not state.trip and any(
+        card in close.cards and _lasts(close.when, town.facts) for stretch in town.plan.catalogue.stretches for close in stretch.closes)
+
+
+def _lasts(when: Condition, facts: Facts) -> bool:
+    """It holds by what has been seen or done, which stays so. A season or a state can turn back, so a close by one only shuts for now."""
+    if isinstance(when, Join):
+        return (all if when.every else any)(_lasts(part, facts) for part in when.parts)
+    return isinstance(when, Atom) and when.fact in (Fact.SEEN, Fact.DONE) and when.op is Op.TRUE and facts.holds(when)
 
 
 def _next(town: Town) -> Economy:

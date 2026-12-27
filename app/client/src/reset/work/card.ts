@@ -1,8 +1,9 @@
 // One card: a row, which a tap starts where it can (SC23), and a sheet over the page for what the row has no room for.
-import { el, setText } from "../../ui/dom";
+import { el, rekey, setText } from "../../ui/dom";
 import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
 import { resultOf, told } from "../party/ended";
+import { changeableOn } from "../questions/changeable";
 import { queueWay } from "../queue/way";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
@@ -129,11 +130,12 @@ export class CardRow {
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
-    this.more.hidden = fixed;
+    this.more.hidden = fixed && changeableOn(view, { card: card.card }).length === 0;
     this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
     const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);
+    this.node.classList.toggle("needs-home", card.needs_home);
     this.node.classList.toggle("by-mix", hue !== null);
     for (let i = 0; i < HUES; i++) this.node.classList.toggle(hueOf(i), hueOf(i) === hue);
     this.way.draw(card, view);
@@ -209,4 +211,15 @@ export class CardRow {
   private redraw(): void {
     if (this.shown) this.draw(this.shown.card, this.shown.view, this.shown.placed);
   }
+}
+
+/** The rows of these cards: a card that had one keeps it, and `looked` is told which are on the page. A new one is still to be drawn. */
+export function rowsOf(ctx: ScreenContext, looked: Looked, rows: Map<string, CardRow>, cards: Card[], opening: boolean, here: string | null = null): Map<string, CardRow> {
+  // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
+  for (const [id, row] of rows) if (!cards.some((c) => c.card === id)) row.shut();
+  const next = rekey(cards, (c) => c.card, rows, (c) => new CardRow(ctx, looked, c.card, here));
+  for (const [key, row] of rows) if (!next.has(key)) looked.drop(row.top);
+  for (const [key, row] of next) if (!rows.has(key)) looked.follow(row.top);
+  looked.take(cards, opening);
+  return next;
 }

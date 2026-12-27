@@ -90,7 +90,7 @@ class DaySpoken(Spoken):
 
 @dataclass(frozen=True)
 class Beside:
-    """The thing a note stands beside. Nothing of the note's text is tapped for it, so it has no words."""
+    """The thing that a note or a changeable answer's row stands beside. It has no words: nothing of a text is tapped for it."""
 
     to: LinkTo
     id: str

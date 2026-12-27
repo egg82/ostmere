@@ -1,6 +1,6 @@
 """Pieces of the made-up payloads (made.py). Nothing here is from the sheets: the people, places and words are invented for the
 screens to be tried on, and one id is never a name."""
-from ashfall_app.api.game import around as a, picture as p, words as w, work as k
+from ashfall_app.api.game import around as a, picture as p, questions as qs, words as w, work as k
 from ashfall_app.api.game.day import days as d
 from ashfall_app.api.game.base import Amount, Motion, Price, Progress, Thing
 from ashfall_app.engine.core.units import QUANTITY_SCALE as Q
@@ -58,7 +58,7 @@ def store(thing: Thing, have: float, cap: int | None, sources: list[a.Source], *
     """The rate is what the sources come to, and the times follow from it, so neither can be written wrong."""
     rate, units, most = sum(x.rate for x in sources), int(have * Q), None if cap is None else cap * Q
     base = {
-        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "held_by": [], "wants": [], "rated": True, "rounded_up": False, "find": False, "went_out": [], "wolves": None, "carted": 0, "rate_until": None,
+        "store": thing.id, "name": thing.name, "at_place": None, "new": False, "cap": most, "sources": sources, "made_by": [], "split": [], "held_by": [], "wants": [], "drains": [], "rated": True, "rounded_up": False, "find": False, "wolves": None, "carted": 0, "rate_until": None,
         "now": Motion(since=NOW, value=units, rate=rate, limit=0 if rate < 0 else most),
         "fills_at": NOW + (most - units) // rate if most is not None and rate > 0 and units < most else None,
         "empties_at": NOW + units // -rate if rate < 0 and units > 0 else None,
@@ -85,7 +85,7 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
         paragraphs=["Two coats, and a day to dry between them."], upside=None, at_place=TOWN, group=group, changes=[], matters=Matters.PRICE, stage=1,
         stages=[k.Stage(stage=1, done=False, takes=[amount(1, 6)], waits=[])], price=[price(1, 6, 9)], price_if_tapped=None,
         ready_at=None, back_at=None, out=[], least=0, most=0, if_empty=None, usual=[], settings=[], count=None, links=[], progress=None, work_a_day=None,
-        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, share_ask=False, tap_takes=None, rest_takes=None, steps=None, step_ends_at=None, in_next=0, no_room=False, laid_for=None, mixable=True, crews_job=False, theirs=None, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, goes_at=None, cannot_go=[], hurts=[], queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t for n, t in enumerate(STORES) if n == i], makes=[], makes_whole=[], hour=None, round_hour=None, fill=None,
+        work=6 * 3600, one_place=False, every_job=False, unfilled=None, nobody_on=False, all_day=False, needs_home=False, share_ask=False, tap_takes=None, rest_takes=None, steps=None, step_ends_at=None, in_next=0, no_room=False, laid_for=None, mixable=True, crews_job=False, theirs=None, one_tap=None, blocked=None, unmet_need=None, unmet_link=None, unmet_halves=None, goes_at=None, cannot_go=[], hurts=[], queue_as=None, may_queue=False, opens_at=None, glows=False, in_sight=False, times=None, gives=[t for n, t in enumerate(STORES) if n == i], makes=[], makes_whole=[], hour=None, round_hour=None, fill=None,
     )
     made = k.Card.model_validate({**{f: getattr(base, f) for f in k.Card.model_fields}, **over})
     if made.ready_at is None or "progress" in over:
@@ -94,10 +94,10 @@ def card(i: int, group: CardGroup | None = CardGroup.COULD_START, **over: object
     return made.model_copy(update={"progress": Progress(since=NOW, done_ms=whole - left, gain_ms=1000, whole_ms=whole)})
 
 
-def answer(i: int, button: str, text: str, **over: object) -> k.Answer:
-    base = {"answer": f"a{i}", "button": button, "sections": [k.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None, "work_one": None,
-            "blocked": None, "stands": False}
-    return k.Answer.model_validate({**base, **over})
+def answer(i: int, button: str, text: str, **over: object) -> qs.Answer:
+    base = {"answer": f"a{i}", "button": button, "sections": [qs.Section(heading=None, text=text)], "cost": [], "cost_work": 0, "work_name": None, "work_one": None,
+            "blocked": None, "stands": False, "picks_job": False}
+    return qs.Answer.model_validate({**base, **over})
 
 
 def day(i: int, crew: bool = False, **over: object) -> d.Day:

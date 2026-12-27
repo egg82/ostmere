@@ -65,6 +65,16 @@ class HeldUnits(Wire):
     units: Units
 
 
+class Drain(Wire):
+    id: Id
+    name: Words | None
+    """Null: what everybody eats."""
+    gets_none: bool
+    rate: Rate
+    movable: bool
+    source: Id | None
+
+
 class Store(Wire):
     store: Id
     name: Words
@@ -96,8 +106,8 @@ class Store(Wire):
     """True: what there is of it is said rounded up, so that 0 is only said when none is left. A price or a bar over it isn't."""
     find: bool
     """It comes by a find: the page lists it after the others, and not at all with none left."""
-    went_out: list[Words]
-    """What has gone out for want of it, in the order it went."""
+    drains: list[Drain]
+    """What takes from it all the time, the first fed first."""
     """Its rate is about to change, so the page says no time of when it fills or empties."""
     wolves: Words | None
     """How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."""

@@ -18,6 +18,7 @@ from ..economy.hands.by_share import lent
 from ..economy.hands.cut_in import busy_with
 from ..economy.hands.mixes import retired_in, spare
 from ..economy.hands.people import crews_now, day_key
+from ..economy.limits.held import draining
 from ..economy.loads.lying import by_load
 from ..economy.settling.notch import steps_of
 from ..economy.stages import between, counts_taps, finished, takes_hands, taps
@@ -27,7 +28,7 @@ from ..economy.stores import Town
 from ..story import steps
 from . import answers, sharing
 from .actions import (Action, ChangeSetting, DeleteMix, DropMix, GiveAnswer, OrderList, PayBill, PlacePeople, Refusal, RunMix, SaveMix, SceneShown, Send, SetOrder,
-                      SetQueue, SetRules, SizeCarts, SplitStore, StartShare, SaveOwn, NameTownMix, DeleteTownMix,
+                      SetQueue, SetRules, SizeCarts, SplitStore, FeedStore, StartShare, SaveOwn, NameTownMix, DeleteTownMix,
                       NewTownMix, Why)
 from .answers import Given
 from .calendar import since
@@ -38,6 +39,7 @@ from .save import Save
 from .sharing.asked import added, has, here, mix_asked, queue_asked, rules_asked
 from .sharing.town_mixes import can_not_move, town_mix_asked
 from .show.desk import desk
+from .show.head.drains import drains
 from .show.party import unnamed
 from .show.places.carts import offered
 from .show.picked import load_lacks, picked, tap_lacks
@@ -76,7 +78,7 @@ def _applied(save: Save, catalogue: Catalogue, change: Change, seam: Seam) -> Gi
     return Given(kept(replace(save, economy=step.economy), catalogue, step, seam), ())
 
 
-type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | NameTownMix | DeleteTownMix | SplitStore | SetOrder | PayBill | SizeCarts
+type _Order = Send | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | NameTownMix | DeleteTownMix | SplitStore | FeedStore | SetOrder | PayBill | SizeCarts
 
 
 def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: Seam) -> Change | Refusal:
@@ -111,6 +113,8 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
             return town_mix_asked(town, action)
         case SplitStore():
             return _split(save, catalogue, action, seam)
+        case FeedStore():
+            return _fed(save, catalogue, town, action, seam)
         case SetOrder():
             return _ordered(catalogue, town, action)
         case PayBill(line):
@@ -215,6 +219,17 @@ def _can_tap(town: Town, card: Card) -> bool:
     if busy_with(town) == card.id and counts_taps(card, town.facts):
         return card.stages is None or steps_of(town, card) is not None or state.stage + 1 < card.stages
     return taps(card, town.facts) and between(state, card) and (not state.tapped or takes_hands(card, town.facts)) or lent(town, card)
+
+
+def _fed(save: Save, catalogue: Catalogue, town: Town, action: FeedStore, seam: Seam) -> Change | Refusal:
+    """The page sends every line it shows, each once. One that it doesn't show keeps its place (985)."""
+    if len(set(action.order)) < len(action.order):
+        return Refusal(Why.BAD_SHAPE)
+    lines = {line.id for line in drains(desk(save, catalogue, seam), action.store) if line.movable}
+    if not lines or lines != set(action.order):
+        return Refusal(Why.GONE)
+    sent = iter(action.order)
+    return orders.StoreFed(action.store, tuple(next(sent) if name in lines else name for name in draining(town, action.store)))
 
 
 def _split(save: Save, catalogue: Catalogue, action: SplitStore, seam: Seam) -> Change | Refusal:
