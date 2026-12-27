@@ -133,9 +133,11 @@ def _short(d: Desk, card: Card) -> Refusal | None:
 
 
 def _waiting_lines(d: Desk, cards: Set[CardId], crews: bool) -> tuple[tuple[CardId, Refusal], ...]:
-    """The jobs in anybody's rows that a flag holds or that are short, and in a crew's the lines that a store holds too."""
+    """The jobs in anybody's rows that a flag holds or that are short, and in a crew's the lines that a store holds too. While a
+    scene is unread, a job the player has never looked at says nothing: its stores may be the scene's (Desk.cards)."""
+    looked = d.real.page.looked.cards
     return tuple((card.id, why) for card in d.catalogue.cards.values()
-                 if card.id in cards and (why := held_off(d.at.town, card) or _short(d, card) or (line_waits(d.at.town, card) if crews and card.standing else None)))
+                 if card.id in cards and (not d.held or card.id in looked) and (why := held_off(d.at.town, card) or _short(d, card) or (line_waits(d.at.town, card) if crews and card.standing else None)))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
