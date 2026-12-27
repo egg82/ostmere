@@ -19,7 +19,7 @@ OUT = StateTarget(StateId("out"))
 
 
 def day(loop: Played) -> list[tuple[str, float]]:
-    return [(p.source, float(p.of_day)) for p in parts_of(loop.now().town, (PLAYER,), {}, frozenset(), none_left).get(PLAYER, ())]
+    return [(p.source, float(p.of_day)) for p in parts_of(loop.now().town, (PLAYER,), {}, frozenset(), none_left, {}, ()).get(PLAYER, ())]
 
 
 def test_what_stands_is_held_every_day_by_how_many_there_are() -> None:

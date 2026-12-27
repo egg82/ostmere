@@ -29,7 +29,7 @@ def taken(made: Catalogue, rate: str, facts: dict[Name, Value], dark: bool = Fal
     loop = Loop(economy, made, facts_of(made, facts))
     if days:
         loop.run(days * 86_400)
-    parts = [p for p in parts_of(loop.now().town, (PLAYER,), {}, set(), none_left).get(PLAYER, ()) if p.source == rate]
+    parts = [p for p in parts_of(loop.now().town, (PLAYER,), {}, set(), none_left, {}, ()).get(PLAYER, ()) if p.source == rate]
     return float(sum(p.of_day for p in parts) * 24), float(sum(p.short for p in parts) * 24)
 
 
