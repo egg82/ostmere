@@ -1,13 +1,13 @@
 // A place's page (SC32), one for every place: its picture, the line that reaches it, its stores and counts, the
 // answers that can still be changed there, who is there and its cards. One that is finished or shut says what it became and keeps what happened (SC33).
-import { el, keyed, only, place as put, rekey, setText } from "../../ui/dom";
+import { el, keyed, only, place as put, setText } from "../../ui/dom";
 import { Stores } from "../head/stores";
 import { placeOf } from "../head/storeorder";
 import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { wide } from "../frame/scroll";
 import type { Screen, ScreenContext, View } from "../shell/screen";
 import { storesListed } from "../shell/parts";
-import { CardRow } from "../work/card";
+import { type CardRow, rowsOf } from "../work/card";
 import { counter } from "../work/count";
 import { othersWaiting, type Card } from "../work/facts";
 import { Looked } from "../work/looked";
@@ -172,13 +172,7 @@ class PlacePage implements Screen {
     const here = view.cards.filter((c) => c.at_place?.id === this.place && !waiting.includes(c)
       && (this.place !== TOWN || c.most > 0 || c.theirs !== null || c.group === null && c.settings.length > 0));
     const mine = [...waiting, ...here];
-    // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
-    for (const [id, row] of this.rows) if (!mine.some((c) => c.card === id)) row.shut();
-    const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.place));
-    for (const [key, row] of this.rows) if (!next.has(key)) looked.drop(row.top);
-    for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.top);
-    this.rows = next;
-    looked.take(mine, view.opened !== null);
+    const next = this.rows = rowsOf(this.ctx, looked, this.rows, mine, view.opened !== null, this.place);
     const node = (c: Card) => next.get(c.card)!.node;
     put(this.othersList, waiting.map(node));
     put(this.cardList, here.map(node));
