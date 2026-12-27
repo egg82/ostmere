@@ -20,7 +20,7 @@ export const WORDS = [
   "makes_none", "your_day", "day_of", "day_of_crew", "claims", "over", "free_people", "jobs_waiting", "per_hour", "fills", "empties", "steady",
   "store_empty", "full", "retired", "retired_heir", "ran_out", "ran_out_all", "stopped_edit", "stopped_add", "stopped_save", "heading/stores", "heading/people", "more", "less",
   "mix_moved", "keep_mine", "use_saved", "mix_users", "mix_finished", "mix_finished_idle", "time_rests", "heading/an_hour", "heading/which_mix",
-  "heading/name_mix", "delete_mix", "delete_mix_sure", "new_mix", "town_mix", "town_open", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
+  "heading/name_mix", "delete_mix", "delete_mix_sure", "delete_town_mix", "heading/who_is_on", "new_mix", "town_mix", "town_open", "first_mix", "mix_after", "delete_mix_ruled", "delete_yes", "delete_no", "sound_on", "sound_off", "nobody_on",
   "heading/finished", "heading/still_waiting", "heading/lost",
   "heading/book", "heading/done_cards", "heading/done_finished", "heading/long_work", "heading/talked", "heading/notes", "notes_empty", "journal_empty", "people_empty", "happened_empty",
   "book_next_new", "book_days", "heading/asked", "day_all", "heading/journal_pages", "heading/waiting_part",

@@ -6,6 +6,8 @@ import { picker, type Choice } from "../shell/pick/picker";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
 import { named } from "./hands";
+import { MOST } from "../work/who";
+import { face } from "../scene/face";
 import { shared } from "./facts";
 import { wholeJob } from "./job";
 import { mixList } from "./list/list";
@@ -30,6 +32,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   const node = el("header", "mix-head");
   const back = el("button", "quiet-button head-sign", "\u2039");
   const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users"), idle = el("p", "mt-idle idle-said"), has = el("span", "mt-r mt-has");
+  const crowd = townFaces(ctx);
   back.type = mix.type = "button";
   back.addEventListener("click", on.back);
   mix.append(name, el("span", "tq-chev"));
@@ -40,7 +43,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   let crews = "";
   crew.type = "button";
   crew.addEventListener("click", () => { on.crew(crews); });
-  node.append(back, person.node, list.node, has, crew, state, idle, users, job.node, list.said);
+  node.append(back, person.node, list.node, crowd.node, has, crew, state, idle, users, job.node, list.said);
 
   return {
     node,
@@ -64,7 +67,30 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       users.hidden = shown.users.length === 0;
       setText(users, ctx.word("mix_users", { people: listed(shown.users) }));
       list.draw(shown.view, shown.owner);
+      crowd.draw(shown.view, day);
       job.draw(shown.view, shown.owner);
+    },
+  };
+}
+
+/** A town mix's people under its name (SC84): a few faces and then how many more. */
+function townFaces(ctx: ScreenContext): { node: HTMLElement; draw(view: View, day: View["days"][number] | undefined): void } {
+  const node = el("p", "mt-faces");
+  let drawn = "";
+  return {
+    node,
+    draw: (view, day) => {
+      const on = day?.kind === "town_mix" ? day.person_ids.flatMap((id) => view.people.find((p) => p.person === id) ?? []) : [];
+      node.hidden = on.length === 0;
+      const what = JSON.stringify(on.map((p) => [p.person, p.face, p.name]));
+      if (what === drawn) return;
+      drawn = what;
+      const shown = on.slice(0, MOST), more = on.length - shown.length;
+      node.replaceChildren(...shown.map((p) => face(ctx.art, p.person, p.face, p.name)), el("span", "heard-only", shown.map((p) => p.name).join(", ")));
+      if (more === 0) return;
+      const sign = el("span", "", `+${more}`);
+      sign.setAttribute("aria-hidden", "true");
+      node.append(sign, el("span", "heard-only", `${ctx.word("more")}: ${more}`));
     },
   };
 }

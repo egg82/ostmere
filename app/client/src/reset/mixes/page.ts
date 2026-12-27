@@ -19,8 +19,9 @@ import { afterJob } from "./list/list";
 import { makersOf, offered } from "./editor/offered";
 import { shareRows } from "./editor/rows";
 import { inView, MixSends } from "./editor/sends";
-import { counted, dragged, evenly, kept, keyOf, listedDays, movedPart, nudged, past, refOf, shareOf, takenOut, townMixOf, withShare, type Part, type Ref } from "./shares";
-import { dayIdle, idleSaid, shown, stateOf } from "./editor/shown";
+import { counted, dragged, evenly, kept, keyOf, listedDays, movedPart, nudged, past, refOf, shareOf, takenOut, withShare, type Part, type Ref } from "./shares";
+import { dayIdle, headName, idleSaid, shown, stateOf, townIdle } from "./editor/shown";
+import { townPart } from "./editor/town";
 import { conflict } from "./editor/twice";
 import { rulesOpen } from "./rules/ruleset";
 
@@ -43,6 +44,7 @@ export class MixPage extends MixSends implements Screen {
   private readonly foot;
   private readonly plan;
   private readonly twice;
+  private readonly who;
   /** The mix to open on, until a view is there to open it. */
   private wanted: string | null = null;
   /** `wanted` is what a link out of this page left. */
@@ -92,14 +94,15 @@ export class MixPage extends MixSends implements Screen {
     this.foot = mixFoot(ctx, {
       rules: () => { ctx.goTo({ page: "rules", id: this.owner }); }, more: () => { this.ask("more"); },
       add: () => { this.adding = !this.adding; this.short = null; this.redraw(); },
-      undo: () => { this.edit(undone); }, save: () => { if (this.retry) this.retry(); else void this.save(); }, saveAll: () => { void this.save(true); },
+      undo: () => { if (this.now?.draft.steps.length) this.edit(undone); else this.who.takeBack(this.owner); }, save: () => { if (this.retry) this.retry(); else void this.save(); }, saveAll: () => { void this.save(true); },
     });
     this.sheet = askSheet(ctx, {
       rename: (name) => { void this.rename(name); }, saveNew: (name) => { void this.saveAs(name).then(() => { if (!this.asking) this.foot.more.focus(); }); }, drop: () => { this.ask("delete"); },
       evenly: () => { this.ask(null); this.edit((d) => stepped(d, past(d.now, this.now?.aside ?? null, (rest) => evenly(rest, this.now?.finished ?? [])), false)); },
-      yes: () => { if (this.now) void this.drop(this.now.mix.mix); }, no: () => { this.ask(null); this.foot.more.focus(); },
+      yes: () => { void this.dropAsked(); }, no: () => { this.ask(null); this.foot.more.focus(); },
     });
     this.plan = queuePlan(ctx);
+    this.who = townPart(ctx, (move, done) => this.send([move], null, done));
     this.twice = conflict(ctx, {
       take: () => { if (this.now) this.drafts.drop(this.now.mix.mix); this.restart(); },
       keep: () => { this.edit((d) => ({ ...d, from: this.now?.mix.parts ?? d.from })); },
@@ -107,7 +110,7 @@ export class MixPage extends MixSends implements Screen {
     this.said.setAttribute("role", "status");
     this.more.type = "button";
     this.more.addEventListener("click", () => { this.allStores = !this.allStores; this.redraw(); });
-    this.body.append(this.step, this.notice, this.twice.node, this.rows.node, this.more, this.plan.node);
+    this.body.append(this.step, this.notice, this.twice.node, this.rows.node, this.more, this.who.node, this.plan.node);
     this.under.append(this.said, this.tiles.node, this.foot.node);
     this.node.append(this.title, this.head.node, this.bar.node, this.goal.node, this.body, this.under, this.sheet.node);
   }
@@ -258,18 +261,18 @@ export class MixPage extends MixSends implements Screen {
     const open = this.drafts.tuned(mix.mix);
     const elsewhere = !now.unsaved && this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
-    this.head.draw({ view, people: listedDays(view).map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mix: mix.mix, name: now.onTown ? townMixOf(view, day)?.name ?? ctx.word("town_mix") : now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.nameIn(this.forecast.after) || ctx.word("new_mix"), state: day.job === null ? stateOf(ctx, now) : day.running === mix.mix || now.onTown ? afterJob(ctx, view, day) : "", users: now.users.people });
+    this.head.draw({ view, people: listedDays(view).map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mix: mix.mix, name: headName(ctx, now, this.forecast.after), state: day.job === null ? stateOf(ctx, now) : day.running === mix.mix || now.onTown ? afterJob(ctx, view, day) : "", users: now.users.people });
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);
-    this.bar.draw({ view, bar: s.bar, parts: counted(draft.now, now.aside), chosen: s.open, idle: s.idle, still: s.still });
+    this.bar.draw({ view, bar: s.bar, parts: counted(draft.now, now.aside), chosen: s.open, idle: s.idle, still: s.still, town: townIdle(now) });
     this.goal.draw(s.sides, saved, this.short);
     this.tell(now);
     this.node.classList.toggle("cannot-run", now.stopped);
     this.node.setAttribute("aria-busy", String(this.forecast.waiting));
     this.twice.draw(elsewhere ? { saved: mix.parts, mine: draft.now } : null);
     this.rows.parts.draw(view, day.owner, now.seeded ? mix.parts : []);
-    this.rows.draw(s.rows, idleSaid(dayIdle(view, day, now.seeded ? draft : null), counted(draft.now, now.aside), s.idle), this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name);
+    this.rows.draw(s.rows, idleSaid(dayIdle(view, day, now.seeded ? draft : null), counted(draft.now, now.aside), s.idle), this.allStores ? [...s.falling, ...s.other] : s.falling, mix.name, townIdle(now));
     this.more.hidden = s.other.length === 0;
     this.more.setAttribute("aria-expanded", String(this.allStores));
     this.more.textContent = ctx.word("other_stores", { n: String(s.other.length) });
@@ -277,16 +280,16 @@ export class MixPage extends MixSends implements Screen {
       const card = view.cards.find((c) => ref.kind === "card" && c.card === ref.id);
       return { ref, name: nameOf(view, mix, ref), hour: card?.hour ?? card?.round_hour };
     });
-    const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0;
+    const adding = this.adding ??= now.unsaved && kept(draft.now).length === 0 && (now.town === null || now.picked.get(this.owner) === "");
     const shows = this.short === null ? adding ? offers : null : makersOf(view, this.short, day).map((ref) => ({ ref, name: nameOf(view, mix, ref) }));
     this.tiles.draw(view, shows);
-    this.plan.draw(view);
+    this.plan.draw(view); this.who.draw(view, now.town);
     const unanswered = this.retry !== null;
     const save = unanswered || now.saving().length > 0 && !elsewhere, two = save && now.shared;
     const mine = day.owner === view.days[0]?.owner ? ctx.word("save_mine") : ctx.word("save_theirs", { who: day.name });
     this.foot.draw({
-      rules: rulesOpen(view), more: kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
-      undo: draft.steps.length > 0, save, saving: this.saving, says: two ? mine : ctx.word("save"), all: two && !unanswered,
+      rules: rulesOpen(view), more: now.town !== null || kept(draft.now).length > 0 || !now.unsaved, add: offers.length > 0 || adding, adding,
+      undo: draft.steps.length > 0 || this.who.moved(day.owner), save, saving: this.saving, says: two ? mine : ctx.word("save"), all: two && !unanswered,
     });
     if (this.forecast.refused) this.said.textContent = whyNot(ctx, this.forecast.refused);
     if (this.node.isConnected) ctx.visited.day = { owner: this.owner, mix: mix.mix, from: this.from, made: this.made };

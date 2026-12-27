@@ -1982,6 +1982,14 @@
     "text": "Delete {mix}? You can't get it back."
    },
    {
+    "word": "delete_town_mix",
+    "text": "Delete {mix}? Whoever is on it goes to {to}."
+   },
+   {
+    "word": "heading/who_is_on",
+    "text": "Who's on it"
+   },
+   {
     "word": "new_mix",
     "text": "New mix"
    },

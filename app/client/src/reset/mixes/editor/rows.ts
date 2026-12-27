@@ -34,8 +34,8 @@ export interface Rows {
   readonly node: HTMLElement;
   /** The jobs that have a part of the day, between the mix's rows and idle time. */
   readonly parts: ReturnType<typeof partJobs>;
-  /** `idle` in whole percents. `rest` are lines of stores that no row makes. */
-  draw(rows: Row[], idle: number, rest: readonly Line[], label: string): void;
+  /** `idle` in whole percents. `rest` are lines of stores that no row makes. `town`: `townIdle`. */
+  draw(rows: Row[], idle: number, rest: readonly Line[], label: string, town: number | null): void;
   /** Puts the keyboard on this one, or else on the first. */
   focus(r: Ref | null): void;
 }
@@ -48,9 +48,13 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
   const idle = el("li", "mt plain idle");
   const idleName = el("span", "mt-tap"), idleShare = el("b");
   const idleRight = el("span", "mt-r"), parts = partJobs(ctx);
+  // a town mix's set share that nothing set can take, apart from the part that isn't set
+  const stood = el("li", "mt plain idle"), stoodName = el("span", "mt-tap idle-said"), stoodShare = el("b"), stoodRight = el("span", "mt-r");
   let made = new Map<string, Made>();
   idleRight.append(idleShare);
   idle.append(idleName, " ", idleRight);
+  stoodRight.append(stoodShare);
+  stood.append(stoodName, " ", stoodRight);
   node.append(jobs, parts.node, after);
   node.setAttribute("role", "group");
   const moves = moveRows({
@@ -69,16 +73,18 @@ export function shareRows(ctx: ScreenContext, on: Hooks): Rows {
     if (next instanceof HTMLElement) made.get(next.dataset["part"]!)!.focus();
   });
 
-  const draw: Rows["draw"] = (rows, left, rest, label) => {
-    if (moves.holds(() => { draw(rows, left, rest, label); })) return;
+  const draw: Rows["draw"] = (rows, left, rest, label, town) => {
+    if (moves.holds(() => { draw(rows, left, rest, label, town); })) return;
     node.setAttribute("aria-label", label);
     made = keyed(jobs, rows, (r) => keyOf(r.ref), made, (r) => shareRow(ctx, r.ref, on, moves));
     for (const r of rows) made.get(keyOf(r.ref))!.draw(r);
-    setText(idleName, ctx.word("idle"));
+    setText(idleName, ctx.word(town === null ? "idle" : "town_open"));
     setText(idleShare, `${left}%`);
+    setText(stoodName, ctx.word("idle"));
+    setText(stoodShare, `${town ?? 0}%`);
     // with no mix, a job's line says what part of the day is spoken for, and the rest is the day's own
     const free = left > 0 && (rows.length > 0 || parts.node.childElementCount === 0);
-    after.replaceChildren(...(free ? [idle] : []), ...rest.map(plain));
+    after.replaceChildren(...(free ? [idle] : []), ...(town ? [stood] : []), ...rest.map(plain));
     moves.drawn();
   };
 
