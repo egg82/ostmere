@@ -26,6 +26,22 @@ def unfelt(town: Town, card: Card) -> StateId | None:
     return None if any(town.facts.holds(Atom(Fact.STATE, state)) for state in met) else next(iter(met), None)
 
 
+def idle_need(town: Town, card: Card) -> StateId | None:
+    """Of a job that gives nothing but what fills needs, while nobody can have any of them: the state of the first. What an hour of
+    hands on it adds (`per: hand_hour`) is no gain of the job."""
+    if (card.stages is not None or card.standing or card.brings or card.marks or card.outcomes or card.settings or card.pays
+            or card.practice_hh or any(case.value for case in card.skill)):
+        return None
+    rates = town.plan.with_card.get(card.id, ())
+    if any(e.on is not On.STORE or e.op is not Do.ADD for e in rates):
+        return None
+    made = {t.store if isinstance(t, StoreTarget) else None for e in rates for t in e.reaches}
+    filled = [n for n in town.plan.catalogue.needs if n.store in made or n.fill and n.fill.card == card.id]
+    if made - {n.store for n in filled} or any(n.told is None or town.facts.holds(n.told.opens) for n in filled):
+        return None
+    return next((n.told.state for n in filled if n.told), None)
+
+
 def cures(town: Town, need: Need, card: Card) -> bool:
     """A need that shows at a low level is filled by the card, by what it gives, or by a rate that waits for it or burns what the card
     gives: one step, so what only makes the input of that card cures nothing. One that shows at a high level is lowered by what the

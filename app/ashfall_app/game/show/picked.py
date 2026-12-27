@@ -11,7 +11,7 @@ from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
 from ...economy.limits.floors import spare
-from ...economy.needs.cures import unfelt
+from ...economy.needs.cures import idle_need, unfelt
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import Trip
 from ...economy.stores import Town, amount_in
@@ -111,7 +111,10 @@ def tap_lacks(town: Town, card: Card) -> Refusal | None:
 
 
 def held_off(town: Town, card: Card) -> Refusal | None:
-    """A job that a flag keeps back and nobody is on, with the flag's word as the reason."""
+    """A job that nobody is on and that is kept back: by a flag, with the flag's word as the reason, or as one for a need that nobody
+    can have."""
+    if (state := idle_need(town, card)) and Wait.UNFELT in waits(town, card):
+        return Refusal(Why.GREYED, waits=(Wait.UNFELT,), unfelt=state)
     word = held_word(town.plan.catalogue, town.facts, card.id)
     if not word or (busy_with(town) == card.id if card.standing else Wait.HELD not in waits(town, card)):
         return None
