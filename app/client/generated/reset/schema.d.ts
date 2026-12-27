@@ -2245,7 +2245,7 @@ export interface components {
              */
             before_rules: boolean;
             /** @description As on a tap's row. */
-            after: components["schemas"]["Thing"] | null;
+            after_job: components["schemas"]["Thing"] | null;
             /**
              * Lacks
              * @description As on a tap's row.
@@ -2846,7 +2846,7 @@ export interface components {
              */
             before_rules: boolean;
             /** @description The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands. */
-            after: components["schemas"]["Thing"] | null;
+            after_job: components["schemas"]["Thing"] | null;
             /**
              * Answered
              * @description An answer picked it: it can't be moved or taken out.

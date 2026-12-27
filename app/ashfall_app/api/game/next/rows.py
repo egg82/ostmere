@@ -35,7 +35,7 @@ class TapRow(Wire):
     """How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps."""
     before_rules: bool
     """It has the one place before the rules: it is done at the end of the round or step under way, and then the rule goes on."""
-    after: Thing | None
+    after_job: Thing | None
     """The rule's job that it waits for there, as `rule_after` names it. Null: it isn't there, or no rule has a job for the hands."""
     answered: bool
     """An answer picked it: it can't be moved or taken out."""
@@ -58,7 +58,7 @@ class RunRow(Wire):
     """As on a tap's row."""
     before_rules: bool
     """As on a tap's row."""
-    after: Thing | None
+    after_job: Thing | None
     """As on a tap's row."""
     lacks: list[Price]
     """As on a tap's row."""

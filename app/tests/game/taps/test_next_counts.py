@@ -70,11 +70,17 @@ def test_what_an_answer_picked_stays_where_it_is(town: Save, made: Catalogue) ->
         assert isinstance(got[0], QueuedTap) and (got[0].card, got[0].answered) == (FLOOR, True)
 
 
-@pytest.mark.parametrize("ruled", (False, True))
-def test_one_long_absence_and_thirty_short_ones_give_one_town(town: Save, made: Catalogue, ruled: bool) -> None:
+@pytest.fixture(scope="module")
+def lined(town: Save, made: Catalogue) -> list[tuple[Save, Save]]:
+    """Three entries behind a floor that somebody else is on, with no rule and under one: each as it is and after one long absence."""
     save = did(others(town, made, FLOOR), made, SetQueue((QueuedTap(TRACK, times=2), QueuedRun(WOOD, times=4), QueuedTap(FLOOR, times=3))))
-    save = did(save, made, SetRules(PLAYER, (TapRule(HOLDS, FLOOR),))) if ruled else save
-    once, often = on(save, made, 30 * 1200), reduce(lambda s, _: on(s, made, 1200), range(30), save)
+    return [(at, on(at, made, 30 * 1200)) for at in (save, did(save, made, SetRules(PLAYER, (TapRule(HOLDS, FLOOR),))))]
+
+
+@pytest.mark.parametrize("ruled", (False, True))
+def test_one_long_absence_and_thirty_short_ones_give_one_town(lined: list[tuple[Save, Save]], made: Catalogue, ruled: bool) -> None:
+    save, once = lined[ruled]
+    often = reduce(lambda s, _: on(s, made, 1200), range(30), save)
     assert once.economy == often.economy and done(once, FLOOR) + once.economy.cards[FLOOR].stage > 0 and counts(once) != counts(save)
 
 

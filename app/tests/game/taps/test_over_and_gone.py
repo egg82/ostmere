@@ -53,9 +53,16 @@ def ending(save: Save, made: Catalogue) -> Save:
     return later
 
 
+@pytest.fixture(scope="module")
+def tapped(town: Save, made: Catalogue) -> tuple[Save, Save]:
+    """Twenty taps of the build one by one and a job behind them: alone, and with another on the build."""
+    alone, helped = (tap(reduce(lambda s, _: tap(s, made, FLOOR), range(20), at), made, WOOD) for at in (town, others(town, made, FLOOR)))
+    return alone, helped
+
+
 @pytest.mark.parametrize("helped", (False, True), ids=("alone", "with_another"))
-def test_twenty_taps_on_five_steps_go_with_the_build_and_the_next_starts_at_that_second(town: Save, made: Catalogue, helped: bool) -> None:
-    save = tap(reduce(lambda s, _: tap(s, made, FLOOR), range(20), others(town, made, FLOOR) if helped else town), made, WOOD)
+def test_twenty_taps_on_five_steps_go_with_the_build_and_the_next_starts_at_that_second(tapped: tuple[Save, Save], made: Catalogue, helped: bool) -> None:
+    save = tapped[helped]
     assert seen(save, made, FLOOR).steps == 5 and counts(save) == [(FLOOR, 20), (WOOD, 1)]
     over = ending(save, made)
     assert hands(on(save, made, over.economy.time - save.economy.time - 1)) == FLOOR

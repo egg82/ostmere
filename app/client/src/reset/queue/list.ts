@@ -105,7 +105,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
 const waits = (view: View, row: Row): boolean => row.kind === "run" && view.cards.some((c) => c.card === row.card && c.no_room);
 
 /** The one before the rules says whose job it waits for (914). */
-const after = (ctx: ScreenContext, row: Row): string[] => (row.kind !== "mix" && row.after ? [ctx.word("rule_after", { job: row.after.name })] : []);
+const after = (ctx: ScreenContext, row: Row): string[] => (row.kind !== "mix" && row.after_job ? [ctx.word("rule_after", { job: row.after_job.name })] : []);
 
 /** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day says its
  * time left in place of that, as its card does. */

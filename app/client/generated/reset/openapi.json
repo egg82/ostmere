@@ -6235,7 +6235,7 @@
             "title": "Before Rules",
             "type": "boolean"
           },
-          "after": {
+          "after_job": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Thing"
@@ -6274,7 +6274,7 @@
           "work",
           "times",
           "before_rules",
-          "after",
+          "after_job",
           "lacks",
           "held"
         ],
@@ -7808,7 +7808,7 @@
             "title": "Before Rules",
             "type": "boolean"
           },
-          "after": {
+          "after_job": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Thing"
@@ -7855,7 +7855,7 @@
           "name",
           "times",
           "before_rules",
-          "after",
+          "after_job",
           "answered",
           "lacks",
           "held",

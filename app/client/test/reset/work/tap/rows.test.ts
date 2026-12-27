@@ -38,7 +38,7 @@ assert.deepEqual([raised(p, "x0"), raised(p, "x1")], [false, true]);
 // a job the mix has the hands on is filled: a press takes the player's own hands to it. Not the one a tap runs, nor
 // one that a tap can't take.
 const mixed = { queue_as: "run", one_tap: null, group: "under_way", ready_at: 9e9 } as const;
-const tapped: View["queued"] = [{ kind: "run", times: 1, before_rules: false, after: null, card: "x1", name: "card 1", work: 5, done_work: 0, held: null, lacks: [] }];
+const tapped: View["queued"] = [{ kind: "run", times: 1, before_rules: false, after_job: null, card: "x1", name: "card 1", work: 5, done_work: 0, held: null, lacks: [] }];
 p = await up(at([mixed, { ...mixed, one_tap: "start" }, { ...mixed, blocked: { reason: null, unmet: ["Stairs 2"], halves: [], short: [], waits_for: [], unfelt: null } }], { queued: tapped, queued_on: 0 }));
 assert.deepEqual([0, 1, 2].map((i) => [row(p, `x${i}`).classList.contains("running"), raised(p, `x${i}`)]), [[true, true], [true, false], [true, false]]);
 assert.equal(press(p, "x0").getAttribute("aria-label"), null, "named as any other card");
@@ -92,12 +92,12 @@ send(p, at([{ times: 0 }]));
 assert.equal(tally().hidden, true);
 
 // "Add to Next" says how many of it are in Next, and a press still adds one
-const queue: View["queued"] = [{ kind: "run", times: 1, card: "x9", before_rules: false, after: null, name: "other", work: 5, done_work: 0, held: null, lacks: [] }];
+const queue: View["queued"] = [{ kind: "run", times: 1, card: "x9", before_rules: false, after_job: null, name: "other", work: 5, done_work: 0, held: null, lacks: [] }];
 const flat = { price: [price("roots", 3, 0)], one_tap: null, may_queue: true, opens_at: 60 };
 p = await up(at([flat], { queued: queue }));
 const way = () => row(p, "x0").querySelector(".card-queue")!;
 assert.equal(way().getAttribute("title"), "Add to Next");
-const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", times: 1, before_rules: false, after: null, held: null, lacks: [], all_day: false, answered: false };
+const mine: View["queued"][number] = { kind: "tap", card: "x0", name: "card 0", times: 1, before_rules: false, after_job: null, held: null, lacks: [], all_day: false, answered: false };
 const button = way();
 send(p, at([{ ...flat, in_next: 2 }], { queued: [...queue, { ...mine, times: 2 }] }));
 assert.equal(way(), button);

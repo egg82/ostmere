@@ -2976,7 +2976,7 @@
     "name": "Repaint the north shed (2)",
     "times": 2,
     "before_rules": false,
-    "after": null,
+    "after_job": null,
     "answered": false,
     "lacks": [
      {
@@ -2999,7 +2999,7 @@
     "work": 7200,
     "times": 3,
     "before_rules": false,
-    "after": null,
+    "after_job": null,
     "lacks": [],
     "held": null
    },

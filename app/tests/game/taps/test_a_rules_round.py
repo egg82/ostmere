@@ -28,7 +28,7 @@ def test_a_rule_over_a_rule_waits_for_the_end_of_what_that_began(town: Save, mad
     assert view(first, made).days[0].running is None
     both = ruled(first, made, FLOOR, card)
     assert hands(both) == card
-    assert hands(freed(both, made)) == FLOOR
+    assert hands(freed(both, made, 300)) == FLOOR
 
 
 def test_a_rule_takes_over_from_the_mix_at_once(town: Save, made: Catalogue) -> None:

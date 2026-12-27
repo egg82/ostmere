@@ -8,7 +8,7 @@ import { changed, page, payload, wait } from "../page";
 import { drag, handleOf, menuOf, step } from "../press/handle";
 const got = payload<Wire["Shown"]>("thirty_cards");
 const first = got.view;
-const tap = (card: string, name: string, all_day = false): Wire["View"]["queued"][number] => ({ kind: "tap", card, name, times: 1, before_rules: false, after: null, held: null, lacks: [], all_day, answered: false });
+const tap = (card: string, name: string, all_day = false): Wire["View"]["queued"][number] => ({ kind: "tap", card, name, times: 1, before_rules: false, after_job: null, held: null, lacks: [], all_day, answered: false });
 const queue = [tap("c02", "Sweep"), tap("c01", "Climb", true), tap("c03", "Mend")];
 const at = (v: Wire["View"], on: number, left: number): Wire["View"] => ({
   ...v, queued: queue, queued_on: on, cards: v.cards.map((c) => (c.card === "c01" ? { ...c, ready_at: v.at + left, back_at: null, nobody_on: false } : c)),
