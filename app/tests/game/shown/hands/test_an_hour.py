@@ -11,6 +11,7 @@ from ashfall_app.design.cards import ByParty
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.hands.line_runs import whole
 from ashfall_app.economy.hands.times import WORKED
+from ashfall_app.economy.loads.lying import by_load
 from ashfall_app.economy.state import CardShare, CardState, Mix
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
@@ -32,6 +33,9 @@ def late(made: Catalogue) -> Save:
     return replace(save, economy=replace(save.economy, stores=stores))
 
 
+HOURLY = {"burn_charcoal", "dig_ore_iron", "dig_stone", "dress_stone", "make_iron"}
+
+
 def lines_in(save: Save, made: Catalogue) -> list[Card]:
     return [c for c in wire_view(view(save, made)).cards if made.cards[CardId(c.card)].standing]
 
@@ -46,10 +50,10 @@ def test_every_line_says_a_round_or_an_hour(made: Catalogue, late: Save, kept: t
         town = desk(save, made, Seam()).at.town
         for card in lines_in(save, made):
             assert says(card), card.card
-            has_round = whole(town, made.cards[CardId(card.card)]) > 0
+            has_round = whole(town, made.cards[CardId(card.card)]) > 0 or by_load(made.cards[CardId(card.card)])
             assert (card.hour is None) is has_round, card.card
             by_hour |= set() if has_round else {card.card}
-    assert len(by_hour) > 5, by_hour
+    assert by_hour == HOURLY, by_hour
 
 
 @pytest.fixture(scope="module")
@@ -67,7 +71,8 @@ def test_the_hour_does_not_move_with_the_jobs_share_of_the_mix(made: Catalogue, 
         return [c.hour for c in lines_in(replace(late, economy=replace(late.economy, mixes=mixes)), made) if c.card in lines]
 
     little = hours(100)
-    assert little == hours(9_000) and len(little) == len(lines) > 5
+    assert little == hours(9_000) and len(little) == len(lines)
+    assert set(lines) == HOURLY
 
 
 @pytest.mark.parametrize("share", [10_000, 5_000], ids=["all_of_the_day", "half"])
