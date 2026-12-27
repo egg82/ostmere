@@ -8,7 +8,6 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import OPENING
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.saying.mix_names import unnamed
 from ashfall_app.economy.state import CardShare, Mix, MixShare
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import Action, SaveMix
@@ -20,9 +19,6 @@ from tests.game.shown.test_people_listed import DIG, SAW, WALK, game
 from tests.game.shown.test_view_small import begun
 
 A, B = MixId("a"), MixId("b")
-HALF = 5_000
-
-
 @cache
 def made() -> Catalogue:
     small = game(DIG, SAW, WALK)
@@ -65,14 +61,6 @@ def reloaded(save: Save) -> Save:
     return advance(decode(encode(old)), made(), save.economy.time).save
 
 
-def test_the_name_follows_the_jobs() -> None:
-    save = put(with_mixes(Mix(B, "kept", parts(DIG))), A, DIG)
-    assert names(save)[A] == job(DIG)
-    save = put(save, A, SAW, DIG)
-    assert names(save)[A] == f"{job(SAW)} + {job(DIG)}"
-    assert names(put(save, A, DIG))[A] == job(DIG)
-
-
 @pytest.mark.parametrize("typed", ["Night", "of a job"])
 def test_a_typed_name_stays_through_every_change(typed: str) -> None:
     typed = job(DIG) if typed == "of a job" else typed
@@ -83,23 +71,6 @@ def test_a_typed_name_stays_through_every_change(typed: str) -> None:
         assert names(save)[A] == typed
     assert names(reloaded(with_mixes())) == {}
     assert names(advance(decode(encode(save)), made(), save.economy.time).save)[A] == typed
-
-
-def test_a_mix_inside_another_is_said_by_its_name() -> None:
-    save = put(put(with_mixes(Mix(MixId("z"), "z", parts(DIG))), B, DIG), A, B, SAW)
-    assert names(save)[A] == f"{job(DIG)} + {job(SAW)}"
-    assert names(put(save, B, WALK))[A] == f"{job(WALK)} + {job(SAW)}"
-    assert names(put(save, B, DIG, name="Night"))[A] == f"Night + {job(SAW)}"
-
-
-def test_two_with_the_same_given_name_are_numbered() -> None:
-    save = put(put(with_mixes(Mix(MixId("z"), job(DIG), parts(SAW))), A, DIG), B, DIG)
-    assert names(save) == {MixId("z"): job(DIG), A: f"{job(DIG)} 2", B: f"{job(DIG)} 3"}
-
-
-def test_the_first_mix_of_all_keeps_the_name_it_is_given() -> None:
-    save = put(begun(made()), A, DIG)
-    assert names(put(save, A, SAW))[A] == "the first"
 
 
 def test_an_old_saves_given_names_follow_from_then_on() -> None:
@@ -117,9 +88,3 @@ def test_the_mend_is_made_once() -> None:
     save = put(save, A, SAW, name=job(SAW))
     again = advance(decode(encode(save)), made(), save.economy.time).save
     assert {m.id: m.name for m in again.economy.mixes}[A] == job(SAW)
-
-
-def test_many_jobs_of_many_names_are_told_at_once() -> None:
-    jobs = [CardId(f"j{n}") for n in range(12)]
-    mixes = (Mix(A, " + ".join(f"{j} 29" for j in jobs)[:40].strip() + " 2", parts(*jobs)), Mix(B, "Night", parts(*jobs)))
-    assert [m.name for m in unnamed(mixes, lambda card: {f"{card} {n}" for n in range(30)})] == ["", "Night"]

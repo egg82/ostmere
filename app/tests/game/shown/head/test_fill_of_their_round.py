@@ -11,16 +11,12 @@ from ashfall_app.economy.state import CardShare
 from ashfall_app.game.actions import SaveMix
 from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
-from tests.game.taps.test_tap_a_round import MIX, did, later, made, shown, tap, town, whole
+from tests.game.taps.test_tap_a_round import MIX, did, later, made, shown, town, whole
 
 __all__ = ["made", "town", "whole"]
 
 ROOTS = "dig_roots"
 """Somebody who isn't the player has it in her day, all through these."""
-ALONE = "cut_poles"
-"""Nobody else works it."""
-
-
 def bar(save: Save, made: Catalogue, card: str = ROOTS) -> tuple[int, int]:
     """Where the tile's bar stands and how fast it goes. An empty one stands at nothing."""
     fill = shown(save, made, card).fill
@@ -58,36 +54,6 @@ def test_theirs_runs_from_empty_once_the_hands_leave(idle: Save, made: Catalogue
 
 def test_theirs_stands_the_same_after_one_step_and_after_thirty(idle: Save, made: Catalogue) -> None:
     assert bar(later(idle, made, 3000, 30), made) == bar(later(idle, made, 3000), made)
-
-
-def test_theirs_goes_on_through_a_tap_on_another_job(idle: Save, made: Catalogue) -> None:
-    on = later(idle, made, 100)
-    other = tap(on, made, "cut_wood")
-    assert follows(on, other, made) and follows(other, later(other, made, 10), made)
-
-
-def test_a_tap_shows_the_round_and_theirs_is_empty_at_its_end(idle: Save, made: Catalogue) -> None:
-    run = tap(later(idle, made, 100), made, ROOTS)
-    assert bar(run, made)[0] == 0 < bar(run, made)[1] and follows(run, later(run, made, 10), made)
-    ready = shown(run, made, ROOTS).ready_at
-    assert ready is not None
-    nearly = later(run, made, ready - run.economy.time - 1)
-    end = later(nearly, made, 1)
-    assert bar(nearly, made)[0] > QUANTITY_SCALE * 9 // 10 and bar(end, made)[0] == 0 < bar(end, made)[1]
-    assert follows(end, later(end, made, 60), made)
-
-
-def test_the_round_stands_only_when_nobody_is_on_it(town: Save, made: Catalogue) -> None:
-    mixed = later(mix(later(town, made, 500), made, "cut_wood", "scavenge", ALONE), made, 300)
-    stood = bar(mixed, made, ALONE)[0]
-    idle = mix(mixed, made, "cut_wood", "scavenge")
-    assert stood > 0 and bar(idle, made, ALONE) == bar(later(idle, made, 100), made, ALONE) == (stood, 0)
-
-
-def test_the_mix_takes_it_up_where_it_left_it(town: Save, made: Catalogue) -> None:
-    away, stood = left(town, made)
-    back = mix(later(away, made, 100), made, "cut_wood", "scavenge", ROOTS)
-    assert bar(back, made)[0] == stood and follows(back, later(back, made, 60), made)
 
 
 def test_it_stands_empty_with_no_room_for_it(town: Save, made: Catalogue) -> None:

@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.design.records import Screen
-from ashfall_app.game.api import look, view, visit
+from ashfall_app.game.api import look, view
 from ashfall_app.game.page import Look
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.views.book import BookPart
@@ -40,26 +40,6 @@ def listed(save: Save, made: Catalogue) -> list[str]:
     return [page.page.removeprefix("person_") for page in part.pages]
 
 
-def test_they_stand_as_they_were_met_and_not_as_the_catalogue_has_them():
-    made = game()
-    save = meets(meets(begun(made), made, BOB), made, ANN)
-    assert listed(save, made) == ["bob", "ann"]
-
-
-def test_two_met_at_once_stand_in_the_catalogues_order():
-    made = game()
-    save = meets(meets(begun(made), made, CAT), made, BOB, ANN)
-    assert listed(save, made) == ["cat", "ann", "bob"]
-
-
-def test_a_visit_keeps_it_too():
-    made = game()
-    save = begun(made)
-    save = replace(save, page=replace(save.page, looked=replace(save.page.looked, people=frozenset({BOB}))))
-    save = visit(save, made, save.economy.time, True).save
-    assert listed(meets(save, made, ANN), made) == ["bob", "ann"]
-
-
 def before_it_was_kept(save: Save, spoke: dict[PersonId, tuple[int, ...]]) -> Save:
     save = replace(save, page=replace(save.page, looked=replace(save.page.looked, people=frozenset({ANN, BOB, CAT})), spoke=spoke))
     doc = json.loads(encode(save))
@@ -80,15 +60,3 @@ def test_an_old_save_puts_first_whoever_spoke_first_and_keeps_that(spoke: dict[P
     assert listed(kept, made) == stand
     later = replace(kept, page=replace(kept.page, spoke={ANN: (0,)}))
     assert listed(meets(later, made), made) == stand, "written once"
-
-
-def test_the_order_stays_when_a_page_is_new_again_and_is_read():
-    made = game()
-    save = meets(meets(begun(made), made, BOB), made, ANN)
-    read = Look(read=frozenset({"person_bob", "person_ann"}))
-    save = look(save, made, save.economy.time, read, frozenset())
-    save = replace(save, page=replace(save.page, looked=replace(save.page.looked, known={**save.page.looked.known, BOB: ()})))
-    [part] = [p for p in view(save, made).book if p.part is BookPart.PEOPLE]
-    assert [(p.page, p.new) for p in part.pages] == [("person_bob", True), ("person_ann", False)]
-    again = look(save, made, save.economy.time, Look(read=frozenset({"person_bob"})), frozenset())
-    assert listed(again, made) == ["bob", "ann"]

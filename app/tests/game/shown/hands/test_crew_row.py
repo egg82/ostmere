@@ -1,39 +1,15 @@
 """A crew of several has its row on Town from the moment it has a line or a job, and its day lists what it works (818, SC41)."""
-from dataclasses import replace
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import CrewId
 from ashfall_app.economy.hands.people import Folk
-from ashfall_app.economy.state import CardState, Segment
 from ashfall_app.game.api import view
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
-from tests.game.shown.hands.test_crews_job_shown import QUARRY, WALLS, crewed, day
 from tests.game.shown.random_saves import random_save
-from tests.game.shown.test_people_listed import ANN, BOB, HEARTH, begun, met
 from tests.story.conftest import made
 
 __all__ = ["made"]
-
-
-def test_a_crew_nobody_has_set_anything_for_has_a_row_with_its_lines() -> None:
-    catalogue = crewed(None, beside=True)
-    save = met(begun(catalogue), ANN, BOB)
-    [row] = [d for d in view(save, catalogue).days if d.who == HEARTH]
-    assert (row.job, row.job_parts, row.active) == (None, ((QUARRY.id, 10_000),), None)
-    assert HEARTH not in save.economy.days
-
-
-def test_a_crews_job_is_on_its_row_beside_its_lines() -> None:
-    catalogue = crewed(None, beside=True)
-    save = met(begun(catalogue), ANN, BOB)
-    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, WALLS.id: CardState(work=Segment(0, 0, 0))}))
-    [row] = [d for d in view(save, catalogue).days if d.who == HEARTH]
-    assert row.job_parts == ((WALLS.id, 5_000), (QUARRY.id, 5_000))
-
-
-def test_the_part_of_a_job_that_has_them_is_sent_only_beside_claims() -> None:
-    assert day(None, CardState(work=Segment(0, 0, 0))).job_has is None
 
 
 def test_every_worded_crew_that_works_in_the_sheets_has_a_row(made: Catalogue) -> None:

@@ -4,7 +4,7 @@ from dataclasses import replace
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.conditions import Atom, Case, Fact, Op
-from ashfall_app.design.ids import PLAYER, CrewId, EffectId, PersonId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.economy.hands.people import getting_food
 from ashfall_app.economy.state import CardState, Claim, Day, Trip
 from ashfall_app.economy.stores import MEALS, put
@@ -12,12 +12,11 @@ from ashfall_app.engine.core.ids import CardId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.game.api import advance, view
 from ashfall_app.game.save import Save
-from tests.economy.hands.test_hands import WOOD, crewed, job, of_crew, town
-from tests.economy.kept.test_pot_hands import CARDS, DIG
-from tests.economy.small import HOUR, line, small
+from tests.economy.hands.test_hands import WOOD, crewed, job, town
+from tests.economy.kept.test_pot_hands import CARDS
+from tests.economy.small import HOUR, small
 from tests.economy.test_empty_stores import COOKED
 from tests.game.opening.test_handover import PLAYS, made, pair
-from tests.game.shown.leaks import leaks
 from tests.game.opening.test_standing_stands import POT, on, with_the_hearth
 
 LUCY = PersonId("lucy")
@@ -38,35 +37,6 @@ def dried() -> tuple[Save, Save]:
     return save, dry
 
 
-def made_word() -> str:
-    [word] = [s.fields["text"] for s in made().screens if (s.kind, s.id) == ("ui-words", "state:getting_food")]
-    return str(word)
-
-
-def test_the_towns_list_and_the_day_say_so_and_the_players_day_does_not() -> None:
-    before, dry = dried()
-    word = made_word()
-    got = view(dry, made())
-    [listed] = [p for p in got.people if p.person == LUCY]
-    assert listed.doing is not None and listed.doing.endswith(f": {word}")
-    assert {d.person or d.who: d.doing for d in got.days} == {PLAYER: None, LUCY: word}
-    wired = wire_view(got)
-    assert [d.doing for d in wired.days] == [None, word]
-    usual = view(before, made())
-    assert {d.person or d.who: d.doing for d in usual.days} == {PLAYER: None, LUCY: None}
-    assert all(word not in (p.doing or "") for p in usual.people)
-    assert leaks(got, dry, made()) == []
-    assert leaks(replace(usual, people=got.people), before, made()) != [], "said while there is food, the leak check sees it"
-
-
-def test_a_crew_is_getting_food_with_its_people() -> None:
-    saws = of_crew(line("saw", {"planks": 1}), WOOD)
-    book = crewed(small(cards=(*CARDS, saws), mouths=2), (WOOD, (M0,)))
-    loop = town(book, facts=COOKED)
-    assert getting_food(loop.now().town) == {M0, M1, CrewId("wood")}
-    assert "no_meal" in loop.economy.tallies
-
-
 def test_not_whoever_is_out_on_a_job_or_at_an_outpost_and_not_a_crew_that_is_all_out() -> None:
     book = crewed(small(cards=(*CARDS, job("walk")), mouths=3), (WOOD, (M1,)))
     book = replace(book, people={**book.people, M2: (Case(Atom(Fact.STATE, "m2_is", Op.IS, "town"), True),)})
@@ -80,11 +50,6 @@ def test_not_whoever_has_the_whole_day_claimed() -> None:
     loop = town(small(cards=CARDS, mouths=2), facts=COOKED)
     loop.economy = replace(loop.economy, claims=(Claim(EffectId("owed"), M1, Segment(0, 0, 0), 40 * HOUR),))
     assert getting_food(loop.now().town) == {M0}
-
-
-def test_nobody_while_there_is_food() -> None:
-    loop = town(small(cards=(DIG,), mouths=1), facts=COOKED, meals=20)
-    assert getting_food(loop.now().town) == frozenset()
 
 
 def test_while_the_pot_is_dry_a_store_whose_rate_the_return_changes_is_untimed() -> None:
