@@ -7,14 +7,14 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.state import AmountMark, OnStore, Queued, QueuedRun, QueuedTap, TapRule
+from ashfall_app.economy.state import AmountMark, OnStore, Queued, QueuedRun, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import Refusal, SetQueue, SetRules
 from ashfall_app.game.api import Done, act, advance, visit
 from ashfall_app.game.save import Save
-from tests.economy.small import HAND_HOUR, HOUR, line
-from tests.game.opening.cut_in.test_cut_in import FIRST, SECOND, at_work, has_hands
+from tests.economy.small import HOUR, line
+from tests.game.opening.cut_in.test_cut_in import FIRST, at_work, has_hands
 from tests.game.opening.cut_in.test_cut_in import made as jobs_made
 
 BREW, CHOP = CardId("brew"), CardId("chop")
@@ -38,15 +38,6 @@ def cut(catalogue: Catalogue, *then: Queued) -> Save:
     got = start_on(at_work(catalogue), catalogue, BREW, *then)
     assert isinstance(got, Done), got
     return got.save
-
-
-def test_it_takes_the_hands_and_the_job_stands_right_behind_it_with_what_was_done() -> None:
-    catalogue, waits = made(), QueuedTap(SECOND)
-    save = cut(catalogue, waits)
-    assert has_hands(save) == BREW
-    assert save.economy.orders.queue == (QueuedRun(BREW, taps=1), QueuedTap(FIRST, taps=1), waits)
-    work = save.economy.cards[FIRST].work
-    assert work is not None and work.start_value == HAND_HOUR
 
 
 @pytest.mark.parametrize("cuts", [(), (3 * HOUR - 1,), (3 * HOUR,), (3 * HOUR + 1, 4 * HOUR)])

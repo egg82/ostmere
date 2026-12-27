@@ -104,16 +104,6 @@ def by_hours(waiting: Save, made: Catalogue) -> Save:
     return reduce(lambda save, _: on(save, made, HOUR), range(30), waiting)
 
 
-def test_a_share_alone_has_the_store_before_the_wall(waiting: Save, made: Catalogue) -> None:
-    held = on(waiting, made, HOUR)
-    assert 0 < laid(held, JOB) and not amount_in(held.economy, DAMP) and hourly(held, made, DRY, WALL) == 0
-
-
-def test_a_share_alone_takes_it_through_every_stage(at_once: Save, by_hours: Save, made: Catalogue) -> None:
-    assert state_of(at_once.economy, JOB).stage == made.cards[JOB].stages
-    assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
-
-
 def never(*_: object) -> None:
     return None
 

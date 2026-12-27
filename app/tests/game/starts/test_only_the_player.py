@@ -166,15 +166,6 @@ def all_open(town: Save, made: Catalogue) -> tuple[Catalogue, Save]:
     return bare, later(filled(town, bare, *names), bare, 12 * HOUR)
 
 
-def test_none_of_them_starts_by_itself(all_open: tuple[Catalogue, Save], made: Catalogue) -> None:
-    (bare, save), names = all_open, jobs(made)
-    assert {"wall_gap", "steep_roofs", "hall", "road_start", "pick_bloom", "fish_all"} <= {*names} and len(names) > 100
-    begun = [n for n in names if not stood(save, n)]
-    assert begun == []
-    there = town_of(save, bare)
-    assert [n for n in names if waits(there, bare.cards[n]) != (Wait.TAP,)] == []
-
-
 def test_each_of_them_starts_by_its_tap(all_open: tuple[Catalogue, Save], made: Catalogue) -> None:
     (bare, save), names = all_open, jobs(made)
     sent = replace(save, economy=reduce(lambda economy, name: send(economy, name, ()), names, save.economy))

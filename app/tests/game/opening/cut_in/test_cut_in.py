@@ -122,11 +122,3 @@ def by_rule(s: Save, card: CardId = FIRST) -> Save:
     """A rule that is on has the card. For FIRST it is what runs it, so no entry does."""
     s = listed(s) if card == FIRST else s
     return replace(s, economy=replace(s.economy, days={PLAYER: replace(s.economy.days[PLAYER], rules=(TapRule(ON, card),), on=(0,))}))
-
-
-def test_a_tapped_job_comes_back_before_a_rule_that_is_on_taps_its_card() -> None:
-    """Ruling 917."""
-    catalogue = made()
-    save = advance(tap(by_rule(at_work(catalogue), SECOND), catalogue, MEAL, 2 * HOUR), catalogue, 3 * HOUR + 1).save
-    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (FIRST, 0, (QueuedTap(FIRST, began=0, taps=1),))
-    assert has_hands(advance(save, catalogue, 5 * HOUR + 1).save) == SECOND

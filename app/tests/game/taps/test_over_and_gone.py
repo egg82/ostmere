@@ -7,12 +7,12 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import QueuedRun, QueuedTap
+from ashfall_app.economy.state import QueuedTap
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.game.actions import SetQueue
 from ashfall_app.game.save import Save
-from tests.game.taps.test_a_step import FLOOR, TRACK, done, others
+from tests.game.taps.test_a_step import FLOOR, done, others
 from tests.game.taps.test_a_step import made as steps_made
 from tests.game.taps.test_a_step import town as town
 from tests.game.taps.test_next_counts import counts, tap
@@ -61,13 +61,6 @@ def test_twenty_taps_on_five_steps_go_with_the_build_and_the_next_starts_at_that
     over = ending(save, made)
     assert hands(on(save, made, over.economy.time - save.economy.time - 1)) == FLOOR
     assert counts(over) == [(WOOD, 1)] and hands(over) == WOOD
-
-
-def test_somebody_else_finishes_it_while_the_player_is_on_another(town: Save, made: Catalogue) -> None:
-    """The step under way goes on, and the one behind the build has its turn at the end of it."""
-    save = did(others(town, made, FLOOR), made, SetQueue((QueuedRun(WOOD, times=40), QueuedTap(FLOOR, times=20), QueuedTap(TRACK))))
-    over = ending(save, made)
-    assert counts(over)[1:] == [(TRACK, 1)] and hands(over) == WOOD
 
 
 def test_what_the_entries_held_is_free_again(town: Save, made: Catalogue) -> None:

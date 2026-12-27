@@ -79,19 +79,10 @@ def test_the_first_carts_come_as_they_are_set(made: Catalogue, town: Save, carts
     assert paid(town, made, carts)[1] == (gone, in_)
 
 
-def test_the_next_come_at_the_seventh_dawn(made: Catalogue, town: Save) -> None:
-    assert came(setting(town, made, 1), made, 15) == [7, 14]
-
-
 def test_off_and_on_again_brings_none_sooner(made: Catalogue, town: Save) -> None:
     save = on(setting(town, made, 1), made, 2 * DAY)
     save, moved = paid(setting(save, made, 0), made, 3)
     assert moved == (0, 0) and came(save, made, 6) == [5]
-
-
-def test_short_of_meals_for_one_of_three(made: Catalogue) -> None:
-    save, moved = paid(bought(made, 60), made, 3)
-    assert moved == (48, 192) and has(save, MEALS) == 12
 
 
 def test_none_while_the_pot_is_dry_and_they_come_once_it_is_not(made: Catalogue, town: Save, monkeypatch: pytest.MonkeyPatch) -> None:

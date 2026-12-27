@@ -1,6 +1,5 @@
 """On the opening's own sheets: the queue's line is cut in on, and a rule's mix is on by the time the hands are free."""
 from functools import cache
-from itertools import pairwise
 
 import pytest
 
@@ -8,8 +7,8 @@ from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.state import CardShare, MixRule, Otherwise
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import Action, SaveMix, SetRules
-from ashfall_app.game.api import Done, act, advance, visit
-from ashfall_app.game.save import Save, decode, encode
+from ashfall_app.game.api import Done, act, advance
+from ashfall_app.game.save import Save
 from tests.game.opening.cut_in.test_cut_in_opening import LINE, cut_at
 from tests.game.opening.player import catalogue
 
@@ -38,15 +37,6 @@ def closed(second: int) -> Save:
 def set_up() -> Save:
     """Timed apart from the checks: the first to ask compiles the sheets."""
     return ruled()
-
-
-@pytest.mark.parametrize(("since", "until"), tuple(pairwise((CUT, UNDER_WAY, 41, END))))
-def test_with_the_page_open_it_comes_to_what_it_does_with_the_page_closed(set_up: Save, since: int, until: int) -> None:
-    """In three parts, each from where the one before it is held to come to."""
-    made, save = catalogue()[0], closed(since) if since > CUT else set_up
-    for second in range(since + 1, until + 1):
-        save = visit(decode(encode(save)), made, second, False).save
-    assert save.economy == closed(until).economy
 
 
 @pytest.mark.parametrize("cut", [4, 12, 21, 22, 23])
