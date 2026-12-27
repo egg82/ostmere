@@ -2,7 +2,7 @@
 import type { Wire } from "../../../api/reset";
 import { stoppedSaid } from "../says";
 import { blockedLines } from "../../shell/refusal";
-import { offers } from "../shares";
+import { anothers, offers } from "../shares";
 import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { Choice } from "../../shell/pick/picker";
@@ -66,9 +66,12 @@ function cant(ctx: ScreenContext, card: View["cards"][number]): { note?: string 
 /** Only a level or a need can have a job tapped for it. */
 const tappable = (...waits: (Rule["when"] | null | undefined)[]): boolean => waits.some((w) => w?.kind === "store" || w?.kind === "need");
 
-/** The jobs that fit either thing, those that fit both first, the mixes with a new one last, and the other jobs. Only the player's own day has jobs. */
+/** The jobs that fit either thing, those that fit both first, the mixes with a new one last, and the other jobs, which are the player's alone. */
 export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule: Draft): Group[] {
-  const jobs = tappable(rule.when, rule.and_when) && taps(view, day) ? view.cards.filter((c) => c.queue_as !== null) : [];
+  const own = taps(view, day);
+  // somebody else's rule runs a mix, so their job is one that a mix of their day can take
+  const takes = (c: View["cards"][number]): boolean => (own ? c.queue_as !== null : c.mixable && !anothers(view, day, c.card));
+  const jobs = tappable(rule.when, rule.and_when) ? view.cards.filter(takes) : [];
   const either = [fitting(view, rule.when), fitting(view, rule.and_when)];
   const fits = (card: View["cards"][number]): number => either.filter((f) => f(card)).length;
   const tiles = (cards: View["cards"]): Tile[] => cards.map((c) => ({ id: `tap ${c.card}`, text: c.name, ...cant(ctx, c) }));
@@ -77,7 +80,7 @@ export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule
   return [
     { id: "fit", title: fit.length > 0 ? ctx.word("heading/rule_fit") : "", choices: tiles(fit) },
     { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.filter((m) => offers(view, day, m) || rule.kind === "mix" && rule.mix === m.mix).map((m) => ({ id: `mix ${m.mix}`, text: m.name, note: stoppedSaid(ctx, m) })), { id: "new", text: ctx.word("new_mix") }] },
-    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: tiles(jobs.filter((c) => fits(c) === 0)) },
+    { id: "jobs", title: ctx.word("heading/rule_jobs"), choices: own ? tiles(jobs.filter((c) => fits(c) === 0)) : [] },
   ];
 }
 
