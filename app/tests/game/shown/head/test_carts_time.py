@@ -30,8 +30,10 @@ def left(made: Catalogue, way: str, has: float) -> Save:
 @pytest.mark.parametrize(("way", "store", "has", "when"), [
     ("one", "charcoal", 0, DAWN),            # just after a cart took all: the next takes what has come since
     ("one", "charcoal", 30, DAWN),
-    ("one", "charcoal", 88.8, DAWN),         # with the day's 7.2 the cart finds exactly its load
-    ("one", "charcoal", 89, 2 * DAWN),
+    # nothing is laid on the drying wall, so the burners get all the damp wood they can use: 2.4 an hour, 4 to 1 of charcoal
+    ("one", "charcoal", 81.6, DAWN),         # with the day's 24 x 0.6 = 14.4 the cart finds exactly its load of 96
+    ("one", "charcoal", 82, 2 * DAWN),       # 82 + 14.4 - 96 = 0.4 left over, and the next cart takes it
+    ("one", "charcoal", 88.8, 2 * DAWN),     # 7.2 left over
     ("one", "charcoal", 192, 3 * DAWN),      # full now, and made again as soon as a cart has made room
     ("one", "charcoal", 1000, 11 * DAWN),    # nothing is made until the carts have made room
     ("peat", "peat", 30, DAWN),
