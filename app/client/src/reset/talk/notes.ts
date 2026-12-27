@@ -30,8 +30,8 @@ const PRESSED = "button, [role=\"button\"], [role=\"tab\"]";
 const pressed = (n: HTMLElement): boolean => !(n as HTMLButtonElement).disabled && n.getAttribute("aria-disabled") !== "true"
   && !(n.classList.contains("card-tap") && ["unready", "goal"].some((c) => n.parentElement!.classList.contains(c)));
 /** The strip, the tabs, the bars over the tabs, the goal line and the mix bar at the head (919), and the step for a stopped mix
- *  wherever it stands (SC43). */
-const NEVER = ".strip, .tabs, .trail-bar, .th-foot, .stop-lesson, .goal-bar, .th-split";
+ *  wherever it stands (SC43), and an opened need (SC83). */
+const NEVER = ".strip, .tabs, .trail-bar, .th-foot, .stop-lesson, .goal-bar, .th-split, .need-panel";
 const HEADINGS = "h2, h3, h4";
 /** The widths the box is tried at, the widest first. */
 const WIDTHS = [320, 240, 180];
