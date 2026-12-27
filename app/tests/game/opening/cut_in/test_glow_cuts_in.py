@@ -16,7 +16,7 @@ from ashfall_app.game.api import Done, act, advance, view, visit
 from ashfall_app.game.save import Save
 from tests.economy.small import HAND_HOUR, HOUR, line
 from tests.game.joined import start
-from tests.game.opening.cut_in.test_cut_in import FIRST, SECOND, at_work, by_entry, by_rule, has_hands, tap, tapped_card
+from tests.game.opening.cut_in.test_cut_in import FIRST, SECOND, at_work, by_entry, by_rule, has_hands, listed, tap, tapped_card
 from tests.game.opening.cut_in.test_cut_in import made as jobs_made
 
 RING, CHOP = CardId("ring"), CardId("chop")
@@ -34,7 +34,9 @@ def made(**ring: object) -> Catalogue:
 
 
 def rule_off(save: Save) -> Save:
-    return replace(save, economy=replace(save.economy, days={PLAYER: replace(save.economy.days[PLAYER], rules=(TapRule(OFF, FIRST),))}))
+    """A rule ran FIRST, so no entry has it, and it went off."""
+    return replace(listed(save), economy=replace(save.economy, orders=listed(save).economy.orders,
+                                                 days={PLAYER: replace(save.economy.days[PLAYER], rules=(TapRule(OFF, FIRST),))}))
 
 
 def queued_job(catalogue: Catalogue) -> Save:
@@ -71,14 +73,14 @@ def lacks(save: Save, catalogue: Catalogue) -> Refusal | None:
     return next(c.lacks for c in view(save, catalogue).cards if c.card == RING)
 
 
-@pytest.mark.parametrize(("put", "queue"), [(by_entry, (QueuedTap(SECOND), QueuedTap(FIRST))), (by_rule, ()), (rule_off, (QueuedTap(FIRST),))])
+@pytest.mark.parametrize(("put", "queue"), [(by_entry, (QueuedTap(FIRST), QueuedTap(SECOND))), (by_rule, ()), (rule_off, (QueuedTap(FIRST),))])
 def test_it_takes_the_hands_from_a_card_that_an_entry_or_a_rule_has(put: Callable[[Save], Save], queue: tuple[Queued, ...]) -> None:
     """A card whose rule is off goes to the front of the queue, as any job that is cut in on does."""
     catalogue = made()
     save = put(at_work(catalogue, fullness=9))
     assert lacks(save, catalogue) is None
     after = tap(save, catalogue, RING, NOW)
-    assert (has_hands(after), after.economy.orders.queue) == (RING, queue)
+    assert (has_hands(after), after.economy.orders.queue) == (RING, (QueuedTap(RING, began=0), *queue))
     work = after.economy.cards[FIRST].work
     assert work is not None and work.start_value == HAND_HOUR
 
@@ -92,7 +94,8 @@ def test_it_takes_the_hands_from_a_line_which_keeps_its_count_and_gets_no_entry(
     assert has_hands(after) == RING
     entry = next((e.done for e in save.economy.orders.queue if isinstance(e, QueuedRun)), save.economy.days[PLAYER].bars.get(CHOP, 0))
     assert entry == HOUR * 1000
-    assert (after.economy.orders.queue, after.economy.days[PLAYER].bars) == (save.economy.orders.queue, save.economy.days[PLAYER].bars)
+    assert after.economy.orders.queue == (QueuedTap(RING, began=0), *save.economy.orders.queue)
+    assert after.economy.days[PLAYER].bars == save.economy.days[PLAYER].bars
 
 
 @pytest.mark.parametrize("put", [by_entry, by_rule, rule_off])
@@ -107,17 +110,25 @@ def test_a_line_that_waits_half_done_keeps_its_count_when_a_job_is_cut_in_on(put
 def test_it_does_not_take_them_from_a_card_that_the_player_tapped() -> None:
     catalogue = made()
     save = at_work(catalogue, fullness=9)
-    assert act(save, catalogue, NOW, Send(RING, ()), save.actions) == Refusal(Why.BUSY, card=FIRST) == lacks(save, catalogue)
+    after = tap(save, catalogue, RING, NOW)
+    assert (has_hands(after), after.economy.orders.queue) == (FIRST, (QueuedTap(FIRST, began=0), QueuedTap(RING)))
+    assert lacks(save, catalogue) == Refusal(Why.BUSY, card=FIRST)
 
 
-@pytest.mark.parametrize("ring", [{"glows": False}, {"stages": 2}, {"inputs": (Case(ALWAYS, {StoreId("ore"): Fraction(50)}),)}])
-def test_nor_does_one_with_no_glow_or_that_was_done_once_or_that_can_not_be_started(ring: dict[str, object]) -> None:
+@pytest.mark.parametrize(("ring", "waits"), [({"glows": False}, True), ({"stages": 2}, True),
+                                             ({"inputs": (Case(ALWAYS, {StoreId("ore"): Fraction(50)}),)}, False)])
+def test_nor_does_one_with_no_glow_or_that_was_done_once_or_that_can_not_be_started(ring: dict[str, object], waits: bool) -> None:
     catalogue = made(**ring)
     save = by_entry(at_work(catalogue, fullness=9))
     if "stages" in ring:
         save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, RING: CardState(stage=1)}))
     got = act(save, catalogue, NOW, Send(RING, ()), save.actions)
-    assert isinstance(got, Refusal) and got == lacks(save, catalogue)
+    if not waits:
+        assert isinstance(got, Refusal) and got == lacks(save, catalogue)
+        return
+    assert isinstance(got, Done), got
+    assert (has_hands(got.save), got.save.economy.orders.queue) == (FIRST, (*save.economy.orders.queue, QueuedTap(RING)))
+    assert lacks(save, catalogue) == Refusal(Why.BUSY, card=FIRST)
 
 
 @pytest.mark.parametrize("before", [queued_job, ruled_job, queued_line, ruled_line])
