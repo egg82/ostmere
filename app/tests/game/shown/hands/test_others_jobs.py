@@ -9,9 +9,10 @@ import pytest
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import StateTarget
-from ashfall_app.economy.cardlife.theirs import theirs
+from ashfall_app.design.ids import PLAYER, PersonId, StateId
+from ashfall_app.economy.cardlife.theirs import theirs, waits_for_player
 from ashfall_app.economy.stages import players_start
-from ashfall_app.economy.state import CardState
+from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.economy.stores import Town
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.known import Seam
@@ -50,6 +51,12 @@ def test_a_job_that_the_player_can_be_on_is_not(card: str) -> None:
     assert CardId(card) not in theirs(town_of(kept()[0], catalogue(True)[0]))
 
 
+def with_state(made: Catalogue, state: str, value: str) -> Town:
+    save = kept()[-1]
+    save = replace(save, story=replace(save.story, states={**save.story.states, StateId(state): value}))
+    return desk(save, made, Seam()).at.town
+
+
 def with_pupil(made: Catalogue, card: str, value: str) -> Town:
     doer = made.cards[CardId(card)].doer
     assert not isinstance(doer, ByParty) and isinstance(doer.crew, StateTarget)
@@ -66,6 +73,47 @@ def test_a_pupils_job_leaves_tasks_and_the_players_own_stays(card: str) -> None:
     assert CardId(card) not in theirs(with_pupil(made, card, "me" if made.cards[CardId(card)].lesson else "player"))
     if made.cards[CardId(card)].left is not None:
         assert CardId(card) in theirs(with_pupil(made, card, "left"))
+
+
+@pytest.mark.parametrize("value", ("davy", "player"))
+def test_a_job_whose_crew_can_still_be_changed_to_the_player_stays_the_players(value: str) -> None:
+    assert CardId("into_gallery") not in theirs(with_state(catalogue(True)[0], "second_way", value))
+
+
+def test_one_whose_crew_is_fixed_goes_by_who_it_is() -> None:
+    made = catalogue(True)[0]
+    assert CardId("push_gallery") in theirs(with_state(made, "second_is", "davy"))
+    assert CardId("push_gallery") not in theirs(with_state(made, "second_is", "player"))
+
+
+@pytest.mark.parametrize("card,walk", (("city_day", "city_walk"), ("street_day", "street_walk"), ("street_back", "street_walk"),
+                                       ("gate_day", "gate_walk"), ("wasp_cure", "city_walk")))
+def test_a_walks_job_is_the_players_only_where_the_player_is_on_the_walk(card: str, walk: str) -> None:
+    made = catalogue(True)[0]
+
+    def walked(*people: str) -> Town:
+        town = town_of(kept()[-1], made)
+        trip = Trip(tuple(PersonId(p) for p in people), (), 0, 1, {})
+        cards = {**town.economy.cards, CardId(walk): CardState(stage=1, last_trip=trip)}
+        return replace(town, economy=replace(town.economy, cards=cards))
+
+    assert CardId(card) not in theirs(walked(PLAYER, "lewis"))
+    assert theirs(walked("lewis", "hugh"))[CardId(card)] == ((None, ("lewis", "hugh")),)
+
+
+@pytest.mark.parametrize("card", ("causeway_works", "crews_off", "night_orders", "stand_board", "birth", "first_light"))
+def test_what_only_holds_a_setting_and_what_nobody_starts_never_waits_for_the_player(card: str) -> None:
+    town = town_of(kept()[-1], catalogue(True)[0])
+    assert not waits_for_player(town, town.plan.catalogue.cards[CardId(card)])
+
+
+def test_birth_is_somebody_elses() -> None:
+    assert CardId("birth") in theirs(town_of(kept()[-1], catalogue(True)[0]))
+
+
+@pytest.mark.parametrize("card,state", (("near_walk", "went_near"), ("far_walk", "went_far"), ("door_fight", "lives_up")))
+def test_a_night_job_that_others_go_on_is_theirs(card: str, state: str) -> None:
+    assert CardId(card) in theirs(with_state(catalogue(True)[0], state, "davy"))
 
 
 def test_a_job_that_waits_to_be_tapped_is_somebody_elses_too() -> None:
