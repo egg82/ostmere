@@ -123,8 +123,8 @@ export const held = (view: View, card: Card): boolean =>
   // after the opening the mix's round and what others do is none that a tap goes on with
   && !(view.opened === null ? handsOn(view, card) : worked(view, card));
 
-/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands it is started, and the keys stay in the opened card (869). */
-export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start";
+/** It opens with the question of its share, and no tap starts it. Where a tap has the player's hands, now or in its turn in Next, the keys stay in the opened card (869). */
+export const onlyShares = (card: Card): boolean => card.share_ask && card.one_tap !== "start" && !card.may_queue;
 
 /** Begun, with no share in the player's mix (765). */
 export const unworked = (card: Card): boolean => card.share_ask && card.nobody_on;

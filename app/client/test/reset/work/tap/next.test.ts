@@ -8,7 +8,8 @@ const line = { queue_as: "run" } as const;
 const run = (card: string): View["queued"][number] => ({ kind: "run", times: 1, before_rules: false, after: null, card, name: card, work: 5, done_work: 0, held: null, lacks: [] });
 const listed: View["queued"][number] = { kind: "tap", card: "x5", name: "card 5", times: 1, before_rules: false, after: null, held: null, lacks: [], all_day: false, answered: false };
 /** x0 has the hands. */
-const view = at([line, { ...busy, ...line }, busy, { ...busy, group: "under_way", stage: 2 }, { ...busy, may_queue: false }, busy, { ...busy, no_room: true, ...line }],
+const view = at([line, { ...busy, ...line }, busy, { ...busy, group: "under_way", stage: 2 }, { ...busy, may_queue: false }, busy, { ...busy, no_room: true, ...line },
+  { ...busy, share_ask: true, nobody_on: true }, { ...busy, share_ask: true, group: "under_way" }],
   { queued: [run("x0"), listed], queued_on: 0 });
 const p = await up(view), { act } = p.server;
 p.server.act = async (asked) => { await act.call(p.server, asked); return { kind: "view", view }; };
@@ -20,6 +21,8 @@ for (const [id, entry] of [
   ["x1", { kind: "run", times: 1, before_rules: false, card: "x1" }],
   ["x2", { kind: "tap", card: "x2", times: 1, before_rules: false }],
   ["x3", { kind: "tap", card: "x3", times: 1, before_rules: false }],   // others are on its second stage: that one
+  ["x7", { kind: "tap", card: "x7", times: 1, before_rules: false }],   // begun, with nobody on it, and its card has the share's question
+  ["x8", { kind: "tap", card: "x8", times: 1, before_rules: false }],   // the same with others on it
 ] as const) {
   await tap(p, id);
   assert.deepEqual(sent(), [{ kind: "set_queue", queue: [...kept, entry], tapped: false }], id);
