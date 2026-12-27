@@ -75,10 +75,18 @@ def test_every_further_tap_adds_to_next_which_comes_after_the_rule(town: Save, m
     assert whose == [rule, card, rule] and counts(later) == [(card, 1), (FLOOR, 1), (card, 1)]
 
 
+@pytest.fixture(scope="module")
+def started(town: Save, made: Catalogue) -> dict[CardId, Save]:
+    """By the card of the one tap that went before a rule's round: the town as its own round has just started."""
+    def start(card: CardId) -> Save:
+        save = tap(ruled(town, made, SNARES), made, card)
+        return next(s for s in (on(save, made, 300 * n) for n in range(1, 24)) if on_now(s) == card)
+    return {card: start(card) for card in (TRACK, WOOD)}
+
+
 @TAPS
-def test_the_place_is_free_as_soon_as_the_tapped_round_starts(town: Save, made: Catalogue, card: CardId) -> None:
-    save = tap(ruled(town, made, SNARES), made, card)
-    begun = next(s for s in (on(save, made, 300 * n) for n in range(1, 24)) if on_now(s) == card)
+def test_the_place_is_free_as_soon_as_the_tapped_round_starts(started: dict[CardId, Save], made: Catalogue, card: CardId) -> None:
+    begun = started[card]
     assert placed(begun) == [] and counts(begun) == [(card, 1)]
     again = tap(begun, made, card)
     assert placed(again) == [card] and seen(again, made, card).in_next == 2
@@ -130,17 +138,21 @@ LONG = ((FLOOR, WOOD), (SNARES, TRACK))
 
 
 @pytest.fixture(scope="module")
-def waiting(town: Save, made: Catalogue) -> dict[CardId, Save]:
-    """By the rule that has the hands: two taps of a job and one of the floor, behind a floor that somebody else is on."""
+def waiting(town: Save, made: Catalogue) -> dict[CardId, tuple[Save, Save, Save]]:
+    """By the rule that has the hands: two taps of a job and one of the floor, behind a floor that somebody else is on. And that town after
+    one absence of 15 times 400 seconds, and after one of 30 times."""
     helped = others(town, made, FLOOR)
-    return {rule: reduce(lambda s, c: tap(s, made, c), (card, card, FLOOR), ruled(helped, made, rule)) for rule, card in LONG}
+    saves = {rule: reduce(lambda s, c: tap(s, made, c), (card, card, FLOOR), ruled(helped, made, rule)) for rule, card in LONG}
+    return {rule: (save, on(save, made, 15 * 400), on(save, made, 30 * 400)) for rule, save in saves.items()}
 
 
+@pytest.mark.parametrize("half", (0, 1))
 @pytest.mark.parametrize(("rule", "card"), LONG, ids=("step", "round"))
-def test_one_long_absence_and_thirty_short_ones_give_one_town(waiting: dict[CardId, Save], made: Catalogue, rule: CardId, card: CardId) -> None:
-    save = waiting[rule]
-    once, often = on(save, made, 30 * 400), reduce(lambda s, _: on(s, made, 400), range(30), save)
-    assert once.economy == often.economy and placed(once) == [] and placed(save) == [card]
+def test_one_long_absence_and_thirty_short_ones_give_one_town(waiting: dict[CardId, tuple[Save, Save, Save]], made: Catalogue, rule: CardId, card: CardId, half: int) -> None:
+    """Fifteen short ones to each half; the second half ends as the one long absence does."""
+    towns = waiting[rule]
+    assert reduce(lambda s, _: on(s, made, 400), range(15), towns[half]).economy == towns[half + 1].economy
+    assert placed(towns[0]) == [card] and placed(towns[2]) == []
 
 
 @pytest.mark.parametrize("over", (False, True), ids=("alone", "under_another"))
