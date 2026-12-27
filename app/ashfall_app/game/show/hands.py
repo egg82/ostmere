@@ -17,7 +17,7 @@ from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, in_town, jobs_of_crews, one_named
 from ...economy.hands.times import run_takes
-from ...economy.needs.cures import cures, opened
+from ...economy.needs.cures import curing, opened
 from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.settling.free import kept_from
 from ...economy.shares import NONE
@@ -148,9 +148,8 @@ def _waiting_lines(d: Desk, cards: Set[CardId], crews: bool) -> tuple[tuple[Card
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
-    return tuple(RuleNeedView(told.state, d.words.own[f"need:{told.state}"],
-                              tuple(card.id for card in d.cards if queues_as(card, d.facts) and cures(d.at.town, need, card)))
-                 for need, told in opened(d.at.town))
+    jobs = tuple(card for card in d.cards if queues_as(card, d.facts))
+    return tuple(RuleNeedView(state, d.words.own[f"need:{state}"], curing(d.at.town, need, jobs)) for state, need in opened(d.at.town))
 
 
 def queue(d: Desk) -> QueueView:

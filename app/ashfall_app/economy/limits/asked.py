@@ -44,7 +44,7 @@ def _waits_fit(town: Town, when: RuleKind) -> bool:
         case SeasonIs(season):
             return SEASON in catalogue.states and season in catalogue.states[SEASON].values
         case NeedIs(state):
-            return any(told.state == state for _, told in opened(town))
+            return any(holding == state for holding, _ in opened(town))
         case Otherwise():
             return True
 

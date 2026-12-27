@@ -1,11 +1,12 @@
 // What a rule of a day can wait on and can run, and the rule that each pick makes (SC75).
 import type { Wire } from "../../../api/reset";
 import { stoppedSaid } from "../says";
+import { blockedLines } from "../../shell/refusal";
 import { offers } from "../shares";
 import { realStores } from "../../shell/parts";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { Choice } from "../../shell/pick/picker";
-import type { Group } from "./choose";
+import type { Group, Tile } from "./choose";
 import { apart, capOf, firstMarks, fits } from "./level";
 import { onStore, type Draft, type Rule, type Slot, type Waits } from "./ruleset";
 
@@ -52,6 +53,16 @@ function fitting(view: View, when: Rule["when"] | null | undefined): (card: View
   return onStore(when) && !when.over ? (card) => card.gives.some((g) => g.id === when.store) : () => false;
 }
 
+/** The jobs that meet the needs a rule waits on, in the order each need has them. */
+const metBy = (view: View, ...waits: (Rule["when"] | null | undefined)[]): string[] =>
+  waits.flatMap((w) => (w?.kind === "need" ? view.rule_needs.find((n) => n.need === w.need)?.met_by.map((c) => c.id) ?? [] : []));
+
+/** Why it can't be done now. That nobody has the need it is for is no reason here: the rule waits until somebody has. */
+function cant(ctx: ScreenContext, card: View["cards"][number]): { note?: string } {
+  const note = card.blocked ? blockedLines(ctx, { ...card.blocked, unfelt: null }).join(" ") : "";
+  return note ? { note } : {};
+}
+
 /** Only a level or a need can have a job tapped for it. */
 const tappable = (...waits: (Rule["when"] | null | undefined)[]): boolean => waits.some((w) => w?.kind === "store" || w?.kind === "need");
 
@@ -60,8 +71,9 @@ export function useGroups(ctx: ScreenContext, view: View, day: Wire["Day"], rule
   const jobs = tappable(rule.when, rule.and_when) && taps(view, day) ? view.cards.filter((c) => c.queue_as !== null) : [];
   const either = [fitting(view, rule.when), fitting(view, rule.and_when)];
   const fits = (card: View["cards"][number]): number => either.filter((f) => f(card)).length;
-  const tiles = (cards: View["cards"]): Choice[] => cards.map((c) => ({ id: `tap ${c.card}`, text: c.name }));
-  const fit = jobs.filter((c) => fits(c) > 0).sort((a, b) => fits(b) - fits(a));
+  const tiles = (cards: View["cards"]): Tile[] => cards.map((c) => ({ id: `tap ${c.card}`, text: c.name, ...cant(ctx, c) }));
+  const met = metBy(view, rule.when, rule.and_when);
+  const fit = jobs.filter((c) => fits(c) > 0).sort((a, b) => fits(b) - fits(a) || met.indexOf(a.card) - met.indexOf(b.card));
   return [
     { id: "fit", title: fit.length > 0 ? ctx.word("heading/rule_fit") : "", choices: tiles(fit) },
     { id: "mixes", title: ctx.word("heading/rule_mixes"), choices: [...view.mixes.filter((m) => offers(view, day, m) || rule.kind === "mix" && rule.mix === m.mix).map((m) => ({ id: `mix ${m.mix}`, text: m.name, note: stoppedSaid(ctx, m) })), { id: "new", text: ctx.word("new_mix") }] },
