@@ -355,6 +355,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -387,6 +388,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -413,6 +415,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -450,6 +453,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -482,6 +486,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -514,6 +519,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -535,6 +541,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -561,6 +568,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": false,
     "rounded_up": false,
     "find": false,
@@ -587,6 +595,7 @@
     "wants": [],
     "made_by": [],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2167,6 +2176,14 @@
    {
     "word": "queue_skill",
     "text": "{skill} {n}"
+   },
+   {
+    "word": "kept_for",
+    "text": "{store} kept for: {card}"
+   },
+   {
+    "word": "held_for",
+    "text": "{n} kept for: {card}"
    },
    {
     "word": "queue_out",

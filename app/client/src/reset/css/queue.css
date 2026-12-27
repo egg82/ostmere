@@ -32,6 +32,8 @@ span.tq-side { box-sizing: border-box; border-color: transparent; }
 .tq-lacks[hidden] { display: none; }
 .tq-lack { min-height: 44px; padding: 0; margin-right: .7em; border: 0; background: none; font: inherit; font-size: var(--t-meta); cursor: pointer; }
 .tq-lack .card-need { margin-right: 0; }
+.tq-kept { display: block; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.tq-row:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 .tq-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .6rem min(1rem, 4vw); border-top: 1px solid var(--rule); }
 .tq-foot[hidden] { display: none; }
 .tq-foot > .quiet-button, .tq-foot .plan-open { min-height: 44px; background: var(--press); font-size: var(--t-body); }

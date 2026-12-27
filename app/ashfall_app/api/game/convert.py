@@ -88,6 +88,7 @@ def _store(n: Names, v: View, i: int) -> around.Store:
         wants=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.wants],
         split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split], rated=s.rated, rounded_up=s.rounded_up, find=s.find, went_out=list(s.went_out),
         untimed=s.untimed, wolves=s.raid, carted=s.carted,
+        held=[around.HeldUnits(card=card, name=n(Named.CARD, card), units=units) for card, units in s.held],
     )
 
 

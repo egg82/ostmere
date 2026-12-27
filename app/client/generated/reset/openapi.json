@@ -3416,6 +3416,28 @@
         "title": "Hands",
         "type": "object"
       },
+      "HeldUnits": {
+        "additionalProperties": false,
+        "description": "What an entry of Next holds of a store (SC46).",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "card",
+          "name",
+          "units"
+        ],
+        "title": "HeldUnits",
+        "type": "object"
+      },
       "HomeLine": {
         "additionalProperties": false,
         "description": "A line of the coming-home scene.",
@@ -3630,6 +3652,25 @@
           "because"
         ],
         "title": "Kept",
+        "type": "object"
+      },
+      "KeptStore": {
+        "additionalProperties": false,
+        "description": "A store that has too little for it and for what stands above it.",
+        "properties": {
+          "store": {
+            "$ref": "#/components/schemas/Thing"
+          },
+          "job": {
+            "$ref": "#/components/schemas/Thing",
+            "description": "The first job above that holds some of it."
+          }
+        },
+        "required": [
+          "store",
+          "job"
+        ],
+        "title": "KeptStore",
         "type": "object"
       },
       "LampState": {
@@ -6266,6 +6307,14 @@
             "title": "Lacks",
             "type": "array"
           },
+          "kept": {
+            "description": "As on a tap's row.",
+            "items": {
+              "$ref": "#/components/schemas/KeptStore"
+            },
+            "title": "Kept",
+            "type": "array"
+          },
           "held": {
             "anyOf": [
               {
@@ -6288,6 +6337,7 @@
           "before_rules",
           "after_job",
           "lacks",
+          "kept",
           "held"
         ],
         "title": "RunRow",
@@ -7467,6 +7517,14 @@
             "title": "Split",
             "type": "array"
           },
+          "held": {
+            "description": "In the list's order. What is held is still in the store and in its number.",
+            "items": {
+              "$ref": "#/components/schemas/HeldUnits"
+            },
+            "title": "Held",
+            "type": "array"
+          },
           "rated": {
             "description": "False: hours or carts, so the page says how much is left and no rate.",
             "title": "Rated",
@@ -7521,6 +7579,7 @@
           "wants",
           "made_by",
           "split",
+          "held",
           "rated",
           "rounded_up",
           "find",
@@ -7844,6 +7903,14 @@
             "title": "Lacks",
             "type": "array"
           },
+          "kept": {
+            "description": "Where it lacks none and no flag keeps it back: each store that the entries above need (SC23).",
+            "items": {
+              "$ref": "#/components/schemas/KeptStore"
+            },
+            "title": "Kept",
+            "type": "array"
+          },
           "held": {
             "anyOf": [
               {
@@ -7870,6 +7937,7 @@
           "after_job",
           "answered",
           "lacks",
+          "kept",
           "held",
           "all_day"
         ],

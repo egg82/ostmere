@@ -11,7 +11,7 @@ from ..drawn import PersonView
 from ..screen import BillView, ClaimView, RaidView, SkillView, StoreView
 from ..views.choices import CardView, QuestionView
 from ..told import EndedView, Spoken
-from ..work import REST, TURNED_AWAY, WORK, DayView, Named
+from ..work import REST, TURNED_AWAY, WORK, DayView, Named, QueueRow
 from ..actions import Refusal
 from .desk import Desk
 from .hands import mixes as shown_mixes
@@ -25,7 +25,8 @@ type Names = Mapping[tuple[Named, str], str]
 def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, ...], stores: tuple[StoreView, ...], ended: tuple[EndedView, ...],
           days: tuple[DayView, ...], claims: tuple[ClaimView, ...], moved: Iterable[str], lines: Iterable[Spoken], greyed: Iterable[CardId],
           pages: Iterable[str], refusals: Sequence[Refusal], bill: BillView | None, drawn: Iterable[str], folk: Iterable[PersonView],
-          skills: Iterable[SkillView], raids: Sequence[RaidView]) -> Names:
+          skills: Iterable[SkillView], raids: Sequence[RaidView],
+          queued: Iterable[QueueRow]) -> Names:
     own = d.words.own
     rows = bill.rows if bill else ()
     waited = [when for day in days for rule in day.rules for when in waits_of(rule)]
@@ -38,7 +39,8 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
         s for q in questions for a in q.answers for s, _, _ in a.cost} | {s for r in refusals for s, _ in r.short} | {
         s for day in days for _, s, _ in day.full} | {s for day in days for _, why in day.line_waits for s, _ in why.short} | {
         when.store for when in waited if isinstance(when, OnStore)} | {s for row in rows for s, _ in row.price} | {
-        e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores}
+        e.until.store for e in d.save.economy.orders.queue if isinstance(e, QueuedMix) and not isinstance(e.until, SkillAt) and e.until.store in d.catalogue.stores} | {
+        s for row in queued for s, _ in row.kept}
     people = {p for c in cards for p in (*c.out, *c.usual)} | {p for q in questions for p in q.asks} | {
         s.person for s in lines if s.person} | {h.person for e in ended for h in e.hurts} | {d_.person or d_.who for d_ in days if d_.person or not d_.crew} | set(drawn) | {p.person for p in folk}
     doers = [one for c in cards for one in c.theirs or ()]

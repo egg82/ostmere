@@ -400,6 +400,7 @@
      "c00"
     ],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -439,6 +440,7 @@
      "c01"
     ],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -478,6 +480,7 @@
      "c02"
     ],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -512,6 +515,7 @@
      "c03"
     ],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -551,6 +555,7 @@
      "c04"
     ],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -590,6 +595,7 @@
      "c05"
     ],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -638,6 +644,7 @@
       "share": 4000
      }
     ],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -680,6 +687,7 @@
      "c07"
     ],
     "split": [],
+    "held": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2256,6 +2264,14 @@
    {
     "word": "queue_skill",
     "text": "{skill} {n}"
+   },
+   {
+    "word": "kept_for",
+    "text": "{store} kept for: {card}"
+   },
+   {
+    "word": "held_for",
+    "text": "{n} kept for: {card}"
    },
    {
     "word": "queue_out",

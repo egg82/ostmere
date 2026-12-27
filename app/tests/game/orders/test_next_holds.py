@@ -82,6 +82,12 @@ def test_an_entry_that_waits_for_more_than_stores_holds_nothing() -> None:
     assert [entry.card for entry in save.economy.orders.queue if isinstance(entry, QueuedTap)] == [HEARTH]
 
 
+def test_more_of_one_job_holds_its_next_round_alone() -> None:
+    """Three of the lean-to ask ten dry wood, not thirty, so four are left for the larder."""
+    page = view(done(stoneless(14), SetQueue((QueuedTap(LEAN_TO, times=3),))), catalogue()[0])
+    assert next(row for row in page.stores if row.store == DRY).held == ((LEAN_TO, units(10)),)
+
+
 @pytest.mark.parametrize(("dry", "on"), [(14, ()), (20, (0,))], ids=["all over the mark is held", "enough is free"])
 def test_a_rule_at_or_over_does_not_start_on_what_next_holds(dry: int, on: tuple[int, ...]) -> None:
     """Over eight, with the lean-to holding ten of it."""
@@ -94,3 +100,10 @@ def test_a_rules_job_spends_what_next_holds() -> None:
     stones = OnStore(STONES, True, AmountMark(units(10)), AmountMark(units(10)))
     save = later(done(bare(9), SetQueue((QueuedTap(LEAN_TO),)), SetRules(PLAYER, (TapRule(stones, LARDER),))), 600)
     assert save.economy.cards[LARDER].stage == 1
+
+
+def test_a_row_says_what_is_kept_and_for_what_and_the_store_says_who_holds_it() -> None:
+    """The lean-to waits for one more dry wood, and holds nine that the larder could else start with."""
+    page = view(done(bare(9), SetQueue((QueuedTap(LEAN_TO), QueuedTap(LARDER)))), catalogue()[0])
+    assert page.queue.rows[1].kept == ((DRY, LEAN_TO),) and not page.queue.rows[0].kept
+    assert next(row for row in page.stores if row.store == DRY).held == ((LEAN_TO, units(9)),)

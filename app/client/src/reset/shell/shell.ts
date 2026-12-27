@@ -33,7 +33,7 @@ import { Trail } from "./trail";
 import { wordIn } from "./words";
 
 /** Whether a link goes to one of the home screen's tabs rather than to a page over this one. The town's page is the Town tab. */
-const onATab = (to: Where): boolean => ["card", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide()) || (to.page === "place" && to.id === TOWN);
+const onATab = (to: Where): boolean => ["card", "next", "skill", "rules", "book", "day"].includes(to.page) || (to.page === "store" && wide()) || (to.page === "place" && to.id === TOWN);
 
 export class Shell {
   private readonly asking: Asking;
@@ -137,7 +137,7 @@ export class Shell {
     const { up, asking, visits } = this;
     const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
-    const own = to.page === "card" ? "work" : to.page === "store" ? "stores" : to.page === "place" ? "town" : null;
+    const own = to.page === "card" || to.page === "next" ? "work" : to.page === "store" ? "stores" : to.page === "place" ? "town" : null;
     if (!up || ((to.page === "day" || own !== null && (tab ?? "work") === own) && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
     const at = scrolled(), hand = keyboard(this.root), book = keptOf(this.ctx.actions).keep();
     // The home screen's own, under what is over it.

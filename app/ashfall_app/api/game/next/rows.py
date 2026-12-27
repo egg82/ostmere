@@ -27,6 +27,14 @@ class SkillReached(Wire):
     level: int
 
 
+class KeptStore(Wire):
+    """A store that has too little for it and for what stands above it."""
+
+    store: Thing
+    job: Thing
+    """The first job above that holds some of it."""
+
+
 class TapRow(Wire):
     kind: Literal["tap"]
     card: Id
@@ -41,6 +49,8 @@ class TapRow(Wire):
     """An answer picked it: it can't be moved or taken out."""
     lacks: list[Price]
     """The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none."""
+    kept: list[KeptStore]
+    """Where it lacks none and no flag keeps it back: each store that the entries above need (SC23)."""
     held: Words | None
     """Why a flag keeps it back. Null: none does, or somebody is on it."""
     all_day: bool
@@ -61,6 +71,8 @@ class RunRow(Wire):
     after_job: Thing | None
     """As on a tap's row."""
     lacks: list[Price]
+    """As on a tap's row."""
+    kept: list[KeptStore]
     """As on a tap's row."""
     held: Words | None
     """As on a tap's row."""

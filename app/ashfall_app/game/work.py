@@ -182,6 +182,8 @@ class QueueRow:
     """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])
     """What of that lies in the job's pile."""
+    kept: tuple[tuple[StoreId, CardId], ...] = ()
+    """Where nothing else keeps it back: each store that entries above it need, with the first such job (SC23)."""
     held: Refusal | None = None
     """A flag keeps it back (`held_off`)."""
     all_day: bool = False

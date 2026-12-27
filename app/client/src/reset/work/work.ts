@@ -82,7 +82,8 @@ export function workPage(ctx: TabContext): Tab {
     if (!up) looked.takeClosed(tasksOf(view).cards, view.opened !== null);
     return looked.fresh((card) => deck.shows(card));
   };
-  return { node, draw, fresh, showCard: (card) => deck.row(card)?.bring(), away: () => deck.leave(), left: () => { deck.leave(); looked.left(); } };
+  const showNext = (card: string): void => { if (phone()) hands.openNext(card); else queue.bring(card); };
+  return { node, draw, fresh, showNext, showCard: (card) => deck.row(card)?.bring(), away: () => deck.leave(), left: () => { deck.leave(); looked.left(); } };
 }
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {

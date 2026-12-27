@@ -53,6 +53,8 @@ class StoreView:
     """An empty store that somebody goes short of: each taker, by row as `sources`, with what it would take (SC46)."""
     carted: int = 0
     """What of its rate carts take a load at a time (667): in `sources`, `fills_at` and `empties_at`, and not in `now`. Not above 0."""
+    held: tuple[tuple[CardId, int], ...] = ()
+    """What each entry of Next holds of it, in the list's order (SC46)."""
 
 
 @dataclass(frozen=True)
