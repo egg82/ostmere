@@ -21,7 +21,7 @@ from .map.sheets import sheets
 from .desk import TOWN, desk
 from .folk import townsfolk
 from .names import names
-from .need import opened_up
+from .head.need import opened_up
 from .places import opened, page_name, places, roads, screens
 from .sound.sounds import sounds
 

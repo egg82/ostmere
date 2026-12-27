@@ -3,20 +3,20 @@ import math
 from collections.abc import Sequence
 from dataclasses import replace
 
-from ...design.effects import StoreTarget
-from ...design.ids import EffectId, StateId
-from ...design.opening.needs import Need
-from ...design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
-from ...economy.limits.held import gone_out
-from ...economy.needs.cures import opened
-from ...economy.needs.town import RESTED, has_left, on as town_needs_on
-from ...economy.hands.days import waits_of
-from ...economy.state import NeedIs, OnStore, Rule, TapRule
-from ...economy.stores import DRY_WOOD, amount_in
-from ...engine.core.ids import StoreId
-from ..told import Beside, FeltOutView, FeltView, LinkTo, RuleNeedView
-from ..work import WORK
-from .desk import Desk
+from ....design.effects import StoreTarget
+from ....design.ids import EffectId, StateId
+from ....design.opening.needs import Need
+from ....design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
+from ....economy.limits.held import gone_out
+from ....economy.needs.cures import opened
+from ....economy.needs.town import RESTED, has_left, on as town_needs_on
+from ....economy.hands.days import waits_of
+from ....economy.state import NeedIs, OnStore, Rule, TapRule
+from ....economy.stores import DRY_WOOD, amount_in
+from ....engine.core.ids import StoreId
+from ...told import Beside, FeltOutView, FeltView, LinkTo, RuleNeedView
+from ...work import WORK
+from ..desk import Desk
 
 
 def opened_up(d: Desk, felt: tuple[FeltView, ...], jobs: tuple[RuleNeedView, ...], rules: Sequence[Rule], ruled: bool) -> tuple[FeltView, ...]:
