@@ -16,7 +16,7 @@ const MIXES = [
   mix("other", "Other", [part("x1", 5000), part("x2", 5000)]),
 ];
 const mine = { ...base.days[0]!, owner: "player", running: "main", active: "main", job: null };
-const theirs = { ...mine, owner: "crew", name: "Crew", kind: "crew", running: "other", active: "other" };
+const theirs = { ...mine, owner: "crew", name: "Crew", kind: "crew" as const, running: "other", active: "other" };
 let view: Wire["View"] = at([JOB, JOB, JOB], { days: [mine, theirs], mixes: MIXES });
 
 const p = await page(["thirty_cards"], (s) => {
