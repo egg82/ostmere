@@ -9,6 +9,7 @@ from ..cardlife.aside import set_aside
 from ..cardlife.run_in import one_more
 from ..cards import Wait, all_day, is_open, started, state_of, waits
 from ..limits import rule_lines
+from ..settling.finishing import finishing
 from ..settling.notch import stepped
 from ..shares import Table
 from ..stages import finished, runs_by_tap, started_once, takes_hands, under_way
@@ -17,7 +18,6 @@ from ..stores import Town
 from .by_share import lent
 from .cut_in import hands_on
 from .days import only
-from .finishing import finishing
 from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
