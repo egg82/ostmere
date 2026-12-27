@@ -72,7 +72,7 @@ def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
     from ..limits.rooms import has_room
     from ..loads.laying import stands
     card = town.plan.catalogue.cards[entry.card]
-    if away(town, card) or card.standing is not None and not has_room(town, card):
+    if away(town, card) and not by_load(card) or card.standing is not None and not has_room(town, card):
         return True
     if isinstance(entry, QueuedRun):
         return held_line(town, card.id)

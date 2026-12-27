@@ -146,13 +146,13 @@ def _next(town: Town) -> Economy:
 
 
 def _laid_next(town: Town) -> Economy:
-    """The first load in Next that can be laid is, whatever is above it in the list and wherever the hands are."""
+    """The first load in Next that can be laid is, whatever is above it in the list and wherever the hands are: the player's may be out (948)."""
     queue = town.economy.orders.queue
     for n, entry in enumerate(queue):
         if not isinstance(entry, QueuedTap) or not of_loads(town, entry) or town.cant_start(town, entry):
             continue
         card = town.plan.catalogue.cards[entry.card]
-        if not away(town, card) and can_lay(town, card):
+        if can_lay(town, card):
             economy = laid(town, card)
             return replace(economy, orders=replace(economy.orders, queue=(*queue[:n], replace(entry, began=0), *queue[n + 1:])))
     return town.economy
