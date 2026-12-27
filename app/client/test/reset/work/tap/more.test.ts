@@ -31,7 +31,7 @@ const opened = (id: string): string | null => row(p, id).querySelector(".card-mo
 await tap(p, "x0");
 assert.deepEqual(sent(), ["x0*2"]);
 assert.equal(opened("x0"), "false");
-assert.equal(way("x0").textContent, "Next ×2");
+assert.equal(way("x0").getAttribute("title"), "Next ×2");
 
 // two presses before the first is answered are two more, on the tile and on the button
 row(p, "x0").querySelector(".card-tap")!.click();
@@ -46,9 +46,9 @@ assert.deepEqual(sent().at(-1), "x0*4 x2*2 x1*1", "none lost, and in the order o
 
 // the button: on every tile that can start or waits for the hands, and on none that wants a season
 assert.deepEqual(["x0", "x1", "x2", "x3"].map((id) => !way(id).hidden), [true, true, true, false]);
-assert.deepEqual([way("x1").textContent, way("x2").textContent, way("x2").getAttribute("aria-pressed")], ["Next ×1", "Next ×2", null]);
+assert.deepEqual([way("x1").getAttribute("title"), way("x2").getAttribute("title"), way("x2").getAttribute("aria-pressed")], ["Next ×1", "Next ×2", null]);
 send(p, view = at(cards.map((c) => ({ ...c, in_next: 0 }))));
-assert.deepEqual([way("x1").textContent, way("x1").hidden], ["Add to Next", false]);
+assert.deepEqual([way("x1").getAttribute("title"), way("x1").hidden], ["Add to Next", false]);
 
 // one that can't start opens, as before
 await tap(p, "x3");
