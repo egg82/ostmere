@@ -97,8 +97,12 @@ def _queue(*entries: dict[str, Any]) -> dict[str, Any]:
     return {"kind": "set_queue", "queue": list(entries)}
 
 
-def _tap(card: str, until: int) -> dict[str, Any]:
-    return {"kind": "tap", "card": card, "until_stages": until}
+def _tap(card: str, times: int = 1) -> dict[str, Any]:
+    return {"kind": "tap", "card": card, "times": times}
+
+
+def _run(card: str) -> dict[str, Any]:
+    return {"kind": "run", "card": card, "times": 1}
 
 
 def _named(rule: dict[str, Any], store: str) -> dict[str, Any]:
@@ -138,7 +142,7 @@ def test_a_rule_takes_no_name_of_a_card_a_store_or_a_season_and_one_that_taps_a_
 def _as_sent(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """What the page sends back of what it was shown: no names, and no count of work."""
     def bare(part: dict[str, Any]) -> dict[str, Any]:
-        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work", "lacks", "held", "all_day")}
+        return {k: v for k, v in part.items() if k not in ("name", "done_work", "work", "lacks", "held", "all_day", "after", "answered")}
     return [{k: bare(v) if k in ("when", "until") else v for k, v in bare(row).items()} for row in rows]
 
 
@@ -148,7 +152,7 @@ def test_every_row_the_player_made_is_shown_and_sending_back_what_is_shown_chang
     assert "veil" not in str(unseen), "what the player hasn't named stays unseen"
     rules = [{"kind": "tap", "and_when": None, "when": LOW, "card": "veil"}, {"kind": "tap", "and_when": None, "when": LOW, "card": "rack"}]
     page.done({"kind": "set_rules", "owner": "player", "rules": rules})
-    view = page.done(_queue(_tap("veil", 1), _tap("rack", 1)))
+    view = page.done(_queue(_tap("veil"), _tap("rack")))
     assert "veil" not in [c["card"] for c in view["cards"]]
     assert view["days"][0]["rules"] == [_named({**rules[0], "name": "name_veil"}, "the ore"), _named({**rules[1], "name": "name_rack"}, "the ore")]
     assert [(e["card"], e["name"]) for e in view["queued"]] == [("veil", "name_veil"), ("rack", "name_rack")]
@@ -188,7 +192,7 @@ def test_a_rule_on_a_store_the_game_no_longer_has_is_left_out(town: Town) -> Non
 
 def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -> None:
     page = Page(town)
-    sent: list[dict[str, Any]] = [{"kind": "run", "card": "dig"}, _tap("rack", 2),
+    sent: list[dict[str, Any]] = [_run("dig"), _tap("rack", 2),
             {"kind": "mix", "mix": "mine", "until": {"kind": "store", "store": "ore", "level_units": 90 * 10**9}},
             {"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 5000}},
             {"kind": "mix", "mix": "mine", "until": {"kind": "skill", "skill": SKILL, "level": 3}}]
@@ -197,12 +201,12 @@ def test_the_queue_is_sent_whole_and_shown_in_its_order_with_names(town: Town) -
     [short] = view["queued"][1].pop("lacks")
     assert (short["store"], short["need_units"]) == ("ore", 360000000) and short["have_units"] < short["need_units"]
     assert view["queued"] == [
-        {"kind": "run", "card": "dig", "name": "name_dig", "done_work": 0, "work": 7200, "lacks": [], "held": None},
-        {"kind": "tap", "card": "rack", "name": "name_rack", "until_stages": 2, "all_day": False, "held": None},
+        {"kind": "run", "card": "dig", "name": "name_dig", "done_work": 0, "work": 7200, "times": 1, "before_rules": False, "after": None, "lacks": [], "held": None},
+        {"kind": "tap", "card": "rack", "name": "name_rack", "times": 2, "before_rules": False, "after": None, "answered": False, "all_day": False, "held": None},
         {"kind": "mix", **mine, "until": {"kind": "store", **ore, "level_units": 90 * 10**9}},
         {"kind": "mix", **mine, "until": {"kind": "share", **ore, "share": 5000}},
         {"kind": "mix", **mine, "until": {"kind": "skill", "skill": SKILL, "name": f"the {SKILL}", "level": 3}}]
-    assert page.done(_queue())["queued"] == []
+    assert [e["card"] for e in page.done(_queue())["queued"]] == ["dig"], "the one under way stays, whatever is sent"
 
 
 def test_the_view_says_which_entry_the_hands_are_on_and_how_much_of_a_run_is_done(town: Town) -> None:
@@ -210,7 +214,7 @@ def test_the_view_says_which_entry_the_hands_are_on_and_how_much_of_a_run_is_don
     view = page.done(_mix("mine"), _queue({"kind": "mix", "mix": "mine", "until": {"kind": "share", "store": "ore", "share": 10000}}))
     assert view["queued_on"] == 0, "a mix at the head runs"
     assert page.done(_queue())["queued_on"] is None
-    assert page.done(_queue({"kind": "run", "card": "dig"}))["queued_on"] == 0
+    assert page.done(_queue(_run("dig")))["queued_on"] == 0
     town.game.clock.tick(3600)
     page.view = town.open()["view"]
     [run] = page.view["queued"]
@@ -225,10 +229,10 @@ def test_a_mix_under_a_rule_with_a_condition_is_not_what_the_hands_are_on(town: 
 
 
 @pytest.mark.parametrize(("why", "action"), [
-    ("queue_full", _queue(*(_tap("rack", n) for n in range(1, 66)))),
-    ("unknown_card", _queue(_tap("nothing", 1))),
+    ("queue_full", _queue(*(_tap("rack") for _ in range(65)))),
+    ("unknown_card", _queue(_tap("nothing"))),
     ("gone", _queue({"kind": "mix", "mix": "nothing", "until": {"kind": "store", "store": "ore", "level_units": 1}})),
-    ("bad_shape", _queue(_tap("dig", 1))),
+    ("bad_shape", _queue(_tap("dig"))),
     ("queued", {"kind": "delete_mix", "mix": "mine"}),
 ])
 def test_each_refusal_of_the_queue_comes_out_by_its_name(town: Town, why: str, action: dict[str, Any]) -> None:
@@ -246,7 +250,7 @@ def test_a_card_says_how_it_can_be_queued(town: Town) -> None:
 @pytest.mark.parametrize(("ore", "on"), [(20, None), (200, 0)])
 def test_a_tap_at_the_head_of_the_queue_has_the_hands_once_its_store_is_there(town: Town, ore: int, on: int | None) -> None:
     """`haul` is worked by hand: one that passes by itself has no hands on it."""
-    assert Page(town, ore).done(_queue(_tap("haul", 1)))["queued_on"] == on
+    assert Page(town, ore).done(_queue(_tap("haul")))["queued_on"] == on
 
 
 def test_the_places_of_the_rules_passed_over_count_the_rules_that_tap(town: Town) -> None:
@@ -273,25 +277,34 @@ def _refused(page: Page, why: str, action: dict[str, Any]) -> None:
     assert (got["kind"], got.get("why")) == ("refused", why), got
 
 
-LAMP_TAP = _tap("lamp", 1)
+LAMP_TAP = _tap("lamp")
 
 
 def test_a_queued_card_that_can_no_longer_be_tapped_stays_and_can_be_put_in_a_new_order(town: Town) -> None:
     page = _lamp_page(town)
-    page.done(_queue(LAMP_TAP, _tap("rack", 1)))
+    page.done(_queue(LAMP_TAP, _tap("rack")))
     page.dusk()
     assert [c["queue_as"] for c in page.view["cards"] if c["card"] == "lamp"] in ([], [None])
-    page.done(_queue(_tap("rack", 1), LAMP_TAP))
+    page.done(_queue(_tap("rack"), LAMP_TAP))
     assert town.save().economy.orders.queue == (QueuedTap(CardId("rack")), QueuedTap(CardId("lamp")))
 
 
-@pytest.mark.parametrize("rows", [(_tap("lamp", 2),), ({"kind": "run", "card": "lamp"},), (LAMP_TAP, LAMP_TAP)])
+@pytest.mark.parametrize("rows", [(_run("lamp"),), (LAMP_TAP, LAMP_TAP)])
 def test_a_queue_row_changed_or_sent_once_more_than_it_is_saved_is_new(town: Town, rows: tuple[dict[str, Any], ...]) -> None:
     page = _lamp_page(town)
     page.done(_queue(LAMP_TAP))
     page.dusk()
     _refused(page, "gone", _queue(*rows))
     page.done(_queue(LAMP_TAP))
+
+
+def test_a_count_higher_than_the_saved_one_is_no_new_row(town: Town) -> None:
+    """It may have gone down since the page was read, and that list is taken."""
+    page = _lamp_page(town)
+    page.done(_queue(LAMP_TAP))
+    page.dusk()
+    page.done(_queue(_tap("lamp", 2)))
+    assert town.save().economy.orders.queue == (QueuedTap(CardId("lamp"), times=2),)
 
 
 def test_a_queue_row_that_was_never_saved_is_refused_after_dusk(town: Town) -> None:
@@ -306,22 +319,22 @@ def _until(level: int) -> dict[str, Any]:
 
 def test_a_queued_mix_that_took_a_later_card_since_stays_and_its_row_can_be_changed(town: Town) -> None:
     page = Page(town)
-    page.done(_mix("mine"), _queue(_until(10**12), _tap("rack", 1)))
+    page.done(_mix("mine"), _queue(_until(10**12), _tap("rack")))
     page.done({**_mix("mine"), "parts": [{"kind": "card", "card": "chore", "share": 1000}]})
     page.done(_queue(_until(10**12 + 1)))
-    page.done(_queue(_tap("rack", 1), _until(10**12)))
+    page.done(_queue(_tap("rack"), _until(10**12)))
 
 
 def test_a_queued_run_is_the_saved_one_however_much_of_it_is_done(town: Town) -> None:
     page = Page(town)
-    run: dict[str, Any] = {"kind": "run", "card": "dig"}
-    page.done(_queue(run, _tap("rack", 1)))
+    run = _run("dig")
+    page.done(_queue(run, _tap("rack")))
     town.game.clock.tick(3600)
     later = replace(QUEUE_GAME.cards[CardId("dig")], stretch="later")
     town.serve(catalogue=replace(QUEUE_GAME, cards={**QUEUE_GAME.cards, later.id: later}))
     page.view = town.open()["view"]
-    view = page.done(_queue(_tap("rack", 1), run))
-    assert [e.get("done_work") for e in view["queued"]] == [None, 3600]
+    view = page.done(_queue(_tap("rack"), run))
+    assert [e.get("done_work") for e in view["queued"]] == [3600, None], "the one under way stays in front"
     assert [e.get("done_work") for e in page.done(_queue(run, run))["queued"]] == [3600, 0]
 
 
