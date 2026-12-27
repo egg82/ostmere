@@ -126,9 +126,19 @@ def test_it_is_in_the_save(town: Save, made: Catalogue) -> None:
     assert decode(encode(save)) == save
 
 
-@pytest.mark.parametrize(("rule", "card"), ((FLOOR, WOOD), (SNARES, TRACK)), ids=("step", "round"))
-def test_one_long_absence_and_thirty_short_ones_give_one_town(town: Save, made: Catalogue, rule: CardId, card: CardId) -> None:
-    save = reduce(lambda s, c: tap(s, made, c), (card, card, FLOOR), ruled(others(town, made, FLOOR), made, rule))
+LONG = ((FLOOR, WOOD), (SNARES, TRACK))
+
+
+@pytest.fixture(scope="module")
+def waiting(town: Save, made: Catalogue) -> dict[CardId, Save]:
+    """By the rule that has the hands: two taps of a job and one of the floor, behind a floor that somebody else is on."""
+    helped = others(town, made, FLOOR)
+    return {rule: reduce(lambda s, c: tap(s, made, c), (card, card, FLOOR), ruled(helped, made, rule)) for rule, card in LONG}
+
+
+@pytest.mark.parametrize(("rule", "card"), LONG, ids=("step", "round"))
+def test_one_long_absence_and_thirty_short_ones_give_one_town(waiting: dict[CardId, Save], made: Catalogue, rule: CardId, card: CardId) -> None:
+    save = waiting[rule]
     once, often = on(save, made, 30 * 400), reduce(lambda s, _: on(s, made, 400), range(30), save)
     assert once.economy == often.economy and placed(once) == [] and placed(save) == [card]
 
