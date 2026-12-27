@@ -57,6 +57,9 @@
   .th-foot .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
   .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--bar-h) + 3.5rem); }
   .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + 52px); }
+  /* a row brought on screen (head/storerow.ts) stops over the bars at the foot: the tabs, this strip, and Back where a link led */
+  .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + 52px); }
+  .home-screen:has(> .trail-bar:not([hidden])) .stores-page .store-row { scroll-margin-bottom: calc(var(--bar-h) + 52px + 4rem); }
 }
 .th-open.stopped > .th-name { color: var(--ink-dim); }
 @media (hover: hover) {
