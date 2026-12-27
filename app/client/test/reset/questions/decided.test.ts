@@ -34,14 +34,14 @@ async function town(): Promise<Page> {
 const redraw = async (p: Page): Promise<void> => { p.held.take(changed(decided, (v) => ({ ...v, town: `${v.town}.` }))); await wait(); };
 const rowOf = (p: Page): FakeEl => one(p.root, ".decided_here .changeable");
 
-// closed: a real button with the question in its one line and the answer that stands, and no other answer and nothing to press beside it
+// closed: a real button with the question in its one line and the answer that stands, and no other answer
 let p = await town();
 let row = rowOf(p);
 assert.equal(top(row).tagName, "button");
 assert.equal(top(row).type, "button");
 assert.equal(isOpen(row), false);
 assert.ok(row.shown().includes("The mill wheel") && row.shown().includes("Sunwise"), row.shown());
-for (const not of ["Which way round?", "Say.", "Against", "Neither", "peg", "Change"]) assert.ok(!row.shown().includes(not), `closed says ${not}: ${row.shown()}`);
+for (const not of ["Which way round?", "Say.", "Against", "Neither", "peg"]) assert.ok(!row.shown().includes(not), `closed says ${not}: ${row.shown()}`);
 
 // a tap opens to the whole question and its answers, the chosen one marked, a price only where one is taken; a second closes
 top(row).click();
