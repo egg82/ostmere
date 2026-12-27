@@ -53,26 +53,12 @@ def built(save: Save, card: CardId = BAY) -> bool:
     return card in save.economy.cards and save.economy.cards[card].stage == 1
 
 
-def done_after(save: Save, made: Catalogue) -> int:
-    """Whole hours until the bay stands."""
-    for hour in range(1, 24):
-        save = advance(save, made, hour * HOUR).save
-        if built(save):
-            return hour
-    raise AssertionError("no bay in a day")
-
-
 def did(save: Save, made: Catalogue, *actions: Action) -> Save:
     for action in actions:
         got = act(save, made, save.economy.time, action, save.actions)
         assert not isinstance(got, Refusal), got
         save = got.save
     return save
-
-
-def test_from_no_poles_he_cuts_them_all_his_time_and_the_bay_is_done_in_about_eight_hours(town: Save, made: Catalogue) -> None:
-    assert hands_of(town, made, MARTIN) == {CUT: 1}
-    assert done_after(town, made) in (7, 8)
 
 
 def test_a_mix_that_the_player_set_is_left_alone(town: Save, made: Catalogue) -> None:

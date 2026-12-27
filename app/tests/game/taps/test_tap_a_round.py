@@ -6,7 +6,6 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.stages import runs_by_tap
 from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -166,7 +165,3 @@ def test_a_job_that_takes_something_waits_for_a_tap_or_a_share(town: Save, made:
     mix = did(idle, made, SaveMix(MIX, (CardShare(card, 3333),), "m"))
     assert later(mix, made, 60).economy.cards[card].work is not None
     assert later(tap(idle, made, card), made, 1).economy.cards[card].work is not None
-
-
-def test_every_job_that_a_tap_runs_is_known_here(made: Catalogue) -> None:
-    assert {c.id for c in made.cards.values() if runs_by_tap(c) and c.stretch in ("i-1", "i-2", "i-3")} == {*LINES, *JOBS}

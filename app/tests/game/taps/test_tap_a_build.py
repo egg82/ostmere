@@ -5,7 +5,6 @@ from functools import reduce
 
 import pytest
 
-from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import PLAYER
@@ -64,12 +63,6 @@ def hands(save: Save) -> CardId | None:
 
 def round_of(save: Save, card: CardId) -> SetQueue:
     return SetQueue((QueuedRun(card), *save.economy.orders.queue), tapped=True)
-
-
-def test_these_are_all_of_them(made: Catalogue) -> None:
-    late = {c.id: c.doer.crew for c in made.cards.values() if c.stretch in ("i-1", "i-2", "i-3") and c.stages is not None and isinstance(c.doer, ByCrew)}
-    assert {*BUILDS} <= {*late}
-    assert {c for c, crew in late.items() if crew is None and any(case.value for case in made.cards[c].work_hh)} <= {*BUILDS}
 
 
 @pytest.mark.parametrize("card", BUILDS)

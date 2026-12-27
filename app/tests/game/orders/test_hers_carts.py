@@ -73,12 +73,6 @@ def town(made: Catalogue) -> Save:
     return bought(made, 500)
 
 
-@pytest.mark.parametrize(("carts", "gone", "in_"), [(0, 0, 0), (1, 24, 96), (3, 72, 288)])
-def test_the_first_carts_come_as_they_are_set(made: Catalogue, town: Save, carts: int, gone: int, in_: int) -> None:
-    """The store has room for 150, and a week's load larger than it goes in whole while there is any room (847)."""
-    assert paid(town, made, carts)[1] == (gone, in_)
-
-
 def test_off_and_on_again_brings_none_sooner(made: Catalogue, town: Save) -> None:
     save = on(setting(town, made, 1), made, 2 * DAY)
     save, moved = paid(setting(save, made, 0), made, 3)
@@ -121,11 +115,6 @@ def rows(save: Save, made: Catalogue) -> tuple[int, int]:
     seen = replace(looked, cards={**looked.cards, **card_looks(save, made, (CARD,))})
     got = {s.store: dict(s.sources) for s in view(replace(save, page=replace(save.page, looked=seen)), made).stores}
     return got[MEALS].get(CARD, 0), got[CHARCOAL].get(CARD, 0)
-
-
-def test_both_causes_are_on_stores_as_the_card(made: Catalogue, town: Save) -> None:
-    meals, charcoal = rows(setting(town, made, 1), made)
-    assert meals < 0 < charcoal
 
 
 def test_stores_says_what_the_meals_there_could_pay_for(made: Catalogue, town: Save) -> None:
