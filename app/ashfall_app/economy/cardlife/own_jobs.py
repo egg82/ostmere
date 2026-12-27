@@ -1,6 +1,6 @@
 """The jobs that name one person who isn't the player, by name or by a state (704). One with an end comes first in that person's
 day until it is done, whatever their mix or their crew's says, while it can run. One that goes round for ever takes an equal part
-with no mix set. Where one that nobody else can do waits for a store alone, they make that store first."""
+with no mix set. Where one with an end that nobody else can do waits for a store alone, they make that store first."""
 from collections.abc import Callable, Iterable
 
 from ...design.cards import Again, ByParty, Card
@@ -42,10 +42,10 @@ def makers(town: Town, who: PersonId, named: Callable[[Who], bool], could: Itera
 
 
 def _takes_for_one(card: Card) -> bool:
-    """The part that no town changes: a job that takes from the stores and could be one person's own."""
+    """The part that no town changes: a job with an end that takes from the stores and could be one person's own."""
     doer = card.doer
     one = len(doer.come) == 1 and not doer.along if isinstance(doer, ByParty) else isinstance(doer.crew, PersonTarget | StateTarget)
-    return one and card.standing is None and any(case.value for case in card.inputs)
+    return one and card.stages is not None and card.standing is None and any(case.value for case in card.inputs)
 
 
 def _only(town: Town, card: Card, who: PersonId, named: Callable[[Who], bool]) -> bool:

@@ -95,6 +95,11 @@ def _takes(card: Card, store: StoreId) -> Card:
     return replace(card, inputs=(Case(ALWAYS, {store: Fraction(24)}),))
 
 
+def test_for_a_job_that_comes_round_again_he_works_as_before(town: Save, made: Catalogue) -> None:
+    round_again = replace(made, cards={**made.cards, BAY: replace(made.cards[BAY], stages=None)})
+    assert hands_of(town, round_again, MARTIN) != {CUT: 1}
+
+
 def test_two_who_want_the_same_store_both_make_it(town: Save, made: Catalogue) -> None:
     lye = made.cards[LYE]
     assert isinstance(lye.doer, ByParty)
