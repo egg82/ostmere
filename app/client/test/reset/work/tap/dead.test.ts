@@ -10,7 +10,7 @@ const CASES: [string, Partial<Card>][] = [
   ["short, and nothing starts it", { ...short, one_tap: null }],
   ["short after the opening, where a send would be taken", short],
   ["short, and a run would be taken", { ...short, queue_as: "run", one_tap: null }],
-  ["the mix's own job that waits", { queue_as: "run", one_tap: null, blocked: busy, done_work: 5 }],
+  ["the mix's own job that waits", { queue_as: "run", one_tap: null, blocked: busy, progress: { since: 0, done_ms: 5, gain_ms: 0, whole_ms: 10 } }],
   ["under way by itself", { group: "under_way", ready_at: 9e9, one_tap: null }],
   ["waiting in Next", {}],
   ["the goal's card", { group: "goal", in_sight: true, paragraphs: ["One side waits."], links: [], mixable: false, queue_as: null, one_tap: null }],

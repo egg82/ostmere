@@ -10,6 +10,6 @@ export function counter(ctx: ScreenContext, again: () => void): (view: View) => 
   return (view) => {
     window.clearTimeout(timer);
     const due = (times: (number | null)[], under: number): boolean => times.some((t) => t !== null && t > ctx.now() && t - ctx.now() < under);
-    if (due(view.cards.flatMap((c) => [endsOf(view, c), c.back_at]), 3600) || due(view.cards.map((c) => c.goes_at), 60)) timer = window.setTimeout(again, COUNT_MS);
+    if (due(view.cards.flatMap((c) => [endsOf(c), c.back_at]), 3600) || due(view.cards.map((c) => c.goes_at), 60)) timer = window.setTimeout(again, COUNT_MS);
   };
 }

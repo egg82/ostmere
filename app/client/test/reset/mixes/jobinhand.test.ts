@@ -9,7 +9,7 @@ import { page, payload, wait, type Page } from "../page";
 type Card = Wire["Card"];
 const base = payload<Wire["Shown"]>("first_day").view;
 const main = { mix: "m", name: "Main", parts: [{ kind: "card" as const, card: base.cards[1]!.card, share: 10_000, name: base.cards[1]!.name, finished: false }], retired: null };
-const line: Card = { ...base.cards[0]!, queue_as: "run", work: 40, done_work: 10, ready_at: base.at + 10, group: "could_start", blocked: null, unmet_need: null, price: [], changes: [] };
+const line: Card = { ...base.cards[0]!, queue_as: "run", work: 40, progress: { since: base.at, done_ms: 30000, gain_ms: 1000, whole_ms: 40000 }, ready_at: base.at + 10, group: "could_start", blocked: null, unmet_need: null, price: [], changes: [] };
 const day = { ...base.days[0]!, active: "m", running: null, job: line.card, rule_on: 1 };
 
 const up = (change: Partial<Wire["View"]>, card: Partial<Card> = {}, phone = true): Promise<Page> => page(["first_day"], (server) => {
@@ -29,7 +29,7 @@ assert.ok(tile(p).classList.contains("running"));
 assert.equal(tile(p).classList.contains("ready"), false);
 
 // no end that anybody can say: it is named and filled all the same, and asks for nothing more
-p = await up({}, { ready_at: null, done_work: null, price: [{ store: "wood", name: "wood", one: "wood", laid_units: 0, need_units: 1000, have_units: 1000 }] });
+p = await up({}, { ready_at: null, progress: null, price: [{ store: "wood", name: "wood", one: "wood", laid_units: 0, need_units: 1000, have_units: 1000 }] });
 assert.deepEqual(strip(p), [line.name, "0%", "rule 2"]);
 assert.ok(tile(p).classList.contains("running"));
 assert.equal(tile(p).querySelectorAll(".card-need").length, 0);

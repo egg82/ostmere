@@ -647,8 +647,8 @@ export interface components {
              * @description How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.
              */
             times: number | null;
-            /** @description How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither. */
-            done_work: components["schemas"]["HandSeconds"] | null;
+            /** @description The bar of a job under way. Null: it has none. */
+            progress: components["schemas"]["Progress"] | null;
             /**
              * @description The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
              *     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on.
@@ -2028,6 +2028,25 @@ export interface components {
         Problem: {
             code: components["schemas"]["ErrorCode"];
             message: components["schemas"]["Words"];
+        };
+        /**
+         * Progress
+         * @description What is done of a bar's work at `since` and how fast it goes on. The bar is done_ms / whole_ms, and nothing else says it.
+         */
+        Progress: {
+            since: components["schemas"]["At"];
+            /**
+             * Done Ms
+             * @description Thousandths of a second of one person's work, as `gain_ms` and `whole_ms` are.
+             */
+            done_ms: number;
+            /**
+             * Gain Ms
+             * @description A second. 0: it stands.
+             */
+            gain_ms: number;
+            /** Whole Ms */
+            whole_ms: number;
         };
         /**
          * Question

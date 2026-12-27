@@ -8,7 +8,7 @@ const settings = payload<Wire["Shown"]>("thirty_cards").view.cards.find((c) => c
 const asks: [string, Partial<Card>][] = [["who goes", { most: 2, least: 1 }], ["a setting", { settings }]];
 for (const [what, card] of asks) {
   for (const queue_as of ["tap", "run"] as const) {
-    const p = await up(at([{ ...card, queue_as, done_work: queue_as === "run" ? 0 : null }]));
+    const p = await up(at([{ ...card, queue_as, progress: queue_as === "run" ? { since: 0, done_ms: 0, gain_ms: 0, whole_ms: 1 } : null }]));
     const own = sheet(p, "x0");
     assert.ok(!own.open);
     await tap(p, "x0");

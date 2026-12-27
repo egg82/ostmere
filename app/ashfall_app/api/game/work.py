@@ -2,7 +2,7 @@
 from ...economy.cards import Wait
 from ...economy.cardlife.standing import Unfilled
 from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
-from .base import Amount, At, HandSeconds, Id, Motion, Price, Seconds, Thing, Wire, Words
+from .base import Amount, At, HandSeconds, Id, Motion, Price, Progress, Seconds, Thing, Wire, Words
 from .words import Hurt, Link
 
 
@@ -279,8 +279,8 @@ class Card(Wire):
     Null: nobody can say when, or it may not be queued."""
     times: int | None
     """How often the player did it, however it was asked for. Null: it doesn't repeat by their hand."""
-    done_work: HandSeconds | None
-    """How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither."""
+    progress: Progress | None
+    """The bar of a job under way. Null: it has none."""
     work_a_day: HandSeconds | None
     """The work a day that goes into it now, from everybody whose hands are on it, for a card under way that a running mix has: to
     the hour, or to the half hour under two. Null: nobody is on it, no mix has it, it is a party's, or the opening is on."""

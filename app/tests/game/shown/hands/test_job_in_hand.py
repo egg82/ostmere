@@ -21,6 +21,7 @@ from tests.economy.small import HOUR
 from tests.economy.towns import units
 from tests.game.shown.test_view_small import SHED, WOOD, begun, book, word
 from tests.story import small
+from tests.game.joined import done_work
 
 LOW = OnStore(WOOD, False, AmountMark(units(2)), AmountMark(units(4)))
 
@@ -51,7 +52,7 @@ def test_a_line_that_a_rule_runs_is_the_job_and_says_how_far_it_is() -> None:
     got = view(save, catalogue)
     assert (got.days[0].job, got.days[0].on, got.days[0].running) == ("cut", 0, None)
     [card] = [c for c in got.cards if c.card == "cut"]
-    assert (card.done_work, card.ready_at) == (0, 3 * HOUR)
+    assert (done_work(card), card.ready_at) == (0, 3 * HOUR)
     sent = wire_view(got).days[0]
     assert (sent.job, sent.rule_on) == ("cut", 0)
 

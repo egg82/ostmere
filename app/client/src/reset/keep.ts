@@ -1,6 +1,7 @@
 // Reads the game again while the page is open: as the next thing in it is due to end, every STEADY_MS besides, and when the page is shown
 // again. A page nobody has touched for IDLE_MS asks every IDLE_STEADY_MS besides what is due, and at once when it is touched again.
 import { onTouch } from "../app/touch";
+import { endsOf } from "./work/facts";
 import type { View } from "./shell/screen";
 import type { Actions } from "./shell/actions";
 import type { Held } from "./shell/held";
@@ -13,10 +14,8 @@ const LEAST_MS = 1000;
 
 /** `idle`: nobody has touched the page for IDLE_MS, and nothing due is asked for sooner than STEADY_MS. */
 export function untilNext(view: View, idle = false): number {
-  // Only the run the hands are on ends by itself: one that stands would be asked for without end.
-  const run = view.queued_on === null ? undefined : view.queued[view.queued_on];
-  const ends = view.cards.flatMap((c) => [c.ready_at, c.back_at, c.goes_at]).filter((t) => t !== null).map((t) => t - view.at);
-  if (run?.kind === "run") ends.push(run.work - run.done_work);
+  // A bar that stands would be asked for without end.
+  const ends = view.cards.flatMap((c) => [endsOf(c), c.back_at, c.goes_at]).filter((t) => t !== null).map((t) => t - view.at);
   return Math.max(idle ? STEADY_MS : LEAST_MS, Math.min(idle ? IDLE_STEADY_MS : STEADY_MS, ...ends.map((s) => s * 1000)));
 }
 

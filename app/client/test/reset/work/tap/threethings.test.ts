@@ -4,13 +4,13 @@ import assert from "node:assert/strict";
 import { wait, type Page } from "../../page";
 import { at, price, row, sheet, tap, up, type Card, type View } from "../tiles";
 
-const worked = { group: "under_way", ready_at: 9e9, one_tap: null, work: 100 } as const;
-const left = { group: "under_way", nobody_on: true, done_work: 40, work: 100 } as const;
+const worked = { group: "under_way", ready_at: 9e9, progress: { since: 0, done_ms: 0, gain_ms: 1, whole_ms: 100000 }, one_tap: null, work: 100 } as const;
+const left = { group: "under_way", nobody_on: true, progress: { since: 0, done_ms: 40000, gain_ms: 0, whole_ms: 100000 }, work: 100 } as const;
 const line = { queue_as: "run", one_tap: null, group: "under_way", ready_at: 9e9, work: 100 } as const;
 const held = { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 /** Filled, has a bar, raised: every one of the eight. */
 const CASES: [string, Partial<Card>, [boolean, boolean, boolean]][] = [
-  ["a line's run that a press would take the hands to", { ...line, done_work: 40 }, [true, true, true]],
+  ["a line's run that a press would take the hands to", { ...line, progress: { since: 0, done_ms: 40000, gain_ms: 0, whole_ms: 100000 } }, [true, true, true]],
   ["under way by a tap", worked, [true, true, false]],
   ["a card that a press starts", {}, [false, false, true]],
   ["worked on with no time to it", { ...line, work: 0 }, [true, false, true]],
