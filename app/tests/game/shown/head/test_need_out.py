@@ -11,11 +11,11 @@ from ashfall_app.design.effects import On
 from ashfall_app.design.ids import PLAYER, StateId
 from ashfall_app.design.opening.needs import Need, NeedFill, NeedTold, Tone
 from ashfall_app.design.parts.levels import Level, Measures
-from ashfall_app.economy.state import NeedIs, TapRule
+from ashfall_app.economy.state import NeedIs, QueuedMix, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Send, SetRules, Why
+from ashfall_app.game.actions import Send, SetRules
 from ashfall_app.game.api import Done, act, advance, view
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
@@ -125,8 +125,8 @@ def test_a_tap_of_a_job_that_gives_what_burns_takes_the_hands_from_one_that_cure
     save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, StoreId("warmth"): Segment(HOUR, 0 if chilly else 9 * QUANTITY_SCALE, 0, None)}))
     save = advance(save, book, HOUR + 1).save
     got = act(save, book, HOUR + 1, Send(SECOND, ()), save.actions)
-    assert got.save.economy.days[PLAYER].tap == SECOND if isinstance(got, Done) else got.why is Why.BUSY
-    assert isinstance(got, Done) == chilly
+    assert isinstance(got, Done) and [entry.times for entry in got.save.economy.orders.queue if not isinstance(entry, QueuedMix)] == [1, 1]
+    assert (got.save.economy.days[PLAYER].tap == SECOND) == chilly, "a warm one waits in Next"
 
 
 @pytest.mark.parametrize(("makes", "met"), [("dry_wood", (WALL, CHOP)), ("damp_wood", (WALL,))], ids=["what burns", "a step further back"])
