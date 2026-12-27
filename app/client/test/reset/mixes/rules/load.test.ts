@@ -1,5 +1,5 @@
 // A rule on a job that is laid a load at a time (SC75): offered under "Use" in the player's own list, and its row reads as any
-// job's. Next takes no such job, so with no other in the view the rules page has no row for Next.
+// job's.
 import assert from "node:assert/strict";
 import { atRest, open, offered, press, rows, rulesPage, withRules, type Rule, type View } from "../rules";
 
@@ -14,7 +14,6 @@ const onlyLoad = (v: View): View => {
 const p = await rulesPage(onlyLoad);
 const name = p.held.view!.cards.find((c) => c.card === "c01")!.name;
 assert.equal(atRest(rows(p)[0]!)[3], name);
-assert.equal(p.root.querySelector(".rule-next"), null, "no row for Next");
 open(rows(p)[0]!);
 assert.ok(offered(rows(p)[0]!, "use").includes("tap c01"));
 press(rows(p)[0]!.querySelector(".rule-close")!);

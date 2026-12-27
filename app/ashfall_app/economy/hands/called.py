@@ -2,12 +2,13 @@
 from collections.abc import Iterable
 from dataclasses import replace
 
+from ...design.cards import Card
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
 from ..cards import all_day, started, state_of
 from ..limits import rule_lines
-from ..loads.laying import can_lay, laid, lay_turns
+from ..loads.laying import can_lay, laid, lay_turns, of_loads, taken
 from ..loads.lying import by_load
 from ..settling.finishing import finishing
 from ..settling.free import start_turns
@@ -31,7 +32,7 @@ from .until import done_turns, is_there, queued_share
 
 def begins(town: Town) -> Economy:
     """What is done leaves the queue, every stage that can start does, and once none can, a rule taps, or else the queue."""
-    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _next):
+    for step in (paced, stepped, _left, _handed_back, _bar_full, let_go, _handed, _goes_first, _finishing, set_aside, started, called, _laid_next, _next):
         if (economy := step(town)) != town.economy:
             return economy
     return town.economy
@@ -90,6 +91,8 @@ def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, .
     entry = queue[n]
     if not isinstance(entry, QueuedTap) or entry.began is None:
         return queue
+    if of_loads(town, entry):
+        return queue if taken(town, town.plan.catalogue.cards[entry.card]) else one_off(queue, n)
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
     if state.stage > entry.began:
         return one_off(queue, n, state.stage - entry.began)
@@ -143,6 +146,28 @@ def _next(town: Town) -> Economy:
     return tap_it(begin(town, head), card.id) if tappable(town, card) else town.economy
 
 
+def _laid_next(town: Town) -> Economy:
+    """The first load in Next that can be laid is, whatever is above it in the list and wherever the hands are: the player's may be out (948)."""
+    queue = town.economy.orders.queue
+    for entry in queue:
+        if not isinstance(entry, QueuedTap) or not of_loads(town, entry) or town.cant_start(town, entry):
+            continue
+        card = town.plan.catalogue.cards[entry.card]
+        if can_lay(town, card):
+            return _laid(town, card)
+    return town.economy
+
+
+def _laid(town: Town, card: Card) -> Economy:
+    """A load that an entry of Next or a rule asks for. It is the entry's when both do, and its count goes down (951)."""
+    economy = laid(town, card)
+    queue = economy.orders.queue
+    n = next((n for n, entry in enumerate(queue) if isinstance(entry, QueuedTap) and entry.card == card.id), None)
+    if n is None:
+        return economy
+    return replace(economy, orders=replace(economy.orders, queue=(*queue[:n], replace(queue[n], began=0), *queue[n + 1:])))
+
+
 def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
     return rule_lines.moving_turns(town, table, queued_share(town))
 
@@ -161,7 +186,7 @@ def called(town: Town) -> Economy:
             continue
         card = town.plan.catalogue.cards[rule.card]
         if can_lay(town, card):
-            return laid(town, card)
+            return _laid(town, card)
         if by_load(card) or away(town, card):
             continue
         if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):

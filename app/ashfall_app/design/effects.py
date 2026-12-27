@@ -10,7 +10,7 @@ from .ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId
 from .parts.after import After
 from .parts.cart_load import CartLoad
 from .parts.kept import Holder, Laid
-from .parts.walkers import Floor, Walkers
+from .parts.walkers import Walkers
 
 
 class On(Enum):
@@ -179,14 +179,6 @@ type Amount = Fraction | Measured
 
 
 @dataclass(frozen=True)
-class Instead:
-    """While `when` holds, the effect reaches these in place of `reaches`, so never both."""
-
-    when: Condition
-    reaches: tuple[Target, ...]
-
-
-@dataclass(frozen=True)
 class Cause:
     """A word of the page's own for what changes a store, of the kind `cause` in ui-words."""
 
@@ -243,14 +235,10 @@ class Effect:
     skips: tuple[EffectId, ...] = ()
     """Effects this one leaves alone though `reaches` has them (EN127)."""
     walkers: Walkers | None = None
-    floor: Floor | None = None
-    instead: Instead | None = None
     stages: tuple[int, ...] = ()
     """On a card's TIME: only these stages change, and `amount` is shared out evenly over them (EN138)."""
     at_end: bool = False
     """A rate per `each` that waits for the whole card: it isn't `for` a load of it (841)."""
-    change: StateId | None = None
-    """On a wait: `amount` is the wait of this state's change alone. Every other change of its kind waits as it did."""
     as_they_leave: bool = False
     """What a party takes along comes out of the store as it leaves, as far as there is any, and keeps nobody at home. Without this it is counted as the card ends."""
     held_in: Holder | None = None

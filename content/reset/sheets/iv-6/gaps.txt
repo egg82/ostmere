@@ -69,7 +69,7 @@ WHERE THE STREETS' NUMBER LANDS: broken_n counts this one too. 1: no other was b
    Ruled (design session 37): yes.
 
 OLDER RECORDS that stop being true at the turn (not edited)
-iv-5: r_old_oil_burn (r_old_oil_burn_clear takes over), r_fog_beds, r_watch_sacks_still, r_hearth_nights, and the card watch_fuel, all reading season=still, so they stop by themselves. season_iv5, scr_season_iv5, snd_fog_bell, snd_fog_wheels, still_fog_flats, lamps_blue and bells_still too. r_oil_* go on, without the fog.
+iv-5: r_old_oil_burn (r_old_oil_burn_clear takes over), r_watch_sacks_still, and the card watch_fuel, all reading season=still, so they stop by themselves. season_iv5, scr_season_iv5, snd_fog_bell, snd_fog_wheels, still_fog_flats, lamps_blue and bells_still too. r_oil_* go on, without the fog.
 iv-5: r_sack_back starts (the loan), and row_strip opens where row_is=lifted.
 iv-4: r_still_lamps and r_line_lamps_still stop; r_line_lamps holds again. poles_cut's Still clause stops. iv-4's hearth wood stays iv-4's: it reads season=clear, so the watch's hearth has no rate in the Drift. Proposed: the second half writes one.
    Ruled (design session 37): yes, the second half writes the watch's hearth a rate for the Drift.

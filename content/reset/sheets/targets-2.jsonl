@@ -128,7 +128,6 @@
 {"field": "cost", "phrase": "timber", "as": "store", "kind": "store", "ids": ["timber"]}
 {"field": "cost", "phrase": "ursulas_days", "as": "hours", "unit": "days", "kind": "person", "ids": ["ursula"]}
 {"field": "cost", "phrase": "wolf_hair", "as": "store", "kind": "store", "ids": ["wolf_hair"]}
-{"field": "of", "phrase": "walk", "rates": ["iv-1/r_walk_mark", "iv-1/r_second_mark"], "kind": "crosses", "ids": ["rolled"]}
 {"field": "of", "phrase": "walk", "rates": ["ii-6/r_ward_walk"], "kind": "card", "ids": ["ii-6/hunt_rut"]}
 {"field": "skips", "phrase": "iv-2/r_warm_round", "kind": "street", "ids": ["stamp"]}
 {"field": "skips", "phrase": "iv-2/r_warm_edge", "kind": "street", "ids": ["stamp"]}

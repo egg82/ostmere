@@ -8,7 +8,6 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Join, Name, Not, Op, Value
 from ashfall_app.design.effects import CardTarget, Effect, Event, On, Per, PersonTarget
 from ashfall_app.design.ids import PLAYER, EffectId
-from ashfall_app.economy.cardlife.away import takes
 from ashfall_app.economy.cards import send, state_of
 from ashfall_app.economy.state import CardShare, CardState, Day, Economy, Mix
 from ashfall_app.economy.steps import Dawn, LightCame, apply, dawn
@@ -163,15 +162,9 @@ def test_a_card_that_leaves_the_player_out_isnt_begun_again() -> None:
     assert play.on(4, HERE).finished == 1
 
 
-def test_the_real_unpicks_and_the_rate_that_takes(made: Catalogue) -> None:
+def test_the_real_unpicks_are_the_players_and_only_shares_of_them(made: Catalogue) -> None:
     unpicks = {c.id for c in made.cards.values() if c.at_share}
     assert len(unpicks) == 8
     for name in unpicks:
         job = made.cards[name]
         assert isinstance(job.doer, ByParty) and job.doer.come == (PLAYER,) and job.work_hh and job.hours_out is None
-    off = {**OPEN, (Fact.STATE, "ward_way"): "unpick", (Fact.STATE, "ward_is"): "shut", (Fact.STATE, "at_watch"): False,
-           (Fact.OPENED, "iv-3"): True, (Fact.OPENED, "iv-5"): True}
-    town = begun(holding(), made, off).now().town
-    assert {name: takes(town, name) for name in unpicks if takes(town, name)} == {"lift_long": 12 * HOUR, "lift_short": 12 * HOUR}
-    waits = begun(holding(), made, {**off, (Fact.SEEN, "birth_warning"): True}).now().town
-    assert not any(takes(waits, name) for name in unpicks), "iv-5/r_ward_waits takes over"

@@ -18,7 +18,6 @@
 {"id": "ralph_over", "kind": "flag", "about": "Where Ralph drains can't be changed any more. III-2 sets it. Declared here so that o_ralph can close.", "read_later": ["iii-2"]}
 {"id": "o_sacks", "kind": "choice", "values": ["each", "none", "left"], "about": "The first answer to what Marian leaves the Warm folk. left: she takes one sack every second trip, from the post's stock.", "read_later": ["the-close"]}
 {"id": "sacks_way", "kind": "choice", "values": ["each", "none", "second"], "about": "What Marian leaves at the spring now. each: a sack on every trip. second: one on every second trip.", "read_later": ["iii-2", "iii-8"]}
-{"id": "notches", "kind": "count", "start": 0, "about": "How many sacks have been left at the spring, one notch for each. The real game counts them, and a notch is never taken back.", "read_later": ["iii-8"]}
 {"id": "o_second", "kind": "choice", "values": ["davy", "oliver", "baldwin", "player", "left"], "about": "The first answer to who goes into the keepers' gallery with John. left: Davy goes without being sent, or Oliver or Baldwin if he can't.", "read_later": ["the-close"]}
 {"id": "second_way", "kind": "choice", "values": ["davy", "oliver", "baldwin", "player"], "about": "Who the player means to send with John. Not set: nobody has been named.", "read_later": []}
 {"id": "second_is", "kind": "choice", "values": ["davy", "oliver", "baldwin", "player"], "about": "Who did go into the keepers' gallery with John.", "read_later": ["iii-2", "iv-1", "the-close"]}

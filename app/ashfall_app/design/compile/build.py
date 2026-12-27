@@ -56,12 +56,10 @@ def _card(name: str) -> CardId:
 
 
 def _bared(e: Effect) -> Effect:
-    walkers, instead = e.walkers, e.instead
+    walkers = e.walkers
     if walkers and walkers.most:
         walkers = replace(walkers, most=replace(walkers.most, card=_card(walkers.most.card)))
-    if instead:
-        instead = replace(instead, reaches=_bare(instead.reaches))
-    return replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each), walkers=walkers, instead=instead)
+    return replace(e, reaches=_bare(e.reaches), within=_bare(e.within), each=_bare(e.each), walkers=walkers)
 
 
 def _effects(src: Source, sheets: Sheets) -> dict[EffectId, Effect]:

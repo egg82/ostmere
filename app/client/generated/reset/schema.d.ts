@@ -2931,6 +2931,12 @@ export interface components {
              * @description It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.
              */
             all_day: boolean;
+            /**
+             * Left S
+             * @description Of a job laid a load at a time, while one lies there: how long until that one is done, and with it this entry's others when it is its own.
+             *     It can still be taken out, and the load goes on.
+             */
+            left_s: number | null;
         };
         /**
          * TapRule

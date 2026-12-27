@@ -50,7 +50,7 @@ def reached(field: str, phrase: str, rate: str = "", on: str = "") -> list[Reach
         return []
     if kind == "crosses":
         left = listed("skips", rate)
-        ids = [i for i, r in crossing() if r.get("street") not in left and ("rolled" not in ids or r.get("outcomes"))]
+        ids = [i for i, r in crossing() if r.get("street") not in left]
     elif kind == "tag":
         ids = [card for tag in ids for card in row("tag", tag)["ids"]]
     if kind in ("card", "tag") or kind == "crosses" and field != "for":

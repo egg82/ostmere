@@ -6,7 +6,6 @@
 {"stretch": "iii-8", "from": "r_need_pans_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iii-8/r_need_pans_clear_whole"}, {"when": "season=drift", "source": "rate:iii-8/r_need_pans_drift_whole"}, {"when": "always", "source": "rate:iii-8/r_need_pans_still_whole"}]}
 {"stretch": "iii-8", "from": "r_pile_shoes", "source": "rate:iii-8/r_pile_shoes"}
 {"stretch": "iii-8", "from": "r_price_ask: what a run would cost in roots afterwards", "source": "game:run_price_after"}
-{"stretch": "iii-8", "from": "r_price_refused: an eighth of the price after the notches, in roots", "source": "round(rate:iii-8/r_price_refused * game:run_price_base)", "as": "words"}
 {"stretch": "iii-8", "from": "r_price_split, in roots", "source": "round(rate:iii-8/r_price_split * game:run_price_base)", "as": "words"}
 {"stretch": "iii-8", "from": "r_run_ahead: what a load of clay will be worth one run on", "source": "game:clay_worth_next", "as": "words"}
 {"stretch": "iii-8", "from": "r_run_days", "source": "rate:iii-8/r_run_days"}
@@ -47,7 +46,6 @@
 {"stretch": "iii-8", "from": "trade_run's hours_out", "source": "there:trade_run", "as": "words"}
 {"stretch": "iii-8", "from": "what a run costs in roots now", "source": "game:run_price"}
 {"stretch": "iii-8", "from": "what a run costs in roots now, from every r_price rate that holds", "source": "game:run_price"}
-{"stretch": "iii-8", "from": "what a run costs in roots now: r_price_full, less r_price_notch for each notch, never under r_price_floor, and r_price_elder", "source": "game:run_price_base", "as": "words"}
 {"stretch": "iii-8", "from": "what a run would cost in roots without r_price_elder", "source": "game:run_price_base - rate:iii-8/r_price_elder", "as": "words"}
 {"stretch": "iii-8", "from": "what gets less than its whole need on the list today, by name", "source": "game:short_on_list"}
 {"stretch": "iii-8", "from": "what the first load of clay is worth today, in roots", "source": "game:clay_worth_first"}

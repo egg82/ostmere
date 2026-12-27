@@ -7984,6 +7984,18 @@
             "description": "It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.",
             "title": "All Day",
             "type": "boolean"
+          },
+          "left_s": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Of a job laid a load at a time, while one lies there: how long until that one is done, and with it this entry's others when it is its own.\nIt can still be taken out, and the load goes on.",
+            "title": "Left S"
           }
         },
         "required": [
@@ -7997,7 +8009,8 @@
           "lacks",
           "kept_stores",
           "held",
-          "all_day"
+          "all_day",
+          "left_s"
         ],
         "title": "TapRow",
         "type": "object"

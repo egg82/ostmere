@@ -67,7 +67,7 @@ class Queueing(Enum):
     RUN = "run"
     """A line of the mix."""
     LOAD = "load"
-    """Background work, laid a load at a time. A rule takes it, and the queue doesn't."""
+    """Background work, laid a load at a time. The queue takes it as a tap, and needs no hands for it."""
 
 
 def queues_as(card: Card, facts: Facts) -> Queueing | None:
@@ -180,7 +180,8 @@ class QueueRow:
     work: int = 0
     """The whole of a run, in hand-seconds."""
     left_s: int | None = None
-    """Of a run, what its rounds still to be done would take, in seconds. None while the player can't work."""
+    """Of a run, what its rounds still to be done would take, in seconds. None while the player can't work. Of a job laid a load at a time, the
+    same of its loads (show/tasks/loaded.py, `load_left`)."""
     lacks: tuple[tuple[StoreId, int | None, int], ...] = ()
     """Each store that it is short of: what there is towards it and what it needs, as its card has them."""
     laid: Mapping[StoreId, int] = field(default_factory=dict[StoreId, int])

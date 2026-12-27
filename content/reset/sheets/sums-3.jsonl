@@ -219,3 +219,44 @@
 {"stretch": "after-the-ending", "from": "work_hh of lead_roof", "source": "work:lead_roof"}
 {"stretch": "after-the-ending", "from": "work_hh of shelf_use", "source": "work:shelf_use"}
 {"stretch": "after-the-ending", "from": "work_hh of worst_lesson", "source": "work:worst_lesson"}
+{"stretch": "ii-5", "from": "sweep_dust's makes after the rates on it, moth dust", "source": "now:sweep_dust.dust"}
+{"stretch": "iii-1", "from": "r_pot_yield_plain, or the picked pot's: r_pot_yield_fat, _smoke or _stew", "source": [{"when": "o_kitchen=renderer", "source": "rate:iii-1/r_pot_yield_fat"}, {"when": "o_kitchen=smokehouse", "source": "rate:iii-1/r_pot_yield_smoke"}, {"when": "o_kitchen=stewpot", "source": "rate:iii-1/r_pot_yield_stew"}, {"when": "always", "source": "rate:iii-1/r_pot_yield_plain"}]}
+{"stretch": "iii-4", "from": "r_quiet_rob", "source": "rate:iii-4/r_quiet_rob"}
+{"stretch": "iii-4", "from": "r_at_forge", "source": "rate:iii-4/r_at_forge"}
+{"stretch": "iii-4", "from": "r_at_gallery", "source": "rate:iii-4/r_at_gallery"}
+{"stretch": "iii-4", "from": "r_at_beds, as a percent more", "source": "(rate:iii-4/r_at_beds - 1) * 100"}
+{"stretch": "iii-4", "from": "r_at_beds_tired, as a percent more", "source": "(rate:iii-4/r_at_beds_tired - 1) * 100"}
+{"stretch": "iii-4", "from": "r_feed_2", "source": "rate:iii-4/r_feed_2"}
+{"stretch": "iii-5", "from": "r_fed_forge", "source": "rate:iii-5/r_fed_forge"}
+{"stretch": "iii-5", "from": "r_fed_gallery", "source": "rate:iii-5/r_fed_gallery"}
+{"stretch": "iii-5", "from": "r_fed_beds, as a percent more", "source": "(rate:iii-5/r_fed_beds - 1) * 100"}
+{"stretch": "iii-5", "from": "r_fed_beds_tired, as a percent more", "source": "(rate:iii-5/r_fed_beds_tired - 1) * 100"}
+{"stretch": "iii-5", "from": "r_moves with r_feed_* at three feeds", "source": "rate:iii-4/r_moves + rate:iii-4/r_feed_1 + rate:iii-4/r_feed_2 + rate:iii-4/r_feed_3"}
+{"stretch": "iii-8", "from": "what a run costs in roots now: r_price_full, less r_price_sticks_each or r_price_sticks_some, and r_price_elder", "source": "game:run_price_base"}
+{"stretch": "iii-8", "from": "r_price_refused: an eighth of the price after Marian's sticks, in roots", "source": "round(rate:iii-8/r_price_refused * game:run_price_base)", "as": "words"}
+{"stretch": "iii-8", "from": "r_fed_pans", "source": "abs(rate:iii-8/r_fed_pans)"}
+{"stretch": "iii-8", "from": "r_fed_hides", "source": "rate:iii-8/r_fed_hides"}
+{"stretch": "iv-1", "from": "r_clerk_work, as a share of a whole scribe's day", "source": "rate:iv-1/r_clerk_work / 24 * 100", "as": "percent"}
+{"stretch": "iv-2", "from": "the days in r_retrain_slow's when", "source": "20", "as": "words"}
+{"stretch": "iv-3", "from": "r_need_bedstones_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_bedstones_clear_whole"}, {"when": "season=drift", "source": "rate:iv-3/r_need_bedstones_drift_whole"}, {"when": "always", "source": "rate:iv-3/r_need_bedstones_still_whole"}]}
+{"stretch": "iv-3", "from": "r_need_watchlamp_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_watchlamp_clear_whole"}, {"when": "season=drift", "source": "rate:iv-3/r_need_watchlamp_drift_whole"}, {"when": "always", "source": "rate:iv-3/r_need_watchlamp_still_whole"}]}
+{"stretch": "iv-3", "from": "r_need_watchbed_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_watchbed_clear_whole"}, {"when": "season=drift", "source": "rate:iv-3/r_need_watchbed_drift_whole"}, {"when": "always", "source": "rate:iv-3/r_need_watchbed_still_whole"}]}
+{"stretch": "iv-4", "from": "r_need_chest_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iv-4/r_need_chest_clear_whole"}, {"when": "season=drift", "source": "rate:iv-4/r_need_chest_drift_whole"}, {"when": "always", "source": "rate:iv-4/r_need_chest_still_whole"}]}
+{"stretch": "iv-6", "from": "r_hearth_wood_ash", "source": "rate:iv-6/r_hearth_wood_ash"}
+{"stretch": "v-3", "from": "r_mark_odds as a percent, without its sign", "source": "abs(rate:iii-1/r_mark_odds)"}
+{"stretch": "v-4", "from": "r_mark_odds as a percent, without its sign", "source": "abs(rate:iii-1/r_mark_odds)"}
+{"stretch": "v-6", "from": "r_lost_beds, without its sign", "source": "abs(rate:v-6/r_lost_beds)"}
+{"stretch": "iii-4", "from": "r_feed_3", "source": "rate:iii-4/r_feed_3"}
+{"stretch": "iii-5", "from": "r_yard_dark, as a percent more", "source": "(rate:iii-5/r_yard_dark - 1) * 100"}
+{"stretch": "iii-5", "from": "r_greens_early, as a percent more", "source": "(rate:iii-5/r_greens_early - 1) * 100"}
+{"stretch": "iii-8", "from": "r_fed_hides_low", "source": "rate:iii-8/r_fed_hides_low"}
+{"stretch": "iv-1", "from": "r_clerk_bed", "source": "rate:iv-1/r_clerk_bed"}
+{"stretch": "iv-3", "from": "r_need_bedstones_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_bedstones_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_bedstones_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_bedstones_still_lesser"}]}
+{"stretch": "iv-3", "from": "r_need_watchlamp_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_watchlamp_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_watchlamp_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_watchlamp_still_lesser"}]}
+{"stretch": "iv-3", "from": "r_need_watchbed_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_watchbed_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_watchbed_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_watchbed_still_lesser"}]}
+{"stretch": "iv-4", "from": "r_need_chest_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-4/r_need_chest_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-4/r_need_chest_drift_lesser"}, {"when": "always", "source": "rate:iv-4/r_need_chest_still_lesser"}]}
+{"stretch": "v-6", "from": "r_lost_stones, without its sign", "source": "abs(rate:v-6/r_lost_stones)"}
+{"stretch": "iii-5", "from": "r_gallery_low, as a percent", "source": "rate:iii-5/r_gallery_low * 100"}
+{"stretch": "iv-3", "from": "r_need_endlamps_<season>_whole, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_endlamps_clear_whole"}, {"when": "season=drift", "source": "rate:iv-3/r_need_endlamps_drift_whole"}, {"when": "always", "source": "rate:iv-3/r_need_endlamps_still_whole"}]}
+{"stretch": "v-6", "from": "r_lost_binding, without its sign", "source": "abs(rate:v-6/r_lost_binding)"}
+{"stretch": "iv-3", "from": "r_need_endlamps_<season>_lesser, this season's", "source": [{"when": "season=clear", "source": "rate:iv-3/r_need_endlamps_clear_lesser"}, {"when": "season=drift", "source": "rate:iv-3/r_need_endlamps_drift_lesser"}, {"when": "always", "source": "rate:iv-3/r_need_endlamps_still_lesser"}]}

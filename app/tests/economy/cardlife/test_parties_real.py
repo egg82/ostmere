@@ -86,4 +86,4 @@ def test_every_state_that_keeps_people_home_is_on_every_walk(made: Catalogue) ->
 def test_the_times_that_are_not_a_trips_own_say_which(made: Catalogue) -> None:
     """Ruling 390: `in` on a `time` rate."""
     meant = {e.id: e.meant for e in made.effects.values() if e.on is On.TIME and e.meant}
-    assert meant == {"iii-8/r_run_days": Meant.BETWEEN, "iv-2/r_trip_second": Meant.FLATS_AGAIN, "ii-6/r_bend_found": Meant.LATE}
+    assert meant == {"iii-8/r_run_days": Meant.BETWEEN, "ii-6/r_bend_found": Meant.LATE}

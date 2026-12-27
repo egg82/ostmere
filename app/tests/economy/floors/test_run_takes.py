@@ -39,8 +39,8 @@ def test_the_roots_are_the_price_less_what_each_load_is_worth_rounded_up_once(ma
         {"roots": 60}, {"clay": 24, "roots": 40}, {"clay": 48, "roots": 26}]
     split = takes(made, trade_pay="two", pair_at="town", season="drift")[0]   # 60 x 1.13 - 20 - 14 = 33.8
     assert split == {"clay": 48, "roots": 34}
-    whole = takes(made, trade_pay="roots", notches=5, sacks_way="second", refused_runs=2)[0]   # 50 x 1.26 is 63
-    assert whole == {"roots": 63}
+    whole = takes(made, trade_pay="roots", sacks_way="second", price_way="ask")[0]   # 46 x 1.5 is 69, and is not rounded up
+    assert whole == {"roots": 69}
 
 
 def test_a_run_short_of_its_roots_waits(made: Catalogue) -> None:
@@ -74,4 +74,4 @@ def test_the_beds_roots_come_off_what_every_run_takes_and_not_off_the_price_said
 def test_the_bed_comes_off_before_the_one_rounding_and_never_below_none(made: Catalogue) -> None:
     split = takes(made, trade_pay="two", pair_at="town", season="drift", fifth_is="bed", fed_trade="whole")[0]   # 60 x 1.13 - 20 - 14 - 12 = 21.8
     assert split == {"clay": 48, "roots": 22}
-    assert takes(made, trade_pay="two", notches=20, sticks_why="second", fifth_is="bed", fed_trade="whole")[0] == {"clay": 48}   # 36 - 20 - 14 - 12
+    assert takes(made, trade_pay="two", sacks_way="second", fifth_is="bed", fed_trade="whole")[0] == {"clay": 48}   # 36 - 20 - 14 - 12

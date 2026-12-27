@@ -16,9 +16,9 @@ def by_load(card: Card) -> bool:
     return card.standing is not None and card.standing.load is not None
 
 
-def count_of(card: Card) -> StoreId:
+def count_of(card: Card | CardId) -> StoreId:
     """The name of its count. No store of the sheets has a colon in its name."""
-    return StoreId(f"load:{card.id}")
+    return StoreId(f"load:{card.id if isinstance(card, Card) else card}")
 
 
 def lies(stores: Mapping[StoreId, Segment], card: Card) -> int:

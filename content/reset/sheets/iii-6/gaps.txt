@@ -73,7 +73,7 @@
 25. thin_still is never cleared here, and its readers don't ask for the season.
    Proposed: the flag holds until the next turn, whichever stretch that is in.
    Ruled (design session 26): yes. III-8's turn_drift clears it.
-26. r_names_copy counts Kate's three days from when o_shirt was first asked, so a book given later costs nothing in the sheet.
+26. When do Kate's three days start, if the book is given later than o_shirt was first asked?
    Proposed: the three days count from the day names_book is set.
    Ruled (design session 26): yes. The real game counts them. No new state.
 27. A run kept to the sixth night has a second week of Clear, and nothing here charges its works and guards again.

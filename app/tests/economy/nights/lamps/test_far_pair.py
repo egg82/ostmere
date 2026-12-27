@@ -87,7 +87,7 @@ def test_the_tank_is_left_alone_while_the_town_can_feed_them(made: Catalogue) ->
     assert "oil_low" not in dark(loop) and there(loop.economy, "far_oil") == 30 and road(loop) == 12
 
 
-def test_a_dark_pair_is_lit_from_a_tank_filled_since(made: Catalogue) -> None:
+def test_a_dark_pair_stays_dark_with_a_tank_filled_since(made: Catalogue) -> None:
     loop = went(north(made, 0), 13)
     assert far(loop) == "dark"
     economy = replace(loop.economy, stores={**loop.economy.stores, StoreId("reserve_oil"): put(units(120), loop.economy.time)})
@@ -95,7 +95,7 @@ def test_a_dark_pair_is_lit_from_a_tank_filled_since(made: Catalogue) -> None:
     assert there(loop.economy, "far_oil") == 15 and there(loop.economy, "lamp_nights") == 0, "the floor's oil is the tank's"
     assert there(loop.economy, "reserve_oil") == 105
     loop = went(next_dawn(went(loop, 11)), 13)
-    assert "oil_low" not in dark(loop) and far(loop) == "dark" and there(loop.economy, "far_oil") == 15, "nobody has walked out yet"
+    assert "oil_low" in dark(loop) and far(loop) == "dark" and there(loop.economy, "far_oil") == 15, "a dark pair's tank doesn't light it"
 
 
 def test_one_long_step_over_the_tank_equals_many_short_ones(made: Catalogue) -> None:

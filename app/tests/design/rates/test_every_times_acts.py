@@ -36,6 +36,6 @@ def test_none_multiplies_nothing(made: Catalogue) -> None:
     assert [e.id for e in times if e.id not in post and not (e.id in named and acts_on_something(made, e))] == []
 
 
-@pytest.mark.parametrize("name", ["iii-6/r_lamp_glass", "after-the-ending/r_rim_out_post"])
+@pytest.mark.parametrize("name", ["iii-6/r_lamp_glass", "after-the-ending/r_dune_slow_post"])
 def test_it_finds_a_rate_that_names_nothing(made: Catalogue, name: str) -> None:
     assert not acts_on_something(made, replace(made.effects[EffectId(name)], cuts=()))

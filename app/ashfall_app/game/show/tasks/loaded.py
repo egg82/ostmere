@@ -6,6 +6,7 @@ from ....design.cards import Card
 from ....economy.loads.laying import price, seconds
 from ....economy.loads.lying import by_load, count_of, dries_until, handed_over, lies
 from ....economy.settling.spans import reaches
+from ....economy.state import QueuedTap
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from ...views.choices import CardView
@@ -22,6 +23,20 @@ def load_shown(d: Desk, card: Card, made: CardView) -> CardView:
     if (until := dries_until(d.at.town.economy.cards, d.catalogue, card)) is not None:
         return replace(made, ready_at=until, one_tap=None, lacks=None, matters=Matters.TIME_LEFT)
     return replace(made, one_tap=None if made.lacks else CardTap.START, tap_takes=seconds(d.at.town, card))
+
+
+def load_left(d: Desk, card: Card, entry: QueuedTap) -> int | None:
+    """What an entry of Next says of the load that lies there: how long it goes on, and with it the entry's others when it is the entry's own, as a run
+    says all its rounds. None while nothing lies there or it stands still."""
+    now, own = d.at.town.economy.time, entry.began is not None
+    if left := lies(d.at.town.economy.stores, card):
+        until = reaches(_pace(d, card), now, left)
+    else:
+        until = dries_until(d.at.town.economy.cards, d.catalogue, card)
+    others, one = entry.times - 1 if own else 0, seconds(d.at.town, card)
+    if until is None or others and one is None:
+        return None
+    return until - now + others * (one or 0)
 
 
 def load_fill(d: Desk, card: Card) -> Segment | None:

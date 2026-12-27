@@ -160,7 +160,7 @@ def test_a_person_is_only_for_what_comes_with_a_trip() -> None:
 def test_every_card_and_scene_an_effect_names_is_a_record(made: Catalogue) -> None:
     cards, scenes = set[str](), set[str]()
     for e in made.effects.values():
-        targets = (*e.reaches, *e.within, *e.each, *(e.instead.reaches if e.instead else ()))
+        targets = (*e.reaches, *e.within, *e.each)
         cards |= {t.card for t in targets if isinstance(t, CardTarget)}
         cards |= {e.walkers.most.card} if e.walkers and e.walkers.most else set()
         scenes |= {t.beat for t in targets if isinstance(t, SceneTarget)}

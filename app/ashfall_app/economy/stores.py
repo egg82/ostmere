@@ -21,7 +21,7 @@ from .bill.lines import stopped
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
 from .loads.lying import draws_on, works
-from .limits.pools import from_ash, out_of_reach, pool_left, taken_in
+from .limits.pools import of_the_beds, out_of_reach, pool_left, taken_in
 from .needs.felt import by_hand, filling, with_work
 from .limits.kinds import CART_DAYS, less_given, multiplies, stays_dark
 from .limits.later import town_stores
@@ -151,9 +151,9 @@ def cut(town: Town, effect: Effect, days: bool = False) -> Fraction:
 
 
 def scaled(town: Town, effect: Effect, store: StoreId) -> Fraction:
-    """What multiplies what a rate moves of a store: the rates that name it, and those without `cuts` that reach it, and the ash on the beds."""
+    """What multiplies what a rate moves of a store: the rates that name it, and those without `cuts` that reach it, and what the beds do."""
     found = (o.amount for o in town.plan.scaling if multiplies(o, effect, store) and isinstance(o.amount, Fraction) and acts(town, o))
-    return prod(found, start=cut(town, effect) * from_ash(town.plan.catalogue, effect.id, town.economy.tallies))
+    return prod(found, start=cut(town, effect) * of_the_beds(town.plan.catalogue, effect.id, town.economy.tallies, lambda w: acts(town, w)))
 
 
 def amounts(town: Town, effect: Effect) -> tuple[tuple[StoreId, Fraction], ...]:

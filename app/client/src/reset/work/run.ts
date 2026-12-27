@@ -3,7 +3,7 @@ import type { Wire } from "../../api/reset";
 import { entryOf, setQueue, withCard } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
-import { handsOn, inHand, onlyShares, shortBy, underWay } from "./facts";
+import { byLoad, handsOn, inHand, onlyShares, shortBy, underWay } from "./facts";
 
 type Card = Wire["Card"];
 
@@ -37,7 +37,7 @@ export const handsBusy = (view: View, card: Card): boolean => !card.no_room && c
   && [card.blocked.short, card.blocked.unmet, card.blocked.waits_for].every((x) => x.length === 0) && inHand(view) !== undefined;
 
 /** What a tap of it sends while other work has the hands: its place in Next. Null where that isn't what keeps it, or it can't go there. */
-export const tapInNext = (view: View, card: Card): Action | null => (card.may_queue && handsBusy(view, card) ? inNext(view, card) : null);
+export const tapInNext = (view: View, card: Card): Action | null => (card.may_queue && !byLoad(card) && handsBusy(view, card) ? inNext(view, card) : null);
 
 /** Who goes, or a setting, comes before the start. */
 const asksFirst = (card: Card): boolean => card.settings.length > 0 || card.most > 0;

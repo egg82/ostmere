@@ -134,7 +134,7 @@ def _noun(n: Fraction, noun: str) -> str:
 
 SAID: dict[str, Callable[[Fraction], str]] = {
     "words": words, "capital": words, "fraction": fraction, "roughly": _roughly, "times": _times, "again": _again,
-    "in every": _in_every, "days": _days, "ordinal": _ordinal, "over": _over,
+    "in every": _in_every, "days": _days, "ordinal": _ordinal, "over": _over, "percent": lambda n: f"{digits(n)}%",
     "share": lambda n: "all" if n == 1 else fraction(n), "article": lambda n: "a" if n == 1 else words(n)}
 
 

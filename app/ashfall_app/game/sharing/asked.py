@@ -87,7 +87,7 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
         if isinstance(entry, QueuedTap | QueuedRun):
             if why := _shut(town, entry.card, PLAYER):
                 return Refusal(why)
-            if queues_as(catalogue.cards[entry.card], town.facts) is not (Queueing.RUN if isinstance(entry, QueuedRun) else Queueing.TAP):
+            if (queues_as(catalogue.cards[entry.card], town.facts) is Queueing.RUN) is not isinstance(entry, QueuedRun) or _shut(town, entry.card, PLAYER):
                 return Refusal(Why.BAD_SHAPE)
         elif not has(town, entry.mix):
             return Refusal(Why.GONE)

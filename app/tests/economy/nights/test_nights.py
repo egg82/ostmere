@@ -1,15 +1,17 @@
 """EN57 and EN125: what a night takes, evenly from 17:00 to 05:00, and what it brings at its dawn."""
 from collections.abc import Mapping
+from dataclasses import replace
 from fractions import Fraction
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Fact, Name, Value
 from ashfall_app.design.effects import On, Per
+from ashfall_app.design.ids import EffectId
 from ashfall_app.design.records import Move
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.steps import apply, dawn, run
 from ashfall_app.engine.core.ids import StoreId
-from tests.economy.small import DAY, OPEN, begun, counted, rate, small, there, went
+from tests.economy.small import DAY, HOUR, OPEN, begun, counted, rate, small, there, went
 from tests.economy.towns import facts_of, holding
 
 type Oils = tuple[Fraction, Fraction]
@@ -35,10 +37,15 @@ def test_the_real_kitchen_fills_both(made: Catalogue) -> None:
     before: dict[Name, Value] = {**{(Fact.OPENED, s.id): True for s in made.stretches if s.act <= 3 or s.id == "iv-5"},
                                  (Fact.SEEN, "first_shift"): True, (Fact.STATE, "o_kitchen"): "renderer"}
     after = {**before, (Fact.SEEN, "fog_turn"): True}
-    old, new = (a_day(made, facts, fat=20, lamp_nights=30) for facts in (before, after))
-    plain = a_day(made, {**after, (Fact.STATE, "o_kitchen"): "stewpot"}, fat=20, lamp_nights=30)
-    assert old["fat"] == new["fat"] > 20 and old["lamp_nights"] == 30
+    old, new = (a_day(made, facts, fat=200, lamp_nights=30) for facts in (before, after))
+    plain = a_day(made, {**after, (Fact.STATE, "o_kitchen"): "stewpot"}, fat=200, lamp_nights=30)
+    assert old["fat"] == new["fat"] and old["lamp_nights"] == 30
     assert new["lamp_nights"] - plain["lamp_nights"] == 12 - 6
+    cooking = {**after, (Fact.DONE, "hang_pot"): True}
+    hour = went(begun(holding(fat=20, meals=0, roots=100, meat=100, dry_wood=100), made, cooking, {"pot_fat": 1}), 1)
+    rates = (made.effects[EffectId(f"iii-1/{r}")].amount for r in ("r_pot_yield_fat", "r_fat_pot_wants", "r_fat_salve_wants"))
+    makes, *wants = (amount for amount in rates if isinstance(amount, Fraction))
+    assert there(hour.economy, "fat") == 20 + makes + sum(wants, Fraction(0)) > 20
 
 
 def test_a_night_takes_its_amount_evenly_and_to_the_last_unit() -> None:
@@ -87,9 +94,9 @@ def test_the_real_yard_takes_its_whole_night(made: Catalogue) -> None:
 
 
 def test_the_real_yard_has_its_equal_part_and_the_rest_goes_down_the_list(made: Catalogue) -> None:
-    loop = begun(holding(fat=0), made, YARD)
-    by_day = drawn(loop, "fat")
-    by_night = drawn(went(loop, 12), "fat")
+    cooking = {**YARD, (Fact.OPENED, "i-1"): True, (Fact.OPENED, "i-7"): True, (Fact.DONE, "hang_pot"): True}
+    empty = holding(fat=0, meals=0, roots=100, meat=100)
+    by_day, by_night = (drawn(begun(replace(empty, time=at), made, cooking, {"pot_stew": "3/4"}), "fat") for at in (0, 12 * HOUR))
     assert COLONY not in by_day and by_night.keys() == {*by_day, COLONY}
     assert sum(by_night.values()) == sum(by_day.values()) == Fraction(3, 2)
     lamps, pot, salve = (f"iii-1/r_fat_{use}" for use in ("galleries", "pot_wants", "salve_wants"))

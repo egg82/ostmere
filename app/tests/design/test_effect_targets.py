@@ -9,9 +9,9 @@ from typing import Any
 import pytest
 
 from ashfall_app.design.conditions import Atom, Condition, Fact
-from ashfall_app.design.effect_sheets import acts_on_cards, compile_effects, multiplied, unpaired
-from ashfall_app.design.effects import CardTarget, Effect, Event, On, PersonTarget
-from ashfall_app.design.ids import EffectId, PersonId, StateId
+from ashfall_app.design.effect_sheets import compile_effects, multiplied, unpaired
+from ashfall_app.design.effects import CardTarget, Effect, Event, On
+from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.design.parts.walkers import Most
 from ashfall_app.design.targets import exact
 from ashfall_app.engine.core.ids import CardId
@@ -93,13 +93,7 @@ def test_each_walker_is_counted_where_the_sheets_say_walker(files: dict[str, str
 
 
 def test_the_meanings_with_no_field_in_acts_are_carried(effects: dict[EffectId, Effect]) -> None:
-    floor = effects[EffectId("iii-8/r_price_floor")].floor
-    assert floor is not None and floor.of == ("iii-8/r_price_full", "iii-8/r_price_notch") and len(floor.before) == 4
-    for rate in ("v-1/r_push_cold_store", "v-1/r_push2_cold_store", "iv-7/r_lost_store"):
-        other = effects[EffectId(rate)].instead
-        assert other is not None and other.reaches == (PersonTarget(PersonId("mary")),)
     assert effects[EffectId("v-5/r_clay_footing")].stages == (1, 2, 3)
-    assert effects[EffectId("iii-5/r_leg_guard")].change == "guard_wood"
 
 
 def test_a_state_going_up_is_an_event_of_that_state(effects: dict[EffectId, Effect]) -> None:
@@ -116,17 +110,16 @@ def test_what_acts_on_a_crossing_reaches_every_crossing_card(files: dict[str, st
              for line in t.splitlines()]
     crossing = {f"{s}/{c['id']}": c for s, c in cards if c.get("crosses")}
     assert len(crossing) > 50
-    each = {t.card for t in effects[EffectId("iv-1/r_wasps_door")].each if isinstance(t, CardTarget)}
+    each = {t.card for t in effects[EffectId("iv-3/r_route_long")].each if isinstance(t, CardTarget)}
     assert each == set(crossing)
     for rate in ("iv-2/r_warm_round", "iv-2/r_warm_edge"):
         got = {t.card for t in effects[EffectId(rate)].each if isinstance(t, CardTarget)}
         assert got == {i for i, c in crossing.items() if c.get("street") != "stamp"}
-    assert set(acts_on_cards(effects[EffectId("iv-1/r_walk_mark")])) == {i for i, c in crossing.items() if c.get("outcomes")}
 
 
 def test_a_case_and_the_card_that_unpicks_it_are_reached_together(effects: dict[EffectId, Effect]) -> None:
     assert unpaired(effects, CASES) == []
-    for rate in ("iv-3/r_unpick_off", "iv-3/r_clerk_lost", "iv-4/r_keeper_unmake_lens"):
+    for rate in ("iv-3/r_unpick_share", "iv-4/r_keeper_unmake_lens", "iv-5/r_keeper_unmake_row"):
         assert len(effects[EffectId(rate)].reaches) > 1
 
 
@@ -135,7 +128,7 @@ def test_a_case_and_the_card_that_unpicks_it_are_reached_together(effects: dict[
     ("targets-9.jsonl", "", test_what_acts_on_a_crossing_reaches_every_crossing_card)])
 def test_a_wrong_crossing_list_fails(files: dict[str, str], table: str, row: str,
                                      test: Callable[[dict[str, str], dict[EffectId, Effect]], None]) -> None:
-    skip = json.dumps({"field": "skips", "phrase": "iv-1/r_wasps_door", "kind": "street", "ids": ["stamp"]})
+    skip = json.dumps({"field": "skips", "phrase": "iv-3/r_route_long", "kind": "street", "ids": ["stamp"]})
     faulty = {**files, table: files[table].replace(row, row.replace("iv-", "gone-")) if row else skip}
     assert faulty[table] != files.get(table)
     made = compile_effects(faulty, parse)
@@ -154,13 +147,10 @@ def test_a_multiplier_that_forgets_an_exception_fails(files: dict[str, str]) -> 
 
 
 @pytest.mark.parametrize(("row", "says"), [
-    ({"rates": ["v-1/r_gone"], "change": "guard_wood"}, "r_gone"),
-    ({"rates": ["iii-5/r_leg_guard"], "change": "gone"}, "no state"),
-    ({"rates": ["iii-5/r_leg_guard"], "walkers_less": 1}, "counts no walkers"),
+    ({"rates": ["v-1/r_gone"], "walkers_less": 1}, "r_gone"),
+    ({"rates": ["v-5/r_clay_footing"], "walkers_less": 1}, "counts no walkers"),
     ({"rates": ["iv-1/r_find_paper"], "walkers_at_most": {"card": "ii-1/walk_1", "of": 1, "less": "street_loads"}},
      "doesn't count"),
-    ({"rates": ["iii-8/r_price_floor"], "floor_of": ["iii-8/r_gone"], "floor_before": []}, "aren't there"),
-    ({"rates": ["iii-5/r_leg_guard"], "instead": {"when": "always", "person": "gone"}}, "no person"),
     ({"rates": [], "sooner": 1}, "unknown field")])
 def test_a_planted_fault_in_an_extra_field_is_found(files: dict[str, str], row: dict[str, Any], says: str) -> None:
     faulty = compile_effects({**files, "effect-fields-9.jsonl": json.dumps(row)}, parse).problems
@@ -185,7 +175,7 @@ def test_a_state_going_up_must_be_a_state(files: dict[str, str]) -> None:
 def test_the_still_multiplies_every_lamp_night_but_four(effects: dict[EffectId, Effect]) -> None:
     got = multiplied(effects, EffectId("iv-4/r_still_lamps"), "lamp_nights")
     assert not {"iv-4/r_line_lamps_still", "iv-5/r_old_oil_burn", "iv-5/r_oil_legs_night", "iv-5/r_oil_ralph_night"} & set(got)
-    assert {"iv-5/r_oil_causeway", "iv-5/r_oil_watch", "iv-7/r_names_can"} <= set(got)
+    assert {"iv-5/r_oil_causeway", "iv-5/r_oil_watch", "iv-7/r_carry_oil"} <= set(got)
 
 
 @pytest.mark.parametrize(("text", "want"), [("2/3", Fraction(2, 3)), (0.1, Fraction(1, 10)), (-3, Fraction(-3))])

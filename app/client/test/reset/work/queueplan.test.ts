@@ -25,7 +25,7 @@ const goals: Wire["Preview"]["goals"] = [
   { until: { kind: "share", ...rope, share: 2500 }, lands_at: first.at + 8 * HOUR },
   { until: { kind: "skill", skill: "k1", name: "Painting", level: 5 }, lands_at: first.at + 9 * HOUR },
 ];
-const TAP = { kind: "tap" as const, held: null, card: "c01", name: "Mend", times: 1, before_rules: false, after_job: null, kept_stores: [], lacks: [], all_day: false, answered: false };
+const TAP = { kind: "tap" as const, held: null, card: "c01", name: "Mend", times: 1, before_rules: false, after_job: null, kept_stores: [], lacks: [], left_s: null, all_day: false, answered: false };
 const parts: Wire["Part"][] = [{ kind: "card", card: "c01", share: 5000, name: null, finished: false }];
 const mixes: Wire["Mix"][] = [
   { mix: "m1", name: "Weekdays", retired: null, parts }, { mix: "m2", name: "Gone", retired: { id: "c01", name: "Mend", heir: { id: "c02", name: "Patch" } }, parts },

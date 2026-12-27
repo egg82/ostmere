@@ -488,7 +488,6 @@
 {"id": "cause_ash_larder", "kind": "cause", "text": "Into the larder walls", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_moving_air", "kind": "cause", "text": "Moving the air", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_heating_water", "kind": "cause", "text": "Heating the water", "where": "stores", "serves": "SC46", "from": "new"}
-{"id": "cause_moths", "kind": "cause", "text": "The moths", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_wall_map", "kind": "cause", "text": "The map on the wall", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_reading_lamps", "kind": "cause", "text": "Reading lamps", "where": "stores", "serves": "SC46", "from": "new"}
 {"id": "cause_sick_fire", "kind": "cause", "text": "The sick-fire", "where": "stores", "serves": "SC46", "from": "new"}
@@ -544,7 +543,7 @@
 {"id": "no_crew", "kind": "heading", "text": "In no crew", "where": "the town's list of people, over those in none", "serves": "SC72", "from": "new"}
 {"id": "out_rack", "kind": "state", "text": "the smoking rack", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_gap", "kind": "state", "text": "the fire at the gap", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
-{"id": "out_hearth", "kind": "state", "text": "most of the fire in the hearth", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
+{"id": "out_hearth", "kind": "state", "text": "the clay hearth", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_hall", "kind": "state", "text": "the hearth in the hall", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "out_camp", "kind": "state", "text": "the camp fire", "where": "the card that says what is out for want of dry wood, joined in the order they go out", "serves": "SC46", "from": "new"}
 {"id": "day_page", "kind": "heading", "text": "Day {n}", "where": "Book, over a page of the journal and of what happened, and in links to them; the day of the hand-over is 2, and each dawn after it adds one", "serves": "SC51 SC52", "from": "new"}
@@ -568,6 +567,7 @@
 {"id": "claim_lucy_job", "kind": "claim", "text": "Lucy's job", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_hearth", "kind": "claim", "text": "Holding the Hearth", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_light_day", "kind": "claim", "text": "The day of the lighting", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
+{"id": "claim_lost_beds", "kind": "claim", "text": "Sowing the beds again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_lost_stones", "kind": "claim", "text": "Warming the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_lost_binding", "kind": "claim", "text": "Binding the stones again", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
 {"id": "claim_beds", "kind": "claim", "text": "Warming the beds", "where": "mix editor, the day bar", "serves": "SC42", "from": "new"}
