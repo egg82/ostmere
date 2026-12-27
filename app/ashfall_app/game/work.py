@@ -140,6 +140,10 @@ class QueueRow:
     """It is under way with the player's whole day (EN105)."""
     after: CardId | None = None
     """The rule's job that it waits for in the place before the rules (914). None too for one there while no rule's job would run."""
+    waits: bool = False
+    """A mix that nothing in it can run now (991)."""
+    job: CardId | None = None
+    """The job of such a mix whose reason its row gives: the first."""
 
 
 @dataclass(frozen=True)

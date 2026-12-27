@@ -12,6 +12,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..cards import state_of
 from ..needs.food_first import LACKS, lacking
 from ..hands.mixes import latched, ruled
+from ..hands.heads import queued_takes
 from ..hands.times import cut_rounds
 from .finishing import cut_asked
 from ..limits import cellar
@@ -94,6 +95,9 @@ def _paused(at: Instant, store: StoreId) -> list[Pause]:
     before = any(p.store == store for p in at.town.economy.pauses)
     again = min(at.caps[store], math.ceil(-sum((line.want for line in lines), NONE) * QUANTITY_SCALE))
     there = amount_in(at.town.economy, store)
+    held = [pause for pause in at.town.economy.pauses if pause.store == store]
+    if not lines and held and there < held[0].resume_at and queued_takes(at.town, store):
+        return held
     if there >= again or there and not before:
         return []
     return [Pause(CardId(line.source), store, again) for line in sorted(lines, key=lambda line: line.source)]

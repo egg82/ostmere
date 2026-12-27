@@ -1,6 +1,5 @@
 // "Next mix" at the foot of "Next": a mix picked, then what it could be ended by and when each lands, as the server foretells it run
-// from now; the goal picked puts it at the queue's end. It is there in the opening only, from the second mix on, and needs no queue to
-// be up.
+// from now; the goal picked puts it at the queue's end. It is there from the second mix on, and needs no queue to be up.
 import type { Wire } from "../../api/reset";
 import { el, setText, tapFeedback } from "../../ui/dom";
 import { span } from "../shell/clock";
@@ -14,16 +13,17 @@ import { entryOf, goalWords, setQueue, untilOf } from "./entries";
 
 const queueable = (view: View) => view.mixes.filter((m) => m.retired === null && offers(view, view.days[0]!, m));
 
-/** Whether a mix could be added to the queue: in the opening, from the second mix on. */
-export const canPlan = (view: View): boolean => view.opened !== null && queueable(view).length > 1;
+/** Whether a mix could be added to the queue: from the second mix on. */
+export const canPlan = (view: View): boolean => queueable(view).length > 1;
 
 type Landing = Wire["Preview"]["goals"][number];
 const MARKS = { 2500: "mark_quarter", 5000: "mark_half", 7500: "mark_three_quarters", 10000: "full" } as const;
 
-export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: View): void } {
+export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: View, mine?: boolean): void } {
   const node = el("section", "plan");
   const body = el("div", "plan-body");
   let view: View | null = null;
+  let own = true;
   /** Null: the button is up. An empty mix: the mixes are. */
   let step: { mix: string } | null = null;
   let drawn = "";
@@ -53,7 +53,7 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
   function redraw(): void {
     if (!view) return;
     const mixes = queueable(view);
-    node.hidden = !canPlan(view);
+    node.hidden = !own || !canPlan(view);
     if (node.hidden) {
       step = null;
       drawn = "";
@@ -89,8 +89,9 @@ export function queuePlan(ctx: ScreenContext): { node: HTMLElement; draw(view: V
 
   return {
     node,
-    draw: (next) => {
+    draw: (next, mine = true) => {
       view = next;
+      own = mine;
       doing.draw(next);
       redraw();
     },

@@ -1659,6 +1659,20 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Until */
             until: components["schemas"]["StoreReached"] | components["schemas"]["ShareReached"] | components["schemas"]["SkillReached"];
+            /**
+             * Waits
+             * @description Nothing in it can run now: it keeps its place, and what is under it goes on.
+             */
+            waits: boolean;
+            /** @description Of one that waits, its first job, whose reason the row gives. Null: it runs, or has none to give. */
+            job: components["schemas"]["Id"] | null;
+            /**
+             * Lacks
+             * @description As on a tap's row, of that job.
+             */
+            lacks: components["schemas"]["Price"][];
+            /** @description As on a tap's row, of that job. */
+            held: components["schemas"]["Words"] | null;
         };
         /**
          * MixRule

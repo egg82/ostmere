@@ -7,10 +7,9 @@ from ...design.catalogue import Catalogue
 from ...design.conditions import Fact, Facts, Name, Value
 from ...design.effects import Effect
 from ...design.facts import KeptFacts
-from ...design.ids import OPENING, PLAYER, EffectId, PersonId, StateId
+from ...design.ids import PLAYER, EffectId, PersonId, StateId
 from ...economy import steps
 from ...economy.cards import asks, passes_in, state_of
-from ...economy.hands.mixes import shares_of
 from ...economy.hands.until import units
 from ...economy.limits.floors import floor, spare
 from ...economy.limits.levels import to_come
@@ -23,7 +22,7 @@ from ...economy.stages import by_level, goes
 from ...economy.state import Day, Economy, SkillAt, StoreAt, StoreShare
 from ...economy.steps import Forecast, Landing, Step, Stop
 from ...economy.stores import NO_CAP, Town, amount_in, cap
-from ...engine.core.ids import CardId, MixId, SkillId, StoreId
+from ...engine.core.ids import CardId, SkillId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..actions import Action, GiveAnswer, Refusal, SceneShown, Why
 from ..doing import do
@@ -123,15 +122,13 @@ def runs_to(save: Save, catalogue: Catalogue) -> tuple[GoalView, ...]:
     """What the player's own mix would run to: each goal that lands while nothing is over it, by the rates it begins with. A mix is
     queued with one of these to end it (SC22), since one that never lands would hold the queue for good.
     The soonest level of each store on screen that a card on screen asks for, the store's shares under it, then each skill's next level."""
-    d, active, at = _by_mix(save, catalogue)
-    if any(catalogue.cards[card].stretch != OPENING for card in shares_of(d.at.town, active)):
-        return ()   # the queue takes no such mix
+    d, at = _by_mix(save, catalogue)
     return (*(goal for store in d.stores for goal in _of_store(d, at, store)), *_of_skills(d, at))
 
 
 def skills_beside(stood: Save, tried: Save, catalogue: Catalogue, found: Forecast) -> tuple[SkillAheadView, ...]:
     """Each skill that the player's mix raises in either save, with when its next level comes: as it stands by the rates it begins
-    with, as `runs_to` has it, and as tried by the look at it (`found`, SC40). For a mix of any stretch."""
+    with, as `runs_to` has it, and as tried by the look at it (`found`, SC40)."""
     now, then = (_skills_of(save, catalogue) for save in (stood, tried))
     return tuple(SkillAheadView(skill, name, level, now[skill][2] if skill in now else None, found.levels.get(skill))
                  for skill, (name, level, _) in {**now, **then}.items())
@@ -139,16 +136,16 @@ def skills_beside(stood: Save, tried: Save, catalogue: Catalogue, found: Forecas
 
 def _skills_of(save: Save, catalogue: Catalogue) -> dict[SkillId, tuple[str, int, int]]:
     """Its name, the next level and when that comes."""
-    d, _, at = _by_mix(save, catalogue)
+    d, at = _by_mix(save, catalogue)
     return {until.skill: (goal.name, until.level, goal.lands_at) for goal in _of_skills(d, at) if isinstance(until := goal.until, SkillAt)}
 
 
-def _by_mix(save: Save, catalogue: Catalogue) -> tuple[Desk, MixId | None, Instant]:
+def _by_mix(save: Save, catalogue: Catalogue) -> tuple[Desk, Instant]:
     """The town with the player's mix and no rule or queue over it."""
     d = desk(save, catalogue, Seam())
     active = d.save.economy.days.get(PLAYER, Day(None)).active
     economy = replace(d.save.economy, orders=replace(d.save.economy.orders, queue=()), days={**d.save.economy.days, PLAYER: Day(active)})
-    return d, active, Loop(economy, catalogue, d.facts).now()
+    return d, Loop(economy, catalogue, d.facts).now()
 
 
 def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:

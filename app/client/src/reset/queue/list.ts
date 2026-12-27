@@ -120,7 +120,8 @@ const waits = (view: View, row: Row): boolean => row.kind !== "mix" && view.card
 
 /** Its job meets a need that nobody has: the reason its tile gives. Not of the one under way. */
 function unfelt(ctx: ScreenContext, view: View, row: Row, on: boolean): string[] {
-  const block = row.kind === "mix" || on ? null : view.cards.find((c) => c.card === row.card)?.blocked;
+  const job = row.kind === "mix" ? row.job : row.card;
+  const block = on ? null : view.cards.find((c) => c.card === job)?.blocked;
   const said = block?.unfelt ? reasonOf(ctx, block) : null;
   return said ? [said] : [];
 }
@@ -139,7 +140,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
-  if (row.kind !== "mix" && row.held !== null) said.push(el("span", "tq-stopped", row.held));
+  if (row.held !== null) said.push(el("span", "tq-stopped", row.held));
   said.push(...unfelt(ctx, view, row, on).map((words) => el("span", "tq-stopped", words)));
   const gone = row.kind === "run" && (on || row.done_work > 0) ? howFar(ctx, row) : null;
   if (gone) said.push(el("span", "tq-done", gone));
@@ -187,7 +188,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;
-      node.classList.toggle("stopped", bits.some((b) => b.className === "tq-stopped"));
+      node.classList.toggle("stopped", row.kind === "mix" && row.waits || bits.some((b) => b.className === "tq-stopped"));
       const why = shortOf(ctx, view, row);
       short = keyed(lacks, why, (p) => p.store, short, (p) => lack(p.store));
       for (const p of why) short.get(p.store)!.node.replaceChildren(p.says());
@@ -202,8 +203,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
 
 /** What the row lacks, as its card prints it, or else each store that is kept for an entry above it (SC23). */
 function shortOf(ctx: ScreenContext, view: View, row: Row): { store: string; says(): Node }[] {
-  if (row.kind === "mix") return [];
-  const kept = row.kept_stores.map((k) => ({ store: k.kept_store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.kept_store.name, card: k.kept_for.name })) }));
+  const kept = row.kind === "mix" ? [] : row.kept_stores.map((k) => ({ store: k.kept_store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.kept_store.name, card: k.kept_for.name })) }));
   return [...row.lacks.map((p) => ({ store: p.store, says: () => priceOf(ctx, view, p) })), ...kept];
 }
 

@@ -106,12 +106,8 @@ answer = goals;
 p = await open((v) => ({ ...start(v), mixes: [mixes[0]!, mixes[1]!] }));
 assert.ok(!buttonShown(p));
 
-// there with an empty queue; not with no mix to pick, and gone once the opening ends, the picker too
+// there with an empty queue; not with no mix to pick
 p = await open((v) => ({ ...start(v), queued: [] }));
 assert.ok(buttonShown(p));
 await as(p, (v) => ({ ...start(v), mixes: [mixes[1]!] }));
 assert.ok(!buttonShown(p));
-await as(p, start);
-await press(p, ".plan-open");
-await as(p, (v) => ({ ...start(v), opened: null }));
-assert.equal(one(p, ".plan").hidden, true);
