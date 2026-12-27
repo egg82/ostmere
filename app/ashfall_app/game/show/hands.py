@@ -22,12 +22,12 @@ from ...economy.stages import finished
 from ...economy.state import CardShare, Day, Mix, MixShare, OnStore, Orders, PartyRule, Pick, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, TapRule
 from ...engine.core.ids import CardId, MixId, StoreId
 from ...engine.core.units import RATE_SCALE
-from ..actions import Refusal
+from ..actions import Refusal, Why
 from ..screen import ClaimView, DayBar
 from ..told import RuleNeedView
 from ..work import DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
-from .picked import held_off, line_waits
+from .picked import held_off, lacks, line_waits
 
 HOUR = 3600
 ALL = 10_000
@@ -125,10 +125,16 @@ def _day(d: Desk, who: PersonId | CrewId, crew: bool, doing: str | None, may_add
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])))
 
 
+def _short(d: Desk, card: Card) -> Refusal | None:
+    """What the tile says a job is short of, where a dry store holds it or no hands are on it. A dry line has some while a little comes in."""
+    why = lacks(d.at.town, card) if card.standing and line_waits(d.at.town, card) or not d.at.table.hands.get(card.id) else None
+    return why if why and why.why is Why.SHORT else None
+
+
 def _waiting_lines(d: Desk, cards: Set[CardId], crews: bool) -> tuple[tuple[CardId, Refusal], ...]:
-    """The jobs that a flag holds, in anybody's rows, and in a crew's the lines that a store holds too."""
+    """The jobs in anybody's rows that a flag holds or that are short, and in a crew's the lines that a store holds too."""
     return tuple((card.id, why) for card in d.catalogue.cards.values()
-                 if card.id in cards and (why := held_off(d.at.town, card) or (line_waits(d.at.town, card) if crews and card.standing else None)))
+                 if card.id in cards and (why := held_off(d.at.town, card) or _short(d, card) or (line_waits(d.at.town, card) if crews and card.standing else None)))
 
 
 def rule_needs(d: Desk) -> tuple[RuleNeedView, ...]:
