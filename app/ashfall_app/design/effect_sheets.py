@@ -47,7 +47,7 @@ def known(sheets: Sheets) -> Known:
                   "crew": ids("crews", "crew"), "place": ids("pages", "place"), "state": ids("states"),
                   "scene": frozenset(f"{s}/{r['id']}" for s, r in sheets.get("beats", [])), "bill": ids("bill"),
                   "consumer": frozenset(i for i, _ in play), "event": frozenset(), "measured": frozenset()},
-                 tuple(i for i, r in play if r.get("crosses")), frozenset(i for i, r in play if r.get("outcomes")),
+                 tuple(i for i, r in play if r.get("crosses")),
                  {i: str(r["street"]) for i, r in play if r.get("street")})
 
 
@@ -72,7 +72,7 @@ def effects_of(sheets: Sheets, parse: Parse) -> EffectSheets:
             out.said += 1
         else:
             out.effects[made.id] = made
-    out.problems += add_fields(out.effects, sheets, maker.targets, parse)
+    out.problems += add_fields(out.effects, sheets, maker.targets)
     out.problems += [*circles(out.effects), *missing_skips(out.effects)]
     return out
 

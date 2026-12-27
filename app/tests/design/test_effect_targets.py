@@ -10,8 +10,8 @@ import pytest
 
 from ashfall_app.design.conditions import Atom, Condition, Fact
 from ashfall_app.design.effect_sheets import compile_effects, multiplied, unpaired
-from ashfall_app.design.effects import CardTarget, Effect, Event, On, PersonTarget
-from ashfall_app.design.ids import EffectId, PersonId, StateId
+from ashfall_app.design.effects import CardTarget, Effect, Event, On
+from ashfall_app.design.ids import EffectId, StateId
 from ashfall_app.design.parts.walkers import Most
 from ashfall_app.design.targets import exact
 from ashfall_app.engine.core.ids import CardId
@@ -96,18 +96,6 @@ def test_the_meanings_with_no_field_in_acts_are_carried(effects: dict[EffectId, 
     assert effects[EffectId("v-5/r_clay_footing")].stages == (1, 2, 3)
 
 
-def test_the_extra_fields_no_rate_has_yet_are_carried(files: dict[str, str]) -> None:
-    rows = ({"rates": ["iii-8/r_price_sticks_each"], "floor_of": ["iii-8/r_price_sticks_some"], "floor_before": []},
-            {"rates": ["v-5/r_clay_footing"], "change": "guard_wood", "instead": {"when": "always", "person": "mary"}})
-    made = compile_effects({**files, "effect-fields-9.jsonl": "\n".join(map(json.dumps, rows))}, parse)
-    assert made.problems == []
-    floor = made.effects[EffectId("iii-8/r_price_sticks_each")].floor
-    assert floor is not None and floor.of == ("iii-8/r_price_sticks_some",)
-    footing = made.effects[EffectId("v-5/r_clay_footing")]
-    assert footing.change == "guard_wood"
-    assert footing.instead is not None and footing.instead.reaches == (PersonTarget(PersonId("mary")),)
-
-
 def test_a_state_going_up_is_an_event_of_that_state(effects: dict[EffectId, Effect]) -> None:
     got = {t.of for e in effects.values() for t in e.each if isinstance(t, Event) and t.name == "game:up"}
     assert got == {"clerks_in", "water_in", "keepers_lost"}
@@ -159,13 +147,10 @@ def test_a_multiplier_that_forgets_an_exception_fails(files: dict[str, str]) -> 
 
 
 @pytest.mark.parametrize(("row", "says"), [
-    ({"rates": ["v-1/r_gone"], "change": "guard_wood"}, "r_gone"),
-    ({"rates": ["v-5/r_clay_footing"], "change": "gone"}, "no state"),
+    ({"rates": ["v-1/r_gone"], "walkers_less": 1}, "r_gone"),
     ({"rates": ["v-5/r_clay_footing"], "walkers_less": 1}, "counts no walkers"),
     ({"rates": ["iv-1/r_find_paper"], "walkers_at_most": {"card": "ii-1/walk_1", "of": 1, "less": "street_loads"}},
      "doesn't count"),
-    ({"rates": ["iii-8/r_price_sticks_each"], "floor_of": ["iii-8/r_gone"], "floor_before": []}, "aren't there"),
-    ({"rates": ["v-5/r_clay_footing"], "instead": {"when": "always", "person": "gone"}}, "no person"),
     ({"rates": [], "sooner": 1}, "unknown field")])
 def test_a_planted_fault_in_an_extra_field_is_found(files: dict[str, str], row: dict[str, Any], says: str) -> None:
     faulty = compile_effects({**files, "effect-fields-9.jsonl": json.dumps(row)}, parse).problems

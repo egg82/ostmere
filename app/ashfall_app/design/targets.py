@@ -50,7 +50,6 @@ class Known:
 
     ids: Mapping[str, frozenset[str]]
     crosses: tuple[str, ...]
-    rolled: frozenset[str]
     streets: Mapping[str, str]
 
 
@@ -83,7 +82,7 @@ class Targets:
         if kind == "crosses":
             streets = self.skips(rate)
             cards = [c for c in self.known.crosses if self.known.streets.get(c) not in streets]
-            ids = tuple(c for c in cards if "rolled" not in ids or c in self.known.rolled)
+            ids = tuple(cards)
         elif kind == "tag":
             ids = tuple(card for tag in ids for card in names(self.row("tag", tag), "ids"))
         crossing = kind == "crosses" and field == "for"
