@@ -4,9 +4,10 @@ from dataclasses import replace
 
 from ...design.ids import PLAYER
 from ...engine.core.ids import CardId
+from ..cards import state_of
 from ..limits.rooms import RULED
 from ..stages import started_once
-from ..state import Day, Economy, Queued, QueuedRun, TapRule
+from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, TapRule
 from ..stores import Town
 from ..hands import line_runs
 from ..hands.days import begun, credited
@@ -32,6 +33,28 @@ def ruled_card(economy: Economy) -> CardId | None:
     if tap is None:
         return ruled_round(economy)
     return None if running(economy) or begun(economy.orders.queue, tap) is not None else tap
+
+
+def _ruled_under_way(town: Town, card: CardId) -> bool:
+    """A rule has a round or a step of the card begun and not over, with the hands on it or not."""
+    economy, day = town.economy, town.economy.days.get(PLAYER, Day(None))
+    if card in day.bars or RULED + card in economy.tallies and economy.tallies.get(WORKED + card, 0) > 0 and not run_now(economy):
+        return True
+    if begun(economy.orders.queue, card) is not None or not any(isinstance(rule, TapRule) and rule.card == card for rule in day.rules):
+        return False
+    job, work = town.plan.catalogue.cards[card], state_of(economy, card).work
+    return day.tap == card and not running(economy) or not job.standing and not started_once(job) and work is not None and work.start_value > 0
+
+
+def joined_late(town: Town, before: tuple[Queued, ...]) -> Economy:
+    """The town's economy with what the player has just added marked, where a rule had a round of the job under way (952). A job that was
+    in the list before keeps what it had."""
+    had = {entry.card for entry in before if not isinstance(entry, QueuedMix) and not entry.before_rules}
+    queue = tuple(
+        replace(entry, rule_first=True)
+        if not isinstance(entry, QueuedMix) and not entry.before_rules and entry.card not in had and _ruled_under_way(town, entry.card) else entry
+        for entry in town.economy.orders.queue)
+    return replace(town.economy, orders=replace(town.economy.orders, queue=queue))
 
 
 def rules_alone(town: Town) -> tuple[Town, Runs]:

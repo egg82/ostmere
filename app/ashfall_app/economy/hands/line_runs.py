@@ -103,7 +103,7 @@ def tapped(town: Town, card: CardId, ruled: bool = False) -> Economy:
         bars = {**day.bars, card: rest_of(economy, card).done}
         queue = tuple(replace(e, done=0, of=0) if at == n and isinstance(e, QueuedRun) else e for at, e in enumerate(economy.orders.queue))
         return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card, bars=bars)}, orders=replace(economy.orders, queue=queue))
-    queue = tuple(_begun(town, replace(entry, done=entry.done + day.bars.get(card, 0))) if at == n and isinstance(entry, QueuedRun) else entry
+    queue = tuple(_begun(town, replace(entry, done=entry.done + day.bars.get(card, 0), rule_first=False)) if at == n and isinstance(entry, QueuedRun) else entry
                   for at, entry in enumerate(economy.orders.queue))
     return replace(barless(economy, card, tap=card), orders=replace(economy.orders, queue=queue))
 
@@ -281,4 +281,4 @@ def _asked(entry: Queued) -> Queued:
 
 
 def _unplaced(entry: Queued) -> Queued:
-    return entry if isinstance(entry, QueuedMix) else replace(entry, before_rules=False, rule_first=False)
+    return replace(entry, before_rules=False, rule_first=False) if not isinstance(entry, QueuedMix) and entry.before_rules else entry

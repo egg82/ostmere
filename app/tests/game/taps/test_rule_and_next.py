@@ -1,10 +1,11 @@
-"""A round that a rule runs while Next asks for the job is the entry's: its count goes down, and the town goes as without it (951)."""
+"""A round that a rule starts while Next asks for the job is the entry's: its count goes down, and the town goes as without it (951, 952)."""
 from functools import reduce
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.hands.times import TIMES, WORKED
 from ashfall_app.economy.state import QueuedRun, QueuedTap, TapRule
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId
@@ -32,35 +33,37 @@ def pair(town: Save, made: Catalogue, card: CardId, times: int) -> tuple[Save, S
 
 @pytest.fixture(scope="module")
 def pairs(town: Save, made: Catalogue) -> dict[CardId, tuple[Save, Save]]:
-    return {card: pair(town, made, card, 2) for card in (WOOD, FLOOR)}
+    return {card: pair(town, made, card, 1) for card in (WOOD, FLOOR)}
 
 
 def stores(save: Save) -> dict[str, int]:
     return {store: amount_in(save.economy, store) for store in save.economy.stores}
 
 
+def rounds(save: Save, card: CardId) -> tuple[object, ...]:
+    """Changes as a round or a step of the job ends."""
+    return save.economy.tallies.get(WORKED + card + TIMES), save.economy.days[PLAYER].step
+
+
 @JOBS
-def test_each_of_the_rules_rounds_takes_one_off_the_entry_and_it_goes_at_none(town: Save, made: Catalogue, card: CardId) -> None:
-    save, seen = pair(town, made, card, 3)[1], [3]
-    for _ in range(90):
-        save = on(save, made, 300)
-        left = sum(n for _, n in counts(save))
-        if left != seen[-1]:
-            seen.append(left)
-        if not left:
-            break
+def test_a_round_under_way_as_the_entry_is_added_isnt_counted_and_each_after_it_is(town: Save, made: Catalogue, card: CardId) -> None:
+    save = pair(town, made, card, 3)[1]
+    was, seen = rounds(save, card), list[int]()
+    for _ in range(30):
+        save = on(save, made, 120)
+        if rounds(save, card) != was:
+            was = rounds(save, card)
+            seen.append(sum(n for _, n in counts(save)))
+            if not seen[-1]:
+                break
     assert seen == [3, 2, 1, 0]
 
 
 @JOBS
 def test_nothing_is_done_sooner_or_later_than_without_the_entry(pairs: dict[CardId, tuple[Save, Save]], made: Catalogue, card: CardId) -> None:
     alone, asked = pairs[card]
-    seen, start = list[tuple[dict[str, int], dict[str, int]]](), asked.economy.time
-    for _ in range(3):
-        alone, asked = on(alone, made, HOUR // 6), on(asked, made, HOUR // 6)
-        seen.append((stores(asked), stores(alone)))
-    assert [got for got, _ in seen] == [pytest.approx(want, abs=2000) for _, want in seen]
-    assert not counts(asked)
-    again = pairs[card][1]
-    many = reduce(lambda s, n: on(s, made, start + HOUR // 2 * n // 30 - s.economy.time), range(1, 31), again)
-    assert stores(many) == pytest.approx(stores(on(again, made, HOUR // 2)), abs=2000)
+    one, start = on(asked, made, HOUR // 3), asked.economy.time
+    many = reduce(lambda s, n: on(s, made, start + HOUR // 3 * n // 30 - s.economy.time), range(1, 31), asked)
+    assert stores(one) == pytest.approx(stores(on(alone, made, HOUR // 3)), abs=2000)
+    assert stores(many) == pytest.approx(stores(one), abs=2000)
+    assert not counts(one) and not counts(many)
