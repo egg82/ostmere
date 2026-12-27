@@ -6,10 +6,10 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import AmountMark, Day, OnStore, TapRule
+from ashfall_app.economy.state import AmountMark, Day, OnStore, StoreShare, TapRule
 from ashfall_app.engine.core.ids import StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.api import view
+from ashfall_app.game.api import goals, view
 from ashfall_app.game.save import Save
 from ashfall_app.game.screen import StoreView
 from tests.game.shown.head.test_everyday_fill import WALL, cutting, holding, loaded, row
@@ -59,3 +59,24 @@ def test_with_a_rule_to_lay_the_next_the_load_counts(cutting: Save, made: Catalo
     store = dry(ruled(loaded(cutting, made)), made)
     assert store.now is not None and store.now.rate > 0
     assert store.fills_at is not None and store.empties_at is None
+
+
+def lands(save: Save, made: Catalogue) -> dict[int, int]:
+    """When each share of the dry store is come to with no mix of the player's. A mix with a job past the opening has no goals."""
+    days = {**save.economy.days, PLAYER: replace(save.economy.days.get(PLAYER, Day(None)), active=None)}
+    idle = replace(save, economy=replace(save.economy, days=days))
+    return {goal.until.share_bp: goal.lands_at for goal in goals(idle, made)
+            if isinstance(goal.until, StoreShare) and goal.until.store == "dry_wood"}
+
+
+def test_a_goal_a_load_ends_short_of_has_no_time_from_it(cutting: Save, made: Catalogue) -> None:
+    assert lands(loaded(cutting, made), made) == lands(cutting, made)
+
+
+def test_a_goal_reached_before_the_load_ends_says_when(cutting: Save, room: int, made: Catalogue) -> None:
+    near = holding(cutting, "dry_wood", room / 4 - 0.25)
+    assert 2_500 in lands(loaded(near, made), made)
+
+
+def test_with_a_rule_to_lay_the_next_a_goal_counts_the_load(cutting: Save, made: Catalogue) -> None:
+    assert 2_500 in lands(ruled(loaded(cutting, made)), made)
