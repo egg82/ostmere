@@ -1,11 +1,12 @@
 // The people on the town's page (SC72): who is in town and whose day the player sets wherever they are, the pinned first and then by
-// crew, and anybody at all by searching their name. A row is a tap from its day, and so is a crew's name (SC1). A pin is kept in
-// this browser; the wire has no place for one.
+// crew, and anybody at all by searching their name. A tap on a row opens their sheet (sheet.ts); a crew's name is a tap from its day.
+// A pin is kept in this browser; the wire has no place for one.
 import { el, rekey, place, setText } from "../../ui/dom";
 import { listedDays } from "../mixes/shares";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { Still } from "../work/press";
+import { PersonSheet } from "./sheet";
 import { dayButton, fillDay, TownsRow, type Day, type Person } from "./townsrow";
 
 const KEY = "ostmere.reset.pins";
@@ -37,8 +38,6 @@ class Crew {
 export class Townsfolk {
   readonly node = el("div", "townsfolk");
   private readonly title = el("h2", "group-title");
-  private readonly pinMode = el("button", "quiet-button pin-mode");
-  private pinning = false;
   private readonly search = el("input", "people-search");
   private readonly list = el("div");
   private readonly nobody = el("p", "nobody");
@@ -47,19 +46,19 @@ export class Townsfolk {
   private crews = new Map<string, Crew>();
   private view: View | null = null;
   private readonly still: Still;
+  private readonly sheet: PersonSheet;
 
   /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. `storage` is asked for on each
    *  use: even naming `localStorage` can throw. */
-  constructor(private readonly ctx: ScreenContext, private readonly town: string, private readonly toDay?: (owner: string) => void,
+  constructor(private readonly ctx: ScreenContext, private readonly town: string, private readonly toDay?: (owner: string, mix?: string) => void,
     private readonly storage: () => Storage = () => localStorage) {
     this.still = new Still(ctx.press, () => this.say());
+    this.sheet = new PersonSheet(ctx, (person) => { this.turn(person); }, () => this.say());
     this.pins = new Set(this.kept());
     this.search.type = "search";
     this.search.addEventListener("input", () => this.say());
-    this.pinMode.type = "button";
-    this.pinMode.addEventListener("click", () => { this.pinning = !this.pinning; this.say(); });
     const head = el("div", "people-head");
-    head.append(this.title, this.search, this.pinMode);
+    head.append(this.title, this.search);
     this.node.append(head, this.list, this.nobody);
   }
 
@@ -69,8 +68,7 @@ export class Townsfolk {
     const search = this.ctx.word("people_find");
     this.search.setAttribute("aria-label", search);
     this.search.setAttribute("placeholder", search);
-    setText(this.pinMode, this.ctx.word("pin"));
-    this.search.hidden = this.pinMode.hidden = view.people.length < 2;
+    this.search.hidden = view.people.length < 2;
     this.say();
   }
 
@@ -87,22 +85,25 @@ export class Townsfolk {
       : p.name.toLowerCase().includes(typed)));
     const groups = this.groups(shown, Array.from(days.values()).filter((d) => !view.people.some((p) => p.person === rowOf(d)) && d.name.toLowerCase().includes(typed)));
     const open = (owner: string): void => { this.toDay?.(owner); };
-    this.pinMode.setAttribute("aria-pressed", String(this.pinning));
     const doing = this.still.say(new Map(shown.map((p) => [p.person, p.doing ?? ""])));
     this.crews = rekey(groups, (g) => g.key, this.crews, () => new Crew());
-    this.rows = rekey(shown, (p) => p.person, this.rows, (p) => new TownsRow(this.ctx, p.person, () => { this.turn(p.person); }));
+    this.rows = rekey(shown, (p) => p.person, this.rows, (p) => new TownsRow(this.ctx, p.person, () => { this.sheet.open(p.person, this.node); this.say(); }));
     for (const g of groups) {
       const crew = this.crews.get(g.key)!;
       crew.draw(this.ctx, view, g.name, days.get(g.key), open);
       place(crew.list, g.people.map((p) => this.rows.get(p.person)!.node));
       for (const p of g.people) {
-        this.rows.get(p.person)!.draw(view, p, { doing: doing.get(p.person) ?? "",
-          away: p.at_place?.id !== this.town, pinned: view.people.length < 2 ? null : this.pins.has(p.person), pinning: this.pinning }, days.get(p.person), open);
+        this.rows.get(p.person)!.draw(view, p, { doing: doing.get(p.person) ?? "", away: p.at_place?.id !== this.town }, days.get(p.person));
       }
     }
     place(this.list, groups.map((g) => this.crews.get(g.key)!.node));
     setText(this.nobody, this.ctx.word("nobody_here"));
     this.nobody.hidden = groups.length > 0;
+    const who = view.people.find((p) => p.person === this.sheet.person);
+    if (who) {
+      this.sheet.draw(view, who, { doing: doing.get(who.person) ?? who.doing ?? "", away: who.at_place?.id !== this.town,
+        pinned: view.people.length < 2 ? null : this.pins.has(who.person) }, days.get(who.person), this.toDay);
+    }
   }
 
   /** The pinned, those in no crew, then each crew. `headed`: the days that are no row's here, a crew's as a rule, each under its own name. */
@@ -123,7 +124,6 @@ export class Townsfolk {
     if (!this.pins.delete(person)) this.pins.add(person);
     try { this.storage().setItem(KEY, JSON.stringify([...this.pins])); } catch { /* the pin holds while the page is open */ }
     this.say();
-    this.list.querySelector<HTMLElement>(`[data-pin="${person}"]`)?.focus();
   }
 
   private kept(): string[] {

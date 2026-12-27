@@ -1,4 +1,4 @@
-// Somebody's row on the town's page: a face, the name and what they are at. Where the player sets their day the row is a button to it.
+// Somebody's row on the town's page: a face, the name and what they are at. A press opens their sheet (sheet.ts), which draws what is here.
 import { el, only, place } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
 import { stalled } from "../mixes/facts";
@@ -81,68 +81,71 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
   });
 }
 
+/** The bar of the job they are on, and what it brings. */
+export function atWork(ctx: ScreenContext): { node: HTMLElement; draw(view: View, card: string | null): void } {
+  const node = el("span", "person-work"), gives = el("span", "person-gives"), bar = timeBar(ctx);
+  node.append(bar.node, gives);
+  return {
+    node,
+    draw: (view, id) => {
+      const card = view.cards.find((c) => c.card === id);
+      node.hidden = !card;
+      if (!card) return;
+      bar.draw(card, view);
+      const rows = givesOf(ctx, view, card);
+      fill(gives, rows.map((n) => [n.className, n.textContent]), () => rows);
+    },
+  };
+}
+
+/** What their words under the face are made from. */
+export function factsOf(ctx: ScreenContext, view: View, p: Person, away: boolean): { idle: string; at: string | null; short: HTMLElement[]; shape: unknown[] } {
+  const idle = p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
+  const at = away ? p.at_place?.name ?? null : null, short = shortJobs(ctx, view, p);
+  return { idle, at, short, shape: [p.name, p.face, p.kept, at, p.card, idle, short.map((n) => n.textContent)] };
+}
+
+/** `first`, then whether they are idle, where they are and why they are kept, the job's bar and what waits for a store. */
+export function saidOf(first: HTMLElement | null, p: Person, facts: ReturnType<typeof factsOf>, work: HTMLElement): HTMLElement {
+  const said = el("span", "person-said");
+  if (first) said.append(first);
+  if (facts.idle) said.append(" ", el("span", "person-idle", facts.idle));
+  if (facts.at !== null) said.append(" ", el("span", "person-at", facts.at));
+  if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
+  said.append(work, ...facts.short);
+  return said;
+}
+
 export class TownsRow {
   readonly node = el("li", "place-person");
-  private main: HTMLElement = el("div", "person-main");
-  private taps = false;
+  private readonly main = el("button", "person-main");
   private decided = new Map<string, Decided>();
   private readonly answers = el("div", "person-answers");
-  private readonly pin = el("button", "pin");
-  private readonly work = el("span", "person-work");
-  private readonly gives = el("span", "person-gives");
-  private readonly bar: ReturnType<typeof timeBar>;
+  private readonly work: ReturnType<typeof atWork>;
 
-  constructor(private readonly ctx: ScreenContext, private readonly id: string, turn: () => void) {
-    this.pin.type = "button";
-    this.pin.dataset["pin"] = id;
-    this.pin.addEventListener("click", turn);
-    this.bar = timeBar(ctx);
-    this.work.append(this.bar.node, this.gives);
+  constructor(private readonly ctx: ScreenContext, private readonly id: string, press: () => void) {
+    this.main.type = "button";
+    this.main.dataset["person"] = id;
+    this.main.setAttribute("aria-haspopup", "dialog");
+    this.main.addEventListener("click", press);
+    this.work = atWork(ctx);
   }
 
-  /** The bar of the job they are on, and what it brings. */
-  private brings(view: View, id: string | null): void {
-    const card = view.cards.find((c) => c.card === id);
-    this.work.hidden = !card;
-    if (!card) return;
-    this.bar.draw(card, view);
-    const rows = givesOf(this.ctx, view, card);
-    fill(this.gives, rows.map((n) => [n.className, n.textContent]), () => rows);
-  }
-
-  /** `day`: theirs, where the player can set it. `pinned` is null where a pin is no use, and its star
-   *  shows only while `pinning`. */
-  draw(view: View, p: Person, says: { doing: string; away: boolean; pinned: boolean | null; pinning: boolean }, day: Day | undefined, open: (owner: string) => void): void {
+  /** `day`: theirs, where the player can set it. */
+  draw(view: View, p: Person, says: { doing: string; away: boolean }, day: Day | undefined): void {
     const { ctx } = this;
-    if (this.taps !== (day !== undefined)) {
-      this.taps = day !== undefined;
-      this.main.remove();
-      this.main = day ? dayButton(day.owner, open) : el("div", "person-main");
-    }
-    const at = says.away ? p.at_place?.name ?? null : null;
+    this.main.classList.toggle("to-person", day !== undefined);
+    const facts = factsOf(ctx, view, p, says.away);
     // what they do says "idle" too, so their name stands alone over the word
-    const idle = p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
-    const short = shortJobs(ctx, view, p);
-    const lead = (): Node[] => {
-      const said = el("span", "person-said");
-      said.append(el("span", "person-name", (!idle && says.doing) || p.name));
-      if (idle) said.append(" ", el("span", "person-idle", idle));
-      if (at !== null) said.append(" ", el("span", "person-at", at));
-      if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
-      said.append(this.work, ...short);
-      return [face(ctx.art, this.id, p.face, p.name, p.stands_idle), said];
-    };
-    const shown = [p.name, p.face, p.kept, at, says, p.card, idle, short.map((n) => n.textContent)];
+    const lead = (): Node[] => [face(ctx.art, this.id, p.face, p.name, p.stands_idle),
+      saidOf(el("span", "person-name", (!facts.idle && says.doing) || p.name), p, facts, this.work.node)];
+    const shown = [...facts.shape, says];
     if (day) fillDay(ctx, view, this.main, day, shown, lead, p.card);
     else fill(this.main, shown, lead);
-    this.brings(view, p.card);
-    this.pin.textContent = says.pinned ? "★" : "☆";
-    this.pin.setAttribute("aria-label", p.name);
-    this.pin.setAttribute("aria-pressed", String(says.pinned === true));
-    this.pin.hidden = says.pinned === null || !says.pinning;
+    this.work.draw(view, p.card);
     this.decided = decidedRows(ctx, changeableOn(view, { person: this.id }), this.decided);
     only(this.answers, Array.from(this.decided.values(), (r) => r.node));
     this.answers.hidden = this.answers.childElementCount === 0;
-    place(this.node, [this.main, this.pin, this.answers]);
+    place(this.node, [this.main, this.answers]);
   }
 }

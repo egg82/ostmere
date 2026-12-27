@@ -29,12 +29,12 @@ assert.ok(button(crew.owner).parent!.className.includes("crew-name"), "a crew's 
 p.held.take(payload<Wire["Shown"]>("place/hard"));
 assert.equal(button(person.owner), theirs);
 theirs.click();
+p.root.querySelector(".person-sheet .to-person")!.click();
 assert.ok(p.root.querySelector(".mix-page"));
 
 // one person: nobody to look for and nobody to put first
 p = await town("place/hard", (v) => ({ ...v, people: v.people.filter((x) => x.at_place?.id === "town").slice(0, 1) }));
 assert.equal(p.root.querySelector(".people-search")!.hidden, true);
-assert.deepEqual(all(p, ".pin").map((b) => b.hidden), [true]);
 
 // a card that sends a party is on the town's page, with its board
 const sends = hard.cards.find((c) => c.at_place!.id === "town")!;

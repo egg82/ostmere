@@ -101,6 +101,8 @@ class Person(Wire):
     can_go: list[Id]
     """The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives
     them a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved."""
+    crews_to_go: list[Thing]
+    """The crews of `can_go`, each with its name. One that the sheets have no word for isn't here."""
     stays: Words | None
     """Why they can't be moved. Null: they can, or nothing says why."""
 

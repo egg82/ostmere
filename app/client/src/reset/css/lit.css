@@ -2,7 +2,7 @@
    The hover only where there is a mouse, so that nothing stays lit after a tap. One that rests at the tint already (on a sheet or the
    head, open or chosen) takes the next one up. Read last. */
 :where(.th-head, .sheet, .sm-sheet, .tq-foot, .mt-sheet, .rule-choose, .sm-hours, .rule-row.open) :is(.quiet-button, .pick-button, .choice, .rule-unit),
-.pin-mode[aria-pressed="true"], :is(.quiet-button, .sm-cell)[aria-expanded="true"], .rail .tab[aria-current],
+:is(.quiet-button, .sm-cell)[aria-expanded="true"], .rail .tab[aria-current],
 .book-row[aria-pressed="true"] { --lit: var(--rule); }
 @media (hover: hover) {
   :is(.rail .tab, .tab, .quiet-button, .sm-head, .sm-cell, .sm-unit, .sm-x, .tq-close, .way, .to-place, .skill-row, .place-row, .map-name, .sheet-tab,

@@ -1,5 +1,5 @@
-// The town's people as they are drawn (SC72): a row whose day the player sets is a button with the mix's name and split, any other is only
-// read; the stars stand while "Pin" is pressed, and the pinned stand first either way; a search finds by name.
+// The town's people as they are drawn (SC72): a row whose day the player sets has an arrow, the mix's name and split, any other has
+// none of them; a search finds by name.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
@@ -21,7 +21,7 @@ const names = (): string[] => all(".person-name").map((n) => n.textContent);
 const rows = all(".place-person");
 assert.ok(rows.length > 1);
 
-// the row that leads and the one that is only read
+// the row whose day is set and the one whose is not
 const leads = rows.filter((r) => r.querySelector("button.to-person"));
 const read = rows.filter((r) => !r.querySelector("button.to-person"));
 assert.ok(leads.length > 0 && read.length > 0);
@@ -36,24 +36,9 @@ for (const row of read) {
   assert.equal(row.querySelector(".person-mix"), null, "only what is set says its mix");
 }
 
-// the stars, and pinned first
-const pin = p.root.querySelector(".townsfolk .pin-mode")!;
-const stars = (): boolean[] => all(".pin").map((b) => b.hidden);
-assert.ok(stars().every(Boolean), "no star until Pin is pressed");
-assert.equal(pin.getAttribute("aria-pressed"), "false");
-pin.click();
-assert.equal(pin.getAttribute("aria-pressed"), "true");
-assert.ok(stars().every((h) => !h));
-const last = names().at(-1)!;
-all(".pin").at(-1)!.click();
-assert.equal(names()[0], last);
-pin.click();
-assert.ok(stars().every(Boolean), "pressed again, they go");
-assert.equal(names()[0], last, "the pinned stand first without them");
-
 // a search, by part of a name in either case
 const search = p.root.querySelector(".townsfolk .people-search")! as FakeEl & { value: string };
-const sought = hard.people.find((x) => (x.doing ?? x.name) !== last)!;
+const sought = hard.people.find((x) => (x.doing ?? x.name) !== names().at(-1))!;
 search.value = sought.name.slice(1).toUpperCase();
 search.dispatchEvent(new FakeEvent("input"));
 assert.deepEqual(names(), hard.people.filter((x) => x.name.toUpperCase().includes(search.value)).map((x) => x.doing ?? x.name));

@@ -5459,6 +5459,14 @@
             "title": "Can Go",
             "type": "array"
           },
+          "crews_to_go": {
+            "description": "The crews of `can_go`, each with its name. One that the sheets have no word for isn't here.",
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Crews To Go",
+            "type": "array"
+          },
           "stays": {
             "anyOf": [
               {
@@ -5484,6 +5492,7 @@
           "short_jobs",
           "in_group",
           "can_go",
+          "crews_to_go",
           "stays"
         ],
         "title": "Person",

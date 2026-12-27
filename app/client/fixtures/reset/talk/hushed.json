@@ -907,6 +907,7 @@
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
+    "crews_to_go": [],
     "stays": null
    },
    {
@@ -928,6 +929,7 @@
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
+    "crews_to_go": [],
     "stays": null
    },
    {
@@ -949,6 +951,7 @@
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
+    "crews_to_go": [],
     "stays": null
    },
    {
@@ -970,6 +973,7 @@
     "short_jobs": [],
     "in_group": null,
     "can_go": [],
+    "crews_to_go": [],
     "stays": null
    }
   ],
@@ -2362,6 +2366,14 @@
    {
     "word": "pin",
     "text": "Pin"
+   },
+   {
+    "word": "unpin",
+    "text": "Unpin"
+   },
+   {
+    "word": "own_mix",
+    "text": "A mix of their own"
    },
    {
     "word": "people_find",

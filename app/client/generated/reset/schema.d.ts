@@ -1948,6 +1948,11 @@ export interface components {
              *     them a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved.
              */
             can_go: components["schemas"]["Id"][];
+            /**
+             * Crews To Go
+             * @description The crews of `can_go`, each with its name. One that the sheets have no word for isn't here.
+             */
+            crews_to_go: components["schemas"]["Thing"][];
             /** @description Why they can't be moved. Null: they can, or nothing says why. */
             stays: components["schemas"]["Words"] | null;
         };

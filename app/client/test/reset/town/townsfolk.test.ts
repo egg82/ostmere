@@ -36,12 +36,13 @@ assert.ok(p.root.querySelector(".townsfolk .nobody"));
 
 // a pin puts them first, in town or not, and is there when the page is opened again
 type(away.name);
-all(p, ".pin")[0]!.click();
+all(p, ".place-person .person-main")[0]!.click();
+p.root.querySelector(".person-pin")!.click();
 type("");
 assert.equal(names(p)[0], said(away));
-assert.equal(all(p, ".pin")[0]!.getAttribute("aria-pressed"), "true");
 p = await town();
 assert.equal(names(p)[0], said(away));
-all(p, ".pin")[0]!.click();
+all(p, ".place-person .person-main")[0]!.click();
+p.root.querySelector(".person-pin")!.click();
 assert.ok(!names(p).includes(said(away)));
 assert.equal(stored.get("ostmere.reset.pins"), "[]");

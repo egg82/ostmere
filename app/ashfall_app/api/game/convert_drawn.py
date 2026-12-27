@@ -29,6 +29,7 @@ def people(n: Names, rows: Iterable[drawn.PersonView]) -> list[wire.Person]:
         person=p.person, name=n(Named.PERSON, p.person), face=p.face, in_crew=None if p.crew is None else n.thing(Named.CREW, p.crew),
         at_place=None if p.place is None else n.thing(Named.PLACE, p.place), doing=p.doing, kept=p.kept, card=p.card, stands_idle=p.idle, short_jobs=list(p.short_jobs),
         in_group=None if p.group is None else _group(n, p.group), can_go=list(p.goes_to), stays=p.stays,
+        crews_to_go=[crew for to in p.goes_to if (crew := n.maybe_thing(Named.CREW, to))],
     ) for p in rows]
 
 

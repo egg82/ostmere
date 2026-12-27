@@ -71,6 +71,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.CREW, x.who): own.get(f"crew:{x.who}", "") for x in days if x.kind is DayKind.CREW}
     out |= {(Named.CREW, p.crew): own.get(f"crew:{p.crew}", "") for p in folk if p.crew}
     out |= {(Named.TOWN_MIX, mix): name for mix, name in town_mixes(d).items()}
+    out |= {(Named.CREW, crew): own.get(f"crew:{crew}", "") for p in folk for crew in p.goes_to}
     out |= {(Named.CREW, p.group.who): own.get(f"crew:{p.group.who}", "") for p in folk if p.group and p.group.kind is GroupKind.CREW}
     out |= {(kind, who): own.get(f"crew:{who}", "") for kind, who in doers if kind is Named.CREW}
     out |= {(Named.SKILL, e.until.skill): own.get(f"skill:{e.until.skill}", "")
