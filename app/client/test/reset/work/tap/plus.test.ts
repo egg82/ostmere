@@ -11,7 +11,7 @@ assert.deepEqual(said("x1"), ["20", "Next ×20", "Next ×20: card 1"]);
 
 // every tile has the cell, at every width, with a button in it or not: all are one width
 const css = readFileSync("src/reset/css/work.css", "utf8");
-assert.match(css, /^\.work-card \{[^}]*grid-template-columns: minmax\(0, 1fr\) 48px 48px;/m);
-assert.match(css, /^\.work-card > \.card-queue \{[^}]*width: 44px;[^}]*margin: 0 0 0 4px;/m);
-assert.match(css, /^\.work-card > \.card-queue::before \{ content: "\+";/m);
-assert.doesNotMatch(css, /\.card-tap \{ grid-column: 1 \/ 3|\.card-queue \{ grid-area: 2/);
+assert.ok(/^\.work-card \{[^}]*grid-template-columns: minmax\(0, 1fr\) 48px 48px;/m.test(css));
+assert.ok(/^\.work-card > \.card-queue \{[^}]*width: 44px;[^}]*margin: 0 0 0 4px;/m.test(css));
+assert.ok(/^\.work-card > \.card-queue::before \{ content: "\+";/m.test(css));
+assert.ok(!/\.card-tap \{ grid-column: 1 \/ 3|\.card-queue \{ grid-area: 2/.test(css));
