@@ -96,7 +96,7 @@ def _unstarted(town: Town, entry: Queued) -> bool:
     if not isinstance(entry, QueuedTap) or not entry.answered or entry.began is not None:
         return False
     state = state_of(town.economy, entry.card)
-    return not state.stage and not state.paid
+    return not state.stage and not state.paid and not state.work
 
 
 def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, ...]:
