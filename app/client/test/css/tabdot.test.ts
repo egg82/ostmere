@@ -6,4 +6,4 @@ import { readFileSync } from "node:fs";
 const css = readFileSync("src/reset/css/scene.css", "utf8");
 const phone = /@media \(max-width: 1023px\) \{ \.tab\.idle-mark::after \{([^}]*)\}/.exec(css)?.[1] ?? "";
 assert.match(phone, /right: auto;/);
-assert.match(phone, /left: max\(\.1rem, calc\(50% - 1\.2rem\)\);/);
+assert.match(phone, /left: max\(\.25rem, calc\(50% - 1\.2rem\)\);/);
