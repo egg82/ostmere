@@ -99,7 +99,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .card-tap .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
 :where([data-motion="off"]) .card-tap .card-fill { animation: none; }
 .card-tap .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
-.card-track > .card-notches { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--steps) - 2px), var(--ink-dim) 0 calc(100% / var(--steps))); }
+.card-track > .card-notches { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--steps) - clamp(1px, 100% / var(--steps) / 6, 2px)), var(--ink-dim) 0 calc(100% / var(--steps))); }
 .card-tap .card-fill.whole { width: 100%; animation: none; background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }   /* a line with no bar, being done */
 .card-tap .card-fill.whole::after { content: none; }
 /* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end
