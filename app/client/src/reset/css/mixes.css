@@ -146,6 +146,7 @@
 :is(.mt-job, .mt-part) .card-fill.whole { width: 100%; animation: none; }
 :where([data-motion="off"]) :is(.mt-job, .mt-part) .card-fill { animation: none; }
 .mt-faces { display: flex; flex: 1 0 100%; box-sizing: border-box; align-items: center; gap: 2px; margin: 0; padding: 0 .65rem .25rem; font-size: var(--t-meta); color: var(--ink-hi); }
+.mt-faces[hidden] { display: none; }
 .mt-faces > .face { --side: calc(1.15rem / var(--ts, 1)); --face-text: var(--t-meta); }
 .mt-who > .part-title { padding: 0 .65rem; }
 .mt-users { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0 .65rem .25rem; color: var(--ink-dim); font-size: var(--t-meta); overflow-wrap: anywhere; }
