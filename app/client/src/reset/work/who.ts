@@ -1,7 +1,7 @@
 // Who is on an open card, when it ends, and what a full store wastes on it.
 import { el, keyed, only, rekey, setText } from "../../ui/dom";
 import { face } from "../scene/face";
-import { hoursOf } from "../shell/clock";
+import { counted, hoursOf } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { fill } from "../places/townsrow";
 import { ledTo, named } from "../talk/leads";
@@ -27,7 +27,7 @@ export function whoPart(ctx: ScreenContext): Part {
           return [face(ctx.art, t.id, drawn, t.name), name];
         });
       }
-      const facts = [restsText(ctx, card), ...fullOf(view, card.card).flatMap((f) => [
+      const facts = [restsText(ctx, card), wholeText(ctx, card), ...fullOf(view, card.card).flatMap((f) => [
         ctx.word("store_full", { item: f.name }), wastedText(ctx, f)])].filter((f) => f !== null);
       whens = rekey(facts.map((text, at) => ({ text, at })), (f) => String(f.at), whens, () => ({ node: el("p", "when") }));
       for (const [i, text] of facts.entries()) setText(whens.get(String(i))!.node, text);
@@ -35,6 +35,12 @@ export function whoPart(ctx: ScreenContext): Part {
       node.hidden = node.childElementCount === 0;
     },
   };
+}
+
+/** What is left of the whole stage for the player alone, where no time of its end stands and a tap does only part of it (SC23). */
+function wholeText(ctx: ScreenContext, card: Card): string | null {
+  const rest = card.rest_takes;
+  return rest === null || rest === card.tap_takes || card.ready_at !== null || card.back_at !== null ? null : ctx.word("ready_in", { t: counted(rest) });
 }
 
 /** The time left, and beside it how many hours of work a day go into the card, while a mix feeds it (SC24). */
