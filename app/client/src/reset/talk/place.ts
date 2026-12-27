@@ -1,11 +1,11 @@
 // Where a lesson's box goes (SC53), apart from the page: beside its thing, whole and inside the screen, never over what is `never` to
-// be covered nor over what can be pressed now, and over as few other things to tap as may be.
+// be covered nor over what can be pressed now: on empty ground, else on a group's heading, else over as few things to tap as may be.
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 export type Side = "under" | "over" | "right" | "left";
 export interface Spot { readonly left: number; readonly top: number; readonly side: Side }
 interface Size { readonly width: number; readonly height: number }
-/** What the box is placed among. `ready` are those of `taps` that it may not lie on, for they can be pressed. */
-export interface Round { readonly screen: Box; readonly never: readonly Box[]; readonly taps: readonly Box[]; readonly ready?: readonly Box[] }
+/** What the box is placed among. `ready` are those of `taps` that it may not lie on, for they can be pressed. `headings` are the groups'. */
+export interface Round { readonly screen: Box; readonly never: readonly Box[]; readonly taps: readonly Box[]; readonly ready?: readonly Box[]; readonly headings?: readonly Box[] }
 
 const GAP = 10;
 const SIDES: readonly Side[] = ["under", "over", "right", "left"];
@@ -30,11 +30,11 @@ function past(box: Box, down: boolean, never: readonly Box[]): Box {
   }
 }
 
-/** The best spot for a box of this size and its cost: how many things to tap it covers, and more than all of them where it stands
- *  past a bar and not right beside the thing. Under or over, it goes past what can be tapped now. Null: no side has a place that
+/** The best spot for a box of this size and its cost: how many things to tap it covers, of those alike how many headings, and more
+ *  than all of the things to tap where it stands past a bar and not right beside the thing. Under or over, it goes past what can be tapped now. Null: no side has a place that
  *  leaves all of those clear, and the note waits. */
 export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES): { spot: Spot; cost: number } | null {
-  const { screen, never, taps, ready = [] } = round, { width, height } = size;
+  const { screen, never, taps, ready = [], headings = [] } = round, { width, height } = size;
   const off = ready.filter((r) => !over(r, thing)), bars = [...never, ...off];
   const right = screen.left + screen.width - width, bottom = screen.top + screen.height - height;
   const lefts = [thing.left, thing.left + (thing.width - width) / 2, thing.left + thing.width - width].map((n) => within(n, screen.left, right));
@@ -49,7 +49,8 @@ export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Si
   let best: { spot: Spot; cost: number } | null = null;
   for (const side of sides) {
     for (const box of at[side]()) {
-      const cost = taps.filter((t) => over(box, t)).length + (gap(box) > GAP + 1 ? taps.length + 1 : 0);
+      const covers = (of: readonly Box[]): number => of.filter((t) => over(box, t)).length;
+      const cost = covers(taps) + covers(headings) / (headings.length + 1) + (gap(box) > GAP + 1 ? taps.length + 1 : 0);
       if (may(box, thing, round) && !off.some((r) => over(box, r)) && (!best || cost < best.cost)) best = { spot: { left: box.left, top: box.top, side }, cost };
     }
   }
