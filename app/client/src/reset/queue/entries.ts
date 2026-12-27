@@ -17,8 +17,8 @@ export function untilOf(goal: Goal): Until {
 }
 
 export function entryOf(row: Row): Entry {
-  if (row.kind === "tap") return { kind: "tap", card: row.card, until_stages: row.until_stages };
-  if (row.kind === "run") return { kind: "run", card: row.card };
+  if (row.kind === "tap") return { kind: "tap", card: row.card, times: row.times };
+  if (row.kind === "run") return { kind: "run", card: row.card, times: row.times };
   return { kind: "mix", mix: row.mix, until: untilOf(row.until) };
 }
 
@@ -39,13 +39,13 @@ function moved(entries: readonly Entry[], fixed: number, from: number, to: numbe
 
 export const placed = (rows: readonly Row[], from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), rows.findIndex(stays), from, to));
 
-/** A card's entry as `queue_as` says; a tap ends one stage past those done or queued before it, and past the one under way if `underWay`. */
-export function withCard(view: View, card: Wire["Card"], underWay: boolean): SetQueue | null {
+/** One more of a card in Next: on the last entry if that is the same job and no answer picked it, or else as a new one at the end. */
+export function withCard(view: View, card: Wire["Card"]): SetQueue | null {
   if (card.queue_as === null) return null;
-  const rows = view.queued.map(entryOf);
-  if (card.queue_as === "run") return setQueue([...rows, { kind: "run", card: card.card }]);
-  const before = rows.flatMap((r) => (r.kind === "tap" && r.card === card.card ? [r.until_stages] : []));
-  return setQueue([...rows, { kind: "tap", card: card.card, until_stages: Math.max(card.stage - 1 + (underWay ? 1 : 0), ...before) + 1 }]);
+  const rows = view.queued.map(entryOf), last = view.queued.at(-1);
+  const joins = last !== undefined && last.kind === card.queue_as && last.card === card.card && !(last.kind === "tap" && last.answered);
+  const entry = { kind: card.queue_as, card: card.card, times: joins ? last.times + 1 : 1 };
+  return setQueue([...(joins ? rows.slice(0, -1) : rows), entry]);
 }
 
 export function goalWords(ctx: ScreenContext, goal: Goal): string {
@@ -61,7 +61,7 @@ export const rowName = (ctx: ScreenContext, row: Row): string =>
 export function keysOf(rows: readonly Row[]): string[] {
   const seen = new Map<string, number>();
   return rows.map((r) => {
-    const what = r.kind === "tap" ? `tap ${r.card} ${r.until_stages}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
+    const what = r.kind === "tap" ? `tap ${r.card}` : r.kind === "run" ? `run ${r.card}` : `mix ${r.mix} ${JSON.stringify(r.until)}`;
     const n = (seen.get(what) ?? 0) + 1;
     seen.set(what, n);
     return `${what} ${n}`;

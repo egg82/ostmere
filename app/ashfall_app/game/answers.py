@@ -4,7 +4,6 @@ from dataclasses import dataclass, replace
 
 from ..design.catalogue import Catalogue
 from ..design.conditions import Facts
-from ..economy.cards import state_of
 from ..economy.state import QueuedTap
 from ..story import questions, steps
 from ..story.questions import Choice
@@ -45,7 +44,8 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
 def _queued(save: Save, choice: Choice) -> Save:
     """An entry that is there already stays where it is."""
     economy, queue = save.economy, save.economy.orders.queue
-    first = tuple(e for card in choice.answer.queues if (e := QueuedTap(card, state_of(economy, card).stage + 1)) not in queue)
+    there = {entry.card for entry in queue if isinstance(entry, QueuedTap) and entry.answered}
+    first = tuple(QueuedTap(card, answered=True) for card in choice.answer.queues if card not in there)
     return replace(save, economy=replace(economy, orders=replace(economy.orders, queue=(*first, *queue)))) if first else save
 
 

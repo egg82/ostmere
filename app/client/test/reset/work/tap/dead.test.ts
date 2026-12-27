@@ -4,7 +4,7 @@ import { at, price, row, sheet, tap, up, type Card, type View } from "../tiles";
 
 const busy: Card["blocked"] = { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null };
 const short: Partial<Card> = { price: [price("roots", 3, 0)] };
-const tapped = { kind: "tap" as const, held: null, name: "card", until_stages: 1, lacks: [], all_day: false };
+const tapped = { kind: "tap" as const, held: null, name: "card", times: 1, lacks: [], all_day: false, answered: false };
 /** None of these can be started by a tap. */
 const CASES: [string, Partial<Card>][] = [
   ["short, and nothing starts it", { ...short, one_tap: null }],

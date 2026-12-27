@@ -620,7 +620,8 @@ export interface components {
              * @description Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.
              */
             theirs: components["schemas"]["Thing"][] | null;
-            /** @description What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither. */
+            /** In Next */
+            in_next: number;
             queue_as: components["schemas"]["Queueing"] | null;
             /**
              * Glows
@@ -2190,7 +2191,7 @@ export interface components {
         };
         /**
          * RunEntry
-         * @description A line of the mix, run once. The game keeps the count of what is done.
+         * @description A line of the mix, run `times` times. The game keeps what is done of a round.
          */
         RunEntry: {
             /**
@@ -2199,6 +2200,11 @@ export interface components {
              */
             kind: "run";
             card: components["schemas"]["Id"];
+            /**
+             * Times
+             * @description As a tap's.
+             */
+            times: number;
         };
         /** RunMix */
         RunMix: {
@@ -2220,8 +2226,13 @@ export interface components {
             card: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             done_work: components["schemas"]["HandSeconds"];
-            /** @description The whole of the run. */
+            /** @description The whole of one round. */
             work: components["schemas"]["HandSeconds"];
+            /**
+             * Times
+             * @description As on a tap's row.
+             */
+            times: number;
             /**
              * Lacks
              * @description As on a tap's row.
@@ -2780,10 +2791,10 @@ export interface components {
             kind: "tap";
             card: components["schemas"]["Id"];
             /**
-             * Until Stages
-             * @description Stages of the card done in all.
+             * Times
+             * @description How often it is still to be done, with the one under way: that one stays, whatever is sent.
              */
-            until_stages: number;
+            times: number;
         };
         /**
          * TapOn
@@ -2806,10 +2817,15 @@ export interface components {
             card: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             /**
-             * Until Stages
-             * @description Stages of the card done in all.
+             * Times
+             * @description How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps.
              */
-            until_stages: number;
+            times: number;
+            /**
+             * Answered
+             * @description An answer picked it: it can't be moved or taken out.
+             */
+            answered: boolean;
             /**
              * Lacks
              * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.

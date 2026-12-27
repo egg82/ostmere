@@ -112,7 +112,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
   if (row.kind !== "mix" && row.held !== null) said.push(el("span", "tq-stopped", row.held));
   if (row.kind === "run" && row.done_work > 0) said.push(el("span", "tq-done", `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`));
-  if (row.kind === "tap" && card && card.stages.length > 1) said.push(el("span", "tq-stage", ctx.word("stage_of", { n: String(row.until_stages), all: String(card.stages.length) })));
+  if (row.kind === "tap" && card && card.stages.length > 1) said.push(el("span", "tq-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
   return said;
 }
 

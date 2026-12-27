@@ -50,7 +50,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(economy := doc.get("economy"), dict) and isinstance(orders := economy.get("orders"), dict):
         unset: dict[str, Json] = {"placed": None, "feeds_asked": 0, "feeds_paid": 0}
         if isinstance(queue := orders.get("queue"), list):   # a run from before a round had a length of its own (854)
-            unset["queue"] = [{"of": 0, **entry} if isinstance(entry, dict) and "done" in entry else entry for entry in queue]
+            unset["queue"] = _counted(queue, economy)
             orders = {name: value for name, value in orders.items() if name != "queue"}
         doc = {**doc, "economy": {**economy, "orders": unset | orders}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(mixes := economy.get("mixes"), list):
@@ -75,6 +75,25 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     page = {"top_line": None} | page
     page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
     return {**doc, "page": page}
+
+
+def _counted(queue: list[Json], economy: dict[str, Json]) -> list[Json]:
+    """The queue from before its entries had a count of times (SC75): each is one, and a tap's `until` is dropped. The first of the card that
+    has the hands is under way, or its step would count for nothing."""
+    days, cards = economy.get("days"), economy.get("cards")
+    day = days.get("player") if isinstance(days, dict) else None
+    tap = day.get("tap") if isinstance(day, dict) else None
+    state = cards.get(tap) if isinstance(cards, dict) and isinstance(tap, str) else None
+    stage, out = state.get("stage") if isinstance(state, dict) else None, list[Json]()
+    for entry in queue:
+        if isinstance(entry, dict) and "done" in entry:
+            entry = {"of": 0, "times": 1, **entry}
+        elif isinstance(entry, dict) and "until" in entry and "card" in entry:
+            on = stage if entry["card"] == tap else None
+            stage = None if on is not None else stage
+            entry = {"times": 1, "began": on, "answered": False} | {name: value for name, value in entry.items() if name != "until"}
+        out.append(entry)
+    return out
 
 
 def one_store(doc: dict[str, Json]) -> dict[str, Json]:

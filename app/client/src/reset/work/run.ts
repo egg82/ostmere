@@ -3,15 +3,15 @@ import type { Wire } from "../../api/reset";
 import { entryOf, setQueue, withCard } from "../queue/entries";
 import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
-import { handsOn, held, inHand } from "./facts";
+import { held, inHand } from "./facts";
 
 export function runOnce(view: View, card: Wire["Card"]): Action | null {
   if (card.queue_as !== "run" || card.blocked || view.queued.some((q) => q.kind === "run" && q.card === card.card)) return null;
-  return setQueue([{ kind: "run", card: card.card }, ...view.queued.map(entryOf)], true);
+  return setQueue([{ kind: "run", card: card.card, times: 1 }, ...view.queued.map(entryOf)], true);
 }
 
 /** The card at the end of Next. What is begun of it, by others too, is taken up where it stands. */
-export const inNext = (view: View, card: Wire["Card"]): Action | null => withCard(view, card, handsOn(view, card));
+export const inNext = (view: View, card: Wire["Card"]): Action | null => withCard(view, card);
 
 /** It waits its turn in Next, where a tap would add no second. */
 export const waits = (view: View, card: Wire["Card"]): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);

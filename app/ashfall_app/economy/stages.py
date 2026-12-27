@@ -111,6 +111,11 @@ def takes_hands(card: Card, facts: Facts) -> bool:
     return card.doer.crew == PersonTarget(PLAYER) or card.doer.crew is None and bool(first(card.work_hh, facts.holds))
 
 
+def counts_taps(card: Card, facts: Facts) -> bool:
+    """A tap of it takes the player's hands or their whole day, and is an entry of Next. A line is one too, as a run."""
+    return isinstance(card.doer, ByCrew) and card.standing is None and (takes_hands(card, facts) or taps(card, facts) and bool(own_days(card, facts)))
+
+
 def started_once(card: Card) -> bool:
     """One start is for all its stages (SC81), so `tapped` says that it is started, and `Day.tap` alone that it has the hands."""
     return card.stretch != OPENING and card.stages is not None and card.again is not Again.TAP

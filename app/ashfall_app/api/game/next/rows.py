@@ -31,8 +31,10 @@ class TapRow(Wire):
     kind: Literal["tap"]
     card: Id
     name: Words
-    until_stages: int
-    """Stages of the card done in all."""
+    times: int
+    """How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps."""
+    answered: bool
+    """An answer picked it: it can't be moved or taken out."""
     lacks: list[Price]
     """The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none."""
     held: Words | None
@@ -47,7 +49,9 @@ class RunRow(Wire):
     name: Words
     done_work: HandSeconds
     work: HandSeconds
-    """The whole of the run."""
+    """The whole of one round."""
+    times: int
+    """As on a tap's row."""
     lacks: list[Price]
     """As on a tap's row."""
     held: Words | None

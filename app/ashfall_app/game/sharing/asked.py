@@ -1,7 +1,6 @@
 """Whether a mix, a person's rules and what is queued can be set as they are asked for."""
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import replace
 
 from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, CrewId, PersonId
@@ -16,7 +15,7 @@ from ...economy.stores import Town
 from ...engine.core.ids import CardId, MixId
 from ..actions import Refusal, SaveMix, SetQueue, SetRules, Why
 from ..show.own import own_words
-from ..show.picked import lacks
+from ..show.picked import tap_lacks
 from ..work import Queueing, queues_as
 
 WHOLE = 10_000
@@ -63,8 +62,8 @@ def added[Row](sent: Iterable[Row], saved: Iterable[Row]) -> tuple[Row, ...]:
 
 
 def _uncounted(entry: Queued) -> Queued:
-    """A run's `done` is the game's count and no part of what the player asked for."""
-    return replace(entry, done=0, of=0) if isinstance(entry, QueuedRun) else entry
+    """The job alone. A count that has gone down since the page was read is no reason to refuse a list."""
+    return QueuedRun(entry.card) if isinstance(entry, QueuedRun) else QueuedTap(entry.card) if isinstance(entry, QueuedTap) else entry
 
 
 def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
@@ -82,7 +81,7 @@ def rules_asked(town: Town, action: SetRules) -> Change | Refusal:
 
 def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | Refusal:
     queue = action.queue
-    if len(queue) > MOST_QUEUED:
+    if len(queue) - sum(isinstance(entry, QueuedTap) and entry.answered for entry in town.economy.orders.queue) > MOST_QUEUED:
         return Refusal(Why.QUEUE_FULL)
     for entry in added(map(_uncounted, queue), map(_uncounted, town.economy.orders.queue)):
         if isinstance(entry, QueuedTap | QueuedRun):
@@ -98,7 +97,7 @@ def queue_asked(catalogue: Catalogue, town: Town, action: SetQueue) -> Change | 
         return orders.QueueSet(queue)
     if not queue or not isinstance(queue[0], QueuedRun):
         return Refusal(Why.BAD_SHAPE)
-    return lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
+    return tap_lacks(town, catalogue.cards[queue[0].card]) or orders.QueueSet(queue, starts=True)
 
 
 def _shut(town: Town, name: CardId, who: PersonId | CrewId) -> Why | None:

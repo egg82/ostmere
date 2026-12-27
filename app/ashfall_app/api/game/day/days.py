@@ -90,15 +90,17 @@ class RuleNeed(Wire):
 class TapEntry(Wire):
     kind: Literal["tap"]
     card: Id
-    until_stages: int
-    """Stages of the card done in all."""
+    times: int = Field(ge=1)
+    """How often it is still to be done, with the one under way: that one stays, whatever is sent."""
 
 
 class RunEntry(Wire):
-    """A line of the mix, run once. The game keeps the count of what is done."""
+    """A line of the mix, run `times` times. The game keeps what is done of a round."""
 
     kind: Literal["run"]
     card: Id
+    times: int = Field(ge=1)
+    """As a tap's."""
 
 
 class StoreUntil(Wire):
