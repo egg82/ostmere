@@ -49,7 +49,7 @@ function sourceLines(ctx: ScreenContext, view: View, store: Store): Line[] {
 
 /** What each entry of Next holds of it, which leads to Next at that entry. */
 function heldLines(ctx: ScreenContext, store: Store): Line[] {
-  return store.held.flatMap((h) => {
+  return store.held_by.flatMap((h) => {
     const n = itemsStored(store, h.units);
     if (n === "0") return [];
     return [{ key: `held ${h.card}`, cls: "rate-held", says: [text("span", ctx.word("held_for", { n, card: h.name }))], to: { page: "next" as const, id: h.card } }];

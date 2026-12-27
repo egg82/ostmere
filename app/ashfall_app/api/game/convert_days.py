@@ -66,12 +66,12 @@ def row(n: Names, r: QueueRow) -> rows.TapRow | rows.RunRow | rows.MixRow:
     lacks = priced(n, ((s, need, have) for s, have, need in r.lacks), r.laid)
     held = n.words[r.held.line] if r.held and r.held.line else None
     after = n.thing(Named.CARD, r.after) if r.after else None
-    kept = [rows.KeptStore(store=n.thing(Named.STORE, store), job=n.thing(Named.CARD, job)) for store, job in r.kept]
+    kept = [rows.KeptStore(kept_store=n.thing(Named.STORE, store), kept_for=n.thing(Named.CARD, job)) for store, job in r.kept]
     match r.entry:
         case QueuedTap(card):
-            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, kept=kept, held=held, all_day=r.all_day)
+            return rows.TapRow(kind="tap", card=card, name=n(Named.CARD, card), times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, answered=r.entry.answered, lacks=lacks, kept_stores=kept, held=held, all_day=r.all_day)
         case QueuedRun(card, done):
-            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, kept=kept, held=held)
+            return rows.RunRow(kind="run", card=card, name=n(Named.CARD, card), done_work=min(r.work, done // RATE_SCALE), work=r.work, times=r.entry.times, before_rules=r.entry.before_rules, after_job=after, lacks=lacks, kept_stores=kept, held=held)
         case QueuedMix(mix, until):
             return rows.MixRow(kind="mix", mix=mix, name=n(Named.MIX, mix), until=reached(n, until))
 

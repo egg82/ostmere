@@ -3658,17 +3658,17 @@
         "additionalProperties": false,
         "description": "A store that has too little for it and for what stands above it.",
         "properties": {
-          "store": {
+          "kept_store": {
             "$ref": "#/components/schemas/Thing"
           },
-          "job": {
+          "kept_for": {
             "$ref": "#/components/schemas/Thing",
             "description": "The first job above that holds some of it."
           }
         },
         "required": [
-          "store",
-          "job"
+          "kept_store",
+          "kept_for"
         ],
         "title": "KeptStore",
         "type": "object"
@@ -6307,12 +6307,12 @@
             "title": "Lacks",
             "type": "array"
           },
-          "kept": {
+          "kept_stores": {
             "description": "As on a tap's row.",
             "items": {
               "$ref": "#/components/schemas/KeptStore"
             },
-            "title": "Kept",
+            "title": "Kept Stores",
             "type": "array"
           },
           "held": {
@@ -6337,7 +6337,7 @@
           "before_rules",
           "after_job",
           "lacks",
-          "kept",
+          "kept_stores",
           "held"
         ],
         "title": "RunRow",
@@ -7517,12 +7517,12 @@
             "title": "Split",
             "type": "array"
           },
-          "held": {
+          "held_by": {
             "description": "In the list's order. What is held is still in the store and in its number.",
             "items": {
               "$ref": "#/components/schemas/HeldUnits"
             },
-            "title": "Held",
+            "title": "Held By",
             "type": "array"
           },
           "rated": {
@@ -7579,7 +7579,7 @@
           "wants",
           "made_by",
           "split",
-          "held",
+          "held_by",
           "rated",
           "rounded_up",
           "find",
@@ -7903,12 +7903,12 @@
             "title": "Lacks",
             "type": "array"
           },
-          "kept": {
+          "kept_stores": {
             "description": "Where it lacks none and no flag keeps it back: each store that the entries above need (SC23).",
             "items": {
               "$ref": "#/components/schemas/KeptStore"
             },
-            "title": "Kept",
+            "title": "Kept Stores",
             "type": "array"
           },
           "held": {
@@ -7937,7 +7937,7 @@
           "after_job",
           "answered",
           "lacks",
-          "kept",
+          "kept_stores",
           "held",
           "all_day"
         ],

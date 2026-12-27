@@ -8,7 +8,7 @@ import { changed, page, payload, wait } from "../page";
 const first = payload<Wire["Shown"]>("thirty_cards").view;
 const store = first.stores[0]!;
 const lack = { store: store.store, name: store.name, need_units: 24 * 3_600_000, have_units: 3 * 3_600_000, laid_units: 0, one: null };
-const row = { kind: "tap" as const, held: null, card: "c01", name: "Mend", times: 1, before_rules: false, after_job: null, kept: [], lacks: [lack], all_day: false, answered: false };
+const row = { kind: "tap" as const, held: null, card: "c01", name: "Mend", times: 1, before_rules: false, after_job: null, kept_stores: [], lacks: [lack], all_day: false, answered: false };
 
 const p = await page(["thirty_cards"], () => {
   Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined });
@@ -36,5 +36,5 @@ assert.equal(p.root.querySelector(".th-next")!.getAttribute("aria-expanded"), "f
 assert.equal(p.root.querySelectorAll(".head-tile").find((t) => t.dataset["card"] === "stores")!.getAttribute("aria-expanded"), "true", "the stores are up, in one column");
 assert.ok(p.root.querySelector(`.store-row[data-store="${store.store}"]`), "with the row");
 
-await queued([{ ...row, kept: [], lacks: [] }]);
+await queued([{ ...row, kept_stores: [], lacks: [] }]);
 assert.equal(lacks().length, 0, "nothing is said of a row that lacks nothing");

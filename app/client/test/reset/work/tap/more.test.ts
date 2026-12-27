@@ -6,7 +6,7 @@ import { at, row, send, tap, up, type Card, type View } from "../tiles";
 
 const busy: Partial<Card> = { one_tap: null, may_queue: true, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null } };
 const season: Partial<Card> = { one_tap: null, blocked: { reason: "winter", unmet: [], halves: [], short: [], waits_for: ["day"], unfelt: null } };
-const mine = (card: string, times: number, before_rules = false): View["queued"][number] => ({ kind: "run", card, name: card, times, before_rules, after_job: null, held: null, kept: [], lacks: [], work: 5, done_work: 0 });
+const mine = (card: string, times: number, before_rules = false): View["queued"][number] => ({ kind: "run", card, name: card, times, before_rules, after_job: null, held: null, kept_stores: [], lacks: [], work: 5, done_work: 0 });
 const line = { queue_as: "run" } as const;
 const cards: Partial<Card>[] = [{ ...line, one_tap: null, blocked: busy.blocked!, in_next: 1 }, line, { ...busy, ...line }, { ...season, ...line }];
 /** x0 has the hands. */

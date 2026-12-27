@@ -85,7 +85,7 @@ class Store(Wire):
     made_by: list[Id]
     """The cards on screen that make it."""
     split: list[Split]
-    held: list[HeldUnits]
+    held_by: list[HeldUnits]
     """In the list's order. What is held is still in the store and in its number."""
     rated: bool
     """False: hours or carts, so the page says how much is left and no rate."""

@@ -182,7 +182,7 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
 /** What the row lacks, as its card prints it, or else each store that is kept for an entry above it (SC23). */
 function shortOf(ctx: ScreenContext, view: View, row: Row): { store: string; says(): Node }[] {
   if (row.kind === "mix") return [];
-  const kept = row.kept.map((k) => ({ store: k.store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.store.name, card: k.job.name })) }));
+  const kept = row.kept_stores.map((k) => ({ store: k.kept_store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.kept_store.name, card: k.kept_for.name })) }));
   return [...row.lacks.map((p) => ({ store: p.store, says: () => priceOf(ctx, view, p) })), ...kept];
 }
 

@@ -1264,9 +1264,9 @@ export interface components {
          * @description A store that has too little for it and for what stands above it.
          */
         KeptStore: {
-            store: components["schemas"]["Thing"];
+            kept_store: components["schemas"]["Thing"];
             /** @description The first job above that holds some of it. */
-            job: components["schemas"]["Thing"];
+            kept_for: components["schemas"]["Thing"];
         };
         /**
          * LampState
@@ -2280,10 +2280,10 @@ export interface components {
              */
             lacks: components["schemas"]["Price"][];
             /**
-             * Kept
+             * Kept Stores
              * @description As on a tap's row.
              */
-            kept: components["schemas"]["KeptStore"][];
+            kept_stores: components["schemas"]["KeptStore"][];
             /** @description As on a tap's row. */
             held: components["schemas"]["Words"] | null;
         };
@@ -2732,10 +2732,10 @@ export interface components {
             /** Split */
             split: components["schemas"]["Split"][];
             /**
-             * Held
+             * Held By
              * @description In the list's order. What is held is still in the store and in its number.
              */
-            held: components["schemas"]["HeldUnits"][];
+            held_by: components["schemas"]["HeldUnits"][];
             /**
              * Rated
              * @description False: hours or carts, so the page says how much is left and no rate.
@@ -2896,10 +2896,10 @@ export interface components {
              */
             lacks: components["schemas"]["Price"][];
             /**
-             * Kept
+             * Kept Stores
              * @description Where it lacks none and no flag keeps it back: each store that the entries above need (SC23).
              */
-            kept: components["schemas"]["KeptStore"][];
+            kept_stores: components["schemas"]["KeptStore"][];
             /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
             held: components["schemas"]["Words"] | null;
             /**

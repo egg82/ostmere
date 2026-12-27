@@ -2267,7 +2267,7 @@
      "c00"
     ],
     "split": [],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2307,7 +2307,7 @@
      "c01"
     ],
     "split": [],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2347,7 +2347,7 @@
      "c02"
     ],
     "split": [],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2382,7 +2382,7 @@
      "c03"
     ],
     "split": [],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2422,7 +2422,7 @@
      "c04"
     ],
     "split": [],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2462,7 +2462,7 @@
      "c05"
     ],
     "split": [],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2511,7 +2511,7 @@
       "share": 4000
      }
     ],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -2554,7 +2554,7 @@
      "c07"
     ],
     "split": [],
-    "held": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3000,7 +3000,7 @@
       "laid_units": 0
      }
     ],
-    "kept": [],
+    "kept_stores": [],
     "held": null,
     "all_day": false
    },
@@ -3014,7 +3014,7 @@
     "before_rules": false,
     "after_job": null,
     "lacks": [],
-    "kept": [],
+    "kept_stores": [],
     "held": null
    },
    {

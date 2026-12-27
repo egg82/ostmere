@@ -6,22 +6,22 @@ import { UPRIGHT } from "../../../src/ui/layout";
 import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
 import { changed, page, payload, wait } from "../page";
 
-type Kept = Extract<Wire["View"]["queued"][number], { kind: "tap" }>["kept"];
+type Kept = Extract<Wire["View"]["queued"][number], { kind: "tap" }>["kept_stores"];
 
 const first = payload<Wire["Shown"]>("thirty_cards").view;
 const store = first.stores[0]!;
 const tap = (card: string, name: string, kept: Kept) =>
-  ({ kind: "tap" as const, held: null, card, name, times: 1, before_rules: false, after_job: null, lacks: [], kept, all_day: false, answered: false });
+  ({ kind: "tap" as const, held: null, card, name, times: 1, before_rules: false, after_job: null, lacks: [], kept_stores: kept, all_day: false, answered: false });
 const queue: Wire["View"]["queued"] = [
   tap("c01", "Mend", []),
-  tap("c02", "Patch", [{ store: { id: store.store, name: store.name }, job: { id: "c01", name: "Mend" } }]),
+  tap("c02", "Patch", [{ kept_store: { id: store.store, name: store.name }, kept_for: { id: "c01", name: "Mend" } }]),
 ];
 const held = [{ card: "c01", name: "Mend", units: 9 * 3_600_000 }, { card: "c02", name: "Patch", units: 2 * 3_600_000 }];
 
 const p = await page(["thirty_cards"], () => {
   Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }), scrollTo: () => undefined, scrollBy: () => undefined });
 });
-p.held.take(changed({ kind: "view", view: first } as Wire["Shown"], (v) => ({ ...v, own_words: [...v.own_words, { word: "kept_for", text: "{store} kept for: {card}" }, { word: "held_for", text: "{n} kept for: {card}" }], queued: queue, queued_on: null, stores: v.stores.map((s) => (s.store === store.store ? { ...s, held } : s)) })));
+p.held.take(changed({ kind: "view", view: first } as Wire["Shown"], (v) => ({ ...v, own_words: [...v.own_words, { word: "kept_for", text: "{store} kept for: {card}" }, { word: "held_for", text: "{n} kept for: {card}" }], queued: queue, queued_on: null, stores: v.stores.map((s) => (s.store === store.store ? { ...s, held_by: held } : s)) })));
 await wait();
 
 const press = async (node: FakeEl): Promise<void> => { node.dispatchEvent(new FakeEvent("click", { detail: 0 })); await wait(10); };
