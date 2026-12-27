@@ -22,7 +22,7 @@ from tests.game.opening.player import CREW
 ANSWERS = {"base": "go", "she_goes": "she_goes"}
 RECORDS = ("cart_news", "who walked to the ridge", "season", "lucy", "player", "drying wall", "warm stone", "mix and standing orders",
            "cold, hungry and tired", "night clocks", "woodcutting, gather_wood", "forage", "lay_to_dry", "smoke_catch, smoke_roots",
-           "rest, weave_wattle, every one-off")
+           "weave_wattle, every one-off")
 """Those that compare with nothing of the recorded plays but the answer, and need no fire lit."""
 
 

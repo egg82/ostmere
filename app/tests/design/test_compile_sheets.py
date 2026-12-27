@@ -11,6 +11,7 @@ from tests.design.sheet_said import Rows, rows
 from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.build import compile_found
+from ashfall_app.design.compile.carried import renamed
 from ashfall_app.design.compile.census import census
 from ashfall_app.design.compile.given import GIVEN
 from ashfall_app.design.compile.source import Source, read
@@ -27,19 +28,21 @@ from ashfall_app.engine.core.ids import CardId
 
 @cache
 def raw() -> Rows:
-    return rows(files())
+    return renamed(rows(files()))
 
 
 def test_counts_and_texts_are_the_sheets(made: Catalogue) -> None:
     sheets = [*loaded()]
     raw = {kind: [r["id"] for s in sheets for r in s[kind]] for kind in ("states", "beats", "offers", "play")}
+    twins = {r["id"]: r["to"] for s in sheets for r in s["carried"] if r["keeps"] == "share"}
+    raw["play"] = [twins[i] if i in raw["play"][:n] else i for n, i in enumerate(raw["play"])]
     got = {"states": made.states, "beats": made.beats, "offers": made.questions, "play": made.cards}
     counts = {kind: len(ids) for kind, ids in got.items()} | {"lines": len(made.line_ids), "sums": len(made.sums)}
     print(counts)
     raw["states"] += GIVEN
     for kind, ids in raw.items():
         assert ids and list(got[kind]) == ids, kind
-    texts = {r["id"]: (r["text"], float(r["seq"]), r["in"]) for s in sheets for r in s["lines"]}
+    texts = {r["id"]: (r["text"], float(r["seq"]), r["in"]) for _, r in renamed(rows(files()))["lines"]}
     assert {line.id: (line.text, float(line.seq), line.where.value if isinstance(line.where, Slot) else line.where)
             for group in made.lines.values() for line in group} == texts
 

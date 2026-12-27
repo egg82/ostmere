@@ -9,7 +9,7 @@ from pathlib import Path
 import sheet_cards as cards
 import sheet_conditions as conditions
 import sheet_crews as crews
-from sheet_model import OPENING, ROOT, Record, Sheet, change_of, greys_of, renamed, settings_of, value_cases
+from sheet_model import OPENING, ROOT, Record, Sheet, change_of, greys_of, settings_of, value_cases
 from sums import check as sums
 
 LONG_WORK = ("dead", "paper", "road", "record", "north")
@@ -70,6 +70,13 @@ class Names:
         """Whether a line's `in` is somewhere a line can play."""
         card, at, _ = where.partition("@")
         return card in self.by["stage"] if at else where in self.plays or where.startswith("card:")
+
+
+def renamed(sheets: list[Sheet]) -> dict[str, str]:
+    """The cards that a later stretch has again under an opening card's id, and the name the game gives the later one, by the
+    opening's `share` row (app/ashfall_app/design/compile/carried.py)."""
+    return {r["id"]: r["to"] for s in sheets for r in s["carried"]
+            if r["keeps"] == "share" and any(c["id"] == r["id"] for later in sheets if later.id != s.id for c in later["play"])}
 
 
 def problems(sheets: list[Sheet], root: Path = ROOT) -> list[str]:

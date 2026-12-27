@@ -128,7 +128,7 @@ def tap_lacks(town: Town, card: Card) -> Refusal | None:
 def held_off(town: Town, card: Card) -> Refusal | None:
     """A job that nobody is on and that is kept back: by a flag, with the flag's word as the reason, or as one for a need that nobody
     can have."""
-    if (state := idle_need(town, card)) and Wait.UNFELT in waits(town, card):
+    if (state := idle_need(town, card)) and (card.standing or Wait.UNFELT in waits(town, card)):
         return Refusal(Why.GREYED, waits=(Wait.UNFELT,), unfelt=state)
     word = held_word(town.plan.catalogue, town.facts, card.id)
     if not word or (busy_with(town) == card.id if card.standing else Wait.HELD not in waits(town, card)):

@@ -7,8 +7,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from sheet_check import Names
-from sheet_model import FILES, LENT, OPENING, OWN, Record, Sheet, renamed, value_cases
+from sheet_check import Names, renamed
+from sheet_model import FILES, LENT, OPENING, OWN, Record, Sheet, value_cases
 
 FIELDS = {
     "opens": "id kind when source",

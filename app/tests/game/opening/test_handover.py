@@ -374,7 +374,7 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "woodcutting, gather_wood": is_same_share(("gather_wood", "woodcutting", "n1_cut", "n1_gather"), "cut_wood"),
     "scavenge": is_same_share(("scavenge_opening", "n1_scavenge"), "scavenge"), "forage": is_same_share(("forage", "n1_forage"), "dig_roots"),
     "lay_to_dry": absent("lay_to_dry"), "the standing snares, set_snare": is_same_share((), "walk_snares"),
-    "cook_roots, n1_eating": is_same_share(("cook_roots",), "cook_roots"),
+    "cook_roots": is_same_share(("cook_roots",), "cook_roots"),
     "smoke_catch, smoke_roots": absent("smoke_catch", "smoke_roots", "smoked"), "Lucy's n1_ cards": hers,
     "weave_wattle, every one-off": absent("weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"), "rest": is_same_share(("rest",), "rest_town"),
     "raised_bed": left_standing, "screen_fire": taken_apart, "wattle, nails, flint, wire, tinder_fungus, the camp's level": ended,

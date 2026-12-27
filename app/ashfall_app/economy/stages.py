@@ -83,7 +83,7 @@ def runs_by_tap(card: Card) -> bool:
     opening's own go by their records."""
     if card.stretch == OPENING or not of_every_day(card):
         return False
-    return not card.standing.by_itself and bool(card.standing.makes or card.standing.meets) if card.standing else any(case.value for case in card.work_hh)
+    return not card.standing.by_itself and bool(card.standing.makes) if card.standing else any(case.value for case in card.work_hh)
 
 
 def takes_to_begin(card: Card) -> bool:
