@@ -7,8 +7,8 @@ from sheet_said import every, full
 
 from ashfall_app.design.cards import AddTo, BillLine, ByCrew, Card, Crew, Due, EachSeason, Member, Sets
 from ashfall_app.design.conditions import ALWAYS, Atom, Cases, Condition, Fact, Join, Not
-from ashfall_app.design.effects import (Bound, CardTarget, Cause, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
-                                        StateTarget)
+from ashfall_app.design.effects import (Bound, CardTarget, Cause, Changed, ConsumerTarget, CrewTarget, Effect, Measured, PersonTarget, PlaceTarget,
+                                        StateTarget, StoreTarget)
 from ashfall_app.design.records import Answer, Beat, Blank, Line, Move, OnInstant, OnStage, PieceTarget, Question, Screen, Slot, StateDef
 from ashfall_app.design.sides import words
 
@@ -88,11 +88,20 @@ def answer(a: Answer) -> Said:
             "sets": sets(a.sets), "counts": "no" if a.refuses else None, "claimed_by": a.claimed_by, "queues": list(a.queues) or None, **moves(a.gives)}
 
 
+def changed(on: Changed | None) -> Said | None:
+    match on:
+        case StoreTarget(store): return {"store": store}
+        case CardTarget(card): return {"card": card}
+        case PlaceTarget(place): return {"place": place}
+        case PersonTarget(person): return {"person": person}
+        case None: return None
+
+
 def question(q: Question) -> Said:
     left = q.left and {"sets": sets(q.left.sets), "soon": q.left.soon, "cost": costs(q.left.cost), **moves(q.left.gives)}
     return {"id": q.id, "when": when(q.when), "who": list(q.who), "place": q.place, "told": q.told, "holds": q.holds,
             "answers": [answer(a) for a in q.answers], "left": left, "pick": q.pick, "again": q.again and when(q.again),
-            "change": {"until": when(q.until), "answers": [answer(a) for a in q.changes]} if q.changes else None}
+            "change": {"until": when(q.until), "answers": [answer(a) for a in q.changes], "on": changed(q.on)} if q.changes else None}
 
 
 def effect(e: Effect) -> Said:

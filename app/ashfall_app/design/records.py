@@ -8,7 +8,7 @@ from fractions import Fraction
 from ..engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from .cards import Sets
 from .conditions import ALWAYS, Cases, Condition, Value
-from .effects import Bound, CardTarget, Effect, PersonTarget
+from .effects import Changed, Bound, CardTarget, Effect, PersonTarget
 from .ids import BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from .parts.levels import Level
 from .parts.marks import LineMark
@@ -238,6 +238,7 @@ class Question:
     """While it holds, an answer can be changed to one of `changes`."""
     again: Condition | None
     pick: bool = False
+    on: Changed | None = None
 
 
 @dataclass(frozen=True)

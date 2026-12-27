@@ -7,7 +7,7 @@ from ...engine.core.ids import StoreId
 from ..cards import ByCrew, Card
 from ..catalogue import Catalogue
 from ..conditions import Atom, Condition, Fact, Name, Not, Value
-from ..effects import CrewTarget, PersonTarget, StateTarget
+from ..effects import CardTarget, CrewTarget, PersonTarget, PlaceTarget, StateTarget, StoreTarget
 from ..evaluate import first, holds
 from ..ids import KNOWN_OF, OPENING, PLAYER, ROW_OF, StateId
 from ..records import Slot, StateKind
@@ -25,7 +25,7 @@ PARTS = ("mix", "rules", "coming", "settings", "rule_mark")
 def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str] = frozenset()) -> tuple[str, ...]:
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
-            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made),
+            *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made), *changes_what(made),
             *linked(made), *placed(made), *works(made), *holding_back(made))
 
 
@@ -68,6 +68,20 @@ def known_of(made: Catalogue) -> Iterator[str]:
                 yield f"{where}: nobody with a page has this id"
             yield from (f"{line.id}: what is known of a person is said by telling, and this by {line.who}" for line in lines if line.who != "telling")
             yield from (f"{line.id}: what is known of a person sets nothing" for line in lines if line.sets)
+
+
+def changes_what(made: Catalogue) -> Iterator[str]:
+    """What an answer's `on` names is there (SC85)."""
+    pages = {s.id for s in made.screens if s.kind == "pages"}
+    for q in made.questions.values():
+        match q.on:
+            case StoreTarget(store): there = store in made.stores
+            case CardTarget(card): there = card in made.cards
+            case PlaceTarget(place): there = place in pages
+            case PersonTarget(person): there = person in made.people
+            case None: continue
+        if not there:
+            yield f"{q.stretch}/{q.id}: `on` names {q.on}, which isn't there"
 
 
 def row_of(made: Catalogue) -> Iterator[str]:

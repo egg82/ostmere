@@ -3,9 +3,9 @@ from collections.abc import Mapping
 from fractions import Fraction
 from typing import Any
 
-from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId
+from ...engine.core.ids import AnswerId, CardId, LineKey, OfferId, StoreId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not, Op, Value
-from ..effects import Effect
+from ..effects import CardTarget, Changed, Effect, PersonTarget, PlaceTarget, StoreTarget
 from ..ids import KNOWN_OF, LONG_WORK, OPENING, BeatId, EffectId, PersonId, PlaceId, StateId, StretchId, SumId
 from ..parts.levels import Level
 from ..records import (HOME_SEQ, Answer, Beat, Blank, Clear, HomePart, Left, Line, LineMark, OnInstant, OnStage, OnVisit, Question, Slot, StateDef, StateKind,
@@ -57,6 +57,21 @@ def beat(src: Source, at: str, r: Json) -> Beat:
                 src.when(r["bill_from"]) if "bill_from" in r else None, seats(r), people(r, "heard"))
 
 
+def changed(said: Json | None) -> Changed | None:
+    """A change's `on`: exactly one store, card, place or person."""
+    if said is None:
+        return None
+    if len(said) != 1:
+        raise ValueError(f"`on` names exactly one thing, not {len(said)}")
+    (kind, name), = said.items()
+    match kind:
+        case "store": return StoreTarget(StoreId(name))
+        case "card": return CardTarget(CardId(name))
+        case "place": return PlaceTarget(PlaceId(name))
+        case "person": return PersonTarget(PersonId(name))
+        case _: raise ValueError(f"`on` can't name a {kind}")
+
+
 class Questions:
     def __init__(self, src: Source, effects: Mapping[EffectId, Effect]) -> None:
         self.src, self.effects = src, effects
@@ -90,7 +105,7 @@ class Questions:
             if left else None,
             LineKey(r["holds"]) if "holds" in r else None, tuple(self.answer(at, name, a, "change/") for a in change["answers"]),
             both(src.when(change["until"]), *bars), both(src.when(r["again"]), *bars) if "again" in r else None,
-            r.get("pick", False))
+            r.get("pick", False), changed(change.get("on")))
 
 
 class Lines:
