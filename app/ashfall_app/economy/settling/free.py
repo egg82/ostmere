@@ -1,9 +1,11 @@
 """What is free of a store (SC23, SC81). Every entry of Next holds what it takes, in the list's order, and a rule counts only the rest.
 Only the list holds stores: the player's tap, a job under way, the mix, the fire and meals take what they need as ever."""
 from collections.abc import Mapping, Sequence
+from dataclasses import replace
 
 from ...design.cards import Card
 from ...engine.core.ids import CardId, StoreId
+from ..hands.days import in_next
 from ..limits.floors import floor, spare
 from ..stages import under_way
 from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
@@ -21,15 +23,40 @@ def lacks(town: Town, card: Card) -> dict[StoreId, int]:
 
 
 def takes(town: Town, entry: Queued) -> Mapping[StoreId, int]:
-    """What the stores must still hold for its next round, where stores are all it waits for. Nothing for a mix, or for what is under way."""
+    """What the stores must still hold for its next round, where stores are all it waits for. Nothing for a mix. With one under way, what
+    the one after it takes, if there is one in Next: that one has paid."""
     from ..cards import state_of  # deferred, as in `lacks`
-    from ..hands.line_runs import has_begun, price_of
-    if isinstance(entry, QueuedMix) or _waits_for_more(town, entry):
+    from ..hands.line_runs import has_begun, needs_of, price_of
+    if isinstance(entry, QueuedMix):
         return {}
-    if isinstance(entry, QueuedTap):
-        card = town.plan.catalogue.cards[entry.card]
-        return {} if under_way(state_of(town.economy, card.id)) else lacks(town, card)
-    return {} if has_begun(town, entry.card) else price_of(town, entry.card)
+    more = in_next(town.economy.orders.queue, entry.card) > 1
+    if isinstance(entry, QueuedRun):
+        if _waits_for_more(town, entry):
+            return {}
+        if not has_begun(town, entry.card):
+            return price_of(town, entry.card)
+        return (needs_of(town, QueuedRun(entry.card)) or {}) if more else {}
+    card = town.plan.catalogue.cards[entry.card]
+    if under_way(state_of(town.economy, card.id)):
+        if not (more and _ends_its_stage(town, card)):
+            return {}
+        town = _stage_done(town, card.id)
+    return {} if _waits_for_more(town, entry) else lacks(town, card)
+
+
+def _ends_its_stage(town: Town, card: Card) -> bool:
+    """The step under way, or the one a tap would go on with, is the stage's last: a stage is paid for once (SC23)."""
+    from ..cards import work_of  # deferred, as in `lacks`
+    from .notch import ends, next_notch
+    end = ends(town.economy, card.id) or next_notch(town, card)
+    return end is None or end >= work_of(town, card)
+
+
+def _stage_done(town: Town, card: CardId) -> Town:
+    from ..cards import state_of  # deferred, as in `lacks`
+    state = state_of(town.economy, card)
+    done = replace(state, stage=state.stage + 1, work=None, pile={})
+    return replace(town, economy=replace(town.economy, cards={**town.economy.cards, card: done}))
 
 
 def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:

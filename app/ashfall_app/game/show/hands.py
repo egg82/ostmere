@@ -176,7 +176,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
                   if (have := one_round.towards(town, state, store)) is None or have < need)
     after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
     flag = held_off(town, card)
-    kept = () if lacks or flag else kept_from(town, entry)
+    kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)
     return QueueRow(entry, bar, lacks, one_round.laid(town, card), kept, flag, after=after)
 
 
