@@ -6,7 +6,8 @@ from ...design.catalogue import Catalogue
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy import orders
 from ...economy.cards import state_of
-from ...economy.hands.people import crews_now, day_key, in_town
+from ...economy.hands.people import crews_now, day_key
+from ...economy.placing.on_crew import in_town
 from ...economy.limits.asked import rule_fits, until_fits
 from ...economy.placing.town_mixes import all_of
 from ...economy.stages import mixable

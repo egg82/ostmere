@@ -9,7 +9,7 @@ from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.economy.fires import fired
 from ashfall_app.economy.hands.claims import parts_of
-from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.state import Claim, Economy
 from ashfall_app.economy.stores import Town
