@@ -11,8 +11,10 @@ assert.deepEqual([0, 99, 100, 299, 300].map((now) => frameAt(loop, now)), [0, 0,
 
 const page = { shown: true }, frames = [0, 1].map(() => ({ style: { visibility: "" }, get isConnected() { return page.shown; } }));
 let due: (() => void)[] = [];
-Object.assign(globalThis, { window: { setTimeout: (fn: () => void) => due.push(fn), clearTimeout: () => undefined } });
-const pass = (): void => { const now = due; due = []; now.forEach((fn) => { fn(); }); };
+Object.assign(globalThis, { window: { setTimeout: (fn: () => void) => due.push(fn), clearTimeout: () => { due = []; } } });
+let clock = 0;
+Object.defineProperty(performance, "now", { value: () => clock });
+const pass = (): void => { clock += 200; const now = due; due = []; now.forEach((fn) => { fn(); }); };
 new Loops().show([{ loop: { frames: 2, ms: 160 }, frames }]);
 assert.equal(frames.filter((f) => f.style.visibility === "").length, 1, "one frame shows at a time");
 pass();
