@@ -313,3 +313,5 @@
 {"id": "hands_idle", "kind": "state", "text": "your hands are idle", "where": "the Tasks tab, for a screen reader only, while the red dot is on it", "serves": "SC72", "from": "new"}
 {"id": "waits_fog", "kind": "state", "text": "Nobody goes out until everybody is back.", "where": "the dimmed tile of a walk or a post's work, while in_fog holds", "serves": "SC24 SC86", "from": "new"}
 {"id": "waits_naming", "kind": "state", "text": "Everybody's at home until the naming.", "where": "the dimmed tile of a walk or a stone's work, while full_days holds", "serves": "SC24 SC86", "from": "new"}
+{"id": "somebody_idle", "kind": "state", "text": "somebody is idle", "where": "the Town tab, for a screen reader only, while the red dot is on it", "serves": "SC72", "from": "new"}
+{"id": "hands_idle", "kind": "state", "text": "your hands are idle", "where": "the Tasks tab, for a screen reader only, while the red dot is on it", "serves": "SC72", "from": "new"}
