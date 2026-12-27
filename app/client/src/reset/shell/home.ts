@@ -27,7 +27,7 @@ export interface TabContext extends ScreenContext {
   toDay(owner: string, mix?: string, made?: (mix: string) => void): void;
   /** The mixes as they were left, not saved. */
   readonly drafts: Drafts;
-  /** A phone's strip by the thumb (mixes/hands.ts) and the Next it opens. Tasks and Stores have them (972). */
+  /** A phone's strip by the thumb (mixes/hands.ts) and the Next it opens. Tasks, Stores and Town have them (983). */
   readonly hands: ReturnType<typeof handsRow>;
   readonly queue: QueueList;
   /** Over everything else in a wide page's panel (frame/frame.ts). */
@@ -152,7 +152,7 @@ function linkedDay(ctx: ScreenContext, node: HTMLElement, drafts: Drafts, redraw
 }
 
 /** What every tab is given. The strip by the thumb and its Next are Tasks' to draw (work/work.ts); `lend` puts them under a phone's
- *  Stores, in `page`. */
+ *  Stores and Town, in `page`. */
 function tabContext(ctx: ScreenContext, own: Pick<TabContext, "toDay" | "recount" | "lead">, page: HTMLElement) {
   const drafts = new Drafts(browserStore()), queue = queueList(ctx), hands = handsRow(ctx, drafts, own.toDay, queue);
   const tabCtx: TabContext = { ...ctx, ...own, drafts, hands, queue };
@@ -230,7 +230,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next, on!);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
-    if (on === "stores") lend(next);
+    if (on === "stores" || on === "town") lend(next);
     nav.hidden = usable.length < 2 && frame.hasRail;   // without a rail the bar holds the Book, from the first screen on
     for (const t of tabs) t.button.hidden = !usable.includes(t);
     recount();
