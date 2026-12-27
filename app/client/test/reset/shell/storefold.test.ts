@@ -11,7 +11,7 @@ type View = Wire["View"];
 /** Every town store still, the last New; the goal leads to that one. */
 const change = (got: View): View => {
   const view = structuredClone(got);
-  view.stores = view.stores.filter((s) => s.at_place === null).map((s) => Object.assign(s, { sources: [], wants: [], went_out: [], fills_at: null, empties_at: null, new: false,
+  view.stores = view.stores.filter((s) => s.at_place === null).map((s) => Object.assign(s, { sources: [], wants: [], fills_at: null, empties_at: null, new: false,
     now: { ...s.now!, value: 3600000, rate: 0, limit: null } }));
   view.stores.at(-1)!.new = true;
   view.goal = { text: "g", leads: { to: "store", id: view.stores.at(-1)!.store }, tallies: [] };

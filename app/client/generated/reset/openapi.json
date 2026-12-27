@@ -3022,16 +3022,6 @@
             "title": "Movable",
             "type": "boolean"
           },
-          "out_costs": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "source": {
             "anyOf": [
               {
@@ -3049,7 +3039,6 @@
           "gets_none",
           "rate",
           "movable",
-          "out_costs",
           "source"
         ],
         "title": "Drain",
@@ -7724,14 +7713,6 @@
             "title": "Drains",
             "type": "array"
           },
-          "went_out": {
-            "description": "What has gone out for want of it, in the order it went.",
-            "items": {
-              "$ref": "#/components/schemas/Words"
-            },
-            "title": "Went Out",
-            "type": "array"
-          },
           "wolves": {
             "anyOf": [
               {
@@ -7764,7 +7745,6 @@
           "rounded_up",
           "find",
           "drains",
-          "went_out",
           "wolves"
         ],
         "title": "Store",

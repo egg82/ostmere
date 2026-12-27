@@ -27,7 +27,7 @@ const change = (got: View): View => {
   Object.assign(fed.now!, { rate: 1250, value: 10 * UNIT });
 
   const out = store("s03");
-  Object.assign(out, { sources: [], wants: [{ source: "c00", name: nameOf("c00"), rate: -500 }], went_out: [], fills_at: null, empties_at: null });
+  Object.assign(out, { sources: [], wants: [{ source: "c00", name: nameOf("c00"), rate: -500 }], fills_at: null, empties_at: null });
   Object.assign(out.now!, { rate: 0, value: 0 });
 
   const full = store("s02");

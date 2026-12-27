@@ -72,7 +72,6 @@ class Drain(Wire):
     gets_none: bool
     rate: Rate
     movable: bool
-    out_costs: Words | None
     source: Id | None
 
 
@@ -109,8 +108,6 @@ class Store(Wire):
     """It comes by a find: the page lists it after the others, and not at all with none left."""
     drains: list[Drain]
     """What takes from it all the time, the first fed first."""
-    went_out: list[Words]
-    """What has gone out for want of it, in the order it went."""
     """Its rate is about to change, so the page says no time of when it fills or empties."""
     wolves: Words | None
     """How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."""

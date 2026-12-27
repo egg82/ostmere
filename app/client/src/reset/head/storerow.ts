@@ -2,7 +2,7 @@
 // until it starts to move.
 import { el, place, setText } from "../../ui/dom";
 import { Drains } from "./drains";
-import { heldAt, itemsHeld, itemsRate, itemsStored, listed } from "../shell/amounts";
+import { heldAt, itemsHeld, itemsRate, itemsStored } from "../shell/amounts";
 import { span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { rateOf, writeRate, type Store } from "./rates";
@@ -20,8 +20,7 @@ function saysOf(ctx: ScreenContext, view: View, s: Store): Says {
   if (wasted > 0) return { when: "", shape: "full", rate: ctx.word("wasted_here", { n: itemsRate(wasted * HOUR) }) };
   const written = rate === 0 ? ctx.word("steady") : ctx.word("per_hour", { n: writeRate(rate) });
   if (drawnOn(s, now)) {
-    const out = s.went_out.length > 0;
-    return { when: out ? ctx.word("wood_out", { list: listed(s.went_out) }) : ctx.word("store_empty"), shape: "empty", rate: rate === 0 ? "" : written };
+    return { when: ctx.word("store_empty"), shape: "empty", rate: rate === 0 ? "" : written };
   }
   // a full store's numbers say it; a time it was to be full by may still be on it
   if (fullAt(s, now)) return { when: "", shape: "", rate: written };

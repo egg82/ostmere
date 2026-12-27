@@ -93,7 +93,7 @@ def _leads(text: str, store: StoreId) -> FeltOutView:
 
 
 def _joined(names: list[str]) -> str:
-    """As the page joins wood_out's list (client, shell/amounts.ts `listed`)."""
+    """As the page joins names (client, shell/amounts.ts `listed`)."""
     if len(names) < 3:
         return " and ".join(names)
     return f"{', '.join(names[:-1])}, and {names[-1]}"

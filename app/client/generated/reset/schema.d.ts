@@ -1042,7 +1042,6 @@ export interface components {
             rate: components["schemas"]["Rate"];
             /** Movable */
             movable: boolean;
-            out_costs: components["schemas"]["Words"] | null;
             source: components["schemas"]["Id"] | null;
         };
         /**
@@ -2814,11 +2813,6 @@ export interface components {
              * @description What takes from it all the time, the first fed first.
              */
             drains: components["schemas"]["Drain"][];
-            /**
-             * Went Out
-             * @description What has gone out for want of it, in the order it went.
-             */
-            went_out: components["schemas"]["Words"][];
             /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
             wolves: components["schemas"]["Words"] | null;
         };

@@ -10,7 +10,7 @@ type Store = Wire["Store"];
 const got = payload<Wire["Shown"]>("map/all").view;
 const all = got.stores.filter((s) => s.rated && !s.at_place && s.now);
 const moves = all[0]!, still = all[1]!;
-const now = (s: Store, more: Partial<Store>, rate: number): Store => ({ ...s, wants: [], went_out: [], ...more, now: { ...s.now!, rate, value: 1 } });
+const now = (s: Store, more: Partial<Store>, rate: number): Store => ({ ...s, wants: [], ...more, now: { ...s.now!, rate, value: 1 } });
 const view = (to: string): View => ({
   ...got, scene: null, home: [], ended: [], talk: [], goal: { ...got.goal!, leads: { to: "store", id: to } },
   stores: [now(moves, { sources: [{ source: "x", name: "a source", rate: 100 }] as Store["sources"] }, 100), now(still, { sources: [] }, 0)],

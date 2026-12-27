@@ -15,7 +15,7 @@ let narrow = false;
 let move: (stores: Store[], view: View) => void = () => undefined;
 
 /** A town store that nothing changes, holding 12 of 400. */
-const still = (s: Store): Store => Object.assign(s, { sources: [], wants: [], went_out: [], fills_at: null, empties_at: null, new: false,
+const still = (s: Store): Store => Object.assign(s, { sources: [], wants: [], fills_at: null, empties_at: null, new: false,
   now: { ...s.now!, value: 12 * UNIT, rate: 0, limit: null }, cap: 400 * UNIT });
 const set = (s: Store, rate: number, more: Partial<Store> = {}, value = 12 * UNIT): void => {
   Object.assign(still(s), { sources: [{ source: null, name: "Eating", rate }], ...more });

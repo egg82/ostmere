@@ -8,7 +8,6 @@ from ....design.effects import CardTarget, Cause, PersonTarget
 from ....design.ids import PLAYER, EffectId
 from ....design.saying.words import digits
 from ....economy.limits.floors import floor
-from ....economy.limits.held import gone_out
 from ....economy.limits.pools import counted_by, pool_left
 from ....economy.loads.laying import price
 from ....economy.loads.lying import by_load, count_of, lies
@@ -197,7 +196,7 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
-                     fills, empties, new, went_out=_out(d, store),
+                     fills, empties, new,
                      wants=_wants(d, store, shown) if not there else (), carted=summed - whole,
                      held=tuple((card, n) for card, of, n in held(d.at.town) if of == store), rate_until=ends)
 
@@ -218,9 +217,3 @@ def raid_said(d: Desk, store: StoreId) -> str | None:
         return None
     words = d.words.own.get("state:wolves_every")
     return None if words is None else words.replace("{d}", digits(nights)).replace("{n}", str(n))
-
-
-def _out(d: Desk, store: StoreId) -> tuple[str, ...]:
-    """What wants some of an empty store and gets none of it, by its rate's `out_as`."""
-    rates = (d.catalogue.effects[EffectId(name)] for name in gone_out(d.at.town, d.at.table, store))
-    return tuple(d.words.own[f"state:{rate.out_as}"] for rate in rates if rate.out_as)

@@ -389,7 +389,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    },
    {
@@ -430,7 +429,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    },
    {
@@ -471,7 +469,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    },
    {
@@ -507,7 +504,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    },
    {
@@ -548,7 +544,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    },
    {
@@ -589,7 +584,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    },
    {
@@ -639,7 +633,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    },
    {
@@ -683,7 +676,6 @@
     "rounded_up": false,
     "find": false,
     "drains": [],
-    "went_out": [],
     "wolves": null
    }
   ],
@@ -2250,10 +2242,6 @@
    {
     "word": "stores_more",
     "text": "{n} more stores"
-   },
-   {
-    "word": "wood_out",
-    "text": "No dry wood. Out: {list}. It all lights again as soon as there's some to burn."
    },
    {
     "word": "not_counted",

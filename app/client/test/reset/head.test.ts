@@ -95,7 +95,7 @@ p = await page(["head/ends"]);
 const rows = p.root.querySelectorAll(".store-row");
 const part = (s: string): string[] => rows.flatMap((r) => r.querySelectorAll(s).map((n) => n.textContent));
 assert.deepEqual(rows.map((r) => r.dataset["store"]), ["s00", "s08", "s05", "s01", "s04", "s03", "s02", "s06"]);
-assert.deepEqual(part(".store-lasts"), ["empty", "No dry wood. Out: the porch lamp, the stove, and the kiln. It all lights again as soon as there's some to burn.",
+assert.deepEqual(part(".store-lasts"), ["empty", "empty",
   "empty in 63 days", "", "", ""]);
 assert.deepEqual(part(".store-rate"), ["\u22120.5 an hour", "", "\u2212<0.01 an hour", "+1.3 an hour", "+5 an hour", "steady"]);
 assert.deepEqual(part(".store-have"), ["0 / 40", "0 / 40", "6 / 40", "40 / 40", "1204", "9 / 40", "7 / 40", "Not counted yet"]);
