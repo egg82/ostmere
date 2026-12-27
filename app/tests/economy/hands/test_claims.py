@@ -203,7 +203,7 @@ def test_the_real_claims_and_costs_are_hours_of_somebodys_day(made: Catalogue) -
                                                       "iii-9/r_rope_watch": 12, "iv-5/r_marian_cart": 8, "iv-5/r_marian_driven": 0,
                                                       "v-3/r_crew_lit": 24, "v-3/r_crew_lit_all": 72,
                                                       "v-5/r_hen_round": 48, "v-6/r_lost_stones": 72, "v-6/r_lost_binding": 24}
-    assert {e.id: hours(e) for e in plan.owed_anew} == {"iv-7/r_dark_relight": 12}
+    assert not plan.owed_anew
     assert [e.id for e in plan.awaiting[EffectId("v-6/r_job_beds")]] == ["v-6/r_job_beds_pay"]
     costs = [e for q in made.questions.values() for a in (*q.answers, *q.changes) for case in a.cost for e in case.value]
     assert len([e for e in costs if cost_in_hours(e)]) > 80
