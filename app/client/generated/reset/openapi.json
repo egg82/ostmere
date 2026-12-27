@@ -2710,17 +2710,6 @@
             },
             "title": "May Add",
             "type": "array"
-          },
-          "doing": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/Words"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Not null while the pot is dry and they are getting food: said in place of what they usually do."
           }
         },
         "required": [
@@ -2744,8 +2733,7 @@
           "holding",
           "and_waits",
           "full",
-          "may_add",
-          "doing"
+          "may_add"
         ],
         "title": "Day",
         "type": "object"
@@ -3192,12 +3180,51 @@
           "need_out": {
             "anyOf": [
               {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What has run out behind it."
+          },
+          "brought": {
+            "anyOf": [
+              {
                 "$ref": "#/components/schemas/FeltOut"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Opened, under \"Why\". Null: nothing to say of what brought it on."
+          },
+          "helps": {
+            "description": "The cards of \"What helps\", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Helps",
+            "type": "array"
+          },
+          "waiting": {
+            "description": "The player's rules under \"Rule\": places in the `rules` of the first of `days`.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Waiting",
+            "type": "array"
+          },
+          "new_rule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TapRule"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What \"New rule\" is filled in with. Null: the Rules page isn't there, or no job can be ruled."
           }
         },
         "required": [
@@ -3205,14 +3232,18 @@
           "name",
           "costs_now",
           "tone",
-          "need_out"
+          "need_out",
+          "brought",
+          "helps",
+          "waiting",
+          "new_rule"
         ],
         "title": "Felt",
         "type": "object"
       },
       "FeltOut": {
         "additionalProperties": false,
-        "description": "What fills the need stands still for want of the store it burns.",
+        "description": "What brought the need on.",
         "properties": {
           "text": {
             "$ref": "#/components/schemas/Words"
@@ -3226,7 +3257,7 @@
                 "type": "null"
               }
             ],
-            "description": "Where a tap on it goes: a job that gives some. Null: none is on screen."
+            "description": "Where a tap on it goes: the store that is short. Null: the words are only said."
           }
         },
         "required": [
@@ -7581,11 +7612,6 @@
             "title": "Went Out",
             "type": "array"
           },
-          "untimed": {
-            "description": "Its rate is about to change, so the page says no time of when it fills or empties.",
-            "title": "Untimed",
-            "type": "boolean"
-          },
           "wolves": {
             "anyOf": [
               {
@@ -7617,7 +7643,6 @@
           "rounded_up",
           "find",
           "went_out",
-          "untimed",
           "wolves"
         ],
         "title": "Store",

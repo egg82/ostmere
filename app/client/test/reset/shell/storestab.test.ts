@@ -43,7 +43,7 @@ const narrow = await up(false);
 assert.deepEqual([tab(narrow, "stores").hidden, narrow.root.querySelector('.head-tile[data-card="stores"]')!.hidden], [true, false], "one column has its tile");
 
 // an open tab's rows go with the clock, as the line under the strip does
-const drains = { ...a, cap: null, untimed: false, empties_at: got.at + 7200, fills_at: null, now: { ...a.now!, value: 7200 * 1000, rate: -1000 } };
+const drains = { ...a, cap: null, empties_at: got.at + 7200, fills_at: null, now: { ...a.now!, value: 7200 * 1000, rate: -1000 } };
 const q = await up(true, { ...view, stores: [drains] });
 await go(q, "stores");
 const says = (): string => q.root.querySelector(".stores-page .store-lasts")!.textContent, before = says(), real = performance.now.bind(performance);

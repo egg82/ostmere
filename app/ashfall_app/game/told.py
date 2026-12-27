@@ -6,6 +6,7 @@ from ..design.ids import BeatId, OutcomeId, PersonId, StateId, StretchId
 from ..design.opening.needs import Tone
 from ..design.opening.opens import PagePart
 from ..design.records import HomePart
+from ..economy.state import TapRule
 from ..engine.core.ids import CardId, LineKey, SkillId, StoreId
 from ..engine.core.segments import Segment
 from .drawn import Picture
@@ -196,7 +197,7 @@ class ComingView:
 
 @dataclass(frozen=True)
 class FeltOutView:
-    """What fills a need stands still for want of the store it burns."""
+    """What brought a need on."""
 
     text: str
     leads: Beside | None
@@ -211,7 +212,15 @@ class FeltView:
     cost: str
     """What it costs while it is on, its number filled in."""
     tone: Tone
-    need_out: FeltOutView | None = None
+    need_out: str | None = None
+    """What has run out behind it."""
+    brought: FeltOutView | None = None
+    """What brought it on and where that line leads (SC83). None: no word of the sheets is true of it now."""
+    helps: tuple[CardId, ...] = ()
+    """The jobs that end it, as RuleNeedView has them."""
+    waiting: tuple[int, ...] = ()
+    """Which of the player's rules wait on it or on the store behind it, by their place among the player's."""
+    new_rule: TapRule | None = None
 
 
 @dataclass(frozen=True)

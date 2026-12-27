@@ -17,6 +17,7 @@ from .parts.carried import Carry, Keeps
 from .parts.counted import Heap, StageSince
 from .parts.levels import Level, Measures
 from .parts.maps import MapSheet
+from .parts.town_needs import TownNeed
 from .records import Beat, Line, Move, OnInstant, Question, Screen, Slot, StateDef, Stretch
 from .sum_language import Node
 
@@ -85,6 +86,7 @@ class Catalogue:
     """In the order they are looked through."""
     awaited: frozenset[CardId] = frozenset()
     """The jobs whose `begun:` something reads, so that the story looks as one of them starts."""
+    town_needs: tuple[TownNeed, ...] = ()
 
     @cached_property
     def flags_that_hold(self) -> tuple[StateDef, ...]:

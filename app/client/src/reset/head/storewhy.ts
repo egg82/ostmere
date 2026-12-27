@@ -68,7 +68,7 @@ function ruleLines(ctx: ScreenContext, view: View, store: Store): Line[] {
 /** A store that started to move says first when it is out or full, and its rate. */
 function ownLine(ctx: ScreenContext, store: Store): Line {
   const now = ctx.now(), rate = rateOf(store);
-  const at = store.untimed || emptyAt(store, now) && rate <= 0 ? null : store.empties_at ?? store.fills_at;
+  const at = emptyAt(store, now) && rate <= 0 ? null : store.empties_at ?? store.fills_at;
   const when = at === null ? "" : ctx.word(store.empties_at !== null ? "empties" : "fills", { d: span(at - now) });
   return { key: "own", cls: "rate-own", says: [text("span", when), " ", text("b", ctx.word("per_hour", { n: writeRate(rate) }))], to: null };
 }

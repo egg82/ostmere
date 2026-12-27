@@ -20,7 +20,7 @@ from tests.story.conftest import made as made
 
 
 def lines_in(save: Save, made: Catalogue) -> list[Card]:
-    return [c for c in wire_view(view(save, made)).cards if made.cards[CardId(c.card)].standing]
+    return [c for c in wire_view(view(save, made)).cards if (line := made.cards[CardId(c.card)].standing) and not line.meets]
 
 
 @pytest.mark.parametrize("share", [10_000, 5_000], ids=["all_of_the_day", "half"])

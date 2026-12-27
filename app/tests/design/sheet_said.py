@@ -25,7 +25,7 @@ NOTES = {
     "play": "source who_words by_tap", "lines": "from", "rates": "what source alone", "crews": "source open", "people": "job sprite",
     "scene": "at art", "screen": "why sound", "handover": "from", "pages": "why", "pictures": "shows art", "pieces": "shows how",
     "spots": "when during", "ui-words": "where serves from", "sum-names": "means", "bill": "", "sums": "", "poses": "wants", "scenes": "wants", "files": "",
-    "carried": "", "thresholds": "source", "opens": "source", "needs": "source",
+    "carried": "", "thresholds": "source", "opens": "source", "needs": "source", "town-needs": "source",
 }
 """Words for people and where a thing came from, which format.md gives no part in the game; and by_tap, alone and open, which
 wait for systems that aren't built (census.DROPPED)."""
@@ -37,6 +37,7 @@ def rows(files: Mapping[str, str]) -> Rows:
         folder, _, name = path.rpartition("/")
         kind = re.sub(r"(-\d+)?\.jsonl?$", "", name)
         texts = [files[path]] if name.endswith(".json") else files[path].splitlines()
+        kind = "town-needs" if kind == "needs" and not folder else kind
         out[kind] += [(folder, json.loads(t, parse_float=Fraction)) for t in texts if t.strip()]
     return out
 

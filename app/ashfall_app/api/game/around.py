@@ -3,6 +3,7 @@ from ...design.opening.needs import Tone
 from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
 from .base import Amount, At, HandSeconds, Id, Motion, Rate, Share, Thing, Units, Wire, Words
+from .day.days import TapRule
 from .words import Beside
 from .work import Setting
 
@@ -95,7 +96,6 @@ class Store(Wire):
     """It comes by a find: the page lists it after the others, and not at all with none left."""
     went_out: list[Words]
     """What has gone out for want of it, in the order it went."""
-    untimed: bool
     """Its rate is about to change, so the page says no time of when it fills or empties."""
     wolves: Words | None
     """How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate."""
@@ -170,11 +170,11 @@ class NeedBar(Wire):
 
 
 class FeltOut(Wire):
-    """What fills the need stands still for want of the store it burns."""
+    """What brought the need on."""
 
     text: Words
     leads: Beside | None
-    """Where a tap on it goes: a job that gives some. Null: none is on screen."""
+    """Where a tap on it goes: the store that is short. Null: the words are only said."""
 
 
 class Felt(Wire):
@@ -185,7 +185,16 @@ class Felt(Wire):
     costs_now: Words
     """What it costs while it is on, drawn beside the name."""
     tone: Tone
-    need_out: FeltOut | None
+    need_out: Words | None
+    """What has run out behind it."""
+    brought: FeltOut | None
+    """Opened, under "Why". Null: nothing to say of what brought it on."""
+    helps: list[Id]
+    """The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`."""
+    waiting: list[int]
+    """The player's rules under "Rule": places in the `rules` of the first of `days`."""
+    new_rule: TapRule | None
+    """What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled."""
 
 
 class Camp(Wire):

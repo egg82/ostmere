@@ -6,7 +6,7 @@ import { at, price, row, up, type Card, type View } from "../tiles";
 const ITEM = 3_600_000;
 const like = (await up(at([]))).held.view!.stores[0]!;
 const store = (name: string, have: number | null, cap: number | null, more: Partial<View["stores"][number]> = {}): View["stores"][number] => ({
-  ...like, store: name, name, at_place: null, rated: true, cap: cap === null ? null : cap * ITEM, fills_at: null, empties_at: null, untimed: false, sources: [], split: [], wolves: null,
+  ...like, store: name, name, at_place: null, rated: true, cap: cap === null ? null : cap * ITEM, fills_at: null, empties_at: null, sources: [], split: [], wolves: null,
   now: have === null ? null : { since: 0, value: have * ITEM, rate: 0, limit: null }, ...more });
 const made = (name: string, n: number): Partial<Card> => ({ gives: [{ id: name, name }], makes: [{ store: name, name, one: null, units: n * ITEM }] });
 const taken = (name: string, need: number, have: number, laid = 0): Wire["Price"] => ({ ...price(name, need, have), laid_units: laid * ITEM });

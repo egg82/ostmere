@@ -9,17 +9,20 @@ from ...design.effects import Do, Effect, PersonTarget, StateTarget
 from ...design.ids import PLAYER, PersonId
 from ..cardlife.hurts import in_bed
 from ..needs.felt import pace, slowing
+from ..needs.town import at_pace, slower
 from ..state import Day, Economy
-from ..shares import NONE, WHOLE
+from ..shares import NONE
 from ..stores import Town, acts
 from .hours import A_DAY
 from .mixes import runs
 
 
 def player_pace(town: Town) -> Fraction:
-    needs, slowed = town.plan.catalogue.needs, town.economy.days.get(PLAYER, Day(None)).slowed
+    needs, day = town.plan.catalogue.needs, town.economy.days.get(PLAYER, Day(None))
+    slowed = day.slowed
     kept = slowed is not None and runs(town, PLAYER).card == slowed[0]
-    return pace(needs, town.facts, slowed[1] if slowed and kept else slowing(needs, town.facts))
+    by = at_pace(Fraction(day.slower, 1000) if kept else slower(town))
+    return by * pace(needs, town.facts, slowed[1] if slowed and kept else slowing(needs, town.facts))
 
 
 def paced(town: Town) -> Economy:
@@ -28,12 +31,12 @@ def paced(town: Town) -> Economy:
     if day.tap == (day.slowed[0] if day.slowed else None):
         return town.economy
     slowed = None if day.tap is None else (day.tap, slowing(town.plan.catalogue.needs, town.facts))
-    return replace(town.economy, days={**town.economy.days, PLAYER: replace(day, slowed=slowed)})
+    return replace(town.economy, days={**town.economy.days, PLAYER: replace(day, slowed=slowed, slower=0 if slowed is None else int(slower(town) * 1000))})
 
 
 def fit(town: Town, who: PersonId) -> Fraction:
     """The hand-hours an hour somebody is good for. Item S5 lowers it for the sick."""
-    return NONE if who in in_bed(town) else (player_pace(town) if who == PLAYER else WHOLE) * _to_have(town, who)
+    return NONE if who in in_bed(town) else (player_pace(town) if who == PLAYER else at_pace(slower(town))) * _to_have(town, who)
 
 
 def _to_have(town: Town, who: PersonId) -> Fraction:

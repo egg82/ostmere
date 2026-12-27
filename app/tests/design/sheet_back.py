@@ -166,7 +166,7 @@ def card(c: Card) -> Said:
                      | ({"worst": True} if o.worst else {}) | ({"harms": True} if o.harms else {}) for o in c.outcomes],
         "odds_known": when(c.odds_known), "setting": [{"state": x.state, "values": cases(x.values, "values", list)} for x in c.settings],
         "kind": "standing" if s else None, "makes": flow(s.makes if s else ()), "takes": flow(s.takes if s else ()),
-        "by_itself": s and s.by_itself, **({"load": s.load} if s and s.load is not None else {}), "thins": s and dict(s.thins), "says_left": s and s.says_left and {"when": when(s.says_left.when), "word": s.says_left.word}, "retired_by": s and s.retired_by and when(s.retired_by),
+        "by_itself": s and s.by_itself, **({"load": s.load} if s and s.load is not None else {}), "thins": s and dict(s.thins), **({"meets": {"need": s.meets.need, "gives": [{"hours": g.hours, "when": when(g.when), **({"lit": list(g.lit)} if g.lit else {})} for g in s.meets.gives]}} if s and s.meets else {}), "says_left": s and s.says_left and {"when": when(s.says_left.when), "word": s.says_left.word}, "retired_by": s and s.retired_by and when(s.retired_by),
         "out_of": s and s.out_of, "pool": s and s.pool, "share_to": cases(s.share_to, "card") if s else None,
         "at_once": c.at_once, "at_share": c.at_share, "home_between": c.home_between, "until": c.until and when(c.until),
         "again": again if isinstance(again, str | None) else when(again),

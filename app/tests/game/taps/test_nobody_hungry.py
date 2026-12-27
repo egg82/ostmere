@@ -80,7 +80,7 @@ def taken(save: Save, made: Catalogue, idle: Save) -> int:
 
 def test_the_kind_is_what_the_sheets_say(made: Catalogue, over: Save) -> None:
     town = Seam().town(over.economy, made, facts_of(over, made, Seam()))
-    assert {card.id for card in made.cards.values() if idle_need(town, card)} == {COOK, "rest"}
+    assert {card.id for card in made.cards.values() if idle_need(town, card)} == {COOK, "rest", "rest_town"}
     # what an hour of hands adds is left out of a job's gains, so nothing but the camp's may come that way
     assert {t.store for rates in made.by_hand.values() for e in rates for t in e.reaches if isinstance(t, StoreTarget)} == {"camp"}
     needs = {need.store for need in made.needs}

@@ -5,20 +5,21 @@ from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
-from ...design.cards import Card
+from ...design.cards import Card, Standing
 from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..limits.floors import spare
 from ..limits.rooms import has_begun, has_room, room_turns
+from ..needs.cures import idle_need
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, line_use
-from .days import placed, same_job, stores_on
+from .days import one_off, placed, same_job, stores_on
 
 HOUR = 3600
 SHORTEST = 300
@@ -33,16 +34,21 @@ def by_sheet(card: Card, facts: Facts) -> int:
 
 def whole(town: Town, card: Card) -> int:
     """Thousandths of a hand-second in its one round, at the pace the card's skill makes of an hour, as every bar is worked. A line of a
-    later stretch makes a whole one of its first thing in it, more if that takes under `SHORTEST`, and if it takes over an hour the
+    later stretch makes a whole one of its first thing in it, or gives back a whole hour of a need, more if that takes under `SHORTEST`, and if it takes over an hour the
     largest equal part that fits one. Nothing for a line that has none."""
     if card.standing is None or card.stretch == OPENING:
         return by_sheet(card, town.facts)
-    use = line_use(town, card, True) if runs_by_tap(card) else None
-    an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use else NONE
+    use = line_use(town, card, True) if card.standing.makes and runs_by_tap(card) else None
+    an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use else _rests(card.standing, town.facts)
     if an_hour <= 0:
         return 0
     makes = Fraction(1, math.ceil(1 / an_hour)) if an_hour < 1 else Fraction(math.ceil(an_hour * SHORTEST / HOUR))
     return math.ceil(makes / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
+
+
+def _rests(work: Standing, facts: Facts) -> Fraction:
+    """The least that an hour of it gives back, so that its round is the same whether or not a fire burns."""
+    return min((gives.hours for gives in work.meets.gives if facts.holds(gives.when)), default=NONE) if work.meets else NONE
 
 
 def length(town: Town, entry: QueuedRun) -> int:
@@ -154,8 +160,8 @@ def makes_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int]:
 
 def _open(town: Town, entry: QueuedRun) -> bool:
     """The line can be worked, nothing it takes has run out and waits to fill, and it wouldn't only waste that."""
-    needs = needs_of(town, entry)
-    return needs is not None and not any(pause.store in needs for pause in town.economy.pauses) and has_room(town, town.plan.catalogue.cards[entry.card])
+    needs, card = needs_of(town, entry), town.plan.catalogue.cards[entry.card]
+    return needs is not None and not idle_need(town, card) and not any(pause.store in needs for pause in town.economy.pauses) and has_room(town, card)
 
 
 def rest_of(economy: Economy, card: CardId) -> QueuedRun:
@@ -171,7 +177,11 @@ def price_of(town: Town, card: CardId) -> Mapping[StoreId, int]:
 
 
 def held_line(town: Town, card: CardId) -> bool:
-    """A flag holds it and nobody is on it: who is on it finishes the round, a tap's or a rule's, and starts no other."""
+    """A flag holds it and nobody is on it: who is on it finishes the round, a tap's or a rule's, and starts no other. A line for a
+    need that nobody has is run by nothing (SC23)."""
+    job = town.plan.catalogue.cards[card]
+    if job.standing and idle_need(town, job):
+        return True
     day = town.economy.days.get(PLAYER, Day(None))
     on_it = has_hands(town.economy, card) or has_begun(town, card) and day.bars.get(card, 0) > 0
     return not on_it and held_word(town.plan.catalogue, town.facts, card) is not None
@@ -199,9 +209,26 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
 
 
 def let_go(town: Town) -> Economy:
-    """The hands leave a line that has run out of what it takes, has no room for what it makes, or is closed. Its count is kept."""
+    """The hands leave a line that has run out of what it takes, has no room for what it makes, or is closed. Its count is kept, but for a round
+    that its need has ended."""
+    if (economy := _rested(town)) != town.economy:
+        return economy
     now = run_now(town.economy)
     return town.economy if now is None or _open(town, now) else untapped(town.economy)
+
+
+def _rested(town: Town) -> Economy:
+    """A round under way of a job whose need is over is done (941): an entry counts it off, and a rule's bar is gone."""
+    economy, now, day = town.economy, running(town.economy), town.economy.days.get(PLAYER, Day(None))
+    under_way = [(n, e) for n, e in enumerate(economy.orders.queue) if isinstance(e, QueuedRun) and (e.done or now == (n, e))]
+    for card in dict.fromkeys((*(e.card for _, e in under_way), *day.bars)):
+        work = town.plan.catalogue.cards[card].standing
+        if not work or not work.meets or not idle_need(town, town.plan.catalogue.cards[card]):
+            continue
+        n = next((n for n, e in under_way if e.card == card), None)
+        queue = economy.orders.queue if n is None else one_off(economy.orders.queue, n)
+        return replace(barless(economy, card, tap=None if day.tap == card else day.tap), orders=replace(economy.orders, queue=queue))
+    return economy
 
 
 def untapped(economy: Economy) -> Economy:

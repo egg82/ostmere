@@ -16,7 +16,7 @@ const up = async (): Promise<Page> => {
     const opened = server.open.bind(server), preview = server.preview.bind(server);
     server.open = async () => changed(await opened(), (v) => {
       const like = v.stores.find((s) => s.now)!;
-      const extra = [["fall", -2000], ["still", 0]].map(([id, rate]) => ({ ...like, store: id as string, name: id as string, fills_at: null, empties_at: rate ? v.at + 2 * HOUR : null, untimed: false, split: [], sources: [], now: { ...like.now!, rate: rate as number, at: v.at, items: 4 } }));
+      const extra = [["fall", -2000], ["still", 0]].map(([id, rate]) => ({ ...like, store: id as string, name: id as string, fills_at: null, empties_at: rate ? v.at + 2 * HOUR : null, split: [], sources: [], now: { ...like.now!, rate: rate as number, at: v.at, items: 4 } }));
       return { ...v, stores: [...v.stores, ...extra] };
     });
     server.preview = async (request) => {

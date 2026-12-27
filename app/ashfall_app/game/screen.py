@@ -45,8 +45,6 @@ class StoreView:
     """It comes by a find: the page lists it after the others, and not at all with none left (SC46)."""
     went_out: tuple[str, ...] = ()
     """The words for what has gone out for want of it, in the order it went (477)."""
-    untimed: bool = False
-    """Its rate is about to change (`Desk.untimed`), so the page says no time of it."""
     raid: str | None = None
     """How often raids come and what one tonight would take of it. No part of its rate."""
     wants: tuple[tuple[str | None, int], ...] = ()

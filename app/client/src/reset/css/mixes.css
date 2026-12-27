@@ -172,7 +172,6 @@
 .tile-mark { font-weight: 700; color: var(--ink-hi); }
 .tile-mark.full::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .3em; background: var(--alarm); }
 .mix-notice { padding: .4rem .6rem; margin-bottom: 4px; border-left: 3px solid var(--alarm); color: var(--ink-hi); background: var(--press); }
-.mix-notice.getting-food { border-left-color: var(--rule); }
 .th-foot .th-mix[aria-expanded="true"]::after { display: none; }   /* a stopped mix: once its list is open, Edit there has the light */
 .stop-lesson { flex: none; margin: 0 0 4px; padding: .4rem .6rem; border-left: 3px solid var(--alarm); color: var(--ink-hi); }
 .strip:has(> .stop-lesson:not([hidden])) { display: flex; flex-direction: column; }

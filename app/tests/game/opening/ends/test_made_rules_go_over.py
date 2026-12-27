@@ -13,7 +13,7 @@ def tap(card: str, level: int) -> TapRule:
 
 def test_a_rule_keeps_whose_it_is_and_one_that_ends_takes_its_place_out() -> None:
     """In each day: one the player made, one they didn't, one they made that doesn't go over, and one they made after it."""
-    rules = (tap("forage", 5), tap("cook_roots", 6), tap("rest", 7), tap("woodcutting", 8))
+    rules = (tap("forage", 5), tap("cook_roots", 6), tap("smoke_catch", 7), tap("woodcutting", 8))
     day = Day(None, rules, made=(0, 2, 3))
     was = before("base")
     days = {PLAYER: day, CREW: day}

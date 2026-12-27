@@ -14,7 +14,7 @@ const ctx = { now: () => at, word: (id: string) => id } as ScreenContext;
 assert.deepEqual([4, -4, 9, -9, 10].map(writeRate), ["+<0.01", "\u2212<0.01", "+<0.01", "\u2212<0.01", "+0.01"]);
 
 const store = (rate: number): Wire["Store"] => ({
-  ...view.stores.find((s) => s.now)!, cap: 43_200_000, untimed: false, fills_at: at + 3600, empties_at: null,
+  ...view.stores.find((s) => s.now)!, cap: 43_200_000, fills_at: at + 3600, empties_at: null,
   now: { since: at, value: 0, rate, limit: 43_200_000 },
 });
 const right = (rate: number): string => storeLine(ctx, { view, owner: "player", was: "view", after: null }, store(rate), null, false)

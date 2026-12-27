@@ -17,6 +17,8 @@ __all__ = ["made", "town", "whole"]
 
 ROOTS = "dig_roots"
 """Somebody who isn't the player has it in her day, all through these."""
+
+
 def bar(save: Save, made: Catalogue, card: str = ROOTS) -> tuple[int, int]:
     """Where the tile's bar stands and how fast it goes. An empty one stands at nothing."""
     fill = shown(save, made, card).fill

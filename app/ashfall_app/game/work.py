@@ -143,8 +143,6 @@ class DayView:
     """The positions in `rules` of those that hold now, whatever they run."""
     full: tuple[tuple[CardId, StoreId, int], ...]
     """Cards whose store is full, and what each wastes, in engine units a second."""
-    doing: str | None
-    """While the pot is dry, what the row says in place of what they usually do (EN56)."""
     job: CardId | None
     """The card that has their hands before their mix does: of the player, one that a tap, a rule or the queue put them on; of anybody
     else, a job they are out on, or one that ends and has every hour of their day (781)."""

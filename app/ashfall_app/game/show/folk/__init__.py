@@ -11,7 +11,7 @@ from ....economy.cardlife.parties import busy_with
 from ....economy.cardlife.theirs import theirs
 from ....economy.cards import Wait, waits
 from ....economy.hands.bar import stands_idle
-from ....economy.hands.people import Folk, crews_by, getting_food, hands_now, in_town, one_named
+from ....economy.hands.people import Folk, crews_by, hands_now, in_town, one_named
 from ....engine.core.ids import CardId
 from ...actions import Refusal, Why
 from ...drawn import Light, PersonView
@@ -34,7 +34,6 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
     hands = now_of(d.catalogue, d.save.story, d.at).running
     shown = [card.id for card in reversed(d.cards)]
     template = d.words.own.get("state:doing", "")
-    fed, food = getting_food(d.at.town), d.words.own.get("state:getting_food", "")
     crews, sole = crews_by(d.at.town), one_named(d.at.town)
     claiming, folk = _claiming(d), Folk(d.at.town)
     out = list[PersonView]()
@@ -45,7 +44,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
             continue
         on = [c for c in shown if c in hands.get(who, ())]
         at = next(iter((*firsts(d.at.town, who, tuple(c for c in folk.own(who) if c in on)), *on)), None)
-        job = food if who in fed else card_name(d, at) if at else ""
+        job = card_name(d, at) if at else ""
         kept, out_on = _kept(d, who), busy_with(d.at.town.economy, d.catalogue, who)
         if not job and kept is None:
             busy = hands.get(who) or who in claiming or out_on

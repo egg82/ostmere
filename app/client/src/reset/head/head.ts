@@ -3,7 +3,7 @@
 import { el, setText } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
-import type { ScreenContext, View } from "../shell/screen";
+import type { ScreenContext, View, Where } from "../shell/screen";
 import type { Frame } from "../frame/frame";
 import { phone, scrolled, scrollPage, wide } from "../frame/scroll";
 import { CampBar } from "./camp";
@@ -11,6 +11,7 @@ import { ComingLine } from "./coming";
 import { FeltRow } from "./felt";
 import { GoalLine } from "./goal";
 import { LowLine } from "./low";
+import { NeedPanel } from "./need";
 import { turned } from "./rates";
 import { seasonCard } from "./season";
 import { storesCard } from "./stores";
@@ -26,6 +27,8 @@ export interface Folded {
 }
 
 const FOLDED: readonly { id: string; make(ctx: ScreenContext): Folded }[] = [{ id: "season", make: seasonCard }, { id: "stores", make: storesCard }];
+/** What `open` names where it is a need. */
+const NEED = "need:";
 /** Whether this page has the line for a store (SC78). */
 const lined = (): boolean => phone() || wide();
 const TICK_MS = 5000, SECOND_MS = 1000;
@@ -34,6 +37,7 @@ export class Head {
   private readonly goal: GoalLine;
   private readonly coming: ComingLine;
   private readonly felt: FeltRow;
+  private readonly need: NeedPanel;
   private readonly camp = new CampBar();
   private readonly low: LowLine;
   private readonly tiles = el("div", "head-tiles");
@@ -41,6 +45,8 @@ export class Head {
   private readonly layer = new Layer(() => { this.back(); });
   /** Where the player was when a link opened the stores, to go back to. Null: no link did. */
   private from: number | null = null;
+  /** The need that was open then, which Back opens again. */
+  private was: string | null = null;
   private readonly return = el("button", "head-back");
   /** The screen an open panel stands over, as reported. Null: none is open. */
   private below: string | null = null;
@@ -50,7 +56,8 @@ export class Head {
 
   constructor(private readonly ctx: ScreenContext, private readonly frame: Frame) {
     this.goal = new GoalLine(ctx);
-    this.felt = new FeltRow(ctx);
+    this.felt = new FeltRow((need) => { this.unfold(this.open === NEED + need ? null : NEED + need); });
+    this.need = new NeedPanel(ctx);
     this.coming = new ComingLine(ctx);
     this.low = new LowLine(ctx, (id, at) => { if (wide()) ctx.goTo({ page: "store", id, at }); else this.toStore(id); });
     this.cards = FOLDED.map(({ id, make }) => {
@@ -64,7 +71,7 @@ export class Head {
     this.return.type = "button";
     this.return.addEventListener("click", () => { this.back(); });
     this.tiles.append(...this.cards.map((c) => c.tile), this.return);
-    frame.fill(this.goal.node, [this.felt.node, this.camp.node], this.coming.node, this.low.node, [this.tiles, ...this.cards.map((c) => c.card.panel)]);
+    frame.fill(this.goal.node, [this.felt.node, this.need.node, this.camp.node], this.coming.node, this.low.node, [this.tiles, ...this.cards.map((c) => c.card.panel)]);
     if (typeof ResizeObserver !== "undefined") {
       const watch = new ResizeObserver(() => { this.measure(); });
       watch.observe(this.goal.node);
@@ -85,11 +92,12 @@ export class Head {
     this.shown = { view, whole, home, under };
     this.goal.draw(view, whole);
     this.coming.draw(view, whole);
-    this.felt.draw(view, whole);
     this.camp.draw(view, whole, this.ctx.now());
     this.low.draw(view, whole && lined());
     this.tiles.hidden = !whole;
     if (!whole) { this.below = null; this.unfold(null); }
+    else if (this.openNeed() && !view.felt.some((f) => f.need === this.openNeed())) this.unfold(null);
+    this.drawNeed();
     this.drawCards(view);
   }
 
@@ -99,18 +107,36 @@ export class Head {
     return wide() ? 0 : this.goal.node.getBoundingClientRect().bottom;
   }
 
+  /** For a press that leads to another page: an open need shuts (SC83), and in one column whatever else would stand over that page.
+   *  A store opens under the head itself (toStore). */
+  shut(page: Where["page"]): void {
+    if (page !== "store" && (this.openNeed() !== null || !wide())) this.unfold(null);
+  }
+
   /** Opens the stores at this one. */
   toStore(id: string): void {
     if (this.frame.toStore(id)) return;
     this.from ??= scrolled();
+    if (this.openNeed()) this.was = this.open;
     this.unfold("stores");
     this.cards.find((c) => c.id === "stores")?.card.bring?.(id);
   }
 
   private back(): void {
-    const { from } = this;
-    this.unfold(null);
+    const { from, was } = this;
+    this.unfold(was);
     if (from !== null) scrollPage(from);
+  }
+
+  private openNeed(): string | null {
+    return this.open?.startsWith(NEED) ? this.open.slice(NEED.length) : null;
+  }
+
+  private drawNeed(): void {
+    if (!this.shown) return;
+    const { view, whole } = this.shown, id = this.openNeed();
+    this.felt.draw(view, whole, id);
+    this.need.draw(view, view.felt.find((f) => f.need === id) ?? null);
   }
 
   private report(id: string | null): void {
@@ -130,7 +156,7 @@ export class Head {
 
   private unfold(id: string | null): void {
     this.open = id;
-    if (id !== "stores") this.from = null;
+    if (id !== "stores") this.from = this.was = null;
     this.return.hidden = this.from === null;
     if (this.shown) setText(this.return, this.ctx.word("back"));
     this.tiles.classList.toggle("unfolded", id !== null);
@@ -139,7 +165,8 @@ export class Head {
       c.card.panel.hidden = c.id !== id;
     }
     this.layer.set(id !== null);
-    this.report(id);
+    this.report(this.openNeed() ? "need" : id);
+    this.drawNeed();
     const card = this.cards.find((c) => c.id === id)?.card;
     if (card?.opened && this.shown) { card.opened(this.shown.view); this.drawCards(this.shown.view); }
   }
@@ -154,7 +181,7 @@ export class Head {
     if (document.visibilityState === "hidden" || !this.goal.node.isConnected || !this.shown?.whole) return;   // an open is a visit (SC79), and keep.ts asks once the page is back in sight
     const { view } = this.shown;
     if (this.asked !== view && turned(view, this.ctx.now())) { this.asked = view; void this.ctx.actions.open(); }
-    else { this.camp.draw(view, true, this.ctx.now()); this.low.draw(view, lined()); this.drawCards(view); }
+    else { this.camp.draw(view, true, this.ctx.now()); this.low.draw(view, lined()); this.drawCards(view); this.drawNeed(); }
   };
 
   private readonly second = (): void => {

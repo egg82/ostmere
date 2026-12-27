@@ -23,10 +23,15 @@ from ashfall_app.game.save import Save, encode
 from ashfall_app.game.show.desk import desk
 from ashfall_app.story.state import Asked, Since
 from tests.economy.small import HOUR
-from tests.game.past_opening import past_opening
-from tests.story.conftest import made
+from tests.game.past_opening import no_needs, past_opening
+from tests.story.conftest import made as whole
 
-__all__ = ["made"]
+__all__ = ["whole"]
+
+
+@pytest.fixture(scope="module")
+def made(whole: Catalogue) -> Catalogue:
+    return no_needs(whole)
 
 MARTIN, MARY = PersonId("martin"), PersonId("mary")
 BAY, LYE, CUT, POLES = CardId("bay"), CardId("make_lye"), CardId("cut_poles"), StoreId("poles")

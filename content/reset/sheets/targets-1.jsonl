@@ -707,6 +707,7 @@
 {"field": "scope", "phrase": "city_loads", "kind": "card", "ids": ["iv-1/city_day", "iv-2/near_street", "after-the-ending/walk_city"]}
 {"field": "scope", "phrase": "clamp", "kind": "place", "ids": ["game:clamp_yard"]}
 {"field": "scope", "phrase": "clay_hearth", "kind": "card", "ids": ["i-1/clay_hearth"]}
+{"field": "scope", "phrase": "hall_hearth", "kind": "card", "ids": ["i-6/hall_hearth"]}
 {"field": "scope", "phrase": "cleaning water", "kind": "when", "ids": ["water_clean"]}
 {"field": "scope", "phrase": "clear", "kind": "when", "ids": ["season=clear"]}
 {"field": "scope", "phrase": "clerk", "kind": "person", "ids": ["clerk"]}

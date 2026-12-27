@@ -7,6 +7,7 @@ from typing import Any, TypeGuard
 
 from ...engine.core.ids import CardId, OfferId, StoreId
 from ..conditions import ALWAYS, Atom, Case, Cases, Condition, Fact, Join, Not
+from ..effect_sheets import kind_of
 from ..effects import Bound
 from ..ids import EffectId, StateId, StretchId
 from ..parse import parse
@@ -36,7 +37,7 @@ def read(files: Mapping[str, str]) -> dict[str, list[Row]]:
         if hit is None:
             raise ValueError(f"{path}: not a sheet's name")
         at = hit["stretch"] or ""
-        found.append((story_order(at) if at else (0, 0), int(hit["n"] or 0), hit["kind"], at, text))
+        found.append((story_order(at) if at else (0, 0), int(hit["n"] or 0), kind_of(hit["kind"], at), at, text))
     out: dict[str, list[Row]] = {}
     for _, _, kind, at, text in sorted(found):
         rows = [text] if kind == "stretch" else [line for line in text.splitlines() if line.strip()]

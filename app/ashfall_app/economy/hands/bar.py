@@ -1,7 +1,7 @@
 """The bar of somebody's day (EN53): what the claims take, what each line of their plans gets, and what is left idle. It is read off the
 table that the stores are worked out from, and is never worked out again. Every part is a part of the day, and they come to the whole."""
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 from ...design.ids import PLAYER, EffectId, PersonId
@@ -52,11 +52,11 @@ def bar_of(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId)
         return DayBar((), {away[0]: WHOLE}, NONE)
     if who not in in_town(town) or not (able := fit(town, who)):
         return None
-    worker = next((w for w in workers if any(who == p for p, _ in w.people)), Worker((), ()))
-    able = dict(worker.people).get(who, able)
-    lines = dict.fromkeys((c for plan in worker.plans for c in plan), NONE) | {c: n / able for c, n in table.each.get(who, {}).items()}
+    on = [(worker, n) for worker in workers for p, n in worker.people if p == who]
+    able = sum((n for _, n in on), NONE) or able
+    lines = dict.fromkeys((c for worker, _ in on for plan in worker.plans for c in plan), NONE) | {c: n / able for c, n in table.each.get(who, {}).items()}
     claims = list[Claimed]()
-    for part in worker.claims:
+    for part in (replace(part, of_day=part.of_day * n / able) for worker, n in on for part in worker.claims):
         gets = part.of_day if part.card is None else min(part.of_day, lines.get(part.card, NONE))
         if part.card is not None:
             lines[part.card] = lines.get(part.card, NONE) - gets

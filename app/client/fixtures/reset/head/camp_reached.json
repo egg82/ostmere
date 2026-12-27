@@ -488,7 +488,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -528,7 +527,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -568,7 +566,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -603,7 +600,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -643,7 +639,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -683,7 +678,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -732,7 +726,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -775,7 +768,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    }
   ],
@@ -826,8 +818,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
-    "may_add": [],
-    "doing": null
+    "may_add": []
    }
   ],
   "mixes": [
@@ -892,21 +883,33 @@
     "name": "damp",
     "costs_now": "-15% brush speed",
     "tone": "cold",
-    "need_out": null
+    "need_out": null,
+    "brought": null,
+    "helps": [],
+    "waiting": [],
+    "new_rule": null
    },
    {
     "need": "n02",
     "name": "peckish",
     "costs_now": "+40% biscuits eaten",
     "tone": "hungry",
-    "need_out": null
+    "need_out": null,
+    "brought": null,
+    "helps": [],
+    "waiting": [],
+    "new_rule": null
    },
    {
     "need": "n03",
     "name": "yawning",
     "costs_now": "-35% brush speed",
     "tone": "tired",
-    "need_out": null
+    "need_out": null,
+    "brought": null,
+    "helps": [],
+    "waiting": [],
+    "new_rule": null
    }
   ],
   "rule_needs": [],
@@ -2253,6 +2256,18 @@
    {
     "word": "heading/rule_needs",
     "text": "Needs"
+   },
+   {
+    "word": "heading/need_why",
+    "text": "Why"
+   },
+   {
+    "word": "heading/need_helps",
+    "text": "What helps"
+   },
+   {
+    "word": "heading/need_rule",
+    "text": "Rule"
    },
    {
     "word": "heading/rule_seasons",

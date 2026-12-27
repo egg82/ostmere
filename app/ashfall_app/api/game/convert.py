@@ -4,12 +4,12 @@ from collections.abc import Iterable
 from ...economy.steps import Landing
 from ...game.actions import OrderList
 from ...game.screen import View
-from ...game.told import SeasonView
+from ...game.told import FeltOutView, FeltView, SeasonView
 from ...game.work import REST, TURNED_AWAY, Named
 from . import around, view, work
 from .day import days
 from .answers import BookShown
-from .convert_days import bar, bill, day, mix, row
+from .convert_days import bar, bill, day, mix, row, tap_rule
 from .convert_drawn import people, picture, places, sheet, sound
 from .convert_work import answers, card, setting
 from .convert_words import beside, book_marks, chapter, end, ended, home_line, line, link, note, revision, scene, talk_line
@@ -29,8 +29,7 @@ def wire_view(v: View) -> view.View:
         cards=[card(n, c) for c in v.cards], others_jobs=list(v.others_jobs), stores=[_store(n, v, i) for i, s in enumerate(v.stores) if not s.camp], skills=_skills(n, v),
         queued=[row(n, r) for r in v.queue.rows], queued_on=v.queue.on, queued_can=v.queue.can, bar=bar(n, v.day), days=[day(n, d) for d in v.days], mixes=[mix(n, m, v.greyed_mixes.get(m.id), v.finished_parts) for m in v.mixes], spare_mixes=sorted(v.spare_mixes), stop_lesson=v.stop_lesson,
         orders=_orders(n, v), party_order=_party_order(n, v), bill=bill(n, v.bill) if v.bill else None,
-        roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone,
-                          need_out=None if f.need_out is None else around.FeltOut(text=f.need_out.text, leads=beside(f.need_out.leads))) for f in v.felt],
+        roads=_roads(n, v), needs=_needs(v), camp=_camp(n, v), coming=None if v.coming is None else around.Coming(at=v.coming.at, later=v.coming.later), felt=[_felt(n, f) for f in v.felt],
         rule_needs=[days.RuleNeed(need=x.state, name=x.name, met_by=n.things(Named.CARD, x.cards)) for x in v.rule_needs],
         picture=None if v.picture is None else picture(n, v.picture), people=people(n, v.people), places=places(n, v.places),
         map=[sheet(n, s) for s in v.map], rim_top=list(v.rim_top), rim_under=list(v.rim_under), book=book_marks(v.book), sounds=[sound(s) for s in v.sounds],
@@ -38,6 +37,15 @@ def wire_view(v: View) -> view.View:
         opened=None if v.opened is None else around.Opened(open_parts=list(v.opened.parts), open_skills=list(v.opened.skills)),
         own_words=[view.Word(word=k, text=t) for k, t in v.words.items()],
     )
+
+
+def _felt(n: Names, f: FeltView) -> around.Felt:
+    return around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone, need_out=f.need_out, brought=_felt_out(f.brought),
+                       helps=list(f.helps), waiting=list(f.waiting), new_rule=None if f.new_rule is None else tap_rule(n, f.new_rule))
+
+
+def _felt_out(line: FeltOutView | None) -> around.FeltOut | None:
+    return None if line is None else around.FeltOut(text=line.text, leads=beside(line.leads))
 
 
 def _camp(n: Names, v: View) -> around.Camp | None:
@@ -87,7 +95,7 @@ def _store(n: Names, v: View, i: int) -> around.Store:
         sources=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.sources], made_by=list(s.made_by),
         wants=[around.Source(source=k, name=n(Named.SOURCE, REST if k is None else k), rate=r) for k, r in s.wants],
         split=[around.Split(consumer=k, name=n(Named.CONSUMER, k), share=bp) for k, bp in s.split], rated=s.rated, rounded_up=s.rounded_up, find=s.find, went_out=list(s.went_out),
-        untimed=s.untimed, wolves=s.raid, carted=s.carted,
+        wolves=s.raid, carted=s.carted,
         held_by=[around.HeldUnits(card=card, name=n(Named.CARD, card), units=units) for card, units in s.held],
     )
 

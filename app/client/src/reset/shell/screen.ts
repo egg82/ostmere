@@ -33,6 +33,8 @@ export interface Where {
   /** Of a day's rules: the one that opens, by its place, or the store that a new one waits on. */
   readonly rule?: number;
   readonly store?: string;
+  /** Of a day's rules: a new one filled in like this, which nothing saves but the player. */
+  readonly filled?: NonNullable<View["felt"][number]["new_rule"]>;
   /** Of a day: run once its Back has closed it. */
   back?(): void;
 }

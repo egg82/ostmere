@@ -19,7 +19,6 @@ from ashfall_app.design.ids import OPENING, ROW_OF, EffectId, PersonId, PlaceId,
 from ashfall_app.design.records import Line, Slot
 from ashfall_app.design.sets import applied
 from ashfall_app.economy.food import IN_THE_POT, MEALS
-from ashfall_app.economy.limits.pot import NO_MEAL
 from ashfall_app.economy.hands.mixes import retired, share_to
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
@@ -136,8 +135,6 @@ def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met:
     """Ruling 522. Each person's own names, and only the cards on screen."""
     template = next((str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:doing")), "")
     jobs = [job for c in cards for job in _held(catalogue, facts, f"card:{c}", held)]
-    if NO_MEAL in Loop(save.economy, catalogue, facts).now().town.economy.tallies:   # while the pot is dry (EN56), the word for that too
-        jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:getting_food")]
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:idle")]   # on no card
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:at_work")]   # on nothing that may be named
     jobs += [str(s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words" and s.id.startswith("claim:")]   # a claim's own word (702)

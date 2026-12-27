@@ -82,8 +82,10 @@ def _mark(town: Town, store: StoreId) -> int:
 
 
 def _made(town: Town, card: Card) -> frozenset[StoreId] | None:
-    """What it is worked for, the needs that it meets among them. None for a line that takes nothing, or is closed.
+    """What it is worked for, the needs that it meets among them. None for a line that takes nothing, or is closed, or `meets` a town's need.
     Of an everyday job of a later stretch, what it makes alone."""
+    if card.standing and card.standing.meets:
+        return None
     if by_load(card) and card.standing:   # with nothing lying on it, it has no line to ask
         return frozenset(store for store, _ in card.standing.makes)
     if runs_by_tap(card):

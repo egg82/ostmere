@@ -47,7 +47,7 @@ export interface Tab extends Screen {
   /** Turns to this person's day. The tab is open. */
   showDay?(owner: string): void;
   /** Opens this rule of the day that is up, or a new one that waits on the store. */
-  showRule?(at: Pick<Where, "rule" | "store">): void;
+  showRule?(at: Pick<Where, "rule" | "store" | "filled">): void;
   /** Opens the Book on this page, or on this person's. The tab is open. `linked`: from a link, so Back leaves the Book. */
   showPage?(id: string, linked: boolean): void;
   /** The player tapped its button, whether or not it was up. */

@@ -10,6 +10,7 @@ from .conditions import Cases, Condition, Value
 from .effects import Effect, Target, Who
 from .evaluate import first
 from .ids import BillId, CrewId, EffectId, OutcomeId, PersonId, PlaceId, StateId, StretchId
+from .parts.town_needs import Meets
 
 type Sets = Mapping[StateId, SetTo | AddTo]
 
@@ -128,6 +129,8 @@ class Standing:
     """The count that the first thing in `makes` is carried out of, one for one (`Catalogue.heaps`)."""
     load: Fraction | None = None
     """How many of the first thing it takes are laid at a time. None: it isn't started by loads."""
+    meets: Meets | None = None
+    """Stands in place of `makes`."""
 
 
 @dataclass(frozen=True)

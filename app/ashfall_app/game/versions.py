@@ -199,7 +199,7 @@ def _marks_named(day: Json) -> Json:
     if not isinstance(day, dict) or not isinstance(rules := day.get("rules"), list):
         return day
     single: dict[str, Json] = {"and_when": None}
-    unlatched: dict[str, Json] = {"and_on": [], "step": None}   # `step`: from before a tap was one step of a build (898)
+    unlatched: dict[str, Json] = {"and_on": [], "step": None, "slower": 0}   # `step`: from before a tap was one step of a build (898). `slower`: before the town had needs
     return {**unlatched, **day, "rules": [single | marked if isinstance(marked := _marked(rule), dict) else marked for rule in rules]}
 
 

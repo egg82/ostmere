@@ -1,34 +1,49 @@
-"""The cards that end a need the page tells of."""
-from collections.abc import Callable
+"""Which needs hold, and the cards that end each: the opening's until the hand-over, the town's from then on."""
+from collections.abc import Callable, Iterable
 
 from ...design.cards import Card
 from ...design.conditions import Atom, Condition, Fact, Join
 from ...design.effects import Do, Effect, On, StoreTarget
 from ...design.evaluate import first
 from ...design.ids import StateId
-from ...design.opening.needs import Need, NeedTold
-from ...engine.core.ids import StoreId
+from ...design.opening.needs import Need
+from ...design.parts.town_needs import TownNeed
+from ...engine.core.ids import CardId, StoreId
 from ..stores import Town
+from .town import felt, handed
 
 
 def cures_shown(town: Town, card: Card) -> bool:
-    return any(town.facts.holds(Atom(Fact.STATE, told.state)) and cures(town, need, card) for need, told in opened(town))
+    return any(town.facts.holds(Atom(Fact.STATE, state)) and cures(town, need, card) for state, need in opened(town))
 
 
-def opened(town: Town) -> tuple[tuple[Need, NeedTold], ...]:
-    """The needs that the page may tell of by now, felt at this moment or not."""
-    return tuple((need, need.told) for need in town.plan.catalogue.needs if need.told and town.facts.holds(need.told.opens))
+def opened(town: Town) -> tuple[tuple[StateId, Need | TownNeed], ...]:
+    """The needs that the page may tell of by now, felt at this moment or not, each by its state."""
+    if handed(town):
+        return tuple((StateId(need.id), need) for need in town.plan.catalogue.town_needs)
+    return tuple((need.told.state, need) for need in town.plan.catalogue.needs if need.told and town.facts.holds(need.told.opens))
+
+
+def curing(town: Town, need: Need | TownNeed, cards: Iterable[Card]) -> tuple[CardId, ...]:
+    """Those of the cards that end it, a town's need's in the order its sheet lists them."""
+    found = tuple(card.id for card in cards if cures(town, need, card))
+    return tuple(sorted(found, key=need.met_by.index)) if isinstance(need, TownNeed) else found
 
 
 def unfelt(town: Town, card: Card) -> StateId | None:
     """The state of the first need that the card meets and nobody has. None where somebody has one that it meets."""
-    met = [told.state for need, told in opened(town) if cures(town, need, card)]
+    met = [state for state, need in opened(town) if cures(town, need, card)]
     return None if any(town.facts.holds(Atom(Fact.STATE, state)) for state in met) else next(iter(met), None)
 
 
 def idle_need(town: Town, card: Card) -> StateId | None:
     """Of a job that gives nothing but what fills needs, while nobody can have any of them: the state of the first. What an hour of
-    hands on it adds (`per: hand_hour`) is no gain of the job."""
+    hands on it adds (`per: hand_hour`) is no gain of the job.
+
+    A job that `meets` a town's need is one while the town doesn't have it."""
+    if card.standing and card.standing.meets:
+        met = StateId(card.standing.meets.need)
+        return None if met in felt(town) else met
     if (card.stages is not None or card.standing or card.brings or card.marks or card.outcomes or card.settings or card.pays
             or card.practice_hh or any(case.value for case in card.skill)):
         return None
@@ -42,10 +57,12 @@ def idle_need(town: Town, card: Card) -> StateId | None:
     return next((n.told.state for n in filled if n.told), None)
 
 
-def cures(town: Town, need: Need, card: Card) -> bool:
-    """A need that shows at a low level is filled by the card, by what it gives, or by a rate that waits for it or burns what the card
+def cures(town: Town, need: Need | TownNeed, card: Card) -> bool:
+    """A town's need is ended by the cards its sheet lists. Of the opening's, a need that shows at a low level is filled by the card, by what it gives, or by a rate that waits for it or burns what the card
     gives: one step, so what only makes the input of that card cures nothing. One that shows at a high level is lowered by what the
     card takes."""
+    if isinstance(need, TownNeed):
+        return card.id in need.met_by
     assert need.told is not None
     level = town.plan.catalogue.levels.get(need.told.state)
     if level is not None and not level.at_most:

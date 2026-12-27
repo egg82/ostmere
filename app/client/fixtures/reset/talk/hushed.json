@@ -378,7 +378,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -418,7 +417,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -458,7 +456,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -493,7 +490,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -533,7 +529,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -573,7 +568,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -622,7 +616,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    },
    {
@@ -665,7 +658,6 @@
     "rounded_up": false,
     "find": false,
     "went_out": [],
-    "untimed": false,
     "wolves": null
    }
   ],
@@ -716,8 +708,7 @@
     "holding": [],
     "and_waits": [],
     "full": [],
-    "may_add": [],
-    "doing": null
+    "may_add": []
    }
   ],
   "mixes": [
@@ -2097,6 +2088,18 @@
    {
     "word": "heading/rule_needs",
     "text": "Needs"
+   },
+   {
+    "word": "heading/need_why",
+    "text": "Why"
+   },
+   {
+    "word": "heading/need_helps",
+    "text": "What helps"
+   },
+   {
+    "word": "heading/need_rule",
+    "text": "Rule"
    },
    {
     "word": "heading/rule_seasons",

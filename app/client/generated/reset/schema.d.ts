@@ -932,8 +932,6 @@ export interface components {
              *     top of every job whose card has `crews_job` false.
              */
             may_add: components["schemas"]["Id"][];
-            /** @description Not null while the pot is dry and they are getting food: said in place of what they usually do. */
-            doing: components["schemas"]["Words"] | null;
         };
         /**
          * DayBar
@@ -1106,15 +1104,30 @@ export interface components {
             /** @description What it costs while it is on, drawn beside the name. */
             costs_now: components["schemas"]["Words"];
             tone: components["schemas"]["Tone"];
-            need_out: components["schemas"]["FeltOut"] | null;
+            /** @description What has run out behind it. */
+            need_out: components["schemas"]["Words"] | null;
+            /** @description Opened, under "Why". Null: nothing to say of what brought it on. */
+            brought: components["schemas"]["FeltOut"] | null;
+            /**
+             * Helps
+             * @description The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.
+             */
+            helps: components["schemas"]["Id"][];
+            /**
+             * Waiting
+             * @description The player's rules under "Rule": places in the `rules` of the first of `days`.
+             */
+            waiting: number[];
+            /** @description What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled. */
+            new_rule: components["schemas"]["TapRule"] | null;
         };
         /**
          * FeltOut
-         * @description What fills the need stands still for want of the store it burns.
+         * @description What brought the need on.
          */
         FeltOut: {
             text: components["schemas"]["Words"];
-            /** @description Where a tap on it goes: a job that gives some. Null: none is on screen. */
+            /** @description Where a tap on it goes: the store that is short. Null: the words are only said. */
             leads: components["schemas"]["Beside"] | null;
         };
         /** Figure */
@@ -2772,11 +2785,6 @@ export interface components {
              * @description What has gone out for want of it, in the order it went.
              */
             went_out: components["schemas"]["Words"][];
-            /**
-             * Untimed
-             * @description Its rate is about to change, so the page says no time of when it fills or empties.
-             */
-            untimed: boolean;
             /** @description How often raids come and what one tonight would take of it, to say where the store is opened up. No part of its rate. */
             wolves: components["schemas"]["Words"] | null;
         };

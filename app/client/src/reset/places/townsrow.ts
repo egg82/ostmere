@@ -108,9 +108,9 @@ export class TownsRow {
     fill(this.gives, rows.map((n) => [n.className, n.textContent]), () => rows);
   }
 
-  /** `day`: theirs, where the player can set it. `food`: what their day says of itself. `pinned` is null where a pin is no use, and its star
+  /** `day`: theirs, where the player can set it. `pinned` is null where a pin is no use, and its star
    *  shows only while `pinning`. */
-  draw(view: View, p: Person, says: { doing: string; food: string; away: boolean; pinned: boolean | null; pinning: boolean }, day: Day | undefined, open: (owner: string) => void): void {
+  draw(view: View, p: Person, says: { doing: string; away: boolean; pinned: boolean | null; pinning: boolean }, day: Day | undefined, open: (owner: string) => void): void {
     const { ctx } = this;
     if (this.taps !== (day !== undefined)) {
       this.taps = day !== undefined;
@@ -125,7 +125,6 @@ export class TownsRow {
       const said = el("span", "person-said");
       said.append(el("span", "person-name", (!idle && says.doing) || p.name));
       if (idle) said.append(" ", el("span", "person-idle", idle));
-      if (says.food) said.append(" ", el("span", "person-does", says.food));
       if (at !== null) said.append(" ", el("span", "person-at", at));
       if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
       said.append(this.work, ...short);

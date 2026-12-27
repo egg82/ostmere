@@ -232,6 +232,8 @@ class Day:
     """What is done of the bar of each line that a rule began and no entry of the queue counts, in thousandths of a hand-second."""
     slowed: tuple[CardId, frozenset[StateId]] | None = None
     """The tap, and the needs that slowed the hands as it began: it runs at that pace to its end, as on main."""
+    slower: int = 0
+    """What the town's needs slowed that tap by as it began, in thousandths of a percent."""
     step: tuple[CardId, int] | None = None
     """The tapped build, and what is done of its stage where this tap ends, in thousandths of a hand-second (settling/notch.py)."""
     made: tuple[int, ...] = ()
