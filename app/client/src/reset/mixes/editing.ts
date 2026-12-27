@@ -131,7 +131,8 @@ export class Editing {
   saving(forAll = false): Action[] {
     const { mix, draft } = this;
     if (this.unsaved) {
-      return kept(draft.now).length > 0 && !this.untouched ? this.savingAsNew(this.named) : [];
+      // asked for, it is theirs to save as the editor filled it in
+      return kept(draft.now).length > 0 && (!this.untouched || this.picked.get(this.owner) === "") ? this.savingAsNew(this.named) : [];
     }
     if (this.stopped || !edited(draft)) return [];
     const parts = kept(draft.now);

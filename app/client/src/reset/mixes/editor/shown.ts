@@ -32,11 +32,11 @@ export function idleSaid(day: number | null, parts: Editing["draft"]["now"], mix
   return day < HALF ? 0 : Math.round(day / 100);
 }
 
-/** The name over the mix being edited. A town mix with nothing set, as saved and as edited, says what its people do (SC41), and is no
- *  new mix. */
+/** The name over the mix being edited. A town mix with nothing set, as saved and as edited, has none and is no new mix: its idle row
+ *  says what its people do (SC41). */
 export function headName(ctx: ScreenContext, now: Editing, foreseen: Preview): string {
   const { view, day, mix, draft } = now, nothing = kept(draft.now).length === 0;
-  if (now.town && nothing && kept(mix.parts).length === 0) return ctx.word("town_open");
+  if (now.town && nothing && kept(mix.parts).length === 0) return "";
   if (now.onTown) return townMixOf(view, day)?.name ?? ctx.word("town_mix");
   return (now.unsaved && nothing ? "" : now.nameIn(foreseen)) || ctx.word("new_mix");
 }
