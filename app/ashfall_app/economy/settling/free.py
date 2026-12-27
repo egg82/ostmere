@@ -60,12 +60,13 @@ def _stage_done(town: Town, card: CardId) -> Town:
 
 
 def _waits_for_more(town: Town, entry: QueuedTap | QueuedRun) -> bool:
-    """A season, a person, a level or a flag keeps it from starting, whatever is in the stores."""
+    """A season, a person, a level, a flag or no room for what it makes keeps it from starting, whatever is in the stores."""
     from ..cards import WAITS, Wait, is_open  # deferred, as in `lacks`
     from ..hands.heads import HANDS, away
     from ..hands.line_runs import held_line
+    from ..limits.rooms import has_room
     card = town.plan.catalogue.cards[entry.card]
-    if away(town, card):
+    if away(town, card) or card.standing is not None and not has_room(town, card):
         return True
     if isinstance(entry, QueuedRun):
         return held_line(town, card.id)

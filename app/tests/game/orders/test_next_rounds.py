@@ -1,10 +1,10 @@
-"""What an entry of Next holds while its job is under way (SC23, SC81)."""
+"""What an entry of Next holds while its job is under way, and when its output is full (SC23, SC81)."""
 from collections.abc import Sequence
 from dataclasses import replace
 
 import pytest
 
-from ashfall_app.economy.state import Queued, QueuedRun, QueuedTap
+from ashfall_app.economy.state import CardState, Queued, QueuedRun, QueuedTap
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
@@ -15,7 +15,7 @@ from tests.game.opening.cut_in.test_ready_starts import done
 from tests.game.opening.player import catalogue
 from tests.game.orders.test_next_holds import DAMP, bare, later, stoneless
 
-WEAVE, COOK, SMOKE = CardId("weave_wattle"), CardId("cook_roots"), CardId("smoke_roots")
+WEAVE, COOK, SCREEN, SMOKE = CardId("weave_wattle"), CardId("cook_roots"), CardId("screen_fire"), CardId("smoke_roots")
 ROOTS, WATTLE = StoreId("roots"), StoreId("wattle")
 
 
@@ -68,6 +68,18 @@ def test_the_next_round_is_held_while_the_player_is_away(entry: Queued, store: S
     save = later(stocked(entry), seconds)
     assert save.economy.days["player"].tap == entry.card, "a round is under way"
     assert holds(save, store) == held
+
+
+@pytest.mark.parametrize(("wattle", "held"), [(24, ()), (0, ((WEAVE, units(9)),))], ids=["no room", "room"])
+def test_an_entry_whose_output_has_no_room_holds_nothing(wattle: int, held: tuple[tuple[CardId, int], ...]) -> None:
+    """A round of the wattle takes 18 damp wood and there are 9, so it waits either way. The store of wattle takes 24. The screen is
+    up, so no build wants the wattle: what a build wants always has room."""
+    save = stoneless(9, 9)
+    now = save.economy.time
+    stores = {**save.economy.stores, WATTLE: put(units(wattle), now)}
+    cards = {**save.economy.cards, SCREEN: CardState(stage=catalogue()[0].cards[SCREEN].stages or 0)}
+    queued = done(replace(save, economy=replace(save.economy, stores=stores, cards=cards)), SetQueue((QueuedRun(WEAVE),)))
+    assert holds(queued, DAMP) == held
 
 
 def test_the_row_under_way_says_of_no_store_that_it_is_kept() -> None:
