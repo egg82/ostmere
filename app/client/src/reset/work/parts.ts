@@ -3,6 +3,7 @@
 import { el } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { boardPart } from "../party/board";
+import { changeablePart } from "../questions/changeable";
 import { orderPart } from "../party/order";
 import { askPart } from "./ask";
 import { fill } from "../places/townsrow";
@@ -35,4 +36,4 @@ function wordsPart(ctx: ScreenContext): Part {
 }
 
 /** Settings and the party board go before the button (SC27 to SC30). */
-export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, stagesPart, whoPart, settingsPart, orderPart, boardPart, askPart, tapPart];
+export const PARTS: readonly ((ctx: ScreenContext) => Part)[] = [wordsPart, stagesPart, whoPart, settingsPart, changeablePart, orderPart, boardPart, askPart, tapPart];

@@ -5,6 +5,7 @@ import type { Wire } from "../../api/reset";
 import { el, only, rekey, setText, tapFeedback } from "../../ui/dom";
 import { fill } from "../places/townsrow";
 import type { ScreenContext, View } from "../shell/screen";
+import type { Part } from "../work/parts";
 import { caseOf, costLine, whyNot } from "./says";
 
 /** One that can't be changed any more: it opens to the same, with nothing to press. */
@@ -20,6 +21,20 @@ export interface Fixed {
 export function changeableOn(view: View, on: { store: string } | { card: string } | { person: string } | { place: string }): Wire["Changeable"][] {
   const [to, id] = Object.entries(on)[0]!;
   return view.changeable.filter((c) => c.beside.to === to && c.beside.id === id);
+}
+
+/** The rows on a card (SC85), under its settings. */
+export function changeablePart(ctx: ScreenContext): Part {
+  const node = el("div", "card-changes");
+  let rows = new Map<string, Decided>();
+  return {
+    node,
+    draw: ({ card, view }) => {
+      rows = decidedRows(ctx, changeableOn(view, { card: card.card }), rows);
+      only(node, Array.from(rows.values(), (r) => r.node));
+      node.hidden = rows.size === 0;
+    },
+  };
 }
 
 /** The questions whose rows are open. A page draws its rows again from nothing, so this is kept beside them. */

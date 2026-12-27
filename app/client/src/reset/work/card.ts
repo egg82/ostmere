@@ -3,6 +3,7 @@ import { el, setText } from "../../ui/dom";
 import { HUES, hueOf } from "../mixes/bar";
 import type { ScreenContext, View } from "../shell/screen";
 import { resultOf, told } from "../party/ended";
+import { changeableOn } from "../questions/changeable";
 import { queueWay } from "../queue/way";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
@@ -129,7 +130,7 @@ export class CardRow {
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
     setText(this.foot, footOf(ctx, view, card));
-    this.more.hidden = fixed;
+    this.more.hidden = fixed && changeableOn(view, { card: card.card }).length === 0;
     this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
     const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);

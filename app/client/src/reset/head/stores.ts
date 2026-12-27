@@ -83,8 +83,8 @@ export class Stores {
 export function bringRow(root: ParentNode, id: string): boolean {
   const row = root.querySelector<HTMLElement>(`.store-row[data-store="${id}"]`);
   if (row?.closest<HTMLElement>(".store-still")?.hidden) row.closest(".store-group")!.querySelector<HTMLButtonElement>(".store-more")!.click();
-  const top = row?.querySelector<HTMLButtonElement>(".store-top[aria-expanded=\"false\"]");
-  top?.click();
+  const top = row?.querySelector<HTMLButtonElement>(".store-top") ?? row?.querySelector<HTMLButtonElement>(".store-turn");
+  if (top?.getAttribute("aria-expanded") === "false") top.click();
   row?.scrollIntoView({ block: "nearest" });
   return row !== null;
 }
