@@ -50,12 +50,6 @@ def did(save: Save, made: Catalogue, action: Action) -> Save:
     return got.save
 
 
-def refused(save: Save, made: Catalogue, action: Action) -> Refusal:
-    got = act(save, made, save.economy.time, action, save.actions)
-    assert isinstance(got, Refusal), action
-    return got
-
-
 def on(save: Save, made: Catalogue, seconds: int) -> Save:
     return advance(save, made, save.economy.time + seconds).save
 

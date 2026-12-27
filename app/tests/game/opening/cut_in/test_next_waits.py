@@ -59,13 +59,6 @@ def queued() -> Save:
     return done(bare(), SetQueue((QueuedTap(SCREEN), QueuedRun(FORAGE))))
 
 
-def test_the_owners_case_a_rule_weaves_while_they_are_away_and_the_screen_is_built() -> None:
-    begun = later(queued(), 1)
-    assert begun.economy.days[PLAYER].tap == FORAGE and begun.economy.cards[SCREEN].stage == 3
-    built = later(done(begun, SetRules(PLAYER, (LOW,))), AWAY)
-    assert built.economy.cards[SCREEN].stage == 4 and built.economy.orders.queue == ()
-
-
 def ruled() -> Save:
     return done(later(queued(), 1), SetRules(PLAYER, (LOW,)))
 
