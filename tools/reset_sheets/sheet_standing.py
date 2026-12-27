@@ -28,13 +28,13 @@ def problems(sheets: list[Sheet], words: list[Record], skills: set[str], opening
 
 def _card(card: Record, items: set[str], skills: set[str | None], rates: set[str], names: Names) -> Iterator[str]:
     if "kind" not in card:
-        yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "retired_by", "share_to", "by_itself", "pool", "out_of") if key in card)
+        yield from (f"{key} is only for a standing card" for key in ("takes", "makes", "meets", "retired_by", "share_to", "by_itself", "pool", "out_of") if key in card)
         return
     if card["kind"] != "standing":
         yield f"no kind of card called {card['kind']}"
     if card["stages"] is not None or card["inputs"]:
         yield "a standing card has no stages and no inputs"
-    if not card.get("makes"):
+    if not card.get("makes") and "meets" not in card:
         yield "it makes nothing"
     for entry in [*card.get("takes", []), *card.get("makes", [])]:
         if entry["what"] not in items:
@@ -85,11 +85,13 @@ def _stores(items: dict[str, Record], made: set[str]) -> Iterator[str]:
 
 
 def needs(sheets: list[Sheet], rows: list[Record], words: list[Record]) -> Iterator[str]:
-    """A need of the town's comes on by fires, stores and jobs that there are."""
+    """A need of the town's comes on by fires, stores and jobs that there are, and a job that meets one is in its list."""
     rates = {f"{s.id}/{r['id']}" for s in sheets for r in s["rates"]}
     items = {w["id"] for w in words if w["kind"] == "item"}
-    cards = {c["id"] for s in sheets for c in s["play"]}
+    cards = {c["id"]: c for s in sheets for c in s["play"]}
     for row in rows:
         named = [(r, rates) for on in row["on"] for r in on.get("of", [])] + [(on["empty"], items) for on in row["on"] if "empty" in on]
         yield from (f"need {row['id']}: there is no {name}" for name, known in named if name not in known)
         yield from (f"need {row['id']}: no card called {c}" for c in row["met_by"] if c not in cards)
+    met = {(row["id"], c) for row in rows for c in row["met_by"]}
+    yield from (f"card {i}: it isn't in the list of what meets {c['meets']['need']}" for i, c in cards.items() if "meets" in c and (c["meets"]["need"], i) not in met)
