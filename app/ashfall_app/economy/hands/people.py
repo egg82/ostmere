@@ -1,7 +1,5 @@
-"""Whose hands there are, and what each pair does with its time (EN52, EN81, EN97). An hour of somebody's day goes first to a job
-they are out on, then to their crew's work, then to their own mix, and then to the town's cards. A store that a job of theirs alone
-waits for comes before the crew's work, unless the player set the mix (format.md, "Crews"). What one of those can't use falls
-to the next, but what a mix leaves idle stays idle, and nobody's hours on a mix that the player set go to the town's cards."""
+"""Whose hands there are, and what each pair does with its time (EN52, EN81, EN97): first a job they are out on, a store that their own
+job waits for, their crew's work, their mix, the town's cards. What can't be used falls to the next, but idle in a mix stays idle, and nobody on a mix the player set does the town's."""
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
@@ -197,9 +195,8 @@ class Folk:
         own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also)
-        unset = who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)
-        first_made = makers(self.town, who, lambda named: self._is(named, who), (*open_, *theirs)) if unset else ()
-        return (*alike(firsts(self.town, who, self.own(who))), *alike(first_made), *work, *own, *(alike(open_) if unset else ()))
+        made = alike(makers(self.town, who, lambda named: self._is(named, who), (*open_, *theirs))) if (unset := who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)) else ()
+        return (*alike(firsts(self.town, who, self.own(who))), *made, *work, *own, *(alike(open_) if unset else ()))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""

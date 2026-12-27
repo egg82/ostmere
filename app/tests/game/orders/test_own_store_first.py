@@ -49,7 +49,7 @@ def holding(save: Save, made: Catalogue, poles: int) -> Save:
 def hands_of(save: Save, made: Catalogue, who: PersonId) -> Mapping[CardId, Fraction]:
     """What `who` does first."""
     at = desk(save, made, Seam()).at.town
-    return next((w.plans[0] for w in hands_now(at) if w.plans and who in (p for p, _ in w.people)), {})
+    return next((w.plans[0] for w in hands_now(at) if w.plans and who in (p for p, _ in w.people)), dict[CardId, Fraction]())
 
 
 def built(save: Save, card: CardId = BAY) -> bool:
