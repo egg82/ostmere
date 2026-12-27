@@ -309,3 +309,5 @@
 {"id": "high_fires", "kind": "upside", "text": "better odds against the wolves", "where": "cards", "serves": "SC23", "from": "new"}
 {"id": "queue_times", "kind": "state", "text": "{card} ×{n}", "where": "the list under Next: a job that is in it more than once in a row", "serves": "SC23", "from": "new"}
 {"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next, in a mix and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}
+{"id": "somebody_idle", "kind": "state", "text": "somebody is idle", "where": "the Town tab, for a screen reader only, while the red dot is on it", "serves": "SC72", "from": "new"}
+{"id": "hands_idle", "kind": "state", "text": "your hands are idle", "where": "the Tasks tab, for a screen reader only, while the red dot is on it", "serves": "SC72", "from": "new"}

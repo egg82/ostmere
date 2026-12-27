@@ -2562,6 +2562,14 @@
     "text": "Search"
    },
    {
+    "word": "somebody_idle",
+    "text": "somebody is idle"
+   },
+   {
+    "word": "hands_idle",
+    "text": "your hands are idle"
+   },
+   {
     "word": "feedback_open",
     "text": "Feedback"
    },
