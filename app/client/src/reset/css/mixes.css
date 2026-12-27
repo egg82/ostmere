@@ -144,6 +144,7 @@
 :is(.mt-job, .mt-part) .card-fill.whole { width: 100%; animation: none; }
 :where([data-motion="off"]) :is(.mt-job, .mt-part) .card-fill { animation: none; }
 .mt-users { flex: 1 0 100%; margin: 0; padding: 0 .65rem .25rem; color: var(--ink-dim); font-size: var(--t-meta); overflow-wrap: anywhere; }
+.mt-idle { flex: 1 0 100%; margin: 0; padding: 0 .65rem .25rem; color: var(--ink); font-size: var(--t-meta); }
 .mix-head > .th-slot { display: flex; min-width: 0; }
 .mix-head .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
 .mix-head > .refused:empty { display: none; }
