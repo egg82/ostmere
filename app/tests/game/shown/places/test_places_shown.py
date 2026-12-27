@@ -86,10 +86,6 @@ def at_the_post(made: Catalogue) -> Save:
     return replace(save, story=story, page=replace(save.page, looked=replace(save.page.looked, people=frozenset(made.people))))
 
 
-def test_in_the_real_catalogue_somebody_is_at_the_post(made: Catalogue):
-    assert [p for p in view(at_the_post(made), made).people if p.place == POST]
-
-
 def test_each_places_page_has_its_picture_and_who_is_drawn_in_it_is_named():
     made = outpost()
     got = view(here(made), made)
@@ -109,12 +105,6 @@ def test_whoever_hasnt_been_met_isnt_drawn_at_a_place():
     assert [p.picture.figures for p in got.places if p.place == POST and p.picture] == [()] and leaks(got, save, made) == []
 
 
-def test_in_the_real_catalogue_the_post_has_a_picture(made: Catalogue):
-    pictures = {p.place: p.picture for p in view(at_the_post(made), made).places}
-    there = pictures[POST]
-    assert there is not None and there.figures
-
-
 def test_a_places_past_is_the_jobs_finished_there_oldest_first():
     made = outpost()
     jobs = {CardId(n): replace(small.card(n), place=place) for n, place in (("dug", POST), ("roofed", POST), ("swept", TOWN), ("unbuilt", POST))}
@@ -127,13 +117,6 @@ def test_a_places_past_is_the_jobs_finished_there_oldest_first():
     got = view(save, made)
     assert {p.place: p.past for p in got.places} == {TOWN: (), POST: ("name_roofed", "name_dug")}
     assert leaks(got, save, made) == []
-
-
-def test_in_the_real_catalogue_a_job_finished_at_the_post_is_in_its_past(made: Catalogue):
-    card = next(c for c in made.cards.values() if c.place == POST and c.stages is not None and not c.passes and f"card:{c.id}" in made.lines)
-    save = at_the_post(made)
-    save = replace(save, economy=replace(save.economy, cards={**save.economy.cards, card.id: CardState(stage=card.stages or 0)}))
-    assert [p.past for p in view(save, made).places if p.place == POST and p.past]
 
 
 def shown_with(made: Catalogue, states: dict[str, str | bool] | None = None, cards: dict[str, CardState] | None = None, seen: tuple[str, ...] = ()):

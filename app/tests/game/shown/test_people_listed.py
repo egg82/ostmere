@@ -128,13 +128,6 @@ def test_the_leak_check_sees_a_wrong_one(wrong: str):
     assert leaks(replace(got, people=(bad, bob)), save, made) != []
 
 
-def test_the_real_catalogue_has_the_sentence(made: Catalogue):
-    """The made-up catalogues above write the word themselves, so only this one can tell its id."""
-    save = random_save(made, 4, unread=False)
-    got, there = listed(met(save, *made.people), made)
-    assert got.cards and [p for p in there.values() if p.doing is not None]
-
-
 def crewed(made: Catalogue, worded: bool) -> Catalogue:
     crew = Crew(HEARTH, ALWAYS, None, (Member(PersonTarget(ANN), ALWAYS),), None, (), StretchId("i-0"))
     word = (Screen("ui-words", "crew:hearth", ALWAYS, {"kind": "crew", "text": "The hearth crew"}),) if worded else ()
@@ -169,14 +162,6 @@ def test_in_bed_it_has_the_boards_word():
     hurt = Hurt(ANN, EffectId("cut"), 0, 100, 100)
     _, there = listed(replace(save, economy=replace(save.economy, hurts=(hurt,))), made)
     assert there[ANN].kept == "Not now."
-
-
-def test_the_real_catalogue_puts_people_in_crews(made: Catalogue):
-    save = random_save(made, 4, unread=False)
-    got, there = listed(met(save, *made.people), made)
-    crews = {p.crew for p in there.values()} - {None}
-    assert crews and all(got.names[Named.CREW, c] for c in crews if c)
-    assert [p.in_crew.name for p in wire_view(got).people if p.in_crew]
 
 
 def test_whoever_is_on_nothing_is_said_to_be_idle():

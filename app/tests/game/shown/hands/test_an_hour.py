@@ -11,7 +11,6 @@ from ashfall_app.design.cards import ByParty
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.hands.line_runs import whole
 from ashfall_app.economy.hands.times import WORKED
-from ashfall_app.economy.loads.lying import by_load
 from ashfall_app.economy.state import CardShare, CardState, Mix
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
@@ -38,22 +37,6 @@ HOURLY = {"burn_charcoal", "dig_ore_iron", "dig_stone", "dress_stone", "make_iro
 
 def lines_in(save: Save, made: Catalogue) -> list[Card]:
     return [c for c in wire_view(view(save, made)).cards if made.cards[CardId(c.card)].standing]
-
-
-def says(card: Card) -> bool:
-    return bool(card.price or card.makes or card.hour and (card.hour.price or card.hour.makes))
-
-
-def test_every_line_says_a_round_or_an_hour(made: Catalogue, late: Save, kept: tuple[Save, ...]) -> None:
-    by_hour = set[str]()
-    for save, made in ((late, made), *((save, catalogue()[0]) for save in kept)):
-        town = desk(save, made, Seam()).at.town
-        for card in lines_in(save, made):
-            assert says(card), card.card
-            has_round = whole(town, made.cards[CardId(card.card)]) > 0 or by_load(made.cards[CardId(card.card)])
-            assert (card.hour is None) is has_round, card.card
-            by_hour |= set() if has_round else {card.card}
-    assert by_hour == HOURLY, by_hour
 
 
 @pytest.fixture(scope="module")

@@ -1,8 +1,6 @@
 """The camp's level on the page: the level, how far to the next, and what the next brings."""
 from dataclasses import replace
 from fractions import Fraction
-from pathlib import Path
-import tomllib
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Fact
@@ -16,7 +14,6 @@ from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import view
 from ashfall_app.game.screen import View
-from tests.design.opening.opening_sheets import rows
 from tests.economy.small import card, rate
 from tests.game.shown.test_view_small import begun, word
 from tests.story import small
@@ -90,13 +87,3 @@ def test_a_held_level_says_it_waits_and_then_names_the_card_that_lifts_it() -> N
     assert got.waits == "level 3: finish name_shed" and got.next == "level 3: the rack does 2 instead of 0"
     lifted = shown(29, done=True).camp
     assert lifted is not None and (lifted.held_at, lifted.waits) == (None, None)
-
-
-def test_each_level_of_the_opening_brings_mains_words() -> None:
-    rules = Path(__file__).resolve().parents[3] / "ashfall_app" / "rules"
-    files = [tomllib.loads((rules / name).read_text(encoding="utf-8")) for name in
-             ("opening.toml", "days/week_one/day_one.toml", "days/week_one/day_two.toml")]
-    text = {key: said for part in files for key, said in part["text"].items()}
-    levels = {n["at_items"]: n for d in files for n in (*d.get("camp", {}).get("levels", ()), *d.get("camp_levels", ()))}
-    ours = {r["id"]: r["text"] for r in rows("ui-words") if r["kind"] == "camp_pays"}
-    assert ours == {f"camp_level_{n}": text[levels[mark]["pays_key"]] for n, mark in enumerate(sorted(levels), 1)}

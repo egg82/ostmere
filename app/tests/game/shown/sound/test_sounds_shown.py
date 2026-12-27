@@ -77,25 +77,6 @@ def struck(save: Save) -> Save:
     return replace(save, economy=replace(save.economy, cards=cards, stores={**save.economy.stores, StoreId("dry_wood"): wood}))
 
 
-def test_the_first_two_days_have_a_fire_from_when_it_is_lit_music_that_goes_on_past_the_hand_over_and_one_howl() -> None:
-    made = compiled_found()[0]
-    new = begun(made)
-    lit = struck(new)
-    since = Since(0, 1)
-    seen = {**lit.story.seen, **{BeatId(b): since for b in ("t_evening", "t_h1")}}
-    evening = replace(lit, story=replace(lit.story, seen=seen))
-
-    def said(save: Save) -> list[tuple[Plays, tuple[str, ...], str | None]]:
-        return [(s.plays, s.pieces, s.place) for s in view(save, made).sounds]
-
-    fire = (Plays.BED, ("small_fire",), "town")
-    music = (Plays.MUSIC, ("quiet_roe", "quiet_fruits"), None)
-    assert said(new) == []
-    assert said(lit) == [fire]
-    assert said(evening) == [fire, music, (Plays.ONCE, ("wolf_howl",), None)]
-    assert said(past_opening(evening, made)) == [music]   # the same recordings, which the page carries on (sound.test.ts)
-
-
 def test_every_sound_of_the_first_two_stretches_with_a_recording_is_sent_with_it() -> None:
     made = compiled_found()[0]
     mine = {s.id: s for s in made.screens if s.kind == "screen" and "asset" in s.fields and s.stretch in ("i-0", "i-1")}

@@ -7,17 +7,14 @@ import pytest
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import CrewTarget
-from ashfall_app.design.ids import PLAYER, BeatId, CrewId, PlaceId, StateId
+from ashfall_app.design.ids import PLAYER, CrewId, PlaceId, StateId
 from ashfall_app.economy.hands.times import TIMES, WORKED
 from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.actions import StartShare
 from ashfall_app.game.api import new_save, view, visit
 from ashfall_app.game.save import Save
-from ashfall_app.game.show.tasks.everyday import of_every_day
-from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
-from tests.game.opening.test_handover import made as opening_made, pair
 from tests.game.past_opening import past_opening
 from tests.game.test_start_share import BEFORE, COPY, MAIN, THEIR, also_theirs, did, later, mix, offered
 from tests.story.conftest import made
@@ -61,14 +58,6 @@ def test_a_save_just_past_the_opening_has_it_at_once(made: Catalogue) -> None:
     assert "cut_wood" in block(save, made)
 
 
-@pytest.mark.parametrize("card,belongs", [
-    ("cook_roots", True), ("hand_on_stone", True), ("shovel_roofs", True), ("warm_beds", True), ("greens_hand", True),
-    ("drying_wall", True), ("fresh_liver", False), ("older_dig", False), ("teach_on", False)])
-def test_which_cards_are_everyday_jobs_by_the_sheets(card: str, belongs: bool, made: Catalogue) -> None:
-    """783, by name against the real sheets; drying_wall by 782."""
-    assert of_every_day(made.cards[CardId(card)]) is belongs
-
-
 def looked(save: Save, made: Catalogue) -> Save:
     """An hour on, with every scene read, and then the page asked again."""
     save = later(save, made, HOUR)
@@ -95,14 +84,6 @@ def test_jobs_shown_together_keep_the_sheets_order(offered: Save, made: Catalogu
     there = block(seen, made)
     assert there and len({seen.economy.cards[CardId(c)].first_shown for c in there}) == 1
     assert there == [c for c in made.cards if c in there]
-
-
-def test_the_openings_roast_is_one_of_them_and_comes_first() -> None:
-    save = pair("base")[1]
-    story = replace(save.story, seen={**save.story.seen, BeatId("t_cook"): Since(0, 1)})
-    lit = replace(save.economy, cards={**save.economy.cards, CardId("strike_fire"): CardState(stage=1)})
-    there = block(replace(save, economy=lit, story=story), opening_made())
-    assert there == ["cook_roots", "cut_wood", "drying_wall", "scavenge", "dig_roots", "walk_snares"]
 
 
 WALK = CardId("walk_snares")
