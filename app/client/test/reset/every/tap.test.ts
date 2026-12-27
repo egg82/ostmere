@@ -92,6 +92,11 @@ assert.ok(open("x0"));
 assert.ok(sheet(p, "x0").querySelector(".card-start")!.textContent.includes("You: far trip"));
 assert.equal(sent.length, taken);
 
+// for a need alone that nobody can have now: dimmed, with that as its reason
+send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, blocked: { ...BUSY, reason: null, waits_for: ["unfelt" as const], unfelt: "hungry" } } : c)) });
+assert.ok(row(p, "x0").classList.contains("unready") && !row(p, "x0").classList.contains("ready"));
+assert.ok(needs("x0").includes("not hungry"), needs("x0"));
+
 // full: the tile says so by its own marks, whether or not the mix has the line, and nothing is said of the hands; the opened card says no more
 send(p, { ...view, cards: view.cards.map((c) => (c.card === "x0" ? { ...c, no_room: true, blocked: BUSY, ready_at: view.at + 100 } : c)) });
 assert.ok(row(p, "x0").classList.contains("unready"));

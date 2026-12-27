@@ -8480,7 +8480,8 @@
           "day",
           "days",
           "nothing",
-          "held"
+          "held",
+          "unfelt"
         ],
         "title": "Wait",
         "type": "string"
