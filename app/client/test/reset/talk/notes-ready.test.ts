@@ -1,5 +1,5 @@
-// A note that finds no clear gap covers a tile that can't be tapped now before one that can (SC53): a full phone's page, the note beside
-// the bar at its foot, and right over that bar the one job that can be tapped.
+// A note never lies on a button that can be pressed, nor on a tile that takes a tap (SC53): one that can't start may be covered. A full
+// phone's page, the note beside the bar at its foot, and right over that bar the one job that can be tapped.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { over, type Box } from "../../../src/reset/talk/place";
@@ -7,7 +7,8 @@ import { FakeEvent, fakeDocument } from "../../fake-dom";
 import { noteBox, page, payload, pressed, upNote, wait } from "../page";
 
 const quiet = payload<Wire["Shown"]>("quiet");
-const view: Wire["View"] = { ...quiet.view, questions: [], notes: [{ line: "a", text: "About a.", beside: { to: "part", id: "mix" }, links: [], leads: null }] };
+/** Every card takes a press of "Add to Next". */
+const view: Wire["View"] = { ...quiet.view, cards: quiet.view.cards.map((c) => ({ ...c, may_queue: true })), questions: [], notes: [{ line: "a", text: "About a.", beside: { to: "part", id: "mix" }, links: [], leads: null }] };
 let clock = 0;
 const p = await page(["quiet"], (s) => { s.open = () => Promise.resolve({ ...quiet, view }); }, () => (clock += 10_000));
 
@@ -49,7 +50,17 @@ for (const [line, part] of [["b", "mix"], ["r", "rules"]] as const) {
   const stood = await beside(line, part, null);
   assert.ok(!over(stood, under(511)), `the note of ${part} lies on a tile that the mix works: ${JSON.stringify(stood)}`);
 }
-assert.ok(over(await beside("c", "mix", tiles[2]!.querySelector(":scope > .card-tap")!.dataset["card"]!), under(511)), "a tile in the player's hands holds it off");
+assert.ok(!over(await beside("c", "mix", tiles[2]!.querySelector(":scope > .card-tap")!.dataset["card"]!), under(511)), "a tile in the player's hands takes one more, and holds it off too");
+
+// a tile under a flat face: its button "Add to Next" holds the note off, and so does a tile that waits for the hands, which adds one
+const way = tiles[2]!.querySelector(":scope > .card-queue")!;
+assert.equal(way.hidden, false);
+set(way, under(440));
+mark("unready");
+assert.ok(!over(await beside("y", "mix", null), under(440)), "the note lies on Add to Next");
+set(way, under(0));
+mark("busy");
+assert.ok(!over(await beside("z", "mix", null), under(511)), "the note lies on a tile whose tap goes into Next");
 
 // every place by its thing lies on a job that can be tapped (a phone's page full of them): the note waits, and comes once one doesn't
 [[0, 620], [690, 4000]].forEach(([top, height], i) => set(taps[i]!, { left: 0, top: top!, width: 4000, height: height! }));
@@ -57,11 +68,12 @@ mark("ready");
 tiles.forEach((tile) => { tile.classList.remove("unready"); tile.classList.add("ready"); });
 p.held.take({ kind: "view", view: { ...view, actions: (view.actions += 1), notes: [{ ...view.notes[0]!, line: "w" }] } });
 await wait(20);
-tiles.forEach((tile) => tile.classList.add("ready"));
+tiles.forEach((tile) => { tile.classList.remove("unready"); tile.classList.add("ready"); });
 fakeDocument.body.dispatchEvent(new FakeEvent("click"));
 await wait(20);
 assert.equal(noteBox().hidden, true, `the note lies on a job that can be tapped, at ${noteBox().style.top}`);
-tiles.forEach((tile) => tile.classList.remove("ready"));
+mark("unready");
+tiles.forEach((tile) => { tile.classList.remove("ready"); tile.classList.add("unready"); });
 fakeDocument.body.dispatchEvent(new FakeEvent("click"));
 await wait(20);
 assert.equal(upNote(), "w");
