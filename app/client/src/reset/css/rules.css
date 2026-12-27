@@ -66,6 +66,7 @@
 .rule-sheet .group-title:empty { display: none; }
 .rule-sheet .mix-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8rem, 40%)), 1fr)); gap: 4px; padding: 0; }
 .rule-sheet .mix-tile { background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
+.rule-sheet .tile-name { white-space: normal; overflow-wrap: anywhere; }
 .rule-sheet .mix-tile.stopped .tile-name { color: var(--ink-dim); }
 .rule-sheet .tile-note { display: block; font-size: var(--t-meta); }
 .rule-sheet .tile-note:empty { display: none; }
