@@ -164,8 +164,10 @@ like earlier choices coming back to you throughout your play. Players love that,
 later, sometimes repeatedly, especially when it's clear that it's a choice they did (though ... they also have to know
 their choices have consequences, but without spoiling the story; gotobeds does this well, but it's a shorter game)").
 Extends S18, which asks for one mark per choice. Over five months one mark is forgotten.
-- **Told at the choice.** The card gives the cost and that something will follow, in plain words, and never what the story
-  does with it ("Marian will remember which you chose" is a kind, never an event). Two answers are never the same thing underneath.
+- **Shown, not told** (owner, 2026-12-26: "I would say show-don't-tell", and "there's a balance between "make the choice clear"
+  and "shove it down their throat""). The card gives what each answer costs and does now, clearly enough to tell them apart. It never
+  says that something will follow or how somebody will take it: a look or an act in a scene shows that. Only the first question of
+  the game says, once, that choices come back (`card_stay_told`). Two answers are never the same thing underneath.
 - **Echoes have a spread.** A real choice (an offer that changes a person, a place or a price; a pick) is heard soon after,
   again in a later act, and at the finale or close. Small daily answers need only their S18 mark.
 - **Some echoes do something.** At least part of them change what is possible: who turns up, what is offered, what a job

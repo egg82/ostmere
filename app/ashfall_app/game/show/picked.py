@@ -12,10 +12,10 @@ from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
 from ...economy.limits.floors import spare
 from ...economy.needs.cures import unfelt
-from ...economy.stages import runs_by_tap, takes_hands
+from ...economy.stages import held_word, runs_by_tap, takes_hands
 from ...economy.state import Trip
 from ...economy.stores import Town, amount_in
-from ...engine.core.ids import CardId, StoreId
+from ...engine.core.ids import CardId, LineKey, StoreId
 from ..actions import Refusal, Why
 
 WHY = {parties.Why.BUSY: Why.BUSY, parties.Why.LEFT_OUT: Why.LEFT_OUT, parties.Why.GONE: Why.GONE, parties.Why.HURT: Why.HURT}
@@ -86,6 +86,8 @@ def out_on(town: Town, who: PersonId) -> CardId | None:
 
 def lacks(town: Town, card: Card) -> Refusal | None:
     """Why a tap of a card that has the hands starts nothing. None too for any other of a later stretch, which keeps the tap."""
+    if held := held_off(town, card):
+        return held
     others = tuple(why for why in waits(town, card) if why is not Wait.TAP)
     later = card.stretch != OPENING and (runs_by_tap(card) or takes_hands(card, town.facts))
     if card.stretch != OPENING and not later:
@@ -99,6 +101,14 @@ def lacks(town: Town, card: Card) -> Refusal | None:
         return Refusal(Why.BUSY, card=busy, unfelt=unfelt(town, card)) if busy else None
     return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(
         Why.GREYED, waits=others, card=card.id)
+
+
+def held_off(town: Town, card: Card) -> Refusal | None:
+    """A job that a flag keeps back and nobody is on, with the flag's word as the reason."""
+    word = held_word(town.plan.catalogue, town.facts, card.id)
+    if not word or (busy_with(town) == card.id if card.standing else Wait.HELD not in waits(town, card)):
+        return None
+    return Refusal(Why.GREYED, line=LineKey(f"state:{word}"), waits=(Wait.HELD,))
 
 
 def _line_lacks(town: Town, card: Card) -> Refusal | None:
@@ -141,5 +151,7 @@ def _cant_start(town: Town, card: Card, takes: Mapping[StoreId, int]) -> Refusal
     short = _short_of(town, card, takes)
     if short:
         return Refusal(Why.SHORT, short=short)
+    if held := held_off(town, card):
+        return held
     others = tuple(why for why in waits(town, card) if why not in (Wait.PARTY, Wait.PILE))
     return Refusal(Why.GREYED, waits=others) if others else None

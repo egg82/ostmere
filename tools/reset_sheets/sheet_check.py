@@ -168,7 +168,8 @@ def _offers(sheet: Sheet, names: Names) -> Iterator[str]:
                 yield from (f"offer {offer['id']}: no line {i}" for i in [*a["card"], *greys_of(a, "line")] if i not in ids)
                 yield from (f"offer {offer['id']}: {a['id']}: {w}" for when in greys_of(a, "when") for w in names.wrong(when))
                 yield from (f"offer {offer['id']}: {a['id']}: {w}" for w in _cases(a.get("cost", {}), "cost", names))
-        if offer.get("told") not in ids and ("told" in offer or sheet.id != OPENING):
+        told_due = offer["told"] is not None if "told" in offer else sheet.id != OPENING
+        if told_due and offer.get("told") not in ids:
             yield f"offer {offer['id']}: no line {offer.get('told')}"
         if f"row:{offer['id']}" not in said and not _asks(sheet, offer):
             yield f"offer {offer['id']}: no line asks it in a closed row"

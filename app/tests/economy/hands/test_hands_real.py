@@ -72,8 +72,20 @@ def test_the_claim_on_the_beds_works_them_at_a_full_store_too(made: Catalogue) -
     for share in (0, 5000):
         mix = Mix(MixId("own"), "own", (CardShare(beds, share), CardShare(dig, 10_000 - share)))
         loop = Played(replace(holding(pale_ash=36), mixes=(mix,), days={PLAYER: Day(mix.id)}), small, FACTS)
-        assert went(loop, 0).now().table.each[PLAYER].get(beds) == (Fraction(1, 2) if share else Fraction(3, 20))
+        assert went(loop, 0).now().table.each[PLAYER].get(beds) == (Fraction(1, 2) if share else Fraction(4, 24))
         assert there(went(loop, 24).economy, "pale_ash") == 36 and loop.economy.cards[beds].stage == (3 if share else 1)
+
+
+@pytest.mark.parametrize("claim,hand_hours", [("i-5/r_stones", 4), ("i-6/r_working", 4)])
+def test_a_claim_in_hours_takes_that_many_of_the_day_before_the_mix(made: Catalogue, claim: str, hand_hours: int) -> None:
+    """95a, format.md "Rates": a day is 24 hand-hours, and what a claim leaves is what the mix shares out."""
+    held = made.effects[EffectId(claim)]
+    small = replace(made, cards={c: replace(made.cards[CardId(c)], when=ALWAYS) for c in (CardId("cut_wood"), CardId("dig_clay"))},
+                    people={}, questions={}, crews=(), effects={held.id: replace(held, when=ALWAYS)})
+    mix = Mix(MixId("own"), "own", (CardShare(CardId("cut_wood"), 5000), CardShare(CardId("dig_clay"), 5000)))
+    loop = Played(replace(holding(), mixes=(mix,), days={PLAYER: Day(mix.id)}), small, FACTS)
+    mine = loop.now().table.each[PLAYER]
+    assert mine == {"cut_wood": Fraction(1, 2), "dig_clay": Fraction(1, 2) - Fraction(hand_hours, 24)}
 
 
 def test_a_face_holds_two(made: Catalogue) -> None:

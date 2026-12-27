@@ -1,4 +1,4 @@
-{"id": "card_press_told", "in": "card:o_press", "seq": 1, "who": "telling", "when": "always", "text": "They'll do what you say, and what they bring home will depend on it.", "from": "new"}
+{"id": "card_press_told", "in": "card:o_press", "seq": 1, "who": "telling", "when": "always", "text": "They'll do what you say.", "from": "new"}
 {"id": "btn_press_back.v2", "in": "card:o_press", "seq": 10, "who": "telling", "when": "on_push", "text": "Turn back now", "from": "new"}
 {"id": "btn_press_back", "in": "card:o_press", "seq": 10, "who": "telling", "when": "always", "text": "Tell them to turn back", "from": "new"}
 {"id": "card_press_back.v2", "in": "card:o_press", "seq": 11, "who": "telling", "when": "on_push", "text": "You all go home from here. Nobody's hurt. The food that's left is lost to the cold, and you only find out what freezes first. More of it freezes while you decide.", "from": "new"}

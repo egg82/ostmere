@@ -19,6 +19,7 @@ from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
 from .claims import after_claims, parts_of
+from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, retired, runs, shares_now, shares_of
 from .pace import fit
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
@@ -116,7 +117,7 @@ class Folk:
 
     def _can_run(self, card: Card) -> bool:
         if card.standing is not None:
-            return not card.standing.by_itself and self.town.facts.holds(card.when) and not retired(self.town, card.id)
+            return not card.standing.by_itself and self.town.facts.holds(card.when) and not retired(self.town, card.id) and not held_line(self.town, card.id)
         state = state_of(self.town.economy, card.id)
         if card.passes or not under_way(state) or state.ends is not None or state.held or finished(state, card) or not is_open(self.town, card):
             return False

@@ -49,6 +49,13 @@ def test_a_running_rate_of_any_kind_needs_a_name(on: str) -> None:
     assert sources.problems(broken("r_hearth", {"acts": acts | {"on": on}, "shown_as": None}), UI, OWN) == [f"{SHEETS[AT].id}: rate r_hearth: {UNNAMED}"]
 
 
+@pytest.mark.parametrize(("change", "wrong"), [({"on": "cap", "per": None}, True), ({"on": "store", "per": "hour"}, True), ({"on": "store", "per": "once"}, False)])
+def test_nothing_runs_on_a_find_and_it_has_no_limit(change: Record, wrong: bool) -> None:
+    acts: Record = next(r for r in SHEETS[0]["rates"] if r["id"] == "r_hearth")["acts"]
+    found = sources.problems(broken("r_hearth", {"acts": acts | {"of": "beams"} | change}), UI)
+    assert (f"{SHEETS[0].id}: rate r_hearth: beams is a find, and nothing runs on it" in found) is wrong
+
+
 def test_a_source_with_no_name_is_found_from_the_sheets_own_check() -> None:
     assert f"{SHEETS[AT].id}: rate r_hearth: {UNNAMED}" in fields.problems(broken("r_hearth", {"shown_as": None}), ROOT)
 

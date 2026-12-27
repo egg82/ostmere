@@ -6,7 +6,7 @@ import { placeOf } from "../head/storeorder";
 import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { wide } from "../frame/scroll";
 import type { Screen, ScreenContext, View } from "../shell/screen";
-import { realStores } from "../shell/parts";
+import { storesListed } from "../shell/parts";
 import { CardRow } from "../work/card";
 import { counter } from "../work/count";
 import { Looked } from "../work/looked";
@@ -94,7 +94,7 @@ class PlacePage implements Screen {
     const at = view.places.find((p) => p.place === id);
     this.drawHead(view, at);
     this.drawPeople(view, at);
-    const held = realStores(view).filter((s) => id === TOWN || placeOf(s) === id);
+    const held = storesListed(view).filter((s) => id === TOWN || placeOf(s) === id);
     this.storeList.draw(view, held);
     this.part(this.stores, held.length > 0);
     this.stores.head.hidden = new Set(held.map(placeOf)).size > 1;   // the places' own names stand instead

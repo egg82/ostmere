@@ -443,6 +443,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -481,6 +482,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -519,6 +521,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -552,6 +555,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -590,6 +594,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -628,6 +633,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -675,6 +681,7 @@
     ],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -716,6 +723,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null

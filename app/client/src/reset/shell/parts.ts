@@ -2,6 +2,7 @@
 // a mix or a rule, `ledger` brings the stores, and `book` the Book.
 import type { Store } from "../head/rates";
 import { lengthen, scrollPageBy, wide } from "../frame/scroll";
+import { heldAt } from "./amounts";
 import type { View } from "./screen";
 
 const PARTS = ["mix", "ledger", "book", "camp"] as const;
@@ -21,7 +22,9 @@ export const townOpen = (view: View): boolean => view.opened === null || view.pe
 export const realStores = (view: View): Store[] => view.stores.filter((s) => s.rated);
 
 /** The stores that have a page. */
-export const storesShown = (view: View): Store[] => (partOpen(view, "ledger") ? realStores(view) : []);
+/** Those that a list of stores has: a find with none left isn't there (SC46). */
+export const storesListed = (view: View): Store[] => realStores(view).filter((s) => !s.find || s.now !== null && heldAt(s.now, view.at) > 0);
+export const storesShown = (view: View): Store[] => (partOpen(view, "ledger") ? storesListed(view) : []);
 
 /** What is on screen under `screen`, below `top`, is where it was once the call that this answers is made, if a part opened in between. */
 export function keepReading(was: View | null, view: View, screen: HTMLElement, top: number): () => void {

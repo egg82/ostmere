@@ -24,7 +24,7 @@ from .hands.by_share import by_share
 from .hands.mixes import has_share
 from .nights.lamps import NIGHT_FACE, SHUT, face_shuts
 from .limits.runs import spent_on
-from .stages import between, by_level, finished, goes, needs_met, own_days, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
+from .stages import between, by_level, finished, goes, held_word, needs_met, own_days, players_start, runs_by_tap, started_once, takes_hands, takes_to_begin, taps
 from .state import CardState, Day, Economy, Finished, Trip
 from .limits.floors import spare
 from .skills.learning import came_back, drilled
@@ -53,6 +53,8 @@ class Wait(Enum):
     """It goes by itself, and not yet (EN89, EN90)."""
     NOTHING = "nothing"
     """As the card is set, nothing can come of it for whoever would go."""
+    HELD = "held"
+    """A flag holds it back (`waits` of states.jsonl)."""
 
 
 def state_of(economy: Economy, card: CardId) -> CardState:
@@ -111,6 +113,7 @@ def _had_them(town: Town, card: Card) -> bool:
 
 
 WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
+    (Wait.HELD, lambda town, card: held_word(town.plan.catalogue, town.facts, card.id) is not None),
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
     (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts) and not _had_them(town, card)),

@@ -16,7 +16,7 @@ from ..limits.rooms import has_begun, has_room, room_turns
 from ..settling.spans import moved, reaches
 from ..shares import NONE, WHOLE, Worker
 from ..skills.tops import faster
-from ..stages import runs_by_tap
+from ..stages import runs_by_tap, held_word
 from ..state import Day, Economy, Queued, QueuedRun, TapRule
 from ..stores import Town, amount_in, line_use
 from .days import stores_on
@@ -214,10 +214,17 @@ def price_of(town: Town, card: CardId) -> Mapping[StoreId, int]:
     return needs_of(town, rest_of(town.economy, card)) or {}
 
 
+def held_line(town: Town, card: CardId) -> bool:
+    """A flag holds it and nobody is on it: who is on it finishes the round, a tap's or a rule's, and starts no other."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    on_it = has_hands(town.economy, card) or has_begun(town, card) and day.bars.get(card, 0) > 0
+    return not on_it and held_word(town.plan.catalogue, town.facts, card) is not None
+
+
 def can_begin(town: Town, card: CardId) -> bool:
     """The stores hold all that the rest of the bar takes, as they must for a card's price, and one that it makes has room.
     The line that a rule has the hands on has begun."""
-    if not _open(town, rest_of(town.economy, card)):
+    if not _open(town, rest_of(town.economy, card)) or held_line(town, card):
         return False
     return has_begun(town, card) or all(spare(town, store) >= n for store, n in price_of(town, card).items())
 

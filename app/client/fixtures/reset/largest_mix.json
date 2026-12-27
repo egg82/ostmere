@@ -2221,6 +2221,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2259,6 +2260,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2297,6 +2299,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2330,6 +2333,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2368,6 +2372,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2406,6 +2411,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2453,6 +2459,7 @@
     ],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2494,6 +2501,7 @@
     "split": [],
     "rated": true,
     "rounded_up": false,
+    "find": false,
     "went_out": [],
     "untimed": false,
     "wolves": null
@@ -2929,6 +2937,7 @@
       "laid_units": 0
      }
     ],
+    "held": null,
     "all_day": false
    },
    {
@@ -2937,7 +2946,8 @@
     "name": "Repaint the long fence behind the bakery (3)",
     "done_work": 3600,
     "work": 7200,
-    "lacks": []
+    "lacks": [],
+    "held": null
    },
    {
     "kind": "mix",

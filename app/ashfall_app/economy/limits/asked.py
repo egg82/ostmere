@@ -20,7 +20,7 @@ def has_room(town: Town, store: StoreId) -> bool:
 
 def _takes(town: Town, store: StoreId, *marks: Mark) -> bool:
     """The game shows it, and a share is of a cap: a store with none has amounts alone (SC75)."""
-    return store in town.plan.catalogue.shown_stores and (has_room(town, store) or not any(isinstance(m, ShareMark) for m in marks))
+    return store in town.plan.catalogue.shown_stores - town.plan.catalogue.finds and (has_room(town, store) or not any(isinstance(m, ShareMark) for m in marks))
 
 
 def rule_fits(town: Town, rule: Rule) -> bool:

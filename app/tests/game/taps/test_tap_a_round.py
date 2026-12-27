@@ -24,7 +24,7 @@ from tests.story.conftest import made as whole
 
 __all__ = ["whole"]
 
-LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "cut_stakes", "smoke_meat", "walk_snares")
+LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "smoke_meat", "walk_snares")
 JOBS = ("hand_on_stone", "shovel_roofs")
 LATE = ("warm_beds", "greens_hand")
 MIX = MixId("m")

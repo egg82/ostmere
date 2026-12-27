@@ -488,6 +488,7 @@
 {"field": "of", "phrase": "piece_home", "kind": "state", "ids": ["piece_home"]}
 {"field": "of", "phrase": "player", "kind": "person", "ids": ["player"]}
 {"field": "of", "phrase": "player_is", "kind": "state", "ids": ["player_is"]}
+{"field": "of", "phrase": "poles", "kind": "store", "ids": ["poles"]}
 {"field": "of", "phrase": "pool_fish", "kind": "card", "ids": ["iii-7/pool_fish"]}
 {"field": "of", "phrase": "post", "kind": "crew", "ids": ["post"]}
 {"field": "of", "phrase": "post_bar", "kind": "state", "ids": ["post_bar"]}
@@ -561,7 +562,6 @@
 {"field": "of", "phrase": "spirit_still", "kind": "card", "ids": ["iii-8/spirit_still"]}
 {"field": "of", "phrase": "splice", "kind": "card", "ids": ["iii-1/splice"]}
 {"field": "of", "phrase": "splice", "rates": ["iii-1/r_rope_whole"], "kind": "card", "ids": ["ii-7/lift"]}
-{"field": "of", "phrase": "stakes", "kind": "store", "ids": ["stakes"]}
 {"field": "of", "phrase": "stamp_office_street", "kind": "place", "ids": ["game:stamp_office_street"]}
 {"field": "of", "phrase": "stand_board", "kind": "card", "ids": ["v-5/stand_board"]}
 {"field": "of", "phrase": "stayer", "kind": "state", "ids": ["stayer"]}

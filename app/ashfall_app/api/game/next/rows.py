@@ -35,6 +35,8 @@ class TapRow(Wire):
     """Stages of the card done in all."""
     lacks: list[Price]
     """The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none."""
+    held: Words | None
+    """Why a flag keeps it back. Null: none does, or somebody is on it."""
     all_day: bool
     """It is under way with the player's whole day: it is only read, and stays where it is while the others are moved."""
 
@@ -47,6 +49,8 @@ class RunRow(Wire):
     work: HandSeconds
     """The whole of the run."""
     lacks: list[Price]
+    """As on a tap's row."""
+    held: Words | None
     """As on a tap's row."""
 
 

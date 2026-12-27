@@ -36,7 +36,7 @@ def hauling(made: Catalogue, site: str, walkers: int, rates: tuple[str, ...] = (
     facts = {(Fact.OPENED, s): True for s in ("one", "ii-1", "ii-2")}
     facts |= {(Fact.STATE, "site"): site, (Fact.STATE, "player_is"): "town", (Fact.STAGE, "cook_pot"): 1}
     facts |= {(Fact.STATE, f"{p}_is"): "town" for p in people}
-    town = holding(**{"stones": 100, "stakes": 100, "meals": 900, **stock})
+    town = holding(**{"stones": 100, "poles": 100, "meals": 900, **stock})
     return Played(send(town, card.id, people) if walkers else town, only, facts)
 
 
@@ -94,14 +94,14 @@ def test_haulers_whose_strips_run_out_are_back_at_the_pot_from_then(made: Catalo
 
 def waiting(made: Catalogue, rates: tuple[str, ...] = (), **stock: int) -> Played:
     """The road's first load carried, with nothing in the store for the second."""
-    loop = hauling(made, "road", 3, rates, ("walk_1",), stones=8, stakes=10, **stock)
+    loop = hauling(made, "road", 3, rates, ("walk_1",), stones=8, poles=10, **stock)
     went(loop, 13)
     return loop
 
 
 def restocked(loop: Played) -> Played:
     now = loop.economy.time
-    stores = {**loop.economy.stores, "stones": put(units(8), now), "stakes": put(units(10), now)}
+    stores = {**loop.economy.stores, "stones": put(units(8), now), "poles": put(units(10), now)}
     return went(Played(replace(loop.economy, stores=stores), loop.plan.catalogue, loop.given), 0)
 
 

@@ -1,4 +1,3 @@
-{"id": "card_lost_told", "in": "card:o_lost", "seq": 1, "who": "telling", "when": "always", "text": "The people who set lamps with them will remember which you chose.", "from": "path"}
 {"id": "btn_lost_home", "in": "card:o_lost", "seq": 10, "who": "telling", "when": "lost_is=sybil", "text": "Carry her home", "from": "new"}
 {"id": "btn_lost_home.v2", "in": "card:o_lost", "seq": 10, "who": "telling", "when": "lost_is=giles", "text": "Carry him home", "from": "new"}
 {"id": "btn_lost_home.v3", "in": "card:o_lost", "seq": 10, "who": "telling", "when": "always", "text": "Carry her home", "from": "new"}

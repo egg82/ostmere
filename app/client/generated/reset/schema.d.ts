@@ -2208,6 +2208,8 @@ export interface components {
              * @description As on a tap's row.
              */
             lacks: components["schemas"]["Price"][];
+            /** @description As on a tap's row. */
+            held: components["schemas"]["Words"] | null;
         };
         /**
          * Said
@@ -2664,6 +2666,11 @@ export interface components {
              */
             rounded_up: boolean;
             /**
+             * Find
+             * @description It comes by a find: the page lists it after the others, and not at all with none left.
+             */
+            find: boolean;
+            /**
              * Went Out
              * @description What has gone out for want of it, in the order it went.
              */
@@ -2789,6 +2796,8 @@ export interface components {
              * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
              */
             lacks: components["schemas"]["Price"][];
+            /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
+            held: components["schemas"]["Words"] | null;
             /**
              * All Day
              * @description It is under way with the player's whole day: it is only read, and stays where it is while the others are moved.
@@ -3017,7 +3026,7 @@ export interface components {
          * @description Why a card's next stage hasn't started.
          * @enum {string}
          */
-        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing";
+        Wait: "light" | "heat" | "needs" | "pile" | "tap" | "party" | "day" | "days" | "nothing" | "held";
         /**
          * Waste
          * @description A card in the running mix whose store is full.

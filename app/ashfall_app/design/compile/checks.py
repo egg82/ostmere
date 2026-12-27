@@ -26,7 +26,7 @@ def problems(made: Catalogue, released: Mapping[str, Row], joins: frozenset[str]
     return (*checks_names.names(made), *checks_names.given(made), *checks_names.reached(made), *ruled(made), *counted(made), *hurt(made), *whole(made),
             *queued(made), *kept(made, released),
             *newcomers(made, released, joins), *worded(made), *stood(made), *besides(made), *told_apart(made), *after_scenes(made), *known_of(made), *row_of(made),
-            *linked(made), *placed(made), *works(made))
+            *linked(made), *placed(made), *works(made), *holding_back(made))
 
 
 def works(made: Catalogue) -> Iterator[str]:
@@ -217,6 +217,15 @@ def worded(made: Catalogue) -> Iterator[str]:
             for value in dict.fromkeys(v for c in setting.values for v in c.value):
                 if not _words(setting.state, value, words, made):
                     yield f"{card.stretch}/{card.id}: no words for {setting.state}={value}"
+
+
+def holding_back(made: Catalogue) -> Iterator[str]:
+    """A flag's `waits` are cards there are, and `waits_word` a word there is."""
+    words = {s.id for s in made.screens if s.kind == "ui-words"}
+    for state in made.states.values():
+        yield from (f"{state.stretch}/{state.id}: waits on {card}, which is no card" for card in state.waits if card not in made.cards)
+        if state.waits and f"state:{state.waits_word}" not in words:
+            yield f"{state.stretch}/{state.id}: no words for why its jobs wait"
 
 
 def _words(state: str, value: Value, words: set[str], made: Catalogue) -> bool:
