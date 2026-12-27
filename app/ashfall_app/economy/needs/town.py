@@ -32,15 +32,20 @@ def handed(town: Town) -> bool:
 
 def slower(town: Town) -> Fraction:
     """The percent that all the needs of now come to."""
-    return min(MOST, sum((on.slows for need in _needs(town) if (on := _counts(town, need))), NONE))
+    return min(MOST, sum((entry.slows for _, entry in on(town)), NONE))
 
 
 def at_pace(slows: Fraction) -> Fraction:
     return WHOLE - slows / 100
 
 
+def on(town: Town) -> tuple[tuple[TownNeed, NeedOn], ...]:
+    """Each need that is on with the entry that counts, in the sheet's order."""
+    return tuple((need, entry) for need in _needs(town) if (entry := _counts(town, need)))
+
+
 def felt(town: Town) -> frozenset[StateId]:
-    return frozenset(StateId(need.id) for need in _needs(town) if _counts(town, need))
+    return frozenset(StateId(need.id) for need, _ in on(town))
 
 
 def met(town: Town, table: Table, hour: Callable[[StoreId], int]) -> dict[str, int]:

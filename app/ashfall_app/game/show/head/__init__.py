@@ -9,12 +9,13 @@ from ....design.conditions import Atom, Condition, Fact
 from ....design.effects import Do, Effect, On, StoreTarget
 from ....design.evaluate import holds
 from ....design.ids import EffectId, StateId, StretchId
-from ....design.opening.needs import Need, NeedTold
+from ....design.opening.needs import Need, NeedTold, Tone
 from ....design.parts.levels import Level
 from ....design.parts.tap import Lead
 from ....design.records import Slot
 from ....design.saying.words import digits
 from ....economy.needs.cures import gives_burned
+from ....economy.needs.town import at_pace, handed, on as town_needs_on
 from ....economy.skills.learning import SkillNow, skill_of, skills_now
 from ....economy.skills.tops import NEW, reach, speed, steps
 from ....economy.state import Learned
@@ -60,7 +61,14 @@ def end(d: Desk) -> EndView | None:
 
 
 def felt(d: Desk) -> tuple[FeltView, ...]:
-    return tuple(_felt(d))
+    """The opening's needs, and from the hand-over on the town's."""
+    return tuple(_town_felt(d) if handed(d.at.town) else _felt(d))
+
+
+def _town_felt(d: Desk) -> Iterator[FeltView]:
+    for need, entry in town_needs_on(d.at.town):
+        yield FeltView(StateId(need.id), d.words.own[f"need:{need.id}"], d.words.own["need_cost:need_slows"].replace("{pct}", change(at_pace(entry.slows))),
+                       Tone(need.id))
 
 
 def _felt(d: Desk) -> Iterator[FeltView]:
