@@ -2,6 +2,7 @@
 // row opens `owner`'s day. What a card's own tile shows is not said again.
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
+import { inHand } from "../work/facts";
 import { dayLines, emptied, idleIn, idlePercent, nameOf, stalled } from "./facts";
 import { refOf } from "./shares";
 
@@ -40,6 +41,8 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
   const idle = idleIn(view, day.running === null ? null : view.bar, running?.parts ?? []);
   const still = stalled(ctx, view, day, running?.parts ?? []);
   const nothing = !waits && running !== undefined && emptied(view, running.parts);
+  // the player has mixes, none is on, and no job and no rule has the hands (984)
+  const off = view.mixes.length > 0 && running === undefined && day.job === null && !inHand(view);
   return {
     owner: day.owner,
     parts: begun.map((p) => nameOf(view, { mix: id, name: "", parts: [], retired: null }, refOf(p))),
@@ -48,7 +51,7 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
     then: active && (waits || running !== active) ? ctx.word("mix_after", { mix: active.name }) : "",
     draft: drafts.has(id) ? ctx.word("draft") : "",
     over: dayLines(ctx, view.bar).words.find((w) => w.over)?.text ?? "",
-    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : day.stands_idle ? ctx.word("idle") : "",
+    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : day.stands_idle || off ? ctx.word("idle") : "",
     stands: day.stands_idle,
     stopped: stoppedSaid(ctx, running),
   };
