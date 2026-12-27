@@ -1761,6 +1761,11 @@
             ],
             "description": "Why the rule that is to fill it sends nobody, as the page's own words name it."
           },
+          "all_day": {
+            "description": "It has the player's whole day: the strip stands with its time and its bar (SC78).",
+            "title": "All Day",
+            "type": "boolean"
+          },
           "nobody_on": {
             "description": "It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time.",
             "title": "Nobody On",
@@ -2094,6 +2099,7 @@
           "one_place",
           "every_job",
           "unfilled",
+          "all_day",
           "nobody_on",
           "no_room",
           "laid_for",

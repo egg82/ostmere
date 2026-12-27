@@ -2,7 +2,7 @@
 import { el, keyed, setText } from "../../ui/dom";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { firstFull, inHand } from "../work/facts";
+import { firstFull, inHand, shareDone, whenText, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
@@ -28,6 +28,15 @@ function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => v
 }
 
 interface Part { key: string; name: string; share: number | null; faded: boolean }
+
+/** A job that has the player's whole day stands with its time and its bar (SC78). */
+function lasts(ctx: ScreenContext, card: Card): Node[] {
+  const bar = el("span", "hands-bar"), done = el("i");
+  bar.setAttribute("aria-hidden", "true");
+  done.style.width = `${shareDone(card, ctx.now()) * 100}%`;
+  bar.append(done);
+  return [el("span", "hands-time", whenText(ctx, card) ?? ""), bar];
+}
 
 export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void): { node: HTMLElement; draw(view: View): void } {
   const node = el("div", "th th-head");
@@ -66,9 +75,9 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     }));
   }
 
-  function drawState(says: DaySays, job: string, full: string): void {
+  function drawState(says: DaySays, job: string, full: string, long: Node[]): void {
     const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", full]] as const;
-    state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " "]));
+    state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " ", ...(name === "hands-job" ? long : [])]));
     state.hidden = state.children.length === 0;
   }
 
@@ -99,7 +108,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, faded: false }))
         : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, faded: says.mix!.parts[i]?.faded ?? false })));
       const full = firstFull(view);
-      drawState(says, by ? "" : inHand(view)?.name ?? "", full ? ctx.word("hands_wasted", { item: full.name }) : "");
+      const job = by ? undefined : inHand(view);
+      drawState(says, job?.name ?? "", full ? ctx.word("hands_wasted", { item: full.name }) : "", job?.all_day ? lasts(ctx, job) : []);
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();
     },

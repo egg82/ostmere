@@ -235,6 +235,8 @@ class Card(Wire):
     """The rule for every job with one place fills it as things stand. Not while it waits for the player to send somebody."""
     unfilled: Unfilled | None
     """Why the rule that is to fill it sends nobody, as the page's own words name it."""
+    all_day: bool
+    """It has the player's whole day: the strip stands with its time and its bar (SC78)."""
     nobody_on: bool
     """It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time."""
     no_room: bool
