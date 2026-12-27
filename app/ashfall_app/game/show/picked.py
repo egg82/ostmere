@@ -11,7 +11,7 @@ from ...economy.hands.line_runs import can_begin, price_of
 from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
 from ...economy.limits.floors import spare
-from ...economy.loads.laying import free, short
+from ...economy.loads.laying import free, short, taken
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import unfelt
 from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
@@ -112,7 +112,8 @@ def load_lacks(town: Town, card: Card) -> Refusal | None:
     if held := held_off(town, card):
         return held
     if not free(town, card):
-        return Refusal(Why.GONE)
+        full = not taken(town, card) and not has_room(town, card)
+        return Refusal(Why.GREYED, card=card.id) if full else Refusal(Why.GONE)
     less = short(town, card)
     return Refusal(Why.SHORT, short=tuple(less.items())) if less else None
 

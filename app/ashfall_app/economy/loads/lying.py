@@ -4,8 +4,11 @@ from collections.abc import Mapping
 from fractions import Fraction
 
 from ...design.cards import Card
-from ...engine.core.ids import StoreId
+from ...design.catalogue import Catalogue
+from ...design.parts.carried import Keeps
+from ...engine.core.ids import CardId, StoreId
 from ...engine.core.segments import Segment
+from ..state import CardState
 
 
 def by_load(card: Card) -> bool:
@@ -26,6 +29,12 @@ def lies(stores: Mapping[StoreId, Segment], card: Card) -> int:
 def works(stores: Mapping[StoreId, Segment], card: Card) -> bool:
     """It has something to work on, as far as its load goes."""
     return not by_load(card) or lies(stores, card) > 0
+
+
+def dries_until(cards: Mapping[CardId, CardState], catalogue: Catalogue, card: Card) -> int | None:
+    """A load that was under way at the hand-over ends when its round of the opening was to end (ruling 929)."""
+    was = (cards.get(CardId(row.id)) for row in catalogue.carried if row.keeps is Keeps.CARD and row.to == card.id)
+    return next((state.ends for state in was if state and state.ends is not None), None)
 
 
 def draws_on(card: Card) -> tuple[tuple[StoreId, Fraction], ...]:

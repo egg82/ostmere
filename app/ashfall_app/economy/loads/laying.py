@@ -9,10 +9,11 @@ from ...design.ids import PLAYER
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..limits.floors import spare
+from ..limits.rooms import has_room
 from ..stages import held_word
 from ..state import Day, Economy, TapRule
-from ..stores import Town, amount_in, line_use, put, shut
-from .lying import by_load, count_of, lies
+from ..stores import Town, amount_in, cap, line_use, put, shut
+from .lying import by_load, count_of, dries_until, lies
 
 
 def price(card: Card) -> Mapping[StoreId, int]:
@@ -29,9 +30,14 @@ def short(town: Town, card: Card) -> Mapping[StoreId, int]:
 
 
 def free(town: Town, card: Card) -> bool:
-    """It is there, and nothing lies on it."""
+    """It is there, nothing lies on it, and there is room for what it makes."""
     gone = shut(town, card) or card.standing is not None and card.standing.retired_by is not None and town.facts.holds(card.standing.retired_by)
-    return town.facts.holds(card.when) and not gone and held_word(town.plan.catalogue, town.facts, card.id) is None and not lies(town.economy.stores, card)
+    return town.facts.holds(card.when) and not gone and held_word(town.plan.catalogue, town.facts, card.id) is None and not taken(town, card) and has_room(town, card)
+
+
+def taken(town: Town, card: Card) -> bool:
+    """Something is drying there."""
+    return bool(lies(town.economy.stores, card)) or dries_until(town.economy.cards, town.plan.catalogue, card) is not None
 
 
 def can_lay(town: Town, card: Card) -> bool:
@@ -49,8 +55,9 @@ def laid(town: Town, card: Card) -> Economy:
 def lay_turns(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule's next load can be laid, as measures.Turn."""
     cards = {rule.card: town.plan.catalogue.cards[rule.card] for rule in town.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)}
-    return [(store, n + amount_in(town.economy, store) - spare(town, store)) for card in cards.values() if by_load(card) and free(town, card)
-            for store, n in price(card).items()]
+    ruled = [card for card in cards.values() if by_load(card) and card.standing]
+    room = [(store, cap(town, store)) for card in ruled if card.standing for store, _ in card.standing.makes]
+    return room + [(store, n + amount_in(town.economy, store) - spare(town, store)) for card in ruled if free(town, card) for store, n in price(card).items()]
 
 
 def brings(card: Card) -> Mapping[StoreId, int]:

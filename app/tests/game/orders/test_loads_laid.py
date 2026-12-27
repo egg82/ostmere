@@ -18,6 +18,8 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.views.choices import CardView
 from ashfall_app.game.work import CardTap, Queueing
+from ashfall_app.economy.state import CardState
+from ashfall_app.engine.core.segments import Segment
 from tests.economy.small import DAY, HOUR
 from tests.game.past_opening import past_opening
 from tests.game.test_start_share import MAIN, PLAYER, did, later
@@ -110,7 +112,7 @@ def test_a_slower_pace_acts_on_the_load_under_way(start: Save, made: Catalogue) 
 
 def test_a_load_waits_while_the_dry_store_is_full(start: Save, made: Catalogue) -> None:
     top = cap(Seam().town(start.economy, made, facts_of(start, made, Seam())), DRY) // QUANTITY_SCALE
-    laid = did(holding(start, {DRY: top}), made, LAY)
+    laid = holding(did(start, made, LAY), {DRY: top})   # laid with room, then filled
     waits = later(laid, made, 60)
     assert on_wall(waits, made) + amount_in(waits.economy, DRY) / QUANTITY_SCALE == pytest.approx(3 + top, abs=2)
     assert on_wall(waits, made) > 2.8
@@ -130,3 +132,20 @@ def test_its_tile_says_what_a_load_is_and_when_it_is_done(start: Save, made: Cat
     assert dict((s, n) for s, _, n in before.inputs) == {DAMP: 3 * QUANTITY_SCALE} == {DAMP: dict(before.makes)[DRY]}
     assert laid.fill is not None and laid.fill.start_value == 0 and laid.fill.rate > 0
     assert (laid.one_tap, laid.lacks, laid.ready_at) == (None, None, start.economy.time + LOAD)
+
+
+def test_none_is_laid_while_the_dry_store_is_full_and_one_is_with_any_room(start: Save, made: Catalogue) -> None:
+    full = holding(start, {DRY: 72})
+    assert refused(full, made, LAY).why is Why.GREYED
+    assert on_wall(did(full, made, rule(72, 72)), made) == 0
+    assert on_wall(did(holding(start, {DRY: 71}), made, LAY), made) == 3
+
+
+def test_a_load_under_way_at_the_hand_over_ends_when_its_round_was_to(made: Catalogue) -> None:
+    was = new_save(made, 1, 6 * HOUR)
+    round_ = CardState(work=Segment(was.economy.time, 0, 0), ends=was.economy.time + 45, paid={DAMP: 3 * QUANTITY_SCALE})
+    under = replace(was, economy=replace(was.economy, cards={**was.economy.cards, CardId("lay_to_dry"): round_}))
+    now = holding(past_opening(under, made), {DAMP: 9, DRY: 0})
+    assert on_wall(now, made) == 0 and refused(now, made, LAY).why is Why.GONE
+    after = later(now, made, 46)
+    assert amount_in(after.economy, DRY) / QUANTITY_SCALE == pytest.approx(3, abs=.01) and on_wall(did(after, made, LAY), made) == 3

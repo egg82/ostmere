@@ -12,14 +12,12 @@ from ...design.ids import CrewId, PersonId, StateId
 from ...economy.cards import state_of
 from ...economy.hands.days import only, waits_of
 from ...economy.hands.first_shares import ALL, fresh
-from ...economy.loads.lying import count_of
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
 from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, NeedIs, OnStore, Part, Rule, TapRule
 from ...economy.steps import begin
 from ...economy.stores import Town, amount_in, put
 from ...engine.core.ids import CardId, MixId, OfferId, SkillId, StoreId
-from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE
 from ...story.state import HANDED, Since, Story
 from ..calendar import Calendar, Kept, next_turn
@@ -95,13 +93,12 @@ def _economy(save: Save, catalogue: Catalogue) -> Economy:
     stores = {StoreId(to): put(amount_in(old, StoreId(row.id)), now) for row in rows if row.keeps is Keeps.STORE and (to := row.to)}
     stores |= {StoreId(row.id): put(int(row.amount * QUANTITY_SCALE), now) for row in rows if row.keeps is Keeps.COUNT and row.amount is not None}
     done = {CardId(row.id): state_of(old, CardId(row.id)).stage for row in rows if row.keeps is Keeps.CARD}
-    stores |= _lying(old, rows, catalogue)
     alone = _alone(catalogue)
     mixes, days = _hands(old, rows, alone)
     return replace(
         begin(catalogue, save.calendar.first_dawn), time=now, dusk=old.dusk, stores=stores, mixes=mixes, days=days,
         placed={who: crew for who, crew in old.placed.items() if crew not in alone}, last_work=old.last_work, worths=old.worths,
-        cards={card: CardState(stage=stage) for card, stage in done.items() if stage},
+        cards={card: CardState(stage=stage) for card, stage in done.items() if stage} | _under_way(old, rows),
         skills={skill: Learned(work=put(0, now), old=level) for skill, level in _levels(old, catalogue).items()},
     )
 
@@ -111,15 +108,9 @@ def _laid(rows: tuple[Carry, ...]) -> Mapping[CardId, CardId]:
     return {CardId(row.id): CardId(row.to) for row in rows if row.keeps is Keeps.CARD and row.to}
 
 
-def _lying(old: Economy, rows: tuple[Carry, ...], catalogue: Catalogue) -> Mapping[StoreId, Segment]:
-    """What a load under way took lies on the card that goes on with it."""
-    out = dict[StoreId, Segment]()
-    for was, new in _laid(rows).items():
-        work = catalogue.cards[new].standing
-        assert work is not None
-        if there := state_of(old, was).paid.get(work.takes[0][0], 0):
-            out[count_of(catalogue.cards[new])] = put(there, old.time)
-    return out
+def _under_way(old: Economy, rows: tuple[Carry, ...]) -> dict[CardId, CardState]:
+    """A load under way goes on as the round it was, so it ends when its tile said (ruling 929)."""
+    return {was: state for was in _laid(rows) if (state := state_of(old, was)).ends is not None}
 
 
 def _levels(old: Economy, catalogue: Catalogue) -> Mapping[SkillId, int]:

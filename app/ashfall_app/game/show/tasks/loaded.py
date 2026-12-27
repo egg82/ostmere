@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from ....design.cards import Card
 from ....economy.loads.laying import price, seconds
-from ....economy.loads.lying import by_load, count_of, lies
+from ....economy.loads.lying import by_load, count_of, dries_until, lies
 from ....economy.settling.spans import reaches
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -19,6 +19,8 @@ def load_shown(d: Desk, card: Card, made: CardView) -> CardView:
         return made
     if left := lies(d.at.town.economy.stores, card):
         return replace(made, ready_at=reaches(_pace(d, card), d.at.town.economy.time, left), one_tap=None, lacks=None, matters=Matters.TIME_LEFT)
+    if (until := dries_until(d.at.town.economy.cards, d.catalogue, card)) is not None:
+        return replace(made, ready_at=until, one_tap=None, lacks=None, matters=Matters.TIME_LEFT)
     return replace(made, one_tap=None if made.lacks else CardTap.START, tap_takes=seconds(d.at.town, card))
 
 
