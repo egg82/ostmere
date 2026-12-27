@@ -2,8 +2,9 @@
 // over the page beside its thing, which glows, and it goes where its thing goes. A thing past the screen's edge is pointed to from
 // there, and one on another tab from that tab's mark; neither holds back a note whose thing is in sight. A note goes with its cross,
 // or when its thing is used: every tap and every done action comes here.
-// It may lie over things to tap, so it comes in only with no finger down and none just lifted (work/press.ts). A scene and a sheet have
-// the page to themselves.
+// It comes in only with no finger down and none just lifted (work/press.ts). A scene and a sheet have the page to themselves. One that
+// has no room waits, its thing unlit, and the next behind it while its thing is in sight (925); after a whole visit of that
+// (waited.ts) it may lie over things to tap.
 import type { Wire } from "../../api/reset";
 import { bringIntoView, el } from "../../ui/dom";
 import { wide } from "../frame/scroll";
@@ -11,23 +12,27 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
+import { cut, keepKeys, uncut, wordsOf } from "./fit";
 import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
 import { covered, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
+import { Waited } from "./waited";
 
 type Note = Wire["Note"];
 
 type Due = Found & { readonly n: Note };
 
 const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
-/** What a note never lies on is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
+/** What a note lies on only once it has waited a visit is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
 const PRESSED = "button, [role=\"button\"], [role=\"tab\"]";
 const pressed = (n: HTMLElement): boolean => !(n as HTMLButtonElement).disabled && n.getAttribute("aria-disabled") !== "true"
   && !(n.classList.contains("card-tap") && ["unready", "goal"].some((c) => n.parentElement!.classList.contains(c)));
-/** The strip, the tabs, the bars over the tabs, and the step for a stopped mix wherever it stands (SC43). */
-const NEVER = ".strip, .tabs, .trail-bar, .th-foot, .stop-lesson";
+/** The strip, the tabs, the bars over the tabs, the goal line and the mix bar at the head (919), and the step for a stopped mix
+ *  wherever it stands (SC43). */
+const NEVER = ".strip, .tabs, .trail-bar, .th-foot, .stop-lesson, .goal-bar, .th-split";
+const HEADINGS = "h2, h3, h4";
 /** The widths the box is tried at, the widest first. */
 const WIDTHS = [320, 240, 180];
 /** How far the box keeps from the screen's edges. */
@@ -45,7 +50,10 @@ export class Notes {
   private readonly box = el("div", "note");
   private readonly say = el("div", "heard-only note-said");
   private readonly mention = new Mention();
+  private readonly waited = new Waited();
   private up: Due | null = null;
+  /** The lines of the notes that found no room. */
+  private readonly held = new Set<string>();
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
   private timer = 0;
@@ -59,10 +67,12 @@ export class Notes {
     this.box.hidden = true;
     document.body.append(this.box, this.say);
     const again = (): void => { window.setTimeout(() => this.draw(), 0); };
-    document.addEventListener("scroll", () => this.scroll(), true);
+    // a scroll inside the note is none of the page's
+    document.addEventListener("scroll", (e) => { if (!this.box.contains(e.target as Node)) this.scroll(); }, true);
     this.box.addEventListener("click", (e) => { if (!(e.target as Element).closest("button")) this.toThing(); });
+    this.box.addEventListener("keydown", keepKeys);
     this.box.addEventListener("keydown", (e) => {
-      if (!(e.target as Element).matches(".note-words") || (e.key !== "Enter" && e.key !== " ")) return;
+      if (!(e.target as Element).matches('.note-words[role="button"]') || (e.key !== "Enter" && e.key !== " ")) return;
       e.preventDefault();
       this.toThing();
     });
@@ -94,51 +104,62 @@ export class Notes {
     this.draw();
   }
 
-  /** Puts up the note whose turn it is and places it, or takes the box away. One that finds no place holds nobody back (ruling 634). */
+  /** Puts up the note whose turn it is and places it, or takes the box away. One that finds no place holds the next back while its
+   *  thing is in sight (925): out of sight it lets them go first, and is first again when it is back. */
   private draw(): void {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
     window.clearTimeout(this.timer);
+    if (document.visibilityState !== "hidden") this.waited.here();
     if (covered()) return this.clear();
     const rank = (d: Due): number => (d.n.line === this.up?.n.line && d.at !== "tab" ? -1 : RANK[d.at]);
-    const due = this.mention.among(view).filter((n) => !this.gone.has(n.line))
-      .flatMap((n): Due[] => { const found = thingOf(view, n); return found ? [{ ...found, n }] : []; }).sort((a, b) => rank(a) - rank(b));
-    for (const one of due) {
-      if (this.comes(one)) {
-        this.since ??= this.press.now();
-        const wait = this.press.wait(this.since);
-        if (wait > 0) {
-          this.clear();
-          this.timer = window.setTimeout(() => this.draw(), wait);
-          return;
-        }
-      }
-      if (this.stand(ctx, view, one)) { this.since = null; return; }
+    const found = this.mention.among(view).filter((n) => !this.gone.has(n.line))
+      .flatMap((n): Due[] => { const at = thingOf(view, n); return at ? [{ ...at, n }] : []; });
+    const back = found.find((d) => d.at === "here" && this.held.has(d.n.line));
+    const shown = this.box.hidden ? null : this.up;
+    for (const due of back ? [back] : found.sort((a, b) => rank(a) - rank(b))) {
+      if (this.fits(ctx, view, due)) return this.come(ctx, view, due, shown);
+      if (due.at !== "here") continue;
+      this.held.add(due.n.line);
+      this.waited.waits(due.n.line);
+      break;
     }
-    this.clear();
     this.since = null;
-    if (due[0]) this.light(view, due[0]);
+    this.clear();
   }
 
-  /** Whether this would come in where none stood: another note, or the same by its thing after its tab. */
-  private comes({ n, at }: Due): boolean {
-    return this.box.hidden || this.up?.n.line !== n.line || (this.up.at === "tab") !== (at === "tab");
-  }
-
-  /** False: no side of what it stands by has room. */
-  private stand(ctx: ScreenContext, view: View, due: Due): boolean {
+  /** One that would come in where none stood, another note or the same by its thing after its tab, waits for the finger to be up. */
+  private come(ctx: ScreenContext, view: View, due: Due, shown: Due | null): void {
     const { n } = due;
-    if (n.line !== this.box.dataset["note"]) this.fill(ctx, view, n);
-    this.box.hidden = false;
-    if (!this.place(due)) { this.box.hidden = true; return false; }
+    if (shown?.n.line !== n.line || (shown.at === "tab") !== (due.at === "tab")) {
+      this.since ??= this.press.now();
+      const wait = this.press.wait(this.since);
+      if (wait > 0) {
+        this.clear();
+        this.timer = window.setTimeout(() => this.draw(), wait);
+        return;
+      }
+    }
+    this.since = null;
+    this.held.delete(n.line);
+    this.waited.found(n.line);
     this.light(view, due);
-    const words = this.box.querySelector(".note-words")!;
+    const words = wordsOf(this.box);
     const button = EDGE[due.at] !== undefined && !words.querySelector(".way");
-    for (const [name, value] of [["role", "button"], ["tabindex", "0"]] as const) if (button) words.setAttribute(name, value); else words.removeAttribute(name);
+    if (button) words.setAttribute("role", "button"); else words.removeAttribute("role");
+    if (button || this.box.classList.contains("long")) words.setAttribute("tabindex", "0"); else words.removeAttribute("tabindex");
     if (!this.told.has(n.line)) this.say.textContent = n.text;
     this.told.add(n.line);
     this.mention.shown(n);
-    return true;
+  }
+
+  /** False: no side of what it stands by has room. */
+  private fits(ctx: ScreenContext, view: View, due: Due): boolean {
+    if (due.n.line !== this.box.dataset["note"]) this.fill(ctx, view, due.n);
+    this.box.hidden = false;
+    const fits = this.place(due);
+    this.box.hidden = !fits;
+    return fits;
   }
 
   private clear(): void {
@@ -157,12 +178,14 @@ export class Notes {
     words.append(...(go ? [way(go, n.text, (g) => { this.dismiss(ctx, n.line); g(); })] : linked(ctx, view, n.text, n.links)));
     this.box.dataset["note"] = n.line;
     this.box.replaceChildren(words, cross(ctx, () => this.dismiss(ctx, n.line)));
+    this.box.classList.remove("long");
   }
 
   /** The cross. The keyboard, which was on it, goes to the thing. */
   private dismiss(ctx: ScreenContext, line: string): void {
     const thing = this.up?.thing;
     this.gone.add(line);
+    this.waited.forget(line);
     ctx.actions.look({ note_ids: [line] }).catch(() => undefined);   // one that doesn't arrive is up again the next time
     this.draw();
     const button = thing?.matches("button") ? thing : thing?.querySelector<HTMLElement>("button");
@@ -173,7 +196,7 @@ export class Notes {
     const all = (selector: string): HTMLElement[] => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((n) => !this.box.contains(n));
     const boxes = (nodes: HTMLElement[]): Box[] => nodes.map(rectOf).filter((r) => r.width > 0 && r.height > 0);
     const { left, top, width, height } = seenScreen();
-    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), ready: boxes(all(PRESSED).filter(pressed)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
+    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), ready: boxes(all(PRESSED).filter(pressed)), headings: boxes(all(HEADINGS)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
   }
 
   private put(spot: Spot, by: Box, points: boolean): void {
@@ -195,6 +218,7 @@ export class Notes {
     const room = rectOf(lines), last = lines.lastElementChild;
     const under = [document.querySelector<HTMLElement>(".scene-box .who-card:not([hidden])"), strip.querySelector<HTMLElement>(":scope > .stop-lesson")];
     this.box.style.width = `${Math.min(WIDTHS[0]!, room.width)}px`;
+    uncut(this.box);
     const spot: Spot = { left: room.left, top: rectOf(strip).top + rectOf(strip).height - this.size().height - MARGIN, side: "over" };
     const box = { ...spot, ...this.size() };
     if (spot.top < (last ? rectOf(last).top + rectOf(last).height : room.top) + MARGIN || spot.top + box.height > screen.top + screen.height
@@ -217,14 +241,20 @@ export class Notes {
       const box = { ...spot, ...this.size() };
       if (may(box, by, round) && (scrolling || !round.ready?.some((r) => !over(r, by) && over(box, r)))) { this.put(spot, by, points); return true; }
     }
+    const words = wordsOf(this.box), read = words.scrollTop;
+    const size = (width: number): void => {
+      this.box.style.width = `${Math.min(width, round.screen.width)}px`;
+      cut(this.box, by, round);
+    };
     let best: { spot: Spot; cost: number; width: number } | null = null;
     for (const width of WIDTHS) {
-      this.box.style.width = `${Math.min(width, round.screen.width)}px`;
-      const found = placeBy(by, this.size(), round, EDGE[at]);
+      size(width);
+      const found = placeBy(by, this.size(), round, EDGE[at], this.waited.through(due.n.line));
       if (found && (!best || found.cost < best.cost)) best = { ...found, width };
     }
     if (!best) { this.stood = null; return false; }
-    this.box.style.width = `${Math.min(best.width, round.screen.width)}px`;
+    size(best.width);
+    words.scrollTop = read;
     this.put(best.spot, by, points);
     this.stood = { due, from: { left: by.left, top: by.top, width: by.width, height: by.height }, spot: best.spot };
     return true;
@@ -248,7 +278,10 @@ export class Notes {
   used(ctx: ScreenContext, view: View, to: Used, id: string): void {
     const lines = this.mention.among(view).filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
     if (lines.length === 0) return;
-    for (const line of lines) this.gone.add(line);
+    for (const line of lines) {
+      this.gone.add(line);
+      this.waited.forget(line);
+    }
     ctx.actions.look({ note_ids: lines }).catch(() => undefined);
     window.setTimeout(() => ctx.done(), this.press.wait(this.press.now()));
   }

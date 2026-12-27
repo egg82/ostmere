@@ -56,7 +56,7 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
       const at = el("span", mix.retired ? "person-mix stopped" : "person-mix"), bar = el("span", "mix-split");
       bar.setAttribute("aria-hidden", "true");
       bar.append(...split.map((share, i) => {
-        const part = el("span", `${hueOf(i)}${still[i] ? " empty" : ""}`);
+        const part = el("span", `${hueOf(i)}${still[i] ? " faded" : ""}`);
         part.style.flexGrow = String(share / WHOLE);
         return part;
       }));

@@ -141,7 +141,7 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
     wants, laid = one_round.takes(town, card), one_round.laid(town, card)
     changes = _changes(reached(state, card), takes, could_start(town, card), d.real.page.looked.cards.get(card.id)) if goes(card) or card.on_tasks or d.first_day else ()
     party = card.doer if isinstance(card.doer, ByParty) and not only_read(card) else None
-    lacking = lacks(town, card) if Wait.TAP in why or Wait.HELD in why or card.standing or lent(town, card) or Wait.PILE in why and later_stage(card, state) else None
+    lacking = lacks(town, card) if {Wait.TAP, Wait.HELD, Wait.UNFELT} & {*why} or card.standing or lent(town, card) or Wait.PILE in why and later_stage(card, state) else None
     short = () if running or lacking is None else tuple(store for store, _ in lacking.short)
     need = next(iter(waited_on(d, card.id)), None) if Wait.NEEDS in why else found_at(d, short)
     settings = {s.state: first(s.values, d.facts.holds) or () for s in card.settings}

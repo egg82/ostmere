@@ -29,7 +29,7 @@ const mine = all(".to-person").find((b) => b.dataset["owner"] === theirs.owner)!
 assert.equal(mine.querySelector(".person-mix")!.textContent, on.name);
 assert.deepEqual(mine.querySelector(".mix-split")!.children.map((s) => Number(s.style["flexGrow"])), on.parts.map((x) => x.share / 10000));
 // its part of the bar is dimmed where the job can't run, as in the editor
-assert.deepEqual(mine.querySelector(".mix-split")!.children.map((s) => s.classList.contains("empty")), on.parts.map((x, i) => i === 0 && x.kind === "card"));
+assert.deepEqual(mine.querySelector(".mix-split")!.children.map((s) => s.classList.contains("faded")), on.parts.map((x, i) => i === 0 && x.kind === "card"));
 assert.equal(on.parts[0]!.kind, "card");
 for (const row of read) {
   assert.ok(row.querySelector(".person-main"));
