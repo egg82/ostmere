@@ -20,8 +20,10 @@ def drains(d: Desk, store: StoreId) -> tuple[DrainView, ...]:
     for name in draining(d.at.town, store):
         group = tuple(one for one in (name, *d.at.town.plan.beside.get(name, ())) if holds(effects[one].when))
         mine = [line for line in lines if str(line.source) in group]
-        takes = -sum((line.want for line in mine), Fraction(0))
-        out.append(DrainView(name, cause(d, str(group[0])) or None, any(not line.gets for line in mine), math.floor(takes * RATE_SCALE), True))
+        takes, row = -sum((line.want for line in mine), Fraction(0)), cause(d, str(group[0])) or None
+        if row is None and not takes:   # nothing to call it and nothing taken: no line (985)
+            continue
+        out.append(DrainView(name, row, any(not line.gets for line in mine), math.floor(takes * RATE_SCALE), True))
     return tuple(out)
 
 

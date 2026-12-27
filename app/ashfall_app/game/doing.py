@@ -37,6 +37,7 @@ from .known import Seam
 from .save import Save
 from .sharing.asked import added, has, here, mix_asked, queue_asked, rules_asked
 from .show.desk import desk
+from .show.head.drains import drains
 from .show.party import unnamed
 from .show.places.carts import offered
 from .show.picked import load_lacks, picked, tap_lacks
@@ -110,7 +111,7 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
         case SplitStore():
             return _split(save, catalogue, action, seam)
         case FeedStore():
-            return _fed(town, action)
+            return _fed(save, catalogue, town, action, seam)
         case SetOrder():
             return _ordered(catalogue, town, action)
         case PayBill(line):
@@ -217,12 +218,15 @@ def _can_tap(town: Town, card: Card) -> bool:
     return taps(card, town.facts) and between(state, card) and (not state.tapped or takes_hands(card, town.facts)) or lent(town, card)
 
 
-def _fed(town: Town, action: FeedStore) -> Change | Refusal:
-    """The page sends every line it shows, each once."""
+def _fed(save: Save, catalogue: Catalogue, town: Town, action: FeedStore, seam: Seam) -> Change | Refusal:
+    """The page sends every line it shows, each once. One that it doesn't show keeps its place (985)."""
     if len(set(action.order)) < len(action.order):
         return Refusal(Why.BAD_SHAPE)
-    lines = set(draining(town, action.store))
-    return orders.StoreFed(action.store, action.order) if lines and lines == set(action.order) else Refusal(Why.GONE)
+    lines = {line.id for line in drains(desk(save, catalogue, seam), action.store) if line.movable}
+    if not lines or lines != set(action.order):
+        return Refusal(Why.GONE)
+    sent = iter(action.order)
+    return orders.StoreFed(action.store, tuple(next(sent) if name in lines else name for name in draining(town, action.store)))
 
 
 def _split(save: Save, catalogue: Catalogue, action: SplitStore, seam: Seam) -> Change | Refusal:

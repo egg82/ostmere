@@ -67,7 +67,7 @@ def names(d: Desk, cards: tuple[CardView, ...], questions: tuple[QuestionView, .
     out |= {(Named.SOURCE, k): card_name(d, CardId(k)) for s in stores for k in _rows_of(s)}
     out |= {(Named.SOURCE, k): _said(d, k) for s in stores for k in _rows_of(s) if k in d.words.causes}
     out |= {(Named.SOURCE, k): called(d, k, d.facts) for s in stores for k in _rows_of(s) if k in d.catalogue.people}
-    unnamed = any(x.row is None and x.id != EATING for s in stores for x in s.drains)   # not always among the sources: one that takes nothing now
+    unnamed = any(x.row is None and x.id != EATING for s in stores for x in s.drains)   # not always among the sources: a store that says no rate lists none
     if unnamed or any(k is None for s in stores for k, _ in (*s.sources, *s.wants)):
         out[Named.SOURCE, REST] = own.get(f"state:{REST}", "")
     out |= {(Named.SOURCE, c.source): _claim(d, c) for c in claims}
