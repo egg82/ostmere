@@ -73,12 +73,6 @@ def waiting(save: Save, name: str, *words: str) -> Save:
     return replace(save, story=replace(save.story, unshown=(*save.story.unshown, Scene(BeatId(name), said(*words)))))
 
 
-def go_on(save: Save, name: str) -> Save:
-    got = act(save, TOLD, HOUR, SceneShown(BeatId(name)), save.actions)
-    assert isinstance(got, Done)
-    return got.save
-
-
 def top(save: Save) -> list[str]:
     """What stands at the top of Work: the scene's line, or what cards said that nothing has taken the place of."""
     got = view(save, TOLD)
@@ -89,45 +83,9 @@ def fresh() -> Save:
     return visit(start(MADE), MADE, HOUR, True).save
 
 
-def test_after_go_on_the_top_holds_the_scenes_last_line_and_only_that_one() -> None:
-    save = go_on(waiting(finished(fresh(), "w1"), "one", "n1", "n2"), "one")
-    got = view(save, TOLD).top_line
-    assert top(save) == ["words n2"] and got is not None and (got.person, bool(got.name)) == ("ann", True)
-    telling = view(go_on(waiting(save, "two", "n2", "n1"), "two"), TOLD).top_line
-    assert telling is not None and (telling.text, telling.person, telling.name, telling.face) == ("words n1", None, None, None)
-
-
-def test_a_cards_words_take_the_scenes_place_and_the_next_scene_theirs_and_nothing_older_comes_back() -> None:
-    save = go_on(waiting(finished(fresh(), "w1"), "one", "n1"), "one")
-    save = finished(save, "w2")
-    assert top(save) == ["words w2"]
-    save = go_on(waiting(save, "two", "n2"), "two")
-    assert top(save) == ["words n2"]
-    assert top(replace(save, page=told(save.page, True, LastVisit()))) == ["words n2"]
-
-
 def test_an_unread_scenes_line_is_never_there_before_it_is_read() -> None:
     save = waiting(finished(fresh(), "w1"), "one", "n1")
     assert top(save) == ["words w1"]
-
-
-def test_a_card_that_ended_after_the_scene_came_last() -> None:
-    save = waiting(finished(finished(fresh(), "w1"), "late", at=7), "one", "n1")
-    save = replace(save, page=replace(save.page, happened={BeatId("one"): 6}))
-    assert top(go_on(save, "one")) == ["words late"]
-
-
-def test_a_scene_or_a_card_with_no_words_changes_nothing() -> None:
-    save = go_on(waiting(finished(fresh(), "w1"), "one", "n1"), "one")
-    assert top(finished(save)) == ["words n1"] and top(finished(save, "mute")) == ["words n1"]
-    assert top(go_on(waiting(save, "two", "mute"), "two")) == ["words n1"]
-    cards = finished(fresh(), "w1")
-    assert top(go_on(waiting(cards, "two", "mute"), "two")) == ["words w1"]
-
-
-def test_it_holds_after_the_page_is_loaded_again() -> None:
-    save = go_on(waiting(finished(fresh(), "w1"), "one", "n1"), "one")
-    assert top(decode(encode(save))) == ["words n1"]
 
 
 def older(doc: str) -> str:

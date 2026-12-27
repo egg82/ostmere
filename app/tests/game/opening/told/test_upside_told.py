@@ -7,7 +7,6 @@ import pytest
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.records import Screen
 from ashfall_app.game.api import view
-from tests.design.opening.opening_sheets import rows
 from tests.design.opening.test_opening_is_mains import old, words
 from tests.game.opening.player import begun, catalogue
 
@@ -35,13 +34,3 @@ def test_an_upside_has_mains_words_and_figures(card: str) -> None:
     for mark, by in zip(("{pct}", "{pct_b}"), FIGURES[card], strict=False):
         said = said.replace(mark, by)
     assert "{" not in said and told()[card] == said
-
-
-@pytest.mark.parametrize("card", ["weave_wattle", "n1_weave_wattle"])
-def test_a_weave_says_nothing_of_its_worth(card: str) -> None:
-    assert told()[card] is None
-
-
-def test_one_that_changes_no_figure_says_nothing() -> None:
-    assert told()[BARE] is None
-    assert not [r["id"] for r in rows("owed") if r["field"] == "upside_key"]

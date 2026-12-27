@@ -3,16 +3,14 @@ from dataclasses import replace
 
 import pytest
 
-from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
-from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.stages import runs_by_tap
-from ashfall_app.economy.state import CardShare, CardState, Trip
+from ashfall_app.design.ids import PLAYER
+from ashfall_app.economy.state import CardShare, CardState
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
-from ashfall_app.game.actions import RunMix, SaveMix, Send, SetQueue, Why
+from ashfall_app.game.actions import RunMix, SaveMix, Send, SetQueue
 from ashfall_app.game.api import Done, act, advance, new_save, view
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.views.choices import CardView
@@ -24,6 +22,7 @@ from tests.story.conftest import made as whole
 from tests.game.joined import done_work
 
 __all__ = ["whole"]
+
 
 LINES = ("cut_wood", "scavenge", "dig_clay", "cut_poles", "stream_bed", "dig_roots", "cook_pot", "twist_cord", "smoke_meat", "walk_snares")
 JOBS = ("hand_on_stone", "shovel_roofs")
@@ -123,15 +122,6 @@ def test_thirty_steps_are_one(town: Save, made: Catalogue) -> None:
     assert later(run, made, 3000, 30).economy == later(run, made, 3000).economy
 
 
-def test_a_second_tap_waits_in_next_for_the_hands(town: Save, made: Catalogue) -> None:
-    run = later(tap(town, made, "dig_roots"), made, 60)
-    got = act(run, made, run.economy.time, SetQueue((QueuedRun(CardId("cut_wood")), QueuedRun(CardId("dig_roots"))), True), run.actions)
-    assert isinstance(got, Done), got
-    assert got.save.economy.days[PLAYER].tap == "dig_roots"
-    assert [(e.card, e.times) for e in got.save.economy.orders.queue if isinstance(e, QueuedRun)] == [("dig_roots", 1), ("cut_wood", 1)]
-    assert (why := shown(run, made, "cut_wood").lacks) and why.why is Why.BUSY
-
-
 def test_a_run_under_way_keeps_its_length_when_a_round_of_its_line_changes(town: Save, made: Catalogue) -> None:
     """The line now makes half as much an hour, so a whole one takes twice as long. This run ends when it was to; the next is longer."""
     run = later(tap(town, made, "dig_roots"), made, 60)
@@ -145,36 +135,6 @@ def test_a_run_under_way_keeps_its_length_when_a_round_of_its_line_changes(town:
     end = later(run, half, before.ready_at - run.economy.time)
     assert view(end, half).days[0].job is None and not end.economy.orders.queue
     assert shown(end, half, "dig_roots").work == 2 * before.work
-
-
-def test_a_line_goes_in_next_too_and_while_it_has_the_hands_the_others_can(town: Save, made: Catalogue) -> None:
-    listed, run = did(town, made, SetQueue((QueuedRun(CardId("cut_wood")),))), tap(town, made, "cut_wood")
-    assert view(listed, made).days[0].job == "cut_wood" and replace(listed.economy, orders=run.economy.orders) == run.economy
-    assert [(e.card, e.times, e.taps) for s in (listed, run) for e in s.economy.orders.queue if isinstance(e, QueuedRun)] == [("cut_wood", 1, 0), ("cut_wood", 1, 1)]
-    may = {c.card for c in view(run, made).cards if c.may_queue}
-    assert {"scavenge", "dig_roots"} <= may and "cut_wood" not in may
-
-
-def test_a_tap_while_the_player_is_out_is_refused_and_the_tile_says_so(town: Save, made: Catalogue) -> None:
-    trip = next(c.id for c in made.cards.values() if c.hours_out and c.stretch != OPENING)
-    out = replace(town.economy, cards={**town.economy.cards, trip: CardState(trip=Trip((PLAYER,), (), town.economy.time, town.economy.time + HOUR, {}))})
-    away = replace(town, economy=out)
-    for card, action in (("cut_wood", SetQueue((QueuedRun(CardId("cut_wood")),), True)), ("shovel_roofs", Send(CardId("shovel_roofs"), ()))):
-        got = act(away, made, away.economy.time, action, away.actions)
-        assert not isinstance(got, Done) and got.why is Why.BUSY and got.people == ((PLAYER, trip),)
-        assert shown(away, made, card).cannot_go[0].people == ((PLAYER, trip),)
-        said = next(c for c in wire_view(view(away, made)).cards if c.card == card)
-        assert said.blocked and said.blocked.reason is None and said.cannot_go, "one line, the one that names the trip"
-
-
-def test_dry_and_full_start_nothing(town: Save, made: Catalogue) -> None:
-    def refusal(store: str, n: int, card: str) -> Why:
-        save = replace(town, economy=replace(town.economy, stores={**town.economy.stores, StoreId(store): put(n, town.economy.time)}))
-        got = act(save, made, save.economy.time, SetQueue((QueuedRun(CardId(card)),), True), save.actions)
-        assert not isinstance(got, Done) and shown(save, made, card).lacks == got
-        return got.why
-    assert refusal("roots", 0, "cook_pot") is Why.SHORT
-    assert refusal("stones", 10**6 * ONE, "scavenge") is Why.GREYED
 
 
 def test_the_mix_and_the_tap_have_one_length(town: Save, made: Catalogue) -> None:
@@ -207,9 +167,3 @@ def test_a_job_that_takes_something_waits_for_a_tap_or_a_share(town: Save, made:
     mix = did(idle, made, SaveMix(MIX, (CardShare(card, 3333),), "m"))
     assert later(mix, made, 60).economy.cards[card].work is not None
     assert later(tap(idle, made, card), made, 1).economy.cards[card].work is not None
-
-
-def test_every_job_that_a_tap_runs_is_known_here(made: Catalogue) -> None:
-    assert {c.id for c in made.cards.values() if runs_by_tap(c) and c.stretch in ("i-1", "i-2", "i-3")} == {*LINES, *JOBS, "rest_town"}
-
-

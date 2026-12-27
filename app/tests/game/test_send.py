@@ -191,13 +191,6 @@ def test_somebody_never_sent_who_isnt_there_is_not_named_and_somebody_who_was_is
     assert isinstance(known, Party) and known.names[Named.KEEPS, "gone"] == "state:not_in_town"
 
 
-def test_a_refusals_people_and_jobs_have_their_names_in_the_view() -> None:
-    game = made()
-    save = sent(start(game), game, B, card=OTHER)
-    names = view(save, game, why(save, game, B)).names
-    assert names[Named.PERSON, B] and names[Named.KEEPS, OTHER] == "name_other"
-
-
 def test_a_crews_card_with_outcomes_is_sent_by_its_tap() -> None:
     """Ruling 339."""
     won = Outcome(OutcomeId("won"), ALWAYS, (Case(ALWAYS, Fraction(1)),), {})

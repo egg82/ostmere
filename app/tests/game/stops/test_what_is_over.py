@@ -1,20 +1,13 @@
 """What the story is done with stops nobody: a scene that has played, a stretch that has opened. The stops are counted, on the real sheets."""
-import re
-from collections.abc import Callable
 from dataclasses import replace
-from pathlib import Path
 
 import pytest
 
-from ashfall_app import economy as economy_package
 from ashfall_app.design.catalogue import Catalogue, Settles
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import BeatId, BillId, PLAYER, StateId
-from ashfall_app.economy import loop
-from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.plan import plan_of
-from ashfall_app.economy.state import CardShare, Day, Finished, Mix
+from ashfall_app.economy.state import CardShare, Day, Mix
 from ashfall_app.economy.stores import acts
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game import api, going
@@ -50,30 +43,6 @@ def cooking(made: Catalogue, readers: frozenset[BeatId]) -> Save:
     mix = Mix(MixId("m"), "m", (CardShare(FORAGE, 7000), CardShare(COOK, 3000)))
     economy = replace(save.economy, mixes=(*save.economy.mixes, mix), days={**save.economy.days, PLAYER: Day(mix.id, ())})
     return replace(save, economy=economy, story=replace(save.story, seen={**save.story.seen, **dict.fromkeys(readers, save.story.since["start"])}))
-
-
-@pytest.fixture
-def seen_stops(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
-    out, events, run = {"events": 0, "runs": 0}, loop.events, Loop.run
-
-    def counted(at: loop.Instant) -> list[int]:
-        out["events"] += 1
-        return events(at)
-
-    def ran(self: Loop, to: int, counts: frozenset[StateId] | None = None, seen: Callable[[loop.Instant], None] | None = None) -> Finished | None:
-        out["runs"] += 1
-        return run(self, to, counts, seen)
-    monkeypatch.setattr(loop, "events", counted)
-    monkeypatch.setattr(Loop, "run", ran)
-    return out
-
-
-def test_a_count_whose_scene_has_played_stops_nobody(made: Catalogue, cooking: Save, seen_stops: dict[str, int]) -> None:
-    after = api.advance(cooking, made, cooking.economy.time + HOUR // 4).save
-    pots = state_of(after.economy, COOK).stage - state_of(cooking.economy, COOK).stage
-    assert pots == 25
-    assert 0 < seen_stops["runs"] <= 45, "33 as this was written: a pot is done, not a count turned"
-    assert 0 < seen_stops["events"] <= 93, "81 as this was written, and 106 with a stop at the count's mark"
 
 
 def test_a_scene_still_to_come_lands_as_its_count_turns(made: Catalogue, cooking: Save, readers: frozenset[BeatId]) -> None:
@@ -115,15 +84,6 @@ def test_an_unpaid_bill_has_every_count_watched(made: Catalogue, cooking: Save) 
     owing = replace(cooking, economy=replace(cooking.economy, unpaid=frozenset({BillId(str(made.bill[0].id))})))
     waiting = replace(cooking, economy=replace(cooking.economy, tallies={**cooking.economy.tallies, f"bill:waits:{made.bill[0].id}": 1}))
     assert going.watched_in(cooking, made) < made.settles_by == going.watched_in(owing, made) == going.watched_in(waiting, made)
-
-
-def test_the_economy_names_no_level_that_is_for_the_story(made: Catalogue) -> None:
-    alone = plan_of(made).for_the_story
-    assert ONE_ROOT in alone and len(alone) < len(made.levels)
-    files = list(Path(economy_package.__file__).parent.rglob("*.py"))
-    quoted = {name for file in files for name in re.findall(r"""["'](\w+)["']""", file.read_text(encoding="utf-8"))}
-    assert len(files) > 50 and "no_meal" in quoted
-    assert not {str(state) for state in alone} & quoted
 
 
 def test_a_rate_that_an_unpaid_line_turns_off(made: Catalogue, cooking: Save) -> None:

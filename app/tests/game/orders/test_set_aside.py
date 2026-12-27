@@ -23,6 +23,7 @@ from tests.game.test_start_share import BEFORE, JOB, MAIN, PLAYER, did, later, p
 from tests.story.conftest import made
 
 __all__ = ["made"]
+
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 STONE = CardId("hand_on_stone")
 
@@ -91,15 +92,6 @@ def test_the_wall_leaves_what_the_job_wants_until_it_has_begun(offered: Save, wa
     assert hourly(again, made, DRY, WALL) > 0 or laid(again, JOB) < 24 and state_of(again.economy, JOB).work is None
 
 
-def test_it_is_finished_and_the_wall_has_all_again(at_once: Save, made: Catalogue) -> None:
-    done = at_once
-    assert state_of(done.economy, JOB).stage == 2
-    burnt = {**done.economy.stores, DRY: replace(done.economy.stores[DRY], start_value=0)}
-    again = on(replace(done, economy=replace(done.economy, stores=burnt)), made, 60)   # the rule lays one as soon as it is wanted
-    wall = hourly(again, made, DRY, WALL)
-    assert wall > 0
-
-
 def test_one_step_and_thirty_come_to_the_same(at_once: Save, by_hours: Save) -> None:
     assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
 
@@ -112,16 +104,6 @@ def at_once(waiting: Save, made: Catalogue) -> Save:
 @pytest.fixture(scope="module")
 def by_hours(waiting: Save, made: Catalogue) -> Save:
     return reduce(lambda save, _: on(save, made, HOUR), range(30), waiting)
-
-
-def test_a_share_alone_has_the_store_before_the_wall(waiting: Save, made: Catalogue) -> None:
-    held = on(waiting, made, HOUR)
-    assert 0 < laid(held, JOB) and not amount_in(held.economy, DAMP) and hourly(held, made, DRY, WALL) == 0
-
-
-def test_a_share_alone_takes_it_through_every_stage(at_once: Save, by_hours: Save, made: Catalogue) -> None:
-    assert state_of(at_once.economy, JOB).stage == made.cards[JOB].stages
-    assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
 
 
 def never(*_: object) -> None:

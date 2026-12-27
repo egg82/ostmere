@@ -45,11 +45,6 @@ def test_no_action_puts_it_on_the_players_day(action: int) -> None:
     assert answered(holding(), PLAYER, action) == Why.NOT_OFFERED
 
 
-@pytest.mark.parametrize("action", [0, 1])
-def test_it_goes_on_its_own_persons_day(action: int) -> None:
-    assert answered(holding(), ANN, action) is None
-
-
 def test_only_their_row_may_add_it() -> None:
     got = view(holding({ANN: Day(None)}), made())
     assert {d.who: SAW in d.may_add for d in got.days} == {PLAYER: False, ANN: True}

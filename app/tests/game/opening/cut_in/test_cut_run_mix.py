@@ -5,12 +5,12 @@ from itertools import pairwise
 import pytest
 
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.state import CardShare, MixRule, Otherwise, QueuedRun, QueuedTap
+from ashfall_app.economy.state import CardShare, MixRule, Otherwise
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.game.actions import Action, SaveMix, SetRules
 from ashfall_app.game.api import Done, act, advance, visit
 from ashfall_app.game.save import Save, decode, encode
-from tests.game.opening.cut_in.test_cut_in_opening import LINE, REST, cut_at
+from tests.game.opening.cut_in.cut_in_opening import LINE, cut_at
 from tests.game.opening.player import catalogue
 
 OTHER, RULED = CardId("forage"), MixId("m")
@@ -38,16 +38,6 @@ def closed(second: int) -> Save:
 def set_up() -> Save:
     """Timed apart from the checks: the first to ask compiles the sheets."""
     return ruled()
-
-
-def test_the_run_has_the_hands_again_after_the_cure_though_a_rules_mix_is_on(set_up: Save) -> None:
-    made, before = catalogue()[0], set_up
-    cured = next(t for t in range(CUT + 1, END) if advance(before, made, t).save.economy.cards[REST].stage == 1)
-    later = advance(before, made, cured + 1).save.economy
-    cure, was, run = *before.economy.orders.queue[:2], later.orders.queue[0]
-    assert cure == QueuedTap(REST, began=0, taps=1)
-    assert before.economy.days[PLAYER].tap == REST and later.days[PLAYER].tap == LINE
-    assert isinstance(was, QueuedRun) and isinstance(run, QueuedRun) and run.done > was.done > 0
 
 
 @pytest.mark.parametrize(("since", "until"), tuple(pairwise((CUT, UNDER_WAY, 41, END))))

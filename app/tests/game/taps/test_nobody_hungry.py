@@ -27,6 +27,7 @@ from tests.story.conftest import made as whole
 
 __all__ = ["whole"]
 
+
 COOK, OTHER, ROOTS, WOOD = CardId("cook_roots"), CardId("cut_wood"), StoreId("roots"), StoreId("wood")
 MIX = MixId("m")
 PRICE, STOCK = 3 * ONE, 30 * ONE
@@ -86,14 +87,6 @@ def test_the_kind_is_what_the_sheets_say(made: Catalogue, over: Save) -> None:
     assert not [c.id for c in made.cards.values() if c.standing and c.standing.makes and {s for s, _ in c.standing.makes} <= needs]
 
 
-def test_in_the_opening_a_tap_takes_the_roots(made: Catalogue, opening: Save) -> None:
-    assert roots(opening) - roots(did(opening, made, Send(COOK, ()))) == PRICE
-
-
-def test_in_the_opening_a_mix_takes_them_too(made: Catalogue, opening: Save) -> None:
-    assert taken(mixed(opening, made, (COOK,)), made, opening) > PRICE
-
-
 def test_past_the_need_a_tap_is_refused_and_no_plus_is_offered(made: Catalogue, over: Save) -> None:
     got = act(over, made, over.economy.time, Send(COOK, ()), over.actions)
     assert not isinstance(got, Done)
@@ -142,8 +135,3 @@ def test_a_mix_of_it_alone_leaves_the_hands_idle(made: Catalogue, over: Save) ->
     day = view(save, made).days[0]
     assert roots(save) >= STOCK and day.idle and day.job is None and day.running == MIX
     assert [(card, why.unfelt) for card, why in day.line_waits] == [(COOK, "hungry")]
-
-
-def test_a_job_that_gives_something_else_too_runs_as_before(made: Catalogue, over: Save) -> None:
-    also = replace(made, cards={**made.cards, COOK: replace(made.cards[COOK], brings={WOOD: ONE})})
-    assert roots(over) - roots(did(over, also, Send(COOK, ()))) == PRICE

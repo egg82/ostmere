@@ -20,8 +20,8 @@ C_LEAVES = ("tests/game/bill", "tests/game/stops")   # under F_PATHS but shard C
 D_LEAVES = ("tests/game/ahead", "tests/game/pictured")   # under F_PATHS but shard D's
 H_LEAVES = ("tests/game/shown",)   # under F_PATHS but shard H's
 # under F_PATHS but shard J's: half of the taps' tests by time, for all of them are too long for either
-J_LEAVES = tuple(f"tests/game/taps/test_{name}.py" for name in ("a_step", "counts_and_cures", "next_counts", "next_takes_all", "over_and_gone", "short_stage", "tap_a_round"))
-E_LEAVES = ("tests/game/opening/cut_in", "tests/game/opening/drawn", "tests/game/shown/hands")   # under I_PATHS and H_PATHS but shard E's
+J_LEAVES = tuple(f"tests/game/taps/test_{name}.py" for name in ("a_step", "counts_and_cures", "next_counts", "next_takes_all", "over_and_gone", "tap_a_round"))
+E_LEAVES = ("tests/game/opening/cut_in", "tests/game/shown/hands")   # under I_PATHS and H_PATHS but shard E's
 I_LEAVES = ("tests/game/runs",)   # under F_PATHS but shard I's
 C_PATHS = ("tests/rules", "tests/harness", "tests/api/wire", *C_LEAVES)
 D_PATHS = ("tests/saves/catching_up", "tests/api_contract", "tests/reminders", "tests/db", "tests/accounts", *D_LEAVES)

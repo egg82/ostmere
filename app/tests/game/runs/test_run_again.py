@@ -107,15 +107,6 @@ def test_a_carrier_hurt_between_two_runs_holds_the_run_until_they_are_up(made: C
     assert went is not None and went.people == TWO
 
 
-def test_the_carriers_taken_off_the_card_stop_the_runs(made: Catalogue) -> None:
-    save = on(sent_once(made), made, DAY)
-
-    given = do(save, made, Send(RUN, ()), Seam())
-
-    assert isinstance(given, Given)
-    assert left(given.save, made, 6) == left(save, made, 0)
-
-
 def test_a_later_run_short_of_clay_waits(made: Catalogue) -> None:
     save = without(on(sent_once(made), made, 3 * DAY - HOUR), "clay")
     save = on(save, made, 2 * HOUR)

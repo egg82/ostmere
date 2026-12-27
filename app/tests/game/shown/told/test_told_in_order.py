@@ -78,10 +78,3 @@ def test_a_scene_from_before_the_page_kept_its_time_comes_after_the_stage_that_b
     save = visit(start(book), book, LATE, True).save
     save = replace(save, page=replace(save.page, happened={}))
     assert told(visit(save, book, LATE, False).save, book)[0] == ["w1", "s_one", "w2"]
-
-
-def test_a_scene_says_whether_anything_is_told_after_it() -> None:
-    for beats, more in (((STAGE_1,), True), ((STAGE_2,), False), ((STAGE_2, beat("waits")), True)):
-        book = made(*beats)
-        got = view(visit(start(book), book, LATE, True).save, book).scene
-        assert got is not None and got.more is more

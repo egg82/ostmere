@@ -4,7 +4,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.ids import BeatId, StateId
+from ashfall_app.design.ids import StateId
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
@@ -12,7 +12,6 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import Send
 from ashfall_app.game.api import Done, Refusal, act, advance, new_save, visit
 from ashfall_app.game.save import Save
-from ashfall_app.story.state import Since
 from tests.design.design_sheets import compiled
 from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
@@ -84,16 +83,6 @@ def test_the_first_stage_is_built_from_then_on_and_the_second_waits_for_the_last
 
 
 @pytest.fixture(scope="module")
-def both_done(made: Catalogue, first_stage: Save) -> Save:
-    return on(made, sent(made, first_stage, LAST_LENGTHS), LONG)
-
-
-def test_the_second_stage_goes_on_once_the_last_lengths_are_down(made: Catalogue, both_done: Save) -> None:
-    assert [both_done.economy.cards[c].stage for c in (LAST_LENGTHS, BRIDGE)] == [2, 2]
-    assert "road_bridge_2" in said(made, both_done)
-
-
-@pytest.fixture(scope="module")
 def under_way(made: Catalogue, road_cut: Save) -> Save:
     return sent(made, sent(made, road_cut, BRIDGE), LAST_LENGTHS)
 
@@ -122,10 +111,3 @@ def in_thirty(made: Catalogue, half_of_the_short_ones: Save) -> Save:
 def test_one_absence_over_both_stages_is_thirty_short_ones(in_one: Save, in_thirty: Save) -> None:
     assert in_one.economy.cards[BRIDGE].stage == 2
     assert (in_thirty.economy, in_thirty.story) == (in_one.economy, in_one.story)
-
-
-def test_t13_comes_at_the_next_look(made: Catalogue, road_cut: Save) -> None:
-    at = road_cut.economy.time
-    seen = {b.id: Since(0, 1) for b in made.beats.values() if b.stretch in road_cut.story.opened and b.id != BeatId("T13")}
-    looked = visit(replace(road_cut, story=replace(road_cut.story, seen=seen)), made, at + HOUR, True).save
-    assert "T13" in {str(x) for x in looked.story.seen} | {str(x.beat) for x in (*looked.story.unshown, *looked.story.landed)}

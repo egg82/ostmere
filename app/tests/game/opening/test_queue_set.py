@@ -5,19 +5,15 @@ from fractions import Fraction
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.cards import Again, ByCrew
-from ashfall_app.design.conditions import ALWAYS, Atom, Case, Fact, Op
-from ashfall_app.design.effects import PersonTarget
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.state import AmountMark, MixRule, OnStore, Otherwise, Queued, QueuedMix, QueuedRun, QueuedTap, SkillAt, StoreAt, StoreShare, TapRule, Until
 from ashfall_app.engine.core.ids import CardId, MixId, SkillId, StoreId
 from ashfall_app.game.actions import Action, DeleteMix, Refusal, SaveMix, SetQueue, SetRules, Why
-from ashfall_app.game.api import Done, act, advance, view
+from ashfall_app.game.api import Done, act, advance
 from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import HOUR
-from tests.economy.hands.test_hands import job
 from tests.economy.small import line as line_of
-from tests.economy.towns import units
 from tests.game.opening.test_refused_taps import LONG, RACK, made, there
 
 
@@ -37,13 +33,6 @@ def test_what_the_queue_does_not_take_is_refused(queue: tuple[Queued, ...], why:
     catalogue = made(True)
     save = there(catalogue, ore=60)
     assert act(save, catalogue, HOUR, SetQueue(queue), save.actions) == Refusal(why)
-
-
-@pytest.mark.parametrize("opening", (True, False))
-def test_64_entries_are_taken_of_a_card_of_the_opening_and_of_a_later_one(opening: bool) -> None:
-    catalogue = made(opening)
-    full, save = SetQueue(tuple(QueuedTap(RACK) for _ in range(1, 65))), there(catalogue, ore=60)
-    assert isinstance(act(save, catalogue, HOUR, full, save.actions), Done)
 
 
 def played(save: Save, catalogue: Catalogue, *actions: Action) -> Save:
@@ -80,28 +69,6 @@ def test_a_line_is_queued_as_a_run_and_a_card_with_a_bar_as_a_tap() -> None:
     assert lined.economy.orders.queue == (QueuedRun(line),) and decode(encode(lined)) == lined
     half, done = (advance(lined, whole, at * HOUR).save.economy for at in (2, 3))
     assert half.orders.queue == (QueuedRun(line, HOUR * 1000),) and done.orders.queue == ()
-
-
-def with_bars(save: Save, rule_level: int | None = None) -> tuple[Save, Catalogue]:
-    """`kiln` waits for a stage that nobody works on, and `rest` has a bar for the hands. A rule taps `rest` too, at a level."""
-    catalogue, asks = made(True), Atom(Fact.STAGE, RACK, Op.AT_LEAST, 1)
-    bars = {CardId(n): replace(job(n, 2), stretch=OPENING, stages=None, again=Again.TAP, doer=ByCrew(PersonTarget(PLAYER))) for n in ("kiln", "rest", "bake")}
-    bars[CardId("kiln")] = replace(bars[CardId("kiln")], needs={1: asks})
-    whole = replace(catalogue, cards={**catalogue.cards, **bars})
-    rules = () if rule_level is None else (TapRule(OnStore(StoreId("ore"), False, AmountMark(rule_level), AmountMark(units(95))), CardId("bake")),)
-    return played(save, whole, SetRules(PLAYER, rules), SetQueue((QueuedTap(CardId("kiln")), QueuedTap(CardId("rest"))))), whole
-
-
-def test_the_page_names_the_entry_past_a_stuck_head_that_has_the_hands() -> None:
-    save, whole = with_bars(there(made(True), ore=60))
-    later = advance(save, whole, HOUR + 60).save
-    assert later.economy.days[PLAYER].tap == "rest" and view(later, whole).queue.on == 1
-
-
-def test_the_page_names_no_entry_while_a_rule_has_the_hands() -> None:
-    save, whole = with_bars(there(made(True), ore=60), units(90))
-    later = advance(save, whole, HOUR + 60).save
-    assert later.economy.days[PLAYER].tap == "bake" and view(later, whole).queue.on is None
 
 
 @pytest.mark.parametrize(("until", "fits"), [

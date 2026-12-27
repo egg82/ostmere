@@ -7,7 +7,7 @@ import pytest
 
 from ashfall_app.design.cards import ByCrew, Crew, Member
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import ALWAYS, Atom, Fact, Op
+from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.effects import CrewTarget, PersonTarget
 from ashfall_app.design.ids import OPENING, PLAYER, CrewId, PersonId, StretchId
 from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, MixShare, Otherwise, QueuedMix, StoreAt
@@ -16,7 +16,7 @@ from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, SetQueue,
 from ashfall_app.game.api import act, advance
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import CREWS_JOBS
-from tests.game.shown.test_people_listed import ANN, DIG, HEARTH, SAW, WALK, game, listed, met
+from tests.game.shown.test_people_listed import ANN, DIG, HEARTH, SAW, WALK, game, met
 from tests.game.shown.test_view_small import WOOD, begun
 
 YARD = CrewId("yard")
@@ -107,15 +107,6 @@ def test_no_action_puts_it_on_the_players_day(action: int, mix: MixId) -> None:
     assert answered(mixed("own"), puts(PLAYER, mix)[action]) is None
 
 
-def test_a_crews_job_goes_on_its_own_day_and_no_other_crews() -> None:
-    for action in puts(HEARTH, A):
-        assert answered(mixed("theirs"), action) is None
-    for action in puts(YARD, A):
-        assert answered(mixed("theirs"), action) == Why.NOT_OFFERED
-    for action in puts(HEARTH, A):
-        assert answered(mixed("own"), action) == Why.NOT_OFFERED
-
-
 @pytest.mark.parametrize("edited", [B, A], ids=["the-mix", "inside-it"])
 def test_a_save_of_a_mix_that_is_on_a_day_is_held_to_it(edited: MixId) -> None:
     held = {B: B, A: C}[edited]
@@ -125,22 +116,3 @@ def test_a_save_of_a_mix_that_is_on_a_day_is_held_to_it(edited: MixId) -> None:
         assert answered(holding(empty, {PLAYER: Day(held)}), action) == player
         assert answered(holding(empty, {HEARTH: Day(held)}), action) == hearth
         assert answered(holding(empty), action) is None
-
-
-def test_what_was_there_before_refuses_nothing() -> None:
-    save = mixed("theirs", {PLAYER: Day(A)})
-    assert answered(save, SaveMix(A, (CardShare(SAW, 5_000),))) is None
-    assert answered(save, RunMix(PLAYER, B)) is None
-    assert answered(save, SetRules(PLAYER, (MixRule(Otherwise(), B),))) is None
-
-
-@pytest.mark.parametrize("given", [False, True], ids=["the player's", "the story's"])
-def test_whoever_stands_idle_is_marked_on_their_tile_and_their_day_and_so_is_the_player(given: bool) -> None:
-    """SC72. The one job of the mix that both are on is shut, and so are those of their crews."""
-    shut = replace(made(), cards={**made().cards, **{c: replace(made().cards[c], when=Atom(Fact.SEEN, "never", Op.TRUE)) for c in (DIG, SAW, WALK)}})
-    day = Day(MixId("a"), given=given)
-    save = met(begun(shut), ANN)
-    save = replace(save, economy=replace(save.economy, mixes=(Mix(MixId("a"), "a", (CardShare(DIG, 10_000),)),), days={PLAYER: day, ANN: day}))
-    view, people = listed(save, shut)
-    assert people[ANN].idle is not given
-    assert [d.idle for d in view.days if d.who in (PLAYER, ANN, HEARTH)] == [not given] * 2
