@@ -17,4 +17,4 @@ for (const busy of [null, "b", "c"]) {
   assert.deepEqual([names(p), heads(p)], [["a", "b", "c", "d"], []]);
 }
 const after = await up(false, "b");
-assert.deepEqual([names(after), heads(after).length], [["b", "a", "c", "d"], 2], "after the opening they stand in their groups");
+assert.deepEqual([names(after), heads(after).length], [["b", "a", "c", "d"], 0], "after the opening the begun stand first, and one group has no heading");

@@ -111,6 +111,9 @@ export const atHour = (view: View, card: Card): boolean => card.hour !== null
 /** It is begun and not done, whether or not anybody is on it now. */
 export const underWay = (view: View, card: Card): boolean => card.nobody_on || card.group === "under_way" || worked(view, card);
 
+/** Something of it has been done, or is being done. */
+export const begun = (view: View, card: Card): boolean => underWay(view, card) || card.progress !== null || card.stages.some((s) => s.done);
+
 /** It is under way, or is in a mix that runs. */
 export const going = (view: View, card: Card): boolean => underWay(view, card) || workersOf(view, card.card).length > 0;
 

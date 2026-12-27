@@ -1,13 +1,12 @@
 // The jobs on somebody else's day: the one that has every hour of it, which stands at the head (SC78), and those with a part of it,
 // each a line under the mix's rows. The player's own stands on their strip.
 import { el, keyed, setText } from "../../ui/dom";
-import { waitLines } from "../shell/refusal";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { whenText } from "../work/facts";
 import { fill } from "../places/townsrow";
 import { makes, storeLine, unhad, type Line as Said } from "./editor/does";
-import { shared } from "./facts";
+import { rowWaits, shared } from "./facts";
 
 const TICK_MS = 1000;
 type Card = View["cards"][number];
@@ -67,6 +66,7 @@ function line(ctx: ScreenContext, job: boolean): Line {
   const say = (node: HTMLElement, nodes: (Node | string)[]): void => { fill(node, nodes.map((n) => (typeof n === "string" ? n : n.textContent)), () => nodes); };
   return { node: li, draw: ({ card, share, name: said, store, waits: short }, view) => {
     waits.replaceChildren(...short);
+    li.classList.toggle("waits", short.length > 0);
     say(under, store?.left ?? []);
     say(rate, store?.right ?? []);
     if (card) show!(card, view);
@@ -82,7 +82,7 @@ export function partJobs(ctx: ScreenContext): { node: HTMLElement; draw(view: Vi
   let made = new Map<string, Line>();
   const draw = ticking(node, ({ view, owner, held }: { view: View; owner: string; held: View["mixes"][number]["parts"] }) => {
     const day = view.days.find((d) => d.owner === owner), rowed = new Set(held.flatMap((p) => (p.kind === "card" ? [p.card] : [])));
-    const waits = waitLines(ctx, day);
+    const waits = rowWaits(ctx, view, day);
     const storeOf = (card: string): Said | null => {
       const [first] = makes(view, card);
       return first ? storeLine(ctx, { view, owner, was: "view", after: null }, first, card, false) : unhad(ctx, view, card)[0] ?? null;

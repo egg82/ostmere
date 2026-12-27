@@ -4176,12 +4176,16 @@
     "text": "Under way"
    },
    {
-    "word": "heading/could_start",
-    "text": "Could be started"
+    "word": "heading/projects",
+    "text": "Projects"
    },
    {
     "word": "ready_in",
     "text": "About {t} left"
+   },
+   {
+    "word": "enough_in",
+    "text": "enough in {d}"
    },
    {
     "word": "goes_in",
@@ -4985,7 +4989,7 @@
    },
    {
     "word": "queue_out",
-    "text": "Out"
+    "text": "Remove"
    },
    {
     "word": "rule_up",
@@ -5001,7 +5005,7 @@
    },
    {
     "word": "when_ready",
-    "text": "When ready"
+    "text": "Add to Next"
    },
    {
     "word": "times_done",

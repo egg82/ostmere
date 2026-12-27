@@ -1,4 +1,4 @@
-// A job that waits is flat, also when the player's mix has the hands on its line, and "When ready" is all there is to ask with (SC23):
+// A job that waits is flat, also when the player's mix has the hands on its line, and "Add to Next" is all there is to ask with (SC23):
 // filled means that work is being done on it now.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -27,7 +27,7 @@ const waits = { blocked: none, at_place: null, unmet_need: null, settings: [], m
 for (const [how, change] of [["a tap's", { queue_as: "tap" as const }], ["the mix's", { queue_as: "run" as const, done_work: 5 }]] as const) {
   const node = await row({ ...waits, ...change });
   assert.deepEqual(has(node), ["unready"], `${how} job that waits is flat`);
-  assert.deepEqual(pressable(node), ["When ready"], `${how}: one button`);
+  assert.deepEqual(pressable(node), ["Add to Next"], `${how}: one button`);
 }
 // control: the same row that can be started is raised. The made card is short of a store, which a start would not be (775).
 assert.deepEqual(has(await row({ blocked: null, unmet_need: null, one_tap: "start", queue_as: "tap", opens_at: null, price: [] })), ["ready"]);

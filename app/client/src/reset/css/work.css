@@ -35,6 +35,10 @@
 .card-need.short:has(> .need-have)::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .35em; box-sizing: border-box; border: 2px solid var(--alarm); border-radius: 50%; }
 .card-full:not(.no-room)::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
 .card-tap > .card-foot { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; min-height: 0; justify-content: flex-end; color: var(--ink-hi); white-space: nowrap; }
+/* who else is on a build, under its time, in room that is kept */
+.work-card.build > .card-tap > .card-foot { grid-row: 1; }
+.card-tap > .card-who { grid-area: 2 / 2; position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 2px; min-width: 5.5rem; min-height: calc(1.15rem / var(--ts, 1)); font-size: var(--t-meta); color: var(--ink-hi); }
+.card-who > .face { width: calc(1.15rem / var(--ts, 1)); height: calc(1.15rem / var(--ts, 1)); font-size: var(--t-meta); }
 .card-tap > .card-track { position: absolute; inset: 0; height: auto; margin: 0; background: none; }
 /* a cell of its own, 44 px wide: a hairline before it, and the dots as dark as the row's words whether or not it can start */
 .card-more { grid-area: 1 / 3; position: relative; margin-left: 4px; padding: 0; border: 0; border-radius: 2px; cursor: pointer; font: inherit; color: inherit; background: transparent; }
@@ -50,7 +54,7 @@
 .work-card > .card-queue { background: var(--press); box-shadow: var(--drop), inset 0 0 0 1px var(--edge); cursor: pointer; }
 .work-card > .card-tap:active, .work-card.pressed > .card-tap { --own: inset 0 0 0 1px var(--edge); transform: translateY(2px); }
 /* being done: the ground is dark on both sides of the fill's soft end, so the words over it never lose their contrast */
-.work-card.running:not(.every-day) > .card-tap { background: var(--track); }
+.work-card.hands:not(.every-day) > .card-tap { background: var(--track); }
 .work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
 .work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .work-card.running .card-foot:empty::before { display: none; }
@@ -62,12 +66,13 @@
 @media (hover: hover) {
   .work-card > .card-tap:hover { --edge: var(--ink-dim); }
   .work-card > .card-queue:hover { box-shadow: var(--drop), inset 0 0 0 1px var(--ink-dim); }
-  .work-card.running:not(.every-day) > .card-tap:hover { background: var(--raise); }
+  .work-card.hands:not(.every-day) > .card-tap:hover { background: var(--raise); }
 }
 /* large text: too few letters to a line for the time beside them */
 @container (max-width: 17em) {
   .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
-  .work-card > .card-tap > .card-foot { grid-area: auto / 1; justify-content: flex-start; }
+  .work-card > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; }
+  .card-tap > .card-who { grid-area: 3 / 1; justify-self: end; }
   .work-card:has(> .card-queue:not([hidden])) > .card-tap { grid-column: 1 / 3; }
   .work-card > .card-queue { grid-area: 2 / 1 / 3 / 3; justify-self: start; }
 }
@@ -94,6 +99,7 @@ html:has(.work-page) { overflow-anchor: none; }   /* work.ts holds the screen st
 .card-tap .card-fill.turns { animation-iteration-count: infinite; }   /* an everyday job's, once for each fill */
 :where([data-motion="off"]) .card-tap .card-fill { animation: none; }
 .card-tap .card-fill.still { background: none; animation: none; }   /* nobody is on it: the bar alone */
+.card-track > .card-notches { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--steps) - 2px), var(--ink-dim) 0 calc(100% / var(--steps))); }
 .card-tap .card-fill.whole { width: 100%; animation: none; background: color-mix(in srgb, var(--hue, var(--ember)) 20%, transparent); }   /* a line with no bar, being done */
 .card-tap .card-fill.whole::after { content: none; }
 /* The top of the opening's work page: three rows of the story, never more, a face beside them. What doesn't fit is cut at the end

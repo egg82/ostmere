@@ -21,7 +21,8 @@ const set = (cards: Card[], id: string, to: Partial<Card>): Card[] => cards.map(
 
 let p = await page(["thirty_cards"]);
 const first = groups(p);
-const [under, could] = [first[1]!, first[2]!];
+const under = first[1]!.filter((id) => base.cards.find((c) => c.card === id)!.group === "under_way"), could = first[1]!.filter((id) => !under.includes(id));
+assert.deepEqual(first[1], [...under, ...could], "one group of projects, the begun first");
 
 // a need met, a job started and a job ended, all with the page open: every card stands where it stood
 let cards = set(base.cards, could[3]!, { group: "changed", changes: ["need_met"] });
@@ -35,7 +36,7 @@ assert.deepEqual(counts(p), first.map((g) => String(g.length)));
 
 // come back to: from another tab, a page over it, the browser put away
 const met = set(base.cards, could[3]!, { group: "changed", changes: ["need_met"] });
-const want = (): string[][] => [met.filter((c) => c.group === "changed").map((c) => c.card), under, could.filter((id) => id !== could[3])];
+const want = (): string[][] => [met.filter((c) => c.group === "changed").map((c) => c.card), [...under, ...could.filter((id) => id !== could[3])]];
 
 p = await page(["thirty_cards"]);
 send(p, met);
@@ -92,7 +93,7 @@ const finger = (type: string, on = ".tab"): void => { p.root.querySelector(on)!.
 const tap = (on?: string): void => { finger("pointerdown", on); finger("pointerup", on); };
 const news = (id: string): Card => ({ ...base.cards.find((c) => c.card === could[0])!, card: id, group: "changed", changes: ["first_shown"] });
 const over = base.cards.filter((c) => c.card !== under[1]);
-const came = [["n1", "n2", ...first[0]!], under.filter((id) => id !== under[1]), could];
+const came = [["n1", "n2", ...first[0]!], [...under.filter((id) => id !== under[1]), ...could]];
 
 assert.ok(tab(p, "work").textContent.startsWith("Tasks2"));
 finger("pointerdown");
@@ -144,7 +145,7 @@ const scene = payload<Wire["Shown"]>("scene_day").view.scene;
 const opened: Wire["View"]["opened"] = { open_parts: [], open_skills: [] };
 p = await page(["thirty_cards"], () => undefined, () => ms);
 send(p, base.cards, { opened });
-const had = groups(p)[2]!;
+const had = groups(p)[1]!;
 assert.ok(!groups(p).flat().includes("n1"));
 send(p, base.cards, { opened, scene });
 assert.equal(p.root.querySelector(".work-page"), null, "a scene covers the page");
@@ -155,7 +156,7 @@ for (let n = 0; n < 40 && !p.root.querySelector(".work-page"); n++) {
   send(p, [...base.cards, news("n1")], { opened, scene: null });
   await wait(20);
 }
-assert.deepEqual(groups(p)[2], ["n1", ...had], "in place when the page comes back: at the top, in the opening's one list");
+assert.deepEqual(groups(p)[1], ["n1", ...had], "in place when the page comes back: at the top, in the opening's one list");
 
 // one that has gone to its place isn't over: it stands until the page is opened again
 p = await page(["thirty_cards"]);
@@ -163,7 +164,7 @@ send(p, set(base.cards, could[2]!, { group: null }));
 assert.deepEqual(groups(p), first);
 tab(p, "town").click();
 tab(p, "work").click();
-assert.deepEqual(groups(p)[2], could.filter((id) => id !== could[2]));
+assert.deepEqual(groups(p)[1], [...under, ...could.filter((id) => id !== could[2])]);
 
 // a scrolled page: what is on screen stays where it is as one comes or goes
 p = await page(["thirty_cards"]);

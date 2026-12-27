@@ -2,7 +2,7 @@
 // row opens `owner`'s day. What a card's own tile shows is not said again.
 import type { ScreenContext, View } from "../shell/screen";
 import type { Drafts } from "./drafts";
-import { dayLines, emptied, idleIn, idlePercent, nameOf } from "./facts";
+import { dayLines, emptied, idleIn, idlePercent, nameOf, stalled } from "./facts";
 import { refOf } from "./shares";
 
 export interface DaySays {
@@ -36,11 +36,12 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
   const id = active?.mix ?? "";
   const begun = view.mixes.length === 0 ? drafts.of(id, []).now : [];
   const idle = idleIn(view, day.running === null ? null : view.bar, running?.parts ?? []);
+  const still = stalled(ctx, view, day, running?.parts ?? []);
   const nothing = !waits && running !== undefined && emptied(view, running.parts);
   return {
     owner: day.owner,
     parts: begun.map((p) => nameOf(view, { mix: id, name: "", parts: [], retired: null }, refOf(p))),
-    mix: view.mixes.length === 0 ? null : { name: waits ? "" : running?.name ?? "", parts: running?.parts.map((p, i) => ({ share: p.share, empty: idle.empty[i]! })) ?? [] },
+    mix: view.mixes.length === 0 ? null : { name: waits ? "" : running?.name ?? "", parts: running?.parts.map((p, i) => ({ share: p.share, empty: idle.empty[i]! || still[i]! })) ?? [] },
     waits,
     then: active && (waits || running !== active) ? ctx.word("mix_after", { mix: active.name }) : "",
     draft: drafts.has(id) ? ctx.word("draft") : "",
