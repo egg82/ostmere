@@ -91,8 +91,8 @@ def test_the_wall_leaves_what_the_job_wants_until_it_has_begun(offered: Save, wa
     assert hourly(again, made, DRY, WALL) > 0 or laid(again, JOB) < 24 and state_of(again.economy, JOB).work is None
 
 
-def test_it_is_finished_and_the_wall_has_all_again(waiting: Save, made: Catalogue) -> None:
-    done = on(waiting, made, 5 * DAY)
+def test_it_is_finished_and_the_wall_has_all_again(at_once: Save, made: Catalogue) -> None:
+    done = at_once
     assert state_of(done.economy, JOB).stage == 2
     burnt = {**done.economy.stores, DRY: replace(done.economy.stores[DRY], start_value=0)}
     again = on(replace(done, economy=replace(done.economy, stores=burnt)), made, 60)   # the rule lays one as soon as it is wanted
