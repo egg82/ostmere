@@ -19,6 +19,10 @@ assert.ok(/^\.row-nudge \{[^}]*width: 3rem; min-height: 2\.75rem;/m.test(css("mi
 assert.ok(/^@media \(min-width: 48rem\) \{\n {2}\.mix-page \{ width: 100%; max-width: 36rem;/m.test(css("mixes")), "a column on a wide page");
 assert.ok(/^\.mix-day \{[^}]*overflow-x: clip;/m.test(css("mixes")), "a grip at the track's end, which reaches past it, never lets the page move sideways");
 
+// large text: a build's time goes under with every other tile's, and the foot's two cells take a line each before a word breaks
+assert.ok(/^@container \(max-width: 17em\) \{\n(?: {2}.*\n)*? {2}[^\n{]*\.work-card\.build > \.card-tap > \.card-foot[^\n{]*\{ grid-area: 3 \/ 1;/m.test(css("work")), "a build's time stands over its name");
+assert.ok(/^ {2}\.rail > \.foot \{[^}]*display: flex; flex-wrap: wrap;/m.test(css("foot")), "the foot's words break");
+
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const one = (p: Page, sel: string): FakeEl => { const n = p.root.querySelector(sel); assert.ok(n, `no ${sel}`); return n; };
 const hard = payload<Wire["Shown"]>("place/hard").view;
@@ -28,6 +32,8 @@ const names = hard.places.map((x) => x.name);
 let p = await page(["place/hard"]);
 const under = (sel: string): string[] => all(p, `${sel} .card-place`).map((n) => n.textContent).filter((t) => names.some((name) => t.includes(name)));
 assert.ok(under(".work-page").length > 0, "no card names its place on the work page");
+// the keys go the way the eye does: the tile, its plus, its dots
+for (const tile of all(p, ".work-page .work-card")) assert.deepEqual(tile.children.map((c) => String(c.className).split(" ").at(-1)).filter((c) => c === "card-tap" || c === "card-queue" || c === "card-more"), ["card-tap", "card-queue", "card-more"]);
 one(p, '.tab[data-tab="map"]').click();
 one(p, '.place-row[data-place="l1"]').click();
 assert.ok(all(p, ".visit-page .work-card").length > 0, "no cards on the place's page");

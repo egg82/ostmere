@@ -71,7 +71,7 @@
 /* large text: too few letters to a line for the time beside them */
 @container (max-width: 17em) {
   .work-card > .card-tap { grid-template-columns: minmax(0, 1fr); }
-  .work-card > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; }
+  .work-card > .card-tap > .card-foot, .work-card.build > .card-tap > .card-foot { grid-area: 3 / 1; justify-content: flex-start; }
   .card-tap > .card-who { grid-area: 3 / 1; justify-self: end; }
 }
 /* dimmed as a card that waits, with its reason, which is what it is there for */
