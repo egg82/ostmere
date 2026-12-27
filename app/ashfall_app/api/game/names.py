@@ -4,9 +4,9 @@ from typing import Protocol
 
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
-from ...game.views.choices import Asked
+from ...game.views.choices import Asked, Progress as Done
 from ...game.work import Named
-from .base import Amount, Motion, Thing
+from .base import Amount, Motion, Progress, Thing
 
 
 class Worded(Protocol):
@@ -54,6 +54,10 @@ class Names:
 
     def amounts(self, pairs: Iterable[tuple[str, int]]) -> list[Amount]:
         return [Amount(store=s, name=self(Named.STORE, s), one=self.maybe(Named.ONE_OF, s), units=u) for s, u in pairs]
+
+    @staticmethod
+    def progress(p: Done | None) -> Progress | None:
+        return None if p is None else Progress(since=p.since, done_ms=p.done_ms, gain_ms=p.gain_ms, whole_ms=p.whole_ms)
 
     @staticmethod
     def motion(s: Segment) -> Motion:

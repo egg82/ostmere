@@ -9,7 +9,7 @@ import { changed, openSheetOf, page, payload, until } from "../page";
 
 type View = Wire["View"];
 const view = payload<Wire["Shown"]>("thirty_cards").view;
-const still = (v: View): View => ({ ...v, queued: [], cards: v.cards.map((c) => ({ ...c, ready_at: null, back_at: null })) });
+const still = (v: View): View => ({ ...v, queued: [], cards: v.cards.map((c) => ({ ...c, ready_at: null, back_at: null, progress: null })) });
 const first = (v: View, change: Partial<Wire["Card"]>): View => ({ ...v, cards: v.cards.map((c, i) => (i === 0 ? { ...c, ...change } : c)) });
 
 assert.equal(untilNext(still(view)), 10_000, "nothing is due: the steady beat");
@@ -17,12 +17,10 @@ assert.equal(untilNext(first(still(view), { ready_at: view.at + 3 })), 3000);
 assert.equal(untilNext(first(still(view), { back_at: view.at + 4 })), 4000);
 assert.equal(untilNext(first(still(view), { ready_at: view.at - 5 })), 1000, "what is late isn't asked for without a pause");
 const run = { kind: "run" as const, held: null, card: "c01", name: "the c01", done_work: 1, work: 6, lacks: [] };
-const running = { ...still(view), queued: [run], queued_on: 0 };
-assert.equal(untilNext(running), 5000);
-// a run the hands aren't on ends at no known moment, however little is left of it
-const nearly = { ...run, done_work: 5 };
-assert.equal(untilNext({ ...still(view), queued: [nearly], queued_on: null }), 10_000, "a run that stands");
-assert.equal(untilNext({ ...still(view), queued: [nearly, { ...run, card: "c02" }], queued_on: 1 }), 5000, "the run the hands are on");
+// a round by hand has no end time: its bar says when it is full, and one that stands never is
+const bar = (done: number, rate: number): View["cards"][number]["progress"] => ({ since: view.at, done_ms: done, gain_ms: rate, whole_ms: 6000 });
+assert.equal(untilNext(first(still(view), { progress: bar(1000, 1000) })), 5000);
+assert.equal(untilNext(first(still(view), { progress: bar(5000, 0) })), 10_000, "a bar that stands");
 
 const p = await page(["thirty_cards"]);
 let asked = 0;

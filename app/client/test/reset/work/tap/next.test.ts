@@ -12,14 +12,14 @@ const view = at([line, { ...busy, ...line }, busy, { ...busy, group: "under_way"
   { queued: [run("x0"), listed], queued_on: 0 });
 const p = await up(view), { act } = p.server;
 p.server.act = async (asked) => { await act.call(p.server, asked); return { kind: "view", view }; };
-const kept = [{ kind: "run", card: "x0" }, { kind: "tap", held: null, card: "x5", until_stages: 1 }];
+const kept = [{ kind: "run", card: "x0" }, { kind: "tap", card: "x5", until_stages: 1 }];
 const sent = (): unknown[] => p.server.asked.splice(0).map((a) => a.action);
 const start = (id: string): string => sheet(p, id).querySelector(".card-start")!.textContent;
 
 for (const [id, entry] of [
   ["x1", { kind: "run", card: "x1" }],
-  ["x2", { kind: "tap", held: null, card: "x2", until_stages: 1 }],
-  ["x3", { kind: "tap", held: null, card: "x3", until_stages: 2 }],   // others are on its second stage: that one
+  ["x2", { kind: "tap", card: "x2", until_stages: 1 }],
+  ["x3", { kind: "tap", card: "x3", until_stages: 2 }],   // others are on its second stage: that one
 ] as const) {
   await tap(p, id);
   assert.deepEqual(sent(), [{ kind: "set_queue", queue: [...kept, entry], tapped: false }], id);
@@ -40,4 +40,4 @@ row(p, "x2").querySelector(".card-more")!.click();
 assert.equal(start("x2"), "When ready");
 sheet(p, "x2").querySelector(".card-start .main-button")!.click();
 await new Promise((go) => { setTimeout(go, 5); });
-assert.deepEqual(sent(), [{ kind: "set_queue", queue: [...kept, { kind: "tap", held: null, card: "x2", until_stages: 1 }], tapped: false }]);
+assert.deepEqual(sent(), [{ kind: "set_queue", queue: [...kept, { kind: "tap", card: "x2", until_stages: 1 }], tapped: false }]);

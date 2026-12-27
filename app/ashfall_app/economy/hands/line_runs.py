@@ -121,7 +121,7 @@ def has_hands(economy: Economy, card: CardId) -> bool:
     return economy.days.get(PLAYER, Day(None)).tap == card
 
 
-def _run_now(economy: Economy) -> QueuedRun | None:
+def run_now(economy: Economy) -> QueuedRun | None:
     now = running(economy)
     return now[1] if now else bar_now(economy)
 
@@ -161,14 +161,14 @@ def rate_of(town: Town, each: Each, card: CardId) -> Fraction:
 
 def put_in(town: Town, each: Each, card: CardId, to: int) -> int:
     """What the player's hands do of the line from the economy's own time to `to`. A run does no more than is left of its bar."""
-    now, more = _run_now(town.economy), moved(rate_of(town, each, card), town.economy.time, to)
+    now, more = run_now(town.economy), moved(rate_of(town, each, card), town.economy.time, to)
     return min(left(town, now), more) if now and now.card == card else more
 
 
 def counted(town: Town, each: Each, to: int) -> Economy:
     """With what these hands do of the run they are on from the economy's own time to `to`, and nothing else moved."""
     economy, queue = town.economy, town.economy.orders.queue
-    if (entry := _run_now(economy)) is None:
+    if (entry := run_now(economy)) is None:
         return economy
     done = entry.done + put_in(town, each, entry.card, to)
     if (now := running(economy)) is None:
@@ -178,7 +178,7 @@ def counted(town: Town, each: Each, to: int) -> Economy:
 
 
 def full_at(town: Town, each: Each) -> int | None:
-    now = _run_now(town.economy)
+    now = run_now(town.economy)
     return None if now is None else reaches(rate_of(town, each, now.card), town.economy.time, left(town, now))
 
 
@@ -244,7 +244,7 @@ def begin_turns(town: Town) -> list[tuple[StoreId, int]]:
 
 def let_go(town: Town) -> Economy:
     """The hands leave a line that has run out of what it takes, has no room for what it makes, or is closed. Its count is kept."""
-    now = _run_now(town.economy)
+    now = run_now(town.economy)
     return town.economy if now is None or _open(town, now) else untapped(town.economy)
 
 

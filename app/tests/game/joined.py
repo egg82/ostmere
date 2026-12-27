@@ -14,6 +14,7 @@ from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.api import new_save
+from ashfall_app.game.views.choices import CardView
 from ashfall_app.game.save import Save
 from tests.economy.small import HOUR, card, rate
 from tests.game.shown.acquainted import knows
@@ -58,6 +59,11 @@ def with_mix(save: Save, name: str, **shares: int) -> Save:
     mix = Mix(MixId(name), name, tuple(CardShare(CardId(c), n) for c, n in shares.items()))
     economy = save.economy
     return replace(save, economy=replace(economy, mixes=(*economy.mixes, mix), days={**economy.days, PLAYER: Day(mix.id)}))
+
+
+def done_work(card: CardView) -> int | None:
+    """The seconds of the card's `work` that its bar has done."""
+    return None if card.progress is None else card.progress.done_ms * card.work // card.progress.whole_ms
 
 
 def stands(save: Save, name: str) -> Value | None:

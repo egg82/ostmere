@@ -102,6 +102,17 @@ class Hour:
 
 
 @dataclass(frozen=True)
+class Progress:
+    """What is done of a bar's work at `since` and how fast it goes on, in thousandths of a second of one person's work."""
+
+    since: int
+    done_ms: int
+    gain_ms: int
+    """A second. 0: it stands."""
+    whole_ms: int
+
+
+@dataclass(frozen=True)
 class CardView:
     card: CardId
     lines: tuple[str, ...]
@@ -179,7 +190,7 @@ class CardView:
     """Somebody else's job (SC24), and who does it, of those the player can name. None: it is the player's business."""
     times: int | None = None
     """How often the player did it. None: it doesn't repeat by their hand."""
-    done_work: int | None = None
+    progress: Progress | None = None
     """Seconds of `work` done in the round that the player's mix is on. None: the mix isn't on it, or the opening is over."""
     work_a_day: int | None = None
     """Seconds of work a day that go into it now, for a card under way that a running mix has. None: it has none to say."""

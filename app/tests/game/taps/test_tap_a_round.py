@@ -21,6 +21,7 @@ from ashfall_app.engine.core.ids import MixId
 from tests.economy.small import HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
+from tests.game.joined import done_work
 
 __all__ = ["whole"]
 
@@ -138,7 +139,7 @@ def test_a_run_under_way_keeps_its_length_when_a_round_of_its_line_changes(town:
     makes = tuple((store, n / 2) for store, n in card.standing.makes)
     half = replace(made, cards={**made.cards, card.id: replace(card, standing=replace(card.standing, makes=makes))})
     before, after = shown(run, made, "dig_roots"), shown(decode(encode(run)), half, "dig_roots")
-    assert (after.work, after.done_work, after.ready_at) == (before.work, before.done_work, before.ready_at)
+    assert (after.work, done_work(after), after.ready_at) == (before.work, done_work(before), before.ready_at)
     assert before.ready_at is not None and view(run, half).queue.rows[0].work == before.work
     end = later(run, half, before.ready_at - run.economy.time)
     assert view(end, half).days[0].job is None and not end.economy.orders.queue
@@ -177,8 +178,8 @@ def test_dry_and_full_start_nothing(town: Save, made: Catalogue) -> None:
 def test_the_mix_and_the_tap_have_one_length(town: Save, made: Catalogue) -> None:
     mixed = later(town, made, 500)
     tile, run = shown(mixed, made, "cut_wood"), shown(tap(town, made, "cut_wood"), made, "cut_wood")
-    assert tile.fill and tile.done_work is not None and tile.work == run.work
-    assert abs(tile.fill.start_value * tile.work // ONE - tile.done_work) <= 1
+    assert tile.fill and done_work(tile) is not None and tile.work == run.work
+    assert abs(tile.fill.start_value * tile.work // ONE - done_work(tile)) <= 1
     assert shown(later(town, made, 3 * HOUR), made, "cut_wood").times
 
 

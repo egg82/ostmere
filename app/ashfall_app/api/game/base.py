@@ -58,6 +58,17 @@ class Price(Counted):
     """How much of `need_units` was laid by for the job already, so that it doesn't come out of the store. 0 for an answer."""
 
 
+class Progress(Wire):
+    """What is done of a bar's work at `since` and how fast it goes on. The bar is done_ms / whole_ms, and nothing else says it."""
+
+    since: At
+    done_ms: int
+    """Thousandths of a second of one person's work, as `gain_ms` and `whole_ms` are."""
+    gain_ms: int
+    """A second. 0: it stands."""
+    whole_ms: int
+
+
 class Motion(Wire):
     """An amount that moves: value + rate * (now - since), held at `limit` once there. The page samples it against the clock."""
 

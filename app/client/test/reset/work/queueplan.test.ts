@@ -73,7 +73,7 @@ assert.deepEqual(all(p, ".plan-share").map((b) => b.getAttribute("aria-label")),
 
 // the pick goes to the queue's end with the whole list, without names, and the picker closes
 const sent = (q: Page): unknown => q.server.asked.at(-1)?.action;
-const kept = { kind: "tap", held: null, card: "c01", until_stages: 2 };
+const kept = { kind: "tap", card: "c01", until_stages: 2 };
 const picks: [string, number, object][] = [
   [".plan-goal", 0, { kind: "store", store: "s01", level_units: 144_000_000 }],
   [".plan-share", 2, { kind: "share", store: "s02", share: 2500 }],

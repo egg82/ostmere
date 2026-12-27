@@ -1957,16 +1957,16 @@
             "description": "How often the player did it, however it was asked for. Null: it doesn't repeat by their hand.",
             "title": "Times"
           },
-          "done_work": {
+          "progress": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/HandSeconds"
+                "$ref": "#/components/schemas/Progress"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "How much of `work` is done: in the round that the player's mix is on, which ends at `ready_at`, or in a stage under way that nothing moves on, with no `ready_at`. Null: neither."
+            "description": "The bar of a job under way. Null: it has none."
           },
           "work_a_day": {
             "anyOf": [
@@ -2088,7 +2088,7 @@
           "may_queue",
           "opens_at",
           "times",
-          "done_work",
+          "progress",
           "work_a_day",
           "gives",
           "makes",
@@ -5695,6 +5695,37 @@
           "message"
         ],
         "title": "Problem",
+        "type": "object"
+      },
+      "Progress": {
+        "additionalProperties": false,
+        "description": "What is done of a bar's work at `since` and how fast it goes on. The bar is done_ms / whole_ms, and nothing else says it.",
+        "properties": {
+          "since": {
+            "$ref": "#/components/schemas/At"
+          },
+          "done_ms": {
+            "description": "Thousandths of a second of one person's work, as `gain_ms` and `whole_ms` are.",
+            "title": "Done Ms",
+            "type": "integer"
+          },
+          "gain_ms": {
+            "description": "A second. 0: it stands.",
+            "title": "Gain Ms",
+            "type": "integer"
+          },
+          "whole_ms": {
+            "title": "Whole Ms",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "since",
+          "done_ms",
+          "gain_ms",
+          "whole_ms"
+        ],
+        "title": "Progress",
         "type": "object"
       },
       "Question": {

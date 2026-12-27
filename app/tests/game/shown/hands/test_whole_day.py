@@ -18,6 +18,7 @@ from ashfall_app.game.save import Save
 from tests.economy.small import HOUR
 from tests.game.shown.hands.test_job_in_hand import made, ruled, tap
 from tests.story import small
+from tests.game.joined import done_work
 
 CLIMB = CardId("walk")
 CUT = CardId("cut")
@@ -161,4 +162,4 @@ def test_its_bar_runs_over_the_hours_it_takes() -> None:
     catalogue = catalogue_of()
     save = advance(started(catalogue), catalogue, HOUR).save
     [card] = [c for c in view(save, catalogue).cards if c.card == CLIMB]
-    assert (card.work, card.done_work, card.ready_at) == (LASTS, HOUR, LASTS)
+    assert (card.work, done_work(card), card.ready_at) == (LASTS, HOUR, LASTS)

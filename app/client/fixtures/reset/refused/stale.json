@@ -120,7 +120,7 @@
     "may_queue": false,
     "opens_at": null,
     "times": null,
-    "done_work": null,
+    "progress": null,
     "work_a_day": null,
     "gives": [
      {
@@ -213,7 +213,7 @@
     "may_queue": false,
     "opens_at": null,
     "times": null,
-    "done_work": null,
+    "progress": null,
     "work_a_day": null,
     "gives": [
      {
@@ -306,7 +306,7 @@
     "may_queue": false,
     "opens_at": null,
     "times": null,
-    "done_work": null,
+    "progress": null,
     "work_a_day": null,
     "gives": [
      {

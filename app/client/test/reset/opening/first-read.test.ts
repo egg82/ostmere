@@ -26,7 +26,7 @@ assert.deepEqual([0, 1, 3, 59, 60, 90].map(span), ["1s", "1s", "3s", "59s", "1 m
 
 let clock = 0;
 Object.defineProperty(performance, "now", { value: () => clock, configurable: true });   // other files leave it standing still
-let p = await up(at([{ matters: "time_left", ready_at: base.at + 3, one_tap: null, group: "under_way" }, {}]));
+let p = await up(at([{ matters: "time_left", ready_at: base.at + 3, progress: { since: base.at, done_ms: 3000, gain_ms: 1000, whole_ms: 6000 }, one_tap: null, group: "under_way" }, {}]));
 assert.equal(fact(p, "x0"), "3s");
 assert.ok(row(p, "x0").querySelector(".card-fill"));
 assert.equal(row(p, "x1").querySelector(".card-fill"), null, "nothing is under way on it");
@@ -36,7 +36,7 @@ assert.equal(fact(p, "x0"), "2s", "the seconds go by without a new view");
 row(p, "x1").querySelector(".card-more")!.click();
 assert.equal(openSheetOf(p).querySelector(".price-row.work")!.textContent, "3s", "not nought hours");
 
-p = await up(at([{ queue_as: "run", one_tap: null, work: 5 }], { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 1, work: 5, held: null, lacks: [] }], queued_on: 0 }));
+p = await up(at([{ queue_as: "run", one_tap: null, work: 5, progress: { since: base.at, done_ms: 1000, gain_ms: 1000, whole_ms: 5000 } }], { queued: [{ kind: "run", card: "x0", name: "card 0", done_work: 1, work: 5, held: null, lacks: [] }], queued_on: 0 }));
 assert.equal(fact(p, "x0"), "4s", "a line of the mix under way counts down on its card");
 assert.ok(row(p, "x0").classList.contains("running"));
 

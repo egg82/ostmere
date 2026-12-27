@@ -15,6 +15,7 @@ from ashfall_app.game.save import Save
 from ashfall_app.game.screen import StoreView, View
 from tests.game.test_start_share import BEFORE, MAIN, card, did, later, offered
 from tests.story.conftest import made
+from tests.game.joined import done_work
 
 __all__ = ["made", "offered"]
 
@@ -81,8 +82,8 @@ def test_a_job_whose_store_something_else_takes_from_goes_by_the_clock(cutting: 
 def test_a_job_of_the_mix_fills_with_the_round_that_the_players_hands_are_on(shown: View) -> None:
     """854: a tap's bar and the mix's are one, so it is the round and no more where the store stands."""
     bar, job = filled(shown, CUT), card(shown, CUT)
-    assert job.done_work is not None and job.ready_at is not None and bar.start == shown.at and bar.rate > 0
-    assert abs(bar.start_value - job.done_work * QUANTITY_SCALE // job.work) <= QUANTITY_SCALE // job.work
+    assert done_work(job) is not None and job.ready_at is not None and bar.start == shown.at and bar.rate > 0
+    assert abs(bar.start_value - done_work(job) * QUANTITY_SCALE // job.work) <= QUANTITY_SCALE // job.work
     assert abs(bar.start_value + bar.rate * (job.ready_at - shown.at) - QUANTITY_SCALE) <= bar.rate
 
 

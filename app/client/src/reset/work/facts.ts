@@ -77,11 +77,15 @@ export function runOf(view: View, card: Card): { work: number; done_work: number
 /** The player's own hands are on it, whether a tap, a rule or Next put them there. */
 export const handsOn = (view: View, card: Card): boolean => view.days[0]?.job === card.card || runOf(view, card) !== null;
 
-/** When what is under way on it ends, on the story's clock: a skilled hand ends it sooner than what is left of its work. */
-export function endsOf(view: View, card: Card): number | null {
-  const run = runOf(view, card);
-  return card.ready_at ?? (run ? view.at + run.work - run.done_work : null);
-}
+/** How much of its bar is done at `now`, of one. */
+export const shareDone = (card: Card, now: number): number =>
+  card.progress ? Math.min(1, (card.progress.done_ms + card.progress.gain_ms * Math.max(0, now - card.progress.since)) / card.progress.whole_ms) : 0;
+
+/** When its bar is full at the pace of now. Null: it has none, or it stands. */
+export const barEnds = ({ progress: bar }: Card): number | null => (bar && bar.gain_ms > 0 ? bar.since + Math.ceil((bar.whole_ms - bar.done_ms) / bar.gain_ms) : null);
+
+/** When what is under way on it ends, on the story's clock. */
+export const endsOf = (card: Card): number | null => card.ready_at ?? barEnds(card);
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */
 export const leftText = (ctx: ScreenContext, seconds: number): string => (seconds < 60 ? span(seconds) : ctx.word("ready_in", { t: counted(seconds) }));
