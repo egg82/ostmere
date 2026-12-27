@@ -1,5 +1,5 @@
 // Under the name on a person's day (SC84, SC72): their face, what they are doing now in the words that a tap on them in the picture
-// gives, unless the card of it stands under "Now" (now.ts), which says it with their face, where they are when away from town, the crew that has them, and any answer about them that can still be changed (SC20).
+// gives, unless the card of it stands under "Now" (now.ts), where they are when away from town, the crew that has them, and any answer about them that can still be changed (SC20).
 import { el, only, setText } from "../../../ui/dom";
 import { idleDay, idleSaid } from "../../places/idle";
 import { TOWN } from "../../places/town";
@@ -41,7 +41,6 @@ export function dayWho(ctx: ScreenContext, redraw: () => void) {
       const doing = carded ? "" : still.say(new Map([[p.person, p.job_name ?? ""]])).get(p.person)!;
       const said = saidOf(ctx, view, p, doing);
       fill(head, [p.person, p.face, p.name, p.stands_idle, said.innerHTML], () => [face(ctx.art, p.person, p.face, p.name, p.stands_idle), said]);
-      head.hidden = carded && said.childElementCount === 0;
       const by = view.days.find((d) => d.owner === day?.crew_has);
       has = by?.owner ?? "";
       crew.hidden = !by;
