@@ -2850,7 +2850,7 @@
    },
    {
     "word": "queue_out",
-    "text": "Out"
+    "text": "Remove"
    },
    {
     "word": "rule_up",
@@ -2866,7 +2866,7 @@
    },
    {
     "word": "when_ready",
-    "text": "When ready"
+    "text": "Add to Next"
    },
    {
     "word": "times_done",

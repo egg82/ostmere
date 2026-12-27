@@ -128,8 +128,8 @@
 {"id": "wall_camp", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "wall_watch", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
 {"id": "wall_house", "kind": "upside", "text": "a road that doesn't bury in a Drift", "where": "the card's tile, under its name", "serves": "SC23", "from": "new"}
-{"id": "queue_place", "kind": "button", "text": "Next {n}", "where": "a card that waits in the list under Next: its place there; a press takes it out", "serves": "SC23", "from": "new"}
-{"id": "queue_out", "kind": "button", "text": "Out", "where": "the list under Next: takes the row out", "serves": "SC23", "from": "new"}
+{"id": "queue_place", "kind": "button", "text": "Next ×{n}", "where": "the same button once the job is in the list under Next: how many are there; a press adds one more", "serves": "SC23", "from": "new"}
+{"id": "queue_out", "kind": "button", "text": "Remove", "where": "the list under Next: takes one off the row's count, or the row with the last one", "serves": "SC23", "from": "new"}
 {"id": "share_out", "kind": "button", "text": "Take out", "where": "mix editor, apart from an open row's keys, and in an everyday job's card: takes the job out of the mix", "serves": "SC38", "from": "new"}
 {"id": "save_mine", "kind": "button", "text": "Only for you", "where": "mix editor, in place of Save where somebody else has the mix too", "serves": "SC39", "from": "new"}
 {"id": "save_theirs", "kind": "button", "text": "Only for {who}", "where": "the same, on another person's day", "serves": "SC39", "from": "new"}
@@ -307,4 +307,5 @@
 {"id": "held_for", "kind": "state", "text": "{n} kept for: {card}", "where": "an opened store: an entry of Next that holds some of it", "serves": "SC46", "from": "new"}
 {"id": "waits_wolves", "kind": "state", "text": "Nobody goes out while the wolves are there.", "where": "the dimmed tile of a job outside the wall, while shut_in holds", "serves": "SC24 SC86", "from": "new"}
 {"id": "high_fires", "kind": "upside", "text": "better odds against the wolves", "where": "cards", "serves": "SC23", "from": "new"}
-{"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}
+{"id": "queue_times", "kind": "state", "text": "{card} ×{n}", "where": "the list under Next: a job that is in it more than once in a row", "serves": "SC23", "from": "new"}
+{"id": "row_handle", "kind": "button", "text": "Move", "where": "the handle at the left of a row in the rules, in Next, in a mix and among what a store feeds: its name for a screen reader", "serves": "SC23", "from": "new"}
