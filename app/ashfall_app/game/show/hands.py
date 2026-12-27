@@ -115,7 +115,7 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
     place = {n: i for i, n in enumerate(kept)}
     # a tapped job ends the walk at once: which rules can't run is asked without it, for what runs after it
     passed = now.passed if day.tap is None else runs(replace(d.at.town, economy=replace(d.at.town.economy, days={**d.at.town.economy.days, key: replace(day, tap=None)})), key).passed
-    job, got = day.tap or crews.whole, crews
+    job, got = day.tap or now.card or crews.whole, crews   # a rule's line has the hands with nothing tapped
     if (whose := person or (None if crew else PersonId(who))) not in (None, PLAYER):
         rows = shares_of(d.at.town, now.mix)
         got = jobs_of(d.at.town, d.at.workers, d.at.table, whose, rows)
