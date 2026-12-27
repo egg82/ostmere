@@ -17,7 +17,8 @@ from ashfall_app.economy.state import CardState, Trip
 from ashfall_app.economy.stores import Town, put
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.api import advance, view
+from ashfall_app.game.actions import Refusal, Send, Why
+from ashfall_app.game.api import act, advance, view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode
 from ashfall_app.game.show.cards import cards
@@ -140,12 +141,23 @@ def test_somebody_elses_job_takes_none_of_the_players_time() -> None:
         assert (card.may_queue, card.queue_as, card.opens_at, card.glows) == (False, None, None, False), card.card
 
 
-def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> None:
-    made = catalogue(True)[0]
+def with_bay(made: Catalogue) -> Save:
+    """The bay waits to be walked, by a man the player has met."""
     save = pair(PLAYS[0])[1]
     states = {**save.story.states, StateId("martin_sleeps"): "bay", StateId("martin_is"): "town"}
-    looked = replace(save.page.looked, people=save.page.looked.people | {PersonId("martin")})   # met
-    save = replace(save, story=replace(save.story, states=states), page=replace(save.page, looked=looked))
+    looked = replace(save.page.looked, people=save.page.looked.people | {PersonId("martin")})
+    return replace(save, story=replace(save.story, states=states), page=replace(save.page, looked=looked))
+
+
+def with_stores(save: Save, made: Catalogue) -> Save:
+    """All that the bay takes is there."""
+    held = {StoreId(x): put(99 * QUANTITY_SCALE, save.economy.time) for x in made.cards[CardId("bay")].inputs[0].value}
+    return replace(save, economy=replace(save.economy, stores=dict(sorted({**save.economy.stores, **held}.items()))))
+
+
+def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> None:
+    made = catalogue(True)[0]
+    save = with_bay(made)
     seen = view(save, made)
     (bay,) = (c for c in seen.cards if c.card == "bay")
     assert "bay" in seen.others_jobs and wire_view(seen).others_jobs == list(seen.others_jobs)
@@ -154,8 +166,7 @@ def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> N
     looks = card_looks(save, made, (CardId("bay"),))
     after = view(replace(save, page=replace(save.page, looked=replace(save.page.looked, cards={**save.page.looked.cards, **looks}))), made)
     assert [c.changes for c in after.cards if c.card == "bay"] == [()]
-    stores = {**save.economy.stores, **{StoreId(x): put(99 * QUANTITY_SCALE, save.economy.time) for x in made.cards[CardId("bay")].inputs[0].value}}
-    paid = replace(save, economy=replace(save.economy, stores=dict(sorted(stores.items()))))
+    paid = with_stores(save, made)
     assert "bay" not in view(advance(paid, made, paid.economy.time).save, made).others_jobs
 
 
@@ -163,3 +174,18 @@ def test_one_that_waits_for_nothing_of_the_players_asks_for_nothing() -> None:
     for card in shown():
         if card.group is None:
             assert (card.changes, card.one_tap, card.lacks) == ((), None, None), card.card
+
+
+def test_the_bay_goes_once_the_stores_can_pay_and_stands_on_the_row_of_who_walks_it() -> None:
+    """It sends its man by itself (EN43): short, it waits on Town and a send is refused; paid, the next visit has him out."""
+    made = catalogue(True)[0]
+    save = with_bay(made)
+    seen = view(save, made)
+    (bay,) = (c for c in seen.cards if c.card == "bay")
+    who = tuple(PersonId(p) for _, p in bay.theirs or ())
+    assert who and "bay" in seen.others_jobs
+    short = act(save, made, save.economy.time, Send(bay.card, who), seen.actions)
+    assert isinstance(short, Refusal) and short.why is Why.SHORT, short
+    paid = view(advance(with_stores(save, made), made, save.economy.time).save, made)
+    assert "bay" not in paid.others_jobs
+    assert {p.person for p in paid.people if p.card == "bay"} == set(who)

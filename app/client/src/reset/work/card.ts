@@ -90,8 +90,9 @@ export class CardRow {
     this.shown = { card, view, placed };
     const { ctx } = this;
     const goal = card.group === "goal";   // only there to be read: it waits, and a tap only opens it
-    // somebody else's job takes no press; a setting on it is still the player's (SC30)
-    const fixed = goal || card.theirs !== null && card.settings.length === 0;
+    const waiting = view.others_jobs.includes(card.card);   // another's job, the player's to start or send (SC72)
+    // otherwise another's job takes no press; a setting on it is still the player's (SC30)
+    const fixed = goal || card.theirs !== null && !waiting && card.settings.length === 0;
     const changes = this.looked.marked(card.card), can = !fixed && canTap(view, card), hue = mixHue(view, card);
     setText(this.name, card.name);
     setText(this.sheetName, card.name);
@@ -120,7 +121,7 @@ export class CardRow {
     const where = placed && at ? named(ctx, view, "place", at.id, at.name) : "";
     const same = typeof where === "string" ? where : where.textContent;
     if (this.place.textContent !== same) this.place.replaceChildren(where);
-    this.whose.replaceChildren(...(card.theirs ?? []).flatMap((t, i) => [i === 0 ? "" : ", ", named(ctx, view, "person", t.id, t.name, this.here)]));
+    this.whose.replaceChildren(...((waiting ? null : card.theirs) ?? []).flatMap((t, i) => [i === 0 ? "" : ", ", named(ctx, view, "person", t.id, t.name, this.here)]));
     this.needs.replaceChildren(...needsOf(ctx, view, card, changes).flatMap((n) => [n, " "]));
     this.result.replaceChildren(...(view.opened === null && !going(view, card) ? resultOf(ctx, told(view).filter((e) => e.card === card.card)) : []));
     this.result.hidden = this.result.childElementCount === 0;

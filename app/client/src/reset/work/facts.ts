@@ -17,6 +17,9 @@ export function tasksOf(view: View): View {
   return { ...view, cards, ended: view.ended.filter((e) => e.card === null || !not.has(e.card)) };
 }
 
+/** The jobs of others that wait for the player, for Town (SC72). */
+export const othersWaiting = (view: View): Card[] => view.cards.filter((c) => view.others_jobs.includes(c.card));
+
 /** "6 red paint", with the store's name as the server has it. */
 export const amount = (a: Wire["Amount"]): string => {
   const n = itemsNeeded(a.units);
