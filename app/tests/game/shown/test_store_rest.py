@@ -8,7 +8,7 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.effects import CardTarget, On, PersonTarget, ShownAs
-from ashfall_app.design.ids import PLAYER, EffectId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.engine.core.units import RATE_SCALE
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
@@ -57,13 +57,26 @@ def named(made: Catalogue, shown_as: ShownAs, store: str = "dry_wood") -> tuple[
     return got, [(r.source or "", r.name) for r in sent.sources]
 
 
-def test_a_rate_shown_as_a_person_has_their_row_once_the_player_has_met_them(made: Catalogue) -> None:
-    met = desk(late_save(Ids.of(made)), made, Seam()).met
-    known, away = min(met - {PLAYER}), min(set(made.people) - met)
-    rest = [s.rate for x in wire_view(view(late_save(Ids.of(made)), made)).stores if x.store == "dry_wood" for s in x.sources if not s.source]
+@pytest.fixture(scope="module")
+def met(made: Catalogue) -> frozenset[PersonId]:
+    return frozenset(desk(late_save(Ids.of(made)), made, Seam()).met)
+
+
+@pytest.fixture(scope="module")
+def rest(made: Catalogue) -> list[int]:
+    """What the late save's own rows leave without a name."""
+    return [s.rate for x in wire_view(view(late_save(Ids.of(made)), made)).stores if x.store == "dry_wood" for s in x.sources if not s.source]
+
+
+def test_a_rate_shown_as_a_person_has_their_row_once_the_player_has_met_them(made: Catalogue, met: frozenset[PersonId], rest: list[int]) -> None:
+    known = min(met - {PLAYER})
     got, rows_of = named(made, PersonTarget(known))
     [sent] = [s for s in wire_view(got).stores if s.store == "dry_wood"]
     assert [name for source, name in rows_of if source == known] and [r.rate for r in sent.sources if not r.source] == rest
+
+
+def test_a_rate_shown_as_somebody_the_player_has_not_met_has_no_row_of_theirs(made: Catalogue, met: frozenset[PersonId]) -> None:
+    away = min(set(made.people) - met)
     assert away not in dict(named(made, PersonTarget(away))[1])
 
 

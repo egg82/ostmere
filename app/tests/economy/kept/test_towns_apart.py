@@ -117,7 +117,10 @@ def test_a_part_of_the_story_left_out_of_what_facts_are_kept_by_is_seen(towns: l
     assert _wrong(towns, alone) > 0
 
 
-def test_towns_asked_for_at_once_are_as_each_is_alone(towns: list[str], alone: Alone) -> None:
+@pytest.mark.parametrize("half", [0, 1])
+def test_towns_asked_for_at_once_are_as_each_is_alone(towns: list[str], alone: Alone, half: int) -> None:
+    some = towns[half::2]
+    assert len(some) > 1, "two that differ, side by side"
     def play(text: str) -> list[tuple[str, Step, tuple[str, str]]]:
         out = list[tuple[str, Step, tuple[str, str]]]()
         for step in STEPS:
@@ -125,5 +128,5 @@ def test_towns_asked_for_at_once_are_as_each_is_alone(towns: list[str], alone: A
             text = out[-1][2][0]
         return out
     with ThreadPoolExecutor(2) as pool:
-        taken = [each for played in pool.map(play, [*towns, *towns]) for each in played]
+        taken = [each for played in pool.map(play, [*some, *some]) for each in played]
     assert [i for i, (text, step, got) in enumerate(taken) if alone(text, step) != got] == []

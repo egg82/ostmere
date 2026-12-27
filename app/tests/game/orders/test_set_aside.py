@@ -95,12 +95,8 @@ def test_it_is_finished_and_the_wall_has_all_again(waiting: Save, made: Catalogu
     assert hourly(done, made, DRY, WALL) > 0
 
 
-def test_one_step_and_thirty_come_to_the_same(waiting: Save, made: Catalogue) -> None:
-    one = on(waiting, made, 30 * HOUR)
-    many = waiting
-    for _ in range(30):
-        many = on(many, made, HOUR)
-    assert one.economy.stores == many.economy.stores and one.economy.cards == many.economy.cards
+def test_one_step_and_thirty_come_to_the_same(at_once: Save, by_hours: Save) -> None:
+    assert at_once.economy.stores == by_hours.economy.stores and at_once.economy.cards == by_hours.economy.cards
 
 
 @pytest.fixture(scope="module")
