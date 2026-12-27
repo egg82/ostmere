@@ -115,6 +115,10 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
   return null;
 }
 
+/** As `whenText`, but the time to the end without "About": the head and the strip count it, as the tile does (SC23). */
+export const handsText = (ctx: ScreenContext, card: Card): string =>
+  (card.ready_at !== null && card.back_at === null && !card.nobody_on ? ctx.word("code_left", { d: counted(card.ready_at - ctx.now()) }) : whenText(ctx, card) ?? "");
+
 /** The job that the player's own hands are on. */
 export const inHand = (view: View): Card | undefined => view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
 

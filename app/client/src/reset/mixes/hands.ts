@@ -8,7 +8,7 @@ import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { everyDay } from "../work/every/day";
-import { dayJob, endsOf, firstFull, hasHands, inHand, shareDone, whenText, type Card } from "../work/facts";
+import { dayJob, endsOf, firstFull, handsText, hasHands, inHand, shareDone, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
@@ -107,7 +107,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     now.className = `th-now ${on?.hue ?? ""}${one ? " in-hand" : ""}`;
     ground.node.hidden = !one;
     if (one) ground.draw(one, view);
-    setText(time, one ? whenText(ctx, one) ?? "" : "");
+    setText(time, one ? handsText(ctx, one) : "");
     time.hidden = time.textContent === "";
     const waste = firstFull(view);
     setText(full, waste ? ctx.word("store_full", { item: waste.name }) : "");

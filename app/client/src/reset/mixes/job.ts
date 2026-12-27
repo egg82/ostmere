@@ -3,7 +3,7 @@
 import { el, keyed, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
-import { hasHands, whenText } from "../work/facts";
+import { handsText, hasHands, whenText } from "../work/facts";
 import { fill } from "../places/townsrow";
 import { makes, storeLine, unhad, type Line as Said } from "./editor/does";
 import { rowWaits, shared, unsaid } from "./facts";
@@ -47,7 +47,7 @@ export function headJob(ctx: ScreenContext): { node: HTMLElement; draw(view: Vie
     const by = day.job === card.card ? ruled(ctx, view, day) : null;
     if (by) sayRuled(name, by);
     else setText(name, card.name);
-    setText(when, whenText(ctx, card) ?? "");
+    setText(when, handsText(ctx, card));
     bar.draw(card, view);
   });
   return { node, draw };
