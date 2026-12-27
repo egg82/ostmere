@@ -40,13 +40,11 @@ assert.deepEqual(under(".visit-page"), []);
 one(p, ".visit-page > .foot-bar > button").click();
 await wait(10);
 
-// a crew's day has its own word, a person's theirs
+// a crew's day has its own word
 one(p, '.tab[data-tab="town"]').click();
-const crew = hard.days.find((d) => d.kind === "crew")!, person = hard.days.slice(1).find((d) => d.kind === "person")!;
+const crew = hard.days.find((d) => d.kind === "crew")!;
 assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .person-said`).textContent, crew.name);
 assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .heard-only`).textContent, `${crew.name}: a day's work`);
-one(p, `.town-tile .person-main[data-person="${person.owner}"]`).click();
-assert.equal(one(p, `.person-sheet .to-person[data-owner="${person.owner}"] .heard-only`).textContent, `${person.name}'s day`);
 
 // a store's note is in the one box, once: by the Stores tab while another is up, at the store's row on it
 const talk = payload<Wire["Shown"]>("talk/hard");

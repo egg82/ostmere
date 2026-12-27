@@ -74,7 +74,7 @@ interface TabRow {
 const TABS: readonly TabRow[] = [
   { id: "work", word: "tab_work", count: newCards, idle: (view) => (view.days[0]?.stands_idle ? "hands_idle" : null), make: workPage },
   { id: "stores", word: "tab_stores", there: (view) => storesShown(view).length > 0, count: freshStores, make: storesTab },
-  { id: "town", word: "tab_town", count: newOnTown, idle: (view) => (view.people.some((p) => p.stands_idle) ? "somebody_idle" : null), make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
+  { id: "town", word: "tab_town", count: newOnTown, idle: (view) => (view.people.some((p) => p.stands_idle) ? "somebody_idle" : null), make: (ctx) => placePage(ctx, TOWN) },
   { id: "rules", word: "rules", count: () => 0, make: rulesTab },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
   { id: "book", word: "tab_book", count: (v, ctx) => keptOf(ctx.actions).unread(v).length, make: bookTab },
@@ -227,7 +227,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     if (townOpen(next)) town = wide();
     const usable = tabsUp(tabs, next, town);
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
-    if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
+    if ((on !== "rules" && !usable.some((t) => t.row.id === on)) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }   // Town opens a day before the Rules tab is there (SC84)
     newest.draw(next, on!);
     open()?.tab?.draw(next);   // before the counts: the page knows what is still to be looked at
     if (on === "stores" || on === "town") lend(next);

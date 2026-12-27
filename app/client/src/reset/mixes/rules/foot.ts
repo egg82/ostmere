@@ -6,6 +6,7 @@ import type { TabContext } from "../../shell/home";
 import { partOpen } from "../../shell/parts";
 import type { View } from "../../shell/screen";
 import { Doing } from "../../work/doing";
+import type { Person } from "../../places/idle";
 import { townPart } from "../editor/town";
 
 type Day = View["days"][number];
@@ -16,8 +17,8 @@ export function dayFoot(ctx: TabContext, redraw: () => void) {
   node.append(person.node, town.node);
   return {
     node,
-    draw(view: View, day: Day | undefined): void {
-      person.draw(view, day);
+    draw(view: View, day: Day | undefined, who: Person | undefined): void {
+      person.draw(view, day, who);
       town.draw(view, day?.kind === "town_mix" ? day : null);
     },
     /** The player is on to something else. */
@@ -28,14 +29,12 @@ export function dayFoot(ctx: TabContext, redraw: () => void) {
 function personFoot(ctx: TabContext, redraw: () => void) {
   const node = el("section", "day-places");
   const pins = new Pins();
-  const places: Places = new Places(ctx, redraw, (person) => { pins.turn(person); redraw(); }, () => {},
+  const places: Places = new Places(ctx, redraw, (person) => { pins.turn(person); redraw(); },
     (person, back) => { places.show(person, back); redraw(); });
   node.append(places.list, places.stays, places.said, places.undo, places.pin);
   return {
     node,
-    draw(view: View, day: Day | undefined): void {
-      const id = day && (day.person ?? (day.kind === "person" ? day.owner : undefined));
-      const who = view.people.find((p) => p.person === id);
+    draw(view: View, day: Day | undefined, who: Person | undefined): void {
       if (places.person !== (who?.person ?? null)) {
         places.forget();
         if (who) places.show(who.person, null);

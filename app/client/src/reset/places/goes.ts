@@ -21,15 +21,15 @@ export class Places {
   readonly undo = el("button", "quiet-button person-undo", "\u21b6");
   readonly pin = el("button", "quiet-button person-pin");
   private readonly doing: Doing;
-  private toDay: ToDay | undefined;
+  private toDay!: ToDay;
   /** The place pressed last, or "undo": the one with the busy mark while a move is on its way. */
   private pressed = "";
   /** What takes the last move back. */
   private back: Action | null = null;
 
-  /** `leave` is called before the editor opens over them; `done` once a mix that was made for them there is saved. */
+  /** `done` is called once a mix that was made for them in the editor is saved. */
   constructor(private readonly ctx: ScreenContext, private readonly redraw: () => void, turn: (person: string) => void,
-    private readonly leave: () => void, private readonly done: (person: string, back: Action | null) => void) {
+    private readonly done: (person: string, back: Action | null) => void) {
     this.doing = new Doing(ctx, redraw);
     this.undo.type = this.pin.type = "button";
     this.undo.addEventListener("click", () => { void this.takeBack(); });
@@ -51,7 +51,7 @@ export class Places {
   }
 
   /** `day`: theirs, where the player can set it. `pinned` is null where a pin is no use. */
-  draw(view: View, p: Person, day: Day | undefined, toDay: ToDay | undefined, pinned: boolean | null): void {
+  draw(view: View, p: Person, day: Day | undefined, toDay: ToDay, pinned: boolean | null): void {
     const { ctx } = this;
     this.toDay = toDay;
     this.doing.draw(view);
@@ -78,7 +78,7 @@ export class Places {
     const at = (id: string, name: string): To => ({ id, name, press: p.in_group?.owner === id ? null : () => { void this.send(move(id), back); } });
     const places = [
       ...view.days.filter((d) => d.kind === "town_mix" && p.can_go.includes(d.owner)).map((d) => at(d.owner, d.name)),
-      ...this.toDay ? [{ id: "new_town_mix", name: this.ctx.word("new_town_mix"), press: () => { this.toEditor(newTown(p.person), back); } }] : [],
+      { id: "new_town_mix", name: this.ctx.word("new_town_mix"), press: () => { this.toEditor(newTown(p.person), back); } },
       ...p.crews_to_go.filter((c) => c.id !== day?.owner).map((c) => at(c.id, c.name)),
     ];
     if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { if (day.person !== null) void this.send(move(day.owner), back); else this.ownMix(day, back); } });
@@ -114,8 +114,7 @@ export class Places {
   /** The editor on a new mix for them, their own or a town mix that isn't made yet: saved, they are up again with what takes them back. */
   private toEditor(owner: string, back: Action | null): void {
     const person = this.person!;
-    this.leave();
-    this.toDay?.(owner, "", () => {
+    this.toDay(owner, "", () => {
       this.done(person, back);
       this.undo.focus();
     });

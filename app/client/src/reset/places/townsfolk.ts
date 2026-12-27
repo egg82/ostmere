@@ -1,13 +1,11 @@
 // The people on the town's page (SC72): who is in town and whose day the player sets wherever they are, grouped by the mix they are on,
-// a head and one row of tiles each, and anybody at all by searching their name. A tap on a tile opens their sheet (sheet.ts); a head
-// is a tap from its day.
+// a head and one row of tiles each, and anybody at all by searching their name. A tap on a tile or on a head
+// opens that day's page (SC84).
 import { el, only, rekey, place, setText } from "../../ui/dom";
 import { shared } from "../mixes/facts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { Still } from "../work/press";
 import { Pins } from "./pins";
-import { PersonSheet } from "./sheet";
 import { dayButton, fill, fillDay, TownsTile, type Day, type Person } from "./townsrow";
 
 /** The groups of those in no crew, and of those on a mix of their own. No crew has either id. */
@@ -111,14 +109,8 @@ export class Townsfolk {
   private sections = new Map<string, Section>();
   private row = 0;
   private view: View | null = null;
-  private readonly still: Still;
-  private readonly sheet: PersonSheet;
 
-  /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
-  constructor(private readonly ctx: ScreenContext, private readonly town: string, private readonly toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void,
-    storage?: () => Storage) {
-    this.still = new Still(ctx.press, () => this.say());
-    this.sheet = new PersonSheet(ctx, (person) => { this.pins.turn(person); this.say(); }, () => this.say());
+  constructor(private readonly ctx: ScreenContext, private readonly town: string, storage?: () => Storage) {
     this.pins = new Pins(storage);
     this.search.type = "search";
     this.search.addEventListener("input", () => this.say());
@@ -144,38 +136,27 @@ export class Townsfolk {
     this.say();
   }
 
-  /** The days the player sets here, by whose they are. */
-  private days(view: View): Map<string, Day> {
-    return new Map((this.toDay ? daysToSet(view) : []).map((d) => [rowOf(d), d]));
-  }
-
   private say(): void {
     const { view } = this;
     if (!view) return;
-    const pins = this.pins.all(), days = this.days(view), typed = this.search.value.trim().toLowerCase();
+    const pins = this.pins.all(), days = new Map(daysToSet(view).map((d) => [rowOf(d), d])), typed = this.search.value.trim().toLowerCase();
     const shown = view.people.filter((p) => (typed === "" ? p.at_place?.id === this.town || pins.has(p.person) || days.has(p.person)
       : p.name.toLowerCase().includes(typed)));
     const groups = this.groups(view, shown, days, typed, pins);
-    const open = (owner: string): void => { this.toDay?.(owner); };
-    const doing = this.still.say(new Map(shown.map((p) => [p.person, p.job_name ?? ""])));
+    const open = (owner: string): void => { this.ctx.goTo({ page: "rules", id: owner }); };
     this.sections = rekey(groups, (g) => g.key, this.sections, () => new Section(() => this.say()));
-    this.tiles = rekey(shown, (p) => p.person, this.tiles, (p) => new TownsTile(this.ctx, p.person, () => { this.sheet.open(p.person, this.node); }));
+    this.tiles = rekey(shown, (p) => p.person, this.tiles, (p) => new TownsTile(this.ctx, p.person, open));
     for (const g of groups) {
       const name = g.kind === "own" ? this.ctx.word("heading/own_mixes") : g.name;
       this.sections.get(g.key)!.drawHead(this.ctx, view, name, g.kind === "own" ? undefined : days.get(g.key), open);
     }
     place(this.list, groups.map((g) => this.sections.get(g.key)!.node));
     for (const g of groups) {
-      for (const p of g.people) this.tiles.get(p.person)!.draw(view, p, g.kind === "own" ? days.get(p.person) : undefined);
+      for (const p of g.people) this.tiles.get(p.person)!.draw(view, p, days.get(p.person), g.kind === "own");
       this.sections.get(g.key)!.drawTiles(this.ctx, g.people.map((p) => this.tiles.get(p.person)!.node), g.people.filter((p) => p.stands_idle).length, typed !== "");
     }
     setText(this.nobody, this.ctx.word("nobody_here"));
     this.nobody.hidden = groups.length > 0;
-    const who = view.people.find((p) => p.person === this.sheet.person);
-    if (who) {
-      this.sheet.draw(view, who, { doing: doing.get(who.person) ?? who.job_name ?? "", away: who.at_place?.id !== this.town,
-        pinned: view.people.length < 2 ? null : pins.has(who.person) }, days.get(who.person), this.toDay);
-    }
   }
 
   /** Each town mix and crew of several keeps its head with nobody in it. In a group the idle come first, then the pinned. */
