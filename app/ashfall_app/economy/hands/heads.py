@@ -18,14 +18,14 @@ HANDS = frozenset((Wait.TAP, Wait.DAY))
 
 
 def cant_start(town: Town, entry: Queued) -> bool:
-    """Something else than the hands holds it back now. A mix starts unless it has stopped (SC43), and one that is done or under way is no
-    longer held back, but by a later stretch's card that has closed."""
+    """Something else than the hands holds it back now. A mix starts unless it has stopped (SC43), and one under way is no longer
+    held back, but by a later stretch's card that has closed."""
     if isinstance(entry, QueuedMix):
         return bool(retired_in(town, entry.mix))
     if isinstance(entry, QueuedRun):
         return not has_hands(town.economy, entry.card) and not can_begin(town, entry.card)
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
-    if state.stage >= entry.until or under_way(state) and (card.stretch == OPENING or is_open(town, card)):
+    if under_way(state) and (card.stretch == OPENING or is_open(town, card)):
         return False
     return not is_open(town, card) or any(holds(town, card) for why, holds in WAITS if why not in HANDS)
 

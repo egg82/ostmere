@@ -14,9 +14,11 @@ from ..economy.cardlife.standing import can_rule, one_place
 from ..economy.cards import is_open, state_of
 from ..economy.crews_mixes import lends
 from ..economy.hands.by_share import lent
+from ..economy.hands.cut_in import busy_with
 from ..economy.hands.mixes import retired_in, spare
 from ..economy.hands.people import crews_now, day_key, in_town
-from ..economy.stages import between, finished, takes_hands, taps
+from ..economy.settling.notch import steps_of
+from ..economy.stages import between, counts_taps, finished, takes_hands, taps
 from ..economy.state import PartyRule, QueuedMix
 from ..economy.steps import Change, Chosen, Sent
 from ..economy.stores import Town
@@ -34,7 +36,7 @@ from .sharing.asked import added, has, here, mix_asked, queue_asked, rules_asked
 from .show.desk import desk
 from .show.party import unnamed
 from .show.places.carts import offered
-from .show.picked import lacks, picked
+from .show.picked import picked, tap_lacks
 from .town.telling import read
 
 WHOLE = 10_000
@@ -177,7 +179,7 @@ def _sent(catalogue: Catalogue, town: Town, action: Send) -> Change | Refusal:
         return _party(town, card, card.doer, action.people)
     if action.people:
         return Refusal(Why.BAD_SHAPE)
-    return (lacks(town, card) or Sent(card.id)) if _can_tap(town, card) else Refusal(Why.GONE)
+    return (tap_lacks(town, card) or Sent(card.id)) if _can_tap(town, card) else Refusal(Why.GONE)
 
 
 def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) -> Change | Refusal:
@@ -196,6 +198,8 @@ def _party(town: Town, card: Card, doer: ByParty, people: tuple[PersonId, ...]) 
 
 def _can_tap(town: Town, card: Card) -> bool:
     state = state_of(town.economy, card.id)
+    if busy_with(town) == card.id and counts_taps(card, town.facts):
+        return card.stages is None or steps_of(town, card) is not None or state.stage + 1 < card.stages
     return taps(card, town.facts) and between(state, card) and (not state.tapped or takes_hands(card, town.facts)) or lent(town, card)
 
 

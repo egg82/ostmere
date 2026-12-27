@@ -12,7 +12,7 @@ from ...economy.cardlife.on_it import on_it
 from ...economy.limits.rooms import has_room
 from ...economy.limits.floors import spare
 from ...economy.needs.cures import unfelt
-from ...economy.stages import held_word, runs_by_tap, takes_hands
+from ...economy.stages import counts_taps, held_word, runs_by_tap, takes_hands
 from ...economy.state import Trip
 from ...economy.stores import Town, amount_in
 from ...engine.core.ids import CardId, LineKey, StoreId
@@ -101,6 +101,13 @@ def lacks(town: Town, card: Card) -> Refusal | None:
         return Refusal(Why.BUSY, card=busy, unfelt=unfelt(town, card)) if busy else None
     return Refusal(Why.SHORT, short=_short_of(town, card, asks(town, card, None))) if Wait.PILE in others else Refusal(
         Why.GREYED, waits=others, card=card.id)
+
+
+def tap_lacks(town: Town, card: Card) -> Refusal | None:
+    """Why a tap is refused. One that only waits for the hands is taken, and goes into Next."""
+    why = lacks(town, card)
+    counts = card.standing is not None or counts_taps(card, town.facts)
+    return None if why and why.why is Why.BUSY and why.card is not None and counts else why
 
 
 def held_off(town: Town, card: Card) -> Refusal | None:

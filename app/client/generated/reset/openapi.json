@@ -1917,6 +1917,10 @@
             "description": "Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.",
             "title": "Theirs"
           },
+          "in_next": {
+            "title": "In Next",
+            "type": "integer"
+          },
           "queue_as": {
             "anyOf": [
               {
@@ -1925,8 +1929,7 @@
               {
                 "type": "null"
               }
-            ],
-            "description": "What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."
+            ]
           },
           "glows": {
             "description": "The page marks it as the next to tap: at most one card is, and none that was ever done.",
@@ -2092,6 +2095,7 @@
           "mixable",
           "crews_job",
           "theirs",
+          "in_next",
           "queue_as",
           "glows",
           "in_sight",
@@ -6146,7 +6150,7 @@
       },
       "RunEntry": {
         "additionalProperties": false,
-        "description": "A line of the mix, run once. The game keeps the count of what is done.",
+        "description": "A line of the mix, run `times` times. The game keeps what is done of a round.",
         "properties": {
           "kind": {
             "const": "run",
@@ -6155,11 +6159,18 @@
           },
           "card": {
             "$ref": "#/components/schemas/Id"
+          },
+          "times": {
+            "description": "As a tap's.",
+            "minimum": 1,
+            "title": "Times",
+            "type": "integer"
           }
         },
         "required": [
           "kind",
-          "card"
+          "card",
+          "times"
         ],
         "title": "RunEntry",
         "type": "object"
@@ -6206,7 +6217,12 @@
           },
           "work": {
             "$ref": "#/components/schemas/HandSeconds",
-            "description": "The whole of the run."
+            "description": "The whole of one round."
+          },
+          "times": {
+            "description": "As on a tap's row.",
+            "title": "Times",
+            "type": "integer"
           },
           "lacks": {
             "description": "As on a tap's row.",
@@ -6234,6 +6250,7 @@
           "name",
           "done_work",
           "work",
+          "times",
           "lacks",
           "held"
         ],
@@ -7698,16 +7715,17 @@
           "card": {
             "$ref": "#/components/schemas/Id"
           },
-          "until_stages": {
-            "description": "Stages of the card done in all.",
-            "title": "Until Stages",
+          "times": {
+            "description": "How often it is still to be done, with the one under way: that one stays, whatever is sent.",
+            "minimum": 1,
+            "title": "Times",
             "type": "integer"
           }
         },
         "required": [
           "kind",
           "card",
-          "until_stages"
+          "times"
         ],
         "title": "TapEntry",
         "type": "object"
@@ -7750,10 +7768,15 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
-          "until_stages": {
-            "description": "Stages of the card done in all.",
-            "title": "Until Stages",
+          "times": {
+            "description": "How often it is still to be done, with the one under way. A step of a build is one time, and so is a whole bar that has no steps.",
+            "title": "Times",
             "type": "integer"
+          },
+          "answered": {
+            "description": "An answer picked it: it can't be moved or taken out.",
+            "title": "Answered",
+            "type": "boolean"
           },
           "lacks": {
             "description": "The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.",
@@ -7784,7 +7807,8 @@
           "kind",
           "card",
           "name",
-          "until_stages",
+          "times",
+          "answered",
           "lacks",
           "held",
           "all_day"

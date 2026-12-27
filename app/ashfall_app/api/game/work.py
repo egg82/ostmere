@@ -266,8 +266,8 @@ class Card(Wire):
     """A crew has it: "Add job" offers it only on a row whose `may_add` names it."""
     theirs: list[Thing] | None
     """Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business."""
-    queue_as: Queueing | None
-    """What set_queue takes it as: `tap`, or `run` for a line of the mix. A rule that taps takes either. Null: neither."""
+    in_next: int   # how many of it are in Next in all, with the one under way: what the tile says
+    queue_as: Queueing | None   # what set_queue takes it as: `tap`, or `run` for a line of the mix; a rule that taps takes either; null: neither
     glows: bool
     """The page marks it as the next to tap: at most one card is, and none that was ever done."""
     in_sight: bool
