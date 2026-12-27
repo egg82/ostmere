@@ -9,6 +9,7 @@ from ....design.ids import PLAYER, EffectId
 from ....design.saying.words import digits
 from ....economy.limits.floors import floor
 from ....economy.limits.held import gone_out
+from ....economy.limits.pools import counted_by, pool_left
 from ....economy.loads.laying import price
 from ....economy.loads.lying import by_load, count_of, lies
 from ....economy.loop import Instant
@@ -21,7 +22,7 @@ from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
 from ....economy.shares import NONE
 from ....economy.state import Day, TapRule
-from ....economy.stores import NO_CAP, STRIPS, cap
+from ....economy.stores import NO_CAP, STRIPS, amount_in, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
 from ....engine.core.units import QUANTITY_SCALE, RATE_SCALE
@@ -117,15 +118,29 @@ def lost_share(d: Desk, store: StoreId) -> Fraction:
     return max(over - used, NONE) / over if over else NONE
 
 
-def for_a_while(d: Desk, lines: Iterable[tuple[str, Fraction]]) -> bool:
-    """Of what moves a store: something fills it for a known while only, so no time is said of it, for empty or for full (953). A card on a
-    lying load or carrying out of a heap, and a rate that moves only so much in all."""
-    for source, gets in lines:
-        card = d.catalogue.cards.get(CardId(source))
-        finite = card and card.standing and (by_load(card) or card.standing.out_of)
-        if gets > 0 and (finite or EffectId(source) in d.at.town.plan.pooled):
-            return True
-    return False
+def rate_ends(d: Desk, at: Instant, store: StoreId) -> int | None:
+    """The second at which what moves the store now is known to end: a load that lies runs out and no rule lays the next, the heap that a
+    card carries out of is gone, or a rate has moved all it ever will. None: nothing says it ends."""
+    town, now, ruled = at.town, at.town.economy.time, _ruled(d)
+    ends = list[int]()
+    for line in at.table.lines:
+        if line.store != store or not line.want:
+            continue
+        card, end = d.catalogue.cards.get(CardId(line.source)), None
+        if card and by_load(card) and card.id not in ruled:
+            end = reaches(at.table.rates.get(count_of(card), NONE), now, -lies(town.economy.stores, card))
+        elif card and card.standing and (heap := card.standing.out_of):
+            end = reaches(at.table.rates.get(heap, NONE), now, -amount_in(town.economy, heap))
+        elif (left := pool_left(town.plan, town.economy, town.facts, line.source)) and (got := counted_by(town.plan, line)) > 0:
+            end = reaches(got, now, left)
+        if end is not None:
+            ends.append(end)
+    return min(ends, default=None)
+
+
+def before(ends: int | None, when: int | None) -> int | None:
+    """`when`, if a store is there before its rate ends: else it isn't true and isn't said (953). Of its times and of its goals."""
+    return when if ends is None or when is None or when <= ends else None
 
 
 def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction,
@@ -175,13 +190,16 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
     laid = sum((by for _, by in carts[len(taken):]), Fraction(0))   # not a cart: it goes by no dawn
-    fills, empties = (None, None) if for_a_while(d, lines) else _times(d, store, there, top, rate + laid, total, sum(n for _, n in taken))
+    fills, empties = _times(d, store, there, top, rate + laid, total, sum(n for _, n in taken))
+    ends = rate_ends(d, d.at, store)
+    # a time goes the way of the figure beside it, and none stands beside 0 (956)
+    fills, empties = before(ends, fills if summed > 0 else None), before(ends, empties if summed < 0 else None)
     room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),
                      fills, empties, new, went_out=_out(d, store),
                      wants=_wants(d, store, shown) if not there else (), carted=summed - whole,
-                     held=tuple((card, n) for card, of, n in held(d.at.town) if of == store))
+                     held=tuple((card, n) for card, of, n in held(d.at.town) if of == store), rate_until=ends)
 
 
 def _limit(d: Desk, store: StoreId) -> int | None:

@@ -1,5 +1,5 @@
-"""A store that something fills for a known while only, as a lying load does, says its true rate and no time (953). What a rule's loads take
-is in the figure of the store they take from."""
+"""A time is said of a store, or of a goal for it, only if the store is there before its rate is known to end, as at the end of a lying load
+(953). What a rule's loads take is in the figure of the store they take from."""
 from dataclasses import replace
 
 import pytest
@@ -41,22 +41,24 @@ def times(store: StoreView) -> tuple[int | None, int | None]:
     return store.fills_at, store.empties_at
 
 
-def lands(save: Save, made: Catalogue) -> dict[int, int]:
-    """When each share of the dry store is come to with no mix of the player's. A mix with a job past the opening has no goals."""
+def idle(save: Save) -> Save:
+    """With no mix of the player's on, as goals are worked out. A mix with a job past the opening has none."""
     days = {**save.economy.days, PLAYER: replace(save.economy.days.get(PLAYER, Day(None)), active=None)}
-    idle = replace(save, economy=replace(save.economy, days=days))
-    return {goal.until.share_bp: goal.lands_at for goal in goals(idle, made)
+    return replace(save, economy=replace(save.economy, days=days))
+
+
+def lands(save: Save, made: Catalogue) -> dict[int, int]:
+    """When each share of the dry store is come to."""
+    return {goal.until.share_bp: goal.lands_at for goal in goals(save, made)
             if isinstance(goal.until, StoreShare) and goal.until.store == "dry_wood"}
 
 
-def test_a_store_that_a_load_fills_says_its_rate_and_no_time(cutting: Save, room: int, made: Catalogue) -> None:
-    near = holding(cutting, "dry_wood", room - 0.25)
-    bare = dry(near, made)
-    assert times(bare) != (None, None) and bare.now is not None, "without a load it says when"
-    for save in (loaded(near, made), ruled(loaded(cutting, made))):
-        store = dry(save, made)
-        assert store.now is not None and store.now.rate > bare.now.rate and str(WALL) in dict(store.sources), "the load is in the rate"
-        assert times(store) == (None, None) and not lands(save, made), "and nothing says when, a goal neither"
+def test_a_time_that_a_load_ends_short_of_is_not_said_and_one_before_it_is(cutting: Save, room: int, made: Catalogue) -> None:
+    far = idle(loaded(cutting, made))
+    assert times(dry(far, made)) == (None, None) and not lands(far, made)
+    near = idle(loaded(holding(cutting, "dry_wood", room - 0.25), made))
+    store = dry(near, made)
+    assert store.fills_at is not None and lands(near, made)[10_000] == store.fills_at
 
 
 def test_with_a_rule_the_load_s_wood_is_net_of_what_the_next_takes(cutting: Save, made: Catalogue) -> None:
