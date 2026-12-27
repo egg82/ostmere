@@ -1,7 +1,7 @@
 """What goes before the shares of a day (EN110, EN139, answer 324): the standing claims, oldest first, and then the hours owed. A
 standing claim is held evenly all day. Hours owed take all that is left of the day of those who owe them until they are worked off, so what
 doesn't fit runs on into the next day by itself."""
-from collections.abc import Container, Mapping, Set
+from collections.abc import Callable, Container, Mapping, Set
 from dataclasses import replace
 from fractions import Fraction
 
@@ -23,12 +23,15 @@ HOUR = 3_600
 type Crews = Mapping[CrewId, tuple[PersonId, ...]]
 
 
-def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[CardId]) -> Mapping[PersonId, tuple[Part, ...]]:
+def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[CardId],
+             left: Callable[[CrewId, PersonId], bool]) -> Mapping[PersonId, tuple[Part, ...]]:
     """Everybody's own, in the order they are filled. A claim on several people takes the same of each, and the player is none of the
-    town's. One that has no room left is short, and nothing is owed for it."""
+    town's. One that has no room left is short, and nothing is owed for it. `crews`: who is on each. Whoever has `left` one has no part in its
+    claims, and with nobody on it they wait (883)."""
     out: dict[PersonId, tuple[Part, ...]] = {}
     for effect, n in _daily(town):
-        who = tuple(p for t in effect.reaches for p in _people(town, t, here, crews))
+        of = [t.crew for t in effect.within if isinstance(t, CrewTarget) and t.crew in crews]
+        who = tuple(p for t in effect.reaches for p in _people(town, t, here, crews) if not any(left(crew, p) for crew in of))
         card = next((t.card for t in effect.within if isinstance(t, CardTarget) and t.card in open_
                      and goes_on(town.plan.catalogue.cards[t.card])), None)
         for person in who:

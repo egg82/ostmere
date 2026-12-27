@@ -15,7 +15,8 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ..hands.bar import bar_of
 from ..hands.hours import A_DAY
-from ..hands.people import Folk, in_town
+from ..hands.people import Folk
+from ..placing.on_crew import in_town
 from ..limits.inside import inside
 from ..limits.pools import left_standing, pools, stands
 from ..limits.wood import fire_burn_night

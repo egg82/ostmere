@@ -15,7 +15,8 @@ from ...economy.hands.bar import bar_of, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
-from ...economy.hands.people import Folk, day_key, in_town, jobs_of_crews, one_named
+from ...economy.hands.people import Folk, day_key, jobs_of_crews, one_named
+from ...economy.placing.on_crew import in_town
 from ...economy.hands.times import run_takes
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened

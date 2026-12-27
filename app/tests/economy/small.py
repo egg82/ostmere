@@ -7,7 +7,7 @@ from ashfall_app.design.cards import ByCrew, Card, SetTo, Standing
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Condition, Fact, Name, Value
 from ashfall_app.design.effects import Do, Effect, On, Per, StoreTarget, Target
-from ashfall_app.design.ids import EffectId, PersonId, PlaceId, StateId, StretchId
+from ashfall_app.design.ids import CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.design.records import Answer, Question, StateDef, StateKind, Stretch
 from ashfall_app.economy.cards import set_now, state_of
 from ashfall_app.economy.live import LiveFacts
@@ -82,6 +82,11 @@ def begun(economy: Economy, made: Catalogue, facts: Mapping[Name, Value] = OPEN,
     working = pinned(hands or {})
     return Played(economy, made, facts, Asks(lambda _: working, backings, leaves,
                                              lambda _town, _card, _trip: None if out is None else out * HOUR, **more))
+
+
+def none_left(crew: CrewId, who: PersonId) -> bool:
+    """Everybody whom a crew names is on it."""
+    return False
 
 
 def pinned(hands: Mapping[str, Number]) -> tuple[Worker, ...]:

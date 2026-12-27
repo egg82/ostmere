@@ -4,7 +4,7 @@ from collections.abc import Collection, Mapping
 from dataclasses import replace
 
 from ...design.cards import Crew
-from ...design.ids import CrewId, PersonId
+from ...design.ids import PLAYER, CrewId, PersonId
 from ..hands.mixes import runs, saved_shares, set_by_player
 from ..state import Day, Economy
 from ..stores import Town
@@ -23,12 +23,18 @@ def keeps(crew: Crew, who: PersonId) -> bool:
     return not crew.open or who in crew.hold
 
 
+def on_own(town: Town, who: PersonId) -> bool:
+    """The player gave them a mix of their own. One that the story gave isn't."""
+    day = town.economy.days.get(who, Day(None))
+    return who != PLAYER and day.active is not None and not day.given
+
+
 def mix_of(town: Town, who: PersonId, crews: Collection[Crew]) -> CrewId | None:
     """The town mix that `who` is on, `crews` being those that name them: none that keeps them (962). Nobody on a mix of their own is on
     one (959)."""
-    placed, day = town.economy.placed.get(who), town.economy.days.get(who, Day(None))
+    placed = town.economy.placed.get(who)
     chosen = placed if placed in all_of(town.economy) else None
-    if any(keeps(crew, who) for crew in crews) or crews and chosen is None or day.active is not None and not day.given:
+    if any(keeps(crew, who) for crew in crews) or crews and chosen is None or on_own(town, who):
         return None
     return chosen or FIRST
 

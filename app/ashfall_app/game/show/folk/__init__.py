@@ -11,7 +11,8 @@ from ....economy.cardlife.parties import busy_with
 from ....economy.cardlife.theirs import theirs
 from ....economy.cards import Wait, waits
 from ....economy.hands.bar import stands_idle
-from ....economy.hands.people import Folk, crews_by, hands_now, in_town, one_named
+from ....economy.hands.people import Folk, crews_by, hands_now, one_named
+from ....economy.placing.on_crew import in_town
 from ....engine.core.ids import CardId
 from ...actions import Refusal, Why
 from ...drawn import Light, PersonView

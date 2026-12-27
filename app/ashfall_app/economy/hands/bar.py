@@ -12,7 +12,8 @@ from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
 from .mixes import runs, saved_shares, set_by_player, shares_of
 from .pace import fit
-from .people import Folk, in_town
+from .people import Folk
+from ..placing.on_crew import in_town
 
 LEAST_IDLE = Fraction(1, 100)
 """Less than this of the day isn't said to be idle."""

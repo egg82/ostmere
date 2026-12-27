@@ -1,7 +1,8 @@
 """Whether a town mix can be made, named or deleted, and people moved, as they are asked for (SC41, SC72)."""
 from ...design.ids import CrewId, PersonId
 from ...economy import orders
-from ...economy.hands.people import crews_now, in_town
+from ...economy.hands.people import crews_now
+from ...economy.placing.on_crew import in_town
 from ...economy.placing.stays import stays
 from ...economy.placing.town_mixes import FIRST, all_of
 from ...economy.steps import Change

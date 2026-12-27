@@ -5,7 +5,7 @@ from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import PLAYER
-from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.stages import goes, only_read
 from ashfall_app.economy.steps import Forecast
 from ashfall_app.economy.stores import put

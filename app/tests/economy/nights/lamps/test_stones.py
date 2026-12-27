@@ -88,6 +88,6 @@ def test_the_lamps_that_are_out_take_nothing(made: Catalogue, out: int, plain: i
     economy = after(made, holding(ward_stones=3), lamps_1=4)
     assert counted(economy) == (2, 2)
     at = town(made, economy, LODGE | {(Fact.STATE, "lamps_1"): 4, (Fact.STATE, "lamps_gone"): out}).now().town
-    assert count_of(StateTarget(StateId("lamps_plain")), at.economy, at.facts, ()) == plain
-    assert count_of(StateTarget(StateId("lamps_bound")), at.economy, at.facts, ()) == bound
+    assert count_of(StateTarget(StateId("lamps_plain")), at.economy, at.facts) == plain
+    assert count_of(StateTarget(StateId("lamps_bound")), at.economy, at.facts) == bound
     assert counted(at.economy) == (2, 2)
