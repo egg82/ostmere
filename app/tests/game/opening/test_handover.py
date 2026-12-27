@@ -374,9 +374,9 @@ CHECKS: dict[str, Callable[[str], None]] = {
     "woodcutting, gather_wood": is_same_share(("gather_wood", "woodcutting", "n1_cut", "n1_gather"), "cut_wood"),
     "scavenge": is_same_share(("scavenge_opening", "n1_scavenge"), "scavenge"), "forage": is_same_share(("forage", "n1_forage"), "dig_roots"),
     "lay_to_dry": absent("lay_to_dry"), "the standing snares, set_snare": is_same_share((), "walk_snares"),
-    "cook_roots, n1_eating": is_same_share(("cook_roots",), "cook_roots"),
+    "cook_roots": is_same_share(("cook_roots",), "cook_roots"),
     "smoke_catch, smoke_roots": absent("smoke_catch", "smoke_roots", "smoked"), "Lucy's n1_ cards": hers,
-    "rest, weave_wattle, every one-off": absent("rest", "weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"),
+    "weave_wattle, every one-off": absent("weave_wattle", "stand_up", "ring_it", "wattle", "nails", "flint", "wire", "camp"), "rest": is_same_share(("rest",), "rest_town"),
     "raised_bed": left_standing, "screen_fire": taken_apart, "wattle, nails, flint, wire, tinder_fungus, the camp's level": ended,
     "a rule on a card": on_a_card, "the day's number": day_number,
 }
@@ -388,7 +388,7 @@ def _is(got: object, wants: object) -> None:
 
 def test_every_record_has_its_check() -> None:
     names = [json.loads(line)["name"] for line in (SHEETS / "i-1" / "handover.jsonl").read_text().splitlines()]
-    assert len(names) == 41 and names == list(CHECKS)
+    assert len(names) == 42 and names == list(CHECKS)
 
 
 @pytest.mark.parametrize("play", PLAYS)
@@ -525,8 +525,8 @@ def test_the_tap_and_the_queue_under_way_end_and_a_rule_that_goes_on_stays_on() 
     taps = [TapRule(at_most("roots", 5, 9), CardId(c)) for c in ("lay_to_dry", "forage", "rest", "woodcutting")]
     now = over(with_rules(*taps, on=(0, 1, 3))).economy
     assert now.orders.queue == () and now.days[PLAYER].tap is None
-    assert runs_all(over(with_rules(*taps)), PLAYER) == ["drying_wall", "dig_roots", "cut_wood"] and now.days[PLAYER].on == (0, 1, 2)
-    assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (0, 2)
+    assert runs_all(over(with_rules(*taps)), PLAYER) == ["drying_wall", "dig_roots", "rest_town", "cut_wood"] and now.days[PLAYER].on == (0, 1, 3)
+    assert over(with_rules(*taps, on=(0, 3))).economy.days[PLAYER].on == (0, 3)
 
 
 def test_a_rule_that_tapped_takes_a_mix_that_is_the_card_alone_or_gets_one() -> None:

@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 import sheet_fields as fields
 from sheet_model import Record, load, shared
+from sheet_standing import needs
 from sheets import ROOT
 
 SHEETS = load(ROOT)
@@ -184,3 +185,15 @@ def test_abilities_name_people_and_skills_there_are() -> None:
 
 def test_a_closed_crew_without_a_reason_is_found() -> None:
     assert "ui-words: stays:post is missing" in list(fields.closed(SHEETS, []))
+
+
+@pytest.mark.parametrize(("change", "wrong"), [
+    ({"on": [{"out": 1, "of": ["i-1/barn"], "slows": 10}]}, "need tired: there is no i-1/barn"),
+    ({"on": [{"empty": "gold", "slows": 10}]}, "need tired: there is no gold"),
+    ({"met_by": ["rest_town", "nap"]}, "need tired: no card called nap"),
+    ({"met_by": []}, "card rest_town: it isn't in the list of what meets tired"),
+])
+def test_a_need_that_names_nothing_real_is_found(change: Record, wrong: str) -> None:
+    rows, words = shared(ROOT, "needs"), shared(ROOT, "ui-words")
+    assert list(needs(SHEETS, rows, words)) == []
+    assert list(needs(SHEETS, [r | change if r["id"] == "tired" else r for r in rows], words)) == [wrong]

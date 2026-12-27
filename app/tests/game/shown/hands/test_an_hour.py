@@ -33,11 +33,11 @@ def late(made: Catalogue) -> Save:
     return replace(save, economy=replace(save.economy, stores=stores))
 
 
-HOURLY = {"burn_charcoal", "dig_ore_iron", "dig_stone", "dress_stone", "make_iron"}
+HOURLY = {"burn_charcoal", "dig_ore", "dig_stone", "dress_stone", "make_iron"}
 
 
 def lines_in(save: Save, made: Catalogue) -> list[Card]:
-    return [c for c in wire_view(view(save, made)).cards if made.cards[CardId(c.card)].standing]
+    return [c for c in wire_view(view(save, made)).cards if (line := made.cards[CardId(c.card)].standing) and not line.meets]
 
 
 def says(card: Card) -> bool:

@@ -39,6 +39,24 @@ class NeedOn:
 
 
 @dataclass(frozen=True)
+class Gives:
+    """What an hour of a job gives back of a need, in hours of work, while `when` holds and, with `lit`, the fire of one of those rates
+    burns."""
+
+    hours: Fraction
+    when: Condition
+    lit: tuple[EffectId, ...] = ()
+
+
+@dataclass(frozen=True)
+class Meets:
+    """A standing card's `meets`: the need it is for, and what it gives back. The first that holds counts."""
+
+    need: str
+    gives: tuple[Gives, ...]
+
+
+@dataclass(frozen=True)
 class TownNeed:
     id: str
     on: tuple[NeedOn, ...]

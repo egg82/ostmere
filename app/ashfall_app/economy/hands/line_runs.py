@@ -12,6 +12,7 @@ from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
 from ..limits.floors import spare
 from ..limits.rooms import has_begun, has_room, room_turns
+from ..needs.cures import idle_need
 from ..settling.spans import moved, reaches
 from ..shares import NONE
 from ..skills.tops import faster
@@ -37,7 +38,7 @@ def whole(town: Town, card: Card) -> int:
     largest equal part that fits one. Nothing for a line that has none."""
     if card.standing is None or card.stretch == OPENING:
         return by_sheet(card, town.facts)
-    use = line_use(town, card, True) if runs_by_tap(card) else None
+    use = line_use(town, card, True) if card.standing.makes and runs_by_tap(card) else None
     an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use else NONE
     if an_hour <= 0:
         return 0
@@ -171,7 +172,11 @@ def price_of(town: Town, card: CardId) -> Mapping[StoreId, int]:
 
 
 def held_line(town: Town, card: CardId) -> bool:
-    """A flag holds it and nobody is on it: who is on it finishes the round, a tap's or a rule's, and starts no other."""
+    """A flag holds it and nobody is on it: who is on it finishes the round, a tap's or a rule's, and starts no other. A line for a
+    need that nobody has is run by nothing (SC23)."""
+    job = town.plan.catalogue.cards[card]
+    if job.standing and idle_need(town, job):
+        return True
     day = town.economy.days.get(PLAYER, Day(None))
     on_it = has_hands(town.economy, card) or has_begun(town, card) and day.bars.get(card, 0) > 0
     return not on_it and held_word(town.plan.catalogue, town.facts, card) is not None

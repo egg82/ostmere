@@ -33,7 +33,7 @@ CARRIED = {
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
             "who.party_of who.held who.fill at_once at_share share_to share_to[].when share_to[].card "
-            "spot spot[].when spot[].spot",
+            "spot spot[].when spot[].spot meets.need meets.gives[].lit meets.gives[].when meets.gives[].hours",
     "lines": "id late in seq who when text sets.* silent tap tap.name tap.spot struck after_scene fills.* leads leads.* mark",
     "rates": "id when but cards amount takes_over instead_of cuts cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor draws hurt clears head_start in_place_of first_waits_for acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every acts.person from pool after.rate after.card after.days load.rate load.worth goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",

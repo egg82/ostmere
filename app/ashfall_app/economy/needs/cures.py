@@ -28,7 +28,11 @@ def unfelt(town: Town, card: Card) -> StateId | None:
 
 def idle_need(town: Town, card: Card) -> StateId | None:
     """Of a job that gives nothing but what fills needs, while nobody can have any of them: the state of the first. What an hour of
-    hands on it adds (`per: hand_hour`) is no gain of the job."""
+    hands on it adds (`per: hand_hour`) is no gain of the job.
+
+    A job that `meets` a town's need is one too: nobody has that need yet, as nothing brings it on."""
+    if card.standing and card.standing.meets:
+        return StateId(card.standing.meets.need)
     if (card.stages is not None or card.standing or card.brings or card.marks or card.outcomes or card.settings or card.pays
             or card.practice_hh or any(case.value for case in card.skill)):
         return None
