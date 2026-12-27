@@ -109,7 +109,7 @@ def _plain(value: Any, key: str) -> Any:
     if is_record(value):
         return {k: normal(v, k) for k, v in value.items()}
     if is_list(value):
-        return [_plain(v, "" if is_record(v) else key) for v in value]
+        return [_plain(v, "" if is_record(v) or key == "waits" else key) for v in value]
     if key in CONDITIONS and isinstance(value, str):
         return condition(value)
     return number(value) if key in NUMBERS else value
