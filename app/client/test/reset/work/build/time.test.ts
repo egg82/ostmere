@@ -12,4 +12,4 @@ const foot = (id: string) => row(p, id).querySelector(".card-foot")!.textContent
 assert.equal(foot("x0"), "1m 30s");
 assert.deepEqual([foot("x1"), foot("x2"), foot("x3")], ["40 minutes", "40 minutes", "40 minutes"]);
 await tap(p, "x2", ".card-more");
-assert.match(sheet(p, "x2").querySelector(".who-when")!.textContent, /About 2h 30m left/);
+assert.ok(sheet(p, "x2").querySelector(".who-when")!.textContent!.includes("About 2h 30m left"));

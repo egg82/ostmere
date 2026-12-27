@@ -7,7 +7,8 @@ import { queueWay } from "../queue/way";
 import { fill } from "../places/townsrow";
 import { linked, named, prose, ledTo } from "../talk/leads";
 import { timeBar } from "./bar";
-import { type Card, going, unworked } from "./facts";
+import { facesOf } from "./faces";
+import { type Card, going, handsOn, unworked } from "./facts";
 import { everyDay } from "./every/day";
 import { canTap, tileTap } from "./go";
 import type { Looked } from "./looked";
@@ -46,6 +47,7 @@ export class CardRow {
   private readonly way;
   private readonly go;
   private readonly bar;
+  private readonly who;
   private parts: Part[] = [];
   /** The parts' lines that stand on the closed card, and where each goes back to. */
   private out: { said: HTMLElement; home: HTMLElement; next: Element | null }[] = [];
@@ -62,11 +64,12 @@ export class CardRow {
     this.more.setAttribute("aria-haspopup", "dialog");
     this.way = queueWay(ctx);
     this.bar = timeBar(ctx);
+    this.who = facesOf(ctx);
     const head = el("span", "card-head");
     head.append(this.name, " ", this.count);
     const facts = el("span", "card-facts");
     facts.append(this.result, this.upside, this.needs, this.gives);
-    this.top.append(head, facts, this.bar.node, this.foot);
+    this.top.append(head, facts, this.bar.node, this.foot, this.who.node);
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
@@ -135,6 +138,9 @@ export class CardRow {
     this.way.draw(card, view);
     this.go.draw(card, view);
     this.bar.draw(card, view);
+    this.who.draw(card, view);
+    this.node.classList.toggle("hands", !goal && handsOn(view, card));
+    this.node.classList.toggle("build", !this.who.node.hidden);
     this.why.hidden = !card.in_sight;
     fill(this.why, [card.in_sight, card.paragraphs, ledTo(view, card.links), this.here], () => (card.in_sight ? prose(ctx, view, card.paragraphs, card.links, this.here) : []));
     this.dot.hidden = changes.size === 0;
