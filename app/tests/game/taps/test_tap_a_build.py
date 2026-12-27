@@ -24,7 +24,7 @@ from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
 
 __all__ = ["whole"]
-BUILDS = ("field_track", "larder_floor", "rack_roof", "watch_fire", "pick_bloom", "wall_gap", "wall_stream", "wall_ridge", "wall_gate", "steep_roofs")
+BUILDS = ("field_track", "larder_floor", "rack_roof", "watch_fire", "pick_bloom", "wall_gap", "wall_stream", "wall_ridge", "wall_gate", "steep_roofs", "high_fires")
 CREWS = "clay_hearth"
 WOOD, SNARES, MIX = CardId("cut_wood"), CardId("walk_snares"), MixId("m")
 
