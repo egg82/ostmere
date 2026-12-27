@@ -3085,7 +3085,11 @@
      "store": "s01",
      "name": "red paint",
      "level_units": 144000000
-    }
+    },
+    "waits": false,
+    "job": null,
+    "lacks": [],
+    "held": null
    }
   ],
   "queued_on": 1,

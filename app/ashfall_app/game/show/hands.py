@@ -35,7 +35,7 @@ from ..work import DayKind, DayView, QueueRow, QueueView, queues_as
 from .desk import Desk
 from .placing.groups import town_mixes
 from .head.store import lost_share
-from .picked import held_off, lacks, line_waits
+from .picked import held_off, lacking_of, lacks, line_waits, mix_row
 from .tasks.loaded import load_left
 
 HOUR = 3600
@@ -187,7 +187,7 @@ def queue(d: Desk) -> QueueView:
 def _row(d: Desk, entry: Queued) -> QueueRow:
     """What it lacks is what its card prints, and nothing for one that has the hands (672)."""
     if isinstance(entry, QueuedMix):
-        return QueueRow(entry)
+        return mix_row(d.at.town, entry)
     town, card = d.at.town, d.catalogue.cards[entry.card]
     bar, ahead = (length(town, entry) // RATE_SCALE, run_takes(town, entry)) if isinstance(entry, QueuedRun) else (0, None)
     if isinstance(entry, QueuedRun) and has_hands(town.economy, card.id) and not entry.before_rules:
@@ -196,9 +196,7 @@ def _row(d: Desk, entry: Queued) -> QueueRow:
         ahead = load_left(d, card, entry)
         if entry.began is not None or ahead is not None:
             return QueueRow(entry, left_s=ahead)
-    state = state_of(town.economy, card.id)
-    lacks = tuple((store, have, need) for store, need in one_round.takes(town, card).items()
-                  if (have := one_round.towards(town, state, store)) is None or have < need)
+    lacks = lacking_of(town, card)
     after = ruled_card(town.economy) or next_ruled(town) if entry.before_rules else None
     flag = held_off(town, card)
     kept = () if lacks or flag or has_hands(town.economy, card.id) else kept_from(town, entry)

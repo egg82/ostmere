@@ -4677,13 +4677,52 @@
               }
             ],
             "title": "Until"
+          },
+          "waits": {
+            "description": "Nothing in it can run now: it keeps its place, and what is under it goes on.",
+            "title": "Waits",
+            "type": "boolean"
+          },
+          "job": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Of one that waits, its first job, whose reason the row gives. Null: it runs, or has none to give."
+          },
+          "lacks": {
+            "description": "As on a tap's row, of that job.",
+            "items": {
+              "$ref": "#/components/schemas/Price"
+            },
+            "title": "Lacks",
+            "type": "array"
+          },
+          "held": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "As on a tap's row, of that job."
           }
         },
         "required": [
           "kind",
           "mix",
           "name",
-          "until"
+          "until",
+          "waits",
+          "job",
+          "lacks",
+          "held"
         ],
         "title": "MixRow",
         "type": "object"
