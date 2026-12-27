@@ -73,3 +73,5 @@ class DayView:
     idle_bp: int | None = None
     """Of a town mix with something set: the part of the day that is set and that no job set in it can take (966), as whoever has the least
     of it has it, since a hurt can leave one of them more. None: nothing is set, or it has nobody's day."""
+    own_mix: MixId | None = None
+    """The mix of their own that they were moved off, while it exists."""

@@ -864,6 +864,8 @@ export interface components {
             person: components["schemas"]["Id"] | null;
             /** @description The mix the player chose. */
             active: components["schemas"]["Id"] | null;
+            /** @description The mix of their own that they were moved off for a town mix or a crew, while it exists. */
+            own_mix: components["schemas"]["Id"] | null;
             /** @description The mix that runs now, which a rule may have put over it. */
             running: components["schemas"]["Id"] | null;
             /** @description The card that has their hands before their mix does, whoever put them there. `rule_on` says which rule of theirs, if one did. */
@@ -1944,6 +1946,8 @@ export interface components {
             at_place: components["schemas"]["Thing"] | null;
             /** @description The whole sentence, shown in place of the name. Null: the name alone. */
             doing: components["schemas"]["Words"] | null;
+            /** @description What `doing` says, without the name: for where their name stands already. */
+            job: components["schemas"]["Words"] | null;
             /** @description Why they can't be sent. Null: they can. */
             kept: components["schemas"]["Words"] | null;
             /** @description The card that they are on. Null: on none that may be named. */

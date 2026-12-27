@@ -32,7 +32,7 @@ export const madeFor = (owner: string): string | null => (owner.startsWith(NEW) 
 export function withNew(view: View, owner: string, name: string): View {
   const who = madeFor(owner), like = firstTown(view);
   if (who === null || !like) return view;
-  const made: Day = { ...like, owner, name, person_ids: [who], active: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], idle: null,
+  const made: Day = { ...like, owner, name, person_ids: [who], active: null, own_mix: null, running: null, job: null, job_parts: [], line_waits: [], claims: [], idle: null,
     stands_idle: false, crew_has: null, mix_has: null, job_has: null, rules: [], jobs_over: [], passed: [], rule_on: null, holding: [], and_waits: [], full: [] };
   return { ...view, days: [...view.days.filter((d) => madeFor(d.owner) === null), made] };
 }

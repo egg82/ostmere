@@ -90,7 +90,8 @@ def days(d: Desk) -> tuple[DayView, ...]:
     nothing would say whose it is. A crew of one named person is that person's, whatever word it has and saved or not."""
     here = in_town(d.at.town)
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
-    rows, sole = d.save.economy.days, {crew: who for crew, who in one_named(d.at.town).items() if who in d.met}
+    rows = {who for who, day in d.save.economy.days.items() if day.own is None or day != Day(None, own=day.own)}   # one left behind is no row
+    sole = {crew: who for crew, who in one_named(d.at.town).items() if who in d.met}
     held, mixes = stays(d.at.town), town_mixes(d)
     people = [w for w in here if w in d.met and w != PLAYER and w not in sole.values() and (w in rows or w not in held)]
     jobs, players = jobs_of_crews(d.at.town)
@@ -135,7 +136,8 @@ def _day(d: Desk, who: PersonId | CrewId, kind: DayKind, may_add: frozenset[Card
                    _waiting_lines(d, {*may_add, *(card for card, _ in on.parts), *shares_of(d.at.town, now.mix)}, crew and not person),
                    jobs_over=tuple(place[n] for n, rule in kept.items() if isinstance(rule, TapRule) and _is_over(d, d.catalogue.cards[rule.card])),
                    idle=_idle(d, who, whose), people=_people(d, CrewId(who)) if whose is None else (),
-                   idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None)
+                   idle_bp=_unused(d, CrewId(who)) if kind is DayKind.TOWN_MIX else None,
+                   own_mix=day.own if day.own in known else None)
 
 
 def _people(d: Desk, whose: CrewId) -> tuple[PersonId, ...]:

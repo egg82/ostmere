@@ -146,7 +146,8 @@ export class PersonSheet {
 
   /** The mix of theirs, or with none yet the editor on a new one: left without saving, nobody has moved. */
   private ownMix(day: Day, back: Action | null): void {
-    if (day.active !== null) { void this.send({ kind: "run_mix", owner: day.owner, mix: day.active }, back); return; }
+    const mix = day.active ?? day.own_mix;
+    if (mix !== null) { void this.send({ kind: "run_mix", owner: day.owner, mix }, back); return; }
     this.node.close();
     this.toDay?.(day.owner, "");
   }

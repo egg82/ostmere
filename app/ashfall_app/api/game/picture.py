@@ -88,6 +88,8 @@ class Person(Wire):
     """Null: away from every place with a page."""
     doing: Words | None
     """The whole sentence, shown in place of the name. Null: the name alone."""
+    job: Words | None
+    """What `doing` says, without the name: for where their name stands already."""
     kept: Words | None
     """Why they can't be sent. Null: they can."""
     card: Id | None

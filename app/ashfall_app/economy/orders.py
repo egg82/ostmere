@@ -102,7 +102,7 @@ def ordered(town: Town, order: Order) -> Economy:
         case MixDeleted(mix):
             return delete_mix(economy, mix)
         case MixRun(who, mix):
-            day = replace(economy.days.get(who, Day(None)), active=mix, given=False)
+            day = replace(economy.days.get(who, Day(None)), active=mix, given=False, own=None if mix else economy.days.get(who, Day(None)).own)
             # a day with nothing left in it has no row, as before anything was set
             days = {**economy.days, who: day} if day != Day(None) else {w: d for w, d in economy.days.items() if w != who}
             return replace(economy, days=days)

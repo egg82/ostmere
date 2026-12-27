@@ -180,6 +180,8 @@ class Day(Wire):
     """On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day."""
     active: Id | None
     """The mix the player chose."""
+    own_mix: Id | None
+    """The mix of their own that they were moved off for a town mix or a crew, while it exists."""
     running: Id | None
     """The mix that runs now, which a rule may have put over it."""
     job: Id | None

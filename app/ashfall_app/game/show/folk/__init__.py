@@ -57,7 +57,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
                               at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who), short.get(who, ()),
-                              group_of(d.at.town, folk, who), places.of(who), places.why(who)))
+                              group_of(d.at.town, folk, who), places.of(who), places.why(who), job or None))
     return tuple(out)
 
 

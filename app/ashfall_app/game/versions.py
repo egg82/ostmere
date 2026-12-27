@@ -47,7 +47,7 @@ def upgraded(doc: dict[str, Json], steps: Mapping[int, Step], newest: int) -> di
 
 def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     """A save from before a load had a worth has every load whole. A save from before the raid lines took turns counts none of them, and one from before a job was told ahead of its scene has told none so. A save from before the page kept the top of the work page (ruling 559) has neither of its two fields, and one from before the end screen (EN159) says
-    nothing of it, or of the talk it hasn't shown (ruling 572a), or of when its unread scenes happened. One from before raids were news (ruling 612) doesn't say when the last came, nor that what ended was a job. One from before people had pages in the Book (SC52) doesn't say who spoke on the days it has, or what was known of anybody. One from before a rule could hold a share (SC75) doesn't say that a level a card is tapped by is an amount. One from before each mark of a rule had its own unit has two amounts, or two shares as `store_shares`. One from before a rule could wait on two things waits on its one. One from before a day said who set its mix is read by `_who_set`. One from before the player could make town mixes (SC41) has none. One from before the Book kept the order people were met in has none. One from before the working had an order in force (EN113, EN114) has none placed and no feeds paid for. No step: nothing is released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
+    nothing of it, or of the talk it hasn't shown (ruling 572a), or of when its unread scenes happened. One from before raids were news (ruling 612) doesn't say when the last came, nor that what ended was a job. One from before people had pages in the Book (SC52) doesn't say who spoke on the days it has, or what was known of anybody. One from before a rule could hold a share (SC75) doesn't say that a level a card is tapped by is an amount. One from before each mark of a rule had its own unit has two amounts, or two shares as `store_shares`. One from before a rule could wait on two things waits on its one. One from before a day said who set its mix is read by `_who_set`. One from before the player could make town mixes (SC41) has none, and no day has a mix of its own that somebody left. One from before the Book kept the order people were met in has none. One from before the working had an order in force (EN113, EN114) has none placed and no feeds paid for. No step: nothing is released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
     if isinstance(story := doc.get("story"), dict):
         unsaid: dict[str, Json] = {"raid_turns": {}, "raid_waits": None, "worded": []}
         doc = {**doc, "story": unsaid | story}
@@ -65,7 +65,7 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     if isinstance(economy := doc.get("economy"), dict) and isinstance(cards := economy.get("cards"), dict):
         doc = {**doc, "economy": {**economy, "cards": {card: state for card, state in cards.items() if card not in GONE}}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(days := economy.get("days"), dict):
-        doc = {**doc, "economy": {**economy, "days": {who: _marks_named(_who_set(who, day, economy.get("mixes"))) for who, day in days.items()}}}
+        doc = {**doc, "economy": {**economy, "days": {who: _marks_named(_who_set(who, _left_none(day), economy.get("mixes"))) for who, day in days.items()}}}
     if isinstance(economy := doc.get("economy"), dict):
         whole: dict[str, Json] = {"worths": {}, "town_mixes": {"rows": [], "newest": 1}}
         doc = {**doc, "economy": whole | economy}
@@ -84,6 +84,10 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     page = {"top_line": None} | page
     page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None, "had_used": False} | page
     return {**doc, "page": page}
+
+
+def _left_none(day: Json) -> Json:
+    return {"own": None} | day if isinstance(day, dict) else day
 
 
 def _who_set(who: str, day: Json, mixes: Json) -> Json:

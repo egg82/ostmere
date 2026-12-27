@@ -72,7 +72,9 @@ def placed(economy: Economy, people: tuple[PersonId, ...], to: CrewId | None, so
     days = dict(economy.days)
     for who in people:
         if who in days and sole.get(at) != who:
-            days[who] = replace(days[who], active=None, given=False)
+            day = days[who]
+            own = day.own if day.active is None or day.given or who == PLAYER else day.active
+            days[who] = replace(day, active=None, given=False, own=own)
             if days[who] == Day(None):
                 del days[who]
     return replace(economy, days=days, placed={**economy.placed, **dict.fromkeys(people, at)})

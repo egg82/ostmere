@@ -256,6 +256,8 @@ class Day:
     """As `on`, of each rule's `and_when`. A rule holds by both: ask mixes.rule_holds."""
     given: bool = False
     """The story put `active` on it, and the player has neither saved that mix since nor chosen one (EN81): ask mixes.set_by_player."""
+    own: MixId | None = None
+    """The mix of their own that they left for a town mix or a crew, so that one press puts them back on it. The economy never reads it."""
 
 
 def stores_on(day: Day, n: int) -> bool:

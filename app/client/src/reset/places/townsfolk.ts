@@ -159,7 +159,7 @@ export class Townsfolk {
       : p.name.toLowerCase().includes(typed)));
     const groups = this.groups(view, shown, days, typed);
     const open = (owner: string): void => { this.toDay?.(owner); };
-    const doing = this.still.say(new Map(shown.map((p) => [p.person, p.doing ?? ""])));
+    const doing = this.still.say(new Map(shown.map((p) => [p.person, p.job ?? ""])));
     this.sections = rekey(groups, (g) => g.key, this.sections, () => new Section(() => this.say()));
     this.tiles = rekey(shown, (p) => p.person, this.tiles, (p) => new TownsTile(this.ctx, p.person, () => { this.sheet.open(p.person, this.node); }));
     for (const g of groups) {
@@ -175,7 +175,7 @@ export class Townsfolk {
     this.nobody.hidden = groups.length > 0;
     const who = view.people.find((p) => p.person === this.sheet.person);
     if (who) {
-      this.sheet.draw(view, who, { doing: doing.get(who.person) ?? who.doing ?? "", away: who.at_place?.id !== this.town,
+      this.sheet.draw(view, who, { doing: doing.get(who.person) ?? who.job ?? "", away: who.at_place?.id !== this.town,
         pinned: view.people.length < 2 ? null : this.pins.has(who.person) }, days.get(who.person), this.toDay);
     }
   }

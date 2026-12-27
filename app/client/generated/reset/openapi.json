@@ -2577,6 +2577,17 @@
             ],
             "description": "The mix the player chose."
           },
+          "own_mix": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mix of their own that they were moved off for a town mix or a crew, while it exists."
+          },
           "running": {
             "anyOf": [
               {
@@ -2749,6 +2760,7 @@
           "person_ids",
           "person",
           "active",
+          "own_mix",
           "running",
           "job",
           "job_parts",
@@ -5455,6 +5467,17 @@
             ],
             "description": "The whole sentence, shown in place of the name. Null: the name alone."
           },
+          "job": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What `doing` says, without the name: for where their name stands already."
+          },
           "kept": {
             "anyOf": [
               {
@@ -5536,6 +5559,7 @@
           "in_crew",
           "at_place",
           "doing",
+          "job",
           "kept",
           "card",
           "stands_idle",
