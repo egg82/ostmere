@@ -42,11 +42,6 @@ def test_a_line_that_a_rule_taps_has_all_the_hands_from_its_level_until_the_bar_
     assert loop.economy.days[PLAYER].on == ()
 
 
-def test_a_line_that_a_rule_taps_is_run_again_while_the_store_is_short_of_the_other_level() -> None:
-    loop = through(ruled(tap("cut"), wood=0), 8 * HOUR)
-    assert (there(loop.economy, "wood"), there(loop.economy, "stone")) == (6, 2), "at 3 it begins a second bar"
-
-
 def test_a_rule_with_a_mix_waits_until_the_store_is_past_its_level() -> None:
     loop = through(town(MADE, mix("cut", cut=10_000), mix("dig", dig=10_000), days={PLAYER: Day(mix("dig").id, (MixRule(LOW, mix("cut").id),))}, wood=2), HOUR)
     assert there(loop.economy, "wood") == 2

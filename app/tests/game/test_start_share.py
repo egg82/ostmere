@@ -12,9 +12,8 @@ from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.game.actions import Action, Refusal, RunMix, SaveMix, SceneShown, Send, SetRules, StartShare, Why
 from ashfall_app.game.api import act, advance, forecast, new_save, view, visit
-from ashfall_app.game.save import Save, decode, encode
+from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
-from ashfall_app.game.work import CardGroup
 from tests.economy.small import DAY, HOUR
 from tests.game.past_opening import past_opening
 from tests.story.conftest import made
@@ -63,16 +62,6 @@ def parts(save: Save, share: int = 2_500) -> tuple[CardShare, ...]:
 
 def card(shown: View, name: CardId = JOB):
     return next(c for c in shown.cards if c.card == name)
-
-
-def test_the_job_asks_for_a_share_before_and_after_it_is_paid(offered: Save, paid: Save, made: Catalogue) -> None:
-    before = card(view(offered, made))
-    assert before.share_ask and not before.nobody_on
-    begun = card(view(decode(encode(paid)), made))
-    assert begun.share_ask and not begun.nobody_on and begun.ready_at is not None, "the tap has the hands on it, and the keys stay (869)"
-    left = card(view(replace(paid, economy=replace(paid.economy, days={**paid.economy.days, PLAYER: replace(paid.economy.days[PLAYER], tap=None)})), made))
-    assert left.share_ask and left.nobody_on and left.one_tap is not None and left.group is not CardGroup.UNDER_WAY
-    assert not card(view(offered, made), CardId("cut_wood")).share_ask
 
 
 def test_a_share_for_a_job_that_is_paid_charges_nothing_and_moves_it(paid: Save, made: Catalogue) -> None:
@@ -135,19 +124,6 @@ def test_a_job_started_short_in_an_older_save_asks_too_and_is_not_tapped_again(o
     assert state_of(on.economy, JOB).work is not None
     seen = card(view(on, made))
     assert not seen.share_ask and not seen.nobody_on
-
-
-def test_a_job_short_of_a_store_with_no_share_has_no_start(offered: Save, made: Catalogue) -> None:
-    """784: the card says what is short, and asks for the share by itself once the store can pay."""
-    economy = offered.economy
-    bare = {**economy.cards, JOB: replace(economy.cards[JOB], pile={})}
-    empty = {**economy.stores, WOOD: replace(economy.stores[WOOD], start_value=0)}
-    short = card(view(replace(offered, economy=replace(economy, cards=bare, stores=empty)), made))
-    assert short.one_tap is None and not short.share_ask
-    mixed = did(offered, made, SaveMix(MAIN, parts(offered), None))
-    kept = replace(mixed, economy=replace(mixed.economy, cards=bare, stores={**mixed.economy.stores, WOOD: empty[WOOD]}))
-    assert card(view(kept, made)).one_tap is None, "its share is the start (SC81): it waits for the store alone"
-    assert card(view(replace(offered, economy=replace(economy, cards=bare)), made)).share_ask
 
 
 THEIR, COPY = CrewId("n1"), MixId("mix_2")

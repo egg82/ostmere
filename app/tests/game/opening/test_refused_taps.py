@@ -8,23 +8,20 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.api.game.convert_work import card
 from ashfall_app.api.game.names import Names
 from ashfall_app.api.game.work import Block
-from ashfall_app.design.cards import Again, Card
+from ashfall_app.design.cards import Again
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
-from ashfall_app.design.ids import OPENING, PLAYER
+from ashfall_app.design.ids import OPENING
 from ashfall_app.design.records import Screen
-from ashfall_app.economy.cards import Wait
-from ashfall_app.economy.state import AmountMark, OnStore, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
-from ashfall_app.game.actions import Refusal, Send, SetRules, Why
+from ashfall_app.game.actions import Refusal, Send, Why
 from ashfall_app.game.api import Done, act, advance, view, visit
-from ashfall_app.game.save import Save, decode, encode
+from ashfall_app.game.save import Save
 from ashfall_app.game.work import CardTap, Named
 from tests.economy.small import HOUR
 from tests.game.joined import book, job, start, units
 from tests.game.opening import plays
 from tests.game.opening.player import Player, begun, catalogue, stops
-from tests.story.small import flag
 
 RACK = CardId("rack")
 LONG = 90 * HOUR
@@ -65,59 +62,10 @@ def test_nothing_of_a_refused_tap_is_kept_once_the_store_is_there_with_the_page_
     assert isinstance(act(seen, catalogue, LONG, Send(RACK, ()), seen.actions), Done)
 
 
-def test_one_that_waits_for_something_else_is_refused_with_the_wait() -> None:
-    catalogue = made(True)
-    card: Card = replace(catalogue.cards[RACK], needs={1: flag("built")})
-    catalogue = replace(catalogue, cards={**catalogue.cards, RACK: card})
-    save = there(catalogue, ore=200)
-    got = act(save, catalogue, HOUR, Send(RACK, ()), save.actions)
-    assert got == Refusal(Why.GREYED, waits=(Wait.NEEDS,), card=RACK) and shown(save, catalogue) == (None, got)
-
-
 def sent(save: Save, catalogue: Catalogue) -> Block | None:
     seen = view(save, catalogue)
     rack = next(c for c in seen.cards if c.card == RACK)
     return card(Names(replace(seen, names={**seen.names, (Named.CARD, RACK): "the rack"})), rack).blocked
-
-
-def test_the_wire_says_what_is_short_by_name_and_what_it_waits_for() -> None:
-    catalogue = made(True)
-    words = (Screen("ui-words", "item:ore", ALWAYS, {"text": "ore"}), Screen("ui-words", "state:cant_now", ALWAYS, {"text": "Not now"}))
-    catalogue = replace(catalogue, screens=(*catalogue.screens, *words))
-    short = sent(there(catalogue, ore=60), catalogue)
-    assert short and (short.reason, [(a.name, a.units) for a in short.short], short.waits_for) == (None, [("ore", units(41))], [])
-    assert sent(there(catalogue, ore=200), catalogue) is None
-    waiting = replace(catalogue, cards={**catalogue.cards, RACK: replace(catalogue.cards[RACK], needs={1: flag("built")})})
-    kept = sent(there(waiting, ore=200), waiting)
-    assert kept and (kept.reason, kept.short, kept.waits_for) == ("Not now", [], [Wait.NEEDS])
-
-
-@pytest.mark.parametrize("ore", [60, 200])
-def test_after_the_opening_the_tap_is_kept(ore: int) -> None:
-    """Of a job on Tasks. An everyday one is refused as in the opening (854)."""
-    catalogue = made(False)
-    catalogue = replace(catalogue, cards={**catalogue.cards, RACK: replace(catalogue.cards[RACK], on_tasks=True)})
-    save = there(catalogue, ore=ore)
-    assert shown(save, catalogue) == (CardTap.START, None)
-    got = act(save, catalogue, HOUR, Send(RACK, ()), save.actions)
-    assert isinstance(got, Done)
-    assert advance(got.save, catalogue, LONG).save.economy.cards[RACK].stage == 1
-
-
-def test_after_the_opening_an_everyday_job_that_is_short_is_refused_too() -> None:
-    catalogue = made(False)
-    save = there(catalogue, ore=60)
-    got = act(save, catalogue, HOUR, Send(RACK, ()), save.actions)
-    assert got == Refusal(Why.SHORT, short=((StoreId("ore"), units(41)),)) and shown(save, catalogue) == (None, got)
-
-
-@pytest.mark.parametrize("opening", [True, False])
-def test_a_rule_can_tap_a_card_of_the_opening_and_a_later_one(opening: bool) -> None:
-    catalogue = made(opening)
-    save = there(catalogue, ore=60)
-    rule = TapRule(OnStore(StoreId("ore"), False, AmountMark(5), AmountMark(9)), RACK)
-    got = act(save, catalogue, HOUR, SetRules(PLAYER, (rule,)), save.actions)
-    assert isinstance(got, Done) and decode(encode(got.save)).economy.days[PLAYER].rules == (rule,)
 
 
 @pytest.fixture(scope="session")

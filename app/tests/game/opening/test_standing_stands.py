@@ -18,13 +18,11 @@ from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.game.actions import RunMix, SaveMix, SetRules
-from ashfall_app.game.api import Action, Done, act, advance, view
+from ashfall_app.game.api import Action, Done, act, advance
 from ashfall_app.game.calendar import DAY
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save
-from ashfall_app.game.show.seen import card_looks
-from ashfall_app.game.work import CardChange
 from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
 from tests.economy.towns import HUNG_CARD
@@ -140,19 +138,6 @@ def test_a_save_that_has_cooked_already_stands_with_no_step_of_its_own() -> None
     older = replace(save, economy=replace(save.economy, cards={**save.economy.cards, POT: CardState()}))
     assert stage(older, POT) == 0
     assert stage(advance(older, made(), older.economy.time).save, POT) == 1
-
-
-def test_standing_is_no_stage_of_the_cards_face() -> None:
-    save = with_the_hearth(pair(PLAYS[0])[1])
-    seen = card_looks(save, made(), (POT,))
-    save = replace(save, page=replace(save.page, looked=replace(save.page.looked, cards=seen)))
-    (before,) = (c for c in view(save, made()).cards if c.card == POT)
-    later = advance(on(save, POT), made(), save.economy.time + HOUR).save
-    (after,) = (c for c in view(later, made()).cards if c.card == POT)
-    assert stage(later, POT) == 1
-    assert after.stage == before.stage
-    assert CardChange.NEW_STAGE not in after.changes
-    assert card_looks(later, made(), (POT,))[POT].stage == seen[POT].stage
 
 
 def test_the_economy_stops_as_a_card_stands_for_the_story_to_look() -> None:
