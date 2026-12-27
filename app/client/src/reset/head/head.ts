@@ -3,7 +3,7 @@
 import { el, setText } from "../../ui/dom";
 import { noteScreen } from "../../telemetry";
 import { Layer } from "../../ui/back";
-import type { ScreenContext, View } from "../shell/screen";
+import type { ScreenContext, View, Where } from "../shell/screen";
 import type { Frame } from "../frame/frame";
 import { phone, scrolled, scrollPage, wide } from "../frame/scroll";
 import { CampBar } from "./camp";
@@ -105,6 +105,12 @@ export class Head {
   goalBottom(): number {
     if (phone()) return this.frame.pinned(this.goal.node);
     return wide() ? 0 : this.goal.node.getBoundingClientRect().bottom;
+  }
+
+  /** For a press that leads to another page: an open need shuts (SC83), and in one column whatever else would stand over that page.
+   *  A store opens under the head itself (toStore). */
+  shut(page: Where["page"]): void {
+    if (page !== "store" && (this.openNeed() !== null || !wide())) this.unfold(null);
   }
 
   /** Opens the stores at this one. */

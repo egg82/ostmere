@@ -88,7 +88,7 @@ export class Shell {
       turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
-        this.going = to;
+        this.going = to; this.head.shut(to.page);
         if (to.page === "store" || to.page === "skill") this.ctx.notes.used(this.ctx, this.shown, to.page, to.id);
         if (onATab(to)) { this.leave(to); this.visits.clear(); asking.closeAll(); }
         if (onATab(to) || this.up?.row.goalOnly) this.ctx.done();
