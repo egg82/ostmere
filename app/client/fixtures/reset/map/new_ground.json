@@ -676,6 +676,7 @@
     "job_parts": [],
     "line_waits": [],
     "claims": [],
+    "stands_idle": false,
     "crew_has": null,
     "mix_has": null,
     "job_has": null,
@@ -868,7 +869,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p01",
@@ -881,7 +883,8 @@
     },
     "doing": "Bertrand Attercliffe: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p02",
@@ -894,7 +897,8 @@
     },
     "doing": "Sunniva Attercliffe: mixing red paint",
     "kept": "In bed until Thursday.",
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p03",
@@ -907,7 +911,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p04",
@@ -920,7 +925,8 @@
     },
     "doing": "Ghislaine Attercliffe: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p05",
@@ -933,7 +939,8 @@
     },
     "doing": "Tobiah Attercliffe: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p06",
@@ -946,7 +953,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p07",
@@ -959,7 +967,8 @@
     },
     "doing": "Maximilienne Attercliffe: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p08",
@@ -972,7 +981,8 @@
     },
     "doing": "Rufus Attercliffe: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p09",
@@ -985,7 +995,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p10",
@@ -998,7 +1009,8 @@
     },
     "doing": "Orla Featherstonehaugh: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p11",
@@ -1011,7 +1023,8 @@
     },
     "doing": "Bertrand Featherstonehaugh: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p12",
@@ -1024,7 +1037,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p13",
@@ -1037,7 +1051,8 @@
     },
     "doing": "Pim Featherstonehaugh: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p14",
@@ -1050,7 +1065,8 @@
     },
     "doing": "Ghislaine Featherstonehaugh: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p15",
@@ -1063,7 +1079,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p16",
@@ -1076,7 +1093,8 @@
     },
     "doing": "Wen Featherstonehaugh: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p17",
@@ -1089,7 +1107,8 @@
     },
     "doing": "Maximilienne Featherstonehaugh: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p18",
@@ -1102,7 +1121,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p19",
@@ -1115,7 +1135,8 @@
     },
     "doing": "Ilse Featherstonehaugh: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p20",
@@ -1128,7 +1149,8 @@
     },
     "doing": "Orla Moss: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p21",
@@ -1141,7 +1163,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p22",
@@ -1154,7 +1177,8 @@
     },
     "doing": "Sunniva Moss: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p23",
@@ -1167,7 +1191,8 @@
     },
     "doing": "Pim Moss: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p24",
@@ -1180,7 +1205,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p25",
@@ -1193,7 +1219,8 @@
     },
     "doing": "Tobiah Moss: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p26",
@@ -1206,7 +1233,8 @@
     },
     "doing": "Wen Moss: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p27",
@@ -1219,7 +1247,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p28",
@@ -1232,7 +1261,8 @@
     },
     "doing": "Rufus Moss: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p29",
@@ -1245,7 +1275,8 @@
     },
     "doing": "Ilse Moss: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p30",
@@ -1258,7 +1289,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p31",
@@ -1271,7 +1303,8 @@
     },
     "doing": "Bertrand Vandersteen: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p32",
@@ -1284,7 +1317,8 @@
     },
     "doing": "Sunniva Vandersteen: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p33",
@@ -1297,7 +1331,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p34",
@@ -1310,7 +1345,8 @@
     },
     "doing": "Ghislaine Vandersteen: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p35",
@@ -1323,7 +1359,8 @@
     },
     "doing": "Tobiah Vandersteen: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p36",
@@ -1336,7 +1373,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p37",
@@ -1349,7 +1387,8 @@
     },
     "doing": "Maximilienne Vandersteen: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p38",
@@ -1362,7 +1401,8 @@
     },
     "doing": "Rufus Vandersteen: mixing red paint",
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    },
    {
     "person": "p39",
@@ -1375,7 +1415,8 @@
     },
     "doing": null,
     "kept": null,
-    "card": null
+    "card": null,
+    "stands_idle": false
    }
   ],
   "places": [
@@ -3400,6 +3441,14 @@
    {
     "word": "people_find",
     "text": "Search"
+   },
+   {
+    "word": "somebody_idle",
+    "text": "somebody is idle"
+   },
+   {
+    "word": "hands_idle",
+    "text": "your hands are idle"
    },
    {
     "word": "feedback_open",

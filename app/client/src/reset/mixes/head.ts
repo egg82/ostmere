@@ -1,5 +1,6 @@
 // The top line: back, whose day it is, the mix being edited, which opens the list of mixes, which mix is on, and who else uses this one.
 import { el, setText } from "../../ui/dom";
+import { idleSaid } from "../places/idle";
 import { listed } from "../shell/amounts";
 import { picker, type Choice } from "../shell/pick/picker";
 import type { ScreenContext, View } from "../shell/screen";
@@ -28,7 +29,7 @@ function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => v
 export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { node: HTMLElement; draw(shown: HeadShown): void; shut(): void } {
   const node = el("header", "mix-head");
   const back = el("button", "quiet-button head-sign", "\u2039");
-  const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users"), has = el("span", "mt-r mt-has");
+  const mix = el("button", "quiet-button mt-mix"), name = el("span", "th-name"), state = el("span", "mt-on"), users = el("p", "mt-users"), idle = el("p", "mt-idle idle-said"), has = el("span", "mt-r mt-has");
   back.type = mix.type = "button";
   back.addEventListener("click", on.back);
   mix.append(name, el("span", "tq-chev"));
@@ -39,7 +40,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   let crews = "";
   crew.type = "button";
   crew.addEventListener("click", () => { on.crew(crews); });
-  node.append(back, person.node, list.node, has, crew, state, users, job.node, list.said);
+  node.append(back, person.node, list.node, has, crew, state, idle, users, job.node, list.said);
 
   return {
     node,
@@ -50,6 +51,8 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
       named(ctx, mix, name, shown.name);
       setText(state, shown.state);
       const day = shown.view.days.find((d) => d.owner === shown.owner);
+      idle.hidden = !(day?.stands_idle && day.running === shown.mix);
+      setText(idle, idle.hidden ? "" : idleSaid(ctx, shown.view, day));
       const stopped = shown.view.mixes.some((m) => m.mix === shown.mix && m.retired !== null);
       const part = day?.running === shown.mix && day.job === null && !stopped ? day.mix_has : null;   // "after {job}" is no 0%
       has.hidden = part === null;

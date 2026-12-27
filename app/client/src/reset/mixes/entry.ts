@@ -67,7 +67,7 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   }
 
   function drawState(says: DaySays, job: string): void {
-    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], ["hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped]] as const;
+    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped]] as const;
     state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " "]));
     state.hidden = state.children.length === 0;
   }

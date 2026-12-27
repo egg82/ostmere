@@ -19,6 +19,8 @@ export interface DaySays {
   over: string;
   /** How much of the day nothing in the mix can take. */
   idle: string;
+  /** Nothing in a mix the player set can run: the dot (SC72). */
+  stands: boolean;
   stopped: string;
 }
 
@@ -46,7 +48,8 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
     then: active && (waits || running !== active) ? ctx.word("mix_after", { mix: active.name }) : "",
     draft: drafts.has(id) ? ctx.word("draft") : "",
     over: dayLines(ctx, view.bar).words.find((w) => w.over)?.text ?? "",
-    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : "",
+    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : day.stands_idle ? ctx.word("idle") : "",
+    stands: day.stands_idle,
     stopped: stoppedSaid(ctx, running),
   };
 }

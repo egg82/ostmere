@@ -117,6 +117,7 @@ export class Townsfolk {
     };
     for (const p of shown) (this.pins.has(p.person) ? group("pinned", null) : group(p.in_crew?.id ?? "", p.in_crew?.name ?? null)).people.push(p);
     for (const d of headed) group(rowOf(d), d.name);
+    for (const g of groups.values()) g.people.sort((a, b) => Number(b.stands_idle) - Number(a.stands_idle));
     return Array.from(groups.values()).filter((g) => g.people.length > 0 || g.name !== null);
   }
 

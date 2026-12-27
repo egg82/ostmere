@@ -7,6 +7,7 @@ from ....design.sides import TOWN as TOWN_PICTURES, words
 from ....economy.cardlife.hurts import in_bed
 from ....economy.cardlife.own_jobs import firsts
 from ....economy.cardlife.parties import busy_with
+from ....economy.hands.bar import stands_idle
 from ....economy.hands.people import Folk, crews_by, getting_food, hands_now, in_town, one_named
 from ...actions import Refusal, Why
 from ...drawn import Light, PersonView
@@ -48,7 +49,7 @@ def townsfolk(d: Desk) -> tuple[PersonView, ...]:
         crew = crews.get(who)
         row = crew if f"crew:{crew}" in d.words.own and crew not in sole else None
         out.append(PersonView(who, face_of(who, d.words.looks.get(who, ()), d.words.drawn, d.facts), row, place, doing or None, kept,
-                              at or (out_on if out_on in shown else None)))
+                              at or (out_on if out_on in shown else None), stands_idle(d.at.town, d.at.workers, d.at.table, who)))
     return tuple(out)
 
 

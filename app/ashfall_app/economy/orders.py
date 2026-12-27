@@ -82,11 +82,12 @@ def ordered(town: Town, order: Order) -> Economy:
     match order:
         case MixSaved(mix):
             had = any(m.id == mix.id for m in economy.mixes)
-            return replace(economy, mixes=tuple(mix if m.id == mix.id else m for m in economy.mixes) if had else (*economy.mixes, mix))
+            days = {who: replace(day, given=day.given and day.active != mix.id) for who, day in economy.days.items()}
+            return replace(economy, days=days, mixes=tuple(mix if m.id == mix.id else m for m in economy.mixes) if had else (*economy.mixes, mix))
         case MixDeleted(mix):
             return delete_mix(economy, mix)
         case MixRun(who, mix):
-            return replace(economy, days={**economy.days, who: replace(economy.days.get(who, Day(None)), active=mix)})
+            return replace(economy, days={**economy.days, who: replace(economy.days.get(who, Day(None)), active=mix, given=False)})
         case RulesSet(who, rules):
             day = economy.days.get(who, Day(None))
             held, and_held = [replace(day.rules[n], and_when=None) for n in day.on], [_second(day.rules[n]) for n in day.and_on]

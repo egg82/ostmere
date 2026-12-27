@@ -1,6 +1,6 @@
 """Whose hands there are, and what each pair does with its time (EN52, EN81, EN97). An hour of somebody's day goes first to a job
 they are out on, then to their crew's work, then to their own mix, and then to the town's cards. What one of those can't use falls
-to the next, but what a mix leaves idle stays idle, and the player's hours never go to the town's cards unasked."""
+to the next, but what a mix leaves idle stays idle, and nobody's hours on a mix that the player set go to the town's cards."""
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
@@ -20,7 +20,7 @@ from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
 from .claims import after_claims, parts_of
 from .line_runs import held_line
-from .mixes import Shares, idle_by_choice, retired, runs, shares_now, shares_of
+from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import fit
 from ..shares import NONE, WHOLE, Part, Worker, alike, without
 from ..skills.pupils import pupil
@@ -196,7 +196,7 @@ class Folk:
         own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also)
-        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if who == PLAYER or idle else alike(open_)))
+        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if who == PLAYER or idle or keeps_to_mix(self.town, who, crew) else alike(open_)))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
