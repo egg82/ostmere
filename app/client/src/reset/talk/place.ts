@@ -1,10 +1,11 @@
 // Where a lesson's box goes (SC53), apart from the page: beside its thing, whole and inside the screen, never over what is `never` to
-// be covered nor over what can be pressed now: on empty ground, else on a group's heading, else over as few things to tap as may be.
+// be covered. On empty ground, else on a group's heading, else on what can't be pressed now; only where none of these has room over
+// what can, as few as may be.
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 export type Side = "under" | "over" | "right" | "left";
 export interface Spot { readonly left: number; readonly top: number; readonly side: Side }
 interface Size { readonly width: number; readonly height: number }
-/** What the box is placed among. `ready` are those of `taps` that it may not lie on, for they can be pressed. `headings` are the groups'. */
+/** What the box is placed among. `ready` are those of `taps` that can be pressed now. `headings` are the groups'. */
 export interface Round { readonly screen: Box; readonly never: readonly Box[]; readonly taps: readonly Box[]; readonly ready?: readonly Box[]; readonly headings?: readonly Box[] }
 
 const GAP = 10;
@@ -19,7 +20,7 @@ const within = (n: number, low: number, high: number): number => Math.min(Math.m
 
 export const may = (box: Box, thing: Box, { screen, never }: Round): boolean =>
   box.left >= screen.left && box.top >= screen.top && box.left + box.width <= screen.left + screen.width
-  && box.top + box.height <= screen.top + screen.height && !over(box, thing) && !never.some((n) => over(box, n));
+  && box.top + box.height <= screen.top + screen.height && (thing.height === 0 || !over(box, thing)) && !never.some((n) => over(box, n));
 
 /** Under or over the thing, and past any of these that lies there. */
 function past(box: Box, down: boolean, never: readonly Box[]): Box {
@@ -31,17 +32,27 @@ function past(box: Box, down: boolean, never: readonly Box[]): Box {
 }
 
 /** The best spot for a box of this size and its cost: how many things to tap it covers, of those alike how many headings, and more
- *  than all of the things to tap where it stands past a bar and not right beside the thing. Under or over, it goes past what can be tapped now. Null: no side has a place that
- *  leaves all of those clear, and the note waits. */
+ *  than all of the things to tap where it stands past a bar and not right beside the thing. A place over what can be pressed costs
+ *  more than any that leaves it all clear. Null: no side has a place, and the note waits. */
 export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES): { spot: Spot; cost: number } | null {
+  const clear = bestBy(thing, size, round, sides);
+  if (clear) return clear;
+  const any = bestBy(thing, size, { ...round, ready: [] }, sides, true);
+  return any && { spot: any.spot, cost: any.cost + 2 * (round.taps.length + 1) };
+}
+
+/** Under or over, it goes past what of `ready` can be tapped now, and no side of it lies on that. `held`: one that runs off the
+ *  screen is drawn back into it, below any bar it then lies on. */
+function bestBy(thing: Box, size: Size, round: Round, sides: readonly Side[], held = false): { spot: Spot; cost: number } | null {
   const { screen, never, taps, ready = [], headings = [] } = round, { width, height } = size;
   const off = ready.filter((r) => !over(r, thing)), bars = [...never, ...off];
   const right = screen.left + screen.width - width, bottom = screen.top + screen.height - height;
   const lefts = [thing.left, thing.left + (thing.width - width) / 2, thing.left + thing.width - width].map((n) => within(n, screen.left, right));
   const down = within(thing.top, screen.top, bottom);
+  const back = (box: Box): Box => (held ? past({ ...box, top: within(box.top, screen.top, bottom) }, true, never) : box);
   const at: Record<Side, () => Box[]> = {
-    under: () => lefts.map((left) => past({ left, top: thing.top + thing.height + GAP, width, height }, true, bars)),
-    over: () => lefts.map((left) => past({ left, top: thing.top - height - GAP, width, height }, false, bars)),
+    under: () => lefts.map((left) => back(past({ left, top: thing.top + thing.height + GAP, width, height }, true, bars))),
+    over: () => lefts.map((left) => back(past({ left, top: thing.top - height - GAP, width, height }, false, bars))),
     right: () => [{ left: thing.left + thing.width + GAP, top: down, width, height }],
     left: () => [{ left: thing.left - width - GAP, top: down, width, height }],
   };

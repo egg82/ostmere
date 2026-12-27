@@ -22,7 +22,7 @@ type Note = Wire["Note"];
 type Due = Found & { readonly n: Note };
 
 const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
-/** What a note never lies on is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
+/** What a note lies on only for want of room is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
 const PRESSED = "button, [role=\"button\"], [role=\"tab\"]";
 const pressed = (n: HTMLElement): boolean => !(n as HTMLButtonElement).disabled && n.getAttribute("aria-disabled") !== "true"
   && !(n.classList.contains("card-tap") && ["unready", "goal"].some((c) => n.parentElement!.classList.contains(c)));

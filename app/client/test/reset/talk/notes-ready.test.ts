@@ -1,4 +1,4 @@
-// A note never lies on a button that can be pressed, nor on a tile that takes a tap (SC53): one that can't start may be covered. A full
+// A note keeps off a button that can be pressed and a tile that takes a tap while anything else has room (SC53). A full
 // phone's page, the note beside the bar at its foot, and right over that bar the one job that can be tapped.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
@@ -62,7 +62,7 @@ set(way, under(0));
 mark("busy");
 assert.ok(!over(await beside("z", "mix", null), under(511)), "the note lies on a tile whose tap goes into Next");
 
-// every place by its thing lies on a job that can be tapped (a phone's page full of them): the note waits, and comes once one doesn't
+// every place by its thing lies on a job that can be tapped (a phone's page full of them): the note comes all the same (SC53)
 [[0, 620], [690, 4000]].forEach(([top, height], i) => set(taps[i]!, { left: 0, top: top!, width: 4000, height: height! }));
 mark("ready");
 tiles.forEach((tile) => { tile.classList.remove("unready"); tile.classList.add("ready"); });
@@ -71,9 +71,4 @@ await wait(20);
 tiles.forEach((tile) => { tile.classList.remove("unready"); tile.classList.add("ready"); });
 fakeDocument.body.dispatchEvent(new FakeEvent("click"));
 await wait(20);
-assert.equal(noteBox().hidden, true, `the note lies on a job that can be tapped, at ${noteBox().style.top}`);
-mark("unready");
-tiles.forEach((tile) => { tile.classList.remove("ready"); tile.classList.add("unready"); });
-fakeDocument.body.dispatchEvent(new FakeEvent("click"));
-await wait(20);
-assert.equal(upNote(), "w");
+assert.equal(upNote(), "w", "a full page keeps the note off");
