@@ -12,7 +12,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..hands.claims import after_claims
 from ..shares import NONE, WHOLE, Part, alike, without
 from ..stores import MEALS, Town, amount_in, cap, is_out, mouths
-from .town import counting, felt
+from .town import felt, on
 
 type Plans = tuple[Mapping[CardId, Fraction], ...]
 LACKS = "meal_lacks:"
@@ -62,7 +62,7 @@ def turns(town: Town) -> list[tuple[StoreId, int]]:
 
 def _short_of(town: Town) -> set[StoreId]:
     """The stores whose being empty makes the town hungry now."""
-    return {on.brought.store for on in counting(town) if isinstance(on.brought, StoreEmpty)}
+    return {entry.brought.store for _, entry in on(town) if isinstance(entry.brought, StoreEmpty)}
 
 
 def _next_meal(town: Town) -> dict[StoreId, int]:
