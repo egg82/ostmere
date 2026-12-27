@@ -1,7 +1,8 @@
 // What stands on a card's row: its stages, what it asks for, what it gives, and the time. Nothing here is a control.
 import type { Wire } from "../../api/reset";
-import { el } from "../../ui/dom";
+import { el, setText } from "../../ui/dom";
 import { hueOf } from "../mixes/bar";
+import { fill } from "../places/townsrow";
 import { given, taken } from "../head/moves";
 import { lasts } from "../head/rates";
 import { itemsRate, underWritten } from "../shell/amounts";
@@ -156,6 +157,19 @@ export function footOf(ctx: ScreenContext, view: View, card: Card): string {
   const ends = endsOf(card);
   if (ends !== null) return counted(ends - ctx.now());
   return card.work > 0 ? lasting(card.work) : "";
+}
+
+/** The row's time, in `time` within `foot`, and before it a plus where a tap of the row would put the job in Next (SC23): `toNext`
+ *  says so to a screen reader. */
+export function drawFoot(ctx: ScreenContext, row: Record<"foot" | "time" | "toNext", HTMLElement>, says: string, next: boolean): void {
+  fill(row.time, [says, next], () => {
+    const sign = el("span", "foot-next");
+    sign.setAttribute("aria-hidden", "true");
+    return [...(next ? [sign] : []), ...(says ? [says] : [])];
+  });
+  setText(row.toNext, next ? `${ctx.word("when_ready")} ` : "");
+  row.foot.classList.toggle("to-next", next);
+  row.time.hidden = !says && !next;
 }
 
 // The one steady ring, on the card that the engine says is the next to tap. A question that waits has the page's one outline, so it hides this.

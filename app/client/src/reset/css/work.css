@@ -56,7 +56,12 @@
 .work-card.hands > .card-tap { background: var(--track); }
 .work-card.running :is(.card-need, .card-give, .card-full) { color: var(--ink-hi); }
 .work-card.running .card-foot::before { content: ""; display: inline-block; width: .55em; height: .6em; margin-right: .45em; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.work-card.running .card-foot:empty::before { display: none; }
+.work-card.running .card-foot:has(> .foot-time[hidden])::before { display: none; }
+/* before its time and out of the flow, so that nothing moves as it comes and goes; the mark of a running job stands clear of it (SC23) */
+.foot-time { position: relative; }
+.foot-next { position: absolute; right: 100%; margin-right: .15em; }
+.foot-next::before { content: "+"; }
+.work-card.running .card-foot.to-next::before { transform: translateX(-.75em); }
 .work-card > .card-tap [hidden] { display: none; }
 .work-card > .card-queue { grid-area: 1 / 2; position: static; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: center; box-sizing: border-box; width: 44px; min-width: 44px; min-height: 44px; margin: 0 0 0 4px; padding: 0; font-size: var(--t-meta); line-height: 1.1; }
 .work-card > .card-queue::before { content: "+"; font-size: 1.35rem; line-height: 1; }

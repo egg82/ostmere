@@ -12,10 +12,11 @@ import { facesOf } from "./who";
 import { type Card, going, hasHands, unworked } from "./facts";
 import { everyDay } from "./every/day";
 import { canTap, tileTap } from "./go";
+import { oneMore } from "./run";
 import type { Looked } from "./looked";
 import { openOver } from "./onesheet";
 import { PARTS, type Part } from "./parts";
-import { countOf, footOf, givesOf, madeBy, mixHue, needsOf, ring, statesOf } from "./tile";
+import { countOf, drawFoot, footOf, givesOf, madeBy, mixHue, needsOf, ring, statesOf } from "./tile";
 
 export class CardRow {
   readonly node = el("li", "work-card");
@@ -31,7 +32,9 @@ export class CardRow {
   private readonly upside = el("span", "card-upside");
   private readonly needs = el("span", "card-needs");
   private readonly gives = el("span", "card-gives");
-  private readonly foot = el("span", "card-foot");
+  readonly foot = el("span", "card-foot");
+  readonly time = el("span", "foot-time");
+  readonly toNext = el("span", "heard-only");
   private readonly dot = el("span", "new-dot");
   /** How its last job ended, in place of what it brings and asks for (SC31). */
   private readonly result = el("span", "card-result");
@@ -70,7 +73,8 @@ export class CardRow {
     head.append(this.name, " ", this.count);
     const facts = el("span", "card-facts");
     facts.append(this.result, this.upside, this.needs, this.gives);
-    this.top.append(head, facts, this.bar.node, this.foot, this.who.node);
+    this.foot.append(this.time);
+    this.top.append(head, facts, this.bar.node, this.toNext, this.foot, this.who.node);
     this.go = tileTap(ctx, this.node, this.top, { open: () => { this.show(); }, started: (card) => { looked.opened(card); this.redraw(); } });
     const close = el("button", "quiet-button", ctx.word("close"));
     close.type = "button";
@@ -129,7 +133,7 @@ export class CardRow {
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
-    setText(this.foot, footOf(ctx, view, card));
+    drawFoot(ctx, this, footOf(ctx, view, card), !fixed && oneMore(view, card)?.starts === false);
     this.more.hidden = fixed && changeableOn(view, { card: card.card }).length === 0;
     this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
