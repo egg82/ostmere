@@ -10,7 +10,7 @@ from ..cards import Wait, all_day, send, start, state_of, waits
 from ..changes import unlaid
 from ..loads.laying import laid
 from ..loads.lying import by_load
-from ..settling.finishing import rule_due, ruled_card, ruled_round
+from ..settling.finishing import joined_late, rule_due, ruled_card, ruled_round
 from ..needs.cures import cures_shown
 from ..stages import counts_taps, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -73,6 +73,10 @@ def ready(town: Town, card: Card) -> bool:
 
 
 def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
+    return joined_late(replace(town, economy=_sent(town, card, people)), town.economy.orders.queue)
+
+
+def _sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     """`send`, after the card that is cut in on has given up the hands. A tap for the hands is one time more in Next: in front and begun now, or
     last while a step or a round has them."""
     job = town.plan.catalogue.cards[card]
@@ -138,7 +142,7 @@ def begin(town: Town, entry: QueuedTap) -> Town:
     """The first entry of that job has its own step under way from now on."""
     queue, stage = town.economy.orders.queue, state_of(town.economy, entry.card).stage
     n = next(n for n, one in enumerate(queue) if same_job(one, entry))
-    return replace(town, economy=_with(town.economy, (*queue[:n], replace(entry if isinstance(queue[n], QueuedMix) else queue[n], began=stage), *queue[n + 1:])))
+    return replace(town, economy=_with(town.economy, (*queue[:n], replace(entry if isinstance(queue[n], QueuedMix) else queue[n], began=stage, rule_first=False), *queue[n + 1:])))
 
 
 def _with(economy: Economy, queue: tuple[Queued, ...]) -> Economy:
@@ -157,6 +161,10 @@ def hands_on(town: Town, card: Card) -> Economy:
 
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
+    return joined_late(replace(town, economy=_queued(town, queue, starts)), town.economy.orders.queue)
+
+
+def _queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
     """The player's new list. If its first is a line that they tapped, that is one time more of it: at once if the hands are free or it cuts in, over
     a rule's mix too, or else last."""
     if not starts or not queue or not isinstance(queue[0], QueuedRun):

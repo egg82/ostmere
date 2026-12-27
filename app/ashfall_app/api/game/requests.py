@@ -89,7 +89,7 @@ class DropMix(Wire):
 class RunMix(Wire):
     kind: Literal["run_mix"]
     owner: Id
-    mix: Id
+    mix: Id | None
 
 
 class SetRules(Wire):

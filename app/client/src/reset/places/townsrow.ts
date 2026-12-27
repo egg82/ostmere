@@ -50,15 +50,17 @@ function mixOf(view: View, day: Day): View["mixes"][number] | undefined {
   return view.mixes.find((m) => m.mix === (day.running ?? day.active));
 }
 
-/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. `beside` is the job the row already
- *  says: a mix that is that job alone is not said again. No mix that gets none of the day is said (814). While
+/** Fills the button to a day: `lead`, then the day's mix, and whose day it is for who can't see the row. `beside` is given by a row that says
+ *  what they are doing, with the job that it is, or null: a mix that is that job alone, or has no job at all, is not said again, since an
+ *  emptied mix is named "idle". No mix that gets none of the day is said (814). While
  *  a crew has them "with {crew}" stands there, and the button opens that crew's day (811). */
-export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside: string | null = null): void {
+export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day: Day, says: readonly unknown[], lead: () => Node[], beside?: string | null): void {
   const held = day.job !== null;   // a job that has the day is all the row says, as of a mix that is that job alone (SC72)
   const crew = held ? undefined : view.days.find((d) => d.owner === day.crew_has), by = crew ? ctx.word("with_crew", { crew: crew.name }) : "";
   button.dataset["owner"] = crew?.owner ?? day.owner;
   const on = held || noMixOn(day) ? undefined : mixOf(view, day), [first, ...rest] = on?.parts ?? [];
-  const mix = first?.kind === "card" && first.card === beside && rest.length === 0 ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
+  const said = beside !== undefined && rest.length === 0 && (!first || first.kind === "card" && first.card === beside);
+  const mix = said ? undefined : on, split = mix?.parts.map((p) => p.share) ?? [], whose = dayName(ctx, day);
   const still = mix ? stalled(ctx, view, day, mix.parts) : [];
   fill(button, [says, mix?.name, split, still, mix?.retired?.id, whose, by], () => {
     const nodes = [...lead()];

@@ -77,6 +77,8 @@ class Store(Wire):
     """Null: it has none."""
     fills_at: At | None
     empties_at: At | None
+    rate_until: At | None
+    """When what moves it now is known to end: a time worked out from the rate is said only up to here (953). Null: nothing ends it."""
     sources: list[Source]
     """Everything that changes the rate, adding up to it: `now.rate` and `carted`."""
     carted: Rate

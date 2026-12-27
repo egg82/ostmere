@@ -33,7 +33,7 @@ from ..save import Save
 from ..told import ComingView
 from ..work import GoalView, SkillAheadView
 from .desk import Desk, desk
-from .head.store import next_loads, passing_loads
+from .head.store import before, next_loads, rate_ends
 
 
 def tried(save: Save, catalogue: Catalogue, trying: Sequence[Action]) -> Save | Refusal:
@@ -158,13 +158,14 @@ def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
              if (n := asks(town, card, None).get(store))]
     levels = [StoreAt(store, min(open_))] if (open_ := [n for n in asked if there < n <= room]) else []
     shares = [StoreShare(store, bp) for bp in SHARES] if room < NO_CAP else []
+    ends = rate_ends(d, at, store)
     for until in (*levels, *shares):
         top = units(town, until)
         if top <= there:   # a share that is held already, as a store past its room holds them all
             continue
         rate = at.table.rates.get(store, Fraction(0))
-        rate -= passing_loads(d, at, store, there, top, rate) + sum(by for _, by in next_loads(d, at, store))
-        if (lands := reaches(rate, town.economy.time, top - there)) is not None:
+        rate -= sum(by for _, by in next_loads(d, at, store))
+        if (lands := before(ends, reaches(rate, town.economy.time, top - there))) is not None:
             yield GoalView(until, name, lands)
 
 

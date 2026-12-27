@@ -11,7 +11,7 @@ from ...engine.core.ids import CardId
 from ...engine.core.units import RATE_SCALE
 from ..cardlife.stage_steps import steps
 from ..cards import state_of, work_of
-from ..hands.days import begun, one_off
+from ..hands.days import begun, credited, one_off
 from ..stages import started_once, takes_hands, under_way
 from ..state import Day, Economy
 from ..stores import Town
@@ -71,6 +71,7 @@ def stepped(town: Town) -> Economy:
         return economy
     cards = economy.cards if started_once(card) else {**economy.cards, card.id: replace(state, tapped=False)}
     queue = economy.orders.queue
-    if (n := begun(queue, card.id)) is not None:
-        economy = replace(economy, orders=replace(economy.orders, queue=one_off(queue, n)))
+    n = begun(queue, card.id)
+    queue = credited(queue, day, card.id) if n is None else one_off(queue, n)
+    economy = replace(economy, orders=replace(economy.orders, queue=queue))
     return replace(economy, cards=cards, days={**economy.days, PLAYER: replace(day, tap=None, step=None)})

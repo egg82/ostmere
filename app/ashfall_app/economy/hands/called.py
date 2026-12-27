@@ -10,7 +10,7 @@ from ..cards import all_day, started, state_of
 from ..limits import rule_lines
 from ..loads.laying import can_lay, laid, lay_turns, of_loads, taken
 from ..loads.lying import by_load
-from ..settling.finishing import finishing
+from ..settling.finishing import counted as counted, finishing, full_at as full_at
 from ..settling.free import start_turns
 from ..settling.notch import stepped
 from ..settling.place import goes_first
@@ -21,10 +21,9 @@ from ..stores import Town
 from .by_share import lent
 from .cut_in import begin, tap_it
 from ..needs import food_first
-from .days import one_off, only
+from .days import credited, one_off, only
 from .heads import away, tappable
-from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
-                        running, tapped, untapped)
+from .line_runs import bar_now, barless, begin_turns, can_begin, left, let_go, rest_of, running, tapped, untapped
 from .mixes import Runs, before_next, controlling, queued_mix, retired, rule_holds, runs, shares_now, shares_of
 from .pace import paced
 from .until import done_turns, is_there, queued_share
@@ -103,7 +102,12 @@ def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, .
 def _bar_full(town: Town) -> Economy:
     """The hands are free as a rule's run of a line is done, so that the rules are read again."""
     now = bar_now(town.economy)
-    return town.economy if now is None or left(town, now) and not _gone(town, now) else barless(town.economy, now.card)
+    if now is None or left(town, now) and not _gone(town, now):
+        return town.economy
+    economy = barless(town.economy, now.card)
+    if left(town, now):
+        return economy
+    return replace(economy, orders=replace(economy.orders, queue=credited(economy.orders.queue, economy.days[PLAYER], now.card)))
 
 
 def _handed_back(town: Town) -> Economy:

@@ -6,6 +6,7 @@ import type { ScreenContext } from "../../shell/screen";
 import { hueOf } from "../bar";
 import { change, type Line } from "./does";
 import { partJobs } from "../job";
+import { unsaid } from "../facts";
 import { nudge } from "../nudge";
 import { keyFace, KEYS, OUT, THIRD } from "../keys";
 import { takesOut } from "../takeout";
@@ -166,7 +167,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks, moves: Moves): Made {
       node.className = `mt ${hueOf(r.order)}${r.open ? " open" : ""}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${at === 0 ? " none" : ""}${r.waits.length > 0 ? " waits" : ""}`;
       tap.hidden = right.hidden = chev.hidden = r.open;
       top.hidden = does.hidden = keys.hidden = !r.open;
-      waits.replaceChildren(...r.waits);
+      waits.replaceChildren(...unsaid(r.waits, r.lines));
       const marks = r.gone ? [el("span", "tile-mark", ctx.word("retired"))] : r.finished ? [el("span", "tile-mark", ctx.word(r.empty ? "mix_finished_idle" : "mix_finished"))] : [];
       const before = r.was === null ? null : String(r.was);
       if (r.open) {

@@ -2272,7 +2272,7 @@ export interface components {
              */
             kind: "run_mix";
             owner: components["schemas"]["Id"];
-            mix: components["schemas"]["Id"];
+            mix: components["schemas"]["Id"] | null;
         };
         /** RunRow */
         RunRow: {
@@ -2741,6 +2741,8 @@ export interface components {
             cap: components["schemas"]["Units"] | null;
             fills_at: components["schemas"]["At"] | null;
             empties_at: components["schemas"]["At"] | null;
+            /** @description When what moves it now is known to end: a time worked out from the rate is said only up to here (953). Null: nothing ends it. */
+            rate_until: components["schemas"]["At"] | null;
             /**
              * Sources
              * @description Everything that changes the rate, adding up to it: `now.rate` and `carted`.
@@ -2793,8 +2795,6 @@ export interface components {
             store: components["schemas"]["Id"];
             /** @description As it begins. */
             rate: components["schemas"]["Rate"];
-            /** @description The average over the look, where `fills_at` or `empties_at` lies past it and goes by it (SC40). None: no time goes by it. */
-            day_rate: components["schemas"]["Rate"] | null;
             fills_at: components["schemas"]["At"] | null;
             empties_at: components["schemas"]["At"] | null;
         };

@@ -11,7 +11,7 @@ import { wholeJob } from "./job";
 import { mixList } from "./list/list";
 
 export interface HeadShown { view: View; people: Choice[]; owner: string; mix: string; name: string; state: string; users: string[] }
-export interface HeadHooks { back(): void; person(id: string): void; crew(id: string): void; mix(owner: string, id: string): void }
+export interface HeadHooks { back(): void; person(id: string): void; crew(id: string): void; mix(owner: string, id: string): void; town(owner: string): void }
 
 /** The list hangs under the name on a wide page, and stands on the foot of a phone. */
 function hang(head: HTMLElement, button: HTMLElement): (panel: HTMLElement) => void {
@@ -34,7 +34,7 @@ export function mixHead(ctx: ScreenContext, drafts: Drafts, on: HeadHooks): { no
   back.addEventListener("click", on.back);
   mix.append(name, el("span", "tq-chev"));
   const person = personPick(ctx, on.person);
-  const list = mixList(ctx, drafts, mix, { edit: on.mix, place: hang(node, mix), className: "tq-up mt-mixlist" });
+  const list = mixList(ctx, drafts, mix, { edit: on.mix, town: on.town, place: hang(node, mix), className: "tq-up mt-mixlist" });
   const job = wholeJob(ctx);
   const crew = el("button", "quiet-button mt-crew");
   let crews = "";

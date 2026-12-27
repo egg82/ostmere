@@ -64,6 +64,7 @@ export class MixPage extends MixSends implements Screen {
       back: () => { if (!this.via.back()) close(); }, person: (id) => { this.via.drop(); this.turn(id); },
       crew: (id) => { this.via.keep(ctx.visited.day); this.turn(id); },
       mix: (owner, id) => { this.via.drop(); this.owner = owner; if (this.now) this.now.owner = owner; this.pick(id); },
+      town: (owner) => { this.now?.picked.delete(owner); drafts.leave(owner); this.restart(); },
     });
     this.bar = dayBar(ctx, (i, to, going) => {
       const part = this.now?.draft.now[i];
@@ -257,7 +258,7 @@ export class MixPage extends MixSends implements Screen {
     const open = this.drafts.tuned(mix.mix);
     const elsewhere = !now.unsaved && this.drafts.elsewhere(mix.mix, mix.parts);
     this.title.textContent = day.owner === view.days[0]?.owner ? ctx.word("your_day") : dayName(ctx, day);
-    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mix: mix.mix, name: now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.nameIn(this.forecast.after) || ctx.word("new_mix"), state: day.job === null ? stateOf(ctx, now) : day.running === mix.mix ? afterJob(ctx, view, day) : "", users: now.users.people });
+    this.head.draw({ view, people: view.days.map((d) => ({ id: d.owner, text: d.name })), owner: day.owner, mix: mix.mix, name: now.onTown ? ctx.word("town_mix") : now.unsaved && kept(draft.now).length === 0 ? ctx.word("new_mix") : now.nameIn(this.forecast.after) || ctx.word("new_mix"), state: day.job === null ? stateOf(ctx, now) : day.running === mix.mix || now.onTown ? afterJob(ctx, view, day) : "", users: now.users.people });
     // an edit's own forecast, or else that of the mix as saved where it isn't the one running
     const pending = edited(draft) || now.unsaved ? this.forecast.pending : day.running !== mix.mix && this.saved.pending;
     const s = shown(ctx, now, saved, after, pending, open);

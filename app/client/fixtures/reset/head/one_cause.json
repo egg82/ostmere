@@ -340,6 +340,7 @@
     "cap": 144000000,
     "fills_at": 18196363,
     "empties_at": null,
+    "rate_until": null,
     "sources": [
      {
       "source": "c01",
@@ -1597,6 +1598,14 @@
    {
     "word": "new_mix",
     "text": "New mix"
+   },
+   {
+    "word": "town_mix",
+    "text": "The town"
+   },
+   {
+    "word": "town_open",
+    "text": "Whatever is open, in equal parts"
    },
    {
     "word": "first_mix",

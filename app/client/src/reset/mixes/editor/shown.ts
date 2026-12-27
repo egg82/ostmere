@@ -35,6 +35,7 @@ export function idleSaid(day: number | null, parts: Editing["draft"]["now"], mix
 /** "on now" of the mix being edited, or which other one is. Nothing while none of theirs is on. */
 export function stateOf(ctx: ScreenContext, now: Editing): string {
   const { view, day, mix } = now;
+  if (now.onTown && day.job === null && day.crew_has === null) return ctx.word("town_open");
   const other = view.mixes.find((m) => m.mix === (day.running ?? day.active));
   if (noMixOn(day) || other?.retired) return "";   // a stopped mix is never on (SC43)
   if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");

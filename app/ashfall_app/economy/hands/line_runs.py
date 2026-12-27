@@ -20,7 +20,7 @@ from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, line_use
-from .days import one_off, placed, same_job, stores_on
+from .days import credited, one_off, placed, same_job, stores_on
 
 HOUR = 3600
 SHORTEST = 300
@@ -103,7 +103,7 @@ def tapped(town: Town, card: CardId, ruled: bool = False) -> Economy:
         bars = {**day.bars, card: rest_of(economy, card).done}
         queue = tuple(replace(e, done=0, of=0) if at == n and isinstance(e, QueuedRun) else e for at, e in enumerate(economy.orders.queue))
         return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card, bars=bars)}, orders=replace(economy.orders, queue=queue))
-    queue = tuple(_begun(town, replace(entry, done=entry.done + day.bars.get(card, 0))) if at == n and isinstance(entry, QueuedRun) else entry
+    queue = tuple(_begun(town, replace(entry, done=entry.done + day.bars.get(card, 0), rule_first=False)) if at == n and isinstance(entry, QueuedRun) else entry
                   for at, entry in enumerate(economy.orders.queue))
     return replace(barless(economy, card, tap=card), orders=replace(economy.orders, queue=queue))
 
@@ -227,7 +227,7 @@ def _rested(town: Town) -> Economy:
         if not work or not work.meets or not idle_need(town, town.plan.catalogue.cards[card]):
             continue
         n = next((n for n, e in under_way if e.card == card), None)
-        queue = economy.orders.queue if n is None else one_off(economy.orders.queue, n)
+        queue = credited(economy.orders.queue, day, card) if n is None else one_off(economy.orders.queue, n)
         return replace(barless(economy, card, tap=None if day.tap == card else day.tap), orders=replace(economy.orders, queue=queue))
     return economy
 
@@ -281,4 +281,4 @@ def _asked(entry: Queued) -> Queued:
 
 
 def _unplaced(entry: Queued) -> Queued:
-    return entry if isinstance(entry, QueuedMix) else replace(entry, before_rules=False, rule_first=False)
+    return replace(entry, before_rules=False, rule_first=False) if not isinstance(entry, QueuedMix) and entry.before_rules else entry

@@ -125,7 +125,8 @@ class QueuedTap:
     before_rules: bool = field(default=False, kw_only=True)
     """It waits in the one place before the rules, that a tap takes while a rule has the hands (914). None is there once it starts."""
     rule_first: bool = field(default=False, kw_only=True)
-    """It waits there since another tap's round was under way: the rule has a round before it."""
+    """It waits there since another tap's round was under way: the rule has a round before it. On an entry with no such place: a rule's round
+    of the job was under way as it was added, and that one is none of its times (952)."""
     taps: int = field(default=0, kw_only=True)
     """How many of its times the player tapped for, which are its first. "Add to Next" put in the others. The game's own."""
 
@@ -199,6 +200,19 @@ def one_off(queue: tuple[Queued, ...], n: int, by: int = 1) -> tuple[Queued, ...
 def in_next(queue: tuple[Queued, ...], card: CardId) -> int:
     """How often it is in the queue in all, with the one under way."""
     return sum(entry.times for entry in queue if not isinstance(entry, QueuedMix) and entry.card == card)
+
+
+def credited(queue: tuple[Queued, ...], day: "Day", card: CardId) -> tuple[Queued, ...]:
+    """The queue once a round or a step that a rule had of the card is over. It is the entry's too where one asks for the job and stood as it
+    started (952), and its count goes down (951). One before the rules has its own round after this one (914). A round of an entry's own is
+    counted where it ends."""
+    asks = [entry for entry in queue if not isinstance(entry, QueuedMix) and entry.card == card and not entry.before_rules]
+    if not asks or begun(queue, card) is not None:
+        return queue
+    if any(entry.rule_first for entry in asks):
+        return tuple(replace(entry, rule_first=False) if not isinstance(entry, QueuedMix) and entry in asks else entry for entry in queue)
+    ruled = any(isinstance(rule, TapRule) and rule.card == card for rule in day.rules)
+    return one_off(queue, queue.index(asks[0])) if ruled else queue
 
 
 def placed(queue: tuple[Queued, ...]) -> int | None:

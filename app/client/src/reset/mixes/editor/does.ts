@@ -6,7 +6,7 @@ import type { ScreenContext, View } from "../../shell/screen";
 import { realStores } from "../../shell/parts";
 import { el } from "../../../ui/dom";
 import { span } from "../../shell/clock";
-import { inSaid, landsIn, saying, until, type Until } from "../facts";
+import { inSaid, landsIn, until, type Until } from "../facts";
 
 type Preview = Wire["Preview"];
 type Store = View["stores"][number];
@@ -14,8 +14,8 @@ type Store = View["stores"][number];
 export type Was = Preview | "view" | null;
 /** `pending`: the answer to the edit isn't in, so nothing is said of how it will be. */
 export interface Sides { view: View; owner: string; was: Was; after: Preview | null; pending?: boolean }
-/** `under`: what `left` says after the store's name. */
-export interface Line { left: (Node | string)[]; right: (Node | string)[]; name?: string; under?: (Node | string)[] }
+/** `under`: what `left` says after the store's name. `full`: it says that the store is full. */
+export interface Line { left: (Node | string)[]; right: (Node | string)[]; name?: string; under?: (Node | string)[]; full?: boolean }
 
 const HOUR = 3600;
 /** The editor leaves out a rate, or a waste, that is too small to write, on both sides of an edit. */
@@ -54,31 +54,24 @@ export function soon(ctx: ScreenContext, was: string | null): (Node | string)[] 
 }
 
 function untilNodes(ctx: ScreenContext, was: Until | null, now: Until): (Node | string)[] {
-  if (now.over !== undefined) return [el("b", "", now.over)];
   if (now.d === undefined) return now.word === "" ? [] : [el("b", "", ctx.word(now.word))];
-  const from = was && was.word === now.word && was.d !== undefined ? saying(ctx, was.d, was.about === true) : null;
-  return times(ctx, now.word as Word, from, saying(ctx, now.d, now.about === true));
+  const from = was && was.word === now.word && was.d !== undefined ? span(was.d) : null;
+  return times(ctx, now.word as Word, from, span(now.d));
 }
 
 const foretold = (p: Preview | null | "view", store: string): Wire["StoreAfter"] | undefined => (p === "view" || p === null ? undefined : p.stores_after.find((s) => s.store === store));
 
 interface Side { rate: number; until: Until }
 
-/** The store on one side of the edit. Beside an "about" time the rate is that look's average, not this moment's (SC40). */
+/** The store on one side of the edit. */
 export function side(ctx: ScreenContext, store: Store, p: Was): Side {
-  const then = foretold(p, store.store);
-  const as = then ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at };
-  const said = until(ctx, store, as, then ? (p as Preview).until_at : null);
-  return { rate: said.about ? then!.day_rate ?? as.rate : as.rate, until: said };
+  const as = foretold(p, store.store) ?? { rate: rateOf(store), fills_at: store.fills_at, empties_at: store.empties_at };
+  return { rate: as.rate, until: until(ctx, store, as) };
 }
 
-/** The store as it will be and as it was. The view counts at this moment's rate, so beside an answer it stands only while its time
- * is within that answer's look: past it the two would be worked out differently (SC40). */
+/** The store as it will be and as it was. */
 export function both(ctx: ScreenContext, { was, after }: Sides, store: Store): { now: Side; was: Side | null } {
-  const to = after ?? was;
-  const now = side(ctx, store, to), before = was === null ? null : side(ctx, store, was);
-  const past = store.carted === 0 && was === "view" && typeof to === "object" && to !== null && before!.until.d !== undefined && ctx.now() + before!.until.d > to.until_at;
-  return { now, was: past ? null : before };
+  return { now: side(ctx, store, after ?? was), was: was === null ? null : side(ctx, store, was) };
 }
 
 export function wasteIn({ view, owner }: Sides, p: Was, card: string): Wire["Waste"] | null {
@@ -95,17 +88,16 @@ function notYet(ctx: ScreenContext, sides: Sides, store: Store, card: string | n
   const waste = card === null || short ? null : wasteIn(sides, sides.was, card);
   if (waste && waste.store === store.store) {
     const wasted = around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, itemsRate(waste.wasted * HOUR), NOT_YET)).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
-    return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
+    return { left: [`${store.name} `, fullMark(ctx)], right: wasted, full: true };
   }
   const until = was?.until;
   const said = !until ? [change(ctx, null, NOT_YET)]
-    : until.d !== undefined ? around(ctx, until.word as Word, { d: GAP }, change(ctx, saying(ctx, until.d, until.about === true), NOT_YET))
-    : until.over !== undefined ? [change(ctx, until.over, NOT_YET)]
+    : until.d !== undefined ? around(ctx, until.word as Word, { d: GAP }, change(ctx, span(until.d), NOT_YET))
     : until.word === "" ? [] : [change(ctx, ctx.word(until.word), NOT_YET)];
   return {
     left: [said.length > 0 ? `${store.name}, ` : store.name, ...said],
     right: short && until?.word === "full" ? [] : [change(ctx, was && writeRate(was.rate), NOT_YET), ` ${ctx.word("heading/an_hour")}`],
-    name: store.name, under: said,
+    name: store.name, under: said, full: until?.word === "full",
   };
 }
 
@@ -119,7 +111,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
     const before = wasteIn(sides, sides.was, card!);
     const per = (w: Wire["Waste"]): string => itemsRate(w.wasted * HOUR);
     const wasted = short || unwritten(waste.wasted, before?.wasted) ? [] : around(ctx, "wasted", { n: GAP, item: "" }, change(ctx, before && per(before), per(waste))).map((n) => (typeof n === "string" ? n.replace("  ", " ") : n));
-    return { left: [`${store.name} `, fullMark(ctx)], right: wasted };
+    return { left: [`${store.name} `, fullMark(ctx)], right: wasted, full: true };
   }
   const { now, was } = both(ctx, sides, store);
   const full = now.until.word === "full";
@@ -129,7 +121,7 @@ export function storeLine(ctx: ScreenContext, sides: Sides, store: Store, card: 
   return {
     left: [said.length > 0 && !full ? `${store.name}, ` : `${store.name} `, ...said],
     right: still || short && full || unwritten(now.rate, was?.rate) ? [] : [change(ctx, was && writeRate(was.rate), writeRate(now.rate)), ` ${ctx.word("heading/an_hour")}`],
-    name: store.name, under: said,
+    name: store.name, under: said, full,
   };
 }
 

@@ -20,9 +20,9 @@ async function read(card: Partial<Card>, ...stores: View["stores"]): Promise<str
   });
 }
 
-assert.deepEqual(await read({ price: [price("roots", 3, 11)], ...made("smoked", 2) }, store("roots", 11, 24, -2), store("smoked", 2, 12)),
+assert.deepEqual(await read({ price: [price("roots", 3, 11)], ...made("smoked", 2) }, store("roots", 11, 24, -2, { empties_at: view.at + 11 * HOUR / 2 }), store("smoked", 2, 12)),
   ["roots | 11 → 8 | empty in 6 hours−2 an hour", "smoked | 2 → 4 / 12 | steady"]);
-assert.deepEqual(await read(made("smoked", 2), store("smoked", 2, 12, 5)), ["smoked | 2 → 4 / 12 | full in 2 hours+5 an hour"], "a card that takes nothing has its row too");
+assert.deepEqual(await read(made("smoked", 2), store("smoked", 2, 12, 5, { fills_at: view.at + 2 * HOUR })), ["smoked | 2 → 4 / 12 | full in 2 hours+5 an hour"], "a card that takes nothing has its row too");
 assert.deepEqual(await read(made("smoked", 2), store("smoked", 12, 12, 5)), ["smoked | full+5 an hour"], "full is said once");
 assert.deepEqual(await read(made("smoked", 2), store("smoked", 12, 12)), ["smoked | full"], "one that stands still has no rate");
 assert.deepEqual(await read({ gives: [{ id: "smoked", name: "smoked" }], makes: [] }, store("smoked", 2, 12)), ["smoked | steady"], "how much isn't sure");

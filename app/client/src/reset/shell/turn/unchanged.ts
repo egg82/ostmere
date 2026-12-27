@@ -19,7 +19,7 @@ function reading(action: Action, view: View): unknown {
     case "answer": return question(view, action.question);
     case "save_mix": return { mix: mix(view, action.mix) ?? "new" };
     case "save_own": return all([mix(view, action.shared), ruled(view, action.owner)]);
-    case "run_mix": return all([mix(view, action.mix), ruled(view, action.owner)]);
+    case "run_mix": return all([action.mix === null ? "town" : mix(view, action.mix), ruled(view, action.owner)]);
     case "delete_mix": return all([mix(view, action.mix), holders(view, action.mix)]);
     case "set_rules": return ruled(view, action.owner)?.rules ?? null;
     case "set_queue": return queue(view, action);
