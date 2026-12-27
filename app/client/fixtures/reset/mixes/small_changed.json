@@ -963,7 +963,7 @@
     "owner": "player",
     "name": "You",
     "kind": "person",
-    "people": [],
+    "person_ids": [],
     "person": null,
     "active": "m1",
     "running": "m1",
@@ -997,7 +997,7 @@
     "owner": "p01",
     "name": "Bertrand Attercliffe",
     "kind": "person",
-    "people": [],
+    "person_ids": [],
     "person": null,
     "active": "m2",
     "running": null,
@@ -1233,7 +1233,7 @@
     "stands_idle": false,
     "short_jobs": [],
     "in_group": null,
-    "goes_to": [],
+    "can_go": [],
     "stays": null
    },
    {
@@ -1254,7 +1254,7 @@
     "stands_idle": false,
     "short_jobs": [],
     "in_group": null,
-    "goes_to": [],
+    "can_go": [],
     "stays": null
    },
    {
@@ -1275,7 +1275,7 @@
     "stands_idle": false,
     "short_jobs": [],
     "in_group": null,
-    "goes_to": [],
+    "can_go": [],
     "stays": null
    },
    {
@@ -1296,7 +1296,7 @@
     "stands_idle": false,
     "short_jobs": [],
     "in_group": null,
-    "goes_to": [],
+    "can_go": [],
     "stays": null
    }
   ],

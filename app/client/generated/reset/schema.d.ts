@@ -856,10 +856,10 @@ export interface components {
             name: components["schemas"]["Words"];
             kind: components["schemas"]["DayKind"];
             /**
-             * People
+             * Person Ids
              * @description The people in a crew of several or on a town mix, each in the view's `people`. Empty on any other day.
              */
-            people: components["schemas"]["Id"][];
+            person_ids: components["schemas"]["Id"][];
             /** @description On a crew of one named person: whose day it is, and `name` is theirs. Null: any other day. */
             person: components["schemas"]["Id"] | null;
             /** @description The mix the player chose. */
@@ -1943,11 +1943,11 @@ export interface components {
             /** @description Null: they aren't in town, or are out on a job. */
             in_group: components["schemas"]["Group"] | null;
             /**
-             * Goes To
+             * Can Go
              * @description The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives
              *     them a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved.
              */
-            goes_to: components["schemas"]["Id"][];
+            can_go: components["schemas"]["Id"][];
             /** @description Why they can't be moved. Null: they can, or nothing says why. */
             stays: components["schemas"]["Words"] | null;
         };

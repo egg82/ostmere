@@ -2543,12 +2543,12 @@
           "kind": {
             "$ref": "#/components/schemas/DayKind"
           },
-          "people": {
+          "person_ids": {
             "description": "The people in a crew of several or on a town mix, each in the view's `people`. Empty on any other day.",
             "items": {
               "$ref": "#/components/schemas/Id"
             },
-            "title": "People",
+            "title": "Person Ids",
             "type": "array"
           },
           "person": {
@@ -2742,7 +2742,7 @@
           "owner",
           "name",
           "kind",
-          "people",
+          "person_ids",
           "person",
           "active",
           "running",
@@ -5451,12 +5451,12 @@
             ],
             "description": "Null: they aren't in town, or are out on a job."
           },
-          "goes_to": {
+          "can_go": {
             "description": "The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives\nthem a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved.",
             "items": {
               "$ref": "#/components/schemas/Id"
             },
-            "title": "Goes To",
+            "title": "Can Go",
             "type": "array"
           },
           "stays": {
@@ -5483,7 +5483,7 @@
           "stands_idle",
           "short_jobs",
           "in_group",
-          "goes_to",
+          "can_go",
           "stays"
         ],
         "title": "Person",
