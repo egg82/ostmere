@@ -1253,6 +1253,7 @@
 {"piece": "sybil", "state": "standing_lamp", "file": "standing_lamp_front", "frames": null, "ms": null}
 {"piece": "sybil", "state": "standing_paper", "file": "standing_paper_front", "frames": null, "ms": null}
 {"piece": "sybil", "state": "standing_sack", "file": "standing_sack_front", "frames": null, "ms": null}
+{"piece": "sybil", "state": "standing_spade", "file": "standing_spade_front", "frames": null, "ms": null}
 {"piece": "sybil", "state": "walking", "file": "front_1", "frames": null, "ms": null}
 {"piece": "thin_smoke", "state": "far", "file": "far", "frames": 8, "ms": 160}
 {"piece": "thin_smoke", "state": "inside_walls", "file": "inside_walls", "frames": 8, "ms": 160}

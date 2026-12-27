@@ -30,3 +30,14 @@ def test_when(rate: int, there: int, load: int, top: int | None, expect: tuple[i
 
 def test_what_the_carts_leave_there_is_never_taken() -> None:
     assert found(0, 500, 96, least=10) == (None, None)
+
+
+@pytest.mark.parametrize(("rate", "past", "load", "expect"), [
+    (2, -1, 0, (None, None)),                    # down to its room of 36 in 114 h, and the makers keep it from there
+    (-2, -1, 0, (None, 114 * H + 18 * H)),       # down to it at one an hour, and on at two once its makers are back
+    (6, -1, 96, (DAY + H, 2 * DAY)),             # 30 are left by the first cart: full an hour on, and the second takes all the 36
+    (0, -1, 96, (None, 2 * DAY)),                # 30 are left by the first cart, and the second takes them
+])
+def test_past_its_room_only_what_takes_from_it_moves_it(rate: int, past: int, load: int, expect: tuple[int | None, int | None]) -> None:
+    got = by_loads(Fraction(rate), 0, 150 * QUANTITY_SCALE, 36 * QUANTITY_SCALE, 0, load * QUANTITY_SCALE, DAY, Fraction(past))
+    assert got == expect

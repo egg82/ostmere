@@ -29,6 +29,7 @@
 {"stretch": "i-2", "from": "pelts for a won hunt", "source": "pays:hunt_wolf.pelts"}
 {"stretch": "i-2", "from": "rate r_edward_cord, or r_edward_cord_spike", "source": [{"when": "spear_iron=spike", "source": "rate:i-2/r_edward_cord_spike"}, {"when": "always", "source": "rate:i-2/r_edward_cord"}]}
 {"stretch": "i-2", "from": "rate r_edward_fire", "source": "rate:i-2/r_edward_fire"}
+{"stretch": "i-2", "from": "r_hand_share", "source": "rate:i-2/r_hand_share"}
 {"stretch": "i-2", "from": "rate r_mary_wall, in words", "source": "rate:i-2/r_mary_wall", "as": "fraction"}
 {"stretch": "i-2", "from": "rate r_rack_smoke", "source": "rate:i-2/r_rack_smoke"}
 {"stretch": "i-2", "from": "seed beds dug in this stage on o_mary=left, in words", "source": "game:bed_beds"}
@@ -250,6 +251,7 @@
 {"stretch": "ii-4", "from": "r_wood_lucy", "source": "rate:ii-4/r_wood_lucy"}
 {"stretch": "ii-4", "from": "r_wood_marian", "source": "rate:ii-4/r_wood_marian"}
 {"stretch": "ii-4", "from": "r_hers_meals", "source": "rate:ii-4/r_hers_meals"}
+{"stretch": "ii-4", "from": "r_site_elk_track", "source": "rate:ii-2/r_site_elk_track"}
 {"stretch": "ii-4", "from": "the meals stored in the hall, 100 or all of it if there is less", "source": "min(100, store:meals)"}
 {"stretch": "ii-4", "from": "what shore_hall pays, in long poles", "source": "pays:shore_hall.long_poles"}
 {"stretch": "ii-5", "from": "days left on the season card", "source": "game:season_days_left"}

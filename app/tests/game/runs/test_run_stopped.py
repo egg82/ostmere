@@ -40,7 +40,7 @@ def test_stopping_the_runs_puts_what_the_pile_holds_back_at_once_and_none_is_lai
     assert later.economy.cards[RUN].pile == {} and [c for c, _ in wanting(town_of(later, made)) if c == RUN] == []
 
 
-def test_what_the_store_has_no_room_for_stays_in_the_runs_pile_and_goes_to_no_other(made: Catalogue) -> None:
+def test_what_the_pile_holds_goes_back_whole_past_the_room_and_to_no_other(made: Catalogue) -> None:
     save = waiting_with_a_pile(made)
     room, most = 2 * QUANTITY_SCALE, cap(town_of(save, made), ROOTS)
     save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, ROOTS: put(most - room, save.economy.time)}))
@@ -48,5 +48,5 @@ def test_what_the_store_has_no_room_for_stays_in_the_runs_pile_and_goes_to_no_ot
     given = do(save, made, Send(RUN, ()), Seam())
 
     assert isinstance(given, Given)
-    assert holding(given.save, ROOTS) == most and given.save.economy.cards[RUN].pile == {ROOTS: LAID - room}
+    assert holding(given.save, ROOTS) == most - room + LAID and given.save.economy.cards[RUN].pile == {}
     assert {c: s.pile for c, s in given.save.economy.cards.items() if c != RUN} == {c: s.pile for c, s in save.economy.cards.items() if c != RUN}

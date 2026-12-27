@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.design.conditions import Fact, Value
+from ashfall_app.design.conditions import Fact, Join, Value
 from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.records import Blank, StateKind
 from ashfall_app.design.saying.sums import READ, NoNumber
@@ -46,6 +46,7 @@ def rolled(made: Catalogue, seed: int) -> Save:
     cards |= {CardId(name): CardState(stage=made.cards[CardId(name)].stages or 1) for name in ("sick_stones", "sick_lamps", "sick_bed")}
     states[StateId("anchor_at")] = {"ember": "forge", "lamp": "gallery", "quick": "beds"}[str(states[StateId("o_hand")])]   # the sick's thing can join its list
     states[StateId("thin_still")] = True
+    cards[CardId("smoke_walked")] = CardState(stage=1)   # once begun, somebody's meals go short, so the stock has a number of days
     cards[CardId("crack_1")] = CardState(stage=1, last_trip=Trip((PersonId("sybil"),), (), 0, 1, {}))   # crack_3's lines name who went
     states[StateId("lamps_gone")] = 2   # the cold road's card is only ever asked with a lamp dark
     end = save.economy.time + 9 * 86_400
@@ -103,10 +104,18 @@ def test_en73_every_line_a_random_save_can_pick_is_said(made: Catalogue, part: i
     assert spoken > 300 and found == []
 
 
+def no_heir_cooks(made: Catalogue) -> Catalogue:
+    """No pot that takes the first one's place can be cooked at, so that a town whose pot was given away has meals that go down."""
+    never = Join(every=False, parts=())
+    pots = {pot: replace(made.cards[pot], when=never) for pot in map(CardId, ("pot_smoke", "pot_stew", "pot_fat"))}
+    return replace(made, cards={**made.cards, **pots})
+
+
 @pytest.mark.parametrize("seed", (0, 2))
 def test_a_store_that_holds_has_its_own_words_and_a_number_in_them(made: Catalogue, seed: int) -> None:
     """Rulings 456 and 467, on the real records: what is picked goes by whether the town's meals go down over a whole day."""
     said, hold = dict[str, str](), "valley_night.9.hold"
+    made = no_heir_cooks(made)
     for pot in (False, True):
         save = rolled(made, seed)
         cards = {**save.economy.cards, CardId("cook_pot"): CardState(stage=int(pot))}

@@ -119,8 +119,8 @@ def test_the_next_is_combed_whenever_the_hair_goes_down_and_one_long_step_is_man
     assert held(taken(made, one, full, 2)) == held(taken(made, one, first)) == (2, 36)
 
 
-@pytest.mark.parametrize(("hair", "after"), [(0, (1, 36)), (1, (2, 1))])
-def test_a_pelt_with_more_hair_than_the_store_can_hold_is_combed_into_an_empty_one(
+@pytest.mark.parametrize(("hair", "after"), [(0, (1, 100)), (1, (1, 101)), (36, (2, 36))])
+def test_a_pelt_with_more_hair_than_the_store_can_hold_is_combed_whole_while_there_is_room(
         made: Catalogue, hair: int, after: tuple[int, int]) -> None:
     one = only(made, COMB)
     one = replace(one, effects={EffectId(COMB): replace(one.effects[EffectId(COMB)], amount=Fraction(100))})

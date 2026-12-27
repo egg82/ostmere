@@ -10,7 +10,7 @@ from ...design.ids import EffectId, StateId
 from ...design.until_change.same import Same
 from ...engine.core.ids import StoreId
 from ...engine.core.units import QUANTITY_SCALE
-from ..changes import shift
+from ..changes import admitted, shift
 from ..limits.floors import spare
 from ..limits.kinds import by_lots
 from ..limits.pot import dry
@@ -34,7 +34,8 @@ def came(town: Town, state: StateId) -> Economy:
     if not (lots := _payable(town, wanted, moves)):
         return economy
     for _, store, n in moves:
-        town = replace(town, economy=shift(town, store, int(n * lots * QUANTITY_SCALE / wanted)))
+        load = int(n * lots * QUANTITY_SCALE / wanted)
+        town = replace(town, economy=shift(town, store, admitted(town, store, load, True) if load > 0 else load))
     return replace(town.economy, tallies={**town.economy.tallies, mark: economy.dusk})
 
 

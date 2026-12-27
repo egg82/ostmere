@@ -84,6 +84,11 @@ def is_most(e: Effect) -> bool:
     return e.on is On.CAP and e.reaches == (Flow.RAIDS,) and e.op is Do.SET and (e.unit == "loads" and not e.within or e.unit == "fraction" and e.within == (LARDER,))
 
 
+def is_more(e: Effect) -> bool:
+    """The loads that a raid on one stretch of the road takes over the most (ii-6/r_house_thin)."""
+    return e.on is On.CAP and e.reaches == (Flow.RAIDS,) and e.op is Do.ADD and e.unit == "loads" and len(e.within) == 1
+
+
 def is_fuel_cart(e: Effect) -> bool:
     """What a raid takes of the fuel on its way to the post. It has left the town's stores and never reaches the post's (EN117)."""
     return e.on is On.STORE and e.op is Do.ADD and e.per is Per.EACH and e.each == (Flow.RAIDS,) and e.within == (POST,) and isinstance(e.amount, Fraction)
@@ -91,4 +96,4 @@ def is_fuel_cart(e: Effect) -> bool:
 
 def of_raids(e: Effect) -> bool:
     """Any of these."""
-    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_bend, is_camp, is_worth, is_worn, is_stop, is_most, is_cart_share, is_cart_room, is_fuel_cart))
+    return any(kind(e) for kind in (on_the_town, counts_raids, is_guard, is_line_guard, is_pins, is_bend, is_camp, is_worth, is_worn, is_stop, is_most, is_more, is_cart_share, is_cart_room, is_fuel_cart))

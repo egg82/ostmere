@@ -91,7 +91,7 @@ def test_a_store_opened_with_no_cap_is_never_full() -> None:
 def test_without_the_field_the_store_has_the_cap_of_any_other() -> None:
     loop = begun(holding(), opening(False))
     through(loop, DAY)
-    assert cap(loop.now().town, StoreId("set_by")) == units(36) and there(loop.economy, "set_by") == 36
+    assert cap(loop.now().town, StoreId("set_by")) == units(36) and there(loop.economy, "set_by") == 2132  # what comes once goes in past it (847)
 
 
 RESERVE, KEPT, DRAW = "reserve_meals", "iii-9/r_reserve_kept", "iii-9/r_reserve_draw"

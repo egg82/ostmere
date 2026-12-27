@@ -71,7 +71,7 @@ class NothingKnown:
         return object()
 
     def value(self, name: Name) -> Value | frozenset[str]:
-        return {Fact.STAGE: 0, Fact.DONE: False, Fact.PARTY: 0, Fact.SENT: frozenset[str]()}.get(name[0])
+        return {Fact.BEGUN: False, Fact.STAGE: 0, Fact.DONE: False, Fact.PARTY: 0, Fact.SENT: frozenset[str]()}.get(name[0])
 
     def busy(self, person: PersonId) -> CardId | None:
         return None
@@ -111,16 +111,17 @@ class FromEconomy(NothingKnown):
         if card in self._stopped:
             state = replace(state, stage=0)
         done = stages is not None and state.stage >= stages
-        trip = state.trip or (state.last_trip if done else None)
+        card_home = card in self.catalogue.cards and self.catalogue.cards[card].home_between
+        trip = state.trip or (state.last_trip if done or card_home else None)
         people = frozenset(str(p) for p in trip.people) if trip else frozenset[str]()
-        answers = {Fact.STAGE: state.stage, Fact.DONE: done, Fact.SENT: people, Fact.PARTY: len(people)}
+        answers = {Fact.BEGUN: state.begun, Fact.STAGE: state.stage, Fact.DONE: done, Fact.SENT: people, Fact.PARTY: len(people)}
         return answers.get(fact)
 
     def busy(self, person: PersonId) -> CardId | None:
         return busy_with(self.economy, self.catalogue, person)
 
     def read(self) -> object:
-        return self.economy.unpaid, tuple((card, s.stage, s.trip, s.last_trip) for card, s in self.economy.cards.items())
+        return self.economy.unpaid, tuple((card, s.begun, s.stage, s.trip, s.last_trip) for card, s in self.economy.cards.items())
 
     def measured(self, facts: Facts) -> Mapping[StateId, Value]:
         return economy_steps.measure(self.economy, self.catalogue, facts)

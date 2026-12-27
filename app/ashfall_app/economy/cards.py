@@ -17,7 +17,7 @@ from ..engine.core.units import QUANTITY_SCALE, RATE_SCALE
 from .cardlife.comes_round import not_yet
 from .cardlife.hurts import mended
 from .cardlife.odds import odds_now, parts
-from .changes import ends, held, shift
+from .changes import admitted, ends, shift
 from .fires import between_loads, taken_along
 from .food import fed, noted, spared
 from .hands.by_share import by_share
@@ -30,7 +30,7 @@ from .limits.floors import spare
 from .skills.learning import came_back, drilled
 from .skills.tops import faster
 from .stores import Town, amount_in, put, shut
-from .went import as_set, back_home, before_marks
+from .went import as_set, back_home, before_marks, kept_home
 
 HOUR = 3600
 DAY = 24 * HOUR
@@ -101,10 +101,19 @@ def _comes_to_nothing(town: Town, card: Card) -> bool:
     return not odds_now(town, card, trip.people if trip else (), trip.settings if trip else set_now(card, town.facts)).chances
 
 
+def _had_them(town: Town, card: Card) -> bool:
+    """A job that outlives its stretch has had what it needed of it, once the next is open: the hand-over forgets that stretch's jobs."""
+    made = town.plan.catalogue
+    if card.id not in made.heirs:
+        return False
+    after = next(n for n, s in enumerate(made.stretches, 1) if s.id == card.stretch)
+    return bool(town.facts.value((Fact.OPENED, made.stretches[after].id)))
+
+
 WAITS: tuple[tuple[Wait, Callable[[Town, Card], bool]], ...] = (
     (Wait.LIGHT, lambda town, card: card.at_dawn and not state_of(town.economy, card.id).lit),
     (Wait.HEAT, lambda town, card: card.full_heat and town.lesser_heat(town)),
-    (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts)),
+    (Wait.NEEDS, lambda town, card: not needs_met(state_of(town.economy, card.id), card, town.facts) and not _had_them(town, card)),
     (Wait.DAYS, lambda town, card: not_yet(town.economy, town.plan.catalogue, card)),
     (Wait.PILE, _short),
     (Wait.TAP, _untapped),
@@ -156,7 +165,7 @@ def start(town: Town, card: Card) -> Economy:
     pile = {store: n - took.get(store, 0) for store, n in state.pile.items() if n > took.get(store, 0)}
     days = own_days(card, facts)
     lasts = passes_in(card, facts) if card.passes and not by_level(card) else int(days * DAY) if days else town.lasts(town, card, trip) if trip and not card.at_share else None
-    once = card.stages is not None or not (took or lasts or first(card.work_hh, facts.holds))
+    once = card.stages is not None or not (took or lasts or card.work(facts.holds))
     people = trip.people if trip else ()
     chances = state.chances if state.trip or not card.outcomes else parts(odds_now(town, card, people, settings))
     started = replace(state, tapped=state.tapped or players_start(card), chances=chances, work=Segment(economy.time, state.given, 0), given=0, paid=took, ends=None if lasts is None else economy.time + lasts, trip=trip, pile=pile,
@@ -172,7 +181,7 @@ def start(town: Town, card: Card) -> Economy:
 
 
 def passes_in(card: Card, facts: Facts) -> int:
-    return int((first(card.work_hh, facts.holds) or 0) * HOUR)
+    return int((card.work(facts.holds) or 0) * HOUR)
 
 
 def left_out(town: Town, card: Card, people: tuple[PersonId, ...]) -> bool:
@@ -186,7 +195,7 @@ def leaves_out(town: Town, card: Card) -> frozenset[PersonId]:
     assert isinstance(card.doer, ByParty)
     holding = [m.who for m in card.doer.leaves_out if town.facts.holds(m.when)]
     named = [w.person if isinstance(w, PersonTarget) else town.facts.value((Fact.STATE, w.state)) for w in holding if isinstance(w, PersonTarget | StateTarget)]
-    return frozenset(PersonId(p) for p in named if isinstance(p, str))
+    return frozenset(PersonId(p) for p in named if isinstance(p, str)) | kept_home(town, card.id)
 
 
 def _alone(town: Town, card: Card) -> Trip | None:
@@ -216,7 +225,7 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
     out: dict[CardId, tuple[Fraction, int]] = {}
     for card, state in town.economy.cards.items():
         if state.work is not None and state.ends is None and not state.held and is_open(town, town.plan.catalogue.cards[card]):
-            whole = int((first(town.plan.catalogue.cards[card].work_hh, as_set(town, state).holds) or Fraction(0)) * HOUR)
+            whole = int((town.plan.catalogue.cards[card].work(as_set(town, state).holds) or Fraction(0)) * HOUR)
             quicker = faster(town.plan.catalogue.cards[card], town.facts, town.economy.skills, town.plan.catalogue.effects)
             out[card] = (Fraction(1) if by_level(town.plan.catalogue.cards[card]) else hands.get(card, Fraction(0))) * quicker, max(0, whole * RATE_SCALE - state.work.start_value)
     return out
@@ -225,21 +234,22 @@ def paces(town: Town, hands: Mapping[CardId, Fraction]) -> Mapping[CardId, tuple
 def finish(town: Town, card: Card) -> tuple[Economy, Finished]:
     """The stage is done. What the card brings goes in at once. What else fires with it waits for the story's marks (`owed`)."""
     state = state_of(town.economy, card.id)
-    economy = came_back(town, card, state.trip, first(card.work_hh, as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
+    economy = came_back(town, card, state.trip, card.work(as_set(town, state).holds) or Fraction(0)) if state.ends is not None else town.economy
     last, stage = ends(replace(town, economy=economy), card, state.stage + 1)
     economy = drilled(replace(town, economy=economy), card, state.trip) if last else economy
     economy = noted(replace(town, economy=economy), card, lambda: state.paid) if last else economy
     economy = back_home(economy, (*state.trip.people, *state.trip.along)) if last and state.trip and not card.at_share else economy
-    trip = replace(state.trip, back_at=economy.time) if state.trip and last else state.trip
-    after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP and not runs_by_tap(card), before=before_marks(town, card.id) if last else {}, trip=None if last else trip,
-                    last_trip=trip if last else state.last_trip, owed=last or between_loads(town, card, stage))
+    home = card.home_between and not last and state.trip is not None
+    economy = back_home(economy, (*state.trip.people, *state.trip.along)) if home and state.trip else economy
+    trip = replace(state.trip, back_at=economy.time) if state.trip and (last or home) else state.trip
+    after = replace(state, stage=stage, work=None, ends=None, whole_day=False, paid={}, pays=None, lit=False, held=False, tapped=state.tapped and card.again is not Again.TAP and not runs_by_tap(card), before=before_marks(town, card.id) if last else {}, trip=None if last or home else trip,
+                    last_trip=trip if last or home else state.last_trip, next_party=trip.people if home and trip else state.next_party, owed=last or between_loads(town, card, stage))
     if started_once(card) and (day := economy.days.get(PLAYER, Day(None))).tap == card.id:
         economy = replace(economy, days={**economy.days, PLAYER: replace(day, tap=None)})
     town = replace(town, economy=replace(economy, cards={**economy.cards, card.id: after}))
     brought = {store: int(n * QUANTITY_SCALE) for store, n in card.brings.items()} if last else {}
     for store, n in brought.items():
-        room = held(town, store).room
-        town = replace(town, economy=shift(town, store, n if room is None else min(n, room)))
+        town = replace(town, economy=shift(town, store, admitted(town, store, n, card.comes_again)))
     return town.economy, Finished(card.id, stage, economy.time, last, trip, None, state.settings, brought, state.pays)
 
 

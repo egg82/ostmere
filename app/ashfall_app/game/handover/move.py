@@ -16,7 +16,7 @@ from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
 from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, NeedIs, OnStore, Part, Rule, TapRule
 from ...economy.steps import begin
-from ...economy.stores import Town, amount_in, cap, put
+from ...economy.stores import Town, amount_in, put
 from ...engine.core.ids import CardId, MixId, OfferId, SkillId, StoreId
 from ...engine.core.units import QUANTITY_SCALE
 from ...story.state import HANDED, Since, Story
@@ -60,9 +60,8 @@ def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town])
     save = replace(save, calendar=calendar, economy=replace(economy, tallies={**economy.tallies, **left}), story=_story(replace(save.story, states=states), start))
     for stores in back.values():
         for store, n in stores.items():
-            there = amount_in(save.economy, store)
-            now = there + max(0, min(n, cap(town_of(save), store) - there))
-            save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, store: put(now, save.economy.time)}))
+            now = put(amount_in(save.economy, store) + n, save.economy.time)   # once, so whole and past the room (856)
+            save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, store: now}))
     return save
 
 
@@ -118,12 +117,12 @@ def _alone(catalogue: Catalogue) -> Mapping[PersonId | CrewId, PersonId]:
 
 def _hands(old: Economy, rows: tuple[Carry, ...],
            alone: Mapping[PersonId | CrewId, PersonId]) -> tuple[tuple[Mix, ...], Mapping[PersonId | CrewId, Day]]:
-    """Shares under their new names, and idle where a card has none. The day of a crew of one that ends is its person's, before one of
+    """Shares under their new names. A card that ends with the stretch keeps its row, and the others have its share (SC43). The day of a crew of one that ends is its person's, before one of
     their own. Whatever else a Day or Orders holds of the opening is cleared, as both are made afresh."""
     to = {CardId(row.id): CardId(new) for row in rows if row.keeps is Keeps.SHARE and (new := row.to)}
     stores = {StoreId(row.id): StoreId(row.to or row.id) for row in rows if row.keeps in (Keeps.STORE, Keeps.COUNT)}
     mixes = {mix.id: replace(mix, parts=_parts(mix.parts, to)) for mix in old.mixes}
-    works = {mix for mix in mixes if _works(tuple(mixes.values()), mix, ())}
+    works = {mix for mix in mixes if _works(tuple(mixes.values()), frozenset(to.values()), mix, ())}
     days = {who: day for who, day in old.days.items() if who not in alone} | {alone[who]: day for who, day in old.days.items() if who in alone}
     out = dict[PersonId | CrewId, Day]()
     for who, day in days.items():
@@ -162,15 +161,16 @@ def _parts(parts: tuple[Part, ...], to: Mapping[CardId, CardId]) -> tuple[Part, 
     for part in parts:
         if isinstance(part, MixShare):
             out[part.mix] = part
-        elif part.card in to:
-            card, had = to[part.card], out.get(to[part.card])
+        else:
+            card = to.get(part.card, part.card)
+            had = out.get(card)
             out[card] = CardShare(card, part.share_bp + (had.share_bp if had else 0))
     return tuple(out.values())
 
 
-def _works(mixes: tuple[Mix, ...], mix: MixId, inside: tuple[MixId, ...]) -> bool:
+def _works(mixes: tuple[Mix, ...], goes_on: Collection[CardId], mix: MixId, inside: tuple[MixId, ...]) -> bool:
     parts = next((m.parts for m in mixes if m.id == mix), ())
-    return any(isinstance(p, CardShare) or (p.mix not in inside and _works(mixes, p.mix, (*inside, mix))) for p in parts)
+    return any(p.card in goes_on if isinstance(p, CardShare) else p.mix not in inside and _works(mixes, goes_on, p.mix, (*inside, mix)) for p in parts)
 
 
 def _finished(town: Town, row: Carry) -> bool:

@@ -11,9 +11,7 @@ from tests.game.opening.player import Player, begun, catalogue, stops
 from tests.game.opening.waits import MISSES, WAITS
 
 UNTIL = 4500
-OFF = {87: 3, 105: -1, 106: -1, 107: -1, 108: -1, 109: -1, 124: -1, 125: -1, 126: -1, 137: 1, 138: 1, 146: 3, 156: -4, 170: -3, 171: -3,
-       172: -3, 185: -3, 186: -3, 187: -3, 189: -3, 190: -3, 191: -1, 192: -1, 193: -3, 194: -3, 195: -3, 196: -3, 197: -3, 198: -3,
-       199: -3, 200: -3, 201: -3, 202: -3, 203: -3, 204: -3, 205: -3, 206: -3, 258: 2}
+OFF = {87: 3, 137: 1, 138: 1, 146: 3, 156: -4, 258: 2}
 """Seconds that a row comes late, by its number in the recording. Every other row comes at its own second. The bar of 156 is full on main at
 508: it tells a finish of a card with no cap at its next event, here 512 (its loop/schedule.py, `_completion_events`)."""
 

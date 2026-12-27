@@ -1248,6 +1248,7 @@
 {"person": "sybil", "pose": "standing by two sacks", "state": "standing", "fit": "best", "wants": null}
 {"person": "sybil", "pose": "standing by two sacks on the ground", "state": "standing", "fit": "best", "wants": null}
 {"person": "sybil", "pose": "standing with a covered light, facing the way it will come", "state": "standing_covered_lamp", "fit": "best", "wants": null}
+{"person": "sybil", "pose": "standing with her spade", "state": "standing_spade", "fit": "best", "wants": null}
 {"person": "sybil", "pose": "trying the ground with a foot", "state": "standing", "fit": "best", "wants": null}
 {"person": "sybil", "pose": "walking", "state": "walking", "fit": "best", "wants": null}
 {"person": "sybil", "pose": "walking it, one foot on each side of a join", "state": "walking", "fit": "best", "wants": null}

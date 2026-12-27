@@ -124,6 +124,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -214,6 +215,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -304,6 +306,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -394,6 +397,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -484,6 +488,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -574,6 +579,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -664,6 +670,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -754,6 +761,7 @@
      }
     ],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -839,6 +847,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -924,6 +933,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1009,6 +1019,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1094,6 +1105,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1179,6 +1191,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1264,6 +1277,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1349,6 +1363,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1434,6 +1449,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1519,6 +1535,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1604,6 +1621,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1689,6 +1707,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1774,6 +1793,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1859,6 +1879,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -1944,6 +1965,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -2029,6 +2051,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -2114,6 +2137,7 @@
     "work_a_day": null,
     "gives": [],
     "makes": [],
+    "makes_whole": [],
     "hour": null,
     "fill": null,
     "round_hour": null
@@ -2828,7 +2852,11 @@
     ],
     "retired": {
      "id": "c31",
-     "name": "Repaint the weathercock"
+     "name": "Repaint the weathercock",
+     "heir": {
+      "id": "c32",
+      "name": "Gild the weathercock"
+     }
     }
    }
   ],
@@ -3375,6 +3403,7 @@
    }
   ],
   "opened": null,
+  "stop_lesson": false,
   "own_words": [
    {
     "word": "next",
@@ -3897,8 +3926,28 @@
     "text": "No longer done"
    },
    {
-    "word": "retired_mix",
-    "text": "{card} is no longer done, so this mix can't run. Take it out and the mix runs again."
+    "word": "retired_heir",
+    "text": "{card} is over, so this mix has stopped. {new} takes its place."
+   },
+   {
+    "word": "ran_out",
+    "text": "Nothing left for: {card}. The rest of your mix has its time."
+   },
+   {
+    "word": "ran_out_all",
+    "text": "Nothing left for: {card}. Your mix has nothing to do now."
+   },
+   {
+    "word": "stopped_edit",
+    "text": "{card} is over, so your mix has stopped. Open Edit."
+   },
+   {
+    "word": "stopped_add",
+    "text": "Add {new}, and take {card} out."
+   },
+   {
+    "word": "stopped_save",
+    "text": "Save, and the mix runs again."
    },
    {
     "word": "heading/stores",

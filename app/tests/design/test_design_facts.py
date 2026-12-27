@@ -131,7 +131,7 @@ def test_kept_answers_equal_fresh_ones_after_random_changes(sheets: tuple[Design
             run.states[ident] = rng.choice(domain.values(("state", ident)))
         elif fact is Fact.SEEN:
             run.seen.remove(ident) if ident in run.seen else run.seen.append(ident)
-        elif fact in (Fact.STAGE, Fact.DONE):
+        elif fact in (Fact.BEGUN, Fact.STAGE, Fact.DONE):
             run.stages[ident] = int(str(rng.choice(domain.values(("stage", ident)))))
         elif fact in (Fact.SENT, Fact.PARTY):
             party = rng.choice(domain.values(("sent", ident)))

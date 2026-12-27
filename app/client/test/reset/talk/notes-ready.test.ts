@@ -50,3 +50,18 @@ for (const [line, part] of [["b", "mix"], ["r", "rules"]] as const) {
   assert.ok(!over(stood, under(511)), `the note of ${part} lies on a tile that the mix works: ${JSON.stringify(stood)}`);
 }
 assert.ok(over(await beside("c", "mix", tiles[2]!.querySelector(":scope > .card-tap")!.dataset["card"]!), under(511)), "a tile in the player's hands holds it off");
+
+// every place by its thing lies on a job that can be tapped (a phone's page full of them): the note waits, and comes once one doesn't
+[[0, 620], [690, 4000]].forEach(([top, height], i) => set(taps[i]!, { left: 0, top: top!, width: 4000, height: height! }));
+mark("ready");
+tiles.forEach((tile) => { tile.classList.remove("unready"); tile.classList.add("ready"); });
+p.held.take({ kind: "view", view: { ...view, actions: (view.actions += 1), notes: [{ ...view.notes[0]!, line: "w" }] } });
+await wait(20);
+tiles.forEach((tile) => tile.classList.add("ready"));
+fakeDocument.body.dispatchEvent(new FakeEvent("click"));
+await wait(20);
+assert.equal(noteBox().hidden, true, `the note lies on a job that can be tapped, at ${noteBox().style.top}`);
+tiles.forEach((tile) => tile.classList.remove("ready"));
+fakeDocument.body.dispatchEvent(new FakeEvent("click"));
+await wait(20);
+assert.equal(upNote(), "w");

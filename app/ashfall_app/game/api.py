@@ -31,6 +31,7 @@ from .show.party import party as party_shown
 from .show.people import said_page
 from .show.desk import desk
 from .show.tasks.everyday import jobs_shown
+from .town import lesson, ran_out
 from .show.seen import people_read
 from .show.whole import shown
 from .town.met import in_order, remembered
@@ -115,7 +116,7 @@ def act(save: Save, catalogue: Catalogue, now: int, action: Action, after: int) 
     given = do(seen.save, catalogue, action, Seam())
     if isinstance(given, Refusal):
         return given
-    kept = replace(given.save, page=replied(given.save.page, given.lines))
+    kept = lesson.learned(seen.save, replace(given.save, page=replied(given.save.page, given.lines)), catalogue, Seam())
     done = here(kept, catalogue, Seam())
     brought = _looked_in(done, catalogue, now, Asks.READS) if done.story.to_tell else visits.LookedIn(done, False)
     save, told_now = record.heard(record.dated(counted(brought.save, action), read), catalogue, Seam())
@@ -134,7 +135,8 @@ def _looked_in(save: Save, catalogue: Catalogue, now: int, asks: Asks) -> visits
     seen = visits.visit(save, catalogue, now, asks, Seam())
     page = told(seen.save.page, seen.began, _said(seen, catalogue), seen.notes, story.kept_lines(catalogue), story.raid_lines(catalogue))
     page = timed(page, seen.save.story.unread, catalogue, now)
-    return replace(seen, save=jobs_shown(here(replace(seen.save, page=page), catalogue, Seam()), catalogue, Seam()))
+    save = jobs_shown(here(replace(seen.save, page=page), catalogue, Seam()), catalogue, Seam())
+    return replace(seen, save=ran_out.told(save, catalogue, Seam()))
 
 
 def _said(seen: visits.LookedIn, catalogue: Catalogue) -> LastVisit:

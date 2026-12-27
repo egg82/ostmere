@@ -22,9 +22,9 @@ def _claim(n: Names, c: ClaimView) -> days.Claim:
     return days.Claim(source=c.source, name=n.maybe(Named.SOURCE, c.source), share=c.share_bp, fails=c.fails)
 
 
-def mix(n: Names, m: Mix, retired: CardId | None, finished: frozenset[CardId]) -> days.Mix:
+def mix(n: Names, m: Mix, stopped: tuple[CardId, CardId] | None, finished: frozenset[CardId]) -> days.Mix:
     return days.Mix(
-        mix=m.id, name=n(Named.MIX, m.id), retired=None if retired is None else n.thing(Named.CARD, retired),
+        mix=m.id, name=n(Named.MIX, m.id), retired=None if stopped is None else days.Retired(id=stopped[0], name=n(Named.CARD, stopped[0]), heir=n.thing(Named.CARD, stopped[1])),
         parts=[days.CardPart(kind="card", card=c.card, share=c.share_bp, name=n.maybe(Named.CARD, c.card), finished=c.card in finished) if isinstance(c, CardShare)
                else days.MixPart(kind="mix", mix=c.mix, share=c.share_bp) for c in m.parts],
     )

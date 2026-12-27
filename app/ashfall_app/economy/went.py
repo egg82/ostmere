@@ -3,17 +3,20 @@ from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
+from ..design.catalogue import Catalogue
 from ..design.conditions import Fact, Facts, Name, Value
-from ..design.effects import Effect
+from ..design.effects import CardTarget, Effect, On
 from ..design.facts import KeptFacts
 from ..design.ids import PersonId, StateId
 from ..design.parts.worked_out import counted
+from ..design.until_change.same import Same
 from ..engine.core.ids import CardId
 from .state import CardState, Economy, Trip
 from .stores import Town, acts
 
 HOME = "home:"
 """A tally by person: when they were last back from a job. Absent for somebody who has been on none."""
+_HELD: Same[Mapping[CardId, tuple[Effect, ...]]] = Same()
 
 
 class _Over:
@@ -84,3 +87,25 @@ def as_set(town: Town, state: CardState) -> Facts:
 
 def back_home(economy: Economy, people: tuple[PersonId, ...]) -> Economy:
     return replace(economy, tallies={**economy.tallies, **{HOME + p: economy.time for p in people}}) if people else economy
+
+
+def _holds(catalogue: Catalogue) -> Mapping[CardId, tuple[Effect, ...]]:
+    """The caps of a card whose party comes home between its loads, by each card they reach."""
+    out: dict[CardId, tuple[Effect, ...]] = {}
+    for effect in catalogue.effects.values():
+        source = catalogue.cards.get(CardId(effect.scope or ""))
+        if effect.on is On.CAP and source and source.home_between:
+            for target in effect.reaches:
+                if isinstance(target, CardTarget):
+                    out[target.card] = (*out.get(target.card, ()), effect)
+    return out
+
+
+def kept_home(town: Town, card: CardId) -> frozenset[PersonId]:
+    """Whoever such a cap keeps off this card: the last who carried, at home or out."""
+    out = set[PersonId]()
+    for effect in _HELD.of(town.plan.catalogue, lambda: _holds(town.plan.catalogue)).get(card, ()):
+        carried = town.economy.cards.get(CardId(effect.scope or ""))
+        if carried and carried.last_trip and acts(town, effect):
+            out.update(carried.last_trip.people)
+    return frozenset(out)

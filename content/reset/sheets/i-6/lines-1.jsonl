@@ -78,7 +78,7 @@
 {"id": "card_cutter_to_mine", "in": "card:o_cutter>mine", "seq": 2, "who": "telling", "when": "always", "text": "The first three lengths count for either way. Lengths cut past them on Robert's way: {n}. Those stay on the ground and count for nothing here.", "from": "new", "fills": {"n": "stage:road_robert"}}
 {"id": "o_cutter_robert.1", "in": "o_cutter=robert", "seq": 1, "who": "robert", "when": "always", "text": "The ground's firm as far as the bog.", "from": "new"}
 {"id": "o_cutter_mine.1", "in": "o_cutter=mine", "seq": 1, "who": "robert", "when": "always", "text": "That's wolf ground. I'll cut it, and somebody can stand guard.", "from": "new"}
-{"id": "o_cutter_left.1", "in": "o_cutter=left", "seq": 1, "who": "robert", "when": "always", "text": "The way round by the bog is good ground. I've started the road there, and I'll go on tomorrow.", "from": "path"}
+{"id": "o_cutter_left.1", "in": "o_cutter=left", "seq": 1, "who": "robert", "when": "always", "text": "The way round by the bog is good ground. I'll start the road there tomorrow.", "from": "path"}
 {"id": "o_cutter_to_robert.1", "in": "o_cutter>robert", "seq": 1, "who": "robert", "when": "stage:road_mine>=1", "text": "That was good road. I'll start the other one tomorrow.", "from": "path"}
 {"id": "o_cutter_to_robert.1.2", "in": "o_cutter>robert", "seq": 1, "who": "robert", "when": "always", "text": "The bog way is better ground.", "from": "new"}
 {"id": "o_cutter_to_mine.1", "in": "o_cutter>mine", "seq": 1, "who": "robert", "when": "stage:road_robert>=1", "text": "That was good road. I'll start the other one tomorrow.", "from": "path"}

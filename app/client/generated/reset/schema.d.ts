@@ -668,9 +668,11 @@ export interface components {
              */
             makes: components["schemas"]["Amount"][];
             /**
-             * @description What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists
-             *     are empty while the line is closed.
+             * Makes Whole
+             * @description Those of `makes` that go in whole, past the room if need be. The others stop at it.
              */
+            makes_whole: components["schemas"]["Id"][];
+            /** @description What a line with no round takes and makes in an hour, in place of `price` and `makes`, nothing while it is closed. Null: it has a round. */
             hour: components["schemas"]["Hour"] | null;
             /** @description An everyday job's bar, 3600000 to a whole fill, over and over. Null: it stands empty, as every other card's does. */
             fill: components["schemas"]["Motion"] | null;
@@ -707,7 +709,7 @@ export interface components {
             name: components["schemas"]["Words"] | null;
             /**
              * Finished
-             * @description Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.
+             * @description Its job is done, or gone for good, and its share goes to the others. One that only waits isn't.
              * @default false
              */
             finished: boolean;
@@ -1203,8 +1205,7 @@ export interface components {
         HomePart: "opener" | "finished" | "waiting" | "lost";
         /**
          * Hour
-         * @description What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of
-         *     one who can work it where the player can't. For a card that works by itself, what it does in an hour.
+         * @description What an hour of the player's work takes and makes at any share, or of one who can work it where the player can't; a card's own hour.
          */
         Hour: {
             /** Price */
@@ -1467,8 +1468,8 @@ export interface components {
             name: components["schemas"]["Words"];
             /** Parts */
             parts: components["schemas"]["Part"][];
-            /** @description A card in it that is gone: the mix is greyed and names it. */
-            retired: components["schemas"]["Thing"] | null;
+            /** @description A card in it that is over: the mix has stopped, and runs again once it is saved without it. */
+            retired: components["schemas"]["Retired"] | null;
         };
         /**
          * MixEntry
@@ -2096,6 +2097,15 @@ export interface components {
             view: components["schemas"]["View"] | null;
         };
         Reply: components["schemas"]["Shown"] | components["schemas"]["Refused"] | components["schemas"]["CatchingUp"];
+        /**
+         * Retired
+         * @description A job whose place another took, by what the player did.
+         */
+        Retired: {
+            id: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            heir: components["schemas"]["Thing"];
+        };
         /**
          * Road
          * @description Where the next raid on a road would go.
@@ -2985,6 +2995,11 @@ export interface components {
             screens: components["schemas"]["Screen"][];
             /** @description Null: the opening is over, and all of it is open. */
             opened: components["schemas"]["Opened"] | null;
+            /**
+             * Stop Lesson
+             * @description Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).
+             */
+            stop_lesson: boolean;
             /** Own Words */
             own_words: components["schemas"]["Word"][];
         };

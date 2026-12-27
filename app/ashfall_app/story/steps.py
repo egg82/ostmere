@@ -96,7 +96,7 @@ def card_done(story: Story, catalogue: Catalogue, facts: Facts, finish: Finish, 
     dated, stages = finish.stage in catalogue.dated.get(card.id, ()), story.stages
     if dated:
         stages = {**stages, stage_name(card.id, finish.stage): now}
-    names = [(fact, str(card.id)) for fact in (Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)]
+    names = [(fact, str(card.id)) for fact in (Fact.BEGUN, Fact.STAGE, Fact.DONE, Fact.SENT, Fact.PARTY, Fact.DAYS, Fact.VISITED)]
     work.change(replace(story, owed=(*owed, finish), since=since, stages=stages),
                 (*names, *((Fact.DAYS, name) for name in stages if dated)))
     pays = done(work, card, finish, went)
@@ -210,6 +210,18 @@ def unsaid(story: Story, catalogue: Catalogue, lines: Set[LineKey]) -> Story:
 def shown_sets(catalogue: Catalogue, lines: Sequence[LineKey]) -> tuple[Sets, ...]:
     """What those lines of talk set, once the page has shown them."""
     return talk.shown_sets(catalogue, lines)
+
+
+def once(story: Story, catalogue: Catalogue, facts: Facts, key: LineKey, words: str, now: Since) -> tuple[Story, Said]:
+    """`words` as a line of its own, which `key` keeps from being said again."""
+    work = Working(story, catalogue, facts, now)
+    line = results.once(work, key, words)
+    return work.story, line
+
+
+def kept_said(story: Story, key: LineKey) -> Story:
+    """With `key` among what has been said, which is never said again."""
+    return replace(story, said=story.said | {key})
 
 
 def raid_heard(story: Story, lines: Set[LineKey]) -> tuple[Story, int]:

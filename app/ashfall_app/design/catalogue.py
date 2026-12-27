@@ -90,6 +90,8 @@ class Catalogue:
     heaps: Mapping[StoreId, Heap] = field(default_factory=dict[StoreId, Heap])
     maps: tuple[MapSheet, ...] = ()
     """In the order they are looked through."""
+    awaited: frozenset[CardId] = frozenset()
+    """The jobs whose `begun:` something reads, so that the story looks as one of them starts."""
 
     @cached_property
     def behind(self) -> Mapping[StoreId, StoreId]:
@@ -130,6 +132,18 @@ class Catalogue:
     def heirs(self) -> Mapping[CardId, tuple[Condition, CardId]]:
         """Who gets the share of a card that outlives its stretch, and from when."""
         return {CardId(r.id): (r.until, CardId(r.to)) for r in self.carried if r.keeps is Keeps.OUTLIVES and r.to and r.until}
+
+    @cached_property
+    def can_give_way(self) -> tuple[CardId, ...]:
+        """The cards whose place another can take."""
+        return (*self.heirs, *(c.id for c in self.cards.values() if c.standing and c.standing.share_to))
+
+    @cached_property
+    def told_over(self) -> frozenset[CardId]:
+        """The jobs whose place another takes as the story goes on, by a scene and by nothing that the player did: their share goes over
+        by itself (SC43)."""
+        return frozenset(c.id for c in self.cards.values() if c.standing and c.standing.share_to and c.standing.retired_by is not None
+                         and all(atom.fact is Fact.SEEN for atom in _atoms(c.standing.retired_by)))
 
     @cached_property
     def line_versions(self) -> Mapping[Slot, tuple[tuple[Line, ...], ...]]:

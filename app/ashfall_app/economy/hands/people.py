@@ -176,10 +176,9 @@ class Folk:
         return alike((*(card.id for card in cards), *(card for card in works if card in self.for_all), *also))
 
     def _that_can(self, shares: Shares, cards: set[CardId]) -> tuple[Shares, ...]:
-        """The share of a card that can't run now goes to the others. One that is gone for good leaves its share idle."""
+        """The share of a card that can't run now goes to the others in proportion, whether it waits, ran out or is finished."""
         kept = {card: share for card, share in shares.items() if card in cards and share}
-        waits = sum((n for card, n in shares.items() if card not in cards and not retired(self.town, card)), NONE)
-        more = 1 + waits / sum(kept.values(), NONE) if kept else NONE
+        more = sum(shares.values(), NONE) / sum(kept.values(), NONE) if kept else NONE
         return ({card: share * more for card, share in kept.items()},) if kept else ()
 
     def day_of(self, who: PersonId) -> tuple[Shares, ...]:

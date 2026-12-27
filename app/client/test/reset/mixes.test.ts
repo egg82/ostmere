@@ -95,7 +95,7 @@ assert.equal(hidden(p), true);
 
 // a mix with a card that is gone: named, greyed, and right again once the card is out
 choose(p, ".head-pick", "p01");
-assert.equal(one(p, ".mix-notice").textContent, "Repaint the weathercock is no longer done, so this mix can't run. Take it out and the mix runs again.");
+assert.equal(one(p, ".mix-notice").textContent, "Repaint the weathercock is over, so this mix has stopped. Gild the weathercock takes its place.");
 assert.ok(one(p, ".mix-page").classList.contains("cannot-run"));
 type(p, 1, "0");
 assert.equal(one(p, ".mix-page").classList.contains("cannot-run"), false);

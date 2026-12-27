@@ -222,6 +222,7 @@ class Table(Questions):
             if holds(card["when"], self.run):
                 self.run.stages[card["card"]] = 0
                 self.run.sent.pop(card["card"], None)
+                self.run.effort.pop(card["card"], None)
 
     def talk(self, quiet: bool) -> None:
         if self.hushed():

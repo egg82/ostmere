@@ -58,6 +58,7 @@
   .home-screen:has(.th-foot:not([hidden])) { padding-bottom: calc(var(--bar-h) + 3.5rem); }
   .home-screen:has(.th-foot:not([hidden])) > .trail-bar { bottom: calc(var(--bar-h) + 52px); }
 }
+.th-open.stopped > .th-name { color: var(--ink-dim); }
 @media (hover: hover) {
   .th-open:hover { background: var(--rule); }
   .th-open.first:hover { background: var(--ember-hot); }

@@ -20,9 +20,9 @@
 {"id": "sick_man.4", "in": "sick_man", "seq": 4, "who": "thomasina", "when": "always", "text": "He isn't family, but he came in with us, and we'd be glad to see him looked after.", "from": "new"}
 {"id": "sick_man.5", "in": "sick_man", "seq": 5, "who": "lucy", "when": "always", "text": "I asked him what he's called. He said it wasn't worth my learning it.", "from": "new"}
 {"id": "SL19.1", "in": "SL19", "seq": 1, "who": "telling", "when": "always", "text": "Richard walks round the palisade with one hand out, touching every stake. He goes back to one of them and leans on it.", "from": "new"}
-{"id": "SL19.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=gap", "text": "Is the gap side this steady because it was the first one you built?", "from": "new"}
-{"id": "SL19.2.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=stream", "text": "Are the stones by the stream this steady because you started with them?", "from": "new"}
-{"id": "SL19.2.3", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=ridge", "text": "Is the cord slack on the ridge side because it was the first one you tied?", "from": "new"}
+{"id": "SL19.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=gap & side_now=gap", "text": "Is the gap side this steady because it was the first one you built?", "from": "new"}
+{"id": "SL19.2.2", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=stream & side_now=stream", "text": "Are the stones by the stream this steady because you started with them?", "from": "new"}
+{"id": "SL19.2.3", "in": "SL19", "seq": 2, "who": "richard", "when": "o_side=ridge & side_now=ridge", "text": "Is the cord slack on the ridge side because it was the first one you tied?", "from": "new"}
 {"id": "SL19.2.4", "in": "SL19", "seq": 2, "who": "richard", "when": "always", "text": "Who tied the ridge side so well up to here, and no higher? Was he sitting down?", "from": "new"}
 {"id": "SL19.3", "in": "SL19", "seq": 3, "who": "richard", "when": "always", "text": "Who'll be standing behind this gate on the night one of these stakes goes?", "from": "new"}
 {"id": "SL19.4", "in": "SL19", "seq": 4, "who": "lucy", "when": "always", "text": "That's what I want settled. Somebody has to stand here with the spear every night, so the rest of us can sleep. There's only the one spear.", "from": "new"}
@@ -335,9 +335,6 @@
 {"id": "card_wood_burning", "in": "card:wood_stack", "seq": 1, "who": "telling", "when": "always", "text": "That was a night of the stack.", "from": "path"}
 {"id": "card_tally_board.1", "in": "card:tally_board", "seq": 1, "who": "telling", "when": "always", "text": "Lucy's tally board", "from": "new"}
 {"id": "card_tally_board.2", "in": "card:tally_board", "seq": 2, "who": "telling", "when": "always", "text": "One mark for each person who has died here. There is one mark on it.", "from": "new"}
-{"id": "card_row_thomasina.1", "in": "card:row_thomasina", "seq": 1, "who": "telling", "when": "always", "text": "Thomasina's day", "from": "new"}
-{"id": "card_row_richard.1", "in": "card:row_richard", "seq": 1, "who": "telling", "when": "always", "text": "Richard's day", "from": "new"}
-{"id": "card_row_john.1", "in": "card:row_john", "seq": 1, "who": "telling", "when": "always", "text": "John's day", "from": "new"}
 {"id": "journal.310", "in": "journal", "seq": 310, "who": "journal", "when": "seen:Z1 & days:at_gate>=3", "text": "I forgot to put this in when the family came. The first thing Richard said to any of us was to ask who'd hung the gate to open outwards.", "from": "new", "silent": true}
 {"id": "raid.301.0", "in": "raid", "seq": 301, "who": "john", "when": "gate_raided & guard_now=john & john_is=town", "text": "They came in under the gate, and I shouted late. They had {n} off the rack. Martin would have been quicker.", "from": "new", "silent": true, "fills": {"n": {"from": "strips the wolves have taken at the gate since the player last looked in", "example": "six strips"}}}
 {"id": "raid.301", "in": "raid", "seq": 301, "who": "telling", "when": "gate_raided", "text": "Wolves dug their way in under the gate in the night. They got away with {n} from the smoking rack.", "from": "new", "fills": {"n": {"from": "strips the wolves have taken at the gate since the player last looked in", "example": "six strips"}}, "silent": true}

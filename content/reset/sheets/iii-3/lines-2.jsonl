@@ -50,7 +50,7 @@
 {"id": "drift_turn.4", "in": "drift_turn", "seq": 4, "who": "ralph", "when": "ralph_is=town", "text": "The wind's going down the shaft. It runs along the floor of the low faces and pushes the gas out in front of it. That's good clean air down there this morning.", "from": "new"}
 {"id": "drift_turn.4.v2", "in": "drift_turn", "seq": 4, "who": "telling", "when": "always", "text": "The wind is going down the shaft as well, and it's blown the gas out of the low faces.", "from": "new"}
 {"id": "drift_turn.5", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=furnace & done:draught", "text": "You can let the furnace go out. The wind does the same job, and it doesn't eat charcoal.", "from": "new"}
-{"id": "drift_turn.5.v2", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=furnace", "text": "There's no need to finish that furnace. The low faces are open.", "from": "new"}
+{"id": "drift_turn.5.v2", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=furnace", "text": "There's no need for that furnace now. The low faces are open.", "from": "new"}
 {"id": "drift_turn.5.v3", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=hand", "text": "You don't have to move the air yourself any more.", "from": "new"}
 {"id": "drift_turn.5.v4", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & o_air=left", "text": "I'm going down to take my board off the low faces.", "from": "new"}
 {"id": "drift_turn.5.v5", "in": "drift_turn", "seq": 5, "who": "ralph", "when": "ralph_is=town & air_way=close", "text": "The low faces can open again. I'll go down with the first cage and look at them.", "from": "new"}

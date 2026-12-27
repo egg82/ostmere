@@ -38,10 +38,9 @@ HAULERS = Measured("game:haulers")
 
 
 def hauling(economy: Economy, catalogue: Catalogue) -> frozenset[PersonId]:
-    """Everybody out for the post. The sheets name the card of each site where they count the days since its first stage."""
-    since = catalogue.counted_from.get("game:days_since_post_stage")
-    states = (economy.cards.get(card) for card in (since.cards.values() if since else ()))
-    return frozenset(person for state in states if state for person in on_it(catalogue, state))
+    """Everybody out on a card whose party carries its loads (the targets' "hauler" row)."""
+    states = (state for card, state in economy.cards.items() if card in catalogue.cards and catalogue.cards[card].home_between)
+    return frozenset(person for state in states for person in on_it(catalogue, state))
 
 
 def count_of(target: Target, economy: Economy, facts: KeptFacts, crews: Sequence[Crew]) -> int:

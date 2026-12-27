@@ -3,6 +3,7 @@ import math
 from collections.abc import Set
 from dataclasses import replace
 
+from ...design.cards import Card
 from ...design.ids import PLAYER, CrewId, PersonId
 from ...economy.bill.prices import on_list
 from ...economy.cardlife.has_them import Jobs, crews_days, jobs_of, said, work_at
@@ -13,7 +14,7 @@ from ...economy.cards import all_day, state_of
 from ...economy.hands.bar import bar_of, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running, seconds
-from ...economy.hands.mixes import before_next, controlling, retired, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
+from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
 from ...economy.hands.people import day_key, getting_food, in_town, jobs_of_crews, one_named
 from ...economy.needs.cures import cures, opened
 from ...economy.shares import NONE
@@ -36,7 +37,7 @@ SAID = RATE_SCALE // 20
 
 
 def mixes(d: Desk) -> tuple[Mix, ...]:
-    """The player's own. A card the catalogue has lost is left out, and a retired one stands as the card that has its share."""
+    """The player's own. A card the catalogue has lost is left out, and one that the story gave another's place stands as that."""
     return tuple(Mix(m.id, m.name, _parts(d, m)) for m in d.save.economy.mixes)
 
 
@@ -46,26 +47,30 @@ def _parts(d: Desk, mix: Mix) -> tuple[CardShare | MixShare, ...]:
         if isinstance(part, MixShare):
             out[part.mix] = part
         elif part.card in d.catalogue.cards:
-            at = (share_to(d.at.town, part.card) if retired(d.at.town, part.card) else None) or part.card
+            at = goes_by(d.at.town, part.card)
             had = out.get(at)
             out[at] = CardShare(at, part.share_bp + (had.share_bp if had else 0))
     return tuple(out.values())
 
 
 def over(d: Desk, mixes: tuple[Mix, ...]) -> frozenset[CardId]:
-    """The cards in them whose job is done, or is gone for good with nothing to stand in for it."""
-    town = d.at.town
+    """The cards in them whose job is done, whose store ran out, or that ended with their stretch: the share of each goes to the others."""
+    town, ended = d.at.town, d.save.story.ended
+
+    def is_over(card: Card) -> bool:
+        return ran_out(town, card.id) or card.stretch in ended and not d.facts.holds(card.when) or finished(state_of(town.economy, card.id), card)
     cards = {p.card for m in mixes for p in m.parts if isinstance(p, CardShare)}
-    return frozenset(c for c in cards if retired(town, c) or finished(state_of(town.economy, c), d.catalogue.cards[c]))
+    return frozenset(c for c in cards if is_over(d.catalogue.cards[c]))
 
 
 def spare_mixes(d: Desk) -> frozenset[MixId]:
     return frozenset(m.id for m in d.save.economy.mixes if spare(d.save.economy, m.id))
 
 
-def greyed(d: Desk) -> dict[MixId, CardId]:
+def greyed(d: Desk) -> dict[MixId, tuple[CardId, CardId]]:
+    """Each mix that has stopped, with the job that is over and the one that took its place."""
     gone = {m.id: retired_in(d.at.town, m.id) for m in d.save.economy.mixes}
-    return {mix: cards[0] for mix, cards in gone.items() if cards}
+    return {mix: (cards[0], new) for mix, cards in gone.items() if cards and (new := share_to(d.at.town, cards[0]))}
 
 
 def days(d: Desk) -> tuple[DayView, ...]:

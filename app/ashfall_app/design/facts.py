@@ -13,7 +13,9 @@ DAWNED: Name = (Fact.DAYS, "")
 """The change to report when a dawn has passed: every `days:` and `sign:` may differ."""
 LOOKED_IN: Name = (Fact.VISITED, "")
 """The change to report when the count of days visited has grown: every `visited:` and `sign:` may differ."""
-_SAME = {a: pair for pair in ((Fact.DONE, Fact.STAGE), (Fact.PARTY, Fact.SENT), (Fact.VISITED, Fact.DAYS, Fact.SIGN)) for a in pair}
+_SAME = {a: (*group, *also) for group, also in (((Fact.DONE, Fact.STAGE), (Fact.BEGUN,)), ((Fact.PARTY, Fact.SENT), (Fact.BEGUN,)),
+                                              ((Fact.BEGUN,), (Fact.DONE, Fact.STAGE)), ((Fact.VISITED, Fact.DAYS, Fact.SIGN), ()))
+         for a in group}
 """Kinds the save keeps in one place, so that a change to one is a change to all."""
 
 

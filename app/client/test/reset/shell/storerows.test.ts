@@ -11,7 +11,10 @@ let moving = false;
 
 const change = (view: Wire["View"]): Wire["View"] => {
   const got = structuredClone(view);
-  const [wasting, fed, still, carted] = ["s04", "s01", "s03", "s02"].map((id) => got.stores.find((s) => s.store === id)!);
+  const [wasting, fed, still, carted, over] = ["s04", "s01", "s03", "s02", "s05"].map((id) => got.stores.find((s) => s.store === id)!);
+  const ITEM = 3_600_000;
+  Object.assign(over!, { cap: 36 * ITEM, sources: [{ source: null, name: "Eating", rate: -50 }], fills_at: null, empties_at: null });
+  Object.assign(over!.now!, { since: got.at, value: 82 * ITEM, rate: -50, limit: 36 * ITEM });
   Object.assign(carted!.now!, { rate: 2000, limit: carted!.cap });
   Object.assign(carted!, { carted: -4000, fills_at: null, empties_at: got.at + 3600 });
   Object.assign(wasting!, { cap: wasting!.now!.value });
@@ -42,6 +45,9 @@ moving = true;
 await p.actions.open();
 await wait(20);
 assert.ok(p.root.querySelector('.store-still .store-row[data-store="s03"] button.store-turn.down'), "once it moves it is one where it stood, of the still kind");
+
+assert.equal(row("s05").querySelector(".store-have")!.textContent, "82 / 36", "past its room it says what is there");
+assert.equal(row("s05").querySelector(".store-level")!.style.getPropertyValue("--full"), "100%", "and the bar is full, no further");
 
 press(row("s01").querySelector(".store-top")!);
 const lines = row("s01").querySelectorAll(".rate-source");

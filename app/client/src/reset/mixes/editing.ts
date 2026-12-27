@@ -5,7 +5,7 @@ import type { View } from "../shell/screen";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
 import type { Asking } from "./editor/ask";
 import { nameOf } from "./facts";
-import { alike, evenly, holds, kept, keyOf, linesOf, offers, refOf, shareOf, type Ref } from "./shares";
+import { alike, asideOf, evenly, holds, joined, kept, keyOf, linesOf, offers, past, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -76,6 +76,18 @@ export class Editing {
     return this.mix.parts.flatMap((p) => (p.kind === "card" && "finished" in p && p.finished ? [{ kind: p.kind, id: p.card }] : []));
   }
 
+  /** The job of it that no longer counts, its heir being in. */
+  get aside(): Ref | null {
+    return asideOf(this.draft.now, this.mix.retired);
+  }
+
+  /** What "Add job" puts in: the heir of a job that is over comes with the share that one has as saved (903), any other as today. */
+  joins(parts: readonly Part[], r: Ref): Part[] {
+    const { retired } = this.mix, old: Ref | null = retired && r.kind === "card" && r.id === retired.heir.id ? { kind: "card", id: retired.id } : null;
+    const had = old ? shareOf(this.mix.parts, old) : 0;
+    return had > 0 ? past(parts, old, (rest) => withShare(rest, r, had)) : joined(parts, r);
+  }
+
   /** The mix as edited still has the card that is gone, so it can't run. */
   get stopped(): boolean {
     const { retired } = this.mix;
@@ -135,7 +147,8 @@ export class Editing {
     const { people, mixes, ruled } = this.users;
     if (asking === "delete") return { kind: "delete", mix: this.mix.name, ruled, users: [...people, ...mixes] };
     const parts = this.draft.now;
-    return { kind: "more", name: this.nameIn(after), users: people, evenly: !alike(parts, evenly(parts, this.finished)), saveNew: !this.stopped && kept(parts).length > 0, drop: !this.unsaved };
+    const even = past(parts, this.aside, (rest) => evenly(rest, this.finished));
+    return { kind: "more", name: this.nameIn(after), users: people, evenly: !alike(parts, even), saveNew: !this.stopped && kept(parts).length > 0, drop: !this.unsaved };
   }
 
   private work(mix: string): Action[] {

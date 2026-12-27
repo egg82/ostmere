@@ -10,15 +10,17 @@ from ..stages import between, under_way
 from ..state import Queued, QueuedMix, QueuedRun, QueuedTap
 from ..stores import Town
 from .line_runs import can_begin, has_hands
+from .mixes import retired_in
 
 HANDS = frozenset((Wait.TAP, Wait.DAY))
 """The queue taps it, and comes to it when the hands are free. Whether a card needs a tap follows from what runs, which asks this."""
 
 
 def cant_start(town: Town, entry: Queued) -> bool:
-    """Something else than the hands holds it back now. A mix always starts, and one that is done or under way is no longer held back."""
+    """Something else than the hands holds it back now. A mix starts unless it has stopped (SC43), and one that is done or under way is no
+    longer held back."""
     if isinstance(entry, QueuedMix):
-        return False
+        return bool(retired_in(town, entry.mix))
     if isinstance(entry, QueuedRun):
         return not has_hands(town.economy, entry.card) and not can_begin(town, entry.card)
     card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)

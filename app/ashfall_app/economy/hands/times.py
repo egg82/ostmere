@@ -16,19 +16,23 @@ from ..cardlife.run_in import lasts
 from ..cards import state_of
 from ..settling.spans import moved, reaches
 from ..skills.tops import faster
-from ..shares import NONE, WHOLE, Line
+from ..shares import NONE, WHOLE, Line, Worker
 from ..stages import runs_by_tap, takes_hands
 from ..state import Day, Economy
 from ..stores import Town
-from .line_runs import HOUR, Each, bar_now, by_sheet, has_hands, left, length, put_in, quicker, rate_of, rest_of, running, seconds, whole
+from .line_runs import HOUR, Each, bar_now, by_sheet, has_hands, hurried, left, length, put_in, quicker, rate_of, rest_of, running, seconds, whole
 from .pace import fit
-from .people import Folk
+from .people import Folk, hands_now
 
 WORKED = "worked:"
 """A tally by line that has a bar: thousandths of a hand-second that the player has put in, at the pace of its skill. For a line of a later
 stretch, whose rounds may differ in length, what is in the round it is on, with two more tallies beside it."""
 OF, TIMES = ":of", ":times"
 """How long the round is that `WORKED` counts, as it was when that began, and how many were done before it."""
+
+
+def at_work(town: Town) -> tuple[Worker, ...]:
+    return hurried(town, hands_now(town))
 
 
 def worked_at(town: Town, each: Each, to: int) -> dict[str, int]:
@@ -133,8 +137,14 @@ def tap_takes(town: Town, each: Each, cards: Iterable[Card]) -> Mapping[CardId, 
     return out
 
 
-def times_done(economy: Economy, card: Card, facts: Facts) -> int | None:
-    """None for a card that doesn't repeat by the player's own hand."""
+def times_done(economy: Economy, card: Card, facts: Facts, taken: Iterable[Card] = ()) -> int | None:
+    """None for a card that doesn't repeat by the player's own hand. With those of the cards whose place it took (SC24)."""
+    if (own := _own_times(economy, card, facts)) is None:
+        return None
+    return own + sum(_own_times(economy, old, facts) or 0 for old in taken)
+
+
+def _own_times(economy: Economy, card: Card, facts: Facts) -> int | None:
     if runs_by_tap(card):
         return economy.tallies.get(WORKED + card.id + TIMES, 0) if card.standing else state_of(economy, card.id).stage
     if card.stages is not None or card.again is not Again.TAP:

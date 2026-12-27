@@ -1,0 +1,46 @@
+{"person": "lucy", "cant": [], "slow": [], "good": ["woodcutting"]}
+{"person": "martin", "cant": [], "slow": [], "good": ["woodcutting", "smithing"]}
+{"person": "martin", "cant": [], "slow": ["woodcutting"], "good": ["smithing"], "when": "martin_arm"}
+{"person": "mary", "cant": [], "slow": [], "good": ["cooking"]}
+{"person": "edward", "cant": ["woodcutting", "mining"], "slow": ["scavenging"], "good": ["crafting"]}
+{"person": "thomasina", "cant": [], "slow": [], "good": ["foraging"]}
+{"person": "richard", "cant": [], "slow": [], "good": ["woodcutting", "building"]}
+{"person": "john", "cant": [], "slow": ["woodcutting"], "good": ["foraging"]}
+{"person": "john", "cant": [], "slow": ["woodcutting", "mining"], "good": ["foraging"], "when": "john_arm"}
+{"person": "alice", "cant": [], "slow": [], "good": ["foraging", "crafting"]}
+{"person": "elizabeth", "cant": [], "slow": ["foraging"], "good": ["scavenging"]}
+{"person": "joan", "cant": [], "slow": ["foraging"], "good": ["mining"]}
+{"person": "robert", "cant": [], "slow": [], "good": ["woodcutting"]}
+{"person": "walter", "cant": [], "slow": ["cooking"], "good": []}
+{"person": "marian", "cant": [], "slow": [], "good": ["woodcutting"]}
+{"person": "nicholas", "cant": [], "slow": [], "good": ["woodcutting"]}
+{"person": "baldwin", "cant": [], "slow": [], "good": ["mining"]}
+{"person": "baldwin", "cant": [], "slow": ["crafting"], "good": ["mining"], "when": "baldwin_thumb"}
+{"person": "nest", "cant": [], "slow": [], "good": ["building", "scavenging"]}
+{"person": "davy", "cant": [], "slow": [], "good": ["foraging"]}
+{"person": "davy", "cant": [], "slow": ["scavenging"], "good": [], "when": "davy_limp"}
+{"person": "lettice", "cant": [], "slow": [], "good": ["cooking", "foraging"]}
+{"person": "ambrose", "cant": [], "slow": ["mining"], "good": ["woodcutting"]}
+{"person": "oliver", "cant": [], "slow": [], "good": ["crafting"]}
+{"person": "oliver", "cant": [], "slow": ["mining"], "good": ["crafting"], "when": "oliver_knee | roof_hurt"}
+{"person": "ulric", "cant": [], "slow": ["crafting"], "good": ["woodcutting"]}
+{"person": "bedesman", "cant": [], "slow": ["foraging"], "good": []}
+{"person": "humphrey", "cant": [], "slow": [], "good": ["woodcutting"]}
+{"person": "sybil", "cant": [], "slow": [], "good": ["building", "mining"]}
+{"person": "ralph", "cant": [], "slow": [], "good": ["mining"]}
+{"person": "thompson", "cant": ["woodcutting", "mining"], "slow": [], "good": []}
+{"person": "vincent", "cant": [], "slow": [], "good": ["crafting"]}
+{"person": "florence", "cant": ["cooking"], "slow": [], "good": ["crafting", "smithing"]}
+{"person": "giles", "cant": [], "slow": ["crafting"], "good": []}
+{"person": "piers", "cant": [], "slow": [], "good": ["scavenging"]}
+{"person": "winifred", "cant": [], "slow": [], "good": ["crafting"]}
+{"person": "ursula", "cant": [], "slow": [], "good": ["foraging", "crafting"]}
+{"person": "helen", "cant": [], "slow": [], "good": ["foraging"]}
+{"person": "denis", "cant": [], "slow": ["building"], "good": ["mining"]}
+{"person": "bridget", "cant": [], "slow": ["mining"], "good": ["foraging"]}
+{"person": "william", "cant": [], "slow": [], "good": ["scavenging"]}
+{"person": "isabella", "cant": [], "slow": [], "good": ["cooking"]}
+{"person": "hugh", "cant": [], "slow": ["foraging"], "good": ["mining"]}
+{"person": "jerome", "cant": [], "slow": [], "good": ["crafting"]}
+{"person": "etheldreda", "cant": [], "slow": [], "good": ["crafting"]}
+{"person": "charles", "cant": [], "slow": [], "good": ["building"]}

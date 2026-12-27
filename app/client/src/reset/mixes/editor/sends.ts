@@ -5,7 +5,7 @@ import { whyNot } from "../../shell/refusal";
 import type { ScreenContext, View } from "../../shell/screen";
 import type { Drafts } from "../drafts";
 import type { Editing } from "../editing";
-import { alike } from "../shares";
+import { alike, shareOf } from "../shares";
 import type { Asking } from "./ask";
 
 export abstract class MixSends {
@@ -21,11 +21,26 @@ export abstract class MixSends {
   /** The request of those that `retry` asks again first. */
   protected unanswered: Action | null = null;
   protected readonly said = el("p", "refused");
+  /** The step for a stopped mix that the editor is on (SC43). */
+  protected readonly step = el("p", "stop-lesson");
+  protected readonly notice = el("p", "mix-notice");
 
   constructor(protected readonly ctx: ScreenContext, protected readonly drafts: Drafts, protected readonly close: () => void) {}
 
   protected abstract foresee(): void;
   protected abstract redraw(): void;
+
+  /** Over the rows: the next step while the player has never dealt with a stopped mix, then why this one has stopped, or
+   * what the day goes on. */
+  protected tell({ view, mix, draft, stopped }: Editing, food: string): void {
+    const gone = view.stop_lesson ? mix.retired : null;
+    const swapped = gone && shareOf(draft.now, { kind: "card", id: gone.id }) === 0 && shareOf(draft.now, { kind: "card", id: gone.heir.id }) > 0;
+    this.step.textContent = gone ? this.ctx.word(swapped ? "stopped_save" : "stopped_add", { card: gone.name, new: gone.heir.name }) : "";
+    this.step.hidden = !gone;
+    this.notice.textContent = stopped && mix.retired ? this.ctx.word("retired_heir", { card: mix.retired.name, new: mix.retired.heir.name }) : food;
+    this.notice.hidden = this.notice.textContent === "";
+    this.notice.classList.toggle("getting-food", !stopped);
+  }
 
   protected async save(forAll = false): Promise<void> {
     if (!this.now) return;

@@ -119,11 +119,11 @@ def test_one_whose_when_has_ended_since_is_still_told() -> None:
     assert told(start(made), made, 9 * HOUR) == ["between"]
 
 
-def test_a_gift_is_cut_by_the_cap_as_it_was_at_that_second() -> None:
+def test_a_gift_that_lands_goes_in_whole_past_the_cap() -> None:
     made = book(beats=(lands("fell", built(1), moves=gives("fat", 9)),))
     made = replace(made, effects={**made.effects, **{e.id: e for e in (rate("jar", On.CAP, "fat", 4, Per.STANDING, Do.SET),)}})
     [scene] = visit(start(made, fat=1), made, 9 * HOUR, True).scenes
-    assert dict(scene.moved) == {"fat": units(3)}
+    assert dict(scene.moved) == {"fat": units(9)}
 
 
 def test_the_view_holds_back_what_it_did_until_it_is_read() -> None:

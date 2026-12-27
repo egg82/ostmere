@@ -18,11 +18,12 @@ from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.places import places_of
 from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import DAY, Wait, asks, paces, state_of, waits
+from ...economy.changes import past_room
 from ...economy.hands.by_share import by_share, lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.line_runs import bar_now, full_at, seconds
-from ...economy.hands.mixes import runs, shares_of
+from ...economy.hands.mixes import places_taken, runs, shares_of
 from ...economy.hands.people import anothers, could_work, jobs_of_crews, one_named
 from ...economy.hands.times import bar_shown, round_now, tap_takes, times_done
 from ...economy.limits.pools import left_standing
@@ -154,9 +155,9 @@ def card_view(d: Desk, card: Card, ready: int | None, nobody_on: bool) -> CardVi
         one_place=one_place(town, card), every_job=by_every_job(town, card), unfilled=party_now(town, card).unfilled if Wait.PARTY in why else None,
         no_room=card.standing is not None and not has_room(town, card), laid_for=laid_for(town, card),
         mixable=mixable(state, card) and not card.on_tasks,
-        times=times_done(d.save.economy, card, d.facts), done_work=turn[0] if turn else _left_at(town, card, state, ready),
+        times=times_done(d.save.economy, card, d.facts, (d.catalogue.cards[old] for old in places_taken(d.at.town).get(card.id, ()))), done_work=turn[0] if turn else _left_at(town, card, state, ready),
         gives=tuple(sorted(store for store in d.catalogue.named_stores if gives(card, store, d.facts.holds))),
-        makes=_amounts(d, one_round.makes(town, card)),
+        makes=_amounts(d, one_round.makes(town, card)), makes_whole=() if card.standing else tuple(s for s, n in _amounts(d, one_round.makes(town, card)) if past_room(town, s, n, card.comes_again)),
         hour=_hour(d, state, one_round.an_hour(d.at.town, card)), round_hour=_hour(d, state, one_round.round_by_hour(d.at.town, card)))
     return _by_days(d, card, state, made)
 

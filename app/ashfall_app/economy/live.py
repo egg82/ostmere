@@ -13,11 +13,11 @@ from .plan import Plan
 
 @lru_cache(maxsize=8)
 def _moving(plan: "_Kept") -> Mapping[str, Cases[Value]]:
-    """The rules that read a measured state or who is out on a card, themselves or through another rule."""
+    """The rules that read a measured state, who is out on a card or whether it has begun, themselves or through another rule."""
     rules = plan.plan.catalogue.rules
     of = {name: {n for fact, n in (r for case in rule for r in reads(case.when)) if fact is Fact.STATE} for name, rule in rules.items()}
     moved: set[str] = {str(s) for s in plan.plan.measured}
-    moved |= {name for name, rule in rules.items() if any(fact in (Fact.SENT, Fact.PARTY) for case in rule for fact, _ in reads(case.when))}
+    moved |= {name for name, rule in rules.items() if any(fact in (Fact.BEGUN, Fact.SENT, Fact.PARTY) for case in rule for fact, _ in reads(case.when))}
     while more := {name for name, read in of.items() if name not in moved and read & moved}:
         moved |= more
     return {name: rule for name, rule in rules.items() if name in moved}
@@ -80,11 +80,18 @@ class LiveFacts(KeptFacts):
         self.changed(*told)
         return tuple(told)
 
+    def began(self, cards: tuple[CardId, ...]) -> tuple[Name, ...]:
+        """These jobs' first stages have started. The names that this changes."""
+        told: dict[Name, int] = {(Fact.BEGUN, card): True for card in cards}
+        self.under.gone.update(told)
+        self.changed(*told)
+        return tuple(told)
+
     def stood(self, cards: tuple[CardId, ...]) -> tuple[Name, ...]:
         """These standing cards have their first hands. The names that this changes."""
         told: dict[Name, int] = {(Fact.STAGE, card): 1 for card in cards}
-        self.under.gone.update(told)
-        self.changed(*told)
+        self.under.gone.update({**told, **{(Fact.BEGUN, card): True for card in cards}})
+        self.changed(*told, *((Fact.BEGUN, card) for card in cards))
         return tuple(told)
 
     def count(self, counts: Mapping[StateId, Value]) -> frozenset[Name]:

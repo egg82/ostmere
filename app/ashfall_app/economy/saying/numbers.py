@@ -152,7 +152,7 @@ def _stock_lasts(town: TownNumbers, ref: Ref) -> Answer:
 KINDS: Mapping[str, Callable[[TownNumbers, Ref], Answer]] = {
     "rate": _rate, "input": _input, "cost": _cost, "pays": _pays, "leaves": _leaves, "now": _now, "out": _out, "flats": _flats, "lasts": _lasts,
     "stock_lasts": _stock_lasts, "odds": _odds,
-    "work": lambda town, ref: there(first(town.card(ref).work_hh, town.facts.holds), ref),
+    "work": lambda town, ref: there(town.card(ref).work(town.facts.holds), ref),
     "stages": lambda town, ref: Fraction(there(town.card(ref).stages, ref)),
     "there": lambda town, ref: Fraction(base(town.card(ref), town.facts), HOUR),
     "slots": lambda town, ref: Fraction(there(first(_party(town.card(ref), ref).slots, town.facts.holds), ref)),

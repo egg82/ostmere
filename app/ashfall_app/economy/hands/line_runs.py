@@ -7,7 +7,6 @@ from fractions import Fraction
 
 from ...design.cards import Card
 from ...design.conditions import Facts
-from ...design.evaluate import first
 from ...design.ids import OPENING, PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
@@ -30,7 +29,7 @@ type Each = Mapping[PersonId, Mapping[CardId, Fraction]]
 
 def by_sheet(card: Card, facts: Facts) -> int:
     """The bar that its record has, as `whole`."""
-    return int((first(card.work_hh, facts.holds) or NONE) * HOUR) * RATE_SCALE
+    return int((card.work(facts.holds) or NONE) * HOUR) * RATE_SCALE
 
 
 def whole(town: Town, card: Card) -> int:

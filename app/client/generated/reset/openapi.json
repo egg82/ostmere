@@ -1975,6 +1975,14 @@
             "title": "Makes",
             "type": "array"
           },
+          "makes_whole": {
+            "description": "Those of `makes` that go in whole, past the room if need be. The others stop at it.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Makes Whole",
+            "type": "array"
+          },
           "hour": {
             "anyOf": [
               {
@@ -1984,7 +1992,7 @@
                 "type": "null"
               }
             ],
-            "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`. Null: the card has a round. Both its lists\nare empty while the line is closed."
+            "description": "What a line with no round takes and makes in an hour, in place of `price` and `makes`, nothing while it is closed. Null: it has a round."
           },
           "fill": {
             "anyOf": [
@@ -2062,6 +2070,7 @@
           "work_a_day",
           "gives",
           "makes",
+          "makes_whole",
           "hour",
           "fill",
           "round_hour"
@@ -2119,7 +2128,7 @@
           },
           "finished": {
             "default": false,
-            "description": "Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't.",
+            "description": "Its job is done, or gone for good, and its share goes to the others. One that only waits isn't.",
             "title": "Finished",
             "type": "boolean"
           }
@@ -3469,7 +3478,7 @@
       },
       "Hour": {
         "additionalProperties": false,
-        "description": "What an hour of the player's work takes and makes, with nothing else to do and whatever share a mix gives the job; the hour of\none who can work it where the player can't. For a card that works by itself, what it does in an hour.",
+        "description": "What an hour of the player's work takes and makes at any share, or of one who can work it where the player can't; a card's own hour.",
         "properties": {
           "price": {
             "items": {
@@ -4146,13 +4155,13 @@
           "retired": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/Thing"
+                "$ref": "#/components/schemas/Retired"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "A card in it that is gone: the mix is greyed and names it."
+            "description": "A card in it that is over: the mix has stopped, and runs again once it is saved without it."
           }
         },
         "required": [
@@ -5883,6 +5892,28 @@
             "$ref": "#/components/schemas/CatchingUp"
           }
         ]
+      },
+      "Retired": {
+        "additionalProperties": false,
+        "description": "A job whose place another took, by what the player did.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "heir": {
+            "$ref": "#/components/schemas/Thing"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "heir"
+        ],
+        "title": "Retired",
+        "type": "object"
       },
       "Road": {
         "additionalProperties": false,
@@ -8178,6 +8209,11 @@
             ],
             "description": "Null: the opening is over, and all of it is open."
           },
+          "stop_lesson": {
+            "description": "Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).",
+            "title": "Stop Lesson",
+            "type": "boolean"
+          },
           "own_words": {
             "items": {
               "$ref": "#/components/schemas/Word"
@@ -8231,6 +8267,7 @@
           "sounds",
           "screens",
           "opened",
+          "stop_lesson",
           "own_words"
         ],
         "title": "View",

@@ -15,7 +15,7 @@
 15. up_oliver comes five days after the fall, and the three plays ended before that. It will usually play in II-5.
 16. The flux is cured outright by the player's hand here, as by boiling. The path calls it a third cure and gives no sick count for it.
 
-17. No card cuts the track that the elk site needs before a cart can reach it. Here post_stands says it is cut. Proposed: it is part of post_roof's 96 hours.
+17. No card cuts the track that the elk site needs before a cart can reach it. Here post_stands says it is cut. Ruled: it is cut along with the roof, for 96 hours on top of post_roof's own (ii-2's r_site_elk_track).
 18. B22 plays at night in the yard, and John reads the tracks next morning in the yard, from a print he draws. The path has him at the road, but Ulric can't walk there. Proposed: keep it.
 19. Going over to the town's terms in the Clear has no slow days for anybody, even if nobody learned to watch the clamp. The ruling only says so for whoever learned. Proposed: keep it, since no state knows the day of a change.
 20. On a death, Nicholas had come down the road to meet the cart and brings it home, with the thirty-two meals and the player's lamp. Ruled: keep it.

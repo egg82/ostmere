@@ -50,7 +50,7 @@ def view(**over: object) -> r.Shown:
         "notes": [], "questions": [], "changeable": [], "cards": [card(i) for i in range(3)], "stores": stores(),
         "skills": [a.Skill(skill="k1", name="Painting", level=4, top=10, now=Motion(since=NOW, value=40 * Q, rate=1250, limit=200 * Q),
                           level_from=30 * Q, level_to=200 * Q, brings="Level 5: work 10% faster", raised_by=[])],
-        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
+        "bar": d.DayBar(claims=[], hands=None, idle=0, empty=[]), "queued": [], "queued_on": None, "queued_can": False, "days": [day(0)], "mixes": [mix(3)], "spare_mixes": [], "stop_lesson": False, "orders": [], "party_order": [], "bill": None, "camp": None, "coming": None, "felt": [], "rule_needs": [],
         "roads": [], "needs": [], "picture": picture(), "people": people(4), "places": [place(TOWN), place(MILL)], "map": [], "rim_top": [], "rim_under": [], "sounds": [],
         "opened": None, "book": books.marks(books.few()), "screens": [a.Screen(screen=s, new=False) for s in (ScreenKind.WORK, ScreenKind.TOWN, ScreenKind.RULES, ScreenKind.BOOK)],
         "own_words": own_words(),
@@ -62,7 +62,7 @@ def part(card_id: str, share: int, finished: bool = False) -> d.CardPart:
     return d.CardPart(kind="card", card=card_id, share=share, name=card(int(card_id[1:])).name, finished=finished)
 
 
-def mix(parts: int, retired: Thing | None = None) -> d.Mix:
+def mix(parts: int, retired: d.Retired | None = None) -> d.Mix:
     return d.Mix(mix="m1", name="Weekdays, with the long fence", retired=retired, parts=[
         part(f"c{i:02}", 10_000 // parts) for i in range(parts)])
 
@@ -212,7 +212,7 @@ def one_new_card() -> r.Shown:
 
 def largest_mix() -> r.Shown:
     big = mix(24)
-    nested = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
+    nested = d.Mix(mix="m2", name="Sundays", retired=d.Retired(id="c31", name="Repaint the weathercock", heir=Thing(id="c32", name="Gild the weathercock")),
                    parts=[d.MixPart(kind="mix", mix="m1", share=5000), part("c31", 2500, True)])
     rules = [d.MixRule(kind="mix", when=d.OnStore(kind="store", store="s01", over=False, comes_on=d.AmountMark(kind="units", units=2000), lets_go=d.AmountMark(kind="units", units=4000), name=STORES[1].name), mix="m2"),
              d.MixRule(kind="mix", when=d.SeasonIs(kind="season", season_id="wet", name="The long wet"), mix="m1"), d.MixRule(kind="mix", when=d.Otherwise(kind="otherwise"), mix="m1"),
@@ -232,7 +232,7 @@ def small_mix(share: int = 5000) -> r.Shown:
     """Three cards with room left, one of them with a full store, and a second mix that has a retired card."""
     parts: list[d.Part] = [part("c00", share), part("c01", 2000),
              part("c04", 1000)]
-    old = d.Mix(mix="m2", name="Sundays", retired=Thing(id="c31", name="Repaint the weathercock"),
+    old = d.Mix(mix="m2", name="Sundays", retired=d.Retired(id="c31", name="Repaint the weathercock", heir=Thing(id="c32", name="Gild the weathercock")),
                 parts=[part("c02", 5000), part("c31", 2500, True)])
     return view(
         cards=[card(i) for i in range(6)], spare_mixes=[], mixes=[d.Mix(mix="m1", name="Weekdays", retired=None, parts=parts), old],

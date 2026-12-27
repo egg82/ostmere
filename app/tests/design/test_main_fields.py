@@ -55,7 +55,7 @@ def test_a_rate_is_shown_as_a_card_a_person_or_a_word(made: Catalogue) -> None:
     shown = {e.id: e.shown_as for e in made.effects.values() if e.shown_as}
     assert shown[EffectId("i-1/r_hearth")] == Cause("cause_clay_hearth")
     assert shown[EffectId("i-2/r_rack_smoke")] == CardTarget(CardId("fill_rack"))
-    assert Counter(type(s) for s in shown.values()) == {Cause: 176, PersonTarget: 30, CardTarget: 7}
+    assert Counter(type(s) for s in shown.values()) == {Cause: 177, PersonTarget: 30, CardTarget: 7}
 
 
 def test_every_holder_is_a_caps(made: Catalogue) -> None:
@@ -94,7 +94,7 @@ def test_where_people_things_and_cards_are_drawn(made: Catalogue) -> None:
     lists = {(s.id, name) for s in of["pages"] for name in ("name", "picture") if isinstance(s.fields[name], tuple)}
     assert lists == {("town", "name"), ("watch", "picture"), ("house", "picture")}
     placed = {i: [case.value for case in c.spot] for i, c in made.cards.items() if c.spot}
-    assert len(placed) == 221 and placed[CardId("anchor")] == ["forge", "gallery_face", "beds", "post_fire"]
+    assert len(placed) == 224 and placed[CardId("anchor")] == ["forge", "gallery_face", "beds", "post_fire"]
 
 
 def spots(there: Any) -> list[str]:

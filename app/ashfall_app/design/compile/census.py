@@ -27,7 +27,7 @@ CARRIED = {
             "skill[].when skill[].skill hours_out hours_out[].when hours_out[].hours needs[].stage needs[].until pays[].when "
             "pays[].stage pays[].amount pays[].acts.* brings.* marks[].when marks[].sets.* outcomes[].id outcomes[].when "
             "outcomes[].odds outcomes[].odds[].when outcomes[].odds[].odds outcomes[].sets.* outcomes[].worst outcomes[].harms odds_known setting.* setting[].* "
-            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* says_left.when says_left.word retired_by out_of pool until again lands crosses "
+            "makes[].what makes[].amount takes[].what takes[].amount by_itself thins.* says_left.when says_left.word retired_by out_of pool until again lands crosses home_between "
             "street heat at_once lesson crew.left passes glows practice_hh on_tasks takes_over[].when takes_over[].card who crew.kind crew.of crew.slots crew.per crew.with "
             "crew.with[].person crew.with[].when who.slots who.slots[].when who.slots[].slots who.least who.from who.if_empty "
             "who.waits who.leaves_out[].person who.leaves_out[].when who.with who.with[].person who.with[].when who.alone "
@@ -56,6 +56,7 @@ CARRIED = {
             "lamps.when lamps.line rim_from rim_dunes rim[].id rim[].when rim[].to rim[].at rim[].at[].when rim[].at[].at "
             "rim[].line rim[].line[].when rim[].line[].line",
     "effect-fields": "word rates walkers_less walkers_at_most.* floor_of floor_before instead.* stages change leaves",
+    "abilities": "",
 }
 DROPPED = {
     "stretch": {"title": NOTE, "hands_per_visit": "the sheet tools' walk", "hands_source": FROM, "visits": "the sheet tools' walk",
@@ -66,8 +67,12 @@ DROPPED = {
     "opens": {"source": FROM},
     "beats": {"where": NOTE, "picture": NOTE, "serves": FROM, "takes[].source": FROM},
     "offers": {"where": NOTE, "serves": FROM},
-    "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE},
-    "lines": {"from": FROM}, "rates": {"what": "`acts` says it", "source": FROM}, "crews": {"source": FROM},
+    "play": {"source": FROM, "who_words": NOTE, "pays[].what": "`acts` says it", "pays[].from": NOTE,
+             "by_tap": "not built: a job of others that waits for the player's tap"},
+    "lines": {"from": FROM},
+    "rates": {"what": "`acts` says it", "source": FROM, "alone": "not built: odds that count only for the player with nobody along"},
+    "crews": {"source": FROM, "open": "not built: the player moving a crew's people, and the reason a closed crew gives"},
+    "abilities": dict.fromkeys(("person", "cant", "slow", "good", "when"), "not built: the town's mixes, which pace each person by skill"),
     "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
     "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},
     "handover": {"from": FROM}, "pages": {"why": NOTE}, "pictures": {"shows": NOTE, "art": NOTE},

@@ -17,15 +17,15 @@ Name = tuple[str, str]
 Key = Name | str
 """What an answer is kept under: a rule's or a waiting scene's name, or a condition's own text."""
 CLOCK: Name = ("clock", "")
-PARTS = {"done": "stage", "party": "sent", "days": "at", "visited": "at", "sign": "at"}
-"""The part of the run a kind of condition reads, where it isn't called the same."""
+PARTS = {"begun": ("stage", "sent", "effort"), "done": ("stage",), "party": ("sent",), "days": ("at",), "visited": ("at",), "sign": ("at",)}
+"""The parts of the run a kind of condition reads, where they aren't called the same."""
 NEW = object()
 
 
 @functools.lru_cache(maxsize=None)
 def names(when: str) -> tuple[Name, ...]:
     """Everything a condition reads for itself."""
-    read = [(PARTS.get(a.kind, a.kind), a.name) for a in conditions.atoms(conditions.parse(when))]
+    read = [(part, a.name) for a in conditions.atoms(conditions.parse(when)) for part in PARTS.get(a.kind, (a.kind,))]
     return tuple(dict.fromkeys([*read, *([CLOCK] if any(part == "at" for part, _ in read) else [])]))
 
 

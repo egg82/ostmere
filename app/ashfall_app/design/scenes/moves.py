@@ -23,8 +23,8 @@ class Held:
 
     stock: int
     room: int | None
-    """What it would still take in, as whoever calls has worked it out: the store's own room and, for a gift, what the open builds'
-    piles still want of it as well. None is a store with no cap."""
+    """The room left, as whoever calls has worked it out: the store's own and what the open builds' piles still want of it. None is a
+    store with no cap. Only a move `upto` the room stops at it: what else a scene or an answer brings comes once, whole (847)."""
 
 
 def comes_to(move: Move, held: Held, count: int = 1, inside: int | None = None) -> int:
@@ -35,7 +35,7 @@ def comes_to(move: Move, held: Held, count: int = 1, inside: int | None = None) 
     limits = [int(move.amount * whole)]
     if move.takes:
         limits.append(held.stock - int(move.leaves * QUANTITY_SCALE))
-    if held.room is not None and (not move.takes or move.upto is Bound.ROOM):
+    if held.room is not None and move.upto is Bound.ROOM:
         limits.append(held.room)
     if move.upto is Bound.STOCK:
         limits.append(held.stock)

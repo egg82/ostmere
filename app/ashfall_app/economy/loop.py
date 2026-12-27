@@ -28,8 +28,7 @@ from .hands.called import begins, full_at
 from .hands.claims import on_owed
 from .hands.heads import cant_start, fed_lacks
 from .hands.mixes import order_now
-from .hands.line_runs import hurried
-from .hands.people import hands_now
+from .hands.times import at_work
 from .plan import plan_of
 from .settling.alike import Known, Settled, rested
 from .settling.day import a_day
@@ -58,10 +57,6 @@ ROUNDS = 8
 def lesser_heat_now(town: Town) -> bool:
     """The held working gives the forge only its lesser need. Never yet: item S3 brings the working's feeds (EN58)."""
     return False
-
-
-def at_work(town: Town) -> tuple[Worker, ...]:
-    return hurried(town, hands_now(town))
 
 
 @dataclass(frozen=True)
@@ -121,8 +116,12 @@ class Loop:
     def _left(self, begun: Economy) -> None:
         self._own()
         for card, state in begun.cards.items():
-            if state.trip and state_of(self.economy, card).trip is None:
+            was = state_of(self.economy, card)
+            if state.trip and was.trip is None:
                 self.left += self.live.gone(card, state.trip.people)
+            if state.begun and not was.begun:
+                names = self.live.began((card,))
+                self.stood += names if card in self.plan.catalogue.awaited else ()
 
     def _own(self) -> None:
         """Before the facts change: they may be another loop's by now."""

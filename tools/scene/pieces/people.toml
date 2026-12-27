@@ -151,7 +151,7 @@ wears = ["heavy_coat+hood"]
 [people.sybil]
 coat = "lead"
 scarf = "plum"
-does = ["bending axe", "bending hide", "bending spade", "bending stone", "sitting wood", "standing covered_lamp", "standing knife", "standing lamp", "standing paper", "standing sack", "walking lamp"]
+does = ["bending axe", "bending hide", "bending spade", "bending stone", "sitting wood", "standing covered_lamp", "standing knife", "standing lamp", "standing paper", "standing sack", "standing spade", "walking lamp"]
 wears = ["heavy_coat+hood", "heavy_coat", "blanket", "pack", "heavy_coat+pack", "bound_arm", "bound_hand", "bound_foot", "bound_feet"]
 
 [people.ralph]

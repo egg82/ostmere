@@ -8,12 +8,12 @@ from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact
 from ashfall_app.design.effects import CardTarget, On, PersonTarget, ShownAs
-from ashfall_app.design.ids import PLAYER, EffectId
+from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.engine.core.units import RATE_SCALE
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.screen import View
-from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.desk import Desk, desk
 from tests.economy.small import line, rate
 from tests.economy.towns import facts_of
 from tests.game.late_save import Ids, late_save
@@ -57,19 +57,41 @@ def named(made: Catalogue, shown_as: ShownAs, store: str = "dry_wood") -> tuple[
     return got, [(r.source or "", r.name) for r in sent.sources]
 
 
-def test_a_rate_shown_as_a_person_has_their_row_once_the_player_has_met_them(made: Catalogue) -> None:
-    met = desk(late_save(Ids.of(made)), made, Seam()).met
-    known, away = min(met - {PLAYER}), min(set(made.people) - met)
-    _, rows_of = named(made, PersonTarget(known))
-    assert [name for source, name in rows_of if source == known] and "" not in dict(rows_of)
+@pytest.fixture(scope="module")
+def now(made: Catalogue) -> Desk:
+    return desk(late_save(Ids.of(made)), made, Seam())
+
+
+@pytest.fixture(scope="module")
+def met(now: Desk) -> frozenset[PersonId]:
+    return frozenset(now.met)
+
+
+@pytest.fixture(scope="module")
+def rest(made: Catalogue) -> list[int]:
+    """What the late save's own rows leave without a name."""
+    return [s.rate for x in wire_view(view(late_save(Ids.of(made)), made)).stores if x.store == "dry_wood" for s in x.sources if not s.source]
+
+
+def test_a_rate_shown_as_a_person_has_their_row_once_the_player_has_met_them(made: Catalogue, met: frozenset[PersonId], rest: list[int]) -> None:
+    known = min(met - {PLAYER})
+    got, rows_of = named(made, PersonTarget(known))
+    [sent] = [s for s in wire_view(got).stores if s.store == "dry_wood"]
+    assert [name for source, name in rows_of if source == known] and [r.rate for r in sent.sources if not r.source] == rest
+
+
+def test_a_rate_shown_as_somebody_the_player_has_not_met_has_no_row_of_theirs(made: Catalogue, met: frozenset[PersonId]) -> None:
+    away = min(set(made.people) - met)
     assert away not in dict(named(made, PersonTarget(away))[1])
 
 
-def test_a_rate_shown_as_a_card_has_its_row_once_the_card_is_on_screen_or_done(made: Catalogue) -> None:
-    now = desk(late_save(Ids.of(made)), made, Seam())
+def test_a_rate_shown_as_a_card_has_its_row_once_the_card_is_on_screen_or_done(made: Catalogue, now: Desk) -> None:
     shown = next(c.id for c in now.cards if now.texts(f"card:{c.id}"))
-    unseen = next(c for c in made.cards if c not in {x.id for x in now.cards} and not now.facts.holds(Atom(Fact.DONE, c)))
     assert [name for source, name in named(made, CardTarget(shown))[1] if source == shown]
+
+
+def test_a_rate_shown_as_a_card_that_is_neither_on_screen_nor_done_has_no_row_of_its(made: Catalogue, now: Desk) -> None:
+    unseen = next(c for c in made.cards if c not in {x.id for x in now.cards} and not now.facts.holds(Atom(Fact.DONE, c)))
     assert unseen not in dict(named(made, CardTarget(unseen))[1])
 
 

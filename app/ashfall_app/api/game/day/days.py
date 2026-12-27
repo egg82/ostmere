@@ -18,7 +18,7 @@ class CardPart(Wire):
     name: Words | None = None
     """The card's, which may not be on screen. A part that is shown has it, if the game may say it yet; one that is sent has none."""
     finished: bool = False
-    """Its job is done, or gone for good with nothing to stand in for it. One that only waits isn't."""
+    """Its job is done, or gone for good, and its share goes to the others. One that only waits isn't."""
 
 
 class MixPart(Wire):
@@ -30,14 +30,20 @@ class MixPart(Wire):
 type Part = Annotated[CardPart | MixPart, Field(discriminator="kind")]
 
 
+class Retired(Thing):
+    """A job whose place another took, by what the player did."""
+
+    heir: Thing
+
+
 class Mix(Wire):
     """The shares add up to 10000 at most; the rest is idle."""
 
     mix: Id
     name: Words
     parts: list[Part]
-    retired: Thing | None
-    """A card in it that is gone: the mix is greyed and names it."""
+    retired: Retired | None
+    """A card in it that is over: the mix has stopped, and runs again once it is saved without it."""
 
 
 class MixRule(Wire):

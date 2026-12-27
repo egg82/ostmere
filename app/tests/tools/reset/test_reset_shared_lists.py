@@ -174,3 +174,13 @@ def test_a_load_names_two_rates() -> None:
     sheets = load(ROOT, "i-1")
     sheets[0]["rates"][0]["load"] = {"rate": "i-1/r_barn", "worth": "i-1/r_barn"}
     assert f"{sheets[0].id}: rate {sheets[0]['rates'][0]['id']}: no rate called i-1/r_barn for its load" in fields.problems(sheets, ROOT)
+
+
+def test_abilities_name_people_and_skills_there_are() -> None:
+    row = {"person": "nobody_here", "cant": ["juggling"], "slow": ["cooking"], "good": ["cooking"]}
+    assert list(fields.abilities(SHEETS, [row])) == ["abilities: nobody_here is nobody", "abilities: nobody_here has juggling, which no job in a mix has",
+                                                     "abilities: nobody_here has a skill twice"]
+
+
+def test_a_closed_crew_without_a_reason_is_found() -> None:
+    assert "ui-words: stays:post is missing" in list(fields.closed(SHEETS, []))

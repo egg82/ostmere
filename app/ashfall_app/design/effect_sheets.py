@@ -11,7 +11,7 @@ from .effects import CardTarget, Effect, On
 from .ids import EffectId
 from .targets import Known, Record, Targets, read_rows
 
-NAME = re.compile(r"(?:(?P<stretch>[^/]+)/)?(?P<kind>[a-z-]+?)(?:-\d+)?\.jsonl$")
+NAME = re.compile(r"(?:vocabulary/|(?P<stretch>[^/]+)/)?(?P<kind>[a-z-]+?)(?:-\d+)?\.jsonl$")
 
 
 @dataclass

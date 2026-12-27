@@ -5,6 +5,7 @@ from dataclasses import replace
 from ..design.ids import BeatId
 from ..design.records import Beat, Line
 from ..design.scenes.landing import landing
+from ..engine.core.ids import LineKey
 from .lines import fill, versions
 from .reading import Working
 from .state import HANDED, Finish, Result, Said
@@ -83,6 +84,12 @@ def _result(work: Working, finish: Finish, sides: tuple[bool, ...], scene: BeatI
 def said(work: Working, line: Line, words: str | None = None) -> Said:
     """Every line that is said is made here, and has its day from the start."""
     return Said(line.id, fill(work, line) if words is None else words, _day(work))
+
+
+def once(work: Working, key: LineKey, words: str) -> Said:
+    """A line that is no record of the sheets, which the caller says only while `key` isn't among what has been said."""
+    work.change(replace(work.story, said=work.story.said | {key}))
+    return Said(key, words, _day(work))
 
 
 def _day(work: Working) -> int:

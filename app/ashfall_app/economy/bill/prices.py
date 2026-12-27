@@ -42,7 +42,8 @@ def as_paid(town: Town) -> KeptFacts:
         for card in (town.plan.catalogue.cards.get(CardId(name)) for name in line.off):
             if card is not None:
                 state = state_of(town.economy, card.id)
-                told |= {(Fact.DONE, str(card.id)): finished(state, card), (Fact.STAGE, str(card.id)): state.stage}
+                told |= {(Fact.BEGUN, str(card.id)): state.begun, (Fact.DONE, str(card.id)): finished(state, card),
+                         (Fact.STAGE, str(card.id)): state.stage}
     return town.facts.supposing(told) if told else town.facts
 
 

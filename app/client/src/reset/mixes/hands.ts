@@ -3,8 +3,10 @@
 import { el, setText } from "../../ui/dom";
 import { canPlan } from "../queue/plan";
 import type { QueueList } from "../queue/list";
+import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
+import { everyDay } from "../work/every/day";
 import { endsOf, runOf, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
@@ -14,15 +16,25 @@ import { daySays, type DaySays } from "./says";
 
 const TICK_MS = 1000;
 
-/** The job that the hands are on and that ends first: a tapped one has them all, and a mix's go on side by side. */
-function doing(view: View): { card: Card; ends: number | null; hue: string } | null {
+/** An everyday job has no end: under a mix it fills one of what it makes over and over (851). The end of the fill that it is in. */
+function fillEnds({ fill }: Card, now: number): number | null {
+  return fill && fill.rate > 0 ? now + (UNITS_PER_ITEM - heldAt(fill, now) % UNITS_PER_ITEM) / fill.rate : null;
+}
+
+/** The job that the hands are on and that ends first: a tapped one has them all, and a mix's go on side by side. A stopped mix has none (SC43). */
+function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
   const tapped = view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
-  const parts = view.mixes.find((m) => m.mix === view.days[0]?.running)?.parts ?? [];
+  const running = view.mixes.find((m) => m.mix === view.days[0]?.running);
+  const parts = running && !running.retired ? running.parts : [];
   const at = (card: Card): number => parts.findIndex((p) => "card" in p && p.card === card.card);
   const mine = tapped ? [tapped] : view.cards.filter((c) => at(c) >= 0);
   return mine.flatMap((card) => {
-    const ends = endsOf(view, card);
-    return ends === null && !tapped ? [] : [{ card, ends, hue: tapped ? "" : hueOf(at(card)) }];
+    const end = endsOf(view, card), filling = tapped || end !== null || !everyDay(card) ? null : fillEnds(card, now);
+    const ends = end ?? filling;
+    if (ends === null && !tapped) return [];
+    const togo = ends === null ? null : Math.max(0, ends - now);
+    const done = togo === null ? 0 : filling !== null ? 1 - togo * card.fill!.rate / UNITS_PER_ITEM : card.work > 0 ? 1 - Math.min(1, togo / card.work) : 0;
+    return [{ card, ends, done, hue: tapped ? "" : hueOf(at(card)) }];
   }).sort((a, b) => a.ends! - b.ends!)[0] ?? null;
 }
 
@@ -72,6 +84,8 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     setText(countName, queued > 0 ? `${ctx.word("heading/queue")} ${queued}` : ctx.word("heading/queue"));
     mixes.draw(view, owner);
     if (mix.hidden) mixes.shut();
+    mix.classList.toggle("glow", Boolean(says?.stopped));
+    mix.classList.toggle("stopped", Boolean(says?.stopped) && rule === undefined);
     if (next.node.parentNode !== queue.panel) queue.panel.append(next.node);
     queue.panel.setAttribute("aria-label", ctx.word("heading/queue"));
     if (count.hidden) queue.popup.shut();
@@ -80,10 +94,11 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   }
 
   function drawJob(view: View, says: DaySays | null): void {
-    const on = doing(view), togo = on && on.ends !== null ? Math.max(0, on.ends - ctx.now()) : null;
-    setText(job, says?.stopped || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
+    const on = doing(view, ctx.now());
+    // a job under way is what the strip says; the stop text stands at the top already
+    setText(job, (!on && says?.stopped) || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
     now.className = `th-now ${on?.hue ?? ""}`;
-    done.style.width = `${(on && togo !== null && on.card.work > 0 ? 1 - Math.min(1, togo / on.card.work) : 0) * 100}%`;
+    done.style.width = `${(on?.done ?? 0) * 100}%`;
   }
 
   const tick = (): void => {

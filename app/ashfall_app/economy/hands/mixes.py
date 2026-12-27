@@ -104,13 +104,23 @@ def _holds(when: RuleKind, on: bool, facts: Facts) -> bool:
 
 
 def retired_in(town: Town, mix: MixId) -> tuple[CardId, ...]:
-    """The cards in it that are gone for good, and nothing stands in for. They are all that keeps a rule's mix from running: one that only
-    waits for its store still runs."""
-    return tuple(card for card in shares_of(town, mix) if retired(town, card))
+    """The cards in it whose place another took by what the player did: the mix stops, and runs again once it is saved without them (SC43).
+    One that only waits, or whose store ran out, or that is finished, stops nothing."""
+    return tuple(card for card in saved_shares(town, mix) if _stops(town, card))
+
+
+def _stops(town: Town, card: CardId) -> bool:
+    return retired(town, card) and not ran_out(town, card) and share_to(town, card) is not None
+
+
+def ran_out(town: Town, card: CardId) -> bool:
+    """It has used up what it lived on, and is gone for good."""
+    work = town.plan.catalogue.cards[card].standing
+    return work is not None and work.out_of is not None and retired(town, card)
 
 
 def _can_run(town: Town, mix: MixId) -> bool:
-    """A rule's mix runs: none of its cards is retired, and one of them has something to do. One that has been emptied runs too, and the
+    """A rule's mix runs: it hasn't stopped, and one of them has something to do. One that has been emptied runs too, and the
     day is idle under it (802)."""
     shares = shares_of(town, mix)
     return not retired_in(town, mix) and (not shares or any(_to_do(town, card) for card in shares))
@@ -130,20 +140,42 @@ def retired(town: Town, card: CardId) -> bool:
 
 
 def share_to(town: Town, card: CardId) -> CardId | None:
-    """The card that has the share of one that is retired, None where the share stands idle."""
+    """The card that takes the place of one that is retired, None where none does."""
     if card in town.plan.catalogue.heirs:
         return town.plan.catalogue.heirs[card][1]
     work = town.plan.catalogue.cards[card].standing
     return first(work.share_to, town.facts.holds) if work else None
 
 
+def places_taken(town: Town) -> Mapping[CardId, tuple[CardId, ...]]:
+    """Of each card that took another's place: all whose place it has, through others too (SC24)."""
+    to = {old: new for old in town.plan.catalogue.can_give_way if retired(town, old) and (new := share_to(town, old))}
+    out = dict[CardId, tuple[CardId, ...]]()
+    for old in to:
+        at, passed = old, {old}
+        while (at := to.get(at, at)) not in passed:
+            passed.add(at)
+            out[at] = (*out.get(at, ()), old)
+    return out
+
+
 def shares_of(town: Town, mix: MixId | None) -> Shares:
+    """Each card's in a mix that can run, and nothing in one that has stopped."""
+    return {} if mix is not None and retired_in(town, mix) else saved_shares(town, mix)
+
+
+def saved_shares(town: Town, mix: MixId | None) -> Shares:
     """Each card's, with those of the mixes inside it scaled by their own. A mix inside itself adds nothing."""
     out: dict[CardId, Fraction] = {}
     for card, share in parts_in({m.id: m.parts for m in town.economy.mixes}, mix, WHOLE, ()):
-        at = share_to(town, card) or card if retired(town, card) else card
+        at = goes_by(town, card)
         out[at] = out.get(at, NONE) + share
     return out
+
+
+def goes_by(town: Town, card: CardId) -> CardId:
+    """The card that a part of a mix is now: another only where the story gave its place away."""
+    return share_to(town, card) or card if card in town.plan.catalogue.told_over and retired(town, card) else card
 
 
 def shares_now(town: Town, who: PersonId | CrewId) -> Shares:
@@ -172,7 +204,7 @@ def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None) -> bool:
     which no other job takes."""
     def emptied(whose: PersonId | CrewId) -> bool:
         mix = runs(town, whose).mix
-        return mix is not None and not shares_of(town, mix)
+        return mix is not None and not saved_shares(town, mix)
 
     return emptied(who) or crew is not None and not shares_now(town, who) and emptied(crew)
 

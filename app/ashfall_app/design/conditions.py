@@ -16,6 +16,8 @@ class Fact(Enum):
     STATE = "state"
     SEEN = "seen"
     WAITS = "waits"
+    BEGUN = "begun"
+    """A job's first stage is paid for and under way, or somebody has left for it, and on from there (SC81)."""
     DONE = "done"
     STAGE = "stage"
     OPEN = "open"

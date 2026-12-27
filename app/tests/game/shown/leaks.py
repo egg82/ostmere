@@ -20,6 +20,7 @@ from ashfall_app.design.records import Line, Slot
 from ashfall_app.design.sets import applied
 from ashfall_app.economy.food import IN_THE_POT, MEALS
 from ashfall_app.economy.limits.pot import NO_MEAL
+from ashfall_app.economy.hands.mixes import retired, share_to
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.loop import Loop
 from ashfall_app.engine.core.ids import CardId, LineKey, OfferId, StoreId
@@ -32,6 +33,7 @@ from ashfall_app.game.town.now import now_of
 from ashfall_app.game.visits import facts_of
 from ashfall_app.game.work import Named
 from ashfall_app.story.state import Result, Said, Scene
+from tests.game.shown.head.joined_names import joined_names
 
 BLANK = re.compile(r"\\\{\w+\\\}")
 """A blank in an escaped line. What stands there in a view is a number of the game's own, so only the words around it are compared."""
@@ -75,8 +77,10 @@ def _card_stores(catalogue: Catalogue, card: CardId) -> Iterator[str]:
 def may(save: Save, catalogue: Catalogue) -> May:
     facts, held = facts_of(save, catalogue, Seam()), any(s.lines for s in save.story.unshown)
     looked = save.page.looked
-    told = _told(save, held)
+    told, town = _told(save, held), Seam().town(save.economy, catalogue, facts)
     mixed = {p.card for m in save.economy.mixes for p in m.parts if isinstance(p, CardShare)}
+    mixed |= {new for c in mixed   # the job that took the place of one of them (SC43), if it is open to the player now
+              if (new := share_to(town, c)) and retired(town, c) and _card_on(save, catalogue, facts, new)}
     ended = {e.result.finish.card for e in save.page.last.ended if isinstance(e.result, Result)}
     cards = {c.id for c in catalogue.cards.values() if (_card_on(save, catalogue, facts, c.id) or held and c.id in looked.cards)
              and not (held and c.id not in looked.cards)}
@@ -205,6 +209,9 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     yield from (x.tap.name for each in catalogue.lines.values() for x in each if x.id in spoken and x.tap and x.tap.name)
     yield from (f"Day {s.dawn + 2}" for s in told)   # the title of its page in the Book
     yield from (m.name for m in save.economy.mixes)
+    town = Seam().town(save.economy, catalogue, facts)
+    yield from joined_names(save.economy.mixes, lambda c: {x for job in {c, share_to(town, c) if retired(town, c) else None} if job in cards
+                                                           for x in _held(catalogue, facts, f"card:{job}", held)}, "idle")
     for s in catalogue.screens:
         if s.kind == "ui-words":
             yield from (str(s.fields[k]) for k in ("text", "plural", "link_words", "link") if k in s.fields)

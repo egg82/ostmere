@@ -1,4 +1,4 @@
-"""What a rate means that its `acts` has no field for, read from content/reset/sheets/effect-fields.jsonl onto its Effect. A row
+"""What a rate means that its `acts` has no field for, read from content/reset/sheets/vocabulary/effect-fields.jsonl onto its Effect. A row
 names rates by id, or a `for` word that counts walkers."""
 from collections.abc import Mapping
 from dataclasses import replace
