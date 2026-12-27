@@ -2,7 +2,7 @@
 // is kept with nobody on it, so that nothing moves. On an open card, when it ends and what a full store wastes on it.
 import { el, keyed, only, rekey, setText } from "../../ui/dom";
 import { face } from "../scene/face";
-import { counted, hoursOf } from "../shell/clock";
+import { hoursOf, lasting } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
 import { fill } from "../places/townsrow";
 import { ledTo, named } from "../talk/leads";
@@ -42,7 +42,7 @@ export function whoPart(ctx: ScreenContext): Part {
 /** What is left of the whole stage for the player alone, where no time of its end stands and a tap does only part of it (SC23). */
 function wholeText(ctx: ScreenContext, card: Card): string | null {
   const rest = card.rest_takes;
-  return rest === null || rest === card.tap_takes || card.ready_at !== null || card.back_at !== null ? null : ctx.word("ready_in", { t: counted(rest) });
+  return rest === null || rest === card.tap_takes || card.ready_at !== null || card.back_at !== null ? null : ctx.word("ready_in", { t: lasting(rest) });
 }
 
 /** The time left, and beside it how many hours of work a day go into the card, while a mix feeds it (SC24). */
