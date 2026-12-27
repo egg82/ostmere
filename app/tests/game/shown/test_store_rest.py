@@ -13,7 +13,7 @@ from ashfall_app.engine.core.units import RATE_SCALE
 from ashfall_app.game.api import view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.screen import View
-from ashfall_app.game.show.desk import desk
+from ashfall_app.game.show.desk import Desk, desk
 from tests.economy.small import line, rate
 from tests.economy.towns import facts_of
 from tests.game.late_save import Ids, late_save
@@ -58,8 +58,13 @@ def named(made: Catalogue, shown_as: ShownAs, store: str = "dry_wood") -> tuple[
 
 
 @pytest.fixture(scope="module")
-def met(made: Catalogue) -> frozenset[PersonId]:
-    return frozenset(desk(late_save(Ids.of(made)), made, Seam()).met)
+def now(made: Catalogue) -> Desk:
+    return desk(late_save(Ids.of(made)), made, Seam())
+
+
+@pytest.fixture(scope="module")
+def met(now: Desk) -> frozenset[PersonId]:
+    return frozenset(now.met)
 
 
 @pytest.fixture(scope="module")
@@ -80,11 +85,13 @@ def test_a_rate_shown_as_somebody_the_player_has_not_met_has_no_row_of_theirs(ma
     assert away not in dict(named(made, PersonTarget(away))[1])
 
 
-def test_a_rate_shown_as_a_card_has_its_row_once_the_card_is_on_screen_or_done(made: Catalogue) -> None:
-    now = desk(late_save(Ids.of(made)), made, Seam())
+def test_a_rate_shown_as_a_card_has_its_row_once_the_card_is_on_screen_or_done(made: Catalogue, now: Desk) -> None:
     shown = next(c.id for c in now.cards if now.texts(f"card:{c.id}"))
-    unseen = next(c for c in made.cards if c not in {x.id for x in now.cards} and not now.facts.holds(Atom(Fact.DONE, c)))
     assert [name for source, name in named(made, CardTarget(shown))[1] if source == shown]
+
+
+def test_a_rate_shown_as_a_card_that_is_neither_on_screen_nor_done_has_no_row_of_its(made: Catalogue, now: Desk) -> None:
+    unseen = next(c for c in made.cards if c not in {x.id for x in now.cards} and not now.facts.holds(Atom(Fact.DONE, c)))
     assert unseen not in dict(named(made, CardTarget(unseen))[1])
 
 
