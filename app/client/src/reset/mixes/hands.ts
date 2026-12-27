@@ -7,7 +7,7 @@ import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
 import { everyDay } from "../work/every/day";
-import { dayJob, endsOf, firstFull, runOf, shareDone, whenText, type Card } from "../work/facts";
+import { dayJob, endsOf, firstFull, hasHands, inHand, shareDone, whenText, type Card } from "../work/facts";
 import { hueOf } from "./bar";
 import { drop } from "../shell/pick/drop";
 import type { Drafts } from "./drafts";
@@ -25,7 +25,7 @@ function fillEnds({ fill }: Card, now: number): number | null {
 export function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
   const long = dayJob(view);
   if (long) return { card: long, ends: endsOf(long), done: shareDone(long, now), hue: "" };
-  const tapped = view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
+  const tapped = inHand(view);
   const running = view.mixes.find((m) => m.mix === view.days[0]?.running);
   const parts = running && !running.retired ? running.parts : [];
   const at = (card: Card): number => parts.findIndex((p) => "card" in p && p.card === card.card);
@@ -100,11 +100,11 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     const on = doing(view, ctx.now());
     // a job under way is what the strip says; the stop text stands at the top already
     const stands = says?.stands === true;
-    setText(job, stands ? says.idle : (!on && says?.stopped) || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
+    const one = hasHands(view);
+    setText(job, stands ? says.idle : (!on && says?.stopped) || (!one && says?.over) || on?.card.name || says?.idle || ctx.word("your_day"));
     job.classList.toggle("idle-said", stands);
     now.className = `th-now ${on?.hue ?? ""}`;
-    const long = dayJob(view);
-    setText(time, long ? whenText(ctx, long) ?? "" : "");
+    setText(time, one ? whenText(ctx, one) ?? "" : "");
     time.hidden = time.textContent === "";
     const waste = firstFull(view);
     setText(full, waste ? ctx.word("store_full", { item: waste.name }) : "");

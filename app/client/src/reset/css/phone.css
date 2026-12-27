@@ -46,7 +46,8 @@
   .th-full { flex-basis: 100%; font-size: var(--t-meta); overflow-wrap: anywhere; }
   .th-full::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
   .th-full[hidden], .th-time[hidden] { display: none; }
-  .th-time { margin-left: auto; padding-left: .4rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+  .th-now > .th-job { flex: 1 1 4em; }
+  .th-time { margin-left: auto; padding-left: .4rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .th-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--track); }
   .th-bar > i { display: block; height: 100%; background: var(--hue, var(--ember)); }
   .th-open { position: relative; z-index: 2; flex: 0 1 auto; min-width: 84px; max-width: 34%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: min(.5rem, 2vw); padding: .2rem min(.8rem, 4vw); border: 0; border-left: 1px solid var(--rule); background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }
