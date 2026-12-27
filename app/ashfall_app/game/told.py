@@ -197,7 +197,7 @@ class ComingView:
 
 @dataclass(frozen=True)
 class FeltOutView:
-    """What has run out behind a need."""
+    """What brought a need on."""
 
     text: str
     leads: Beside | None
@@ -212,7 +212,8 @@ class FeltView:
     cost: str
     """What it costs while it is on, its number filled in."""
     tone: Tone
-    need_out: FeltOutView | None = None
+    need_out: str | None = None
+    """What has run out behind it."""
     brought: FeltOutView | None = None
     """What brought it on and where that line leads (SC83). None: no word of the sheets is true of it now."""
     helps: tuple[CardId, ...] = ()

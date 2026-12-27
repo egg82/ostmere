@@ -170,11 +170,11 @@ class NeedBar(Wire):
 
 
 class FeltOut(Wire):
-    """What has run out behind the need."""
+    """What brought the need on."""
 
     text: Words
     leads: Beside | None
-    """Where a tap on it goes: a job that gives some, or in `brought` the store that is short. Null: the words are only said."""
+    """Where a tap on it goes: the store that is short. Null: the words are only said."""
 
 
 class Felt(Wire):
@@ -185,7 +185,8 @@ class Felt(Wire):
     costs_now: Words
     """What it costs while it is on, drawn beside the name."""
     tone: Tone
-    need_out: FeltOut | None
+    need_out: Words | None
+    """What has run out behind it."""
     brought: FeltOut | None
     """Opened, under "Why". Null: nothing to say of what brought it on."""
     helps: list[Id]

@@ -2,6 +2,7 @@
 import math
 from collections.abc import Sequence
 from dataclasses import replace
+from fractions import Fraction
 
 from ....design.effects import StoreTarget
 from ....design.ids import EffectId, StateId
@@ -14,6 +15,7 @@ from ....economy.hands.days import waits_of
 from ....economy.state import NeedIs, OnStore, Rule, TapRule
 from ....economy.stores import DRY_WOOD, amount_in
 from ....engine.core.ids import StoreId
+from ....engine.core.units import QUANTITY_SCALE
 from ...told import Beside, FeltOutView, FeltView, LinkTo, RuleNeedView
 from ...work import WORK
 from ..desk import Desk
@@ -70,11 +72,20 @@ def _why(d: Desk, state: StateId, need: Need | TownNeed, entry: NeedOn) -> FeltO
 
 
 def _why_opening(d: Desk, one: FeltView, behind: StoreId | None) -> FeltOutView | None:
-    """Cold says the chip's own line about its fire. The others have a line that leads nowhere."""
+    """Cold is said while the chip says that the fire is out. The others have a line that leads nowhere."""
     if one.tone == Tone.COLD:
-        return _leads(one.need_out.text, behind) if one.need_out and behind else None
+        need = next(n for n in d.catalogue.needs if n.told and n.told.state == one.state)
+        wants = lights_at(d, need)
+        return _leads(d.words.own["state:need_why_cold_first"].replace("{n}", wants), behind) if wants and behind else None
     text = d.words.own.get(f"state:need_why_{one.tone.value}_first")
     return None if text is None else FeltOutView(text, None)
+
+
+def lights_at(d: Desk, need: Need) -> str | None:
+    """How much of its store starts the rate that fills the need again, while it is paused on it."""
+    fill = need.fill
+    paused = next((p for p in d.at.town.economy.pauses if fill and fill.rate and str(p.runner) == str(fill.rate)), None)
+    return None if paused is None else str(math.ceil(Fraction(paused.resume_at, QUANTITY_SCALE)))
 
 
 def _leads(text: str, store: StoreId) -> FeltOutView:

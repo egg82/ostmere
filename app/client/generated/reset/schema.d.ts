@@ -1104,7 +1104,8 @@ export interface components {
             /** @description What it costs while it is on, drawn beside the name. */
             costs_now: components["schemas"]["Words"];
             tone: components["schemas"]["Tone"];
-            need_out: components["schemas"]["FeltOut"] | null;
+            /** @description What has run out behind it. */
+            need_out: components["schemas"]["Words"] | null;
             /** @description Opened, under "Why". Null: nothing to say of what brought it on. */
             brought: components["schemas"]["FeltOut"] | null;
             /**
@@ -1122,11 +1123,11 @@ export interface components {
         };
         /**
          * FeltOut
-         * @description What has run out behind the need.
+         * @description What brought the need on.
          */
         FeltOut: {
             text: components["schemas"]["Words"];
-            /** @description Where a tap on it goes: a job that gives some, or in `brought` the store that is short. Null: the words are only said. */
+            /** @description Where a tap on it goes: the store that is short. Null: the words are only said. */
             leads: components["schemas"]["Beside"] | null;
         };
         /** Figure */

@@ -3180,12 +3180,13 @@
           "need_out": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/FeltOut"
+                "$ref": "#/components/schemas/Words"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "What has run out behind it."
           },
           "brought": {
             "anyOf": [
@@ -3242,7 +3243,7 @@
       },
       "FeltOut": {
         "additionalProperties": false,
-        "description": "What has run out behind the need.",
+        "description": "What brought the need on.",
         "properties": {
           "text": {
             "$ref": "#/components/schemas/Words"
@@ -3256,7 +3257,7 @@
                 "type": "null"
               }
             ],
-            "description": "Where a tap on it goes: a job that gives some, or in `brought` the store that is short. Null: the words are only said."
+            "description": "Where a tap on it goes: the store that is short. Null: the words are only said."
           }
         },
         "required": [

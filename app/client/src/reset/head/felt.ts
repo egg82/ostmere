@@ -22,7 +22,7 @@ class Chip {
     this.key.setAttribute("aria-expanded", String(open));
     setText(this.word, need.name);
     setText(this.cost, need.costs_now);
-    setText(this.out, need.need_out?.text ?? "");
+    setText(this.out, need.need_out ?? "");
     this.out.hidden = !need.need_out;
   }
 }

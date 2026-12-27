@@ -40,7 +40,7 @@ def wire_view(v: View) -> view.View:
 
 
 def _felt(n: Names, f: FeltView) -> around.Felt:
-    return around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone, need_out=_felt_out(f.need_out), brought=_felt_out(f.brought),
+    return around.Felt(need=f.state, name=f.name, costs_now=f.cost, tone=f.tone, need_out=f.need_out, brought=_felt_out(f.brought),
                        helps=list(f.helps), waiting=list(f.waiting), new_rule=None if f.new_rule is None else tap_rule(n, f.new_rule))
 
 
