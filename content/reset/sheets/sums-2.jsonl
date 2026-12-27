@@ -223,7 +223,6 @@
 {"stretch": "iv-4", "from": "r_chest_hours", "source": "rate:iv-4/r_chest_hours"}
 {"stretch": "iv-4", "from": "r_down_escort", "source": "rate:iv-4/r_down_escort"}
 {"stretch": "iv-4", "from": "r_hearth_wood", "source": "rate:iv-4/r_hearth_wood"}
-{"stretch": "iv-4", "from": "r_keeper_stone", "source": "rate:iv-4/r_keeper_stone"}
 {"stretch": "iv-4", "from": "r_keeper_unmake_lens", "source": "rate:iv-4/r_keeper_unmake_lens"}
 {"stretch": "iv-4", "from": "r_keeper_watch_beside", "source": "abs(rate:iv-4/r_keeper_watch_beside)"}
 {"stretch": "iv-4", "from": "r_keeper_watch_two", "source": "rate:iv-4/r_keeper_watch_two"}

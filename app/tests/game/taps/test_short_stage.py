@@ -39,7 +39,7 @@ def face(tile: CardView) -> tuple[object, ...]:
 @pytest.fixture(scope="module")
 def open_all(whole: Catalogue) -> tuple[Catalogue, tuple[CardId, ...]]:
     """Every job of every stretch that has a second stage which takes from a store, all open."""
-    cards = tuple(c.id for c in whole.cards.values() if (c.stages or 0) > 1 and isinstance(c.doer, ByCrew) and asked_of(whole, c.id))
+    cards = tuple(c.id for c in whole.cards.values() if (c.stages or 0) > 1 and isinstance(c.doer, ByCrew) and asked_of(whole, c.id) and c.inputs[-1].value)
     return replace(whole, cards={**whole.cards, **{c: replace(whole.cards[c], when=ALWAYS, needs={}, full_heat=False) for c in cards}}), cards
 
 

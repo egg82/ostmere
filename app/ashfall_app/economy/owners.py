@@ -34,15 +34,16 @@ SAID = (EffectId("iii-5/r_melt_next"), EffectId("iii-5/r_melt_after"))
 BY_PARTY = tuple(EffectId(f"ii-2/r_haul_{site}") for site in ("road", "elk", "patch"))
 """A card's party does these: whoever is sent is busy for every other card until it is back (cardlife/parties.why_not), and at home
 between its loads is still off the cards these reach (went.kept_home)."""
-ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"))
+ELSEWHERE = (EffectId("ii-2/r_boar_thin"), EffectId("ii-5/r_post_fewer"), EffectId("v-3/r_piece_claim"))
 """Another row does these. The hunt's own odds take the 15 by the flag boar_many, which never holds where the sounder was scattered.
-Davy leaves the post by the answer that gives him the spear, which sets davy_is=town."""
+Davy leaves the post by the answer that gives him the spear, which sets davy_is=town. What the piece asks of whoever holds the working is
+v-5/r_hold_roll with v-5/r_hold_piece."""
 CARTED: Mapping[Target, str] = {Flow.RAIDS: "raid", Event("game:cart_trip", None): "cart"}
 """What the carts and the roads do."""
 
 _BY_ITEM: Mapping[str, Mapping[On, Mapping[str, int]]] = {
     "E3": {On.CAP: {"cards_retired": 1, "kinds_of_work": 1, "entries": 1, "snares": 1, "pieces": 1},
-           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 4},
+           On.NEED: {"hand_hours": 5, "people_days": 2, "days": 5, "people": 12, "percent": 3},
            # A skill's practice, and a cost that i-2/r_mary_wall takes already.
            On.YIELD: {"hand_hours": 1, "percent": 2}, On.HOURS: {"claim": 48, "visit": 9}},
     "E4": {On.STORE: {"every": 5}},

@@ -12,6 +12,7 @@ from ashfall_app.design.ids import BeatId
 from ashfall_app.economy.state import Learned
 from ashfall_app.engine.core.ids import SkillId
 from ashfall_app.game.api import new_save, view
+from ashfall_app.game.save import Save
 from ashfall_app.game.screen import View
 from ashfall_app.story.state import Since
 from tests.game.late_save import Ids, late_save
@@ -28,12 +29,22 @@ def off(got: View) -> list[tuple[str, int, int]]:
             if s.now is not None and sum(by for _, by in s.sources) != s.now.rate + s.carted]
 
 
-@pytest.mark.parametrize("seed", range(60))
-def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seed: int) -> None:
-    save = random_save(made, seed, unread=seed % 2 == 1)
+@pytest.fixture(scope="module", params=range(60))
+def seen(made: Catalogue, request: pytest.FixtureRequest) -> tuple[Save, View]:
+    """A save by chance and what the page gets of it; every other one has a scene that is unread."""
+    save = random_save(made, request.param, unread=request.param % 2 == 1)
     got = view(save, made)
-    assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (seed % 2 == 1)
+    assert len(got.cards) + len(got.questions) > 0 and got.ended and bool(got.scene) == (request.param % 2 == 1)
+    return save, got
+
+
+def test_a_view_holds_only_what_its_save_may_show(made: Catalogue, seen: tuple[Save, View]) -> None:
+    save, got = seen
     assert Counter(leaks(got, save, made)) == {}
+
+
+def test_a_views_rows_add_up_and_it_goes_on_the_wire(seen: tuple[Save, View]) -> None:
+    save, got = seen
     assert off(got) == []
     assert wire_view(got).at == save.economy.time
 

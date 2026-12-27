@@ -95,7 +95,9 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   function drawJob(view: View, says: DaySays | null): void {
     const on = doing(view, ctx.now());
     // a job under way is what the strip says; the stop text stands at the top already
-    setText(job, (!on && says?.stopped) || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
+    const stands = says?.stands === true;
+    setText(job, stands ? says.idle : (!on && says?.stopped) || says?.over || on?.card.name || says?.idle || ctx.word("your_day"));
+    job.classList.toggle("idle-said", stands);
     now.className = `th-now ${on?.hue ?? ""}`;
     done.style.width = `${(on?.done ?? 0) * 100}%`;
   }

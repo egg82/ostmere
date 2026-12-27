@@ -10,6 +10,7 @@ import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
 import { givesOf } from "../work/tile";
+import { idleDay, idleSaid } from "./idle";
 
 export type Person = View["people"][number];
 export type Day = View["days"][number];
@@ -55,7 +56,7 @@ export function fillDay(ctx: ScreenContext, view: View, button: HTMLElement, day
       const at = el("span", mix.retired ? "person-mix stopped" : "person-mix"), bar = el("span", "mix-split");
       bar.setAttribute("aria-hidden", "true");
       bar.append(...split.map((share, i) => {
-        const part = el("span", `${hueOf(i)}${still[i] ? " empty" : ""}`);
+        const part = el("span", `${hueOf(i)}${still[i] ? " faded" : ""}`);
         part.style.flexGrow = String(share / WHOLE);
         return part;
       }));
@@ -107,16 +108,19 @@ export class TownsRow {
       this.main = day ? dayButton(day.owner, open) : el("div", "person-main");
     }
     const at = says.away ? p.at_place?.name ?? null : null;
+    // what they do says "idle" too, so their name stands alone over the word
+    const idle = p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
     const lead = (): Node[] => {
       const said = el("span", "person-said");
-      said.append(el("span", "person-name", says.doing || p.name));
+      said.append(el("span", "person-name", (!idle && says.doing) || p.name));
+      if (idle) said.append(" ", el("span", "person-idle", idle));
       if (says.food) said.append(" ", el("span", "person-does", says.food));
       if (at !== null) said.append(" ", el("span", "person-at", at));
       if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
       said.append(this.work);
-      return [face(ctx.art, this.id, p.face, p.name), said];
+      return [face(ctx.art, this.id, p.face, p.name, p.stands_idle), said];
     };
-    const shown = [p.name, p.face, p.kept, at, says, p.card];
+    const shown = [p.name, p.face, p.kept, at, says, p.card, idle];
     if (day) fillDay(ctx, view, this.main, day, shown, lead, p.card);
     else fill(this.main, shown, lead);
     this.brings(view, p.card);

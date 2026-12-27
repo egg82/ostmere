@@ -1,8 +1,9 @@
 """EN56, EN57 and EN124: what an empty store does to those who draw on it."""
 from collections.abc import Mapping
-from dataclasses import replace
+from dataclasses import fields, replace
 from fractions import Fraction
 from itertools import pairwise
+from typing import get_args
 
 import pytest
 
@@ -13,9 +14,10 @@ from ashfall_app.design.ids import ConsumerId, EffectId, StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.loop import Loop
 from ashfall_app.economy.settling.instant import Instant
-from ashfall_app.economy.state import Economy
+from ashfall_app.economy.state import Economy, Orders
 from ashfall_app.economy.stores import Backing, Town
 from ashfall_app.engine.core.ids import StoreId
+from ashfall_app.game.actions import Action, OrderList
 from ashfall_app.game.town.now import now_of
 from ashfall_app.story.steps import begin
 from tests.economy.small import HOUR, OPEN, Number, begun, counted, line, rate, small, there, through, went
@@ -138,13 +140,25 @@ def test_three_uses_share_equally_until_the_player_changes_one() -> None:
         "pot": Fraction(3, 4), "lamps": Fraction(3, 2), "salve": Fraction(3, 4)}
 
 
-def test_the_real_uses_of_fat_share_it(made: Catalogue) -> None:
+def test_the_real_uses_of_fat_go_out_in_the_order_the_sheet_says(made: Catalogue) -> None:
+    """The lamps below want 1 an hour, the pot 1 and salve a half; the last to go out is fed first."""
     facts: dict[Name, Value] = {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "first_shift"): True, (Fact.DONE, "first_face"): True,
                                 (Fact.STATE, "o_kitchen"): "stewpot"}
     pot, salve, lamps = "iii-1/r_fat_pot_wants", "iii-1/r_fat_salve_wants", "iii-1/r_fat_galleries"
-    half, less = Fraction(1, 2), Fraction(3, 10)
-    assert drawn(begun(holding(fat=0), made, facts), "fat") == {pot: half, salve: half, lamps: half}
-    assert drawn(begun(given(holding(fat=0), "fat", lamps, 6000), made, facts), "fat") == {pot: less, salve: less, lamps: Fraction(9, 10)}
+    short = begun(holding(fat=0), made, facts)
+    assert drawn(short, "fat") == {lamps: 1, pot: Fraction(1, 2), salve: 0}
+    assert (counted(short, "fat_out"), counted(short, "no_fat")) == (True, True)
+    assert set(now_of(made, begin(made), short.now()).out) == {salve}
+    enough = begun(holding(fat=0), made, {**facts, (Fact.STATE, "o_kitchen"): "renderer"})
+    assert drawn(enough, "fat") == {lamps: 1, pot: 1, salve: Fraction(1, 2)} and counted(enough, "fat_out") is False
+
+
+def test_screen_1902_keeps_its_stand_in_until_a_store_s_order_can_be_moved() -> None:
+    """Ruling 920. Red with SC82's handle built: give screen.1902 the sheet's own text back (8a1cfd251) and drop this test."""
+    assert [which.value for which in OrderList] == ["chain", "carts", "bill", "parties"]
+    assert [one.__name__ for one in get_args(Action.__value__) if "store" in {f.name for f in fields(one)}] == ["SplitStore"]
+    assert [f.name for f in fields(Orders)] == ["chain", "chain_in_force", "carts", "bill", "parties", "splits", "placed",
+                                               "feeds_asked", "feeds_paid", "queue"]
 
 
 def reserve(_: Town) -> tuple[Backing, ...]:

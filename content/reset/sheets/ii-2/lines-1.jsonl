@@ -59,7 +59,7 @@
 {"id": "dawn.1", "in": "dawn", "seq": 1, "who": "telling", "when": "always", "text": "You're the first one up. The fog is grey, and the fire outside the hall has burned low. Sorrel is sitting up beside it with the blanket held against their chest in both hands.", "from": "new"}
 {"id": "dawn.2", "in": "dawn", "seq": 2, "who": "telling", "when": "always", "text": "They look at you, and at the hall, and at the gate. Their breath is coming fast. When you take a step nearer they move back until they're against the wood stack.", "from": "new"}
 {"id": "dawn.3", "in": "dawn", "seq": 3, "who": "sorrel", "when": "always", "text": "I don't have anything. I only have this.", "from": "new"}
-{"id": "dawn.4", "in": "dawn", "seq": 4, "who": "telling", "when": "always", "text": "It's the town's blanket they mean. They hold it out to you. You stay where you are, and after a while they stop holding it out and fold it square, the same as every morning.", "from": "new"}
+{"id": "dawn.4", "in": "dawn", "seq": 4, "who": "telling", "when": "always", "text": "They hold the blanket out to you. You stay where you are, and after a while they stop holding it out and fold it square, the same as every morning.", "from": "new"}
 {"id": "dawn.5", "in": "dawn", "seq": 5, "who": "telling", "when": "always", "text": "Mary comes out with a bucket of water. She sets it down a little way from Sorrel and goes back in.", "from": "new"}
 {"id": "dawn.6", "in": "dawn", "seq": 6, "who": "telling", "when": "seen:book_first", "text": "Sorrel washes their face. Then they find the book under the edge of the blanket. They read the page with writing on it, slowly, and then they read it again.", "from": "new"}
 {"id": "dawn.6.2", "in": "dawn", "seq": 6, "who": "telling", "when": "always", "text": "Sorrel washes their face. Then they sit and watch the door of the hall. When people come out they look at each one, and when somebody nods they nod back.", "from": "new"}
@@ -120,7 +120,7 @@
 {"id": "stone_ask.6", "in": "stone_ask", "seq": 6, "who": "ivo", "when": "always", "text": "It's for finding things! You put a spoon on it, and you go to bed, and in the morning there's a spoon!", "from": "path"}
 {"id": "stone_ask.7", "in": "stone_ask", "seq": 7, "who": "martin", "when": "martin_is=town", "text": "One ladle, six people standing at a cold pot, and a quarter of the morning gone.", "from": "path"}
 {"id": "stone_ask.7.2", "in": "stone_ask", "seq": 7, "who": "lucy", "when": "always", "text": "The first crew should have been out of the gate by now.", "from": "new"}
-{"id": "stone_ask.8", "in": "stone_ask", "seq": 8, "who": "telling", "when": "always", "text": "Mary wipes the ladle on her apron and starts to serve. Ivo is looking at you, to see what you'll say.", "from": "new"}
+{"id": "stone_ask.8", "in": "stone_ask", "seq": 8, "who": "telling", "when": "always", "text": "Mary wipes the ladle on her apron and starts to serve. Ivo is looking at you.", "from": "new"}
 {"id": "card_stone", "in": "card:o_stone", "seq": 1, "who": "telling", "when": "always", "text": "What do you tell Ivo about the flat stone?", "from": "new"}
 {"id": "btn_stone_true", "in": "card:o_stone=true", "seq": 1, "who": "telling", "when": "always", "text": "Let it be true", "from": "path"}
 {"id": "card_stone_true", "in": "card:o_stone=true", "seq": 2, "who": "telling", "when": "always", "text": "Something will be missing every morning until people learn to look there first. The first crew out will start {h} late for about {m} mornings.", "from": "new", "fills": {"h": {"from": "r_stone_late, as a time", "example": "an hour"}, "m": {"from": "the mornings r_stone_late lasts", "example": "four"}}}
@@ -244,7 +244,7 @@
 {"id": "far_patch.3", "in": "far_patch", "seq": 3, "who": "ivo", "when": "always", "text": "Are they asleep?", "from": "new"}
 {"id": "far_patch.4", "in": "far_patch", "seq": 4, "who": "telling", "when": "always", "text": "Nobody answers him straight away. The second patch goes on the map.", "from": "new"}
 {"id": "road_up.1", "in": "road_up", "seq": 1, "who": "telling", "when": "always", "text": "The haulers come in at the gate with nothing on their backs. The ring of stakes is closed by the old road, there's a footing of stones inside it, and they left a fire burning.", "from": "new"}
-{"id": "road_up.2", "in": "road_up", "seq": 2, "who": "anne", "when": "always", "text": "From the top of the road you can see the light. I've stood there with a lamp for other people, and it's good to see one lit at the far end.", "from": "new"}
+{"id": "road_up.2", "in": "road_up", "seq": 2, "who": "anne", "when": "always", "text": "From the top of the road you can see the light. I've stood there with a lamp for other people.", "from": "new"}
 {"id": "road_up.3", "in": "road_up", "seq": 3, "who": "lucy", "when": "o_first_cart=yes", "text": "It needs a roof before it's any use to you. They all know it's you taking the first cart.", "from": "new"}
 {"id": "road_up.3.2", "in": "road_up", "seq": 3, "who": "lucy", "when": "always", "text": "It needs a roof next. Then we'll see about a cart.", "from": "new"}
 {"id": "elk_up.1", "in": "elk_up", "seq": 1, "who": "telling", "when": "always", "text": "The haulers come in at the gate with their packs full. The ring of stakes is closed where the elk went, and they filled up on the pale fungus that grows there.", "from": "new"}

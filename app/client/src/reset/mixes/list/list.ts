@@ -172,7 +172,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       const more = said.length - JOBS, percent = wholes(said).parts;
       jobs.replaceChildren(...[...said.slice(0, JOBS).map((p, i) => `${p.name} ${percent[i]}%`), ...(more > 0 ? [`+${more}`] : [])].flatMap((text) => [el("span", "", text), " "]));
       bar.replaceChildren(...said.map((p, i) => {
-        const seg = el("i", `${hueOf(i)}${still[i] ? " empty" : ""}`);
+        const seg = el("i", `${hueOf(i)}${still[i] ? " faded" : ""}`);
         seg.style.width = `${(p.share / WHOLE) * 100}%`;
         return seg;
       }));

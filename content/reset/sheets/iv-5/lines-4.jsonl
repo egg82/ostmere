@@ -188,7 +188,7 @@
 {"id": "birth_night.22", "in": "birth_night", "seq": 22, "who": "catherine", "when": "birth_was=hard", "text": "You'll stay in bed a day longer for that. Maud, take the kettle off.", "from": "new"}
 {"id": "birth_night.22.v2", "in": "birth_night", "seq": 22, "who": "catherine", "when": "always", "text": "Keep her against you, where it's warm. Maud, take the kettle off.", "from": "new"}
 {"id": "birth_night.23", "in": "birth_night", "seq": 23, "who": "telling", "when": "always", "text": "It's starting to get light. Toby has gone for more water, and this time nobody sent him.", "from": "new"}
-{"id": "night_far.1", "in": "night_far", "seq": 1, "who": "telling", "when": "always", "text": "It's the middle of the night at the gatehouse, and nobody's gone to bed. The beds are stripped, and everybody's packing, so as to have something to do.", "from": "new"}
+{"id": "night_far.1", "in": "night_far", "seq": 1, "who": "telling", "when": "always", "text": "It's the middle of the night at the gatehouse, and nobody's gone to bed. The beds are stripped, and everybody's packing.", "from": "new"}
 {"id": "night_far.2", "in": "night_far", "seq": 2, "who": "denis", "when": "always", "text": "I've folded this shirt three times now. It was better the first time.", "from": "new"}
 {"id": "night_far.3", "in": "night_far", "seq": 3, "who": "telling", "when": "o_birth_lamp & night_way=both", "text": "The reading lamp's out, because Catherine has the oil. Kate's papers are in a pile, and they can wait.", "from": "new"}
 {"id": "night_far.3.v2", "in": "night_far", "seq": 3, "who": "telling", "when": "always", "text": "There's one lamp between everybody, and people keep carrying it off to look for things.", "from": "new"}

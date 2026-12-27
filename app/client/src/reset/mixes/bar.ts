@@ -60,7 +60,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
     made = keyed(segs, lie, (s) => s.key, made, () => ({ node: el("div") }));
     for (const s of lie) {
       const seg = made.get(s.key)!.node;
-      seg.className = `mix-seg ${hueOf(s.order)}${s.key === chosen ? " chosen" : ""}${idle.empty[s.order] || still[s.order] ? " empty" : ""}`;
+      seg.className = `mix-seg ${hueOf(s.order)}${s.key === chosen ? " chosen" : ""}${idle.empty[s.order] || still[s.order] ? " faded" : ""}`;
       seg.style.left = wide(s.from);
       seg.style.width = wide(s.share);
     }

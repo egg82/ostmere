@@ -95,14 +95,14 @@ def test_with_nothing_of_their_own_that_can_run_they_work_the_towns_cards() -> N
     """EN81. The card is shut, and opens again."""
     shut: Condition = Atom(Fact.SEEN, "gate", Op.TRUE)
     made = small(cards=(replace(DIG, when=shut), CUT, POT), mouths=1)
-    days = {"m0": "own", PLAYER: "own"}
+    days = {"m0": Day(MixId("own"), given=True), PLAYER: "own"}
     assert on(town(made, mix("own", dig=10_000), days=days, roots=50)) == {"m0": {"cut": Fraction(1, 2), "pot": Fraction(1, 2)}}
     opened = town(made, mix("own", dig=10_000), days=days, facts={**OPEN, (Fact.SEEN, "gate"): True}, roots=50)
     assert on(opened) == {"m0": {"dig": 1}, PLAYER: {"dig": 1}}
 
 
-def test_a_dry_card_in_a_mix_gives_its_hands_to_the_town_but_the_players_stand_idle() -> None:
-    days = {"m0": "own", PLAYER: "own"}
+def test_a_dry_card_in_the_storys_mix_gives_its_hands_to_the_town_but_the_players_stand_idle() -> None:
+    days = {"m0": Day(MixId("own"), given=True), PLAYER: "own"}
     assert on(town(small(cards=(DIG, POT), mouths=1), mix("own", pot=10_000), days=days, roots=0)) == {"m0": {"dig": 1}, PLAYER: {}}
 
 

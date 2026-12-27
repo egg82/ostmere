@@ -13,7 +13,7 @@ from .cellar import packed
 from .pot import NO_MEAL, gets
 
 EMPTY: Mapping[StoreId, StateId] = {DRY_WOOD: StateId("wood_out"), StoreId("charwood"): StateId("charwood_out"),
-                                    StoreId("fat"): StateId("no_fat")}
+                                    StoreId("fat"): StateId("fat_out")}
 """The state that says each of these is empty. Its `goes_out` is what goes out, and in which order (EN56)."""
 FED_LAST: Mapping[StoreId, tuple[EffectId, ...]] = {LAMP_OIL: tuple(EffectId(name) for name in (
     "iv-7/r_road_plain_oil", "iv-7/r_carry_oil", "iv-7/r_beacon_oil", "iv-7/r_lodge_plain_oil", "v-3/r_crew_lit_oil"))}
@@ -28,7 +28,7 @@ name is the amount that ends it."""
 
 def spent(town: Town, state: StateId) -> bool:
     store, under = SPENT[state]
-    return amount_in(town.economy, store) < town.economy.tallies.get(state, under) or EMPTY.get(store) == state and is_out(town, store)
+    return amount_in(town.economy, store) < town.economy.tallies.get(state, under) or store in EMPTY and is_out(town, store)
 
 
 def spent_turns(economy: Economy, state: StateId) -> tuple[tuple[StoreId, int], ...]:

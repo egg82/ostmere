@@ -187,6 +187,8 @@ class Day(Wire):
     """On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day."""
     claims: list[Claim]
     """On somebody else's day, the claims beside `job` or `job_parts`."""
+    stands_idle: bool
+    """Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied."""
     crew_has: Id | None
     """The crew of several that has them while their own mix gets no hours. It may have no row of its own."""
     mix_has: int | None

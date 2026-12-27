@@ -8,7 +8,8 @@ import pytest
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
-from ashfall_app.design.ids import PLAYER
+from ashfall_app.design.effects import CrewTarget
+from ashfall_app.design.ids import PLAYER, CrewId
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.state import CardShare, CardState, QueuedRun, QueuedTap, Trip
 from ashfall_app.economy.stores import amount_in, put
@@ -24,15 +25,14 @@ from tests.game.past_opening import past_opening
 from tests.story.conftest import made as whole
 
 __all__ = ["whole"]
-BUILDS = ("field_track", "larder_floor", "rack_roof", "watch_fire", "pick_bloom", "wall_gap", "wall_stream", "wall_ridge", "wall_gate", "steep_roofs", "high_fires")
-CREWS = "clay_hearth"
+BUILDS = ("clay_hearth", "field_track", "larder_floor", "rack_roof", "watch_fire", "pick_bloom", "wall_gap", "wall_stream", "wall_ridge", "wall_gate", "steep_roofs", "high_fires")
 WOOD, SNARES, MIX = CardId("cut_wood"), CardId("walk_snares"), MixId("m")
 
 
 @pytest.fixture(scope="module")
 def made(whole: Catalogue) -> Catalogue:
     """The real catalogue, with every staged job of i-1 to i-3 that has work in it open."""
-    names = [CardId(c) for c in (*BUILDS, CREWS, WOOD, SNARES)]
+    names = [CardId(c) for c in (*BUILDS, WOOD, SNARES)]
     return replace(whole, cards={**whole.cards, **{c: replace(whole.cards[c], when=ALWAYS, needs={}, full_heat=False) for c in names}})
 
 
@@ -40,7 +40,7 @@ def made(whole: Catalogue) -> Catalogue:
 def town(made: Catalogue) -> Save:
     """Just past the opening, with a mix of two jobs on and all that any of them asks for."""
     save = past_opening(new_save(made, 1, 6 * HOUR), made)
-    asked = {s for c in (*BUILDS, CREWS) for case in made.cards[CardId(c)].inputs for s in case.value if s in made.stores}
+    asked = {s for c in BUILDS for case in made.cards[CardId(c)].inputs for s in case.value if s in made.stores}
     economy = replace(save.economy, stores={**save.economy.stores, **{s: put((200 if s == "stones" else 60) * ONE, save.economy.time) for s in asked}},
                       tallies={**save.economy.tallies, f"by_hand:{WOOD}": 4})
     parts = tuple(CardShare(c, 5_000) for c in (WOOD, CardId("dig_roots")))
@@ -136,8 +136,11 @@ def test_a_dry_store_and_a_trip_refuse_it(town: Save, made: Catalogue) -> None:
 
 
 def test_a_crews_job_is_begun_without_the_players_hands(town: Save, made: Catalogue) -> None:
-    card = made.cards[CardId(CREWS)]
-    assert hands(did(town, made, Send(card.id, ()))) is None
+    """No job of act I is a crew's alone since 122a, so one is given to the crew of the hearth."""
+    card = made.cards[CardId("clay_hearth")]
+    assert isinstance(card.doer, ByCrew)
+    theirs = replace(made, cards={**made.cards, card.id: replace(card, doer=replace(card.doer, crew=CrewTarget(CrewId("hearth"))))})
+    assert hands(did(town, theirs, Send(card.id, ()))) is None and hands(did(town, made, Send(card.id, ()))) == card.id
 
 
 @pytest.fixture(scope="module")

@@ -21,7 +21,8 @@ def under(store: StoreId) -> MixRule:
 
 
 def test_the_sheets_say_which_stores_are_found(made: Catalogue) -> None:
-    assert made.finds == {"beams", "barley_seed", "dried_caps"}
+    assert made.finds == {"beams", "barley_seed", "dried_caps", "walked_meat", "wolf_pelts", "singed_coats", "flat_cakes", "wolf_hair", "mourner_hair",
+                          "road_iron", "old_iron", "chewed_paper", "ward_stones", "oilcloth"}
 
 
 def test_a_find_has_no_limit_no_rule_and_its_row_says_so(made: Catalogue) -> None:

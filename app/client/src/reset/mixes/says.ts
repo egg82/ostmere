@@ -10,7 +10,7 @@ export interface DaySays {
   /** With no mix yet: the parts of the one begun and not saved, by name. */
   parts: string[];
   /** The mix that has the hands, or gets them back: its parts, and its name unless `then` says it. Null: there is none yet. */
-  mix: { name: string; parts: { share: number; empty: boolean }[] } | null;
+  mix: { name: string; parts: { share: number; faded: boolean }[] } | null;
   /** A tapped card has the hands. */
   waits: boolean;
   /** Each of these is empty while there is nothing to say. */
@@ -19,6 +19,8 @@ export interface DaySays {
   over: string;
   /** How much of the day nothing in the mix can take. */
   idle: string;
+  /** Nothing in a mix the player set can run: the dot (SC72). */
+  stands: boolean;
   stopped: string;
 }
 
@@ -41,12 +43,13 @@ export function daySays(ctx: ScreenContext, drafts: Drafts, view: View): DaySays
   return {
     owner: day.owner,
     parts: begun.map((p) => nameOf(view, { mix: id, name: "", parts: [], retired: null }, refOf(p))),
-    mix: view.mixes.length === 0 ? null : { name: waits ? "" : running?.name ?? "", parts: running?.parts.map((p, i) => ({ share: p.share, empty: idle.empty[i]! || still[i]! })) ?? [] },
+    mix: view.mixes.length === 0 ? null : { name: waits ? "" : running?.name ?? "", parts: running?.parts.map((p, i) => ({ share: p.share, faded: idle.empty[i]! || still[i]! })) ?? [] },
     waits,
     then: active && (waits || running !== active) ? ctx.word("mix_after", { mix: active.name }) : "",
     draft: drafts.has(id) ? ctx.word("draft") : "",
     over: dayLines(ctx, view.bar).words.find((w) => w.over)?.text ?? "",
-    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : "",
+    idle: idle.some || nothing ? `${ctx.word("idle")} ${idlePercent(running?.parts ?? [], idle)}%` : day.stands_idle ? ctx.word("idle") : "",
+    stands: day.stands_idle,
     stopped: stoppedSaid(ctx, running),
   };
 }

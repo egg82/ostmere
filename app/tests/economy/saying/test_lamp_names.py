@@ -31,9 +31,9 @@ def test_a_full_road_takes_no_stones(made: Catalogue) -> None:
     assert asked(tallied(road(made, (4, 4, 4), o_cold="lodge"), **{"lodge:bound": 12}), made, "lodge_stones_total") == 0
 
 
-@pytest.mark.parametrize(("lamps", "percent"), [((2, 2, 2), 24), ((4, 4, 1), 51), ((0, 0, 0), 0)])
-def test_the_beacons_share_is_four_a_lamp_and_fifteen_past_eight(made: Catalogue, lamps: tuple[int, int, int], percent: int) -> None:
-    assert asked(road(made, lamps, o_cold="beacon"), made, "beacon_share_total") == percent
+@pytest.mark.parametrize(("lamps", "hours"), [((2, 2, 2), 6), ((4, 4, 1), 13), ((0, 0, 0), 0)])
+def test_the_beacons_share_is_an_hour_a_lamp_and_four_past_eight(made: Catalogue, lamps: tuple[int, int, int], hours: int) -> None:
+    assert asked(road(made, lamps, o_cold="beacon"), made, "beacon_share_total") == hours
 
 
 @pytest.mark.parametrize(("lamps", "last"), [((4, 4, 4), "tenth"), ((2, 2, 2), "fourth"), ((1, 1, 1), "first")])

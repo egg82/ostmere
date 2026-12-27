@@ -26,6 +26,12 @@ SAVE_FORMAT = 1 + len(STEPS)
 
 ALONE = frozenset({"drying_wall"})
 """The jobs that work by themselves. A mix could hold one before design's ruling 676, and a step reads no catalogue."""
+GONE = frozenset({"cut_stakes"})
+"""The jobs that have left the sheets. A save from before keeps nothing of them."""
+
+
+STARTED = ("n1", "n1_forage")
+"""The crew that the story put on a mix before a day said who set it, and the one job of that mix. A step reads no catalogue."""
 
 
 def upgraded(doc: dict[str, Json], steps: Mapping[int, Step], newest: int) -> dict[str, Json]:
@@ -40,7 +46,7 @@ def upgraded(doc: dict[str, Json], steps: Mapping[int, Step], newest: int) -> di
 
 def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     """A save from before a load had a worth has every load whole. A save from before the raid lines took turns counts none of them, and one from before a job was told ahead of its scene has told none so. A save from before the page kept the top of the work page (ruling 559) has neither of its two fields, and one from before the end screen (EN159) says
-    nothing of it, or of the talk it hasn't shown (ruling 572a), or of when its unread scenes happened. One from before raids were news (ruling 612) doesn't say when the last came, nor that what ended was a job. One from before people had pages in the Book (SC52) doesn't say who spoke on the days it has, or what was known of anybody. One from before a rule could hold a share (SC75) doesn't say that a level a card is tapped by is an amount. One from before each mark of a rule had its own unit has two amounts, or two shares as `store_shares`. One from before a rule could wait on two things waits on its one. One from before the Book kept the order people were met in has none. One from before the working had an order in force (EN113, EN114) has none placed and no feeds paid for. No step: nothing is released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
+    nothing of it, or of the talk it hasn't shown (ruling 572a), or of when its unread scenes happened. One from before raids were news (ruling 612) doesn't say when the last came, nor that what ended was a job. One from before people had pages in the Book (SC52) doesn't say who spoke on the days it has, or what was known of anybody. One from before a rule could hold a share (SC75) doesn't say that a level a card is tapped by is an amount. One from before each mark of a rule had its own unit has two amounts, or two shares as `store_shares`. One from before a rule could wait on two things waits on its one. One from before a day said who set its mix is read by `_who_set`. One from before the Book kept the order people were met in has none. One from before the working had an order in force (EN113, EN114) has none placed and no feeds paid for. No step: nothing is released, so the format hasn't moved. A document of any other wrong shape is left for the codec to refuse."""
     if isinstance(story := doc.get("story"), dict):
         unsaid: dict[str, Json] = {"raid_turns": {}, "raid_waits": None, "worded": []}
         doc = {**doc, "story": unsaid | story}
@@ -55,8 +61,10 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
         doc = {**doc, "economy": {**economy, "orders": unset | orders}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(mixes := economy.get("mixes"), list):
         doc = {**doc, "economy": {**economy, "mixes": [_hands_only(mix) for mix in mixes]}}
+    if isinstance(economy := doc.get("economy"), dict) and isinstance(cards := economy.get("cards"), dict):
+        doc = {**doc, "economy": {**economy, "cards": {card: state for card, state in cards.items() if card not in GONE}}}
     if isinstance(economy := doc.get("economy"), dict) and isinstance(days := economy.get("days"), dict):
-        doc = {**doc, "economy": {**economy, "days": {who: _marks_named(day) for who, day in days.items()}}}
+        doc = {**doc, "economy": {**economy, "days": {who: _marks_named(_who_set(who, day, economy.get("mixes"))) for who, day in days.items()}}}
     if isinstance(economy := doc.get("economy"), dict):
         whole: dict[str, Json] = {"worths": {}}
         doc = {**doc, "economy": whole | economy}
@@ -75,6 +83,17 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
     page = {"top_line": None} | page
     page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
     return {**doc, "page": page}
+
+
+def _who_set(who: str, day: Json, mixes: Json) -> Json:
+    """A day from before it said who set its mix (EN81). The one crew that the story gave a mix is still on it if that mix is its start
+    unchanged, whatever its name: they go on working as they did. Every other mix is one that the player made or chose."""
+    if not isinstance(day, dict) or "given" in day:
+        return day
+    crew, card = STARTED
+    start: list[Json] = [{"is": "card", "card": card, "share_bp": 10_000}]
+    held = next((m for m in mixes if isinstance(m, dict) and m.get("id") == day.get("active")), None) if isinstance(mixes, list) else None
+    return {**day, "given": who == crew and held is not None and str(held["id"]).startswith(f"{card}.") and held.get("parts") == start}
 
 
 def _counted(queue: list[Json], economy: dict[str, Json]) -> list[Json]:
@@ -160,10 +179,10 @@ def _count_of(segment: dict[str, Json]) -> int:
 
 
 def _hands_only(mix: Json) -> Json:
-    """The mix without the jobs no hands go to: their share goes to the rest of it in proportion, or to idle where nothing is left."""
+    """The mix without the jobs no hands go to, and those that are gone: their share goes to the rest of it in proportion, or to idle where nothing is left."""
     if not isinstance(mix, dict) or not isinstance(parts := mix.get("parts"), list):
         return mix
-    rest = [p for p in parts if isinstance(p, dict) and p.get("card") not in ALONE]
+    rest = [p for p in parts if isinstance(p, dict) and p.get("card") not in ALONE | GONE]
     if len(rest) == len(parts):
         return mix
     given = shared_over([_share(p) for p in rest], sum(_share(p) for p in parts if isinstance(p, dict)))

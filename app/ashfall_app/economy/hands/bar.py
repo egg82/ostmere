@@ -10,9 +10,9 @@ from ..cardlife.parties import busy_with
 from ..cards import all_day
 from ..shares import NONE, WHOLE, Table, Worker
 from ..stores import Town
-from .mixes import runs, shares_of
+from .mixes import runs, saved_shares, set_by_player, shares_of
 from .pace import fit
-from .people import in_town
+from .people import Folk, in_town
 
 LEAST_IDLE = Fraction(1, 100)
 """Less than this of the day isn't said to be idle."""
@@ -83,3 +83,13 @@ def _out(town: Town, who: PersonId) -> tuple[CardId, ...]:
 def is_full(workers: tuple[Worker, ...]) -> bool:
     """A claim on the player's day has no room left in it."""
     return any(part.short for w in workers if any(p == PLAYER for p, _ in w.people) for part in w.claims)
+
+
+def stands_idle(town: Town, workers: tuple[Worker, ...], table: Table, who: PersonId) -> bool:
+    """A mix that the player set for them, or for their crew, has jobs, and nothing on their day can run (SC72). It is read off the hours that
+    the table gives, so a store at its edge holds it as it holds its makers (Economy.parted)."""
+    crew = None if who == PLAYER else Folk(town).crew_of.get(who)
+    if not any(whose and set_by_player(town, whose) and saved_shares(town, runs(town, whose).mix) for whose in (who, crew)):
+        return False
+    of = bar_of(town, workers, table, who)
+    return of is not None and of.idle >= LEAST_IDLE and not any(of.lines.values())

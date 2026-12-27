@@ -8,7 +8,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Atom, Fact, Op, Value
 from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.effects import CardTarget, Do, Effect, On, Per, PersonTarget
-from ashfall_app.design.ids import PLAYER, EffectId, PersonId
+from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.plan import plan_of
 from ashfall_app.economy.state import CardShare, Day, Mix, MixRule, MixShare, Otherwise, SeasonIs
 from ashfall_app.engine.core.ids import CardId, MixId
@@ -176,7 +176,6 @@ def test_cutting_the_span_gives_the_same_mixes() -> None:
     assert cut == went(whole, 2).economy and len(cut.mixes) == 2
 
 
-def test_the_real_sheets_have_two_and_both_are_one_cards(made: Catalogue) -> None:
-    found = {e.id: (e.amount, e.within) for e in plan_of(made).first_shares}
-    stone = (CardTarget(CardId("hand_on_stone")),)
-    assert found == {EffectId("i-2/r_hand_share"): (17, stone), EffectId("i-2/r_hand_share_none"): (0, stone)}
+def test_the_real_sheets_have_none(made: Catalogue) -> None:
+    """Design's 906 took the two there were."""
+    assert not plan_of(made).first_shares

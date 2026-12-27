@@ -59,13 +59,15 @@ interface TabRow {
   readonly word: WordId;
   /** How many new things are on it. */
   count(view: View, ctx: ScreenContext): number;
+  /** Who is idle on a mix the player set, in the words a screen reader hears, while the dot is on the tab (SC72). */
+  idle?(view: View): WordId | null;
   make(ctx: TabContext): Tab;
 }
 
 const TABS: readonly TabRow[] = [
-  { id: "work", word: "tab_work", count: newCards, make: workPage },
+  { id: "work", word: "tab_work", count: newCards, idle: (view) => (view.days[0]?.stands_idle ? "hands_idle" : null), make: workPage },
   { id: "stores", word: "tab_stores", there: (view) => wide() && storesShown(view).length > 0, count: freshStores, make: storesTab },
-  { id: "town", word: "tab_town", count: () => 0, make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
+  { id: "town", word: "tab_town", count: () => 0, idle: (view) => (view.people.some((p) => p.stands_idle) ? "somebody_idle" : null), make: (ctx) => placePage(ctx, TOWN, ctx.toDay) },
   { id: "rules", word: "rules", count: () => 0, make: rulesTab },
   { id: "map", word: "tab_map", count: (view) => view.map.filter((s) => s.new).length, make: placesTab },
   { id: "book", word: "tab_book", count: (v, ctx) => keptOf(ctx.actions).unread(v).length, make: bookTab },
@@ -77,9 +79,10 @@ function tabButton(row: TabRow, tap: () => void) {
   const count = el("span", "tab-new");
   button.type = "button";
   button.dataset["tab"] = row.id;
-  button.append(word, count);
+  const heard = el("span", "heard-only");
+  button.append(word, count, heard);
   button.addEventListener("click", tap);
-  return { row, button, word, count, tab: null as Tab | null };
+  return { row, button, word, count, heard, tab: null as Tab | null };
 }
 
 /** A tab's button: which is up, its name, and its count or New mark. */
@@ -92,6 +95,13 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
   const first = ctx.fresh.marked(t.row.id, opens);
   t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
   t.count.hidden = n === 0 && !first;
+}
+
+/** The dot of somebody idle, on every draw: looking doesn't clear it (SC72). */
+function drawIdle(ctx: ScreenContext, t: ReturnType<typeof tabButton>, view: View): void {
+  const said = t.row.idle?.(view) ?? null;
+  t.button.classList.toggle("idle-mark", said !== null);
+  setText(t.heard, said === null ? "" : ` ${ctx.word(said)}`);
 }
 
 /** Turns to a page and starts at its top. A keyboard in `home` that the turn takes away is put at the page's title. */
@@ -181,7 +191,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
 
   function draw(next: View): void {
     view = next;
-    day.tidy(next);
+    day.tidy(next); for (const t of tabs) drawIdle(ctx, t, next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     if (townOpen(next)) town = wide();
     const opened = tabs.filter((t) => (t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "book" || partOpen(next, "book")) && (t.row.id !== "town" || town === wide()));

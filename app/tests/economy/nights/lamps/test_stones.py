@@ -80,7 +80,7 @@ def test_the_share_is_owed_for_each_lamp_bound(made: Catalogue) -> None:
 
 def test_a_later_mix_leaves_the_plain_lamps_and_their_cost(made: Catalogue) -> None:
     economy = after(made, holding(ward_stones=1), lamps_1=4)
-    assert taken(made, "iv-7/r_lodge_plain_share", economy, lodge_mix="dim") == 6
+    assert taken(made, "iv-7/r_lodge_plain_share", economy, lodge_mix="dim") == 1.5
 
 
 @pytest.mark.parametrize(("out", "plain", "bound"), [(0, 2, 2), (12, 0, 0)])

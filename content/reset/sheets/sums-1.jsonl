@@ -29,7 +29,6 @@
 {"stretch": "i-2", "from": "pelts for a won hunt", "source": "pays:hunt_wolf.pelts"}
 {"stretch": "i-2", "from": "rate r_edward_cord, or r_edward_cord_spike", "source": [{"when": "spear_iron=spike", "source": "rate:i-2/r_edward_cord_spike"}, {"when": "always", "source": "rate:i-2/r_edward_cord"}]}
 {"stretch": "i-2", "from": "rate r_edward_fire", "source": "rate:i-2/r_edward_fire"}
-{"stretch": "i-2", "from": "r_hand_share", "source": "rate:i-2/r_hand_share"}
 {"stretch": "i-2", "from": "rate r_mary_wall, in words", "source": "rate:i-2/r_mary_wall", "as": "fraction"}
 {"stretch": "i-2", "from": "rate r_rack_smoke", "source": "rate:i-2/r_rack_smoke"}
 {"stretch": "i-2", "from": "seed beds dug in this stage on o_mary=left, in words", "source": "game:bed_beds"}
@@ -422,7 +421,6 @@
 {"stretch": "iii-2", "from": "input:iron_pins.iron, in words", "source": "input:iron_pins.iron"}
 {"stretch": "iii-2", "from": "input:iron_pins.iron, not in a Clear", "source": [{"when": "season=clear", "source": "input:iron_pins.iron / 2"}, {"when": "always", "source": "input:iron_pins.iron"}]}
 {"stretch": "iii-2", "from": "input:meet_walk.smoked_strips", "source": "input:meet_walk.smoked_strips"}
-{"stretch": "iii-2", "from": "input:second_house.frames, all the stages together", "source": "input:second_house.frames*all"}
 {"stretch": "iii-2", "from": "input:second_house.timber, all the stages together", "source": "input:second_house.timber*all"}
 {"stretch": "iii-2", "from": "iron that the ore and charcoal in store would make, in words", "source": "game:iron_could_make"}
 {"stretch": "iii-2", "from": "loads of ore in store, in words", "source": "store:ore"}
@@ -444,8 +442,6 @@
 {"stretch": "iii-2", "from": "r_nails_house", "source": "rate:iii-2/r_nails_house"}
 {"stretch": "iii-2", "from": "r_pick_ore, as a percent more", "source": "(rate:iii-2/r_pick_ore - 1) * 100"}
 {"stretch": "iii-2", "from": "r_pins_turn, in words", "source": "rate:iii-2/r_pins_turn"}
-{"stretch": "iii-2", "from": "shape_frames's makes, frames", "source": "makes:shape_frames.frames"}
-{"stretch": "iii-2", "from": "shape_frames's takes, timber", "source": "uses:shape_frames.timber"}
 {"stretch": "iii-2", "from": "timber a hand-hour with a stone axe: math/act-3.md, Units", "source": "24"}
 {"stretch": "iii-3", "from": "days since bowl_sign, in words; with one, 'a day'", "source": "days:bowl_sign"}
 {"stretch": "iii-3", "from": "days until the stores are eaten, by what is in them now", "source": "down(stock_lasts:meals)", "as": "words"}
@@ -492,15 +488,6 @@
 {"stretch": "iii-4", "from": "bar_way_2, as bar_2.2 writes it", "source": "say:bar_way_2"}
 {"stretch": "iii-4", "from": "bar_way_3, as bar_3.6 writes it", "source": "say:bar_way_3"}
 {"stretch": "iii-4", "from": "cost:o_bar_1.clean.iron, in words", "source": "cost:o_bar_1.clean.iron"}
-{"stretch": "iii-4", "from": "cost:o_bar_1.clean.percent_of_your_day", "source": "cost:o_bar_1.clean.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_1.collar.percent_of_your_day", "source": "cost:o_bar_1.collar.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_1.split.percent_of_your_day", "source": "cost:o_bar_1.split.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_2.clean.percent_of_your_day", "source": "cost:o_bar_2.clean.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_2.collar.percent_of_your_day", "source": "cost:o_bar_2.collar.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_2.split.percent_of_your_day", "source": "cost:o_bar_2.split.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_3.clean.percent_of_your_day", "source": "cost:o_bar_3.clean.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_3.collar.percent_of_your_day", "source": "cost:o_bar_3.collar.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_3.split.percent_of_your_day", "source": "cost:o_bar_3.split.percent_of_your_day / 100", "as": "fraction"}
 {"stretch": "iii-4", "from": "dress_stone's makes, cut_stone", "source": "makes:dress_stone.cut_stone"}
 {"stretch": "iii-4", "from": "how many live in the town, in words", "source": "people:town"}
 {"stretch": "iii-4", "from": "o_anchor, in words", "source": "say:o_anchor"}
@@ -513,7 +500,7 @@
 {"stretch": "iii-4", "from": "r_deep_paper", "source": "rate:iii-4/r_deep_paper"}
 {"stretch": "iii-4", "from": "r_feed_1", "source": "rate:iii-4/r_feed_1"}
 {"stretch": "iii-4", "from": "r_feed_cost", "source": "abs(rate:iii-4/r_feed_cost)"}
-{"stretch": "iii-4", "from": "r_greens_share, as a percent", "source": "rate:iii-4/r_greens_share"}
+{"stretch": "iii-4", "from": "r_greens_share", "source": "rate:iii-4/r_greens_share"}
 {"stretch": "iii-4", "from": "r_gums_slow", "source": "rate:iii-4/r_gums_slow"}
 {"stretch": "iii-4", "from": "r_gums_table", "source": "rate:iii-4/r_gums_table"}
 {"stretch": "iii-4", "from": "r_moves", "source": "rate:iii-4/r_moves"}
@@ -753,7 +740,7 @@
 {"stretch": "iii-8", "from": "r_camp_far", "source": "rate:iii-8/r_camp_far"}
 {"stretch": "iii-8", "from": "r_camp_near", "source": "rate:iii-8/r_camp_near"}
 {"stretch": "iii-8", "from": "r_camp_ruddle", "source": "rate:iii-8/r_camp_ruddle"}
-{"stretch": "iii-8", "from": "r_claim_2, as a percent", "source": "rate:iii-8/r_claim_2"}
+{"stretch": "iii-8", "from": "r_claim_2", "source": "rate:iii-8/r_claim_2"}
 {"stretch": "iii-8", "from": "r_haul_arch", "source": "rate:iii-8/r_haul_arch"}
 {"stretch": "iii-8", "from": "r_haul_arch_red", "source": "abs(rate:iii-8/r_haul_arch_red)"}
 {"stretch": "iii-8", "from": "r_haul_melt", "source": "rate:iii-8/r_haul_melt"}
@@ -774,9 +761,9 @@
 {"stretch": "iii-8", "from": "r_fed_bed_low", "source": "rate:iii-8/r_fed_bed_low", "as": "words"}
 {"stretch": "iii-8", "from": "r_price_split, as a percent more", "source": "rate:iii-8/r_price_split * 100"}
 {"stretch": "iii-8", "from": "r_run_pelts divided by r_run_wraps, in digits", "source": "rate:iii-8/r_run_pelts / rate:iii-8/r_run_wraps"}
-{"stretch": "iii-8", "from": "r_run_share, as a percent", "source": "-rate:iii-8/r_run_share * 100"}
-{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), less r_claim_2, as a percent", "source": "game:day_left_pct"}
-{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), as a percent", "source": "game:day_left_first_pct"}
+{"stretch": "iii-8", "from": "r_run_share, in hours of the player's day", "source": "-rate:iii-8/r_run_share * 24"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), less r_claim_2, in hours", "source": "game:day_left"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), in hours", "source": "game:day_left_first"}
 {"stretch": "iii-9", "from": "iii-8 r_bundles_rot, as a percent", "source": "rate:iii-8/r_bundles_rot * 100"}
 {"stretch": "iii-9", "from": "r_feast_slow, as a percent", "source": "abs(rate:iii-9/r_feast_slow)"}
 {"stretch": "iii-9", "from": "r_fed_hearth_low, as a percent", "source": "rate:iii-9/r_fed_hearth_low * 100"}
@@ -789,7 +776,6 @@
 {"stretch": "iv-2", "from": "r_gate_casks, as a fraction in digits", "source": "abs(rate:iv-2/r_gate_casks)", "as": "over"}
 {"stretch": "iv-2", "from": "r_mouth_alone, as a percent longer", "source": "(rate:iv-2/r_mouth_alone - 1) * 100"}
 {"stretch": "iv-2", "from": "r_warm_sorted, as a percent less", "source": "(1 - rate:iv-2/r_warm_sorted) * 100"}
-{"stretch": "iv-3", "from": "r_entry_share, as a percent of the day", "source": "rate:iv-3/r_entry_share * 100"}
 {"stretch": "iv-4", "from": "r_down_ore, as a percent more", "source": "(rate:iv-4/r_down_ore - 1) * 100"}
 {"stretch": "iv-4", "from": "r_keeper_hands, in digits", "source": "rate:iv-4/r_keeper_hands"}
 {"stretch": "iv-4", "from": "r_keeper_heat, as a fraction of the forge's heat in digits", "source": "abs(rate:iv-4/r_keeper_heat)", "as": "over"}
@@ -808,13 +794,9 @@
 {"stretch": "iv-7", "from": "the chance as a percent, the every-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_fifty"}
 {"stretch": "iv-7", "from": "the chance as a percent, the second-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_twenty"}
 {"stretch": "iv-7", "from": "the chance as a percent, the third-cairn card", "source": "odds:road_1.Florence_comes_home_frostbitten@gap_1=one_in_ten"}
-{"stretch": "v-1", "from": "r_beacon_share for the lamps there are, and r_beacon_second if it holds, as a percent", "source": "game:beacon_share_total"}
-{"stretch": "v-1", "from": "r_beacon_share for twelve lamps, and r_beacon_second, as a percent", "source": "12 * rate:iv-7/r_beacon_share + rate:iv-7/r_beacon_second"}
 {"stretch": "v-1", "from": "r_cart_bed_load is one in this many, in digits", "source": "5 / rate:v-1/r_cart_bed_load"}
 {"stretch": "v-1", "from": "r_dark_crack as a percent, for each dark lamp, each cold night", "source": "rate:v-1/r_dark_crack * 100"}
-{"stretch": "v-1", "from": "r_hand_player, as a percent", "source": "rate:v-1/r_hand_player"}
 {"stretch": "v-1", "from": "r_hand_setter, as a percent", "source": "rate:v-1/r_hand_setter"}
-{"stretch": "v-1", "from": "r_stones_share, as a percent", "source": "rate:v-1/r_stones_share"}
 {"stretch": "v-1", "from": "the odds as a percent that somebody on push_2 is hurt, as risk_is stands with turn_at=last", "source": [{"when": "low_now>=3", "source": "20"}, {"when": "always", "source": "50"}]}
 {"stretch": "v-2", "from": "r_gully_cauk, in digits", "source": "rate:v-2/r_gully_cauk"}
 {"stretch": "v-2", "from": "r_notch_more, as a percent", "source": "rate:v-2/r_notch_more"}
@@ -828,16 +810,29 @@
 {"stretch": "v-3", "from": "ounce_hunt's odds as a percent that nobody is hurt, for three", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@3"}
 {"stretch": "v-3", "from": "ounce_hunt's odds as a percent that nobody is hurt, for two", "source": "odds:ounce_hunt.the_den_is_empty_and_everybody_comes_home_whole@2"}
 {"stretch": "v-3", "from": "press_walk's odds as a percent that nobody is hurt, for the party that is out", "source": "odds:press_walk.everybody_comes_home_whole"}
-{"stretch": "v-3", "from": "r_new_claim, as a percent", "source": "rate:v-3/r_new_claim"}
-{"stretch": "v-3", "from": "r_piece_claim, as a percent", "source": "rate:v-3/r_piece_claim"}
 {"stretch": "v-3", "from": "r_press_mark as a percent, without its sign", "source": "abs(rate:v-3/r_press_mark)"}
 {"stretch": "v-4", "from": "r_dinner_lamps, as a percent less", "source": "-rate:v-4/r_dinner_lamps"}
 {"stretch": "v-4", "from": "r_house_hurt, as a percent", "source": "rate:v-4/r_house_hurt"}
 {"stretch": "v-4", "from": "r_house_hurt_guard, as a percent", "source": "rate:v-4/r_house_hurt_guard"}
 {"stretch": "v-4", "from": "r_stray_oil_beacon, as a fraction in digits", "source": "rate:v-4/r_stray_oil_beacon", "as": "over"}
 {"stretch": "v-4", "from": "the odds on the card, as a percent", "source": "odds:crack_1.whoever_goes_down_comes_home_hurt"}
-{"stretch": "v-5", "from": "r_hold_piece, as a percent", "source": "rate:v-5/r_hold_piece"}
-{"stretch": "v-5", "from": "r_new_claim, as a percent", "source": "rate:v-3/r_new_claim"}
-{"stretch": "v-5", "from": "r_piece_claim, as a percent", "source": "rate:v-3/r_piece_claim"}
 {"stretch": "v-5", "from": "stage:hearth, as a percent of the five courses, in steps of 20", "source": "down(stage:hearth / 3) * 20"}
 {"stretch": "after-the-ending", "from": "the rate r_bed_oil, as a fraction in digits", "source": "rate:after-the-ending/r_bed_oil", "as": "over"}
+{"stretch": "iii-3", "from": "low_door's hours_out", "source": "there:low_door"}
+{"stretch": "iv-3", "from": "r_entry_share, in hours of the player's day", "source": "round(rate:iv-3/r_entry_share * 24)"}
+{"stretch": "iv-4", "from": "r_keeper_stone, in hours of the player's day, in words with the unit", "source": "rate:iv-4/r_keeper_stone", "as": "count:hour"}
+{"stretch": "v-1", "from": "r_stones_share, in hours of the player's day", "source": "rate:v-1/r_stones_share"}
+{"stretch": "v-1", "from": "r_hand_player, in hours of the player's day", "source": "rate:v-1/r_hand_player"}
+{"stretch": "v-1", "from": "r_beacon_share for twelve lamps, and r_beacon_second, in hours of the player's day", "source": "12 * rate:iv-7/r_beacon_share + rate:iv-7/r_beacon_second"}
+{"stretch": "v-1", "from": "r_beacon_share for the lamps there are, and r_beacon_second if it holds, in hours of the player's day", "source": "game:beacon_share_total"}
+{"stretch": "v-5", "from": "r_piece_claim", "source": "rate:v-3/r_piece_claim"}
+{"stretch": "v-5", "from": "r_hold_piece, in hours of the player's day, with the unit", "source": "rate:v-5/r_hold_piece", "as": "count:hour"}
+{"stretch": "v-5", "from": "r_sorrel_hands, in hours of the player's day", "source": "rate:v-5/r_sorrel_hands"}
+{"stretch": "v-5", "from": "r_hold_roll, in hours of the player's day", "source": "rate:v-5/r_hold_roll"}
+{"stretch": "v-5", "from": "r_hold_roll and r_hold_piece together, in hours of the player's day", "source": "rate:v-5/r_hold_roll + rate:v-5/r_hold_piece"}
+{"stretch": "v-6", "from": "r_hold_roll, with r_hold_piece where the piece is in, in hours of the player's day", "source": [{"when": "holder=player & piece_in", "source": "rate:v-5/r_hold_roll + rate:v-5/r_hold_piece"}, {"when": "always", "source": "rate:v-5/r_hold_roll"}]}
+{"stretch": "v-5", "from": "r_hold_chequer, in hours of the player's day", "source": "rate:v-5/r_hold_chequer"}
+{"stretch": "v-5", "from": "r_hold_chequer and r_hold_piece together, in hours of the player's day", "source": "rate:v-5/r_hold_chequer + rate:v-5/r_hold_piece"}
+{"stretch": "v-6", "from": "r_hold_chequer, with r_hold_piece where the piece is in, in hours of the player's day", "source": [{"when": "holder=player & piece_in", "source": "rate:v-5/r_hold_chequer + rate:v-5/r_hold_piece"}, {"when": "always", "source": "rate:v-5/r_hold_chequer"}]}
+{"stretch": "v-5", "from": "r_new_claim", "source": "rate:v-3/r_new_claim"}
+{"stretch": "v-5", "from": "the hours left after three losses of r_sorrel_hands", "source": "24 - 3 * abs(rate:v-5/r_sorrel_hands)"}

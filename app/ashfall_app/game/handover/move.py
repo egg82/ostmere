@@ -128,7 +128,7 @@ def _hands(old: Economy, rows: tuple[Carry, ...],
     for who, day in days.items():
         kept = [(n, new) for n, rule in enumerate(day.rules) if (new := _goes_on(rule, to, stores, works, mixes))]
         had = only(day, [n for n, _ in kept])
-        out[who] = Day(day.active, tuple(new for _, new in kept), had.on, made=had.made, and_on=had.and_on)
+        out[who] = Day(day.active, tuple(new for _, new in kept), had.on, made=had.made, and_on=had.and_on, given=day.given)
     return tuple(mixes.values()), out
 
 
