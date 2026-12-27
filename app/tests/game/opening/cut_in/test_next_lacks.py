@@ -20,7 +20,7 @@ def queued(save: Save, wattle: int, piled: int = 0) -> View:
     stores = {**save.economy.stores, WATTLE: put(units(wattle), 0), STONES: put(units(12), 0)}
     screen = CardState(pile={WATTLE: units(piled)} if piled else {})
     economy = replace(save.economy, stores=stores, cards={**save.economy.cards, SCREEN: screen},
-                      orders=replace(save.economy.orders, queue=(QueuedRun(LINE), QueuedTap(SCREEN, 1))))
+                      orders=replace(save.economy.orders, queue=(QueuedRun(LINE), QueuedTap(SCREEN))))
     return view(replace(save, economy=economy), catalogue()[0])
 
 

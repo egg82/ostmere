@@ -6,7 +6,7 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import OPENING, PLAYER
-from ashfall_app.economy.cards import state_of
+
 from ashfall_app.economy.state import AmountMark, OnStore, QueuedRun, QueuedTap, TapRule
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.game.actions import Refusal, SetQueue, SetRules
@@ -44,7 +44,7 @@ def test_a_job_is_offered_if_and_only_if_next_and_a_rule_take_it(offered: tuple[
     assert len(later) > 50 and {made.cards[c].stages is None for c in later} == {True, False} and None in cards.values()
     wrong = list[object]()
     for card, kind in cards.items():
-        entries = {Queueing.TAP: QueuedTap(card, state_of(save.economy, card).stage + 1), Queueing.RUN: QueuedRun(card)}
+        entries = {Queueing.TAP: QueuedTap(card), Queueing.RUN: QueuedRun(card)}
         for of, entry in entries.items():
             if isinstance(queue_asked(made, town, SetQueue((entry,))), Refusal) is (of is kind):
                 wrong.append((card, kind, of))

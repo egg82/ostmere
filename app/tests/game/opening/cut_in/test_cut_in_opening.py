@@ -27,7 +27,7 @@ def cut_at(second: int) -> tuple[Save, Save]:
     save = new_save(made, 7, DAY)
     stores = {**save.economy.stores, StoreId("energy"): put(units(2), 0), StoreId("fullness"): put(units(10), 0)}
     seen = {**save.story.seen, **{BeatId(b): Since(0, 1) for b in ("t_tired", "t_hungry")}}
-    orders = replace(save.economy.orders, queue=(QueuedRun(LINE), QueuedTap(STUCK, 1)))
+    orders = replace(save.economy.orders, queue=(QueuedRun(LINE), QueuedTap(STUCK)))
     save = replace(save, economy=replace(save.economy, stores=stores, orders=orders, cards={CardId("knap_edge"): CardState(stage=2)}), story=replace(save.story, seen=seen))
     before = visit(save, made, second, True).save
     got = act(before, made, second, Send(REST, ()), before.actions)
@@ -51,7 +51,7 @@ def test_the_run_goes_on_from_its_count_after_the_cure_and_the_stuck_entry_stays
     later = advance(after, made, cured + 1).save.economy
     run = later.orders.queue[0]
     assert later.days[PLAYER].tap == LINE and isinstance(run, QueuedRun) and run.done > done
-    assert later.orders.queue[1:] == (QueuedTap(STUCK, 1),)
+    assert later.orders.queue[1:] == (QueuedTap(STUCK),)
     assert advance(advance(after, made, cut).save, made, cured + 1).save.economy == later or cut > cured
 
 

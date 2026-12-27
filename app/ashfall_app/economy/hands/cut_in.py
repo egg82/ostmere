@@ -8,6 +8,7 @@ from ..cardlife.comes_round import called_off
 from ..cardlife.parties import comes_off
 from ..cards import Wait, all_day, send, start, state_of, waits
 from ..changes import unlaid
+from ..settling.finishing import ruled_round
 from ..needs.cures import cures_shown
 from ..stages import counts_taps, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
@@ -35,6 +36,10 @@ def cuts_in(town: Town, card: Card) -> bool:
     busy = busy_with(town)
     if busy is None or busy == card.id or busy in all_day(town) or not ready(town, card):
         return False
+    return _goes_over(town, card, busy)
+
+
+def _goes_over(town: Town, card: Card, busy: CardId) -> bool:
     return (fresh_glow(town, card) and ordered(town.economy, busy)
             or cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy]))
 
@@ -74,6 +79,8 @@ def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
 
 def waits_its_turn(town: Town, card: Card) -> bool:
     """The hands are on a step or a round, this card's own too, that a tap of it doesn't cut in on."""
+    if busy_with(town) is None and (line := ruled_round(town.economy)) is not None:
+        return not (ready(town, card) and _goes_over(town, card, line))
     return busy_with(town) is not None and not cuts_in(town, card)
 
 

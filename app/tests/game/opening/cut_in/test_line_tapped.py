@@ -41,7 +41,7 @@ def lacks(save: Save, catalogue: Catalogue, card: CardId) -> Refusal | None:
 
 def test_over_a_mix_and_an_entry_that_waits_it_has_the_hands_at_once() -> None:
     """The entry before it can't begin, and stays in the queue behind it."""
-    catalogue, waits = made(), QueuedTap(DEAR, 1)
+    catalogue, waits = made(), QueuedTap(DEAR)
     save = visit(start(catalogue), catalogue, HOUR, True).save
     save = after(save, catalogue, SaveMix(MixId("m"), (CardShare(OTHER, 10_000),), "m"), RunMix(PLAYER, MixId("m")), SetQueue((waits,)))
     assert save.economy.days[PLAYER].tap is None and lacks(save, catalogue, LINE) is None

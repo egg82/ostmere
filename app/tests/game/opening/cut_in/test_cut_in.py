@@ -77,7 +77,7 @@ def test_a_cure_of_a_need_that_shows_takes_the_hands_and_the_job_goes_to_the_que
     catalogue = made(**first)
     save = tap(at_work(catalogue), catalogue, MEAL, 2 * HOUR)
     assert has_hands(save) == MEAL
-    assert save.economy.orders.queue == (QueuedTap(FIRST, 1),)
+    assert save.economy.orders.queue == (QueuedTap(FIRST),)
     work = save.economy.cards[FIRST].work
     assert work is not None and work.start_value == HAND_HOUR
 
@@ -136,7 +136,7 @@ ON = OnStore(StoreId("fat"), False, AmountMark(units(100)), AmountMark(units(200
 
 
 def by_entry(s: Save) -> Save:
-    return replace(s, economy=replace(s.economy, orders=replace(s.economy.orders, queue=(QueuedTap(SECOND, 1), QueuedTap(FIRST, 1)))))
+    return replace(s, economy=replace(s.economy, orders=replace(s.economy.orders, queue=(QueuedTap(SECOND), QueuedTap(FIRST)))))
 
 
 def by_rule(s: Save, card: CardId = FIRST) -> Save:
@@ -153,7 +153,7 @@ def test_a_job_that_an_entry_or_a_rule_that_is_on_has_gets_no_entry_of_its_own(o
 def test_a_rule_that_is_on_taps_its_card_before_the_job_comes_back() -> None:
     catalogue = made()
     save = advance(tap(by_rule(at_work(catalogue), SECOND), catalogue, MEAL, 2 * HOUR), catalogue, 3 * HOUR + 1).save
-    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (SECOND, 0, (QueuedTap(FIRST, 1),))
+    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (SECOND, 0, (QueuedTap(FIRST),))
 
 
 @pytest.mark.parametrize("first", STAGED)

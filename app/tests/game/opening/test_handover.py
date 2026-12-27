@@ -513,7 +513,7 @@ def test_what_was_taken_apart_is_told_in_the_words_for_it(begun: tuple[str, ...]
 def with_rules(*rules: MixRule | TapRule, on: tuple[int, ...] = (), mixes: tuple[Mix, ...] = ()) -> Save:
     was = before("base")
     day = Day(None, rules, on, CardId("rest"))
-    orders = replace(was.economy.orders, queue=(QueuedTap(CardId("rest"), 3),))
+    orders = replace(was.economy.orders, queue=(QueuedTap(CardId("rest"), began=2),))
     return replace(was, economy=replace(was.economy, mixes=mixes, days={PLAYER: day}, orders=orders))
 
 

@@ -95,20 +95,21 @@ def test_under_a_tenth_of_a_step_goes_with_the_next(town: Save, made: Catalogue)
         assert state.work
         there = replace(state, work=replace(state.work, start_value=int(step * (1 - part))))
         day = replace(begun.economy.days[PLAYER], tap=None, step=None)
-        save = replace(begun, economy=replace(begun.economy, cards={**begun.economy.cards, TRACK: there}, days={**begun.economy.days, PLAYER: day}))
+        save = replace(begun, economy=replace(begun.economy, cards={**begun.economy.cards, TRACK: there}, days={**begun.economy.days, PLAYER: day},
+                                              orders=replace(begun.economy.orders, queue=())))
         return done(freed(did(save, made, Send(TRACK, ())), made), TRACK)
     assert left(Fraction(2, 10)) < step * Fraction(11, 10) and 2 * step <= left(Fraction(1, 20)) < step * Fraction(21, 10)
 
 
 @pytest.mark.parametrize("card", (TRACK, WATCH))
 def test_an_entry_goes_on_step_by_step_and_a_rule_has_its_turn_between(town: Save, made: Catalogue, card: CardId) -> None:
-    listed = did(town, made, SetQueue((QueuedTap(card, 1),)))
+    listed = did(town, made, SetQueue((QueuedTap(card),)))
     assert hands(listed) == card
     ruled = on(did(listed, made, SetRules(PLAYER, (TapRule(HOLDS, FLOOR),))), made, 60)
     assert hands(ruled) == card, "the step that Next started is finished first"
     later = freed(ruled, made, 300 if card == WATCH else 60)
     assert hands(later) == FLOOR and at_notch(later, made, card, 1)
-    assert later.economy.orders.queue == (QueuedTap(card, 1),)
+    assert later.economy.orders.queue == (QueuedTap(card),)
     freely = on(listed, made, int(a_step(made, card) * Fraction(3, 2) / RATE_SCALE))
     assert hands(freely) == card and done(freely, card) > a_step(made, card) * Fraction(5, 4)
 
@@ -122,7 +123,7 @@ def test_everybodys_hands_bring_the_notch_nearer(town: Save, made: Catalogue) ->
     assert helped.economy.time < alone.economy.time and done(helped, FLOOR) >= a_step(made, FLOOR)
 
 
-NEXT: tuple[Queued, ...] = (QueuedTap(TRACK, 1), QueuedTap(FLOOR, 1))
+NEXT: tuple[Queued, ...] = (QueuedTap(TRACK), QueuedTap(FLOOR))
 RULES: tuple[Rule, ...] = (TapRule(HOLDS, TRACK),)
 WAYS: dict[str, tuple[Action, ...]] = {"tap": (Send(TRACK, ()),), "next": (SetQueue(NEXT),), "rule": (SetRules(PLAYER, RULES),),
                                       "all": (Send(FLOOR, ()), SetQueue(NEXT), SetRules(PLAYER, RULES)), "round": (Send(WATCH, ()), SetQueue(NEXT))}
@@ -177,7 +178,7 @@ def test_a_step_and_a_round_are_finished_before_any_other_tap(town: Save, made: 
     for action in (Send(FLOOR, ()), round_of(save, WOOD)):
         got = act(save, made, save.economy.time, action, save.actions)
         assert isinstance(got, Refusal) and got.why is Why.BUSY and got.card == busy
-    assert seen(save, made, FLOOR).may_queue and hands(did(save, made, SetQueue((*save.economy.orders.queue, QueuedTap(FLOOR, 1))))) == busy
+    assert seen(save, made, FLOOR).may_queue and hands(did(save, made, SetQueue((*save.economy.orders.queue, QueuedTap(FLOOR))))) == busy
 
 
 def test_a_round_of_the_slowest_line_is_a_quarter_of_its_thing_in_an_hour(town: Save, made: Catalogue) -> None:
