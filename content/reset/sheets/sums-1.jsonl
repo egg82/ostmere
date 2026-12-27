@@ -29,7 +29,6 @@
 {"stretch": "i-2", "from": "pelts for a won hunt", "source": "pays:hunt_wolf.pelts"}
 {"stretch": "i-2", "from": "rate r_edward_cord, or r_edward_cord_spike", "source": [{"when": "spear_iron=spike", "source": "rate:i-2/r_edward_cord_spike"}, {"when": "always", "source": "rate:i-2/r_edward_cord"}]}
 {"stretch": "i-2", "from": "rate r_edward_fire", "source": "rate:i-2/r_edward_fire"}
-{"stretch": "i-2", "from": "r_hand_share", "source": "rate:i-2/r_hand_share"}
 {"stretch": "i-2", "from": "rate r_mary_wall, in words", "source": "rate:i-2/r_mary_wall", "as": "fraction"}
 {"stretch": "i-2", "from": "rate r_rack_smoke", "source": "rate:i-2/r_rack_smoke"}
 {"stretch": "i-2", "from": "seed beds dug in this stage on o_mary=left, in words", "source": "game:bed_beds"}
@@ -492,15 +491,6 @@
 {"stretch": "iii-4", "from": "bar_way_2, as bar_2.2 writes it", "source": "say:bar_way_2"}
 {"stretch": "iii-4", "from": "bar_way_3, as bar_3.6 writes it", "source": "say:bar_way_3"}
 {"stretch": "iii-4", "from": "cost:o_bar_1.clean.iron, in words", "source": "cost:o_bar_1.clean.iron"}
-{"stretch": "iii-4", "from": "cost:o_bar_1.clean.percent_of_your_day", "source": "cost:o_bar_1.clean.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_1.collar.percent_of_your_day", "source": "cost:o_bar_1.collar.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_1.split.percent_of_your_day", "source": "cost:o_bar_1.split.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_2.clean.percent_of_your_day", "source": "cost:o_bar_2.clean.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_2.collar.percent_of_your_day", "source": "cost:o_bar_2.collar.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_2.split.percent_of_your_day", "source": "cost:o_bar_2.split.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_3.clean.percent_of_your_day", "source": "cost:o_bar_3.clean.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_3.collar.percent_of_your_day", "source": "cost:o_bar_3.collar.percent_of_your_day / 100", "as": "fraction"}
-{"stretch": "iii-4", "from": "cost:o_bar_3.split.percent_of_your_day", "source": "cost:o_bar_3.split.percent_of_your_day / 100", "as": "fraction"}
 {"stretch": "iii-4", "from": "dress_stone's makes, cut_stone", "source": "makes:dress_stone.cut_stone"}
 {"stretch": "iii-4", "from": "how many live in the town, in words", "source": "people:town"}
 {"stretch": "iii-4", "from": "o_anchor, in words", "source": "say:o_anchor"}
@@ -513,7 +503,7 @@
 {"stretch": "iii-4", "from": "r_deep_paper", "source": "rate:iii-4/r_deep_paper"}
 {"stretch": "iii-4", "from": "r_feed_1", "source": "rate:iii-4/r_feed_1"}
 {"stretch": "iii-4", "from": "r_feed_cost", "source": "abs(rate:iii-4/r_feed_cost)"}
-{"stretch": "iii-4", "from": "r_greens_share, as a percent", "source": "rate:iii-4/r_greens_share"}
+{"stretch": "iii-4", "from": "r_greens_share", "source": "rate:iii-4/r_greens_share"}
 {"stretch": "iii-4", "from": "r_gums_slow", "source": "rate:iii-4/r_gums_slow"}
 {"stretch": "iii-4", "from": "r_gums_table", "source": "rate:iii-4/r_gums_table"}
 {"stretch": "iii-4", "from": "r_moves", "source": "rate:iii-4/r_moves"}
@@ -753,7 +743,7 @@
 {"stretch": "iii-8", "from": "r_camp_far", "source": "rate:iii-8/r_camp_far"}
 {"stretch": "iii-8", "from": "r_camp_near", "source": "rate:iii-8/r_camp_near"}
 {"stretch": "iii-8", "from": "r_camp_ruddle", "source": "rate:iii-8/r_camp_ruddle"}
-{"stretch": "iii-8", "from": "r_claim_2, as a percent", "source": "rate:iii-8/r_claim_2"}
+{"stretch": "iii-8", "from": "r_claim_2", "source": "rate:iii-8/r_claim_2"}
 {"stretch": "iii-8", "from": "r_haul_arch", "source": "rate:iii-8/r_haul_arch"}
 {"stretch": "iii-8", "from": "r_haul_arch_red", "source": "abs(rate:iii-8/r_haul_arch_red)"}
 {"stretch": "iii-8", "from": "r_haul_melt", "source": "rate:iii-8/r_haul_melt"}
@@ -774,9 +764,9 @@
 {"stretch": "iii-8", "from": "r_fed_bed_low", "source": "rate:iii-8/r_fed_bed_low", "as": "words"}
 {"stretch": "iii-8", "from": "r_price_split, as a percent more", "source": "rate:iii-8/r_price_split * 100"}
 {"stretch": "iii-8", "from": "r_run_pelts divided by r_run_wraps, in digits", "source": "rate:iii-8/r_run_pelts / rate:iii-8/r_run_wraps"}
-{"stretch": "iii-8", "from": "r_run_share, as a percent", "source": "-rate:iii-8/r_run_share * 100"}
-{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), less r_claim_2, as a percent", "source": "game:day_left_pct"}
-{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), as a percent", "source": "game:day_left_first_pct"}
+{"stretch": "iii-8", "from": "r_run_share, in hours of the player's day", "source": "-rate:iii-8/r_run_share * 24"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), less r_claim_2, in hours", "source": "game:day_left"}
+{"stretch": "iii-8", "from": "what no claim has of the player's day now, as the day bar counts it (SC42), in hours", "source": "game:day_left_first"}
 {"stretch": "iii-9", "from": "iii-8 r_bundles_rot, as a percent", "source": "rate:iii-8/r_bundles_rot * 100"}
 {"stretch": "iii-9", "from": "r_feast_slow, as a percent", "source": "abs(rate:iii-9/r_feast_slow)"}
 {"stretch": "iii-9", "from": "r_fed_hearth_low, as a percent", "source": "rate:iii-9/r_fed_hearth_low * 100"}

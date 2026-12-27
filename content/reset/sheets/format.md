@@ -247,7 +247,8 @@ game:<name>                  anything else only the game knows
 - `cost` is paid once, when the answer is given. Where it depends on something it is a list of `{"when", "cost"}`, read as a card's `inputs` are. What an answer costs every day or night is a rate that reads how things stand now, so it
   holds for a changed answer and for `left` as well.
 - A cost in hand-hours is a line in the mix that is worked off first, by the people it names or else by the town. It takes all that the standing claims leave of their day until it is done. `own_days` claims the player's share for that long. Neither greys an answer, and what the answer does starts at once.
-  Both come after the standing claims on the day and before the shares the player sets, and so does a cost in `hours_of_your_work`, or in `percent_of_your_day` in the acts that still have it. What doesn't fit runs on into the next day.
+  Both come after the standing claims on the day and before the shares the player sets, and so does a cost in `percent_of_your_day`, in the acts that still have it. What doesn't fit runs on into the next day.
+- A cost in `hours_of_your_work` is work of the player's own and never one block of a day. As the answer is given it goes to the top of Next under the answer's name, as an answer's job does (SC81), in as many steps as a stage of that many hours has (SC23), and a tap elsewhere or a rule has its turn between them. What the answer does starts at once, as with any cost.
 - `claimed_by` on an answer names the rate of the same sheet that takes its cost. The answer shows the cost and charges nothing.
 - Where an answer opens a card that takes the same things, the card is the price and the answer has none.
 - `"soon": true` on `left`: left as soon as the player has looked in and gone past it, not a day later. For a question that can't wait for morning.
@@ -311,7 +312,7 @@ game:<name>                  anything else only the game knows
 - `inputs` is what each stage takes and `work_hh` the building itself, in hand-hours a stage. Gathering is worked out from the
   inputs at the rates in `numbers/units.md`. Where the price depends on something, `inputs` is a list of `{"when", "inputs"}`: the
   first that holds is used and the last is `always`. `work_hh` and `skill` may be lists of `{"when", "work_hh"}` and `{"when", "skill"}`, read the same way, and a stage with no work and no price is done at once. A stage's price is taken whole as its work starts, once: at the tap, on a card the player taps, in the opening too. Only a standing card takes as it goes. `"stages": null` can be done as often as the player likes, and `brings` says what for. The player can take its people off it between one trip and the next.
-- Where two builds want the same store and it can't pay both, the one higher in the mix is paid first. They start in story order, and the player can move them.
+- Where two builds want the same store and it can't pay both, the one higher in the mix is paid first. They start in story order, and the player can move them with the handle that every ordered list has (SC23).
 - What a party eats is part of the card's price, with whatever a rate adds to it. It is taken as they leave, by the settings of that moment, and a party that can't pay doesn't go.
   A rate that sets what a walk needs from a store stands in place of the card's own price in that store, and rates that add to it come on top.
   A rate with `"as_they_leave": true` takes from its store as the party leaves too, as far as the store has it, but is no price and stops nobody. Any other rate on a store is counted when the thing it is `for` happens.
@@ -405,7 +406,7 @@ A card with `"kind": "standing"` is a line in the mix that goes on for as long a
 - `leaves` in the `acts` of a card's pay is what that pay never takes the pool it draws from below. With no more than that in the pool the card isn't offered (EN112).
 - `stage:` of a standing card is 1 from its first hand-hour. `sheets.py play` counts no takes or makes, except a card's `brings`.
 - An item in `ui-words.jsonl` that no standing card makes says in `comes_by` what fills it: a `job`, a `scene`, `find`, or `claim` where it is hours, places or carts and no store at all.
-- An item that comes by `find` is put by for one use and then gone, whoever brings it. It has no cap, and no rate on it runs by the hour, day, night or week (SC46).
+- An item that comes by `find` is put by for one use or a few and then gone, whoever brings it. It has no cap, and no rate on it runs by the hour, day, night or week (SC46).
 - `"rounds": "up"` on an item in `ui-words.jsonl`: wherever the page says how much of it is held, a part counts as a whole one. Prices, the bars of a need, the levels a rule waits for and percentages go by what is really there.
 
 ## Crews and the season's bill

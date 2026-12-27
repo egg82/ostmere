@@ -263,8 +263,8 @@
 {"id": "o_teller_2.left", "in": "o_teller_2=left", "seq": 1, "who": "kate", "when": "always", "text": "Is that not yet, or did you not hear me?", "from": "new"}
 {"id": "btn_asking_told", "in": "card:btn_asking_told", "seq": 1, "who": "telling", "when": "asker=john", "text": "\"I'll tell her what you meant.\"", "from": "new"}
 {"id": "btn_asking_told.v2", "in": "card:btn_asking_told", "seq": 1, "who": "telling", "when": "always", "text": "\"He was trying to ask you to marry him.\"", "from": "new"}
-{"id": "card_asking_told", "in": "card:card_asking_told", "seq": 1, "who": "telling", "when": "asker=john", "text": "You tell Elizabeth what he was trying to ask. She'll do the rest of it herself, and everybody will hear about it.", "from": "new"}
-{"id": "card_asking_told.v2", "in": "card:card_asking_told", "seq": 1, "who": "telling", "when": "always", "text": "Tell her what he meant. She'll do the rest of it herself, and everybody will hear about it.", "from": "new"}
+{"id": "card_asking_told", "in": "card:card_asking_told", "seq": 1, "who": "telling", "when": "asker=john", "text": "You tell Elizabeth what he was trying to ask. She'll do the rest of it herself.", "from": "new"}
+{"id": "card_asking_told.v2", "in": "card:card_asking_told", "seq": 1, "who": "telling", "when": "always", "text": "Tell her what he meant. She'll do the rest of it herself.", "from": "new"}
 {"id": "btn_asking_again", "in": "card:btn_asking_again", "seq": 1, "who": "telling", "when": "asker=john", "text": "\"Try again, and leave out the road.\"", "from": "new"}
 {"id": "btn_asking_again.v2", "in": "card:btn_asking_again", "seq": 1, "who": "telling", "when": "always", "text": "\"I'll tell him to try again.\"", "from": "new"}
 {"id": "card_asking_again", "in": "card:card_asking_again", "seq": 1, "who": "telling", "when": "asker=john", "text": "He goes back and asks her himself. He'll have to do it at the far table, in front of everybody who eats there.", "from": "new"}

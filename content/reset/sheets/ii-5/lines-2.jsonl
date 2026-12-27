@@ -146,7 +146,7 @@
 {"id": "john_finds.4", "in": "john_finds", "seq": 4, "who": "john", "when": "always", "text": "There's another pack past there, lying up in the trees. It's a day's walk.", "from": "new"}
 {"id": "john_finds.5", "in": "john_finds", "seq": 5, "who": "lucy", "when": "always", "text": "What are they doing?", "from": "new"}
 {"id": "john_finds.6", "in": "john_finds", "seq": 6, "who": "john", "when": "always", "text": "They're sitting down.", "from": "new"}
-{"id": "clear_turn.1.post", "in": "clear_turn", "seq": 1, "who": "telling", "when": "lettice_is=post", "text": "There's no wind. Every roof has a white edge on it, and there's a skin of ice on the trough. Lettice has walked in from the Ashwood post to see if she was right.", "from": "new"}
+{"id": "clear_turn.1.post", "in": "clear_turn", "seq": 1, "who": "telling", "when": "lettice_is=post", "text": "There's no wind. Every roof has a white edge on it, and there's a skin of ice on the trough. Lettice has walked in from the Ashwood post.", "from": "new"}
 {"id": "clear_turn.1", "in": "clear_turn", "seq": 1, "who": "telling", "when": "always", "text": "There's no wind. Every roof has a white edge on it, and there's a skin of ice on the trough.", "from": "new"}
 {"id": "clear_turn.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "pack_sits", "text": "The wolves have white backs.", "from": "new"}
 {"id": "clear_turn.2.2", "in": "clear_turn", "seq": 2, "who": "telling", "when": "always", "text": "", "from": "new", "silent": true}

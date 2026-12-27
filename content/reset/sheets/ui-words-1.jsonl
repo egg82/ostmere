@@ -9,12 +9,12 @@
 {"id": "meat", "kind": "item", "text": "meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "smoked_strips", "kind": "item", "text": "smoked strip", "plural": "smoked strips", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "dried_caps", "kind": "item", "text": "dried mushroom", "plural": "dried mushrooms", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "find"}
-{"id": "walked_meat", "kind": "item", "text": "walked meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-1/screen.702", "comes_by": "job"}
+{"id": "walked_meat", "kind": "item", "text": "walked meat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-1/screen.702", "comes_by": "find"}
 {"id": "meals", "kind": "item", "text": "meal", "plural": "meals", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-7/screen.1611"}
 {"id": "cord", "kind": "item", "text": "cord", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
 {"id": "pelts", "kind": "item", "text": "pelt", "plural": "pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
-{"id": "wolf_pelts", "kind": "item", "text": "good wolf pelt", "plural": "good wolf pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "job"}
-{"id": "singed_coats", "kind": "item", "text": "singed coat", "plural": "singed coats", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "scene"}
+{"id": "wolf_pelts", "kind": "item", "text": "good wolf pelt", "plural": "good wolf pelts", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "find"}
+{"id": "singed_coats", "kind": "item", "text": "singed coat", "plural": "singed coats", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "find"}
 {"id": "hides", "kind": "item", "text": "hide", "plural": "hides", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "fat", "kind": "item", "text": "fat", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-1/card_city_walk_text"}
 {"id": "beams", "kind": "item", "text": "beam", "plural": "beams", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "find"}
@@ -29,10 +29,10 @@
 {"id": "barley_seed", "kind": "item", "text": "barley seed", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "find"}
 {"id": "flat_cakes", "kind": "item", "text": "flat cake", "plural": "flat cakes", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
 {"id": "fish", "kind": "item", "text": "fish", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "job"}
-{"id": "wolf_hair", "kind": "item", "text": "wolf hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "job"}
-{"id": "mourner_hair", "kind": "item", "text": "mourner's hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "scene"}
+{"id": "wolf_hair", "kind": "item", "text": "wolf hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/B23.9", "comes_by": "find"}
+{"id": "mourner_hair", "kind": "item", "text": "mourner's hair", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new", "comes_by": "find"}
 {"id": "dust", "kind": "item", "text": "moth dust", "unit": "measures", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-5/moths.11", "comes_by": "job"}
-{"id": "road_iron", "kind": "item", "text": "road-iron", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-6/card_latches.2", "comes_by": "scene"}
+{"id": "road_iron", "kind": "item", "text": "road-iron", "unit": "pieces", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:ii-6/card_latches.2", "comes_by": "find"}
 {"id": "old_iron", "kind": "item", "text": "old iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iii-5/card_rebuild_deep", "comes_by": "scene"}
 {"id": "iron", "kind": "item", "text": "iron", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "sheet:iv-7/card_road_1_text"}
 {"id": "ore", "kind": "item", "text": "ore", "where": "stores, card needs, costs", "serves": "SC14 SC18 SC46", "from": "new"}
@@ -176,8 +176,7 @@
 {"id": "queue_store", "kind": "state", "text": "{store} {n}", "where": "the work page's list of what the player's hands do next, what ends a mix", "serves": "SC22", "from": "new"}
 {"id": "queue_share", "kind": "state", "text": "{store} {n}% full", "where": "the work page's list of what the player's hands do next, what ends a mix", "serves": "SC22", "from": "new"}
 {"id": "queue_skill", "kind": "state", "text": "{skill} {n}", "where": "the work page's list of what the player's hands do next, what ends a mix", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.goal.level"}
-{"id": "queue_remove", "kind": "button", "text": "Remove", "where": "the work page's list of what the player's hands do next", "serves": "SC22", "from": "new"}
-{"id": "when_ready", "kind": "button", "text": "When ready", "where": "a card that can't be started yet: puts it in the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.when_ready"}
+{"id": "when_ready", "kind": "button", "text": "Add to Next", "where": "a job that can start, or waits only for stores or the hands: puts one more of it in the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.when_ready"}
 {"id": "queued", "kind": "state", "text": "in Next", "where": "a card that is in that list, in place of When ready", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.queue.queued"}
 {"id": "queue_plan", "kind": "button", "text": "Next mix", "where": "work page, after a plus: adds a mix to the list under Next. Only once the player has two mixes", "serves": "SC22", "from": "new"}
 {"id": "stint_run", "kind": "state", "text": "Run until…", "where": "work page, the plan that adds a mix to the list under Next", "serves": "SC22", "from": "today:app/ashfall_app/rules/opening.toml#ui.stint.run"}

@@ -33,3 +33,4 @@
 {"id": "baldwin_thumb", "kind": "flag", "mark_of": "baldwin", "about": "Baldwin's left thumb is crooked for good, and every notch he cuts leans.", "read_later": ["iii-2", "iv-1", "the-close"]}
 {"id": "o_care", "kind": "choice", "values": ["hands", "broth", "left"], "about": "The first answer to how John is looked after. left: he heals by himself.", "read_later": ["iii-2", "the-close"]}
 {"id": "care_way", "kind": "choice", "values": ["hands", "broth", "alone"], "about": "How John is being looked after now.", "read_later": ["iii-2", "iii-3", "iv-1"]}
+{"id": "fat_out", "kind": "flag", "odd": true, "about": "There is no fat in the store, and what comes in leaves at least one of these with none. Salve stops first, then the pot, and the lamps below ground last. The player can change that order on the store's page (SC82).", "goes_out": [{"when": "always", "rates": ["iii-1/r_fat_salve_wants", "iii-1/r_fat_pot_wants", "iii-1/r_fat_galleries"]}]}
