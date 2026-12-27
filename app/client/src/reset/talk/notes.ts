@@ -2,8 +2,8 @@
 // over the page beside its thing, which glows, and it goes where its thing goes. A thing past the screen's edge is pointed to from
 // there, and one on another tab from that tab's mark; neither holds back a note whose thing is in sight. A note goes with its cross,
 // or when its thing is used: every tap and every done action comes here.
-// It may lie over things to tap, so it comes in only with no finger down and none just lifted (work/press.ts). A scene and a sheet have
-// the page to themselves.
+// It comes in only with no finger down and none just lifted (work/press.ts). A scene and a sheet have the page to themselves. One that
+// has no room waits, its thing unlit and the next behind it; after a whole visit of that (waited.ts) it may lie over things to tap.
 import type { Wire } from "../../api/reset";
 import { bringIntoView, el } from "../../ui/dom";
 import { wide } from "../frame/scroll";
@@ -16,13 +16,14 @@ import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
 import { covered, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
+import { Waited } from "./waited";
 
 type Note = Wire["Note"];
 
 type Due = Found & { readonly n: Note };
 
 const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
-/** What a note lies on only for want of room is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
+/** What a note lies on only once it has waited a visit is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
 const PRESSED = "button, [role=\"button\"], [role=\"tab\"]";
 const pressed = (n: HTMLElement): boolean => !(n as HTMLButtonElement).disabled && n.getAttribute("aria-disabled") !== "true"
   && !(n.classList.contains("card-tap") && ["unready", "goal"].some((c) => n.parentElement!.classList.contains(c)));
@@ -47,6 +48,7 @@ export class Notes {
   private readonly box = el("div", "note");
   private readonly say = el("div", "heard-only note-said");
   private readonly mention = new Mention();
+  private readonly waited = new Waited();
   private up: Due | null = null;
   private latest: { ctx: ScreenContext; view: View } | null = null;
   private since: number | null = null;
@@ -96,30 +98,32 @@ export class Notes {
     this.draw();
   }
 
-  /** Puts up the note whose turn it is and places it, or takes the box away. One that finds no place holds nobody back (ruling 634). */
+  /** Puts up the note whose turn it is and places it, or takes the box away. One that finds no place holds the next back (921). */
   private draw(): void {
     if (!this.latest) return;
     const { ctx, view } = this.latest;
     window.clearTimeout(this.timer);
+    if (document.visibilityState !== "hidden") this.waited.here();
     if (covered()) return this.clear();
     const rank = (d: Due): number => (d.n.line === this.up?.n.line && d.at !== "tab" ? -1 : RANK[d.at]);
     const due = this.mention.among(view).filter((n) => !this.gone.has(n.line))
       .flatMap((n): Due[] => { const found = thingOf(view, n); return found ? [{ ...found, n }] : []; }).sort((a, b) => rank(a) - rank(b));
-    for (const one of due) {
-      if (this.comes(one)) {
-        this.since ??= this.press.now();
-        const wait = this.press.wait(this.since);
-        if (wait > 0) {
-          this.clear();
-          this.timer = window.setTimeout(() => this.draw(), wait);
-          return;
-        }
+    const one = due[0];
+    if (one && this.comes(one)) {
+      this.since ??= this.press.now();
+      const wait = this.press.wait(this.since);
+      if (wait > 0) {
+        this.clear();
+        this.timer = window.setTimeout(() => this.draw(), wait);
+        return;
       }
-      if (this.stand(ctx, view, one)) { this.since = null; return; }
     }
-    this.clear();
     this.since = null;
-    if (due[0]) this.light(view, due[0]);
+    if (one && this.stand(ctx, view, one)) return;
+    this.clear();
+    if (!one) return;
+    this.up = one;   // its turn stays its own, wherever its thing goes
+    this.waited.waits(one.n.line);
   }
 
   /** Whether this would come in where none stood: another note, or the same by its thing after its tab. */
@@ -133,6 +137,7 @@ export class Notes {
     if (n.line !== this.box.dataset["note"]) this.fill(ctx, view, n);
     this.box.hidden = false;
     if (!this.place(due)) { this.box.hidden = true; return false; }
+    this.waited.found(n.line);
     this.light(view, due);
     const words = this.box.querySelector(".note-words")!;
     const button = EDGE[due.at] !== undefined && !words.querySelector(".way");
@@ -165,6 +170,7 @@ export class Notes {
   private dismiss(ctx: ScreenContext, line: string): void {
     const thing = this.up?.thing;
     this.gone.add(line);
+    this.waited.forget(line);
     ctx.actions.look({ note_ids: [line] }).catch(() => undefined);   // one that doesn't arrive is up again the next time
     this.draw();
     const button = thing?.matches("button") ? thing : thing?.querySelector<HTMLElement>("button");
@@ -222,7 +228,7 @@ export class Notes {
     let best: { spot: Spot; cost: number; width: number } | null = null;
     for (const width of WIDTHS) {
       this.box.style.width = `${Math.min(width, round.screen.width)}px`;
-      const found = placeBy(by, this.size(), round, EDGE[at]);
+      const found = placeBy(by, this.size(), round, EDGE[at], this.waited.through(due.n.line));
       if (found && (!best || found.cost < best.cost)) best = { ...found, width };
     }
     if (!best) { this.stood = null; return false; }
@@ -250,7 +256,10 @@ export class Notes {
   used(ctx: ScreenContext, view: View, to: Used, id: string): void {
     const lines = this.mention.among(view).filter((n) => !this.gone.has(n.line) && n.beside?.to === to && n.beside.id === id).map((n) => n.line);
     if (lines.length === 0) return;
-    for (const line of lines) this.gone.add(line);
+    for (const line of lines) {
+      this.gone.add(line);
+      this.waited.forget(line);
+    }
     ctx.actions.look({ note_ids: lines }).catch(() => undefined);
     window.setTimeout(() => ctx.done(), this.press.wait(this.press.now()));
   }

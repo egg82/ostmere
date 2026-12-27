@@ -1,6 +1,6 @@
 // Where a lesson's box goes (SC53), apart from the page: beside its thing, whole and inside the screen, never over what is `never` to
-// be covered. On empty ground, else on a group's heading, else on what can't be pressed now; only where none of these has room over
-// what can, as few as may be.
+// be covered. On empty ground, else on a group's heading, else on what can't be pressed now; where none of these has room it waits,
+// and one that has waited a visit comes over what can, as few as may be.
 export interface Box { readonly left: number; readonly top: number; readonly width: number; readonly height: number }
 export type Side = "under" | "over" | "right" | "left";
 export interface Spot { readonly left: number; readonly top: number; readonly side: Side }
@@ -32,13 +32,14 @@ function past(box: Box, down: boolean, never: readonly Box[]): Box {
 }
 
 /** The best spot for a box of this size and its cost: how many things to tap it covers, of those alike how many headings, and more
- *  than all of the things to tap where it stands past a bar and not right beside the thing. A place over what can be pressed costs
- *  more than any that leaves it all clear. Null: no side has a place, and the note waits. */
-export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES): { spot: Spot; cost: number } | null {
+ *  than all of the things to tap where it stands past a bar and not right beside the thing. A place over what can be pressed is for
+ *  one that has `waited` alone, and costs more than any that leaves it all clear. Null: no side has a place, and the note waits. */
+export function placeBy(thing: Box, size: Size, round: Round, sides: readonly Side[] = SIDES, waited = false): { spot: Spot; cost: number } | null {
   const clear = bestBy(thing, size, round, sides);
   if (clear) return clear;
-  const any = bestBy(thing, size, { ...round, ready: [] }, sides, true);
-  return any && { spot: any.spot, cost: any.cost + 2 * (round.taps.length + 1) };
+  const dearer = (got: ReturnType<typeof bestBy>, by: number): ReturnType<typeof bestBy> => got && { spot: got.spot, cost: got.cost + by * (round.taps.length + 1) };
+  return dearer(bestBy(thing, size, round, sides, true), 2)
+    ?? (waited ? dearer(bestBy(thing, size, { ...round, ready: [] }, sides, true), 4) : null);
 }
 
 /** Under or over, it goes past what of `ready` can be tapped now, and no side of it lies on that. `held`: one that runs off the
