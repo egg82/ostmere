@@ -163,7 +163,7 @@ function shareRow(ctx: ScreenContext, ref: Ref, on: Hooks, moves: Moves): Made {
       [at, told] = [r.share, r.said];
       grip.draw(keyOf(r.ref));
       open = r.open;
-      node.className = `mt ${hueOf(r.order)}${r.open ? " open" : ""}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${at === 0 ? " none" : ""}`;
+      node.className = `mt ${hueOf(r.order)}${r.open ? " open" : ""}${r.gone ? " gone" : ""}${r.finished && !r.gone ? " finished" : ""}${at === 0 ? " none" : ""}${r.waits.length > 0 ? " waits" : ""}`;
       tap.hidden = right.hidden = chev.hidden = r.open;
       top.hidden = does.hidden = keys.hidden = !r.open;
       waits.replaceChildren(...r.waits);

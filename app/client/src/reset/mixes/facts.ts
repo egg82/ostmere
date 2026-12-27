@@ -3,6 +3,9 @@ import type { Wire } from "../../api/reset";
 import { heldAt } from "../shell/amounts";
 import { days, hoursOf, lasting, span } from "../shell/clock";
 import type { ScreenContext, View } from "../shell/screen";
+import { waitLines } from "../shell/refusal";
+import { worked } from "../work/facts";
+import { el } from "../../ui/dom";
 import { idleOf, keyOf, refOf, shareIn, wholes, WHOLE, type Part, type Ref } from "./shares";
 
 type Moving = { rate: number; fills_at: number | null; empties_at: number | null; untimed?: boolean };
@@ -67,6 +70,23 @@ export function until(ctx: ScreenContext, store: View["stores"][number], s: Movi
   }
   if (at <= ctx.now()) return { word: full ? "full" : "store_empty" };
   return { word: full ? "fills" : "empties", d: at - ctx.now(), about: store.carted === 0 && seen !== null && at > seen };
+}
+
+/** Why each job of a mix can't run, by its card: what the day says waits, else that its stores are full, as its tile does (907 b). */
+export function rowWaits(ctx: ScreenContext, view: View, day: View["days"][number] | undefined): (card: string) => HTMLElement[] {
+  const told = waitLines(ctx, day);
+  return (id) => {
+    const lines = told(id), card = view.cards.find((c) => c.card === id);
+    if (lines.length > 0 || !card || worked(view, card)) return lines;
+    return card.no_room ? [el("p", "why-not", ctx.word("store_full", { item: card.gives.map((g) => g.name).join(", ") }))] : [];
+  };
+}
+
+/** Of each part of a mix, whether it is a job that can't run: finished, or its row says why. */
+export function stalled(ctx: ScreenContext, view: View, day: View["days"][number] | undefined, parts: readonly Part[]): boolean[] {
+  const why = rowWaits(ctx, view, day);
+  const done = new Set(view.mixes.flatMap((m) => m.parts).flatMap((p) => (p.kind === "card" && p.finished ? [p.card] : [])));
+  return parts.map((p) => p.kind === "card" && (done.has(p.card) || why(p.card).length > 0));
 }
 
 export interface DayLines { claimed: number; claims: Wire["Claim"][]; words: { text: string; over: boolean }[]; over: boolean }

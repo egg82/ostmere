@@ -8,7 +8,7 @@ import { PERCENT, WHOLE, type Part } from "./shares";
 export const HUES = 6;
 export const hueOf = (order: number): string => `hue-${order % HUES}`;
 
-export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null; idle: ReturnType<typeof idleIn> }
+export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null; idle: ReturnType<typeof idleIn>; still: readonly boolean[] }
 
 /** `drag` gets which border, and where to in basis points of the day; `going` says that this drag has changed something already. True: it did now. */
 export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, going: boolean) => boolean, pick: (order: number) => void): { node: HTMLElement; draw(shown: BarShown): void } {
@@ -46,7 +46,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
     return { node };
   }
 
-  function draw({ bar, parts, chosen, idle }: BarShown): void {
+  function draw({ bar, parts, chosen, idle, still }: BarShown): void {
     const day = bar ? dayLines(ctx, bar) : null;
     const length = Math.max(WHOLE, day?.claimed ?? 0);
     const wide = (share: number): string => `${(share / length) * 100}%`;
@@ -60,7 +60,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
     made = keyed(segs, lie, (s) => s.key, made, () => ({ node: el("div") }));
     for (const s of lie) {
       const seg = made.get(s.key)!.node;
-      seg.className = `mix-seg ${hueOf(s.order)}${s.key === chosen ? " chosen" : ""}${idle.empty[s.order] ? " empty" : ""}`;
+      seg.className = `mix-seg ${hueOf(s.order)}${s.key === chosen ? " chosen" : ""}${idle.empty[s.order] || still[s.order] ? " empty" : ""}`;
       seg.style.left = wide(s.from);
       seg.style.width = wide(s.share);
     }
