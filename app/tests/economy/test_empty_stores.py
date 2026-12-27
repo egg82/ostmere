@@ -155,7 +155,7 @@ def test_the_real_uses_of_fat_go_out_in_the_order_the_sheet_says(made: Catalogue
     facts: dict[Name, Value] = {(Fact.OPENED, "iii-1"): True, (Fact.SEEN, "first_shift"): True, (Fact.DONE, "first_face"): True,
                                 (Fact.STATE, "o_kitchen"): "stewpot", **COOKING}
     pot, salve, lamps = "iii-1/r_fat_pot_wants", "iii-1/r_fat_salve_wants", "iii-1/r_fat_galleries"
-    short = begun(holding(fat=0, meals=0, roots=100, meat=100, dry_wood=100), made, facts, {"pot_stew": "3/2"})
+    short = begun(holding(fat=0, meals=0, roots=100, meat=100, dry_wood=100), made, facts, {"pot_stew": "3/4"})
     assert drawn(short, "fat") == {lamps: 1, pot: Fraction(1, 2), salve: 0}
     assert (counted(short, "fat_out"), counted(short, "no_fat")) == (True, True)
     assert set(now_of(made, begin(made), short.now()).out) == {salve}

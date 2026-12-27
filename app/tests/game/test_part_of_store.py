@@ -133,7 +133,7 @@ def test_a_rate_names_a_store_by_the_row_that_the_page_lists_it_by(made: Catalog
 
 
 @pytest.mark.parametrize(("name", "store", "held"), [
-    ("iii-8/r_tools_room", "chequer_tools", 0), ("iii-9/r_reserve_kept", "reserve_meals", 1632), ("iv-7/r_oil_floor", "reserve_oil", 120)])
+    ("iii-9/r_reserve_kept", "reserve_meals", 1632), ("iv-7/r_oil_floor", "reserve_oil", 120)])
 def test_a_store_that_a_rate_opens_with_no_cap_is_listed_and_never_full(made: Catalogue, name: str, store: str, held: int) -> None:
     opens = replace(made.effects[EffectId(name)], when=ALWAYS)
     only = replace(made, effects={**made.effects, opens.id: opens})

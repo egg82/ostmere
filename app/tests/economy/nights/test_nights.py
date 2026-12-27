@@ -96,7 +96,7 @@ def test_the_real_yard_takes_its_whole_night(made: Catalogue) -> None:
 def test_the_real_yard_has_its_equal_part_and_the_rest_goes_down_the_list(made: Catalogue) -> None:
     cooking = {**YARD, (Fact.OPENED, "i-1"): True, (Fact.OPENED, "i-7"): True, (Fact.DONE, "hang_pot"): True}
     empty = holding(fat=0, meals=0, roots=100, meat=100)
-    by_day, by_night = (drawn(begun(replace(empty, time=at), made, cooking, {"pot_stew": "3/2"}), "fat") for at in (0, 12 * HOUR))
+    by_day, by_night = (drawn(begun(replace(empty, time=at), made, cooking, {"pot_stew": "3/4"}), "fat") for at in (0, 12 * HOUR))
     assert COLONY not in by_day and by_night.keys() == {*by_day, COLONY}
     assert sum(by_night.values()) == sum(by_day.values()) == Fraction(3, 2)
     lamps, pot, salve = (f"iii-1/r_fat_{use}" for use in ("galleries", "pot_wants", "salve_wants"))
