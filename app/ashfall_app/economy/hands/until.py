@@ -14,9 +14,10 @@ def is_there(town: Town, until: StoreAt | StoreShare | SkillAt) -> bool:
 
 
 def units(town: Town, until: StoreAt | StoreShare) -> int:
-    """A share is reached in whole things, as main's is: a quarter of ten with the third."""
+    """A share is reached in whole things, as main's is: a quarter of ten with the third. A level over the room there is now is reached
+    with the full store, or it would hold the queue for good (991)."""
     if isinstance(until, StoreAt):
-        return until.level
+        return min(until.level, cap(town, until.store))
     return -(-until.share_bp * (cap(town, until.store) // QUANTITY_SCALE) // 10_000) * QUANTITY_SCALE
 
 
