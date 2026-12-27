@@ -26,18 +26,31 @@ export const setQueue = (rows: readonly Entry[], tapped = false): SetQueue => ({
 
 export const without = (rows: readonly Row[], at: number): SetQueue => setQueue(rows.filter((_, i) => i !== at).map(entryOf));
 
-/** Under way with the whole day: it stays where it stands. */
+/** Under way with the whole day: it is only read. */
 export const stays = (row: Row): boolean => row.kind === "tap" && row.all_day;
 
-/** The entry at `from` taken out and put back at `to`; the one at `fixed` (-1: none) stays, and the others move among themselves. */
-function moved(entries: readonly Entry[], fixed: number, from: number, to: number): Entry[] {
-  const next = entries.filter((_, i) => i !== fixed), among = (at: number): number => at - (fixed >= 0 && at > fixed ? 1 : 0);
+/** What an answer picked: it can't be moved or taken out. */
+const picked = (row: Row): boolean => row.kind === "tap" && row.answered;
+
+/** How many of the row's jobs wait: all of them but the one under way. */
+export const waiting = (row: Row, on: boolean): number => (row.kind === "mix" ? 1 : row.times - (on ? 1 : 0));
+
+/** The rows that stay where they stand: a job under way, with some waiting or none, and what only a picked answer can change. */
+export const fixedRows = (rows: readonly Row[], on: number | null): ReadonlySet<number> =>
+  new Set(rows.flatMap((r, i) => (stays(r) || picked(r) || i === on && r.kind !== "mix" ? [i] : [])));
+
+/** Nothing of it can be taken out. */
+export const onlyRead = (row: Row, on: boolean): boolean => stays(row) || picked(row) || waiting(row, on) <= 0;
+
+/** The entry at `from` taken out and put back at `to`; those at `fixed` stay, and the others move among themselves. */
+function moved(entries: readonly Entry[], fixed: ReadonlySet<number>, from: number, to: number): Entry[] {
+  const next = entries.filter((_, i) => !fixed.has(i)), among = (at: number): number => at - [...fixed].filter((i) => i < at).length;
   next.splice(among(to), 0, ...next.splice(among(from), 1));
-  if (fixed >= 0) next.splice(fixed, 0, entries[fixed]!);
+  for (const at of [...fixed].sort((a, b) => a - b)) next.splice(at, 0, entries[at]!);
   return next;
 }
 
-export const placed = (rows: readonly Row[], from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), rows.findIndex(stays), from, to));
+export const placed = (rows: readonly Row[], fixed: ReadonlySet<number>, from: number, to: number): SetQueue => setQueue(moved(rows.map(entryOf), fixed, from, to));
 
 /** One more of a card in Next: on the last entry if that is the same job and no answer picked it, or else as a new one at the end. */
 export function withCard(view: View, card: Wire["Card"]): SetQueue | null {
@@ -54,8 +67,11 @@ export function goalWords(ctx: ScreenContext, goal: Goal): string {
   return ctx.word("queue_skill", { skill: goal.name, n: String(goal.level) });
 }
 
-export const rowName = (ctx: ScreenContext, row: Row): string =>
-  (row.kind === "mix" ? ctx.word("queue_until", { mix: row.name, goal: goalWords(ctx, row.until) }) : row.name);
+/** A row's name, with how many of the job where there is more than one. */
+export const rowName = (ctx: ScreenContext, row: Row): string => {
+  if (row.kind === "mix") return ctx.word("queue_until", { mix: row.name, goal: goalWords(ctx, row.until) });
+  return row.times > 1 ? ctx.word("queue_times", { card: row.name, n: String(row.times) }) : row.name;
+};
 
 /** What each entry is, with a count where the same one is in the queue twice. */
 export function keysOf(rows: readonly Row[]): string[] {
@@ -68,23 +84,26 @@ export function keysOf(rows: readonly Row[]): string[] {
   });
 }
 
-/** The entry of this key taken out, or null when it is gone. */
-export function withoutKey(rows: readonly Row[], key: string): SetQueue | null {
-  const at = whereNow(rows, key);
-  return at < 0 ? null : without(rows, at);
+/** One that waits taken off the row of this key, and the row with the last. Null when it is gone, or none of it waits. */
+export function oneOff(rows: readonly Row[], on: number | null, key: string): SetQueue | null {
+  const at = whereNow(rows, key), row = rows[at];
+  if (!row || onlyRead(row, at === on)) return null;
+  if (row.kind === "mix" || row.times === 1) return without(rows, at);
+  return setQueue(rows.map((r, i) => entryOf(i === at ? { ...row, times: row.times - 1 } : r)));
 }
 
-/** The entry of this key put where the entry of the key `to` is, or null when either is gone or they are one. */
-export function movedKey(rows: readonly Row[], key: string, to: string): SetQueue | null {
-  const from = whereNow(rows, key), at = whereNow(rows, to);
-  return from < 0 || at < 0 || from === at || [from, at].includes(rows.findIndex(stays)) ? null : placed(rows, from, at);
+/** The entry of this key put where the entry of the key `to` is, or null when either is gone or stays, or they are one. */
+export function movedKey(rows: readonly Row[], on: number | null, key: string, to: string): SetQueue | null {
+  const from = whereNow(rows, key), at = whereNow(rows, to), fixed = fixedRows(rows, on);
+  return from < 0 || at < 0 || from === at || fixed.has(from) || fixed.has(at) ? null : placed(rows, fixed, from, at);
 }
 
-/** The entry of this key one place up or down, past the one that stays, or null at an end. */
-export function steppedKey(rows: readonly Row[], key: string, way: -1 | 1): SetQueue | null {
-  const from = whereNow(rows, key), fixed = rows.findIndex(stays), beside = from + way;
-  const to = beside === fixed ? beside + way : beside;
-  return from < 0 || from === fixed || to < 0 || to >= rows.length ? null : placed(rows, from, to);
+/** The entry of this key one place up or down, past those that stay, or null at an end. */
+export function steppedKey(rows: readonly Row[], on: number | null, key: string, way: -1 | 1): SetQueue | null {
+  const from = whereNow(rows, key), fixed = fixedRows(rows, on);
+  let to = from + way;
+  while (fixed.has(to)) to += way;
+  return from < 0 || fixed.has(from) || to < 0 || to >= rows.length ? null : placed(rows, fixed, from, to);
 }
 
 /** Where the entry of this key is now, or -1. Copies of one entry are the same thing, so the last one left stands in for another. */

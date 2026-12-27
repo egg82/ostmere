@@ -8,7 +8,8 @@ const day = payload<Shown>("first_day").view, card = day.cards[3]!;
 const run = (done_work: number): Wire["View"]["queued"][number] => ({ kind: "run", times: 1, card: card.card, name: card.name, work: 5, done_work, held: null, lacks: [] });
 const p = await page(["first_day"]);
 const inNext = async (queued: Wire["View"]["queued"], queued_on: number | null): Promise<boolean> => {
-  p.held.take(changed({ kind: "view", view: day } as Shown, (v) => ({ ...v, queued, queued_on })));
+  const cards = day.cards.map((c) => (c === card ? { ...c, queue_as: "run" as const } : c));
+  p.held.take(changed({ kind: "view", view: day } as Shown, (v) => ({ ...v, cards, queued, queued_on })));
   await wait();
   const row = p.root.querySelectorAll(".work-card").find((n) => n.querySelector(".card-title")?.textContent === card.name)!;
   return !row.querySelector(".card-queue")!.hidden;

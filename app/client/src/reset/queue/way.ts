@@ -10,7 +10,10 @@ import { inNext } from "../work/run";
 
 /** The server says what Next takes. It takes what can start, what waits for stores or the hands, and what the hands are on. */
 const offered = (card: Wire["Card"], view: View): boolean =>
-  card.in_next > 0 || card.may_queue || card.queue_as !== null && (handsOn(view, card) || card.blocked === null && !onlyShares(card));
+  card.in_next > 0 || card.may_queue || card.queue_as !== null && (handsOn(view, card) || canStart(card));
+
+/** Nothing keeps it: a tap starts it, or it is a line of the mix. */
+const canStart = (card: Wire["Card"]): boolean => card.blocked === null && !onlyShares(card) && (card.queue_as === "run" || card.one_tap !== null);
 
 /** `button` stands beside the card's head and `said` under it. */
 export function queueWay(ctx: ScreenContext): { button: HTMLElement; said: HTMLElement; draw(card: Wire["Card"], view: View): void } {
