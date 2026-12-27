@@ -101,9 +101,9 @@ def test_with_nothing_of_their_own_that_can_run_they_work_the_towns_cards() -> N
     assert on(opened) == {"m0": {"dig": 1}, PLAYER: {"dig": 1}}
 
 
-def test_a_dry_card_in_a_mix_gives_its_hands_to_the_town_but_the_players_stand_idle() -> None:
+def test_a_dry_card_in_a_mix_leaves_anybodys_hands_idle() -> None:
     days = {"m0": "own", PLAYER: "own"}
-    assert on(town(small(cards=(DIG, POT), mouths=1), mix("own", pot=10_000), days=days, roots=0)) == {"m0": {"dig": 1}, PLAYER: {}}
+    assert on(town(small(cards=(DIG, POT), mouths=1), mix("own", pot=10_000), days=days, roots=0)) == {"m0": {}, PLAYER: {}}
 
 
 def test_the_share_of_a_card_that_waits_goes_to_the_others() -> None:

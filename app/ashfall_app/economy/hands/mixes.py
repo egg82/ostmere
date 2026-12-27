@@ -209,6 +209,13 @@ def idle_by_choice(town: Town, who: PersonId, crew: CrewId | None) -> bool:
     return emptied(who) or crew is not None and not shares_now(town, who) and emptied(crew)
 
 
+def keeps_to_mix(town: Town, who: PersonId, crew: CrewId | None) -> bool:
+    """Nothing outside their mix takes their time: the day is idle by choice, or a mix on it, theirs or their crew's, has a job that
+    is still to do and only waits, held by a flag, short or full. One whose jobs are all shut or finished keeps nobody (EN81)."""
+    return idle_by_choice(town, who, crew) or any(_to_do(town, card) for whose in (who, crew) if whose
+                                                  for card in saved_shares(town, runs(town, whose).mix))
+
+
 def order_now(town: Town) -> tuple[Card, ...]:
     """Which card pays first where two want one store: the one higher in the player's running mix (ruling 336). Those that aren't in it
     come after, in the order of the story."""
