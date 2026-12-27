@@ -2,6 +2,7 @@
 // sight cut through. Scrolling in it is no scroll of the page.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
+import { placeBy, roomFor } from "../../../src/reset/talk/place";
 import { FakeEl, FakeEvent, fakeDocument } from "../../fake-dom";
 import { noteBox, page, payload, pressed, set, upNote, wait } from "../page";
 
@@ -43,6 +44,18 @@ await wait(200);
 assert.equal(top(), stood, "a scroll inside the note placed it again");
 assert.ok(fakeDocument.body.contains(noteBox()));
 
+// a key that would scroll past an end of the words is not passed on to the page; one with words left to go is the browser's
+Object.assign(lines(), { scrollHeight: 689, clientHeight: 330 });
+const kept = (key: string, at: number, shiftKey = false): boolean => {
+  lines().scrollTop = at;
+  const e = Object.assign(new FakeEvent("keydown"), { key, shiftKey });
+  lines().dispatchEvent(e);
+  return e.defaultPrevented;
+};
+for (const key of ["ArrowDown", "PageDown", "End", " "]) assert.deepEqual([kept(key, 359), kept(key, 0)], [true, false], `"${key}"`);
+for (const key of ["ArrowUp", "PageUp", "Home"]) assert.deepEqual([kept(key, 0), kept(key, 359)], [true, false], `"${key}"`);
+assert.deepEqual([kept(" ", 0, true), kept(" ", 359, true)], [true, false], "Shift and Space");
+
 // one that fits is as it was
 tall = 80;
 set(p, ".th", 10, 320, 200, 40);
@@ -50,3 +63,12 @@ fakeDocument.body.dispatchEvent(new FakeEvent("resize"));
 view.notes[0]!.line = "b";
 await pressed();
 assert.deepEqual([upNote(), lines().style["maxHeight"] ?? "", noteBox().classList.contains("long"), lines().getAttribute("tabindex")], ["b", "", false, null]);
+
+// between two bars, by a thing with no height (the home screen's slot, an edge): a note of the height given there has a spot
+{
+  const screen = { left: 0, top: 96, width: 360, height: 516 };
+  const never = [{ left: 0, top: 88, width: 360, height: 139 }, { left: 0, top: 537, width: 360, height: 83 }];
+  const slot = { left: 0, top: 444, width: 360, height: 0 }, round = { screen, never, taps: [] };
+  const { here } = roomFor(slot, 320, round);
+  assert.ok(placeBy(slot, { width: 320, height: here }, round), `a note ${here} px tall has no spot`);
+}

@@ -7,6 +7,16 @@ const LEAST = 88;
 
 export const wordsOf = (box: HTMLElement): HTMLElement => box.querySelector<HTMLElement>(".note-words")!;
 
+/** Which way each key scrolls. */
+const WAY: Readonly<Record<string, number>> = { ArrowUp: -1, PageUp: -1, Home: -1, ArrowDown: 1, PageDown: 1, End: 1, " ": 1 };
+
+/** A key at an end of the words would scroll the page: a browser passes it on, whatever the sheet says of the finger and the wheel. */
+export function keepKeys(e: KeyboardEvent): void {
+  const words = e.target as HTMLElement, way = e.key === " " && e.shiftKey ? -1 : WAY[e.key];
+  if (!way || !words.matches(".long > .note-words")) return;
+  if (way < 0 ? words.scrollTop <= 0 : words.scrollTop + words.clientHeight >= words.scrollHeight - 1) e.preventDefault();
+}
+
 export function uncut(box: HTMLElement): void {
   box.classList.remove("long");
   const words = wordsOf(box);

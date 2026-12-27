@@ -12,7 +12,7 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
-import { cut, uncut, wordsOf } from "./fit";
+import { cut, keepKeys, uncut, wordsOf } from "./fit";
 import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
@@ -70,6 +70,7 @@ export class Notes {
     // a scroll inside the note is none of the page's
     document.addEventListener("scroll", (e) => { if (!this.box.contains(e.target as Node)) this.scroll(); }, true);
     this.box.addEventListener("click", (e) => { if (!(e.target as Element).closest("button")) this.toThing(); });
+    this.box.addEventListener("keydown", keepKeys);
     this.box.addEventListener("keydown", (e) => {
       if (!(e.target as Element).matches('.note-words[role="button"]') || (e.key !== "Enter" && e.key !== " ")) return;
       e.preventDefault();

@@ -42,7 +42,7 @@ export function roomFor(thing: Box, width: number, { screen, never }: Round): { 
     const on = thing.height > 0 && thing.top < to && from < foot;
     most = Math.max(most, to - from - (on ? thing.height + GAP : 0));
     here = Math.max(here, thing.height > 0 ? Math.max(to - Math.max(from, foot + GAP), Math.min(to, thing.top - GAP) - from) : to - from);
-    from = Math.max(from, bar.top + bar.height);
+    from = Math.max(from, bar.top + bar.height + GAP);   // past a bar it stands a gap off
   }
   return { most, here };
 }
