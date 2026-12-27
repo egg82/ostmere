@@ -9,7 +9,10 @@ type Card = Wire["Card"];
 
 /** Start on a card that is a line of the mix: one in front of Next, on the first entry where that is this line's. Null: it can't be. */
 export function runOnce(view: View, card: Card): Action | null {
-  if (card.queue_as !== "run" || card.blocked) return null;
+  return card.queue_as !== "run" || card.blocked ? null : inFront(view, card);
+}
+
+function inFront(view: View, card: Card): Action {
   const rows = view.queued.map(entryOf), first = rows[0];
   const joins = first?.kind === "run" && first.card === card.card && !first.before_rules;
   return setQueue([{ kind: "run", card: card.card, times: joins ? first.times + 1 : 1, before_rules: false }, ...(joins ? rows.slice(1) : rows)], true);
@@ -17,6 +20,14 @@ export function runOnce(view: View, card: Card): Action | null {
 
 /** The card at the end of Next. What is begun of it, by others too, is taken up where it stands. */
 export const inNext = (view: View, card: Card): Action | null => withCard(view, card);
+
+/** One more by a tap while the hands are busy: in Next, but under a rule it is sent as a tap, and the server gives it the one place
+ *  before the rules where that is free (914). */
+function tappedNext(view: View, card: Card): Action | null {
+  const next = inNext(view, card), day = view.days[0];
+  if (!next || !day || day.job === null || day.rule_on === null) return next;
+  return card.queue_as === "run" ? inFront(view, card) : { kind: "send", card: card.card, person_ids: [] };
+}
 
 /** It waits its turn in Next. */
 export const waits = (view: View, card: Card): boolean => view.queued.some((q, n) => q.kind !== "mix" && q.card === card.card && n !== view.queued_on);
@@ -43,11 +54,11 @@ export function startOf(view: View, card: Card): Action | null {
 export function oneMore(view: View, card: Card): { starts: boolean; action: Action } | null {
   // the hands are on it, and asked what it asks already
   if (handsOn(view, card)) {
-    const action = inNext(view, card);
+    const action = tappedNext(view, card);
     return action && { starts: false, action };
   }
   const start = startOf(view, card);
   if (start) return { starts: true, action: start };
-  const next = onlyShares(card) || asksFirst(card) && !card.nobody_on ? null : tapInNext(view, card);
+  const next = onlyShares(card) || asksFirst(card) && !card.nobody_on || !tapInNext(view, card) ? null : tappedNext(view, card);
   return next && { starts: false, action: next };
 }

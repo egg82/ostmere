@@ -150,7 +150,8 @@ def test_a_run_under_way_keeps_its_length_when_a_round_of_its_line_changes(town:
 
 def test_a_line_goes_in_next_too_and_while_it_has_the_hands_the_others_can(town: Save, made: Catalogue) -> None:
     listed, run = did(town, made, SetQueue((QueuedRun(CardId("cut_wood")),))), tap(town, made, "cut_wood")
-    assert view(listed, made).days[0].job == "cut_wood" and listed.economy == run.economy
+    assert view(listed, made).days[0].job == "cut_wood" and replace(listed.economy, orders=run.economy.orders) == run.economy
+    assert [(e.card, e.times, e.taps) for s in (listed, run) for e in s.economy.orders.queue if isinstance(e, QueuedRun)] == [("cut_wood", 1, 0), ("cut_wood", 1, 1)]
     may = {c.card for c in view(run, made).cards if c.may_queue}
     assert {"scavenge", "dig_roots"} <= may and "cut_wood" not in may
 

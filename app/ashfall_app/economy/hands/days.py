@@ -126,6 +126,8 @@ class QueuedTap:
     """It waits in the one place before the rules, that a tap takes while a rule has the hands (914). None is there once it starts."""
     rule_first: bool = field(default=False, kw_only=True)
     """It waits there since another tap's round was under way: the rule has a round before it."""
+    taps: int = field(default=0, kw_only=True)
+    """How many of its times the player tapped for, which are its first. "Add to Next" put in the others. The game's own."""
 
 
 @dataclass(frozen=True)
@@ -175,8 +177,9 @@ class QueuedRun:
     times: int = field(default=1, kw_only=True)
     """As a QueuedTap's."""
     before_rules: bool = field(default=False, kw_only=True)
-    """As a QueuedTap's, and so is `rule_first`."""
+    """As a QueuedTap's, and so are `rule_first` and `taps`."""
     rule_first: bool = field(default=False, kw_only=True)
+    taps: int = field(default=0, kw_only=True)
 
 
 type Queued = QueuedTap | QueuedMix | QueuedRun
@@ -187,8 +190,9 @@ def one_off(queue: tuple[Queued, ...], n: int, by: int = 1) -> tuple[Queued, ...
     entry = queue[n]
     if isinstance(entry, QueuedMix) or entry.times <= by:
         return (*queue[:n], *queue[n + 1:])
-    less = (replace(entry, times=entry.times - by, began=None) if isinstance(entry, QueuedTap)
-            else replace(entry, times=entry.times - by, done=0, of=0))
+    times, taps = entry.times - by, max(0, entry.taps - by)
+    less = (replace(entry, times=times, taps=taps, began=None) if isinstance(entry, QueuedTap)
+            else replace(entry, times=times, taps=taps, done=0, of=0))
     return (*queue[:n], less, *queue[n + 1:])
 
 

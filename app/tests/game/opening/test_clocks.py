@@ -59,7 +59,7 @@ def test_a_tapped_one_is_listed_and_runs_beside_everything_else_once_for_each_ta
         got = act(save, MADE, now, Send(RACK, ()), save.actions)
         assert isinstance(got, Done)
         twice = act(got.save, MADE, now + 1, Send(RACK, ()), got.save.actions)
-        assert isinstance(twice, Done) and twice.save.economy.orders.queue == (QueuedTap(RACK, times=2, began=2 * (n - 1)),)
+        assert isinstance(twice, Done) and twice.save.economy.orders.queue == (QueuedTap(RACK, times=2, began=2 * (n - 1), taps=2),)
         save = advance(twice.save, MADE, now + 99).save
         assert (save.economy.cards[RACK].stage, save.economy.orders.queue) == (2 * n, ())
 

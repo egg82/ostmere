@@ -126,7 +126,7 @@ def test_a_tap_of_a_job_that_gives_what_burns_takes_the_hands_from_one_that_cure
     save = advance(save, book, HOUR + 1).save
     got = act(save, book, HOUR + 1, Send(SECOND, ()), save.actions)
     assert isinstance(got, Done), got
-    cut, waits = (QueuedTap(SECOND, began=0), QueuedTap(FIRST)), (QueuedTap(FIRST, began=0), QueuedTap(SECOND))
+    cut, waits = (QueuedTap(SECOND, began=0, taps=1), QueuedTap(FIRST, taps=1)), (QueuedTap(FIRST, began=0, taps=1), QueuedTap(SECOND, taps=1))
     assert (got.save.economy.days[PLAYER].tap, got.save.economy.orders.queue) == ((SECOND, cut) if chilly else (FIRST, waits))
 
 

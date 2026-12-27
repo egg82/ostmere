@@ -50,9 +50,10 @@ export function tapPart(ctx: ScreenContext): Part {
     if (why !== null) return;
     const pressed = card, send: Action = { kind: "send", card: pressed, person_ids: [] };
     if (run === null) { void doing.ask(send); return; }
+    const listed = next;
     wish((view) => {
       const now = view.cards.find((c) => c.card === pressed);
-      return now ? oneMore(view, now)?.action ?? null : null;
+      return now ? (listed ? tapInNext(view, now) : null) ?? oneMore(view, now)?.action ?? null : null;
     });
   });
   return {
