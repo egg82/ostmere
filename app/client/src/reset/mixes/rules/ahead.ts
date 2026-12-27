@@ -3,14 +3,19 @@
 import type { Wire } from "../../../api/reset";
 import type { Action, Actions } from "../../shell/actions";
 import type { Doing } from "../../work/doing";
+import type { View } from "../../shell/screen";
 import { setRules, type Rule } from "./ruleset";
 
 /** What the player has made of one day, and what of it is still to send. */
 interface Want { rules?: Rule[]; mix?: string; unsent: Set<"rules" | "mix"> }
+type Save = Extract<Action, { kind: "save_mix" }>;
 
 export class Ahead {
   private readonly wanted = new Map<string, Want>();
   private sending = false;
+  /** The mixes that a rule asked for: those still to send, which go before any rule, and those the view doesn't have yet. */
+  private readonly saves: Save[] = [];
+  private readonly made = new Map<string, Save>();
   /** The list last sent for each day, as it was sent. */
   private readonly last = new Map<string, string>();
 
@@ -20,6 +25,20 @@ export class Ahead {
 
   rules(owner: string, rules: Rule[]): void { this.want(owner, "rules").rules = rules; this.go(); }
   mix(owner: string, mix: string): void { this.want(owner, "mix").mix = mix; this.go(); }
+
+  /** A mix for a rule that is asked for next. Where it isn't taken, neither is the rule. */
+  make(save: Save): void {
+    this.saves.push(save);
+    this.made.set(save.mix, save);
+  }
+
+  /** The server's view with the mixes that are on their way. */
+  view(theirs: View): View {
+    for (const m of theirs.mixes) this.made.delete(m.mix);
+    if (this.made.size === 0) return theirs;
+    const coming = [...this.made.values()].map((s) => ({ mix: s.mix, name: s.name!, parts: s.parts as View["mixes"][number]["parts"], retired: null }));
+    return { ...theirs, mixes: [...theirs.mixes, ...coming] };
+  }
 
   /** The server's day with what the player has done since. */
   day(theirs: Wire["Day"]): Wire["Day"] {
@@ -47,6 +66,8 @@ export class Ahead {
 
   /** The next thing to send, or null when nothing is left. */
   private next(): Action | null {
+    const save = this.saves.shift();
+    if (save) return save;
     for (const [owner, want] of this.wanted) {
       for (const what of want.unsent) {
         want.unsent.delete(what);
@@ -70,6 +91,8 @@ export class Ahead {
       if (taken) continue;
       this.wanted.clear();
       this.last.clear();
+      this.made.clear();
+      this.saves.length = 0;
       break;
     }
     this.sending = false;
