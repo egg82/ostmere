@@ -21,7 +21,6 @@ from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, S
 from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
 from ashfall_app.economy.hands.people import Folk, in_town
-from ashfall_app.economy.needs.town import LEFT, RESTED
 from ashfall_app.economy.skills.tops import NEW, reach, speed
 from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, SeasonIs, ShareMark, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put
@@ -567,13 +566,11 @@ def test_each_of_two_things_a_rule_waits_on_goes_over_by_itself_and_either_takes
     assert (now.on, now.and_on) == ((0,), (0, 1))
 
 
-def test_a_rule_on_a_need_goes_on_and_the_town_is_as_rested_as_its_energy_stood() -> None:
+def test_a_rule_on_a_need_goes_on() -> None:
     all_of, tired = Mix(MixId("all"), "Mine", (CardShare(CardId("forage"), 10_000),)), NeedIs(StateId("tired"))
     was = with_rules(TapRule(tired, CardId("rest")), MixRule(tired, all_of.id), mixes=(all_of,))
-    half = put(int(cap_of(was, "energy") * QUANTITY_SCALE / 2), was.economy.time)
-    now = over(replace(was, economy=replace(was.economy, stores={**was.economy.stores, StoreId("energy"): half}))).economy
+    now = over(was).economy
     assert [r.when for r in now.days[PLAYER].rules] == [tired, tired] and [shares(over(was), r.mix) for r in now.days[PLAYER].rules if isinstance(r, MixRule)] == [{"rest_town": 10_000}, {"dig_roots": 10_000}]
-    assert now.tallies[LEFT + "tired"] == RESTED // 2
 
 
 @pytest.mark.parametrize("night", [False, True])

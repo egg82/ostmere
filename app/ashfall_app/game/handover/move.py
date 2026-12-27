@@ -1,21 +1,17 @@
 """The save as a stretch that is carried ends (`Catalogue.carried`): one move, made once. What the table names is kept, under the
 name it gives, and the rest of what the economy held is gone. Days count from here (ruling 449).
 
-The opening's needs end here too (ruling 453): they are part of the economy that `_economy` begins afresh. The town's take their place."""
+The opening's needs end here too (ruling 453): they are part of the economy that `_economy` begins afresh. The town's take their place, and everybody starts rested."""
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import replace
-from fractions import Fraction
 
 from ...design.parts.carried import Carry, Keeps
 from ...design.catalogue import Catalogue
 from ...design.conditions import Facts
-from ...design.effects import Do
 from ...design.ids import CrewId, PersonId, StateId
-from ...design.parts.town_needs import WorkedOut
 from ...economy.cards import state_of
 from ...economy.hands.days import only, waits_of
 from ...economy.hands.first_shares import ALL, fresh
-from ...economy.needs.town import LEFT, RESTED
 from ...economy.skills.tops import lift_of, reach
 from ...economy.stages import price
 from ...economy.state import CardShare, CardState, Day, Economy, Learned, Mix, MixRule, MixShare, NeedIs, OnStore, Part, Rule, TapRule
@@ -61,23 +57,12 @@ def hand_over(save: Save, catalogue: Catalogue, town_of: Callable[[Save], Town])
     states = {s: v for s, v in save.story.states.items() if s in kept} | dict(unchosen(save, catalogue))
     economy = _economy(save, catalogue)
     economy = replace(economy, cards={**economy.cards, **{CardId(row.id): CardState(stage=state_of(was.economy, CardId(row.id)).stage) for row in standing}})
-    save = replace(save, calendar=calendar, economy=replace(economy, tallies={**economy.tallies, **left, **_worked_in(was)}), story=_story(replace(save.story, states=states), start))
+    save = replace(save, calendar=calendar, economy=replace(economy, tallies={**economy.tallies, **left}), story=_story(replace(save.story, states=states), start))
     for stores in back.values():
         for store, n in stores.items():
             now = put(amount_in(save.economy, store) + n, save.economy.time)   # once, so whole and past the room (856)
             save = replace(save, economy=replace(save.economy, stores={**save.economy.stores, store: now}))
     return save
-
-
-def _worked_in(was: Town) -> Mapping[str, int]:
-    """A pool of the town's work starts as full as the store of the opening's need of its name stands, as a share of its room (937). The room
-    is the opening's own: its rows stop holding as the stretch ends, which is before this."""
-    made = was.plan.catalogue
-    stores = {need.told.state: need.store for need in made.needs if need.told}
-    pools = {need.id: stores[StateId(need.id)] for need in made.town_needs if any(isinstance(on.brought, WorkedOut) for on in need.on)}
-    rooms = {need: max(e.amount for e in was.plan.caps[store] if e.op is Do.SET and isinstance(e.amount, Fraction)) for need, store in pools.items()}
-    left = {LEFT + need: int(RESTED * Fraction(amount_in(was.economy, store), QUANTITY_SCALE) / rooms[need]) for need, store in pools.items()}
-    return {name: n for name, n in left.items() if n < RESTED}
 
 
 def _light(catalogue: Catalogue, facts: Facts) -> Light | None:
