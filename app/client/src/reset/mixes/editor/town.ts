@@ -31,23 +31,38 @@ export interface TownPart {
   takeBack(owner: string): void;
 }
 
-/** `send` calls `done` once the move is made. */
-export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void) => void): TownPart {
+/** `send` calls `done` once the move is made, and ends when nothing more will come of it. */
+export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void) => Promise<void>): TownPart {
   const node = el("section", "mt-who"), title = el("h2", "part-title"), list = el("ul", "could-go-list");
   const back = new Map<string, Move[]>();
   let now: { view: View; day: Day } | null = null;
   let tiles = new Map<string, ReturnType<typeof tile>>();
   node.append(title, list);
 
-  function press(id: string): void {
-    const { view, day } = now!;
-    const who = view.people.find((p) => p.person === id)!;
-    const first = firstTown(view)!.owner, on = who.in_group?.owner === day.owner;
-    if (on && day.owner === first) return;   // off the first town mix is nowhere
+  const waiting: { id: string; owner: string }[] = [];
+
+  /** A press made while another is on its way waits its turn: so many are moved as fast as they are pressed (SC72). */
+  async function press(id: string): Promise<void> {
+    if (waiting.push({ id, owner: now!.day.owner }) > 1) return;
+    while (waiting.length > 0) {
+      // one that wasn't taken: the page says why, and what was pressed after it was pressed against what isn't so
+      if (await move(waiting[0]!)) waiting.shift();
+      else waiting.length = 0;
+    }
+  }
+
+  async function move({ id, owner }: { id: string; owner: string }): Promise<boolean> {
+    const { view } = now!;
+    const who = view.people.find((p) => p.person === id);
+    const first = firstTown(view)!.owner, on = who?.in_group?.owner === owner;
+    if (!who || on && owner === first) return true;   // off the first town mix is nowhere
     const undo = wayBack(view, who);
-    send({ kind: "place_people", person_ids: [id], goes_to: on ? first : day.owner }, () => {
-      if (undo) back.set(day.owner, [...back.get(day.owner) ?? [], undo]);
+    let done = false;
+    await send({ kind: "place_people", person_ids: [id], goes_to: on ? first : owner }, () => {
+      done = true;
+      if (undo) back.set(owner, [...back.get(owner) ?? [], undo]);
     });
+    return done;
   }
 
   function tile(id: string) {
@@ -55,7 +70,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
     tap.type = "button";
     tap.dataset["who"] = id;
     words.append(name);
-    tap.addEventListener("click", () => { press(id); });
+    tap.addEventListener("click", () => { void press(id); });
     li.append(tap);
     return { node: li, tap, words, name };
   }
@@ -81,7 +96,7 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
     moved: (owner) => (back.get(owner)?.length ?? 0) > 0,
     takeBack: (owner) => {
       const move = back.get(owner)?.at(-1);
-      if (move) send(move, () => { back.get(owner)!.pop(); });
+      if (move) void send(move, () => { back.get(owner)!.pop(); });
     },
   };
 }
