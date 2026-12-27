@@ -6,7 +6,6 @@ from functools import cache
 
 import pytest
 
-from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.effects import StateTarget
@@ -23,9 +22,8 @@ from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode
 from ashfall_app.game.show.cards import cards
 from ashfall_app.game.show.desk import desk
-from ashfall_app.game.show.seen import card_looks
 from ashfall_app.game.views.choices import CardView
-from ashfall_app.game.work import CardChange, Named
+from ashfall_app.game.work import Named
 from tests.game.opening.late.stretches import FILE
 from tests.game.opening.test_handover import PLAYS, pair
 from tests.game.opening.player import catalogue
@@ -155,37 +153,44 @@ def with_stores(save: Save, made: Catalogue) -> Save:
     return replace(save, economy=replace(save.economy, stores=dict(sorted({**save.economy.stores, **held}.items()))))
 
 
-def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> None:
-    made = catalogue(True)[0]
-    save = with_bay(made)
-    seen = view(save, made)
-    (bay,) = (c for c in seen.cards if c.card == "bay")
-    assert "bay" in seen.others_jobs and wire_view(seen).others_jobs == list(seen.others_jobs)
-    assert (bay.may_queue, bay.changes) == (False, (CardChange.FIRST_SHOWN,))
-    assert bay.theirs and {kind for kind, _ in bay.theirs} == {Named.PERSON}
-    looks = card_looks(save, made, (CardId("bay"),))
-    after = view(replace(save, page=replace(save.page, looked=replace(save.page.looked, cards={**save.page.looked.cards, **looks}))), made)
-    assert [c.changes for c in after.cards if c.card == "bay"] == [()]
-    paid = with_stores(save, made)
-    assert "bay" not in view(advance(paid, made, paid.economy.time).save, made).others_jobs
-
-
 def test_one_that_waits_for_nothing_of_the_players_asks_for_nothing() -> None:
     for card in shown():
         if card.group is None:
             assert (card.changes, card.one_tap, card.lacks) == ((), None, None), card.card
 
 
+BY_ITSELF: dict[str, dict[str, str | bool]] = {
+    "bay": {},
+    "spear": {"spear_iron": "blade", "martin_is": "town"},
+    "seed_ground": {"o_mary": "stone", "mary_is": "town"},
+    "seed_ground_again": {"mary_moved": True, "mary_is": "town"},
+}
+"""Parties with no `waits`: no answer is owed and no tap starts them."""
+
+
+@pytest.mark.parametrize("card", BY_ITSELF)
+def test_one_that_goes_by_itself_never_waits_for_the_player(card: str) -> None:
+    made = catalogue(True)[0]
+    save = with_bay(made)
+    states = {**save.story.states, **{StateId(s): v for s, v in BY_ITSELF[card].items()}}
+    save = replace(save, story=replace(save.story, states=states, opened=save.story.opened | {made.cards[CardId(card)].stretch}))
+    town = town_of(save, made)
+    assert not waits_for_player(town, made.cards[CardId(card)])
+    seen = view(save, made)
+    assert card in {c.card for c in seen.cards} and card not in seen.others_jobs
+
+
 def test_the_bay_goes_once_the_stores_can_pay_and_stands_on_the_row_of_who_walks_it() -> None:
-    """It sends its man by itself (EN43): short, it waits on Town and a send is refused; paid, the next visit has him out."""
+    """It sends its man by itself (EN43): short, a send is refused and nothing of Town asks; paid, the next visit has him out."""
     made = catalogue(True)[0]
     save = with_bay(made)
     seen = view(save, made)
     (bay,) = (c for c in seen.cards if c.card == "bay")
     who = tuple(PersonId(p) for _, p in bay.theirs or ())
-    assert who and "bay" in seen.others_jobs
-    short = act(save, made, save.economy.time, Send(bay.card, who), seen.actions)
+    assert (bay.group, bay.changes, bay.one_tap) == (None, (), None) and "bay" not in seen.others_jobs
+    short = act(save, made, save.economy.time, Send(bay.card, (PersonId("martin"),)), seen.actions)
     assert isinstance(short, Refusal) and short.why is Why.SHORT, short
     paid = view(advance(with_stores(save, made), made, save.economy.time).save, made)
     assert "bay" not in paid.others_jobs
-    assert {p.person for p in paid.people if p.card == "bay"} == set(who)
+    assert {p.person for p in paid.people if p.card == "bay"} == {"martin"}
+    assert who in ((), ("martin",))

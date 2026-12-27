@@ -122,12 +122,11 @@ def _walks(made: Catalogue, card: Card) -> frozenset[CardId]:
 
 
 def waits_for_player(town: Town, card: Card) -> bool:
-    """It waits to be started, to have somebody sent, or for the tap that says how it went. Never one that nobody starts, or one that
-    only holds a setting."""
+    """It waits to be started, to have somebody sent, or for the tap that says how it went. Never one that goes by itself and is only
+    short of a store, one that nobody starts, or one that only holds a setting."""
     if card.at_dawn or _only_holds_a_setting(card):
         return False
     why = set(waits(town, card))
-    unsent = isinstance(card.doer, ByParty) and state_of(town.economy, card.id).trip is None   # a party waits to be sent
-    if not (why & {Wait.TAP, Wait.PARTY} or unsent) or why - {Wait.TAP, Wait.PARTY, Wait.PILE, Wait.HELD}:
+    if not why & {Wait.TAP, Wait.PARTY} or why - {Wait.TAP, Wait.PARTY, Wait.PILE, Wait.HELD}:
         return False
     return not isinstance(card.doer, ByParty) or any(why_not(town, card, p) is None for p in _picked(card.doer))
