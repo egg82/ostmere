@@ -160,10 +160,12 @@ def test_a_job_that_an_entry_or_a_rule_that_is_on_has_gets_no_second_entry(own: 
     assert tap(save, catalogue, MEAL, 2 * HOUR).economy.orders.queue == (QueuedTap(MEAL, began=0, taps=1), *kept)
 
 
-def test_a_rule_that_is_on_taps_its_card_before_the_job_comes_back() -> None:
+def test_a_tapped_job_comes_back_before_a_rule_that_is_on_taps_its_card() -> None:
+    """Ruling 917."""
     catalogue = made()
     save = advance(tap(by_rule(at_work(catalogue), SECOND), catalogue, MEAL, 2 * HOUR), catalogue, 3 * HOUR + 1).save
-    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (SECOND, 0, (QueuedTap(FIRST, taps=1),))
+    assert (has_hands(save), save.economy.cards[FIRST].stage, save.economy.orders.queue) == (FIRST, 0, (QueuedTap(FIRST, began=0, taps=1),))
+    assert has_hands(advance(save, catalogue, 5 * HOUR + 1).save) == SECOND
 
 
 @pytest.mark.parametrize("first", STAGED)

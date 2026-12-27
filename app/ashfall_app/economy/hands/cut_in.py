@@ -101,6 +101,8 @@ def add_last(queue: tuple[Queued, ...], entry: QueuedTap | QueuedRun) -> tuple[Q
 
 
 def _joins(there: Queued, entry: Queued) -> bool:
+    if isinstance(there, QueuedRun) and isinstance(entry, QueuedRun) and there.done and entry.done:
+        return False
     return same_job(there, entry) and not (isinstance(there, QueuedTap) and there.answered) and placed((there, entry)) is None
 
 
@@ -123,6 +125,8 @@ def tap_it(town: Town, card: CardId) -> Economy:
 
 
 def _one_more(there: Queued, entry: QueuedTap | QueuedRun) -> Queued:
+    if isinstance(there, QueuedRun) and isinstance(entry, QueuedRun) and entry.done:
+        there = replace(there, done=entry.done, of=entry.of)
     return there if isinstance(there, QueuedMix) else replace(there, times=there.times + 1, taps=there.taps + entry.taps)
 
 
@@ -161,17 +165,24 @@ def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
     return tapped(replace(town, economy=_with(economy, add_first(economy.orders.queue, run))), run.card)
 
 
+def _put_back(town: Town, entry: Queued, others: tuple[Queued, ...]) -> tuple[Queued, ...]:
+    """The queue with what was cut in on. While a rule holds, the rest of a tapped round has the place before the rules again, alone, and goes on
+    before the rule's next one. If another tap has the place, or no rule holds, it is the first of Next (917)."""
+    rest = replace(entry, began=None) if isinstance(entry, QueuedTap) else entry
+    if isinstance(rest, QueuedMix) or not rest.taps or placed(others) is not None or not rule_due(town):
+        return (rest, *others)
+    return (replace(rest, times=1, taps=1, before_rules=True), *one_off((rest,), 0), *others)
+
+
 def _cut(town: Town, by: CardId) -> Economy:
-    """The job that had the hands keeps what is done of it, and goes to the front of the queue: its entry with its
-    times, or a new one unless a rule that is on has it. A rule's round has its count in `Day.bars`, and gets no entry. A build stays started."""
+    """The job that had the hands keeps what is done of it, and waits (`_put_back`): its entry with its times, or a new one at the front unless a rule that is on has it. A rule's round has its count in `Day.bars`, and gets no entry. A build stays started."""
     economy, day, busy = town.economy, town.economy.days[PLAYER], busy_with(town)
     assert busy is not None
     job = town.plan.catalogue.cards[busy]
     queue, now = economy.orders.queue, running(economy)
     mine = now[0] if now else begun(queue, busy)
     if mine is not None:
-        entry = queue[mine]
-        queue = (replace(entry, began=None) if isinstance(entry, QueuedTap) else entry, *queue[:mine], *queue[mine + 1:])
+        queue = _put_back(town, queue[mine], (*queue[:mine], *queue[mine + 1:]))
     days = {**economy.days, PLAYER: replace(day, tap=by)}
     if job.standing:
         return replace(_with(economy, queue), days=days)
