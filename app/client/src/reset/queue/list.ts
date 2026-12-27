@@ -5,7 +5,7 @@ import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
 import { priceOf } from "../work/tile";
-import { whenText } from "../work/facts";
+import { byLoad, whenText } from "../work/facts";
 import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
@@ -77,7 +77,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
+    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null && !byLoad(c)));
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
     foot.hidden = inRules || !canPlan(view);
