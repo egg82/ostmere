@@ -1,6 +1,6 @@
 """Whose hands there are, and what each pair does with its time (EN52, EN81, EN97): first a job they are out on, a store that their own
 job waits for, their crew's work, their mix, the town's cards. What can't be used falls to the next, but idle in a mix stays idle, and nobody on a mix the player set does the town's."""
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Set
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cached_property
@@ -18,7 +18,7 @@ from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from .claims import parts_of
 from ..needs.food_first import food_first, parted, rests
-from ..placing import town_mixes
+from ..placing import split, town_mixes
 from .line_runs import held_line
 from .mixes import Shares, idle_by_choice, keeps_to_mix, retired, runs, shares_now, shares_of
 from .pace import fit
@@ -96,15 +96,11 @@ class Folk:
         that has their day counts as one, and one with nothing set has nobody's."""
         out: dict[PersonId, CrewId] = {}
         for who in self.here:
-            crews = self._naming(who)
-            placed = self.town.economy.placed.get(who)
-            if mix := self.town_mix_of.get(who):
-                if town_mixes.works(self.town, who, mix):
-                    out[who] = mix
-            elif placed is not None and placed in crews:
-                out[who] = placed
-            elif crews:
-                out[who] = next((crew for crew in crews if self.work_of(crew)), crews[0])
+            crews, placed, mix = self._naming(who), self.town.economy.placed.get(who), self.town_mix_of.get(who)
+            if mix and town_mixes.works(self.town, who, mix):
+                out[who] = mix
+            elif crews and not mix:
+                out[who] = placed if placed and placed in crews else next((crew for crew in crews if self.work_of(crew)), crews[0])
         return out
 
     def _naming(self, who: PersonId) -> list[CrewId]:
@@ -174,6 +170,8 @@ class Folk:
 
     def work_of(self, crew: CrewId, also: tuple[CardId, ...] = ()) -> tuple[Shares, ...]:
         """A job away from the town has all of them, one at a time. Else their mix, else equal parts of their cards or `works`, and `also`."""
+        if crew in town_mixes.all_of(self.town.economy):
+            return split.merged(self.town, crew, self.for_all)
         cards = self.for_crew.get(crew, ())
         if away := next((card.id for card in cards if card.hours_out is not None), None):
             return ({away: WHOLE},)
@@ -205,7 +203,8 @@ class Folk:
         unset = who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)
         made = alike(self._makers(who, (*open_, *theirs))) if unset else ()
         food = food_first(self.town, (*open_, *theirs)) if self.mix_unset(who) else ()
-        return (*alike(firsts(self.town, who, self.own(who))), *made, *food, *work, *own, *(alike(open_) if unset else ()))
+        now = (*own, *work) if crew and crew == self.town_mix_of.get(who) else (*work, *own)
+        return (*alike(firsts(self.town, who, self.own(who))), *made, *food, *now, *(alike(open_) if unset else ()))
 
     def _makers(self, who: PersonId, could: tuple[CardId, ...]) -> tuple[CardId, ...]:
         return makers(self.town, who, lambda named: self._is(named, who), could)
@@ -222,6 +221,14 @@ class Folk:
         if not self.mix_unset(who) or not (rest := rests(self.town, self.for_all)) or firsts(self.town, who, self.own(who)) or self._makers(who, tuple(card.id for card in self.open)):
             return {}
         return {card: Fraction(1, 2 * len(rest)) for card in rest if any(card in plan for plan in day)}
+
+    def times_of(self, who: PersonId, off: Set[CardId]) -> Iterable[split.Timed]:
+        """Their time in parts. `off`: what a hurt keeps them from."""
+        claims, mix, open_ = self.claims_of(who), self.crew_of.get(who), (*self.for_all, *self.own(who))
+        if mix and mix == self.town_mix_of.get(who) and not self._that_can(shares_now(self.town, who), {*open_}):
+            return split.split(self.town, mix, without(alike(firsts(self.town, who, self.own(who))), off), open_, off, claims)
+        day = without(self.day_of(who), off)
+        return ((*part, False) for part in parted(self.rest_of(who, day), day, claims, self.in_order(who)))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
@@ -258,22 +265,19 @@ def anothers(town: Town) -> frozenset[CardId]:
 def jobs_of_crews(town: Town) -> tuple[Mapping[CrewId, frozenset[CardId]], frozenset[CardId]]:
     """The jobs of each crew, and those of the crew that the player is in."""
     folk = Folk(town)
-    by = folk.of_crews
-    return by, by.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
+    return folk.of_crews, folk.of_crews.get(folk.crew_of.get(PLAYER, CrewId("")), frozenset())
 
 
 def hands_now(town: Town) -> tuple[Worker, ...]:
     """Everybody who works, those who spend their time alike together. Whoever rests for a part of it is there twice."""
     folk = Folk(town)
-    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...]], list[tuple[PersonId, Fraction]]] = {}
+    out: dict[tuple[tuple[tuple[tuple[CardId, Fraction], ...], ...], tuple[Part, ...], bool], list[tuple[PersonId, Fraction]]] = {}
     for who in folk.here:
-        claims = folk.claims_of(who)
-        day = without(folk.day_of(who), off_work(town, who))
         able = fit(town, who) * folk.quick(who)
-        for part, plans, on in parted(folk.rest_of(who, day), day, claims, folk.in_order(who)):
+        for part, plans, on, keeps in folk.times_of(who, off_work(town, who)):
             if able and (plans or on):
-                out.setdefault((tuple(tuple(plan.items()) for plan in plans), on), []).append((who, able * part))
-    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims) for (plans, claims), people in out.items())
+                out.setdefault((tuple(tuple(plan.items()) for plan in plans), on, keeps), []).append((who, able * part))
+    return tuple(Worker(tuple(people), tuple(dict(plan) for plan in plans), claims, keeps) for (plans, claims, keeps), people in out.items())
 
 
 def crews_by(town: Town) -> Mapping[PersonId, CrewId]:

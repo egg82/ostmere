@@ -112,7 +112,7 @@ def _crews_work(town: Town, who: PersonId, on: Set[CardId]) -> tuple[CrewId | No
     """Their crew of several and those of its work that they have hours on: none of either without such a card."""
     folk = Folk(town)
     crew = folk.crew_of.get(who)
-    if crew is None or crew in folk.sole:
+    if crew is None or crew in folk.sole or crew not in folk.records:
         return None, frozenset()
     work = frozenset(card for plan in folk.work_of(crew) for card in plan if card in on)
     return (crew if work else None), work
