@@ -23,7 +23,7 @@ export class NeedPanel {
   private readonly said = el("p", "need-line");
   private readonly cards = el("ul", "card-list");
   private readonly rules = el("ol", "rule-list");
-  private readonly make = el("button", "quiet-button rule-make");
+  private readonly make = el("button", "quiet-button need-new");
   private readonly why = part("need-why", this.line, this.said);
   private readonly helps = part("need-helps", this.cards);
   private readonly rule = part("need-rule", this.rules, this.make);
@@ -42,7 +42,6 @@ export class NeedPanel {
       tapFeedback();
       if (this.filled) ctx.goTo({ page: "rules", id: this.owner, filled: this.filled });
     });
-    this.node.append(this.why.node, this.helps.node, this.rule.node);
     this.node.hidden = true;
   }
 
@@ -50,6 +49,7 @@ export class NeedPanel {
   draw(view: View, need: Need | null): void {
     if (!need && this.node.hidden) return;
     this.node.hidden = !need;
+    only(this.node, need ? [this.why.node, this.helps.node, this.rule.node] : []);   // empty while it is shut
     if (!need) this.looked.left();
     this.drawWhy(view, need);
     this.drawHelps(view, need);

@@ -36,11 +36,11 @@ button.goal-line, .goal-way, .head-tile { cursor: pointer; }
 .chip-open { display: block; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .3rem; border: 0; text-align: left; font: inherit; line-height: inherit; background: transparent; cursor: pointer; }
 .chip-open[aria-expanded="true"] { background: var(--raise); box-shadow: inset 0 -3px 0 var(--ink-hi); }
 .chip-open:focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
-.need-panel[hidden], .need-panel > section[hidden], .need-panel :is(.rate-go, .need-line, .rule-make)[hidden] { display: none; }
+.need-panel[hidden], .need-panel > section[hidden], .need-panel :is(.rate-go, .need-line, .need-new)[hidden] { display: none; }
 .need-panel { padding-bottom: .5rem; }
 .need-line { margin: 0; padding: 0 1rem; }
 .need-panel .rule-row { display: block; }
-.need-rule > .rule-make { margin: .5rem 1rem 0; }
+.need-rule > .need-new { margin: .5rem 1rem 0; }
 
 .head-tiles { display: flex; flex-wrap: wrap; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .head-tiles.unfolded { position: sticky; z-index: 4; top: var(--goal-h, 0px); }
