@@ -1,5 +1,6 @@
 """Whose hands there are, and what each pair does with its time (EN52, EN81, EN97). An hour of somebody's day goes first to a job
-they are out on, then to their crew's work, then to their own mix, and then to the town's cards. What one of those can't use falls
+they are out on, then to their crew's work, then to their own mix, and then to the town's cards. A store that a job of theirs alone
+waits for comes before the crew's work, unless the player set the mix (format.md, "Crews"). What one of those can't use falls
 to the next, but what a mix leaves idle stays idle, and nobody's hours on a mix that the player set go to the town's cards."""
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
@@ -14,7 +15,7 @@ from ...design.ids import PLAYER, CrewId, PersonId
 from ...design.until_change.same import Same
 from ...engine.core.ids import CardId
 from ..cardlife.hurts import off_work
-from ..cardlife.own_jobs import firsts, rounds
+from ..cardlife.own_jobs import firsts, makers, rounds
 from ..cardlife.parties import on_it
 from ..cards import all_day, is_open, state_of
 from ..limits.pot import NO_MEAL, gets
@@ -196,7 +197,9 @@ class Folk:
         own, work = self._that_can(mine, {*open_, *theirs}), self.work_of(crew) if crew else ()
         if work and crew and not mine and not idle and (also := rounds(self.town, who, self.own(who))):
             work = self.work_of(crew, also)
-        return (*alike(firsts(self.town, who, self.own(who))), *work, *own, *(() if who == PLAYER or idle or keeps_to_mix(self.town, who, crew) else alike(open_)))
+        unset = who != PLAYER and not idle and not keeps_to_mix(self.town, who, crew)
+        first_made = makers(self.town, who, lambda named: self._is(named, who), (*open_, *theirs)) if unset else ()
+        return (*alike(firsts(self.town, who, self.own(who))), *alike(first_made), *work, *own, *(alike(open_) if unset else ()))
 
     def claims_of(self, who: PersonId) -> tuple[Part, ...]:
         """Whoever is out, or has the whole day on one stage, has no time for any."""
