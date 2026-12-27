@@ -108,6 +108,16 @@
 .changes > li::before { content: ""; display: inline-block; box-sizing: border-box; width: .7rem; height: .7rem; margin-right: .6rem; border: 2px solid var(--ink-dim); border-radius: 50%; }
 .changes > [aria-current="true"]::before { border-color: var(--ember-hot); background: var(--ember-hot); box-shadow: inset 0 0 0 2px var(--raise); }
 .changes b { margin-right: .5rem; font-weight: 500; color: var(--ink-hi); }
+/* one that can still be changed is the question's card with its light out: its ground, edge and side room. "Change" is at the
+   closed row's right, under the answers once opened, and on a line of its own where the text is large for the width */
+.changeable.can-change { display: flex; flex-wrap: wrap; align-items: center; margin: .3rem var(--decided-pad, 0) .5rem; background: var(--raise); border: 0; border-radius: 2px; box-shadow: var(--drop); }
+.changeable.can-change .decided-top { flex: 1 1 10em; width: auto; min-width: 0; align-self: stretch; padding: min(.75rem, 4vw) min(.9rem, 4.5vw); }
+.decided-top:has(> .face) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.decided-top > .face { grid-area: 1 / 1 / 3; }
+.decided-top:has(> .face) > :is(.decided-question, .decided-answer) { grid-column: 2; }
+.decided-top:has(> .face)::after { grid-column: 3; }
+.can-change > .decided-open { flex: 1 0 100%; box-sizing: border-box; padding: 0 min(.9rem, 4.5vw); }
+.can-change > .decided-change { min-width: 44px; min-height: 44px; margin: .25rem min(.9rem, 4.5vw) .25rem auto; background: var(--press); }   /* the row is raised already */
 
 @media (min-width: 60rem) {
   /* the question on the left stays while its answers scroll */

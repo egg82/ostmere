@@ -121,6 +121,7 @@ button.goal-line, .goal-way, .head-tile { cursor: pointer; }
 .store-more::after { content: ""; margin-left: auto; width: .4rem; height: .4rem; margin-top: -.2rem; border: solid var(--ink-dim); border-width: 0 1px 1px 0; transform: rotate(45deg); }
 .store-more[aria-expanded="true"]::after { margin-top: .2rem; transform: rotate(225deg); }
 .store-more[hidden], .store-still[hidden] { display: none; }
+@media (max-width: 1023px) { .store-changes { --decided-pad: min(1rem, 5vw); } }   /* the side room of the question's card */
 :is(.store-top, .rate-go, .store-turn, .store-more):focus-visible { outline: 2px solid var(--ink-hi); outline-offset: -2px; }
 :is(.store-top, .rate-go, .store-turn, .store-more):active { background: var(--press); }
 @media (hover: hover) { :is(.store-top, .rate-go, .store-turn, .store-more):hover { background: var(--press); } }

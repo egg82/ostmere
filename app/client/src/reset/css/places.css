@@ -66,7 +66,7 @@
 .person-does, .person-at, .person-kept, .person-idle { display: block; font-size: var(--t-meta); }
 .person-does, .person-idle { color: var(--ink); }
 .person-at, .person-kept { color: var(--ink-dim); }
-.place-person > :is(.changeable, .person-answers:not([hidden])) { flex: 1 0 100%; }
+.place-person > :is(.changeable, .person-answers:not([hidden])) { flex: 1 1 100%; min-width: 0; }   /* a row's side room comes out of it */
 .place-person > .person-answers { box-sizing: border-box; min-width: 0; padding-left: calc(2.25rem + .6rem); --decided-pad: 1rem; }
 /* a place's page has no .person-main: its face, its words and an answered row keep the screen's edge clear themselves */
 .place-person > .face { margin: 0 .6rem 0 1rem; }
