@@ -6,7 +6,9 @@ from fractions import Fraction
 
 import pytest
 
+from ashfall_app.design.cards import ByParty, Card
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.design.conditions import ALWAYS, Case
 from ashfall_app.design.ids import PersonId
 from ashfall_app.economy.hands.people import hands_now
 from ashfall_app.economy.state import CardShare, Day
@@ -69,6 +71,23 @@ def test_a_mix_that_the_player_set_is_left_alone(town: Save, made: Catalogue) ->
     assert hands_of(mine, made, MARTIN) == {other: 1}
     given = replace(mine, economy=replace(mine.economy, days={**mine.economy.days, MARTIN: Day(MIX, given=True)}))
     assert hands_of(given, made, MARTIN) == {CUT: 1}
+
+
+def _takes(card: Card, store: StoreId) -> Card:
+    return replace(card, inputs=(Case(ALWAYS, {store: Fraction(24)}),))
+
+
+def test_two_who_want_the_same_store_both_make_it(town: Save, made: Catalogue) -> None:
+    lye, bay = made.cards[LYE], made.cards[BAY]
+    assert isinstance(lye.doer, ByParty) and isinstance(bay.doer, ByParty)
+    goes = replace(lye.doer, if_empty=(MARY,), waits=bay.doer.waits)   # by herself, as he does: on the sheets it waits for a tap
+    both = replace(made, cards={**made.cards, LYE: replace(_takes(lye, POLES), doer=goes, when=bay.when)})
+    opened = town.story.opened | {s.id for s in made.stretches[:4]}
+    story = replace(town.story, opened=opened, states={**town.story.states, "mary_is": "town"})
+    at = settled(replace(town, story=story), both, Seam())
+    assert hands_of(at, both, MARTIN) == hands_of(at, both, MARY) == {CUT: 1}
+    later = advance(at, both, 12 * HOUR).save
+    assert built(later) and built(later, LYE)
 
 
 def test_a_night_away_builds_it_and_comes_to_the_same_as_two_looks(town: Save, made: Catalogue) -> None:
