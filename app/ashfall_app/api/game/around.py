@@ -169,11 +169,11 @@ class NeedBar(Wire):
 
 
 class FeltOut(Wire):
-    """What fills the need stands still for want of the store it burns."""
+    """What has run out behind the need."""
 
     text: Words
     leads: Beside | None
-    """Where a tap on it goes: a job that gives some. Null: none is on screen."""
+    """Where a tap on it goes: a job that gives some. Null: the words are only said."""
 
 
 class Felt(Wire):

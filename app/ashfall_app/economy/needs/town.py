@@ -48,6 +48,11 @@ def felt(town: Town) -> frozenset[StateId]:
     return frozenset(StateId(need.id) for need, _ in on(town))
 
 
+def fires_out(table: Table, of: tuple[str, ...]) -> int:
+    """How many of the fires have nothing to burn."""
+    return len({line.source for line in table.lines if line.want < 0 and not line.gets}.intersection(of))
+
+
 def met(town: Town, table: Table, hour: Callable[[StoreId], int]) -> dict[str, int]:
     """The tallies from here on. `hour` is what is eaten of a store in an hour, or the whole store if that is less."""
     out: dict[str, int] = {}
@@ -92,8 +97,7 @@ def _met(town: Town, table: Table, need: TownNeed, on: NeedOn, ends: int | None,
     """What its tally is to be, 0 for none."""
     match on.brought:
         case FiresOut(count, of):
-            out = {line.source for line in table.lines if line.want < 0 and not line.gets}
-            return int(len(out.intersection(of)) >= count)
+            return int(fires_out(table, of) >= count)
         case StoreEmpty(store):
             return _empty(town, store, ends, hour)
         case WorkedOut():
