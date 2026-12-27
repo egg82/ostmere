@@ -17,25 +17,23 @@ from ...economy.cardlife.theirs import Named as Doers, theirs
 from ...economy.cardlife.parties import comes_off, party_now, restarts, why_not
 from ...economy.cardlife.places import places_of
 from ...economy.cardlife.standing import by_every_job, one_place
-from ...economy.cards import DAY, Wait, asks, paces, state_of, waits
+from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.changes import past_room
-from ...economy.hands.by_share import by_share, lent
+from ...economy.hands.by_share import lent
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
-from ...economy.hands.line_runs import bar_now, full_at, seconds
 from ...economy.hands.mixes import places_taken, runs, shares_of
 from ...economy.hands.people import anothers, could_work, jobs_of_crews, one_named
-from ...economy.hands.times import bar_shown, round_now, tap_takes, times_done
+from ...economy.hands.times import bar_shown, tap_takes, times_done
 from ...economy.limits.pools import left_standing
 from ...economy.limits.rooms import has_room, laid_for
 from ...economy.needs.cures import gives
 from ...economy.settling.notch import steps_of
 from ...economy.settling.spans import reaches
-from ...economy.stages import by_level, goes, runs_by_tap, mixable, only_read, own_days, reached, takes_hands, under_way
+from ...economy.stages import by_level, goes, mixable, only_read, reached, takes_hands, under_way
 from ...economy.state import CardState
 from ...economy.stores import Town
 from ...engine.core.ids import CardId, StoreId
-from ...engine.core.units import RATE_SCALE
 from ...story.lines import word
 from ..page import CardLook
 from ..views.choices import CardView, Hour

@@ -178,8 +178,9 @@ def test_dry_and_full_start_nothing(town: Save, made: Catalogue) -> None:
 def test_the_mix_and_the_tap_have_one_length(town: Save, made: Catalogue) -> None:
     mixed = later(town, made, 500)
     tile, run = shown(mixed, made, "cut_wood"), shown(tap(town, made, "cut_wood"), made, "cut_wood")
-    assert tile.fill and done_work(tile) is not None and tile.work == run.work
-    assert abs(tile.fill.start_value * tile.work // ONE - done_work(tile)) <= 1
+    done = done_work(tile)
+    assert tile.fill and done is not None and tile.work == run.work
+    assert abs(tile.fill.start_value * tile.work // ONE - done) <= 1
     assert shown(later(town, made, 3 * HOUR), made, "cut_wood").times
 
 

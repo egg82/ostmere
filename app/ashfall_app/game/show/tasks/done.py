@@ -2,10 +2,9 @@
 from dataclasses import replace
 
 from ....design.cards import Card
-from ....design.ids import PLAYER
 from ....economy.cards import DAY, paces, work_of
 from ....economy.hands.by_share import by_share
-from ....economy.hands.line_runs import bar_now, full_at, length, rate_of, run_now, seconds
+from ....economy.hands.line_runs import bar_now, full_at, length, rate_of, run_now
 from ....economy.hands.times import bar_shown, round_now, round_on
 from ....economy.stages import own_days, runs_by_tap
 from ....economy.state import CardState
