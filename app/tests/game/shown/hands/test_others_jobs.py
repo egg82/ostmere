@@ -175,6 +175,7 @@ def test_one_that_waits_for_the_player_is_on_towns_list_until_it_is_begun() -> N
     seen = view(advance(save, made, save.economy.time).save, made)
     (lye,) = (c for c in seen.cards if c.card == "make_lye")
     assert "make_lye" in seen.others_jobs and wire_view(seen).others_jobs == list(seen.others_jobs)
+    assert lye.theirs == ((Named.PERSON, "mary"),)
     assert (lye.may_queue, lye.changes, lye.one_tap) == (False, (CardChange.FIRST_SHOWN,), CardTap.START)
     looks = card_looks(save, made, (CardId("make_lye"),))
     save = replace(save, page=replace(save.page, looked=replace(save.page.looked, cards={**save.page.looked.cards, **looks})))
