@@ -92,7 +92,8 @@ function drawButton(ctx: ScreenContext, t: { row: TabRow; button: HTMLElement; w
   if (up) t.button.setAttribute("aria-current", "page");
   else t.button.removeAttribute("aria-current");
   setText(t.word, ctx.word(t.row.word));
-  const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true;
+  // a Book with Settings alone in it is not the Book opening: no New on it, and none spent
+  const opens = next.screens.find((s) => s.screen === t.row.id)?.new === true && (t.row.id !== "book" || bookOpen(next));
   if (up) ctx.fresh.open(t.row.id, opens);
   const first = ctx.fresh.marked(t.row.id, opens);
   t.count.replaceChildren(...(n > 0 ? [String(n), el("span", "heard-only", ` ${ctx.word("new_entry")}`)] : first ? [ctx.word("new_entry")] : []));
