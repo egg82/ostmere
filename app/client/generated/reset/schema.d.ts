@@ -1105,6 +1105,20 @@ export interface components {
             costs_now: components["schemas"]["Words"];
             tone: components["schemas"]["Tone"];
             need_out: components["schemas"]["FeltOut"] | null;
+            /** @description Opened, under "Why". Null: nothing to say of what brought it on. */
+            brought: components["schemas"]["FeltOut"] | null;
+            /**
+             * Helps
+             * @description The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.
+             */
+            helps: components["schemas"]["Id"][];
+            /**
+             * Waiting
+             * @description The player's rules under "Rule": places in the `rules` of the first of `days`.
+             */
+            waiting: number[];
+            /** @description What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled. */
+            new_rule: components["schemas"]["TapRule"] | null;
         };
         /**
          * FeltOut
@@ -1112,7 +1126,7 @@ export interface components {
          */
         FeltOut: {
             text: components["schemas"]["Words"];
-            /** @description Where a tap on it goes: a job that gives some. Null: the words are only said. */
+            /** @description Where a tap on it goes: a job that gives some, or in `brought` the store that is short. Null: the words are only said. */
             leads: components["schemas"]["Beside"] | null;
         };
         /** Figure */
