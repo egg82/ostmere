@@ -19,8 +19,12 @@ assert.equal(row(0).querySelector(".card-foot")!.textContent, "9s");
 assert.equal(row(0).querySelector(".card-track")!.style.getPropertyValue("--done"), "0.5", "half its work is done, though at a share it takes nine more seconds");
 assert.deepEqual([ready(1), bar(1)], [true, false], "nothing is on the other");
 assert.deepEqual(row(2).querySelector(".card-queue")!.hidden, false, "one that waits in Next says that");
+// the server takes each and leaves the view as it is
+const opened = await p.server.open();
+p.server.act = async (body) => { p.server.asked.push(body); return opened; };
 row(2).querySelector(".card-tap")!.click();
-assert.equal(p.server.asked.length, 0, "and a tap on it adds no second");
+await wait();
+assert.equal(p.server.asked.length, 1, "and a tap on it asks for one more");
 row(0).querySelector(".card-tap")!.click();
 await wait();
 assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "mixed" }, { kind: "tap", card: "next", times: 1 }], tapped: true });

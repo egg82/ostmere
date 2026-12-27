@@ -35,7 +35,8 @@ const line = { ...view.cards[0]!, queue_as: "run" as const, one_tap: null, block
 assert.deepEqual(runOnce(still(view), line), { kind: "set_queue", queue: [{ kind: "run", times: 1, card: line.card }], tapped: true });
 assert.deepEqual(runOnce({ ...still(view), queued: [run] }, { ...line, card: "c02" }),
   { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "c02" }, { kind: "run", times: 1, card: "c01" }], tapped: true }, "it goes before what waits, as a tap does");
-assert.equal(runOnce({ ...still(view), queued: [{ ...run, card: line.card }] }, line), null, "asked for already");
+assert.deepEqual(runOnce({ ...still(view), queued: [{ ...run, card: line.card }] }, line),
+  { kind: "set_queue", queue: [{ kind: "run", times: 2, card: line.card }], tapped: true }, "one more on the entry in front");
 assert.equal(runOnce(still(view), { ...line, queue_as: "tap" }), null);
 
 const sent: unknown[] = [];
