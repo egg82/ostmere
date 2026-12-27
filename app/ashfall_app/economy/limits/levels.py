@@ -13,6 +13,7 @@ from ...engine.core.units import QUANTITY_SCALE
 from ..shares import NONE, Table
 from ..skills.tops import HOUR, NEW, reach
 from ..settling.spans import reaches
+from ..needs import town as town_needs
 from ..stores import Town, amount_in, cap
 from .pot import NO_MEAL, dry
 
@@ -73,14 +74,22 @@ def _holding(town: Town, table: Table, levels: Mapping[StateId, Level]) -> set[S
 
 def held(town: Town, table: Table, unread: frozenset[StateId] = frozenset()) -> dict[StateId, bool]:
     levels = _but_for(town.plan.catalogue.levels, unread)
-    holding = _holding(town, table, levels)
+    holding = _of_the_town(town, levels, _holding(town, table, levels))
     return {state: state in holding for state in levels}
+
+
+def _of_the_town(town: Town, levels: Mapping[StateId, Level], holding: set[StateId]) -> set[StateId]:
+    """From the hand-over on a need's state goes by the town's need of its name, and by no level."""
+    if not town_needs.handed(town):
+        return holding
+    felt = town_needs.felt(town)
+    return {state for state in levels if (state in felt if levels[state].measures is Measures.NEED else state in holding)}
 
 
 def kept(town: Town, table: Table) -> dict[str, int]:
     """A tally by the state's own name while it holds, for one whose end is not where it is set, the dry pot's among them."""
     levels = {state: level for state, level in town.plan.catalogue.levels.items() if level.ends is not None}
-    holding = _holding(town, table, levels)
+    holding = _of_the_town(town, levels, _holding(town, table, levels))
     held = [*(state for state in levels if state in holding), *((NO_MEAL,) if dry(town) else ())]
     return {str(state): 1 for state in held}
 
@@ -107,9 +116,11 @@ def _but_for(levels: Mapping[StateId, Level], unread: frozenset[StateId]) -> Map
     return {state: level for state, level in levels.items() if state not in unread} if unread else levels
 
 
-def turns(catalogue: Catalogue, unread: frozenset[StateId] = frozenset()) -> list[tuple[StoreId, int]]:
+def turns(town: Town, unread: frozenset[StateId] = frozenset()) -> list[tuple[StoreId, int]]:
     """Every mark of a store. A skill's level, a card's hands and a crew's rules change only at an event the loop has already."""
-    return [(StoreId(level.of), mark) for level in _but_for(catalogue.levels, unread).values() if level.measures in (Measures.STORE, Measures.NEED) for mark in _marks(level)]
+    levels = _but_for(town.plan.catalogue.levels, unread).values()
+    return [*((StoreId(level.of), mark) for level in levels if level.measures in (Measures.STORE, Measures.NEED) for mark in _marks(level)),
+            *town_needs.turns(town)]
 
 
 def practice(catalogue: Catalogue) -> list[tuple[SkillId, int]]:
