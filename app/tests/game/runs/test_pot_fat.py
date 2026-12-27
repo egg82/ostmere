@@ -12,7 +12,7 @@ from ashfall_app.engine.core.ids import CardId, MixId, StoreId
 from ashfall_app.engine.core.units import units
 from ashfall_app.game.actions import RunMix, SaveMix
 from ashfall_app.game.api import act, advance, new_save
-from ashfall_app.game.api import Done, act, advance, new_save, view
+from ashfall_app.game.api import Done, act, advance, new_save
 from ashfall_app.game.save import Save
 from ashfall_app.story.state import Since
 from tests.economy.small import HOUR
@@ -50,10 +50,12 @@ def made_in_an_hour(save: Save, made: Catalogue, card: str) -> int:
     ("smokehouse", "pot_smoke", "r_pot_yield_smoke"), ("stewpot", "pot_stew", "r_pot_yield_stew")])
 def test_a_hand_hour_at_the_picked_pot_makes_its_fat(made: Catalogue, kitchen: Save, picked: str | None, card: str,
                                                      rate: str) -> None:
-    states = kitchen.story.states | ({StateId("o_kitchen"): picked} if picked else {})
+    states = dict(kitchen.story.states)
+    if picked:
+        states[StateId("o_kitchen")] = picked
     hung = {CardId("hang_pot"): CardState(stage=1)}
     economy = replace(kitchen.economy, cards={**kitchen.economy.cards, **hung})
     save = replace(kitchen, story=replace(kitchen.story, states=states), economy=economy)
     fat = made.effects[EffectId(f"iii-1/{rate}")].amount
     assert isinstance(fat, Fraction)
-    assert made_in_an_hour(save, made, card) == units(fat)
+    assert made_in_an_hour(save, made, card) == fat * units(1)

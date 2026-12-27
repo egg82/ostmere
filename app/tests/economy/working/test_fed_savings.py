@@ -15,7 +15,7 @@ from tests.economy.working.test_feeding import Town, told
 IRON, CHARCOAL = StoreId("iron"), StoreId("charcoal")
 
 
-def charcoal_an_iron(made: Catalogue, joined: bool, newest: str | None = None, **says: Value) -> Fraction:
+def charcoal_an_iron(made: Catalogue, joined: bool, newest: str | None = None, /, **says: Value) -> Fraction:
     town = Town(made, 0, **says)
     town.light()
     facts = told(made, **town.says) | {(Fact.SEEN, "B29"): True, (Fact.DONE, "far_anchor"): joined}
