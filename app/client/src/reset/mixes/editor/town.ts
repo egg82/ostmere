@@ -5,7 +5,19 @@ import type { Action } from "../../shell/actions";
 import type { ScreenContext, View } from "../../shell/screen";
 
 type Day = View["days"][number];
-type Move = Extract<Action, { kind: "place_people" }>;
+type Move = Extract<Action, { kind: "place_people" | "run_mix" }>;
+
+/** What puts them back where they are now. Null: nothing can, as from a crew that they can't be moved to. */
+function wayBack(view: View, who: View["people"][number]): Move | null {
+  const group = who.in_group;
+  if (!group) return null;
+  // a person's own mix is no place to be moved to: the mix they had is put on their day again
+  if (group.kind === "own_mix") {
+    const mix = view.days.find((d) => d.owner === group.owner)?.active;
+    return mix ? { kind: "run_mix", owner: group.owner, mix } : null;
+  }
+  return who.can_go.includes(group.owner) ? { kind: "place_people", person_ids: [who.person], goes_to: group.owner } : null;
+}
 
 /** The first town mix, which the others' people go back to. */
 export const firstTown = (view: Pick<View, "days">): Day | undefined => view.days.find((d) => d.kind === "town_mix");
@@ -29,11 +41,12 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
 
   function press(id: string): void {
     const { view, day } = now!;
-    const from = view.people.find((p) => p.person === id)?.in_group?.owner;
-    const to = from === day.owner ? firstTown(view)!.owner : day.owner;
-    if (to === from) return;   // off the first town mix is nowhere
-    send({ kind: "place_people", person_ids: [id], goes_to: to }, () => {
-      if (from !== undefined) back.set(day.owner, [...back.get(day.owner) ?? [], { kind: "place_people", person_ids: [id], goes_to: from }]);
+    const who = view.people.find((p) => p.person === id)!;
+    const first = firstTown(view)!.owner, on = who.in_group?.owner === day.owner;
+    if (on && day.owner === first) return;   // off the first town mix is nowhere
+    const undo = wayBack(view, who);
+    send({ kind: "place_people", person_ids: [id], goes_to: on ? first : day.owner }, () => {
+      if (undo) back.set(day.owner, [...back.get(day.owner) ?? [], undo]);
     });
   }
 
@@ -60,7 +73,9 @@ export function townPart(ctx: ScreenContext, send: (move: Move, done: () => void
         const t = tiles.get(p.person)!;
         if (!t.tap.firstChild) t.tap.append(el("span", "person-box"), face(ctx.art, p.person, p.face, p.name), t.words);
         setText(t.name, p.name);
-        t.tap.setAttribute("aria-pressed", String(p.in_group?.owner === day.owner));
+        const on = p.in_group?.owner === day.owner;
+        t.tap.setAttribute("aria-pressed", String(on));
+        t.tap.setAttribute("aria-disabled", String(on && day.owner === firstTown(view)!.owner));
       }
     },
     moved: (owner) => (back.get(owner)?.length ?? 0) > 0,
