@@ -163,7 +163,7 @@ def _of_store(d: Desk, at: Instant, store: StoreId) -> Iterator[GoalView]:
         if top <= there:   # a share that is held already, as a store past its room holds them all
             continue
         rate = at.table.rates.get(store, Fraction(0))
-        rate -= passing_loads(d, at, store, there, top, rate) + sum(by for _, by in next_loads(d, at, store))
+        rate -= sum(passing_loads(d, at, store, there, top, rate).values(), Fraction(0)) + sum(by for _, by in next_loads(d, at, store))
         if (lands := reaches(rate, town.economy.time, top - there)) is not None:
             yield GoalView(until, name, lands)
 
