@@ -24,14 +24,20 @@ type Crews = Mapping[CrewId, tuple[PersonId, ...]]
 
 
 def parts_of(town: Town, here: tuple[PersonId, ...], crews: Crews, open_: Set[CardId],
-             left: Callable[[CrewId, PersonId], bool]) -> Mapping[PersonId, tuple[Part, ...]]:
+             left: Callable[[CrewId, PersonId], bool], moved: Crews,
+             others: tuple[PersonId, ...]) -> Mapping[PersonId, tuple[Part, ...]]:
     """Everybody's own, in the order they are filled. A claim on several people takes the same of each, and the player is none of the
     town's. One that has no room left is short, and nothing is owed for it. `crews`: who is on each. Whoever has `left` one has no part in its
-    claims, and with nobody on it they wait (883)."""
+    claims. `moved`: the crews the player has moved everybody off, each with those people. A daily claim on one falls on as many of
+    `others` as it was on, as they come there and none of them its own, and an owed one waits (978)."""
     out: dict[PersonId, tuple[Part, ...]] = {}
     for effect, n in _daily(town):
         of = [t.crew for t in effect.within if isinstance(t, CrewTarget) and t.crew in crews]
         who = tuple(p for t in effect.reaches for p in _people(town, t, here, crews) if not any(left(crew, p) for crew in of))
+        gone = [t.crew for t in (*effect.reaches, *effect.within) if isinstance(t, CrewTarget) and t.crew in moved]
+        if not who and gone:
+            was = sum(len(_people(town, t, here, {**crews, **moved})) for t in effect.reaches)
+            who = tuple(p for p in others if not any(p in moved[crew] for crew in gone))[:was]
         card = next((t.card for t in effect.within if isinstance(t, CardTarget) and t.card in open_
                      and goes_on(town.plan.catalogue.cards[t.card])), None)
         for person in who:

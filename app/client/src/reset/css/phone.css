@@ -42,6 +42,11 @@
   .th-foot { position: fixed; z-index: 5; left: 0; right: 0; bottom: var(--bar-h); display: flex; min-height: 52px; box-sizing: border-box; background: var(--raise); border-top: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.15; }
   .th-foot:has([aria-expanded="true"]) { z-index: 12; }
   .th-now { position: relative; z-index: 2; flex: 1 1 0; min-width: 0; display: flex; align-items: center; padding: .2rem .6rem calc(.2rem + 3px) min(1rem, 4vw); color: var(--ink-hi); background: var(--raise); }
+  .th-now { flex-wrap: wrap; align-content: center; }
+  .th-full { flex-basis: 100%; font-size: var(--t-meta); overflow-wrap: anywhere; }
+  .th-full::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }
+  .th-full[hidden], .th-time[hidden] { display: none; }
+  .th-time { margin-left: auto; padding-left: .4rem; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
   .th-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--track); }
   .th-bar > i { display: block; height: 100%; background: var(--hue, var(--ember)); }
   .th-open { position: relative; z-index: 2; flex: 0 1 auto; min-width: 84px; max-width: 34%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: min(.5rem, 2vw); padding: .2rem min(.8rem, 4vw); border: 0; border-left: 1px solid var(--rule); background: var(--press); color: var(--ink-hi); font: inherit; text-align: left; cursor: pointer; }

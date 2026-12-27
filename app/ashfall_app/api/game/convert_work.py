@@ -8,7 +8,7 @@ from ...game.actions import Refusal, Why
 from ...economy.steps import Odds
 from ...game.views.choices import AnswerView, Asked, CardView, Hour, Party, QuestionView
 from ...game.work import WORK, Named, SettingView
-from . import work
+from . import questions, work
 from .convert_words import hurts, link
 from .names import Names
 
@@ -38,17 +38,17 @@ def _kept(n: Names, r: Refusal) -> str:
     return n(Named.KEEPS, r.people[0][1] if r.people else r.why.value)
 
 
-def answers(n: Names, q: QuestionView) -> list[work.Answer]:
+def answers(n: Names, q: QuestionView) -> list[questions.Answer]:
     """All but one that can't be picked, doesn't stand and has no reason to show: that one isn't on screen (SC18)."""
     out = [_answer(n, a) for a in q.answers]
     return [a for a in out if a.blocked is None or a.stands or a.blocked.reason is not None or a.blocked.short]
 
 
-def _answer(n: Names, a: AnswerView) -> work.Answer:
-    return work.Answer(
-        answer=a.answer, button=a.lines[0], sections=[work.Section(heading=h, text=t) for h, t in a.sections],
+def _answer(n: Names, a: AnswerView) -> questions.Answer:
+    return questions.Answer(
+        answer=a.answer, button=a.lines[0], sections=[questions.Section(heading=h, text=t) for h, t in a.sections],
         cost=priced(n, a.cost), cost_work=a.hours,
-        work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands,
+        work_name=n(Named.STORE, WORK) if a.hours else None, work_one=n.maybe(Named.ONE_OF, WORK) if a.hours else None, blocked=block(n, a.refusal), stands=a.stands, picks_job=a.picks,
     )
 
 
@@ -104,7 +104,7 @@ def card(n: Names, c: CardView) -> work.Card:
         out=n.things(Named.PERSON, c.out), least=c.least, most=c.most, if_empty=party(n, c.card, c.if_empty) if c.if_empty else None,
         usual=list(c.usual),
         settings=[setting(n, s) for s in c.setting_rows], count=c.count, links=[link(k) for k in c.links],
-        work=c.work, one_place=c.one_place, every_job=c.every_job, unfilled=c.unfilled, nobody_on=c.nobody_on, no_room=c.no_room, laid_for=n.maybe_thing(Named.CARD, c.laid_for) if c.laid_for else None, share_ask=c.share_ask, tap_takes=c.tap_takes, rest_takes=c.rest_takes, steps=c.steps, step_ends_at=c.step_ends_at, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), goes_at=c.goes_at, cannot_go=_cannot_go(n, c.cannot_go), hurts=hurts(n, c.hurts), mixable=c.mixable, crews_job=c.crews_job, theirs=None if c.theirs is None else [n.thing(kind, who) for kind, who in c.theirs], queue_as=c.queue_as, in_next=c.in_next, may_queue=c.may_queue, opens_at=c.opens_at, glows=c.glows, in_sight=c.in_sight, fill=None if c.fill is None else n.motion(c.fill),
+        work=c.work, one_place=c.one_place, every_job=c.every_job, unfilled=c.unfilled, nobody_on=c.nobody_on, all_day=c.all_day, needs_home=c.needs_home, no_room=c.no_room, laid_for=n.maybe_thing(Named.CARD, c.laid_for) if c.laid_for else None, share_ask=c.share_ask, tap_takes=c.tap_takes, rest_takes=c.rest_takes, steps=c.steps, step_ends_at=c.step_ends_at, one_tap=c.one_tap, blocked=block(n, c.lacks), unmet_need=c.unmet_need, unmet_halves=None if c.unmet_halves is None else _need(c.unmet_halves), unmet_link=None if c.unmet_link is None else link(c.unmet_link), goes_at=c.goes_at, cannot_go=_cannot_go(n, c.cannot_go), hurts=hurts(n, c.hurts), mixable=c.mixable, crews_job=c.crews_job, theirs=None if c.theirs is None else [n.thing(kind, who) for kind, who in c.theirs], queue_as=c.queue_as, in_next=c.in_next, may_queue=c.may_queue, opens_at=c.opens_at, glows=c.glows, in_sight=c.in_sight, fill=None if c.fill is None else n.motion(c.fill),
         times=c.times, progress=n.progress(c.progress), work_a_day=c.work_a_day, gives=n.things(Named.STORE, c.gives), makes=n.amounts(c.makes), makes_whole=list(c.makes_whole),
         hour=_hour(n, c.hour), round_hour=_hour(n, c.round_hour),
     )

@@ -42,11 +42,12 @@ def give(save: Save, catalogue: Catalogue, action: GiveAnswer, seam: Seam) -> Gi
 
 
 def _queued(save: Save, choice: Choice) -> Save:
-    """An entry that is there already stays where it is."""
+    """Under what earlier answers put there, over everything else (SC81). An entry that is there already stays where it is."""
     economy, queue = save.economy, save.economy.orders.queue
     there = {entry.card for entry in queue if isinstance(entry, QueuedTap) and entry.answered}
     first = tuple(QueuedTap(card, answered=True) for card in choice.answer.queues if card not in there)
-    return replace(save, economy=replace(economy, orders=replace(economy.orders, queue=(*first, *queue)))) if first else save
+    at = max((n + 1 for n, entry in enumerate(queue) if isinstance(entry, QueuedTap) and entry.answered), default=0)
+    return replace(save, economy=replace(economy, orders=replace(economy.orders, queue=(*queue[:at], *first, *queue[at:])))) if first else save
 
 
 def _named(after: Save, before: Save, catalogue: Catalogue, seam: Seam, choice: Choice) -> Save:

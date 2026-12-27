@@ -56,6 +56,16 @@ export function fullOf(view: View, card: string): Full[] {
   return Array.from(by.values());
 }
 
+/** The full store that the hands' row says, however many there are: the first in the order of the mix that runs (SC43). */
+export function firstFull(view: View): Full | undefined {
+  const parts = view.mixes.find((m) => m.mix === view.days[0]?.running)?.parts ?? [];
+  const at = (f: Full): number => {
+    const n = parts.findIndex((p) => p.kind === "card" && p.card === f.card);
+    return n < 0 ? parts.length : n;
+  };
+  return wastes(view).sort((a, b) => at(a) - at(b))[0];
+}
+
 /** How fast a full store wastes it. */
 export function wastedText(ctx: ScreenContext, waste: Full): string {
   const n = itemsRate(waste.wasted * HOUR);
@@ -107,6 +117,13 @@ export function whenText(ctx: ScreenContext, card: Card): string | null {
 
 /** The job that the player's own hands are on. */
 export const inHand = (view: View): Card | undefined => view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));
+
+/** The job that has the player's whole day, the one they are out on among them (SC78, SC86): the mix comes after it. */
+export const dayJob = (view: View): Card | undefined =>
+  view.cards.find((c) => c.card === view.away_on) ?? view.cards.find((c) => c.card === view.days[0]?.job && c.all_day);
+
+/** The job that a day's mix comes after: the one in hand, or the one the player is out on. */
+export const holding = (view: View, day: View["days"][number]): string | null => (day === view.days[0] ? view.away_on : null) ?? day.job;
 
 /** Work is being done on it now. A job in the running mix may wait. */
 export const worked = (view: View, card: Card): boolean => card.ready_at !== null || card.back_at !== null || card.out.length > 0 || handsOn(view, card);

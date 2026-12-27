@@ -103,7 +103,7 @@ def taken(made: Catalogue, rate: str, economy: Economy, **more: Value) -> float:
     """The hours of the player's day that the rate has, or for a season's rate the days it has."""
     facts = LODGE | {(Fact.STATE, "lamps_1"): 4} | {(Fact.STATE, name): value for name, value in more.items()}
     loop = town(made, economy, facts)
-    return float(sum(p.of_day for p in parts_of(loop.now().town, (PLAYER,), {}, set(), none_left).get(PLAYER, ()) if p.source == rate) * 24)
+    return float(sum(p.of_day for p in parts_of(loop.now().town, (PLAYER,), {}, set(), none_left, {}, ()).get(PLAYER, ()) if p.source == rate) * 24)
 
 
 @pytest.mark.parametrize(("stones", "hours"), [(10, 0), (3, 1), (0, 2)])

@@ -135,6 +135,7 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   const load = row.kind === "tap" && row.left_s !== null ? lasting(row.left_s) : null;
   const said = on || load ? [el("span", "tq-on", load ?? ((stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way")))] : [];
   said.push(...after(ctx, row).map((words) => el("span", "tq-after", words)));
+  if (row.kind === "tap" && row.answered && !on) said.push(el("span", "tq-picked", ctx.word("picked_row")));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));

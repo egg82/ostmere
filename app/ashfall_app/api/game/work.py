@@ -1,4 +1,4 @@
-"""Questions, the work page's cards, and the party board."""
+"""The work page's cards and the party board."""
 from ...economy.cards import Wait
 from ...economy.cardlife.standing import Unfilled
 from ...game.work import CardChange, CardGroup, CardTap, Matters, Queueing
@@ -12,12 +12,6 @@ class Kept(Wire):
     person: Id
     name: Words
     because: Words | None
-
-
-class Section(Wire):
-    heading: Words | None
-    """Null for text with no headings. Answers with headings can be read side by side, a row for each."""
-    text: Words
 
 
 class Need(Wire):
@@ -45,63 +39,6 @@ class Block(Wire):
     be done now."""
     unfelt: Words | None
     """The name of a need that the card meets and nobody has. `reason` is null then, and the page says this instead."""
-
-
-class Answer(Wire):
-    """One that can't be picked and has no reason to show isn't sent at all."""
-
-    answer: Id
-    button: Words
-    sections: list[Section]
-    cost: list[Price]
-    cost_work: HandSeconds
-    work_name: Words | None
-    """What to call those hours, after their number. Null: it costs none."""
-    work_one: Words | None
-    """`work_name` after a number that reads 1. Null as `work_name` is, or with no word of its own."""
-    blocked: Block | None
-    """Null: it can be picked."""
-    stands: bool
-    """How things stand now, for a question that can be changed or is asked again."""
-
-
-class Question(Wire):
-    """Nothing is paid until the player confirms an answer."""
-
-    question: Id
-    asks: list[Thing]
-    """The people who ask."""
-    place: Id
-    paragraphs: list[Words]
-    answers: list[Answer]
-    told: Words | None
-    """What follows from answering. Null: nothing is said of it."""
-    asked_days: int
-    """Days since it was asked, 0 on the day itself."""
-    new: bool
-    again: bool
-    """It was answered once and is asked again."""
-    holds: Words | None
-    """What waits on it. Null: it can be left, and the page says in its own words that going past it settles it."""
-    soon: bool
-    """Going past it settles it at once, not a day later. False where `holds` or `again` is given: those are never settled so."""
-    links: list[Link]
-
-
-class Changeable(Wire):
-    """An answer that can still be changed. It is on the page of the person or place it is about, never with the open questions."""
-
-    question: Id
-    place: Id
-    person: Id | None
-    """On this person's page. Null: on the place's."""
-    paragraphs: list[Words]
-    answers: list[Answer]
-    told: Words | None
-    row_line: Words
-    """The question in one line, for the closed row (SC20)."""
-    in_full: list[Words]
-    """The opened row's question: its own lines, or `told` where it has none."""
 
 
 class Stage(Wire):
@@ -233,6 +170,10 @@ class Card(Wire):
     """The rule for every job with one place fills it as things stand. Not while it waits for the player to send somebody."""
     unfilled: Unfilled | None
     """Why the rule that is to fill it sends nobody, as the page's own words name it."""
+    needs_home: bool
+    """It needs the player, who is out: it is dimmed and gives no reason of its own (SC86)."""
+    all_day: bool
+    """It has the player's whole day: the strip stands with its time and its bar (SC78)."""
     nobody_on: bool
     """It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time."""
     no_room: bool

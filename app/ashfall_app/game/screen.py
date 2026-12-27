@@ -216,6 +216,8 @@ class View:
     """Each that has stopped, with the job in it that is over and the one that took its place (SC43)."""
     stop_lesson: bool = False
     """Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43)."""
+    away_on: CardId | None = None
+    """The job the player is out on. None: they are in town (SC86)."""
     finished_parts: frozenset[CardId] = frozenset()
     """The cards in the mixes whose job is done or gone for good."""
     spare_mixes: frozenset[MixId] = frozenset()

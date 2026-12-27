@@ -4,6 +4,7 @@ import { el, keyed, setText, tapFeedback } from "../../../ui/dom";
 import type { ScreenContext, View } from "../../shell/screen";
 import { wishes } from "../../shell/turn/wishes";
 import { Doing } from "../../work/doing";
+import { holding } from "../../work/facts";
 import { hueOf } from "../bar";
 import { drop } from "../../shell/pick/drop";
 import type { Drafts } from "../drafts";
@@ -20,7 +21,7 @@ export const byRule = (ctx: ScreenContext, day: View["days"][number]): string[] 
 
 /** What a mix says while a job has the hands, which is never that it is on (SC78). */
 export const afterJob = (ctx: ScreenContext, view: View, day: View["days"][number]): string =>
-  ctx.word("rule_after", { job: view.cards.find((c) => c.card === day.job)?.name ?? "\u2014" });
+  ctx.word("rule_after", { job: view.cards.find((c) => c.card === holding(view, day))?.name ?? "\u2014" });
 
 /** Stands for the name in the word, so that the rule after it can be set small. */
 const MARK = "\u0001";
@@ -65,12 +66,13 @@ function townRow(ctx: ScreenContext, press: () => void): { node: HTMLElement; dr
   pick.addEventListener("click", press);
   return { node, draw: (view, day) => {
     const chosen = day.active === null;
-    node.classList.toggle("on", day.running === null && day.job === null && day.crew_has === null);
+    const job = holding(view, day);
+    node.classList.toggle("on", day.running === null && job === null && day.crew_has === null);
     pick.setAttribute("aria-pressed", String(chosen));
     setText(tick, chosen ? "\u2713" : "");
     setText(name, ctx.word("town_mix"));
     // under a job it says that it comes after, as a mix does, and what it does stands where a mix's jobs do
-    const held = chosen && day.job !== null;
+    const held = chosen && job !== null;
     setText(note, held ? afterJob(ctx, view, day) : ctx.word("town_open"));
     does.hidden = !held;
     setText(does, held ? ctx.word("town_open") : "");
@@ -180,7 +182,7 @@ function row(ctx: ScreenContext, drafts: Drafts, on: { pick(mix: string): void; 
       waits = mix.parts.length === 0 && drafts.work(id).length > 0;   // nothing saved to put to work: the press opens the draft
       const day = view.days.find((d) => d.owner === owner);
       const runs = day?.running === id, chosen = day?.active === id;
-      const stopped = stoppedSaid(ctx, mix), held = runs && day.job !== null, off = runs && noMixOn(day);
+      const stopped = stoppedSaid(ctx, mix), held = runs && holding(view, day!) !== null, off = runs && noMixOn(day);
       node.classList.toggle("on", runs && !held && !off && !stopped);
       node.classList.toggle("stopped", stopped !== "");
       setText(why, stopped);

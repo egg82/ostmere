@@ -35,6 +35,8 @@ class AnswerView:
     """The text after the button's label, cut at its headings (SC21). One with no heading for a plain answer."""
     stands: bool
     """How things stand now, for a question that can be changed or is asked again."""
+    picks: bool = False
+    """It picks a job, which goes to the top of Next (SC81)."""
 
 
 @dataclass(frozen=True)
@@ -164,6 +166,10 @@ class CardView:
     """A mix can take it in."""
     fill: Segment | None = None
     """An everyday job's bar (show/tasks/fill.py)."""
+    all_day: bool = False
+    """It has the player's whole day (EN105)."""
+    needs_home: bool = False
+    """It needs the player, who is out (SC86)."""
     unmet_need: str | None = None
     """The first unmet need of the next stage that has words."""
     unmet_link: Link | None = None

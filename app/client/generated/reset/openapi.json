@@ -1012,6 +1012,11 @@
             "description": "How things stand now, for a question that can be changed or is asked again.",
             "title": "Stands",
             "type": "boolean"
+          },
+          "picks_job": {
+            "description": "It picks a job, which goes to the top of Next (SC81).",
+            "title": "Picks Job",
+            "type": "boolean"
           }
         },
         "required": [
@@ -1023,7 +1028,8 @@
           "work_name",
           "work_one",
           "blocked",
-          "stands"
+          "stands",
+          "picks_job"
         ],
         "title": "Answer",
         "type": "object"
@@ -1759,6 +1765,16 @@
             ],
             "description": "Why the rule that is to fill it sends nobody, as the page's own words name it."
           },
+          "needs_home": {
+            "description": "It needs the player, who is out: it is dimmed and gives no reason of its own (SC86).",
+            "title": "Needs Home",
+            "type": "boolean"
+          },
+          "all_day": {
+            "description": "It has the player's whole day: the strip stands with its time and its bar (SC78).",
+            "title": "All Day",
+            "type": "boolean"
+          },
           "nobody_on": {
             "description": "It is under way, and waits only for the player's hands, which aren't on it. The page says so in place of its end time.",
             "title": "Nobody On",
@@ -2092,6 +2108,8 @@
           "one_place",
           "every_job",
           "unfilled",
+          "needs_home",
+          "all_day",
           "nobody_on",
           "no_room",
           "laid_for",
@@ -8899,6 +8917,17 @@
             ],
             "description": "Null: the opening is over, and all of it is open."
           },
+          "away_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The job the player is out on, which the top of Tasks says (SC86). Null: they are in town."
+          },
           "stop_lesson": {
             "description": "Nobody has dealt with a stopped mix yet, so the page says what to do with one (SC43).",
             "title": "Stop Lesson",
@@ -8958,6 +8987,7 @@
           "sounds",
           "screens",
           "opened",
+          "away_on",
           "stop_lesson",
           "own_words"
         ],
