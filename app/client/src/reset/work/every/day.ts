@@ -21,13 +21,13 @@ const running = ({ days: [mine] }: View): string | null => mine?.running ?? mine
 /** The share that a key of a share stands for. */
 export const keyShare = (key: number): number => (key === 33 ? THIRD : key === OUT ? 0 : key * PERCENT);
 
-/** A store is short, or all it makes is full. Never for having no share. */
+/** A store is short, all it makes is full, or it is for a need that nobody can have. Never for having no share. */
 export function waits(view: View, card: Card): boolean {
   if (alone(card)) return false;
   // a round that the hands are on has paid its price
   const short = !atHour(view, card) && (card.hour?.price.some((p) => shortBy(p) > 0) ?? false)
     || !handsOn(view, card) && (card.price.some((p) => shortBy(p) > 0) || (card.blocked?.short.length ?? 0) > 0);
-  return short || card.no_room && !handsOn(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
+  return short || (card.blocked?.waits_for.includes("unfelt") ?? false) || card.no_room && !handsOn(view, card) || card.unmet_need !== null || card.cannot_go.length > 0;
 }
 
 /** Those that fold as the page is opened. */

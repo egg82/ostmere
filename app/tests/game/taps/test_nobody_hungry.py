@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Atom, Fact
 from ashfall_app.design.effects import StoreTarget
@@ -129,7 +130,9 @@ def test_in_a_mix_the_others_get_its_share_until_the_need_is_on(made: Catalogue,
     assert both.economy.stores == alone.economy.stores != later(over, made).economy.stores
     shown = view(both, made)
     assert [p.card for m in shown.mixes if m.id == MIX for p in m.parts if isinstance(p, CardShare)] == [COOK, OTHER] and shown.days[0].running == MIX
-    assert [(card, why.unfelt) for card, why in shown.days[0].line_waits] == [(COOK, "hungry")]
+    sent = wire_view(shown)
+    tile = next(c for c in sent.cards if c.card == COOK).blocked
+    assert [(w.card, w.blocked) for w in sent.days[0].line_waits] == [(COOK, tile)] and tile and (tile.unfelt, tile.waits_for) == ("hungry", [Wait.UNFELT])
     on = replace(made, needs=tuple(replace(n, told=replace(n.told, opens=ALWAYS)) if n.told else n for n in made.needs))
     assert roots(later(both, on)) < roots(later(both, made))
 
