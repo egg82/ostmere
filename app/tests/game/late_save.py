@@ -5,7 +5,8 @@ from dataclasses import dataclass, replace
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, PlaceId, StateId, StretchId
 from ashfall_app.economy.state import (AmountMark, CardShare, CardState, Case, Claim, Day, Economy, Hurt, Ill, Learned,
-                                       Load, Mix, MixRule, MixShare, OnStore, Orders, Otherwise, PartyRule, Pick, RaidState, SeasonIs, TownMix, TownMixes, Trip)
+                                       Load, Mix, MixRule, MixShare, OnStore, Orders, Otherwise, PartyRule, Pick, RaidState, SeasonIs, Trip)
+from ashfall_app.economy.placing.record import TownMix, TownMixes
 from ashfall_app.economy.skills.tops import lift_of
 from ashfall_app.engine.core.ids import AnswerId, CardId, LineKey, MixId, OfferId, SkillId, StoreId
 from ashfall_app.engine.core.segments import Segment

@@ -5618,7 +5618,7 @@
             "title": "Person Ids",
             "type": "array"
           },
-          "to": {
+          "goes_to": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Id"
@@ -5633,7 +5633,7 @@
         "required": [
           "kind",
           "person_ids",
-          "to"
+          "goes_to"
         ],
         "title": "PlacePeople",
         "type": "object"

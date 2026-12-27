@@ -32,7 +32,8 @@ from .nights.road import rested
 from .nights.weekly import came
 from .orders import Order, ordered
 from .plan import NIGHTFALL
-from .state import NO_TOWN_MIXES, Economy, Finished, Orders, RaidState
+from .placing.record import NO_TOWN_MIXES
+from .state import Economy, Finished, Orders, RaidState
 from .stores import Town, stocked
 from .limits import pelts
 from .limits.runs import first_goods, first_load

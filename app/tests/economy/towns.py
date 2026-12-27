@@ -8,7 +8,8 @@ from ashfall_app.design.facts import KeptFacts
 from ashfall_app.design.ids import EffectId, PersonId
 from ashfall_app.economy.plan import NIGHTFALL
 from ashfall_app.economy.stores import put
-from ashfall_app.economy.state import NO_TOWN_MIXES, CardState, Economy, Orders, RaidState
+from ashfall_app.economy.placing.record import NO_TOWN_MIXES
+from ashfall_app.economy.state import CardState, Economy, Orders, RaidState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import units
 

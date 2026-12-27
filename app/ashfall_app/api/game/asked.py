@@ -62,7 +62,7 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.DropMix | r.RunMix | r.SetRules | r
 def _placing(sent: r.PlacePeople | r.NameTownMix | r.DeleteTownMix) -> a.Action:
     match sent:
         case r.PlacePeople():
-            return a.PlacePeople(tuple(PersonId(p) for p in sent.person_ids), None if sent.to is None else CrewId(sent.to))
+            return a.PlacePeople(tuple(PersonId(p) for p in sent.person_ids), None if sent.goes_to is None else CrewId(sent.goes_to))
         case r.NameTownMix():
             return a.NameTownMix(None if sent.town_mix is None else CrewId(sent.town_mix), sent.name or "")
         case r.DeleteTownMix():

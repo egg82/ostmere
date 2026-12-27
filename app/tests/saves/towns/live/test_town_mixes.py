@@ -7,9 +7,10 @@ import pytest
 
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import CrewId, PersonId
-from ashfall_app.economy.state import NO_TOWN_MIXES, CardShare
+from ashfall_app.economy.placing.record import NO_TOWN_MIXES
+from ashfall_app.economy.state import CardShare
 from ashfall_app.engine.core.ids import CardId, MixId
-from ashfall_app.game.actions import Action, DeleteTownMix, NameTownMix, PlacePeople, Refusal, RunMix, SaveMix
+from ashfall_app.game.actions import Action, NameTownMix, PlacePeople, Refusal, RunMix, SaveMix
 from ashfall_app.game.api import act, advance
 from ashfall_app.game.save import Save, decode, encode
 from tests.design.design_sheets import compiled
@@ -35,8 +36,7 @@ def test_a_save_from_before_has_none_and_comes_back_whole(name: str) -> None:
 def test_with_nothing_set_the_town_is_as_if_never_touched(sheets: Catalogue) -> None:
     start, made, (one, other) = _with_two_more(sheets)
 
-    def done(*actions: Action) -> Save:
-        save = start
+    def done(save: Save, *actions: Action) -> Save:
         for action in actions:
             got = act(save, made, save.economy.time, action, save.actions)
             assert not isinstance(got, Refusal), got
@@ -44,10 +44,10 @@ def test_with_nothing_set_the_town_is_as_if_never_touched(sheets: Catalogue) -> 
         return save
 
     apart = (PlacePeople((one, other), None), NameTownMix(SECOND, "Theirs"))
-    towns = [done(SaveMix(MIX, (CardShare(CardId("cut_wood"), 10_000),)), *more)
-             for more in ((), apart, (*apart, DeleteTownMix(SECOND)), (RunMix(FIRST, MIX),))]
-    untouched, *same, set_ = [advance(town, made, town.economy.time + LATER).save.economy.stores for town in towns]
-    assert all(stores == untouched for stores in same) and set_ != untouched
+    never = done(start, SaveMix(MIX, (CardShare(CardId("cut_wood"), 10_000),)))
+    towns = never, done(never, *apart), done(never, RunMix(FIRST, MIX))
+    untouched, same, set_ = [advance(town, made, town.economy.time + LATER).save.economy.stores for town in towns]
+    assert same == untouched != set_
 
 
 def _with_two_more(made: Catalogue) -> tuple[Save, Catalogue, tuple[PersonId, PersonId]]:

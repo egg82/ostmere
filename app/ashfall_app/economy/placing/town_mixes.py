@@ -6,8 +6,9 @@ from dataclasses import replace
 from ...design.cards import Crew
 from ...design.ids import CrewId, PersonId
 from ..hands.mixes import runs, saved_shares, set_by_player
-from ..state import Day, Economy, TownMix, TownMixes
+from ..state import Day, Economy
 from ..stores import Town
+from .record import TownMix, TownMixes
 
 FIRST = CrewId("town")
 """It can't be deleted, and has a row in Economy.town_mixes only once the player has named it."""

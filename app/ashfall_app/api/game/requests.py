@@ -120,7 +120,7 @@ class PlacePeople(Wire):
 
     kind: Literal["place_people"]
     person_ids: Annotated[list[Id], Field(min_length=1, max_length=MOST_PEOPLE)]
-    to: Id | None
+    goes_to: Id | None
     """A crew or a town mix. Null: a new town mix, which comes last of them."""
 
 

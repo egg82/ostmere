@@ -1998,7 +1998,7 @@ export interface components {
             /** Person Ids */
             person_ids: components["schemas"]["Id"][];
             /** @description A crew or a town mix. Null: a new town mix, which comes last of them. */
-            to: components["schemas"]["Id"] | null;
+            goes_to: components["schemas"]["Id"] | null;
         };
         /**
          * Placed
