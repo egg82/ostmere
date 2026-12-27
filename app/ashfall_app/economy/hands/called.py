@@ -3,6 +3,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from ...design.cards import Card
+from ...design.conditions import Atom, Condition, Fact, Facts, Join, Op
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
@@ -143,8 +144,24 @@ def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:
 
 def _gone(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
-        return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card]) or retired(town, entry.card)
-    return isinstance(entry, QueuedRun) and retired(town, entry.card)
+        return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card]) or _never_again(town, entry.card)
+    return isinstance(entry, QueuedRun) and _never_again(town, entry.card)
+
+
+def _never_again(town: Town, card: CardId) -> bool:
+    """Retired, or a later stretch has closed it for good (EN34). Whoever is out on a closed one finishes it."""
+    if retired(town, card):
+        return True
+    state = state_of(town.economy, card)
+    return not under_way(state) and not state.trip and any(
+        card in close.cards and _lasts(close.when, town.facts) for stretch in town.plan.catalogue.stretches for close in stretch.closes)
+
+
+def _lasts(when: Condition, facts: Facts) -> bool:
+    """It holds by what has been seen or done, which stays so. A season or a state can turn back, so a close by one only shuts for now."""
+    if isinstance(when, Join):
+        return (all if when.every else any)(_lasts(part, facts) for part in when.parts)
+    return isinstance(when, Atom) and when.fact in (Fact.SEEN, Fact.DONE) and when.op is Op.TRUE and facts.holds(when)
 
 
 def _next(town: Town) -> Economy:
