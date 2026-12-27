@@ -37,7 +37,7 @@ CARRIED = {
     "lines": "id late in seq who when text sets.* silent tap tap.name tap.spot struck after_scene fills.* leads leads.* mark",
     "rates": "id when but cards amount takes_over instead_of cuts cart_days sized_hh same_pace upto days as_they_leave no_cap past_floor draws hurt clears head_start in_place_of first_waits_for acts.on acts.of acts.op acts.per acts.scope acts.unit acts.for "
              "acts.in acts.every acts.person from pool after.rate after.card after.days load.rate load.worth goes_out_with out_as claim_as shown_as.card shown_as.person shown_as.word",
-    "crews": "crew when lead members members[].person members[].when size hold works",
+    "crews": "crew when lead members members[].person members[].when size hold works open",
     "people": "person when day.pose day.spot day.spot[].when day.spot[].spot night.pose night.spot night.spot[].when "
               "night.spot[].spot day.before.spot day.before.pose "
               "night.before.spot night.before.pose day night piece name day.with.* day.idle night.with.* night.idle guest",
@@ -73,7 +73,7 @@ DROPPED = {
              "by_tap": "not built: a job of others that waits for the player's tap"},
     "lines": {"from": FROM},
     "rates": {"what": "`acts` says it", "source": FROM, "alone": "not built: odds that count only for the player with nobody along"},
-    "crews": {"source": FROM, "open": "not built: the player moving a crew's people, and the reason a closed crew gives"},
+    "crews": {"source": FROM},
     "abilities": dict.fromkeys(("person", "cant", "slow", "good", "when"), "not built: the town's mixes, which pace each person by skill"),
     "people": {"day.at": NOTE, "night.at": NOTE, "job": NOTE, "sprite": "`piece` names it"},
     "scene": {"at": "`spot` says it", "art": "`piece` names it"}, "screen": {"why": NOTE, "sound": "`piece` names it"},

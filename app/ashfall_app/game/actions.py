@@ -82,7 +82,8 @@ class DropMix:
 @dataclass(frozen=True)
 class RunMix:
     who: PersonId | CrewId
-    mix: MixId
+    mix: MixId | None
+    """None: the mix is taken off a person, who goes back to the town's work."""
 
 
 @dataclass(frozen=True)

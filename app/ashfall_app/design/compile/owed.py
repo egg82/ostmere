@@ -6,7 +6,7 @@ from ..effects import Effect
 from ..records import Answer
 
 FIELDS: Mapping[tuple[type, str], str] = {(Answer, "claimed_by"): "E8", (Effect, "shown_as"): "W1", (Effect, "head_start"): "E3k"}
-PASSED: Mapping[tuple[str, str], str] = {("people", "guest"): "402"}
+PASSED: Mapping[tuple[str, str], str] = {}
 """The same for what a page's record passes through in `Screen.fields`, by kind and field: here a list by `when`."""
 COUNTED: Mapping[str, str] = {"game:short_party": "E5"}
 """What a rate counts by a word the economy has no number for yet. The rates that wait for more than that are in economy/owners.py."""

@@ -5,7 +5,7 @@ from dataclasses import replace
 from ..design.cards import ByParty, Card, SetTo
 from ..design.catalogue import Catalogue
 from ..design.evaluate import first
-from ..design.ids import BillId, PersonId
+from ..design.ids import PLAYER, BillId, PersonId
 from ..economy import orders
 from ..economy.bill.paying import Paid, lacking
 from ..economy.bill.prices import by_hand, on_list, price, reordered
@@ -88,10 +88,15 @@ def change(save: Save, catalogue: Catalogue, town: Town, action: _Order, seam: S
             return orders.MixDeleted(mix) if has(town, mix) else Refusal(Why.GONE)
         case DropMix(mix):
             return orders.MixDeleted(mix) if spare(town.economy, mix) else Refusal(Why.GONE)
-        case RunMix(who, mix):
+        case RunMix(who, mix) if mix is not None:
             if not has(town, mix) or not here(town, who):
                 return Refusal(Why.GONE)
             return Refusal(Why.GREYED) if retired_in(town, mix) else orders.MixRun(day_key(town, who), mix)
+        case RunMix(who):
+            # the player and a crew have no town's work to go back to
+            if who == PLAYER or who in crews_now(town) or not here(town, who):
+                return Refusal(Why.GONE)
+            return orders.MixRun(day_key(town, who), None)
         case SetRules():
             return rules_asked(town, action)
         case SetQueue():

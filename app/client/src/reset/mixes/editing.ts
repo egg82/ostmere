@@ -5,7 +5,7 @@ import type { View } from "../shell/screen";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
 import type { Asking } from "./editor/ask";
 import { nameOf } from "./facts";
-import { alike, asideOf, evenly, holds, joined, kept, keyOf, linesOf, offers, past, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
+import { alike, asideOf, evenly, holds, joined, kept, keyOf, linesOf, ofTown, offers, past, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 
 type Mix = Wire["Mix"];
 type Day = Wire["Day"];
@@ -56,6 +56,12 @@ export class Editing {
   /** A new mix that started with the day's lines, which are its rows. */
   get seeded(): boolean {
     return this.unsaved && this.mix.parts.length > 0;
+  }
+
+  /** The town's work is what is open: nothing is set for this person, and no new mix is begun. */
+  get onTown(): boolean {
+    const { view, day } = this;
+    return ofTown(view, day) && day.active === null && day.running === null && this.picked.get(this.owner) !== "" && !edited(this.draft);
   }
 
   /** Saving puts a mix to work only on a day that has none: nothing else would run. */

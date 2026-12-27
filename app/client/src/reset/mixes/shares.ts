@@ -170,6 +170,9 @@ export const anothers = (view: Pick<Wire["View"], "cards">, day: Wire["Day"], ca
 export const offers = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["Day"], mix: Wire["Mix"]): boolean =>
   mix.parts.some((p) => p.share > 0) && mayRun(view, day, mix.mix);
 
+/** A person in town, whose work is the town's while no mix is on their day (SC41). */
+export const ofTown = (view: Pick<View, "days">, day: View["days"][number]): boolean => !day.is_crew && day.owner !== view.days[0]?.owner;
+
 /** The lines of a day with no mix of its own, which a mix begun on it starts with: saving one added job takes nobody off them (818). */
 export function linesOf(view: Pick<View, "cards" | "days">, day: View["days"][number]): Part[] {
   if (day.owner === view.days[0]?.owner || day.active !== null || day.running !== null) return [];
