@@ -86,7 +86,7 @@ def test_at_a_full_larder_the_pot_cooks_what_is_eaten_and_gives_fat_for_that(pas
     _, meals, fat = KITCHENS[card]
     hours = HOURS * EATEN / meals
     """Hand-hours of cooking that make what is eaten. A rule cooks whole meals, so it is up to one meal behind."""
-    slack = 1 if by == "rule" else Fraction(1, 100)
+    slack = 1.0 if by == "rule" else 0.01
     assert LARDER - slack <= have(after, "meals") <= LARDER
     assert 60 - have(after, "roots") == pytest.approx(ROOTS_A_HAND_HOUR * hours, abs=2 * slack)
     assert have(after, "fat") == pytest.approx(50 + fat * hours - WANTED * HOURS, abs=slack)
