@@ -30,6 +30,10 @@ body > .note { position: fixed; z-index: 30; background: var(--press); border: s
 body > .note > .cross { background: none; box-shadow: none; }
 @media (hover: hover) { body > .note > .cross:hover { background: var(--raise); } }
 body > .note[hidden] { display: none; }
+/* one cut to the room there is (925): the words scroll, beside the cross all the way down, and the page stays put */
+body > .note.long { padding-bottom: 0; }
+body > .note.long > .note-words { overflow-y: auto; overscroll-behavior: contain; padding-right: calc(44px - .8rem); }
+body > .note.long > .note-words::before { display: none; }
 /* its pointer: a corner of a square turned over the side its thing is on */
 body > .note:not([data-side=""])::after { content: ""; position: absolute; box-sizing: border-box; width: 14px; height: 14px; background: inherit; border: solid var(--ink-dim); border-width: 1px 0 0 1px; }
 body > .note[data-side="under"]::after { left: calc(var(--point) - 7px); top: -8px; transform: rotate(45deg); }

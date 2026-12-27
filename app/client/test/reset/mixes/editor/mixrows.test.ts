@@ -39,7 +39,7 @@ assert.deepEqual([shares(p), idle(p)], [["55%", "45%"], null]);
 
 // a job whose share nothing can take is empty on the bar, and the idle row and the words have the server's figure, also until an edit's
 // forecast comes; a mix that isn't the running one has its own (SC43)
-const empties = (p: Page): boolean[] => all(p, ".mix-seg").map((s) => s.className.split(" ").includes("empty"));
+const empties = (p: Page): boolean[] => all(p, ".mix-seg").map((s) => s.className.split(" ").includes("faded"));
 p = await openedWith({ idle: 6000, empty: [a] }, [a, 6000], [b, 4000]);
 assert.deepEqual([empties(p), idle(p), one(p, ".day-words > .heard-only").textContent], [[true, false], "60%", "idle 60%"]);
 assert.equal(all(p, ".mix-grip").length, 2, "its borders can still be dragged");
