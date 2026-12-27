@@ -26,7 +26,7 @@ from ashfall_app.game.show.desk import desk
 from ashfall_app.game.show.seen import card_looks
 from ashfall_app.story.state import Since
 from ashfall_app.game.views.choices import CardView
-from ashfall_app.game.work import CardChange, CardTap, Named
+from ashfall_app.game.work import CardChange, CardTap
 from tests.game.opening.late.stretches import FILE
 from tests.game.opening.test_handover import PLAYS, pair
 from tests.game.opening.player import catalogue
