@@ -23,8 +23,9 @@ ROAST, FIRE = CardId("cook_roots"), CardId("strike_fire")
 
 @pytest.fixture(scope="module")
 def busy(whole: Catalogue) -> dict[str, Card]:
-    """The first roast of a town whose fire was never struck by its card, so that the job in hand has a need of its own with words."""
-    made = replace(whole, cards={**whole.cards, ROAST: replace(whole.cards[ROAST], when=ALWAYS)})
+    """The first roast of a town whose fire was never struck by its card, so that the job in hand has a need of its own with words.
+    It brings a meal, or past the opening it wouldn't run (test_nobody_hungry.py)."""
+    made = replace(whole, cards={**whole.cards, ROAST: replace(whole.cards[ROAST], when=ALWAYS, brings={StoreId("meals"): ONE})})
     save = past_opening(new_save(made, 1, 6 * HOUR), made)
     economy = replace(save.economy, stores={**save.economy.stores, StoreId("roots"): put(20 * ONE, save.economy.time)},
                       cards={**save.economy.cards, ROAST: CardState(), FIRE: CardState()})
