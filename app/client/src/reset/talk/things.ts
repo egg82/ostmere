@@ -33,8 +33,8 @@ const THING: Readonly<Partial<Record<Beside, (id: string) => string>>> = {
 
 /** The tab each kind of thing is on, for a note to stand by its mark while another is open. A kind left out is on every tab, or inside
  *  something the player opens, and then its note waits. */
-const TAB: Readonly<Partial<Record<Beside, (id: string) => TabId | null>>> = {
-  card: () => "work",
+const TAB: Readonly<Partial<Record<Beside, (id: string, view: View) => TabId | null>>> = {
+  card: (id, view) => (view.others_jobs.includes(id) ? "town" : "work"),
   skill: () => (wide() ? null : "town"),
   store: () => (wide() ? "stores" : phone() ? "town" : null),
   part: (id) => (id === "mix" ? "work" : null),
@@ -58,18 +58,18 @@ export function thingOf(view: View, n: Note): Found | null {
     const at = loose ? null : beyond(thing, screen);
     if (at) off ??= { thing, at };
   }
-  return off ?? (loose ? null : tabOf(n));
+  return off ?? (loose ? null : tabOf(view, n));
 }
 
-function tabOf({ beside }: Note): Found | null {
-  const tab = TAB[beside!.to]?.(beside!.id) ?? null;
+function tabOf(view: View, { beside }: Note): Found | null {
+  const tab = TAB[beside!.to]?.(beside!.id, view) ?? null;
   const thing = tab && document.querySelector<HTMLElement>(`.tab[data-tab="${tab}"]`);
   return thing && thing.getAttribute("aria-current") === null && !thing.closest("[hidden], [inert]") && rectOf(thing).width > 0 ? { thing, at: "tab" } : null;
 }
 
 function hasPage(view: View, { beside }: Note): boolean {
   switch (beside?.to) {
-    case "card": return tasksOf(view).cards.some((c) => c.card === beside.id && c.group !== null);
+    case "card": return view.others_jobs.includes(beside.id) || tasksOf(view).cards.some((c) => c.card === beside.id && c.group !== null);
     case "store": return partOpen(view, "ledger") && view.stores.some((s) => s.store === beside.id);
     case "question": return view.questions.some((q) => q.question === beside.id);
     case "skill": return view.skills.some((s) => s.skill === beside.id);

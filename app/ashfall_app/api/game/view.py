@@ -46,6 +46,8 @@ class View(Wire):
     """Every open one, oldest first."""
     changeable: list[Changeable]
     cards: list[Card]
+    others_jobs: list[Id]
+    """Those of `cards` that are jobs of others waiting for the player, for the top of Town, in their order (SC72)."""
     stores: list[Store]
     skills: list[Skill]
     bar: DayBar

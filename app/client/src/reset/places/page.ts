@@ -9,6 +9,7 @@ import type { Screen, ScreenContext, View } from "../shell/screen";
 import { storesListed } from "../shell/parts";
 import { CardRow } from "../work/card";
 import { counter } from "../work/count";
+import { othersWaiting, type Card } from "../work/facts";
 import { Looked } from "../work/looked";
 import { Looking } from "./looking";
 import { personRow, type PersonRow } from "./person";
@@ -19,7 +20,7 @@ import { Townsfolk } from "./townsfolk";
 const TICK_MS = 30_000;
 
 type Place = View["places"][number];
-type Word = "way_there" | "past_here" | "here" | "stores_here" | "work_here" | "decided_here";
+type Word = "way_there" | "past_here" | "here" | "stores_here" | "others_jobs" | "work_here" | "decided_here";
 
 interface Section { box: HTMLElement; body: HTMLElement; word: Word; head: HTMLElement }
 
@@ -32,7 +33,9 @@ function section(word: Word): Section {
 }
 
 /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
-export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string) => void): Screen & { showSkill(id: string): void; showWork(): void } {
+type PlaceTab = Screen & { showSkill(id: string): void; showWork(): void; showCard(card: string): void; fresh(view: View, up: boolean): number };
+
+export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string) => void): PlaceTab {
   return new PlacePage(ctx, id, toDay);
 }
 
@@ -46,9 +49,11 @@ class PlacePage implements Screen {
   private readonly past = section("past_here");
   private readonly people = section("here");
   private readonly stores = section("stores_here");
+  private readonly others = section("others_jobs");
   private readonly cards = section("work_here");
   private readonly decided = section("decided_here");
   private readonly storeList: Stores;
+  private readonly othersList = el("ul", "card-list");
   private readonly cardList = el("ul", "card-list");
   private readonly looked: Looked;
   private rows = new Map<string, CardRow>();
@@ -69,8 +74,9 @@ class PlacePage implements Screen {
     this.townsfolk = place === TOWN ? new Townsfolk(ctx, TOWN, toDay) : null;
     this.skills = place === TOWN ? new SkillList(ctx) : null;
     this.stores.body.append(this.storeList.node);
+    this.others.body.append(this.othersList);
     this.cards.body.append(this.cardList);
-    this.node.append(this.title, this.became, this.picture.node, this.way.box, this.past.box, this.stores.box, this.counts,
+    this.node.append(this.title, this.became, this.others.box, this.picture.node, this.way.box, this.past.box, this.stores.box, this.counts,
       ...(this.skills ? [this.people.box, this.skills.node, this.decided.box] : [this.decided.box, this.people.box]), this.cards.box);
     window.setTimeout(this.tick, TICK_MS);
   }
@@ -86,6 +92,16 @@ class PlacePage implements Screen {
 
   showWork(): void {
     this.cards.box.scrollIntoView({ block: "start" });
+  }
+
+  showCard(card: string): void {
+    this.rows.get(card)?.bring();
+  }
+
+  /** How many of the jobs for others are still to be looked at (the Town tab's number). */
+  fresh(view: View, up: boolean): number {
+    if (!up) this.looked.takeClosed(othersWaiting(view), view.opened !== null);
+    return this.looked.fresh((card) => view.others_jobs.includes(card));
   }
 
   draw(view: View): void {
@@ -148,11 +164,14 @@ class PlacePage implements Screen {
     this.part(this.people, there.length > 0 || !at?.became);
   }
 
-  /** The town's are those that send a party, somebody else's jobs, and those that only hold a setting: the rest of its cards are
-     * on the work page. */
+  /** Town has over its page the jobs for others that wait, wherever they stand (SC72). Its own list has those that send a party,
+     * the other jobs of others, and those that only hold a setting: the rest of its cards are on the work page. */
   private drawCards(view: View): void {
     const { looked } = this;
-    const mine = view.cards.filter((c) => c.at_place?.id === this.place && (this.place !== TOWN || c.most > 0 || c.theirs !== null || c.group === null && c.settings.length > 0));
+    const waiting = this.place === TOWN ? othersWaiting(view) : [];
+    const here = view.cards.filter((c) => c.at_place?.id === this.place && !waiting.includes(c)
+      && (this.place !== TOWN || c.most > 0 || c.theirs !== null || c.group === null && c.settings.length > 0));
+    const mine = [...waiting, ...here];
     // a dialog taken off the page tells nobody it closed, and its layer would swallow the next Back
     for (const [id, row] of this.rows) if (!mine.some((c) => c.card === id)) row.shut();
     const next = rekey(mine, (c) => c.card, this.rows, (c) => new CardRow(this.ctx, looked, c.card, this.place));
@@ -160,9 +179,13 @@ class PlacePage implements Screen {
     for (const [key, row] of next) if (!this.rows.has(key)) looked.follow(row.top);
     this.rows = next;
     looked.take(mine, view.opened !== null);
-    put(this.cardList, mine.map((c) => next.get(c.card)!.node));
-    for (const c of mine) next.get(c.card)!.draw(c, view);
-    this.part(this.cards, mine.length > 0);
+    const node = (c: Card) => next.get(c.card)!.node;
+    put(this.othersList, waiting.map(node));
+    put(this.cardList, here.map(node));
+    const placed = new Set(waiting.map((c) => c.at_place?.id)).size > 1;   // as on Tasks: named where they stand in more than one
+    for (const c of mine) next.get(c.card)!.draw(c, view, placed && waiting.includes(c));
+    this.part(this.others, waiting.length > 0);
+    this.part(this.cards, here.length > 0);
   }
 
   private readonly tick = (): void => {

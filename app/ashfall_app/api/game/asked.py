@@ -145,6 +145,7 @@ def seen(sent: r.LookRequest, catalogue: Catalogue) -> Seen:
         stores=frozenset(StoreId(i) for i in other) & catalogue.stores,
         questions=frozenset(q for i in sent.question_ids if (q := OfferId(i)) in catalogue.questions),
         ends=frozenset(StretchId(i) for i in sent.end_ids) & {s.id for s in catalogue.stretches},
+        used=frozenset(CardId(i) for i in sent.used_ids) & {*catalogue.cards},
     )
     return Seen(look, tuple(CardId(i) for i in sent.card_ids), frozenset(LineKey(i) for i in sent.note_ids),
                 frozenset(LineKey(i) for i in sent.talk_ids), tuple(sent.page_ids), frozenset(PersonId(i) for i in sent.people_ids) & {*catalogue.people})

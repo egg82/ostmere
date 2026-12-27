@@ -103,7 +103,7 @@ export class Actions {
     const talk_ids = [...new Set([...this.lines, ...(ids.talk_ids ?? [])])], end_ids = [...new Set([...this.edges, ...(ids.end_ids ?? [])])];
     this.lines.clear();
     this.edges.clear();
-    const sent = this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], ...ids, talk_ids, end_ids })
+    const sent = this.server.look({ card_ids: [], question_ids: [], page_ids: [], note_ids: [], other_ids: [], people_ids: [], used_ids: [], ...ids, talk_ids, end_ids })
       .catch((lost: unknown) => {
         for (const id of talk_ids) this.lines.add(id);
         for (const id of end_ids) this.edges.add(id);

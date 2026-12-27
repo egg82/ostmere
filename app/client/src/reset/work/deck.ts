@@ -5,7 +5,7 @@ import { el, only, rekey, setText } from "../../ui/dom";
 import { GoneLines } from "../party/ended";
 import type { ScreenContext, View } from "../shell/screen";
 import { CardRow } from "./card";
-import { folding } from "./every/day";
+import { everyDay, folding } from "./every/day";
 import { begun, going, type Card } from "./facts";
 import type { Looked } from "./looked";
 import { Slots } from "./slots";
@@ -70,7 +70,9 @@ export class Deck {
   /** Where a card goes as the page is opened: one that is news this visit, or whose job has just ended, with the news.
    *  In the opening all stand together, as on today's page. */
   private groupOf(c: Card, view: View): Group {
-    if (c.group === "goal" || c.group === "every_day") return c.group;
+    if (c.group === "goal") return c.group;
+    // a new everyday job stands on top; one that is on the page moves no more until it is opened again
+    if (c.group === "every_day") return (this.slots.open ? this.slots.at(c.card) : undefined) ?? (view.opened === null && this.looked.unused(c) ? "changed" : "every_day");
     if (view.opened !== null) return "projects";
     if (this.looked.of(c.card).size > 0 || (view.ended.some((e) => e.card === c.card) && !going(view, c))) return "changed";
     return "projects";
@@ -90,7 +92,7 @@ export class Deck {
     // those that were begun stand first of the projects; the opening keeps today's order
     const early = (c: Card): number => Number(!opening && this.groupOf(c, view) === "projects" && begun(view, c));
     const wanted = new Map([...cards].sort((a, b) => early(b) - early(a)).map((c) => [c.card, this.groupOf(c, view)]));
-    if (!slots.open) this.folded = folding(view, cards);
+    if (!slots.open) this.folded = folding(view, cards.filter((c) => wanted.get(c.card) !== "changed"));
     // a line stands where its row stood
     const placed = new Set(Array.from(lines.keys()).filter((id) => slots.has(id)));
     for (const id of placed) wanted.set(id, slots.at(id)!);
@@ -124,7 +126,7 @@ export class Deck {
     if (due < Infinity) this.late = window.setTimeout(this.again, due);
     // everyday jobs aren't counted among the four cards, but their block is a group
     if (!opened) {
-      const cards = order.filter((id) => wanted.get(id) !== "every_day").length, filled = this.groups.filter((g) => g.word && !g.box.hidden).length;
+      const cards = order.filter((id) => { const c = there.get(id); return !c || !everyDay(c); }).length, filled = this.groups.filter((g) => g.word && !g.box.hidden).length;
       this.headed = !opening && cards >= HEADED_FROM && filled >= 2;
       this.blockHeaded = !opening && this.groups.some((g) => g.group !== "every_day" && !g.box.hidden);
     }

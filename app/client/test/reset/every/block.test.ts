@@ -37,7 +37,9 @@ const said = (id: string): string[] => keys(id).map((b) => b.querySelector("b")!
 
 const groups = p.root.querySelectorAll(".work-group").filter((g) => !g.hidden);
 assert.equal(groups.at(-1)!.querySelector(".group-title")!.textContent.trim(), "Every day");
-assert.deepEqual(groups.at(-1)!.querySelectorAll(".card-title").map((n) => n.textContent), ["card 1", "card 2", "card 3", "card 4", "card 5"]);
+assert.deepEqual(groups.at(-1)!.querySelectorAll(".card-title").map((n) => n.textContent), ["card 1", "card 2", "card 4", "card 5"]);
+// the new one stands on top, the same tile, until it has been used (SC24)
+assert.deepEqual(groups[0]!.querySelectorAll(".card-title").map((n) => n.textContent), ["card 3"]);
 assert.deepEqual(["x1", "x2", "x3", "x4"].map(foot), ["45s", "45s", "45s", "30 minutes"]);
 assert.ok(["x1", "x2", "x3", "x4"].every((id) => row(p, id).classList.contains("every-day") && !row(p, id).classList.contains("unready")));
 assert.ok(row(p, "x5").classList.contains("unready"), "a store short");

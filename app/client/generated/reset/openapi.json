@@ -1914,7 +1914,7 @@
                 "type": "null"
               }
             ],
-            "description": "Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.",
+            "description": "Somebody else's job (SC24). With a `group` it waits for the player: Town has it, with these as who would go. Null: the player's.",
             "title": "Theirs"
           },
           "in_next": {
@@ -3975,6 +3975,16 @@
             },
             "maxItems": 200,
             "title": "End Ids",
+            "type": "array"
+          },
+          "used_ids": {
+            "default": [],
+            "description": "Cards that the player has opened or tapped: an everyday job among them is new no more.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Used Ids",
             "type": "array"
           }
         },
@@ -8246,6 +8256,14 @@
             "title": "Cards",
             "type": "array"
           },
+          "others_jobs": {
+            "description": "Those of `cards` that are jobs of others waiting for the player, for the top of Town, in their order (SC72).",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Others Jobs",
+            "type": "array"
+          },
           "stores": {
             "items": {
               "$ref": "#/components/schemas/Store"
@@ -8494,6 +8512,7 @@
           "questions",
           "changeable",
           "cards",
+          "others_jobs",
           "stores",
           "skills",
           "bar",

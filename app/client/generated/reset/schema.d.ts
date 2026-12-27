@@ -617,7 +617,7 @@ export interface components {
             crews_job: boolean;
             /**
              * Theirs
-             * @description Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.
+             * @description Somebody else's job (SC24). With a `group` it waits for the player: Town has it, with these as who would go. Null: the player's.
              */
             theirs: components["schemas"]["Thing"][] | null;
             /** In Next */
@@ -1387,6 +1387,12 @@ export interface components {
              * @default []
              */
             end_ids: components["schemas"]["Id"][];
+            /**
+             * Used Ids
+             * @description Cards that the player has opened or tapped: an everyday job among them is new no more.
+             * @default []
+             */
+            used_ids: components["schemas"]["Id"][];
         };
         /**
          * Loop
@@ -3029,6 +3035,11 @@ export interface components {
             changeable: components["schemas"]["Changeable"][];
             /** Cards */
             cards: components["schemas"]["Card"][];
+            /**
+             * Others Jobs
+             * @description Those of `cards` that are jobs of others waiting for the player, for the top of Town, in their order (SC72).
+             */
+            others_jobs: components["schemas"]["Id"][];
             /** Stores */
             stores: components["schemas"]["Store"][];
             /** Skills */

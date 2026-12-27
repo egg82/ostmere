@@ -324,6 +324,7 @@
     "round_hour": null
    }
   ],
+  "others_jobs": [],
   "stores": [
    {
     "store": "s00",
@@ -1389,6 +1390,10 @@
    {
     "word": "heading/work_here",
     "text": "Work here"
+   },
+   {
+    "word": "heading/others_jobs",
+    "text": "Jobs for others"
    },
    {
     "word": "heading/decided_here",
