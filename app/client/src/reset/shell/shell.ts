@@ -88,10 +88,9 @@ export class Shell {
       turned: () => { if (this.shown) this.ctx.notes.show(this.ctx, this.shown); },
       goTo: (to) => {
         if (!this.shown || this.up?.screen.holding?.()) return;
+        this.going = to; this.head.shut(to.page);
         if (to.page === "store" || to.page === "skill") this.ctx.notes.used(this.ctx, this.shown, to.page, to.id);
-        const at = scrolled(), reopen = this.head.shut(to.page);
-        this.going = { back: reopen, ...to };   // a day has a Back of its own
-        if (onATab(to)) { this.leave(to, at, reopen); this.visits.clear(); asking.closeAll(); }
+        if (onATab(to)) { this.leave(to); this.visits.clear(); asking.closeAll(); }
         if (onATab(to) || this.up?.row.goalOnly) this.ctx.done();
         else this.arrive();
       },
@@ -134,16 +133,17 @@ export class Shell {
 
   /** A card is on the work page, a store on its own, a skill and the town's page on the Town tab and a person's page in the Book: whatever else is up is left, and Back comes to it
    * again, as far down (SC2). A skill's row is further down its page, so Back is offered from that page too. A day has a Back of its own. */
-  private leave(to: Where, at: number, reopen: () => void): void {
-    const { up, asking, visits } = this, { tab, day } = this.ctx.visited;
+  private leave(to: Where): void {
+    const { up, asking, visits } = this;
+    const { tab, day } = this.ctx.visited;
     const over = visits.all, questions = asking.ids, listed = asking.listed;
     const own = to.page === "card" || to.page === "next" ? "work" : to.page === "store" ? "stores" : to.page === "place" ? "town" : null;
     if (!up || ((to.page === "day" || own !== null && (tab ?? "work") === own) && day === null && over.length === 0 && questions.length === 0 && !listed)) return;
-    const hand = keyboard(this.root), book = keptOf(this.ctx.actions).keep();
+    const at = scrolled(), hand = keyboard(this.root), book = keptOf(this.ctx.actions).keep();
     // The home screen's own, under what is over it.
     const home = up.row.id !== "home" ? this.places.get("home") ?? 0 : this.mounted === up.screen ? at : this.scrolls.get(up.screen) ?? 0;
     this.ctx.trail.push(() => {
-      book(); reopen();
+      book();
       this.ctx.visited.tab = tab;
       this.ctx.done();
       scrollPage(home);

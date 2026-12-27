@@ -107,13 +107,10 @@ export class Head {
     return wide() ? 0 : this.goal.node.getBoundingClientRect().bottom;
   }
 
-  /** For a press that leads to another page: in one column what is open here would stand over it, so it is shut, and what puts it back
-   *  is answered. A store opens under the head itself (toStore). */
-  shut(page: Where["page"]): () => void {
-    const { open, from, was } = this;
-    if (open === null || wide() || page === "store") return () => undefined;
-    this.unfold(null);
-    return () => { this.from = from; this.was = was; this.unfold(open); };
+  /** For a press that leads to another page: an open need shuts (SC83), and in one column whatever else would stand over that page.
+   *  A store opens under the head itself (toStore). */
+  shut(page: Where["page"]): void {
+    if (page !== "store" && (this.openNeed() !== null || !wide())) this.unfold(null);
   }
 
   /** Opens the stores at this one. */
