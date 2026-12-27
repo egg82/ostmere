@@ -9,7 +9,7 @@ from pathlib import Path
 import sheet_cards as cards
 import sheet_conditions as conditions
 import sheet_crews as crews
-from sheet_model import OPENING, ROOT, Record, Sheet, change_of, greys_of, settings_of, value_cases
+from sheet_model import OPENING, ROOT, Record, Sheet, change_of, greys_of, renamed, settings_of, value_cases
 from sums import check as sums
 
 LONG_WORK = ("dead", "paper", "road", "record", "north")
@@ -79,7 +79,8 @@ def problems(sheets: list[Sheet], root: Path = ROOT) -> list[str]:
         names.stretches.append(sheet.id)
         out += [f"{sheet.id}: {x}" for x in _sheet(sheet, names)]
         ids.update(r["id"] for k in ("states", "beats", "play", "lines") for r in sheet[k])
-    out += [f"{i} is declared {n} times" for i, n in ids.items() if n > 1]
+    twins = renamed(sheets)
+    out += [f"{i} is declared {n} times" for i, n in ids.items() if n > (2 if i in twins else 1)]
     return out + sums.problems(sheets, names, root)
 
 

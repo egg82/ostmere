@@ -131,6 +131,13 @@ def load(root: Path, upto: str | None = None) -> list[Sheet]:
     return sheets
 
 
+def renamed(sheets: list[Sheet]) -> dict[str, str]:
+    """The cards that a later stretch has again under an opening card's id, and the name the game gives the later one, by the
+    opening's `share` row (app/ashfall_app/design/compile/carried.py)."""
+    return {r["id"]: r["to"] for s in sheets for r in s["carried"]
+            if r["keeps"] == "share" and any(c["id"] == r["id"] for later in sheets if later.id != s.id for c in later["play"])}
+
+
 def played(sheets: list[Sheet]) -> list[Sheet]:
     """The sheets that `play` and the random players begin in: without the opening, which app/tests/game/opening holds second by second against the old game's recording. What it hands over is in i-1's handover.jsonl."""
     after = [s for s in sheets if s.id != OPENING]

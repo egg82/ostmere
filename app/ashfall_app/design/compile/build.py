@@ -15,7 +15,7 @@ from ..sum_language import parse as parse_sum
 from ..targets import Targets
 from . import checks, story
 from .cards import Cards
-from .carried import carries
+from .carried import carries, renamed
 from .census import census
 from .checks_names import atoms, conditions
 from .given import given
@@ -141,7 +141,7 @@ def compile_found(files: Mapping[str, str]) -> tuple[Catalogue, tuple[str, ...]]
     """What did compile, and every fault. A record with a fault is left out, so only a test may use a catalogue that has any.
     The order the files come in makes no difference: records keep the order of their paths."""
     files = {path: files[path] for path in sorted(files, key=lambda path: path.split("/"))}
-    rows = read(files)
+    rows = renamed(read(files))
     sheets = by_kind(files)
     src = Source(rows, Targets((r for _, r in rows["targets"]), known(sheets)))
     src.problems += census(rows)
