@@ -23,6 +23,8 @@ from tests.story.conftest import made as whole
 __all__ = ["builds", "built", "whole"]
 FLOOR, ROOFS, BEDS, OTHER = CardId("larder_floor"), CardId("shovel_roofs"), CardId("warm_beds"), MixId("other")
 STONES = StoreId("stones")
+HALF = 7 * HOUR
+"""The rule's build is 9.5 hours of work to a stage, and the entries behind it have their turn when one is done."""
 HOLDS = OnStore(StoreId("clay"), True, AmountMark(2 * ONE), AmountMark(ONE))
 """It holds all through: no job here takes any."""
 
@@ -137,7 +139,7 @@ def test_a_job_can_go_in_next_while_a_round_has_the_hands(town: Save, made: Cata
 
 @pytest.fixture(scope="module")
 def absences(town: Save, made: Catalogue) -> tuple[Save, Save, Save]:
-    """A town, and it after one absence of four hours and after one of eight.
+    """A town, and it after one absence of seven hours and after one of fourteen.
     Rules on a job, a line and a mix whose store runs out and comes back, over entries of each kind, two of which wait for a store."""
     dig, wood = CardId("dig_roots"), StoreId("damp_wood")
     there = amount_in(town.economy, wood)
@@ -147,15 +149,15 @@ def absences(town: Save, made: Catalogue) -> tuple[Save, Save, Save]:
                  QueuedTap(CardId("field_track"), 1), QueuedMix(OTHER, StoreAt(StoreId("roots"), 40 * ONE)))
     save = did(save, made, SaveMix(MIX, (CardShare(CardId("scavenge"), 5_000), CardShare(WOOD, 5_000)), "m"))
     save = decode(encode(save))
-    return save, on(save, made, 4 * HOUR), on(save, made, 8 * HOUR)
+    return save, on(save, made, HALF), on(save, made, 2 * HALF)
 
 
 @pytest.mark.parametrize("half", (0, 1))
 def test_later_jobs_in_next_and_in_rules_are_the_same_town_in_one_absence_and_in_thirty(absences: tuple[Save, Save, Save], made: Catalogue, half: int) -> None:
-    """Fifteen short ones to each half; the second half ends as the one absence of eight hours does."""
+    """Fifteen short ones to each half; the second half ends as the one absence of fourteen hours does."""
     often = absences[half]
     for _ in range(15):
-        often = on(often, made, 4 * HOUR // 15)
+        often = on(often, made, HALF // 15)
     assert often.economy == absences[half + 1].economy
 
 
