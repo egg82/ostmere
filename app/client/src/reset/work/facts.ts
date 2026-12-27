@@ -17,6 +17,9 @@ export function tasksOf(view: View): View {
   return { ...view, cards, ended: view.ended.filter((e) => e.card === null || !not.has(e.card)) };
 }
 
+/** The jobs of others that wait for the player, for Town (SC72). */
+export const othersWaiting = (view: View): Card[] => view.cards.filter((c) => view.others_jobs.includes(c.card));
+
 /** "6 red paint", with the store's name as the server has it. */
 export const amount = (a: Wire["Amount"]): string => {
   const n = itemsNeeded(a.units);
@@ -85,6 +88,10 @@ export const shareDone = (card: Card, now: number): number =>
 export const barEnds = ({ progress: bar }: Card): number | null => (bar && bar.gain_ms > 0 ? bar.since + Math.ceil((bar.whole_ms - bar.done_ms) / bar.gain_ms) : null);
 
 /** When what is under way on it ends, on the story's clock. */
+/** A job that is laid a load at a time (SC24), and whether one lies there now. Nobody's hands are on it, and Next takes none. */
+export const byLoad = (card: Card): boolean => card.queue_as === "load";
+export const lies = (card: Card): boolean => byLoad(card) && card.fill !== null;
+
 export const endsOf = (card: Card): number | null => card.ready_at ?? barEnds(card);
 
 /** Under a minute the seconds stand alone: they are counted, not guessed. */

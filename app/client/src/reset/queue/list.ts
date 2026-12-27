@@ -1,23 +1,27 @@
 // "Next": what the player lined up for their hands, in order. A row is moved by its ≡ (ui/handle); "Next mix" is at the foot. On a wide page it is one line over the cards, which its rows push down.
-import { el, keyed, setText, tapFeedback } from "../../ui/dom";
+import { bringIntoView, el, keyed, setText, tapFeedback } from "../../ui/dom";
 import { moveRows, type Moves } from "../../ui/handle/rows";
 import type { ScreenContext, View } from "../shell/screen";
 import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
+import { lasting } from "../shell/clock";
 import { priceOf } from "../work/tile";
-import { whenText } from "../work/facts";
+import { byLoad, whenText } from "../work/facts";
 import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
-const HOUR = 3600;
 
 interface Line { node: HTMLElement; draw(row: Row, at: number, view: View, key: string): void }
 interface Press { out(at: number): void; store(id: string): void }
+
+const HOUR = 3600;
 
 /** `inline`: under its own line, folded until that is pressed; else it is all there, in what the strip opens. `note` is said on
  * that line in Next's row of the rules. */
 export interface QueueList {
   node: HTMLElement;
+  /** Unfolds at that job's first entry, which gets the keyboard. */
+  bring(card: string): void;
   draw(view: View, inline: boolean, note?: string): void;
   /** A tap in it is about to open something else: what it stands in gets out of the way. */
   leaving?: () => void;
@@ -77,7 +81,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     doing.draw(view);
     plan.draw(view);
     const queued = view.queued;
-    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null));
+    node.hidden = queued.length === 0 && !canPlan(view) && !(inRules && view.cards.some((c) => c.queue_as !== null && !byLoad(c)));
     head.hidden = !inline;
     body.hidden = inline && !unfolded;
     foot.hidden = inRules || !canPlan(view);
@@ -97,8 +101,17 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     else if (held && !held.isConnected) list.querySelector<HTMLElement>("button.tq-side")?.focus({ preventScroll: true });
   }
 
-  const made: QueueList = { node, draw };
+  const bring = (card: string): void => { unfolded = true; redraw(); reach(lines.get(ids[shown?.view.queued.findIndex((row) => row.kind !== "mix" && row.card === card) ?? -1] ?? "")?.node); };
+  const made: QueueList = { node, draw, bring };
   return made;
+}
+
+/** The row is brought on screen and has the keyboard. */
+function reach(row: HTMLElement | undefined): void {
+  if (!row) return;
+  row.tabIndex = -1;
+  row.focus({ preventScroll: true });
+  bringIntoView(document, row);
 }
 
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry is never passed over for that. */
@@ -117,9 +130,16 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
   if (row.kind !== "mix" && row.held !== null) said.push(el("span", "tq-stopped", row.held));
-  if (row.kind === "run" && row.done_work > 0) said.push(el("span", "tq-done", `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`));
+  const gone = row.kind === "run" && (on || row.done_work > 0) ? howFar(ctx, row) : null;
+  if (gone) said.push(el("span", "tq-done", gone));
   if (row.kind === "tap" && card && card.stages.length > 1) said.push(el("span", "tq-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
   return said;
+}
+
+/** A round of minutes says what is left of all its rounds as a time (SC23, SC81); one of many hours, its hours of work. */
+function howFar(ctx: ScreenContext, row: Extract<Row, { kind: "run" }>): string | null {
+  if (row.work > HOUR) return `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`;
+  return row.left_s === null ? null : lasting(row.left_s);
 }
 
 /** `read`: nothing of it can be taken out, and where "Remove" stands the room is left empty. `fixed`: it has no handle. */
@@ -156,16 +176,23 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fix
       if (what !== drawn) small.replaceChildren(...bits.flatMap((b) => [b, " "]));
       drawn = what;
       small.hidden = bits.length === 0;
-      const lacked = row.kind === "mix" ? [] : row.lacks;
-      short = keyed(lacks, lacked, (p) => p.store, short, (p) => lack(p.store));
-      for (const p of lacked) short.get(p.store)!.node.replaceChildren(priceOf(ctx, view, p));
-      lacks.hidden = lacked.length === 0;
+      const why = shortOf(ctx, view, row);
+      short = keyed(lacks, why, (p) => p.store, short, (p) => lack(p.store));
+      for (const p of why) short.get(p.store)!.node.replaceChildren(p.says());
+      lacks.hidden = why.length === 0;
       if (!read) {
         setText(out, ctx.word("queue_out"));
         out.setAttribute("aria-label", `${ctx.word("queue_out")}: ${said}`);
       }
     },
   };
+}
+
+/** What the row lacks, as its card prints it, or else each store that is kept for an entry above it (SC23). */
+function shortOf(ctx: ScreenContext, view: View, row: Row): { store: string; says(): Node }[] {
+  if (row.kind === "mix") return [];
+  const kept = row.kept_stores.map((k) => ({ store: k.kept_store.id, says: () => el("span", "tq-kept", ctx.word("kept_for", { store: k.kept_store.name, card: k.kept_for.name })) }));
+  return [...row.lacks.map((p) => ({ store: p.store, says: () => priceOf(ctx, view, p) })), ...kept];
 }
 
 const hours = (work: number, round: (n: number) => number): string => String(round((work / HOUR) * 10) / 10);

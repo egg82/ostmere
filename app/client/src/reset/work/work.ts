@@ -10,14 +10,16 @@ import { counter } from "./count";
 import { Deck } from "./deck";
 import { everyDay } from "./every/day";
 import { TOWN } from "../places/town";
-import { tasksOf, type Card } from "./facts";
+import { othersWaiting, tasksOf, type Card } from "./facts";
 import { Looked, newsOf, toldAlready } from "./looked";
 import { queueList } from "../queue/list";
 
 const TICK_MS = 30_000;
 
-/** The cards the player hasn't looked at since they changed. */
-export const newCards = (view: View): number => tasksOf(view).cards.filter((c) => !everyDay(c) && newsOf(c, view.opened !== null).length > 0 && !toldAlready(c)).length;
+const news = (cards: Card[], opening: boolean): number => cards.filter((c) => !everyDay(c) && newsOf(c, opening).length > 0 && !toldAlready(c)).length;
+/** The cards the player hasn't looked at since they changed, on Tasks and in Town's jobs for others. */
+export const newCards = (view: View): number => news(tasksOf(view).cards, view.opened !== null);
+export const newOnTown = (view: View): number => news(othersWaiting(view), view.opened !== null);
 
 export function workPage(ctx: TabContext): Tab {
   const node = el("div", "work-page");
@@ -82,7 +84,8 @@ export function workPage(ctx: TabContext): Tab {
     if (!up) looked.takeClosed(tasksOf(view).cards, view.opened !== null);
     return looked.fresh((card) => deck.shows(card));
   };
-  return { node, draw, fresh, showCard: (card) => deck.row(card)?.bring(), away: () => deck.leave(), left: () => { deck.leave(); looked.left(); } };
+  const showNext = (card: string): void => { if (phone()) hands.openNext(card); else queue.bring(card); };
+  return { node, draw, fresh, showNext, showCard: (card) => deck.row(card)?.bring(), away: () => deck.leave(), left: () => { deck.leave(); looked.left(); } };
 }
 
 function drawStanding(ctx: TabContext, view: View, nav: HTMLElement, made: Map<string, { node: HTMLElement }>): void {

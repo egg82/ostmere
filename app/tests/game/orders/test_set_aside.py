@@ -8,11 +8,11 @@ import pytest
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.economy.cards import state_of
 from ashfall_app.economy.settling.alike import Known
-from ashfall_app.economy.state import CardShare, CardState
+from ashfall_app.economy.state import AmountMark, CardShare, CardState, OnStore, TapRule
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, Send
+from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetRules
 from ashfall_app.game.api import advance, new_save, view
 from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Since
@@ -37,10 +37,12 @@ def emptied(save: Save, *cards: CardId) -> Save:
 
 @pytest.fixture(scope="module")
 def offered(made: Catalogue) -> Save:
-    """The job is on the page, the woodpile is worked by a share and the wall takes all of it."""
+    """The job is on the page, the woodpile is worked by a share and a rule lays the damp wood on the wall."""
     save = did(past_opening(new_save(made, 1, 6 * HOUR), made), made, Send(CardId("walk_edge"), ()))
     save = later(save, made, DAY)
     save = did(did(save, made, SaveMix(MAIN, BEFORE, "Main")), made, RunMix(PLAYER, MAIN))
+    dry = OnStore(DRY, False, AmountMark(60 * QUANTITY_SCALE), AmountMark(70 * QUANTITY_SCALE))
+    save = did(save, made, SetRules(PLAYER, (TapRule(dry, WALL),)))
     return emptied(later(save, made, 3 * DAY), JOB)
 
 
@@ -89,10 +91,13 @@ def test_the_wall_leaves_what_the_job_wants_until_it_has_begun(offered: Save, wa
     assert hourly(again, made, DRY, WALL) > 0 or laid(again, JOB) < 24 and state_of(again.economy, JOB).work is None
 
 
-def test_it_is_finished_and_the_wall_has_all_again(waiting: Save, made: Catalogue) -> None:
-    done = on(waiting, made, 5 * DAY)
+def test_it_is_finished_and_the_wall_has_all_again(at_once: Save, made: Catalogue) -> None:
+    done = at_once
     assert state_of(done.economy, JOB).stage == 2
-    assert hourly(done, made, DRY, WALL) > 0
+    burnt = {**done.economy.stores, DRY: replace(done.economy.stores[DRY], start_value=0)}
+    again = on(replace(done, economy=replace(done.economy, stores=burnt)), made, 60)   # the rule lays one as soon as it is wanted
+    wall = hourly(again, made, DRY, WALL)
+    assert wall > 0
 
 
 def test_one_step_and_thirty_come_to_the_same(at_once: Save, by_hours: Save) -> None:

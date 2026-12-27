@@ -1914,7 +1914,7 @@
                 "type": "null"
               }
             ],
-            "description": "Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.",
+            "description": "Somebody else's job (SC24). With a `group` it waits for the player: Town has it, with these as who would go. Null: the player's.",
             "title": "Theirs"
           },
           "in_next": {
@@ -3416,6 +3416,28 @@
         "title": "Hands",
         "type": "object"
       },
+      "HeldUnits": {
+        "additionalProperties": false,
+        "description": "What an entry of Next holds of a store (SC46).",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "name": {
+            "$ref": "#/components/schemas/Words"
+          },
+          "units": {
+            "$ref": "#/components/schemas/Units"
+          }
+        },
+        "required": [
+          "card",
+          "name",
+          "units"
+        ],
+        "title": "HeldUnits",
+        "type": "object"
+      },
       "HomeLine": {
         "additionalProperties": false,
         "description": "A line of the coming-home scene.",
@@ -3630,6 +3652,25 @@
           "because"
         ],
         "title": "Kept",
+        "type": "object"
+      },
+      "KeptStore": {
+        "additionalProperties": false,
+        "description": "A store that has too little for it and for what stands above it.",
+        "properties": {
+          "kept_store": {
+            "$ref": "#/components/schemas/Thing"
+          },
+          "kept_for": {
+            "$ref": "#/components/schemas/Thing",
+            "description": "The first job above that holds some of it."
+          }
+        },
+        "required": [
+          "kept_store",
+          "kept_for"
+        ],
+        "title": "KeptStore",
         "type": "object"
       },
       "LampState": {
@@ -3934,6 +3975,16 @@
             },
             "maxItems": 200,
             "title": "End Ids",
+            "type": "array"
+          },
+          "used_ids": {
+            "default": [],
+            "description": "Cards that the player has opened or tapped: an everyday job among them is new no more.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 200,
+            "title": "Used Ids",
             "type": "array"
           }
         },
@@ -5213,6 +5264,14 @@
             "description": "Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.",
             "title": "Stands Idle",
             "type": "boolean"
+          },
+          "short_jobs": {
+            "description": "The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Short Jobs",
+            "type": "array"
           }
         },
         "required": [
@@ -5224,7 +5283,8 @@
           "doing",
           "kept",
           "card",
-          "stands_idle"
+          "stands_idle",
+          "short_jobs"
         ],
         "title": "Person",
         "type": "object"
@@ -5898,7 +5958,8 @@
         "description": "What the queue takes a card as. A rule that taps takes either.",
         "enum": [
           "tap",
-          "run"
+          "run",
+          "load"
         ],
         "title": "Queueing",
         "type": "string"
@@ -6237,6 +6298,18 @@
             "$ref": "#/components/schemas/HandSeconds",
             "description": "The whole of one round."
           },
+          "left_s": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What `times` rounds, less what is done, would take, in seconds as of the view. Null while the player can't work.",
+            "title": "Left S"
+          },
           "times": {
             "description": "As on a tap's row.",
             "title": "Times",
@@ -6266,6 +6339,14 @@
             "title": "Lacks",
             "type": "array"
           },
+          "kept_stores": {
+            "description": "As on a tap's row.",
+            "items": {
+              "$ref": "#/components/schemas/KeptStore"
+            },
+            "title": "Kept Stores",
+            "type": "array"
+          },
           "held": {
             "anyOf": [
               {
@@ -6284,10 +6365,12 @@
           "name",
           "done_work",
           "work",
+          "left_s",
           "times",
           "before_rules",
           "after_job",
           "lacks",
+          "kept_stores",
           "held"
         ],
         "title": "RunRow",
@@ -7467,6 +7550,14 @@
             "title": "Split",
             "type": "array"
           },
+          "held_by": {
+            "description": "In the list's order. What is held is still in the store and in its number.",
+            "items": {
+              "$ref": "#/components/schemas/HeldUnits"
+            },
+            "title": "Held By",
+            "type": "array"
+          },
           "rated": {
             "description": "False: hours or carts, so the page says how much is left and no rate.",
             "title": "Rated",
@@ -7521,6 +7612,7 @@
           "wants",
           "made_by",
           "split",
+          "held_by",
           "rated",
           "rounded_up",
           "find",
@@ -7844,6 +7936,14 @@
             "title": "Lacks",
             "type": "array"
           },
+          "kept_stores": {
+            "description": "Where it lacks none and no flag keeps it back: each store that the entries above need (SC23).",
+            "items": {
+              "$ref": "#/components/schemas/KeptStore"
+            },
+            "title": "Kept Stores",
+            "type": "array"
+          },
           "held": {
             "anyOf": [
               {
@@ -7870,6 +7970,7 @@
           "after_job",
           "answered",
           "lacks",
+          "kept_stores",
           "held",
           "all_day"
         ],
@@ -8177,6 +8278,14 @@
             "title": "Cards",
             "type": "array"
           },
+          "others_jobs": {
+            "description": "Those of `cards` that are jobs of others waiting for the player, for the top of Town, in their order (SC72).",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Others Jobs",
+            "type": "array"
+          },
           "stores": {
             "items": {
               "$ref": "#/components/schemas/Store"
@@ -8425,6 +8534,7 @@
           "questions",
           "changeable",
           "cards",
+          "others_jobs",
           "stores",
           "skills",
           "bar",

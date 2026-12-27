@@ -617,7 +617,7 @@ export interface components {
             crews_job: boolean;
             /**
              * Theirs
-             * @description Somebody else's job (SC24): it says who does it, can't be pressed and counts nowhere. Null: it is the player's business.
+             * @description Somebody else's job (SC24). With a `group` it waits for the player: Town has it, with these as who would go. Null: the player's.
              */
             theirs: components["schemas"]["Thing"][] | null;
             /** In Next */
@@ -1178,6 +1178,15 @@ export interface components {
             jobs: number;
         };
         /**
+         * HeldUnits
+         * @description What an entry of Next holds of a store (SC46).
+         */
+        HeldUnits: {
+            card: components["schemas"]["Id"];
+            name: components["schemas"]["Words"];
+            units: components["schemas"]["Units"];
+        };
+        /**
          * HomeLine
          * @description A line of the coming-home scene.
          */
@@ -1249,6 +1258,15 @@ export interface components {
             person: components["schemas"]["Id"];
             name: components["schemas"]["Words"];
             because: components["schemas"]["Words"] | null;
+        };
+        /**
+         * KeptStore
+         * @description A store that has too little for it and for what stands above it.
+         */
+        KeptStore: {
+            kept_store: components["schemas"]["Thing"];
+            /** @description The first job above that holds some of it. */
+            kept_for: components["schemas"]["Thing"];
         };
         /**
          * LampState
@@ -1369,6 +1387,12 @@ export interface components {
              * @default []
              */
             end_ids: components["schemas"]["Id"][];
+            /**
+             * Used Ids
+             * @description Cards that the player has opened or tapped: an everyday job among them is new no more.
+             * @default []
+             */
+            used_ids: components["schemas"]["Id"][];
         };
         /**
          * Loop
@@ -1844,6 +1868,11 @@ export interface components {
              * @description Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied.
              */
             stands_idle: boolean;
+            /**
+             * Short Jobs
+             * @description The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short.
+             */
+            short_jobs: components["schemas"]["Id"][];
         };
         /**
          * Pick
@@ -2106,7 +2135,7 @@ export interface components {
          * @description What the queue takes a card as. A rule that taps takes either.
          * @enum {string}
          */
-        Queueing: "tap" | "run";
+        Queueing: "tap" | "run" | "load";
         /** @description Engine units a second. Times 3600 and divided by 3600000, it is items an hour. */
         Rate: number;
         /**
@@ -2245,6 +2274,11 @@ export interface components {
             /** @description The whole of one round. */
             work: components["schemas"]["HandSeconds"];
             /**
+             * Left S
+             * @description What `times` rounds, less what is done, would take, in seconds as of the view. Null while the player can't work.
+             */
+            left_s: number | null;
+            /**
              * Times
              * @description As on a tap's row.
              */
@@ -2261,6 +2295,11 @@ export interface components {
              * @description As on a tap's row.
              */
             lacks: components["schemas"]["Price"][];
+            /**
+             * Kept Stores
+             * @description As on a tap's row.
+             */
+            kept_stores: components["schemas"]["KeptStore"][];
             /** @description As on a tap's row. */
             held: components["schemas"]["Words"] | null;
         };
@@ -2709,6 +2748,11 @@ export interface components {
             /** Split */
             split: components["schemas"]["Split"][];
             /**
+             * Held By
+             * @description In the list's order. What is held is still in the store and in its number.
+             */
+            held_by: components["schemas"]["HeldUnits"][];
+            /**
              * Rated
              * @description False: hours or carts, so the page says how much is left and no rate.
              */
@@ -2867,6 +2911,11 @@ export interface components {
              * @description The stores that keep it from starting, as its card prints them. Empty for one that has the hands or lacks none.
              */
             lacks: components["schemas"]["Price"][];
+            /**
+             * Kept Stores
+             * @description Where it lacks none and no flag keeps it back: each store that the entries above need (SC23).
+             */
+            kept_stores: components["schemas"]["KeptStore"][];
             /** @description Why a flag keeps it back. Null: none does, or somebody is on it. */
             held: components["schemas"]["Words"] | null;
             /**
@@ -2996,6 +3045,11 @@ export interface components {
             changeable: components["schemas"]["Changeable"][];
             /** Cards */
             cards: components["schemas"]["Card"][];
+            /**
+             * Others Jobs
+             * @description Those of `cards` that are jobs of others waiting for the player, for the top of Town, in their order (SC72).
+             */
+            others_jobs: components["schemas"]["Id"][];
             /** Stores */
             stores: components["schemas"]["Store"][];
             /** Skills */

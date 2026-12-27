@@ -3103,6 +3103,7 @@
     "round_hour": null
    }
   ],
+  "others_jobs": [],
   "stores": [
    {
     "store": "s00",
@@ -3131,6 +3132,7 @@
      "c00"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3170,6 +3172,7 @@
      "c01"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3209,6 +3212,7 @@
      "c02"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3243,6 +3247,7 @@
      "c03"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3282,6 +3287,7 @@
      "c04"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3321,6 +3327,7 @@
      "c05"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3369,6 +3376,7 @@
       "share": 4000
      }
     ],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3411,6 +3419,7 @@
      "c07"
     ],
     "split": [],
+    "held_by": [],
     "rated": true,
     "rounded_up": false,
     "find": false,
@@ -3660,7 +3669,8 @@
     "doing": null,
     "kept": null,
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p01",
@@ -3677,7 +3687,8 @@
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p02",
@@ -3694,7 +3705,8 @@
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow.",
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    },
    {
     "person": "p03",
@@ -3711,7 +3723,8 @@
     "doing": null,
     "kept": null,
     "card": null,
-    "stands_idle": false
+    "stands_idle": false,
+    "short_jobs": []
    }
   ],
   "places": [
@@ -4155,6 +4168,10 @@
    {
     "word": "heading/work_here",
     "text": "Work here"
+   },
+   {
+    "word": "heading/others_jobs",
+    "text": "Jobs for others"
    },
    {
     "word": "heading/decided_here",
@@ -4997,6 +5014,14 @@
     "text": "{skill} {n}"
    },
    {
+    "word": "kept_for",
+    "text": "{store} kept for: {card}"
+   },
+   {
+    "word": "held_for",
+    "text": "{n} kept for: {card}"
+   },
+   {
     "word": "queue_out",
     "text": "Remove"
    },
@@ -5491,10 +5516,6 @@
    {
     "word": "heading/every_day",
     "text": "Every day"
-   },
-   {
-    "word": "share_itself",
-    "text": "by itself"
    },
    {
     "word": "share_through",

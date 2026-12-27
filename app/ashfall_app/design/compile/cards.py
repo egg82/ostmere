@@ -138,7 +138,14 @@ class Cards:
                         self.src.when(r["retired_by"]) if "retired_by" in r else None, self.pool(r.get("pool")),
                         self.src.cases(r["share_to"], "card", self.heir) if "share_to" in r else (),
                         tuple((StateId(name), int(exact(made))) for name, made in r.get("thins", {}).items()),
-                        SaysLeft(self.src.when(left["when"]), left["word"]) if (left := r.get("says_left")) else None, out_of)
+                        SaysLeft(self.src.when(left["when"]), left["word"]) if (left := r.get("says_left")) else None, out_of, self.load(r))
+
+    def load(self, r: Json) -> Fraction | None:
+        if "load" not in r:
+            return None
+        if not r.get("by_itself") or not r.get("takes"):
+            raise ValueError("a load is laid on what works by itself and takes something")
+        return exact(r["load"])
 
     def counted(self, name: str) -> StoreId:
         if not any(r["id"] == name and r["kind"] == "count" and r.get("odd") for _, r in self.src.rows["states"]):

@@ -41,8 +41,7 @@ def town(made: Catalogue) -> Save:
     """Just past the opening, with a mix of two jobs on and all that any of them asks for."""
     save = past_opening(new_save(made, 1, 6 * HOUR), made)
     asked = {s for c in BUILDS for case in made.cards[CardId(c)].inputs for s in case.value if s in made.stores}
-    economy = replace(save.economy, stores={**save.economy.stores, **{s: put((200 if s == "stones" else 60) * ONE, save.economy.time) for s in asked}},
-                      tallies={**save.economy.tallies, f"by_hand:{WOOD}": 4})
+    economy = replace(save.economy, stores={**save.economy.stores, **{s: put((200 if s == "stones" else 60) * ONE, save.economy.time) for s in asked}})
     parts = tuple(CardShare(c, 5_000) for c in (WOOD, CardId("dig_roots")))
     return reduce(lambda at, action: did(at, made, action), (SaveMix(MIX, parts, "m"), RunMix(PLAYER, MIX)), replace(save, economy=economy))
 
@@ -145,19 +144,18 @@ def test_a_crews_job_is_begun_without_the_players_hands(town: Save, made: Catalo
 
 @pytest.fixture(scope="module")
 def tiles(town: Save, made: Catalogue) -> list[tuple[Save, CardView]]:
-    """What a tap runs, before the short first rounds, and again with a stage begun."""
-    fresh = replace(town, economy=replace(town.economy, tallies={k: n for k, n in town.economy.tallies.items() if not k.startswith("by_hand:")}))
+    """What a tap runs, and again with a stage begun."""
     lasts = seen(town, made, "field_track").tap_takes
     assert lasts is not None
     half = on(did(town, made, Send(CardId("field_track"), ())), made, lasts)
     assert hands(half) is None
-    ready = [(fresh, tile) for tile in view(fresh, made).cards if tile.tap_takes is not None and not tile.lacks]
+    ready = [(town, tile) for tile in view(town, made).cards if tile.tap_takes is not None and not tile.lacks]
     return ready + [(half, seen(half, made, "field_track"))]
 
 
 def test_the_tiles_that_say_a_time(tiles: list[tuple[Save, CardView]]) -> None:
     said = {tile.card: tile.tap_takes for _, tile in reversed(tiles)}
-    assert said[WOOD] == 20 and (said[SNARES] or 0) >= 3000 and {*BUILDS} <= {*said}
+    assert said[WOOD] == 300 and (said[SNARES] or 0) >= 3000 and {*BUILDS} <= {*said}
 
 
 @pytest.mark.parametrize("part", range(4))

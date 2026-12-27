@@ -144,10 +144,10 @@ def page(ids: Ids) -> Page:
     hurt = Hurt(PersonId(ids.people[1]), EffectId("i-1/r"), NOW, NOW + 5, NOW + 10)
     look = Look(frozenset({"work", "book"}), frozenset({PlaceId("post")}), frozenset({"flats"}), frozenset({StoreId(ids.wood[0])}),
                 frozenset({OfferId(ids.open[0])}), frozenset(LineKey(f"l_journal_{n}") for n in range(700)),
-                {CardId(card): CardLook(n % 6, {StoreId(ids.wood[0]): 10**9}, True) for n, card in enumerate(ids.cards)}, frozenset(PersonId(p) for p in ids.people))
+                {CardId(card): CardLook(n % 6, {StoreId(ids.wood[0]): 10**9}, True) for n, card in enumerate(ids.cards)}, frozenset(PersonId(p) for p in ids.people), used=frozenset(CardId(card) for card in ids.cards))
     return Page(look, tuple(Note(said(f"l_note_{n}"), True) for n in range(150)),
                 LastVisit((said("l_home"),), (Ended(Result(finish, (said("l_end"),)), (hurt,), True),), (said("l_talk"),)), top_line=said("l_top"),
-                stood=tuple(said(f"l_stood_{n}") for n in range(STOOD)))
+                stood=tuple(said(f"l_stood_{n}") for n in range(STOOD)), had_used=True)
 
 
 def late_save(ids: Ids = Ids()) -> Save:

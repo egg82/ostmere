@@ -29,7 +29,8 @@ def dried() -> tuple[Save, Save]:
     save = on(with_the_hearth(pair(PLAYS[0])[1]), POT)
     save = on(advance(save, made(), save.economy.time + HOUR).save, CardId("cut_wood"))
     economy = save.economy
-    save = replace(save, economy=replace(economy, days={**economy.days, LUCY: Day(None)}),
+    own = replace(economy.days[PLAYER], rules=())   # one would lay a load of its own, and move a rate the return has nothing to do with
+    save = replace(save, economy=replace(economy, days={**economy.days, PLAYER: own, LUCY: Day(None)}),
                    page=replace(save.page, looked=replace(save.page.looked, people=frozenset({LUCY}))))
     emptied = replace(save, economy=replace(save.economy, stores={**save.economy.stores, MEALS: put(0, save.economy.time)}))
     dry = advance(emptied, made(), emptied.economy.time + HOUR // 4).save

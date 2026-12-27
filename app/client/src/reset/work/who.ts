@@ -1,4 +1,4 @@
-// Who is on a card. On its tile, who else is on a build: a small face each, three at most and then how many more (SC23), in room that
+// Who is on a card. On its tile, who else is on a build, or who would go on a job for others: a small face each, three at most and then how many more (SC23), in room that
 // is kept with nobody on it, so that nothing moves. On an open card, when it ends and what a full store wastes on it.
 import { el, keyed, only, rekey, setText } from "../../ui/dom";
 import { face } from "../scene/face";
@@ -70,8 +70,11 @@ export function facesOf(ctx: ScreenContext): { node: HTMLElement; draw(card: Car
   return {
     node,
     draw: (card, view) => {
-      node.hidden = everyDay(card) || card.stages.length === 0;
-      const on = node.hidden ? [] : othersOn(view, card);
+      // on a job for others that waits: who would go (SC72)
+      const would = view.others_jobs.includes(card.card)
+        ? (card.theirs ?? []).map((t) => ({ person: t.id, name: t.name, face: view.people.find((p) => p.person === t.id)?.face ?? null })) : null;
+      node.hidden = would === null && (everyDay(card) || card.stages.length === 0);
+      const on: Pick<View["people"][number], "person" | "name" | "face">[] = would ?? (node.hidden ? [] : othersOn(view, card));
       fill(node, on.map((p) => [p.person, p.face, p.name]), () => {
         if (on.length === 0) return [];
         const names = el("span", "heard-only", on.map((p) => p.name).join(", "));

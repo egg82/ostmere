@@ -8,7 +8,7 @@ import { at, send, up, type View } from "../work/tiles";
 
 type Row = View["queued"][number];
 const job = (card: string, before_rules = false, after_job: { id: string; name: string } | null = null): Row =>
-  ({ kind: "run", card, name: card, times: 1, before_rules, after_job, held: null, lacks: [], work: 5, done_work: 0 });
+  ({ kind: "run", card, name: card, times: 1, before_rules, after_job, held: null, kept_stores: [], lacks: [], left_s: null, work: 5, done_work: 0 });
 const view = (queued: Row[]): View => at([{}, {}, {}], { queued, queued_on: null });
 const p = await up(view([job("x0", true, { id: "r", name: "the rule's" }), job("x1"), job("x2")]));
 const list = (): FakeEl => p.root.querySelector(".tq-queue-list")!;

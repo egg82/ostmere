@@ -5,10 +5,12 @@ from dataclasses import replace
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
-from ..cardlife.run_in import one_more
 from ..cards import all_day, started, state_of
 from ..limits import rule_lines
+from ..loads.laying import can_lay, laid, lay_turns
+from ..loads.lying import by_load
 from ..settling.finishing import finishing
+from ..settling.free import start_turns
 from ..settling.notch import stepped
 from ..settling.place import goes_first
 from ..shares import Table
@@ -18,7 +20,7 @@ from ..stores import Town
 from .by_share import lent
 from .cut_in import begin, tap_it
 from .days import one_off, only
-from .heads import away, tap_turns, tappable
+from .heads import away, tappable
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
 from .mixes import Runs, before_next, controlling, queued_mix, retired, rule_holds, runs, shares_now, shares_of
@@ -71,8 +73,6 @@ def _left(town: Town) -> Economy:
     if not economy.orders.queue:
         return economy
     ended = now is not None and not left(town, now[1])
-    if ended and now and now[1].of:
-        economy = one_more(economy, town.plan.catalogue.cards[now[1].card])
     counted_off = one_off(economy.orders.queue, now[0]) if ended and now else economy.orders.queue
     for n in reversed(range(len(counted_off))):
         counted_off = _stage_off(town, counted_off, n)
@@ -148,7 +148,7 @@ def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
 
 def marks(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
-    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *tap_turns(town)]
+    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *start_turns(town), *lay_turns(town)]
 
 
 def called(town: Town) -> Economy:
@@ -159,7 +159,9 @@ def called(town: Town) -> Economy:
         if not isinstance(rule, TapRule) or not rule_holds(town, day, n):
             continue
         card = town.plan.catalogue.cards[rule.card]
-        if away(town, card):
+        if can_lay(town, card):
+            return laid(town, card)
+        if by_load(card) or away(town, card):
             continue
         if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
             return tapped(town, card.id, ruled=True)

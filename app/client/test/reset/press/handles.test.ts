@@ -15,7 +15,7 @@ const shown = (row: FakeEl): boolean => { const h = handleOf(row); return h !== 
 // Next
 {
   const first = payload<Wire["Shown"]>("thirty_cards").view;
-  const tap = (card: string, all_day = false): Wire["View"]["queued"][number] => ({ kind: "tap", card, name: card, times: 1, before_rules: false, after_job: null, held: null, lacks: [], all_day, answered: false });
+  const tap = (card: string, all_day = false): Wire["View"]["queued"][number] => ({ kind: "tap", card, name: card, times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], all_day, answered: false });
   const p = await page(["thirty_cards"], () => {
     Object.assign(window, { matchMedia: (q: string) => ({ matches: q === UPRIGHT, addEventListener: () => undefined }) });
   });

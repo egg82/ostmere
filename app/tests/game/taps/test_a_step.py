@@ -9,7 +9,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import PLAYER, PersonId
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.cardlife.run_in import steps
+from ashfall_app.economy.cardlife.stage_steps import steps
 from ashfall_app.economy.settling.alike import Known
 from ashfall_app.economy.state import CardShare, Queued, QueuedMix, QueuedTap, Rule, TapRule
 from ashfall_app.economy.stores import amount_in

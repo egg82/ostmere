@@ -7,7 +7,7 @@ from ...design.catalogue import Catalogue
 OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gained", "spent", "telling", "journal", "night", "morning", "day", "dusk",
              "heading/waiting", "asked_by", "answer", "confirm", "back", "change_answer", "can_leave", "can_leave_soon",
              "have", "short_of", "waiting_empty", "changed", "dismiss", "new_entry",
-             "tab_work", "tab_stores", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here",
+             "tab_work", "tab_stores", "tab_town", "tab_map", "tab_book", "heading/here", "heading/stores_here", "heading/work_here", "heading/others_jobs",
              "heading/decided_here", "heading/way_there", "heading/past_here", "nobody_here", "heading/new", "heading/under_way", "heading/projects",
              "ready_in", "enough_in", "goes_in", "out_until", "waiting_for", "wait/store", "wait/have", "stage_of", "stage_done", "stage_next",
              "price_now", "price_after", "amount", "store_full", "wasted", "goal_in", "goal_never", "goal_beyond", "goal_about",
@@ -32,7 +32,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "new_rule", "rules_full", "heading/rule_run",
              "coming_new", "coming_later", "heading/goal", "heading/season", "heading/rate_of", "season_next", "season_next_one", "season_open",
              "rate_none", "wasted_here", "stores_more", "wood_out", "not_counted", "catching_up", "sound_on", "sound_off", "nobody_on",
-             "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "queue_out", "queue_place", "queue_times", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
+             "edit", "heading/queue", "queue_until", "queue_store", "queue_share", "queue_skill", "kept_for", "held_for", "queue_out", "queue_place", "queue_times", "rule_up", "rule_down", "row_handle", "when_ready", "times_done",
              "queue_plan", "stint_run", "stint_which", "stint_or_until", "mark_quarter", "mark_half", "mark_three_quarters", "close",
              "level", "skill_from", "pin", "people_find",
              "somebody_idle", "hands_idle",
@@ -44,7 +44,7 @@ OWN_WORDS: tuple[str, ...] = ("next", "show_rest", "scene_close", "struck", "gai
              "mix_on_now", "mix_draft", "other_stores", "turn_on", "turn_off", "level_music", "level_others", "level_now", "music_plays", "music_seldom", "music_sometimes", "music_often", "sound", "sound_muted", "unsent", "not_here", "reminders_set_hours", "reminders_to", "code_how", "code_once", "code_left", "words_why", "words_make_short", "words_replace", "words_replace_costs", "heading/order_all", "order_own", "order_none", "order_none_waits", "order_who", "order_who=hand", "order_who=rested", "order_who=best", "order_twice", "order_twice=off", "order_twice=on",
              "order_me", "order_me=never", "order_me=dark", "order_me=any", "order_nobody", "order_last", "order_you",
              "words_once", "ask_keep", "devices_signs_out", "devices_signs_out_this",
-             "heading/every_day", "share_itself", "share_through", "mix_change", "jobs_more", "many/jobs_more",
+             "heading/every_day", "share_through", "mix_change", "jobs_more", "many/jobs_more",
              )
 """A heading is `heading/<id>` and a wait's word `wait/<id>`, since other words share their ids, and the plural of an item is `many/<id>`.
 What of a row's text is a link is `link_words/<id>`, and the address it opens `link/<id>`."""

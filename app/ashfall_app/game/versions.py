@@ -25,7 +25,8 @@ STEPS: Mapping[int, Step] = {}
 SAVE_FORMAT = 1 + len(STEPS)
 
 ALONE = frozenset({"drying_wall"})
-"""The jobs that work by themselves. A mix could hold one before design's ruling 676, and a step reads no catalogue."""
+"""The jobs no hands go to: by themselves then, and now laid a load at a time. A mix could hold one before design's ruling 676, the game
+refuses to save such a mix, and a step reads no catalogue."""
 GONE = frozenset({"cut_stakes"})
 """The jobs that have left the sheets. A save from before keeps nothing of them."""
 
@@ -74,14 +75,14 @@ def defaulted(doc: dict[str, Json]) -> dict[str, Json]:
         return doc
     page = dict(page)
     if isinstance(looked := page.get("looked"), dict):
-        lacking: dict[str, Json] = {"ends": [], "known": {}}
+        lacking: dict[str, Json] = {"ends": [], "known": {}, "used": []}
         page["looked"] = lacking | looked
     if isinstance(last := page.get("last"), dict) and isinstance(ended := last.get("ended"), list):
         before: dict[str, Json] = {} if "top_line" in page else {"replaced": False}
         kept: list[Json] = [before | e | {"result": _job(e.get("result"))} if isinstance(e, dict) else e for e in ended]
         page["last"] = {**last, "ended": kept}
     page = {"top_line": None} | page
-    page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None} | page
+    page = {"stood": [], "unkept": [], "days": [], "unseen": [], "happened": {}, "spoke": {}, "met_order": None, "had_used": False} | page
     return {**doc, "page": page}
 
 

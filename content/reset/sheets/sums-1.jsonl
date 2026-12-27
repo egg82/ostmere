@@ -1,4 +1,4 @@
-{"stretch": "i-1", "from": "bay's hand-hours", "source": "work:bay"}
+{"stretch": "i-1", "from": "bay's hand-hours, and those of the poles the store lacks at cut_poles", "source": "work:bay + up(max(0, input:bay.poles - store:poles) / makes:cut_poles.poles)"}
 {"stretch": "i-1", "from": "cook_pot's makes, meals", "source": "makes:cook_pot.meals"}
 {"stretch": "i-1", "from": "cook_pot's takes, roots", "source": "uses:cook_pot.roots"}
 {"stretch": "i-1", "from": "cut_poles's makes, poles", "source": "makes:cut_poles.poles"}

@@ -82,17 +82,10 @@ class Worker:
     a plan leaves of the whole is idle."""
     claims: tuple[Part, ...] = ()
     """What goes before all of `plans`, which come to no more than these leave."""
-    quick: tuple[CardId, Fraction] | None = None
-    """The one card that an hour of theirs counts so many times on (863). `people` has them as good as they are on it, and `plans` as much
-    less of every other card."""
 
     @cached_property
     def whole(self) -> Fraction:
         return sum((n for _, n in self.people), NONE)
-
-    def times(self, card: CardId | None) -> Fraction:
-        """How many times less than `people` say an hour of theirs is worth on the card."""
-        return WHOLE if self.quick is None or self.quick[0] == card else self.quick[1]
 
 
 @dataclass(frozen=True)

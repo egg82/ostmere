@@ -42,9 +42,12 @@ export const tapInNext = (view: View, card: Card): Action | null => (card.may_qu
 /** Who goes, or a setting, comes before the start. */
 const asksFirst = (card: Card): boolean => card.settings.length > 0 || card.most > 0;
 
+/** A job for others with one person to pick: there is nothing to pick, so the tap starts it. */
+const onlyOne = (view: View, card: Card): boolean => card.most === 1 && card.one_tap === "start" && view.others_jobs.includes(card.card);
+
 export function startOf(view: View, card: Card): Action | null {
   // taking up what was left asks nothing again: its settings were read as the stage started
-  if (onlyShares(card) || card.blocked !== null || asksFirst(card) && !card.nobody_on) return null;
+  if (onlyShares(card) || card.blocked !== null || asksFirst(card) && !card.nobody_on && !onlyOne(view, card)) return null;
   // short of a store before anything is begun, it opens with what is short (775)
   if (!underWay(view, card) && card.price.some((p) => shortBy(p) > 0)) return null;
   return runOnce(view, card) ?? (card.one_tap === "start" ? { kind: "send", card: card.card, person_ids: [] } : null);

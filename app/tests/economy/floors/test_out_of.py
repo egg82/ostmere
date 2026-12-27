@@ -28,25 +28,22 @@ def test_what_is_brought_comes_out_of_the_count_and_nothing_else_does() -> None:
     assert held and held + left == 100, "one for one, and what a full store has no room for stays in the count"
 
 
-def compiled_with(out_of: str) -> tuple[str, ...]:
+WRONG = {"scavenge": "no_such", "stream_bed": "season"}
+"""Two lines of the sheets, each given a name that is no count."""
+
+
+@pytest.fixture(scope="module")
+def refused() -> tuple[str, ...]:
+    """What one compile says of both."""
     path = "i-1/play.jsonl"
     rows: list[dict[str, Any]] = [json.loads(text) for text in files()[path].splitlines() if text.strip()]
-    for row in rows:
-        if row["id"] == "scavenge":
-            row["out_of"] = out_of
+    rows = [{**row, "out_of": WRONG[row["id"]]} if row["id"] in WRONG else row for row in rows]
     return compile_found(files() | {path: "\n".join(map(json.dumps, rows))})[1]
 
 
-@pytest.fixture
-def refused(request: pytest.FixtureRequest) -> tuple[str, tuple[str, ...]]:
-    """A name and what the compile says of it, compiled before the test is timed."""
-    return request.param, compiled_with(request.param)
-
-
-@pytest.mark.parametrize("refused", ["no_such", "season"], indirect=True)
-def test_the_compile_refuses_a_name_that_is_no_count(refused: tuple[str, tuple[str, ...]]) -> None:
-    name, problems = refused
-    assert any(p.startswith("i-1/scavenge") and f"out of {name}" in p for p in problems)
+@pytest.mark.parametrize(("card", "name"), WRONG.items())
+def test_the_compile_refuses_a_name_that_is_no_count(refused: tuple[str, ...], card: str, name: str) -> None:
+    assert any(p.startswith(f"i-1/{card}") and f"out of {name}" in p for p in refused)
 
 
 def test_the_sheets_say_what_scavenge_carries_out_of(made: Catalogue) -> None:

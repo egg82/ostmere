@@ -4,6 +4,7 @@ from dataclasses import replace
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
+from ashfall_app.economy.loads.lying import count_of
 from ashfall_app.economy.state import CardShare
 from ashfall_app.economy.stores import put
 from ashfall_app.engine.core.ids import CardId, StoreId
@@ -34,9 +35,8 @@ def row(shown: View, store: str) -> StoreView:
 
 @pytest.fixture(scope="module")
 def cutting(offered: Save, made: Catalogue) -> Save:
-    """There is room for what the jobs bring and for what the wall dries, and the short first rounds (863) are behind."""
-    past = replace(offered, economy=replace(offered.economy, tallies={**offered.economy.tallies, f"by_hand:{CUT}": 4}))
-    return later(holding(holding(holding(past, "damp_wood", 12.25), "dry_wood", 1.5), "meat", 7.25), made, 1)
+    """There is room for what the jobs bring and for what the wall dries."""
+    return later(holding(holding(holding(offered, "damp_wood", 12.25), "dry_wood", 1.5), "meat", 7.25), made, 1)
 
 
 @pytest.fixture(scope="module")
@@ -65,16 +65,24 @@ def test_the_players_round_goes_on_from_one_view_to_the_next(cutting: Save, show
     assert (two.start_value - one.start_value - 10 * one.rate) % QUANTITY_SCALE == 0
 
 
+def loaded(save: Save, made: Catalogue) -> Save:
+    """A load of three lies on the wall."""
+    economy = save.economy
+    lying = {count_of(made.cards[WALL]): Segment(economy.time, 3 * QUANTITY_SCALE, 0)}
+    return replace(save, economy=replace(economy, stores={**economy.stores, **lying}))
+
+
 def test_a_job_whose_store_something_else_takes_from_goes_by_the_clock(cutting: Save, made: Catalogue) -> None:
-    """The wall fills by itself while another line draws on what it dries."""
+    """The wall's bar is its load's, while another line draws on what it dries."""
     wall, poles = made.cards[WALL], made.cards[POLES]
     assert wall.standing is not None and poles.standing is not None
     takes = tuple((store, wall.standing.makes[0][1]) for store, _ in wall.standing.makes[:1])
     taker = replace(poles, when=wall.when, needs={}, standing=replace(poles.standing, takes=takes, by_itself=wall.standing.by_itself))
     made = replace(made, cards={**made.cards, POLES: taker})
-    drawn = later(cutting, made, 1)
+    drawn = later(loaded(cutting, made), made, 1)
     one, store = filled(view(drawn, made), WALL), row(view(drawn, made), "dry_wood")
-    assert store.now is not None and one.rate == dict(store.sources)[str(WALL)] > store.now.rate
+    into = dict(store.sources)[str(WALL)]
+    assert store.now is not None and into > store.now.rate and one.rate == pytest.approx(into / 3, abs=1)   # of a load of three
     two = filled(view(later(drawn, made, 10), made), WALL)
     assert (two.start_value - one.start_value - 10 * one.rate) % QUANTITY_SCALE == 0
 
@@ -96,8 +104,9 @@ def test_the_store_has_gone_up_by_one_as_the_bar_is_full(cutting: Save, shown: V
     assert after is not None and after.start_value // QUANTITY_SCALE == store.now.start_value // QUANTITY_SCALE + 1
 
 
-def test_one_that_works_by_itself_fills_while_it_runs(shown: View) -> None:
-    assert filled(shown, WALL).rate > 0
+def test_background_work_fills_while_a_load_lies_on_it(cutting: Save, shown: View, made: Catalogue) -> None:
+    assert card(shown, WALL).fill is None
+    assert filled(view(later(loaded(cutting, made), made, 1), made), WALL).rate > 0
 
 
 def test_it_stands_empty_with_nobody_on_it(shown: View) -> None:

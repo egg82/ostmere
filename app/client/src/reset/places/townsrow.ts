@@ -9,7 +9,8 @@ import { changeableOn, decidedRows, type Decided } from "../questions/changeable
 import { face } from "../scene/face";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
-import { givesOf } from "../work/tile";
+import { shortBy } from "../work/facts";
+import { givesOf, priceOf } from "../work/tile";
 import { idleDay, idleSaid } from "./idle";
 
 export type Person = View["people"][number];
@@ -22,6 +23,15 @@ export function dayButton(owner: string, open: (owner: string) => void): HTMLBut
   button.dataset["owner"] = owner;
   button.addEventListener("click", () => { open(button.dataset["owner"]!); });
   return button;
+}
+
+/** A line for each job of theirs that waits for a store: its name, and each store that is short as a card's price prints it (SC24). */
+export function shortJobs(ctx: ScreenContext, view: View, p: Person): HTMLElement[] {
+  return p.short_jobs.flatMap((id) => view.cards.filter((c) => c.card === id)).map((card) => {
+    const line = el("span", "person-does");
+    line.append(`${card.name} `, ...card.price.filter((price) => shortBy(price) > 0).map((price) => priceOf(ctx, view, price)));
+    return line;
+  });
 }
 
 /** What each filled node says. Not on the node: a control is found again by its data attributes (shell/focus.ts). */
@@ -110,6 +120,7 @@ export class TownsRow {
     const at = says.away ? p.at_place?.name ?? null : null;
     // what they do says "idle" too, so their name stands alone over the word
     const idle = p.stands_idle ? idleSaid(ctx, view, idleDay(view, p)) : "";
+    const short = shortJobs(ctx, view, p);
     const lead = (): Node[] => {
       const said = el("span", "person-said");
       said.append(el("span", "person-name", (!idle && says.doing) || p.name));
@@ -117,10 +128,10 @@ export class TownsRow {
       if (says.food) said.append(" ", el("span", "person-does", says.food));
       if (at !== null) said.append(" ", el("span", "person-at", at));
       if (p.kept !== null) said.append(" ", el("span", "person-kept", p.kept));
-      said.append(this.work);
+      said.append(this.work, ...short);
       return [face(ctx.art, this.id, p.face, p.name, p.stands_idle), said];
     };
-    const shown = [p.name, p.face, p.kept, at, says, p.card, idle];
+    const shown = [p.name, p.face, p.kept, at, says, p.card, idle, short.map((n) => n.textContent)];
     if (day) fillDay(ctx, view, this.main, day, shown, lead, p.card);
     else fill(this.main, shown, lead);
     this.brings(view, p.card);
