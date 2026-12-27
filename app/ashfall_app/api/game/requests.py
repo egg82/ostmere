@@ -115,10 +115,28 @@ class SetQueue(Wire):
     """The first is a line that the player starts now, as a tap starts a job, and not one that waits its turn."""
 
 
-class PlacePerson(Wire):
-    kind: Literal["place_person"]
-    person: Id
-    crew: Id
+class PlacePeople(Wire):
+    """All of them go to one place at once, or nobody does. Each leaves the mix of their own and keeps their rules."""
+
+    kind: Literal["place_people"]
+    person_ids: Annotated[list[Id], Field(min_length=1, max_length=MOST_PEOPLE)]
+    to: Id | None
+    """A crew or a town mix. Null: a new town mix, which comes last of them."""
+
+
+class NameTownMix(Wire):
+    kind: Literal["name_town_mix"]
+    town_mix: Id | None
+    """Null: a new one."""
+    name: Words | None
+    """Null: the game names it."""
+
+
+class DeleteTownMix(Wire):
+    """Whoever is on it goes to the first, which can't be deleted."""
+
+    kind: Literal["delete_town_mix"]
+    town_mix: Id
 
 
 class PartyPick(Wire):
@@ -166,8 +184,8 @@ class SceneShown(Wire):
 
 
 type Action = Annotated[
-    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder | SplitStore | PayBill
-    | SizeCarts | SceneShown | StartShare | SaveOwn,
+    AnswerQuestion | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder | SplitStore | PayBill
+    | SizeCarts | SceneShown | StartShare | SaveOwn | NameTownMix | DeleteTownMix,
     Field(discriminator="kind"),
 ]
 

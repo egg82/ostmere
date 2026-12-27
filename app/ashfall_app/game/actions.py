@@ -102,9 +102,27 @@ class SetQueue:
 
 
 @dataclass(frozen=True)
-class PlacePerson:
-    person: PersonId
-    crew: CrewId
+class PlacePeople:
+    """All of them go to one place at once, or nobody does. Each leaves the mix of their own and keeps their rules (960)."""
+
+    people: tuple[PersonId, ...]
+    to: CrewId | None
+    """A crew or a town mix. None: a new town mix."""
+
+
+@dataclass(frozen=True)
+class NameTownMix:
+    mix: CrewId | None
+    """None: a new one."""
+    name: str
+    """Empty: the game names it."""
+
+
+@dataclass(frozen=True)
+class DeleteTownMix:
+    """Whoever is on it goes to the first, which can't be deleted (961)."""
+
+    mix: CrewId
 
 
 type Ordered = tuple[StateId, ...] | tuple[PlaceId, ...] | tuple[BillId, ...] | tuple[PartyRule, ...]
@@ -150,9 +168,9 @@ class SceneShown:
     beat: BeatId
 
 
-type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePerson | SetOrder
+type Action = (GiveAnswer | Send | ChangeSetting | SaveMix | DeleteMix | DropMix | RunMix | SetRules | SetQueue | PlacePeople | SetOrder
                | SplitStore | PayBill | SizeCarts | SceneShown | StartShare
-               | SaveOwn)
+               | SaveOwn | NameTownMix | DeleteTownMix)
 
 
 class Why(Enum):

@@ -15,10 +15,11 @@ from ...economy.hands.bar import bar_of, stands_idle, unfilled
 from ...economy.hands.days import waits_of
 from ...economy.hands.line_runs import has_hands, length, running
 from ...economy.hands.mixes import before_next, controlling, goes_by, ran_out, retired_in, rule_holds, runs, share_to, shares_of, spare, waiting
-from ...economy.hands.people import Folk, day_key, in_town, jobs_of_crews, one_named
+from ...economy.hands.people import day_key, in_town, jobs_of_crews, one_named
 from ...economy.hands.times import run_takes
 from ...economy.loads.lying import by_load
 from ...economy.needs.cures import curing, opened
+from ...economy.placing.stays import stays
 from ...economy.settling.finishing import next_ruled, ruled_card
 from ...economy.settling.free import kept_from
 from ...economy.shares import NONE
@@ -87,8 +88,8 @@ def days(d: Desk) -> tuple[DayView, ...]:
     here = in_town(d.at.town)
     crews = {c.crew for c in d.catalogue.crews if d.facts.holds(c.when) and f"crew:{c.crew}" in d.words.own}
     rows, sole = d.save.economy.days, {crew: who for crew, who in one_named(d.at.town).items() if who in d.met}
-    stays = _stays(d)
-    people = [PLAYER, *(w for w in here if w in d.met and w != PLAYER and w not in sole.values() and (w in rows or w not in stays))]
+    held = stays(d.at.town)
+    people = [PLAYER, *(w for w in here if w in d.met and w != PLAYER and w not in sole.values() and (w in rows or w not in held))]
     jobs, players = jobs_of_crews(d.at.town)
     working = crews_days(d.at.town)
     theirs = dict.fromkeys((*(w for w in rows if w in crews and w not in here and w not in sole), *(w for w in working if w in crews)))
@@ -97,18 +98,6 @@ def days(d: Desk) -> tuple[DayView, ...]:
                       (jobs.get(CrewId(who), frozenset()) if who in crews else players)
                       | {card for card, names in named.items() if sole.get(CrewId(who), who) in names},
                       sole.get(CrewId(who)), working.get(CrewId(who), Jobs())) for who in (*people, *theirs, *sole))
-
-
-def _stays(d: Desk) -> set[PersonId]:
-    """Those in town whom the player can't move: the people of a crew that isn't `open` and those it holds, whoever is out, and a
-    `guest`, who is only drawn."""
-    folk = Folk(d.at.town)
-    held = {who for record in folk.records.values() for who in folk.members(record, folk.here) if not record.open or who in record.hold}
-    drawn = dict[str, object]()
-    for screen in d.catalogue.screens:
-        if screen.kind == "people" and screen.id not in drawn and d.facts.holds(screen.when):
-            drawn[screen.id] = screen.fields.get("guest", False)
-    return held | set(folk.away) | {who for who in folk.here if drawn.get(who)}
 
 
 def _day(d: Desk, who: PersonId | CrewId, crew: bool, may_add: frozenset[CardId], person: PersonId | None,

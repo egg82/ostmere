@@ -1,11 +1,12 @@
 """The town mixes: crews that the player makes (SC41). One's day is a row of Economy.days as a crew's is, and with none it is the town's open
 work. Whoever has no crew and was put nowhere is on the first."""
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
+from dataclasses import replace
 
 from ...design.cards import Crew
 from ...design.ids import CrewId, PersonId
 from ..hands.mixes import runs, saved_shares, set_by_player
-from ..state import Day, Economy
+from ..state import Day, Economy, TownMix, TownMixes
 from ..stores import Town
 
 FIRST = CrewId("town")
@@ -34,3 +35,37 @@ def mix_of(town: Town, who: PersonId, crews: Collection[Crew]) -> CrewId | None:
 def works(town: Town, who: PersonId, mix: CrewId) -> bool:
     """Something is set in the town mix, and no rule of their own goes before it (960)."""
     return bool(saved_shares(town, runs(town, mix).mix)) and not set_by_player(town, who)
+
+
+def named(economy: Economy, mix: CrewId | None, name: str) -> Economy:
+    """None makes a new one, which comes last."""
+    had = economy.town_mixes
+    if mix is None:
+        row = TownMix(CrewId(f"{FIRST}_{had.newest + 1}"), name)
+        return replace(economy, town_mixes=TownMixes((*had.rows, row), had.newest + 1))
+    rows = tuple(replace(row, name=name) if row.id == mix else row for row in had.rows)
+    if mix == FIRST and all(row.id != FIRST for row in rows):
+        rows = (TownMix(FIRST, name), *rows)
+    # the first with the game's own name has no row, as before it was named
+    return replace(economy, town_mixes=replace(had, rows=tuple(row for row in rows if row != TownMix(FIRST, ""))))
+
+
+def deleted(economy: Economy, mix: CrewId) -> Economy:
+    """Whoever is on it goes to the first (961). The mix that ran in it stays among the player's."""
+    return replace(economy, town_mixes=replace(economy.town_mixes, rows=tuple(row for row in economy.town_mixes.rows if row.id != mix)),
+                   placed={who: FIRST if at == mix else at for who, at in economy.placed.items()},
+                   days={who: day for who, day in economy.days.items() if who != mix})
+
+
+def placed(economy: Economy, people: tuple[PersonId, ...], to: CrewId | None, sole: Mapping[CrewId, PersonId]) -> Economy:
+    """They leave the mix of their own, which stays among the player's, and keep their rules (960). With `to` None they are the first on
+    a new town mix. `sole`: the crews of one, whose day is their person's, so it goes on with them there."""
+    economy = economy if to is not None else named(economy, None, "")
+    at = to or economy.town_mixes.rows[-1].id
+    days = dict(economy.days)
+    for who in people:
+        if who in days and sole.get(at) != who:
+            days[who] = replace(days[who], active=None, given=False)
+            if days[who] == Day(None):
+                del days[who]
+    return replace(economy, days=days, placed={**economy.placed, **dict.fromkeys(people, at)})

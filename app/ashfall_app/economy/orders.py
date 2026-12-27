@@ -6,7 +6,9 @@ from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.cut_in import queued
 from .hands.mixes import delete_mix
+from .hands.people import one_named
 from .nights.counted import sized
+from .placing import town_mixes
 from .state import Day, Economy, Mix, PartyRule, Queued, Rule, TapRule
 from .stores import Town
 
@@ -37,8 +39,21 @@ class RulesSet:
 
 @dataclass(frozen=True)
 class Placed:
-    person: PersonId
-    crew: CrewId
+    people: tuple[PersonId, ...]
+    to: CrewId | None
+    """A crew or a town mix. None: a new town mix."""
+
+
+@dataclass(frozen=True)
+class TownMixNamed:
+    mix: CrewId | None
+    """None: a new one."""
+    name: str
+
+
+@dataclass(frozen=True)
+class TownMixDeleted:
+    mix: CrewId
 
 
 @dataclass(frozen=True)
@@ -74,7 +89,7 @@ class CartsSized:
     small: bool
 
 
-type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet | CartsSized
+type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | BillOrdered | QueueSet | CartsSized
 
 
 def ordered(town: Town, order: Order) -> Economy:
@@ -99,8 +114,12 @@ def ordered(town: Town, order: Order) -> Economy:
             given = [rule for n, rule in enumerate(day.rules) if n not in day.made]
             made = tuple(n for n, rule in enumerate(rules) if rule not in given)
             return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on, and_on=and_on, made=made)})
-        case Placed(person, crew):
-            return replace(economy, placed={**economy.placed, person: crew})
+        case Placed(people, to):
+            return town_mixes.placed(economy, people, to, one_named(town))
+        case TownMixNamed(mix, name):
+            return town_mixes.named(economy, mix, name)
+        case TownMixDeleted(mix):
+            return town_mixes.deleted(economy, mix)
         case QueueSet(queue, starts):
             return queued(town, queue, starts)
         case PartiesRuled(rules):

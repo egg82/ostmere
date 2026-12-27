@@ -25,9 +25,11 @@ function reading(action: Action, view: View): unknown {
     case "set_queue": return queue(view, action);
     case "set_order": return action.which === "parties" ? rules(view, action) : null;
     case "size_carts": return view.roads.find((r) => r.settings.length > 0)?.settings ?? null;
-    // the page sends none of the first three, a scene takes its turn's count unasked, a share is of the view it was pressed in, and a
+    // the page sends none of the first five, a scene takes its turn's count unasked, a share is of the view it was pressed in, and a
     // drop is sent on the last view there was
-    case "place_person":
+    case "place_people":
+    case "name_town_mix":
+    case "delete_town_mix":
     case "split_store":
     case "pay_bill":
     case "scene_shown":
