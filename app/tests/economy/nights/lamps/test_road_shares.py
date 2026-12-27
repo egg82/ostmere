@@ -8,6 +8,7 @@ from ashfall_app.design.conditions import Fact, Name, Value
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.hands.claims import parts_of
 from ashfall_app.economy.loop import Loop
+from tests.economy.small import none_left
 from tests.economy.towns import facts_of, holding
 
 ROAD: dict[Name, Value] = {(Fact.OPENED, "iv-7"): True, (Fact.DONE, "first_pour"): True, (Fact.SEEN, "north_gate"): True}
@@ -28,7 +29,7 @@ def taken(made: Catalogue, rate: str, facts: dict[Name, Value], dark: bool = Fal
     loop = Loop(economy, made, facts_of(made, facts))
     if days:
         loop.run(days * 86_400)
-    parts = [p for p in parts_of(loop.now().town, (PLAYER,), {}, set()).get(PLAYER, ()) if p.source == rate]
+    parts = [p for p in parts_of(loop.now().town, (PLAYER,), {}, set(), none_left).get(PLAYER, ()) if p.source == rate]
     return float(sum(p.of_day for p in parts) * 24), float(sum(p.short for p in parts) * 24)
 
 

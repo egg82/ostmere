@@ -1,6 +1,6 @@
 """The town, a scene, a place and the map as drawn pieces, the people in them, and what is heard. Positions are pixels of the
 picture, from its top left."""
-from ...game.drawn import LampState, Layer, Light, Plays
+from ...game.drawn import GroupKind, LampState, Layer, Light, Plays
 from .base import Id, Thing, Wire, Words
 
 
@@ -67,6 +67,16 @@ class Picture(Wire):
     """How many times what falls in the opening. 0 where there is none."""
 
 
+class Group(Wire):
+    """Whom somebody stands with on Town."""
+
+    kind: GroupKind
+    owner: Id
+    """Whose row of `days` is the group's: the town mix's, the crew's, or their own on a mix of their own. A crew may have no row."""
+    name: Words | None
+    """Null: on a mix of their own, or in a crew that has no name."""
+
+
 class Person(Wire):
     """Somebody the player has met."""
 
@@ -78,6 +88,8 @@ class Person(Wire):
     """Null: away from every place with a page."""
     doing: Words | None
     """The whole sentence, shown in place of the name. Null: the name alone."""
+    job_name: Words | None
+    """What `doing` says, without the name: for where their name stands already."""
     kept: Words | None
     """Why they can't be sent. Null: they can."""
     card: Id | None
@@ -86,6 +98,15 @@ class Person(Wire):
     """Nothing can run in the mix that the player set for them or their crew. False too for one that was emptied."""
     short_jobs: list[Id]
     """The cards of the jobs they will go on by themselves once a store can pay. Each card's price says what is short."""
+    in_group: Group | None
+    """Null: they aren't in town, or are out on a job."""
+    can_go: list[Id]
+    """The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives
+    them a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved."""
+    crews_to_go: list[Thing]
+    """The crews of `can_go`, each with its name. One that the sheets have no word for isn't here."""
+    stays: Words | None
+    """Why they can't be moved. Null: they can, or nothing says why."""
 
 
 class Place(Wire):

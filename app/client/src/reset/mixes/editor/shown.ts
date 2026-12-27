@@ -9,7 +9,7 @@ import type { Editing } from "../editing";
 import { idleIn, idlePercent, nameOf, noMixOn, rowWaits, stalled } from "../facts";
 import { byRule } from "../list/list";
 import type { Row } from "./rows";
-import { counted, HALF, keyOf, refOf, shareOf, wholes, WHOLE, type Ref } from "../shares";
+import { counted, HALF, kept, keyOf, refOf, shareOf, townMixOf, wholes, WHOLE, type Ref } from "../shares";
 
 type Preview = Wire["Preview"] | null;
 
@@ -32,11 +32,29 @@ export function idleSaid(day: number | null, parts: Editing["draft"]["now"], mix
   return day < HALF ? 0 : Math.round(day / 100);
 }
 
+/** The name over the mix being edited. A town mix with nothing set, as saved and as edited, has none and is no new mix: its idle row
+ *  says what its people do (SC41). */
+export function headName(ctx: ScreenContext, now: Editing, foreseen: Preview): string {
+  const { view, day, mix, draft } = now, nothing = kept(draft.now).length === 0;
+  if (now.town && nothing && kept(mix.parts).length === 0) return "";
+  if (now.onTown) return townMixOf(view, day)?.name ?? ctx.word("town_mix");
+  return (now.unsaved && nothing ? "" : now.nameIn(foreseen)) || ctx.word("new_mix");
+}
+
+/** What of a town mix's set shares nothing set can take, in whole percents, of the mix that runs as saved: an edit's isn't known until it
+ *  is saved, and none is said. Null: the day is no town mix's. */
+export function townIdle(now: Editing): number | null {
+  const { town, mix, draft } = now;
+  if (!town) return null;
+  return edited(draft) || town.running !== mix.mix || (town.idle ?? 0) < HALF ? 0 : Math.round(town.idle! / 100);
+}
+
 /** "on now" of the mix being edited, or which other one is. Nothing while none of theirs is on. */
 export function stateOf(ctx: ScreenContext, now: Editing): string {
   const { view, day, mix } = now;
-  if (now.onTown && day.job === null && day.crew_has === null) return ctx.word("town_open");
-  const other = view.mixes.find((m) => m.mix === (day.running ?? day.active));
+  const towns = now.onTown ? townMixOf(view, day)?.running ?? null : null;
+  if (now.onTown && towns === null && day.job === null && day.crew_has === null) return ctx.word("town_open");
+  const other = view.mixes.find((m) => m.mix === (day.running ?? day.active ?? towns));
   if (noMixOn(day) || other?.retired) return "";   // a stopped mix is never on (SC43)
   if (day.running === mix.mix) return [ctx.word("rule_on"), ...byRule(ctx, day)].join(", ");
   if (other === mix) return ctx.word("rule_on");

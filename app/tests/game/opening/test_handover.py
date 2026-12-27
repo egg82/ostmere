@@ -20,7 +20,8 @@ from ashfall_app.design.evaluate import first
 from ashfall_app.design.ids import PLAYER, BeatId, CrewId, EffectId, PersonId, StateId, StretchId
 from ashfall_app.design.targets import Targets
 from ashfall_app.economy.hands.mixes import shares_of
-from ashfall_app.economy.hands.people import Folk, in_town
+from ashfall_app.economy.hands.people import Folk
+from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.skills.tops import NEW, reach, speed
 from ashfall_app.economy.state import AmountMark, CardShare, CardState, Day, Learned, Mix, MixRule, NeedIs, OnStore, Otherwise, QueuedTap, SeasonIs, ShareMark, TapRule
 from ashfall_app.economy.stores import amount_in, cap, put

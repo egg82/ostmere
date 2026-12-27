@@ -7,9 +7,9 @@ import { all, one, press } from "../mixes/editor/helpers";
 
 /** Ann has two of the cards as lines of her day and no mix, and the crew has its own row. */
 const hers = (over: Partial<Wire["Day"]>) => (v: NonNullable<Awaited<ReturnType<typeof page>>["held"]["view"]>) => {
-  const day = { ...v.days[0]!, owner: "ann", name: "Ann", is_crew: false, person: null, active: null, running: null, job: null, job_has: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew", mix_has: null, claims: [],
+  const day = { ...v.days[0]!, owner: "ann", name: "Ann", kind: "person", person: null, active: null, running: null, job: null, job_has: null, rules: [], holding: [], passed: [], and_waits: [], rule_on: null, crew_has: "crew", mix_has: null, claims: [],
     may_add: v.cards.map((c) => c.card), job_parts: [{ card: v.cards[0]!.card, share: 6000 }, { card: v.cards[1]!.card, share: 3000 }], ...over };
-  const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", is_crew: true, active: null, running: null, rules: [], job_parts: [], claims: [] };
+  const crew = { ...v.days[0]!, owner: "crew", name: "Stone crew", kind: "crew", active: null, running: null, rules: [], job_parts: [], claims: [] };
   return { ...v, cards: v.cards.map((c) => ({ ...c, mixable: true, stages: [], most: 0, crews_job: !day.may_add.includes(c.card), theirs: null })), days: [v.days[0]!, day, crew] };
 };
 const open = async (over: Partial<Wire["Day"]> = {}) => {

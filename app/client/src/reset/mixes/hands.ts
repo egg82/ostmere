@@ -44,8 +44,9 @@ function upward(strip: HTMLElement): (panel: HTMLElement) => void {
 
 /** The mix's name on a button, with the way its list opens. */
 export function named(ctx: ScreenContext, button: HTMLButtonElement, name: HTMLElement, mix: string): void {
-  setText(name, mix);
-  button.setAttribute("aria-label", `${ctx.word("heading/which_mix")}: ${mix}`);
+  const which = ctx.word("heading/which_mix");
+  setText(name, mix || which);   // none is on: the button still opens the list (984)
+  button.setAttribute("aria-label", mix ? `${which}: ${mix}` : which);
 }
 
 /** `openNext`: what "Next" opens, at that job. */

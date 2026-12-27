@@ -51,7 +51,7 @@ function restsText(ctx: ScreenContext, card: Card): string | null {
   return when !== null && card.work_a_day !== null ? `${when} ${ctx.word("time_rests", { h: hoursOf(card.work_a_day / 3600) })}` : when;
 }
 
-const MOST = 3;
+export const MOST = 3;
 
 /** Everybody but the player that a tap, a mix or a rule has on it. A mix's people count while its bar goes on. */
 function othersOn(view: View, card: Card): View["people"] {

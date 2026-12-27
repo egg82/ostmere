@@ -17,6 +17,7 @@ from ashfall_app.economy.state import CardState, Economy
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.units import QUANTITY_SCALE
+from tests.economy.small import none_left
 from tests.economy.towns import facts_of, holding
 
 SILVER = StoreId("silver")
@@ -102,7 +103,7 @@ def taken(made: Catalogue, rate: str, economy: Economy, **more: Value) -> float:
     """The hours of the player's day that the rate has, or for a season's rate the days it has."""
     facts = LODGE | {(Fact.STATE, "lamps_1"): 4} | {(Fact.STATE, name): value for name, value in more.items()}
     loop = town(made, economy, facts)
-    return float(sum(p.of_day for p in parts_of(loop.now().town, (PLAYER,), {}, set()).get(PLAYER, ()) if p.source == rate) * 24)
+    return float(sum(p.of_day for p in parts_of(loop.now().town, (PLAYER,), {}, set(), none_left).get(PLAYER, ()) if p.source == rate) * 24)
 
 
 @pytest.mark.parametrize(("stones", "hours"), [(10, 0), (3, 1), (0, 2)])
@@ -119,4 +120,4 @@ def test_a_town_that_counted_nothing_is_charged_nothing(made: Catalogue) -> None
 def test_each_bound_lamp_is_bound_again_each_drift(made: Catalogue, stones: int, bound: int) -> None:
     after = lit(made, holding(ward_stones=stones), "road_1", {1: 4})
     at = town(made, after, LODGE | {(Fact.STATE, "lamps_1"): 4}).now().town
-    assert count_of(StateTarget(StateId("lamps_bound")), at.economy, at.facts, ()) == bound
+    assert count_of(StateTarget(StateId("lamps_bound")), at.economy, at.facts) == bound

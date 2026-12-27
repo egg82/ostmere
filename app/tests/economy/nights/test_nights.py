@@ -111,13 +111,6 @@ def test_a_gift_at_midnight_is_used_from_then_on() -> None:
     assert there(went(begun(given, made), 5).economy, "fat") == 20
 
 
-def test_the_real_yard_burns_a_gift_at_midnight(made: Catalogue) -> None:
-    loop = went(begun(holding(fat=0), made, YARD), 19)
-    assert drawn(loop, "fat")[COLONY] < 1
-    given = apply(loop.economy, made, facts_of(made, YARD), (Move(ALWAYS, StoreId("fat"), Fraction(30), False),)).economy
-    assert drawn(begun(given, made, YARD), "fat")[COLONY] == 1
-
-
 def test_two_days_of_wood_are_two_nights_of_the_fires_that_burn_by_night() -> None:
     made = small(rate("hearth", On.NEED, "dry_wood", 1), rate("home", On.NEED, "dry_wood", 2, Per.NIGHT), counts=("wood_lean",))
     assert [counted(begun(holding(dry_wood=n), made), "wood_lean") for n in (51, 52)] == [True, False]

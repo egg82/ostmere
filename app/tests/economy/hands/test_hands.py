@@ -134,6 +134,7 @@ def test_a_rate_on_a_crews_speed_quickens_its_people_and_nobody_else() -> None:
 
 def test_somebody_in_two_crews_is_where_they_were_put_or_where_there_is_work() -> None:
     made = crewed(small(cards=(of_crew(CUT, WOOD), of_crew(DIG, WALLS)), mouths=1), (CrewId("none"), (ANN,)), (WOOD, (ANN,)), (WALLS, (ANN,)))
+    made = replace(made, crews=tuple(replace(crew, open=True) for crew in made.crews))
     assert on(town(made)) == {"m0": {"cut": 1}}
     loop = town(made)
     loop.economy = replace(loop.economy, placed={ANN: WALLS})

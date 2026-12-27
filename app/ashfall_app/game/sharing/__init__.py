@@ -17,7 +17,7 @@ from ...economy.stages import between, mixable, own_days, started_once, takes_ha
 from ...economy.state import CardShare, CardState, Day, Economy, Mix, QueuedMix, TapRule
 from ...economy.stores import Town
 from ...engine.core.ids import MixId, StoreId
-from ..actions import Action, Refusal, RunMix, SaveMix, SaveOwn, Send, SetRules, StartShare, Why
+from ..actions import Action, NameTownMix, NewTownMix, PlacePeople, Refusal, RunMix, SaveMix, SaveOwn, Send, SetRules, StartShare, Why
 from ..answers import Given
 from ..joint import facts_of
 from ..known import Seam
@@ -114,6 +114,11 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     if not every and not under_way(state) and not state.tapped and not takes_hands(card, town.facts):   # its share starts that one, and leaves the hands
         steps.append(Send(card.id, ()))
     given = Given(_queued(_copied(save, running, action.mix), running, action.mix), ())
+    return _each(given, catalogue, steps, seam, do)
+
+
+def _each(given: Given, catalogue: Catalogue, steps: tuple[Action, ...] | list[Action], seam: Seam, do: Do) -> Given | Refusal:
+    """One step after another, each refusing as it does alone: the first refusal is the answer and nothing is kept."""
     for step in steps:
         got = do(given.save, catalogue, step, seam)
         if isinstance(got, Refusal):
@@ -122,17 +127,29 @@ def started(save: Save, catalogue: Catalogue, action: StartShare, seam: Seam, do
     return given
 
 
+def new_town(save: Save, catalogue: Catalogue, action: NewTownMix, seam: Seam, do: Do) -> Given | Refusal:
+    """The person goes to a new town mix, which gets a mix of these parts and runs it (974)."""
+    if has(seam.town(save.economy, catalogue, facts_of(save, catalogue, seam)), action.mix):
+        return Refusal(Why.GONE)
+    placed = do(save, catalogue, PlacePeople((action.who,), None), seam)
+    if isinstance(placed, Refusal):
+        return placed
+    made = placed.save.economy.town_mixes.rows[-1].id
+    steps: list[Action] = [SaveMix(action.mix, action.parts), RunMix(PersonId(made), action.mix)]
+    if action.name:
+        steps.append(NameTownMix(made, action.name))
+    return _each(placed, catalogue, steps, seam, do)
+
+
 def saved_own(save: Save, catalogue: Catalogue, action: SaveOwn, seam: Seam, do: Do) -> Given | Refusal:
     """"Only for you" (773): the mix as sent is a copy that this day has and has on. Nobody else's mix or day is touched."""
     town = seam.town(save.economy, catalogue, facts_of(save, catalogue, seam))
     if not has(town, action.shared) or has(town, action.mix) or not here(town, action.who):
         return Refusal(Why.GONE)
-    given = Given(_copied(save, action.shared, action.mix), ())
-    for step in (SaveMix(action.mix, action.parts, action.name), RunMix(action.who, action.mix)):
-        got = do(given.save, catalogue, step, seam)
-        if isinstance(got, Refusal):
-            return got
-        given = replace(got, lines=(*given.lines, *got.lines))
+    steps = (SaveMix(action.mix, action.parts, action.name), RunMix(action.who, action.mix))
+    given = _each(Given(_copied(save, action.shared, action.mix), ()), catalogue, steps, seam, do)
+    if isinstance(given, Refusal):
+        return given
     who = day_key(town, action.who)
     ruled = _ruled(given.save, who, action.shared, action.mix)
     return replace(given, save=_queued(ruled, action.shared, action.mix) if who == PLAYER else ruled)

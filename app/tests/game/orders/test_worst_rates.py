@@ -8,7 +8,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import Value
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId, StretchId
 from ashfall_app.economy.cards import send
-from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.steps import day_bar, town
 from ashfall_app.engine.core.ids import CardId
 from ashfall_app.game.api import Advanced, advance, new_save

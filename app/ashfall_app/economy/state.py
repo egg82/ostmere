@@ -14,6 +14,7 @@ from .hands.days import (CardShare as CardShare, Day as Day, Mix as Mix, MixRule
                          QueuedTap as QueuedTap,
                          Rule as Rule, RuleKind as RuleKind, SeasonIs as SeasonIs, SkillAt as SkillAt,
                          StoreAt as StoreAt, StoreShare as StoreShare, TapRule as TapRule, Until as Until, Waits as Waits)
+from .placing.record import TownMixes
 
 
 @dataclass(frozen=True)
@@ -253,7 +254,8 @@ class Economy:
     claims: tuple[Claim, ...]
     """In the order they are filled, so the last goes short first."""
     placed: Mapping[PersonId, CrewId]
-    """Where the player last put somebody."""
+    """Where the player last put somebody: a crew or a town mix."""
+    town_mixes: TownMixes
     orders: Orders
     loads: tuple[Load, ...]
     raids: RaidState

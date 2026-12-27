@@ -16,7 +16,7 @@ from ..loads.laying import brings, price
 from ..loads.lying import by_load
 from ..needs.felt import by_hand
 from ..hands.line_runs import makes_of, price_of, rest_of, whole
-from ..hands.people import hour_on
+from ..placing.could import hour_on
 from ..skills.tops import faster
 from ..stages import goes_on, under_way
 from ..state import CardState

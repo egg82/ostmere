@@ -787,9 +787,12 @@
             "answer": "#/components/schemas/AnswerQuestion",
             "change_setting": "#/components/schemas/ChangeSetting",
             "delete_mix": "#/components/schemas/DeleteMix",
+            "delete_town_mix": "#/components/schemas/DeleteTownMix",
             "drop_mix": "#/components/schemas/DropMix",
+            "name_town_mix": "#/components/schemas/NameTownMix",
+            "new_town_mix": "#/components/schemas/NewTownMix",
             "pay_bill": "#/components/schemas/PayBill",
-            "place_person": "#/components/schemas/PlacePerson",
+            "place_people": "#/components/schemas/PlacePeople",
             "run_mix": "#/components/schemas/RunMix",
             "save_mix": "#/components/schemas/SaveMix",
             "save_own": "#/components/schemas/SaveOwn",
@@ -833,7 +836,7 @@
             "$ref": "#/components/schemas/SetQueue"
           },
           {
-            "$ref": "#/components/schemas/PlacePerson"
+            "$ref": "#/components/schemas/PlacePeople"
           },
           {
             "$ref": "#/components/schemas/SetOrder"
@@ -855,6 +858,15 @@
           },
           {
             "$ref": "#/components/schemas/SaveOwn"
+          },
+          {
+            "$ref": "#/components/schemas/NameTownMix"
+          },
+          {
+            "$ref": "#/components/schemas/DeleteTownMix"
+          },
+          {
+            "$ref": "#/components/schemas/NewTownMix"
           }
         ]
       },
@@ -2524,7 +2536,7 @@
       },
       "Day": {
         "additionalProperties": false,
-        "description": "One person's or crew's row.",
+        "description": "One person's, crew's or town mix's row.",
         "properties": {
           "owner": {
             "$ref": "#/components/schemas/Id"
@@ -2532,9 +2544,16 @@
           "name": {
             "$ref": "#/components/schemas/Words"
           },
-          "is_crew": {
-            "title": "Is Crew",
-            "type": "boolean"
+          "kind": {
+            "$ref": "#/components/schemas/DayKind"
+          },
+          "person_ids": {
+            "description": "The people in a crew of several or on a town mix, each in the view's `people`. Empty on any other day.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Person Ids",
+            "type": "array"
           },
           "person": {
             "anyOf": [
@@ -2557,6 +2576,17 @@
               }
             ],
             "description": "The mix the player chose."
+          },
+          "own_mix": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mix of their own that they were moved off for a town mix or a crew, while it exists."
           },
           "running": {
             "anyOf": [
@@ -2589,7 +2619,7 @@
             "type": "array"
           },
           "line_waits": {
-            "description": "On the day of a crew of several, its lines that wait, in the mix or out of it. Empty on any other day.",
+            "description": "On the day of a crew of several or a town mix, its lines that wait, in the mix or out of it. Empty on any other day.",
             "items": {
               "$ref": "#/components/schemas/LineWait"
             },
@@ -2603,6 +2633,17 @@
             },
             "title": "Claims",
             "type": "array"
+          },
+          "idle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Share"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On a town mix with something set, the part of the day that is set and that no job set in it can take now. The part that isn't set is\nwhat the shares of its mix leave. Null: nothing is set, or nobody's day is its."
           },
           "stands_idle": {
             "description": "Nothing can run in the mix that the player set, so whoever's day it is stands idle. False too for one that was emptied.",
@@ -2715,14 +2756,17 @@
         "required": [
           "owner",
           "name",
-          "is_crew",
+          "kind",
+          "person_ids",
           "person",
           "active",
+          "own_mix",
           "running",
           "job",
           "job_parts",
           "line_waits",
           "claims",
+          "idle",
           "stands_idle",
           "crew_has",
           "mix_has",
@@ -2781,6 +2825,15 @@
         ],
         "title": "DayBar",
         "type": "object"
+      },
+      "DayKind": {
+        "enum": [
+          "person",
+          "crew",
+          "town_mix"
+        ],
+        "title": "DayKind",
+        "type": "string"
       },
       "DayLine": {
         "additionalProperties": false,
@@ -2988,6 +3041,26 @@
           "mix"
         ],
         "title": "DeleteMix",
+        "type": "object"
+      },
+      "DeleteTownMix": {
+        "additionalProperties": false,
+        "description": "Whoever is on it goes to the first, which can't be deleted.",
+        "properties": {
+          "kind": {
+            "const": "delete_town_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "town_mix": {
+            "$ref": "#/components/schemas/Id"
+          }
+        },
+        "required": [
+          "kind",
+          "town_mix"
+        ],
+        "title": "DeleteTownMix",
         "type": "object"
       },
       "DropMix": {
@@ -3378,6 +3451,46 @@
         ],
         "title": "Goal",
         "type": "object"
+      },
+      "Group": {
+        "additionalProperties": false,
+        "description": "Whom somebody stands with on Town.",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/GroupKind"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/Id",
+            "description": "Whose row of `days` is the group's: the town mix's, the crew's, or their own on a mix of their own. A crew may have no row."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: on a mix of their own, or in a crew that has no name."
+          }
+        },
+        "required": [
+          "kind",
+          "owner",
+          "name"
+        ],
+        "title": "Group",
+        "type": "object"
+      },
+      "GroupKind": {
+        "enum": [
+          "town_mix",
+          "crew",
+          "own_mix"
+        ],
+        "title": "GroupKind",
+        "type": "string"
       },
       "Guard": {
         "additionalProperties": false,
@@ -4542,6 +4655,45 @@
         "title": "Motion",
         "type": "object"
       },
+      "NameTownMix": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "name_town_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "town_mix": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: a new one."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: the game names it."
+          }
+        },
+        "required": [
+          "kind",
+          "town_mix",
+          "name"
+        ],
+        "title": "NameTownMix",
+        "type": "object"
+      },
       "Need": {
         "additionalProperties": false,
         "description": "One need as its two halves, so that the page can set the number off.",
@@ -4658,6 +4810,52 @@
           "need"
         ],
         "title": "NeedIs",
+        "type": "object"
+      },
+      "NewTownMix": {
+        "additionalProperties": false,
+        "description": "A new town mix with this person on it and a new mix running in it, all of it or nothing.",
+        "properties": {
+          "kind": {
+            "const": "new_town_mix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "person_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "mix": {
+            "$ref": "#/components/schemas/Id",
+            "description": "The page's own id for the new mix."
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "maxItems": 200,
+            "title": "Parts",
+            "type": "array"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The town mix's. Null: the game names it."
+          }
+        },
+        "required": [
+          "kind",
+          "person_id",
+          "mix",
+          "parts",
+          "name"
+        ],
+        "title": "NewTownMix",
         "type": "object"
       },
       "Note": {
@@ -5269,6 +5467,17 @@
             ],
             "description": "The whole sentence, shown in place of the name. Null: the name alone."
           },
+          "job_name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What `doing` says, without the name: for where their name stands already."
+          },
           "kept": {
             "anyOf": [
               {
@@ -5303,6 +5512,44 @@
             },
             "title": "Short Jobs",
             "type": "array"
+          },
+          "in_group": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Group"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null: they aren't in town, or are out on a job."
+          },
+          "can_go": {
+            "description": "The town mixes and crews that `place_people` takes them to, the one they are at among them. While there are any, `run_mix` gives\nthem a mix of their own, and a `goes_to` of null a new town mix. Empty: they can't be moved.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Can Go",
+            "type": "array"
+          },
+          "crews_to_go": {
+            "description": "The crews of `can_go`, each with its name. One that the sheets have no word for isn't here.",
+            "items": {
+              "$ref": "#/components/schemas/Thing"
+            },
+            "title": "Crews To Go",
+            "type": "array"
+          },
+          "stays": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Words"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why they can't be moved. Null: they can, or nothing says why."
           }
         },
         "required": [
@@ -5312,10 +5559,15 @@
           "in_crew",
           "at_place",
           "doing",
+          "job_name",
           "kept",
           "card",
           "stands_idle",
-          "short_jobs"
+          "short_jobs",
+          "in_group",
+          "can_go",
+          "crews_to_go",
+          "stays"
         ],
         "title": "Person",
         "type": "object"
@@ -5533,27 +5785,42 @@
         "title": "Place",
         "type": "object"
       },
-      "PlacePerson": {
+      "PlacePeople": {
         "additionalProperties": false,
+        "description": "All of them go to one place at once, or nobody does. Each leaves the mix of their own and keeps their rules.",
         "properties": {
           "kind": {
-            "const": "place_person",
+            "const": "place_people",
             "title": "Kind",
             "type": "string"
           },
-          "person": {
-            "$ref": "#/components/schemas/Id"
+          "person_ids": {
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Person Ids",
+            "type": "array"
           },
-          "crew": {
-            "$ref": "#/components/schemas/Id"
+          "goes_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Id"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A crew or a town mix. Null: a new town mix, which comes last of them."
           }
         },
         "required": [
           "kind",
-          "person",
-          "crew"
+          "person_ids",
+          "goes_to"
         ],
-        "title": "PlacePerson",
+        "title": "PlacePeople",
         "type": "object"
       },
       "Placed": {

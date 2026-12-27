@@ -6,7 +6,9 @@ from ..design.ids import BillId, ConsumerId, CrewId, PersonId
 from ..engine.core.ids import MixId, StoreId
 from .hands.cut_in import queued
 from .hands.mixes import delete_mix
+from .hands.people import one_named
 from .nights.counted import sized
+from .placing import town_mixes
 from .state import Day, Economy, Mix, PartyRule, Queued, Rule, TapRule
 from .stores import Town
 
@@ -37,8 +39,21 @@ class RulesSet:
 
 @dataclass(frozen=True)
 class Placed:
-    person: PersonId
-    crew: CrewId
+    people: tuple[PersonId, ...]
+    to: CrewId | None
+    """A crew or a town mix. None: a new town mix."""
+
+
+@dataclass(frozen=True)
+class TownMixNamed:
+    mix: CrewId | None
+    """None: a new one."""
+    name: str
+
+
+@dataclass(frozen=True)
+class TownMixDeleted:
+    mix: CrewId
 
 
 @dataclass(frozen=True)
@@ -74,7 +89,7 @@ class CartsSized:
     small: bool
 
 
-type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | StoreSplit | BillOrdered | QueueSet | CartsSized
+type Order = PartiesRuled | MixSaved | MixDeleted | MixRun | RulesSet | Placed | TownMixNamed | TownMixDeleted | StoreSplit | BillOrdered | QueueSet | CartsSized
 
 
 def ordered(town: Town, order: Order) -> Economy:
@@ -87,10 +102,10 @@ def ordered(town: Town, order: Order) -> Economy:
         case MixDeleted(mix):
             return delete_mix(economy, mix)
         case MixRun(who, mix):
-            day = replace(economy.days.get(who, Day(None)), active=mix, given=False)
+            day = replace(economy.days.get(who, Day(None)), active=mix, given=False, own=None if mix else economy.days.get(who, Day(None)).own)
             # a day with nothing left in it has no row, as before anything was set
             days = {**economy.days, who: day} if day != Day(None) else {w: d for w, d in economy.days.items() if w != who}
-            return replace(economy, days=days)
+            return replace(economy, days=days, placed=town_mixes.back_on(economy, who, one_named(town)) if mix else economy.placed)
         case RulesSet(who, rules):
             day = economy.days.get(who, Day(None))
             held, and_held = [replace(day.rules[n], and_when=None) for n in day.on], [_second(day.rules[n]) for n in day.and_on]
@@ -99,8 +114,12 @@ def ordered(town: Town, order: Order) -> Economy:
             given = [rule for n, rule in enumerate(day.rules) if n not in day.made]
             made = tuple(n for n, rule in enumerate(rules) if rule not in given)
             return replace(economy, days={**economy.days, who: replace(day, rules=rules, on=on, and_on=and_on, made=made)})
-        case Placed(person, crew):
-            return replace(economy, placed={**economy.placed, person: crew})
+        case Placed(people, to):
+            return town_mixes.placed(economy, people, to, one_named(town))
+        case TownMixNamed(mix, name):
+            return town_mixes.named(economy, mix, name)
+        case TownMixDeleted(mix):
+            return town_mixes.deleted(economy, mix)
         case QueueSet(queue, starts):
             return queued(town, queue, starts)
         case PartiesRuled(rules):

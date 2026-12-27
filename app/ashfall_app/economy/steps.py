@@ -32,6 +32,7 @@ from .nights.road import rested
 from .nights.weekly import came
 from .orders import Order, ordered
 from .plan import NIGHTFALL
+from .placing.record import NO_TOWN_MIXES
 from .state import Economy, Finished, Orders, RaidState
 from .stores import Town, stocked
 from .limits import pelts
@@ -118,7 +119,7 @@ PAYS: Mapping[Dawn, Due] = {Dawn.TENTH_DAY: Due.DAY_10, Dawn.WEEK: Due.WEEKLY}
 
 def begin(catalogue: Catalogue, first_dawn: int) -> Economy:
     """The economy at time 0, with the calendar's `first_dawn`. What a store, a card or anybody's day isn't named for has never been touched."""
-    return stocked(Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
+    return stocked(Economy(0, {}, {}, {}, (), {}, (), (), (), (), {}, NO_TOWN_MIXES, Orders((), (), (), (), (), {}), (), RaidState({}, frozenset(), ()),
                    frozenset(), {}, {}, first_dawn - NIGHTFALL), catalogue)
 
 

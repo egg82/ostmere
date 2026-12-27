@@ -35,7 +35,7 @@ function section(word: Word): Section {
 /** `toDay` opens the mix editor on somebody's day, where the page stands somewhere that can show it. */
 type PlaceTab = Screen & { showSkill(id: string): void; showWork(): void; showCard(card: string): void; fresh(view: View, up: boolean): number };
 
-export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string) => void): PlaceTab {
+export function placePage(ctx: ScreenContext, id: string, toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void): PlaceTab {
   return new PlacePage(ctx, id, toDay);
 }
 
@@ -66,7 +66,7 @@ class PlacePage implements Screen {
   private readonly townsfolk: Townsfolk | null;
   private readonly skills: SkillList | null;
 
-  constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string) => void) {
+  constructor(private readonly ctx: ScreenContext, readonly place: string, toDay?: (owner: string, mix?: string, made?: (mix: string) => void) => void) {
     this.picture = new Looking(ctx);
     this.count = counter(ctx, () => { if (this.node.isConnected && this.shown) this.draw(this.shown); });
     this.storeList = new Stores(ctx);

@@ -11,7 +11,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Fact, Name, Value
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId
 from ashfall_app.economy.loop import Loop
-from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.limits.rooms import room_now
 from ashfall_app.economy.shares import Worker
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix

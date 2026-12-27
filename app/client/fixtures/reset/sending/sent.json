@@ -541,14 +541,17 @@
    {
     "owner": "player",
     "name": "You",
-    "is_crew": false,
+    "kind": "person",
+    "person_ids": [],
     "person": null,
     "active": "m1",
+    "own_mix": null,
     "running": "m1",
     "job": null,
     "job_parts": [],
     "line_waits": [],
     "claims": [],
+    "idle": null,
     "stands_idle": false,
     "crew_has": null,
     "mix_has": null,
@@ -740,10 +743,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p01",
@@ -755,10 +763,15 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p02",
@@ -770,10 +783,15 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p03",
@@ -785,10 +803,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p04",
@@ -800,10 +823,15 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p05",
@@ -815,10 +843,15 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p06",
@@ -830,10 +863,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p07",
@@ -845,10 +883,15 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Holding the ladder for somebody else.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p08",
@@ -860,10 +903,15 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Attercliffe: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p09",
@@ -875,10 +923,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p10",
@@ -890,10 +943,15 @@
      "name": "Lower Example"
     },
     "doing": "Orla Featherstonehaugh: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Won't go near the mill again.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p11",
@@ -905,10 +963,15 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Featherstonehaugh: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p12",
@@ -920,10 +983,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p13",
@@ -935,10 +1003,15 @@
      "name": "Lower Example"
     },
     "doing": "Pim Featherstonehaugh: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Standing at the paint shed's door.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p14",
@@ -950,10 +1023,15 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Featherstonehaugh: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p15",
@@ -965,10 +1043,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p16",
@@ -980,10 +1063,15 @@
      "name": "Lower Example"
     },
     "doing": "Wen Featherstonehaugh: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p17",
@@ -995,10 +1083,15 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Featherstonehaugh: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p18",
@@ -1010,10 +1103,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p19",
@@ -1025,10 +1123,15 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Featherstonehaugh: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p20",
@@ -1040,10 +1143,15 @@
      "name": "Lower Example"
     },
     "doing": "Orla Moss: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p21",
@@ -1055,10 +1163,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p22",
@@ -1070,10 +1183,15 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Moss: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Holding the ladder for somebody else.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p23",
@@ -1085,10 +1203,15 @@
      "name": "Lower Example"
     },
     "doing": "Pim Moss: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p24",
@@ -1100,10 +1223,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p25",
@@ -1115,10 +1243,15 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Moss: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Won't go near the mill again.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p26",
@@ -1130,10 +1263,15 @@
      "name": "Lower Example"
     },
     "doing": "Wen Moss: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p27",
@@ -1145,10 +1283,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p28",
@@ -1160,10 +1303,15 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Moss: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Standing at the paint shed's door.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p29",
@@ -1175,10 +1323,15 @@
      "name": "Lower Example"
     },
     "doing": "Ilse Moss: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p30",
@@ -1190,10 +1343,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p31",
@@ -1205,10 +1363,15 @@
      "name": "Lower Example"
     },
     "doing": "Bertrand Vandersteen: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "In bed until Thursday, with a paint tin's dent in one foot.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p32",
@@ -1220,10 +1383,15 @@
      "name": "Lower Example"
     },
     "doing": "Sunniva Vandersteen: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p33",
@@ -1235,10 +1403,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p34",
@@ -1250,10 +1423,15 @@
      "name": "Lower Example"
     },
     "doing": "Ghislaine Vandersteen: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Out at the quay until tomorrow.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p35",
@@ -1265,10 +1443,15 @@
      "name": "Lower Example"
     },
     "doing": "Tobiah Vandersteen: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p36",
@@ -1280,10 +1463,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p37",
@@ -1295,10 +1483,15 @@
      "name": "Lower Example"
     },
     "doing": "Maximilienne Vandersteen: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": "Holding the ladder for somebody else.",
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p38",
@@ -1310,10 +1503,15 @@
      "name": "Lower Example"
     },
     "doing": "Rufus Vandersteen: mixing red paint by the back shed",
+    "job_name": "mixing red paint by the back shed",
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    },
    {
     "person": "p39",
@@ -1325,10 +1523,15 @@
      "name": "Lower Example"
     },
     "doing": null,
+    "job_name": null,
     "kept": null,
     "card": null,
     "stands_idle": false,
-    "short_jobs": []
+    "short_jobs": [],
+    "in_group": null,
+    "can_go": [],
+    "crews_to_go": [],
+    "stays": null
    }
   ],
   "places": [
@@ -2254,6 +2457,14 @@
     "text": "Delete {mix}? You can't get it back."
    },
    {
+    "word": "delete_town_mix",
+    "text": "Delete {mix}? Whoever is on it goes to {to}."
+   },
+   {
+    "word": "heading/who_is_on",
+    "text": "Who's on it"
+   },
+   {
     "word": "new_mix",
     "text": "New mix"
    },
@@ -2720,6 +2931,22 @@
    {
     "word": "pin",
     "text": "Pin"
+   },
+   {
+    "word": "unpin",
+    "text": "Unpin"
+   },
+   {
+    "word": "own_mix",
+    "text": "A mix of their own"
+   },
+   {
+    "word": "new_town_mix",
+    "text": "A new town mix"
+   },
+   {
+    "word": "heading/own_mixes",
+    "text": "On their own mix"
    },
    {
     "word": "people_find",

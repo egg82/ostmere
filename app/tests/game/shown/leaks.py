@@ -76,6 +76,8 @@ def _card_stores(catalogue: Catalogue, card: CardId) -> Iterator[str]:
 def may(save: Save, catalogue: Catalogue) -> May:
     facts, held = facts_of(save, catalogue, Seam()), any(s.lines for s in save.story.unshown)
     looked = save.page.looked
+    was = _was(save, catalogue)
+    then = facts_of(was, catalogue, Seam())   # once: each reading of it below would measure the town again
     told, town = _told(save, held), Seam().town(save.economy, catalogue, facts)
     mixed = {p.card for m in save.economy.mixes for p in m.parts if isinstance(p, CardShare)}
     mixed |= {new for c in mixed   # the job that took the place of one of them (SC43), if it is open to the player now
@@ -95,7 +97,6 @@ def may(save: Save, catalogue: Catalogue) -> May:
              for case in a.cost for e in case.value]
     stores |= {t.store for e in costs for t in e.reaches if isinstance(t, StoreTarget)}
     if save.story.opened == frozenset({OPENING}):   # there a store opens by its own record, held or not
-        then = facts_of(_was(save, catalogue), catalogue, Seam())
         stores |= {s for s, when in catalogue.opens.stores.items() if then.holds(when)}
     if any(e.on in (On.SHARE, On.HOURS) for e in costs):
         stores.add(StoreId("hours"))  # the word its button's hours of work are counted in
@@ -106,32 +107,32 @@ def may(save: Save, catalogue: Catalogue) -> May:
     lines = {line.id: line for each in catalogue.lines.values() for line in each}
     speakers = {lines[s.line].who for s in told if s.line in lines}
     hurt = {h.person for e in save.page.last.ended for h in e.hurts}
-    met = _met(save, catalogue, told)
-    doing = _doing(save, catalogue, facts, cards, met - {"player"}, held)
-    known = (*_known(save, catalogue, met), *_worked(save, catalogue))
+    met = _met(save, catalogue, told, was, then)
+    doing = _doing(save, catalogue, facts, then, cards, met - {"player"}, held)
+    known = (*_known(catalogue, met, then), *_worked(catalogue, then))
     return May(frozenset(cards | mixed | ended), frozenset(questions), frozenset(stores | moved), frozenset({"player"} | speakers | hurt | met),
-               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held), *_store_needs(save, catalogue, cards | mixed | ended), *(x.text for x in known)}),
+               frozenset({*_texts(save, catalogue, facts, cards | mixed | ended, questions, told, held, then if held else facts), *_store_needs(save, catalogue, cards | mixed | ended), *(x.text for x in known)}),
                frozenset({*(s.line for s in told), *(x.id for x in known)}), frozenset(b.id for b in bill), doing,
                frozenset(s for c in cards for s in _card_stores(catalogue, CardId(c))) & catalogue.named_stores)
 
 
-def _known(save: Save, catalogue: Catalogue, met: Set[str]) -> list[Line]:
+def _known(catalogue: Catalogue, met: Set[str], then: Facts) -> list[Line]:
     """SC52: what is known of each person met, by the facts from before the scenes that nobody has read. Of each `seq` the first that holds."""
-    then, out = facts_of(_was(save, catalogue), catalogue, Seam()), dict[tuple[str, object], Line]()
+    out = dict[tuple[str, object], Line]()
     for x in (x for p in sorted(met) for x in catalogue.lines.get(person_slot(PersonId(p)), ()) if then.holds(x.when)):
         out.setdefault((str(x.where), x.seq), x)
     return list(out.values())
 
 
-def _worked(save: Save, catalogue: Catalogue) -> list[Line]:
+def _worked(catalogue: Catalogue, then: Facts) -> list[Line]:
     """SC52, the town's long work: of each row the first line that holds, the latest stretch's looked at first, by the facts
     from before the scenes that nobody has read."""
-    then, order = facts_of(_was(save, catalogue), catalogue, Seam()), {s.id: s.order for s in catalogue.stretches}
+    order = {s.id: s.order for s in catalogue.stretches}
     rows = (sorted(catalogue.lines.get(f"long_work:{row}", ()), key=lambda x: -order[x.stretch]) for row in ("dead", "paper", "road", "record", "north"))
     return [held for lines in rows if (held := next((x for x in lines if then.holds(x.when)), None)) is not None]
 
 
-def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met: Set[str], held: bool) -> dict[str, frozenset[str]]:
+def _doing(save: Save, catalogue: Catalogue, facts: Facts, then: Facts, cards: Set[str], met: Set[str], held: bool) -> dict[str, frozenset[str]]:
     """Ruling 522. Each person's own names, and only the cards on screen."""
     template = next((str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:doing")), "")
     jobs = [job for c in cards for job in _held(catalogue, facts, f"card:{c}", held)]
@@ -139,7 +140,6 @@ def _doing(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], met:
     jobs += [str(s.fields["text"]) for s in catalogue.screens if (s.kind, s.id) == ("ui-words", "state:at_work")]   # on nothing that may be named
     jobs += [str(s.fields["text"]) for s in catalogue.screens if s.kind == "ui-words" and s.id.startswith("claim:")]   # a claim's own word (702)
     jobs += [c.words for c in save.economy.claims if c.words]   # or the button of the answer that made it
-    then = facts_of(_was(save, catalogue), catalogue, Seam())   # a scene nobody has read may give a name
     names = {p: {case.value for s in catalogue.screens if (s.kind, s.id) == ("people", p) and "name" in s.fields and then.holds(s.when)
                  for case in words(s.fields["name"])} or {p.capitalize()} for p in met}
     return {p: frozenset(template.replace("{person}", n).replace("{job}", job) for n in names[p] for job in jobs if template) for p in met}
@@ -155,12 +155,11 @@ def _was(save: Save, catalogue: Catalogue) -> Save:
     return replace(save, story=replace(story, states=states, seen=seen))
 
 
-def _met(save: Save, catalogue: Catalogue, told: list[Said]) -> set[str]:
+def _met(save: Save, catalogue: Catalogue, told: list[Said], was: Save, facts: Facts) -> set[str]:
     """Rulings 521 and 549: the people of each scene that has been read, whoever has said a line, whoever asks a question that has been
     opened, and whom the town's picture draws or has been on screen drawing. What an unread scene set is put back first, so that nobody it brings is drawn."""
     story, waiting = save.story, (*save.story.unshown, *save.story.landed)
-    was = _was(save, catalogue)
-    seen, facts = was.story.seen, facts_of(was, catalogue, Seam())
+    seen = was.story.seen
     at = now_of(catalogue, was.story, Loop(save.economy, catalogue, facts).now())
     drawn = picture(catalogue, facts, PlaceId("town"), town_light(catalogue, facts, save.calendar, save.economy.time), at)
     late = [s for e in save.page.last.ended if _waits(save, e, waiting) for s in e.result.lines]
@@ -198,7 +197,7 @@ def _card_on(save: Save, catalogue: Catalogue, facts: Facts, card: CardId) -> bo
     return not _done(save, catalogue, card) and (facts.holds(record.when) or state is not None and state.trip is not None)
 
 
-def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool) -> Iterator[str]:
+def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], questions: Set[str], told: list[Said], held: bool, then: Facts) -> Iterator[str]:
     """Each line as it is written, its blanks in it."""
     yield from (next(c.value for c in m.shows if facts.holds(c.when)) for m in catalogue.maps if facts.holds(m.when))
     yield from (s.text for s in told)
@@ -248,7 +247,6 @@ def _texts(save: Save, catalogue: Catalogue, facts: Facts, cards: Set[str], ques
     first = next((x for x in goals if opened[x.stretch] == newest and facts.holds(x.when) and facts.holds(x.hush)), None)
     asked = {str(q) for q, on in save.story.asked.items() if on.seen is None} if held else set[str]()
     changed = _by_scenes(save, catalogue) | asked if held else asked
-    then = facts_of(_was(save, catalogue), catalogue, Seam()) if held else facts
     before = next((x for x in goals if opened[x.stretch] == newest and then.holds(x.when) and then.holds(x.hush)), None)   # it stood before the scenes too
     yield from (x.text for x in goals if (x is first or held) and not (x is first and _reads(catalogue, x.when) & (asked if x is before else changed)))
 

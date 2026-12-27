@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -19,9 +20,8 @@ GONE: Record = {"id": "not_had_yet", "kind": "sound", "shows": "a hen", "from": 
 
 
 def found(monkeypatch: pytest.MonkeyPatch, rows: list[Record], records: dict[str, list[Record]] | None = None) -> list[str]:
-    sheets = copy.deepcopy(SHEETS)
-    for kind, more in (records or {}).items():
-        sheets[AT].records[kind] += more
+    at, sheets = SHEETS[AT], list(SHEETS)
+    sheets[AT] = replace(at, records=at.records | {kind: at[kind] + more for kind, more in (records or {}).items()})
 
     def instead(_root: Path, _kind: str) -> list[Record]:
         return rows

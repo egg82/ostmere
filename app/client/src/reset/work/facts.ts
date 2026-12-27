@@ -44,8 +44,8 @@ export function workText(ctx: ScreenContext, work: number): string {
   return `${hours} ${ctx.word(hours === 1 ? "hours" : "many/hours")}`;
 }
 
-/** What full stores waste, each person's work once: a crew of several says again what its people's days hold. */
-export const wastes = (view: View): Full[] => view.days.filter((d) => !d.is_crew || d.person !== null).flatMap((d) => d.full);
+/** What full stores waste, each person's work once: a crew of several or a town mix says again what its people's days hold. */
+export const wastes = (view: View): Full[] => view.days.filter((d) => d.kind === "person" || d.person !== null).flatMap((d) => d.full);
 
 /** What a full store wastes on this card, over everybody whose day has it. */
 export function fullOf(view: View, card: string): Full[] {

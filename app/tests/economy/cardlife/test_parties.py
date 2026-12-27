@@ -12,7 +12,7 @@ from ashfall_app.design.effects import CardTarget, Do, Effect, Flow, Meant, On, 
 from ashfall_app.design.ids import PLAYER, EffectId, PersonId, StateId
 from ashfall_app.economy.cardlife.parties import Cant, Why, busy_with, party_now
 from ashfall_app.economy.cards import Wait, send, state_of, waits
-from ashfall_app.economy.hands.people import in_town
+from ashfall_app.economy.placing.on_crew import in_town
 from ashfall_app.economy.loop import NOW
 from ashfall_app.economy.state import Economy
 from ashfall_app.economy.steps import dawn

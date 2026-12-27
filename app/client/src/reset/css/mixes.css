@@ -113,7 +113,8 @@
 .mt:is(.finished, .waits) :is(.mt-tap, .mt-name, .mt-job-name, .row-field, .tile-mark) { color: var(--ink-dim); }
 .mt .change > .was { color: var(--ink-dim); }
 .mix-page[aria-busy="true"] .change > b { opacity: .6; }
-.mt.plain > .mt-tap { cursor: default; }
+.mt.plain > .mt-tap { min-height: 0; cursor: default; }   /* only read: its words stand level with what is at the right, and it lights up under no mouse */
+.mt.plain > .mt-tap::after { content: none; }
 .mt > .mt-waits { grid-column: 1 / -1; }
 .mt-waits:empty { display: none; }
 .mt-waits > .why-not { margin: 0; }
@@ -144,9 +145,15 @@
 :is(.mt-job, .mt-part) .card-fill.still { animation: none; }
 :is(.mt-job, .mt-part) .card-fill.whole { width: 100%; animation: none; }
 :where([data-motion="off"]) :is(.mt-job, .mt-part) .card-fill { animation: none; }
-.mt-users { flex: 1 0 100%; margin: 0; padding: 0 .65rem .25rem; color: var(--ink-dim); font-size: var(--t-meta); overflow-wrap: anywhere; }
-.mt-idle { flex: 1 0 100%; margin: 0; padding: 0 .65rem .25rem; color: var(--ink); font-size: var(--t-meta); }
-.mix-head > .th-slot { display: flex; min-width: 0; }
+.mt-faces { display: flex; flex: 1 0 100%; box-sizing: border-box; align-items: center; gap: 2px; margin: 0; padding: 0 .65rem .25rem; font-size: var(--t-meta); color: var(--ink-hi); }
+.mt-faces > .face { --side: calc(1.15rem / var(--ts, 1)); --face-text: var(--t-meta); }
+.mt-who > .part-title { padding: 0 .65rem; }
+.mt-users { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0 .65rem .25rem; color: var(--ink-dim); font-size: var(--t-meta); overflow-wrap: anywhere; }
+.mt-idle { flex: 1 0 100%; box-sizing: border-box; margin: 0; padding: 0 .65rem .25rem; color: var(--ink); font-size: var(--t-meta); }
+/* whose day it is is read whole; a long name of a mix takes a second line in what is left */
+.mix-head > .head-pick { flex: 0 1 auto; max-width: 45%; }
+.mix-head > .th-slot { display: flex; flex: 1 1 10rem; min-width: 0; }
+.mix-head .mt-mix { flex: 1; }
 .mix-head .th-slot:has(> [aria-expanded="true"]) > .tq-shade { display: block; }
 .mix-head > .refused:empty { display: none; }
 .mix-head > .refused { flex: 1 0 100%; }

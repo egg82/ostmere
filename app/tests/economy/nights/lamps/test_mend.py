@@ -60,7 +60,7 @@ def owed(loop: Played) -> list[Claim]:
 
 
 def lamps(loop: Played) -> int:
-    return count_of(Measured("game:road_lamps"), loop.economy, loop.now().town.facts, ())
+    return count_of(Measured("game:road_lamps"), loop.economy, loop.now().town.facts)
 
 
 def lenses(loop: Played) -> int:
