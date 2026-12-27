@@ -54,16 +54,14 @@ await wait(5);
 assert.equal(sheet(), null, "back leaves the sheet up");
 assert.equal(p.server.sent.length, 0);
 
-// on every tab the settings are the last of the tabs, and nothing else under the tab leads where its rows do
+// nothing under a tab leads where the settings' rows do
 p = await page(["map/all"]);
-const tabs = p.root.querySelectorAll(".tab").filter((t) => !t.hidden && !t.classList.contains("sm-more"));
+const tabs = p.root.querySelectorAll(".tab").filter((t) => !t.hidden);
 assert.ok(tabs.length > 1, "a payload with one tab shows nothing of the others");
 const moved = [word("feedback_open"), word("devices_open"), word("heading/reminders_heading")];
 for (const tab of tabs) {
   tab.click();
   await wait(5);
-  assert.equal(p.root.querySelector(".tabs")!.children.at(-1)!.classList.contains("sm-more"), true);
-  assert.equal(p.root.querySelector(".sm-more")!.textContent, word("settings"));
   const links = [...p.root.querySelectorAll("button"), ...p.root.querySelectorAll("a")]
     .filter((b) => !b.closest(".foot") && !b.closest(".sm-more") && moved.includes(b.textContent));
   assert.deepEqual(links.map((b) => b.textContent), [], `a link under the ${tab.dataset["tab"]} tab`);
@@ -83,7 +81,6 @@ openMore(p.root);
 assert.deepEqual(sheet()!.querySelectorAll(":scope > .sm-row > .sm-head").map((h) => h.children[0]!.textContent),
   [word("feedback_open"), word("heading/reading"), word("heading/reminders_heading"), word("devices_open"), word("heading/credits")]);
 assert.equal(part(".sm-soundrow").children[1]!.textContent, word("sound"));
-assert.equal(p.root.querySelector(".sm-more")!.textContent, word("close"));
 assert.equal(bodies(), 0);
 openMore(p.root, "feedback");
 assert.deepEqual([openRows(), bodies()], [["sm-row sm-feedback-row open"], 1]);

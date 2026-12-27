@@ -1,5 +1,4 @@
 // What leads to a store on a wide page (SC46): its row on the Stores tab, open and with the keyboard on it, and Back to where the player was.
-// In one column the stores over the page open as they did.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../../fake-dom";
@@ -54,7 +53,3 @@ assert.deepEqual([tabUp(p), p.root.querySelector(".visit-page")], ["stores", nul
 await back(p);
 assert.deepEqual([tabUp(p), p.root.querySelector(".visit-page") !== null], ["map", true], "the place's page is back");
 
-const narrow = await up(false);
-await link(narrow);
-assert.equal(tabUp(narrow), "work");
-assert.equal(narrow.root.querySelector('.head-tile[data-card="stores"]')!.getAttribute("aria-expanded"), "true");

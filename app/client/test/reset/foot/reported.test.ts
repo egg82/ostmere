@@ -9,6 +9,7 @@ const held = new Map<string, string>();
 const p = await page(["quiet"]);
 Object.assign(globalThis, { localStorage: { getItem: (k: string) => held.get(k) ?? null, setItem: (k: string, v: string) => { held.set(k, v); }, removeItem: (k: string) => { held.delete(k); } } });
 const events: [string, unknown][] = [];
+p.root.querySelector('.tab[data-tab="book"]')!.click();   // the settings are there, and turning to it is reported itself
 Object.assign(window, { umami: { track: (name: string, data: unknown) => { events.push([name, data]); } } });
 const told = (): unknown[] => events.splice(0).map(([name, data]) => { assert.equal(name, "setting"); return data; });
 

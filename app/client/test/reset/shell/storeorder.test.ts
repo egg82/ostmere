@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { UPRIGHT } from "../../../src/ui/layout";
 import { fakeDocument, FakeEvent, type FakeEl } from "../../fake-dom";
-import { changed, page, until, type Page } from "../page";
+import { changed, openStores, page, until, type Page, wait } from "../page";
 
 type View = Wire["View"];
 type Store = Wire["Store"];
@@ -45,7 +45,7 @@ const up = async (): Promise<Page> => {
     const open = server.open.bind(server);
     server.open = async () => changed(await open(), change);
   });
-  p.root.querySelector('.head-tile[data-card="stores"]')!.click();
+  openStores(p.root);
   return p;
 };
 const ids = (p: Page, list: string): string[] => p.root.querySelectorAll(`.stores-panel ${list} > .store-row`).map((r) => r.dataset["store"]!);
@@ -71,11 +71,12 @@ assert.equal(row(p, "s09").querySelector(".rate-own")!.textContent, "empty in 6 
 
 // come back to, the order is taken anew
 turn.click();
-const tile = p.root.querySelector('.head-tile[data-card="stores"]')!;
-tile.click();
+const away = (): void => { p.root.querySelector('.tab[data-tab="work"]')!.click(); };
+away();
 move = (stores) => { set(stores[0]!, -100, {}, 0); };
-await again(p, () => row(p, "s09").querySelector("button") === null);
-tile.click();
+await p.actions.open();
+await wait(20);
+openStores(p.root);
 assert.deepEqual(ids(p, ".store-list").slice(0, 2), ["s00", "s05"]);
 
 // and when a rule is saved

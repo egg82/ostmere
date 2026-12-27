@@ -99,7 +99,6 @@ assert.ok(/^ {2}\.strip \.person \{ --in: calc\(2\.25rem \/ var\(--ts, 1\) \+ \.
 assert.ok(/^ {2}\.strip \.person > \.who > \.face \{ margin-left: calc\(-1 \* var\(--in\)\); \}$/m.test(css), "the face stands in the indent");
 const book = readFileSync("src/reset/css/book.css", "utf8");
 assert.ok(/^ {2}\.bf \{ display: grid;[^}]*height: calc\(100dvh - [^}]*\}$/m.test(book), "the Book ends where the panel does");
-assert.equal(p.root.querySelector('.head-tile[data-card="stores"]')!.hidden, true, "the stores are named once");
 assert.ok(/^ {2}\.left \{[^}]*overflow: hidden auto;/m.test(css), "the strip can be reached under three needs and a camp level");
 assert.ok(css.includes(".stage > .scene-head:has(> .camp-bar:not([hidden])) { display: block; }"), "the camp's level stands with no need felt too");
 assert.ok(/^ {2}\.scene-head > \.felt > \.chip::before \{ content: none; \}/m.test(css), "a need has its shape once");

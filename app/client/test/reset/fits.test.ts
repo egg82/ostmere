@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { Wire } from "../../src/api/reset";
 import { fakeDocument, type FakeEl } from "../fake-dom";
-import { page, payload, pressed, set, upNote, wait, type Page } from "./page";
+import { openStores, page, payload, pressed, set, upNote, wait, type Page } from "./page";
 
 const css = (name: string): string => readFileSync(`src/reset/css/${name}.css`, "utf8");
 assert.ok(/^\.tab-word, \.tab-new \{ white-space: nowrap; \}$/m.test(css("work")));
@@ -47,7 +47,7 @@ assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .person-said`).textC
 assert.equal(one(p, `.to-person[data-owner="${crew.owner}"] .heard-only`).textContent, `${crew.name}: a day's work`);
 assert.equal(one(p, `.to-person[data-owner="${person.owner}"] .heard-only`).textContent, `${person.name}'s day`);
 
-// a store's note is in the one box, once: by the head's tiles while the stores are folded away, at the store's row on the town
+// a store's note is in the one box, once: by the Stores tab while another is up, at the store's row on it
 const talk = payload<Wire["Shown"]>("talk/hard");
 const note = talk.view.notes.find((n) => n.beside?.to === "store")!;
 p = await page(["talk/hard"], (s) => { s.open = () => Promise.resolve({ ...talk, view: { ...talk.view, notes: [note], questions: [] } }); });
@@ -58,7 +58,7 @@ const by = async (sel: string): Promise<void> => {
   assert.equal(fakeDocument.body.querySelectorAll(".note").length, 1);
   assert.deepEqual(all(p, ".noted"), [one(p, sel)]);
 };
-await by(".head-tiles");
-one(p, '.tab[data-tab="town"]').click();
-for (const n of p.root.querySelectorAll(".head-tiles")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+await by('.tab[data-tab="stores"]');
+openStores(p.root);
+for (const n of p.root.querySelectorAll('.tab[data-tab="stores"]')) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
 await by(`.store-row[data-store="${note.beside!.id}"]`);

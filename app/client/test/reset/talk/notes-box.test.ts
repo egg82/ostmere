@@ -153,6 +153,10 @@ await wait(20);
 assert.equal(upNote(), "a", "the sheet closed with no press, and the note didn't come back");
 
 // the settings are a sheet too, though no dialog: no note lies on them, and it is back when they are shut by a key
+p.root.querySelector('.tab[data-tab="book"]')!.click();   // where the settings are: the note goes to its thing's tab
+set(p, '.tab[data-tab="work"]');
+await pressed();
+assert.equal(upNote(), "a");
 openMore(p.root);
 await pressed();
 assert.equal(upNote(), null, "a note lies on the settings");
@@ -240,15 +244,6 @@ await wait(20);
 assert.equal(upNote(), "k");
 assert.deepEqual(ringed(), [one(p, '.skill-row[data-skill="k1"]')]);
 assert.ok(!p.server.looked.includes("k"), "opening the tab used it up");
-
-// the stores are on Town on a phone, over every page of one column, and on a tab of their own on a wide page
-for (const [phone, wide] of [[true, false], [false, false], [false, true]] as const) {
-  p = await open([note("s", "store", "s00")], { opened: { open_parts: ["ledger", "book"], open_skills: [] } }, phone, wide);
-  for (const n of p.root.querySelectorAll(".store-row, .head-tiles")) n.rect = { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
-  set(p, wide ? '.tab[data-tab="stores"]' : town, 72, 690, 72, 50);
-  await pressed();
-  assert.equal(upNote(), phone || wide ? "s" : null);
-}
 
 // no place for the first, with no strip on the page either: it waits, unlit, and the next waits behind it (921); it is neither told nor
 // dismissed, and shows once there is room
