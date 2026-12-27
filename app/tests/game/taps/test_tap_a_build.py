@@ -19,7 +19,7 @@ from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.game.views.choices import CardView
 from ashfall_app.game.work import Queueing
 from tests.economy.small import HOUR
-from tests.game.past_opening import past_opening
+from tests.game.past_opening import no_needs, past_opening
 from tests.story.conftest import made as whole
 
 __all__ = ["whole"]
@@ -32,7 +32,7 @@ WOOD, SNARES, MIX = CardId("cut_wood"), CardId("walk_snares"), MixId("m")
 def made(whole: Catalogue) -> Catalogue:
     """The real catalogue, with every staged job of i-1 to i-3 that has work in it open."""
     names = [CardId(c) for c in (*BUILDS, WOOD, SNARES)]
-    return replace(whole, cards={**whole.cards, **{c: replace(whole.cards[c], when=ALWAYS, needs={}, full_heat=False) for c in names}})
+    return replace(no_needs(whole), cards={**whole.cards, **{c: replace(whole.cards[c], when=ALWAYS, needs={}, full_heat=False) for c in names}})
 
 
 @pytest.fixture(scope="module")

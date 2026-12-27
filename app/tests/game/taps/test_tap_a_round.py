@@ -17,7 +17,7 @@ from ashfall_app.game.views.choices import CardView
 from ashfall_app.economy.state import QueuedRun
 from ashfall_app.engine.core.ids import MixId
 from tests.economy.small import HOUR
-from tests.game.past_opening import past_opening
+from tests.game.past_opening import no_needs, past_opening
 from tests.story.conftest import made as whole
 from tests.game.joined import done_work
 
@@ -34,7 +34,7 @@ FLOOR = 300
 @pytest.fixture(scope="module")
 def made(whole: Catalogue) -> Catalogue:
     """The real catalogue, with every job of i-1 to i-3 open."""
-    return replace(whole, cards={**whole.cards, **{CardId(c): replace(whole.cards[CardId(c)], when=ALWAYS, needs={}) for c in (*LINES, *JOBS, *LATE)}})
+    return replace(no_needs(whole), cards={**whole.cards, **{CardId(c): replace(whole.cards[CardId(c)], when=ALWAYS, needs={}) for c in (*LINES, *JOBS, *LATE)}})
 
 
 @pytest.fixture(scope="module")

@@ -12,6 +12,11 @@ ENDS = StateId("cart_news")
 """What the opening's end reads."""
 
 
+def no_needs(made: Catalogue) -> Catalogue:
+    """The town is never cold, hungry or tired: for a test of rounds and hours, which each of them changes."""
+    return replace(made, town_needs=())
+
+
 def past_opening(save: Save, made: Catalogue) -> Save:
     """The game's own hand-over makes it, of a new save."""
     story = replace(save.story, states={**save.story.states, ENDS: True})

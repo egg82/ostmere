@@ -19,8 +19,8 @@ from tests.game.joined import done_work
 from tests.game.taps.test_tap_a_round import JOBS, LATE, LINES, MIX, did, first, later, made, shown, tap, town, whole
 
 __all__ = ["made", "town", "whole"]
-LONG = ("walk_snares", *JOBS, *LATE)
-"""Each takes an hour of hands or more for one round (867)."""
+LONG = ("walk_snares", "hand_on_stone", *LATE)
+"""Each takes an hour of hands or more for one round (867), and nobody else has a part of it."""
 EACH = tuple(card for card in LINES if card not in LONG)
 
 

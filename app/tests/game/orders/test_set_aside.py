@@ -18,11 +18,16 @@ from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.story.state import Since
 from tests.economy.hands.test_hands import mix, town
 from tests.economy.small import DAY, HOUR, card, line, small, there, went
-from tests.game.past_opening import past_opening
+from tests.game.past_opening import no_needs, past_opening
 from tests.game.test_start_share import BEFORE, JOB, MAIN, PLAYER, did, later, parts
-from tests.story.conftest import made
+from tests.story.conftest import made as whole
 
-__all__ = ["made"]
+__all__ = ["whole"]
+
+
+@pytest.fixture(scope="module")
+def made(whole: Catalogue) -> Catalogue:
+    return no_needs(whole)
 
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 STONE = CardId("hand_on_stone")

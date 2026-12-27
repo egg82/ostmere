@@ -19,11 +19,16 @@ from ashfall_app.game.save import Save, decode, encode
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.segments import Segment
 from tests.economy.small import HOUR
-from tests.game.past_opening import past_opening
+from tests.game.past_opening import no_needs, past_opening
 from tests.game.test_start_share import MAIN, PLAYER, did, later
-from tests.story.conftest import made
+from tests.story.conftest import made as whole
 
-__all__ = ["made"]
+__all__ = ["whole"]
+
+
+@pytest.fixture(scope="module")
+def made(whole: Catalogue) -> Catalogue:
+    return no_needs(whole)
 
 DAMP, DRY, WALL = StoreId("damp_wood"), StoreId("dry_wood"), CardId("drying_wall")
 LAY = Send(WALL, ())

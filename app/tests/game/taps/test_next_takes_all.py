@@ -14,6 +14,7 @@ from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.game.actions import SaveMix, Send, SetQueue, SetRules
 from ashfall_app.game.save import Save, decode, encode
 from tests.economy.small import HOUR
+from tests.game.past_opening import no_needs
 from tests.game.taps.test_tap_a_build import MIX, WOOD, did, hands, on, seen
 from tests.game.taps.test_tap_a_build import town as built
 from tests.story.conftest import made as whole
@@ -31,7 +32,7 @@ HOLDS = OnStore(StoreId("clay"), True, AmountMark(2 * ONE), AmountMark(ONE))
 @pytest.fixture(scope="module")
 def made(whole: Catalogue) -> Catalogue:
     names = [CardId(c) for c in ("field_track", "larder_floor", "wall_gap", "cut_wood", "walk_snares", "dig_roots", "shovel_roofs", "warm_beds")]
-    return replace(whole, cards={**whole.cards, **{c: replace(whole.cards[c], when=ALWAYS, needs={}, full_heat=False) for c in names}})
+    return replace(no_needs(whole), cards={**whole.cards, **{c: replace(whole.cards[c], when=ALWAYS, needs={}, full_heat=False) for c in names}})
 
 
 @pytest.fixture(scope="module")
