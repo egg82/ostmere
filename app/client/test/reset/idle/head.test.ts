@@ -4,7 +4,7 @@ import { wait } from "../page";
 import { town, who, why, word } from "./view";
 
 const p = await town({ them: true, me: false });
-p.root.querySelector(`.townsfolk .to-person[data-owner="${who}"]`)!.click();
+p.root.querySelector(`.townsfolk .person-main[data-person="${who}"]`)!.click();
 p.root.querySelector(".person-sheet .to-person")!.click();
 await wait(5);
 const said = p.root.querySelector(".mix-head .mt-idle")!;

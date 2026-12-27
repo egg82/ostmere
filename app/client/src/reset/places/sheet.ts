@@ -1,6 +1,7 @@
 // The sheet of somebody on the town's page (SC72): all that their row has, their day, and the places they can be. A press on a
 // place moves them at once and the sheet stays, with Undo.
 import { el, only, setText } from "../../ui/dom";
+import { newTown } from "../mixes/editor/town";
 import { dayName } from "../mixes/entry";
 import { changeableOn, decidedRows, type Decided } from "../questions/changeable";
 import { face } from "../scene/face";
@@ -11,7 +12,7 @@ import { Doing } from "../work/doing";
 import { openOver } from "../work/onesheet";
 import { atWork, dayButton, factsOf, fill, fillDay, saidOf, type Day, type Person } from "./townsrow";
 
-type ToDay = (owner: string, mix?: string) => void;
+type ToDay = (owner: string, mix?: string, made?: (mix: string) => void) => void;
 /** One of the places they can be. `press` is null where they are. */
 interface To { readonly id: string; readonly name: string; readonly press: (() => void) | null }
 
@@ -33,6 +34,8 @@ export class PersonSheet {
   private decided = new Map<string, Decided>();
   private dayTap: HTMLButtonElement | null = null;
   private toDay: ToDay | undefined;
+  /** What the sheet opened over. */
+  private over: HTMLElement | null = null;
   /** What takes the last move back. */
   private back: Action | null = null;
 
@@ -56,6 +59,7 @@ export class PersonSheet {
   open(person: string, tile: HTMLElement): void {
     this.person = person;
     this.back = null;
+    this.over = tile;
     openOver(tile, this.node);
   }
 
@@ -108,11 +112,12 @@ export class PersonSheet {
     const at = (id: string, name: string): To => ({ id, name, press: p.in_group?.owner === id ? null : () => { void this.send(move(id), back); } });
     const places = [
       ...view.days.filter((d) => d.kind === "town_mix" && p.can_go.includes(d.owner)).map((d) => at(d.owner, d.name)),
+      ...this.toDay ? [{ id: "new_town_mix", name: this.ctx.word("new_town_mix"), press: () => { this.newTownMix(p.person, back); } }] : [],
       ...p.crews_to_go.filter((c) => c.id !== day?.owner).map((c) => at(c.id, c.name)),
     ];
     if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { this.ownMix(day, back); } });
     const now = this.ctx.word("now");
-    fill(this.places, [now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), back], () => places.map((to) => {
+    fill(this.places, [p.person, now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), back], () => places.map((to) => {
       const li = el("li"), tile = el(to.press ? "button" : "div", to.press ? "quiet-button person-place" : "person-place here", to.name);
       tile.dataset["place"] = to.id;
       if (to.press) {
@@ -133,6 +138,17 @@ export class PersonSheet {
     if (day.active !== null) { void this.send({ kind: "run_mix", owner: day.owner, mix: day.active }, back); return; }
     this.node.close();
     this.toDay?.(day.owner, "");
+  }
+
+  /** The editor on a town mix for them that isn't made yet: saved, the sheet is up again with what takes them back. */
+  private newTownMix(person: string, back: Action | null): void {
+    this.node.close();
+    this.toDay?.(newTown(person), "", () => {
+      this.open(person, this.over!);
+      this.back = back;
+      this.redraw();
+      this.undo.focus();
+    });
   }
 
   private async send(action: Action, back: Action | null): Promise<void> {

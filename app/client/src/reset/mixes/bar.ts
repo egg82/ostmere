@@ -8,7 +8,7 @@ import { PERCENT, WHOLE, type Part } from "./shares";
 export const HUES = 6;
 export const hueOf = (order: number): string => `hue-${order % HUES}`;
 
-export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null; idle: ReturnType<typeof idleIn>; still: readonly boolean[] }
+export interface BarShown { view: View; bar: View["bar"] | null; parts: readonly Part[]; chosen: string | null; idle: ReturnType<typeof idleIn>; still: readonly boolean[]; /** `townIdle`. */ town: number | null }
 
 /** `drag` gets which border, and where to in basis points of the day; `going` says that this drag has changed something already. True: it did now. */
 export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, going: boolean) => boolean, pick: (order: number) => void): { node: HTMLElement; draw(shown: BarShown): void } {
@@ -46,7 +46,7 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
     return { node };
   }
 
-  function draw({ bar, parts, chosen, idle, still }: BarShown): void {
+  function draw({ bar, parts, chosen, idle, still, town }: BarShown): void {
     const day = bar ? dayLines(ctx, bar) : null;
     const length = Math.max(WHOLE, day?.claimed ?? 0);
     const wide = (share: number): string => `${(share / length) * 100}%`;
@@ -70,7 +70,9 @@ export function dayBar(ctx: ScreenContext, drag: (border: number, to: number, go
     end.style.left = wide(WHOLE);
     end.hidden = !day?.over;
     words.replaceChildren(...(day?.words ?? []).map((w) => el("p", w.over ? "day-over" : "", w.text)),
-      el("p", "heard-only", `${ctx.word("idle")} ${idlePercent(parts, idle)}%`));
+      // on a town mix what isn't set is the open work, and only what nothing set can take is idle (SC41)
+      el("p", "heard-only", `${ctx.word(town === null ? "idle" : "town_open")} ${idlePercent(parts, idle)}%`),
+      ...(town ? [el("p", "heard-only", `${ctx.word("idle")} ${town}%`)] : []));
     words.hidden = false;
   }
   return { node, draw };

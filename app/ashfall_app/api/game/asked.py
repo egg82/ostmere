@@ -29,7 +29,7 @@ def action(sent: r.Action, catalogue: Catalogue) -> a.Action:
             return a.SaveOwn(PersonId(sent.owner), MixId(sent.shared), MixId(sent.mix), tuple(_part(p) for p in sent.parts), sent.name)
         case r.SceneShown():
             return a.SceneShown(BeatId(sent.scene_id))
-        case r.PlacePeople() | r.NameTownMix() | r.DeleteTownMix():
+        case r.PlacePeople() | r.NameTownMix() | r.DeleteTownMix() | r.NewTownMix():
             return _placing(sent)
         case r.SetOrder():
             return a.SetOrder(sent.which, _order(sent))
@@ -59,7 +59,7 @@ def _mixes(sent: r.SaveMix | r.DeleteMix | r.DropMix | r.RunMix | r.SetRules | r
             return a.SetQueue(tuple(_entry(x) for x in sent.queue), sent.tapped)
 
 
-def _placing(sent: r.PlacePeople | r.NameTownMix | r.DeleteTownMix) -> a.Action:
+def _placing(sent: r.PlacePeople | r.NameTownMix | r.DeleteTownMix | r.NewTownMix) -> a.Action:
     match sent:
         case r.PlacePeople():
             return a.PlacePeople(tuple(PersonId(p) for p in sent.person_ids), None if sent.goes_to is None else CrewId(sent.goes_to))
@@ -67,6 +67,8 @@ def _placing(sent: r.PlacePeople | r.NameTownMix | r.DeleteTownMix) -> a.Action:
             return a.NameTownMix(None if sent.town_mix is None else CrewId(sent.town_mix), sent.name or "")
         case r.DeleteTownMix():
             return a.DeleteTownMix(CrewId(sent.town_mix))
+        case r.NewTownMix():
+            return a.NewTownMix(PersonId(sent.person_id), MixId(sent.mix), tuple(_part(p) for p in sent.parts), sent.name)
 
 
 def _rule(sent: days.MixRule | days.TapRule) -> Rule:

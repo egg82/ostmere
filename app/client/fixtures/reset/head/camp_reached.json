@@ -2068,6 +2068,14 @@
     "text": "Delete {mix}? You can't get it back."
    },
    {
+    "word": "delete_town_mix",
+    "text": "Delete {mix}? Whoever is on it goes to {to}."
+   },
+   {
+    "word": "heading/who_is_on",
+    "text": "Who's on it"
+   },
+   {
     "word": "new_mix",
     "text": "New mix"
    },
@@ -2542,6 +2550,14 @@
    {
     "word": "own_mix",
     "text": "A mix of their own"
+   },
+   {
+    "word": "new_town_mix",
+    "text": "A new town mix"
+   },
+   {
+    "word": "heading/own_mixes",
+    "text": "On their own mix"
    },
    {
     "word": "people_find",

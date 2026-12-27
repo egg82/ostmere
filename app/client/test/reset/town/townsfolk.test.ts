@@ -1,4 +1,4 @@
-// The town page's people (SC72): grouped by crew, searched by name, pinned first and kept.
+// The town page's people (SC72): searched by name, and a pin that is kept.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";
 import { FakeEvent, type FakeEl } from "../../fake-dom";
@@ -7,8 +7,6 @@ import { page, payload, type Page } from "../page";
 const all = (p: Page, sel: string): FakeEl[] => p.root.querySelectorAll(sel);
 const names = (p: Page): string[] => all(p, ".townsfolk .person-name").map((n) => n.textContent);
 const view = payload<Wire["Shown"]>("forty_people").view;
-const said = (x: { name: string; doing: string | null }): string => x.doing ?? x.name;
-const inTown = view.people.filter((x) => x.at_place?.id === "town");
 const away = view.people.find((x) => x.at_place?.id !== "town")!;
 
 const stored = new Map<string, string>();
@@ -20,29 +18,24 @@ const town = async (): Promise<Page> => {
 };
 let p = await town();
 
-// everybody in town, each under their crew's name
-assert.deepEqual([...names(p)].sort(), inTown.map(said).sort());
-const crews = [...new Set(inTown.flatMap((x) => (x.in_crew ? [x.in_crew.name] : [])))];
-assert.deepEqual(all(p, ".crew-name").map((n) => n.textContent), crews);
-
 // a search finds somebody who is out of town too, and nobody says so
 const search = p.root.querySelector(".people-search")! as FakeEl & { value: string };
 const type = (text: string): void => { search.value = text; search.dispatchEvent(new FakeEvent("input")); };
 type(away.name.toUpperCase());
-assert.deepEqual(names(p), [said(away)]);
+assert.deepEqual(names(p), [away.name]);
 type("zzz");
 assert.deepEqual(names(p), []);
 assert.ok(p.root.querySelector(".townsfolk .nobody"));
 
-// a pin puts them first, in town or not, and is there when the page is opened again
+// a pin keeps them on the page, in town or not, and is there when the page is opened again
 type(away.name);
-all(p, ".place-person .person-main")[0]!.click();
+all(p, ".town-tile .person-main")[0]!.click();
 p.root.querySelector(".person-pin")!.click();
 type("");
-assert.equal(names(p)[0], said(away));
+assert.ok(names(p).includes(away.name));
 p = await town();
-assert.equal(names(p)[0], said(away));
-all(p, ".place-person .person-main")[0]!.click();
+assert.ok(names(p).includes(away.name));
+all(p, ".town-tile .person-main").find((b) => b.dataset["person"] === away.person)!.click();
 p.root.querySelector(".person-pin")!.click();
-assert.ok(!names(p).includes(said(away)));
+assert.ok(!names(p).includes(away.name));
 assert.equal(stored.get("ostmere.reset.pins"), "[]");

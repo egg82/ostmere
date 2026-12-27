@@ -10,7 +10,7 @@ import { stands } from "./turn/unchanged";
 export type Action = Wire["ActRequest"]["action"];
 type Refused = Wire["Refused"];
 /** What of a mix may be asked for again as the same request: asked twice it is meant once. A second tap on a card is a second tap. */
-const ONCE: ReadonlySet<Action["kind"]> = new Set(["save_mix", "save_own", "run_mix", "delete_mix"]);
+const ONCE: ReadonlySet<Action["kind"]> = new Set(["save_mix", "save_own", "run_mix", "delete_mix", "new_town_mix"]);
 
 export class Actions {
   private last: Promise<unknown> = Promise.resolve();
