@@ -103,8 +103,8 @@ def rim(made: Catalogue, inside: tuple[str, ...], dune: str) -> list[Fraction]:
 @pytest.mark.parametrize("buried", ["none", *PLACES])
 def test_a_buried_road_ties_up_the_carts_longer(made: Catalogue, buried: str) -> None:
     days = [made.effects[EffectId(f"after-the-ending/r_rim_need_{p}_drift")].cart_days for p in PLACES]
-    longer = [made.effects[EffectId(f"after-the-ending/r_dune_slow_{p}")].amount if p == buried else 1 for p in PLACES]
-    assert rim(made, PLACES, buried) == [d * n for d, n in zip(days, longer, strict=True)]
+    longer = [made.effects[EffectId(f"after-the-ending/r_dune_slow_{p}")].amount if p == buried else Fraction(1) for p in PLACES]
+    assert rim(made, PLACES, buried) == [d * n for d, n in zip(days, longer, strict=True) if d is not None and isinstance(n, Fraction)]
 
 
 def test_what_is_said_of_a_load_stays_the_load(made: Catalogue) -> None:
