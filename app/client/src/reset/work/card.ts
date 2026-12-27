@@ -133,11 +133,12 @@ export class CardRow {
     this.needs.hidden = !this.result.hidden || this.needs.childElementCount === 0;
     this.gives.replaceChildren(...givesOf(ctx, view, card).flatMap((n) => [n, " "]));
     this.gives.hidden = !this.result.hidden || this.gives.childElementCount === 0;
-    drawFoot(ctx, this, footOf(ctx, view, card), !fixed && oneMore(view, card)?.starts === false);
+    const next = !fixed && oneMore(view, card)?.starts === false;
+    drawFoot(ctx, this, footOf(ctx, view, card), next);
     this.more.hidden = fixed && changeableOn(view, { card: card.card }).length === 0;
     this.top.disabled = fixed && !goal;
     this.node.classList.toggle("goal", goal);
-    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can);
+    const states = goal ? { running: false, ready: false, busy: false, unready: true } : statesOf(view, card, can, next);
     for (const [name, is] of Object.entries(states)) this.node.classList.toggle(name, is);
     this.node.classList.toggle("needs-home", card.needs_home);
     this.node.classList.toggle("by-mix", hue !== null);

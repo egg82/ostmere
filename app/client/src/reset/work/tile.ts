@@ -18,15 +18,16 @@ import { mark } from "./mark";
 /** How many of the things it asks for a tile has room for (ruling 587). */
 const MOST_ASKED = 4;
 
-/** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; a row that is neither is flat, and "busy"
- *  where only the hands keep it. `can`: a tap starts it, takes it up again, or opens what it asks first. */
-export function statesOf(view: View, card: Card, can: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
+/** The row's classes. Filled ("running") and raised ("ready") don't depend on each other; "unready" is dimmed, as is "busy", where
+ *  only the hands keep it and a tap can't put it in Next either. `can`: a tap starts it, takes it up again, or opens what it asks
+ *  first. `next`: a tap puts it in Next. */
+export function statesOf(view: View, card: Card, can: boolean, next: boolean): Record<"running" | "ready" | "busy" | "unready", boolean> {
   if (everyDay(card)) {
-    const unready = waits(view, card), busy = !unready && held(view, card);
-    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !busy && !lies(card), busy, unready };
+    const unready = waits(view, card), taken = !unready && held(view, card);
+    return { running: card.hour ? atHour(view, card) : worked(view, card), ready: !unready && !taken && !lies(card), busy: taken && !next, unready };
   }
-  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, busy = flat && held(view, card);
-  return { running, ready: can, busy, unready: flat && !busy };
+  const running = card.hour ? atHour(view, card) : worked(view, card), flat = !running && !can, taken = flat && held(view, card);
+  return { running, ready: can, busy: taken && !next, unready: flat && !taken };
 }
 
 /** The player's mix has the hands on this line. */
