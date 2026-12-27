@@ -110,7 +110,7 @@ export class Townsfolk {
   private readonly pins: Set<string>;
   private tiles = new Map<string, TownsTile>();
   private sections = new Map<string, Section>();
-  private width = 0;
+  private row = 0;
   private view: View | null = null;
   private readonly still: Still;
   private readonly sheet: PersonSheet;
@@ -127,10 +127,11 @@ export class Townsfolk {
     const head = el("div", "people-head");
     head.append(this.title, this.search);
     this.node.append(head, this.list, this.nobody);
-    // how many tiles a row holds goes by the width, which the page has only once it is shown
+    // how many tiles a row holds goes by the width and the text's size, and the page has neither until it is shown
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => {
-      if (this.node.clientWidth === this.width) return;
-      this.width = this.node.clientWidth;
+      const list = this.list.querySelector<HTMLElement>(".town-tiles"), row = list ? across(list) : 0;
+      if (row === this.row) return;
+      this.row = row;
       this.say();
     }).observe(this.node);
   }

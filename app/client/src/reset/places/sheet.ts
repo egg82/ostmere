@@ -37,6 +37,8 @@ export class PersonSheet {
   private toDay: ToDay | undefined;
   /** What the sheet opened over. */
   private over: HTMLElement | null = null;
+  /** The place pressed last, or "undo": the one with the busy mark while a move is on its way. */
+  private pressed = "";
   /** What takes the last move back. */
   private back: Action | null = null;
 
@@ -85,6 +87,8 @@ export class PersonSheet {
     this.stays.hidden = p.can_go.length > 0 || p.stays === null;
     this.undo.hidden = this.back === null;
     this.undo.setAttribute("aria-label", ctx.word("undo"));
+    if (this.doing.busy && this.pressed === "undo") this.undo.setAttribute("aria-busy", "true");
+    else this.undo.removeAttribute("aria-busy");
     setText(this.pin, ctx.word(says.pinned ? "unpin" : "pin"));
     this.pin.hidden = says.pinned === null;
     setText(this.close, ctx.word("close"));
@@ -120,12 +124,16 @@ export class PersonSheet {
     if (day) places.push({ id: "own_mix", name: this.ctx.word("own_mix"), press: own ? null : () => { this.ownMix(day, back); } });
     const now = this.ctx.word("now"), keep = held(this.places);
     fill(this.places, [p.person, now, this.doing.busy, places.map((to) => [to.id, to.name, to.press === null]), back], () => places.map((to) => {
-      const li = el("li"), tile = el(to.press ? "button" : "div", to.press ? "quiet-button person-place" : "person-place here", to.name);
+      const li = el("li"), tile = el(to.press ? "button" : "div", to.press ? "quiet-button person-place" : "person-place theirs", to.name);
       tile.dataset["place"] = to.id;
       if (to.press) {
         tile.setAttribute("type", "button");
-        if (this.doing.busy) tile.setAttribute("aria-busy", "true");
-        tile.addEventListener("click", to.press);
+        if (this.doing.busy && to.id === this.pressed) tile.setAttribute("aria-busy", "true");
+        tile.addEventListener("click", () => {
+          if (this.doing.busy) return;
+          this.pressed = to.id;
+          to.press!();
+        });
       } else {
         tile.setAttribute("aria-current", "true");
         tile.append(" ", el("span", "person-now", now));
@@ -161,7 +169,9 @@ export class PersonSheet {
   }
 
   private async takeBack(): Promise<void> {
+    if (this.doing.busy) return;
     const from = this.places.querySelector<HTMLElement>("[aria-current]")?.dataset["place"];
+    this.pressed = "undo";
     if (!this.back || await this.doing.ask(this.back) !== "done") return;
     this.back = null;
     this.redraw();
