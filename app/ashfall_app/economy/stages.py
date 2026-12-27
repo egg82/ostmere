@@ -141,3 +141,11 @@ def only_read(card: Card) -> bool:
 def held_word(catalogue: Catalogue, facts: Facts, card: CardId) -> str | None:
     """The word of a flag that holds the card back now (`waits`). None: none does."""
     return next((s.waits_word for s in catalogue.flags_that_hold if card in s.waits and facts.value((Fact.STATE, s.id))), None)
+
+
+def had_them(made: Catalogue, facts: Facts, card: Card) -> bool:
+    """A job that outlives its stretch has had what it needed of it, once the next is open: the hand-over forgets that stretch's jobs."""
+    if card.id not in made.heirs:
+        return False
+    after = next(n for n, s in enumerate(made.stretches, 1) if s.id == card.stretch)
+    return bool(facts.value((Fact.OPENED, made.stretches[after].id)))

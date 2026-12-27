@@ -28,7 +28,7 @@ async function late(card: Partial<Card>, why: "busy" | "short", then: View): Pro
 }
 
 for (const [card, start, waits] of [
-  [{}, { kind: "send", card: "x0", person_ids: [] }, { kind: "tap", held: null, card: "x0", until_stages: 1 }],
+  [{}, { kind: "send", card: "x0", person_ids: [] }, { kind: "tap", card: "x0", until_stages: 1 }],
   [line, { kind: "set_queue", queue: [{ kind: "run", card: "x0" }, { kind: "run", card: "x1" }], tapped: true }, { kind: "run", card: "x0" }],
 ] as const) {
   const mine = "queue_as" in card ? run("x0") : entry;

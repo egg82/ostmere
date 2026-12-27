@@ -23,4 +23,4 @@ row(2).querySelector(".card-tap")!.click();
 assert.equal(p.server.asked.length, 0, "and a tap on it adds no second");
 row(0).querySelector(".card-tap")!.click();
 await wait();
-assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "mixed" }, { kind: "tap", held: null, card: "next", until_stages: 1 }], tapped: true });
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "mixed" }, { kind: "tap", card: "next", until_stages: 1 }], tapped: true });

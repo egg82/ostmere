@@ -56,7 +56,7 @@ p = await up(at([waiting], runs));
 assert.deepEqual([states(), row(p, "x0").querySelector(".card-queue")!.hidden], [["unready"], false]);
 row(p, "x0").querySelector(".card-queue")!.click();
 await wait(5);
-assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", held: null, card: "x0", until_stages: at([waiting]).cards[0]!.stage }], tapped: false });
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", card: "x0", until_stages: at([waiting]).cards[0]!.stage }], tapped: false });
 send(p, at([{ queue_as: "run", one_tap: null, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null } }], runs));
 assert.deepEqual(states(), ["busy"]);
 send(p, at([{ ...waiting, group: "under_way", ready_at: 9e9 }], runs));

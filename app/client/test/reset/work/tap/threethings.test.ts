@@ -42,7 +42,7 @@ assert.ok(sheet(p, "x0").textContent.includes("Nobody is working on this"), "the
 assert.deepEqual([has(p, "x1", "unready"), row(p, "x1").querySelector(".card-queue")!.hidden], [true, false]);
 row(p, "x1").querySelector(".card-queue")!.click();
 await wait(5);
-assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", held: null, card: "x9", until_stages: 1 }, { kind: "tap", held: null, card: "x1", until_stages: 1 }], tapped: false });
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "tap", card: "x9", until_stages: 1 }, { kind: "tap", card: "x1", until_stages: 1 }], tapped: false });
 
 // a line of the mix that waits for the hands is flat with "When ready" too, and goes in as a run
 p = await up(at([{ queue_as: "run", one_tap: null, blocked: held, may_queue: true, opens_at: 60 }]));
