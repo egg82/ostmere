@@ -14,6 +14,7 @@ from ashfall_app.game import api, going
 from ashfall_app.game.joint import facts_of
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, encode
+from ashfall_app.story.watching import watched
 from tests.design.design_sheets import compiled
 
 HOUR = 3600
@@ -61,6 +62,22 @@ def test_the_same_town_with_every_count_watched(made: Catalogue, cooking: Save, 
     monkeypatch.setattr(going, "watched_in", every)
     all_of_them = api.advance(cooking, made, to)
     assert encode(few.save) == encode(all_of_them.save) and few.finished == all_of_them.finished
+
+
+def test_what_is_over_is_not_watched(made: Catalogue, cooking: Save, readers: frozenset[BeatId]) -> None:
+    fresh = replace(cooking.story, seen={}, opened=frozenset(), ended=frozenset(), fixed={}, dropped=frozenset())
+    assert ONE_ROOT in watched(fresh, made) and ONE_ROOT not in watched(cooking.story, made)
+    assert ONE_ROOT in watched(replace(cooking.story, dropped=readers), made)
+    again = replace(made, beats={**made.beats, **{b: replace(made.beats[b], repeats=True) for b in readers}})
+    assert ONE_ROOT in watched(cooking.story, again)
+    done = replace(fresh, opened=frozenset(s.id for s in made.stretches), ended=frozenset(s.id for s in made.stretches),
+                   fixed={s: True for s in made.states}, seen={b: cooking.story.since["start"] for b in made.beats})
+    left = {of for of, counts in made.settlers.items() if counts and (of[0] is Settles.ASKS or of[0] is Settles.PLAYS and made.beats[BeatId(of[1])].repeats)}
+    assert watched(done, made) == frozenset[StateId]().union(*(made.settlers[of] for of in left))
+    bare = replace(made, beats={}, questions={})
+    for of, story in ((Settles.OPENS, replace(done, opened=frozenset())), (Settles.ENDS, replace(done, ended=frozenset())), (Settles.FIXES, replace(done, fixed={}))):
+        wanted = frozenset[StateId]().union(*(counts for (does, _), counts in bare.settlers.items() if does is of))
+        assert wanted and wanted == watched(story, bare)
 
 
 def test_an_unpaid_bill_has_every_count_watched(made: Catalogue, cooking: Save) -> None:
