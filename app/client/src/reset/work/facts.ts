@@ -122,6 +122,9 @@ export const inHand = (view: View): Card | undefined => view.cards.find((c) => c
 export const dayJob = (view: View): Card | undefined =>
   view.cards.find((c) => c.card === view.away_on) ?? view.cards.find((c) => c.card === view.days[0]?.job && c.all_day);
 
+/** The one job that has the player's hands, whoever put them on it. None while a mix has them, a mix of one job too. */
+export const hasHands = (view: View): Card | undefined => dayJob(view) ?? inHand(view);
+
 /** The job that a day's mix comes after: the one in hand, or the one the player is out on. */
 export const holding = (view: View, day: View["days"][number]): string | null => (day === view.days[0] ? view.away_on : null) ?? day.job;
 

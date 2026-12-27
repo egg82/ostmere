@@ -3,10 +3,11 @@
 import { el, keyed, setText } from "../../ui/dom";
 import type { ScreenContext, View } from "../shell/screen";
 import { timeBar } from "../work/bar";
-import { whenText } from "../work/facts";
+import { hasHands, whenText } from "../work/facts";
 import { fill } from "../places/townsrow";
 import { makes, storeLine, unhad, type Line as Said } from "./editor/does";
 import { rowWaits, shared, unsaid } from "./facts";
+import { ruled, sayRuled } from "./list/list";
 
 const TICK_MS = 1000;
 type Card = View["cards"][number];
@@ -34,6 +35,22 @@ function ticking<T>(node: HTMLElement, draw: (what: T) => void): (what: T) => vo
     shown = { what };
     draw(what);
   };
+}
+
+/** The one job that has the player's hands, at the head in the place of the mix's split, with its rule where one runs it (SC78). */
+export function headJob(ctx: ScreenContext): { node: HTMLElement; draw(view: View): void } {
+  const node = el("div", "mt-job th-one"), name = el("span", "mt-job-name"), when = el("span", "mt-job-when"), bar = timeBar(ctx);
+  node.append(name, " ", when, bar.node);
+  const draw = ticking(node, (view: View) => {
+    const card = hasHands(view), day = view.days[0];
+    if (!card || !day) return;
+    const by = day.job === card.card ? ruled(ctx, view, day) : null;
+    if (by) sayRuled(name, by);
+    else setText(name, card.name);
+    setText(when, whenText(ctx, card) ?? "");
+    bar.draw(card, view);
+  });
+  return { node, draw };
 }
 
 export function wholeJob(ctx: ScreenContext): { node: HTMLElement; draw(view: View, owner: string): void } {

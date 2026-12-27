@@ -200,7 +200,7 @@
 /* the wide head of the work column (mixes/entry.ts): the split, the mix's name, which is the list of mixes, and Edit */
 .th-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: .8rem 1rem; background: var(--raise); border-bottom: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.2; }
 .th-head[hidden], .th-head [hidden] { display: none; }
-.th-split, .th-parts, .th-says, .th-head > .refused, .th-head > .first { grid-column: 1 / -1; }
+.th-says, .th-head > .refused, .th-head > .first { grid-column: 1 / -1; }
 .th-split { display: flex; gap: 1px; height: 6px; background: var(--track); }
 .th-split > span { background: var(--hue); }
 .th-head.waits .th-split { opacity: .4; }
@@ -214,8 +214,14 @@
 .hands-draft { color: var(--ink-dim); }
 .th-says { display: flex; flex-wrap: wrap; gap: 0 .75rem; margin: 0; font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
 .hands-wasted::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; background: var(--alarm); }   /* a full store's mark, as on Stores and in the strip */
-.hands-bar { order: 1; flex-basis: 100%; height: 3px; background: var(--track); }
-.hands-bar > i { display: block; height: 100%; background: var(--ember); }
+/* one job has the hands: it lies over the split and its legend, which keep the place's height */
+.th-what { display: grid; grid-column: 1 / -1; min-height: calc(var(--t-meta) * 1.2 + 6px); }
+.th-what > * { grid-area: 1 / 1; min-width: 0; }
+.th-mixed { display: grid; gap: 6px; align-content: start; }
+.th-what.one > .th-mixed, .th-what:not(.one) > .th-one { visibility: hidden; }
+.th-head .th-one { align-self: center; padding: 0; }
+.th-mixsays { display: grid; min-width: 0; }
+.th-after { font-size: var(--t-meta); color: var(--ink); }
 .th-head > .refused:empty { display: none; }
 .th-head > .refused { margin: 0; }
 
