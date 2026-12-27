@@ -84,7 +84,7 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     head.setAttribute("aria-expanded", String(unfolded));
     chev.classList.toggle("up", unfolded);
     setText(title, ctx.word("heading/queue"));
-    setText(first, inRules ? note : unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : [])].join(" "));
+    setText(first, inRules ? note : unfolded || !queued[0] ? "" : [rowName(ctx, queued[0]), ...(waits(view, queued[0]) ? [ctx.word("full")] : []), ...after(ctx, queued[0])].join(" "));
     setText(rest, inRules ? String(queued.length) : unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
@@ -104,11 +104,15 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
 /** Its job makes only what is full, so it is passed over until there is room. A tap entry is never passed over for that. */
 const waits = (view: View, row: Row): boolean => row.kind === "run" && view.cards.some((c) => c.card === row.card && c.no_room);
 
+/** The one before the rules says whose job it waits for (914). */
+const after = (ctx: ScreenContext, row: Row): string[] => (row.kind !== "mix" && row.after ? [ctx.word("rule_after", { job: row.after.name })] : []);
+
 /** What the row says under its name: that it is under way, then what ends it or how far it is. One that has the whole day says its
  * time left in place of that, as its card does. */
 function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLElement[] {
   const card = row.kind === "tap" ? view.cards.find((c) => c.card === row.card) : undefined;
   const said = on ? [el("span", "tq-on", (stays(row) && card && whenText(ctx, card)) || ctx.word("heading/under_way"))] : [];
+  said.push(...after(ctx, row).map((words) => el("span", "tq-after", words)));
   if (row.kind === "mix") said.push(el("span", "tq-until", ctx.word("queue_until", { mix: "", goal: goalWords(ctx, row.until) }).trim()));
   const retired = row.kind === "mix" ? view.mixes.find((m) => m.mix === row.mix)?.retired : null;
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
