@@ -218,8 +218,8 @@ dawn in the valley, and a *breath* is one Still, one Drift and one Clear.
   that shows a thing reads whether it is still there. Where it isn't so, the scene has another line or goes without. So
   nobody thanks the player for a walk they never took, and nobody points at a lamp that was never hung.
 - **A thing can be changed until it's finished (GB12).** What was spent stays spent, what was gained stays gained, and
-  the card says what drops. A thing is finished when it is used up, when its build has closed over it, or when the scene
-  that needed it has played. A path pick is finished when it is made. From then on the card says it can't be changed,
+  the card says what drops. A thing is finished when it is used up, when work on the build it asks for has begun, or when
+  the scene that needed it has played. A path pick is finished when it is made. From then on the card says it can't be changed,
   and why. Each stretch says which of its answers can be changed, and until when.
 - **No story point hangs on something optional (GA5).** Where one waits on a thing the player may never do (a hunt,
   snares, a store kept) or may already have done another way, it has a second way to happen, and that way costs
