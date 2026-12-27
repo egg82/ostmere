@@ -6,12 +6,17 @@ from fractions import Fraction
 from ...design.ids import StateId
 from ...design.parts.town_needs import FiresOut, NeedOn, StoreEmpty, TownNeed, WorkedOut
 from ...engine.core.ids import StoreId
+from ...engine.core.units import QUANTITY_SCALE
 from ..shares import NONE, WHOLE, Table
 from ..stores import Town, amount_in, cap, open_backings
 
 NEED = "need:"
 """A tally for each entry of a need's `on` that is met, by the need's id and the entry's place. Of an empty store it is the amount that ends
 it, and 1 of what ends by itself."""
+LEFT = "left_in:"
+"""A tally by the id of a need that is `worked`: what the town has left in it, as a part of all that it can have. Absent while that is all of it."""
+RESTED = QUANTITY_SCALE
+"""All of it."""
 MOST = Fraction(50)
 """Percent, whatever is on."""
 
@@ -43,9 +48,17 @@ def met(town: Town, table: Table, hour: Callable[[StoreId], int]) -> dict[str, i
     out: dict[str, int] = {}
     for need in _needs(town):
         for at, on in enumerate(need.on):
-            if town.facts.holds(on.when) and (ends := _met(town, table, on, town.economy.tallies.get(_name(need, at)), hour)):
+            if town.facts.holds(on.when) and (ends := _met(town, table, need, on, town.economy.tallies.get(_name(need, at)), hour)):
                 out[_name(need, at)] = ends
     return out
+
+
+def has_left(town: Town, need: TownNeed) -> int:
+    return town.economy.tallies.get(LEFT + need.id, RESTED)
+
+
+def worked_out(town: Town) -> tuple[tuple[TownNeed, WorkedOut], ...]:
+    return tuple((need, on.brought) for need in _needs(town) for on in need.on if isinstance(on.brought, WorkedOut) and town.facts.holds(on.when))
 
 
 def turns(town: Town) -> list[tuple[StoreId, int]]:
@@ -70,7 +83,7 @@ def _counts(town: Town, need: TownNeed) -> NeedOn | None:
     return next((need.on[at] for at in reversed(range(len(need.on))) if _name(need, at) in town.economy.tallies), None)
 
 
-def _met(town: Town, table: Table, on: NeedOn, ends: int | None, hour: Callable[[StoreId], int]) -> int:
+def _met(town: Town, table: Table, need: TownNeed, on: NeedOn, ends: int | None, hour: Callable[[StoreId], int]) -> int:
     """What its tally is to be, 0 for none."""
     match on.brought:
         case FiresOut(count, of):
@@ -79,7 +92,8 @@ def _met(town: Town, table: Table, on: NeedOn, ends: int | None, hour: Callable[
         case StoreEmpty(store):
             return _empty(town, store, ends, hour)
         case WorkedOut():
-            return 0  # W6: tired, by the hours that the town has left in it.
+            left = has_left(town, need)
+            return int(left == 0 or ends is not None and left < RESTED)
 
 
 def _empty(town: Town, store: StoreId, ends: int | None, hour: Callable[[StoreId], int]) -> int:

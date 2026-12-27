@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
-from ...design.cards import Card
+from ...design.cards import Card, Standing
 from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
@@ -34,16 +34,21 @@ def by_sheet(card: Card, facts: Facts) -> int:
 
 def whole(town: Town, card: Card) -> int:
     """Thousandths of a hand-second in its one round, at the pace the card's skill makes of an hour, as every bar is worked. A line of a
-    later stretch makes a whole one of its first thing in it, more if that takes under `SHORTEST`, and if it takes over an hour the
+    later stretch makes a whole one of its first thing in it, or gives back a whole hour of a need, more if that takes under `SHORTEST`, and if it takes over an hour the
     largest equal part that fits one. Nothing for a line that has none."""
     if card.standing is None or card.stretch == OPENING:
         return by_sheet(card, town.facts)
     use = line_use(town, card, True) if card.standing.makes and runs_by_tap(card) else None
-    an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use else NONE
+    an_hour = dict(use.makes).get(card.standing.makes[0][0], NONE) if use else _rests(card.standing, town.facts)
     if an_hour <= 0:
         return 0
     makes = Fraction(1, math.ceil(1 / an_hour)) if an_hour < 1 else Fraction(math.ceil(an_hour * SHORTEST / HOUR))
     return math.ceil(makes / an_hour * _pace(town, card) * HOUR * RATE_SCALE)
+
+
+def _rests(work: Standing, facts: Facts) -> Fraction:
+    """The least that an hour of it gives back, so that its round is the same whether or not a fire burns."""
+    return min((gives.hours for gives in work.meets.gives if facts.holds(gives.when)), default=NONE) if work.meets else NONE
 
 
 def length(town: Town, entry: QueuedRun) -> int:
@@ -155,8 +160,8 @@ def makes_of(town: Town, entry: QueuedRun) -> Mapping[StoreId, int]:
 
 def _open(town: Town, entry: QueuedRun) -> bool:
     """The line can be worked, nothing it takes has run out and waits to fill, and it wouldn't only waste that."""
-    needs = needs_of(town, entry)
-    return needs is not None and not any(pause.store in needs for pause in town.economy.pauses) and has_room(town, town.plan.catalogue.cards[entry.card])
+    needs, card = needs_of(town, entry), town.plan.catalogue.cards[entry.card]
+    return needs is not None and not idle_need(town, card) and not any(pause.store in needs for pause in town.economy.pauses) and has_room(town, card)
 
 
 def rest_of(economy: Economy, card: CardId) -> QueuedRun:
