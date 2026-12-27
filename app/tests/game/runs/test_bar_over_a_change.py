@@ -94,3 +94,18 @@ def test_the_bar_never_jumps_as_the_pace_changes(change: str) -> None:
     assert tuple(seen) == rates
     far = advance(save, catalogue, save.economy.time + AWAY).save
     assert reckoned(before, far.economy.time) == engine_done(far)
+
+
+@pytest.mark.parametrize("change", CHANGES)
+def test_one_long_absence_over_the_change_is_thirty_short_ones(change: str) -> None:
+    (catalogue, save), (_, last) = CHANGES[change]
+    start = save.economy.time
+    short = save
+    for n in range(1, 31):
+        short = advance(short, catalogue, start + n * AWAY // 30).save
+
+    long = advance(save, catalogue, start + AWAY).save
+
+    assert shown(catalogue, long) == shown(catalogue, short)
+    assert engine_done(long) == engine_done(short) == shown(catalogue, long).done_ms
+    assert shown(catalogue, long).gain_ms == last
