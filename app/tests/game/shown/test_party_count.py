@@ -3,6 +3,7 @@ from dataclasses import replace
 
 import pytest
 
+from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import ByParty, Member
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Case, Condition
@@ -57,6 +58,24 @@ def test_everybody_who_leaves_is_named_or_counted(people: tuple[PersonId, ...], 
     [card] = [c for c in shown(going(people, along), met).cards if c.card == WALK]
     assert card.if_empty is not None and card.if_empty.people == tuple(p for p in people if p in met)
     assert card.if_empty.unnamed == unnamed
+
+
+@pytest.mark.parametrize(("people", "along", "met", "named", "unnamed"), [
+    ((BOB,), (PersonTarget(DAN),), (BOB, DAN), ("Dan",), 0),
+    ((BOB, CAT), (PersonTarget(DAN),), (BOB,), (), 2),
+    ((BOB, CAT), (YOU,), (BOB, CAT), ("you",), 0),
+    ((BOB, CAT), (YOU,), (BOB,), ("you",), 1),
+    ((BOB,), (YOU, PersonTarget(DAN)), (BOB, DAN), ("Dan", "you"), 0),
+    ((BOB,), (CARTERS,), (BOB,), (), 0),
+], ids=["a_met_one", "an_unmet_one", "the_player", "the_player_and_a_count", "the_player_last",
+        "a_crew_that_stays_in_town"])
+def test_those_who_go_along_are_named(people: tuple[PersonId, ...], along: tuple[Who, ...], met: tuple[PersonId, ...], named: tuple[str, ...],
+                                      unnamed: int):
+    got = shown(going(people, along), met)
+    [card] = [c for c in got.cards if c.card == WALK]
+    assert card.if_empty is not None and (card.if_empty.along, card.if_empty.unnamed) == (named, unnamed)
+    [wire] = [c.if_empty for c in wire_view(got).cards if c.card == WALK]
+    assert wire is not None and (wire.along, wire.unnamed) == (list(named), unnamed)
 
 
 def test_nobody_is_named_as_going_along_while_the_card_does_not_say_so():

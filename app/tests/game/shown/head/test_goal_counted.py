@@ -1,12 +1,13 @@
 """A count a scene waits on stands beside the goal as "n of m" (F1jk n6): from the first card that adds to it, until the scene."""
 from dataclasses import replace
 
+import pytest
 
 from ashfall_app.api.game.convert import wire_view
 from ashfall_app.design.cards import AddTo, Mark
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.compile.source import both
-from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Op
+from ashfall_app.design.conditions import ALWAYS, Atom, Condition, Fact, Join, Not, Op
 from ashfall_app.design.ids import OPENING, BeatId, StateId, StretchId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.engine.core.ids import CardId
@@ -42,6 +43,12 @@ def counts(made: Catalogue, have: int = 0, seen: bool = False) -> list[tuple[int
 
 def test_nothing_is_counted_before_anything_that_adds_to_it_is_offered() -> None:
     assert counts(counted(adder=Atom(Fact.STATE, COUNT, Op.AT_LEAST, 1))) == []
+
+
+@pytest.mark.parametrize(("flag", "then"), [(Not(small.flag("met")), [(0, 3)]), (small.flag("met"), [])])
+def test_the_count_shows_only_while_everything_else_the_scene_waits_on_holds(flag: Condition, then: list[tuple[int, int]]) -> None:
+    """As the compiler joins them: the sheet's own `&` stands inside the one with the stretch."""
+    assert counts(counted(when=Join(True, (ENOUGH, flag)))) == then
 
 
 def test_a_scene_of_a_later_stretch_shows_none() -> None:

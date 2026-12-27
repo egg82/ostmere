@@ -12,7 +12,7 @@ from ashfall_app.design.ids import OPENING, PLAYER, PersonId
 from ashfall_app.economy.state import CardShare, CardState, Day, Mix, MixRule, Otherwise, QueuedMix, StoreAt
 from ashfall_app.engine.core.segments import Segment
 from ashfall_app.game.actions import Refusal, RunMix, SetQueue, SetRules, Why
-from ashfall_app.game.api import act
+from ashfall_app.game.api import act, view
 from ashfall_app.game.save import Save
 from tests.game.shown.hands.test_crews_mixes import A, up_to_date
 from tests.game.shown.test_people_listed import ANN, DIG, SAW, game, met
@@ -43,3 +43,9 @@ def answered(save: Save, who: PersonId, action: int) -> Why | None:
 @pytest.mark.parametrize("action", [0, 1, 2], ids=["run", "rule", "queue"])
 def test_no_action_puts_it_on_the_players_day(action: int) -> None:
     assert answered(holding(), PLAYER, action) == Why.NOT_OFFERED
+
+
+def test_only_their_row_may_add_it() -> None:
+    got = view(holding({ANN: Day(None)}), made())
+    assert {d.who: SAW in d.may_add for d in got.days} == {PLAYER: False, ANN: True}
+    assert [c.theirs is not None for c in got.cards if c.card == SAW] == [True]

@@ -1,12 +1,15 @@
 """854, 864: a bar shows who is at work now. The player's round while their hands are on the job, the others' from empty once they leave it, and
 what is left of the player's, standing, when nobody is on it. Each view's bar is where the last one's was going, but at an end and at a tap."""
+from dataclasses import replace
 
 import pytest
 
 from ashfall_app.design.catalogue import Catalogue
-from ashfall_app.engine.core.ids import CardId
+from ashfall_app.engine.core.ids import CardId, StoreId
+from ashfall_app.engine.core.units import QUANTITY_SCALE
 from ashfall_app.economy.state import CardShare
 from ashfall_app.game.actions import SaveMix
+from ashfall_app.game.api import view
 from ashfall_app.game.save import Save
 from tests.game.taps.test_tap_a_round import MIX, did, later, made, shown, town, whole
 
@@ -18,6 +21,12 @@ def bar(save: Save, made: Catalogue, card: str = ROOTS) -> tuple[int, int]:
     """Where the tile's bar stands and how fast it goes. An empty one stands at nothing."""
     fill = shown(save, made, card).fill
     return (fill.start_value, fill.rate) if fill else (0, 0)
+
+
+def follows(one: Save, two: Save, made: Catalogue) -> bool:
+    """The later view's bar is where the earlier one's was going."""
+    (start, rate), then = bar(one, made), bar(two, made)[0]
+    return abs(start + rate * (two.economy.time - one.economy.time) - then) <= QUANTITY_SCALE // 100
 
 
 def mix(save: Save, made: Catalogue, *cards: str) -> Save:
@@ -36,5 +45,19 @@ def idle(town: Save, made: Catalogue) -> Save:
     return left(town, made)[0]
 
 
+def test_theirs_runs_from_empty_once_the_hands_leave(idle: Save, made: Catalogue) -> None:
+    assert dict(next(s for s in view(idle, made).stores if s.store == "roots").sources)[ROOTS] > 0
+    assert bar(idle, made)[0] == 0 < bar(idle, made)[1]
+    on = later(idle, made, 100)
+    assert bar(on, made)[0] > 0 and follows(idle, on, made)
+
+
 def test_theirs_stands_the_same_after_one_step_and_after_thirty(idle: Save, made: Catalogue) -> None:
     assert bar(later(idle, made, 3000, 30), made) == bar(later(idle, made, 3000), made)
+
+
+def test_it_stands_empty_with_no_room_for_it(town: Save, made: Catalogue) -> None:
+    away = mix(later(town, made, 500), made, "cut_wood", "scavenge")
+    roots = StoreId("roots")
+    held = {**away.economy.stores, roots: replace(away.economy.stores[roots], start_value=10**6 * QUANTITY_SCALE, rate=0)}
+    assert bar(replace(away, economy=replace(away.economy, stores=held)), made) == (0, 0)

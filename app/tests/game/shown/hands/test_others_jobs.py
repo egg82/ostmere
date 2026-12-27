@@ -30,6 +30,15 @@ def kept() -> tuple[Save, ...]:
     return tuple(decode(json.dumps(json.loads(line)["save"])) for line in FILE.read_text(encoding="utf-8").splitlines())
 
 
+def town_of(save: Save, made: Catalogue) -> Town:
+    return desk(save, made, Seam()).at.town
+
+
+@pytest.mark.parametrize("card", ("clay_hearth", "fight_boar", "walk_steam"))
+def test_a_job_that_the_player_can_be_on_is_not(card: str) -> None:
+    assert CardId(card) not in theirs(town_of(kept()[0], catalogue(True)[0]))
+
+
 def with_state(made: Catalogue, state: str, value: str) -> Town:
     save = kept()[-1]
     save = replace(save, story=replace(save.story, states={**save.story.states, StateId(state): value}))
