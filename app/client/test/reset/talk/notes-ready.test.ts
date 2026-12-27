@@ -1,4 +1,4 @@
-// A note never lies on a button that can be pressed, nor on a tile that takes a tap (SC53): one that can't start may be covered. A full
+// A note keeps off a button that can be pressed and a tile that takes a tap while anything else has room (SC53). A full
 // phone's page, the note beside the bar at its foot, and right over that bar the one job that can be tapped.
 import assert from "node:assert/strict";
 import type { Wire } from "../../../src/api/reset";

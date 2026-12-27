@@ -55,15 +55,15 @@ assert.deepEqual(texts(p, ".th-head .day-over"), ["10% over. The roof won't get 
 p = await up({ bar: { claims: [claim(9000, false)], hands: null, idle: 0, empty: [] } });
 assert.deepEqual(texts(p, ".th-head .day-over"), []);
 
-// a part that nothing can take now is empty, and how much is idle is said (SC43)
+// a part that nothing can take now is faded in its own colour (919), and how much is idle is said (SC43)
 const [first, second] = main.parts.map((x) => x.card) as [string, string];
 const idling = (idle: number, ...empty: string[]): Partial<Wire["View"]> => ({ bar: { claims: [], hands: null, idle, empty } });
 p = await up(idling(5960, first));
-assert.deepEqual([segs(), texts(p, ".th-head .hands-idle")], [["hue-0 empty", "hue-1"], ["idle 60%"]]);
+assert.deepEqual([segs(), texts(p, ".th-head .hands-idle")], [["hue-0 faded", "hue-1"], ["idle 60%"]]);
 p = await up(idling(1000));
 assert.deepEqual([segs(), texts(p, ".th-head .hands-idle")], [["hue-0", "hue-1"], []], "what the mix itself leaves");
 p = await up({ ...idling(10_000, first, second), mixes: [{ ...over, parts: [{ kind: "mix", mix: "m", share: 5000 }, part(second, 5000)] }, main], days: [{ ...day, running: "n" }] });
-assert.deepEqual(segs(), ["hue-0 empty", "hue-1 empty"], "a mix in it with nothing to do");
+assert.deepEqual(segs(), ["hue-0 faded", "hue-1 faded"], "a mix in it with nothing to do");
 
 // no mix yet: a new one left unsaved shows its parts as chips
 p = await up({ mixes: [], days: [{ ...day, active: null, running: null }] });
