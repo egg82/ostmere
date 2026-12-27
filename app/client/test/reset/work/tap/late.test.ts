@@ -36,7 +36,7 @@ for (const [card, start, waits] of [
   await tap(p, "x0");
   assert.deepEqual(sent(p), [start, { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "x1" }, waits], tapped: false }]);
   const way = row(p, "x0").querySelector(".card-queue")!;
-  assert.deepEqual([way.textContent, row(p, "x0").classList.contains("ready")], ["Next ×1", false]);
+  assert.deepEqual([way.getAttribute("title"), row(p, "x0").classList.contains("ready")], ["Next ×1", false]);
   assert.equal(row(p, "x0").querySelector(".refused")!.textContent, "", "its place is all it says");
   way.click();
   await wait(5);

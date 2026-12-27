@@ -13,7 +13,7 @@ const theirs = hard.days.slice(1).find((d) => !d.is_crew)!;
 const on = hard.mixes.find((m) => m.mix === (theirs.running ?? theirs.active))!;
 assert.ok(on && on.parts.length > 0, "the case is a day with a mix on it");
 
-const p: Page = await page(["place/hard"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), (v) => v); });
+const p: Page = await page(["place/hard"], (s) => { const { open } = s; s.open = async () => changed(await open.call(s), (v) => ({ ...v, mixes: v.mixes.map((m) => (m.mix !== on.mix ? m : { ...m, parts: m.parts.map((x, i) => (i === 0 && x.kind === "card" ? { ...x, finished: true } : x)) })) })); });
 p.root.querySelector('.tab[data-tab="town"]')!.click();
 await wait(5);
 const all = (sel: string): FakeEl[] => p.root.querySelectorAll(`.townsfolk ${sel}`);
@@ -28,6 +28,9 @@ assert.ok(leads.length > 0 && read.length > 0);
 const mine = all(".to-person").find((b) => b.dataset["owner"] === theirs.owner)!;
 assert.equal(mine.querySelector(".person-mix")!.textContent, on.name);
 assert.deepEqual(mine.querySelector(".mix-split")!.children.map((s) => Number(s.style["flexGrow"])), on.parts.map((x) => x.share / 10000));
+// its part of the bar is dimmed where the job can't run, as in the editor
+assert.deepEqual(mine.querySelector(".mix-split")!.children.map((s) => s.classList.contains("empty")), on.parts.map((x, i) => i === 0 && x.kind === "card"));
+assert.equal(on.parts[0]!.kind, "card");
 for (const row of read) {
   assert.ok(row.querySelector(".person-main"));
   assert.equal(row.querySelector(".person-mix"), null, "only what is set says its mix");

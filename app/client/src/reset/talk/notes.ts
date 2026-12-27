@@ -16,16 +16,16 @@ import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
 import { covered, rectOf, seenFor, seenScreen } from "./room";
 import { type Found, TAPPED, thingOf, type Used } from "./things";
-import { inHand } from "../work/facts";
 
 type Note = Wire["Note"];
 
 type Due = Found & { readonly n: Note };
 
 const TAPPABLE = "button, a[href], input, select, textarea, summary, label, [role=\"button\"], [role=\"tab\"], [data-card]";
-/** The tiles that a tap would start now, and the one that the player's own tap runs, which is left out of them. A mix at work on one
- *  doesn't take it out. */
-const READY = ".work-card.ready > .card-tap";
+/** What a note never lies on is every button that can be pressed, but for the face of a tile that only opens what it has to say. */
+const PRESSED = "button, [role=\"button\"], [role=\"tab\"]";
+const pressed = (n: HTMLElement): boolean => !(n as HTMLButtonElement).disabled && n.getAttribute("aria-disabled") !== "true"
+  && !(n.classList.contains("card-tap") && ["unready", "goal"].some((c) => n.parentElement!.classList.contains(c)));
 /** The strip, the tabs, the bars over the tabs, and the step for a stopped mix wherever it stands (SC43). */
 const NEVER = ".strip, .tabs, .trail-bar, .th-foot, .stop-lesson";
 /** The widths the box is tried at, the widest first. */
@@ -172,8 +172,8 @@ export class Notes {
   private round(): Round {
     const all = (selector: string): HTMLElement[] => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((n) => !this.box.contains(n));
     const boxes = (nodes: HTMLElement[]): Box[] => nodes.map(rectOf).filter((r) => r.width > 0 && r.height > 0);
-    const { left, top, width, height } = seenScreen(), held = this.latest && inHand(this.latest.view)?.card;
-    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), ready: boxes(all(READY).filter((n) => n.dataset["card"] !== held)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
+    const { left, top, width, height } = seenScreen();
+    return { screen: { left: left + MARGIN, top: top + MARGIN, width: width - 2 * MARGIN, height: height - 2 * MARGIN }, never: boxes(all(NEVER)), ready: boxes(all(PRESSED).filter(pressed)), taps: boxes(all(TAPPABLE).filter((n) => !n.parentElement?.closest(TAPPABLE))) };
   }
 
   private put(spot: Spot, by: Box, points: boolean): void {
