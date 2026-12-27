@@ -106,6 +106,14 @@ function drawIdle(ctx: ScreenContext, t: ReturnType<typeof tabButton>, view: Vie
   setText(t.heard, said === null ? "" : ` ${ctx.word(said)}`);
 }
 
+/** The tabs there are. `town`: the `wide()` that Town last had something on it in. */
+function tabsUp<T extends { row: TabRow }>(tabs: readonly T[], view: View, town: boolean | null): readonly T[] {
+  const opened = tabs.filter((t) => (t.row.id === "book" ? bookOpen(view) : t.row.there?.(view) ?? view.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "town" || town === wide()));
+  const first = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
+  // one column's settings are in the Book (SC79), so its tab is there from the start
+  return wide() ? first : tabs.filter((t) => t.row.id === "book" || first.includes(t));
+}
+
 /** Turns to a page and starts at its top. A keyboard in `home` that the turn takes away is put at the page's title. */
 function fromTop(home: HTMLElement, page: HTMLElement, turn: () => void): void {
   const byHand = home.contains(document.activeElement);
@@ -196,10 +204,7 @@ export function homeScreen(ctx: ScreenContext, frame: Frame): Screen {
     day.tidy(next); for (const t of tabs) drawIdle(ctx, t, next);
     if (day.up) { day.draw(next); frame.draw(next, false); noteScreen(where()); return; }
     if (townOpen(next)) town = wide();
-    const opened = tabs.filter((t) => (t.row.id === "book" ? bookOpen(next) : t.row.there?.(next) ?? next.screens.some((s) => s.screen === t.row.id)) && (t.row.id !== "town" || town === wide()));
-    const first = opened.length > 0 ? opened : tabs.filter((t) => t.row.id === "town");
-    // one column's settings are in the Book (SC79), so its tab is there from the start
-    const usable = wide() ? first : tabs.filter((t) => t.row.id === "book" || first.includes(t));
+    const usable = tabsUp(tabs, next, town);
     const wanted = usable.find((t) => t.row.id === last.tab);   // another than `on` when Back has put it there
     if (!usable.some((t) => t.row.id === on) || (wanted && wanted.row.id !== on)) { go((wanted ?? usable[0]!).row.id); return; }
     newest.draw(next, on!);
