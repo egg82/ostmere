@@ -3,6 +3,7 @@ from ...design.opening.needs import Tone
 from ...design.opening.opens import PagePart
 from ...game.work import ScreenKind
 from .base import Amount, At, HandSeconds, Id, Motion, Rate, Share, Thing, Units, Wire, Words
+from .day.days import TapRule
 from .words import Beside
 from .work import Setting
 
@@ -173,7 +174,7 @@ class FeltOut(Wire):
 
     text: Words
     leads: Beside | None
-    """Where a tap on it goes: a job that gives some. Null: the words are only said."""
+    """Where a tap on it goes: a job that gives some, or in `brought` the store that is short. Null: the words are only said."""
 
 
 class Felt(Wire):
@@ -185,6 +186,14 @@ class Felt(Wire):
     """What it costs while it is on, drawn beside the name."""
     tone: Tone
     need_out: FeltOut | None
+    brought: FeltOut | None
+    """Opened, under "Why". Null: nothing to say of what brought it on."""
+    helps: list[Id]
+    """The cards of "What helps", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`."""
+    waiting: list[int]
+    """The player's rules under "Rule": places in the `rules` of the first of `days`."""
+    new_rule: TapRule | None
+    """What "New rule" is filled in with. Null: the Rules page isn't there, or no job can be ruled."""
 
 
 class Camp(Wire):

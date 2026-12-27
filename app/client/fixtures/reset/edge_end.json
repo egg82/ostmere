@@ -2100,6 +2100,18 @@
     "text": "Needs"
    },
    {
+    "word": "heading/need_why",
+    "text": "Why"
+   },
+   {
+    "word": "heading/need_helps",
+    "text": "What helps"
+   },
+   {
+    "word": "heading/need_rule",
+    "text": "Rule"
+   },
+   {
     "word": "heading/rule_seasons",
     "text": "Seasons"
    },

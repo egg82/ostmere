@@ -3186,6 +3186,44 @@
                 "type": "null"
               }
             ]
+          },
+          "brought": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeltOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opened, under \"Why\". Null: nothing to say of what brought it on."
+          },
+          "helps": {
+            "description": "The cards of \"What helps\", in order: the need's `met_by` in `rule_needs`. Their tiles are in `cards`.",
+            "items": {
+              "$ref": "#/components/schemas/Id"
+            },
+            "title": "Helps",
+            "type": "array"
+          },
+          "waiting": {
+            "description": "The player's rules under \"Rule\": places in the `rules` of the first of `days`.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Waiting",
+            "type": "array"
+          },
+          "new_rule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TapRule"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What \"New rule\" is filled in with. Null: the Rules page isn't there, or no job can be ruled."
           }
         },
         "required": [
@@ -3193,7 +3231,11 @@
           "name",
           "costs_now",
           "tone",
-          "need_out"
+          "need_out",
+          "brought",
+          "helps",
+          "waiting",
+          "new_rule"
         ],
         "title": "Felt",
         "type": "object"
@@ -3214,7 +3256,7 @@
                 "type": "null"
               }
             ],
-            "description": "Where a tap on it goes: a job that gives some. Null: the words are only said."
+            "description": "Where a tap on it goes: a job that gives some, or in `brought` the store that is short. Null: the words are only said."
           }
         },
         "required": [

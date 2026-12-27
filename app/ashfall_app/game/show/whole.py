@@ -7,6 +7,7 @@ from ..known import Seam
 from ..save import Save
 from ..screen import View
 from ..town import lesson
+from ..work import ScreenKind
 from . import hands, head, questions, said
 from .ahead import coming
 from .bill import bill
@@ -20,6 +21,7 @@ from .map.sheets import sheets
 from .desk import TOWN, desk
 from .folk import townsfolk
 from .names import names
+from .need import opened_up
 from .places import opened, page_name, places, roads, screens
 from .sound.sounds import sounds
 
@@ -29,6 +31,8 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     asked, jobs, stores, days, bar = questions.asked(d), cards(d), head.stores(d), hands.days(d), hands.bar(d)
     skills = head.skills(d, jobs)
     there, tabs = places(d), screens(d)
+    needing = hands.rule_needs(d)
+    felt = opened_up(d, head.felt(d), needing, days[0].rules, any(tab.screen is ScreenKind.RULES for tab in tabs))
     on = on_screen(jobs, asked, there, tabs)
     scene, home, ended, talk, greyed = said.scene(d), said.home(d, on), said.ended(d), said.talk(d), hands.greyed(d)
     goal, lead = head.goal(d)
@@ -49,4 +53,4 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=raids, needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, (*moved, *lacked), lines, [card for pair in greyed.values() for card in pair], [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None, *(x.picture for x in there)) if p for f in p.figures)], folk, skills, raids, queue.rows),
         home=home, scene=scene, end=head.end(d), ended=ended, top_line=top, stood=stood, talk=talk, notes=said.notes(d, on), book=book(d, on), goal_links=() if goal_to is None else (goal_to,), goal_counts=counted(d),
-        picture=drawn, people=folk, places=there, map=sheets(d), sounds=sounds(d, {str(x.line) for x in lines}), screens=tabs, queue=queue, days=days, greyed_mixes=greyed, stop_lesson=lesson.owed(save.story), finished_parts=hands.over(d, hands.mixes(d)), spare_mixes=hands.spare_mixes(d), halves=halves(d, refusals), felt=head.felt(d), rule_needs=hands.rule_needs(d), opened=opened(d), camp=head.camp(d), coming=coming(d))
+        picture=drawn, people=folk, places=there, map=sheets(d), sounds=sounds(d, {str(x.line) for x in lines}), screens=tabs, queue=queue, days=days, greyed_mixes=greyed, stop_lesson=lesson.owed(save.story), finished_parts=hands.over(d, hands.mixes(d)), spare_mixes=hands.spare_mixes(d), halves=halves(d, refusals), felt=felt, rule_needs=needing, opened=opened(d), camp=head.camp(d), coming=coming(d))

@@ -55,10 +55,15 @@ def _waits(n: Names, k: Waits) -> days.OnStore | days.SeasonIs | days.NeedIs:
             return days.NeedIs(kind="need", need=state, name=n.maybe(Named.FELT, state))
 
 
+def tap_rule(n: Names, r: TapRule) -> days.TapRule:
+    also = r.and_when and _waits(n, r.and_when)
+    return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_when(n, r.when), and_when=also)
+
+
 def _rule(n: Names, r: Rule) -> days.MixRule | days.TapRule:
     also = r.and_when and _waits(n, r.and_when)
     if isinstance(r, TapRule):
-        return days.TapRule(kind="tap", card=r.card, name=n(Named.CARD, r.card), when=_when(n, r.when), and_when=also)
+        return tap_rule(n, r)
     return days.MixRule(kind="mix", when=_when(n, r.when), and_when=also, mix=r.mix)
 
 
