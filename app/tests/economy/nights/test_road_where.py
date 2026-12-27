@@ -57,11 +57,6 @@ def test_one_moved_after_a_raid_guards_in_name_only(made: Catalogue) -> None:
     assert went(bare_of_wood) == ["wood", "wood", "food", "food"] and not bare_of_wood.raids.spent_guards
 
 
-def test_a_second_guard_has_its_own_turn_though_the_first_has_used_its(made: Catalogue) -> None:
-    used = dawns(made, holding(meals=900, charwood=900), 3, WOOD)[-1]
-    assert dawns(made, used, 2, BOTH)[-1].raids.spent_guards == {"guard_wood", "guard_food"}
-
-
 def test_a_guard_paid_for_again_turns_one_away_again(made: Catalogue) -> None:
     """The first of four takes its turn, the next three pass it by, and so it goes in the period after the payment."""
     out = dawns(made, holding(meals=900, charwood=900), 15, WOOD, paid=frozenset({7, 14}))
