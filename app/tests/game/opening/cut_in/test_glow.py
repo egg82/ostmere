@@ -58,7 +58,7 @@ def test_one_that_was_done_once_never_glows_again_though_it_has_stages_left() ->
 
 def in_queue(save: Save, catalogue: Catalogue) -> Save:
     busy = tap(save, catalogue, PLAIN, 0)
-    queue: tuple[Queued, ...] = (QueuedTap(RISE, 1),)
+    queue: tuple[Queued, ...] = (QueuedTap(RISE),)
     got = act(busy, catalogue, 0, SetQueue(queue), busy.actions)
     assert isinstance(got, Done), got
     return got.save

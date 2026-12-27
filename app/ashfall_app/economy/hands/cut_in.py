@@ -8,12 +8,14 @@ from ..cardlife.comes_round import called_off
 from ..cardlife.parties import comes_off
 from ..cards import Wait, all_day, send, start, state_of, waits
 from ..changes import unlaid
+from ..settling.finishing import ruled_round
 from ..needs.cures import cures_shown
-from ..stages import started_once, takes_hands, under_way
+from ..stages import counts_taps, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
-from .line_runs import can_begin, sent_again, tapped
+from .days import begun, one_off, same_job
+from .line_runs import can_begin, running, sent_again, tapped
 from .mixes import in_hand, rule_holds
 
 
@@ -34,6 +36,10 @@ def cuts_in(town: Town, card: Card) -> bool:
     busy = busy_with(town)
     if busy is None or busy == card.id or busy in all_day(town) or not ready(town, card):
         return False
+    return _goes_over(town, card, busy)
+
+
+def _goes_over(town: Town, card: Card, busy: CardId) -> bool:
     return (fresh_glow(town, card) and ordered(town.economy, busy)
             or cures_shown(town, card) and not cures_shown(town, town.plan.catalogue.cards[busy]))
 
@@ -57,12 +63,52 @@ def ready(town: Town, card: Card) -> bool:
 
 
 def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
-    """`send`, after the card that is cut in on has given up the hands."""
+    """`send`, after the card that is cut in on has given up the hands. A tap for the hands is one time more in Next: in front and begun now, or
+    last while a step or a round has them."""
     job = town.plan.catalogue.cards[card]
     stops = not people and (job.stages is None or job.between is not None) and comes_off(town, job)
-    economy = send(_cut(town, card) if not people and cuts_in(town, job) else town.economy, card, people, stops)
+    if not people and counts_taps(job, town.facts):
+        if waits_its_turn(town, job):
+            return _with(town.economy, add_last(town.economy.orders.queue, QueuedTap(card)))
+        town = replace(town, economy=_cut(town, card) if cuts_in(town, job) else town.economy)
+        town = begin(replace(town, economy=_with(town.economy, add_first(town.economy.orders.queue, QueuedTap(card)))), QueuedTap(card))
+    economy = send(town.economy, card, people, stops)
     economy = economy if people else hands_on(replace(town, economy=economy), job)
     return unlaid(replace(town, economy=economy), card) if stops and called_off(state_of(economy, card), job) else economy
+
+
+def waits_its_turn(town: Town, card: Card) -> bool:
+    """The hands are on a step or a round, this card's own too, that a tap of it doesn't cut in on."""
+    if busy_with(town) is None and (line := ruled_round(town.economy)) is not None:
+        return not (ready(town, card) and _goes_over(town, card, line))
+    return busy_with(town) is not None and not cuts_in(town, card)
+
+
+def add_first(queue: tuple[Queued, ...], entry: QueuedTap | QueuedRun) -> tuple[Queued, ...]:
+    return (_one_more(queue[0]), *queue[1:]) if queue and _joins(queue[0], entry) else (entry, *queue)
+
+
+def add_last(queue: tuple[Queued, ...], entry: QueuedTap | QueuedRun) -> tuple[Queued, ...]:
+    return (*queue[:-1], _one_more(queue[-1])) if queue and _joins(queue[-1], entry) else (*queue, entry)
+
+
+def _joins(there: Queued, entry: Queued) -> bool:
+    return same_job(there, entry) and not (isinstance(there, QueuedTap) and there.answered)
+
+
+def _one_more(entry: Queued) -> Queued:
+    return entry if isinstance(entry, QueuedMix) else replace(entry, times=entry.times + 1)
+
+
+def begin(town: Town, entry: QueuedTap) -> Town:
+    """The first entry of that job has its own step under way from now on."""
+    queue, stage = town.economy.orders.queue, state_of(town.economy, entry.card).stage
+    n = next(n for n, one in enumerate(queue) if same_job(one, entry))
+    return replace(town, economy=_with(town.economy, (*queue[:n], replace(entry if isinstance(queue[n], QueuedMix) else queue[n], began=stage), *queue[n + 1:])))
+
+
+def _with(economy: Economy, queue: tuple[Queued, ...]) -> Economy:
+    return replace(economy, orders=replace(economy.orders, queue=queue))
 
 
 def hands_on(town: Town, card: Card) -> Economy:
@@ -77,30 +123,33 @@ def hands_on(town: Town, card: Card) -> Economy:
 
 
 def queued(town: Town, queue: tuple[Queued, ...], starts: bool) -> Economy:
-    """The player's new list. If its first is a line that they start now, the line has the hands at once, over a rule's mix too, and a job
-    that it cuts in on stands right behind it."""
-    economy = replace(town.economy, orders=replace(town.economy.orders, queue=sent_again(town.economy.orders.queue, queue)))
-    head, *rest = economy.orders.queue or (None,)
-    if not starts or not isinstance(head, QueuedRun):
-        return economy
-    if not cuts_in(replace(town, economy=economy), town.plan.catalogue.cards[head.card]):
-        return tapped(replace(town, economy=economy), head.card)
-    cut = _cut(replace(town, economy=replace(economy, orders=replace(economy.orders, queue=tuple(rest)))), head.card)
-    return tapped(replace(town, economy=replace(cut, orders=replace(cut.orders, queue=(head, *cut.orders.queue)))), head.card)
+    """The player's new list. If its first is a line that they tapped, that is one time more of it: at once if the hands are free or it cuts in, over
+    a rule's mix too, or else last."""
+    if not starts or not queue or not isinstance(queue[0], QueuedRun):
+        return _with(town.economy, sent_again(town.economy, queue))
+    economy, run = _with(town.economy, sent_again(town.economy, one_off(queue, 0))), QueuedRun(queue[0].card)
+    town, line = replace(town, economy=economy), town.plan.catalogue.cards[run.card]
+    if waits_its_turn(town, line):
+        return _with(economy, add_last(economy.orders.queue, run))
+    economy = _cut(town, run.card) if cuts_in(town, line) else economy
+    return tapped(replace(town, economy=_with(economy, add_first(economy.orders.queue, run))), run.card)
 
 
 def _cut(town: Town, by: CardId) -> Economy:
-    """The job that had the hands keeps what is done of it, and goes to the front of the queue unless a rule that is on or an entry has it.
-    A line's run has its count in its entry or in `Day.bars`, and gets no entry. A build stays started."""
+    """The job that had the hands keeps what is done of it, and goes to the front of the queue: its entry with its
+    times, or a new one unless a rule that is on has it. A rule's round has its count in `Day.bars`, and gets no entry. A build stays started."""
     economy, day, busy = town.economy, town.economy.days[PLAYER], busy_with(town)
     assert busy is not None
     job = town.plan.catalogue.cards[busy]
+    queue, now = economy.orders.queue, running(economy)
+    mine = now[0] if now else begun(queue, busy)
+    if mine is not None:
+        entry = queue[mine]
+        queue = (replace(entry, began=None) if isinstance(entry, QueuedTap) else entry, *queue[:mine], *queue[mine + 1:])
+    days = {**economy.days, PLAYER: replace(day, tap=by)}
     if job.standing:
-        return replace(economy, days={**economy.days, PLAYER: replace(day, tap=by)})
-    state = state_of(economy, busy)
+        return replace(_with(economy, queue), days=days)
     ruled = any(isinstance(rule, TapRule) and rule.card == busy and rule_holds(town, day, n) for n, rule in enumerate(day.rules))
-    queue = economy.orders.queue
-    if not ruled and not any(isinstance(entry, QueuedTap) and entry.card == busy for entry in queue):
-        queue = (QueuedTap(busy, state.stage + 1), *queue)
-    return replace(economy, orders=replace(economy.orders, queue=queue), days={**economy.days, PLAYER: replace(day, tap=by)},
-                   cards={**economy.cards, busy: replace(state, tapped=started_once(job))})
+    if mine is None and not ruled:
+        queue = add_first(queue, QueuedTap(busy))
+    return replace(_with(economy, queue), days=days, cards={**economy.cards, busy: replace(state_of(economy, busy), tapped=started_once(job))})

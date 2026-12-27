@@ -6,7 +6,7 @@ import { wishes } from "../shell/turn/wishes";
 import { Doing } from "../work/doing";
 import { priceOf } from "../work/tile";
 import { whenText } from "../work/facts";
-import { goalWords, keysOf, movedKey, rowName, stays, steppedKey, withoutKey, type Row } from "./entries";
+import { fixedRows, goalWords, keysOf, movedKey, oneOff, onlyRead, rowName, stays, steppedKey, waiting, type Row } from "./entries";
 import { canPlan, queuePlan } from "./plan";
 
 const HOUR = 3600;
@@ -29,8 +29,8 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const list = el("ol", "tq-rows"), foot = el("div", "tq-foot"), plan = queuePlan(ctx);
   const title = el("b"), first = el("span", "tq-first"), rest = el("span", "tq-n"), chev = el("span", "tq-chev");
   const doing = new Doing(ctx, () => { list.setAttribute("aria-busy", String(doing.busy)); });
-  /** The rows whose take-out hasn't been answered: a second tap on one asks no more. */
-  const going = new Set<string>();
+  /** For each row pressed and not yet answered, how many more presses have something to take off. */
+  const going = new Map<string, number>();
   const wish = wishes(ctx.actions, doing, () => { going.clear(); });
   /** `keys` name the entries; `ids` their lines, since a row that is only read is built without buttons. */
   let lines = new Map<string, Line>(), keys: string[] = [], ids: string[] = [];
@@ -50,18 +50,19 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
   const moves = moveRows({
     root: node,
     labels: () => ({ handle: ctx.word("row_handle"), up: ctx.word("rule_up"), down: ctx.word("rule_down") }),
-    move: (key, to) => { wish(({ queued }) => movedKey(queued, key, to)); },
-    step: (key, way) => { wish(({ queued }) => steppedKey(queued, key, way)); },
+    move: (key, to) => { wish(({ queued, queued_on }) => movedKey(queued, queued_on, key, to)); },
+    step: (key, way) => { wish(({ queued, queued_on }) => steppedKey(queued, queued_on, key, way)); },
     later: (run) => { ctx.press.whenOver(run); },
   });
 
   const press: Press = {
     out: (at) => {
       tapFeedback();
-      const key = keys[at]!;
-      if (going.has(key)) return;
-      going.add(key);
-      wish(({ queued }) => withoutKey(queued, key));
+      const key = keys[at]!, { view } = shown!;
+      const left = going.get(key) ?? waiting(view.queued[at]!, view.queued_on === at);
+      if (left <= 0) return;
+      going.set(key, left - 1);
+      wish(({ queued, queued_on }) => oneOff(queued, queued_on, key));
     },
     store: (id) => {
       tapFeedback();
@@ -87,8 +88,9 @@ export function queueList(ctx: ScreenContext, inRules = false): QueueList {
     setText(rest, inRules ? String(queued.length) : unfolded || queued.length < 2 ? "" : `+${queued.length - 1}`);
     const held = list.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
     keys = keysOf(queued);
-    ids = queued.map((row, at) => (stays(row) ? `${keys[at]} day` : keys[at]!));
-    lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => ids[at]!, lines, ({ row }) => line(ctx, press, moves, stays(row)));
+    const fixed = fixedRows(queued, view.queued_on), read = queued.map((row, at) => onlyRead(row, view.queued_on === at));
+    ids = queued.map((_, at) => `${keys[at]}${read[at] ? " read" : ""}${fixed.has(at) ? " stays" : ""}`);
+    lines = keyed(list, queued.map((row, at) => ({ row, at })), ({ at }) => ids[at]!, lines, ({ at }) => line(ctx, press, moves, read[at]!, fixed.has(at)));
     queued.forEach((row, at) => { lines.get(ids[at]!)!.draw(row, at, view, keys[at]!); });
     moves.drawn();
     if (held?.isConnected && document.activeElement !== held) held.focus({ preventScroll: true });
@@ -112,12 +114,12 @@ function facts(ctx: ScreenContext, row: Row, on: boolean, view: View): HTMLEleme
   if (retired) said.push(el("span", "tq-stopped", ctx.word("retired_heir", { card: retired.name, new: retired.heir.name })));
   if (row.kind !== "mix" && row.held !== null) said.push(el("span", "tq-stopped", row.held));
   if (row.kind === "run" && row.done_work > 0) said.push(el("span", "tq-done", `${ctx.word("amount", { n: hours(row.done_work, Math.floor), cap: hours(row.work, Math.ceil) })} ${ctx.word("many/hours")}`));
-  if (row.kind === "tap" && card && card.stages.length > 1) said.push(el("span", "tq-stage", ctx.word("stage_of", { n: String(row.until_stages), all: String(card.stages.length) })));
+  if (row.kind === "tap" && card && card.stages.length > 1) said.push(el("span", "tq-stage", ctx.word("stage_of", { n: String(card.stage), all: String(card.stages.length) })));
   return said;
 }
 
-/** `read`: nothing on the row can be pressed, and where "Out" stands the room is left empty. */
-function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean): Line {
+/** `read`: nothing of it can be taken out, and where "Remove" stands the room is left empty. `fixed`: it has no handle. */
+function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean, fixed: boolean): Line {
   const node = el("li", "tq-row"), pick = el("div", "tq-pick"), out = el(read ? "span" : "button", "tq-side"), lacks = el("span", "tq-lacks"), grip = moves.grip(node);
   const words = el("span", "tq-words"), name = el("span", "tq-name"), full = el("span", "tq-full"), small = el("small");
   let at = 0, drawn = "";
@@ -140,10 +142,10 @@ function line(ctx: ScreenContext, press: Press, moves: Moves, read: boolean): Li
     node,
     draw: (row, place, view, key) => {
       at = place;
-      grip.draw(read ? null : key);
+      grip.draw(fixed ? null : key);
       const on = view.queued_on === place, said = rowName(ctx, row);
       node.classList.toggle("on", on);
-      setText(name, row.name);
+      setText(name, row.kind === "mix" ? row.name : said);
       full.hidden = !waits(view, row);
       setText(full, full.hidden ? "" : ctx.word("full"));
       const bits = facts(ctx, row, on, view), what = bits.map((b) => b.textContent).join("\n");

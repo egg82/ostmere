@@ -39,6 +39,7 @@ export const nextSays = (ctx: ScreenContext, seen: Shown): string => (turn(seen)
 /** Why it is or isn't on. Of a rule that waits on two things, the first of them that doesn't hold is named. */
 function reason(ctx: ScreenContext, seen: Shown, rule: Draft, n: number): string {
   const { view, day } = seen, then = turn(seen);
+  if (day.jobs_over.includes(n)) return ctx.word("rule_job_over");
   if (day.rule_on === n) return noMixOn(day) ? "" : ctx.word("rule_on");
   if (day.passed.includes(n)) return ctx.word("rule_passed");
   if (then === n || (then === "otherwise" && rule.when?.kind === "otherwise")) return after(ctx, seen);
@@ -103,7 +104,7 @@ export function shownOf(ctx: ScreenContext, seen: Shown, { rule, id, n, number }
     why: on && idles(seen, rule) ? ctx.word("idle") : id === DRAFT ? "" : id !== FALLBACK ? reason(ctx, seen, rule, n) : stopped ? "" : rest ? ctx.word("rule_on") : turn(seen) === "otherwise" ? after(ctx, seen) : "",
     stopped,
     on,
-    passed: day.passed.includes(n),
+    passed: day.passed.includes(n) || day.jobs_over.includes(n),
     open: open === id,
     draft: id === DRAFT,
     fixed: id === FALLBACK,

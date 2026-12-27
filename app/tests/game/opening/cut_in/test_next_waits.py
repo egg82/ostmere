@@ -42,12 +42,12 @@ def later(save: Save, *after: int, opened: bool = False) -> Save:
 
 def otherwise() -> Save:
     return done(bare(), SaveMix(MIX, (CardShare(WEAVE, 10_000),), "ww"), SetRules(PLAYER, (MixRule(Otherwise(), MIX),)),
-                SetQueue((QueuedTap(SCREEN, 4),)))
+                SetQueue((QueuedTap(SCREEN),)))
 
 
 def queued() -> Save:
     """The screen into Next with nobody weaving, and behind it a line that can start."""
-    return done(bare(), SetQueue((QueuedTap(SCREEN, 4), QueuedRun(FORAGE))))
+    return done(bare(), SetQueue((QueuedTap(SCREEN), QueuedRun(FORAGE))))
 
 
 def test_the_owners_case_a_rule_weaves_while_they_are_away_and_the_screen_is_built() -> None:

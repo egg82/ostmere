@@ -18,7 +18,7 @@ def under(store: str, over: bool = False) -> OnStore:
     return OnStore(ROOTS if store == "roots" else WOOD, over, AmountMark(units(10**6)), AmountMark(units(2 * 10**6)))
 
 
-@pytest.mark.parametrize(("entry", "card"), [(cutting(20), "cut"), (run("rest"), "rest"), (QueuedTap(CardId("rest"), 1), "rest")],
+@pytest.mark.parametrize(("entry", "card"), [(cutting(20), "cut"), (run("rest"), "rest"), (QueuedTap(CardId("rest")), "rest")],
                          ids=["a mix", "a run", "a tap"])
 def test_an_otherwise_rule_with_an_empty_mix_holds_back_nothing_in_next(entry: Queued, card: str) -> None:
     assert has(through(lined(entry, rules=(EMPTY,)), HOUR)) == card

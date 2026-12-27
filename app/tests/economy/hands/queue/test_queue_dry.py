@@ -29,7 +29,7 @@ def test_it_is_handed_back_as_its_card_runs_dry_and_the_next_goes_on() -> None:
     """Two roots last the half of the hands two hours."""
     loop = through(lined(COOK, run("rest")), 2 * HOUR - 1)
     assert loop.economy.orders.queue == (COOK, run("rest"))
-    assert on(through(loop, 2 * HOUR + 1)) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (run("rest"),)
+    assert on(through(loop, 2 * HOUR + 1)) == {PLAYER: {"rest": 1}} and loop.economy.orders.queue == (replace(run("rest"), began=0),)
     through(loop, 5 * HOUR)
     assert (there(loop.economy, "stone"), there(loop.economy, "meals")) == (1, 1) and not loop.economy.pauses
 

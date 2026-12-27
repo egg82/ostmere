@@ -20,6 +20,7 @@ from ...economy.cardlife.standing import by_every_job, one_place
 from ...economy.cards import Wait, asks, paces, state_of, waits
 from ...economy.changes import past_room
 from ...economy.hands.by_share import lent
+from ...economy.hands.days import in_next
 from ...economy.hands.glow import glowing
 from ...economy.hands.hours import A_DAY
 from ...economy.hands.mixes import places_taken, runs, shares_of
@@ -63,7 +64,7 @@ def cards(d: Desk) -> tuple[CardView, ...]:
     made = tuple(replace(card_view(d, card, ready.get(card.id), card.id in idle), crews_job=card.id in crews, may_queue=may_queue(d.at.town, card, card.id in idle),
                          opens_at=opens_at(d, card, ready, card.id in idle), glows=card.id == glows, work_a_day=a_day.get(card.id), tap_takes=lasts[card.id].tap if card.id in lasts else None,
                          rest_takes=lasts[card.id].rest if card.id in lasts else None, steps=steps_of(d.at.town, card), step_ends_at=step_ends_at(d, card, ready),
-                         queue_as=None if card.id in barred else queues_as(card, d.facts))
+                         queue_as=None if card.id in barred else queues_as(card, d.facts), in_next=in_next(d.save.economy.orders.queue, card.id))
                  for card in d.cards)
     block = everyday(d)
     return _in_order(tuple(_theirs(d, card, others[card.card]) if card.card in others

@@ -58,7 +58,7 @@ def with_stones(save: Save, n: int) -> Save:
 @pytest.mark.parametrize("card", (ROOFS, BEDS))
 def test_an_everyday_job_that_is_no_line_is_tapped_by_an_entry_and_by_a_rule(town: Save, made: Catalogue, card: CardId) -> None:
     n = state_of(town.economy, card).stage
-    listed = queue(town, made, QueuedTap(card, n + 1))
+    listed = queue(town, made, QueuedTap(card))
     assert hands(listed) == hands(ruled(town, made, TapRule(HOLDS, card))) == card
     ready = seen(listed, made, card).ready_at
     assert ready is not None
@@ -71,7 +71,7 @@ def test_an_everyday_job_that_is_no_line_is_tapped_by_an_entry_and_by_a_rule(tow
 def test_a_build_gets_the_hands_and_is_paid_for_once(town: Save, made: Catalogue, how: str) -> None:
     """As the player's own tap of it does."""
     tapped = did(town, made, Send(FLOOR, ()))
-    sent = queue(town, made, QueuedTap(FLOOR, 1)) if how == "entry" else ruled(town, made, TapRule(HOLDS, FLOOR))
+    sent = queue(town, made, QueuedTap(FLOOR)) if how == "entry" else ruled(town, made, TapRule(HOLDS, FLOOR))
     assert hands(sent) == FLOOR and sent.economy.cards == tapped.economy.cards and sent.economy.stores == tapped.economy.stores
     ready = seen(tapped, made, FLOOR).ready_at
     assert ready is not None and seen(sent, made, FLOOR).ready_at == ready
@@ -84,7 +84,7 @@ def test_a_build_gets_the_hands_and_is_paid_for_once(town: Save, made: Catalogue
 def test_one_that_is_short_waits_for_its_store_and_then_has_the_hands(town: Save, made: Catalogue, how: str) -> None:
     poor = with_stones(town, 0)
     assert seen(poor, made, FLOOR).may_queue
-    poor = queue(poor, made, QueuedTap(FLOOR, 1)) if how == "entry" else ruled(poor, made, TapRule(HOLDS, FLOOR))
+    poor = queue(poor, made, QueuedTap(FLOOR)) if how == "entry" else ruled(poor, made, TapRule(HOLDS, FLOOR))
     waits = on(poor, made, 60)
     assert hands(waits) is None and state_of(waits.economy, FLOOR).work is None
     paid = on(with_stones(waits, 60), made, 1)
@@ -95,7 +95,7 @@ def test_a_build_that_was_left_waits_for_a_rules_mix(town: Save, made: Catalogue
     after = on(did(town, made, Send(FLOOR, ())), made, 660)
     assert hands(after) is None and state_of(after.economy, FLOOR).work is not None
     ruling = ruled(after, made, MixRule(HOLDS, OTHER))
-    listed = queue(ruling, made, QueuedTap(FLOOR, 1))
+    listed = queue(ruling, made, QueuedTap(FLOOR))
     assert hands(listed) is None and view(listed, made).days[0].running == OTHER
     assert hands(ruled(listed, made)) == FLOOR
 
@@ -107,7 +107,7 @@ def test_a_line_that_was_left_waits_for_a_rules_mix(town: Save, made: Catalogue)
 
 
 def test_a_rule_waits_while_a_build_from_next_has_the_hands(town: Save, made: Catalogue) -> None:
-    sent = ruled(queue(town, made, QueuedTap(FLOOR, 1)), made, TapRule(HOLDS, ROOFS))
+    sent = ruled(queue(town, made, QueuedTap(FLOOR)), made, TapRule(HOLDS, ROOFS))
     assert hands(sent) == hands(on(sent, made, 60)) == FLOOR
 
 
@@ -116,7 +116,7 @@ def test_nothing_is_begun_or_paid_for_while_the_player_is_out(town: Save, made: 
     gone = CardState(trip=Trip((PLAYER,), (), town.economy.time, town.economy.time + HOUR, {}))
     away = replace(town, economy=replace(town.economy, cards={**town.economy.cards, trip: gone}))
     assert not seen(with_stones(away, 0), made, FLOOR).may_queue
-    for sent in (queue(away, made, QueuedTap(FLOOR, 1)), queue(away, made, QueuedRun(WOOD)), ruled(away, made, TapRule(HOLDS, FLOOR)), ruled(away, made, TapRule(HOLDS, WOOD))):
+    for sent in (queue(away, made, QueuedTap(FLOOR)), queue(away, made, QueuedRun(WOOD)), ruled(away, made, TapRule(HOLDS, FLOOR)), ruled(away, made, TapRule(HOLDS, WOOD))):
         assert hands(sent) is None and state_of(sent.economy, FLOOR).work is None
 
 
@@ -145,8 +145,8 @@ def absences(town: Save, made: Catalogue) -> tuple[Save, Save, Save]:
     there = amount_in(town.economy, wood)
     save = ruled(with_stones(town, 0), made, TapRule(OnStore(wood, False, AmountMark(there + 2 * ONE), AmountMark(there + 4 * ONE)), WOOD),
                  MixRule(OnStore(StoreId("roots"), False, AmountMark(3 * ONE), AmountMark(5 * ONE)), OTHER), TapRule(HOLDS, CardId("wall_gap")))
-    save = queue(save, made, QueuedTap(FLOOR, 1), QueuedTap(ROOFS, state_of(save.economy, ROOFS).stage + 1), QueuedRun(dig),
-                 QueuedTap(CardId("field_track"), 1), QueuedMix(OTHER, StoreAt(StoreId("roots"), 40 * ONE)))
+    save = queue(save, made, QueuedTap(FLOOR), QueuedTap(ROOFS), QueuedRun(dig),
+                 QueuedTap(CardId("field_track")), QueuedMix(OTHER, StoreAt(StoreId("roots"), 40 * ONE)))
     save = did(save, made, SaveMix(MIX, (CardShare(CardId("scavenge"), 5_000), CardShare(WOOD, 5_000)), "m"))
     save = decode(encode(save))
     return save, on(save, made, HALF), on(save, made, 2 * HALF)
@@ -167,8 +167,7 @@ def test_that_town_saw_an_entry_and_a_rule_get_their_builds(absences: tuple[Save
     assert state_of(end, CardId("wall_gap")).stage > 0, "the rule's build got its store on the way"
 
 def test_a_begun_job_that_has_closed_keeps_nothing_from_what_stands_behind_it(town: Save, made: Catalogue) -> None:
-    n = state_of(town.economy, ROOFS).stage
-    begun = on(queue(town, made, QueuedTap(ROOFS, n + 1), QueuedTap(FLOOR, 1)), made, 60)
+    begun = on(queue(town, made, QueuedTap(ROOFS), QueuedTap(FLOOR)), made, 60)
     assert hands(begun) == ROOFS
     shut = replace(made, cards={**made.cards, ROOFS: replace(made.cards[ROOFS], when=Atom(Fact.STATE, StateId("nothing_sets_this")))})
     assert hands(on(decode(encode(begun)), shut, 1)) == FLOOR

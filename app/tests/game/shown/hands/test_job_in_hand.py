@@ -84,7 +84,7 @@ def test_a_rule_that_cant_run_is_passed_over_while_a_job_is_tapped() -> None:
 
 
 @pytest.mark.parametrize(("entries", "can"), [((), False), ((QueuedMix(MixId("m"), StoreAt(WOOD, units(9))),), True),
-                                              ((QueuedTap(SHED, 1),), False)], ids=["nothing", "a_mix", "a_job_that_waits"])
+                                              ((QueuedTap(SHED),), False)], ids=["nothing", "a_mix", "a_job_that_waits"])
 def test_next_says_whether_an_entry_of_it_can_start(entries: tuple[Queued, ...], can: bool) -> None:
     catalogue = made()
     waits = replace(catalogue.cards[SHED], when=small.flag("met"))

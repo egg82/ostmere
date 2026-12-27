@@ -8,7 +8,7 @@ const base = payload<Wire["Shown"]>("first_day");
 const card = (id: string, on: Partial<Wire["Card"]>): Wire["Card"] => ({ ...base.view.cards[0]!, card: id, name: id, changes: [], group: "could_start", ready_at: null, progress: null, matters: "nothing", work: 6, queue_as: "run", one_tap: null, blocked: null, settings: [], most: 0, ...on });
 const p: Page = await page(["first_day"], (server) => {
   const cards = [card("mixed", { matters: "time_left", progress: { since: base.view.at, done_ms: 3000, gain_ms: 334, whole_ms: 6000 }, ready_at: base.view.at + 9 }), card("idle", {}), card("next", {})];
-  server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", until_stages: 1, held: null, lacks: [], all_day: false }], queued_on: null, cards } });
+  server.open = () => Promise.resolve({ ...base, view: { ...base.view, queued: [{ kind: "tap" as const, card: "next", name: "next", times: 1, held: null, lacks: [], all_day: false, answered: false }], queued_on: null, cards } });
 });
 const row = (n: number): FakeEl => p.root.querySelectorAll(".work-card")[n]!;
 const ready = (n: number): boolean => row(n).classList.contains("ready");
@@ -19,8 +19,12 @@ assert.equal(row(0).querySelector(".card-foot")!.textContent, "9s");
 assert.equal(row(0).querySelector(".card-track")!.style.getPropertyValue("--done"), "0.5", "half its work is done, though at a share it takes nine more seconds");
 assert.deepEqual([ready(1), bar(1)], [true, false], "nothing is on the other");
 assert.deepEqual(row(2).querySelector(".card-queue")!.hidden, false, "one that waits in Next says that");
+// the server takes each and leaves the view as it is
+const opened = await p.server.open();
+p.server.act = async (body) => { p.server.asked.push(body); return opened; };
 row(2).querySelector(".card-tap")!.click();
-assert.equal(p.server.asked.length, 0, "and a tap on it adds no second");
+await wait();
+assert.equal(p.server.asked.length, 1, "and a tap on it asks for one more");
 row(0).querySelector(".card-tap")!.click();
 await wait();
-assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", card: "mixed" }, { kind: "tap", card: "next", until_stages: 1 }], tapped: true });
+assert.deepEqual(p.server.asked.at(-1)!.action, { kind: "set_queue", queue: [{ kind: "run", times: 1, card: "mixed" }, { kind: "tap", card: "next", times: 1 }], tapped: true });

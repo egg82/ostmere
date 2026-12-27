@@ -16,8 +16,8 @@ from ..stages import finished, runs_by_tap, started_once, takes_hands, under_way
 from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town
 from .by_share import lent
-from .cut_in import hands_on
-from .days import only
+from .cut_in import begin, hands_on
+from .days import one_off, only
 from .heads import tap_turns
 from .line_runs import (bar_now, barless, begin_turns, can_begin, counted as counted, full_at as full_at, left, let_go, rest_of,
                         running, tapped, untapped)
@@ -53,10 +53,10 @@ def _handed(town: Town) -> Economy:
 
 
 def _given_up(economy: Economy, day: Day, to: CardId) -> Economy:
-    """A run in front that the hands leave with nothing done of it is dropped."""
+    """A run in front that the hands leave with nothing done of it has one time less."""
     head, *rest = economy.orders.queue or (None,)
     if isinstance(head, QueuedRun) and head.card == day.tap and not head.done:
-        economy = replace(economy, orders=replace(economy.orders, queue=tuple(rest)))
+        economy = replace(economy, orders=replace(economy.orders, queue=one_off((head, *rest), 0)))
     return replace(economy, days={**economy.days, PLAYER: replace(day, tap=to)})
 
 
@@ -70,26 +70,42 @@ def _away(town: Town, card: Card) -> bool:
 
 
 def _left(town: Town) -> Economy:
-    """An entry whose card or mix is gone for good leaves from anywhere, as does a run whose work is done, and the one that controls once
-    it is done.
-    The hands are free as a run leaves, so that a rule goes before the next."""
+    """An entry whose card or mix is gone for good leaves from anywhere, and a mix that controls once it is done. What an entry has done is
+    taken off its times, and it leaves with the last.
+    The hands are free as a round ends, so that a rule goes before the next."""
     economy, now = town.economy, running(town.economy)
     if not economy.orders.queue:
         return economy
-    if now and now[1].of and not left(town, now[1]):
+    ended = now is not None and not left(town, now[1])
+    if ended and now and now[1].of:
         economy = one_more(economy, town.plan.catalogue.cards[now[1].card])
-    queue = tuple(entry for entry in economy.orders.queue if not _gone(town, entry))
-    while (head := controlling(_queued(town, queue))) and _done(town, head):
+    counted_off = one_off(economy.orders.queue, now[0]) if ended and now else economy.orders.queue
+    for n in reversed(range(len(counted_off))):
+        counted_off = _stage_off(town, counted_off, n)
+    queue = tuple(entry for entry in counted_off if not _gone(town, entry))
+    while (head := controlling(_queued(town, queue))) and isinstance(head, QueuedMix) and is_there(town, head.until):
         n = queue.index(head)
         queue = (*queue[:n], *queue[n + 1:])
-    free = untapped(economy) if now and _gone(town, now[1]) else economy
+    free = untapped(economy) if now and (ended or _gone(town, now[1])) else economy
     return replace(free, orders=replace(economy.orders, queue=queue))
+
+
+def _stage_off(town: Town, queue: tuple[Queued, ...], n: int) -> tuple[Queued, ...]:
+    """The stage that this entry's step was in is over, so the step is. If the hands have left it before that, the entry waits as before."""
+    entry = queue[n]
+    if not isinstance(entry, QueuedTap) or entry.began is None:
+        return queue
+    card, state = town.plan.catalogue.cards[entry.card], state_of(town.economy, entry.card)
+    if state.stage > entry.began:
+        return one_off(queue, n, state.stage - entry.began)
+    off = takes_hands(card, town.facts) and town.economy.days.get(PLAYER, Day(None)).tap != card.id and (started_once(card) or not state.tapped)
+    return (*queue[:n], replace(entry, began=None), *queue[n + 1:]) if off else queue
 
 
 def _bar_full(town: Town) -> Economy:
     """The hands are free as a rule's run of a line is done, so that the rules are read again."""
     now = bar_now(town.economy)
-    return town.economy if now is None or not _gone(town, now) else barless(town.economy, now.card)
+    return town.economy if now is None or left(town, now) and not _gone(town, now) else barless(town.economy, now.card)
 
 
 def _handed_back(town: Town) -> Economy:
@@ -113,13 +129,7 @@ def _queued(town: Town, queue: tuple[Queued, ...]) -> Town:
 def _gone(town: Town, entry: Queued) -> bool:
     if isinstance(entry, QueuedTap):
         return finished(state_of(town.economy, entry.card), town.plan.catalogue.cards[entry.card])
-    return isinstance(entry, QueuedRun) and (retired(town, entry.card) or not left(town, entry))
-
-
-def _done(town: Town, entry: Queued) -> bool:
-    if isinstance(entry, QueuedTap):
-        return state_of(town.economy, entry.card).stage >= entry.until
-    return isinstance(entry, QueuedMix) and is_there(town, entry.until)
+    return isinstance(entry, QueuedRun) and retired(town, entry.card)
 
 
 def _next(town: Town) -> Economy:
@@ -135,7 +145,7 @@ def _next(town: Town) -> Economy:
         return town.economy
     if isinstance(head, QueuedRun):
         return tapped(town, card.id) if can_begin(town, card.id) else town.economy
-    return _tapped(town, card.id) if _tappable(town, card) else town.economy
+    return _tapped(begin(town, head), card.id) if _tappable(town, card) else town.economy
 
 
 def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
@@ -158,7 +168,7 @@ def called(town: Town) -> Economy:
         if _away(town, card):
             continue
         if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
-            return tapped(town, card.id)
+            return tapped(town, card.id, ruled=True)
         if _tappable(town, card) and (card.passes or _free(town, day, n)):
             return _tapped(town, card.id)
     return town.economy

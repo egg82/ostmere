@@ -17,9 +17,9 @@ from ..settling.spans import moved, reaches
 from ..shares import NONE, WHOLE, Worker
 from ..skills.tops import faster
 from ..stages import runs_by_tap, held_word
-from ..state import Day, Economy, Queued, QueuedRun, TapRule
+from ..state import Day, Economy, Queued, QueuedMix, QueuedRun, QueuedTap, TapRule
 from ..stores import Town, amount_in, line_use
-from .days import stores_on
+from .days import same_job, stores_on
 
 HOUR = 3600
 SHORTEST = 300
@@ -133,13 +133,16 @@ def _begun(town: Town, entry: QueuedRun) -> QueuedRun:
     return replace(entry, of=length(town, entry if entry.done else replace(entry, of=0)))
 
 
-def tapped(town: Town, card: CardId) -> Economy:
-    """The line has the hands, and goes on from what is done of its bar. The first entry of the queue that runs it counts, if one does."""
+def tapped(town: Town, card: CardId, ruled: bool = False) -> Economy:
+    """The line has the hands, and goes on from what is done of its bar. The first entry of the queue that runs it counts that, or `Day.bars` if
+    a rule asks: its round is none of the entry's times."""
     economy = town.economy
     day = economy.days.get(PLAYER, Day(None))
     n = next((n for n, entry in enumerate(economy.orders.queue) if isinstance(entry, QueuedRun) and entry.card == card), None)
-    if n is None:
-        return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card, bars={card: 0, **day.bars})})
+    if n is None or ruled:
+        bars = {**day.bars, card: rest_of(economy, card).done}
+        queue = tuple(replace(e, done=0, of=0) if at == n and isinstance(e, QueuedRun) else e for at, e in enumerate(economy.orders.queue))
+        return replace(economy, days={**economy.days, PLAYER: replace(day, tap=card, bars=bars)}, orders=replace(economy.orders, queue=queue))
     queue = tuple(_begun(town, replace(entry, done=entry.done + day.bars.get(card, 0))) if at == n and isinstance(entry, QueuedRun) else entry
                   for at, entry in enumerate(economy.orders.queue))
     return replace(barless(economy, card, tap=card), orders=replace(economy.orders, queue=queue))
@@ -252,11 +255,25 @@ def untapped(economy: Economy) -> Economy:
     return replace(economy, days={**economy.days, PLAYER: replace(economy.days[PLAYER], tap=None)})
 
 
-def sent_again(was: tuple[Queued, ...], queue: tuple[Queued, ...]) -> tuple[Queued, ...]:
-    """The player's new list, in which each run has the count that the same one of its line had in the old."""
-    counts = dict[CardId, list[QueuedRun]]()
-    for entry in was:
-        if isinstance(entry, QueuedRun):
-            counts.setdefault(entry.card, []).append(entry)
-    return tuple((counts[entry.card].pop(0) if counts.get(entry.card) else QueuedRun(entry.card)) if isinstance(entry, QueuedRun) else entry
-                 for entry in queue)
+def sent_again(economy: Economy, queue: tuple[Queued, ...]) -> tuple[Queued, ...]:
+    """The player's new list. What the game keeps of an entry goes over to the same job's in it, in their order. The one that is under way and
+    those that an answer picked stay where they were, with one time at least, whatever the list says of them."""
+    now, missing = running(economy), 0
+    fixed, sent = list[tuple[int, Queued]](), list(queue)
+    fresh = [True] * len(sent)
+    for n, old in enumerate(economy.orders.queue):
+        at = next((i for i, new in enumerate(sent) if fresh[i] and same_job(old, new)), None)
+        stays = now is not None and now[0] == n or isinstance(old, QueuedTap) and (old.began is not None or old.answered)
+        if at is not None:
+            new = sent[at]
+            sent[at] = old if isinstance(old, QueuedMix) or isinstance(new, QueuedMix) else replace(old, times=max(1, new.times))
+            fresh[at] = False
+        if stays:
+            fixed.append((n - missing, (old if isinstance(old, QueuedMix) else replace(old, times=1)) if at is None else sent.pop(at)))
+            if at is not None:
+                fresh.pop(at)
+        elif at is None:
+            missing += 1
+    for n, entry in fixed:
+        sent.insert(n, entry)
+    return tuple(sent)
