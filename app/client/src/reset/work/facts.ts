@@ -56,6 +56,16 @@ export function fullOf(view: View, card: string): Full[] {
   return Array.from(by.values());
 }
 
+/** The full store that the hands' row says, however many there are: the first in the order of the mix that runs (SC43). */
+export function firstFull(view: View): Full | undefined {
+  const parts = view.mixes.find((m) => m.mix === view.days[0]?.running)?.parts ?? [];
+  const at = (f: Full): number => {
+    const n = parts.findIndex((p) => p.kind === "card" && p.card === f.card);
+    return n < 0 ? parts.length : n;
+  };
+  return wastes(view).sort((a, b) => at(a) - at(b))[0];
+}
+
 /** How fast a full store wastes it. */
 export function wastedText(ctx: ScreenContext, waste: Full): string {
   const n = itemsRate(waste.wasted * HOUR);

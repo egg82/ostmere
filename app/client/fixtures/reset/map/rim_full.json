@@ -2834,6 +2834,10 @@
     "text": "{n} {item} an hour wasted"
    },
    {
+    "word": "hands_wasted",
+    "text": "There's no room for more {item}, and somebody is still working on it."
+   },
+   {
     "word": "goal_in",
     "text": "in {d}"
    },

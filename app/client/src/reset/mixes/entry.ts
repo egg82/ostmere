@@ -2,7 +2,7 @@
 import { el, keyed, setText } from "../../ui/dom";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
-import { inHand } from "../work/facts";
+import { firstFull, inHand } from "../work/facts";
 import { hueOf } from "./bar";
 import type { Drafts } from "./drafts";
 import { nameOf } from "./facts";
@@ -66,8 +66,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     }));
   }
 
-  function drawState(says: DaySays, job: string): void {
-    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped]] as const;
+  function drawState(says: DaySays, job: string, full: string): void {
+    const said = [["hands-job", job], ["hands-then", says.then], ["hands-draft", says.mix ? says.draft : ""], [says.stands ? "hands-idle idle-said" : "hands-idle", says.idle], ["day-over", says.over], ["hands-status", says.stopped], ["hands-wasted", full]] as const;
     state.replaceChildren(...said.filter(([, text]) => text !== "").flatMap(([name, text]) => [el("span", name, text), " "]));
     state.hidden = state.children.length === 0;
   }
@@ -98,7 +98,8 @@ export function dayEntry(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
       drawParts(says.mix === null
         ? says.parts.map((name, i) => ({ key: `${i} ${name}`, name, share: null, faded: false }))
         : (runs?.parts ?? []).map((p, i) => ({ key: JSON.stringify(refOf(p)), name: nameOf(view, runs!, refOf(p)), share: p.share, faded: says.mix!.parts[i]?.faded ?? false })));
-      drawState(says, by ? "" : inHand(view)?.name ?? "");
+      const full = firstFull(view);
+      drawState(says, by ? "" : inHand(view)?.name ?? "", full ? ctx.word("hands_wasted", { item: full.name }) : "");
       mixes.draw(view, owner);
       if (mix.hidden || node.hidden) mixes.shut();
     },
