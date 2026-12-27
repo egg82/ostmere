@@ -1,28 +1,27 @@
-"""The first rounds of a line that a tap gives the player's hands are short (863), where its whole round is under an hour (867). Each brings and takes what its whole piece does,
-and the hands count for as many times more while they are on it, so nothing that is worked out by the hand-hour changes."""
+"""Every round of an everyday job takes as long as its work, the first as the hundredth. A save from when the first four by hand were short
+may have one under way, and it runs out as it was: the hands count for as many times more while they are on it."""
 import math
-from collections.abc import Mapping
 from dataclasses import replace
 from fractions import Fraction
 
 from ...design.cards import Card
 from ...design.ids import PLAYER
+from ...engine.core.ids import CardId
 from ..stages import runs_by_tap
 from ..state import Day, Economy
 
-LASTS = (20, 45, 90, 180)
-"""Seconds of each, from a job's first round by hand on."""
-BY_HAND = "by_hand:"
-"""A tally by job: how many of these are done. It stands still once all of them are."""
+
+def short_of(economy: Economy, card: Card) -> int | None:
+    """The seconds of the short round of the line that such a save has under way. Only a line of which an hour of hands makes more than
+    one thing had any."""
+    if card.standing is None or not runs_by_tap(card) or card.standing.makes[0][1] <= 1:
+        return None
+    return economy.short_rounds.get(card.id)
 
 
-def lasts(tallies: Mapping[str, int], card: Card) -> int | None:
-    """The seconds of the round by hand that the job is on or that comes next. None for one that is as long as its work: every everyday job
-    that is no line, and a line of which an hour of hands makes no more than one thing. That is as the sheet has it, before any skill, so
-    a level gained on the way changes nothing."""
-    done = tallies.get(BY_HAND + card.id, 0)
-    short = card.standing is not None and runs_by_tap(card) and card.standing.makes[0][1] > 1
-    return LASTS[done] if short and done < len(LASTS) else None
+def not_short(economy: Economy, card: CardId) -> Economy:
+    """The line's next round is a whole one."""
+    return replace(economy, short_rounds={name: n for name, n in economy.short_rounds.items() if name != card})
 
 
 STEPS = ((10, 6), (20, 12), (30, 24))
@@ -34,9 +33,6 @@ def steps(work: Fraction) -> int:
     return max(math.ceil(work), *(min(math.ceil(work * 60 / minutes), most) for minutes, most in STEPS))
 
 
-def one_more(economy: Economy, card: Card) -> Economy:
-    """The job's round is done. It counts if the player's hands were on it by a tap."""
-    if economy.days.get(PLAYER, Day(None)).tap != card.id or lasts(economy.tallies, card) is None:
-        return economy
-    name = BY_HAND + card.id
-    return replace(economy, tallies={**economy.tallies, name: economy.tallies.get(name, 0) + 1})
+def ran_out(economy: Economy, card: CardId) -> Economy:
+    """The line's run is done. A short round goes with it if the player's hands were on it by a tap."""
+    return not_short(economy, card) if economy.days.get(PLAYER, Day(None)).tap == card else economy

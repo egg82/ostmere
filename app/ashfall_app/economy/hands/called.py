@@ -5,7 +5,7 @@ from dataclasses import replace
 from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
-from ..cardlife.run_in import one_more
+from ..cardlife.run_in import ran_out
 from ..cards import all_day, started, state_of
 from ..limits import rule_lines
 from ..settling.finishing import finishing
@@ -72,7 +72,7 @@ def _left(town: Town) -> Economy:
         return economy
     ended = now is not None and not left(town, now[1])
     if ended and now and now[1].of:
-        economy = one_more(economy, town.plan.catalogue.cards[now[1].card])
+        economy = ran_out(economy, now[1].card)
     counted_off = one_off(economy.orders.queue, now[0]) if ended and now else economy.orders.queue
     for n in reversed(range(len(counted_off))):
         counted_off = _stage_off(town, counted_off, n)

@@ -10,7 +10,7 @@ from ...design.conditions import Facts
 from ...design.ids import OPENING, PLAYER, PersonId
 from ...engine.core.ids import CardId, StoreId
 from ...engine.core.units import RATE_SCALE
-from ..cardlife.run_in import lasts
+from ..cardlife.run_in import not_short, short_of
 from ..limits.floors import spare
 from ..limits.rooms import has_begun, has_room, room_turns
 from ..settling.spans import moved, reaches
@@ -53,25 +53,24 @@ def _bar(town: Town, card: Card, shortest: int) -> int:
 
 def length(town: Town, entry: QueuedRun) -> int:
     """The bar of this run. One with work done and no length kept began in the opening, so it is its record's, whatever stretch the card is
-    of now. One of the short first rounds has one whole thing in it."""
+    of now. A short round of an old save has one whole thing in it."""
     card = town.plan.catalogue.cards[entry.card]
     if entry.of or entry.done and by_sheet(card, town.facts):
         return entry.of or by_sheet(card, town.facts)
-    return _bar(town, card, 0) if lasts(town.economy.tallies, card) else whole(town, card)
+    return _bar(town, card, 0) if short_of(town.economy, card) else whole(town, card)
 
 
 def quicker(town: Town, card: Card) -> Fraction:
-    """How many times the player's hands count on the round that a tap has them on, or would have, so that it lasts as long as it is to.
-    A run that began by the opening's record goes on at its own pace."""
+    """How many times the player's hands count on the round that a tap has them on, or would have: more than once only on a short round of
+    an old save, so that it lasts as long as it was to."""
     run = rest_of(town.economy, card.id)
-    begun = not run.of and (run.done > 0 or has_hands(town.economy, card.id))
-    if (seconds := lasts(town.economy.tallies, card)) is None or begun:
+    if not run.of or (seconds := short_of(town.economy, card)) is None:
         return WHOLE
-    return max(WHOLE, length(town, run) / (seconds * RATE_SCALE * _pace(town, card)))
+    return max(WHOLE, run.of / (seconds * RATE_SCALE * _pace(town, card)))
 
 
 def seconds(town: Town, card: Card, work: int) -> int:
-    """So much of a round by hand as the screen says it: hand-seconds, and of a short first round the seconds it takes (863)."""
+    """So much of a round by hand as the screen says it: hand-seconds, and of a short round of an old save the seconds it takes."""
     times = quicker(town, card)
     return int(work / (WHOLE if times == WHOLE else times * _pace(town, card)) / RATE_SCALE)
 
@@ -136,7 +135,10 @@ def _begun(town: Town, entry: QueuedRun) -> QueuedRun:
 def tapped(town: Town, card: CardId, ruled: bool = False) -> Economy:
     """The line has the hands, and goes on from what is done of its bar. The first entry of the queue that runs it counts that, or `Day.bars` if
     a rule asks: its round is none of the entry's times."""
-    economy = town.economy
+    economy, rest = town.economy, rest_of(town.economy, card)
+    if not (rest.done or rest.of or has_hands(economy, card)):
+        economy = not_short(economy, card)
+        town = replace(town, economy=economy)
     day = economy.days.get(PLAYER, Day(None))
     n = next((n for n, entry in enumerate(economy.orders.queue) if isinstance(entry, QueuedRun) and entry.card == card), None)
     if n is None or ruled:

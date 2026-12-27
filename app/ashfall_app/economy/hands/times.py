@@ -11,7 +11,7 @@ from ...design.ids import OPENING, PLAYER
 from ...engine.core.ids import CardId
 from ...engine.core.segments import Segment
 from ...engine.core.units import QUANTITY_SCALE, RATE_SCALE
-from ..cardlife.run_in import lasts
+from ..cardlife.run_in import short_of
 from ..cards import state_of, work_of
 from ..settling.notch import next_notch
 from ..settling.spans import moved, reaches
@@ -94,8 +94,8 @@ def fill_of(town: Town, each: Each, card: Card) -> Segment | None:
 
 def round_now(town: Town, each: Each, card: Card) -> tuple[int, int] | None:
     """The hand-seconds done of the round that the player's mix is on, and when it ends; of a later stretch's line, of a tap's too. None
-    where they have no hands on the line, and for a mix's while the line's round by hand is a short one: the two have no one length."""
-    if lasts(town.economy.tallies, card) is not None and not has_hands(town.economy, card.id):
+    where they have no hands on the line, and for a mix's while a short round of an old save is under way: the two have no one length."""
+    if short_of(town.economy, card) is not None and not has_hands(town.economy, card.id):
         return None
     if card.stretch == OPENING and (times_done(town.economy, card, town.facts) is None or running(town.economy) or bar_now(town.economy)):
         return None
@@ -106,8 +106,8 @@ def round_now(town: Town, each: Each, card: Card) -> tuple[int, int] | None:
 
 
 def bar_shown(town: Town, each: Each, card: Card) -> int:
-    """The seconds of the round that hands are on, or else of the one that a tap would begin, which is what it says while that is a short one."""
-    if lasts(town.economy.tallies, card) is None and (on := round_on(town, each, card)):
+    """The seconds of the round that hands are on, or else of the one that a tap would begin, which is what it says while a short one is under way."""
+    if short_of(town.economy, card) is None and (on := round_on(town, each, card)):
         return on[1] // RATE_SCALE
     return seconds(town, card, length(town, rest_of(town.economy, card.id)))
 
