@@ -19,6 +19,7 @@ from ....economy.plan import NIGHTFALL
 from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
+from ....economy.shares import NONE
 from ....economy.state import Day, TapRule
 from ....economy.stores import NO_CAP, STRIPS, cap
 from ....engine.core.ids import CardId, StoreId
@@ -100,6 +101,22 @@ def _carted(taken: list[tuple[str, Fraction]], there: int, rate: Fraction) -> li
     return out
 
 
+def _takers(d: Desk, store: StoreId, taken: Iterable[tuple[str, int]]) -> list[tuple[str, Fraction]]:
+    """Who takes of it a load at a time, and each one's pace: the carts, then a rule's loads."""
+    return [*((source, Fraction(n, 24 * QUANTITY_SCALE)) for source, n in taken), *next_loads(d, d.at, store)]
+
+
+def _carts(d: Desk, store: StoreId) -> list[tuple[str, int]]:
+    return [(str(source), n) for source, of, n in leaving(d.at.town) if of == store]
+
+
+def lost_share(d: Desk, store: StoreId) -> Fraction:
+    """How much of what a full store has no room for is lost. What loads take of it is made again, and only the rest goes to waste."""
+    over = sum((line.want - line.gets for line in d.at.table.lines if line.store == store and line.want > line.gets), NONE)
+    used = sum((by for _, by in _takers(d, store, _carts(d, store))), NONE)
+    return max(over - used, NONE) / over if over else NONE
+
+
 def passing_loads(d: Desk, at: Instant, store: StoreId, there: int, top: int | None, total: Fraction) -> Fraction:
     """What lying loads bring it that its times leave out: of a load that ends before the store is at `top`, with no rule to lay the next."""
     now = d.save.economy.time
@@ -137,15 +154,19 @@ def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction,
 
 def store_view(d: Desk, store: StoreId) -> StoreView:
     economy, shown = d.save.economy, {c.id for c in d.cards}
-    lines = [line for line in d.at.table.lines if line.store == store and line.gets]
+    held_now, top = economy.stores.get(store), _limit(d, store)
+    # a full store that loads take of is filled again as they do
+    back = 1 - lost_share(d, store) if held_now and held_now.start_value == top else NONE
+    lines = [(line.source, line.gets + back * max(line.want - line.gets, NONE)) for line in d.at.table.lines if line.store == store]
+    lines = [(source, gets) for source, gets in lines if gets]
     seg, new, rated = economy.stores.get(store), store not in d.real.page.looked.stores, store not in d.words.claims
     rate = d.at.table.rates.get(store, Fraction(0))
-    taken = [(str(source), n) for source, of, n in leaving(d.at.town) if of == store]
-    takers = [*((source, Fraction(n, 24 * QUANTITY_SCALE)) for source, n in taken), *next_loads(d, d.at, store)]
-    carts = _carted(takers, seg.start_value if seg else 0, rate)
+    taken = _carts(d, store)
+    carts = _carted(_takers(d, store, taken), seg.start_value if seg else 0, rate)
     ordered = [(str(source), n / (7 * 24)) for source, of, n in on_order(d.at.town) if of == store]
-    total = rate + sum(by for _, by in (*carts, *ordered))
-    of = _by_row(d, shown, (*((line.source, line.gets) for line in lines), *((source, by) for source, by in (*carts, *ordered) if by)))
+    filled = sum((gets for _, gets in lines), NONE) - sum((line.gets for line in d.at.table.lines if line.store == store), NONE)
+    total = rate + filled + sum(by for _, by in (*carts, *ordered))
+    of = _by_row(d, shown, (*lines, *((source, by) for source, by in (*carts, *ordered) if by)))
     rest = math.floor(of.pop(None, Fraction(0)) * RATE_SCALE)
     named = (*((source, math.floor(by * RATE_SCALE)) for source, by in of.items()), *(((None, rest),) if rest else ()))
     makes = tuple(card.id for card in d.cards if card.standing and any(s == store for s, _ in card.standing.makes))
@@ -155,7 +176,7 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     if not rated:
         return StoreView(store, None, Segment(economy.time, seg.start_value, 0, None), _limit(d, store), (), makes, (), None, None, new,
                          rated=rated)
-    top, there = _limit(d, store), seg.start_value
+    there = seg.start_value
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
     passing = passing_loads(d, d.at, store, there, top, total)

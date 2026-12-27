@@ -87,3 +87,13 @@ def test_with_a_rule_the_load_s_wood_is_net_of_what_the_next_takes(cutting: Save
     assert bare.now is not None and store.now is not None and not bare.carted
     assert store.now.rate == bare.now.rate and store.carted < 0, "the amount moves by the look's rate, and the figure has the take"
     assert (store.fills_at is None) == (store.now.rate + store.carted <= 0), "the time goes the way the figure says"
+
+
+def test_what_a_rule_s_loads_take_of_a_full_store_is_not_wasted(cutting: Save, made: Catalogue) -> None:
+    top = row(view(cutting, made), "damp_wood").cap
+    assert top is not None
+    shown = view(ruled(loaded(holding(cutting, "damp_wood", top / QUANTITY_SCALE), made)), made)
+    store, gathered = row(shown, "damp_wood"), row(view(cutting, made), "damp_wood").now
+    assert store.now is not None and gathered is not None and not store.now.rate
+    assert not [waste for day in shown.days for waste in day.full if waste[1] == "damp_wood"], "the loads take more than is gathered"
+    assert -gathered.rate < store.carted < 0, "the figure is what is gathered less what the loads take"
