@@ -126,7 +126,7 @@ export function ruleList(ctx: ScreenContext, toDay: ToDay): Shows {
     }
     if (list.moved !== null || list.now?.day.owner !== sent.owner) setText(place, "");
     const day = seenAs(list, sent, () => ++made);
-    const seen = list.now = { view, day };
+    const seen = list.now = { view: list.ahead.view(view), day };
     if (list.open !== null && list.open >= 0 && !found(list, list.open)) list.open = null;
     if (list.draft) offeredStill(ctx, list, view, list.draft);
     const holds = ol.contains(document.activeElement) ? document.activeElement as HTMLElement : null;

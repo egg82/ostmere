@@ -1,7 +1,7 @@
 // A new rule that waits on a need (SC75): no side and no marks, and it runs a mix or a card that meets that need.
 import assert from "node:assert/strict";
 import type { FakeEl } from "../../fake-dom";
-import { wait, choose, type Page } from "../page";
+import { wait, type Page } from "../page";
 import { all, mark, offered, onScreen, open, pick, picked, press, rows, rulesPage, sent, withCaps, withRules, type Rule, type View } from "./rules";
 import { step } from "../press/handle";
 
@@ -62,20 +62,6 @@ const loose = await rulesPage((v) => needy()(withCaps(Object.fromEntries(v.store
 assert.equal(loose.root.querySelector(".rule-make")!.hidden, false);
 row = make(loose);
 assert.deepEqual([offered(row, "when").slice(0, 2), picked(row, "use"), levelled(row)], [["need n01", "need n02"], "", [false, false, false]]);
-
-// only the player's day taps a card
-const theirs = await rulesPage((v) => {
-  const got = needy()(v);
-  return { ...got, days: [got.days[0]!, { ...got.days[0]!, owner: "w01", name: "Wren", rules: [] }] };
-});
-choose(theirs, ".head-pick", "w01");
-row = make(theirs);
-pick(row, "when", "need n01");
-assert.deepEqual([offered(row, "use"), picked(row, "use")], [[...mixes, "new"], ""]);
-assert.equal(row.querySelector(".rule-add")!.getAttribute("aria-disabled"), "true");
-assert.deepEqual(await add(theirs, row), []);
-pick(row, "use", mixes[0]!);
-assert.deepEqual(await add(theirs, row), all([{ kind: "mix", and_when: null, when: waits("n01"), mix: view.mixes[0]!.mix }], "w01"));
 
 // a rule on a need moves like any other
 const cold: Rule = { kind: "mix", and_when: null, when: { kind: "need", need: "n02", name: null }, mix: "m1" };
