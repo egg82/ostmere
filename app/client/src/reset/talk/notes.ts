@@ -11,6 +11,7 @@ import type { Action } from "../shell/actions";
 import type { ScreenContext, View } from "../shell/screen";
 import type { Press } from "../work/press";
 import { cross } from "./cross";
+import { cut, uncut, wordsOf } from "./fit";
 import { leads, linked, way } from "./leads";
 import { Mention } from "./mention";
 import { type Box, edgeOf, may, over, placeBy, pointAt, type Round, type Side, type Spot } from "./place";
@@ -65,10 +66,11 @@ export class Notes {
     this.box.hidden = true;
     document.body.append(this.box, this.say);
     const again = (): void => { window.setTimeout(() => this.draw(), 0); };
-    document.addEventListener("scroll", () => this.scroll(), true);
+    // a scroll inside the note is none of the page's
+    document.addEventListener("scroll", (e) => { if (!this.box.contains(e.target as Node)) this.scroll(); }, true);
     this.box.addEventListener("click", (e) => { if (!(e.target as Element).closest("button")) this.toThing(); });
     this.box.addEventListener("keydown", (e) => {
-      if (!(e.target as Element).matches(".note-words") || (e.key !== "Enter" && e.key !== " ")) return;
+      if (!(e.target as Element).matches('.note-words[role="button"]') || (e.key !== "Enter" && e.key !== " ")) return;
       e.preventDefault();
       this.toThing();
     });
@@ -143,9 +145,10 @@ export class Notes {
     if (!this.place(due)) { this.box.hidden = true; return false; }
     this.waited.found(n.line);
     this.light(view, due);
-    const words = this.box.querySelector(".note-words")!;
+    const words = wordsOf(this.box);
     const button = EDGE[due.at] !== undefined && !words.querySelector(".way");
-    for (const [name, value] of [["role", "button"], ["tabindex", "0"]] as const) if (button) words.setAttribute(name, value); else words.removeAttribute(name);
+    if (button) words.setAttribute("role", "button"); else words.removeAttribute("role");
+    if (button || this.box.classList.contains("long")) words.setAttribute("tabindex", "0"); else words.removeAttribute("tabindex");
     if (!this.told.has(n.line)) this.say.textContent = n.text;
     this.told.add(n.line);
     this.mention.shown(n);
@@ -168,6 +171,7 @@ export class Notes {
     words.append(...(go ? [way(go, n.text, (g) => { this.dismiss(ctx, n.line); g(); })] : linked(ctx, view, n.text, n.links)));
     this.box.dataset["note"] = n.line;
     this.box.replaceChildren(words, cross(ctx, () => this.dismiss(ctx, n.line)));
+    this.box.classList.remove("long");
   }
 
   /** The cross. The keyboard, which was on it, goes to the thing. */
@@ -207,6 +211,7 @@ export class Notes {
     const room = rectOf(lines), last = lines.lastElementChild;
     const under = [document.querySelector<HTMLElement>(".scene-box .who-card:not([hidden])"), strip.querySelector<HTMLElement>(":scope > .stop-lesson")];
     this.box.style.width = `${Math.min(WIDTHS[0]!, room.width)}px`;
+    uncut(this.box);
     const spot: Spot = { left: room.left, top: rectOf(strip).top + rectOf(strip).height - this.size().height - MARGIN, side: "over" };
     const box = { ...spot, ...this.size() };
     if (spot.top < (last ? rectOf(last).top + rectOf(last).height : room.top) + MARGIN || spot.top + box.height > screen.top + screen.height
@@ -229,14 +234,20 @@ export class Notes {
       const box = { ...spot, ...this.size() };
       if (may(box, by, round) && (scrolling || !round.ready?.some((r) => !over(r, by) && over(box, r)))) { this.put(spot, by, points); return true; }
     }
+    const words = wordsOf(this.box), read = words.scrollTop;
+    const size = (width: number): void => {
+      this.box.style.width = `${Math.min(width, round.screen.width)}px`;
+      cut(this.box, by, round);
+    };
     let best: { spot: Spot; cost: number; width: number } | null = null;
     for (const width of WIDTHS) {
-      this.box.style.width = `${Math.min(width, round.screen.width)}px`;
+      size(width);
       const found = placeBy(by, this.size(), round, EDGE[at], this.waited.through(due.n.line));
       if (found && (!best || found.cost < best.cost)) best = { ...found, width };
     }
     if (!best) { this.stood = null; return false; }
-    this.box.style.width = `${Math.min(best.width, round.screen.width)}px`;
+    size(best.width);
+    words.scrollTop = read;
     this.put(best.spot, by, points);
     this.stood = { due, from: { left: by.left, top: by.top, width: by.width, height: by.height }, spot: best.spot };
     return true;

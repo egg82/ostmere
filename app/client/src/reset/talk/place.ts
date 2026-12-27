@@ -31,6 +31,22 @@ function past(box: Box, down: boolean, never: readonly Box[]): Box {
   }
 }
 
+/** How tall a box this wide may be beside this thing. `most`: the tallest stretch between what is never covered, less the thing where
+ *  it lies in one. `here`: the most under or over the thing where it now stands. */
+export function roomFor(thing: Box, width: number, { screen, never }: Round): { most: number; here: number } {
+  const left = within(thing.left + (thing.width - width) / 2, screen.left, screen.left + screen.width - width), end = screen.top + screen.height;
+  const bars = never.filter((n) => n.left < left + width && left < n.left + n.width).sort((a, b) => a.top - b.top);
+  let from = screen.top, most = 0, here = 0;
+  for (const bar of [...bars, { top: end, height: 0 }]) {
+    const to = Math.min(bar.top, end), foot = thing.top + thing.height;
+    const on = thing.height > 0 && thing.top < to && from < foot;
+    most = Math.max(most, to - from - (on ? thing.height + GAP : 0));
+    here = Math.max(here, thing.height > 0 ? Math.max(to - Math.max(from, foot + GAP), Math.min(to, thing.top - GAP) - from) : to - from);
+    from = Math.max(from, bar.top + bar.height);
+  }
+  return { most, here };
+}
+
 /** The best spot for a box of this size and its cost: how many things to tap it covers, of those alike how many headings, and more
  *  than all of the things to tap where it stands past a bar and not right beside the thing. A place over what can be pressed is for
  *  one that has `waited` alone, and costs more than any that leaves it all clear. Null: no side has a place, and the note waits. */
