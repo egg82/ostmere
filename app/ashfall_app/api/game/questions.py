@@ -1,6 +1,6 @@
 """A question, its answers, and an answer that can still be changed."""
 from .base import HandSeconds, Id, Price, Thing, Wire, Words
-from .words import Link
+from .words import Beside, Link
 from .work import Block
 
 
@@ -54,12 +54,14 @@ class Question(Wire):
 
 
 class Changeable(Wire):
-    """An answer that can still be changed. It is on the page of the person or place it is about, never with the open questions."""
+    """An answer that can still be changed. Its row is on what it changes or else with whoever asked, never with the open questions."""
 
     question: Id
     place: Id
-    person: Id | None
-    """On this person's page. Null: on the place's."""
+    beside: Beside
+    """Where its row stands (SC85): a store, a card, a place or a person."""
+    asks: list[Thing]
+    """The people who asked, of those the player has met."""
     paragraphs: list[Words]
     answers: list[Answer]
     told: Words | None

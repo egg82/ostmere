@@ -211,7 +211,11 @@
    {
     "question": "q4",
     "place": "l1",
-    "person": null,
+    "beside": {
+     "to": "place",
+     "id": "l1"
+    },
+    "asks": [],
     "paragraphs": [
      "Who keeps the key to the paint shed?"
     ],
@@ -269,7 +273,11 @@
    {
     "question": "q4",
     "place": "l1",
-    "person": "p00",
+    "beside": {
+     "to": "person",
+     "id": "p00"
+    },
+    "asks": [],
     "paragraphs": [
      "Who keeps the key to the paint shed?"
     ],

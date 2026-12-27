@@ -20,7 +20,7 @@ from .cards import cards
 from .head.counted import counted
 from .head.seasons import season
 from .kept import halves
-from .leads import on_screen
+from .leads import on_screen, rows_beside
 from .map.sheets import sheets
 from .desk import TOWN, Desk, desk
 from .folk import townsfolk
@@ -38,9 +38,9 @@ def _away_on(d: Desk) -> CardId | None:
 
 def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None = None) -> View:
     d = desk(save, catalogue, seam)
-    asked, jobs, stores, days, bar = questions.asked(d), cards(d), head.stores(d), hands.days(d), hands.bar(d)
-    skills = head.skills(d, jobs)
-    there, tabs = places(d), screens(d)
+    jobs, stores, there, folk, open_parts = cards(d), head.stores(d), places(d), townsfolk(d), opened(d)
+    asked, days, bar = questions.asked(d, rows_beside(jobs, there, stores, folk, open_parts)), hands.days(d), hands.bar(d)
+    skills, tabs = head.skills(d, jobs), screens(d)
     needing = hands.rule_needs(d)
     felt = opened_up(d, head.felt(d), needing, days[0].rules, any(tab.screen is ScreenKind.RULES for tab in tabs))
     on = on_screen(jobs, asked, there, tabs)
@@ -55,7 +55,7 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
     held = [*(row.held for row in queue.rows if row.held), *(why for day in days for _, why in day.line_waits)]
     words: Mapping[str, str] = {**d.words.page, **questions.reasons(d, (*refusals, *held))}
     drawn = d.town_picture
-    town, costs, folk, raids = page_name(d, TOWN), bill(d), townsfolk(d), roads(d, there)
+    town, costs, raids = page_name(d, TOWN), bill(d), roads(d, there)
     lacked = [store for row in queue.rows for store, _, _ in row.lacks]
     assert town is not None, "the town's page always holds"
     return View(
@@ -63,4 +63,4 @@ def shown(save: Save, catalogue: Catalogue, seam: Seam, refusal: Refusal | None 
         questions=asked, day=bar, mixes=hands.mixes(d), orders=hands.orders(d), bill=costs, raids=raids, needs=(), words=words,
         town=town, names=names(d, jobs, asked, stores, ended, days, bar.claims, (*moved, *lacked), lines, [card for pair in greyed.values() for card in pair], [p.place for p in there], refusals, costs, [*(f.person for p in (drawn, scene.picture if scene else None, *(x.picture for x in there)) if p for f in p.figures)], folk, skills, raids, queue.rows),
         home=home, scene=scene, end=head.end(d), ended=ended, top_line=top, stood=stood, talk=talk, notes=said.notes(d, on), book=book(d, on), goal_links=() if goal_to is None else (goal_to,), goal_counts=counted(d),
-        picture=drawn, people=folk, places=there, map=sheets(d), sounds=sounds(d, {str(x.line) for x in lines}), screens=tabs, queue=queue, days=days, greyed_mixes=greyed, stop_lesson=lesson.owed(save.story), away_on=_away_on(d), finished_parts=hands.over(d, hands.mixes(d)), spare_mixes=hands.spare_mixes(d), halves=halves(d, refusals), felt=felt, rule_needs=needing, opened=opened(d), camp=head.camp(d), coming=coming(d))
+        picture=drawn, people=folk, places=there, map=sheets(d), sounds=sounds(d, {str(x.line) for x in lines}), screens=tabs, queue=queue, days=days, greyed_mixes=greyed, stop_lesson=lesson.owed(save.story), away_on=_away_on(d), finished_parts=hands.over(d, hands.mixes(d)), spare_mixes=hands.spare_mixes(d), halves=halves(d, refusals), felt=felt, rule_needs=needing, opened=open_parts, camp=head.camp(d), coming=coming(d))

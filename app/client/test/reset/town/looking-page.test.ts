@@ -7,7 +7,7 @@ import { page, payload, wait, type Page } from "../page";
 
 const hard = payload<Wire["Shown"]>("place/hard").view;
 const words = payload<Wire["BookShown"]>("book/visit_words");
-const changed = hard.changeable.find((c) => c.person !== null)!;
+const changed = hard.changeable.find((c) => c.beside.to === "person")!;
 const theirs = hard.people.find((p) => !hard.days.some((d) => d.owner === p.person))!.person;
 const unmet = hard.picture!.figures.find((f) => !hard.book.person_ids.includes(f.person))!.person;
 const nameOf = (id: string): string => hard.people.find((p) => p.person === id)!.name;
@@ -80,7 +80,7 @@ while (!all(p, ".book-line .way").some((w) => w.textContent === "Nothing")) awai
 const from = title(p);
 all(p, ".book-line .way").find((w) => w.textContent === "Nothing")!.click();
 await wait(10);
-assert.equal(title(p), nameOf(changed.person!));
+assert.equal(title(p), nameOf(changed.beside.id));
 assert.equal(all(p, ".book-leaf .changeable").length, 1);
 await back();
 assert.equal(title(p), from);

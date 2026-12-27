@@ -22,7 +22,7 @@ def people() -> list[p.Person]:
 
 
 def changeable(q: str, at: Thing, who: Thing | None, ask: str) -> qs.Changeable:
-    return qs.Changeable(question=q, place=at.id, person=who.id if who else None, paragraphs=[ask], told="She'll notice.", row_line=ask, in_full=[ask], answers=[
+    return qs.Changeable(question=q, place=at.id, beside=w.Beside(to=LinkTo.PERSON if who else LinkTo.PLACE, id=(who or at).id), asks=[], paragraphs=[ask], told="She'll notice.", row_line=ask, in_full=[ask], answers=[
         answer(9, "Orla", "She has it now.", stands=True), answer(10, "Nobody", "Leave it on the hook.", cost=[price(0, 2, 40)])])
 
 

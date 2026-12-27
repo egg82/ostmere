@@ -43,12 +43,12 @@ export function pageOf(view: View, link: To): Where | null {
   }
 }
 
-/** An answer that can still be changed is on the page of whoever or wherever it is about (SC20). */
+/** An answer that can still be changed is where its row stands (SC85). Somebody with a page in the Book has it there. */
 function changedAt(view: View, question: string): Where | null {
   const c = view.changeable.find((x) => x.question === question);
   if (!c) return null;
-  if (c.person === null) return c.place === null ? null : placeAt(view, c.place);
-  return partOpen(view, "book") && view.book.person_ids.includes(c.person) ? { page: "book", id: c.person } : whereIs(view, c.person);
+  const { to, id } = c.beside;
+  return to === "person" && partOpen(view, "book") && view.book.person_ids.includes(id) ? { page: "book", id } : pageOf(view, c.beside);
 }
 
 /** Null: what it names isn't on any page there is. */

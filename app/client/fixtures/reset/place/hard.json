@@ -98,7 +98,11 @@
    {
     "question": "q4",
     "place": "town",
-    "person": null,
+    "beside": {
+     "to": "place",
+     "id": "town"
+    },
+    "asks": [],
     "paragraphs": [
      "Who keeps the key to the paint shed?"
     ],
@@ -156,7 +160,11 @@
    {
     "question": "q5",
     "place": "l1",
-    "person": null,
+    "beside": {
+     "to": "place",
+     "id": "l1"
+    },
+    "asks": [],
     "paragraphs": [
      "Who has the key to the mill?"
     ],
@@ -214,7 +222,11 @@
    {
     "question": "q6",
     "place": "l1",
-    "person": "p01",
+    "beside": {
+     "to": "person",
+     "id": "p01"
+    },
+    "asks": [],
     "paragraphs": [
      "Who holds his ladder?"
     ],

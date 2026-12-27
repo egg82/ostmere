@@ -1,4 +1,4 @@
-// An answer that was given, on the page of the person or place it is about (SC20): a closed row with the question in one line and
+// An answer that was given, on the thing or person it is about (SC20, SC85): a closed row with the question in one line and
 // the answer that stands, which a tap opens to the whole of both. It never says what ends the chance. "Change" opens the question's
 // own page, where nothing is paid without the confirm.
 import type { Wire } from "../../api/reset";
@@ -16,9 +16,10 @@ export interface Fixed {
   fixed: true;
 }
 
-/** The ones for one page: a person's, or a place's own. */
-export function changeableOn(view: View, on: { person: string } | { place: string }): Wire["Changeable"][] {
-  return view.changeable.filter((c) => ("person" in on ? c.person === on.person : c.person === null && c.place === on.place));
+/** The ones whose row stands on this thing or person. */
+export function changeableOn(view: View, on: { store: string } | { card: string } | { person: string } | { place: string }): Wire["Changeable"][] {
+  const [to, id] = Object.entries(on)[0]!;
+  return view.changeable.filter((c) => c.beside.to === to && c.beside.id === id);
 }
 
 /** The questions whose rows are open. A page draws its rows again from nothing, so this is kept beside them. */

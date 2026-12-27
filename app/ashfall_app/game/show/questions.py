@@ -1,8 +1,8 @@
 """Questions that are open and answers that can still be changed (SC17 to SC21)."""
-from collections.abc import Iterable, Iterator
+from collections.abc import Container, Iterable, Iterator
 from fractions import Fraction
 
-from ...design.effects import Effect
+from ...design.effects import CardTarget, Effect, PersonTarget, PlaceTarget, StoreTarget
 from ...design.ids import ROW_OF, PersonId
 from ...design.records import Question, Slot
 from ...economy.changes import claimed
@@ -11,14 +11,28 @@ from ...story import questions
 from ...story.questions import Choice, Shown
 from ..actions import Refusal
 from ..answers import refused
+from ..told import Beside, LinkTo
 from ..views.book import Decided
 from ..views.choices import AnswerView, QuestionView
 from .desk import Desk
 
 
-def asked(d: Desk) -> tuple[QuestionView, ...]:
+def asked(d: Desk, there: Container[tuple[LinkTo, str]]) -> tuple[QuestionView, ...]:
     """While a scene is unread, an answer that never was changeable before it can't be told from one that was, so none is shown."""
-    return tuple(_question(d, q) for q in questions.shown(d.work) if q.asked is not None or not d.held)
+    return tuple(_question(d, q, there) for q in questions.shown(d.work) if q.asked is not None or not d.held)
+
+
+def _stands(q: Question, there: Container[tuple[LinkTo, str]]) -> Beside:
+    """On what the change names while that is on screen, else with whoever asked, else on the question's place, which it always has,
+    so that it can always be changed (SC85)."""
+    match q.on:
+        case StoreTarget(store): named = (Beside(LinkTo.STORE, store),)
+        case CardTarget(card): named = (Beside(LinkTo.CARD, card),)
+        case PlaceTarget(place): named = (Beside(LinkTo.PLACE, place),)
+        case PersonTarget(person): named = (Beside(LinkTo.PERSON, person),)
+        case None: named = ()
+    tried = (*named, *(Beside(LinkTo.PERSON, p) for p in q.who))
+    return next((at for at in tried if (at.to, at.id) in there), Beside(LinkTo.PLACE, q.place))
 
 
 def decided(d: Desk, person: PersonId) -> Iterator[Decided]:
@@ -49,13 +63,13 @@ def reasons(d: Desk, refusals: Iterable[Refusal]) -> dict[LineKey, str]:
     return {r.line: d.words.own.get(r.line) or d.line(r.line) for r in refusals if r.line is not None}
 
 
-def _question(d: Desk, shown: Shown) -> QuestionView:
+def _question(d: Desk, shown: Shown, there: Container[tuple[LinkTo, str]]) -> QuestionView:
     q, on = shown.question, shown.asked
     own = questions_lines(d, f"card:{q.id}", _taken(d, q))
     first = on.first.dawn if on else d.save.story.answered[q.id].at.dawn if q.id in d.save.story.answered else 0
     return QuestionView(
         question=q.id, lines=own, answers=tuple(_answer(d, c) for c in shown.choices), told=d.line(q.told) if q.told else None, change=on is None,
-        asks=tuple(p for p in q.who if p in d.met), place=q.place, about=None, asked_days=d.save.calendar.days - first,
+        asks=tuple(p for p in q.who if p in d.met), place=q.place, beside=_stands(q, there), asked_days=d.save.calendar.days - first,
         new=q.id not in d.real.page.looked.questions, again=on is not None and on.again, holds=d.line(q.holds) if q.holds else None,
         soon=q.left is not None and q.left.soon, links=(),
         row_line=_row(d, q) if on is None else None, in_full=_whole(d, q) if on is None else ())
