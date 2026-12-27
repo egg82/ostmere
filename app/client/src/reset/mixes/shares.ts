@@ -173,8 +173,13 @@ export const offers = (view: Pick<Wire["View"], "cards" | "mixes">, day: Wire["D
 /** A person in town, whose work is the town's while no mix is on their day (SC41). */
 export const ofTown = (view: Pick<View, "days">, day: View["days"][number]): boolean => day.kind === "person" && day.owner !== view.days[0]?.owner;
 
-/** The days that a page has a row or a name to pick for: a town mix has neither yet (SC72). */
-export const listedDays = (view: Pick<View, "days">): View["days"] => view.days.filter((d) => d.kind !== "town_mix");
+/** The days that a page has a row or a name to pick for: the player's, then the town mixes, then the others. The first town mix is
+ * among them only while somebody is on it. */
+export function listedDays(view: Pick<View, "days">): View["days"] {
+  const [own, ...others] = view.days, first = view.days.find((d) => d.kind === "town_mix");
+  const towns = others.filter((d) => d.kind === "town_mix" && (d !== first || d.person_ids.length > 0));
+  return own ? [own, ...towns, ...others.filter((d) => d.kind !== "town_mix")] : [];
+}
 
 /** The town mix that this person is on. */
 export function townMixOf(view: Pick<View, "days" | "people">, day: View["days"][number]): View["days"][number] | undefined {

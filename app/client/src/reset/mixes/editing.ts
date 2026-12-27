@@ -4,6 +4,7 @@ import type { Action } from "../shell/actions";
 import type { View } from "../shell/screen";
 import { Drafts, edited, fresh, type Draft } from "./drafts";
 import type { Asking } from "./editor/ask";
+import { firstTown } from "./editor/town";
 import { nameOf } from "./facts";
 import { alike, asideOf, evenly, holds, joined, kept, keyOf, linesOf, ofTown, offers, past, refOf, shareOf, withShare, type Part, type Ref } from "./shares";
 
@@ -22,6 +23,11 @@ export class Editing {
 
   get day(): Day {
     return this.view.days.find((d) => d.owner === this.owner) ?? this.view.days[0]!;
+  }
+
+  /** The day, where it is a town mix's: its name and its Delete are then the town mix's. */
+  get town(): Day | null {
+    return this.day.kind === "town_mix" ? this.day : null;
   }
 
   /** The one picked, or else the day's own. A day with none opens on a new mix, never on another day's. */
@@ -151,10 +157,12 @@ export class Editing {
   /** What the sheet that asks about the mix says. `after`: what was foreseen of it. */
   asked(asking: Asking["kind"], after: Wire["Preview"] | null): Asking {
     const { people, mixes, ruled } = this.users;
+    const town = this.town, first = firstTown(this.view);
+    if (asking === "delete" && town) return { kind: "delete", mix: town.name, ruled: false, users: [], to: town.person_ids.length > 0 ? first!.name : undefined };
     if (asking === "delete") return { kind: "delete", mix: this.mix.name, ruled, users: [...people, ...mixes] };
     const parts = this.draft.now;
     const even = past(parts, this.aside, (rest) => evenly(rest, this.finished));
-    return { kind: "more", name: this.nameIn(after), users: people, evenly: !alike(parts, even), saveNew: !this.stopped && kept(parts).length > 0, drop: !this.unsaved };
+    return { kind: "more", town: town !== null, name: town?.name ?? this.nameIn(after), users: people, evenly: !alike(parts, even), saveNew: !this.stopped && kept(parts).length > 0, drop: town ? town !== first : !this.unsaved };
   }
 
   private work(mix: string): Action[] {

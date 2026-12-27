@@ -1,4 +1,5 @@
 // The editor's requests: saving, naming and deleting a mix, one request after another, and where the page goes once they are in.
+import { firstTown } from "./town";
 import { el } from "../../../ui/dom";
 import type { Action } from "../../shell/actions";
 import { whyNot } from "../../shell/refusal";
@@ -51,6 +52,11 @@ export abstract class MixSends {
 
   /** A name is kept at once, with the mix as saved: what isn't saved stays a draft. */
   protected async rename(name: string): Promise<void> {
+    const town = this.now?.town;
+    if (town) {
+      if (name !== town.name) await this.send([{ kind: "name_town_mix", town_mix: town.owner, name: name || null }], null, () => {});
+      return;
+    }
     if (!this.now || name === (this.now.named ?? this.now.mix.name)) return;
     const { mix, unsaved } = this.now;
     if (unsaved) { this.now.named = name; this.redraw(); return; }
@@ -82,6 +88,15 @@ export abstract class MixSends {
 
   protected async drop(mix: string): Promise<void> {
     await this.send([{ kind: "delete_mix", mix }], mix, () => { this.now?.picked.forEach((id, o) => { if (id === mix) this.now?.picked.delete(o); }); this.asking = null; });
+  }
+
+  /** Yes to the sheet's Delete: the town mix whose page it is, or else the mix. */
+  protected async dropAsked(): Promise<void> {
+    if (!this.now) return;
+    const town = this.now.town?.owner;
+    if (town === undefined) return this.drop(this.now.mix.mix);
+    const first = firstTown(this.now.view)!.owner;
+    await this.send([{ kind: "delete_town_mix", town_mix: town }], null, () => { this.asking = null; this.owner = first; if (this.now) this.now.owner = first; });
   }
 
   /** One request after another, and `done` once all are in; `from` is the mix whose draft is sent. */
