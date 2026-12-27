@@ -10,7 +10,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS
 from ashfall_app.design.ids import PLAYER
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import CardShare, CardState, QueuedMix, QueuedRun, Trip
+from ashfall_app.economy.state import CardShare, CardState, QueuedRun, QueuedTap, Trip
 from ashfall_app.economy.stores import amount_in, put
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
@@ -115,9 +115,11 @@ def test_the_next_tap_goes_on_where_the_last_step_ended(town: Save, made: Catalo
 
 
 def test_a_short_round_keeps_the_hands_from_a_build(town: Save, made: Catalogue) -> None:
-    wood = did(town, made, round_of(town, WOOD))
-    both = did(wood, made, Send(CardId("field_track"), ()))
-    assert hands(both) == WOOD and [entry.times for entry in both.economy.orders.queue if not isinstance(entry, QueuedMix)] == [1, 1], "it waits in Next"
+    wood, track = did(town, made, round_of(town, WOOD)), CardId("field_track")
+    lacks = seen(wood, made, track).lacks
+    assert lacks and lacks.why is Why.BUSY and lacks.card == WOOD
+    after = did(wood, made, Send(track, ()))
+    assert hands(after) == WOOD and after.economy.orders.queue == (*wood.economy.orders.queue, QueuedTap(track))
 
 
 def test_a_dry_store_and_a_trip_refuse_it(town: Save, made: Catalogue) -> None:

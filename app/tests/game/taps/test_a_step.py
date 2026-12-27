@@ -16,7 +16,7 @@ from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import CardId, MixId
 from ashfall_app.engine.core.units import QUANTITY_SCALE as ONE
 from ashfall_app.engine.core.units import RATE_SCALE
-from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetQueue, SetRules
+from ashfall_app.game.actions import Action, RunMix, SaveMix, Send, SetQueue, SetRules, Why
 from ashfall_app.game.api import advance, view
 from ashfall_app.game.known import Seam
 from ashfall_app.game.save import Save, decode, encode
@@ -175,10 +175,10 @@ def test_a_town_is_never_taken_for_one_with_another_step(town: Save, made: Catal
 @pytest.mark.parametrize("busy", (TRACK, WATCH, SNARES))
 def test_a_step_and_a_round_are_finished_before_any_other_tap(town: Save, made: Catalogue, busy: CardId) -> None:
     save = on(did(town, made, round_of(town, SNARES) if busy == SNARES else Send(busy, ())), made, 60)
-    for action in (Send(FLOOR, ()), round_of(save, WOOD)):
-        got = did(save, made, action)
-        assert hands(got) == busy and got.economy.orders.queue[:1] == save.economy.orders.queue
-        assert [entry.times for entry in got.economy.orders.queue if not isinstance(entry, QueuedMix)] == [1, 1], "it waits in Next"
+    for action, card in ((Send(FLOOR, ()), FLOOR), (round_of(save, WOOD), WOOD)):
+        lacks, after = seen(save, made, card).lacks, did(save, made, action)
+        assert lacks and lacks.why is Why.BUSY and lacks.card == busy
+        assert hands(after) == busy and [e.card for e in after.economy.orders.queue if not isinstance(e, QueuedMix)] == [busy, card]
     assert seen(save, made, FLOOR).may_queue and hands(did(save, made, SetQueue((*save.economy.orders.queue, QueuedTap(FLOOR))))) == busy
 
 

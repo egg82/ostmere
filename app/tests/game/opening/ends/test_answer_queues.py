@@ -54,7 +54,8 @@ def test_a_job_under_way_has_the_hands_to_its_end_and_the_card_is_next() -> None
     play = asked(catalogue()[0])
     assert play.do(play.save.economy.time, Send(REST, ())), play.refused
     at = answered(play, "go")
-    assert play.save.economy.days[PLAYER].tap == REST and play.save.economy.orders.queue == (QueuedTap(WALK, answered=True),)
+    assert play.save.economy.days[PLAYER].tap == REST
+    assert play.save.economy.orders.queue == (QueuedTap(WALK, answered=True), QueuedTap(REST, began=0))
     done = finished(play, at + 4 * HOUR + 60)
     assert at < done[REST] and done[WALK] == done[REST] + 4 * HOUR
 

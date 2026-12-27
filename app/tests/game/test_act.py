@@ -9,7 +9,7 @@ from ashfall_app.design.effects import On, PersonTarget
 from ashfall_app.design.ids import PLAYER, BeatId, BillId, ConsumerId, CrewId, EffectId, PersonId, StateId
 from ashfall_app.design.records import StateDef, StateKind
 from ashfall_app.economy.cards import state_of
-from ashfall_app.economy.state import AmountMark, CardShare, MixRule, MixShare, OnStore, Otherwise, QueuedMix, ShareMark
+from ashfall_app.economy.state import AmountMark, CardShare, MixRule, MixShare, OnStore, Otherwise, QueuedTap, ShareMark
 from ashfall_app.economy.stores import amount_in
 from ashfall_app.engine.core.ids import AnswerId, CardId, MixId, OfferId, StoreId
 from ashfall_app.engine.core.units import units
@@ -194,7 +194,7 @@ def test_a_card_that_waits_for_its_tap_starts_at_that_instant() -> None:
     assert state_of(save.economy, CardId("chore")).work is None
     after = done(save, Send(CardId("chore"), ()))
     assert state_of(after.economy, CardId("chore")).work is not None
-    assert [entry.times for entry in done(after, Send(CardId("chore"), ())).economy.orders.queue if not isinstance(entry, QueuedMix)] == [2], "one step more"
+    assert done(after, Send(CardId("chore"), ())).economy.orders.queue == (QueuedTap(CardId("chore"), times=2, began=0),)
 
 
 def test_a_scene_read_to_its_end_isnt_shown_again() -> None:

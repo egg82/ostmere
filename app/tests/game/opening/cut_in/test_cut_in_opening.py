@@ -40,7 +40,7 @@ def test_the_cure_takes_the_hands_and_the_run_keeps_its_place_and_its_count() ->
     run = before.economy.orders.queue[0]
     assert before.economy.days[PLAYER].tap == LINE and isinstance(run, QueuedRun) and run.done > 0
     assert after.economy.days[PLAYER].tap == REST
-    assert after.economy.orders.queue == before.economy.orders.queue
+    assert after.economy.orders.queue == (QueuedTap(REST, began=0), *before.economy.orders.queue)
 
 
 @pytest.mark.parametrize("cut", [4, 12, 13, 33])
@@ -64,7 +64,7 @@ def test_a_line_whose_rule_is_off_keeps_its_count_and_gets_no_entry() -> None:
     got = act(replace(before, economy=economy), made, 3, Send(REST, ()), before.actions)
     assert isinstance(got, Done), got
     after = got.save.economy
-    assert (after.days[PLAYER].tap, after.days[PLAYER].bars, after.orders.queue) == (REST, {LINE: 2000}, ())
+    assert (after.days[PLAYER].tap, after.days[PLAYER].bars, after.orders.queue) == (REST, {LINE: 2000}, (QueuedTap(REST, began=0),))
 
 
 def test_a_meal_that_fills_by_a_rate_of_its_own_card_cuts_in_too() -> None:

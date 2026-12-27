@@ -66,6 +66,14 @@ def test_one_under_way_cannot_be_taken_out_of_the_queue_and_ends_its_round() -> 
     assert through(loop, 4 * HOUR).economy == through(lined(ONE), 4 * HOUR).economy and loop.economy.orders.queue == ()
 
 
+def test_the_one_under_way_cant_be_taken_out_and_one_that_waits_can() -> None:
+    """Three hands-hours of it: two are its round, and the mix has the third."""
+    loop = replace_queue(through(lined(ONE, POTS), HOUR))
+    assert on(loop) == {PLAYER: {"dig": 1}} and [e.card for e in loop.economy.orders.queue if isinstance(e, QueuedRun)] == ["dig"]
+    through(loop, 3 * HOUR)
+    assert (there(loop.economy, "stone"), there(loop.economy, "wood")) == (2, 1) and loop.economy.orders.queue == ()
+
+
 def test_it_begins_once_the_stores_hold_all_that_it_takes() -> None:
     """Four roots a run, and one comes in an hour. The player looks with one there."""
     loop = through(through(lined(POTS, made=FED), HOUR), 4 * HOUR)
