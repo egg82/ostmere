@@ -39,4 +39,4 @@
 {"name": "wattle, nails, flint, wire, tinder_fungus, the camp's level", "kind": "store", "at_b4": "End, and nothing is said. A later store with one of these names starts at 0.", "from": "app/ashfall_app/rules, days one and two"}
 {"name": "a rule on a card", "kind": "state", "at_b4": "One whose card goes on becomes a rule for a mix that is all that card, by its new name, at the same store level. One whose card ends stays on the Rules page, greyed, with its reason (SC75). No rule is ever dropped unseen.", "from": "app/ashfall_app/rules, days one and two"}
 {"name": "the day's number", "kind": "state", "at_b4": "2. Day 1 is the opening before its first night and Day 2 what comes after it, the hand-over included. Each dawn after that adds one. days: and visited: count from the hand-over.", "from": "path/act-1/words-and-ids.md"}
-{"name": "rest", "kind": "card", "at_b4": "Goes on under the same name, for anybody.", "from": "app/ashfall_app/rules/opening.toml"}
+{"name": "rest", "kind": "card", "at_b4": "Goes on as rest_town, for anybody. Its share and the rules that name it go with it.", "from": "app/ashfall_app/rules/opening.toml"}
