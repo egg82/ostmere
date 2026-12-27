@@ -188,8 +188,8 @@ def test_a_closed_crew_without_a_reason_is_found() -> None:
 @pytest.mark.parametrize(("change", "wrong"), [
     ({"on": [{"out": 1, "of": ["i-1/barn"], "slows": 10}]}, "need tired: there is no i-1/barn"),
     ({"on": [{"empty": "gold", "slows": 10}]}, "need tired: there is no gold"),
-    ({"met_by": ["rest", "nap"]}, "need tired: no card called nap"),
-    ({"met_by": []}, "card rest: it isn't in the list of what meets tired"),
+    ({"met_by": ["rest_town", "nap"]}, "need tired: no card called nap"),
+    ({"met_by": []}, "card rest_town: it isn't in the list of what meets tired"),
 ])
 def test_a_need_that_names_nothing_real_is_found(change: Record, wrong: str) -> None:
     rows, words = shared(ROOT, "needs"), shared(ROOT, "ui-words")
