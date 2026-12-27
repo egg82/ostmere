@@ -1,6 +1,6 @@
 """Accounts are answered side by side in one process, and their towns can be alike but for one thing. Each step of each gives what it gives with nothing
 kept from any other request."""
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from functools import cache
@@ -88,22 +88,21 @@ def alone(towns: list[str]) -> Alone:
     return asked
 
 
-def _wrong(towns: list[str], alone: Alone) -> int:
-    """How many steps came out another way than alone, where the first town is taken in turn with each that is alike."""
+def _wrong(towns: list[str], alone: Alone) -> Iterator[Step]:
+    """The steps that come out another way than alone, one by one, where the first town is taken in turn with each that is alike."""
     first, *others = towns
-    taken = list[tuple[str, Step, tuple[str, str]]]()
     for other in others:
         pair = [first, other]
         for step in STEPS:
             for i, text in enumerate(pair):
                 got = _shown(text, step)
-                taken.append((text, step, got))
+                if alone(text, step) != got:
+                    yield step
                 pair[i] = got[0]
-    return sum(alone(text, step) != got for text, step, got in taken)
 
 
 def test_towns_taken_in_turn_are_as_each_is_alone(towns: list[str], alone: Alone) -> None:
-    assert len(KEPT) == 3 and _wrong(towns, alone) == 0
+    assert len(KEPT) == 3 and not any(True for _ in _wrong(towns, alone))
 
 
 def test_a_part_of_the_story_left_out_of_what_facts_are_kept_by_is_seen(towns: list[str], alone: Alone, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -114,7 +113,7 @@ def test_a_part_of_the_story_left_out_of_what_facts_are_kept_by_is_seen(towns: l
     facts = KEPT[0]
     monkeypatch.setattr(facts, "_alike", but_states)
     monkeypatch.setattr(facts, "_last", ())
-    assert _wrong(towns, alone) > 0
+    assert any(True for _ in _wrong(towns, alone))
 
 
 @pytest.mark.parametrize("half", [0, 1])
