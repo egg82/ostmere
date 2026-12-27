@@ -7,6 +7,8 @@ from ...engine.core.ids import CardId, StoreId
 from ..cardlife.aside import set_aside
 from ..cards import all_day, started, state_of
 from ..limits import rule_lines
+from ..loads.laying import can_lay, laid, lay_turns
+from ..loads.lying import by_load
 from ..settling.finishing import finishing
 from ..settling.free import start_turns
 from ..settling.notch import stepped
@@ -146,7 +148,7 @@ def moving_turns(town: Town, table: Table) -> Iterable[int | None]:
 
 def marks(town: Town) -> list[tuple[StoreId, int]]:
     """What a store crosses as a rule comes on or lets go, or an entry is done or can begin, as measures.Turn."""
-    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *start_turns(town)]
+    return [*rule_lines.turns(town), *done_turns(town), *begin_turns(town), *start_turns(town), *lay_turns(town)]
 
 
 def called(town: Town) -> Economy:
@@ -157,7 +159,9 @@ def called(town: Town) -> Economy:
         if not isinstance(rule, TapRule) or not rule_holds(town, day, n):
             continue
         card = town.plan.catalogue.cards[rule.card]
-        if away(town, card):
+        if can_lay(town, card):
+            return laid(town, card)
+        if by_load(card) or away(town, card):
             continue
         if card.standing and not runs_by_tap(card) and not retired(town, card.id) and left(town, QueuedRun(card.id)) > 0 and can_begin(town, card.id) and _free(town, day, n):
             return tapped(town, card.id, ruled=True)

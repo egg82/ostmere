@@ -2124,7 +2124,7 @@ export interface components {
          * @description What the queue takes a card as. A rule that taps takes either.
          * @enum {string}
          */
-        Queueing: "tap" | "run";
+        Queueing: "tap" | "run" | "load";
         /** @description Engine units a second. Times 3600 and divided by 3600000, it is items an hour. */
         Rate: number;
         /**

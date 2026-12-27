@@ -8,6 +8,8 @@ from ..cardlife.comes_round import called_off
 from ..cardlife.parties import comes_off
 from ..cards import Wait, all_day, send, start, state_of, waits
 from ..changes import unlaid
+from ..loads.laying import laid
+from ..loads.lying import by_load
 from ..settling.finishing import rule_due, ruled_card, ruled_round
 from ..needs.cures import cures_shown
 from ..stages import counts_taps, started_once, takes_hands, under_way
@@ -74,6 +76,8 @@ def sent(town: Town, card: CardId, people: tuple[PersonId, ...]) -> Economy:
     """`send`, after the card that is cut in on has given up the hands. A tap for the hands is one time more in Next: in front and begun now, or
     last while a step or a round has them."""
     job = town.plan.catalogue.cards[card]
+    if by_load(job):
+        return laid(town, job)
     stops = not people and (job.stages is None or job.between is not None) and comes_off(town, job)
     if not people and counts_taps(job, town.facts):
         if waits_its_turn(town, job):

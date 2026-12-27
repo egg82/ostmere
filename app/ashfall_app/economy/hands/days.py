@@ -95,7 +95,7 @@ class MixRule:
 @dataclass(frozen=True)
 class TapRule:
     """While `when` holds, the card is tapped each time it can start, and a line of the mix has all of the hands. Only for the opening's
-    cards (ruling 462). On a store it holds at `at` too, as main's do."""
+    cards (ruling 462), and for background work, of which it lays a load. On a store it holds at `at` too, as main's do."""
 
     when: Waits
     card: CardId

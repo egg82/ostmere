@@ -20,6 +20,7 @@ from ..engine.core.units import QUANTITY_SCALE
 from .bill.lines import stopped
 from .cardlife.sick import nobody_left
 from .hands.gives import an_hour, shared
+from .loads.lying import draws_on, works
 from .limits.pools import from_ash, out_of_reach, pool_left, taken_in
 from .needs.felt import by_hand, filling, with_work
 from .limits.kinds import CART_DAYS, less_given, multiplies, stays_dark
@@ -199,13 +200,13 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
     assert work is not None
     by_itself = (work.by_itself or NONE) / work.makes[0][1] if work.makes else NONE
     pace = by_itself or (WHOLE if has_a_share else NONE)
-    if not pace or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
+    if not pace or not works(town.economy.stores, card) or not town.facts.holds(card.when) or work.retired_by is not None and town.facts.holds(work.retired_by):
         return None
     rates = tuple(e for e in town.plan.on_card.get(card.id, ()) if acts_now(town, e))
     made, given = an_hour(work, rates)
     first_made = made[work.makes[0][0]] if work.makes else NONE
     pace *= WHOLE if by_itself else faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
-    takes, makes = {s: n * pace * first_made for s, n in work.takes}, {s: n * pace for s, n in given.items() if n}
+    takes, makes = {s: n * pace * first_made for s, n in draws_on(card)}, {s: n * pace for s, n in given.items() if n}
     moves = {**takes, **makes}
     for effect in town.plan.with_use.get(card.id, ()):
         if acts(town, effect):
@@ -215,8 +216,7 @@ def line_use(town: Town, card: Card, has_a_share: bool) -> Use | None:
                     side = makes if n > 0 else takes
                     came = shared(store, n * count, rates) if n > 0 and effect.on is On.YIELD else abs(n) * count
                     side[store] = side.get(store, NONE) + came
-    carries = (work.makes[0][0], work.out_of) if work.out_of else None
-    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself, carries=carries)
+    return Use(card.id, tuple(takes.items()), tuple(makes.items()), not by_itself, carries=(work.makes[0][0], work.out_of) if work.out_of else None)
 
 
 def cap(town: Town, store: StoreId) -> int:

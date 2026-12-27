@@ -5,10 +5,12 @@ from fractions import Fraction
 
 from ....design.conditions import Atom, Fact
 from ....design.effects import CardTarget, Cause, PersonTarget
-from ....design.ids import EffectId
+from ....design.ids import PLAYER, EffectId
 from ....design.saying.words import digits
 from ....economy.limits.floors import floor
 from ....economy.limits.held import gone_out
+from ....economy.loads.lying import by_load, count_of, lies
+from ....economy.loop import Instant
 from ....economy.nights.post import leaving
 from ....economy.nights.raids import coming
 from ....economy.nights.weekly import on_order
@@ -16,6 +18,7 @@ from ....economy.plan import NIGHTFALL
 from ....economy.settling.free import held
 from ....economy.settling.lumps import by_loads
 from ....economy.settling.spans import reaches
+from ....economy.state import Day, TapRule
 from ....economy.stores import NO_CAP, STRIPS, cap
 from ....engine.core.ids import CardId, StoreId
 from ....engine.core.segments import Segment
@@ -79,6 +82,22 @@ def _carted(taken: list[tuple[str, int]], there: int, rate: Fraction) -> list[tu
     return out
 
 
+def passing_loads(d: Desk, at: Instant, store: StoreId, there: int, top: int | None, total: Fraction) -> Fraction:
+    """What lying loads bring it that its times leave out: of a load that ends before the store is at `top`, with no rule to lay the next."""
+    now = d.save.economy.time
+    ruled = {rule.card for rule in d.save.economy.days.get(PLAYER, Day(None)).rules if isinstance(rule, TapRule)}
+    full = reaches(total, now, top - there) if top is not None else None
+    passing = Fraction(0)
+    for line in at.table.lines:
+        card = d.catalogue.cards.get(CardId(line.source))
+        if line.store != store or line.gets <= 0 or card is None or not by_load(card) or card.id in ruled:
+            continue
+        ends = reaches(at.table.rates.get(count_of(card), Fraction(0)), now, -lies(d.save.economy.stores, card))
+        if ends is not None and (full is None or ends < full):
+            passing += line.gets
+    return passing
+
+
 def _times(d: Desk, store: StoreId, there: int, top: int | None, rate: Fraction, total: Fraction,
            load: int) -> tuple[int | None, int | None]:
     """When it is full and when it is at nothing. `total` has the day's share of the loads in it, and is the way the store goes. One that
@@ -120,7 +139,8 @@ def store_view(d: Desk, store: StoreId) -> StoreView:
     top, there = _limit(d, store), seg.start_value
     whole, summed = math.floor(rate * RATE_SCALE), math.floor(total * RATE_SCALE)
     named = _added_up(named, summed)
-    fills, empties = _times(d, store, there, top, rate, total, sum(n for _, n in taken))
+    passing = passing_loads(d, d.at, store, there, top, total)
+    fills, empties = _times(d, store, there, top, rate - passing, total - passing, sum(n for _, n in taken))
     room = top if top is not None and there > top else 0   # what counts down from past the room is read again as it gets there
     limit = None if not whole else max(top, there) if whole > 0 and top is not None else room if whole < 0 else None
     return StoreView(store, None, Segment(economy.time, there, whole, limit), top, named, makes, (),

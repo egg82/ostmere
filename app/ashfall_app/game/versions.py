@@ -25,7 +25,8 @@ STEPS: Mapping[int, Step] = {}
 SAVE_FORMAT = 1 + len(STEPS)
 
 ALONE = frozenset({"drying_wall"})
-"""The jobs that work by themselves. A mix could hold one before design's ruling 676, and a step reads no catalogue."""
+"""The jobs no hands go to: by themselves then, and now laid a load at a time. A mix could hold one before design's ruling 676, the game
+refuses to save such a mix, and a step reads no catalogue."""
 GONE = frozenset({"cut_stakes"})
 """The jobs that have left the sheets. A save from before keeps nothing of them."""
 

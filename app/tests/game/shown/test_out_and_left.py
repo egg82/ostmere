@@ -12,6 +12,7 @@ from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.conditions import ALWAYS, Condition, Not
 from ashfall_app.design.ids import BeatId, StateId, StretchId
 from ashfall_app.economy.limits.pools import MADE
+from ashfall_app.economy.loads.lying import count_of
 from ashfall_app.economy.state import CardState
 from ashfall_app.engine.core.ids import CardId, StoreId
 from ashfall_app.engine.core.segments import Segment
@@ -32,12 +33,13 @@ WOOD, DAMP, WALL = StoreId("dry_wood"), StoreId("damp_wood"), CardId("drying_wal
 
 
 def fires(made: Catalogue, damp_wood: int = 0) -> Save:
-    """Three fires want dry wood: the camp fire, the hearth and the smoking rack."""
+    """Three fires want dry wood: the camp fire, the hearth and the smoking rack. With damp wood there, a load lies on the wall."""
     save = past_opening(small.new(made), made)
     opened = frozenset(StretchId(s) for s in ("i-0", "i-1", "i-2"))
     save = replace(save, story=replace(save.story, opened=opened))
     damp = Segment(save.economy.time, damp_wood * QUANTITY_SCALE, 0)
-    economy = replace(save.economy, cards={**save.economy.cards, CardId("clay_hearth"): CardState(1)}, stores={**save.economy.stores, DAMP: damp})
+    load = {count_of(made.cards[WALL]): Segment(save.economy.time, 3 * QUANTITY_SCALE, 0)} if damp_wood else {}
+    economy = replace(save.economy, cards={**save.economy.cards, CardId("clay_hearth"): CardState(1)}, stores={**save.economy.stores, DAMP: damp, **load})
     return settled(replace(save, economy=economy), made, Seam())
 
 
@@ -56,12 +58,11 @@ def out(made: Catalogue, save: Save, wood: int = 0) -> list[str]:
 
 
 def test_an_empty_store_says_what_went_out_in_the_order_it_went(made: Catalogue) -> None:
-    dry = replace(made, cards={name: card for name, card in made.cards.items() if name != WALL})   # nothing brings any
-    save = fires(dry)
-    assert out(dry, save) == ["the smoking rack", "most of the fire in the hearth", "the camp fire"]
+    save = fires(made)   # no load lies on the wall, so nothing brings any
+    assert out(made, save) == ["the smoking rack", "most of the fire in the hearth", "the camp fire"]
     kept = replace(save, story=replace(save.story, states={**save.story.states, StateId("edward_work"): "fire"}))
-    assert out(dry, kept) == ["the smoking rack", "the camp fire", "most of the fire in the hearth"]
-    assert out(dry, save, QUANTITY_SCALE) == []
+    assert out(made, kept) == ["the smoking rack", "the camp fire", "most of the fire in the hearth"]
+    assert out(made, save, QUANTITY_SCALE) == []
 
 
 def test_a_fire_that_still_gets_wood_from_an_empty_store_is_not_out(made: Catalogue) -> None:
@@ -113,12 +114,11 @@ def test_only_what_comes_by_a_claim_has_no_rate_to_write(made: Catalogue, of_sav
 
 
 def test_an_empty_store_says_what_each_taker_would_take_of_it(made: Catalogue) -> None:
-    dry = replace(made, cards={name: card for name, card in made.cards.items() if name != WALL})   # nothing brings any
-    save = fires(dry)
+    save = fires(made)
     held = replace(save.economy, stores={**save.economy.stores, WOOD: Segment(save.economy.time, 0, 0)})
-    [store] = [s for s in wire_view(view(replace(save, economy=held), dry)).stores if s.store == WOOD and s.at_place is None]
+    [store] = [s for s in wire_view(view(replace(save, economy=held), made)).stores if s.store == WOOD and s.at_place is None]
     assert store.now is not None and store.now.rate == 0
     assert store.wants and all(taker.rate < 0 for taker in store.wants)
     wet = replace(save.economy, stores={**save.economy.stores, WOOD: Segment(save.economy.time, 100 * QUANTITY_SCALE, 0)})
-    [full] = [s for s in wire_view(view(replace(save, economy=wet), dry)).stores if s.store == WOOD and s.at_place is None]
+    [full] = [s for s in wire_view(view(replace(save, economy=wet), made)).stores if s.store == WOOD and s.at_place is None]
     assert full.wants == []

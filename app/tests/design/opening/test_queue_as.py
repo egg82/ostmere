@@ -6,6 +6,7 @@ from ashfall_app.design.cards import ByCrew
 from ashfall_app.design.catalogue import Catalogue
 from ashfall_app.design.ids import OPENING, PLAYER
 from ashfall_app.economy.stages import own_days, runs_by_tap, takes_hands
+from ashfall_app.economy.loads.lying import by_load
 from ashfall_app.economy.state import AmountMark, OnStore, QueuedRun, QueuedTap, TapRule
 from ashfall_app.game import doing
 from ashfall_app.game.actions import Refusal, SetQueue, SetRules
@@ -47,10 +48,11 @@ def test_of_the_later_stretches_next_and_a_rule_take_what_has_the_hands_and_a_li
         seen.add(says)
         line = card.standing is not None
         hands = isinstance(card.doer, ByCrew) and (runs_by_tap(card) if line else takes_hands(card, facts) or bool(own_days(card, facts)))
-        assert says is ((Queueing.RUN if line else Queueing.TAP) if hands else None), card.id
+        load = line and by_load(card)
+        assert says is (Queueing.LOAD if load else (Queueing.RUN if line else Queueing.TAP) if hands else None), card.id
         got = tuple(
             not isinstance(doing.change(save, made, town, action, Seam()), Refusal)
             for action in (SetQueue((QueuedTap(card.id),)), SetQueue((QueuedRun(card.id),)), SetRules(PLAYER, (TapRule(low, card.id),)))
         )
         assert got == (says is Queueing.TAP, says is Queueing.RUN, says is not None), card.id
-    assert seen == {Queueing.TAP, Queueing.RUN, None}
+    assert seen == {Queueing.TAP, Queueing.RUN, Queueing.LOAD, None}

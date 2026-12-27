@@ -28,7 +28,7 @@
 {"name": "woodcutting, gather_wood", "kind": "card", "at_b4": "Go on as one card, cut_wood. Its share is the two added up.", "from": "app/ashfall_app/rules, days one and two"}
 {"name": "scavenge", "kind": "card", "at_b4": "Goes on under the same name until the heap is empty. Then stream_bed takes its share.", "from": "app/ashfall_app/rules, days one and two"}
 {"name": "forage", "kind": "card", "at_b4": "Goes on as dig_roots.", "from": "app/ashfall_app/rules, days one and two"}
-{"name": "lay_to_dry", "kind": "card", "at_b4": "Ends as work. The drying wall works by itself, as drying_wall. Its row stays in the mix, greyed, and its share goes to the others until the player takes it out (SC43).", "from": "app/ashfall_app/rules, days one and two"}
+{"name": "lay_to_dry", "kind": "card", "at_b4": "Goes on as drying_wall: a tap or a rule lays a load, and nobody's hands are on it. A load that is under way dries out as it would have. A rule on it goes on by the new name.", "from": "app/ashfall_app/rules, days one and two"}
 {"name": "the standing snares, set_snare", "kind": "card", "at_b4": "Go on as one card, walk_snares. It starts with no share.", "from": "app/ashfall_app/rules, days one and two"}
 {"name": "cook_roots, n1_eating", "kind": "card", "at_b4": "Go on until the player taps hang_pot, after the hearth's first layer. Then cook_pot takes the place of cook_roots, and a mix with cook_roots in it stops (SC43).", "from": "app/ashfall_app/rules, days one and two"}
 {"name": "smoke_catch, smoke_roots", "kind": "card", "at_b4": "End. fill_rack and refill_rack do the smoking, and smoke_meat goes on from them.", "from": "app/ashfall_app/rules, days one and two"}
