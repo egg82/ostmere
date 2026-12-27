@@ -6,6 +6,7 @@ import type { QueueList } from "../queue/list";
 import { heldAt, UNITS_PER_ITEM } from "../shell/amounts";
 import { partOpen } from "../shell/parts";
 import type { ScreenContext, View } from "../shell/screen";
+import { timeBar } from "../work/bar";
 import { everyDay } from "../work/every/day";
 import { dayJob, endsOf, firstFull, hasHands, inHand, shareDone, whenText, type Card } from "../work/facts";
 import { hueOf } from "./bar";
@@ -54,7 +55,7 @@ export function named(ctx: ScreenContext, button: HTMLButtonElement, name: HTMLE
 /** `openNext`: what "Next" opens, at that job. */
 export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: string, mix?: string) => void, next: QueueList): { node: HTMLElement; draw(view: View): void; openNext(card: string): void } {
   const node = el("div", "th th-foot");
-  const now = el("div", "th-now"), job = el("span", "th-job"), full = el("span", "th-full"), time = el("span", "th-time"), track = el("span", "th-bar"), done = el("i");
+  const now = el("div", "th-now"), job = el("span", "th-job"), full = el("span", "th-full"), time = el("span", "th-time"), track = el("span", "th-bar"), done = el("i"), ground = timeBar(ctx);
   const first = el("button", "th-open to-day first"), mix = el("button", "th-open th-mix"), count = el("button", "th-open th-next");
   const mixName = el("span", "th-name"), countName = el("span", "th-name");
   let owner = "", shown: View | null = null;
@@ -63,7 +64,7 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
   count.append(countName, el("span", "tq-chev"));
   track.setAttribute("aria-hidden", "true");
   track.append(done);
-  now.append(job, time, full, track);
+  now.append(ground.node, job, time, full, track);
   const mixes = mixList(ctx, drafts, mix, { edit: open, place: upward(node), className: "tq-up" });
   const queue = drop(count, "tq-up tq-queue", upward(node));
   next.leaving = () => { if (queue.popup.open) { queue.popup.shut(); count.focus(); } };
@@ -103,7 +104,9 @@ export function handsRow(ctx: ScreenContext, drafts: Drafts, open: (owner: strin
     const one = hasHands(view);
     setText(job, stands ? says.idle : (!on && says?.stopped) || (!one && says?.over) || on?.card.name || says?.idle || ctx.word("your_day"));
     job.classList.toggle("idle-said", stands);
-    now.className = `th-now ${on?.hue ?? ""}`;
+    now.className = `th-now ${on?.hue ?? ""}${one ? " in-hand" : ""}`;
+    ground.node.hidden = !one;
+    if (one) ground.draw(one, view);
     setText(time, one ? whenText(ctx, one) ?? "" : "");
     time.hidden = time.textContent === "";
     const waste = firstFull(view);
