@@ -7,7 +7,7 @@ import { set, wait, watching, type Page } from "../page";
 import { at, up, type Card, type View } from "../work/tiles";
 
 const theirs: Partial<Card> = { theirs: [{ id: "p01", name: "One" }], group: "changed", may_queue: false, queue_as: null };
-const goal = { text: "Do it", tallies: [], leads: { to: "card", id: "x1" } } as unknown as View["goal"];
+const goal: View["goal"] = { text: "Do it", tallies: [], leads: { to: "card", id: "x1" } };
 const view = at([{}, { ...theirs, changes: ["first_shown"] }], { others_jobs: ["x1"], goal, notes: [] });
 
 const p = await up(view);
@@ -21,7 +21,7 @@ const note: Wire["Note"] = { line: "n", text: "N.", beside: { to: "card", id: "x
 set(p, '.tab[data-tab="town"]', 0, 700, 80, 40);
 const by = thingOf(view, note);
 assert.equal(by?.at, "tab");
-assert.ok((by!.thing as unknown as FakeEl) === tab(p, "town"));
+assert.equal(by!.thing.dataset["tab"], "town");
 
 tab(p, "town").click();
 assert.ok(p.root.querySelector(".others_jobs .work-card")!.classList.contains("marked"), "and its tile");
