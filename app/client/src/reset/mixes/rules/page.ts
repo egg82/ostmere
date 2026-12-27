@@ -4,6 +4,7 @@ import type { Tab, TabContext } from "../../shell/home";
 import type { View } from "../../shell/screen";
 import { listedDays } from "../shares";
 import { dayFaces, personPick } from "../head";
+import { nowPart } from "./now";
 import { ruleList } from "./rules";
 
 export function rulesTab(ctx: TabContext): Tab {
@@ -13,8 +14,8 @@ export function rulesTab(ctx: TabContext): Tab {
   let shown: View | null = null;
   const show = (id: string): void => { owner = id; if (shown) draw(shown); };
   const who = personPick(ctx, show);
-  const list = ruleList(ctx, ctx.toDay), faces = dayFaces(ctx);
-  node.append(title, who.node, faces.node, list.node);
+  const list = ruleList(ctx, ctx.toDay), faces = dayFaces(ctx), now = nowPart(ctx, ctx.drafts);
+  node.append(title, who.node, faces.node, now.node, list.node);
 
   function draw(view: View): void {
     shown = view;
@@ -23,10 +24,11 @@ export function rulesTab(ctx: TabContext): Tab {
     who.node.hidden = listedDays(view).length < 2;
     list.node.hidden = !day;
     faces.draw(view, day && day.person === null && day.kind !== "person" ? day : undefined);
+    now.draw(view, day);
     if (!day) return;
     who.draw(listedDays(view).map((d) => ({ id: d.owner, text: d.name })), day.owner);
     list.draw(view, day);
   }
 
-  return { node, draw, showDay: show, showRule: list.show, left: () => { owner = ""; } };
+  return { node, draw, showDay: show, showRule: list.show, left: () => { owner = ""; now.left(); } };
 }

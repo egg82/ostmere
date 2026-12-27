@@ -22,7 +22,7 @@ function fillEnds({ fill }: Card, now: number): number | null {
 }
 
 /** The job that the hands are on and that ends first: a whole-day or a tapped one has them all, and a mix's go on side by side. A stopped mix has none (SC43). */
-function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
+export function doing(view: View, now: number): { card: Card; ends: number | null; done: number; hue: string } | null {
   const long = dayJob(view);
   if (long) return { card: long, ends: endsOf(long), done: shareDone(long, now), hue: "" };
   const tapped = view.cards.find((c) => c.card === view.days[0]?.job) ?? view.cards.find((c) => runOf(view, c));

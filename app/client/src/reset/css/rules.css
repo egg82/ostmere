@@ -3,6 +3,7 @@
 @media (min-width: 1024px) { .rules-page { padding-top: .25rem; } }   /* clear of "Something new" and its ring, as on Tasks */
 .rules-page > .own-pick, .rules-page > span { display: flex; padding: .5rem 1rem; }
 .rules-page .head-pick { width: 100%; }
+.day-now > p { margin: 0; padding: 0 1rem .4rem; }
 .rule-list { list-style: none; margin: 0; padding: 0; }
 .rule-row { container-type: inline-size; border-bottom: 1px solid var(--rule); font-size: var(--t-body); line-height: 1.25; font-variant-numeric: tabular-nums; }
 .rule-row.on { box-shadow: inset 3px 0 0 var(--ember); }
