@@ -19,8 +19,8 @@
 {"stretch": "i-1", "from": "walk_snares's makes, meat", "source": "makes:walk_snares.meat"}
 {"stretch": "i-1", "from": "rate r_bank_his_meals, as a percent faster", "source": "(rate:i-1/r_bank_his_meals - 1) * 100"}
 {"stretch": "i-1", "from": "cook_pot's takes, meat, as a fraction in digits", "source": "uses:cook_pot.meat", "as": "over"}
-{"stretch": "i-1", "from": "rest's meets, hours without a fire", "source": "12"}
-{"stretch": "i-1", "from": "rest's meets, hours by a lit fire", "source": "24"}
+{"stretch": "i-1", "from": "rest_town's meets, hours without a fire", "source": "12"}
+{"stretch": "i-1", "from": "rest_town's meets, hours by a lit fire", "source": "24"}
 {"stretch": "i-2", "from": "beds by the stream", "source": "6"}
 {"stretch": "i-2", "from": "beds by the warm stone", "source": "4"}
 {"stretch": "i-2", "from": "cord in Edward's basket", "source": "store:cord"}
