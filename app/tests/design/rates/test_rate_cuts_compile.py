@@ -8,7 +8,7 @@ from ashfall_app.design.effect_sheets import compile_effects
 from tests.design.test_effect_targets import parse, read
 
 LAMPS = ("iii-1/r_fat_galleries", "iii-6/r_room_lamps", "iv-5/r_oil_mine", "iv-5/r_oil_mine_shut", "iv-5/r_oil_reading")
-GLAZED = (LAMPS[0], "iii-5/r_fed_gallery", "iii-5/r_fed_gallery_low", *LAMPS[1:])
+GLAZED = (LAMPS[0], "iii-4/r_at_gallery", "iii-5/r_fed_gallery", "iii-5/r_fed_gallery_low", *LAMPS[1:])
 NEED_TIMES = {"on": "need", "of": "fat", "op": "times", "per": None, "scope": "yard"}
 
 
