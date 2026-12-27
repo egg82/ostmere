@@ -94,6 +94,7 @@
 {"stretch": "i-6", "from": "r_ash_beds times the beds that are planted", "source": "rate:i-6/r_ash_beds * game:beds_planted"}
 {"stretch": "i-6", "from": "r_ash_larder", "source": "rate:i-6/r_ash_larder"}
 {"stretch": "i-6", "from": "r_knot, as a share more than the usual catch", "source": "(rate:i-6/r_knot - 1) * 100"}
+{"stretch": "i-6", "from": "rate r_hall_fire", "source": "rate:i-6/r_hall_fire"}
 {"stretch": "i-6", "from": "r_stones_bed", "source": "abs(rate:i-6/r_stones_bed)"}
 {"stretch": "i-6", "from": "r_working", "source": "abs(rate:i-6/r_working)"}
 {"stretch": "i-6", "from": "the hand-hours left on Robert's road, its last two lengths and the bridge counted in", "source": "540"}
