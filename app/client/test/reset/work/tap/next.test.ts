@@ -5,7 +5,7 @@ import { at, row, sheet, tap, up, type Card, type View } from "../tiles";
 
 const busy: Partial<Card> = { one_tap: null, may_queue: true, blocked: { reason: "busy", unmet: [], halves: [], short: [], waits_for: [], unfelt: null } };
 const line = { queue_as: "run" } as const;
-const run = (card: string): View["queued"][number] => ({ kind: "run", times: 1, before_rules: false, after_job: null, card, name: card, work: 5, done_work: 0, held: null, kept_stores: [], lacks: [] });
+const run = (card: string): View["queued"][number] => ({ kind: "run", times: 1, before_rules: false, after_job: null, card, name: card, left_s: null, work: 5, done_work: 0, held: null, kept_stores: [], lacks: [] });
 const listed: View["queued"][number] = { kind: "tap", card: "x5", name: "card 5", times: 1, before_rules: false, after_job: null, held: null, kept_stores: [], lacks: [], all_day: false, answered: false };
 /** x0 has the hands. */
 const view = at([line, { ...busy, ...line }, busy, { ...busy, group: "under_way", stage: 2 }, { ...busy, may_queue: false }, busy, { ...busy, no_room: true, ...line },

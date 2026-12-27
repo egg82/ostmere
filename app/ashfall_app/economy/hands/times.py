@@ -1,7 +1,7 @@
 """How often a card that repeats was done, and the round that the player's hands are on. One with a bar of its own counts its stages. A
 line of the mix has none, so what the player's hands put in is kept, and a round is each whole bar of it, however the work was asked for."""
 import math
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
@@ -17,7 +17,7 @@ from ..settling.spans import moved, reaches
 from ..skills.tops import faster
 from ..shares import NONE, WHOLE, Line
 from ..stages import runs_by_tap, takes_hands
-from ..state import Day, Economy
+from ..state import Day, Economy, QueuedRun
 from ..stores import Town
 from .line_runs import Each, bar_now, by_sheet, left, length, put_in, rate_of, rest_of, running, whole
 from .pace import fit
@@ -115,29 +115,49 @@ class Takes:
     """Of all that is left of a build's stage. None for a job whose round is one tap."""
 
 
+def _by_tap(town: Town) -> Callable[[Card], Fraction]:
+    """What a tap would give a card now, in hand-seconds a second. Nothing while the player can't work."""
+    day = town.economy.days.get(PLAYER, Day(None))
+    free = replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=None, slowed=None, step=None)}))
+    folk = Folk(free)
+    able, claims = fit(free, PLAYER) * folk.quick(PLAYER), folk.claims_of(PLAYER)
+
+    def pace(card: Card) -> Fraction:
+        if PLAYER in folk.away:
+            return NONE
+        hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE))
+        return hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
+
+    return pace
+
+
+def _lasts(work: int, pace: Fraction) -> int:
+    return math.ceil(Fraction(work, RATE_SCALE) / pace)
+
+
+def run_takes(town: Town, entry: QueuedRun) -> int | None:
+    """What is left of all the whole rounds of a run, in seconds at the pace a tap would have now. None while the player can't work."""
+    card = town.plan.catalogue.cards[entry.card]
+    pace = _by_tap(town)(card)
+    return _lasts(left(town, entry) + (entry.times - 1) * whole(town, card), pace) if pace > 0 else None
+
+
 def tap_takes(town: Town, cards: Iterable[Card]) -> Mapping[CardId, Takes]:
     """What a tap of each would take now, with what is done of it kept. Of none while the player can't work."""
     day = town.economy.days.get(PLAYER, Day(None))
-    free = replace(town, economy=replace(town.economy, days={**town.economy.days, PLAYER: replace(day, tap=None, slowed=None, step=None)}))
-    folk, out = Folk(free), dict[CardId, Takes]()
-    able, claims = fit(free, PLAYER) * folk.quick(PLAYER), folk.claims_of(PLAYER)
-    if PLAYER in folk.away:
-        return out
+    at_pace, out = _by_tap(town), dict[CardId, Takes]()
     for card in cards:
         if card.stretch == OPENING or not (runs_by_tap(card) or takes_hands(card, town.facts)):
             continue
-        hands = able * (WHOLE - sum((part.of_day for part in claims if part.card != card.id), NONE))
         state, notch, done = state_of(town.economy, card.id), None, 0
         if card.standing:
             work = left(town, rest_of(town.economy, card.id))
         else:
             done = state.work.start_value if state.work else state.given
             work, notch = work_of(town, card) - done, next_notch(town, card)
-        pace = hands * faster(card, town.facts, town.economy.skills, town.plan.catalogue.effects)
+        pace = at_pace(card)
         if work > 0 and pace > 0:
-            def lasts(some: int, pace: Fraction = pace) -> int:
-                return math.ceil(Fraction(some, RATE_SCALE) / pace)
-            out[card.id] = Takes(None if day.tap == card.id else lasts(work if notch is None else notch - done), None if notch is None else lasts(work))
+            out[card.id] = Takes(None if day.tap == card.id else _lasts(work if notch is None else notch - done, pace), None if notch is None else _lasts(work, pace))
     return out
 
 
